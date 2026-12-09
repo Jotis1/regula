@@ -1,5 +1,12 @@
 # @jotis-me/react
 
+## 0.11.1
+
+### Patch Changes
+
+- c6cd633: Sube los mínimos de `react-aria-components` a la 1.23.0 y de `tailwind-merge` a la 3.7.3.
+- @jotis-me/tokens@0.11.1
+
 ## 0.11.0
 
 ### Minor Changes
