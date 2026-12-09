@@ -39,9 +39,11 @@ test("el botón «Elegir archivo» abre el selector y el nombre elegido se ense�
 });
 
 test("el archivo se elige también con el teclado, desde el propio campo", async ({ page }) => {
+	// Playwright turns on the chooser interception when the listener is added, without waiting for it, and a key press
+	// does not wait either: listening before the page loads leaves it on by the time Enter arrives
+	const chooser = page.waitForEvent("filechooser");
 	await ready(page);
 	await page.getByLabel("Subir archivo").focus();
-	const chooser = page.waitForEvent("filechooser");
 	await page.keyboard.press("Enter");
 	await (await chooser).setFiles({ name: "datos.png", mimeType: "image/png", buffer: Buffer.from("x") });
 	await expect(page.getByText("datos.png", { exact: true })).toBeVisible();
