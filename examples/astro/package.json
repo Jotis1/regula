@@ -12,7 +12,7 @@
 		"test:e2e": "playwright test"
 	},
 	"dependencies": {
-		"@astrojs/react": "^7.1.9",
+		"@astrojs/react": "^7.1.10",
 		"@jotis-me/react": "workspace:*",
 		"@tailwindcss/vite": "^4.3.5",
 		"@untitledui/icons": "0.0.23",
@@ -23,7 +23,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@playwright/test": "~1.64.1",
+		"@playwright/test": "~1.66.0",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"typescript": "^6"
