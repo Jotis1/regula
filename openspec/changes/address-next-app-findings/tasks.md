@@ -14,7 +14,7 @@ Un commit por tarea numerada (decisión del usuario). Los tests de componentes v
 
 ## 3. Componentes
 
-- [ ] 3.1 `CodeSnippet` con `plain` (D5). Comprobar con un test: con `plain` no hay ningún `span` de token, el texto y lo que se copia son los mismos, y las líneas destacadas se siguen pintando
+- [x] 3.1 `CodeSnippet` con `plain` (D5). Comprobar con un test: con `plain` no hay ningún `span` de token, el texto y lo que se copia son los mismos, y las líneas destacadas se siguen pintando
 - [ ] 3.2 `CardHeader` hereda el radio superior (D6), y la ficha dice que debe ser hijo directo. Comprobar con un test (la clase está en la raíz) y con la captura aprobada rehecha
 - [ ] 3.3 `Alert` y `Notification` solo con título (D7). Comprobar con un test (la columna de texto se centra solo sin descripción, acciones ni barra) y con un e2e que mide en el navegador que el centro del título y el del icono están a la misma altura
 - [ ] 3.4 `VerificationCodeInput` fluido (D8). Comprobar con un e2e en el navegador: a 280px, el código de 6 dígitos `md` cabe sin desbordar (`scrollWidth <= clientWidth`), las casillas son cuadradas y la cifra cabe en su casilla; a 800px, cada casilla mide 80px. Los tests de foco, pegado y nombres siguen pasando
