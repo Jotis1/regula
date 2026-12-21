@@ -23,7 +23,7 @@ La librería SHALL exportar `CopyValue`, que muestra un valor y, a su lado, un b
 - **THEN** el portapapeles tiene ese IBAN y el botón muestra el check
 
 ### Requirement: Contenedor de página
-La librería SHALL exportar `Container`, que centra su contenido con ancho máximo `container-max-width-desktop`, padding horizontal `container-padding-mobile` y `container-padding-desktop` desde `md`. `as` SHALL elegir la etiqueta, que por defecto es `div`.
+La librería SHALL exportar `Container`, que centra su contenido con ancho máximo `container-max-width-desktop`, padding horizontal `container-padding-mobile` y `container-padding-desktop` desde `lg` (1024 px). `as` SHALL elegir la etiqueta, que por defecto es `div`.
 
 #### Scenario: Página en un móvil
 - **WHEN** se pinta un `Container` en una pantalla de 360 px
@@ -34,11 +34,11 @@ La librería SHALL exportar `Container`, que centra su contenido con ancho máxi
 - **THEN** el contenedor mide 1280 px, está centrado y tiene 32 px de padding a cada lado
 
 ### Requirement: Nombre del disparador del menú
-`Dropdown` SHALL aceptar `triggerLabel`, el nombre accesible del disparador por defecto, sin cambiar su texto visible ni el nombre del menú. Con `trigger` propio SHALL ignorarse.
+`Dropdown` SHALL aceptar `triggerLabel`, el nombre accesible del disparador por defecto, sin cambiar su texto visible. El menú, que React Aria nombra a partir de su disparador, SHALL anunciarse con ese mismo nombre. Con `trigger` propio SHALL ignorarse.
 
 #### Scenario: Acciones de una fila
 - **WHEN** una fila pinta `<Dropdown label="Acciones" triggerLabel="Acciones de Ana García" items={...} />`
-- **THEN** el botón se ve como «Acciones» y se anuncia como «Acciones de Ana García»
+- **THEN** el botón se ve como «Acciones», y tanto el botón como el menú abierto se anuncian como «Acciones de Ana García»
 
 ### Requirement: Tabla con muchas columnas
 La ficha de `Table` SHALL enseñar cómo encajar muchas columnas juntando dos datos en una celda de texto con `{ title, subtitle }`, con un ejemplo de código.

@@ -28,15 +28,15 @@ Los textos van en `labels: { copy }`, como `CopyTooltip`, para que los catálogo
 
 ### D3. `Container`
 
-`cx("mx-auto w-full max-w-(--container-max-width-desktop) px-(--container-padding-mobile) md:px-(--container-padding-desktop)", className)`. `as` admite `div`, `main`, `section`, `header`, `footer` y `article`. El resto de props van al elemento.
+`cx("mx-auto w-full max-w-(--container-max-width-desktop) px-(--container-padding-mobile) lg:px-(--container-padding-desktop)", className)`. `as` admite `div`, `main`, `section`, `header`, `footer` y `article`. El resto de props van al elemento.
 
-`md` es el corte que la web ya usa para pasar de móvil a escritorio. La tarea lo comprueba antes de fijarlo.
+`lg` (1024 px) es el corte de la web: `Base.astro` pasa de `px-4` a `lg:px-8`, y `MarketingNav` cambia a escritorio en 1024. Es una media query y no una de contenedor, porque `Container` es la caja de la página.
 
 ### D4. `triggerLabel`
 
 Se pasa como `aria-label` del disparador por defecto, en todas sus formas: botón, enlace y las `account-*`. Con `trigger` propio no se usa, porque ese elemento ya trae su nombre.
 
-El nombre del menú (`menuLabel`) sigue saliendo de `aria-label` o de `label`, así que no cambia nada para quien no pase la prop.
+React Aria nombra el menú con `aria-labelledby` hacia el disparador, y eso pesa más que su `aria-label`. Por eso el menú abierto también se anuncia como «Acciones de Ana García», que es lo que se quiere en una tabla: dice de qué fila es. Quien no pase la prop no nota nada.
 
 ### D5. Tabla con muchas columnas: solo la ficha
 

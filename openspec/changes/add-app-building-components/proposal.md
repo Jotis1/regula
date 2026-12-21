@@ -18,7 +18,7 @@ Un quinto punto, la tabla con muchas columnas, ya tiene solución en el paquete:
   - cada aviso se cierra solo como hasta ahora, o con su botón;
   - como mucho hay 5 a la vez: al llegar el sexto, sale el más antiguo.
 - **`CopyValue` (nuevo):** muestra un valor y, al lado, un botón solo icono que lo copia con `useCopy`. El icono pasa a un check durante un momento y, si hay un `CopyTooltip` montado, sale su «Copiado». Los textos se pueden cambiar con `labels`.
-- **`Container` (nuevo):** ocupa todo el ancho hasta `container-max-width-desktop` (1280), centrado, con `container-padding-mobile` (16) y, desde `md`, `container-padding-desktop` (32). Con `as` se elige la etiqueta.
+- **`Container` (nuevo):** ocupa todo el ancho hasta `container-max-width-desktop` (1280), centrado, con `container-padding-mobile` (16) y, desde `lg` (1024 px), `container-padding-desktop` (32). Con `as` se elige la etiqueta.
 - **`Dropdown`:** prop nueva `triggerLabel`, el nombre accesible del disparador por defecto. Es compatible con lo que ya existe.
 - **Ficha de `Table`:** sección «Muchas columnas», con el patrón de texto secundario bajo el principal.
 - **Fuera de alcance:**
