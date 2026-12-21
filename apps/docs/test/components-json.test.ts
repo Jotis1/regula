@@ -37,6 +37,14 @@ describe("componentsJson", () => {
 		expect(json.components.length).toBeGreaterThanOrEqual(130);
 	});
 
+	it("defaultValue de TextEditor avisa de que es HTML de confianza", () => {
+		const editor = json.components.find((c) => c.name === "TextEditor");
+		const prop = editor?.props.find((p) => p.name === "defaultValue");
+		expect(prop?.description).toContain("se pinta tal cual");
+		expect(prop?.description).toContain("solo HTML de confianza");
+		expect(prop?.description).toContain("límpialo");
+	});
+
 	it("Button trae hierarchy con sus cinco valores y los dos fragmentos", () => {
 		const button = json.components.find((c) => c.name === "Button");
 		expect(button?.group?.label).toBe("Acciones");
