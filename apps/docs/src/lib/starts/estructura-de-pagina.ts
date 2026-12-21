@@ -2,6 +2,11 @@
 import type { Start } from "../playground";
 
 export const estructuraDePagina: Record<string, Start> = {
+	Container: {
+		props: { as: "main" },
+		children: "El contenido de la página, alineado a la misma columna.",
+		wide: true,
+	},
 	PageHeader: {
 		props: {
 			title: "Gastos",

@@ -121,7 +121,12 @@ describe("playground", () => {
 			const last = { ...initialState(pg), ...extreme("last") };
 			for (const state of [initialState(pg), first, last]) {
 				const { next, astro } = codeOf(pg, state);
-				expect(next.startsWith(`import { ${name} } from "@jotis-me/react";`), name).toBe(true);
+				// El componente va primero; detrás, lo que use su contenido (un `Button` dentro de `ToastProvider`)
+				expect(
+					next.startsWith(`import { ${name}`) &&
+						/^import \{[^}]*\} from "@jotis-me\/react";/.test(next),
+					name,
+				).toBe(true);
 				expect(syntaxErrors(next), `${name}\n${next}`).toEqual([]);
 				expect(syntaxErrors(astro.replace(/^---[\s\S]*?---\n/, "")), name).toEqual([]);
 			}

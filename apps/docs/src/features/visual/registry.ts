@@ -7,6 +7,7 @@ import {
 	ButtonGroupExample,
 	ButtonUtilityExample,
 	CloseButtonExample,
+	CopyValueExample,
 } from "./examples/actions";
 import { AppIconExample } from "./examples/brand";
 import { CalendarViewExample } from "./examples/calendar";
@@ -75,6 +76,7 @@ import {
 } from "./examples/forms";
 import {
 	CardHeaderExample,
+	ContainerExample,
 	ContentDividerExample,
 	DisclosureExample,
 	InlineCTAExample,
@@ -127,6 +129,7 @@ import {
 	ModalExample,
 	NotificationExample,
 	SlideoutExample,
+	ToastProviderExample,
 	TooltipExample,
 } from "./examples/overlays";
 import { BreadcrumbsExample, PaginationExample } from "./examples/paging";
@@ -187,6 +190,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	Button: ButtonExample,
 	ButtonGroup: ButtonGroupExample,
 	CloseButton: CloseButtonExample,
+	CopyValue: CopyValueExample,
 	SocialButton: SocialButtonExample,
 	SocialButtonGroup: SocialButtonGroupExample,
 	AppStoreBadge: AppStoreBadgeExample,
@@ -240,6 +244,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	HelpIcon: HelpIconExample,
 	Alert: AlertExample,
 	Notification: NotificationExample,
+	ToastProvider: ToastProviderExample,
 	Banner: BannerExample,
 	EmptyState: EmptyStateExample,
 	Table: TableExample,
@@ -248,6 +253,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	Message: MessageExample,
 	CalendarView: CalendarViewExample,
 	CodeSnippet: CodeSnippetExample,
+	Container: ContainerExample,
 	PageHeader: PageHeaderExample,
 	CardHeader: CardHeaderExample,
 	SectionHeader: SectionHeaderExample,

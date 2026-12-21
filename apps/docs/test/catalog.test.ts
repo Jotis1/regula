@@ -146,6 +146,7 @@ describe("catálogo de secciones y fundamentos", () => {
 				"ButtonGroup",
 				"ButtonUtility",
 				"CloseButton",
+				"CopyValue",
 				"SocialButton",
 				"SocialButtonGroup",
 				"AppStoreBadge",

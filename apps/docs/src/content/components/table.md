@@ -13,4 +13,6 @@ interactive: true
 
 **Reglas del archivo.** Mínima: nada que no sea dato. Una columna principal, la primera, en `text-primary` medium; el resto en `text-tertiary`. Las filas se separan con una línea `border-secondary`. La cabecera de columnas va en `bg-secondary`, `text-xs-semibold`, `text-quaternary`. Las acciones (buscar, exportar, seleccionar) deben verse sin buscarlas. Números a la derecha.
 
+**Muchas columnas.** Si no caben (ocho columnas en 1280px con barra lateral), junta dos datos en una celda `text` con título y subtítulo en lugar de darles columna propia: el nombre con el correo, el importe con la fecha, el concepto con la referencia. La tabla pierde anchura y no se pierde nada. La columna que más importa, como el estado, va antes de las que se pueden juntar. Por ejemplo, la columna `socio` con `type: "text"` y, en cada fila, `socio: { title: "Ana García", subtitle: "ana@club.es" }`; la de `cuota`, `{ title: "45,00 €", subtitle: "1 oct. 2026" }`.
+
 **Detalles.** Funciona sin JavaScript (Server Component en Next, sin directiva en Astro). La tabla se llama como su título (`aria-labelledby`). Si es más ancha que su tarjeta, se desplaza en horizontal dentro de una caja que recibe el foco, así que también se recorre con el teclado. Cada fila usa `row.id` como clave, o su posición si no tiene.
