@@ -148,6 +148,19 @@ describe("/standards.json", () => {
 		});
 	});
 
+	it.each([
+		["SEO-002", "nunca una variable obligatoria", "metadataBase"],
+		["SEO-003", "`app/sitemap.ts`", "PUBLIC_ROUTES"],
+		["SEO-007", "`...sharedOpenGraph`", "...sharedOpenGraph"],
+	])("%s dice cómo se cumple en Next y lleva su ejemplo", (id, statement, code) => {
+		const rule = json.areas.flatMap((a) => a.rules).find((r) => r.id === id);
+		expect(rule?.statement).toContain("En Next");
+		expect(rule?.statement).toContain(statement);
+		const next = rule?.examples.good.filter((e) => e.lang === "ts") ?? [];
+		expect(next).toHaveLength(1);
+		expect(next[0]?.code).toContain(code);
+	});
+
 	it("es determinista", () => {
 		expect(standardsJson(entries, "9.9.9", "https://regula.jotis.me/")).toEqual(json);
 	});
