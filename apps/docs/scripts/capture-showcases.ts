@@ -3,10 +3,8 @@
 // Stream, solo en oscuro). Las imágenes van al repo: el build no necesita navegador.
 // Uso: bun run capture:showcases <Nombre…> [--out <carpeta>]   (o --all para todo el catálogo)
 //      `bun run build` antes; si no hay una vista previa en marcha, arranca `astro preview` en el 4321 y la para al final.
-import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { setTimeout as sleep } from "node:timers/promises";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { DARK_PREVIEWS } from "../src/features/visual/cards.ts";
@@ -18,10 +16,10 @@ import {
 	showcaseFile,
 } from "../src/features/visual/showcase.ts";
 import { catalogComponents } from "../src/lib/catalog.ts";
+import { BASE, startPreview } from "./preview.ts";
 
 export const SHOWCASE_DIR = resolve(import.meta.dirname, "../src/assets/showcase");
 
-const BASE = "http://127.0.0.1:4321";
 const args = process.argv.slice(2);
 const outIndex = args.indexOf("--out");
 const outDir = outIndex >= 0 ? resolve(args[outIndex + 1] ?? "") : SHOWCASE_DIR;
@@ -34,21 +32,7 @@ if (!names.length) throw new Error("Uso: bun run capture:showcases <Nombre…> [
 const unknown = names.filter((n) => !catalog.includes(n));
 if (unknown.length) throw new Error(`No están en el catálogo: ${unknown.join(", ")}`);
 
-const up = () =>
-	fetch(BASE)
-		.then((r) => r.ok)
-		.catch(() => false);
-let server: ChildProcess | undefined;
-if (!(await up())) {
-	server = spawn("bun", ["run", "preview", "--port", "4321"], {
-		cwd: resolve(import.meta.dirname, ".."),
-		stdio: ["ignore", "ignore", "inherit"],
-		shell: process.platform === "win32",
-	});
-	for (let i = 0; i < 60 && !(await up()); i++) await sleep(500);
-	if (!(await up()))
-		throw new Error("No arranca `astro preview` en el puerto 4321: ¿has hecho `bun run build`?");
-}
+const stopPreview = await startPreview();
 
 mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch();
@@ -81,9 +65,6 @@ try {
 	}
 } finally {
 	await browser.close();
-	// En Windows el servidor cuelga de una shell: se para el árbol de ese PID (el que arrancó este script), no por nombre
-	if (server?.pid && process.platform === "win32")
-		spawnSync("taskkill", ["/pid", String(server.pid), "/T", "/F"], { stdio: "ignore" });
-	else server?.kill();
+	stopPreview();
 }
 console.log(`${names.length} componentes, ${(bytes / 1024).toFixed(0)} kB → ${outDir}`);
