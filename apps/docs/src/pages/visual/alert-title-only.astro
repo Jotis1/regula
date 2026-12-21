@@ -1,0 +1,24 @@
+---
+// Página de prueba del e2e de Alert y Notification solo con título: el texto se centra con el icono.
+// Fuera de la navegación y de las capturas.
+import { Alert, Notification } from "@jotis-me/react";
+import "../../styles/global.css";
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Aviso solo con título - prueba</title>
+	</head>
+	<body class="m-0 flex flex-col gap-4 bg-primary p-4 font-body text-primary antialiased">
+		<div data-case="alert"><Alert title="Guardado" /></div>
+		<div data-case="closable"><Alert title="Guardado" onClose={() => {}} /></div>
+		<div data-case="notification"><Notification title="Copia completada" time="Ahora" /></div>
+		<div data-case="described">
+			<Alert color="success" title="Con descripción" description="Los cambios ya están en la nube." />
+		</div>
+	</body>
+</html>

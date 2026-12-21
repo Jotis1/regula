@@ -72,7 +72,14 @@ export function alertBody({
 			) : (
 				lead
 			)}
-			<div className={cx("flex flex-1 flex-col gap-3 pr-8", lead !== undefined && "min-w-0")}>
+			<div
+				className={cx(
+					"flex flex-1 flex-col gap-3 pr-8",
+					lead !== undefined && "min-w-0",
+					// A title on its own is one line against a 40px icon: centred, or it floats at the top
+					!description && !actions && !extra && "self-center",
+				)}
+			>
 				<div>
 					{time ? (
 						<div className="flex items-baseline gap-2">

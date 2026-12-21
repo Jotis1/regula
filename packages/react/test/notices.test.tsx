@@ -155,6 +155,23 @@ describe("Alert", () => {
 		expect(screen.getByRole("status").className).toContain("rounded-none");
 	});
 
+	it("solo con título, el texto se centra con el icono; con descripción, acciones o barra, va arriba", () => {
+		/** La columna del texto: la que contiene el título. */
+		const column = () => screen.getByText("Guardado").closest(".flex-col") as HTMLElement;
+		const { rerender } = render(<Alert title="Guardado" />);
+		expect(column().className).toContain("self-center");
+		rerender(<Alert title="Guardado" onClose={() => {}} />);
+		expect(column().className).toContain("self-center");
+		rerender(<Alert title="Guardado" description="Los cambios ya están en la nube." />);
+		expect(column().className).not.toContain("self-center");
+		rerender(<Alert title="Guardado" actions={<Button hierarchy="link-color">Ver</Button>} />);
+		expect(column().className).not.toContain("self-center");
+		rerender(<Notification title="Guardado" time="Ahora" />);
+		expect(column().className).toContain("self-center");
+		rerender(<Notification title="Guardado" progress={40} />);
+		expect(column().className).not.toContain("self-center");
+	});
+
 	it("se pinta en servidor sin directiva", () => {
 		const html = renderToString(<Alert color="warning" title="Presupuesto casi agotado" />);
 		expect(html).toContain('role="status"');
