@@ -50,29 +50,15 @@ Cada componente con textos acepta `labels?: Partial<Pick<Messages, ...claves que
 
 Los valores por defecto no cambian, así que un componente sin proveedor ni `labels` pinta lo mismo que antes. Los tests de HTML de compatibilidad (`media-feed-before.json`) siguen pasando sin tocarlos, y son la prueba de que no se ha roto nada.
 
-### D6. La web: `src/messages/es.ts` y `t`
-
-La web tiene su propio catálogo, `apps/docs/src/messages/es.ts`, con claves agrupadas por zona (`nav`, `search`, `componentPage`, `icons`, `playground`…). `t(key, values?)` lo lee con autocompletado de claves.
-
-Las frases con números son funciones del catálogo, con el mismo `plural` (D2), copiado a `src/lib/plural.ts`, porque la web no importa lo interno del paquete.
-
-No hay proveedor: la web solo tiene un idioma. Astro y las islas de React importan `t` directamente. Un segundo idioma sería un segundo fichero y elegir cuál carga.
-
-Quedan fuera del catálogo:
-- el contenido de `content/` (fichas, normas, fundamentos);
-- los datos de demostración de `features/visual`, `features/playground` y `lib/starts`;
-- los fragmentos de código.
-
-### D7. Cómo se comprueba
+### D6. Cómo se comprueba
 
 - **Paquete:** un test recorre los `.tsx` de `components/` con el compilador de TypeScript y falla si encuentra un `JsxText`, o un literal en `aria-label`, `title`, `alt` o `placeholder`, con letras y que no sea un nombre propio de la lista permitida (`Google Play`, `App Store`…).
 - **Catálogo:** otro test comprueba que cada clave de `es` la usa algún componente.
 - **Proveedor y `labels`:** un test de render prueba el orden de D3 con `Modal` y `Pagination`, y un Server Component con `labels`.
-- **Web:** el mismo test de JSX sobre `src/components`, `src/layouts`, `src/pages` y `src/features/search`, con los `.astro` leídos como texto y sus nodos de texto buscados.
-- **Excepciones:** `check:dev` ya falla si una excepción caduca. Al borrarlas, la propia norma pasa a revisión normal.
+- **Excepciones:** `check:dev` ya falla si una excepción caduca. Las dos que quedan pasan a nombrar solo la web.
 
 ## Risks / Trade-offs
 
 - **Server Components y el proveedor:** una app de Next en otro idioma tiene que pasar `labels` a los Server Components con textos. Es el límite de React sin contexto en el servidor. Moverlos a cliente para que vean el proveedor les quitaría lo de funcionar sin JavaScript, que es una propiedad documentada. Si un día hace falta, la salida es un `RegulaMessages` de servidor con `cache()` de React.
-- **Tamaño:** el cambio toca unos 75 componentes y unas 40 plantillas de la web. Va por fases (tareas 1 a 4), con un commit por fase y todo en verde entre fases.
+- **Tamaño:** el cambio toca unos 75 componentes. Va por fases (tareas 1 a 3), con un commit por fase y todo en verde entre fases.
 - **Nombres de claves:** el catálogo pasa a ser API pública. Un nombre mal elegido cuesta una ruptura después, así que las claves se revisan en la PR antes de fusionar.
