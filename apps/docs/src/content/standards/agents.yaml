@@ -10,10 +10,14 @@ rules:
       statement: >-
           Cada repo tiene en la raíz un `AGENTS.md` con los comandos para instalar, arrancar, construir y probar, un
           mapa corto de las carpetas y el enlace a la guía de normas. Es la fuente de las instrucciones del agente.
+          El bloque que escribe `next dev` entre sus marcadores (`<!-- BEGIN:nextjs-... -->`) se versiona: en la
+          raíz convive con lo demás, y fuera de la raíz solo se admite un `AGENTS.md` que no traiga nada más que
+          esos bloques.
       rationale: >-
           Un agente que llega a un repo sin instrucciones adivina los comandos y la estructura, y suele acertar a
           medias. Un archivo corto con lo que no se deduce del código le ahorra la sesión de tanteo, y vale para
-          cualquier agente, no solo para uno.
+          cualquier agente, no solo para uno. El bloque de Next manda leer la documentación de la versión instalada,
+          y `next dev` lo vuelve a escribir si se borra: quitarlo solo deja el árbol sucio.
       examples:
           good:
               - caption: Un AGENTS.md corto, con comandos y enlace a la guía
@@ -42,6 +46,14 @@ rules:
                     # Vinculum
 
                     Nació en 2024 como una hoja de cálculo y hoy es una app...
+              - caption: Instrucciones propias en el AGENTS.md de una app, fuera de la raíz
+                lang: markdown
+                code: |-
+                    <!-- BEGIN:nextjs-agent-rules -->
+                    ...
+                    <!-- END:nextjs-agent-rules -->
+
+                    Usa bun run dev:web para arrancar esta app.
       verification:
           kind: ci
           check: Normas de desarrollo
@@ -52,10 +64,12 @@ rules:
       appliesTo: all
       statement: >-
           `CLAUDE.md` existe en la raíz y contiene únicamente `@AGENTS.md`. Las instrucciones viven en `AGENTS.md` y
-          en ningún otro sitio.
+          en ningún otro sitio. Cada `AGENTS.md` fuera de la raíz, como el que escribe `next dev` en la carpeta de
+          una app, lleva al lado un `CLAUDE.md` igual.
       rationale: >-
           Claude Code lee `CLAUDE.md` y no carga `AGENTS.md` por sí solo, pero sí resuelve la importación. Con una
-          sola línea no hay dos textos que se desincronicen, y el repo sirve igual a quien use otro agente.
+          sola línea no hay dos textos que se desincronicen, y el repo sirve igual a quien use otro agente. Sin su
+          `CLAUDE.md`, el bloque de Next de una subcarpeta solo lo leen los demás agentes.
       examples:
           good:
               - caption: El CLAUDE.md entero

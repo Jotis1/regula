@@ -65,6 +65,8 @@ export interface Repo {
 	claudeMd: string | null;
 	mcpJson: string | null;
 	claudeSettings: string | null;
+	/** Every tracked `AGENTS.md` outside the root, with the `CLAUDE.md` next to it (`null` when missing). */
+	nestedAgents: { dir: string; agentsMd: string; claudeMd: string | null }[];
 }
 
 export const TS_FLAGS = [
@@ -376,6 +378,23 @@ const parseJson = (text: string): unknown => {
 	}
 };
 
+/** The sections `next dev` writes into an `AGENTS.md`, between matching `nextjs-*` markers. */
+const NEXT_BLOCK = /<!-- BEGIN:(nextjs-[\w-]+) -->[\s\S]*?<!-- END:\1 -->/g;
+
+/** An `AGENTS.md` outside the root holds only Next blocks (AGT-001) and has its `CLAUDE.md` (AGT-002). */
+export function nestedAgentProblems(nested: Repo["nestedAgents"]): string[] {
+	return nested.flatMap(({ dir, agentsMd, claudeMd }) => {
+		const out: string[] = [];
+		if (agentsMd.replace(NEXT_BLOCK, "").trim() !== "")
+			out.push(
+				`${dir}/AGENTS.md (AGT-001): outside the root it holds only the blocks \`next dev\` writes; the instructions live in the root AGENTS.md`,
+			);
+		if (claudeMd?.trim() !== "@AGENTS.md")
+			out.push(`${dir}/CLAUDE.md (AGT-002): next to ${dir}/AGENTS.md it contains only \`@AGENTS.md\``);
+		return out;
+	});
+}
+
 export function agentProblems(repo: Repo): string[] {
 	const out: string[] = [];
 	const add = (file: string, rule: string, message: string) => out.push(`${file} (${rule}): ${message}`);
@@ -391,6 +410,7 @@ export function agentProblems(repo: Repo): string[] {
 		add("CLAUDE.md", "AGT-002", "missing: it imports AGENTS.md with `@AGENTS.md`");
 	else if (repo.claudeMd.trim() !== "@AGENTS.md")
 		add("CLAUDE.md", "AGT-002", "must contain only `@AGENTS.md`; the instructions live in AGENTS.md");
+	out.push(...nestedAgentProblems(repo.nestedAgents));
 
 	if (repo.mcpJson === null) add(".mcp.json", "AGT-003", "missing: it declares the Regula MCP server");
 	else {
@@ -843,6 +863,16 @@ export function readRepo(root: string): Repo {
 		claudeMd: readText(root, "CLAUDE.md"),
 		mcpJson: readText(root, ".mcp.json"),
 		claudeSettings: readText(root, ".claude/settings.json"),
+		nestedAgents: tracked
+			.filter((f) => f.endsWith("/AGENTS.md") && existsSync(join(root, f)))
+			.map((f) => {
+				const dir = f.slice(0, -"/AGENTS.md".length);
+				return {
+					dir,
+					agentsMd: readFileSync(join(root, f), "utf8"),
+					claudeMd: readText(root, `${dir}/CLAUDE.md`),
+				};
+			}),
 	};
 }
 

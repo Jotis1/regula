@@ -35,21 +35,42 @@ rules:
       appliesTo: app
       statement: >-
           Cada página indexable lleva un `<link rel="canonical">` con su URL absoluta, formada con el dominio de
-          producción. En Astro sale de `site`; en Next, de `metadataBase` y `alternates.canonical`.
+          producción. En Astro sale de `site`; en Next, de `metadataBase` y `alternates.canonical`. En Next,
+          `metadataBase` es el dominio de producción escrito en el código, o una variable con ese valor por defecto,
+          nunca una variable obligatoria. El canonical de la raíz sale sin barra final (`https://dominio`), y es
+          correcto.
       rationale: >-
           La misma página se alcanza por varias URLs: con parámetros, por el dominio de una vista previa o con otra
-          barra final. El canonical dice cuál es la buena, y el buscador no reparte el valor entre copias.
+          barra final. El canonical dice cuál es la buena, y el buscador no reparte el valor entre copias. Si
+          `metadataBase` sale de una variable obligatoria del entorno validado, el build de una vista previa que no
+          la tiene falla al prerenderizar páginas como el 404.
       examples:
           good:
               - caption: Astro, con el dominio de `site`
                 lang: astro
                 code: |-
                     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+              - caption: Next, con el dominio de producción por defecto y el canonical de cada página
+                lang: ts
+                code: |-
+                    // app/layout.tsx
+                    export const metadata: Metadata = {
+                        metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://pecunia.jotis.me"),
+                        alternates: { canonical: "/" },
+                    };
+
+                    // app/precios/page.tsx
+                    export const metadata: Metadata = { alternates: { canonical: "/precios" } };
           bad:
               - caption: Una URL relativa, que cada dominio resuelve a su manera
                 lang: html
                 code: |-
                     <link rel="canonical" href="/components/button/">
+              - caption: Next, con el dominio de una variable obligatoria, que rompe el build de las vistas previas
+                lang: ts
+                code: |-
+                    // env.SITE_URL es obligatoria en el entorno validado: sin ella, el 404 no se prerenderiza
+                    export const metadata: Metadata = { metadataBase: new URL(env.SITE_URL) };
       verification:
           kind: test
           check: apps/docs/test/pages.test.ts
@@ -60,7 +81,9 @@ rules:
       appliesTo: app
       statement: >-
           La app sirve `/robots.txt`, que enlaza al sitemap, y un sitemap con todas las páginas indexables y ninguna
-          más. El sitemap se genera en el build a partir de las páginas, no se escribe a mano.
+          más. El sitemap se genera en el build a partir de las páginas, no se escribe a mano. En Next, el App Router
+          no descubre las páginas solo: el sitemap es un `app/sitemap.ts` hecho desde una lista de rutas públicas, la
+          misma que usan los metadatos.
       rationale: >-
           El sitemap le dice al buscador qué páginas hay sin depender de que las encuentre siguiendo enlaces. Escrito
           a mano se queda viejo en la primera página nueva. Una página con `noindex` dentro del sitemap se contradice.
@@ -73,6 +96,16 @@ rules:
                     Allow: /
 
                     Sitemap: https://regula.jotis.me/sitemap.xml
+              - caption: Next, con el sitemap y los metadatos desde la misma lista de rutas
+                lang: ts
+                code: |-
+                    // src/lib/routes.ts
+                    export const PUBLIC_ROUTES = ["/", "/precios", "/ayuda"] as const;
+
+                    // app/sitemap.ts
+                    export default function sitemap(): MetadataRoute.Sitemap {
+                        return PUBLIC_ROUTES.map((path) => ({ url: new URL(path, SITE_URL).href }));
+                    }
           bad:
               - caption: Una app pública que se cierra a los buscadores sin querer
                 lang: text
@@ -171,10 +204,12 @@ rules:
       appliesTo: app
       statement: >-
           Cada página indexable lleva Open Graph con su título, su descripción, su URL y una imagen de 1200 por 630
-          px con URL absoluta, y `twitter:card` con `summary_large_image`. Vale una imagen para toda la app.
+          px con URL absoluta, y `twitter:card` con `summary_large_image`. Vale una imagen para toda la app. En
+          Next, una página que define su propio `openGraph` parte del común del layout (`...sharedOpenGraph`).
       rationale: >-
           Es lo que enseña un chat o una red cuando alguien pega el enlace. Sin la tarjeta sale la URL sola, o un
-          trozo de texto elegido al azar.
+          trozo de texto elegido al azar. Next fusiona los metadatos solo por arriba: un `openGraph` en una página
+          sustituye entero al del layout, y la tarjeta pierde la imagen sin que nada avise.
       examples:
           good:
               - caption: La tarjeta, con los datos de la propia página
@@ -185,11 +220,22 @@ rules:
                     <meta property="og:url" content={canonical} />
                     <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
                     <meta name="twitter:card" content="summary_large_image" />
+              - caption: Next, una página que parte de la tarjeta común
+                lang: ts
+                code: |-
+                    export const metadata: Metadata = {
+                        openGraph: { ...sharedOpenGraph, title: "Precios", url: "/precios" },
+                    };
           bad:
               - caption: Una imagen con URL relativa, que las redes no resuelven
                 lang: html
                 code: |-
                     <meta property="og:image" content="/og.png">
+              - caption: Next, una página que pierde la imagen del layout
+                lang: ts
+                code: |-
+                    // Sustituye entero el openGraph del layout: la tarjeta se queda sin imagen
+                    export const metadata: Metadata = { openGraph: { title: "Precios", url: "/precios" } };
       verification:
           kind: test
           check: apps/docs/test/pages.test.ts

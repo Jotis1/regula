@@ -9,6 +9,7 @@ import {
 	exceptionProblems,
 	inTypographyScope,
 	jsdocProblems,
+	nestedAgentProblems,
 	type Repo,
 	securityProblems,
 	stackProblems,
@@ -146,6 +147,7 @@ const good = (): Repo => ({
 	claudeMd: "@AGENTS.md\n",
 	mcpJson: JSON.stringify({ mcpServers: { regula: { type: "http", url: "https://regula.jotis.me/mcp" } } }),
 	claudeSettings: JSON.stringify({ permissions: { deny: ["Read(**/.env)", "Read(**/.env.*)"] } }),
+	nestedAgents: [],
 });
 
 const withWorkspace = (repo: Repo, dir: string, change: (w: Workspace) => void): Repo => {
@@ -734,6 +736,45 @@ describe("check-dev", () => {
 			expect(problems[0]).toBe(
 				"apps/site/package.json (SEC-013): `lib` comes from `github:org/lib`, not from the npm registry",
 			);
+		});
+	});
+
+	describe("AGENTS.md outside the root (AGT-001, AGT-002)", () => {
+		const rules_ =
+			"<!-- BEGIN:nextjs-agent-rules -->\n\n## This is NOT the Next.js you know\n\n<!-- END:nextjs-agent-rules -->\n";
+		const feedback =
+			"<!-- BEGIN:nextjs-agent-feedback -->\nReport.\n<!-- END:nextjs-agent-feedback -->\n";
+		const app = (agentsMd: string, claudeMd: string | null = "@AGENTS.md\n") => [
+			{ dir: "examples/next", agentsMd, claudeMd },
+		];
+
+		it("says nothing when only the root has one", () => {
+			expect(nestedAgentProblems([])).toEqual([]);
+		});
+
+		it("accepts Next blocks, any of them, with their CLAUDE.md", () => {
+			expect(nestedAgentProblems(app(`${rules_}\n${feedback}`))).toEqual([]);
+		});
+
+		it("rejects a Next block with no CLAUDE.md next to it (AGT-002)", () => {
+			expect(nestedAgentProblems(app(rules_, null))).toEqual([
+				"examples/next/CLAUDE.md (AGT-002): next to examples/next/AGENTS.md it contains only `@AGENTS.md`",
+			]);
+		});
+
+		it("rejects text outside the Next markers (AGT-001)", () => {
+			expect(nestedAgentProblems(app(`${rules_}\nUse bun run dev:web.\n`))).toEqual([
+				"examples/next/AGENTS.md (AGT-001): outside the root it holds only the blocks `next dev` writes; the instructions live in the root AGENTS.md",
+			]);
+		});
+
+		it("does not take markers that do not match as a block", () => {
+			const broken = "<!-- BEGIN:nextjs-agent-rules -->\nText.\n<!-- END:nextjs-agent-feedback -->\n";
+			expect(nestedAgentProblems(app(broken)).map((p) => p.split(" ")[1])).toEqual(["(AGT-001):"]);
+		});
+
+		it("is part of the agent checks", () => {
+			expect(agentProblems({ ...good(), nestedAgents: app(rules_, "Use tabs.\n") })).toHaveLength(1);
 		});
 	});
 
