@@ -4,7 +4,7 @@ Un commit por tarea numerada (decisión del usuario). Los tests de componentes v
 
 ## 1. MCP
 
-- [ ] 1.1 Instrucciones del servidor (D1). Comprobar con `apps/docs/test/mcp.test.ts`: `initialize` con un cliente MCP real trae `instructions`, que nombra `search` y `list_components`
+- [x] 1.1 Instrucciones del servidor (D1). Comprobar con `apps/docs/test/mcp.test.ts`: `initialize` con un cliente MCP real trae `instructions`, que nombra `search` y `list_components`
 - [ ] 1.2 Contrato `1.2.0` (D2): `API_VERSION`, entrada en `API_HISTORY` y el historial de `/start/mcp/`. Comprobar con `mcp-contract.test.ts` y con `initialize`, que recibe `1.2.0`
 - [ ] 1.3 Las áreas de `list_standards` y de `guide.ts` desde `STANDARD_AREAS` (D3). Comprobar con `mcp-tools.test.ts` y `mcp-guide.test.ts`: los dos textos nombran las 17 áreas en orden, y un test con un área inventada en la lista la ve en los dos
 

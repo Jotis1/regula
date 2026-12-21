@@ -31,6 +31,15 @@ describe("conexión", () => {
 		await client.close();
 	});
 
+	it("initialize trae instrucciones que piden buscar en Regula antes de crear un componente", async () => {
+		const client = await connect();
+		const instructions = client.getInstructions() ?? "";
+		expect(instructions).toContain("`search`");
+		expect(instructions).toContain("`list_components`");
+		expect(instructions).toMatch(/Before you create a component/);
+		await client.close();
+	});
+
 	it("tools/list devuelve las nueve herramientas, todas de solo lectura", async () => {
 		const client = await connect();
 		const { tools } = await client.listTools();
