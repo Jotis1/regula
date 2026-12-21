@@ -2,7 +2,7 @@
 
 ## 1. Norma
 
-- [ ] 1.1 Reescribir `AGT-007` en `agents.yaml` (D1 a D3): título, enunciado, porqué, ejemplos y lo que se revisa. Comprobar con un test en `test/standards.test.ts` que lee `AGT-007` de `/standards.json`: nombra el permiso para esa PR, el comentario en la PR y `--admin`, y sigue con nivel `must`
+- [x] 1.1 Reescribir `AGT-007` en `agents.yaml` (D1 a D3): título, enunciado, porqué, ejemplos y lo que se revisa. Comprobar con un test en `test/standards.test.ts` que lee `AGT-007` de `/standards.json`: nombra el permiso para esa PR, el comentario en la PR y `--admin`, y sigue con nivel `must`
 
 ## 2. Cierre
 
