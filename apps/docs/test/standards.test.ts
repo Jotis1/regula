@@ -151,6 +151,17 @@ describe("/standards.json", () => {
 	it("es determinista", () => {
 		expect(standardsJson(entries, "9.9.9", "https://regula.jotis.me/")).toEqual(json);
 	});
+
+	it("AGT-007: el agente fusiona solo con permiso para esa PR, en verde, sin --admin y con rastro", () => {
+		const rule = json.areas.flatMap((a) => a.rules).find((r) => r.id === "AGT-007");
+		expect(rule).toMatchObject({ level: "must", verification: { kind: "review" } });
+		expect(rule?.statement).toContain("expresamente para esa PR");
+		expect(rule?.statement).toContain("no vale para otras PR ni para las siguientes");
+		expect(rule?.statement).toContain("todas las comprobaciones obligatorias en verde");
+		expect(rule?.statement).toContain("`--admin`");
+		expect(rule?.statement).toContain("comenta en la PR quién le dio el permiso");
+		expect(rule?.examples.bad.map((e) => e.code).join("\n")).toContain("--admin");
+	});
 });
 
 // Design D2 of add-development-standards: the exceptions of a rule Biome checks are the `overrides` of biome.json

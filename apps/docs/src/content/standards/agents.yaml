@@ -196,16 +196,22 @@ rules:
           check: Normas de desarrollo
 
     - id: AGT-007
-      title: El agente no se salta las comprobaciones ni fusiona su PR
+      title: El agente no se salta las comprobaciones ni fusiona sin permiso para esa PR
       level: must
       appliesTo: all
       statement: >-
-          El agente no usa `--no-verify` ni ninguna otra forma de saltarse un hook, no hace force push a la rama
-          principal y no fusiona su propia PR sin permiso expreso de una persona. Si una comprobación falla, arregla
-          la causa.
+          El agente no usa `--no-verify` ni ninguna otra forma de saltarse un hook, y no hace force push a la rama
+          principal. Si una comprobación falla, arregla la causa. Tampoco fusiona una PR salvo que una persona se lo
+          pida expresamente para esa PR: el permiso no vale para otras PR ni para las siguientes, y si no está claro de
+          qué PR se habla, pregunta. Con permiso, fusiona solo con todas las comprobaciones obligatorias en verde, con
+          el método de fusión del repo y sin saltarse la protección de la rama (ni `--admin` ni desactivar reglas).
+          Antes de fusionar, comenta en la PR quién le dio el permiso y cuándo.
       rationale: >-
           Una comprobación que se salta deja de proteger justo cuando falla. `GIT-004` pide que todo entre por PR con
-          las comprobaciones en verde, y esa regla no sirve si quien escribe el cambio puede apagarlas o aprobarlo.
+          las comprobaciones en verde, y esa regla no sirve si quien escribe el cambio puede apagarlas. Dejar que el
+          agente fusione cuando el CI tarda ahorra esperas, pero la decisión de cada fusión sigue siendo de la persona:
+          por eso el permiso es de una PR y no de una sesión. En GitHub, la fusión del agente se ve igual que la de la
+          persona, porque usa su cuenta, y el comentario es lo único que las distingue en el historial.
       examples:
           good:
               - caption: Un hook falla, se arregla y se vuelve a intentar
@@ -213,14 +219,31 @@ rules:
                 code: |-
                     git commit -m "fix(react): el foco vuelve al botón"
                     # el hook falla: se corrige el fallo y se repite el commit
+              - caption: Con permiso para la #82, se deja el rastro y se fusiona con el CI en verde
+                lang: bash
+                code: |-
+                    gh pr checks 82 --watch
+                    gh pr comment 82 --body "Fusión del agente con permiso expreso de Ana para esta PR, dado el 2026-12-21."
+                    gh pr merge 82 --merge
           bad:
               - caption: Se salta el hook para que el commit pase
                 lang: bash
                 code: |-
                     git commit --no-verify -m "fix(react): el foco vuelve al botón"
+              - caption: Se fusiona con una comprobación en rojo, saltándose la protección de la rama
+                lang: bash
+                code: |-
+                    gh pr merge 82 --merge --admin
+              - caption: Se reutiliza el permiso de otra PR
+                lang: text
+                code: |-
+                    Persona: fusiona la #82 cuando pase el CI.
+                    Agente (más tarde): fusiono también la #83, que ya está en verde.
       verification:
           kind: review
-          review: Que ninguna PR traiga un cambio que apague una comprobación, y que la fusione una persona.
+          review: >-
+              Que ninguna PR traiga un cambio que apague una comprobación, y que cada PR que fusiona un agente tenga el
+              comentario con el permiso de una persona para esa PR y todas las comprobaciones en verde.
 
     - id: AGT-008
       title: Quien abre la PR responde del código
