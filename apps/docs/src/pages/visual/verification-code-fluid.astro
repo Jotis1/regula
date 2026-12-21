@@ -1,0 +1,33 @@
+---
+// Página de prueba del e2e de VerificationCodeInput fluido: el mismo código de 6 dígitos en 280 px, en 800 px y centrado
+// en una columna (donde el campo mide lo que su contenido). Fuera de la navegación y de las capturas.
+import { VerificationCodeInput } from "@jotis-me/react";
+import "../../styles/global.css";
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Código de verificación fluido - prueba</title>
+	</head>
+	<body class="m-0 flex flex-col gap-8 bg-primary p-4 font-body text-primary antialiased">
+		<div data-case="narrow" style="width: 280px">
+			<VerificationCodeInput label="Código" defaultValue="482913" />
+		</div>
+		<div data-case="narrow-sm" style="width: 280px">
+			<VerificationCodeInput label="Código" size="sm" defaultValue="482913" />
+		</div>
+		<div data-case="narrow-lg" style="width: 280px">
+			<VerificationCodeInput label="Código" size="lg" defaultValue="482913" />
+		</div>
+		<div data-case="wide" style="width: 800px">
+			<VerificationCodeInput label="Código" defaultValue="482913" />
+		</div>
+		<div data-case="centred" class="flex flex-col items-center" style="width: 800px">
+			<VerificationCodeInput label="Código" defaultValue="482913" />
+		</div>
+	</body>
+</html>
