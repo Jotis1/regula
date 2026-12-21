@@ -1,11 +1,15 @@
 // What `/start/mcp/` says about each tool, in Spanish (the tool descriptions the server sends are in English, for the
 // agent). The page builds its list from `TOOLS`, so a tool without text here stops the build instead of going missing
 // from the guide.
-import { TOOLS } from "./tools";
+import { areaIds, TOOLS } from "./tools";
+
+const OR = new Intl.ListFormat("es", { type: "disjunction" });
+
+export const listStandardsGuide = (ids = areaIds()) =>
+	`Las áreas de normas con el ID, el título y el nivel de cada una. Se puede filtrar por área (${OR.format(ids.map((id) => `\`${id}\``))}).`;
 
 export const TOOL_GUIDE: Record<string, string> = {
-	list_standards:
-		"Las áreas de normas con el ID, el título y el nivel de cada una. Se puede filtrar por área (`naming`, `language`, `stack`, `structure`, `code`, `documentation`, `versioning`, `git`, `ci` o `process`).",
+	list_standards: listStandardsGuide(),
 	get_standard:
 		"Una norma completa por su ID (`GIT-001`): nivel, a qué se aplica, enunciado, porqué, ejemplos y cómo se verifica.",
 	list_components:

@@ -26,8 +26,17 @@ const text = (result: Awaited<ReturnType<Client["callTool"]>>) =>
 describe("conexión", () => {
 	it("initialize devuelve el nombre, la versión del contrato y la capacidad de herramientas, sin credenciales", async () => {
 		const client = await connect();
-		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "1.1.0" });
+		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "1.2.0" });
 		expect(client.getServerCapabilities()).toHaveProperty("tools");
+		await client.close();
+	});
+
+	it("initialize trae instrucciones que piden buscar en Regula antes de crear un componente", async () => {
+		const client = await connect();
+		const instructions = client.getInstructions() ?? "";
+		expect(instructions).toContain("`search`");
+		expect(instructions).toContain("`list_components`");
+		expect(instructions).toMatch(/Before you create a component/);
 		await client.close();
 	});
 

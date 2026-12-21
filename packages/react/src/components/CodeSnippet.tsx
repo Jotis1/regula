@@ -34,6 +34,8 @@ export interface CodeSnippetProps {
 	 * Con `tabs`, cada pestaña puede llevar el suyo.
 	 */
 	highlight?: number[];
+	/** Pinta el código sin colorear la sintaxis, en el color del texto: para lo que no es código, como unas claves de recuperación. */
+	plain?: boolean;
 	/**
 	 * `horizontal` (por defecto): tarjeta con la columna de números a la izquierda. `vertical`: tarjeta gris que enmarca el
 	 * código, sin números de línea salvo que se pidan, y con las pestañas (si hay) en su cabecera.
@@ -114,6 +116,7 @@ export function CodeSnippet({
 	tabs,
 	lineNumbers: lineNumbersProp,
 	highlight: highlightProp,
+	plain = false,
 	variant = "horizontal",
 	maxHeight,
 	onExpand,
@@ -264,33 +267,37 @@ export function CodeSnippet({
 				    destacado llegue hasta el final aunque el bloque se desplace en horizontal. */}
 				<code className={marked.size === 0 ? undefined : "block w-max min-w-full"}>
 					{marked.size === 0
-						? highlight(lines.join("\n"))
-						: highlightLines(lines.join("\n")).map((nodes, i) => (
-								// biome-ignore lint/suspicious/noArrayIndexKey: una entrada por línea
-								<Fragment key={i}>
-									{marked.has(i + 1) ? (
-										<span
-											className={cx(
-												// Cubre el relleno del bloque a los dos lados: 20px a la izquierda y el de los botones a la derecha
-												"-ml-5 inline-block min-h-5 bg-brand-primary_alt pl-5 align-top shadow-[inset_2px_0_0_var(--fg-brand-primary)]",
-												onExpand
-													? "-mr-20 min-w-[calc(100%+6.25rem)] pr-20"
-													: "-mr-14 min-w-[calc(100%+4.75rem)] pr-14",
-											)}
-										>
-											{marked.has(i) ? null : (
-												<span className="sr-only">
-													{defaultStrings.highlightedLine}
-												</span>
-											)}
-											{nodes}
-										</span>
-									) : (
-										nodes
-									)}
-									{i < lines.length - 1 ? "\n" : null}
-								</Fragment>
-							))}
+						? plain
+							? lines.join("\n")
+							: highlight(lines.join("\n"))
+						: (plain ? lines.map((line) => [line]) : highlightLines(lines.join("\n"))).map(
+								(nodes, i) => (
+									// biome-ignore lint/suspicious/noArrayIndexKey: una entrada por línea
+									<Fragment key={i}>
+										{marked.has(i + 1) ? (
+											<span
+												className={cx(
+													// Cubre el relleno del bloque a los dos lados: 20px a la izquierda y el de los botones a la derecha
+													"-ml-5 inline-block min-h-5 bg-brand-primary_alt pl-5 align-top shadow-[inset_2px_0_0_var(--fg-brand-primary)]",
+													onExpand
+														? "-mr-20 min-w-[calc(100%+6.25rem)] pr-20"
+														: "-mr-14 min-w-[calc(100%+4.75rem)] pr-14",
+												)}
+											>
+												{marked.has(i) ? null : (
+													<span className="sr-only">
+														{defaultStrings.highlightedLine}
+													</span>
+												)}
+												{nodes}
+											</span>
+										) : (
+											nodes
+										)}
+										{i < lines.length - 1 ? "\n" : null}
+									</Fragment>
+								),
+							)}
 				</code>
 			</pre>
 			{headerCopy ? null : copyButton(vertical ? "absolute top-2 right-2" : "absolute top-3 right-3")}

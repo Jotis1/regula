@@ -546,7 +546,8 @@ describe("VerificationCodeInput", () => {
 			/>,
 		);
 		const first = cells()[0] as HTMLInputElement;
-		expect(first.className).toContain("size-24");
+		expect(first.parentElement?.className).toContain("w-24");
+		expect(first.className).toContain("aspect-square");
 		expect(first.getAttribute("aria-invalid")).toBe("true");
 		expect(first.getAttribute("aria-label")).toBe("Cifra 1/6");
 		const group = screen.getByRole("group");

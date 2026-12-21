@@ -134,6 +134,17 @@ describe("CardHeader", () => {
 		expect(onMenu).toHaveBeenCalledOnce();
 	});
 
+	it("no pinta fondo propio: el de la tarjeta, sin tapar su borde de sombra interior", () => {
+		const { container } = render(
+			<div className="rounded-xl bg-primary shadow-[inset_0_0_0_1px_var(--border-secondary)]">
+				<CardHeader title="Suscripciones" />
+			</div>,
+		);
+		const root = container.firstElementChild?.firstElementChild as HTMLElement;
+		expect(root.className).not.toMatch(/(^|\s)bg-/);
+		expect(root.className).not.toContain("overflow");
+	});
+
 	it("color de insignia, avatar, nombre del menú y menú propio", () => {
 		const { rerender } = render(
 			<CardHeader

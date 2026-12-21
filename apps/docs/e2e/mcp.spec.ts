@@ -27,7 +27,7 @@ test("/start/mcp/ enseña la versión del contrato y su historial", async ({ pag
 	// The history is a list of terms: one per version, the newest first
 	const versions = page.locator("dt").filter({ hasText: /^\d+\.\d+\.\d+$/ });
 	await expect(versions).toHaveText(API_HISTORY.map((entry) => entry.version));
-	await expect(versions).toHaveText(["1.1.0", "1.0.0"]);
+	await expect(versions).toHaveText(["1.2.0", "1.1.0", "1.0.0"]);
 	await expect(page.locator("main")).toContainText(`ahora es la ${API_VERSION}`);
 });
 

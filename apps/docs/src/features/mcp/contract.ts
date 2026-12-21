@@ -4,7 +4,7 @@
 // minor that marks it as deprecated (VER-012 and VER-013). The server announces it, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "1.1.0";
+export const API_VERSION = "1.2.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -33,6 +33,14 @@ export const CONTRACT_FILES = [
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "1.2.0",
+		date: "2026-12-21",
+		changes: [
+			"El servidor manda `instructions` al conectarse: antes de crear un componente, buscar en Regula con `search` o `list_components`.",
+			"La descripción de `list_standards` nombra todas las áreas de normas, sacadas de la misma lista que la guía.",
+		],
+	},
 	{
 		version: "1.1.0",
 		date: "2026-11-20",

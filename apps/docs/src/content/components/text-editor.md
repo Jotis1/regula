@@ -17,7 +17,7 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Visual.** Barra de botones de 32px con `text-editor-icon-fg` (activos `text-editor-icon-fg_active` sobre `bg-primary_hover`); área `radius-xl`, borde `border-primary`, foco `border-brand`.
 
-**Límites.** Usa el modo de edición nativo del navegador: vale para notas y descripciones. Para documentos largos o Markdown, mejor un editor dedicado. Limpia el HTML antes de guardarlo.
+**Límites.** Usa el modo de edición nativo del navegador: vale para notas y descripciones. Para documentos largos o Markdown, mejor un editor dedicado. Limpia el HTML antes de guardarlo, y también antes de pasarlo en `defaultValue`: se pinta tal cual, así que solo admite HTML de confianza. Un texto que escribió un usuario (un formulario público, un comentario) puede llevar un `<img onerror>` que se ejecuta en el navegador de quien abre el editor.
 
 **Recuento.** `maxLength` muestra "421 caracteres restantes", contando los saltos entre párrafos y elementos de lista, pero no corta el texto.
 

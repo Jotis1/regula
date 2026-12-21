@@ -38,10 +38,14 @@ export interface VerificationCodeInputProps extends FieldProps {
 	className?: string;
 }
 
+// Fluid: each box has the width of its size and shrinks when the row does not fit (a Card, a 360px phone). Its own
+// width is fixed, not taken from the content, so a centred field keeps the full size. The digit scales with the box
+// (`cqi`, the box's width) in the same ratio as the design, and never grows past the size's own font.
+const BOX: Record<FieldSize, string> = { sm: "w-16", md: "w-20", lg: "w-24" };
 const CELL: Record<FieldSize, string> = {
-	sm: "size-16 rounded-[10px] text-display-lg",
-	md: "size-20 rounded-xl text-display-lg",
-	lg: "size-24 rounded-xl text-display-xl",
+	sm: "rounded-[10px] [font-size:min(var(--text-display-lg),75cqi)]",
+	md: "rounded-xl [font-size:min(var(--text-display-lg),60cqi)]",
+	lg: "rounded-xl [font-size:min(var(--text-display-xl),62.5cqi)]",
 };
 // Reposo con borde de 1px; con cifra o con foco, 2px en border-brand (sin anillo exterior).
 const BORDER =
@@ -156,48 +160,51 @@ export function VerificationCodeInput({
 							<span
 								aria-hidden="true"
 								className={cx(
-									"text-center font-display text-display-xl font-medium text-utility-neutral-300",
+									// No height of its own: at a narrow width its 60px glyph would make the row taller than the boxes
+									"flex h-0 shrink-0 items-center justify-center font-display text-display-xl leading-none font-medium text-utility-neutral-300",
 									size === "sm" ? "w-7" : "w-5",
 								)}
 							>
 								-
 							</span>
 						) : null}
-						<input
-							ref={(el) => {
-								refs.current[i] = el;
-							}}
-							id={i === 0 ? id : `${id}-${i + 1}`}
-							aria-label={digitLabel(i + 1, digits)}
-							aria-invalid={error ? true : undefined}
-							inputMode="numeric"
-							pattern="[0-9]*"
-							autoComplete={i === 0 ? "one-time-code" : "off"}
-							// biome-ignore lint/a11y/noAutofocus: solo si lo pide quien lo usa (pantalla de un solo código)
-							autoFocus={autoFocus && i === 0}
-							placeholder="0"
-							value={cell}
-							disabled={disabled}
-							onFocus={(e) => e.target.select()}
-							onChange={(e) => {
-								const text = e.target.value;
-								if (text === "") {
-									const next = [...cells];
-									next[i] = "";
-									commit(next);
-								} else if (cell && text.length === 2) {
-									// Se escribió junto a la cifra que ya había: queda la nueva.
-									fill(i, text.replace(cell, ""));
-								} else fill(i, text);
-							}}
-							onKeyDown={(e) => onKeyDown(i, e)}
-							onPaste={(e) => onPaste(i, e)}
-							className={cx(
-								"flex-none bg-primary p-0 text-center font-display font-medium text-brand-tertiary_alt outline-none transition-shadow duration-100 placeholder:text-placeholder disabled:cursor-not-allowed disabled:opacity-50",
-								CELL[size],
-								error ? BORDER_ERROR : BORDER,
-							)}
-						/>
+						<span className={cx("@container min-w-0", BOX[size])}>
+							<input
+								ref={(el) => {
+									refs.current[i] = el;
+								}}
+								id={i === 0 ? id : `${id}-${i + 1}`}
+								aria-label={digitLabel(i + 1, digits)}
+								aria-invalid={error ? true : undefined}
+								inputMode="numeric"
+								pattern="[0-9]*"
+								autoComplete={i === 0 ? "one-time-code" : "off"}
+								// biome-ignore lint/a11y/noAutofocus: solo si lo pide quien lo usa (pantalla de un solo código)
+								autoFocus={autoFocus && i === 0}
+								placeholder="0"
+								value={cell}
+								disabled={disabled}
+								onFocus={(e) => e.target.select()}
+								onChange={(e) => {
+									const text = e.target.value;
+									if (text === "") {
+										const next = [...cells];
+										next[i] = "";
+										commit(next);
+									} else if (cell && text.length === 2) {
+										// Se escribió junto a la cifra que ya había: queda la nueva.
+										fill(i, text.replace(cell, ""));
+									} else fill(i, text);
+								}}
+								onKeyDown={(e) => onKeyDown(i, e)}
+								onPaste={(e) => onPaste(i, e)}
+								className={cx(
+									"block aspect-square w-full bg-primary p-0 text-center font-display leading-none font-medium text-brand-tertiary_alt outline-none transition-shadow duration-100 placeholder:text-placeholder disabled:cursor-not-allowed disabled:opacity-50",
+									CELL[size],
+									error ? BORDER_ERROR : BORDER,
+								)}
+							/>
+						</span>
 					</span>
 				))}
 				{name ? <input type="hidden" name={name} value={cells.join("")} /> : null}

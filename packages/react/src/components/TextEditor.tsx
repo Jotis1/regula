@@ -66,7 +66,10 @@ export type TextEditorToolbar = "simple" | "advanced" | "floating";
 export interface TextEditorProps {
 	/** Etiqueta visible encima de la barra. */
 	label?: ReactNode;
-	/** HTML inicial. */
+	/**
+	 * HTML inicial, que se pinta tal cual: solo HTML de confianza. Si lo escribió un usuario (un formulario público, un
+	 * comentario), límpialo antes de pasarlo (con DOMPurify u otro), o un `<img onerror>` se ejecuta al abrir el editor.
+	 */
 	defaultValue?: string;
 	/** Recibe el HTML en cada cambio. Límpialo antes de guardarlo. */
 	onChange?: (html: string) => void;

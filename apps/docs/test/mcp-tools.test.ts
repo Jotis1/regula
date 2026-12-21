@@ -1,6 +1,7 @@
 // The MCP tools (spec mcp-server): each scenario of the spec, run on the pure functions.
 import { describe, expect, it } from "vitest";
-import { TOOLS } from "../src/features/mcp/tools";
+import { areaIds, listStandardsDescription, TOOLS } from "../src/features/mcp/tools";
+import { STANDARD_AREAS } from "../src/lib/catalog";
 import { data } from "./mcp-fixture";
 
 function call(name: string, args: Record<string, unknown> = {}) {
@@ -52,6 +53,14 @@ describe("normas", () => {
 		expect(json.areas[0].rules[0]).toMatchObject({ id: "NAM-001", level: "must" });
 	});
 
+	it("la descripción de list_standards nombra todas las áreas de la guía, en orden", () => {
+		const description = TOOLS.find((t) => t.name === "list_standards")?.description ?? "";
+		const ids = STANDARD_AREAS.map((a) => a.slug);
+		expect(ids).toHaveLength(17);
+		expect(description).toContain(`(${ids.join(", ")})`);
+		expect(listStandardsDescription([...areaIds(), "inventada"])).toContain("agents, inventada)");
+	});
+
 	it("list_standards filtra por área", () => {
 		const { json } = call("list_standards", { area: "git" });
 		expect(json.areas).toHaveLength(1);
@@ -70,6 +79,21 @@ describe("normas", () => {
 		expect(json).toMatchObject({ id: "COD-009", level: "must", area: "code" });
 		expect(json.verification).toEqual({ kind: "biome", check: "noDefaultExport" });
 		expect(json.exceptions.map((e: { where: string }) => e.where).join(" ")).toContain("page,layout");
+	});
+
+	it("get_standard lee AGT-013: buscar en Regula antes de crear un componente", () => {
+		const { json } = call("get_standard", { id: "agt-013" });
+		expect(json).toMatchObject({ id: "AGT-013", level: "must", appliesTo: "all", area: "agents" });
+		expect(json.statement).toContain("`list_components`");
+		expect(json.verification.kind).toBe("review");
+	});
+
+	it("el área de agentes trae trece normas, y la guía 140", () => {
+		const { json } = call("list_standards");
+		const agents = json.areas.find((a: { id: string }) => a.id === "agents");
+		expect(agents.rules.map((r: { id: string }) => r.id).at(-1)).toBe("AGT-013");
+		expect(agents.rules).toHaveLength(13);
+		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(140);
 	});
 
 	it("get_standard lee VER-002: el changeset de toda PR que cambia lo publicado", () => {
