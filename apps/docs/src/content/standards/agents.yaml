@@ -359,3 +359,35 @@ rules:
       verification:
           kind: review
           review: Que los commits escritos con un agente lleven el pie Co-Authored-By.
+
+    - id: AGT-013
+      title: Antes de crear un componente, el agente busca en Regula
+      level: must
+      appliesTo: all
+      statement: >-
+          Antes de crear un componente propio, el agente busca en Regula, con su MCP (`search`, `list_components`,
+          `get_component`) o en la guía. Si hay uno que sirve, lo usa, aunque tenga que componerlo con otros. Si crea
+          uno propio, la PR dice qué buscó y por qué no servía lo que encontró.
+      rationale: >-
+          Un agente que no busca escribe de nuevo lo que ya existe: un campo de código o un modal propios, con menos
+          accesibilidad y sin los tokens de la suite. Cada copia hay que mantenerla aparte, y la suite deja de verse
+          igual en todas sus apps. Decir en la PR qué se buscó deja ver si faltaba algo en Regula.
+      examples:
+          good:
+              - caption: El código de un solo uso con el componente de Regula
+                lang: tsx
+                code: |-
+                    import { VerificationCodeInput } from "@jotis-me/react";
+
+                    <VerificationCodeInput label="Código de verificación" digits={6} onComplete={verify} />
+          bad:
+              - caption: Un campo propio para lo mismo, sin haber buscado
+                lang: tsx
+                code: |-
+                    function OtpInput() {
+                        return [0, 1, 2, 3, 4, 5].map((i) => <input key={i} maxLength={1} />);
+                    }
+      verification:
+          kind: review
+          review: >-
+              Que la PR no traiga un componente que Regula ya ofrece, o que diga qué se buscó y por qué no servía.

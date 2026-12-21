@@ -10,7 +10,7 @@ Un commit por tarea numerada (decisión del usuario). Los tests de componentes v
 
 ## 2. Norma
 
-- [ ] 2.1 `AGT-013` en `agents.yaml` (D4). Comprobar con los tests de normas y del MCP: el área `agents` trae trece normas, la guía 140, y `get_standard` con `agt-013` la devuelve
+- [x] 2.1 `AGT-013` en `agents.yaml` (D4). Comprobar con los tests de normas y del MCP: el área `agents` trae trece normas, la guía 140, y `get_standard` con `agt-013` la devuelve
 
 ## 3. Componentes
 
