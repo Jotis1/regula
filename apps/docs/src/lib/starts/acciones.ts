@@ -76,11 +76,7 @@ export const acciones: Record<string, Start> = {
 		tweaks: {
 			value: {
 				kind: "choice",
-				values: [
-					"ES91 2100 0418 4502 0005 1332",
-					"PECUNIA-OCT-2026",
-					"INV-7F3K-92QX-PECUNIA",
-				],
+				values: ["ES91 2100 0418 4502 0005 1332", "PECUNIA-OCT-2026", "INV-7F3K-92QX-PECUNIA"],
 			},
 		},
 	},

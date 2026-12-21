@@ -3,11 +3,19 @@
 import { expect, test } from "./fixtures";
 
 const box = async (page: import("@playwright/test").Page) =>
-	page.locator(".mx-auto.max-w-\\(--container-max-width-desktop\\)").first().evaluate((el) => {
-		const r = el.getBoundingClientRect();
-		const s = getComputedStyle(el);
-		return { width: r.width, left: r.left, right: innerWidth - r.right, padding: [s.paddingLeft, s.paddingRight] };
-	});
+	page
+		.locator(".mx-auto.max-w-\\(--container-max-width-desktop\\)")
+		.first()
+		.evaluate((el) => {
+			const r = el.getBoundingClientRect();
+			const s = getComputedStyle(el);
+			return {
+				width: r.width,
+				left: r.left,
+				right: innerWidth - r.right,
+				padding: [s.paddingLeft, s.paddingRight],
+			};
+		});
 
 test("en un móvil de 360px el contenido empieza a 16px del borde del contenedor", async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 640 });
