@@ -7,7 +7,7 @@
 ## 2. Cierre
 
 - [x] 2.1 Pasan `bunx biome ci --error-on-warnings .`, `bun run check:dev` y `bunx turbo run build typecheck test`
-- [ ] 2.2 Abrir la PR con el CI en verde. Fusionarla solo si el usuario da permiso para esa PR (la propia norma)
+- [x] 2.2 Abrir la PR con el CI en verde. Fusionarla solo si el usuario da permiso para esa PR (la propia norma) (PR #83, fusionada el 2026-12-21 con permiso del usuario)
 
 ## Workflow follow-up
 
