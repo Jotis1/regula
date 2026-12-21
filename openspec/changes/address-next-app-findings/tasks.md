@@ -22,7 +22,7 @@ Un commit por tarea numerada (decisión del usuario). Los tests de componentes v
 
 ## 4. Cierre
 
-- [ ] 4.1 Changeset minor de `@jotis-me/react` (por `plain` y los arreglos), en español
+- [x] 4.1 Changeset minor de `@jotis-me/react` (por `plain` y los arreglos), en español
 - [ ] 4.2 Rehacer las capturas aprobadas de `CardHeader`, `Alert`, `Notification` y `VerificationCodeInput`, y revisarlas una a una
 - [ ] 4.3 Pasan `bunx biome ci --error-on-warnings .`, `bun run check:dev`, `bun run check:ci`, `bun run check:audit` y `bunx turbo run build typecheck test`, con el código de salida de cada uno guardado
 - [ ] 4.4 Comprobar en la vista previa de Vercel de la PR que `/start/mcp/` nombra las 17 áreas y tiene la entrada `1.2.0`, y que `/mcp` responde a `initialize` con `1.2.0` e `instructions`
