@@ -121,7 +121,7 @@ export function CardHeaderExample() {
 		<div
 			style={{
 				borderRadius: 12,
-				overflow: "hidden",
+				background: "var(--bg-primary)",
 				boxShadow: "inset 0 0 0 1px var(--border-secondary)",
 			}}
 		>

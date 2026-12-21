@@ -15,7 +15,7 @@ Un commit por tarea numerada (decisión del usuario). Los tests de componentes v
 ## 3. Componentes
 
 - [x] 3.1 `CodeSnippet` con `plain` (D5). Comprobar con un test: con `plain` no hay ningún `span` de token, el texto y lo que se copia son los mismos, y las líneas destacadas se siguen pintando
-- [ ] 3.2 `CardHeader` sin fondo propio (D6), y la ficha dice que el fondo lo pone la tarjeta. Los dos ejemplos de la web (`layout.tsx` y `showcases.tsx`) ponen el fondo en el contenedor y quitan `overflow: hidden`. Comprobar con un test (la raíz no lleva clase de fondo) y con la captura aprobada rehecha, donde el borde se ve entero
+- [x] 3.2 `CardHeader` sin fondo propio (D6), y la ficha dice que el fondo lo pone la tarjeta. Los dos ejemplos de la web (`layout.tsx` y `showcases.tsx`) ponen el fondo en el contenedor y quitan `overflow: hidden`. Comprobar con un test (la raíz no lleva clase de fondo) y con la captura aprobada rehecha, donde el borde se ve entero
 - [ ] 3.3 `Alert` y `Notification` solo con título (D7). Comprobar con un test (la columna de texto se centra solo sin descripción, acciones ni barra) y con un e2e que mide en el navegador que el centro del título y el del icono están a la misma altura
 - [ ] 3.4 `VerificationCodeInput` fluido (D8). Comprobar con un e2e en el navegador: a 280px, el código de 6 dígitos `md` cabe sin desbordar (`scrollWidth <= clientWidth`), las casillas son cuadradas y la cifra cabe en su casilla; a 800px, cada casilla mide 80px. Los tests de foco, pegado y nombres siguen pasando
 - [ ] 3.5 `TextEditor`: aviso de `defaultValue` en el JSDoc y en la ficha (D9). Comprobar con `components-json.test.ts` (o el que lea las props): la descripción de `defaultValue` dice que es HTML de confianza

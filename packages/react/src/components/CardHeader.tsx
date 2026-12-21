@@ -36,7 +36,10 @@ export interface CardHeaderProps {
 	className?: string;
 }
 
-/** Cabecera de una tarjeta: título con insignia opcional, descripción, acciones y menú, con línea inferior. */
+/**
+ * Cabecera de una tarjeta: título con insignia opcional, descripción, acciones y menú, con línea inferior. No pinta fondo:
+ * el fondo es el de la tarjeta, y así no tapa su borde (a menudo una sombra interior, que va debajo de los hijos) ni su radio.
+ */
 export function CardHeader({
 	title,
 	badge,
@@ -50,7 +53,7 @@ export function CardHeader({
 	className,
 }: CardHeaderProps) {
 	return (
-		<div className={cx("flex flex-col gap-5 bg-primary font-body", className)}>
+		<div className={cx("flex flex-col gap-5 font-body", className)}>
 			<div className="flex items-start gap-4 px-6 pt-5">
 				{avatar ? <Avatar size="lg" {...avatar} /> : null}
 				<div className="flex min-w-0 flex-1 flex-col gap-0.5">

@@ -1379,7 +1379,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 				style={{
 					width: 440,
 					borderRadius: 12,
-					overflow: "hidden",
+					background: "var(--bg-primary)",
 					boxShadow: "inset 0 0 0 1px var(--border-secondary)",
 				}}
 			>
