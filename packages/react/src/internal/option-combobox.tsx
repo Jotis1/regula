@@ -13,11 +13,11 @@ import {
 	Text,
 	useFilter,
 } from "react-aria-components";
+import { defaultStrings } from "../messages/es.js";
 import { cx } from "./cx.js";
 import { controlClasses, type FieldSize, nativeClasses } from "./field.js";
 import { type IconProp, iconSlot } from "./icon.js";
 import { type Option, OptionBody, type SelectOption, toOption } from "./option-select.js";
-import { defaultStrings } from "./strings.js";
 
 export interface OptionComboboxProps {
 	options: SelectOption[];

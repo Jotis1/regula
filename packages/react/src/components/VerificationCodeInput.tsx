@@ -3,7 +3,7 @@
 import { type ClipboardEvent, type KeyboardEvent, useId, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { type FieldProps, FieldShell, type FieldSize } from "../internal/field.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export interface VerificationCodeInputProps extends FieldProps {
 	/**

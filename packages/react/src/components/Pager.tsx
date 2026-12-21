@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export interface PagerLink {
 	/** Where the link goes. */

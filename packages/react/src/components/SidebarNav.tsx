@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp, LogOut01, Menu01, SearchLg, Star01, XClose } fr
 import { type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Avatar } from "./Avatar.js";
 import { AvatarLabel, type AvatarLabelProps } from "./AvatarLabel.js";
 import { Badge } from "./Badge.js";

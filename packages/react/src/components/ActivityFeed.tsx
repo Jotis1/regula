@@ -1,7 +1,7 @@
 import { File04 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { Tag } from "./Tag.js";
 

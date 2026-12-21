@@ -12,8 +12,8 @@ import {
 import { type ReactNode, useEffect, useState } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconComponent } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { defaultStrings } from "../messages/es.js";
 import { Button } from "./Button.js";
 
 export interface PaginationLabels {

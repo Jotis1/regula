@@ -4,7 +4,7 @@ import { AlertCircle, CheckCircle, File04, Loading02, Trash01, UploadCloud02 } f
 import { type DragEvent, type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { formatBytes } from "../internal/format.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { ProgressBar } from "./ProgressBar.js";
 

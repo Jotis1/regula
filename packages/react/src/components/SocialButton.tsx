@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Button } from "./Button.js";
 
 export type SocialProvider = "google" | "facebook" | "apple" | "x" | "figma" | "dribbble";

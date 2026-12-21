@@ -2,7 +2,7 @@ import { ChevronRight, SlashDivider } from "@untitledui/icons";
 import { Fragment, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Dropdown, type DropdownAccount } from "./Dropdown.js";
 
 export interface BreadcrumbItem {

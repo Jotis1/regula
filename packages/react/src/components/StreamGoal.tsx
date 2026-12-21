@@ -2,7 +2,7 @@ import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import { formatNumber } from "../internal/format.js";
 import { STREAM_ROOT, TABULAR } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export interface StreamGoalLabels {
 	/** Pie al llegar a la meta. @default "Meta conseguida. Toca poner otra." */

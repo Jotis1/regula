@@ -3,7 +3,7 @@
 import { Command, FaceSmile, Microphone02, Paperclip, Send01 } from "@untitledui/icons";
 import { type KeyboardEvent, type ReactNode, useState } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Button } from "./Button.js";
 
 export type MessageInputVariant = "minimal" | "textarea" | "advanced";

@@ -353,6 +353,7 @@ export {
 	ratingLabel,
 } from "./components/Rating.js";
 export { RatingBadge, type RatingBadgeProps } from "./components/RatingBadge.js";
+export { RegulaMessages, type RegulaMessagesProps } from "./components/RegulaMessages.js";
 export { ScaledPreview, type ScaledPreviewProps } from "./components/ScaledPreview.js";
 export { ScreenMockup, type ScreenMockupProps, type ScreenMockupSize } from "./components/ScreenMockup.js";
 export { SectionFooter, type SectionFooterProps } from "./components/SectionFooter.js";
@@ -519,4 +520,4 @@ export {
 	type NavMenuSectionProps,
 } from "./internal/nav-menu.js";
 export type { StreamEventType, StreamMotion, StreamTime } from "./internal/stream.js";
-export { defaultStrings, type Strings } from "./internal/strings.js";
+export { defaultStrings, es, type Messages, type Strings } from "./messages/es.js";

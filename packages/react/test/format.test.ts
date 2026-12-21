@@ -8,7 +8,7 @@ import {
 	formatNumber,
 	formatPercent,
 } from "../src/internal/format.js";
-import { defaultStrings } from "../src/internal/strings.js";
+import { defaultStrings } from "../src/messages/es.js";
 
 const NBSP = " ";
 

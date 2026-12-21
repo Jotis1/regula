@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Button } from "./Button.js";
 import { CloseButton } from "./CloseButton.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";

@@ -1,7 +1,7 @@
 import { ChevronDown, FilterLines, SearchLg, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Button } from "./Button.js";
 import { ButtonGroup, type ButtonGroupItem } from "./ButtonGroup.js";
 import { Input } from "./Input.js";

@@ -10,7 +10,7 @@ import {
 	streamMotion,
 	streamShort,
 } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export interface StreamEventItem {
 	/** The kind of event: it decides the icon and the text. */

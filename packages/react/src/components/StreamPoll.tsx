@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { formatNumber } from "../internal/format.js";
 import { STREAM_ROOT, type StreamMotion, streamMotion, TABULAR } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { CheckIcon } from "./CheckIcon.js";
 
 export type StreamPollVariant = "poll" | "prediction";

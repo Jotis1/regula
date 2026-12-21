@@ -2,7 +2,7 @@ import { Check, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { hiddenInput } from "../internal/choice.js";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export type TagSize = "sm" | "md" | "lg";
 

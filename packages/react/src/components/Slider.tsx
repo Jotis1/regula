@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Slider as AriaSlider, SliderThumb, SliderTrack } from "react-aria-components";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 interface SliderBaseProps {
 	/** @default 0 */

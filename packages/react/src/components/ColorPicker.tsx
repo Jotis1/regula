@@ -20,8 +20,8 @@ import {
 	SliderTrack,
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { defaultStrings } from "../messages/es.js";
 import { CloseButton } from "./CloseButton.js";
 import { Input } from "./Input.js";
 import { Select } from "./Select.js";

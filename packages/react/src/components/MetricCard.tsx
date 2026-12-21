@@ -2,7 +2,7 @@ import { DotsVertical, TrendDown01, TrendUp01 } from "@untitledui/icons";
 import { isValidElement, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Button } from "./Button.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 

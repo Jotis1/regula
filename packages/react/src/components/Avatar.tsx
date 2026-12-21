@@ -1,8 +1,8 @@
 import { User01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
 import { VerifiedSeal } from "../internal/verified-seal.js";
+import { defaultStrings } from "../messages/es.js";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 export type AvatarStatus = "online" | "offline";

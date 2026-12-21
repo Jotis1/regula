@@ -4,7 +4,7 @@ import { HelpCircle } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import type { BubbleAlign, BubbleSide } from "../internal/bubble.js";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Tooltip } from "./Tooltip.js";
 
 export interface HelpIconProps {

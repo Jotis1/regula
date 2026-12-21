@@ -6,7 +6,7 @@ import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { OVERLAY, OVERLAY_POSITION } from "../internal/overlay.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { Kbd } from "./Kbd.js";
 

@@ -1,13 +1,22 @@
-// Textos que traen los componentes. Castellano de España, tuteo, mayúscula solo al principio.
-// Cada componente acepta por props el texto que quieras poner en su lugar.
+// The texts the components bring: Spanish from Spain, informal "tú", capital only at the start. Each component takes
+// its own through `labels`, and `RegulaMessages` swaps them for a whole app.
+import { plural } from "../internal/plural.js";
 
-export const defaultStrings = {
+const LOCALE = "es-ES";
+
+/** Counts that used to arrive already formatted as text ("1.284") still work: only the digits are read. */
+const toCount = (n: number | string) => (typeof n === "number" ? n : Number(n.replace(/\D/g, "")));
+
+/** Catálogo de textos de los componentes, en español. */
+export const es = {
+	locale: LOCALE,
 	close: "Cerrar",
 	remove: "Quitar",
 	online: "En línea",
 	offline: "Desconectado",
 	verified: "Verificado",
-	notifications: (n: number) => (n === 1 ? "1 notificación" : `${n} notificaciones`),
+	notifications: (n: number) =>
+		plural(LOCALE, n, { one: "# notificación", other: "# notificaciones", many: "# de notificaciones" }),
 	addPerson: "Añadir persona",
 	loading: "Cargando…",
 	previous: "Anterior",
@@ -127,7 +136,7 @@ export const defaultStrings = {
 	fullscreen: "Pantalla completa",
 	removeFile: (name: string) => `Quitar ${name}`,
 	uploadProgress: (name: string) => `Progreso de ${name}`,
-	showMore: (n: number) => `${n} más…`,
+	showMore: (n: number) => plural(LOCALE, n, { one: "# más…", other: "# más…" }),
 	help: (title: string) => `Ayuda: ${title}`,
 	stepComplete: "completo",
 	stepCurrent: "actual",
@@ -163,16 +172,24 @@ export const defaultStrings = {
 	pollWinner: (option: string) => `Ha ganado ${option}`,
 	pollEnded: "Votación terminada",
 	pollWinnerMark: "ganadora",
-	pollVotes: (n: string) => (n === "1" ? "1 voto" : `${n} votos`),
-	pollPoints: (n: string) => (n === "1" ? "1 punto" : `${n} puntos`),
-	pollPeople: (n: string) => (n === "1" ? "1 persona" : `${n} personas`),
+	pollVotes: (n: number | string) =>
+		plural(LOCALE, toCount(n), { one: "# voto", other: "# votos", many: "# de votos" }),
+	pollPoints: (n: number | string) =>
+		plural(LOCALE, toCount(n), { one: "# punto", other: "# puntos", many: "# de puntos" }),
+	pollPeople: (n: number | string) =>
+		plural(LOCALE, toCount(n), { one: "# persona", other: "# personas", many: "# de personas" }),
 	pinnedMessage: "Mensaje destacado",
 	counters: "Contadores",
 	nowPlaying: "Suena ahora",
 	paused: "En pausa",
 	songProgress: "Progreso de la canción",
 	// Como en la vista previa de TextEditor: "421 caracteres restantes"
-	charactersLeft: (n: number) => (n === 1 ? "1 carácter restante" : `${n} caracteres restantes`),
+	charactersLeft: (n: number) =>
+		plural(LOCALE, n, {
+			one: "# carácter restante",
+			other: "# caracteres restantes",
+			many: "# de caracteres restantes",
+		}),
 	showPassword: "Mostrar contraseña",
 	hidePassword: "Ocultar contraseña",
 	decrement: "Restar",
@@ -185,10 +202,16 @@ export const defaultStrings = {
 	exampleDont: "Esto no",
 	exampleInstead: "En lugar de",
 	exampleBetter: "Mejor",
-	selectedCount: (n: number) => (n === 1 ? "1 elegido" : `${n} elegidos`),
+	selectedCount: (n: number) => plural(LOCALE, n, { one: "# elegido", other: "# elegidos" }),
 	reset: "Restablecer",
 	selectAll: "Elegir todo",
 	clearSearch: "Borrar búsqueda",
-} as const;
+};
 
-export type Strings = typeof defaultStrings;
+/** Los textos de los componentes: las claves de `es`, con sus tipos. Un catálogo de otro idioma tiene esta forma. */
+export type Messages = typeof es;
+
+/** @deprecated Usa `es`. */
+export const defaultStrings = es;
+/** @deprecated Usa `Messages`. */
+export type Strings = Messages;

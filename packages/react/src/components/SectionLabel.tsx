@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { HelpIcon } from "./HelpIcon.js";
 
 export type SectionLabelSize = "sm" | "md";

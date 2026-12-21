@@ -2,7 +2,7 @@
 
 import { useCopy } from "../hooks/use-copy.js";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export type TokenSwatchLayout = "row" | "card";
 

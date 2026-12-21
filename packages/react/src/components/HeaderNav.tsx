@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp, Menu01 } from "@untitledui/icons";
 import { type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Badge } from "./Badge.js";
 import { Button } from "./Button.js";
 import { Slideout } from "./Slideout.js";

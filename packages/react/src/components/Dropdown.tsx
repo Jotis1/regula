@@ -19,8 +19,8 @@ import {
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
 import { MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { defaultStrings } from "../messages/es.js";
 import { Avatar, type AvatarStatus } from "./Avatar.js";
 import { Button } from "./Button.js";
 

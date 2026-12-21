@@ -1,6 +1,6 @@
 import { Plus } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Avatar, type AvatarProps, type AvatarSize } from "./Avatar.js";
 import { Tooltip } from "./Tooltip.js";
 

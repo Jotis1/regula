@@ -22,8 +22,8 @@ import {
 import { cx } from "../internal/cx.js";
 import { formatDate, formatMonth } from "../internal/format.js";
 import { OVERLAY, OVERLAY_POSITION } from "../internal/overlay.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { defaultStrings } from "../messages/es.js";
 import { Button } from "./Button.js";
 
 export interface DateRange {

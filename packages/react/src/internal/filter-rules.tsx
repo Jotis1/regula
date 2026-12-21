@@ -5,8 +5,8 @@ import { ChevronDown, Plus, XClose } from "@untitledui/icons";
 // filtros (campo, operador y valor), el estado vacío y los botones del pie.
 import { Button } from "../components/Button.js";
 import { MultiSelect, type MultiSelectOption } from "../components/MultiSelect.js";
+import { defaultStrings } from "../messages/es.js";
 import { cx } from "./cx.js";
-import { defaultStrings } from "./strings.js";
 
 export interface FilterField {
 	value: string;

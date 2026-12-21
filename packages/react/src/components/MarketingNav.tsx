@@ -5,7 +5,7 @@ import { type ReactNode, useId, useRef, useState } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger, Popover } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export type MarketingNavMenu = "dropdown" | "full-width";
 

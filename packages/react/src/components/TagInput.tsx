@@ -10,8 +10,8 @@ import {
 	type FieldSize,
 	nativeClasses,
 } from "../internal/field.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { defaultStrings } from "../messages/es.js";
 import { Tag } from "./Tag.js";
 
 export interface TagInputProps extends FieldProps {

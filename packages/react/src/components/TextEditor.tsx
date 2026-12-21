@@ -18,7 +18,7 @@ import { Button as AriaButton, Dialog, DialogTrigger, Popover } from "react-aria
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconComponent } from "../internal/icon.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Tooltip } from "./Tooltip.js";
 
 export interface TextEditorLabels {

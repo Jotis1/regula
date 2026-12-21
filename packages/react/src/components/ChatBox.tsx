@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { ChatLine, type ChatMessage } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
 import { keyText, STREAM_ROOT, stableKeys, streamMotion } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export type { ChatMessage, ChatTone } from "../internal/chat-line.js";
 

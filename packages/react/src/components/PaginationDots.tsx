@@ -1,5 +1,5 @@
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export type PaginationDotsVariant = "dot" | "line";
 export type PaginationDotsSize = "md" | "lg";

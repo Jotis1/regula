@@ -2,7 +2,7 @@ import { AlertCircle, AlertTriangle, CheckCircle, InfoCircle } from "@untitledui
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconComponent, IconProp } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import type { StatusColor } from "./Badge.js";
 import { CloseButton } from "./CloseButton.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";

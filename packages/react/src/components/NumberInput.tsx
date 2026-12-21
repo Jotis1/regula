@@ -13,7 +13,7 @@ import {
 	fieldSeparator,
 	nativeClasses,
 } from "../internal/field.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export interface NumberInputProps extends FieldProps {
 	/** Current value (controlled). */

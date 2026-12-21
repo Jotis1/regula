@@ -2,7 +2,7 @@ import { Pin01 } from "@untitledui/icons";
 import { ChatLine, type ChatMessage } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
 import { STREAM_ROOT, type StreamMotion, streamMotion } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export interface StreamPinnedMessageLabels {
 	/** @default "Mensaje destacado" */

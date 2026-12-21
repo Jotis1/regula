@@ -5,7 +5,7 @@ import { Fragment, type KeyboardEvent, type ReactNode, useEffect, useId, useRef,
 import { reportCopyFailure } from "../internal/copy.js";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export interface CodeSnippetTab {
 	/** The text of the tab. */

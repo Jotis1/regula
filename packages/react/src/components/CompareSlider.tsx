@@ -3,8 +3,8 @@
 import { ChevronLeft, ChevronRight } from "@untitledui/icons";
 import { type CSSProperties, type KeyboardEvent, type ReactNode, useEffect, useState } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { defaultStrings } from "../messages/es.js";
 import { Badge } from "./Badge.js";
 
 export interface CompareSliderProps {

@@ -11,8 +11,8 @@ import {
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { defaultStrings } from "../messages/es.js";
 import { PaginationDots } from "./PaginationDots.js";
 
 export type CarouselSize = "md" | "lg";

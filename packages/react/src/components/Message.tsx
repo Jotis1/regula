@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { MessageAudioPlayer } from "../internal/message-audio.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 
 /** Los nueve tipos del Figma (`Message`, `1242:996`). */

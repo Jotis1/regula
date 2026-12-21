@@ -4,7 +4,7 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { ARROW, ARROW_UP, BUBBLE } from "../internal/bubble.js";
 import { copyText, onCopy } from "../internal/copy.js";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export interface CopyTooltipLabels {
 	/** @default "Copiado" */

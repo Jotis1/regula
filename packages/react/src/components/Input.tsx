@@ -25,7 +25,7 @@ import {
 } from "../internal/field.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 /** Desplegable dentro del campo: prefijo telefónico, divisa… Su valor va aparte del texto. */
 export interface InputAddonSelect {

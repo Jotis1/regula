@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { formatNumber } from "../internal/format.js";
 import { STREAM_ROOT, TABULAR } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export type StreamStatusValue = "live" | "offline" | "rerun";
 

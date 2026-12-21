@@ -4,8 +4,8 @@ import { ChevronLeft, ChevronRight } from "@untitledui/icons";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { formatMonth } from "../internal/format.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { defaultStrings } from "../messages/es.js";
 import { Badge, type BadgeColor, COLOR } from "./Badge.js";
 import { Dropdown } from "./Dropdown.js";
 

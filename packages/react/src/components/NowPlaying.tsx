@@ -2,7 +2,7 @@ import { VolumeMax } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { STREAM_ROOT } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export interface NowPlayingLabels {
 	/** @default "Suena ahora" */

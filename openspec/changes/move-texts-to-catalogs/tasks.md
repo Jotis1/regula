@@ -2,9 +2,9 @@
 
 ## 1. Catálogo y proveedor del paquete
 
-- [ ] 1.1 `messages/es.ts` con `es` y `Messages` (D1), y `plural` (D2) con su test (uno, varios, cero y miles con separador)
-- [ ] 1.2 Los siete plurales hechos a mano, rehechos con `plural`. Comprobar con un test de cada uno en 1 y en 3
-- [ ] 1.3 `RegulaMessages`, `useMessages`, `useLabels` y `messagesOf` (D3). Comprobar con un test el orden de prioridad (prop suelta, `labels`, proveedor y `es`) y que sin proveedor todo sigue en español
+- [x] 1.1 `messages/es.ts` con `es` y `Messages` (D1), y `plural` (D2) con su test (uno, varios, cero y miles con separador)
+- [x] 1.2 Los siete plurales hechos a mano, rehechos con `plural`. Comprobar con un test de cada uno en 1 y en 3
+- [x] 1.3 `RegulaMessages`, `useMessages`, `useLabels` y `messagesOf` (D3). Comprobar con un test el orden de prioridad (prop suelta, `labels`, proveedor y `es`) y que sin proveedor todo sigue en español
 
 ## 2. Componentes
 

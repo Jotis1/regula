@@ -15,7 +15,7 @@ import {
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
 import { MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 /** Una acción del menú, o un submenú si lleva `items`. */
 export interface ContextMenuAction {

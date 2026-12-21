@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { STREAM_ROOT } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { defaultStrings } from "../messages/es.js";
 
 export type CamFrameRatio = "16:9" | "4:3" | "1:1";
 
