@@ -1,6 +1,7 @@
 // The MCP tools (spec mcp-server): each scenario of the spec, run on the pure functions.
 import { describe, expect, it } from "vitest";
-import { TOOLS } from "../src/features/mcp/tools";
+import { areaIds, listStandardsDescription, TOOLS } from "../src/features/mcp/tools";
+import { STANDARD_AREAS } from "../src/lib/catalog";
 import { data } from "./mcp-fixture";
 
 function call(name: string, args: Record<string, unknown> = {}) {
@@ -50,6 +51,14 @@ describe("normas", () => {
 			"agents",
 		]);
 		expect(json.areas[0].rules[0]).toMatchObject({ id: "NAM-001", level: "must" });
+	});
+
+	it("la descripción de list_standards nombra todas las áreas de la guía, en orden", () => {
+		const description = TOOLS.find((t) => t.name === "list_standards")?.description ?? "";
+		const ids = STANDARD_AREAS.map((a) => a.slug);
+		expect(ids).toHaveLength(17);
+		expect(description).toContain(`(${ids.join(", ")})`);
+		expect(listStandardsDescription([...areaIds(), "inventada"])).toContain("agents, inventada)");
 	});
 
 	it("list_standards filtra por área", () => {

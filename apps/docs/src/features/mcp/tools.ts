@@ -2,6 +2,7 @@
 // the tests run them without a server. Names, parameters and descriptions are in English; the texts they return are
 // the guide's, in Spanish, and every result carries the URL of its page.
 import { z } from "zod";
+import { STANDARD_AREAS } from "../../lib/catalog";
 import { kebab } from "../../lib/gallery";
 import { GALLERIES } from "../../lib/icons-json";
 import { TOKEN_CATEGORIES } from "../../lib/tokens-json";
@@ -52,11 +53,17 @@ function page<T>(all: T[], limit: number) {
 
 // ── standards ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
+/** The area ids, in the guide's order. From its own list, so a new area reaches the descriptions with no edit. */
+export const areaIds = (areas: readonly { slug: string }[] = STANDARD_AREAS): string[] =>
+	areas.map((a) => a.slug);
+
+export const listStandardsDescription = (ids = areaIds()) =>
+	`List the development standards of the jotis.me suite, grouped by area, with each rule's ID, title and level (Debe, Debería, Puede). Optionally filter by area id (${ids.join(", ")}).`;
+
 const listStandards = defineTool({
 	name: "list_standards",
 	title: "List standards",
-	description:
-		"List the development standards of the jotis.me suite, grouped by area, with each rule's ID, title and level (Debe, Debería, Puede). Optionally filter by area id (naming, language, stack, structure, code, documentation, versioning, git, ci, process).",
+	description: listStandardsDescription(),
 	inputSchema: { area: z.string().trim().min(1).optional().describe("Area id, e.g. `git`.") },
 	run: ({ standards }, { area }) => {
 		const wanted = area ? fold(area) : undefined;
