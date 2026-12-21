@@ -95,7 +95,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		description: "Lo que se pulsa para que pase algo.",
 		section: "components",
 		components: names(
-			"Button ButtonGroup ButtonUtility CloseButton SocialButton SocialButtonGroup AppStoreBadge",
+			"Button ButtonGroup ButtonUtility CloseButton CopyValue SocialButton SocialButtonGroup AppStoreBadge",
 		),
 	},
 	{
@@ -129,7 +129,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		description: "Para decir qué pasa y cuánto falta.",
 		section: "components",
 		components: names(
-			"Alert Notification Banner EmptyState ProgressBar ProgressCircle ProgressSteps Spinner Skeleton",
+			"Alert Notification ToastProvider Banner EmptyState ProgressBar ProgressCircle ProgressSteps Spinner Skeleton",
 		),
 	},
 	{
@@ -161,7 +161,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		description: "Cabeceras, secciones y pies.",
 		section: "components",
 		components: names(
-			"PageHeader CardHeader SectionHeader SectionLabel SectionFooter ContentDivider Disclosure InlineCTA LinkCard",
+			"Container PageHeader CardHeader SectionHeader SectionLabel SectionFooter ContentDivider Disclosure InlineCTA LinkCard",
 		),
 	},
 	{

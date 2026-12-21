@@ -379,6 +379,17 @@ const usage: Record<string, string> = {
 >
 	<Input label="Concepto" defaultValue="Alquiler" />
 </Slideout>`,
+	CopyValue: `<CopyValue value="ES91 2100 0418 4502 0005 1332" />`,
+	ToastProvider: `<ToastProvider>
+	<App />
+</ToastProvider>
+
+// En cualquier componente de dentro
+const { show } = useToast();
+show({ color: "success", title: "Pago registrado" });`,
+	Container: `<Container as="main" className="py-8">
+	<PageHeader title="Gastos" />
+</Container>`,
 	CopyTooltip: `<Button onClick={(e) => copiar("bg-brand-solid", e.currentTarget)}>Copiar utilidad</Button>
 <CopyTooltip />`,
 	Tooltip: `<Tooltip title="Exportar a CSV" text="Incluye los movimientos filtrados.">

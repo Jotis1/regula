@@ -55,8 +55,10 @@ import {
 	ColorPickerDropdown,
 	CommandMenu,
 	CompareSlider,
+	Container,
 	ContentDivider,
 	ContextMenu,
+	CopyValue,
 	CreditCard,
 	DatePicker,
 	Disclosure,
@@ -242,6 +244,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 	CloseButton: { render: () => <CloseButton /> },
+	CopyValue: { render: () => <CopyValue value="ES91 2100 0418 4502 0005 1332" /> },
 	SocialButton: {
 		render: () => (
 			<div style={row}>
@@ -956,6 +959,20 @@ export const SHOWCASES: Record<string, Showcase> = {
 			/>
 		),
 	},
+	ToastProvider: {
+		// The region as the app paints it: notices stacked, the newest at the bottom
+		render: () => (
+			<div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 12 }}>
+				<Notification
+					color="success"
+					title="Pago registrado"
+					description="Has añadido 42,50 € a Suscripciones."
+					onClose={noop}
+				/>
+				<Notification title="Cambios guardados" onClose={noop} />
+			</div>
+		),
+	},
 	Banner: {
 		render: () => (
 			<div style={box(440)}>
@@ -1361,6 +1378,18 @@ export const SHOWCASES: Record<string, Showcase> = {
 	},
 
 	// Maquetación
+	Container: {
+		render: () => (
+			<div
+				style={box(440)}
+				className="rounded-xl bg-secondary py-4 shadow-[inset_0_0_0_1px_var(--border-secondary)]"
+			>
+				<Container>
+					<div className="h-24 rounded-lg bg-primary shadow-[inset_0_0_0_1px_var(--border-primary)]" />
+				</Container>
+			</div>
+		),
+	},
 	PageHeader: {
 		render: () => (
 			<div style={box(288)}>

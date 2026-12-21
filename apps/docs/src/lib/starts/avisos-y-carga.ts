@@ -25,6 +25,61 @@ export const avisosYCarga: Record<string, Start> = {
 	Notification: {
 		props: { title: "Pago registrado", description: "Has añadido 42,50 € a Suscripciones." },
 	},
+	ToastProvider: {
+		// Starts with a button that launches the first notice, so the frame is not empty
+		props: {
+			children: {
+				button: "Registrar pago",
+				notice: {
+					color: "success",
+					title: "Pago registrado",
+					description: "Has añadido 42,50 € a Suscripciones.",
+				},
+			},
+		},
+		tweaks: {
+			// The region is fixed to the window: the example paints it in place
+			className: { kind: "hidden" },
+			// Dentro va el botón que lanza el aviso elegido (lo pinta el módulo del ejemplo, src/features/playground)
+			children: {
+				kind: "content",
+				options: [
+					{
+						label: "Éxito",
+						value: {
+							button: "Registrar pago",
+							notice: {
+								color: "success",
+								title: "Pago registrado",
+								description: "Has añadido 42,50 € a Suscripciones.",
+							},
+						},
+						code: '<Button onClick={() => show({ color: "success", title: "Pago registrado", description: "Has añadido 42,50 € a Suscripciones." })}>Registrar pago</Button>',
+						imports: ["Button"],
+					},
+					{
+						label: "Error",
+						value: {
+							button: "Enviar recibo",
+							notice: {
+								color: "error",
+								title: "No se pudo enviar el recibo",
+								description: "Revisa la conexión y vuelve a probar.",
+							},
+						},
+						code: '<Button onClick={() => show({ color: "error", title: "No se pudo enviar el recibo", description: "Revisa la conexión y vuelve a probar." })}>Enviar recibo</Button>',
+						imports: ["Button"],
+					},
+					{
+						label: "Solo título",
+						value: { button: "Guardar", notice: { title: "Cambios guardados" } },
+						code: '<Button onClick={() => show({ title: "Cambios guardados" })}>Guardar</Button>',
+						imports: ["Button"],
+					},
+				],
+			},
+		},
+	},
 	Banner: {
 		props: {
 			icon: "Zap",

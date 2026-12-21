@@ -28,8 +28,10 @@ import {
 	Notification,
 	Select,
 	Slideout,
+	ToastProvider,
 	Tooltip,
 	useCopy,
+	useToast,
 } from "@jotis-me/react";
 import {
 	Clock,
@@ -428,5 +430,27 @@ export function EmptyStateExample() {
 				/>
 			</div>
 		</div>
+	);
+}
+
+export function ToastProviderExample() {
+	// The region as ToastProvider leaves it after three show() calls. The capture does not wait for hydration and the
+	// provider only fills on the client, so the notices are painted here; the provider itself is tested in the package.
+	return (
+		<section aria-label="Avisos" className="flex flex-col items-end gap-3">
+			<Notification
+				color="success"
+				title="Pago registrado"
+				description="Has añadido 42,50 € a Suscripciones."
+				onClose={() => {}}
+			/>
+			<Notification
+				color="error"
+				title="No se pudo enviar el recibo"
+				description="Revisa la conexión y vuelve a probar."
+				onClose={() => {}}
+			/>
+			<Notification title="Cambios guardados" onClose={() => {}} />
+		</section>
 	);
 }

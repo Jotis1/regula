@@ -1,7 +1,7 @@
 // Puertos de las vistas previas de la guía (reference/components/*/preview.html) para la paridad visual.
 // `jm-stack` = columna con gap 16; `jm-row` = fila que envuelve con gap 12.
 
-import { Button, ButtonGroup, ButtonUtility, CloseButton } from "@jotis-me/react";
+import { Button, ButtonGroup, ButtonUtility, CloseButton, CopyValue } from "@jotis-me/react";
 import {
 	AlignLeft,
 	ArrowRight,
@@ -130,6 +130,18 @@ export function ButtonGroupExample() {
 				<ButtonGroup size="sm" defaultValue="m" aria-label="Periodo (pequeño)" items={periods} />
 				<ButtonGroup size="sm" defaultValue="on" aria-label="Estado (pequeño)" items={dots} />
 				<ButtonGroup size="sm" defaultValue="grid" aria-label="Vista (pequeño)" items={views} />
+			</div>
+		</div>
+	);
+}
+
+export function CopyValueExample() {
+	return (
+		<div className={stack}>
+			<CopyValue value="ES91 2100 0418 4502 0005 1332" />
+			<CopyValue value="PECUNIA-OCT-2026">Concepto: PECUNIA-OCT-2026</CopyValue>
+			<div className="w-48 rounded-xl p-3 shadow-[inset_0_0_0_1px_var(--border-secondary)]">
+				<CopyValue value="INV-7F3K-92QX-PECUNIA" />
 			</div>
 		</div>
 	);

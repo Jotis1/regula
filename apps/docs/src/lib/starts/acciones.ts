@@ -70,6 +70,20 @@ export const acciones: Record<string, Start> = {
 	CloseButton: {
 		props: {},
 	},
+	CopyValue: {
+		props: { value: "ES91 2100 0418 4502 0005 1332" },
+		// `value` no sale como texto en los ejemplos (es la prop de los campos controlados): se elige entre valores típicos
+		tweaks: {
+			value: {
+				kind: "choice",
+				values: [
+					"ES91 2100 0418 4502 0005 1332",
+					"PECUNIA-OCT-2026",
+					"INV-7F3K-92QX-PECUNIA",
+				],
+			},
+		},
+	},
 	SocialButton: {
 		props: { provider: "google", theme: "color", logo: "Google" },
 		rules: [
