@@ -6,7 +6,7 @@ interactive: true
 astroNote: "Los `onSelect` de los ítems son funciones y no cruzan de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `label` o `trigger`, `items` [{`icon`, `label`, `shortcut`, `danger`, `onSelect`, `value`} o {`divider`: true}], `header` (p. ej. un `AvatarLabel`), `footer`, `searchable`, `variant`, `accounts`, `triggerVariant`, `open` / `defaultOpen`, `selectedValue`, `onSelectionChange`. Panel `bg-primary_alt`, `radius-lg`, `shadow-lg`, mínimo 240px; ítems de 16px de icono con `radius-md`.
+**Props.** `label` o `trigger`, `items` [{`icon`, `label`, `shortcut`, `danger`, `onSelect`, `value`} o {`divider`: true}], `header` (p. ej. un `AvatarLabel`), `footer`, `searchable`, `variant`, `accounts`, `triggerVariant`, `triggerLabel`, `open` / `defaultOpen`, `selectedValue`, `onSelectionChange`. Panel `bg-primary_alt`, `radius-lg`, `shadow-lg`, mínimo 240px; ítems de 16px de icono con `radius-md`.
 
 **Regla.** La acción destructiva va al final, tras un separador, con `danger`.
 
@@ -27,5 +27,7 @@ astroNote: "Los `onSelect` de los ítems son funciones y no cruzan de Astro a un
 **Cuentas.** Las variantes `account-*` llevan la lista `accounts` [{`value`, `name`, `email`?, `avatar`?, `initials`?, `status`?}] con la cuenta elegida marcada con un radio (`account` / `defaultAccount`, `onAccountChange(value)`, `accountsLabel`). La lista sale al final tras un separador, o donde pongas `{ accounts: true }` en `items`; `onAddAccount` añade la fila «Añadir cuenta». `account-button` es el botón de siempre; `account-avatar` es solo el avatar (el menú da su nombre accesible); `account-card-xs`, `-sm` y `-md` y `account-breadcrumb` (migas, con el correo en las filas) enseñan la cuenta elegida. El nombre de plan o los datos de la cuenta van en `header`.
 
 **Disparador de enlace.** `triggerVariant="link"` pinta el texto con el chevron, sin caja, para campos como «Puede editar»; con `selectedValue` marca la opción elegida.
+
+**Nombre del disparador (ampliación sobre la guía).** `triggerLabel` da al botón un nombre más largo que su texto, sin cambiarlo: en cada fila de una tabla, `<Dropdown label="Acciones" triggerLabel={`Acciones de ${fila.nombre}`} items={…} />` se ve como «Acciones» y se anuncia como «Acciones de Ana García». El menú abierto se anuncia igual, porque toma el nombre de su botón. Con `trigger` no se usa: ese elemento trae su propio nombre.
 
 **Detalles.** Los atajos solo se muestran: el componente no los registra.
