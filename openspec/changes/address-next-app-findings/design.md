@@ -41,9 +41,11 @@ Va en `agents.yaml` detrás de `AGT-012`, con nivel `must`, `appliesTo: all` y v
 
 Una prop booleana `plain`. Cuando está, se pinta el texto de las líneas sin `highlight()` ni `highlightLines()`, y lo demás no cambia. Se descarta reutilizar `language="text"`: hoy `language` es solo el nombre de la pestaña, y darle a un valor un efecto oculto confundiría. También se descarta `highlight={false}`, porque `highlight` ya es la lista de líneas destacadas.
 
-### D6. `CardHeader` hereda el radio
+### D6. `CardHeader` sin fondo propio
 
-`rounded-t-[inherit]` en su raíz: las esquinas de arriba toman el radio de su padre. Solo funciona cuando `CardHeader` es hijo directo del contenedor redondeado, que es como se usa en la guía. Si hay un envoltorio en medio, sigue haciendo falta `overflow-hidden`, y la ficha lo dice. El `Card` contenedor que lo resuelve del todo es un cambio propio.
+`CardHeader` deja de pintar `bg-primary`: el fondo es el de la tarjeta que lo contiene. Al aplicar el cambio, la captura aprobada enseñó que el fallo no era solo el radio: en Regula el borde de una tarjeta suele ser un `inset box-shadow`, que se pinta debajo de los hijos, así que el fondo de la cabecera lo tapaba arriba y por los lados aunque el contenedor tuviera `overflow-hidden`. Sin fondo propio no tapa nada, sea `border` o sombra, y da igual el radio o si hay un envoltorio en medio.
+
+Se descarta `rounded-t-[inherit]` (lo que proponía este design al principio): solo arreglaba las esquinas con un `border` de verdad, y solo siendo hijo directo. Lo que cambia para quien lo usa: una cabecera dentro de un contenedor sin fondo deja ver lo que haya detrás. Es lo esperable, porque la tarjeta es la que tiene el fondo, y el changeset lo dice. El `Card` contenedor es un cambio propio.
 
 ### D7. Título solo en `Alert` y `Notification`
 
@@ -67,4 +69,4 @@ Solo documentación: el JSDoc de `defaultValue` dice «HTML que se pinta tal cua
 - **Las instrucciones son texto, no una regla:** un cliente MCP puede no pasárselas al agente. Por eso va también `AGT-013`, que se exige en la revisión.
 - **Capturas aprobadas:** `CardHeader`, `Alert`, `Notification` y `VerificationCodeInput` cambian de aspecto. Se rehacen sus capturas en la misma PR, y la revisión las mira una a una.
 - **`cqi` en navegadores viejos:** las unidades de contenedor funcionan en todos los navegadores que soporta la guía (Baseline 2023). Sin ellas, la cifra se queda en su tamaño de hoy.
-- **Componente en un envoltorio:** el radio heredado de D6 no llega a través de un `div` intermedio. Queda documentado.
+- **Cabecera sin tarjeta:** con D6, un `CardHeader` puesto sobre un fondo que no es el de una tarjeta toma ese fondo. La ficha dice que la tarjeta pone el fondo.

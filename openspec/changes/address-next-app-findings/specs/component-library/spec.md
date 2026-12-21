@@ -8,11 +8,15 @@
 - **THEN** todos los códigos salen en el mismo color, y copiar da el mismo texto que sin `plain`
 
 ### Requirement: Cabecera dentro de una tarjeta redondeada
-El fondo de `CardHeader` SHALL respetar el radio superior del contenedor del que es hijo directo, sin que la app tenga que poner `overflow-hidden` en ese contenedor.
+`CardHeader` SHALL NOT pintar un fondo propio: el fondo SHALL ser el de la tarjeta que lo contiene. Así no tapa el radio ni el borde de la tarjeta, se dibuje el borde con `border` o con una sombra interior, y sin que la app tenga que poner `overflow-hidden`.
 
-#### Scenario: Tarjeta con borde redondeado
-- **WHEN** se pinta `CardHeader` como primer hijo de un contenedor con `rounded-xl` y borde
-- **THEN** las esquinas superiores de su fondo siguen el radio del contenedor y el borde se ve entero
+#### Scenario: Tarjeta con borde de sombra interior
+- **WHEN** se pinta `CardHeader` como primer hijo de un contenedor con `rounded-xl`, fondo `bg-primary` y el borde dibujado con una sombra interior
+- **THEN** el borde se ve entero, también arriba y en las esquinas
+
+#### Scenario: Tarjeta con borde de verdad
+- **WHEN** el mismo contenedor dibuja el borde con `border`
+- **THEN** las esquinas superiores siguen el radio y el borde se ve entero
 
 ### Requirement: Aviso solo con título
 `Alert` y `Notification` sin descripción, acciones ni barra de progreso SHALL centrar en vertical el título con el icono. Con cualquiera de ellos, el título SHALL seguir arriba, alineado con el icono como hasta ahora.

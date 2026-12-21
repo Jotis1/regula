@@ -6,7 +6,7 @@ Al construir una app de gestión real con `@jotis-me/react` 0.11.1 y el MCP sali
 - el servidor MCP no manda `instructions` al conectarse. El agente no tiene motivo para buscar antes de crear, y en la app creaba componentes que Regula ya ofrece (el usuario tenía que recordárselo cada vez). La búsqueda en sí funciona: «dialog» da `Modal`, «code input» da `VerificationCodeInput` y «file upload» da `FileUpload`;
 - la descripción de `list_standards` y su texto en `/start/mcp/` nombran 10 de las 17 áreas, escritas a mano en dos sitios. Faltan `testing`, `security`, `accessibility`, `performance`, `seo`, `localization` y `agents`;
 - `CodeSnippet` siempre colorea: unos códigos de recuperación salen con colores al azar;
-- `CardHeader` tiene fondo `bg-primary` con esquinas rectas y tapa el radio de la tarjeta que lo contiene;
+- `CardHeader` pinta su propio fondo `bg-primary`, con esquinas rectas, y tapa el radio y el borde de la tarjeta que lo contiene;
 - `Alert` y `Notification` solo con título dejan el título arriba, desalineado con el icono de 40px;
 - `VerificationCodeInput` de 6 dígitos mide unos 470px en `sm`: no cabe en una tarjeta ni en un móvil de 360px;
 - `TextEditor` pinta `defaultValue` como HTML sin avisar de que tiene que ser de confianza. Una app que cargue en el editor un texto escrito por un visitante abre un XSS en el navegador de quien lo edita.
@@ -20,7 +20,7 @@ Al construir una app de gestión real con `@jotis-me/react` 0.11.1 y el MCP sali
 - **Norma nueva `AGT-013`** (DEBE, revisión): antes de crear un componente propio, el agente busca en Regula. Si hay uno que sirve, lo usa; si crea uno propio, la PR dice qué buscó y por qué no servía. Decisión del usuario: instrucciones del MCP y norma, las dos.
 - **Componentes de `@jotis-me/react`:**
   - `CodeSnippet` gana `plain`: el código sale sin colorear, con lo demás igual (números, líneas destacadas, copiar);
-  - `CardHeader` hereda el radio superior de su contenedor, y su fondo ya no tapa el borde;
+  - `CardHeader` deja de pintar su propio fondo: usa el de la tarjeta, y ya no tapa su borde ni su radio;
   - `Alert` y `Notification` centran el título con el icono cuando no hay descripción, acciones ni barra de progreso;
   - `VerificationCodeInput` es fluido: las casillas miden lo de su tamaño mientras caben y se encogen, con su cifra, cuando no. Un código de 6 dígitos cabe en 280px. Sin prop nueva;
   - `TextEditor` documenta que `defaultValue` se pinta como HTML y que solo admite HTML de confianza o ya limpio.
@@ -36,7 +36,7 @@ Al construir una app de gestión real con `@jotis-me/react` 0.11.1 y el MCP sali
 
 - `mcp-server`: las instrucciones del servidor, las áreas en la descripción de `list_standards` y el contrato `1.2.0`.
 - `engineering-standards`: `AGT-013` en el área de agentes.
-- `component-library`: `CodeSnippet` sin colorear, el radio de `CardHeader`, el título solo de `Alert` y `Notification`, el código de verificación fluido y el aviso de `defaultValue` en `TextEditor`.
+- `component-library`: `CodeSnippet` sin colorear, el fondo de `CardHeader`, el título solo de `Alert` y `Notification`, el código de verificación fluido y el aviso de `defaultValue` en `TextEditor`.
 
 ## Impact
 
