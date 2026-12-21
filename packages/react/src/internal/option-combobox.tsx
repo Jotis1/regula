@@ -13,7 +13,7 @@ import {
 	Text,
 	useFilter,
 } from "react-aria-components";
-import { defaultStrings } from "../messages/es.js";
+import { useMessages } from "../components/RegulaMessages.js";
 import { cx } from "./cx.js";
 import { controlClasses, type FieldSize, nativeClasses } from "./field.js";
 import { type IconProp, iconSlot } from "./icon.js";
@@ -82,8 +82,8 @@ export function OptionCombobox({
 	disabled,
 	required,
 	invalid,
-	placeholder = defaultStrings.search,
-	emptyLabel = defaultStrings.noResults,
+	placeholder: placeholderProp,
+	emptyLabel: emptyLabelProp,
 	id,
 	"aria-label": ariaLabel,
 	"aria-labelledby": labelledBy,
@@ -91,6 +91,9 @@ export function OptionCombobox({
 	size,
 	icon,
 }: OptionComboboxProps) {
+	const m = useMessages();
+	const placeholder = placeholderProp ?? m.search;
+	const emptyLabel = emptyLabelProp ?? m.noResults;
 	const items = options.map(toOption);
 	const { contains } = useFilter({ sensitivity: "base" });
 	const text = size === "sm" ? "text-sm" : "text-md";

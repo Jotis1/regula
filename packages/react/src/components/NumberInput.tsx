@@ -13,7 +13,7 @@ import {
 	fieldSeparator,
 	nativeClasses,
 } from "../internal/field.js";
-import { defaultStrings } from "../messages/es.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface NumberInputProps extends FieldProps {
 	/** Current value (controlled). */
@@ -83,11 +83,14 @@ export function NumberInput({
 	placeholder,
 	disabled,
 	name,
-	decrementLabel = defaultStrings.decrement,
-	incrementLabel = defaultStrings.increment,
+	decrementLabel: decrementLabelProp,
+	incrementLabel: incrementLabelProp,
 	id: givenId,
 	className,
 }: NumberInputProps) {
+	const m = useMessages();
+	const decrementLabel = decrementLabelProp ?? m.decrement;
+	const incrementLabel = incrementLabelProp ?? m.increment;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const message = typeof error === "string" && error ? error : hint;
@@ -103,7 +106,7 @@ export function NumberInput({
 			size={size}
 			className={className}
 		>
-			<I18nProvider locale="es-ES">
+			<I18nProvider locale={m.locale}>
 				<NumberField
 					value={value}
 					defaultValue={defaultValue}

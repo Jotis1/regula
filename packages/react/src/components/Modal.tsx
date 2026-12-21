@@ -7,6 +7,7 @@ import { Layer } from "../internal/layer.js";
 import type { StatusColor } from "./Badge.js";
 import { CloseButton } from "./CloseButton.js";
 import { FeaturedIcon, type FeaturedIconVariant } from "./FeaturedIcon.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface ModalProps {
 	/**
@@ -77,6 +78,7 @@ export function Modal({
 	footerStart,
 	dividers,
 }: ModalProps) {
+	const m = useMessages();
 	const id = useId();
 	if (!open) return null;
 	const horizontal = layout === "horizontal";
@@ -157,7 +159,9 @@ export function Modal({
 					</div>
 				</div>
 			) : null}
-			{onClose ? <CloseButton onClick={onClose} className="absolute top-4 right-4" /> : null}
+			{onClose ? (
+				<CloseButton label={m.close} onClick={onClose} className="absolute top-4 right-4" />
+			) : null}
 		</Layer>
 	);
 }

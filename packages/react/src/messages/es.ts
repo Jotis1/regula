@@ -1,11 +1,19 @@
 // The texts the components bring: Spanish from Spain, informal "tú", capital only at the start. Each component takes
 // its own through `labels`, and `RegulaMessages` swaps them for a whole app.
+import { formatNumber } from "../internal/format.js";
 import { plural } from "../internal/plural.js";
 
 const LOCALE = "es-ES";
 
 /** Counts that used to arrive already formatted as text ("1.284") still work: only the digits are read. */
 const toCount = (n: number | string) => (typeof n === "number" ? n : Number(n.replace(/\D/g, "")));
+
+interface CreditCardSummary {
+	company?: string;
+	last4: string;
+	holder?: string;
+	expiry?: string;
+}
 
 /** Catálogo de textos de los componentes, en español. */
 export const es = {
@@ -47,7 +55,6 @@ export const es = {
 	falling: "Baja",
 	unread: "Sin leer",
 	typing: "Escribiendo",
-	you: "Tú",
 	copyCode: "Copiar código",
 	code: "código",
 	expandCode: "Ampliar código",
@@ -55,7 +62,6 @@ export const es = {
 	showLessCode: "Ver menos",
 	highlightedLine: "línea destacada",
 	weekdaysMin: ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"],
-	more: "Más acciones",
 	search: "Buscar",
 	clearAll: "Limpiar todo",
 	filters: "Filtros",
@@ -129,11 +135,6 @@ export const es = {
 	uploadComplete: "Completado",
 	uploading: "Subiendo…",
 	uploadFailed: "No se pudo subir",
-	play: "Reproducir",
-	pause: "Pausar",
-	mute: "Silenciar",
-	unmute: "Activar sonido",
-	fullscreen: "Pantalla completa",
 	removeFile: (name: string) => `Quitar ${name}`,
 	uploadProgress: (name: string) => `Progreso de ${name}`,
 	showMore: (n: number) => plural(LOCALE, n, { one: "# más…", other: "# más…" }),
@@ -162,7 +163,6 @@ export const es = {
 	// «Destacar el mensaje de lucia_88: ¿Has mirado detrás del cuadro?»; sin nombre en texto, sin «de …».
 	chatSelectName: (action: string, user: string, text: string) =>
 		user ? `${action} el mensaje de ${user}: ${text}` : `${action} el mensaje: ${text}`,
-	goal: "Meta",
 	goalDone: "Meta conseguida. Toca poner otra.",
 	goalRemaining: (missing: string) => `Faltan ${missing} para la meta.`,
 	poll: "Encuesta",
@@ -179,7 +179,6 @@ export const es = {
 	pollPeople: (n: number | string) =>
 		plural(LOCALE, toCount(n), { one: "# persona", other: "# personas", many: "# de personas" }),
 	pinnedMessage: "Mensaje destacado",
-	counters: "Contadores",
 	nowPlaying: "Suena ahora",
 	paused: "En pausa",
 	songProgress: "Progreso de la canción",
@@ -206,10 +205,199 @@ export const es = {
 	reset: "Restablecer",
 	selectAll: "Elegir todo",
 	clearSearch: "Borrar búsqueda",
+	removeNamed: (name: string) => `Quitar ${name}`,
+	back: "Volver",
+	color: "Color",
+	times: "Horas disponibles",
+	/** El día de hoy en el calendario: «lunes, 5 de octubre, hoy». */
+	todayDate: (date: string) => `${date}, hoy`,
+	rating: (value: number, max: number) => `${formatNumber(value)} de ${max}`,
+	readPost: "Leer la entrada",
+	viewJob: "Ver la oferta",
+	newsletter: "Boletín semanal",
+	newsletterSignUp: "Suscríbete a las novedades",
+	newsletterSubmit: "Suscribirse",
+	emailExample: "tu@correo.com",
+	previousTestimonial: "Testimonio anterior",
+	nextTestimonial: "Testimonio siguiente",
+	channelEyebrow: "Directos en Twitch",
+	yourChannel: "Tu canal",
+	channelHandle: "twitch.tv/tucanal",
+	streamSchedule: "Horario de directos",
+	/** Nombre de la tarjeta de pago: solo dice lo que hay. */
+	creditCard: ({ company, last4, holder, expiry }: CreditCardSummary) =>
+		[
+			company ? `Tarjeta ${company} terminada en ${last4}` : `Tarjeta terminada en ${last4}`,
+			holder && `titular ${holder}`,
+			expiry && `caduca ${expiry}`,
+		]
+			.filter(Boolean)
+			.join(", "),
+	countdownUnits: { days: "días", hours: "horas", minutes: "min", seconds: "seg" },
+	/** Lo que lee un lector de pantalla en la cuenta atrás. */
+	countdown: (days: number, hours: number, minutes: number, seconds: number) =>
+		`${days} días, ${hours} horas, ${minutes} min, ${seconds} seg`,
+	chart: {
+		activity: "Gráfica de actividad",
+		bars: "Gráfica de barras",
+		lines: "Gráfica de líneas",
+		pie: "Gráfica circular",
+		radar: "Gráfica de radar",
+		/** Cabeceras de la tabla de valores para lectores de pantalla. */
+		series: "Serie",
+		seriesNumber: (n: number) => `Serie ${n}`,
+		value: "Valor",
+		axis: "Eje",
+	},
+	paginationLabels: {
+		page: (n: number) => `Página ${n}`,
+		pageOf: (n: number, total: number) => `Página ${n} de ${total}`,
+		perPage: (n: number) => `${n} por página`,
+		rowsPerPage: "Filas por página",
+		showingPage: "Mostrando página",
+		ofTotal: (total: number) => `de ${total}`,
+		goToPage: "Ir a la página",
+		first: "Primera página",
+		last: "Última página",
+	},
+	table: {
+		selectAll: "Seleccionar todas las filas",
+		selectRow: (index: number) => `Seleccionar la fila ${index + 1}`,
+		sortBy: (column: string) => `Ordenar por ${column}`,
+		rating: (value: number) => `${formatNumber(value)} de 5`,
+		menu: "Más opciones",
+		rising: "Sube",
+		falling: "Baja",
+	},
+	videoPlayer: {
+		play: "Reproducir",
+		pause: "Pausa",
+		seek: "Posición",
+		mute: "Silenciar",
+		unmute: "Activar sonido",
+		fullscreen: "Pantalla completa",
+		position: (current: string, total: string) => `${current} de ${total}`,
+		volume: "Volumen",
+		speed: "Velocidad",
+	},
+	chatMessage: {
+		unread: "Enviado",
+		read: "Leído",
+		failed: "No se ha enviado",
+		retry: "Reintentar el envío",
+		reactions: "Reacciones",
+		reaction: (label: string, count: number) => `${label}: ${count}`,
+		actions: "Acciones del mensaje",
+		play: "Reproducir el audio",
+		pause: "Pausar el audio",
+		audio: "Mensaje de voz",
+		typing: "Escribiendo",
+		you: "Tú",
+	},
+	messageInput: { voice: "Dictar con la voz", emoji: "Añadir un emoji", shortcuts: "Atajos" },
+	filterRules: {
+		filters: "Filtros",
+		moreFilters: "Más filtros",
+		addFilter: "Añadir filtro",
+		addAFilter: "Añadir un filtro",
+		clearAll: "Limpiar todo",
+		apply: "Aplicar filtros",
+		emptyTitle: "No hay filtros",
+		emptyDescription: "Añade filtros para acotar los resultados.",
+		selectField: "Elige un filtro",
+		enterValue: "Escribe un valor",
+		field: (n: number) => `Campo del filtro ${n}`,
+		operator: (n: number) => `Operador del filtro ${n}`,
+		value: (n: number) => `Valor del filtro ${n}`,
+		remove: (n: number) => `Quitar el filtro ${n}`,
+		selected: (n: number) => plural(LOCALE, n, { one: "# elegido", other: "# elegidos" }),
+		// El número va aparte, en su insignia
+		active: (n: number) => plural(LOCALE, n, { one: "filtro activo", other: "filtros activos" }),
+	},
+	chatBadge: { broadcaster: "Streamer", mod: "Moderador", vip: "VIP", sub: "Suscriptor", bits: "Bits" },
+	// Una broma seca por escena y ninguna más (ficha)
+	streamScene: {
+		starting: {
+			badge: "Empezamos pronto",
+			title: "Ya casi",
+			sub: "Últimos retoques. Mientras, el chat puede ir calentando.",
+		},
+		brb: { badge: "Pausa", title: "Vuelvo enseguida", sub: "Hidratación, no drama." },
+		ending: {
+			badge: "Fin del directo",
+			title: "Hasta la próxima",
+			sub: "Gracias por quedarte. Ahora toca dormir como personas.",
+		},
+		offline: {
+			badge: "Sin directo",
+			title: "Ahora mismo, silencio",
+			sub: "Aquí no emite nadie. Mira el horario o vuelve más tarde.",
+		},
+	},
+	colorPicker: {
+		solid: "Sólido",
+		gradient: "Degradado",
+		image: "Imagen",
+		tabs: "Tipo de relleno",
+		saved: "Guardados",
+		add: "Añadir",
+		opacity: "Opacidad",
+		eyedropper: "Cuentagotas",
+		model: "Modelo de color",
+		red: "Rojo",
+		green: "Verde",
+		blue: "Azul",
+		saturation: "Saturación",
+		lightness: "Luminosidad",
+		brightness: "Brillo",
+		css: "Color CSS",
+		stops: "Paradas",
+		linear: "Lineal",
+		radial: "Radial",
+		gradientKind: "Forma del degradado",
+		reverse: "Invertir el degradado",
+		stop: (n: number) => `Parada ${n}`,
+		stopPosition: (n: number) => `Posición de la parada ${n}`,
+		stopColor: (n: number) => `Color de la parada ${n}`,
+		stopOpacity: (n: number) => `Opacidad de la parada ${n}`,
+		removeStop: (n: number) => `Quitar la parada ${n}`,
+		upload: "Haz clic para subir",
+		dragAndDrop: "o arrastra y suelta",
+		fill: "Relleno",
+		fills: { fill: "Rellenar", fit: "Ajustar", crop: "Recortar", tile: "Mosaico" },
+		resetImage: "Restablecer los ajustes",
+		adjustments: {
+			exposure: "Exposición",
+			contrast: "Contraste",
+			saturation: "Saturación",
+			temperature: "Temperatura",
+			tint: "Matiz",
+			highlights: "Luces",
+			shadows: "Sombras",
+		},
+		brand: "Marca",
+		gray: "Grises",
+		custom: "Personalizado",
+		docs: "Documentación",
+		reset: "Restablecer",
+		palette: "Paleta",
+		close: "Cerrar",
+		hue: "Tono",
+	},
 };
 
 /** Los textos de los componentes: las claves de `es`, con sus tipos. Un catálogo de otro idioma tiene esta forma. */
 export type Messages = typeof es;
+
+/**
+ * Lo que acepta `RegulaMessages`: solo las claves que cambian. En un grupo, como `colorPicker`, también basta con las
+ * suyas que cambian.
+ */
+export type MessagesOverride = {
+	[K in keyof Messages]?: Messages[K] extends string | string[] | ((...args: never[]) => string)
+		? Messages[K]
+		: Partial<Messages[K]>;
+};
 
 /** @deprecated Usa `es`. */
 export const defaultStrings = es;

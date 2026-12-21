@@ -1,6 +1,7 @@
 import { ArrowUpRight, Clock, CurrencyDollarCircle, MarkerPin01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 import { Badge, type BadgeColor } from "./Badge.js";
 
 export interface JobPostCardProps {
@@ -47,7 +48,7 @@ export function JobPostCard({
 	employment,
 	salary,
 	category,
-	viewLabel = "Ver la oferta",
+	viewLabel = es.viewJob,
 	type = "simple",
 	className,
 }: JobPostCardProps) {

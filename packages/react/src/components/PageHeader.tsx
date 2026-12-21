@@ -2,6 +2,7 @@ import { ArrowLeft } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { Line } from "../internal/line.js";
+import { es } from "../messages/es.js";
 import { type BreadcrumbItem, Breadcrumbs } from "./Breadcrumbs.js";
 
 export interface PageHeaderProps {
@@ -111,7 +112,7 @@ function TypedPageHeader({
 			)}
 		>
 			<ArrowLeft size={16} />
-			{back.label ?? "Volver"}
+			{back.label ?? es.back}
 		</a>
 	) : null;
 	const avatarNode = avatar ? (

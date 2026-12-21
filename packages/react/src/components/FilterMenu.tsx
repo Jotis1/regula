@@ -7,7 +7,6 @@ import { cx } from "../internal/cx.js";
 import {
 	AddButton,
 	blankRule,
-	FILTER_LABELS,
 	FilterActions,
 	FilterEmpty,
 	type FilterField,
@@ -16,6 +15,7 @@ import {
 	type FilterRule,
 } from "../internal/filter-rules.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export type { FilterField, FilterLabels, FilterRule } from "../internal/filter-rules.js";
 
@@ -66,7 +66,8 @@ export function FilterMenu({
 	labels,
 	className,
 }: FilterMenuProps) {
-	const t = { ...FILTER_LABELS, ...labels };
+	const m = useMessages();
+	const t = { ...m.filterRules, ...labels };
 	const [applied, setApplied] = useControllable(value, defaultValue, onApply);
 	const [open, setOpen] = useState(false);
 	const [draft, setDraft] = useState<FilterRule[]>(applied);

@@ -2,7 +2,7 @@ import { ChevronRight, SlashDivider } from "@untitledui/icons";
 import { Fragment, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 import { Dropdown, type DropdownAccount } from "./Dropdown.js";
 
 export interface BreadcrumbItem {
@@ -76,7 +76,7 @@ export function Breadcrumbs({
 	const crumb = button ? BUTTON_CRUMB : CRUMB;
 	return (
 		<nav
-			aria-label={rest["aria-label"] ?? defaultStrings.breadcrumbs}
+			aria-label={rest["aria-label"] ?? es.breadcrumbs}
 			className={cx(type === "text-line" && "border-y border-secondary py-2", className) || undefined}
 		>
 			<ol className={LIST[type]}>

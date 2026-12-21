@@ -4,6 +4,7 @@ import { Maximize01, PauseCircle, Play, VolumeMax, VolumeX } from "@untitledui/i
 import { type CSSProperties, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface VideoPlayerLabels {
 	/** Accessible name of the play button. */
@@ -52,18 +53,6 @@ export interface VideoPlayerProps {
 	style?: CSSProperties;
 }
 
-const DEFAULT_LABELS: VideoPlayerLabels = {
-	play: "Reproducir",
-	pause: "Pausa",
-	seek: "Posición",
-	mute: "Silenciar",
-	unmute: "Activar sonido",
-	fullscreen: "Pantalla completa",
-	position: (current, total) => `${current} de ${total}`,
-	volume: "Volumen",
-	speed: "Velocidad",
-};
-
 /** `252` → `04:12`, como el Figma de los tamaños. */
 const clock2 = (s: number) => {
 	const t = Math.max(0, Math.floor(s || 0));
@@ -99,7 +88,8 @@ const THUMB =
 
 /** Reproductor de vídeo 16:9 con botón central, barra de controles, tiempo, volumen y pantalla completa. */
 export function VideoPlayer({ src, poster, duration = 0, size, labels, className, style }: VideoPlayerProps) {
-	const l = { ...DEFAULT_LABELS, ...labels };
+	const m = useMessages();
+	const l = { ...m.videoPlayer, ...labels };
 	const video = useRef<HTMLVideoElement>(null);
 	const wrap = useRef<HTMLDivElement>(null);
 	const [playing, setPlaying] = useState(false);

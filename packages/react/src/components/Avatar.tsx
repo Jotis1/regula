@@ -2,7 +2,7 @@ import { User01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { VerifiedSeal } from "../internal/verified-seal.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 export type AvatarStatus = "online" | "offline";
@@ -96,12 +96,12 @@ export function Avatar({
 }: AvatarProps) {
 	// La insignia ocupa el sitio del punto de estado
 	const dot = badge ? undefined : status;
-	const statusText = dot ? (statusLabel ?? defaultStrings[dot]) : undefined;
+	const statusText = dot ? (statusLabel ?? es[dot]) : undefined;
 	const badgeText =
 		badge === "verified"
-			? (badgeLabel ?? defaultStrings.verified)
+			? (badgeLabel ?? es.verified)
 			: badge === "count"
-				? (badgeLabel ?? defaultStrings.notifications(count))
+				? (badgeLabel ?? es.notifications(count))
 				: badgeLabel;
 	const announced = statusText ?? badgeText;
 	// Con iniciales y `alt`, el avatar es una imagen con nombre: el estado entra en el nombre

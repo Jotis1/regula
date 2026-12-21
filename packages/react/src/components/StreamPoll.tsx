@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { formatNumber } from "../internal/format.js";
 import { STREAM_ROOT, type StreamMotion, streamMotion, TABULAR } from "../internal/stream.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 import { CheckIcon } from "./CheckIcon.js";
 
 export type StreamPollVariant = "poll" | "prediction";
@@ -97,16 +97,16 @@ export function StreamPoll({
 	className,
 }: StreamPollProps) {
 	const t: StreamPollLabels = {
-		poll: defaultStrings.poll,
-		prediction: defaultStrings.prediction,
-		remaining: defaultStrings.pollRemaining,
-		locked: defaultStrings.pollLocked,
-		winner: defaultStrings.pollWinner,
-		ended: defaultStrings.pollEnded,
-		winnerMark: defaultStrings.pollWinnerMark,
-		votes: defaultStrings.pollVotes,
-		points: defaultStrings.pollPoints,
-		people: defaultStrings.pollPeople,
+		poll: es.poll,
+		prediction: es.prediction,
+		remaining: es.pollRemaining,
+		locked: es.pollLocked,
+		winner: es.pollWinner,
+		ended: es.pollEnded,
+		winnerMark: es.pollWinnerMark,
+		votes: es.pollVotes,
+		points: es.pollPoints,
+		people: es.pollPeople,
 		...labels,
 	};
 	const shown = options.slice(0, MAX_OPTIONS);

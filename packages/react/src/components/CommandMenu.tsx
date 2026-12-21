@@ -6,9 +6,9 @@ import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { OVERLAY, OVERLAY_POSITION } from "../internal/overlay.js";
-import { defaultStrings } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { Kbd } from "./Kbd.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface CommandItem {
 	/** Icon shown before the label. */
@@ -112,13 +112,14 @@ export function CommandMenu({
 	defaultQuery,
 	filter = true,
 }: CommandMenuProps) {
+	const m = useMessages();
 	const t = {
-		dialog: defaultStrings.commandMenu,
-		search: defaultStrings.searchCommands,
-		noResults: defaultStrings.noResults,
-		move: defaultStrings.toMove,
-		open: defaultStrings.toOpen,
-		close: defaultStrings.toClose,
+		dialog: m.commandMenu,
+		search: m.searchCommands,
+		noResults: m.noResults,
+		move: m.toMove,
+		open: m.toOpen,
+		close: m.toClose,
 		...labels,
 	};
 	const [query, setQuery] = useState(defaultQuery ?? "");
@@ -195,7 +196,7 @@ export function CommandMenu({
 					// biome-ignore lint/a11y/noAutofocus: el buscador es lo único que hay que hacer al abrir el menú
 					autoFocus={autoFocus}
 					value={query}
-					placeholder={placeholder ?? defaultStrings.commandPlaceholder}
+					placeholder={placeholder ?? m.commandPlaceholder}
 					aria-label={t.search}
 					role="combobox"
 					aria-expanded={flat.length > 0}
@@ -272,7 +273,7 @@ export function CommandMenu({
 					<FeaturedIcon icon={SearchLg} variant="modern" color="gray" size="md" />
 					<div className="m-0 text-md font-semibold text-primary">{t.noResults}</div>
 					<div className="mt-1 max-w-[352px] text-sm text-tertiary">
-						{emptyText ?? defaultStrings.tryAnother}
+						{emptyText ?? m.tryAnother}
 					</div>
 				</div>
 			)}

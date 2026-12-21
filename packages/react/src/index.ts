@@ -520,4 +520,4 @@ export {
 	type NavMenuSectionProps,
 } from "./internal/nav-menu.js";
 export type { StreamEventType, StreamMotion, StreamTime } from "./internal/stream.js";
-export { defaultStrings, es, type Messages, type Strings } from "./messages/es.js";
+export { defaultStrings, es, type Messages, type MessagesOverride, type Strings } from "./messages/es.js";

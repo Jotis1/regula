@@ -10,7 +10,7 @@ import {
 	streamMotion,
 	streamShort,
 } from "../internal/stream.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 
 export interface StreamEventItem {
 	/** The kind of event: it decides the icon and the text. */
@@ -86,7 +86,7 @@ export function StreamEvents({
 				id={titleId}
 				className="border-b border-secondary px-4 py-3 text-sm font-semibold text-tertiary"
 			>
-				{title ?? defaultStrings.latestEvents}
+				{title ?? es.latestEvents}
 			</div>
 			<ul aria-labelledby={titleId} className="m-0 list-none p-0">
 				{visible.map((it, i) => {

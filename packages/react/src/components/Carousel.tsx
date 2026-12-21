@@ -12,8 +12,8 @@ import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRe
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
 import { useControllable } from "../internal/use-controllable.js";
-import { defaultStrings } from "../messages/es.js";
 import { PaginationDots } from "./PaginationDots.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export type CarouselSize = "md" | "lg";
 
@@ -105,6 +105,7 @@ function CarouselStrip({
 	labels,
 	className,
 }: Omit<CarouselProps, "type">) {
+	const m = useMessages();
 	const list = useRef<HTMLUListElement>(null);
 	const [at, setAt] = useState(0);
 	const total = slides.length;
@@ -160,7 +161,7 @@ function CarouselStrip({
 					total={total}
 					current={at + 1}
 					size={size}
-					labels={{ pageOf: labels?.slideOf ?? defaultStrings.pageOf }}
+					labels={{ pageOf: labels?.slideOf ?? m.pageOf }}
 				/>
 			</div>
 		</div>
@@ -178,13 +179,14 @@ function CarouselSlides({
 	labels,
 	className,
 }: Omit<CarouselProps, "type" | "slideWidth">) {
+	const m = useMessages();
 	const l: CarouselLabels = {
-		carousel: labels?.carousel ?? defaultStrings.carousel,
-		slide: labels?.slide ?? defaultStrings.slide,
-		previous: labels?.previous ?? defaultStrings.previousSlide,
-		next: labels?.next ?? defaultStrings.nextSlide,
-		slideOf: labels?.slideOf ?? defaultStrings.pageOf,
-		goTo: labels?.goTo ?? defaultStrings.goToPage,
+		carousel: labels?.carousel ?? m.carousel,
+		slide: labels?.slide ?? m.slide,
+		previous: labels?.previous ?? m.previousSlide,
+		next: labels?.next ?? m.nextSlide,
+		slideOf: labels?.slideOf ?? m.pageOf,
+		goTo: labels?.goTo ?? m.goToPage,
 	};
 	const total = slides.length;
 	const [raw, setIndex] = useControllable(index, defaultIndex, onChange);

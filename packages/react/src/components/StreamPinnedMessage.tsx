@@ -2,7 +2,7 @@ import { Pin01 } from "@untitledui/icons";
 import { ChatLine, type ChatMessage } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
 import { STREAM_ROOT, type StreamMotion, streamMotion } from "../internal/stream.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 
 export interface StreamPinnedMessageLabels {
 	/** @default "Mensaje destacado" */
@@ -24,7 +24,7 @@ export interface StreamPinnedMessageProps {
 
 /** Un mensaje del chat destacado en pantalla, con la misma fila que ChatBox, siempre en oscuro. */
 export function StreamPinnedMessage({ message, labels, width, state, className }: StreamPinnedMessageProps) {
-	const pinned = labels?.pinned ?? defaultStrings.pinnedMessage;
+	const pinned = labels?.pinned ?? es.pinnedMessage;
 	return (
 		<div
 			className={cx(

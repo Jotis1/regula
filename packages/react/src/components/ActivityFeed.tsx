@@ -1,7 +1,7 @@
 import { File04 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { Tag } from "./Tag.js";
 
@@ -72,6 +72,8 @@ export interface ActivityFeedProps {
 	 * @default "md"
 	 */
 	size?: "sm" | "md";
+	/** Textos que trae el componente, para sustituirlos. */
+	labels?: { unread?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -115,6 +117,7 @@ export function ActivityFeed({
 	connector,
 	type = "notifications",
 	size = "md",
+	labels,
 	className,
 }: ActivityFeedProps) {
 	const mode: ActivityDivider = divider ?? (connector ? "connector" : "line");
@@ -203,7 +206,7 @@ export function ActivityFeed({
 					</div>
 					{it.unread ? (
 						<span className="absolute top-1 right-0 size-2 rounded-full bg-fg-success-secondary">
-							<span className="sr-only">{defaultStrings.unread}</span>
+							<span className="sr-only">{labels?.unread ?? es.unread}</span>
 						</span>
 					) : null}
 				</li>

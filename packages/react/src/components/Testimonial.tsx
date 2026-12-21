@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 import { Rating } from "./Rating.js";
 
 export interface TestimonialProps {
@@ -73,7 +74,7 @@ export function Testimonial({
 			<div className="flex gap-4">
 				<button
 					type="button"
-					aria-label={labels?.previous ?? "Testimonio anterior"}
+					aria-label={labels?.previous ?? es.previousTestimonial}
 					onClick={onPrevious}
 					className={cx(ARROW, md ? "size-12" : "size-10")}
 				>
@@ -81,7 +82,7 @@ export function Testimonial({
 				</button>
 				<button
 					type="button"
-					aria-label={labels?.next ?? "Testimonio siguiente"}
+					aria-label={labels?.next ?? es.nextTestimonial}
 					onClick={onNext}
 					className={cx(ARROW, md ? "size-12" : "size-10")}
 				>

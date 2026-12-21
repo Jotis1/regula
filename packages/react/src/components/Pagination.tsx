@@ -13,8 +13,8 @@ import { type ReactNode, useEffect, useState } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconComponent } from "../internal/icon.js";
 import { useControllable } from "../internal/use-controllable.js";
-import { defaultStrings } from "../messages/es.js";
 import { Button } from "./Button.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface PaginationLabels {
 	/** @default "Anterior" */
@@ -360,6 +360,7 @@ export function Pagination({
 	labels,
 	className,
 }: PaginationProps) {
+	const m = useMessages();
 	const [current, setCurrent] = useControllable(page, defaultPage);
 	// sin `type` ni `shape` sale el HTML de siempre, sin las clases de móvil
 	const legacy = typeProp === undefined && shapeProp === undefined;
@@ -369,19 +370,11 @@ export function Pagination({
 	const [size, setSize] = useControllable(pageSize, defaultPageSize ?? sizes?.[0] ?? 10, onPageSizeChange);
 	const pages = Math.max(1, total);
 	const text: PaginationLabels = {
-		previous: defaultStrings.previous,
-		next: defaultStrings.next,
-		nav: defaultStrings.pagination,
-		page: (n: number) => `${defaultStrings.page} ${n}`,
-		pageOf: (n: number, t: number) => `${defaultStrings.page} ${n} de ${t}`,
-		perPage: (n: number) => `${n} por página`,
-		rowsPerPage: "Filas por página",
-		pageWord: defaultStrings.page,
-		showingPage: "Mostrando página",
-		ofTotal: (t: number) => `de ${t}`,
-		goToPage: "Ir a la página",
-		first: "Primera página",
-		last: "Última página",
+		previous: m.previous,
+		next: m.next,
+		nav: m.pagination,
+		pageWord: m.page,
+		...m.paginationLabels,
 		...labels,
 	};
 	const go = (n: number) => {

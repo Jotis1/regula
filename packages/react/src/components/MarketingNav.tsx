@@ -5,7 +5,7 @@ import { type ReactNode, useId, useRef, useState } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger, Popover } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
-import { defaultStrings } from "../messages/es.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export type MarketingNavMenu = "dropdown" | "full-width";
 
@@ -295,10 +295,11 @@ export function MarketingNav({
 	previewItem,
 	className,
 }: MarketingNavProps) {
+	const m = useMessages();
 	const l: MarketingNavLabels = {
-		nav: labels?.nav ?? defaultStrings.mainNav,
-		openMenu: labels?.openMenu ?? defaultStrings.openMenu,
-		closeMenu: labels?.closeMenu ?? defaultStrings.close,
+		nav: labels?.nav ?? m.mainNav,
+		openMenu: labels?.openMenu ?? m.openMenu,
+		closeMenu: labels?.closeMenu ?? m.close,
 	};
 	const headerRef = useRef<HTMLElement>(null);
 	const [mobileOpen, setMobileOpen] = useState(false);

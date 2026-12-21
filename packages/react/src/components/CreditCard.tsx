@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 
 /** Los trece temas del Figma (`Credit card mockup`, `1291:157837`). */
 export type CreditCardTheme =
@@ -205,9 +206,12 @@ export function CreditCard({
 	const last = String(last4).slice(-4);
 	const label =
 		rest["aria-label"] ??
-		`Tarjeta ${typeof company === "string" ? `${company} ` : ""}terminada en ${last}` +
-			(holder ? `, titular ${holder}` : "") +
-			(expiry ? `, caduca ${expiry}` : "");
+		es.creditCard({
+			company: typeof company === "string" ? company : undefined,
+			last4: last,
+			holder,
+			expiry,
+		});
 	return (
 		<div
 			role="img"

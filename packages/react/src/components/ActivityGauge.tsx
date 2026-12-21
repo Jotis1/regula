@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ChartTable } from "../internal/chart.js";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 import { ChartLegend } from "./ChartLegend.js";
 
 export type ActivityGaugeSize = "xs" | "sm" | "md" | "lg";
@@ -37,6 +38,8 @@ export interface ActivityGaugeProps {
 	format?: (value: number, max: number) => string;
 	/** Qué cuenta la gráfica, para lectores de pantalla. @default "Gráfica de actividad" */
 	"aria-label"?: string;
+	/** Cabeceras de la tabla de valores para lectores de pantalla, para sustituirlas. */
+	labels?: { series?: string; value?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -76,12 +79,13 @@ export function ActivityGauge({
 	value,
 	legend = false,
 	format = percent,
+	labels,
 	className,
 	...rest
 }: ActivityGaugeProps) {
 	const { box, r: radii, w } = GEO[size];
 	const c = box / 2;
-	const name = rest["aria-label"] ?? "Gráfica de actividad";
+	const name = rest["aria-label"] ?? es.chart.activity;
 	const rings = data.slice(0, 3);
 	return (
 		<figure
@@ -145,7 +149,7 @@ export function ActivityGauge({
 			) : null}
 			<ChartTable
 				caption={name}
-				columns={["Serie", "Valor"]}
+				columns={[labels?.series ?? es.chart.series, labels?.value ?? es.chart.value]}
 				rows={rings.map((ring) => ({
 					label: ring.name,
 					values: [format(ring.value, ring.max ?? 100)],

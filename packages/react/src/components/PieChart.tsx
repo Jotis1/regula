@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { seriesColor } from "../internal/chart.js";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 import { ChartLegend } from "./ChartLegend.js";
 
 export interface PieChartSlice {
@@ -67,7 +68,7 @@ export function PieChart({
 				height={size}
 				viewBox={`0 0 ${size} ${size}`}
 				role="img"
-				aria-label={rest["aria-label"] ?? "Gráfica circular"}
+				aria-label={rest["aria-label"] ?? es.chart.pie}
 				className="flex-none overflow-visible"
 			>
 				{data.map((d, i) => {

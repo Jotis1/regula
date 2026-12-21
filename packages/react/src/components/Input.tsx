@@ -25,7 +25,7 @@ import {
 } from "../internal/field.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
-import { defaultStrings } from "../messages/es.js";
+import { useMessages } from "./RegulaMessages.js";
 
 /** Desplegable dentro del campo: prefijo telefónico, divisa… Su valor va aparte del texto. */
 export interface InputAddonSelect {
@@ -180,15 +180,19 @@ export function Input({
 	revealLabels,
 	cardLogos,
 	trailingButton,
-	chooseFileLabel = defaultStrings.chooseFile,
-	noFileLabel = defaultStrings.noFileChosen,
-	pickerLabel = defaultStrings.pickDate,
+	chooseFileLabel: chooseFileLabelProp,
+	noFileLabel: noFileLabelProp,
+	pickerLabel: pickerLabelProp,
 	id: givenId,
 	className,
 	disabled,
 	type,
 	...rest
 }: InputProps) {
+	const m = useMessages();
+	const chooseFileLabel = chooseFileLabelProp ?? m.chooseFile;
+	const noFileLabel = noFileLabelProp ?? m.noFileChosen;
+	const pickerLabel = pickerLabelProp ?? m.pickDate;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -309,8 +313,8 @@ export function Input({
 					aria-pressed={revealed}
 					aria-label={
 						revealed
-							? (revealLabels?.hide ?? defaultStrings.hidePassword)
-							: (revealLabels?.show ?? defaultStrings.showPassword)
+							? (revealLabels?.hide ?? m.hidePassword)
+							: (revealLabels?.show ?? m.showPassword)
 					}
 					disabled={disabled}
 					onClick={() => setRevealed((r) => !r)}

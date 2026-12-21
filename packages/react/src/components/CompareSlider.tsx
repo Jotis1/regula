@@ -4,8 +4,8 @@ import { ChevronLeft, ChevronRight } from "@untitledui/icons";
 import { type CSSProperties, type KeyboardEvent, type ReactNode, useEffect, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { useControllable } from "../internal/use-controllable.js";
-import { defaultStrings } from "../messages/es.js";
 import { Badge } from "./Badge.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface CompareSliderProps {
 	/** La capa de abajo: lo que se ve a la izquierda de la línea. */
@@ -67,8 +67,8 @@ const RANGE =
 export function CompareSlider({
 	before,
 	after,
-	beforeLabel = defaultStrings.compareBefore,
-	afterLabel = defaultStrings.compareAfter,
+	beforeLabel: beforeLabelProp,
+	afterLabel: afterLabelProp,
 	value,
 	defaultValue = 50,
 	onChange,
@@ -76,6 +76,9 @@ export function CompareSlider({
 	label,
 	className,
 }: CompareSliderProps) {
+	const m = useMessages();
+	const beforeLabel = beforeLabelProp ?? m.compareBefore;
+	const afterLabel = afterLabelProp ?? m.compareAfter;
 	const [raw, set] = useControllable(value, defaultValue, onChange);
 	const at = clamp(raw);
 	// Sin JavaScript el mando no puede mover nada: va desactivado hasta que el cliente lo hidrata

@@ -3,7 +3,7 @@
 import { type ClipboardEvent, type KeyboardEvent, useId, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { type FieldProps, FieldShell, type FieldSize } from "../internal/field.js";
-import { defaultStrings } from "../messages/es.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface VerificationCodeInputProps extends FieldProps {
 	/**
@@ -71,11 +71,13 @@ export function VerificationCodeInput({
 	onComplete,
 	disabled,
 	name,
-	digitLabel = defaultStrings.digitOf,
+	digitLabel: digitLabelProp,
 	autoFocus,
 	id: givenId,
 	className,
 }: VerificationCodeInputProps) {
+	const m = useMessages();
+	const digitLabel = digitLabelProp ?? m.digitOf;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const [inner, setInner] = useState(() => cellsOf(defaultValue, digits));

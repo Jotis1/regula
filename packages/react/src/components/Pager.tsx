@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 
 export interface PagerLink {
 	/** Where the link goes. */
@@ -42,10 +42,10 @@ const DIRECTION = "flex items-center gap-1.5 text-xs text-tertiary";
  */
 export function Pager({ prev, next, labels, className, ...rest }: PagerProps) {
 	if (!prev && !next) return null;
-	const t = { previous: defaultStrings.previous, next: defaultStrings.next, ...labels };
+	const t = { previous: es.previous, next: es.next, ...labels };
 	return (
 		<nav
-			aria-label={rest["aria-label"] ?? defaultStrings.prevNext}
+			aria-label={rest["aria-label"] ?? es.prevNext}
 			className={cx("flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-4", className)}
 		>
 			{prev ? (

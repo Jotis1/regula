@@ -5,7 +5,6 @@ import { ChevronDown, Plus, XClose } from "@untitledui/icons";
 // filtros (campo, operador y valor), el estado vacío y los botones del pie.
 import { Button } from "../components/Button.js";
 import { MultiSelect, type MultiSelectOption } from "../components/MultiSelect.js";
-import { defaultStrings } from "../messages/es.js";
 import { cx } from "./cx.js";
 
 export interface FilterField {
@@ -41,23 +40,6 @@ export interface FilterLabels {
 	/** Lo que sigue al número en el nombre del disparador: «Filtros 3 filtros activos». */
 	active: (n: number) => string;
 }
-
-export const FILTER_LABELS: FilterLabels = {
-	filters: defaultStrings.filters,
-	addFilter: "Añadir filtro",
-	clearAll: defaultStrings.clearAll,
-	apply: "Aplicar filtros",
-	emptyTitle: "No hay filtros",
-	emptyDescription: "Añade filtros para acotar los resultados.",
-	selectField: "Elige un filtro",
-	enterValue: "Escribe un valor",
-	field: (n) => `Campo del filtro ${n}`,
-	operator: (n) => `Operador del filtro ${n}`,
-	value: (n) => `Valor del filtro ${n}`,
-	remove: (n) => `Quitar el filtro ${n}`,
-	selected: (n) => (n === 1 ? "1 elegido" : `${n} elegidos`),
-	active: (n) => (n === 1 ? "filtro activo" : "filtros activos"),
-};
 
 const NATIVE_SELECT =
 	"h-9 w-full cursor-pointer appearance-none rounded-lg border-0 bg-primary pr-8 pl-3 font-body text-sm font-medium text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] invalid:font-normal invalid:text-placeholder focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";

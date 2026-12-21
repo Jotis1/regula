@@ -1,7 +1,7 @@
 import { XClose } from "@untitledui/icons";
 import type { ButtonHTMLAttributes } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 
 export interface CloseButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
 	/** Nombre accesible. Por defecto, "Cerrar". */
@@ -20,7 +20,7 @@ const sizes = {
 
 /** Botón cuadrado con la X, para cerrar modales, alertas y notificaciones. */
 export function CloseButton({
-	label = defaultStrings.close,
+	label = es.close,
 	size = "sm",
 	onDark = false,
 	className,

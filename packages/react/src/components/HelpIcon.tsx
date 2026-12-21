@@ -4,7 +4,7 @@ import { HelpCircle } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import type { BubbleAlign, BubbleSide } from "../internal/bubble.js";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../messages/es.js";
+import { useMessages } from "./RegulaMessages.js";
 import { Tooltip } from "./Tooltip.js";
 
 export interface HelpIconProps {
@@ -32,7 +32,8 @@ export interface HelpIconProps {
 
 /** Icono de ayuda de 16px que abre un tooltip al pasar el ratón o al enfocarlo, junto a una etiqueta o un campo. */
 export function HelpIcon({ title, text, placement, arrow, label, open, className }: HelpIconProps) {
-	const name = label ?? (typeof title === "string" ? defaultStrings.help(title) : defaultStrings.help(""));
+	const m = useMessages();
+	const name = label ?? (typeof title === "string" ? m.help(title) : m.help(""));
 	return (
 		<Tooltip title={title} text={text} placement={placement} arrow={arrow} open={open}>
 			<button

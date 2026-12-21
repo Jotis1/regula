@@ -18,7 +18,7 @@ import { Button as AriaButton, Dialog, DialogTrigger, Popover } from "react-aria
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconComponent } from "../internal/icon.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
-import { defaultStrings } from "../messages/es.js";
+import { useMessages } from "./RegulaMessages.js";
 import { Tooltip } from "./Tooltip.js";
 
 export interface TextEditorLabels {
@@ -108,27 +108,6 @@ export interface TextEditorProps {
 	className?: string;
 }
 
-const DEFAULT_LABELS: TextEditorLabels = {
-	toolbar: defaultStrings.formatting,
-	bold: defaultStrings.bold,
-	italic: defaultStrings.italic,
-	underline: defaultStrings.underline,
-	list: defaultStrings.list,
-	link: defaultStrings.link,
-	linkPrompt: defaultStrings.linkPrompt,
-	alignLeft: defaultStrings.alignLeft,
-	alignCenter: defaultStrings.alignCenter,
-	alignRight: defaultStrings.alignRight,
-	charactersLeft: defaultStrings.charactersLeft,
-	image: defaultStrings.image,
-	imagePrompt: defaultStrings.imagePrompt,
-	generate: defaultStrings.generate,
-	textColor: defaultStrings.textColor,
-	customColor: defaultStrings.customColor,
-	font: defaultStrings.font,
-	fontSize: defaultStrings.fontSize,
-};
-
 // Los colores del selector del Figma, a elegir con un clic
 const TEXT_COLORS = [
 	"#171717",
@@ -207,7 +186,7 @@ export function TextEditor({
 	label,
 	defaultValue,
 	onChange,
-	placeholder = defaultStrings.writeHere,
+	placeholder: placeholderProp,
 	maxLength,
 	hint,
 	minHeight,
@@ -219,7 +198,29 @@ export function TextEditor({
 	id: givenId,
 	className,
 }: TextEditorProps) {
-	const t = { ...DEFAULT_LABELS, ...labels };
+	const m = useMessages();
+	const placeholder = placeholderProp ?? m.writeHere;
+	const t: TextEditorLabels = {
+		toolbar: m.formatting,
+		bold: m.bold,
+		italic: m.italic,
+		underline: m.underline,
+		list: m.list,
+		link: m.link,
+		linkPrompt: m.linkPrompt,
+		alignLeft: m.alignLeft,
+		alignCenter: m.alignCenter,
+		alignRight: m.alignRight,
+		charactersLeft: m.charactersLeft,
+		image: m.image,
+		imagePrompt: m.imagePrompt,
+		generate: m.generate,
+		textColor: m.textColor,
+		customColor: m.customColor,
+		font: m.font,
+		fontSize: m.fontSize,
+		...labels,
+	};
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const root = useRef<HTMLDivElement>(null);

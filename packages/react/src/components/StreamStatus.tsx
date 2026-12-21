@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { formatNumber } from "../internal/format.js";
 import { STREAM_ROOT, TABULAR } from "../internal/stream.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 
 export type StreamStatusValue = "live" | "offline" | "rerun";
 
@@ -52,11 +52,11 @@ export function StreamStatus({
 	className,
 }: StreamStatusProps) {
 	const t: StreamStatusLabels = {
-		live: defaultStrings.streamLive,
-		rerun: defaultStrings.streamRerun,
-		offline: defaultStrings.streamOffline,
-		viewers: defaultStrings.viewers,
-		uptime: defaultStrings.onAir,
+		live: es.streamLive,
+		rerun: es.streamRerun,
+		offline: es.streamOffline,
+		viewers: es.viewers,
+		uptime: es.onAir,
 		...labels,
 	};
 	const live = status === "live";

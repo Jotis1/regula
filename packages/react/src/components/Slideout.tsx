@@ -6,6 +6,7 @@ import type { IconProp } from "../internal/icon.js";
 import { Layer } from "../internal/layer.js";
 import { CloseButton } from "./CloseButton.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface SlideoutProps {
 	/**
@@ -59,6 +60,7 @@ export function Slideout({
 	side = "right",
 	contained,
 }: SlideoutProps) {
+	const m = useMessages();
 	const id = useId();
 	if (!open) return null;
 	const bottom = side === "bottom";
@@ -106,7 +108,7 @@ export function Slideout({
 						</p>
 					) : null}
 				</div>
-				{onClose ? <CloseButton onClick={onClose} className="-mt-2 -mr-2" /> : null}
+				{onClose ? <CloseButton label={m.close} onClick={onClose} className="-mt-2 -mr-2" /> : null}
 			</div>
 			<div className={cx("flex flex-1 flex-col gap-6 overflow-auto px-6 pb-6", bottom && "min-h-0")}>
 				{children}

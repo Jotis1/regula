@@ -5,7 +5,6 @@ import { cx } from "../internal/cx.js";
 import {
 	AddButton,
 	blankRule,
-	FILTER_LABELS,
 	FilterActions,
 	FilterEmpty,
 	type FilterField,
@@ -14,6 +13,7 @@ import {
 	type FilterRule,
 } from "../internal/filter-rules.js";
 import { isComplete } from "./FilterMenu.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface FilterPanelProps {
 	/** Los campos por los que se filtra; con `options`, su valor se elige en una lista con casillas. */
@@ -43,7 +43,8 @@ export function FilterPanel({
 	labels,
 	className,
 }: FilterPanelProps) {
-	const t = { ...FILTER_LABELS, ...labels };
+	const m = useMessages();
+	const t = { ...m.filterRules, ...labels };
 	const [draft, setDraft] = useState<FilterRule[]>(defaultValue);
 	const apply = (rules: FilterRule[]) => {
 		if (!rules.length) setDraft([]);

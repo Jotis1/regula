@@ -5,7 +5,7 @@ import { Fragment, type KeyboardEvent, type ReactNode, useEffect, useId, useRef,
 import { reportCopyFailure } from "../internal/copy.js";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
-import { defaultStrings } from "../messages/es.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface CodeSnippetTab {
 	/** The text of the tab. */
@@ -14,6 +14,23 @@ export interface CodeSnippetTab {
 	code: string;
 	/** Líneas de esta pestaña que se destacan (desde 1). Mandan sobre el `highlight` del bloque. */
 	highlight?: number[];
+}
+
+export interface CodeSnippetLabels {
+	/** Accessible name of the copy button. */
+	copy: string;
+	/** Said when the code was copied. */
+	copied: string;
+	/** Accessible name of the tabs, and of the only tab when there is no `language`. */
+	code: string;
+	/** Accessible name of the expand button. */
+	expand: string;
+	/** Text of the button that shows the rest of the code. */
+	showMore: string;
+	/** Text of the button that hides it again. */
+	showLess: string;
+	/** Read before a highlighted block of lines. */
+	highlightedLine: string;
 }
 
 export interface CodeSnippetProps {
@@ -49,6 +66,8 @@ export interface CodeSnippetProps {
 	maxHeight?: number;
 	/** Con él, aparece el botón de ampliar junto al de copiar y se llama al pulsarlo. Qué amplía lo decide quien lo usa. */
 	onExpand?: () => void;
+	/** Textos que trae el componente, para sustituirlos. */
+	labels?: Partial<CodeSnippetLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -120,11 +139,23 @@ export function CodeSnippet({
 	variant = "horizontal",
 	maxHeight,
 	onExpand,
+	labels,
 	className,
 }: CodeSnippetProps) {
+	const m = useMessages();
+	const l: CodeSnippetLabels = {
+		copy: m.copyCode,
+		copied: m.copied,
+		code: m.code,
+		expand: m.expandCode,
+		showMore: m.showMoreCode,
+		showLess: m.showLessCode,
+		highlightedLine: m.highlightedLine,
+		...labels,
+	};
 	const vertical = variant === "vertical";
 	const lineNumbers = lineNumbersProp ?? !vertical;
-	const list = tabs ?? [{ label: language ?? defaultStrings.code, code: code ?? "" }];
+	const list = tabs ?? [{ label: language ?? l.code, code: code ?? "" }];
 	const [index, setIndex] = useState(0);
 	const [copied, setCopied] = useState(false);
 	const [expanded, setExpanded] = useState(false);
@@ -175,7 +206,7 @@ export function CodeSnippet({
 		<button
 			type="button"
 			onClick={(e) => void copy(e.currentTarget)}
-			aria-label={copied ? defaultStrings.copied : defaultStrings.copyCode}
+			aria-label={copied ? l.copied : l.copy}
 			className={cx(position, buttonBase)}
 		>
 			<DynIcon icon={copied ? Check : Copy01} size={16} />
@@ -185,7 +216,7 @@ export function CodeSnippet({
 	const tablist = multi ? (
 		<div
 			role="tablist"
-			aria-label={defaultStrings.code}
+			aria-label={l.code}
 			className={
 				vertical
 					? "flex flex-1 items-start"
@@ -234,7 +265,7 @@ export function CodeSnippet({
 				onClick={() => setExpanded(!expanded)}
 				className="inline-flex cursor-pointer items-center rounded-lg border-0 bg-primary px-3 py-2 font-body text-sm font-semibold text-secondary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)] hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"
 			>
-				{expanded ? defaultStrings.showLessCode : defaultStrings.showMoreCode}
+				{expanded ? l.showLess : l.showMore}
 			</button>
 		</div>
 	) : null;
@@ -285,9 +316,7 @@ export function CodeSnippet({
 												)}
 											>
 												{marked.has(i) ? null : (
-													<span className="sr-only">
-														{defaultStrings.highlightedLine}
-													</span>
+													<span className="sr-only">{l.highlightedLine}</span>
 												)}
 												{nodes}
 											</span>
@@ -305,7 +334,7 @@ export function CodeSnippet({
 				<button
 					type="button"
 					onClick={onExpand}
-					aria-label={defaultStrings.expandCode}
+					aria-label={l.expand}
 					className={cx(
 						vertical ? "absolute top-2 right-10" : "absolute top-3 right-11",
 						buttonBase,
@@ -315,7 +344,7 @@ export function CodeSnippet({
 				</button>
 			) : null}
 			<span className="sr-only" aria-live="polite">
-				{copied ? defaultStrings.copied : ""}
+				{copied ? l.copied : ""}
 			</span>
 		</div>
 	);

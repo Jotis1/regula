@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { keyText, stableKeys, streamGrid, TABULAR } from "../internal/stream.js";
 import { StreamStage } from "../internal/stream-stage.js";
+import { es } from "../messages/es.js";
 
 export interface ChannelBannerSlot {
 	/** The day of the week. */
@@ -48,16 +49,16 @@ export function ChannelBanner({
 			<div aria-hidden="true" className="pointer-events-none absolute inset-0" style={GRID} />
 			<div className="absolute top-0 bottom-0 left-[120px] flex w-[560px] flex-col justify-center gap-3">
 				<span className="text-xl leading-7 font-medium text-tertiary">
-					{eyebrow ?? "Directos en Twitch"}
+					{eyebrow ?? es.channelEyebrow}
 				</span>
 				<h2 className="m-0 font-display text-[96px] leading-[1.04] font-semibold tracking-[-0.02em] wrap-anywhere text-primary">
-					{name ?? "Tu canal"}
+					{name ?? es.yourChannel}
 				</h2>
 				{tagline ? <p className="m-0 text-[28px] leading-10 text-tertiary">{tagline}</p> : null}
 			</div>
 			{schedule?.length ? (
 				<ul
-					aria-label={scheduleLabel ?? "Horario de directos"}
+					aria-label={scheduleLabel ?? es.streamSchedule}
 					className="absolute top-1/2 right-[120px] m-0 w-[300px] -translate-y-1/2 list-none overflow-hidden rounded-xl border-2 border-secondary bg-primary_alt p-0"
 				>
 					{schedule.map((r, i) => (

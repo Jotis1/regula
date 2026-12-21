@@ -4,7 +4,6 @@ import { ChevronDown, ChevronUp, LogOut01, Menu01, SearchLg, Star01, XClose } fr
 import { type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
-import { defaultStrings } from "../messages/es.js";
 import { Avatar } from "./Avatar.js";
 import { AvatarLabel, type AvatarLabelProps } from "./AvatarLabel.js";
 import { Badge } from "./Badge.js";
@@ -15,6 +14,7 @@ import { Input } from "./Input.js";
 import { Kbd } from "./Kbd.js";
 import { ProgressBar } from "./ProgressBar.js";
 import { ProgressCircle } from "./ProgressCircle.js";
+import { useMessages } from "./RegulaMessages.js";
 import { Tooltip } from "./Tooltip.js";
 
 export interface SidebarNavItem {
@@ -319,10 +319,11 @@ function NavList({ items, slim, native, tiered, labelledBy }: NavListProps) {
 
 /** La ficha del usuario de `slim`: solo el avatar, con el nombre para lectores. */
 function SlimUser({ user }: { user: AvatarLabelProps }) {
+	const m = useMessages();
 	const { name, supporting: _supporting, size: _size, ...avatar } = user;
 	return (
 		<span className="relative flex">
-			<Avatar size="md" status="online" {...avatar} />
+			<Avatar size="md" status="online" statusLabel={m.online} {...avatar} />
 			<span className="sr-only">{name}</span>
 		</span>
 	);
@@ -347,11 +348,12 @@ export function SidebarNav({
 	labels,
 	className,
 }: SidebarNavProps) {
+	const m = useMessages();
 	const t = {
-		nav: defaultStrings.mainNav,
-		search: defaultStrings.search,
-		logout: defaultStrings.logout,
-		menu: defaultStrings.openMenu,
+		nav: m.mainNav,
+		search: m.search,
+		logout: m.logout,
+		menu: m.openMenu,
 		...labels,
 	};
 	const slim = type === "slim";
@@ -575,6 +577,7 @@ interface CardBase {
 }
 
 function Card({ onClose, closeLabel, outline, className, children }: CardBase & { children: ReactNode }) {
+	const m = useMessages();
 	return (
 		<div
 			className={cx(
@@ -586,7 +589,7 @@ function Card({ onClose, closeLabel, outline, className, children }: CardBase & 
 			{onClose ? (
 				<CloseButton
 					size="sm"
-					label={closeLabel ?? defaultStrings.closeNotice}
+					label={closeLabel ?? m.closeNotice}
 					onClick={onClose}
 					className="absolute right-1 top-1"
 				/>

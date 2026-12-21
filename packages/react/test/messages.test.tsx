@@ -1,9 +1,14 @@
 import { render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { RegulaMessages, useLabels } from "../src/components/RegulaMessages.js";
-import { messagesOf } from "../src/internal/messages.js";
+import { CalendarView } from "../src/components/CalendarView.js";
+import { ColorPicker } from "../src/components/ColorPicker.js";
+import { Modal } from "../src/components/Modal.js";
+import { MultiSelect } from "../src/components/MultiSelect.js";
+import { Pagination } from "../src/components/Pagination.js";
+import { RegulaMessages } from "../src/components/RegulaMessages.js";
+import { Spinner } from "../src/components/Spinner.js";
 import { plural } from "../src/internal/plural.js";
-import { es, type Messages } from "../src/messages/es.js";
+import { es } from "../src/messages/es.js";
 
 it("plural elige la forma del idioma y formatea el número", () => {
 	const votes = { one: "# voto", other: "# votos", many: "# de votos" };
@@ -34,37 +39,73 @@ it("los recuentos que llegan ya formateados siguen valiendo", () => {
 	expect(es.pollVotes("1.284")).toBe("1.284 votos");
 });
 
-function Close({ label, labels }: { label?: string; labels?: Partial<Messages> }) {
-	const t = useLabels(labels);
-	return <button type="button">{label ?? t.close}</button>;
-}
+const names = () => screen.getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent);
 
-it("sin proveedor, en español; con él, sus textos; labels manda sobre él, y la prop suelta sobre todo", () => {
-	render(
-		<>
-			<Close />
-			<RegulaMessages messages={{ close: "Close" }}>
-				<Close />
-				<Close labels={{ close: "Shut" }} />
-				<Close label="X" labels={{ close: "Shut" }} />
-			</RegulaMessages>
-		</>,
+it("un Modal bajo el proveedor nombra su X con el texto del proveedor; sin él, en español", () => {
+	const { rerender } = render(<Modal title="Borrar" onClose={() => {}} contained />);
+	expect(names()).toEqual(["Cerrar"]);
+	rerender(
+		<RegulaMessages messages={{ close: "Close" }}>
+			<Modal title="Borrar" onClose={() => {}} contained />
+		</RegulaMessages>,
 	);
-	expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Cerrar", "Close", "Shut", "X"]);
+	expect(names()).toEqual(["Close"]);
 });
 
-it("un proveedor dentro de otro conserva lo que no cambia", () => {
+it("labels manda sobre el proveedor, y lo que no trae sigue siendo del proveedor", () => {
 	render(
-		<RegulaMessages messages={{ close: "Close" }}>
-			<RegulaMessages messages={{ next: "Next" }}>
-				<Close />
+		<RegulaMessages messages={{ previous: "Previous", next: "Next" }}>
+			<Pagination type="page-default" total={3} labels={{ previous: "Atrás" }} />
+		</RegulaMessages>,
+	);
+	expect(names()).toContain("Atrás");
+	expect(names()).toContain("Next");
+	expect(names()).not.toContain("Previous");
+});
+
+it("la prop suelta manda sobre el proveedor", () => {
+	render(
+		<RegulaMessages messages={{ selectedCount: (n) => `${n} chosen`, search: "Search" }}>
+			<MultiSelect
+				label="Color"
+				options={["Rojo"]}
+				defaultValue={["Rojo"]}
+				searchLabel="Busca"
+				defaultOpen
+			/>
+		</RegulaMessages>,
+	);
+	expect(screen.getByText("1 chosen")).toBeTruthy();
+	expect(screen.getByLabelText("Busca")).toBeTruthy();
+});
+
+it("en un grupo basta con las claves que cambian, y un proveedor dentro de otro conserva el resto", () => {
+	render(
+		<RegulaMessages messages={{ colorPicker: { solid: "Solid" } }}>
+			<RegulaMessages messages={{ colorPicker: { gradient: "Gradient" } }}>
+				<ColorPicker type="solid" />
 			</RegulaMessages>
 		</RegulaMessages>,
 	);
-	expect(screen.getByRole("button").textContent).toBe("Close");
+	expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Solid", "Gradient", "Imagen"]);
 });
 
-it("en el servidor, messagesOf pone labels sobre es", () => {
-	expect(messagesOf({ loading: "Loading…" }).loading).toBe("Loading…");
-	expect(messagesOf().loading).toBe("Cargando…");
+it("locale cambia también las fechas del calendario", () => {
+	render(
+		<RegulaMessages messages={{ locale: "en-GB", today: "Today" }}>
+			<CalendarView events={[]} today={new Date(2026, 9, 5)} />
+		</RegulaMessages>,
+	);
+	expect(screen.getByRole("heading").textContent).toBe("October 2026");
+	expect(screen.getByRole("button", { name: "Today" })).toBeTruthy();
+});
+
+it("un Server Component no ve el proveedor: sus textos cambian con labels", () => {
+	render(
+		<RegulaMessages messages={{ loading: "Loading…" }}>
+			<Spinner label={false} />
+			<Spinner label={false} labels={{ loading: "Loading…" }} />
+		</RegulaMessages>,
+	);
+	expect(screen.getAllByRole("status").map((s) => s.textContent)).toEqual(["Cargando…", "Loading…"]);
 });

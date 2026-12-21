@@ -2,7 +2,7 @@ import { VolumeMax } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { STREAM_ROOT } from "../internal/stream.js";
-import { defaultStrings } from "../messages/es.js";
+import { es } from "../messages/es.js";
 
 export interface NowPlayingLabels {
 	/** @default "Suena ahora" */
@@ -44,9 +44,9 @@ export function NowPlaying({
 	className,
 }: NowPlayingProps) {
 	const t: NowPlayingLabels = {
-		playing: defaultStrings.nowPlaying,
-		paused: defaultStrings.paused,
-		progress: defaultStrings.songProgress,
+		playing: es.nowPlaying,
+		paused: es.paused,
+		progress: es.songProgress,
 		...labels,
 	};
 	const pct = progress == null ? null : Math.min(100, Math.max(0, progress * 100));
