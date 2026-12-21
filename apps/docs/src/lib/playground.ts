@@ -567,7 +567,8 @@ export function jsxLines(
 		if (prop) lines[prop] = Array.from({ length: count }, (_, k) => at + k);
 		at += count;
 	});
-	const open = `<${name}\n${attrs.map((a) => `\t${a}`).join("\n")}\n`;
+	// Sin props, la etiqueta se cierra en su línea: `<ToastProvider>` y no `<ToastProvider` con una línea vacía
+	const open = attrs.length ? `<${name}\n${attrs.map((a) => `\t${a}`).join("\n")}\n` : `<${name}`;
 	if (children === undefined) return { code: `${open}/>`, lines };
 	lines.children = Array.from({ length: children.split("\n").length }, (_, k) => at + 1 + k);
 	return { code: `${open}>\n\t${children}\n</${name}>`, lines };
