@@ -26,14 +26,12 @@ const fit = { box: SHOWCASE_BOX, fill: SHOWCASE_FILL, scale: SHOWCASE_SCALE };
 		<meta charset="utf-8" />
 		<meta name="robots" content="noindex" />
 		<title>{name} - captura de la card</title>
-		<script is:inline>
-			if (new URLSearchParams(location.search).get("theme") === "dark") document.documentElement.classList.add("dark-mode");
-		</script>
 	</head>
 	<body class="m-0 bg-primary font-body text-primary antialiased">
 		<TransparencyGrid
 			id="stage"
 			data-showcase={name}
+			data-fit={JSON.stringify(fit)}
 			className="relative overflow-hidden"
 			style={{ width: SHOWCASE_BOX.width, height: SHOWCASE_BOX.height }}
 		>
@@ -45,11 +43,14 @@ const fit = { box: SHOWCASE_BOX, fill: SHOWCASE_FILL, scale: SHOWCASE_SCALE };
 				<ShowcaseOf name={name} />
 			</div>
 		</TransparencyGrid>
-		<script is:inline define:vars={{ fit }}>
+		<!-- Script de Astro (un fichero aparte que la CSP admite) y no is:inline, que aquí la CSP bloquea: recibe `fit` por data-fit -->
+		<script>
+			if (new URLSearchParams(location.search).get("theme") === "dark") document.documentElement.classList.add("dark-mode");
 			// La muestra tiene el tamaño que quiso su autor, y a veces pinta fuera de su caja: se mide la unión de todo lo que
 			// pinta, se agranda o se encoge hasta ocupar una parte del marco y se centra. La misma cuenta que `fitScale`.
-			const stage = document.getElementById("stage");
-			const holder = document.getElementById("holder");
+			const stage = document.getElementById("stage") as HTMLElement;
+			const fit = JSON.parse(stage.dataset.fit ?? "{}");
+			const holder = document.getElementById("holder") as HTMLElement;
 			function place() {
 				holder.style.transform = "none";
 				const origin = holder.getBoundingClientRect();
