@@ -1,0 +1,117 @@
+prefix: STA
+title: Sombras y estados
+description: Qué altura tiene cada pieza y cómo cambia al pasar el ratón, al deshabilitarse y con el foco.
+order: 14
+rules:
+    - id: STA-001
+      title: La sombra dice a qué altura está cada cosa
+      level: must
+      appliesTo: all
+      statement: >-
+          `shadow-xs` en campos; `shadow-xs-skeuomorphic` en botones e iconos destacados; `shadow-sm` en el mando del
+          toggle; `shadow-lg` en menús, tooltips y notificaciones; `shadow-xl` en modales. Son las mismas en claro y en
+          oscuro.
+      rationale: >-
+          La profundidad es sutil y tiene significado. La sombra mínima de un botón, con su borde interior, basta para que
+          parezca pulsable. En oscuro las sombras casi no se ven, y separan el fondo (COL-003) y los bordes.
+      examples:
+          good:
+              - caption: "`shadow-xs-skeuomorphic` en los botones: lo justo para parecer pulsables."
+                visual: button-shadow
+          bad:
+              - caption: "`shadow-xl` es de los modales. Un botón no flota."
+                visual: floating-buttons
+      verification:
+          kind: review
+          review: Que cada pieza lleve la sombra de su altura y que nadie la cambie con `className`.
+
+    - id: STA-002
+      title: El hover sube un escalón y lo deshabilitado baja al 50 %
+      level: must
+      appliesTo: all
+      statement: >-
+          Al pasar el ratón, el fondo cambia un escalón (de `bg-primary` a `bg-primary_hover`) o el texto pasa a su
+          `_hover`. Lo deshabilitado lleva un 50 % de opacidad en todo el control, sin cambiar de color.
+      rationale: >-
+          Con la misma señal en todos los controles, se reconoce sin pensar. Un control que cambia de color al
+          deshabilitarse parece otra acción.
+      examples:
+          good:
+              - caption: El mismo botón, activo y deshabilitado al 50 % de opacidad.
+                visual: half-opacity
+          bad:
+              - caption: El segundo está deshabilitado, pero parece un botón secundario.
+                visual: disabled-recolored
+      verification:
+          kind: review
+          review: Pasar el ratón por lo nuevo y mirar sus controles deshabilitados.
+
+    - id: STA-003
+      title: Sin animaciones decorativas
+      level: must
+      appliesTo: all
+      statement: >-
+          Nada se mueve por adorno. Las transiciones duran de 100 a 150 ms y son de color, o del mando del toggle. En un
+          directo vale lo que dice STM-003.
+      rationale: >-
+          Una animación que no informa distrae y hace esperar. Por debajo de 150 ms el cambio se nota y no se espera.
+      examples:
+          good:
+              - caption: Una transición corta de color
+                lang: tsx
+                code: |-
+                    <a className="transition-colors duration-100 hover:text-primary" href="/gastos">Gastos</a>
+          bad:
+              - caption: Un icono que rebota sin parar
+                lang: tsx
+                code: |-
+                    <Bell01 className="animate-bounce" />
+      verification:
+          kind: review
+          review: Que cada animación nueva informe de algo y que las transiciones no pasen de 150 ms.
+
+    - id: STA-004
+      title: El fondo de un modal es un velo con desenfoque
+      level: must
+      appliesTo: all
+      statement: >-
+          Detrás de un modal va `bg-overlay` al 70 % con `backdrop-blur-lg` (16 px). `Modal` ya lo pone.
+      rationale: >-
+          El velo dice que la página espera. Sin él, el modal compite con lo que tiene detrás y no se sabe qué se puede
+          pulsar.
+      examples:
+          good:
+              - caption: El velo al 70 % con desenfoque deja el modal solo.
+                visual: modal-backdrop
+          bad:
+              - caption: Sin velo, el texto de la página se mezcla con el modal.
+                visual: no-backdrop
+      verification:
+          kind: review
+          review: Que lo que se abre sobre la página use `Modal` o `Slideout`, o el mismo velo.
+
+    - id: STA-005
+      title: El foco lleva el anillo del sistema
+      level: must
+      appliesTo: all
+      statement: >-
+          El foco se ve con `focus-ring-shadow`: un hueco de 2 px en `bg-primary` y un anillo de 4 px en `focus-ring`. En
+          un control con error, `focus-ring-error-shadow`. En Tailwind, `shadow-focus-ring` y `shadow-focus-ring-error`. No
+          se quita el contorno sin poner el anillo.
+      rationale: >-
+          Quien usa el teclado sabe dónde está por el foco. El hueco lo separa del control, así que se ve también sobre un
+          botón de marca.
+      examples:
+          good:
+              - caption: El contorno del navegador se cambia por el anillo
+                lang: tsx
+                code: |-
+                    <a className="rounded-sm focus-visible:shadow-focus-ring focus-visible:outline-none" href="/">Inicio</a>
+          bad:
+              - caption: El contorno se quita y no queda nada
+                lang: tsx
+                code: |-
+                    <a className="outline-none" href="/">Inicio</a>
+      verification:
+          kind: review
+          review: Recorrer lo nuevo con el tabulador y comprobar que el anillo se ve en cada parada.

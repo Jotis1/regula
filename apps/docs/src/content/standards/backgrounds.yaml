@@ -1,0 +1,75 @@
+prefix: BKG
+title: Fondos
+description: Patrones, trazos a mano y maquetas. Funcionan mientras son pocos y no estorban al trabajo.
+order: 16
+rules:
+    - id: BKG-001
+      title: Un patrón de fondo va detrás de una cabecera, un estado vacío o una bienvenida
+      level: must
+      appliesTo: all
+      statement: >-
+          `BackgroundPattern` (rejilla, puntos, casillas, círculos o cuadrados) se usa solo detrás de cabeceras, estados
+          vacíos y bienvenidas, y siempre con su máscara de desvanecido. Lo mismo vale para las texturas de
+          `@jotis-me/assets/patterns`.
+      rationale: >-
+          Detrás de un título, el patrón da ambiente. Detrás de datos es ruido. Sin máscara se corta en seco y parece un
+          fallo.
+      examples:
+          good:
+              - caption: Rejilla de puntos detrás de una bienvenida, desvanecida hacia los bordes.
+                visual: pattern-behind-header
+          bad:
+              - caption: La misma rejilla, sin máscara y detrás de una lista de gastos.
+                visual: pattern-behind-data
+      verification:
+          kind: review
+          review: Que detrás de datos o formularios no haya patrón y que los demás lleven máscara.
+
+    - id: BKG-002
+      title: Trazos a mano, uno o dos, nunca en pantallas de trabajo
+      level: must
+      appliesTo: all
+      statement: >-
+          Los trazos de `@jotis-me/assets/hand-drawn` (subrayados, círculos, flechas y acentos) van uno o dos por vista, y
+          nunca en una pantalla de trabajo. Se ponen en línea dentro de un texto en `text-primary`, para que su tinta
+          cambie con el tema.
+      rationale: >-
+          Un trazo a mano llama mucho la atención. En una bienvenida se agradece; en una tabla que se mira cada día, cansa.
+      examples:
+          good:
+              - caption: Un subrayado en una bienvenida.
+                visual: one-stroke
+          bad:
+              - caption: Un subrayado en cada fila de una lista de trabajo.
+                visual: strokes-at-work
+      verification:
+          kind: review
+          review: Contar los trazos de cada vista y que no haya ninguno en las pantallas de trabajo.
+
+    - id: BKG-003
+      title: Dentro de una maqueta van componentes reales
+      level: must
+      appliesTo: all
+      statement: >-
+          Las maquetas (`BrowserFrame`, `CreditCard`) son para bienvenidas, documentación y presentaciones. Dentro del
+          marco van componentes reales, no una captura.
+      rationale: >-
+          Una captura se queda vieja con el siguiente cambio, no sigue el tema y se ve borrosa en pantallas densas.
+      examples:
+          good:
+              - caption: La pantalla dentro del marco es la de verdad
+                lang: tsx
+                code: |-
+                    <BrowserFrame url="pecunia.jotis.me">
+                      <ExpensesTable rows={sample} />
+                    </BrowserFrame>
+          bad:
+              - caption: Una captura, que se queda vieja y no sigue el tema
+                lang: tsx
+                code: |-
+                    <BrowserFrame url="pecunia.jotis.me">
+                      <img src="/captura.png" alt="Pantalla de gastos" />
+                    </BrowserFrame>
+      verification:
+          kind: review
+          review: Que ninguna maqueta lleve dentro una imagen de la interfaz.

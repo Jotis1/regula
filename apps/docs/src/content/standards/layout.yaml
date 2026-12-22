@@ -1,0 +1,120 @@
+prefix: LAY
+title: Espaciado
+description: Espacios, radios y anchos. Todos salen de su escala y cada pieza tiene los suyos.
+order: 13
+rules:
+    - id: LAY-001
+      title: Los espacios salen de la escala
+      level: must
+      appliesTo: all
+      statement: >-
+          Márgenes, rellenos y separaciones usan la escala de espaciado, de `spacing-xxs` (2) a `spacing-11xl` (160), o
+          su clase de Tailwind (`gap-4`). No se escriben píxeles a mano.
+      rationale: >-
+          Con pocos valores, lo que está a la misma distancia se ve a la misma distancia. Un 13 junto a un 16 no parece
+          una decisión: parece un fallo.
+      examples:
+          good:
+              - caption: Una separación de la escala, 16 px
+                lang: tsx
+                code: |-
+                    <div className="flex flex-col gap-4">{fields}</div>
+          bad:
+              - caption: Una separación inventada
+                lang: tsx
+                code: |-
+                    <div className="flex flex-col gap-[13px]">{fields}</div>
+      verification:
+          kind: review
+          review: Que lo nuevo no lleve espacios en píxeles entre corchetes ni en `style`.
+
+    - id: LAY-002
+      title: Los espacios habituales son 8, 16, 24 y 32
+      level: should
+      appliesTo: all
+      statement: >-
+          Dentro de un control, `spacing-md` (8). Entre campos, `spacing-xl` (16). De relleno en tarjetas y modales,
+          `spacing-3xl` (24). De margen de página en escritorio, `spacing-4xl` (32).
+      rationale: >-
+          El espacio dice qué va con qué: una etiqueta tiene que estar más cerca de su campo que del campo de arriba.
+      examples:
+          good:
+              - caption: "`spacing-xl` (16) entre campos."
+                visual: fields-apart
+          bad:
+              - caption: Con 4 px entre campos, la etiqueta de uno se pega al de arriba.
+                visual: fields-stuck
+      verification:
+          kind: review
+          review: Que cada etiqueta quede más cerca de su campo que del anterior y que los rellenos sean los habituales.
+
+    - id: LAY-003
+      title: El ancho de la página lo pone Container
+      level: must
+      appliesTo: app
+      statement: >-
+          El contenido de una página va dentro de `Container`, que aplica el ancho máximo (1280) y el margen lateral: 16
+          en móvil y 32 desde `lg`.
+      rationale: >-
+          Con el mismo contenedor, la cabecera, el contenido y el pie quedan alineados en todas las páginas y en todas las
+          apps.
+      examples:
+          good:
+              - caption: El contenedor pone el ancho y los márgenes
+                lang: tsx
+                code: |-
+                    <Container as="main">{children}</Container>
+          bad:
+              - caption: Un ancho propio, que no coincide con el de la cabecera
+                lang: tsx
+                code: |-
+                    <main className="mx-auto max-w-[1200px] px-5">{children}</main>
+      verification:
+          kind: review
+          review: Que las páginas nuevas usen `Container` y no un ancho propio.
+
+    - id: LAY-004
+      title: El radio lo decide la pieza
+      level: must
+      appliesTo: all
+      statement: >-
+          `radius-md` (6) en badges, etiquetas, pestañas e ítems de menú; `radius-lg` (8) en botones, campos y tooltips;
+          `radius-xl` (12) en tarjetas, alertas y tablas; `radius-2xl` (16) en modales; `radius-full` en pills, avatares y
+          toggles. En Tailwind se llaman igual: `rounded-lg`.
+      rationale: >-
+          El radio crece con el tamaño de la pieza, y así lo de dentro encaja con lo de fuera. Un botón con forma de pill
+          se confunde con una etiqueta.
+      examples:
+          good:
+              - caption: "`radius-lg` (8) en los botones."
+                visual: control-radius
+          bad:
+              - caption: "`radius-full` es de pills, avatares y toggles, no de botones."
+                visual: pill-buttons
+      verification:
+          kind: review
+          review: Que ningún componente cambie de radio con `className` y que lo nuevo use el de su tipo.
+
+    - id: LAY-005
+      title: Modales de 480 y paneles de 320
+      level: should
+      appliesTo: all
+      statement: >-
+          Un modal mide `width-sm` (480), que es lo que trae `Modal`. Un panel estrecho, `width-xxs` (320). Otro ancho
+          necesita un motivo, como una tabla dentro.
+      rationale: >-
+          Un modal es una decisión corta. Si no cabe en 480, suele ser una página.
+      examples:
+          good:
+              - caption: El modal, con su ancho de serie
+                lang: tsx
+                code: |-
+                    <Modal title="¿Eliminar el gasto?" actions={actions} onClose={close} />
+          bad:
+              - caption: Un formulario entero metido en un modal de 1100 px
+                lang: tsx
+                code: |-
+                    <Modal title="Nuevo cliente" width={1100} onClose={close}>{longForm}</Modal>
+      verification:
+          kind: review
+          review: Que un modal o un panel con otro ancho diga por qué en la PR.

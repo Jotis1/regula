@@ -1,0 +1,64 @@
+prefix: CMP
+title: Componentes
+description: Reglas que valen para varias pantallas a la vez. Lo propio de cada componente está en su ficha.
+order: 20
+rules:
+    - id: CMP-001
+      title: Una acción principal por vista
+      level: must
+      appliesTo: all
+      statement: >-
+          Cada vista y cada modal tiene como mucho un `Button` `primary`. El resto, `secondary` o `tertiary`.
+      rationale: >-
+          El botón primario dice «esto es lo que has venido a hacer». Con dos, hay que pararse a decidir cuál.
+      examples:
+          good:
+              - caption: "Un `primary` y lo demás en `secondary`."
+                visual: one-primary
+          bad:
+              - caption: Con dos primarios juntos, ninguno es la acción principal.
+                visual: two-primaries
+      verification:
+          kind: review
+          review: Contar los botones `primary` de cada vista y de cada modal.
+
+    - id: CMP-002
+      title: Una tabla enseña datos y nada más
+      level: must
+      appliesTo: all
+      statement: >-
+          Las tablas van sin adornos: una sola columna principal, la primera, y separadores finos en `border-secondary`. Las
+          cifras, a la derecha.
+      rationale: >-
+          En una tabla se busca y se compara. Los bordes y los fondos de color compiten con los datos, y con todo en negrita
+          no se sabe por dónde empezar a leer.
+      examples:
+          good:
+              - caption: Una columna principal y líneas finas.
+                visual: minimal-table
+          bad:
+              - caption: Todo en negrita, con bordes de marca y filas de colores.
+                visual: decorated-table
+      verification:
+          kind: review
+          review: Que haya una sola columna `primary` y ningún adorno que no sea un dato.
+
+    - id: CMP-003
+      title: Un banner a la vez
+      level: must
+      appliesTo: all
+      statement: >-
+          Un `Banner` es un aviso para toda la app, flotante o a lo ancho, en tema neutro o de marca. Se enseña uno a la vez:
+          si hay dos avisos, va el más importante.
+      rationale: >-
+          Dos banners empujan el contenido hacia abajo y se cierran sin leer.
+      examples:
+          good:
+              - caption: Un solo aviso.
+                visual: one-banner
+          bad:
+              - caption: Con dos banners a la vez, ninguno es el aviso.
+                visual: two-banners
+      verification:
+          kind: review
+          review: Que la app no pueda enseñar dos banners a la vez.

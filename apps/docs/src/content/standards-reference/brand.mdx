@@ -1,0 +1,54 @@
+---
+---
+
+## Las apps de la suite
+
+El componente es `AppIcon`; los SVG, con el favicon y los iconos de PWA, están en el grupo App icons de `@jotis-me/assets`.
+
+| App      | Letras | Tono      |
+| -------- | ------ | --------- |
+| Ornatus  | Or     | `indigo`  |
+| Vinculum | Vi     | `sky`     |
+| Pecunia  | Pe     | `emerald` |
+| Emptor   | Em     | `orange`  |
+| Regula   | Re     | `fuchsia` |
+| Scaena   | Sc     | `lime`    |
+
+## Construcción del icono
+
+Tres rasgos, siempre juntos, sobre el lado L:
+
+- **Esquina.** Tres esquinas con radio del 22,5 % del lado y la inferior izquierda casi recta (6/128). Es la silueta de la familia y no depende del color.
+- **Dos tonos.** La mayúscula en el tono claro y la minúscula en el medio.
+- **Virgulilla.** Una tilde (~) centrada bajo las letras, del tono medio. Es simétrica respecto a su centro: sube a la izquierda y baja a la derecha, a partes iguales. Tiene siempre el mismo tamaño, sea cual sea el nombre. Es además un guiño al castellano, la ñ de la marca.
+
+Las letras y sus medidas:
+
+- Bricolage Grotesque SemiBold (600), tamaño óptico 14, cuerpo al 47 % de L e interletrado del -3 %.
+- Horizontal: centrado por la caja de avance, incluido el interletrado final.
+- Vertical: línea base al 62,5 % de L con virgulilla y al 66,4 % sin ella. La virgulilla va 11/128 por debajo de la línea base, mide 40/128 de largo, con trazo de 3,6/128 de extremos redondos y una amplitud de unos 3/128.
+- En los SVG las letras van en curvas: no dependen de la fuente instalada.
+
+## Variantes del icono
+
+El tono T es de la paleta v4 de Tailwind.
+
+| Variante  | Fondo                       | Mayúscula / minúscula / virgulilla     | Uso                                                                |
+| --------- | --------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| Principal | `T-950`                     | `T-300` / `T-500` / `T-500`            | El icono de la app, en claro y en oscuro                           |
+| Sólido    | `T-600`                     | blanco / blanco / sin virgulilla       | Favicon y tamaños pequeños: el 950 se empasta en pestañas oscuras  |
+| Claro     | `T-50` + borde 1 px `T-200` | `T-800` / `T-600` / `T-600`            | Dentro de la interfaz clara                                        |
+| Mono      | `neutral-950`               | blanco / `neutral-400` / `neutral-400` | Un solo color, sobre fondo claro (en oscuro se funde)              |
+
+- La virgulilla solo se dibuja desde 32 px; por debajo quedan la esquina y los dos tonos. Por debajo de 20 px, si no pasas `variant`, sale `solid`.
+- **PWA.** El icono `maskable` va a sangre, sin radio ni esquina, con la variante principal, y las letras y la virgulilla caen dentro de la zona segura. En el manifest, `any` es el principal y `maskable`, el maskable. `apple-touch-icon` es el maskable a 180 px.
+- Esta web es una interfaz clara: su cabecera lleva el icono de Regula en la variante Claro en el tema claro, y la principal en el oscuro.
+
+## Contraste de los iconos
+
+| Icono              | 300 sobre 950 | 500 sobre 950 | Blanco sobre 600 | 800 sobre 50 |
+| ------------------ | ------------- | ------------- | ---------------- | ------------ |
+| Regula (`fuchsia`) | 8,4:1         | 4,2:1         | 4,7:1            | 7,8:1        |
+| Scaena (`lime`)    | 11,3:1        | 7,5:1         | 3,1:1            | 6,8:1        |
+
+El mínimo del icono es 3:1. Son tonos de la paleta de Tailwind, así que no necesitan variables propias en `theme.css`.

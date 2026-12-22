@@ -1,0 +1,173 @@
+prefix: PRT
+title: Documentos y PDF
+description: Recibos, informes y manuales que se imprimen o se envían en PDF.
+order: 19
+rules:
+    - id: PRT-001
+      title: A4 en vertical, con márgenes de 20 mm
+      level: must
+      appliesTo: app
+      statement: >-
+          Un documento es un A4 en vertical, a una columna y con márgenes de 20 mm. Si tiene más de una página, el número
+          («Página 2 de 5») va abajo a la derecha, a 10 mm del borde.
+      rationale: >-
+          Es el papel de cualquier impresora en España. Con menos margen, algunas cortan el texto, y sin número no se sabe si
+          falta una hoja.
+      examples:
+          good:
+              - caption: El tamaño y el margen, en la hoja de estilos de impresión
+                lang: css
+                code: |-
+                    @page {
+                      size: A4;
+                      margin: 20mm;
+                    }
+          bad:
+              - caption: Sin tamaño ni margen, cada navegador pone los suyos
+                lang: css
+                code: |-
+                    @media print {
+                      body { padding: 0; }
+                    }
+      verification:
+          kind: review
+          review: Abrir el PDF y comprobar el tamaño, los márgenes y el número de página.
+
+    - id: PRT-002
+      title: Nada por debajo de 9 pt
+      level: must
+      appliesTo: app
+      statement: >-
+          Los tamaños son los de la escala tipográfica pasados a puntos: 1 px son 0,75 pt. El más pequeño es `text-xs`, que
+          son 9 pt.
+      rationale: >-
+          En papel no se puede ampliar. Por debajo de 9 pt, mucha gente necesita una lupa.
+      examples:
+          good:
+              - caption: Las notas, a 9 pt
+                lang: tsx
+                code: |-
+                    <Text style={{ fontSize: 9 }}>IVA incluido.</Text>
+          bad:
+              - caption: La letra pequeña, demasiado pequeña
+                lang: tsx
+                code: |-
+                    <Text style={{ fontSize: 6.5 }}>IVA incluido.</Text>
+      verification:
+          kind: review
+          review: Imprimir una página y leer la letra más pequeña sin acercarse.
+
+    - id: PRT-003
+      title: Los colores son los del tema claro
+      level: must
+      appliesTo: app
+      statement: >-
+          Un documento usa siempre los valores del tema claro, aunque la app esté en oscuro. Títulos y cifras en
+          `text-primary`, texto en `text-secondary` y notas en `text-tertiary`. La marca, solo en el logo.
+      rationale: >-
+          El papel es blanco. Un PDF generado con el tema oscuro sale con texto gris claro que no se lee.
+      examples:
+          good:
+              - caption: El valor claro del token, pase lo que pase con el tema
+                lang: tsx
+                code: |-
+                    <Text style={{ color: colors["text-secondary"].light }}>Cuota de marzo</Text>
+          bad:
+              - caption: El color depende del tema de quien lo descarga
+                lang: tsx
+                code: |-
+                    <Text style={{ color: colors["text-secondary"][theme] }}>Cuota de marzo</Text>
+      verification:
+          kind: review
+          review: Generar el documento con la app en oscuro y comprobar que sale igual.
+
+    - id: PRT-004
+      title: Fondo blanco, sin sombras ni tarjetas
+      level: must
+      appliesTo: app
+      statement: >-
+          El fondo es blanco, sin sombras, tarjetas ni fondos de adorno. Para separar, espacio o una línea de 0,75 pt en
+          `border-secondary`.
+      rationale: >-
+          Un documento se lee muchas veces en blanco y negro. El color y las cajas de la pantalla ahí sobran: gastan tinta y
+          se quedan en manchas grises.
+      examples:
+          good:
+              - caption: Texto oscuro sobre blanco y una línea fina para separar.
+                visual: ink-on-white
+          bad:
+              - caption: Un fondo de color gasta tinta y en blanco y negro se queda en una mancha gris.
+                visual: color-card
+      verification:
+          kind: review
+          review: Imprimir o previsualizar en blanco y negro y comprobar que no hay manchas.
+
+    - id: PRT-005
+      title: La cabecera de una tabla se repite y una fila no se parte
+      level: must
+      appliesTo: app
+      statement: >-
+          Si una tabla ocupa varias páginas, su cabecera sale en todas y ninguna fila queda partida entre dos. Las cifras van
+          alineadas a la derecha.
+      rationale: >-
+          En la segunda página, una columna de cifras sin cabecera no dice qué es. Una fila partida se lee mal y se suma peor.
+      examples:
+          good:
+              - caption: "`fixed` repite la cabecera y `wrap={false}` mantiene la fila entera"
+                lang: tsx
+                code: |-
+                    <View fixed style={styles.head}>{head}</View>
+                    {rows.map((row) => <View key={row.id} wrap={false}>{cells(row)}</View>)}
+          bad:
+              - caption: La cabecera sale una vez y las filas se cortan donde caiga
+                lang: tsx
+                code: |-
+                    <View style={styles.head}>{head}</View>
+                    {rows.map((row) => <View key={row.id}>{cells(row)}</View>)}
+      verification:
+          kind: review
+          review: Generar el documento con filas para tres páginas y mirar los cortes.
+
+    - id: PRT-006
+      title: Un estado se escribe con su palabra y un enlace enseña su dirección
+      level: must
+      appliesTo: app
+      statement: >-
+          Un estado va con su palabra, porque el color puede no imprimirse. Un enlace importante lleva su dirección a la vista.
+      rationale: >-
+          En papel no se puede pulsar y muchas veces no hay color. Un «Pulsa aquí» impreso no lleva a ningún sitio.
+      examples:
+          good:
+              - caption: "«Pagada», con su palabra, y la dirección escrita."
+                visual: readable-on-paper
+          bad:
+              - caption: Un punto de color y un «Pulsa aquí».
+                visual: lost-on-paper
+      verification:
+          kind: review
+          review: Leer el documento impreso en blanco y negro y comprobar que no falta nada.
+
+    - id: PRT-007
+      title: El PDF lleva título e idioma, y su texto se puede seleccionar
+      level: must
+      appliesTo: app
+      statement: >-
+          El PDF lleva título e idioma en sus propiedades, y su contenido es texto, nunca una captura de pantalla. El nombre
+          del archivo dice qué es: `recibo-2026-03.pdf`.
+      rationale: >-
+          Un lector de pantalla necesita el idioma y el texto. Los demás también: en una imagen no se puede buscar ni copiar
+          un número de cuenta.
+      examples:
+          good:
+              - caption: Título, idioma y texto de verdad
+                lang: tsx
+                code: |-
+                    <Document title="Recibos de marzo" language="es">{pages}</Document>
+          bad:
+              - caption: Una captura metida en un PDF
+                lang: tsx
+                code: |-
+                    <Document><Page><Image src={screenshot} /></Page></Document>
+      verification:
+          kind: review
+          review: Buscar una palabra dentro del PDF y mirar su título y su idioma en las propiedades.

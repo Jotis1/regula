@@ -1,7 +1,7 @@
 prefix: ACC
 title: Accesibilidad
 description: Que cualquiera pueda usar lo que hacemos, con teclado, con lector de pantalla o con la vista cansada.
-order: 10
+order: 21
 rules:
     - id: ACC-001
       title: El objetivo es WCAG 2.2 AA
@@ -96,7 +96,8 @@ rules:
       appliesTo: all
       statement: >-
           Cada control tiene un nombre accesible que dice lo que hace, y cada imagen con contenido, un texto
-          alternativo. Un botón de solo icono lleva `aria-label`. Una imagen decorativa lleva `alt=""` o
+          alternativo. Un botón de solo icono lleva `label`, o
+          `aria-label` si va suelto. Una imagen decorativa lleva `alt=""` o
           `aria-hidden`, para que no se anuncie.
       rationale: >-
           Un lector de pantalla lee el nombre del control: sin él dice «botón» y nada más. axe avisa cuando el nombre
@@ -123,7 +124,7 @@ rules:
       statement: >-
           El texto cumple un contraste de 4,5:1 (3:1 el texto grande y los bordes de los controles) en el tema claro y
           en el oscuro. Los colores salen de los tokens de `@jotis-me/tokens`, que ya lo cumplen por parejas. Las
-          excepciones son las que documenta la guía.
+          excepciones son las de la referencia de Color (`/standards/color/#contraste`), con cómo se usa cada una.
       rationale: >-
           Un gris claro sobre blanco es ilegible al sol o con la vista cansada. Los tokens están pensados por parejas
           de fondo y texto: un color escrito a mano se sale de esas parejas y casi siempre falla en uno de los dos
@@ -134,11 +135,15 @@ rules:
                 lang: tsx
                 code: |-
                     <p className="text-tertiary">Actualizado hace 5 minutos</p>
+              - caption: "`text-tertiary` sobre `bg-primary` se lee sin esfuerzo."
+                visual: text-with-contrast
           bad:
               - caption: Un gris escrito a mano, que no cambia con el tema
                 lang: tsx
                 code: |-
                     <p style={{ color: "#b3b3b3" }}>Actualizado hace 5 minutos</p>
+              - caption: Un gris que se queda por debajo de 4,5:1.
+                visual: text-without-contrast
       verification:
           kind: review
           review: Que los colores de lo nuevo sean tokens y que se haya mirado en claro y en oscuro.
@@ -210,11 +215,15 @@ rules:
                 lang: tsx
                 code: |-
                     <Input label="Correo" error="Falta la arroba." />
+              - caption: Un estado siempre lleva palabra o icono además del color.
+                visual: status-with-word
           bad:
               - caption: Solo el borde cambia de color
                 lang: tsx
                 code: |-
                     <input className={invalid ? "border-red-500" : "border-gray-300"} />
+              - caption: Dos puntos de color no dicen nada a quien no distingue el verde del rojo.
+                visual: status-only-color
       verification:
           kind: review
           review: Mirar lo nuevo en escala de grises y comprobar que los estados se siguen distinguiendo.

@@ -1,7 +1,7 @@
 prefix: SEO
 title: SEO
 description: Lo que una página pública necesita para que un buscador la encuentre, la entienda y la enseñe bien.
-order: 12
+order: 23
 rules:
     - id: SEO-001
       title: Cada página tiene su título y su descripción

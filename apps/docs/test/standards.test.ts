@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { VISUALS } from "../src/components/standards/visuals";
 import { STANDARD_AREAS } from "../src/lib/catalog";
 import { type CheckContext, problemsOf, type StandardArea, standardsJson } from "../src/lib/standards";
 
@@ -27,6 +28,7 @@ const ctx: CheckContext = {
 	ciNames,
 	biomeConfig: readFileSync(join(root, "biome.json"), "utf8"),
 	testExists: (path) => existsSync(join(root, path)),
+	visuals: new Set(Object.keys(VISUALS)),
 };
 
 type Mutable = {
@@ -76,6 +78,18 @@ describe("colección de normas", () => {
 		expect(problemsOf(copy, ctx).join("\n")).toContain("no job or step named");
 	});
 
+	it("falla con un dibujo que no existe, y nombra la norma y el dibujo", () => {
+		const copy = clone();
+		const rule = ruleOf(copy, 0);
+		rule.examples.bad = [{ caption: "Mal", visual: "no-existe" }];
+		expect(problemsOf(copy, ctx)).toEqual([`${rule.id}: no drawing named "no-existe"`]);
+	});
+
+	it("falla con un dibujo que no usa ninguna norma, y lo nombra", () => {
+		const visuals = new Set([...ctx.visuals, "sobra"]);
+		expect(problemsOf(areas, { ...ctx, visuals })).toEqual(["sobra: no rule uses this drawing"]);
+	});
+
 	it("falla sin el ejemplo que no la cumple", () => {
 		const copy = clone();
 		ruleOf(copy, 0).examples.bad = [];
@@ -123,6 +137,17 @@ describe("/standards.json", () => {
 			"documentation",
 			"versioning",
 			"security",
+			"content",
+			"color",
+			"typography",
+			"layout",
+			"states",
+			"iconography",
+			"backgrounds",
+			"brand",
+			"stream",
+			"print",
+			"components",
 			"accessibility",
 			"performance",
 			"seo",
@@ -159,6 +184,15 @@ describe("/standards.json", () => {
 		const next = rule?.examples.good.filter((e) => e.lang === "ts") ?? [];
 		expect(next).toHaveLength(1);
 		expect(next[0]?.code).toContain(code);
+	});
+
+	it("un ejemplo dibujado lleva solo su frase, sin el nombre del dibujo", () => {
+		const rule = json.areas.flatMap((a) => a.rules).find((r) => r.id === "CMP-001");
+		expect(rule?.level).toBe("must");
+		expect(rule?.examples.bad).toEqual([
+			{ caption: "Con dos primarios juntos, ninguno es la acción principal." },
+		]);
+		expect(JSON.stringify(json)).not.toContain('"visual"');
 	});
 
 	it("es determinista", () => {
