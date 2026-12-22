@@ -41,7 +41,7 @@ import { brandCss } from "@jotis-me/tokens/brand";
 brandCss("#0057b8"); // CSS con los tokens de marca, en claro y en oscuro
 ```
 
-Ponlo junto a `tokens.css`, en cualquier orden. Más en [Color](https://regula.jotis.me/foundations/color/).
+Ponlo junto a `tokens.css`, en cualquier orden. Más en [Color](https://regula.jotis.me/standards/color/).
 
 ## Desde código
 
