@@ -9,9 +9,13 @@ const LOCALE = "es-ES";
 const toCount = (n: number | string) => (typeof n === "number" ? n : Number(n.replace(/\D/g, "")));
 
 interface CreditCardSummary {
+	/** Name on the card, if it is text. */
 	company?: string;
+	/** Last four digits. */
 	last4: string;
+	/** Cardholder. */
 	holder?: string;
+	/** Expiry date, as printed. */
 	expiry?: string;
 }
 

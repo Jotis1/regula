@@ -74,7 +74,7 @@ export {
 	type BadgeGroupSize,
 	type BadgeGroupType,
 } from "./components/BadgeGroup.js";
-export { Banner, type BannerEmail, type BannerProps } from "./components/Banner.js";
+export { Banner, type BannerEmail, type BannerLabels, type BannerProps } from "./components/Banner.js";
 export { BarChart, type BarChartProps } from "./components/BarChart.js";
 export { BlogPostCard, type BlogPostCardProps, type BlogPostCardType } from "./components/BlogPostCard.js";
 export {
@@ -93,7 +93,12 @@ export {
 	type ButtonUtilityProps,
 	type ButtonUtilitySize,
 } from "./components/ButtonUtility.js";
-export { type CalendarEvent, CalendarView, type CalendarViewProps } from "./components/CalendarView.js";
+export {
+	type CalendarEvent,
+	CalendarView,
+	type CalendarViewLabels,
+	type CalendarViewProps,
+} from "./components/CalendarView.js";
 export { CamFrame, type CamFrameProps, type CamFrameRatio } from "./components/CamFrame.js";
 export { CardHeader, type CardHeaderProps } from "./components/CardHeader.js";
 export {
@@ -140,7 +145,12 @@ export {
 } from "./components/CheckIcon.js";
 export { CheckItem, type CheckItemProps, type CheckItemSize } from "./components/CheckItem.js";
 export { CloseButton, type CloseButtonProps } from "./components/CloseButton.js";
-export { CodeSnippet, type CodeSnippetProps, type CodeSnippetTab } from "./components/CodeSnippet.js";
+export {
+	CodeSnippet,
+	type CodeSnippetLabels,
+	type CodeSnippetProps,
+	type CodeSnippetTab,
+} from "./components/CodeSnippet.js";
 export {
 	type ColorImageAdjustments,
 	type ColorImageFill,
