@@ -1,7 +1,7 @@
-// Selector de tema de la cabecera (design D2): el `Dropdown` del paquete, con su botón de siempre más un icono, que abre un menú con
-// Sistema, Claro y Oscuro y la opción actual marcada. El botón lleva las tres opciones (icono y nombre) y
-// la CSS deja ver la de lo elegido según `data-tema` de <html>, que ya pone el script de <head> antes de pintar: el
-// botón dice lo bueno desde la primera pintura, antes de que esta isla se hidrate y aunque el servidor no lo sepa.
+// Theme selector of the header (design D2): the package `Dropdown` with its usual button plus an icon. The button holds
+// the three options (icon and name) and CSS shows the chosen one from `data-theme-choice` on <html>, which the <head>
+// script sets before painting: the button is right from the first paint, before this island hydrates and even though
+// the server does not know the choice.
 import { Button, Dropdown } from "@jotis-me/react";
 import { ChevronDown, Monitor01, Moon01, Sun } from "@untitledui/icons";
 import { useEffect, useState } from "react";
@@ -14,24 +14,24 @@ import {
 	themeChoice,
 } from "../lib/theme";
 
-const ICONS = { sistema: Monitor01, claro: Sun, oscuro: Moon01 } as const;
+const ICONS = { system: Monitor01, light: Sun, dark: Moon01 } as const;
 
 const ITEMS = THEME_OPTIONS.map((o) => ({ icon: ICONS[o.value], label: o.label, value: o.value }));
 
-// Una por opción; solo se ve la de `data-tema`. Las clases van escritas enteras para que Tailwind las encuentre
+// Class names are written out in full so Tailwind can find them
 const ICON_SHOWN: Record<ThemeChoice, string> = {
-	sistema: "hidden in-data-[tema=sistema]:block",
-	claro: "hidden in-data-[tema=claro]:block",
-	oscuro: "hidden in-data-[tema=oscuro]:block",
+	system: "hidden in-data-[theme-choice=system]:block",
+	light: "hidden in-data-[theme-choice=light]:block",
+	dark: "hidden in-data-[theme-choice=dark]:block",
 };
 const TEXT_SHOWN: Record<ThemeChoice, string> = {
-	sistema: "hidden in-data-[tema=sistema]:inline",
-	claro: "hidden in-data-[tema=claro]:inline",
-	oscuro: "hidden in-data-[tema=oscuro]:inline",
+	system: "hidden in-data-[theme-choice=system]:inline",
+	light: "hidden in-data-[theme-choice=light]:inline",
+	dark: "hidden in-data-[theme-choice=dark]:inline",
 };
 
-// El botón es el que pinta el Dropdown por defecto (Button secundario con flecha) más el icono de lo elegido en su
-// hueco de icono, `iconLeading`: así icono y texto quedan alineados como en cualquier otro botón del sistema
+// Same button the Dropdown renders by default, plus the chosen icon in its `iconLeading` slot, so icon and text line
+// up as in any other button of the system
 const TRIGGER = (
 	<Button
 		hierarchy="secondary"
@@ -46,7 +46,7 @@ const TRIGGER = (
 			</>
 		}
 	>
-		{/* El nombre accesible es «Tema: Claro»: los textos ocultos (display: none) no cuentan */}
+		{/* The accessible name is «Tema: Claro»: hidden texts (display: none) do not count */}
 		<span className="sr-only">Tema: </span>
 		{THEME_OPTIONS.map((o) => (
 			<span key={o.value} className={TEXT_SHOWN[o.value]}>
@@ -57,8 +57,8 @@ const TRIGGER = (
 );
 
 export function ThemeMenu() {
-	// Hasta hidratar no se sabe lo elegido (lo dice la CSS); el menú solo se abre ya hidratado
-	const [choice, setChoice] = useState<ThemeChoice>("sistema");
+	// The choice is unknown until hydration (CSS shows it); the menu only opens once hydrated
+	const [choice, setChoice] = useState<ThemeChoice>("system");
 
 	useEffect(() => {
 		followSystem();

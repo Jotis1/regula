@@ -10,7 +10,7 @@ import { onThemeChange, setTheme, THEME_OPTIONS, type ThemeChoice, themeChoice }
 
 export function MobileMenu({ children }: { children?: ReactNode }) {
 	const [open, setOpen] = useState(false);
-	const [theme, setChoice] = useState<ThemeChoice>("sistema");
+	const [theme, setChoice] = useState<ThemeChoice>("system");
 	const body = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
