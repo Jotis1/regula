@@ -171,6 +171,8 @@ export interface TableProps<R = Record<string, unknown>> {
 	/** Total junto al título, en un `Badge` de marca. */
 	count?: ReactNode;
 	description?: ReactNode;
+	/** Accessible name of a table without `title`. */
+	"aria-label"?: string;
 	/** Acciones de la cabecera (buscar, exportar): a la vista, sin esconderlas. */
 	actions?: ReactNode;
 	/** Pie, por ejemplo una `Pagination`. */
@@ -220,6 +222,7 @@ function Card({
 	description,
 	actions,
 	titleId,
+	label,
 	className,
 	children,
 	footer,
@@ -229,6 +232,7 @@ function Card({
 	description?: ReactNode;
 	actions?: ReactNode;
 	titleId?: string;
+	label?: string;
 	className?: string;
 	children: ReactNode;
 	footer?: ReactNode;
@@ -263,7 +267,11 @@ function Card({
 			) : null}
 			{/* Desplazamiento horizontal enfocable: con teclado también se puede recorrer una tabla ancha */}
 			<div
-				{...(titleId ? { role: "region", "aria-labelledby": titleId } : {})}
+				{...(titleId
+					? { role: "region", "aria-labelledby": titleId }
+					: label
+						? { role: "region", "aria-label": label }
+						: {})}
 				// biome-ignore lint/a11y/noNoninteractiveTabindex: región desplazable; sin foco no se podría recorrer con teclado
 				tabIndex={0}
 				className="overflow-x-auto focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none"
@@ -286,6 +294,7 @@ function ClassicTable<R>({
 	footer,
 	size = "md",
 	className,
+	"aria-label": label,
 }: TableProps<R>) {
 	const id = useId();
 	const titleId = title ? `${id}-title` : undefined;
@@ -296,10 +305,15 @@ function ClassicTable<R>({
 			description={description}
 			actions={actions}
 			titleId={titleId}
+			label={label}
 			className={className}
 			footer={footer}
 		>
-			<table aria-labelledby={titleId} className="w-full border-collapse">
+			<table
+				aria-labelledby={titleId}
+				aria-label={titleId ? undefined : label}
+				className="w-full border-collapse"
+			>
 				<thead>
 					<tr>
 						{columns.map((c) => (
@@ -625,6 +639,7 @@ function TypedTable<R>({
 	striped,
 	labels,
 	className,
+	"aria-label": label,
 }: TableProps<R>) {
 	const m = useMessages();
 	const id = useId();
@@ -672,11 +687,16 @@ function TypedTable<R>({
 			description={description}
 			actions={actions}
 			titleId={titleId}
+			label={label}
 			className={className}
 			footer={footer}
 		>
 			{/* `relative`: los textos ocultos (`sr-only`, en posición absoluta) se miden contra la tabla, dentro de la región que se desplaza; sin él se miden fuera y ensanchan la página en móvil */}
-			<table aria-labelledby={titleId} className="relative w-full border-collapse">
+			<table
+				aria-labelledby={titleId}
+				aria-label={titleId ? undefined : label}
+				className="relative w-full border-collapse"
+			>
 				<thead>
 					<tr>
 						{selection ? (

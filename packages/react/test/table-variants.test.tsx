@@ -45,6 +45,20 @@ describe("Table: la de siempre", () => {
 	});
 });
 
+describe("Table sin título", () => {
+	it("aria-label da nombre a la región que se desplaza y a la tabla", () => {
+		render(
+			<Table<Row>
+				aria-label="Movimientos"
+				columns={[{ key: "c", label: "Concepto" }]}
+				rows={legacyRows}
+			/>,
+		);
+		const region = screen.getByRole("region", { name: "Movimientos" });
+		expect(within(region).getByRole("table", { name: "Movimientos" })).toBeTruthy();
+	});
+});
+
 type Person = { id: string; name: string; role: string; seats: number };
 const people: Person[] = [
 	{ id: "p1", name: "Olivia", role: "Diseño", seats: 3 },

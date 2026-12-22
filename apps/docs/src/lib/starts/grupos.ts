@@ -24,7 +24,7 @@ export const GRUPOS: Record<string, Group[]> = {
 		},
 	],
 	Table: [
-		{ name: "Lo esencial", props: ["title", "count", "description", "size"] },
+		{ name: "Lo esencial", props: ["title", "aria-label", "count", "description", "size"] },
 		{ name: "Columnas y orden", props: ["columns", "defaultSort"] },
 		{ name: "Selección y filas", props: ["selection", "striped"] },
 	],
