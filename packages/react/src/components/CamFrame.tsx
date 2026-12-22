@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { STREAM_ROOT } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 
 export type CamFrameRatio = "16:9" | "4:3" | "1:1";
 
@@ -59,7 +59,7 @@ export function CamFrame({
 								aria-hidden="true"
 								className="inline-block size-2 flex-none rounded-full bg-fg-success-secondary"
 							/>
-							{liveLabel ?? defaultStrings.streamLive}
+							{liveLabel ?? es.streamLive}
 						</span>
 					) : null}
 					{name ? <span className="truncate font-semibold text-primary">{name}</span> : null}

@@ -15,7 +15,7 @@ import {
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
 import { MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
-import { defaultStrings } from "../internal/strings.js";
+import { useMessages } from "./RegulaMessages.js";
 
 /** Una acción del menú, o un submenú si lleva `items`. */
 export interface ContextMenuAction {
@@ -204,13 +204,14 @@ export function ContextMenu({
 	previewAt = { x: 24, y: 24 },
 	className,
 }: ContextMenuProps) {
+	const m = useMessages();
 	const [open, setOpen] = useState(defaultOpen);
 	// Abierto por el usuario: popover con el foco dentro. Abierto de inicio: en línea, sin tomar el foco.
 	const [byUser, setByUser] = useState(false);
 	const [point, setPoint] = useState({ x: 0, y: 0 });
 	const area = useRef<HTMLDivElement>(null);
 	const inline = open && !byUser;
-	const label = ariaLabel ?? defaultStrings.options;
+	const label = ariaLabel ?? m.options;
 
 	const openAt = useCallback((x: number, y: number) => {
 		setPoint({ x, y });

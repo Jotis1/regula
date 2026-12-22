@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { MessageAudioPlayer } from "../internal/message-audio.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 
 /** Los nueve tipos del Figma (`Message`, `1242:996`). */
@@ -105,20 +105,11 @@ export interface MessageLabels {
 	pause: string;
 	/** Accessible name of the audio message. */
 	audio: string;
+	/** Text for assistive technology while the other person types. */
+	typing: string;
+	/** Author of the messages the user sent, when there is no `author`. */
+	you: string;
 }
-
-const LABELS: MessageLabels = {
-	unread: "Enviado",
-	read: "Leído",
-	failed: "No se ha enviado",
-	retry: "Reintentar el envío",
-	reactions: "Reacciones",
-	reaction: (label, count) => `${label}: ${count}`,
-	actions: "Acciones del mensaje",
-	play: "Reproducir el audio",
-	pause: "Pausar el audio",
-	audio: "Mensaje de voz",
-};
 
 export interface MessageProps {
 	/** Quien escribe. En los enviados, por defecto "Tú". */
@@ -178,10 +169,10 @@ export function Message(props: MessageProps) {
 	);
 }
 
-function TypingDots() {
+function TypingDots({ text }: { text: string }) {
 	return (
 		<span className="inline-flex gap-1 py-2">
-			<span className="sr-only">{defaultStrings.typing}</span>
+			<span className="sr-only">{text}</span>
 			{[0, 1, 2].map((i) => (
 				<i
 					key={i}
@@ -207,6 +198,7 @@ function ClassicMessage({
 	online,
 	footer,
 	children,
+	labels,
 	className,
 }: MessageProps) {
 	return (
@@ -221,7 +213,7 @@ function ClassicMessage({
 			<div className="flex min-w-0 flex-col gap-1.5">
 				<div className="flex items-baseline justify-between gap-2">
 					<span className="text-sm font-medium text-secondary">
-						{sent ? (author ?? defaultStrings.you) : author}
+						{sent ? (author ?? labels?.you ?? es.chatMessage.you) : author}
 					</span>
 					{time ? <span className="text-xs text-tertiary">{time}</span> : null}
 				</div>
@@ -233,7 +225,7 @@ function ClassicMessage({
 							: "rounded-lg rounded-tl-none bg-secondary",
 					)}
 				>
-					{typing ? <TypingDots /> : children}
+					{typing ? <TypingDots text={labels?.typing ?? es.chatMessage.typing} /> : children}
 				</div>
 				{footer ?? null}
 			</div>
@@ -432,13 +424,13 @@ function TypedMessage({
 	labels,
 	className,
 }: MessageProps) {
-	const t = { ...LABELS, ...labels };
+	const t = { ...es.chatMessage, ...labels };
 	const type = typing ? "typing" : (typeProp ?? "message");
 	let body: ReactNode;
 	if (type === "typing") {
 		body = (
 			<div className={cx(bubble(sent), "px-3 py-2")}>
-				<TypingDots />
+				<TypingDots text={labels?.typing ?? es.chatMessage.typing} />
 			</div>
 		);
 	} else if (type === "reply") {
@@ -540,7 +532,7 @@ function TypedMessage({
 			<div className="flex min-w-0 flex-1 flex-col gap-1.5">
 				<div className="flex items-baseline justify-between gap-2">
 					<span className="text-sm font-medium text-secondary">
-						{sent ? (author ?? defaultStrings.you) : author}
+						{sent ? (author ?? labels?.you ?? es.chatMessage.you) : author}
 					</span>
 					<span className="inline-flex items-center gap-1.5 self-center text-xs text-tertiary">
 						{time}

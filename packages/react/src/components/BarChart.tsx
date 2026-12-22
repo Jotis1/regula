@@ -12,6 +12,7 @@ import {
 } from "../internal/chart.js";
 import { type ChartMarkerAt, MarkerLine, MarkerOverlay } from "../internal/chart-marker.js";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 import { ChartLegend } from "./ChartLegend.js";
 
 export interface BarChartProps {
@@ -123,7 +124,7 @@ export function BarChart({
 				<svg
 					viewBox={`0 0 ${width} ${height}`}
 					role="img"
-					aria-label={rest["aria-label"] ?? "Gráfica de barras"}
+					aria-label={rest["aria-label"] ?? es.chart.bars}
 					className={marker ? "block h-auto w-full overflow-visible" : svgClass}
 				>
 					<Axes plot={plot} top={top} labels={labels} format={format} titles={axisLabels} />

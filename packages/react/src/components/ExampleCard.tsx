@@ -1,7 +1,7 @@
 import { Check, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 import { Badge } from "./Badge.js";
 import { TransparencyGrid, type TransparencyGridSize } from "./TransparencyGrid.js";
 
@@ -24,18 +24,13 @@ export interface ExampleCardProps {
 	 * @default "sm"
 	 */
 	grid?: TransparencyGridSize | false;
+	/** La palabra de cada veredicto, para sustituirla. */
+	labels?: Partial<Record<ExampleCardVerdict, string>>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
 const GOOD = new Set<ExampleCardVerdict>(["do", "better"]);
-
-const WORD: Record<ExampleCardVerdict, string> = {
-	do: defaultStrings.exampleDo,
-	dont: defaultStrings.exampleDont,
-	instead: defaultStrings.exampleInstead,
-	better: defaultStrings.exampleBetter,
-};
 
 const SPECIMEN = "flex flex-1 items-center justify-center p-6";
 
@@ -50,9 +45,17 @@ export function ExampleCard({
 	children,
 	minHeight = 168,
 	grid = "sm",
+	labels,
 	className,
 }: ExampleCardProps) {
 	const good = GOOD.has(verdict);
+	const words: Record<ExampleCardVerdict, string> = {
+		do: es.exampleDo,
+		dont: es.exampleDont,
+		instead: es.exampleInstead,
+		better: es.exampleBetter,
+		...labels,
+	};
 	return (
 		<figure
 			className={cx(
@@ -71,7 +74,7 @@ export function ExampleCard({
 			)}
 			<figcaption className="flex items-start gap-3 border-t border-secondary px-4 py-3 text-sm text-tertiary">
 				<Badge color={good ? "success" : "error"} icon={good ? Check : XClose} className="shrink-0">
-					{WORD[verdict]}
+					{words[verdict]}
 				</Badge>
 				<span className="min-w-0">{caption}</span>
 			</figcaption>

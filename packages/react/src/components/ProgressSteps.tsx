@@ -2,7 +2,7 @@ import { Check } from "@untitledui/icons";
 import { type CSSProperties, type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
 export type ProgressStepsType =
@@ -197,10 +197,10 @@ export function ProgressSteps({
 }: ProgressStepsProps) {
 	const uid = useId();
 	const l: ProgressStepsLabels = {
-		complete: labels?.complete ?? defaultStrings.stepComplete,
-		current: labels?.current ?? defaultStrings.stepCurrent,
-		pending: labels?.pending ?? defaultStrings.stepPending,
-		stepOf: labels?.stepOf ?? defaultStrings.stepOf,
+		complete: labels?.complete ?? es.stepComplete,
+		current: labels?.current ?? es.stepCurrent,
+		pending: labels?.pending ?? es.stepPending,
+		stepOf: labels?.stepOf ?? es.stepOf,
 	};
 	const total = steps.length;
 	const at = Math.max(0, Math.min(total, current));

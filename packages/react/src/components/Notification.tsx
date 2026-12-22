@@ -7,6 +7,7 @@ import { ALERT_BASE, type AlertProps, alertBody } from "./Alert.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { ProgressBar } from "./ProgressBar.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface NotificationProps extends Omit<AlertProps, "variant"> {
 	/**
@@ -48,6 +49,7 @@ export function Notification({
 	progressLabel,
 	...props
 }: NotificationProps) {
+	const m = useMessages();
 	const { color = "gray", onClose, actions } = props;
 	const enabled = autoClose !== false && !!onClose && !actions;
 	const [hovered, setHovered] = useState(false);
@@ -82,7 +84,7 @@ export function Notification({
 				aria-label={progressLabel ?? (typeof props.title === "string" ? props.title : undefined)}
 			/>
 		) : undefined;
-	const body = alertBody({ ...props, lead, time, extra });
+	const body = alertBody({ ...props, closeLabel: props.closeLabel ?? m.dismiss, lead, time, extra });
 
 	return (
 		// biome-ignore lint/a11y/noStaticElementInteractions: ratón y foco solo paran el cierre automático; no es un control

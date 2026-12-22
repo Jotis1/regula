@@ -13,6 +13,7 @@ import { Checkbox } from "./Checkbox.js";
 import { HelpIcon } from "./HelpIcon.js";
 import { ProgressBar } from "./ProgressBar.js";
 import { Radio } from "./Radio.js";
+import { useMessages } from "./RegulaMessages.js";
 import { Toggle } from "./Toggle.js";
 
 /**
@@ -155,15 +156,11 @@ export interface TableLabels {
 	rating: (value: number) => string;
 	/** Accessible name of the row actions button. */
 	menu: string;
+	/** Read before a change that goes up. */
+	rising: string;
+	/** Read before a change that goes down. */
+	falling: string;
 }
-
-const LABELS: TableLabels = {
-	selectAll: "Seleccionar todas las filas",
-	selectRow: (i) => `Seleccionar la fila ${i + 1}`,
-	sortBy: (c) => `Ordenar por ${c}`,
-	rating: (v) => `${String(v).replace(".", ",")} de 5`,
-	menu: "Más opciones",
-};
 
 export interface TableProps<R = Record<string, unknown>> {
 	columns: TableColumn<R>[];
@@ -521,7 +518,7 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 						color={up ? "success" : "error"}
 						icon={up ? <ArrowUp size={12} /> : <ArrowDown size={12} />}
 					>
-						<span className="sr-only">{up ? "Sube " : "Baja "}</span>
+						<span className="sr-only">{up ? t.rising : t.falling} </span>
 						{v.change}
 					</Badge>
 				</span>
@@ -629,9 +626,10 @@ function TypedTable<R>({
 	labels,
 	className,
 }: TableProps<R>) {
+	const m = useMessages();
 	const id = useId();
 	const titleId = title ? `${id}-title` : undefined;
-	const t = { ...LABELS, ...labels };
+	const t = { ...m.table, ...labels };
 	const [sort, setSort] = useControllable<TableSort | null>(sortProp, defaultSort);
 	const [selected, setSelected] = useControllable<string[]>(
 		selectedKeys,

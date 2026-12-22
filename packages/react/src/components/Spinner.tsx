@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 
 export type SpinnerSize = "sm" | "md" | "lg" | "xl";
 export type SpinnerVariant = "line-simple" | "line-spinner" | "dot-circle";
@@ -16,6 +16,8 @@ export interface SpinnerProps {
 	variant?: SpinnerVariant;
 	/** Texto bajo el círculo. Por defecto, "Cargando…"; `false` lo deja solo para lectores de pantalla. */
 	label?: ReactNode | false;
+	/** Texto para lectores de pantalla cuando `label` es `false`, para sustituirlo. */
+	labels?: { loading?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -28,7 +30,7 @@ const LAST_DOT_OPACITY = 0.08;
 const LONG_ARC = 0.6;
 
 /** Indicador de carga circular para esperas de más de un segundo sin forma conocida. */
-export function Spinner({ size = "md", variant = "line-simple", label, className }: SpinnerProps) {
+export function Spinner({ size = "md", variant = "line-simple", label, labels, className }: SpinnerProps) {
 	const px = PX[size];
 	const stroke = px <= 32 ? 4 : 6;
 	const r = (px - stroke) / 2;
@@ -90,9 +92,11 @@ export function Spinner({ size = "md", variant = "line-simple", label, className
 				)}
 			</svg>
 			{label === false ? (
-				<span className="sr-only">{defaultStrings.loading}</span>
+				<span className="sr-only">{labels?.loading ?? es.loading}</span>
 			) : (
-				<span className="text-sm font-medium text-secondary">{label ?? defaultStrings.loading}</span>
+				<span className="text-sm font-medium text-secondary">
+					{label ?? labels?.loading ?? es.loading}
+				</span>
 			)}
 		</div>
 	);

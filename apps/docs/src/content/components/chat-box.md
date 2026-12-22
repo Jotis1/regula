@@ -5,7 +5,7 @@ description: "Chat del directo para overlay: lista de mensajes con insignias y n
 interactive: false
 ---
 
-**Props.** `messages` (`{ user, text, tone?, badges?, id?, selectable? }`), `width` (420 por defecto), `height` (520), `translucent`, `fade` (por defecto activo), `animate`, `onSelect`, `selectedId`, `labels` (`select`, «Destacar» por defecto, y `selected`, «Destacado»), `aria-label`.
+**Props.** `messages` (`{ user, text, tone?, badges?, id?, selectable? }`), `width` (420 por defecto), `height` (520), `translucent`, `fade` (por defecto activo), `animate`, `onSelect`, `selectedId`, `labels` (`select`, «Destacar» por defecto, `selected`, «Destacado», y `selectName`, el nombre accesible de cada mensaje), `aria-label`.
 
 **Cuándo usarlo.** En OBS, como fuente de navegador. Los mensajes van a 20/30px, pensados para leerse sobre vídeo a 1080p. El nombre usa la escala `utility-<tono>-700` (`tone`: `brand`, `sky`, `emerald`, `pink`, `purple`, `orange`, `indigo`, `neutral`), siempre en semibold y seguido de dos puntos, así que el color no es lo único que lo distingue del texto.
 

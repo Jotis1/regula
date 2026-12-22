@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 import { Button } from "./Button.js";
 
 export type SocialProvider = "google" | "facebook" | "apple" | "x" | "figma" | "dribbble";
@@ -69,7 +69,7 @@ export function SocialButton({
 	className,
 	...rest
 }: SocialButtonProps) {
-	const text = children ?? defaultStrings.signInWith[provider];
+	const text = children ?? es.signInWith[provider];
 	const brand = theme === "brand" ? BRAND[provider] : undefined;
 	const mark = (
 		<span

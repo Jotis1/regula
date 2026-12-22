@@ -19,10 +19,10 @@ import {
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
 import { MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Avatar, type AvatarStatus } from "./Avatar.js";
 import { Button } from "./Button.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface DropdownAction {
 	/** Icon shown before the label. */
@@ -202,15 +202,15 @@ export function Dropdown({
 	header,
 	footer,
 	searchable,
-	searchPlaceholder = defaultStrings.search,
-	emptyLabel = defaultStrings.noResults,
+	searchPlaceholder: searchPlaceholderProp,
+	emptyLabel: emptyLabelProp,
 	accounts,
 	account: accountProp,
 	defaultAccount,
 	onAccountChange,
-	accountsLabel = defaultStrings.switchAccount,
+	accountsLabel: accountsLabelProp,
 	onAddAccount,
-	addAccountLabel = defaultStrings.addAccount,
+	addAccountLabel: addAccountLabelProp,
 	open: openProp,
 	defaultOpen = false,
 	onOpenChange,
@@ -220,6 +220,11 @@ export function Dropdown({
 	className,
 	...rest
 }: DropdownProps) {
+	const m = useMessages();
+	const searchPlaceholder = searchPlaceholderProp ?? m.search;
+	const emptyLabel = emptyLabelProp ?? m.noResults;
+	const accountsLabel = accountsLabelProp ?? m.switchAccount;
+	const addAccountLabel = addAccountLabelProp ?? m.addAccount;
 	const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
 	// Abierto por el usuario: menú modal con el foco dentro, y React Aria lo devuelve al disparador al cerrar.
 	// Abierto de inicio (defaultOpen): sin foco ni bloqueo de la página.
@@ -233,7 +238,7 @@ export function Dropdown({
 	const inline = open && !byUser;
 	const current = accounts?.find((a) => a.value === currentAccount) ?? accounts?.[0];
 	const menuLabel =
-		rest["aria-label"] ?? (typeof label === "string" ? label : (current?.name ?? defaultStrings.options));
+		rest["aria-label"] ?? (typeof label === "string" ? label : (current?.name ?? m.options));
 	// Menú de elección única: solo si hay `selectedValue`. Sin él, ni selección ni cambios en las opciones.
 	const choosing = selectedValue !== undefined;
 	const integrations = variant === "integrations";
@@ -495,12 +500,12 @@ export function Dropdown({
 			aria-label={triggerLabel}
 			className="inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent p-0 font-body text-sm font-semibold text-secondary outline-none hover:text-secondary_hover focus-visible:shadow-focus-ring"
 		>
-			{label ?? defaultStrings.options}
+			{label ?? m.options}
 			<ChevronDown size={16} className="text-fg-quaternary" />
 		</button>
 	) : (
 		<Button hierarchy="secondary" iconTrailing={ChevronDown} aria-label={triggerLabel}>
-			{label ?? defaultStrings.options}
+			{label ?? m.options}
 		</Button>
 	);
 

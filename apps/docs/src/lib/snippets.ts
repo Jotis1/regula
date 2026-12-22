@@ -387,6 +387,9 @@ const usage: Record<string, string> = {
 // En cualquier componente de dentro
 const { show } = useToast();
 show({ color: "success", title: "Pago registrado" });`,
+	RegulaMessages: `<RegulaMessages messages={{ previous: "Previous", next: "Next" }}>
+	<Pagination type="page-default" total={10} />
+</RegulaMessages>`,
 	Container: `<Container as="main" className="py-8">
 	<PageHeader title="Gastos" />
 </Container>`,

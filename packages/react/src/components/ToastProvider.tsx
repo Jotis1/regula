@@ -2,8 +2,8 @@
 
 import { createContext, type ReactNode, useCallback, useContext, useMemo, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
 import { Notification, type NotificationProps } from "./Notification.js";
+import { useMessages } from "./RegulaMessages.js";
 
 /** Most notices on screen at once: the sixth pushes out the oldest. */
 export const MAX_TOASTS = 5;
@@ -36,6 +36,7 @@ const ToastContext = createContext<ToastApi | null>(null);
  * derecha, apiladas, con un máximo de cinco. Cada aviso se cierra solo o con su botón, como `Notification`.
  */
 export function ToastProvider({ children, labels, className }: ToastProviderProps) {
+	const m = useMessages();
 	const [toasts, setToasts] = useState<{ id: string; props: NotificationProps }[]>([]);
 	const next = useRef(0);
 
@@ -53,7 +54,7 @@ export function ToastProvider({ children, labels, className }: ToastProviderProp
 		<ToastContext.Provider value={api}>
 			{children}
 			<section
-				aria-label={labels?.region ?? defaultStrings.toasts}
+				aria-label={labels?.region ?? m.toasts}
 				className={cx(
 					"pointer-events-none fixed right-4 bottom-4 left-4 z-50 flex flex-col items-end gap-3 sm:left-auto",
 					className,

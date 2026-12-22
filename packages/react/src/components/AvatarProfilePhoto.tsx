@@ -1,7 +1,7 @@
 import { User01 } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
 import { VerifiedSeal } from "../internal/verified-seal.js";
+import { es } from "../messages/es.js";
 
 export type AvatarProfilePhotoSize = "sm" | "md" | "lg";
 
@@ -52,7 +52,7 @@ export function AvatarProfilePhoto({
 	initials,
 	size = "md",
 	verified,
-	verifiedLabel = defaultStrings.verified,
+	verifiedLabel = es.verified,
 	className,
 }: AvatarProfilePhotoProps) {
 	// Con iniciales y nombre, el conjunto es una imagen con nombre (y el sello entra en él)

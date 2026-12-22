@@ -1,6 +1,6 @@
 import { Plus } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps, type AvatarSize } from "./Avatar.js";
 import { Tooltip } from "./Tooltip.js";
 
@@ -42,7 +42,7 @@ export function AvatarGroup({ items, size = "sm", onAdd, addLabel, className }: 
 		</span>
 	);
 	if (!onAdd) return avatars;
-	const label = addLabel ?? defaultStrings.addPerson;
+	const label = addLabel ?? es.addPerson;
 	return (
 		<span className={cx("inline-flex items-start gap-2", className)}>
 			{avatars}

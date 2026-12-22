@@ -100,6 +100,7 @@ export const EXAMPLE_FILES: Record<string, string> = {
 	Disclosure: "layout",
 	InlineCTA: "layout",
 	LinkCard: "layout",
+	RegulaMessages: "layout",
 	BackgroundPattern: "mockups",
 	TransparencyGrid: "mockups",
 	ExampleCard: "mockups",

@@ -4,9 +4,9 @@ import { AlertCircle, CheckCircle, File04, Loading02, Trash01, UploadCloud02 } f
 import { type DragEvent, type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { formatBytes } from "../internal/format.js";
-import { defaultStrings } from "../internal/strings.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { ProgressBar } from "./ProgressBar.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface UploadFile {
 	/** The file name. */
@@ -77,16 +77,6 @@ export interface FileUploadProps {
 	className?: string;
 }
 
-const DEFAULT_LABELS: FileUploadLabels = {
-	upload: defaultStrings.upload,
-	orDrag: defaultStrings.orDrag,
-	complete: defaultStrings.uploadComplete,
-	uploading: defaultStrings.uploading,
-	failed: defaultStrings.uploadFailed,
-	remove: defaultStrings.removeFile,
-	progress: defaultStrings.uploadProgress,
-};
-
 /** Zona para subir archivos con clic o arrastrando, y lista de archivos con su progreso. */
 export function FileUpload({
 	accept,
@@ -102,9 +92,19 @@ export function FileUpload({
 	id: givenId,
 	className,
 }: FileUploadProps) {
+	const m = useMessages();
 	const autoId = useId();
 	const id = givenId ?? autoId;
-	const t = { ...DEFAULT_LABELS, ...labels };
+	const t: FileUploadLabels = {
+		upload: m.upload,
+		orDrag: m.orDrag,
+		complete: m.uploadComplete,
+		uploading: m.uploading,
+		failed: m.uploadFailed,
+		remove: m.removeFile,
+		progress: m.uploadProgress,
+		...labels,
+	};
 	const [dragging, setDragging] = useState(false);
 	const take = (list: FileList | null) => {
 		if (!disabled && onFiles && list?.length) onFiles(Array.from(list));

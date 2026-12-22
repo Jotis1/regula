@@ -4,9 +4,9 @@ import { ChevronDown, ChevronUp, Menu01 } from "@untitledui/icons";
 import { type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
 import { Badge } from "./Badge.js";
 import { Button } from "./Button.js";
+import { useMessages } from "./RegulaMessages.js";
 import { Slideout } from "./Slideout.js";
 
 export type HeaderNavType = "simple" | "dual-tier" | "tabs" | "centered" | "underline";
@@ -219,11 +219,12 @@ export function HeaderNav({
 	labels,
 	className,
 }: HeaderNavProps) {
+	const m = useMessages();
 	const wrap = fullWidth ? WRAP_FULL : WRAP;
 	const l: HeaderNavLabels = {
-		nav: labels?.nav ?? defaultStrings.mainNav,
-		subnav: labels?.subnav ?? defaultStrings.subsections,
-		openMenu: labels?.openMenu ?? defaultStrings.openMenu,
+		nav: labels?.nav ?? m.mainNav,
+		subnav: labels?.subnav ?? m.subsections,
+		openMenu: labels?.openMenu ?? m.openMenu,
 	};
 	const [menuOpen, setMenuOpen] = useState(false);
 	const centered = type === "centered";

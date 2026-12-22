@@ -4,7 +4,7 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { ARROW, ARROW_UP, BUBBLE } from "../internal/bubble.js";
 import { copyText, onCopy } from "../internal/copy.js";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface CopyTooltipLabels {
 	/** @default "Copiado" */
@@ -57,7 +57,8 @@ const ROOM_ABOVE = 32 + GAP + MARGIN;
  * largo. Se anuncia a lectores de pantalla sin mover el foco.
  */
 export function CopyTooltip({ copyAttribute, labels, duration = 1500, onCopyError }: CopyTooltipProps) {
-	const t = { copied: defaultStrings.copied, failed: defaultStrings.copyFailed, ...labels };
+	const m = useMessages();
+	const t = { copied: m.copied, failed: m.copyFailed, ...labels };
 	const [placed, setPlaced] = useState<Placed | null>(null);
 	const [pending, setPending] = useState<Omit<Placed, "shift"> | null>(null);
 	const root = useRef<HTMLDivElement>(null);

@@ -2,7 +2,7 @@
 
 import { useCopy } from "../hooks/use-copy.js";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export type TokenSwatchLayout = "row" | "card";
 
@@ -57,8 +57,9 @@ export function TokenSwatch({
 	labels,
 	className,
 }: TokenSwatchProps) {
+	const m = useMessages();
 	const copy = useCopy();
-	const t = { light: defaultStrings.themeLight, dark: defaultStrings.themeDark, ...labels };
+	const t = { light: m.themeLight, dark: m.themeDark, ...labels };
 	const card = layout === "card";
 
 	const swatch = (theme: "light" | "dark", value: string, label: string) => (

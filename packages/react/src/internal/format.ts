@@ -24,13 +24,13 @@ export function formatPercent(value: number, decimals = 0): string {
 }
 
 /** `new Date(2026, 9, 29)` → `29 oct 2026`. */
-export function formatDate(date: Date): string {
-	return new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", year: "numeric" }).format(date);
+export function formatDate(date: Date, locale = LOCALE): string {
+	return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(date);
 }
 
 /** Nombre del mes con mayúscula inicial: `Octubre 2026`. */
-export function formatMonth(date: Date): string {
-	const s = new Intl.DateTimeFormat(LOCALE, { month: "long", year: "numeric" })
+export function formatMonth(date: Date, locale = LOCALE): string {
+	const s = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" })
 		.format(date)
 		.replace(" de ", " ");
 	return s.charAt(0).toUpperCase() + s.slice(1);

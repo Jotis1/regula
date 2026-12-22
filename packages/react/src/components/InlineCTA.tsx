@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { InlineCTAEmail } from "../internal/inline-cta-email.js";
+import { es } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
 /** Los siete tipos del Figma (`Inline CTA`, `1255:131915`). */
@@ -142,9 +143,9 @@ function TypedInlineCTA({
 	icon,
 	image,
 	imageAlt,
-	emailLabel = "Suscríbete a las novedades",
-	emailPlaceholder = "tu@correo.com",
-	submitLabel = "Suscribirse",
+	emailLabel = es.newsletterSignUp,
+	emailPlaceholder = es.emailExample,
+	submitLabel = es.newsletterSubmit,
 	onSubmit,
 	plan,
 	features,

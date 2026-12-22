@@ -16,6 +16,8 @@ import {
 	Input,
 	LinkCard,
 	PageHeader,
+	Pagination,
+	RegulaMessages,
 	SectionFooter,
 	SectionHeader,
 	SectionLabel,
@@ -518,6 +520,17 @@ export function LinkCardExample() {
 				preview={sample}
 			/>
 			<LinkCard href="#" title="Sin vista previa" description="Solo el título y una línea de apoyo." />
+		</div>
+	);
+}
+
+export function RegulaMessagesExample() {
+	return (
+		<div className="flex w-full flex-col gap-8">
+			<Pagination type="page-default" total={3} />
+			<RegulaMessages messages={{ previous: "Previous", next: "Next" }}>
+				<Pagination type="page-default" total={3} />
+			</RegulaMessages>
 		</div>
 	);
 }

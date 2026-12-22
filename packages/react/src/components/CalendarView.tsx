@@ -4,10 +4,11 @@ import { ChevronLeft, ChevronRight } from "@untitledui/icons";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { formatMonth } from "../internal/format.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import type { Messages } from "../messages/es.js";
 import { Badge, type BadgeColor, COLOR } from "./Badge.js";
 import { Dropdown } from "./Dropdown.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface CalendarEvent {
 	/** El día del evento. En las vistas de semana y día, también su hora de inicio. */
@@ -26,6 +27,28 @@ export interface CalendarEvent {
 }
 
 export type CalendarViewMode = "month" | "week" | "day";
+
+/** Los textos del calendario: claves del catálogo `es`. */
+export type CalendarViewLabels = Pick<
+	Messages,
+	| "previousMonth"
+	| "nextMonth"
+	| "previousWeek"
+	| "nextWeek"
+	| "previousDay"
+	| "nextDay"
+	| "viewMonth"
+	| "viewWeek"
+	| "viewDay"
+	| "view"
+	| "today"
+	| "todayDate"
+	| "weekNumber"
+	| "weekdaysMin"
+	| "schedule"
+	| "currentTime"
+	| "showMore"
+>;
 
 export interface CalendarViewProps {
 	/** The events to place on the calendar. */
@@ -69,6 +92,8 @@ export interface CalendarViewProps {
 	subtitle?: ReactNode;
 	/** Acciones a la derecha de la cabecera, como "Nuevo evento". */
 	actions?: ReactNode;
+	/** Textos que trae el componente, para sustituirlos. */
+	labels?: Partial<CalendarViewLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -84,14 +109,14 @@ const clock = (min: number) =>
 	`${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 const NAV =
 	"inline-flex h-10 cursor-pointer items-center gap-2 border-0 border-l border-primary bg-primary px-3 py-2.5 font-body text-sm font-semibold text-secondary first:border-l-0 hover:bg-primary_hover hover:text-secondary_hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none [&_svg]:text-fg-quaternary";
-const longDate = (d: Date) =>
-	new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long" }).format(d);
-const shortDate = (d: Date) =>
-	new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric" })
+const longDate = (d: Date, locale: string) =>
+	new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(d);
+const shortDate = (d: Date, locale: string) =>
+	new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" })
 		.format(d)
 		.replace(/\./g, "");
-const weekdayShort = (d: Date) => {
-	const s = new Intl.DateTimeFormat("es-ES", { weekday: "short" }).format(d).replace(".", "");
+const weekdayShort = (d: Date, locale: string) => {
+	const s = new Intl.DateTimeFormat(locale, { weekday: "short" }).format(d).replace(".", "");
 	return s.charAt(0).toUpperCase() + s.slice(1);
 };
 
@@ -216,6 +241,7 @@ function TimeGrid({
 	onSelectEvent,
 	selected,
 	hideOthersOnMobile,
+	t,
 }: {
 	days: Date[];
 	events: CalendarEvent[];
@@ -226,6 +252,7 @@ function TimeGrid({
 	onSelectEvent?: (e: CalendarEvent) => void;
 	selected: Date;
 	hideOthersOnMobile: boolean;
+	t: Messages;
 }) {
 	const scroller = useRef<HTMLElement>(null);
 	useEffect(() => {
@@ -240,7 +267,7 @@ function TimeGrid({
 			ref={scroller}
 			// biome-ignore lint/a11y/noNoninteractiveTabindex: zona que se desplaza; con el teclado tiene que poder enfocarse para moverla
 			tabIndex={0}
-			aria-label={defaultStrings.schedule}
+			aria-label={t.schedule}
 			className="max-h-[640px] overflow-y-auto focus-visible:shadow-focus-ring focus-visible:outline-none"
 		>
 			<div className="relative flex overflow-hidden" style={{ height: (to - from) * HOUR }}>
@@ -262,7 +289,7 @@ function TimeGrid({
 						return (
 							<ul
 								key={d.getTime()}
-								aria-label={longDate(d)}
+								aria-label={longDate(d, t.locale)}
 								style={GRID_LINES}
 								className={cx(
 									"relative m-0 min-w-0 flex-1 list-none border-0 border-l border-solid border-secondary p-0",
@@ -282,7 +309,7 @@ function TimeGrid({
 					<div
 						role="separator"
 						aria-orientation="horizontal"
-						aria-label={defaultStrings.currentTime(clock(nowMin))}
+						aria-label={t.currentTime(clock(nowMin))}
 						data-now-line=""
 						style={{ top: ((nowMin - origin) / 60) * HOUR }}
 						className="pointer-events-none absolute inset-x-0 z-10 flex items-center"
@@ -315,8 +342,11 @@ export function CalendarView({
 	aside,
 	subtitle,
 	actions,
+	labels,
 	className,
 }: CalendarViewProps) {
+	const m = useMessages();
+	const t = { ...m, ...labels };
 	const now = todayProp ?? new Date();
 	const today = day0(now);
 	const startMonth = month ?? today;
@@ -331,7 +361,7 @@ export function CalendarView({
 	const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
 	const weeks = Math.ceil((lead + new Date(y, mo + 1, 0).getDate()) / 7);
 	const cells = Array.from({ length: weeks * 7 }, (_, i) => new Date(y, mo, 1 - lead + i));
-	const shortMonth = new Intl.DateTimeFormat("es-ES", { month: "short" })
+	const shortMonth = new Intl.DateTimeFormat(t.locale, { month: "short" })
 		.format(today)
 		.replace(".", "")
 		.toUpperCase();
@@ -339,39 +369,29 @@ export function CalendarView({
 		setShown(
 			view === "month" ? new Date(y, mo + dir, 1) : addDays(shown, (view === "week" ? 7 : 1) * dir),
 		);
-	const prevLabel =
-		view === "week"
-			? defaultStrings.previousWeek
-			: view === "day"
-				? defaultStrings.previousDay
-				: defaultStrings.previousMonth;
-	const nextLabel =
-		view === "week"
-			? defaultStrings.nextWeek
-			: view === "day"
-				? defaultStrings.nextDay
-				: defaultStrings.nextMonth;
+	const prevLabel = view === "week" ? t.previousWeek : view === "day" ? t.previousDay : t.previousMonth;
+	const nextLabel = view === "week" ? t.nextWeek : view === "day" ? t.nextDay : t.nextMonth;
 	const days =
 		view === "week" ? Array.from({ length: 7 }, (_, i) => addDays(weekStart(shown), i)) : [day0(shown)];
 	const title =
 		view === "day"
-			? new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric" }).format(
+			? new Intl.DateTimeFormat(t.locale, { day: "numeric", month: "long", year: "numeric" }).format(
 					shown,
 				)
-			: formatMonth(shown);
+			: formatMonth(shown, t.locale);
 	const auto =
 		view === "week"
-			? `${shortDate(days[0] as Date)} - ${shortDate(days[6] as Date)}`
+			? `${shortDate(days[0] as Date, t.locale)} - ${shortDate(days[6] as Date, t.locale)}`
 			: view === "day"
-				? new Intl.DateTimeFormat("es-ES", { weekday: "long" })
+				? new Intl.DateTimeFormat(t.locale, { weekday: "long" })
 						.format(shown)
 						.replace(/^./, (c) => c.toUpperCase())
 				: undefined;
 	const sub = subtitle ?? auto;
 	const viewLabels: Record<CalendarViewMode, string> = {
-		month: defaultStrings.viewMonth,
-		week: defaultStrings.viewWeek,
-		day: defaultStrings.viewDay,
+		month: t.viewMonth,
+		week: t.viewWeek,
+		day: t.viewDay,
 	};
 
 	return (
@@ -409,7 +429,7 @@ export function CalendarView({
 								{title}
 							</h3>
 							<Badge size="sm" type="badge" color="gray">
-								{defaultStrings.weekNumber(isoWeek(shown))}
+								{t.weekNumber(isoWeek(shown))}
 							</Badge>
 						</div>
 					)}
@@ -420,7 +440,7 @@ export function CalendarView({
 						<ChevronLeft size={20} />
 					</button>
 					<button type="button" className={NAV} onClick={() => setShown(today)}>
-						{defaultStrings.today}
+						{t.today}
 					</button>
 					<button type="button" aria-label={nextLabel} className={NAV} onClick={() => step(1)}>
 						<ChevronRight size={20} />
@@ -429,7 +449,7 @@ export function CalendarView({
 				{hasSelector ? (
 					<Dropdown
 						label={viewLabels[view]}
-						aria-label={defaultStrings.view}
+						aria-label={t.view}
 						items={(["month", "week", "day"] as const).map((v) => ({
 							label: viewLabels[v],
 							value: v,
@@ -444,7 +464,7 @@ export function CalendarView({
 				<table className="w-full table-fixed border-collapse">
 					<thead>
 						<tr>
-							{defaultStrings.weekdaysMin.map((d) => (
+							{t.weekdaysMin.map((d) => (
 								<th
 									key={d}
 									scope="col"
@@ -463,7 +483,9 @@ export function CalendarView({
 									const list = events.filter((e) => same(day0(e.date), c));
 									const out = c.getMonth() !== mo;
 									const isToday = same(c, today);
-									const label = `${longDate(c)}${isToday ? `, ${defaultStrings.today.toLowerCase()}` : ""}`;
+									const label = isToday
+										? t.todayDate(longDate(c, t.locale))
+										: longDate(c, t.locale);
 									const number = cx(
 										"inline-flex size-6 items-center justify-center rounded-full text-xs",
 										isToday
@@ -526,7 +548,7 @@ export function CalendarView({
 												))}
 												{list.length > maxEvents ? (
 													<div className="px-2 text-xs font-semibold text-quaternary">
-														{defaultStrings.showMore(list.length - maxEvents)}
+														{t.showMore(list.length - maxEvents)}
 													</div>
 												) : null}
 											</div>
@@ -545,7 +567,9 @@ export function CalendarView({
 								<div className="@max-xl:hidden" />
 								{days.map((d) => {
 									const isToday = same(d, today);
-									const label = `${longDate(d)}${isToday ? `, ${defaultStrings.today.toLowerCase()}` : ""}`;
+									const label = isToday
+										? t.todayDate(longDate(d, t.locale))
+										: longDate(d, t.locale);
 									const isShown = same(d, day0(shown));
 									const num = cx(
 										"inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold",
@@ -556,7 +580,7 @@ export function CalendarView({
 											key={d.getTime()}
 											className="flex flex-col items-center gap-1 border-0 border-l border-solid border-secondary py-2 text-xs font-medium text-tertiary first:border-l-0 @xl:flex-row @xl:justify-center @xl:gap-1.5"
 										>
-											<span aria-hidden="true">{weekdayShort(d)}</span>
+											<span aria-hidden="true">{weekdayShort(d, t.locale)}</span>
 											<button
 												type="button"
 												aria-label={label}
@@ -579,6 +603,7 @@ export function CalendarView({
 							</div>
 						) : null}
 						<TimeGrid
+							t={t}
 							days={days}
 							events={events}
 							now={now}

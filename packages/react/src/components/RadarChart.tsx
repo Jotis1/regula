@@ -1,5 +1,6 @@
 import { type ChartSeries, ChartTable, nice, SERIES } from "../internal/chart.js";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 import { ChartLegend } from "./ChartLegend.js";
 
 export interface RadarChartProps {
@@ -23,6 +24,8 @@ export interface RadarChartProps {
 	format?: (v: number) => string;
 	/** Qué cuenta la gráfica, para lectores de pantalla. @default "Gráfica de radar" */
 	"aria-label"?: string;
+	/** Cabeceras de la tabla de valores para lectores de pantalla, para sustituirlas. */
+	labels?: { axis?: string; series?: (n: number) => string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -58,12 +61,13 @@ export function RadarChart({
 	levels = 5,
 	legend,
 	format,
+	labels,
 	className,
 	...rest
 }: RadarChartProps) {
 	const n = axes.length;
 	const top = max ?? nice(Math.max(0, ...series.flatMap((s) => s.data)));
-	const name = rest["aria-label"] ?? "Gráfica de radar";
+	const name = rest["aria-label"] ?? es.chart.radar;
 	const side = legend === undefined ? (series.length > 1 ? "bottom" : false) : legend;
 	const fmt = (v: number) => (format ? format(v) : String(Math.round(v)));
 	return (
@@ -183,7 +187,10 @@ export function RadarChart({
 			) : null}
 			<ChartTable
 				caption={name}
-				columns={["Eje", ...series.map((s, i) => s.name ?? `Serie ${i + 1}`)]}
+				columns={[
+					labels?.axis ?? es.chart.axis,
+					...series.map((s, i) => s.name ?? (labels?.series ?? es.chart.seriesNumber)(i + 1)),
+				]}
 				rows={axes.map((label, i) => ({ label, values: series.map((s) => fmt(s.data[i] ?? 0)) }))}
 			/>
 		</figure>

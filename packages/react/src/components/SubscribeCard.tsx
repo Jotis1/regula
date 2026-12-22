@@ -5,6 +5,7 @@ import { type FormEvent, type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import { Button } from "./Button.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface SubscribeCardProps {
 	/** @default "Boletín semanal" */
@@ -33,15 +34,19 @@ export interface SubscribeCardProps {
  * correo, una nota de privacidad y el botón a todo el ancho. Es un formulario.
  */
 export function SubscribeCard({
-	title = "Boletín semanal",
+	title: titleProp,
 	description,
 	type = "default",
 	onSubscribe,
-	placeholder = "Tu correo",
-	buttonLabel = "Suscribirme",
+	placeholder: placeholderProp,
+	buttonLabel: buttonLabelProp,
 	privacy,
 	className,
 }: SubscribeCardProps) {
+	const m = useMessages();
+	const title = titleProp ?? m.newsletter;
+	const placeholder = placeholderProp ?? m.yourEmail;
+	const buttonLabel = buttonLabelProp ?? m.subscribe;
 	const id = useId();
 	const submit = (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();

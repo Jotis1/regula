@@ -1,5 +1,5 @@
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 
 export type PaginationDotsVariant = "dot" | "line";
 export type PaginationDotsSize = "md" | "lg";
@@ -61,8 +61,8 @@ export function PaginationDots({
 	"aria-label": ariaLabel,
 	className,
 }: PaginationDotsProps) {
-	const pageOf = labels?.pageOf ?? defaultStrings.pageOf;
-	const goTo = labels?.goTo ?? defaultStrings.goToPage;
+	const pageOf = labels?.pageOf ?? es.pageOf;
+	const goTo = labels?.goTo ?? es.goToPage;
 	const n = Math.max(0, Math.floor(total));
 	const at = Math.max(1, Math.min(n, Math.floor(current)));
 	const shape = cx("block flex-none rounded-full", MARK[variant][size]);

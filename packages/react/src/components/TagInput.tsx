@@ -10,8 +10,8 @@ import {
 	type FieldSize,
 	nativeClasses,
 } from "../internal/field.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { useMessages } from "./RegulaMessages.js";
 import { Tag } from "./Tag.js";
 
 export interface TagInputProps extends FieldProps {
@@ -65,13 +65,15 @@ export function TagInput({
 	placement = "inside",
 	size = "md",
 	multiline = false,
-	placeholder = defaultStrings.addTag,
+	placeholder: placeholderProp,
 	disabled,
 	name,
 	removeLabel,
 	id: givenId,
 	className,
 }: TagInputProps) {
+	const m = useMessages();
+	const placeholder = placeholderProp ?? m.addTag;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const [tags, setTags] = useControllable(value, defaultValue, onChange);
@@ -109,7 +111,7 @@ export function TagInput({
 					<Tag
 						size="md"
 						onRemove={disabled ? undefined : () => remove(tag)}
-						removeLabel={removeLabel?.(tag)}
+						removeLabel={(removeLabel ?? m.removeNamed)(tag)}
 					>
 						{tag}
 					</Tag>

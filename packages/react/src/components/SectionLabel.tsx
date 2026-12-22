@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 import { HelpIcon } from "./HelpIcon.js";
 
 export type SectionLabelSize = "sm" | "md";
@@ -26,6 +26,8 @@ export interface SectionLabelProps {
 	 * @default "h3"
 	 */
 	as?: "h2" | "h3" | "h4";
+	/** Textos que trae el componente, para sustituirlos: la marca de obligatorio y el nombre del icono de ayuda. */
+	labels?: { required?: string; help?: (title: string) => string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -42,6 +44,7 @@ export function SectionLabel({
 	actions,
 	size = "sm",
 	as: Heading = "h3",
+	labels,
 	className,
 }: SectionLabelProps) {
 	const md = size === "md";
@@ -59,14 +62,14 @@ export function SectionLabel({
 								>
 									*
 								</span>
-								<span className="sr-only"> ({defaultStrings.required})</span>
+								<span className="sr-only"> ({labels?.required ?? es.required})</span>
 							</>
 						) : null}
 					</Heading>
 					{help ? (
 						<HelpIcon
 							title={help}
-							label={typeof title === "string" ? defaultStrings.help(title) : undefined}
+							label={typeof title === "string" ? (labels?.help ?? es.help)(title) : undefined}
 							className="ml-0.5"
 						/>
 					) : null}

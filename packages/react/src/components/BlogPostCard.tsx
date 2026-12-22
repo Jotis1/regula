@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 import { Avatar } from "./Avatar.js";
 import { Badge, type BadgeColor } from "./Badge.js";
 import { BadgeGroup } from "./BadgeGroup.js";
@@ -75,7 +76,7 @@ export function BlogPostCard({
 	readTime,
 	author,
 	tags,
-	readLabel = "Leer la entrada",
+	readLabel = es.readPost,
 	type = "simple-01",
 	orientation = "vertical",
 	className,

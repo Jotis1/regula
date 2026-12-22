@@ -3,11 +3,11 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
 import { Button } from "./Button.js";
 import { CloseButton } from "./CloseButton.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { Input } from "./Input.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface BannerEmail {
 	/** @default "Tu correo" */
@@ -18,6 +18,13 @@ export interface BannerEmail {
 	hint?: ReactNode;
 	/** Called with the address when the form is submitted. */
 	onSubmit?: (value: string) => void;
+}
+
+export interface BannerLabels {
+	/** Las unidades de la cuenta atrás, bajo cada cifra. */
+	countdownUnits: { days: string; hours: string; minutes: string; seconds: string };
+	/** Lo que leen los lectores de pantalla en la cuenta atrás. */
+	countdown: (days: number, hours: number, minutes: number, seconds: number) => string;
 }
 
 export interface BannerProps {
@@ -53,14 +60,26 @@ export interface BannerProps {
 	closeLabel?: string;
 	/** Nombre de la región. Por defecto, el título si es texto, o "Aviso". */
 	"aria-label"?: string;
+	/** Textos de la cuenta atrás, para sustituirlos. */
+	labels?: Partial<BannerLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
-const UNITS = ["días", "horas", "min", "seg"] as const;
 
-function Countdown({ to, now, brand }: { to: Date; now?: Date; brand: boolean }) {
+function Countdown({
+	to,
+	now,
+	brand,
+	labels,
+}: {
+	to: Date;
+	now?: Date;
+	brand: boolean;
+	labels?: Partial<BannerLabels>;
+}) {
+	const m = useMessages();
 	const [tick, setTick] = useState(() => Date.now());
 	useEffect(() => {
 		if (now) return;
@@ -68,21 +87,26 @@ function Countdown({ to, now, brand }: { to: Date; now?: Date; brand: boolean })
 		return () => clearInterval(t);
 	}, [now]);
 	const s = Math.max(0, Math.floor((to.getTime() - (now ? now.getTime() : tick)) / 1000));
-	const parts = [
-		Math.floor(s / 86400),
-		Math.floor((s % 86400) / 3600),
-		Math.floor((s % 3600) / 60),
-		s % 60,
+	const days = Math.floor(s / 86400);
+	const hours = Math.floor((s % 86400) / 3600);
+	const minutes = Math.floor((s % 3600) / 60);
+	const seconds = s % 60;
+	const units = labels?.countdownUnits ?? m.countdownUnits;
+	const parts: [string, number][] = [
+		[units.days, days],
+		[units.hours, hours],
+		[units.minutes, minutes],
+		[units.seconds, seconds],
 	];
 	return (
 		<div
 			role="timer"
-			aria-label={parts.map((n, i) => `${n} ${UNITS[i]}`).join(", ")}
+			aria-label={(labels?.countdown ?? m.countdown)(days, hours, minutes, seconds)}
 			className="flex shrink-0 gap-2"
 		>
-			{parts.map((n, i) => (
+			{parts.map(([unit, n]) => (
 				<div
-					key={UNITS[i]}
+					key={unit}
 					aria-hidden="true"
 					className={cx(
 						"flex min-w-12 flex-col items-center rounded-lg px-1.5 py-1",
@@ -106,7 +130,7 @@ function Countdown({ to, now, brand }: { to: Date; now?: Date; brand: boolean })
 							brand ? "text-primary_on-brand" : "text-tertiary",
 						)}
 					>
-						{UNITS[i]}
+						{unit}
 					</span>
 				</div>
 			))}
@@ -131,18 +155,18 @@ export function Banner({
 	slim,
 	onClose,
 	closeLabel,
+	labels,
 	className,
 	...rest
 }: BannerProps) {
+	const m = useMessages();
 	const brand = theme === "brand";
 	const [value, setValue] = useState("");
-	const mail = email
-		? { placeholder: defaultStrings.yourEmail, buttonLabel: defaultStrings.subscribe, ...email }
-		: null;
+	const mail = email ? { placeholder: m.yourEmail, buttonLabel: m.subscribe, ...email } : null;
 
 	return (
 		<section
-			aria-label={rest["aria-label"] ?? (typeof title === "string" ? title : defaultStrings.notice)}
+			aria-label={rest["aria-label"] ?? (typeof title === "string" ? title : m.notice)}
 			className={cx(
 				"font-body",
 				brand ? "bg-brand-section_subtle" : "bg-secondary",
@@ -194,7 +218,7 @@ export function Banner({
 						</span>
 					) : null}
 				</div>
-				{countdown ? <Countdown to={countdown} now={now} brand={brand} /> : null}
+				{countdown ? <Countdown labels={labels} to={countdown} now={now} brand={brand} /> : null}
 				{mail ? (
 					<form
 						className="flex w-[360px] max-w-full shrink-0 flex-wrap gap-3 max-[720px]:w-full"
@@ -231,7 +255,7 @@ export function Banner({
 				{actions ? <div className="flex shrink-0 gap-3 max-[720px]:w-full">{actions}</div> : null}
 				{onClose ? (
 					<CloseButton
-						label={closeLabel ?? defaultStrings.closeNotice}
+						label={closeLabel ?? m.closeNotice}
 						onClick={onClose}
 						className={cx(
 							"shrink-0",

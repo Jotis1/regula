@@ -24,9 +24,9 @@ import {
 	type FieldSize,
 	nativeClasses,
 } from "../internal/field.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Button } from "./Button.js";
+import { useMessages } from "./RegulaMessages.js";
 import { Tag } from "./Tag.js";
 
 export type MultiSelectOption = string | { value: string; label: string; supporting?: ReactNode };
@@ -112,21 +112,29 @@ export function MultiSelect({
 	onChange,
 	placeholder,
 	display = "summary",
-	summary = (selected) => defaultStrings.selectedCount(selected.length),
+	summary: summaryProp,
 	summarySupporting,
 	size = "md",
 	disabled,
 	name,
 	defaultOpen = false,
-	searchLabel = defaultStrings.search,
-	emptyTitle = defaultStrings.noResults,
-	emptyDescription = defaultStrings.tryAnother,
-	clearSearchLabel = defaultStrings.clearSearch,
-	resetLabel = defaultStrings.reset,
-	selectAllLabel = defaultStrings.selectAll,
+	searchLabel: searchLabelProp,
+	emptyTitle: emptyTitleProp,
+	emptyDescription: emptyDescriptionProp,
+	clearSearchLabel: clearSearchLabelProp,
+	resetLabel: resetLabelProp,
+	selectAllLabel: selectAllLabelProp,
 	id: givenId,
 	className,
 }: MultiSelectProps) {
+	const m = useMessages();
+	const summary = summaryProp ?? ((selected) => m.selectedCount(selected.length));
+	const searchLabel = searchLabelProp ?? m.search;
+	const emptyTitle = emptyTitleProp ?? m.noResults;
+	const emptyDescription = emptyDescriptionProp ?? m.tryAnother;
+	const clearSearchLabel = clearSearchLabelProp ?? m.clearSearch;
+	const resetLabel = resetLabelProp ?? m.reset;
+	const selectAllLabel = selectAllLabelProp ?? m.selectAll;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const [selected, setSelected] = useControllable(value, defaultValue, onChange);

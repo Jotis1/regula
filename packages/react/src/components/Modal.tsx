@@ -7,6 +7,7 @@ import { Layer } from "../internal/layer.js";
 import type { StatusColor } from "./Badge.js";
 import { CloseButton } from "./CloseButton.js";
 import { FeaturedIcon, type FeaturedIconVariant } from "./FeaturedIcon.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface ModalProps {
 	/**
@@ -40,6 +41,8 @@ export interface ModalProps {
 	children?: ReactNode;
 	/** Cierra con la X, Escape o un clic fuera. Sin él no hay X y el modal no se puede descartar. */
 	onClose?: () => void;
+	/** Nombre accesible del botón de cerrar. @default «Cerrar» */
+	closeLabel?: string;
 	/**
 	 * Ancho máximo.
 	 * @default 480
@@ -70,6 +73,7 @@ export function Modal({
 	actions,
 	children,
 	onClose,
+	closeLabel,
 	width,
 	contained,
 	align,
@@ -77,6 +81,7 @@ export function Modal({
 	footerStart,
 	dividers,
 }: ModalProps) {
+	const m = useMessages();
 	const id = useId();
 	if (!open) return null;
 	const horizontal = layout === "horizontal";
@@ -157,7 +162,13 @@ export function Modal({
 					</div>
 				</div>
 			) : null}
-			{onClose ? <CloseButton onClick={onClose} className="absolute top-4 right-4" /> : null}
+			{onClose ? (
+				<CloseButton
+					label={closeLabel ?? m.close}
+					onClick={onClose}
+					className="absolute top-4 right-4"
+				/>
+			) : null}
 		</Layer>
 	);
 }

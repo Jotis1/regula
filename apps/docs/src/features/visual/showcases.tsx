@@ -105,6 +105,7 @@ import {
 	RadioGroup,
 	Rating,
 	RatingBadge,
+	RegulaMessages,
 	ScaledPreview,
 	ScreenMockup,
 	SectionFooter,
@@ -1495,6 +1496,15 @@ export const SHOWCASES: Record<string, Showcase> = {
 				<Disclosure title="Tamaño" aside="2 props" />
 				<Disclosure title="Estados" aside="4 props" divider={false} />
 			</div>
+		),
+	},
+	RegulaMessages: {
+		render: () => (
+			<RegulaMessages messages={{ next: "Next", previous: "Previous" }}>
+				<div style={box(320)}>
+					<Pagination type="page-default" total={3} defaultPage={2} />
+				</div>
+			</RegulaMessages>
 		),
 	},
 	LinkCard: {

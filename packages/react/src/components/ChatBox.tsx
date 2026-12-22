@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { ChatLine, type ChatMessage } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
 import { keyText, STREAM_ROOT, stableKeys, streamMotion } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 
 export type { ChatMessage, ChatTone } from "../internal/chat-line.js";
 
@@ -12,6 +12,8 @@ export interface ChatBoxLabels {
 	select: string;
 	/** La marca del elegido. @default "Destacado" */
 	selected: string;
+	/** Nombre accesible de cada mensaje, con la acción delante: `user` llega vacío si no es texto. */
+	selectName: (action: string, user: string, text: string) => string;
 }
 
 export interface ChatBoxProps {
@@ -72,8 +74,9 @@ export function ChatBox({
 	"aria-label": ariaLabel,
 	className,
 }: ChatBoxProps) {
-	const selectLabel = labels?.select ?? defaultStrings.chatSelect;
-	const selectedLabel = labels?.selected ?? defaultStrings.chatSelected;
+	const selectLabel = labels?.select ?? es.chatSelect;
+	const selectedLabel = labels?.selected ?? es.chatSelected;
+	const selectName = labels?.selectName ?? es.chatSelectName;
 	const keys = stableKeys(messages, contentKey);
 	const size: CSSProperties = {};
 	if (width != null) size.width = width;
@@ -82,7 +85,7 @@ export function ChatBox({
 		<div
 			role="log"
 			aria-live="polite"
-			aria-label={ariaLabel ?? defaultStrings.streamChat}
+			aria-label={ariaLabel ?? es.streamChat}
 			className={cx(
 				STREAM_ROOT,
 				"max-w-full overflow-hidden rounded-2xl border border-secondary",
@@ -121,7 +124,7 @@ export function ChatBox({
 							type="button"
 							aria-pressed={selected}
 							// El nombre empieza por la acción (design D3 de clarify-chat-selection); el estado va en aria-pressed.
-							aria-label={defaultStrings.chatSelectName(selectLabel, keyText(m.user), m.text)}
+							aria-label={selectName(selectLabel, keyText(m.user), m.text)}
 							onClick={() => onSelect(m)}
 							className={cx(
 								row,

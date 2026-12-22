@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { type StreamTime, streamGrid } from "../internal/stream.js";
 import { StreamStage } from "../internal/stream-stage.js";
+import { es } from "../messages/es.js";
 import { CountdownView } from "./StreamCountdown.js";
 
 export type StreamSceneVariant = "starting" | "brb" | "ending" | "offline";
@@ -48,26 +49,6 @@ export interface StreamSceneProps {
 	className?: string;
 }
 
-// Textos por defecto: una broma seca por escena y ninguna más (ficha).
-const SCENES: Record<StreamSceneVariant, { badge: string; title: string; sub: string }> = {
-	starting: {
-		badge: "Empezamos pronto",
-		title: "Ya casi",
-		sub: "Últimos retoques. Mientras, el chat puede ir calentando.",
-	},
-	brb: { badge: "Pausa", title: "Vuelvo enseguida", sub: "Hidratación, no drama." },
-	ending: {
-		badge: "Fin del directo",
-		title: "Hasta la próxima",
-		sub: "Gracias por quedarte. Ahora toca dormir como personas.",
-	},
-	offline: {
-		badge: "Sin directo",
-		title: "Ahora mismo, silencio",
-		sub: "Aquí no emite nadie. Mira el horario o vuelve más tarde.",
-	},
-};
-
 const GRID = streamGrid(96, "70% 65%");
 const BASE_WIDTH = 1920;
 
@@ -99,7 +80,7 @@ export function StreamScene({
 	className,
 }: StreamSceneProps) {
 	const Heading = `h${headingLevel}` as "h1";
-	const d = SCENES[variant] ?? SCENES.starting;
+	const d = es.streamScene[variant] ?? es.streamScene.starting;
 	const countdown = (variant === "starting" || variant === "brb") && (seconds != null || target != null);
 	return (
 		<StreamStage width={canvasWidth(width)} height={1080} scale={scale} className={className}>
@@ -134,9 +115,9 @@ export function StreamScene({
 				) : null}
 			</div>
 			<div className="absolute right-20 bottom-14 left-20 flex items-center justify-between gap-10 text-[28px] leading-9 font-medium text-tertiary">
-				<span className="font-display font-semibold text-primary">{channel ?? "Tu canal"}</span>
+				<span className="font-display font-semibold text-primary">{channel ?? es.yourChannel}</span>
 				{next ? <span>{next}</span> : null}
-				<span>{handle ?? "twitch.tv/tucanal"}</span>
+				<span>{handle ?? es.channelHandle}</span>
 			</div>
 		</StreamStage>
 	);

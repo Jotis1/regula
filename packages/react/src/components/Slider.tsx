@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Slider as AriaSlider, SliderThumb, SliderTrack } from "react-aria-components";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { useMessages } from "./RegulaMessages.js";
 
 interface SliderBaseProps {
 	/** @default 0 */
@@ -59,11 +59,10 @@ const THUMB =
 
 /** Control deslizante para un valor, o para un rango con dos mandos; flechas, Inicio y Fin con teclado en cada mando. */
 export function Slider(props: SliderProps) {
+	const m = useMessages();
 	const { min = 0, max = 100, step, label, formatValue, "aria-label": ariaLabel, className } = props;
 	const format = formatValue ?? ((v: number) => v);
-	const names = props.range
-		? (props.thumbLabels ?? [defaultStrings.sliderMin, defaultStrings.sliderMax])
-		: [];
+	const names = props.range ? (props.thumbLabels ?? [m.sliderMin, m.sliderMax]) : [];
 	const controlled = props.value !== undefined;
 
 	return (

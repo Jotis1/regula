@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 
 export type RatingColor = "yellow" | "gray" | "white";
 export type RatingSize = "sm" | "md" | "lg";
@@ -40,7 +41,7 @@ const FILL: Record<RatingColor, string> = {
 
 /** «4,5 de 5»: el número con coma decimal, como se lee en castellano. */
 export function ratingLabel(value: number, max = 5): string {
-	return `${String(Math.round(value * 10) / 10).replace(".", ",")} de ${max}`;
+	return es.rating(Math.round(value * 10) / 10, max);
 }
 
 /**

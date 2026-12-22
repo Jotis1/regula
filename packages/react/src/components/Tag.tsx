@@ -2,7 +2,7 @@ import { Check, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { hiddenInput } from "../internal/choice.js";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 
 export type TagSize = "sm" | "md" | "lg";
 
@@ -86,9 +86,7 @@ export function Tag({
 	children,
 	className,
 }: TagProps) {
-	const label =
-		removeLabel ??
-		(typeof children === "string" ? `${defaultStrings.remove} ${children}` : defaultStrings.remove);
+	const label = removeLabel ?? (typeof children === "string" ? es.removeNamed(children) : es.remove);
 	const media = flag ? (
 		<span aria-hidden="true" className="flex size-[13.33px] shrink-0 [&>*]:size-full">
 			{flag}

@@ -4,8 +4,8 @@ import { Check, Copy01 } from "@untitledui/icons";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useCopy } from "../hooks/use-copy.js";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
 import { ButtonUtility } from "./ButtonUtility.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface CopyValueLabels {
 	/** Nombre del botón. @default "Copiar" */
@@ -28,6 +28,7 @@ export interface CopyValueProps {
  * `CopyTooltip` montado, sale su «Copiado» (o su aviso de fallo).
  */
 export function CopyValue({ value, children, labels, className }: CopyValueProps) {
+	const m = useMessages();
 	const copy = useCopy();
 	const [copied, setCopied] = useState(false);
 	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -43,7 +44,7 @@ export function CopyValue({ value, children, labels, className }: CopyValueProps
 			<span className="min-w-0 break-all">{children ?? value}</span>
 			<ButtonUtility
 				icon={copied ? Check : Copy01}
-				label={labels?.copy ?? defaultStrings.copy}
+				label={labels?.copy ?? m.copy}
 				hierarchy="tertiary"
 				size="xs"
 				onClick={async (event) => {

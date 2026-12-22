@@ -98,6 +98,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	ToastProvider: 420,
 	NowPlaying: 262,
 	Container: 160,
+	RegulaMessages: 220,
 	PageHeader: 1900,
 	Pagination: 960,
 	PaginationDots: 340,

@@ -5,6 +5,7 @@ import { type ReactNode, useId, useState } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger, Popover } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { ColorPicker, type ColorPickerProps } from "./ColorPicker.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export type ColorPickerDropdownTrigger =
 	| "swatch-sm"
@@ -66,12 +67,14 @@ export function ColorPickerDropdown({
 	alpha,
 	defaultAlpha = 1,
 	onChange,
-	label = "Color",
+	label: labelProp,
 	pickerProps,
 	isOpen,
 	onOpenChange,
 	className,
 }: ColorPickerDropdownProps) {
+	const m = useMessages();
+	const label = labelProp ?? m.color;
 	const [innerHex, setInnerHex] = useState(defaultValue.toLowerCase());
 	const [innerAlpha, setInnerAlpha] = useState(defaultAlpha);
 	const [innerOpen, setInnerOpen] = useState(false);

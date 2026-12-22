@@ -20,10 +20,10 @@ import {
 	SliderTrack,
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { CloseButton } from "./CloseButton.js";
 import { Input } from "./Input.js";
+import { useMessages } from "./RegulaMessages.js";
 import { Select } from "./Select.js";
 import { Slider } from "./Slider.js";
 import { Tabs } from "./Tabs.js";
@@ -93,6 +93,8 @@ export interface ColorPickerLabels {
 	eyedropper: string;
 	/** Accessible name of the color model selector. */
 	model: string;
+	/** Name of the hue channel. */
+	hue: string;
 	/** Name of the red channel. */
 	red: string;
 	/** Name of the green channel. */
@@ -154,56 +156,6 @@ export interface ColorPickerLabels {
 	/** Accessible name of the close button. */
 	close: string;
 }
-
-const LABELS: ColorPickerLabels = {
-	solid: "Sólido",
-	gradient: "Degradado",
-	image: "Imagen",
-	tabs: "Tipo de relleno",
-	saved: "Guardados",
-	add: "Añadir",
-	opacity: "Opacidad",
-	eyedropper: "Cuentagotas",
-	model: "Modelo de color",
-	red: "Rojo",
-	green: "Verde",
-	blue: "Azul",
-	saturation: "Saturación",
-	lightness: "Luminosidad",
-	brightness: "Brillo",
-	css: "Color CSS",
-	stops: "Paradas",
-	linear: "Lineal",
-	radial: "Radial",
-	gradientKind: "Forma del degradado",
-	reverse: "Invertir el degradado",
-	stop: (n) => `Parada ${n}`,
-	stopPosition: (n) => `Posición de la parada ${n}`,
-	stopColor: (n) => `Color de la parada ${n}`,
-	stopOpacity: (n) => `Opacidad de la parada ${n}`,
-	removeStop: (n) => `Quitar la parada ${n}`,
-	upload: "Haz clic para subir",
-	dragAndDrop: "o arrastra y suelta",
-	fill: "Relleno",
-	fills: { fill: "Rellenar", fit: "Ajustar", crop: "Recortar", tile: "Mosaico" },
-	resetImage: "Restablecer los ajustes",
-	adjustments: {
-		exposure: "Exposición",
-		contrast: "Contraste",
-		saturation: "Saturación",
-		temperature: "Temperatura",
-		tint: "Matiz",
-		highlights: "Luces",
-		shadows: "Sombras",
-	},
-	brand: "Marca",
-	gray: "Grises",
-	custom: "Personalizado",
-	docs: "Documentación",
-	reset: "Restablecer",
-	palette: "Paleta",
-	close: defaultStrings.close,
-};
 
 export interface ColorPickerProps {
 	/**
@@ -339,11 +291,15 @@ function LegacyColorPicker({
 	defaultValue = "#4f39f6",
 	onChange,
 	swatches,
-	swatchesLabel = defaultStrings.savedColors,
-	hexLabel = defaultStrings.hex,
-	hueLabel = defaultStrings.hue,
+	swatchesLabel: swatchesLabelProp,
+	hexLabel: hexLabelProp,
+	hueLabel: hueLabelProp,
 	className,
 }: ColorPickerProps) {
+	const m = useMessages();
+	const swatchesLabel = swatchesLabelProp ?? m.savedColors;
+	const hexLabel = hexLabelProp ?? m.hex;
+	const hueLabel = hueLabelProp ?? m.hue;
 	const [color, setColor] = useState(() => toHsb(defaultValue));
 	// Lo que se está tecleando en el campo hex, hasta que sea un color válido
 	const [typing, setTyping] = useState<string | null>(null);
@@ -355,7 +311,7 @@ function LegacyColorPicker({
 	};
 
 	return (
-		<I18nProvider locale="es-ES">
+		<I18nProvider locale={m.locale}>
 			<div
 				className={cx(
 					"flex w-80 flex-col gap-4 rounded-2xl bg-primary_alt p-5 font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)]",
@@ -618,7 +574,7 @@ function ModelFields({
 				? {
 						format: "hsl" as const,
 						channels: [
-							["hue", defaultStrings.hue, 360],
+							["hue", t.hue, 360],
 							["saturation", t.saturation, 100],
 							["lightness", t.lightness, 100],
 						] as const,
@@ -627,7 +583,7 @@ function ModelFields({
 				: {
 						format: "hsb" as const,
 						channels: [
-							["hue", defaultStrings.hue, 360],
+							["hue", t.hue, 360],
 							["saturation", t.saturation, 100],
 							["brightness", t.brightness, 100],
 						] as const,
@@ -1181,12 +1137,15 @@ function FullColorPicker({
 	source,
 	docsHref,
 	onReset,
-	hexLabel = defaultStrings.hex,
-	hueLabel = defaultStrings.hue,
+	hexLabel: hexLabelProp,
+	hueLabel: hueLabelProp,
 	labels,
 	className,
 }: ColorPickerProps) {
-	const t: ColorPickerLabels = { ...LABELS, ...labels };
+	const m = useMessages();
+	const hexLabel = hexLabelProp ?? m.hex;
+	const hueLabel = hueLabelProp ?? m.hue;
+	const t: ColorPickerLabels = { ...m.colorPicker, ...labels };
 	const [color, setColor] = useState(() => toHsba(defaultValue, defaultAlpha));
 	const [model, setModel] = useControllable(modelProp, defaultModel, onModelChange);
 	const [tab, setTab] = useState<string>(type === "gradient" || type === "image" ? type : "solid");
@@ -1457,7 +1416,7 @@ function FullColorPicker({
 	}
 
 	return (
-		<I18nProvider locale="es-ES">
+		<I18nProvider locale={m.locale}>
 			<div className={cx(PANEL, width, padding, "max-w-full", className)}>{body}</div>
 		</I18nProvider>
 	);

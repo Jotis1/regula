@@ -1,7 +1,7 @@
 import { ChevronDown, FilterLines, SearchLg, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 import { Button } from "./Button.js";
 import { ButtonGroup, type ButtonGroupItem } from "./ButtonGroup.js";
 import { Input } from "./Input.js";
@@ -116,10 +116,10 @@ function ClassicFilterBar({
 	className,
 }: FilterBarProps) {
 	const t = {
-		segments: defaultStrings.view,
-		search: defaultStrings.search,
-		filters: defaultStrings.filters,
-		clear: defaultStrings.clearAll,
+		segments: es.view,
+		search: es.search,
+		filters: es.filters,
+		clear: es.clearAll,
 		...labels,
 	};
 	const count = activeFilters.length;
@@ -244,13 +244,19 @@ function TypedFilterBar({
 	className,
 }: FilterBarProps) {
 	const t = {
-		segments: defaultStrings.view,
-		search: defaultStrings.search,
-		filters: defaultStrings.filters,
-		clear: defaultStrings.clearAll,
+		segments: es.view,
+		search: es.search,
+		filters: es.filters,
+		clear: es.clearAll,
+		moreFilters: es.filterRules.moreFilters,
+		addFilter: es.filterRules.addAFilter,
+		enterValue: es.filterRules.enterValue,
+		field: es.filterRules.field,
+		operator: es.filterRules.operator,
+		value: es.filterRules.value,
+		remove: es.filterRules.remove,
 		...labels,
 	};
-	const moreFilters = "Más filtros";
 	const count = activeFilters.length;
 	const segmentsNode = segments ? (
 		<ButtonGroup
@@ -357,7 +363,7 @@ function TypedFilterBar({
 		right = (
 			<>
 				{dates}
-				{filtersButton(moreFilters)}
+				{filtersButton(t.moreFilters)}
 				<Button
 					hierarchy="secondary"
 					size="sm"
@@ -392,7 +398,7 @@ function TypedFilterBar({
 									hierarchy="secondary"
 									size="sm"
 									iconOnly={FilterLines}
-									label="Añadir un filtro"
+									label={t.addFilter}
 									onClick={add}
 								/>
 							) : (
@@ -401,21 +407,21 @@ function TypedFilterBar({
 							{c ? (
 								<>
 									<NativeSelect
-										label={`Campo del filtro ${i + 1}`}
+										label={t.field(i + 1)}
 										value={c.field}
 										options={conditionFields}
 										onChange={(v) => set(i, { field: v })}
 									/>
 									<NativeSelect
-										label={`Operador del filtro ${i + 1}`}
+										label={t.operator(i + 1)}
 										value={c.operator}
 										options={conditionOperators}
 										onChange={(v) => set(i, { operator: v })}
 									/>
 									<input
-										aria-label={`Valor del filtro ${i + 1}`}
+										aria-label={t.value(i + 1)}
 										value={c.value}
-										placeholder="Escribe un valor"
+										placeholder={t.enterValue}
 										onChange={(e) => set(i, { value: e.target.value })}
 										className={cx(NATIVE_INPUT, "w-44")}
 									/>
@@ -423,7 +429,7 @@ function TypedFilterBar({
 										hierarchy="tertiary"
 										size="sm"
 										iconOnly={<XClose size={20} />}
-										label={`Quitar el filtro ${i + 1}`}
+										label={t.remove(i + 1)}
 										onClick={() =>
 											onConditionsChange?.(conditions.filter((_, k) => k !== i))
 										}

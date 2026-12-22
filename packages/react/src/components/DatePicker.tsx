@@ -22,9 +22,9 @@ import {
 import { cx } from "../internal/cx.js";
 import { formatDate, formatMonth } from "../internal/format.js";
 import { OVERLAY, OVERLAY_POSITION } from "../internal/overlay.js";
-import { defaultStrings } from "../internal/strings.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Button } from "./Button.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export interface DateRange {
 	/** First day of the range, or `null` if none is chosen. */
@@ -101,18 +101,6 @@ export interface DatePickerProps {
 	className?: string;
 }
 
-const DEFAULT_LABELS: DatePickerLabels = {
-	pickDate: defaultStrings.pickDate,
-	pickDates: defaultStrings.pickDates,
-	dialog: defaultStrings.datePicker,
-	calendar: defaultStrings.calendar,
-	previousMonth: defaultStrings.previousMonth,
-	nextMonth: defaultStrings.nextMonth,
-	cancel: defaultStrings.cancel,
-	apply: defaultStrings.apply,
-	times: "Horas disponibles",
-};
-
 type Draft = { start: Date | null; end: Date | null; time: string | null };
 
 const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -175,7 +163,19 @@ export function DatePicker({
 	labels,
 	className,
 }: DatePickerProps) {
-	const t = { ...DEFAULT_LABELS, ...labels };
+	const m = useMessages();
+	const t: DatePickerLabels = {
+		pickDate: m.pickDate,
+		pickDates: m.pickDates,
+		dialog: m.datePicker,
+		calendar: m.calendar,
+		previousMonth: m.previousMonth,
+		nextMonth: m.nextMonth,
+		cancel: m.cancel,
+		apply: m.apply,
+		times: m.times,
+		...labels,
+	};
 	const initial: Draft = {
 		start: defaultValue?.start ? day(defaultValue.start) : null,
 		end: range && defaultValue?.end ? day(defaultValue.end) : null,
@@ -230,7 +230,9 @@ export function DatePicker({
 				<AriaButton slot="previous" aria-label={t.previousMonth} className={NAV}>
 					<ChevronLeft size={20} />
 				</AriaButton>
-				<span className="text-md font-semibold text-secondary">{formatMonth(toDate(focused))}</span>
+				<span className="text-md font-semibold text-secondary">
+					{formatMonth(toDate(focused), m.locale)}
+				</span>
 				<AriaButton slot="next" aria-label={t.nextMonth} className={NAV}>
 					<ChevronRight size={20} />
 				</AriaButton>
@@ -265,7 +267,7 @@ export function DatePicker({
 
 	const dateBox = (d: Date | null, time?: string | null) => (
 		<span className="min-w-26 rounded-lg px-3 py-2 text-sm text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)]">
-			{d ? (time ? `${formatDate(d)}, ${time}` : formatDate(d)) : "-"}
+			{d ? (time ? `${formatDate(d, m.locale)}, ${time}` : formatDate(d, m.locale)) : "-"}
 		</span>
 	);
 
@@ -301,7 +303,7 @@ export function DatePicker({
 			) : null}
 			<div className="flex flex-col">
 				<div className="flex">
-					<I18nProvider locale="es-ES">
+					<I18nProvider locale={m.locale}>
 						{range ? (
 							<AriaRangeCalendar
 								{...calendarProps}
@@ -386,10 +388,10 @@ export function DatePicker({
 
 	const label = applied.start
 		? range && applied.end
-			? `${formatDate(applied.start)} - ${formatDate(applied.end)}`
+			? `${formatDate(applied.start, m.locale)} - ${formatDate(applied.end, m.locale)}`
 			: applied.time
-				? `${formatDate(applied.start)}, ${applied.time}`
-				: formatDate(applied.start)
+				? `${formatDate(applied.start, m.locale)}, ${applied.time}`
+				: formatDate(applied.start, m.locale)
 		: placeholder || (range ? t.pickDates : t.pickDate);
 
 	return (

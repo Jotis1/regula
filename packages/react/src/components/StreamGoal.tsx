@@ -2,7 +2,7 @@ import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import { formatNumber } from "../internal/format.js";
 import { STREAM_ROOT, TABULAR } from "../internal/stream.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 
 export interface StreamGoalLabels {
 	/** Pie al llegar a la meta. @default "Meta conseguida. Toca poner otra." */
@@ -37,8 +37,8 @@ export function StreamGoal({ label, current, goal, unit, width, labels, classNam
 	const done = cur >= max;
 	const u = unit ? ` ${unit}` : "";
 	const t: StreamGoalLabels = {
-		done: defaultStrings.goalDone,
-		remaining: defaultStrings.goalRemaining,
+		done: es.goalDone,
+		remaining: es.goalRemaining,
 		...labels,
 	};
 	return (

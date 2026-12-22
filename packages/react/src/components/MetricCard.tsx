@@ -2,7 +2,7 @@ import { DotsVertical, TrendDown01, TrendUp01 } from "@untitledui/icons";
 import { isValidElement, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
-import { defaultStrings } from "../internal/strings.js";
+import { es } from "../messages/es.js";
 import { Button } from "./Button.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
@@ -55,6 +55,8 @@ export interface MetricCardProps {
 	changeBadge?: boolean;
 	/** Pie bajo una raya: un enlace «Ver informe» o un botón con ajustes. */
 	footer?: ReactNode;
+	/** Lo que se lee antes del cambio, para sustituirlo: «Sube» y «Baja». */
+	labels?: { rising?: string; falling?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -115,13 +117,16 @@ function MenuButton({ menu, onMenu, menuLabel }: Pick<MetricCardProps, "menu" | 
 			hierarchy="tertiary"
 			size="sm"
 			iconOnly={DotsVertical}
-			label={menuLabel ?? defaultStrings.moreOptions}
+			label={menuLabel ?? es.moreOptions}
 			onClick={onMenu}
 		/>
 	) : isValidElement(menu) ? (
 		menu
 	) : null;
 }
+
+const trendText = (up: boolean, labels: MetricCardProps["labels"]) =>
+	up ? (labels?.rising ?? es.rising) : (labels?.falling ?? es.falling);
 
 /** La de siempre: su HTML no cambia. */
 function ClassicMetricCard({
@@ -133,6 +138,7 @@ function ClassicMetricCard({
 	menu,
 	onMenu,
 	menuLabel,
+	labels,
 	className,
 }: MetricCardProps) {
 	const up = trend !== "down";
@@ -158,9 +164,7 @@ function ClassicMetricCard({
 							)}
 						>
 							<DynIcon icon={up ? TrendUp01 : TrendDown01} size={20} />
-							<span className="sr-only">
-								{up ? defaultStrings.rising : defaultStrings.falling}{" "}
-							</span>
+							<span className="sr-only">{trendText(up, labels)} </span>
 							{change}
 						</span>
 						{period ?? null}
@@ -176,11 +180,13 @@ function Change({
 	up,
 	period,
 	badge,
+	labels,
 }: {
 	change: ReactNode;
 	up: boolean;
 	period?: ReactNode;
 	badge?: boolean;
+	labels: MetricCardProps["labels"];
 }) {
 	return (
 		<span className="inline-flex flex-wrap items-center gap-2 text-sm font-medium text-tertiary">
@@ -200,7 +206,7 @@ function Change({
 				>
 					<DynIcon icon={up ? TrendUp01 : TrendDown01} size={badge ? 12 : 16} />
 				</span>
-				<span className="sr-only">{up ? defaultStrings.rising : defaultStrings.falling} </span>
+				<span className="sr-only">{trendText(up, labels)} </span>
 				{change}
 			</span>
 			{period ?? null}
@@ -217,6 +223,7 @@ function TypedMetricCard({
 	menu,
 	onMenu,
 	menuLabel,
+	labels,
 	icon,
 	iconStyle = "featured",
 	chart,
@@ -238,7 +245,9 @@ function TypedMetricCard({
 			color={inline ? "brand" : iconStyle === "featured" ? (up ? "success" : "error") : "gray"}
 		/>
 	) : null;
-	const changeNode = change ? <Change change={change} up={up} period={period} badge={changeBadge} /> : null;
+	const changeNode = change ? (
+		<Change labels={labels} change={change} up={up} period={period} badge={changeBadge} />
+	) : null;
 	const titleStrong = inline || (hasChart && chartStyle !== "line");
 	const labelNode = (
 		<span

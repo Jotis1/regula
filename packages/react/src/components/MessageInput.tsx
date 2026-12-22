@@ -3,8 +3,8 @@
 import { Command, FaceSmile, Microphone02, Paperclip, Send01 } from "@untitledui/icons";
 import { type KeyboardEvent, type ReactNode, useState } from "react";
 import { cx } from "../internal/cx.js";
-import { defaultStrings } from "../internal/strings.js";
 import { Button } from "./Button.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export type MessageInputVariant = "minimal" | "textarea" | "advanced";
 
@@ -52,11 +52,11 @@ const TEXT_ACTION =
 
 /** Caja para escribir y enviar un mensaje, con botón de adjuntar opcional. */
 export function MessageInput({
-	placeholder = defaultStrings.writeMessage,
+	placeholder: placeholderProp,
 	onSend,
 	onAttach,
-	sendLabel = defaultStrings.send,
-	attachLabel = defaultStrings.attach,
+	sendLabel: sendLabelProp,
+	attachLabel: attachLabelProp,
 	disabled,
 	variant,
 	onVoice,
@@ -67,9 +67,13 @@ export function MessageInput({
 	"aria-label": ariaLabel,
 	className,
 }: MessageInputProps) {
+	const m = useMessages();
+	const placeholder = placeholderProp ?? m.writeMessage;
+	const sendLabel = sendLabelProp ?? m.send;
+	const attachLabel = attachLabelProp ?? m.attach;
 	const [text, setText] = useState("");
 	const empty = !text.trim();
-	const t = { voice: "Dictar con la voz", emoji: "Añadir un emoji", shortcuts: "Atajos", ...labels };
+	const t = { ...m.messageInput, ...labels };
 	const send = () => {
 		if (disabled || empty) return;
 		onSend?.(text.trim());
@@ -87,7 +91,7 @@ export function MessageInput({
 			rows={rows}
 			value={text}
 			placeholder={placeholder}
-			aria-label={ariaLabel ?? placeholder ?? defaultStrings.message}
+			aria-label={ariaLabel ?? placeholder ?? m.message}
 			disabled={disabled}
 			onChange={(e) => setText(e.target.value)}
 			onKeyDown={onKeyDown}
@@ -226,7 +230,7 @@ export function MessageInput({
 				rows={2}
 				value={text}
 				placeholder={placeholder}
-				aria-label={ariaLabel ?? placeholder ?? defaultStrings.message}
+				aria-label={ariaLabel ?? placeholder ?? m.message}
 				disabled={disabled}
 				onChange={(e) => setText(e.target.value)}
 				onKeyDown={onKeyDown}
