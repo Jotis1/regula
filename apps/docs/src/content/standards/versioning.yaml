@@ -138,7 +138,8 @@ rules:
       appliesTo: package
       statement: >-
           Antes de quitar un export, una prop o un token, se marca con `@deprecated` en una versión menor, con lo que se usa
-          en su lugar (DOC-003). Se quita en la siguiente versión mayor.
+          en su lugar (DOC-003). Se quita en la siguiente versión mayor. Antes de su primera beta, un paquete en 0.x puede
+          quitarlo sin ese aviso: el cambio sube la menor y el changelog lo dice.
       rationale: >-
           Quitar sin avisar rompe a quien actualiza sin motivo aparente. Con un aviso en una menor, quien usa el paquete
           tiene tiempo de migrar, y quitarlo en una mayor es lo que SemVer promete.
@@ -326,7 +327,8 @@ rules:
       statement: >-
           Una API pública de una app (un servidor MCP, unos JSON públicos, una API HTTP) tiene su propia versión SemVer,
           distinta de la de los paquetes, y la anuncia en sus respuestas. Añadir una herramienta, un parámetro opcional o un
-          campo sube la menor. Quitar o renombrar algo, o cambiar lo que significa, sube la mayor.
+          campo sube la menor. Quitar o renombrar algo, o cambiar lo que significa, sube la mayor. Mientras el proyecto está
+          en 0.x, la API también lo está, y un cambio incompatible sube la menor.
       rationale: >-
           De una API dependen agentes y programas que no leen el changelog de los paquetes. La versión de un paquete dice
           qué se documenta, no qué contrato se ofrece: con una versión propia, quien la consume sabe si un cambio le rompe
@@ -357,7 +359,8 @@ rules:
       appliesTo: app
       statement: >-
           Lo que se va a quitar de una API pública (una herramienta, un parámetro, un campo) se marca antes como deprecado
-          en una versión menor, con lo que lo sustituye, y sigue funcionando. Se quita en la siguiente versión mayor.
+          en una versión menor, con lo que lo sustituye, y sigue funcionando. Se quita en la siguiente versión mayor. Antes
+          de su primera beta, una API en 0.x puede quitarlo sin ese aviso: el cambio sube la menor y el historial lo dice.
       rationale: >-
           Quien consume una API no despliega a la vez que ella: un campo que cambia de nombre de un despliegue a otro rompe
           a todos sus clientes sin aviso. Es lo que VER-005 pide para los paquetes.

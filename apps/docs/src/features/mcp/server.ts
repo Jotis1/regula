@@ -16,7 +16,7 @@ const GUIDE = "https://regula.jotis.me/start/mcp/";
 
 /** Sent with `initialize`: without it an agent never decides to search, and builds what Regula already has (AGT-013). */
 export const INSTRUCTIONS =
-	"Regula is the design system and the rulebook of the jotis.me suite. Before you create a component, a screen or a style, search Regula with `search` or `list_components`, read the card with `get_component`, and use what exists, composing it if needed. Create your own only when nothing fits, and say in the PR what you searched for. Standards (`list_standards`, `get_standard`) and design foundations (`list_foundations`, `get_foundation`) are here too: read them instead of guessing.";
+	"Regula is the design system and the rulebook of the jotis.me suite. Before you create a component, a screen or a style, search Regula with `search` or `list_components`, read the card with `get_component`, and use what exists, composing it if needed. Create your own only when nothing fits, and say in the PR what you searched for. The standards, design rules included, are in `list_standards` (with `area` and `detail` to read a whole area) and `get_standard`: read them instead of guessing.";
 
 export function createServer({ load }: McpOptions): McpServer {
 	// The version it announces is the contract's, not the one of the packages it documents (VER-012)

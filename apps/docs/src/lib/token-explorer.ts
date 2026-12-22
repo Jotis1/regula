@@ -87,7 +87,7 @@ export function initTokenExplorer(): void {
 			if (button && !button.dataset.copy) button.dataset.copy = button.textContent ?? "";
 		});
 
-		// Un enlace a una familia (`/foundations/color/#tokens-bg`) la abre, con el filtro y las pestañas a la vista
+		// Un enlace a una familia (`/standards/color/#tokens-bg`) la abre, con el filtro y las pestañas a la vista
 		const open = () => {
 			const linked = families.find((f) => `#${f.section.id}` === location.hash);
 			if (!linked) return;

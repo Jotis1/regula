@@ -1,0 +1,113 @@
+prefix: BRA
+title: Marca
+description: La marca jotis.me y los iconos de cada app. La construcción del icono no cambia nunca; el tono, sí.
+order: 17
+rules:
+    - id: BRA-001
+      title: La cabecera de cada app dice «jotis.me»
+      level: must
+      appliesTo: app
+      statement: >-
+          En la cabecera de cada app se escribe «jotis.me» en minúsculas, en Bricolage Grotesque bold y `text-primary`. No
+          hay logotipo aparte. El logo de Yoruverse es solo para las apps que forman parte de Yoruverse.
+      rationale: >-
+          Es lo que une las apps de la suite. Escrito siempre igual se reconoce sin necesidad de un logotipo.
+      examples:
+          good:
+              - caption: "«jotis.me» en Bricolage Grotesque bold y `text-primary`."
+                visual: wordmark-in-header
+          bad:
+              - caption: En Geist, en mayúsculas y en índigo ya no es la marca.
+                visual: wordmark-restyled
+      verification:
+          kind: review
+          review: Mirar la cabecera de la app en claro y en oscuro.
+
+    - id: BRA-002
+      title: El icono de una app sale de AppIcon, sin alterar
+      level: must
+      appliesTo: app
+      statement: >-
+          El icono es el de `AppIcon` o sus SVG de `@jotis-me/assets`: baldosa con las dos primeras letras, mayúscula y
+          minúscula, la esquina inferior izquierda casi recta y la virgulilla. No lleva degradados, sombras, contorno en las
+          letras, tres letras, pictogramas, otra fuente ni otra virgulilla.
+      rationale: >-
+          La esquina, los dos tonos y la virgulilla, siempre juntos, son lo que distingue un icono de jotis.me de cualquier
+          baldosa con letras.
+      examples:
+          good:
+              - caption: Pecunia y Vinculum, de la misma familia.
+                visual: app-icon
+          bad:
+              - caption: Un degradado con tres letras, y una baldosa en mayúsculas con sombra y subrayado.
+                visual: app-icon-altered
+      verification:
+          kind: review
+          review: Que el icono salga de `AppIcon` o de los SVG del paquete, sin retoques.
+
+    - id: BRA-003
+      title: El tono de la app solo vive en su icono
+      level: must
+      appliesTo: app
+      statement: >-
+          El tono de una app se usa en su icono y en su favicon. La interfaz de todas las apps sigue en `brand` índigo: el
+          icono identifica la app, no la tiñe.
+      rationale: >-
+          Con el mismo color de marca, quien sabe usar una app sabe usar las demás. Y los verdes y naranjas de algunos iconos
+          se confundirían con los estados.
+      examples:
+          good:
+              - caption: El icono de Pecunia en su tono y el botón en índigo.
+                visual: hue-in-icon
+          bad:
+              - caption: El verde del icono en el botón y en el nombre, que parecen un estado.
+                visual: hue-in-interface
+      verification:
+          kind: review
+          review: Que el tono de la app no salga en ningún sitio fuera de su icono.
+
+    - id: BRA-004
+      title: Una app nueva elige sus letras y su tono con las mismas reglas
+      level: must
+      appliesTo: app
+      statement: >-
+          Las letras son las dos primeras del nombre; si coinciden con las de otra app, la primera y la siguiente consonante.
+          El tono es uno de la paleta que no esté usado ni sea vecino de uno usado. Nunca `red`, que es error; ni `yellow`,
+          porque el blanco sobre `yellow-600` no llega a 3:1; ni un gris, que es la variante mono.
+      rationale: >-
+          Los iconos se ven juntos en el selector de apps. Dos con letras o tonos parecidos se confunden.
+      examples:
+          good:
+              - caption: Dos letras y un tono libre
+                lang: tsx
+                code: |-
+                    <AppIcon letters="Sa" hue="rose" />
+          bad:
+              - caption: Tres letras y el tono de Vinculum
+                lang: tsx
+                code: |-
+                    <AppIcon letters="Sal" hue="sky" />
+      verification:
+          kind: review
+          review: Poner el icono nuevo junto a los de la suite y comprobar que no se confunde con ninguno.
+
+    - id: BRA-005
+      title: La variante del icono la deciden el tamaño y el sitio
+      level: must
+      appliesTo: app
+      statement: >-
+          La principal es el icono de la app, en claro y en oscuro. `solid` es para el favicon y por debajo de 20 px.
+          `light`, para la interfaz clara (selector de apps, ajustes, documentación). `mono`, para contextos de un solo color
+          sobre fondo claro. Los tamaños son 16, 20, 24, 32, 48, 64, 96 y 128 px.
+      rationale: >-
+          El fondo casi negro de la principal se empasta a 16 px en una pestaña oscura. Cada variante resuelve un sitio.
+      examples:
+          good:
+              - caption: "`solid` a 16 px y la principal a 64 px."
+                visual: variant-by-size
+          bad:
+              - caption: La principal a 16 px. Las letras no se leen.
+                visual: variant-too-small
+      verification:
+          kind: review
+          review: Mirar el favicon en una pestaña clara y en una oscura.

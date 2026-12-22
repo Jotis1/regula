@@ -1,0 +1,152 @@
+prefix: CNT
+title: Contenido
+description: Cómo escribe la suite. Voz cercana, humor seco donde no estorba y textos que dicen qué pasa.
+order: 10
+rules:
+    - id: CNT-001
+      title: Castellano de España, tuteo y frases cortas
+      level: must
+      appliesTo: all
+      statement: >-
+          Los textos en español van en castellano de España y tutean. Cada frase dice una cosa y se lee de una vez. Lo
+          mismo vale para un directo o un PDF.
+      rationale: >-
+          Quien usa una app lee deprisa y casi nunca entero. Una frase corta se entiende a la primera, y el usted pone
+          una distancia que la suite no quiere.
+      examples:
+          good:
+              - caption: "Tuteo y frases cortas: «Tienes cambios sin guardar. Guárdalos antes de salir.»"
+                visual: informal-address
+          bad:
+              - caption: "Usted, pasiva y una frase que hay que leer dos veces: «Se ruega al usuario que proceda a su guardado…»"
+                visual: formal-address
+      verification:
+          kind: review
+          review: Leer los textos nuevos en voz alta. Que tuteen y que ninguna frase haya que leerla dos veces.
+
+    - id: CNT-002
+      title: Voz cercana, sin jerga
+      level: should
+      appliesTo: all
+      statement: >-
+          La voz es cercana, desenfadada y con humor seco. Quien usa la app no siente que habla con una empresa sin
+          sentimientos, ni con alguien que vive en una terminal. Sin jerga técnica ni referencias de nicho.
+      rationale: >-
+          La voz es parte del producto: con la misma en todas las apps, la suite se reconoce. La jerga deja fuera a
+          quien no la conoce.
+      examples:
+          good:
+              - caption: "Un estado vacío que habla como una persona: «Aún no hay gastos. Qué calma.»"
+                visual: close-voice
+          bad:
+              - caption: "El mismo estado, con voz de sistema: «No se encontraron resultados.»"
+                visual: cold-voice
+      verification:
+          kind: review
+          review: Que el texto nuevo suene a una persona y no lleve términos técnicos que el usuario no necesita.
+
+    - id: CNT-003
+      title: Una broma por pantalla como mucho, y ninguna donde duele
+      level: must
+      appliesTo: all
+      statement: >-
+          Una broma por pantalla como mucho, y si no mejora el texto, se quita. El humor cabe en estados vacíos,
+          confirmaciones, cargas y errores sin consecuencias. En pagos, borrados y fallos graves el texto es claro y
+          serio.
+      rationale: >-
+          Una broma se agradece cuando no estorba. Quien acaba de perder dinero o datos la lee como una burla, y dos en
+          la misma pantalla cansan.
+      examples:
+          good:
+              - caption: "Humor al guardar: «Guardado. Ya no se te va a olvidar.»"
+                visual: joke-when-saved
+              - caption: "En el cobro fallido, ni una broma: «No se ha podido cobrar. La tarjeta ha caducado.»"
+                visual: serious-payment-error
+          bad:
+              - caption: "Una broma en un cobro fallido: «Tu tarjeta se ha ido de vacaciones.»"
+                visual: joke-in-payment-error
+      verification:
+          kind: review
+          review: Contar las bromas de cada pantalla y que no haya ninguna en pagos, borrados ni fallos graves.
+
+    - id: CNT-004
+      title: Un botón dice lo que hace, con un verbo
+      level: must
+      appliesTo: all
+      statement: >-
+          El texto de un botón es el verbo de su acción («Guardar», «Eliminar gasto», «Exportar»). «Aceptar» no se usa
+          cuando hay un verbo mejor. En un modal, el botón de confirmar repite el verbo del título.
+      rationale: >-
+          Mucha gente lee solo los botones. Con el verbo se sabe qué va a pasar sin leer el resto; «Aceptar» obliga a
+          volver al texto para saber qué se acepta.
+      examples:
+          good:
+              - caption: "Cada botón dice su acción: «Guardar», «Eliminar gasto», «Exportar»."
+                visual: button-verbs
+          bad:
+              - caption: "«Aceptar» no dice qué se acepta."
+                visual: button-accept
+      verification:
+          kind: review
+          review: Leer solo los botones de la pantalla y comprobar que se entiende qué hace cada uno.
+
+    - id: CNT-005
+      title: Mayúscula solo al principio
+      level: must
+      appliesTo: all
+      statement: >-
+          Títulos, botones, menús y etiquetas llevan mayúscula solo en la primera palabra y en los nombres propios:
+          «Nuevo movimiento», no «Nuevo Movimiento».
+      rationale: >-
+          Poner mayúscula en cada palabra es costumbre del inglés. En español es una falta y se lee peor.
+      examples:
+          good:
+              - caption: "«Nuevo movimiento», con mayúscula solo al principio."
+                visual: sentence-case
+          bad:
+              - caption: "«Nuevo Movimiento», con las mayúsculas del inglés."
+                visual: title-case
+      verification:
+          kind: review
+          review: Que ningún título, botón o etiqueta lleve mayúscula en medio si no es un nombre propio.
+
+    - id: CNT-006
+      title: Un error dice qué pasa y cómo arreglarlo
+      level: must
+      appliesTo: all
+      statement: >-
+          Un mensaje de error dice qué ha pasado y qué hacer ahora, con las palabras de quien usa la app. Un código o un
+          término interno no es un mensaje: si hace falta para soporte, va aparte.
+      rationale: >-
+          Un error corta lo que se estaba haciendo. Si no dice cómo seguir, la persona prueba a ciegas o se va.
+      examples:
+          good:
+              - caption: "Dice qué falla y qué hacer: «Ese correo no parece un correo. Revísalo.»"
+                visual: error-with-fix
+          bad:
+              - caption: "«Error 422» no lo entiende nadie fuera del equipo."
+                visual: error-code
+      verification:
+          kind: review
+          review: Provocar cada error nuevo y comprobar que el mensaje dice qué pasa y cómo seguir.
+
+    - id: CNT-007
+      title: Sin emojis, y con exclamaciones solo si algo es realmente bueno
+      level: must
+      appliesTo: all
+      statement: >-
+          La interfaz no lleva emojis, ni en los textos ni en lugar de un icono (ICN-001). Los signos de exclamación se
+          guardan para cuando algo es realmente bueno.
+      rationale: >-
+          Cada sistema dibuja los emojis a su manera, y un lector de pantalla los lee en voz alta por su nombre. Si todo
+          va con exclamación, nada destaca.
+      examples:
+          good:
+              - caption: "Lo mismo, dicho con calma: «Gasto guardado.»"
+                visual: plain-notice
+          bad:
+              - caption: Emojis y exclamaciones para algo que pasa diez veces al día.
+                visual: shouting-notice
+      verification:
+          kind: review
+          review: Que los textos nuevos no lleven emojis y que cada exclamación esté justificada.

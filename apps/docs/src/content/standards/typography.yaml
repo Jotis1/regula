@@ -1,0 +1,95 @@
+prefix: TYP
+title: Tipografía
+description: Geist para leer, Bricolage Grotesque para los titulares y Geist Mono para el código, en los tamaños de la escala.
+order: 12
+rules:
+    - id: TYP-001
+      title: Cada familia, para lo suyo
+      level: must
+      appliesTo: all
+      statement: >-
+          Geist (`font-body`) en todo lo funcional. Bricolage Grotesque (`font-display`) solo en titulares y cifras
+          destacadas, desde `display-xs`. Geist Mono (`font-mono`) solo en código.
+      rationale: >-
+          Bricolage tiene carácter en grande y cansa en un párrafo. Si cada familia hace siempre lo mismo, se distingue un
+          titular, un texto y un código sin leerlos.
+      examples:
+          good:
+              - caption: Titular en Bricolage Grotesque, texto en Geist y código en Geist Mono.
+                visual: families-in-place
+          bad:
+              - caption: Titular en Geist Mono, párrafo en Bricolage y código en Geist.
+                visual: families-swapped
+      verification:
+          kind: review
+          review: Que `font-display` solo salga en titulares y cifras, y `font-mono` solo en código.
+
+    - id: TYP-002
+      title: Los titulares no van en bold
+      level: must
+      appliesTo: all
+      statement: >-
+          Los estilos `display-*` van en semibold o en un peso menor, nunca en bold. La única excepción es la marca
+          «jotis.me» (BRA-001). Etiquetas y botones van en medium o semibold, y los párrafos, en regular.
+      rationale: >-
+          Un titular ya destaca por su tamaño y su familia. En bold, Bricolage se empasta y pesa más que lo que presenta.
+      examples:
+          good:
+              - caption: "Título de página en una app: `display-sm-semibold`."
+                visual: display-semibold
+          bad:
+              - caption: El mismo título en bold.
+                visual: display-bold
+      verification:
+          kind: review
+          review: Que ningún texto con `font-display` lleve `font-bold`, salvo la marca.
+
+    - id: TYP-003
+      title: El tamaño sale de la escala
+      level: must
+      appliesTo: all
+      statement: >-
+          El tamaño de un texto es un estilo de la escala, de `text-xs` a `display-2xl`, con su interlineado y su
+          interletrado. Por defecto en la interfaz, `text-sm`; para leer, `text-md`; título de página en una app,
+          `display-sm-semibold`; cifra destacada, `display-md-semibold`.
+      rationale: >-
+          Cada estilo trae el interlineado que le toca, y los grandes, el interletrado un 2 % más cerrado. Un tamaño a
+          mano se salta los dos y deja la pantalla con once tamaños parecidos.
+      examples:
+          good:
+              - caption: Un estilo de la escala
+                lang: tsx
+                code: |-
+                    <p className="text-sm text-secondary">Se guarda solo.</p>
+          bad:
+              - caption: Un tamaño inventado, sin su interlineado
+                lang: tsx
+                code: |-
+                    <p className="text-[13px] text-secondary">Se guarda solo.</p>
+      verification:
+          kind: review
+          review: Que lo nuevo no lleve tamaños de letra escritos a mano.
+
+    - id: TYP-004
+      title: Un párrafo mide 720 px como mucho
+      level: must
+      appliesTo: all
+      statement: >-
+          Un párrafo no pasa de `paragraph-max-width` (720 px), aunque su contenedor sea más ancho. En Tailwind,
+          `max-w-paragraph`.
+      rationale: >-
+          En una línea muy larga cuesta encontrar el principio de la siguiente.
+      examples:
+          good:
+              - caption: El párrafo tiene su propio ancho máximo
+                lang: tsx
+                code: |-
+                    <p className="max-w-paragraph text-md text-tertiary">{description}</p>
+          bad:
+              - caption: En una pantalla ancha, la línea ocupa los 1280 px del contenedor
+                lang: tsx
+                code: |-
+                    <p className="w-full text-md text-tertiary">{description}</p>
+      verification:
+          kind: review
+          review: Mirar los textos largos en una pantalla ancha y comprobar que no pasan de 720 px.

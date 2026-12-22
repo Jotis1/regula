@@ -16,7 +16,7 @@ async function openMenu(page: Page) {
 }
 
 test("la cabecera móvil tiene marca, búsqueda, tema y menú, sin las secciones", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	const header = page.locator("body > header");
 	expect((await header.boundingBox())?.height).toBe(56);
 	await expect(header.getByRole("link", { name: "Regula, portada" })).toBeVisible();
@@ -29,7 +29,7 @@ test("la cabecera móvil tiene marca, búsqueda, tema y menú, sin las secciones
 });
 
 test("el menú atrapa el foco, se cierra con Escape y devuelve el foco al botón", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await openMenu(page);
 	await expect(menuButton(page)).toHaveAttribute("aria-expanded", "true");
 	for (let i = 0; i < 25; i++) {
@@ -43,23 +43,16 @@ test("el menú atrapa el foco, se cierra con Escape y devuelve el foco al botón
 	await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
 });
 
-test("el menú lleva los seis bloques de la web, plegados salvo el de la página actual", async ({ page }) => {
-	await page.goto("/foundations/color/");
+test("el menú lleva los cinco bloques de la web, plegados salvo el de la página actual", async ({ page }) => {
+	await page.goto("/standards/color/");
 	await openMenu(page);
 	const nav = menu(page).getByRole("navigation", { name: "Documentación" });
 	const summaries = nav.locator("summary");
-	await expect(summaries).toHaveText([
-		"Empezar",
-		"Fundamentos",
-		"Componentes",
-		"Stream",
-		"Iconos",
-		"Normas",
-	]);
+	await expect(summaries).toHaveText(["Empezar", "Componentes", "Stream", "Iconos", "Normas"]);
 	const block = (label: string) =>
 		nav.locator("details").filter({ has: page.locator("summary", { hasText: label }) });
-	await expect(block("Fundamentos")).toHaveAttribute("open", "");
-	for (const other of ["Empezar", "Componentes", "Stream", "Iconos", "Normas"])
+	await expect(block("Normas")).toHaveAttribute("open", "");
+	for (const other of ["Empezar", "Componentes", "Stream", "Iconos"])
 		await expect(block(other)).not.toHaveAttribute("open", "");
 	await expect(nav.getByRole("link", { name: "Color", exact: true })).toHaveAttribute(
 		"aria-current",
@@ -81,7 +74,7 @@ test("el menú abre el bloque de componentes en una página de componente", asyn
 });
 
 test("el filtro del menú encuentra los grupos por los componentes que traen y navega", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await openMenu(page);
 	const nav = menu(page).getByRole("navigation", { name: "Documentación" });
 	await nav.getByLabel("Filtrar navegación").fill("tabla");

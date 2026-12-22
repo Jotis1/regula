@@ -11,6 +11,6 @@ interactive: false
 
 **Cómo se usa.** `<Container as="main" className="py-8">…</Container>`. Para una sección con fondo: `<section className="bg-secondary"><Container>…</Container></section>`.
 
-**Visual.** Los tokens del [layout](/foundations/layout/): ancho máximo `container-max-width-desktop` (1280), padding a los lados `container-padding-mobile` (16) y, desde `lg` (1024px), `container-padding-desktop` (32). No pone padding vertical: eso depende de la página.
+**Visual.** Los tokens del [layout](/standards/layout/): ancho máximo `container-max-width-desktop` (1280), padding a los lados `container-padding-mobile` (16) y, desde `lg` (1024px), `container-padding-desktop` (32). No pone padding vertical: eso depende de la página.
 
 **Detalles.** Funciona sin JavaScript (Server Component en Next, sin directiva en Astro).

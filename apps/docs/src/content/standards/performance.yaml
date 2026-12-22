@@ -1,7 +1,7 @@
 prefix: PRF
 title: Rendimiento
 description: Páginas que cargan rápido y no saltan, medidas con cifras que no dependen de la máquina que mide.
-order: 11
+order: 22
 rules:
     - id: PRF-001
       title: Core Web Vitals dentro de sus límites
@@ -48,9 +48,9 @@ rules:
                 lang: json
                 code: |-
                     "html": {
-                        "$comment": "/foundations/color/ pinta una fila por token (47,5 kB): 53.",
+                        "$comment": "/standards/color/ pinta una fila por token y sus normas (54,0 kB): 60.",
                         "default": 48,
-                        "pages": { "/foundations/*/": 53 }
+                        "pages": { "/standards/color/": 60 }
                     }
           bad:
               - caption: Un presupuesto que nunca falla

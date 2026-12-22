@@ -1,8 +1,12 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
+import { type } from "@jotis-me/tokens";
+import { MDX } from "../../components/mdx";
 import StandardRule from "../../components/StandardRule.astro";
+import TokenTables from "../../components/TokenTables.astro";
 import StandardsPage from "../../layouts/StandardsPage.astro";
 import { anchorOf } from "../../lib/standards";
+import { tokenSections } from "../../lib/tokens";
 
 export async function getStaticPaths() {
 	const areas = await getCollection("standards");
@@ -11,14 +15,29 @@ export async function getStaticPaths() {
 
 const { area } = Astro.props;
 const { title, description, rules } = area.data;
+const entry = await getEntry("standardsReference", area.id);
+const reference = entry && (await render(entry));
+const tokens = tokenSections(area.id, type.groups);
 ---
 
 <StandardsPage
 	slug={area.id}
 	title={title}
 	description={description}
-	headings={rules.map((r) => ({ slug: anchorOf(r.id), text: r.id }))}
+	headings={[
+		...rules.map((r) => ({ slug: anchorOf(r.id), text: r.id })),
+		...(reference?.headings.filter((h) => h.depth === 2) ?? []),
+		...tokens,
+	]}
 	source={`apps/docs/${area.filePath}`}
 >
 	{rules.map((rule) => <StandardRule rule={rule} />)}
+	{
+		(reference || tokens.length > 0) && (
+			<div data-reference>
+				{reference && <reference.Content components={MDX} />}
+				<TokenTables page={area.id} />
+			</div>
+		)
+	}
 </StandardsPage>

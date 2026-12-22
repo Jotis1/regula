@@ -1,12 +1,13 @@
 // Standards collection: schema, labels and helpers. Kept free of `astro:content` so Vitest can validate the YAML
 // files with the very same schema the build uses (design D1 of add-standards-foundation).
 import { z } from "astro/zod";
+import type { ReferenceSection } from "./standards-reference";
 
-const example = z.object({
-	caption: z.string(),
-	lang: z.string(),
-	code: z.string(),
-});
+/** Code, or a specimen drawn with real components: `visual` is its name in `components/standards/visuals`. */
+const example = z.union([
+	z.strictObject({ caption: z.string(), lang: z.string(), code: z.string() }),
+	z.strictObject({ caption: z.string(), visual: z.string() }),
+]);
 
 /** How a rule is checked. Automatic kinds name the concrete check; `review` says what the reviewer looks at. */
 const verification = z.discriminatedUnion("kind", [
@@ -37,6 +38,7 @@ export const area = z.object({
 
 export type StandardRule = z.infer<typeof rule>;
 export type StandardArea = z.infer<typeof area>;
+export type StandardExample = z.infer<typeof example>;
 
 /** RFC 2119 level, as the guide writes it. */
 export const LEVEL_LABEL: Record<StandardRule["level"], string> = {
@@ -79,16 +81,20 @@ export interface CheckContext {
 	biomeConfig: string;
 	/** Whether a test file exists, by path relative to the repository root. */
 	testExists: (path: string) => boolean;
+	/** Names of the drawn examples of components/standards/visuals. */
+	visuals: ReadonlySet<string>;
 }
 
 /**
  * Everything wrong with a set of areas, as readable messages; empty when they are fine. Covers what one rule cannot
- * see alone (repeated IDs, prefixes, areas) and that every automatic check really exists.
+ * see alone (repeated IDs, prefixes, areas), that every automatic check really exists, and that every drawing a rule
+ * names exists and is used.
  */
 export function problemsOf(areas: { slug: string; data: unknown }[], ctx: CheckContext): string[] {
 	const problems: string[] = [];
 	const seen = new Map<string, string>();
 	const prefixes = new Map<string, string>();
+	const unused = new Set(ctx.visuals);
 	for (const { slug, data } of areas) {
 		const parsed = area.safeParse(data);
 		if (!parsed.success) {
@@ -105,6 +111,11 @@ export function problemsOf(areas: { slug: string; data: unknown }[], ctx: CheckC
 			const first = seen.get(r.id);
 			if (first) problems.push(`${r.id}: repeated (in ${first} and ${slug})`);
 			seen.set(r.id, slug);
+			for (const e of [...r.examples.good, ...r.examples.bad]) {
+				if (!("visual" in e)) continue;
+				if (!ctx.visuals.has(e.visual)) problems.push(`${r.id}: no drawing named "${e.visual}"`);
+				unused.delete(e.visual);
+			}
 			const v = r.verification;
 			if (v.kind === "ci" && !ctx.ciNames.has(v.check))
 				problems.push(`${r.id}: no job or step named "${v.check}" in ci.yml`);
@@ -114,14 +125,25 @@ export function problemsOf(areas: { slug: string; data: unknown }[], ctx: CheckC
 				problems.push(`${r.id}: test file ${v.check} does not exist`);
 		}
 	}
+	for (const name of unused) problems.push(`${name}: no rule uses this drawing`);
 	return problems;
 }
+
+/** A drawing stays on the web: outside it, its caption has to be enough. */
+const exampleJson = (e: StandardExample): { caption: string; lang?: string; code?: string } =>
+	"visual" in e ? { caption: e.caption } : e;
 
 /**
  * The public JSON (`/standards.json`): areas ordered by `order`, rules in file order, field names in English and
  * texts in Spanish. Deterministic: no generation date, so the build output does not change between runs.
+ * `references` has the reference of each area that has one, by its id.
  */
-export function standardsJson(entries: { id: string; data: StandardArea }[], version: string, site: string) {
+export function standardsJson(
+	entries: { id: string; data: StandardArea }[],
+	version: string,
+	site: string,
+	references: ReadonlyMap<string, ReferenceSection[]> = new Map(),
+) {
 	return {
 		version,
 		areas: [...entries]
@@ -132,7 +154,15 @@ export function standardsJson(entries: { id: string; data: StandardArea }[], ver
 				title: data.title,
 				description: data.description,
 				url: new URL(`/standards/${id}/`, site).href,
-				rules: data.rules.map((r) => ({ ...r, url: new URL(hrefOf(id, r.id), site).href })),
+				rules: data.rules.map((r) => ({
+					...r,
+					examples: {
+						good: r.examples.good.map(exampleJson),
+						bad: r.examples.bad.map(exampleJson),
+					},
+					url: new URL(hrefOf(id, r.id), site).href,
+				})),
+				reference: references.get(id),
 			})),
 	};
 }

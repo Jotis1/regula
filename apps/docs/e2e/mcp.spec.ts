@@ -27,7 +27,7 @@ test("/start/mcp/ enseña la versión del contrato y su historial", async ({ pag
 	// The history is a list of terms: one per version, the newest first
 	const versions = page.locator("dt").filter({ hasText: /^\d+\.\d+\.\d+$/ });
 	await expect(versions).toHaveText(API_HISTORY.map((entry) => entry.version));
-	await expect(versions).toHaveText(["1.2.0", "1.1.0", "1.0.0"]);
+	await expect(versions).toHaveText(["0.4.0", "0.3.0", "0.2.0", "0.1.0"]);
 	await expect(page.locator("main")).toContainText(`ahora es la ${API_VERSION}`);
 });
 
@@ -62,7 +62,7 @@ test("la navegación lateral marca la página dentro de Empezar", async ({ page 
 });
 
 test("Ctrl+K con «mcp» lleva a la página", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await expect(page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
 	const dialog = page.getByRole("dialog", { name: "Buscar en Regula" });
 	await expect(async () => {
@@ -83,7 +83,7 @@ test("vuelve a la instalación y no se mete en el recorrido de lectura", async (
 		"href",
 		"/start/install/",
 	);
-	// El siguiente de la instalación sigue siendo Principios
+	// El siguiente de la instalación son las normas
 	await page.goto("/start/install/");
-	await expect(page.locator("article").getByRole("link", { name: /Principios/ })).toBeVisible();
+	await expect(page.locator("article").getByRole("link", { name: /Siguiente\s*Normas/ })).toBeVisible();
 });

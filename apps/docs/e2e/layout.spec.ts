@@ -30,7 +30,7 @@ test.describe("ancho del contenedor", () => {
 
 	test("a 1280 px no hay desplazamiento horizontal", async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
-		for (const url of ["/components/button/", "/components/", "/foundations/color/"]) {
+		for (const url of ["/components/button/", "/components/", "/standards/color/"]) {
 			await page.goto(url);
 			const overflow = await page.evaluate(
 				() => document.documentElement.scrollWidth - document.documentElement.clientWidth,

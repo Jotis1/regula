@@ -5,7 +5,6 @@ import type { SidebarNavItem } from "@jotis-me/react";
 import {
 	COMPONENT_GROUPS,
 	COMPONENT_KEYWORDS,
-	FOUNDATIONS,
 	labelOf,
 	SECTIONS,
 	type SectionId,
@@ -27,7 +26,7 @@ export interface NavGroup {
 	items: NavItem[];
 }
 export interface NavSection {
-	id: "start" | "foundations" | "icons" | "components" | "stream" | "standards";
+	id: "start" | "icons" | "components" | "stream" | "standards";
 	title: string;
 	items: NavItem[];
 	groups: NavGroup[];
@@ -50,7 +49,7 @@ const countOf = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.leng
 const components = groupsOf("components");
 const stream = groupsOf("stream");
 
-/** La navegación lateral, en el orden del diseño: Empezar, Fundamentos, Iconos, Componentes y Stream. */
+/** La navegación lateral, con las secciones de la cabecera: Empezar, Iconos, Componentes, Stream y Normas. */
 export const docNav: NavSection[] = [
 	{
 		id: "start",
@@ -60,12 +59,6 @@ export const docNav: NavSection[] = [
 			{ label: "Instalación", href: "/start/install/", keywords: "tailwind next astro" },
 			{ label: "Servidor MCP", href: "/start/mcp/", keywords: "mcp agente ia claude servidor" },
 		],
-		groups: [],
-	},
-	{
-		id: "foundations",
-		title: "Fundamentos",
-		items: FOUNDATIONS.map((f) => ({ label: f.label, href: `/foundations/${f.slug}/` })),
 		groups: [],
 	},
 	{
@@ -86,25 +79,23 @@ export const docNav: NavSection[] = [
 		groups: [],
 	},
 	{ id: "components", title: "Componentes", items: [], groups: components, count: countOf(components) },
-	{
-		id: "stream",
-		title: "Stream",
-		items: [{ label: "Guía de Stream", href: "/foundations/stream/", keywords: "twitch obs directo" }],
-		groups: stream,
-		count: countOf(stream),
-	},
+	{ id: "stream", title: "Stream", items: [], groups: stream, count: countOf(stream) },
 	{
 		id: "standards",
 		title: "Normas",
 		items: [
-			{ label: "Todas las normas", href: "/standards/", keywords: "reglas desarrollo convenciones" },
+			{
+				label: "Todas las normas",
+				href: "/standards/",
+				keywords: "reglas desarrollo diseño fundamentos convenciones",
+			},
 			...STANDARD_AREAS.map((a) => ({ label: a.label, href: `/standards/${a.slug}/` })),
 		],
 		groups: [],
 	},
 ];
 
-/** Las páginas que no son de componente (portada, instalación, fundamentos, Stream e iconos), por sección. */
+/** Las páginas que no son de componente (portada, instalación, iconos y normas), por sección. */
 export const nav = docNav.filter((s) => s.items.length > 0).map((s) => ({ title: s.title, items: s.items }));
 
 /** Qué lleva la navegación lateral: el árbol de la sección actual o, en el menú móvil, los cinco bloques de la web. */

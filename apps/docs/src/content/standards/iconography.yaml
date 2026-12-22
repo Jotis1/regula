@@ -1,0 +1,67 @@
+prefix: ICN
+title: Iconografía
+description: Iconos de línea de Untitled UI, al tamaño que pone cada control. Todos están en la galería de iconos.
+order: 15
+rules:
+    - id: ICN-001
+      title: Los iconos son los de Untitled UI
+      level: must
+      appliesTo: all
+      statement: >-
+          Los iconos de línea salen de `@untitledui/icons` (24×24, trazo de 2 px, sin relleno) y se importan como
+          componentes. Los de tipo de archivo, de `@untitledui/file-icons`, y las banderas, de
+          `@untitledui/country-flags`. No se mezclan con otra librería ni se usan emojis como iconos. Un icono sin texto
+          lleva su nombre (ACC-004).
+      rationale: >-
+          Un set con el mismo trazo se lee como una familia. Un emoji cambia de dibujo en cada sistema y no cambia de
+          color con el tema.
+      examples:
+          good:
+              - caption: "Un icono del set: `Plus`, de `@untitledui/icons`."
+                visual: line-icon
+          bad:
+              - caption: Un emoji en el sitio del icono.
+                visual: emoji-icon
+      verification:
+          kind: review
+          review: Que los iconos nuevos se importen de los paquetes de Untitled UI.
+
+    - id: ICN-002
+      title: El tamaño del icono lo pone el control
+      level: must
+      appliesTo: all
+      statement: >-
+          Se pasa el componente del icono y el control le da su tamaño: 20 px en botones y campos, y 16 px en botones `xs`
+          y menús. En la navegación lateral, 24 px.
+      rationale: >-
+          El icono acompaña al texto. Si es más grande, pesa más que lo que dice el botón y descuadra su altura.
+      examples:
+          good:
+              - caption: "El botón `xs` lo pone a 16 px y el `md`, a 20 px: solo se pasa `Plus`."
+                visual: control-sizes-icon
+          bad:
+              - caption: Un icono a 28 px dentro de un botón pesa más que su texto.
+                visual: oversized-icon
+      verification:
+          kind: review
+          review: Que las props de icono reciban el componente y no un nodo con su propio `size`.
+
+    - id: ICN-003
+      title: El icono que falta se dibuja con el mismo trazo
+      level: must
+      appliesTo: all
+      statement: >-
+          Si un icono no está en Untitled UI, se dibuja en 24×24, con trazo de 2 px, extremos redondeados y sin relleno, y
+          se pasa como nodo.
+      rationale: >-
+          Un icono relleno entre iconos de línea parece seleccionado, o parece de otra app.
+      examples:
+          good:
+              - caption: Una taza con trazo de 2 px y extremos redondeados.
+                visual: same-stroke
+          bad:
+              - caption: La misma taza, rellena.
+                visual: other-stroke
+      verification:
+          kind: review
+          review: Poner el icono nuevo junto a tres del set y comprobar que no se distingue.

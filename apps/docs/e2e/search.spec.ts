@@ -18,7 +18,7 @@ const open = (page: Page) =>
 	}).toPass({ timeout: 20_000 });
 
 test('Ctrl+K, "modal" y Enter llevan a la página de Modal', async ({ page }) => {
-	await ready(page, "/foundations/color/");
+	await ready(page, "/standards/color/");
 	await open(page);
 	await page.keyboard.type("modal");
 	const first = page.getByRole("option").first();
@@ -83,7 +83,7 @@ test("el botón de la cabecera la abre; sin escribir se ven las páginas", async
 	await ready(page);
 	await page.getByRole("button", { name: /Buscar/ }).click();
 	await expect(page.getByRole("group", { name: "Páginas" })).toBeVisible();
-	await expect(page.getByRole("option", { name: /^Tipografía/ })).toBeVisible();
+	await expect(page.getByRole("option", { name: /^Instalación/ })).toBeVisible();
 });
 
 test("encuentra tokens e iconos; un icono abre la galería con él elegido", async ({ page }) => {

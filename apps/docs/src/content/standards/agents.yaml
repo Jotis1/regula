@@ -1,7 +1,7 @@
 prefix: AGT
 title: Agentes
 description: Cómo se programa con un agente en los repos de la suite, y qué se le deja hacer solo.
-order: 17
+order: 28
 rules:
     - id: AGT-001
       title: AGENTS.md en la raíz dice los comandos, la estructura y dónde están las normas

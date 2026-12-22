@@ -1,24 +1,53 @@
 ---
-// Layout de las páginas .mdx de src/pages (hoy, /start/install/): la misma composición que los fundamentos, con
-// migas, índice y anterior/siguiente. Astro le pasa el frontmatter, los títulos y la ruta del fichero.
-import FoundationPage from "./FoundationPage.astro";
+// Layout of the .mdx pages of src/pages (`/start/install/` and `/start/mcp/`): PageHeader with breadcrumbs, the content in
+// the reading column, the "En esta página" index on the right (desktop only) and previous/next. Astro passes it the
+// frontmatter, the headings and the path of the file. Without JavaScript the index is a list of links; with it, the
+// section being read carries `aria-current="location"`.
+import { Button, PageHeader, Pager } from "@jotis-me/react";
+import { Edit02 } from "@untitledui/icons";
+import PageToc from "../components/PageToc.astro";
+import { PAGE_BODY } from "../lib/layout";
+import Base from "./Base.astro";
 
 interface Props {
-	frontmatter: { title: string; description?: string; slug?: string };
+	frontmatter: { title: string; description?: string; slug: "install" | "mcp" };
 	headings: { depth: number; slug: string; text: string }[];
 	file: string;
 }
 const { frontmatter, headings, file } = Astro.props;
+const { title, description, slug } = frontmatter;
 const normalized = file.replaceAll("\\", "/");
 const source = normalized.slice(normalized.indexOf("apps/docs/"));
+const edit = `https://github.com/Jotis1/regula/edit/main/${source}`;
+const toc = headings.filter((h) => h.depth === 2);
+// The MCP is a part of Empezar and not a step of the reading path: it goes back to the installation and has no next
+const { prev, next } = {
+	install: { prev: { label: "Qué es Regula", href: "/" }, next: { label: "Normas", href: "/standards/" } },
+	mcp: { prev: { label: "Instalación", href: "/start/install/" }, next: undefined },
+}[slug];
 ---
 
-<FoundationPage
-	slug={frontmatter.slug ?? ""}
-	title={frontmatter.title}
-	description={frontmatter.description}
-	headings={headings}
-	source={source}
->
-	<slot />
-</FoundationPage>
+<Base title={title} description={description}>
+	<div class="flex flex-col gap-10">
+		<PageHeader title={title} description={description} breadcrumbs={[{ label: "Empezar", href: "/" }, { label: title }]} divider={false} />
+		<div class="flex items-start gap-16">
+			<article class={PAGE_BODY}>
+				<slot />
+				<Pager className="not-prose mt-14" prev={prev} next={next} />
+			</article>
+			<PageToc items={toc}>
+				<div class="mt-4">
+					<Button hierarchy="link-gray" size="sm" iconLeading={Edit02} href={edit}>
+						Proponer un cambio
+					</Button>
+				</div>
+			</PageToc>
+		</div>
+	</div>
+</Base>
+
+<script>
+	import { initToc } from "../lib/toc";
+
+	initToc();
+</script>

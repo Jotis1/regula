@@ -1,0 +1,215 @@
+prefix: COL
+title: Color
+description: Qué token va en cada sitio, en claro y en oscuro. Casi todo es gris y la marca se guarda para lo que importa.
+order: 11
+rules:
+    - id: COL-001
+      title: El color sale de los tokens semánticos, elegidos por su función
+      level: must
+      appliesTo: all
+      statement: >-
+          Cada color sale de un token semántico de `@jotis-me/tokens` (`bg-primary`, `text-tertiary`), elegido por lo
+          que hace y no por su tono. No se escriben valores a mano ni se usan las paletas de Tailwind (`gray-200`).
+      rationale: >-
+          Cada token trae su valor claro y su valor oscuro. Un color escrito a mano no cambia con el tema, y si mañana
+          cambia el gris de los bordes hay que buscarlo por toda la app.
+      examples:
+          good:
+              - caption: Tokens por función, que cambian solos con el tema
+                lang: tsx
+                code: |-
+                    <div className="border border-secondary bg-primary text-primary">Total</div>
+          bad:
+              - caption: Colores por tono, que en oscuro siguen siendo claros
+                lang: tsx
+                code: |-
+                    <div className="border border-gray-200 bg-white text-[#171717]">Total</div>
+      verification:
+          kind: review
+          review: Que lo nuevo no lleve valores de color ni clases de la paleta de Tailwind.
+
+    - id: COL-002
+      title: Neutro primero, marca con intención
+      level: should
+      appliesTo: all
+      statement: >-
+          Casi todo es gris: texto, bordes y fondos. La marca (`bg-brand-solid`, `fg-brand-primary`,
+          `text-brand-secondary`) marca lo interactivo y lo actual. Si una pantalla tiene más de dos o tres manchas de
+          marca, sobra alguna.
+      rationale: >-
+          La marca dirige la mirada mientras es escasa. Si todo es índigo, nada dice «esto es lo que importa».
+      examples:
+          good:
+              - caption: Casi todo es gris. El índigo marca la acción principal y lo actual.
+                visual: mostly-gray
+          bad:
+              - caption: Con cinco manchas de marca, ninguna destaca.
+                visual: brand-everywhere
+      verification:
+          kind: review
+          review: Contar las manchas de marca de cada pantalla. Más de tres piden una explicación.
+
+    - id: COL-003
+      title: El fondo sigue el nivel de la superficie
+      level: must
+      appliesTo: all
+      statement: >-
+          La página y las tarjetas van en `bg-primary`. Las zonas secundarias, como la cabecera de una tabla o el marco
+          de la app, en `bg-secondary`. Las superficies elevadas (modales, menús y alertas), en `bg-primary_alt`. Al
+          pasar el ratón por una fila o un ítem, `bg-primary_hover`.
+      rationale: >-
+          El fondo dice qué está encima de qué. En oscuro las sombras casi no se ven, y `bg-primary_alt` es lo que separa
+          un menú de la página.
+      examples:
+          good:
+              - caption: Tarjeta en `bg-primary`, cabecera en `bg-secondary` y menú en `bg-primary_alt`.
+                visual: surface-levels
+          bad:
+              - caption: La tarjeta y el menú en el mismo gris. No se ve qué está encima.
+                visual: swapped-surfaces
+      verification:
+          kind: review
+          review: Mirar en oscuro que cada superficie elevada se separa del fondo.
+
+    - id: COL-004
+      title: El texto y los iconos siguen su jerarquía
+      level: must
+      appliesTo: all
+      statement: >-
+          `text-primary` en títulos y valores; `text-secondary` en etiquetas y texto de botones; `text-tertiary` en
+          apoyo y pistas; `text-quaternary` en metadatos; `text-placeholder` solo en placeholders. Los enlaces,
+          `text-brand-secondary`. Los iconos usan la familia `fg-*`: `fg-quaternary` dentro de un control, `fg-tertiary`
+          en navegación y `fg-brand-primary` en lo activo.
+      rationale: >-
+          El ojo va primero a lo más oscuro. Si la cifra es más clara que su etiqueta, se lee antes la etiqueta.
+      examples:
+          good:
+              - caption: La cifra en `text-primary`, su etiqueta en `text-secondary` y el apoyo en `text-tertiary`.
+                visual: text-hierarchy
+          bad:
+              - caption: La cifra, que es lo importante, es lo que menos se ve.
+                visual: flat-text
+      verification:
+          kind: review
+          review: Entornar los ojos ante la pantalla y comprobar que lo primero que se ve es lo más importante.
+
+    - id: COL-005
+      title: El borde sigue lo que separa
+      level: must
+      appliesTo: all
+      statement: >-
+          `border-primary` en los controles (campos, casillas y botones secundarios), `border-secondary` en separadores
+          y tarjetas, y `border-brand` solo en el foco.
+      rationale: >-
+          El borde más marcado dice «aquí se puede tocar». Una tarjeta con borde de marca parece seleccionada sin
+          estarlo.
+      examples:
+          good:
+              - caption: El campo en `border-primary` y la tarjeta en `border-secondary`.
+                visual: border-levels
+          bad:
+              - caption: Una tarjeta en reposo con `border-brand` parece seleccionada.
+                visual: brand-border-at-rest
+      verification:
+          kind: review
+          review: Que `border-brand` solo salga en el foco y que las tarjetas no lleven el borde de un control.
+
+    - id: COL-006
+      title: Un estado usa sus tres capas
+      level: must
+      appliesTo: all
+      statement: >-
+          `error`, `warning` y `success` tienen tres capas: `bg-*-primary` para el tinte de fondo, `bg-*-solid` para el
+          relleno, y `text-*-primary` o `fg-*-primary` para el texto y el icono. Cada una va en su sitio, y el estado lleva
+          siempre una palabra o un icono (ACC-008).
+      rationale: >-
+          Las capas están pensadas para ir juntas: el texto de error se lee sobre su tinte, no sobre su relleno.
+      examples:
+          good:
+              - caption: Texto en `text-error-primary` sobre el tinte `bg-error-primary`, con el punto en `bg-error-solid`.
+                visual: status-layers
+          bad:
+              - caption: Texto de error sobre el relleno de error. No se lee.
+                visual: status-one-layer
+      verification:
+          kind: review
+          review: Que cada estado nuevo use la capa que toca para el fondo, el relleno y el texto.
+
+    - id: COL-007
+      title: Las series de una gráfica van en su orden, con leyenda desde tres
+      level: must
+      appliesTo: all
+      statement: >-
+          Las series usan, en este orden, `utility-brand-600`, `utility-brand-400`, `utility-brand-200`,
+          `utility-sky-500`, `utility-pink-500` y `utility-neutral-400`. Con tres o más, la gráfica lleva leyenda.
+      rationale: >-
+          Con el mismo orden, dos gráficas se comparan sin releer. En oscuro la escala de marca se invierte y la tercera
+          serie queda oscura sobre fondo oscuro: la leyenda dice que está ahí.
+      examples:
+          good:
+              - caption: Las tres primeras series de la escala de marca, con su leyenda.
+                visual: series-in-order
+          bad:
+              - caption: Rojo, verde y amarillo, que son estados, y ninguna leyenda.
+                visual: series-at-random
+      verification:
+          kind: review
+          review: Que las series sigan el orden y que haya leyenda desde la tercera.
+
+    - id: COL-008
+      title: Un tema dentro de otro, un solo nivel
+      level: must
+      appliesTo: all
+      statement: >-
+          Para enseñar un tema dentro del otro se pone `dark-mode` o `light-mode` en el contenedor. Se anida una vez: un
+          `dark-mode` dentro de un `light-mode` no está soportado.
+      rationale: >-
+          `light-mode` devuelve los tokens a su valor claro y apaga las clases `dark:` de lo que contiene. Un `dark-mode`
+          más adentro cambia los tokens, pero esas clases no vuelven, y la pieza queda a medias.
+      examples:
+          good:
+              - caption: Una vista previa en claro dentro de una página oscura
+                lang: html
+                code: |-
+                    <html class="dark-mode">
+                      <div class="light-mode">Vista previa</div>
+                    </html>
+          bad:
+              - caption: Un tercer nivel, que se queda a medias
+                lang: html
+                code: |-
+                    <html class="dark-mode">
+                      <div class="light-mode">
+                        <div class="dark-mode">Vista previa</div>
+                      </div>
+                    </html>
+      verification:
+          kind: review
+          review: Que ningún contenedor con `dark-mode` acabe dentro de uno con `light-mode`.
+
+    - id: COL-009
+      title: El color de un cliente se pone con brandCss
+      level: must
+      appliesTo: app
+      statement: >-
+          Una app hecha para un cliente cambia el índigo con `brandCss`, de `@jotis-me/tokens/brand`. No se redefinen los
+          tokens a mano ni se cambian las clases de los componentes.
+      rationale: >-
+          `brandCss` saca de un color todos los tokens de marca, en claro y en oscuro, con el contraste resuelto. A mano
+          siempre falta alguno: el foco, el hover o el tema oscuro.
+      examples:
+          good:
+              - caption: Un color, y salen todos los tokens de marca
+                lang: ts
+                code: |-
+                    writeFileSync("src/styles/brand.css", brandCss("#0057b8"));
+          bad:
+              - caption: Un token cambiado a mano, sin hover, sin foco y sin tema oscuro
+                lang: css
+                code: |-
+                    :root {
+                      --bg-brand-solid: #0057b8;
+                    }
+      verification:
+          kind: review
+          review: Que los tokens de marca de la app salgan de `brandCss` y no estén escritos a mano.

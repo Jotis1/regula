@@ -1,0 +1,20 @@
+---
+---
+
+## Las piezas
+
+- **Alertas.** `StreamAlert`.
+- **Escenas.** `StreamScene` y `StreamCountdown`.
+- **Overlay.** `CamFrame`, `ChatBox`, `ChatBadge`, `StreamGoal`, `StreamEvents`, `NowPlaying`, `StreamStatus`, `StreamPoll`, `StreamCounter`, `StreamMeter` y `StreamPinnedMessage`.
+- **Canal.** `ChannelPanel` y `ChannelBanner`.
+
+## En OBS
+
+Monta cada pieza con `@jotis-me/react` en una página de Astro o Next con Tailwind y úsala como fuente de navegador con fondo transparente. `ChatBox` con `translucent` usa `color-mix` y `backdrop-filter`; en un OBS con un Chromium antiguo cae al fondo sólido.
+
+## En el paquete
+
+- **Entrada y salida sin JavaScript.** La entrada es una transición desde `@starting-style` (la variante `starting:` de Tailwind): se ve al montar el elemento. Para repetirla, móntalo de nuevo (cambia su `key`). La salida es una transición al pasar `state` a `exit`; quita el elemento cuando acabe (200 ms). En un OBS con Chromium anterior al 117 el elemento aparece sin animación.
+- **Listas que crecen.** En `StreamEvents` y `ChatBox` cada fila se reconoce por su `id` o, si no lo tiene, por su contenido. Así, con `animate`, cuando entra un evento o un mensaje solo se anima ese, aunque la lista vaya llena y salga el más antiguo.
+- **Lo que escribe el público.** `message` de `StreamAlert` y `text` de `ChatBox` son texto (`string`) y se pintan tal cual, nunca como HTML. Modéralos antes.
+- **Servidor y cliente.** Todos son componentes de servidor salvo `StreamCountdown`, que cuenta el tiempo. `StreamScene` y `ChannelBanner` también son de servidor: solo su lienzo, que mide el contenedor, es de cliente. Con `scale` no necesitan JavaScript; sin él, en Astro van en una isla (`client:load`), o no se ven hasta medir.

@@ -18,7 +18,7 @@ describe("guía del MCP", () => {
 		const text = TOOL_GUIDE.list_standards ?? "";
 		const named = [...text.matchAll(/`([a-z]+)`/g)].map((m) => m[1]);
 		expect(named).toEqual(STANDARD_AREAS.map((a) => a.slug));
-		expect(named).toHaveLength(17);
+		expect(named).toHaveLength(28);
 		expect(text).toContain("`process` o `agents`");
 	});
 

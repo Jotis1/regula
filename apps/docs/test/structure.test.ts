@@ -93,7 +93,7 @@ describe("estructura de la web con componentes del paquete", () => {
 		const map = src("components/mdx.ts");
 		expect(map).toMatch(/pre: MdxPre/);
 		expect(map).toMatch(/table: MdxTable/);
-		expect(src("pages/foundations/[slug].astro")).toContain("components={MDX}");
+		expect(src("pages/standards/[area].astro")).toContain("components={MDX}");
 		for (const file of files.filter((f) => /^pages\/.*\.mdx?$/.test(f)))
 			expect(src(file), file).toContain("export const components = MDX;");
 	});

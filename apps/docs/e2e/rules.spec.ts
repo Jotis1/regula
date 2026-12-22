@@ -1,6 +1,6 @@
-// Reglas con ejemplos (redesign-docs-site-v2, requisito «Reglas con ejemplos»): las páginas de componente y las de
-// fundamentos enseñan sus reglas con pares de `ExampleCard` hechos con componentes de verdad, cada uno con su
-// veredicto en texto y una frase.
+// Reglas con ejemplos (redesign-docs-site-v2, requisito «Reglas con ejemplos»): las páginas de componente enseñan sus
+// reglas con pares de `ExampleCard` hechos con componentes de verdad, cada uno con su veredicto en texto y una frase.
+// Los de las normas de diseño están en design-standards.spec.ts.
 import type { Locator } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -94,69 +94,9 @@ test("un componente sin pares enseña su ficha como texto, sin tarjetas vacías"
 	await expect(uso.locator("[data-card-section=evita]")).toContainText("Poner fondo al marco");
 });
 
-test("Contenido y tono: cada caso de «En lugar de esto, esto otro» es el mismo componente con el texto malo y con el bueno", async ({
-	page,
-}) => {
-	await page.goto("/foundations/content/");
-	const cases: [string, string, string, string][] = [
-		["Estado vacío", "h3", "No se encontraron resultados.", "Aún no hay gastos"],
-		[
-			"Error leve",
-			"input",
-			"Se ha producido un error de validación.",
-			"Ese correo no parece un correo. Revísalo.",
-		],
-		["Confirmación", "[role=status]", "Los cambios se han guardado correctamente.", "Guardado"],
-		["Error", "input", "Error 422", "Introduce un correo válido."],
-		["Botón", "button", "Aceptar", "Guardar"],
-		["Mayúsculas", "button", "Nuevo Movimiento", "Nuevo movimiento"],
-	];
-	await expect(page.locator("[data-example-pair]")).toHaveCount(cases.length);
-	for (const [title, selector, bad, good] of cases) {
-		const pair = page.locator(`[data-example-pair="${title}"]`);
-		await expect(pair.getByRole("heading", { level: 3, name: title, exact: true })).toBeVisible();
-		const instead = card(pair, "En lugar de");
-		const better = card(pair, "Mejor");
-		await expect(instead).toHaveCount(1);
-		await expect(better).toHaveCount(1);
-		// El texto malo y el bueno están en el componente, no solo en el pie
-		await expect(instead.locator("[inert]")).toContainText(bad);
-		await expect(better.locator("[inert]")).toContainText(good);
-		// Y es el mismo componente en los dos lados
-		await expect(instead.locator(`[inert] ${selector}`).first()).toBeVisible();
-		await expect(better.locator(`[inert] ${selector}`).first()).toBeVisible();
-	}
-	// Con el campo de verdad: el error va enlazado al campo
-	const input = card(page.locator('[data-example-pair="Error"]'), "Mejor").locator("input");
-	await expect(input).toHaveAttribute("aria-invalid", "true");
-	await expect(page.getByRole("table", { name: /lo que se evita/ })).toHaveCount(0);
-});
-
-for (const slug of [
-	"principles",
-	"color",
-	"typography",
-	"layout",
-	"states",
-	"iconography",
-	"backgrounds",
-	"print",
-])
-	test(`/foundations/${slug}/ abre con pares «Esto sí, esto no»`, async ({ page }) => {
-		await page.goto(`/foundations/${slug}/`);
-		await expect(page.locator("article h2").first()).toHaveText("Con ejemplos");
-		const pairs = page.locator("[data-example-pair]");
-		expect(await pairs.count()).toBeGreaterThan(0);
-		for (const pair of await pairs.all()) {
-			await expect(card(pair, "Esto sí")).toHaveCount(1);
-			await expect(card(pair, "Esto no")).toHaveCount(1);
-			await expect(pair.locator("figcaption").first()).not.toBeEmpty();
-		}
-	});
-
 test("los pares se apilan en móvil sin desplazamiento horizontal", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
-	for (const path of ["/components/button/", "/foundations/content/", "/foundations/backgrounds/"]) {
+	for (const path of ["/components/button/", "/components/modal/"]) {
 		await page.goto(path);
 		const [a, b] = await page
 			.locator("[data-example-pair]")

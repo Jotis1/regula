@@ -1,5 +1,5 @@
 ---
-// Page of one standards area, with the same skeleton as FoundationPage: PageHeader with breadcrumbs, reading column,
+// Page of one standards area, with the same skeleton as ProseMdx: PageHeader with breadcrumbs, reading column,
 // "En esta página" index on the right and previous/next between areas.
 import { Button, PageHeader, Pager } from "@jotis-me/react";
 import { Edit02 } from "@untitledui/icons";
@@ -29,7 +29,7 @@ const next = link(index + 1);
 const crumbs = [{ label: "Normas", href: "/standards/" }, { label: title }];
 ---
 
-<Base title={title} description={description}>
+<Base title={`${title} - Normas`} description={description}>
 	<div class="flex flex-col gap-10">
 		<PageHeader title={title} description={description} breadcrumbs={crumbs} divider={false} />
 		<div class="flex items-start gap-16">

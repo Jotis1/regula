@@ -25,7 +25,7 @@ const copyReady = (page: Page) =>
 	hydrated(page.locator("astro-island").filter({ has: page.locator("[data-copy-tooltip]") }));
 
 test("la página de color tiene una fila y una tarjeta por token del paquete, sin islas", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await expect(explorer(page).locator("[data-layout=row]")).toHaveCount(total);
 	await expect(explorer(page).locator("[data-layout=card]")).toHaveCount(total);
 	await expect(explorer(page).locator("astro-island")).toHaveCount(0);
@@ -38,7 +38,7 @@ test("la página de color tiene una fila y una tarjeta por token del paquete, si
 
 test("pulsar la utilidad de un token la copia y lo confirma", async ({ page, context }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await copyReady(page);
 	await families(page)
 		.getByRole("link", { name: /^Fondos/ })
@@ -56,9 +56,9 @@ test("pulsar la utilidad de un token la copia y lo confirma", async ({ page, con
 });
 
 for (const [path, sample] of [
-	["/foundations/typography/", "Copiar display-sm-semibold"],
-	["/foundations/layout/", "Copiar rounded-lg"],
-	["/foundations/states/", "Copiar shadow-xs-skeuomorphic"],
+	["/standards/typography/", "Copiar display-sm-semibold"],
+	["/standards/layout/", "Copiar rounded-lg"],
+	["/standards/states/", "Copiar shadow-xs-skeuomorphic"],
 ] as const) {
 	test(`${path} se genera desde los tokens`, async ({ page }) => {
 		await page.goto(path);
@@ -82,7 +82,7 @@ for (const [path, sample] of [
 test("cada muestra de tipografía se pinta con el tamaño, interlineado y peso de su token", async ({
 	page,
 }) => {
-	await page.goto("/foundations/typography/");
+	await page.goto("/standards/typography/");
 	const shown = await page.locator("table button[data-copy]").evaluateAll((buttons) =>
 		buttons.map((b) => {
 			const cs = getComputedStyle(b.nextElementSibling as Element);
@@ -96,7 +96,7 @@ test("cada muestra de tipografía se pinta con el tamaño, interlineado y peso d
 });
 
 test("cada muestra de sombra tiene la sombra de su token", async ({ page }) => {
-	await page.goto("/foundations/states/");
+	await page.goto("/standards/states/");
 	const none = await page
 		.locator("table .shadow-sample")
 		.evaluateAll((spans) =>
@@ -109,7 +109,7 @@ test("cada muestra de sombra tiene la sombra de su token", async ({ page }) => {
 });
 
 test("las notas de uso salen en castellano", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await expect(
 		table(page, "Texto").getByText("Texto y titulares sobre bg-primary, bg-secondary y bg-tertiary."),
 	).toBeVisible();
@@ -123,12 +123,12 @@ test("las URLs van en inglés", async ({ page }) => {
 		.locator("aside nav a")
 		.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
 	expect(hrefs.length).toBeGreaterThan(80);
-	for (const href of hrefs) expect(href).toMatch(/^\/((start|foundations|icons|components)\/.*)?$/);
+	for (const href of hrefs) expect(href).toMatch(/^\/((start|icons|components)\/.*)?$/);
 });
 
 test.describe("explorador de tokens de Color", () => {
 	test("Filtrar: «placeholder» deja text-placeholder con sus dos valores y su nota", async ({ page }) => {
-		await page.goto("/foundations/color/");
+		await page.goto("/standards/color/");
 		await filter(page).fill("placeholder");
 		const visible = explorer(page).locator("tbody tr:visible");
 		await expect(visible).toHaveCount(1);
@@ -151,7 +151,7 @@ test.describe("explorador de tokens de Color", () => {
 	});
 
 	test("filtra también por valor y por uso, sin tildes", async ({ page }) => {
-		await page.goto("/foundations/color/");
+		await page.goto("/standards/color/");
 		await families(page)
 			.getByRole("link", { name: /^Fondos/ })
 			.click();
@@ -165,7 +165,7 @@ test.describe("explorador de tokens de Color", () => {
 	test("elige la familia con las pestañas, con su recuento, y el enlace a una familia la abre", async ({
 		page,
 	}) => {
-		await page.goto("/foundations/color/");
+		await page.goto("/standards/color/");
 		const visible = explorer(page).locator("tbody tr:visible");
 		const icons = families(page).getByRole("link", { name: new RegExp(`^Iconos\\s*${inFamily("fg")}$`) });
 		await expect(families(page).getByRole("link", { name: /^Texto/ })).toHaveAttribute(
@@ -187,7 +187,7 @@ test.describe("explorador de tokens de Color", () => {
 		await page.keyboard.press("Enter");
 		await expect(visible).toHaveCount(inFamily("border"));
 
-		await page.goto("/foundations/color/#tokens-utility");
+		await page.goto("/standards/color/#tokens-utility");
 		await expect(visible).toHaveCount(inFamily("utility"));
 		await expect(filter(page)).toBeInViewport();
 	});
@@ -195,7 +195,7 @@ test.describe("explorador de tokens de Color", () => {
 	test("sin resultados: un estado vacío nombra lo buscado y «Limpiar búsqueda» lo deshace", async ({
 		page,
 	}) => {
-		await page.goto("/foundations/color/");
+		await page.goto("/standards/color/");
 		await filter(page).fill("botonn");
 		const empty = explorer(page).locator("[data-tokens-empty]");
 		await expect(empty.getByRole("heading", { name: "Nada con «botonn»" })).toBeVisible();
@@ -210,7 +210,7 @@ test.describe("explorador de tokens de Color", () => {
 	});
 
 	test("calcula el contraste de texto e iconos contra bg-primary y marca el bajo", async ({ page }) => {
-		await page.goto("/foundations/color/");
+		await page.goto("/standards/color/");
 		await expect(row(page, "Texto", "text-primary").locator("[data-ratio=light]")).toHaveText(
 			"17,9:1 en claro",
 		);
@@ -232,7 +232,7 @@ test.describe("explorador de tokens de Color", () => {
 	});
 
 	test("la tabla de excepciones sale de la guía con el contraste calculado", async ({ page }) => {
-		await page.goto("/foundations/color/");
+		await page.goto("/standards/color/");
 		const exceptions = page.getByRole("table", { name: /por debajo del contraste recomendado/ });
 		await expect(exceptions.getByRole("row", { name: /text-warning-primary/ })).toContainText("2,9:1");
 		await expect(exceptions.getByRole("row", { name: /border-primary/ })).toContainText(
@@ -249,7 +249,7 @@ test.describe("explorador de tokens de Color", () => {
 			context,
 		}) => {
 			await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-			await page.goto("/foundations/color/");
+			await page.goto("/standards/color/");
 			await expect(cards(page)).toHaveCount(inFamily("text"));
 			await expect(explorer(page).locator("table:visible")).toHaveCount(0);
 			const card = cards(page).filter({
@@ -283,7 +283,7 @@ test.describe("explorador de tokens de Color", () => {
 		});
 
 		test("el filtro y el estado vacío funcionan con las tarjetas", async ({ page }) => {
-			await page.goto("/foundations/color/");
+			await page.goto("/standards/color/");
 			await filter(page).fill("placeholder");
 			await expect(cards(page)).toHaveCount(1);
 			await filter(page).fill("zzzz");
@@ -297,7 +297,7 @@ test.describe("explorador de tokens de Color", () => {
 	test.describe("sin JavaScript", () => {
 		test.use({ javaScriptEnabled: false });
 		test("se leen todas las familias seguidas y el filtro no aparece", async ({ page }) => {
-			await page.goto("/foundations/color/");
+			await page.goto("/standards/color/");
 			await expect(explorer(page).locator("tbody tr:visible")).toHaveCount(total);
 			await expect(filter(page)).toBeHidden();
 			await expect(explorer(page).getByRole("status")).toBeHidden();

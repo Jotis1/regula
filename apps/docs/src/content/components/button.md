@@ -6,7 +6,7 @@ interactive: false
 astroNote: "Sin directiva se pinta sin JavaScript: con `href` navega. Si necesitas `onClick`, ponlo en una isla `.tsx` con `client:load`."
 ---
 
-**Cuándo.** Una sola `primary` por vista o por modal: es la acción que esperas que el usuario haga. El resto, `secondary`; acciones de bajo peso (cancelar en barras, "ver más"), `tertiary`; dentro de un texto o en alertas, `link-color` / `link-gray`.
+**Cuándo.** Una sola `primary` por vista o por modal: es la acción que esperas que el usuario haga. El resto, `secondary`; acciones de bajo peso (cancelar en barras, "ver más"), `tertiary`; dentro de un texto o en alertas, `link-color` / `link-gray`. La norma es la [CMP-001](/standards/components/#cmp-001).
 
 **Destructivas.** No todo lo negativo es un botón rojo. Si borrar es una opción más, usa `secondary` normal. Solo cuando la acción destructiva _es_ la principal (el botón de confirmar en un modal de borrado), `destructive` con `primary`.
 

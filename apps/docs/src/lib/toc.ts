@@ -1,6 +1,6 @@
 // Índice «En esta página» (design D1 de redesign-docs-site-v2): `Tabs` vertical `line` con `href` de ancla, que el
 // servidor pinta como una `<nav>` de enlaces. Sin JavaScript queda como lista de enlaces con el primero marcado; con
-// él, `initToc` mueve `aria-current="location"` al de la sección que se lee. Lo usan las páginas de fundamentos y de
+// él, `initToc` mueve `aria-current="location"` al de la sección que se lee. Lo usan las páginas de normas y de
 // componente.
 
 /**
