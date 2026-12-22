@@ -117,12 +117,12 @@ describe("normas", () => {
 		expect(json.verification.kind).toBe("review");
 	});
 
-	it("el área de agentes trae trece normas, y la guía 198", () => {
+	it("el área de agentes trae trece normas, y la guía 208", () => {
 		const { json } = call("list_standards");
 		const agents = json.areas.find((a: { id: string }) => a.id === "agents");
 		expect(agents.rules.map((r: { id: string }) => r.id).at(-1)).toBe("AGT-013");
 		expect(agents.rules).toHaveLength(13);
-		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(198);
+		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(208);
 	});
 
 	it("get_standard lee VER-002: el changeset de toda PR que cambia lo publicado", () => {

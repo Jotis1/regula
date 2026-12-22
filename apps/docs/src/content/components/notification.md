@@ -20,3 +20,5 @@ astroNote: "`onClose` es una función y el cierre automático necesita JavaScrip
 - `progress` (0 a 100): barra con el porcentaje bajo el texto, anunciada como `progressbar` con el título por nombre (o `progressLabel`). Sin `icon`, lleva `upload-cloud-02` en un cuadro `modern`.
 
 **Ancho.** Con `image` o `avatar` el ancho máximo pasa a 560px.
+
+**Norma.** Para el resultado de una acción ([CMP-007](/standards/components/#cmp-007)).

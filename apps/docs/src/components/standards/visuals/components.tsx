@@ -1,4 +1,4 @@
-import { Banner, Button, Table } from "@jotis-me/react";
+import { Banner, Button, EmptyState, ProgressBar, RadioGroup, Spinner, Table, Toggle } from "@jotis-me/react";
 
 const rows = [
 	{ id: "1", name: "Café", date: "29 oct", amount: "2,40\u00a0€" },
@@ -53,5 +53,44 @@ export const components = {
 			{maintenance}
 			<Banner slim theme="brand" title="Ya puedes exportar tus gastos." />
 		</div>
+	),
+	"quiet-delete": () => (
+		<>
+			<Button hierarchy="secondary">Eliminar</Button>
+			<Button>Guardar</Button>
+		</>
+	),
+	"loud-delete": () => (
+		<>
+			<Button hierarchy="secondary" destructive>
+				Eliminar
+			</Button>
+			<Button>Guardar</Button>
+		</>
+	),
+	"empty-with-way-out": () => (
+		<EmptyState
+			size="sm"
+			title="Sin resultados para «cafetería»"
+			actions={<Button hierarchy="secondary">Limpiar búsqueda</Button>}
+		/>
+	),
+	"empty-dead-end": () => <EmptyState size="sm" title="Sin datos" />,
+	"measured-loading": () => (
+		<div className="w-full max-w-[280px]">
+			<ProgressBar value={60} label="right" aria-label="Importando gastos" />
+		</div>
+	),
+	"endless-spinner": () => <Spinner label="Importando 4.000 gastos" />,
+	"instant-toggle": () => <Toggle label="Avisos por correo" defaultChecked />,
+	"radios-on-off": () => (
+		<RadioGroup
+			aria-label="Avisos por correo"
+			defaultValue="on"
+			options={[
+				{ value: "on", label: "Activar avisos por correo" },
+				{ value: "off", label: "Desactivar avisos por correo" },
+			]}
+		/>
 	),
 };

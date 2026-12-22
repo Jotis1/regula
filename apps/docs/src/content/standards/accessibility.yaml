@@ -227,3 +227,26 @@ rules:
       verification:
           kind: review
           review: Mirar lo nuevo en escala de grises y comprobar que los estados se siguen distinguiendo.
+
+    - id: ACC-009
+      title: "En pantallas táctiles se escribe a 16 px o más"
+      level: must
+      appliesTo: all
+      statement: >-
+          Lo que se escribe o se elige en un `input`, `textarea`, `select` o texto editable mide al menos 16 px en pantallas táctiles.
+      rationale: >-
+          Con menos, iOS amplía la página al enfocar el campo y hay que volver a reducirla a mano. Los campos de `@jotis-me/react` ya lo cumplen.
+      examples:
+          good:
+              - caption: "Un campo propio que sube a 16 px con el dedo."
+                lang: tsx
+                code: |-
+                    <input className="text-sm pointer-coarse:text-md" />
+          bad:
+              - caption: "A 14 px también en el móvil."
+                lang: tsx
+                code: |-
+                    <input className="text-sm" />
+      verification:
+          kind: review
+          review: "Enfocar cada campo propio en un móvil y comprobar que la página no se amplía."

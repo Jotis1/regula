@@ -9,17 +9,17 @@
 
 ## 2. Normas
 
-- [ ] 2.1 `CMP-004` a `CMP-009`, con sus dibujos
-- [ ] 2.2 `ICN-004` a `ICN-006`, con sus dibujos
-- [ ] 2.3 `ACC-009`, y la página 404 en `CNT-006`
-- [ ] 2.4 Enlazar cada norma desde la ficha de sus componentes, sin repetir el texto
-- [ ] 2.5 Pasar los tests que cuentan normas de 198 a 208
-- [ ] 2.6 Comprobar que los componentes, la web y los ejemplos cumplen las normas nuevas. Lo que no, se arregla o se anota en la PR
+- [x] 2.1 `CMP-004` a `CMP-009`, con sus dibujos
+- [x] 2.2 `ICN-004` a `ICN-006`, con sus dibujos
+- [x] 2.3 `ACC-009`, y la página 404 en `CNT-006`
+- [x] 2.4 Enlazar cada norma desde la ficha de sus componentes, sin repetir el texto
+- [x] 2.5 Pasar los tests que cuentan normas de 198 a 208
+- [x] 2.6 Comprobar que los componentes, la web y los ejemplos cumplen las normas nuevas. Lo que no, se arregla o se anota en la PR
 
 ## 3. Claude Design
 
-- [ ] 3.1 Añadir `ACC-009` a la guía del artefacto. Test: la guía trae las diez normas nuevas
-- [ ] 3.2 Generar el artefacto y comprobar que pasa sus tests
+- [x] 3.1 Añadir `ACC-009` a la guía del artefacto. Test: la guía trae las diez normas nuevas
+- [x] 3.2 Generar el artefacto y comprobar que pasa sus tests
 
 ## 4. Cierre
 

@@ -13,3 +13,5 @@ astroNote: "Con `onClose` o acciones que hacen algo necesita funciones: envuélv
 **Accesibilidad.** Los errores se anuncian al momento (`role="alert"`); el resto, sin interrumpir (`role="status"`). El icono cambia con el color, así que el estado no depende solo del color. La X se llama "Descartar" (se cambia con `closeLabel`).
 
 **Detalles.** Sin `icon`, cada color trae el suyo: `info-circle` (gris y marca), `check-circle`, `alert-triangle` y `alert-circle`.
+
+**Norma.** Para lo que hay que leer antes de seguir ([CMP-007](/standards/components/#cmp-007)).

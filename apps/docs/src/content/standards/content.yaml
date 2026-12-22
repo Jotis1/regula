@@ -116,7 +116,7 @@ rules:
       appliesTo: all
       statement: >-
           Un mensaje de error dice qué ha pasado y qué hacer ahora, con las palabras de quien usa la app. Un código o un
-          término interno no es un mensaje: si hace falta para soporte, va aparte.
+          término interno no es un mensaje: si hace falta para soporte, va aparte. Vale también para la página 404.
       rationale: >-
           Un error corta lo que se estaba haciendo. Si no dice cómo seguir, la persona prueba a ciegas o se va.
       examples:

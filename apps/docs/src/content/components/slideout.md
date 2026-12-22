@@ -19,3 +19,5 @@ astroNote: "`onClose` es una función y abrirlo necesita estado: envuélvelo en 
 **Accesibilidad.** Igual que `Modal`: el foco no sale del panel, Escape, la X o un clic fuera lo cierran, el foco vuelve a quien lo abrió y la página no se desplaza debajo. Sin `onClose` no hay X ni se puede descartar.
 
 **Detalles.** El cuerpo se desplaza si el contenido no cabe; cabecera y pie se quedan fijos. `contained` lo pinta dentro de su contenedor sin atrapar el foco, como en esta página.
+
+**Cuándo.** Para contenido largo sin perder de vista la página ([CMP-009](/standards/components/#cmp-009)).

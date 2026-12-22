@@ -15,3 +15,5 @@ astroNote: "El tooltip necesita JavaScript: úsalo en una isla con `client:load`
 **Comportamiento.** Al pasar el ratón (tras 300 ms) o llegar con el teclado abre un tooltip con `label`; Escape lo cierra. Deshabilitado no responde y no abre tooltip.
 
 **Accesibilidad.** Es un `<button>` (o un `<a>` con `href`) con `label` como nombre accesible, así que un lector de pantalla anuncia la acción aunque no haya texto visible. El foco lleva el anillo de foco.
+
+**Normas.** El icono va solo si se reconoce sin pensar ([ICN-004](/standards/iconography/#icn-004)) y es el de siempre para esa acción ([ICN-005](/standards/iconography/#icn-005)).

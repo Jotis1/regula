@@ -1,5 +1,14 @@
-import { Button } from "@jotis-me/react";
-import { Plus } from "@untitledui/icons";
+import { Button, ButtonUtility, FeaturedIcon } from "@jotis-me/react";
+import {
+	Compass03,
+	Cube01,
+	Download01,
+	Inbox01,
+	Plus,
+	Scissors01,
+	Stars01,
+	Trash01,
+} from "@untitledui/icons";
 
 export const iconography = {
 	"line-icon": () => <Button iconLeading={Plus}>Nuevo gasto</Button>,
@@ -41,4 +50,28 @@ export const iconography = {
 			<path d="M4 9h13v1h2v5h-2v4H4V9Zm4-6h1v3H8V3Zm4 0h1v3h-1V3Z" />
 		</svg>
 	),
+	"icon-with-text": () => (
+		<Button hierarchy="secondary" iconLeading={Download01}>
+			Exportar
+		</Button>
+	),
+	"mystery-icons": () => (
+		<>
+			<ButtonUtility icon={Cube01} label="Archivar" tooltip={false} />
+			<ButtonUtility icon={Stars01} label="Resumir" tooltip={false} />
+			<ButtonUtility icon={Compass03} label="Explorar" tooltip={false} />
+		</>
+	),
+	"familiar-icon": () => (
+		<Button hierarchy="secondary" iconLeading={Trash01}>
+			Eliminar
+		</Button>
+	),
+	"clever-icon": () => (
+		<Button hierarchy="secondary" iconLeading={Scissors01}>
+			Eliminar
+		</Button>
+	),
+	"featured-icon": () => <FeaturedIcon icon={Inbox01} size="lg" />,
+	"giant-icon": () => <Inbox01 size={48} aria-hidden="true" className="text-fg-secondary" />,
 };
