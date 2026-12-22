@@ -158,7 +158,7 @@ const listFoundations = defineTool({
 	name: "list_foundations",
 	title: "List design foundations",
 	description:
-		"List the design foundations of Regula in the order of the guide (principles, content and tone, color, typography, layout, states, iconography, backgrounds, stream, brand), each with its id, title, description, URL and the titles of its sections. Read them before composing a screen: they say how the pieces go together.",
+		"List the design foundations of Regula in the order of the guide (principles, content and tone, color, typography, layout, states, iconography, backgrounds, stream, brand, documents and PDF), each with its id, title, description, URL and the titles of its sections. Read them before composing a screen: they say how the pieces go together.",
 	inputSchema: {},
 	run: ({ foundations }) =>
 		ok({

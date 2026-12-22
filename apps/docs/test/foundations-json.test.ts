@@ -23,7 +23,7 @@ const only = (body: string, file = "nuevo.mdx") =>
 	);
 
 describe("foundationsJson", () => {
-	it("trae la versión y los diez fundamentos, en el orden de la navegación", () => {
+	it("trae la versión y los once fundamentos, en el orden de la navegación", () => {
 		expect(json.version).toBe("1.2.3");
 		expect(json.foundations.map((f) => f.id)).toEqual([
 			"principles",
@@ -36,6 +36,7 @@ describe("foundationsJson", () => {
 			"backgrounds",
 			"stream",
 			"brand",
+			"print",
 		]);
 		expect(foundation("color")).toMatchObject({
 			title: "Color",

@@ -130,6 +130,7 @@ for (const [href, text] of [
 	["/foundations/iconography/", "Nunca emojis como iconos."],
 	["/foundations/backgrounds/", "Uno o dos por vista, nunca en pantallas de trabajo."],
 	["/foundations/brand/", "el icono identifica la app, no la tiñe."],
+	["/foundations/print/", "Nada por debajo de 9 pt."],
 	["/foundations/stream/", "la cuenta atrás y las barras solo cambian cuando cambia el dato."],
 	["/start/install/", "y con él los iconos de línea de @untitledui/icons."],
 ] as const) {
@@ -194,6 +195,10 @@ const tocs: [string, string[]][] = [
 	["/foundations/states/", ["Con ejemplos", "Lo esencial", "Sombras", "Desenfoques"]],
 	["/foundations/iconography/", ["Con ejemplos", "Lo esencial"]],
 	["/foundations/backgrounds/", ["Con ejemplos", "Lo esencial"]],
+	[
+		"/foundations/print/",
+		["Con ejemplos", "Lo esencial", "Tamaños en puntos", "Con @react-pdf/renderer", "Desde el navegador"],
+	],
 ];
 for (const [path, sections] of tocs)
 	test(`${path} tiene su índice «En esta página» y cada enlace lleva a su sección`, async ({ page }) => {

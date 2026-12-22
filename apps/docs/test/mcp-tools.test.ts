@@ -234,6 +234,7 @@ describe("fundamentos", () => {
 			"backgrounds",
 			"stream",
 			"brand",
+			"print",
 		]);
 		const color = json.foundations[2];
 		expect(color.url).toBe("https://regula.jotis.me/foundations/color/");

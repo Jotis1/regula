@@ -71,6 +71,7 @@ export const FOUNDATIONS: readonly Foundation[] = [
 	{ slug: "iconography", label: "Iconografía" },
 	{ slug: "backgrounds", label: "Fondos y adornos" },
 	{ slug: "brand", label: "Marca e iconos de app" },
+	{ slug: "print", label: "Documentos y PDF" },
 ];
 
 export interface ComponentGroup {

@@ -112,6 +112,7 @@ describe("catálogo de secciones y fundamentos", () => {
 			"iconography",
 			"backgrounds",
 			"brand",
+			"print",
 		]);
 		expect(new Set(slugs).size).toBe(slugs.length);
 		expect(slugs).not.toContain("spacing");
