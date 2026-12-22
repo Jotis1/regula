@@ -1,7 +1,7 @@
 // La estructura de la web se monta con componentes del paquete (docs-site, «La web sigue el propio sistema»; design D5
 // de docs-site-with-own-components): cada pieza importa el componente que le toca y no pinta a mano su etiqueta de
 // página (`<header>`, `<footer>`). La navegación lateral es la excepción decidida en 3.2 (NOTAS).
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -48,6 +48,18 @@ const HAND_MADE: Record<string, { tag: string; why: string }[]> = {
 	"pages/index.astro": [],
 };
 
+/**
+ * Lo mismo para las piezas del contenido, en todo `src`: tablas (`Table`), código (`CodeSnippet`), botones, campos y
+ * diálogos. Una página nueva entra sola en la comprobación.
+ */
+const CONTENT_TAGS = /<(table|pre|button|input|select|textarea|dialog)(?=[\s>/])/g;
+const files = readdirSync(join(import.meta.dirname, "../src"), { recursive: true, encoding: "utf8" })
+	.map((file) => file.replaceAll("\\", "/"))
+	.filter((file) => /\.(astro|tsx|mdx|md)$/.test(file));
+// Fuera los bloques y trozos de código y los comentarios: ahí una etiqueta es texto
+const painted = (code: string) =>
+	code.replace(/```[\s\S]*?```|\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|^\s*\/\/.*$|`[^`\n]*`/gm, "");
+
 const handTags = (code: string) =>
 	[...code.matchAll(/<(a|button|nav|header|footer)(?=[\s>/])/g)].map((m) => m[1]).sort();
 
@@ -66,6 +78,25 @@ describe("estructura de la web con componentes del paquete", () => {
 		it(`${file} no pinta navegación ni enlaces a mano fuera de los aceptados`, () => {
 			expect(handTags(src(file))).toEqual(allowed.map((h) => h.tag).sort());
 		});
+
+	it("ninguna página pinta a mano una tabla, un bloque de código, un botón ni un campo", () => {
+		const found = files.flatMap((file) =>
+			[...painted(src(file)).matchAll(CONTENT_TAGS)].map((m) => `${file}: <${m[1]}>`),
+		);
+		const allowed = Object.entries(HAND_MADE).flatMap(([file, list]) =>
+			list.filter((h) => h.tag === "button").map((h) => `${file}: <${h.tag}>`),
+		);
+		expect(found.sort()).toEqual(allowed.sort());
+	});
+
+	it("el Markdown pinta sus bloques de código y sus tablas con el paquete en todas las páginas MDX", () => {
+		const map = src("components/mdx.ts");
+		expect(map).toMatch(/pre: MdxPre/);
+		expect(map).toMatch(/table: MdxTable/);
+		expect(src("pages/foundations/[slug].astro")).toContain("components={MDX}");
+		for (const file of files.filter((f) => /^pages\/.*\.mdx?$/.test(f)))
+			expect(src(file), file).toContain("export const components = MDX;");
+	});
 
 	it("la navegación lateral es SidebarNav con submenús nativos, sin isla", () => {
 		expect(EXEMPT).toEqual([]);
