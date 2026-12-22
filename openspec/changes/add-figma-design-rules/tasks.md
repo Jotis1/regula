@@ -23,8 +23,8 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 Pasan Biome, `check:dev`, `check:ci`, `build`, `typecheck`, `test` y los e2e
-- [ ] 4.2 Revisar las áreas cambiadas en claro, en oscuro y a 390 px
+- [x] 4.1 Pasan Biome, `check:dev`, `check:ci`, `build`, `typecheck`, `test` y los e2e
+- [x] 4.2 Revisar las áreas cambiadas en claro, en oscuro y a 390 px
 - [ ] 4.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario para esa PR
 - [ ] 4.4 Tras desplegar, comprobar las normas en el MCP público
 - [ ] 4.5 Publicar el artefacto «Jotis.me» con permiso del usuario, y comprobar que la guía trae las normas
