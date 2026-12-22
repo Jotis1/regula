@@ -11,6 +11,13 @@ updates:
           # cuando salga una versión que lo arregle, junto al override de playwright-core del package.json raíz.
           - dependency-name: "@playwright/test"
             versions: ["1.65.x"]
+          # Grouped, it also rewrites the `^6` of the workspaces whose tools need the JS API of TypeScript 6 (VER-010).
+          # It is updated by hand.
+          - dependency-name: typescript
+          # Vitest 5.1.2 cannot read the Blob of jsdom 31.3 (`URL.createObjectURL` fails). Remove it, and the `~31.2.0` of
+          # the packages, when a stable Vitest fixes it.
+          - dependency-name: jsdom
+            versions: ["31.3.x"]
       groups:
           minor-patch:
               update-types: [minor, patch]

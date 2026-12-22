@@ -28,12 +28,12 @@
 		"release": "bun run scripts/release.ts"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.10",
+		"@biomejs/biome": "^2.6.11",
 		"@changesets/cli": "^3.2.0",
 		"@commitlint/cli": "^21.3.0",
 		"@commitlint/config-conventional": "^21.3.0",
-		"turbo": "^2.11.14",
-		"typescript": "^7.0.2"
+		"turbo": "^2.11.17",
+		"typescript": "^7.1.2"
 	},
 	"patchedDependencies": {
 		"@untitledui/country-flags@0.0.17": "patches/@untitledui%2Fcountry-flags@0.0.17.patch",
