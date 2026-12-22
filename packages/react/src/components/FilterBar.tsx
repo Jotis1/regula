@@ -76,13 +76,7 @@ export interface FilterBarProps {
 }
 
 export type FilterBarType =
-	| "simple"
-	| "tabs-search"
-	| "tabs-date"
-	| "date"
-	| "dropdowns"
-	| "dropdowns-date"
-	| "advanced";
+	"simple" | "tabs-search" | "tabs-date" | "date" | "dropdowns" | "dropdowns-date" | "advanced";
 
 export interface FilterCondition {
 	/** What is filtered, such as `Status`. */

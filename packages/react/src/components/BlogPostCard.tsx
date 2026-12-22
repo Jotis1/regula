@@ -7,14 +7,7 @@ import { Badge, type BadgeColor } from "./Badge.js";
 import { BadgeGroup } from "./BadgeGroup.js";
 
 export type BlogPostCardType =
-	| "simple-01"
-	| "simple-02"
-	| "simple-03"
-	| "simple-04"
-	| "card-01"
-	| "card-02"
-	| "card-03"
-	| "card-04";
+	"simple-01" | "simple-02" | "simple-03" | "simple-04" | "card-01" | "card-02" | "card-03" | "card-04";
 
 export interface BlogPostCardProps {
 	/** La entrada. El título es el enlace y toda la tarjeta responde al clic. */

@@ -67,8 +67,7 @@ export interface TableCellPayment {
 }
 /** `badge`: una insignia. */
 export type TableCellBadge =
-	| string
-	| { label: ReactNode; color?: BadgeColor; dot?: boolean; icon?: IconProp };
+	string | { label: ReactNode; color?: BadgeColor; dot?: boolean; icon?: IconProp };
 /** `badges`: varias insignias; con más de `max`, «+N». */
 export interface TableCellBadges {
 	/** The text of each badge. */

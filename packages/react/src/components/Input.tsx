@@ -45,14 +45,7 @@ export interface InputAddonSelect {
 
 /** Redes de tarjeta que reconoce `type="card"` por el principio del número. */
 export type CardNetwork =
-	| "visa"
-	| "mastercard"
-	| "amex"
-	| "discover"
-	| "diners"
-	| "jcb"
-	| "unionpay"
-	| "maestro";
+	"visa" | "mastercard" | "amex" | "discover" | "diners" | "jcb" | "unionpay" | "maestro";
 
 /** Red de una tarjeta por sus primeros dígitos, o `undefined` si aún no se sabe. */
 export function detectCardNetwork(number: string): CardNetwork | undefined {

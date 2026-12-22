@@ -8,15 +8,7 @@ import { Avatar, type AvatarProps } from "./Avatar.js";
 
 /** Los nueve tipos del Figma (`Message`, `1242:996`). */
 export type MessageType =
-	| "message"
-	| "reply"
-	| "file"
-	| "audio"
-	| "image"
-	| "video"
-	| "link-preview"
-	| "link"
-	| "typing";
+	"message" | "reply" | "file" | "audio" | "image" | "video" | "link-preview" | "link" | "typing";
 
 export interface MessageReaction {
 	/** El emoji, como «❤️». */

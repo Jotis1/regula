@@ -8,13 +8,7 @@ import { FeaturedIcon } from "./FeaturedIcon.js";
 
 /** Los siete tipos del Figma (`Inline CTA`, `1255:131915`). */
 export type InlineCTAType =
-	| "image"
-	| "actions"
-	| "email"
-	| "change-plan"
-	| "upgrade-plan"
-	| "payment-method"
-	| "receipt";
+	"image" | "actions" | "email" | "change-plan" | "upgrade-plan" | "payment-method" | "receipt";
 
 export interface InlineCTAPlan {
 	/** The plan name. */

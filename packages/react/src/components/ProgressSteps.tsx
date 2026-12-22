@@ -6,11 +6,7 @@ import { es } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
 export type ProgressStepsType =
-	| "icons-centered"
-	| "icons-text"
-	| "text-line"
-	| "minimal"
-	| "minimal-connected";
+	"icons-centered" | "icons-text" | "text-line" | "minimal" | "minimal-connected";
 export type ProgressStepsMarker = "check" | "number" | "featured";
 export type ProgressStepsSize = "sm" | "md";
 export type ProgressStepsOrientation = "horizontal" | "vertical";
