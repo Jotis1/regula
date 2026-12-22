@@ -17,7 +17,7 @@
 
 - [x] 3.1 `LOC-003` y `LOC-004` siguen en `standards-exceptions.json` solo para la web: motivo nuevo (la web solo está en español y su traducción va en un cambio propio) y fecha revisada
 - [x] 3.2 Changeset minor de `@jotis-me/react`
-- [ ] 3.3 Pasan `bunx biome ci --error-on-warnings .`, `bun run check:dev`, `bun run check:ci`, `bunx turbo run build typecheck test` y los e2e de chromium de la web y de los ejemplos, sin cambiar ninguna captura de las que ya había
+- [x] 3.3 Pasan `bunx biome ci --error-on-warnings .`, `bun run check:dev`, `bun run check:ci`, `bunx turbo run build typecheck test` y los e2e de chromium de la web y de los ejemplos, sin cambiar ninguna captura de las que ya había
 - [ ] 3.4 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario para esa PR (`AGT-007`)
 
 ## Workflow follow-up
