@@ -12,14 +12,18 @@ Los textos que trae `@jotis-me/react` SHALL vivir en el catálogo `es`, exportad
 - **THEN** devuelven «1 voto» y «3 votos», resueltos con `Intl.PluralRules("es")`
 
 ### Requirement: Proveedor de textos
-La librería SHALL exportar `RegulaMessages`, que recibe un catálogo entero o una parte (`Partial<Messages>`) y lo aplica a los componentes de cliente que tiene debajo, sobre el catálogo `es`. Sin proveedor, los componentes SHALL hablar en español.
+La librería SHALL exportar `RegulaMessages`, que recibe un catálogo entero o una parte (`MessagesOverride`) y lo aplica a los componentes de cliente que tiene debajo, sobre el catálogo `es`. Sin proveedor, los componentes SHALL hablar en español. Las fechas y los números que escriben los componentes de cliente SHALL seguir el `locale` del catálogo.
 
 #### Scenario: Otro idioma para toda la app
 - **WHEN** una app envuelve su raíz en `<RegulaMessages messages={{ close: "Close" }}>` y pinta un `Modal`
 - **THEN** el botón de cerrar del modal se llama «Close»
 
+#### Scenario: Fechas en el idioma del catálogo
+- **WHEN** se pinta un `CalendarView` dentro de `<RegulaMessages messages={{ locale: "en-GB" }}>`
+- **THEN** el mes se escribe en inglés
+
 ### Requirement: Textos de cada componente sustituibles
-Cada componente que pinta textos propios SHALL aceptar `labels` con sus claves del catálogo, y lo que llegue en `labels` SHALL mandar sobre el proveedor y sobre el catálogo `es`. En un Server Component, que no ve el proveedor, `labels` SHALL ser la forma de cambiar sus textos.
+Todo texto propio de un componente SHALL poder cambiarse en él, con su prop suelta o con `labels`, y lo que llegue por ahí SHALL mandar sobre el proveedor y sobre el catálogo `es`. En un Server Component, que no ve el proveedor, esa SHALL ser la forma de cambiar sus textos.
 
 #### Scenario: Un caso suelto
 - **WHEN** dentro de un `RegulaMessages` en inglés se pinta `<Pagination labels={{ previous: "Atrás" }} />`

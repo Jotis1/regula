@@ -16,7 +16,7 @@
 
 - **Catálogo del paquete:** `internal/strings.ts` pasa a ser el catálogo `es`, exportado con su tipo `Messages`. Los mensajes con datos son funciones, y las que llevan plural lo resuelven con `Intl.PluralRules` del idioma del catálogo. Los textos que hoy están en el JSX entran también en él.
 - **Proveedor `RegulaMessages` (nuevo):** recibe un catálogo entero o una parte y lo aplica a los componentes de cliente que tiene debajo. Sin proveedor, todo sigue en español.
-- **`labels` en todos los componentes con textos:** cada uno acepta `labels` con sus claves, y esas claves mandan sobre el proveedor. Es la forma de traducir los Server Components, que no ven el contexto de React.
+- **Todo texto se puede cambiar en su componente:** con su prop suelta o con `labels`, que ganan los componentes que no tenían ninguna de las dos. Mandan sobre el proveedor. Es la forma de traducir los Server Components, que no ven el contexto de React.
 - **`LOC-004`:** ningún mensaje del paquete se monta concatenando trozos.
 - **Excepciones:** `LOC-003` y `LOC-004` siguen en `standards-exceptions.json`, pero solo para la web, con su motivo nuevo.
 - **Rupturas:** ninguna en el comportamiento por defecto. Las props de texto sueltas que ya existen (`label`, `closeLabel`…) se mantienen. Changeset minor.
@@ -29,14 +29,15 @@
 
 ### Modified Capabilities
 
-- `component-library`: catálogo `es` exportado, proveedor `RegulaMessages`, `labels` en todos los componentes con textos y plurales con `Intl.PluralRules`.
+- `component-library`: catálogo `es` exportado, proveedor `RegulaMessages`, textos sustituibles en cada componente y plurales con `Intl.PluralRules`.
 
 ## Impact
 
 - **`@jotis-me/react`:**
   - `internal/strings.ts` pasa a `messages/es.ts`;
   - nuevos `RegulaMessages` y `Messages`;
-  - unos 75 componentes ganan `labels` o reciben claves nuevas en el que ya tenían;
+  - unos 75 componentes leen sus textos del catálogo, y los que lo necesitan ganan `labels` o claves nuevas en el que ya tenían;
+  - `CalendarView`, `DatePicker`, `NumberInput` y `ColorPicker` siguen el `locale` del catálogo en fechas y números;
   - tests de cobertura del catálogo.
 - **MCP y fichas:** las fichas de componentes nombran `labels` donde se añade. `components.json` sale de los tipos, así que se actualiza solo.
 - **Excepciones:** sus dos entradas en `standards-exceptions.json` pasan a cubrir solo la web.
