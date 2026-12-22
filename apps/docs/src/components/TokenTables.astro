@@ -5,6 +5,7 @@
 // (`data-copy`).
 import { blur, radius, shadows, spacing, type, width } from "@jotis-me/tokens";
 import { radiusRows, shadowRows, spacingRows, tokenSections } from "../lib/tokens";
+import { TokenCopy, type TokenRow, TokenTable } from "./DocTables";
 import MdxH2 from "./MdxH2.astro";
 
 interface Props {
@@ -24,35 +25,18 @@ const typeUtility = (family: string, style: string) => {
 // La muestra se pinta con los valores del token y no con la clase: la clase se monta aquí en tiempo de
 // ejecución y Tailwind no la ve al escanear, así que solo existiría si otro módulo la usa (en dev, además,
 // solo los ya cargados). Así un estilo nuevo aparece bien sin tocar la web.
-const typeStyle = (family: string, s: (typeof type.groups)[number]["styles"][number]) =>
-	[
-		`font-family:${type.families[family as keyof typeof type.families]}`,
-		`font-size:${s.fontSize}`,
-		`line-height:${s.lineHeight}`,
-		`font-weight:${s.fontWeight}`,
-		"letterSpacing" in s && s.letterSpacing ? `letter-spacing:${s.letterSpacing}` : "",
-	]
-		.filter(Boolean)
-		.join(";");
+const typeStyle = (family: string, s: (typeof type.groups)[number]["styles"][number]) => ({
+	fontFamily: type.families[family as keyof typeof type.families],
+	fontSize: s.fontSize,
+	lineHeight: s.lineHeight,
+	fontWeight: s.fontWeight,
+	letterSpacing: "letterSpacing" in s ? s.letterSpacing : undefined,
+});
 
-interface Row {
-	/** Lo que se lee en el botón. */
-	name: string;
-	/** Lo que se copia al pulsarlo. */
-	copy: string;
-	/** La utilidad, junto al nombre, cuando el botón copia otra cosa o no la enseña. */
-	hint?: string;
-	/** Una frase pintada con el estilo del token, bajo el nombre (tipografía). */
-	text?: string;
-	/** La muestra de la segunda columna: su clase (`spacer`, `radius-sample`, `shadow-sample`) y su estilo. */
-	sample?: { class: string; style: string };
-	value?: string;
-	usage: string;
-}
 interface Section {
 	title: string;
 	head: [string, string, string];
-	rows: Row[];
+	rows: TokenRow[];
 }
 
 const sections: Section[] =
@@ -77,7 +61,7 @@ const sections: Section[] =
 							name: row.name,
 							copy: row.utility ?? `var(--${row.name})`,
 							hint: row.utility,
-							sample: { class: "spacer", style: `width:${row.value}` },
+							sample: { class: "spacer", style: { width: row.value } },
 							value: row.value,
 							usage: row.usage,
 						})),
@@ -88,7 +72,7 @@ const sections: Section[] =
 						rows: radiusRows(radius).map((row) => ({
 							name: row.utility ?? row.name,
 							copy: row.utility ?? row.name,
-							sample: { class: "radius-sample", style: `border-radius:${row.value}` },
+							sample: { class: "radius-sample", style: { borderRadius: row.value } },
 							value: row.value,
 							usage: row.usage,
 						})),
@@ -112,7 +96,10 @@ const sections: Section[] =
 							rows: shadowRows(shadows).map((row) => ({
 								name: row.utility,
 								copy: row.utility,
-								sample: { class: "shadow-sample", style: `box-shadow:var(--${row.name})` },
+								sample: {
+									class: "shadow-sample",
+									style: { boxShadow: `var(--${row.name})` },
+								},
 								usage: row.usage,
 							})),
 						},
@@ -134,57 +121,14 @@ const sections: Section[] =
 	sections.map((section) => (
 		<section>
 			<MdxH2 id={ids.get(section.title)}>{section.title}</MdxH2>
-			<div class="max-md:hidden">
-				<table>
-					<thead>
-						<tr>
-							{section.head.map((h) => (
-								<th>{h}</th>
-							))}
-						</tr>
-					</thead>
-					<tbody>
-						{section.rows.map((row) => (
-							<tr>
-								<td>
-									<button
-										type="button"
-										class="token-copy"
-										data-copy={row.copy}
-										aria-label={`Copiar ${row.name}`}
-										title={row.copy === row.name ? undefined : row.copy}
-									>
-										{row.name}
-									</button>
-									{row.hint && <span class="ml-2 text-xs text-quaternary">{row.hint}</span>}
-									{row.text && (
-										<p class="mt-2 text-primary" style={row.text}>
-											Gasto de octubre
-										</p>
-									)}
-								</td>
-								<td>
-									{row.sample && <span class={row.sample.class} style={row.sample.style} />}
-									{row.value && <code>{row.value}</code>}
-								</td>
-								<td>{row.usage}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
+			<div class="not-prose my-4 max-md:hidden">
+				<TokenTable title={section.title} head={section.head} rows={section.rows} />
 			</div>
 			<ul class="not-prose m-0 flex list-none flex-col gap-3 p-0 md:hidden" data-token-cards>
 				{section.rows.map((row) => (
 					<li class="flex min-w-0 flex-col items-start gap-3 rounded-xl border border-secondary bg-primary p-4">
 						<div class="flex max-w-full flex-wrap items-center gap-x-3 gap-y-1">
-							<button
-								type="button"
-								class="token-copy whitespace-normal break-all"
-								data-copy={row.copy}
-								aria-label={`Copiar ${row.name}`}
-							>
-								{row.name}
-							</button>
+							<TokenCopy row={row} />
 							{row.value && <code class="font-mono text-xs text-tertiary">{row.value}</code>}
 							{row.hint && <span class="text-xs text-quaternary">{row.hint}</span>}
 						</div>

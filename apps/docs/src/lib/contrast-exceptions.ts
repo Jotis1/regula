@@ -1,5 +1,5 @@
 // Excepciones de contraste de la guía («Contraste»), con el contraste de cada tema calculado desde @jotis-me/tokens en
-// lugar de copiado: si un valor cambia, la tabla cambia con él. Las pinta ContrastExceptions.astro en la web y las
+// lugar de copiado: si un valor cambia, la tabla cambia con él. Las pinta `ContrastExceptions` (DocTables) en la web y las
 // escribe en markdown el README del artefacto generado (scripts/artifact).
 import { colors } from "@jotis-me/tokens";
 import { contrast, ratio } from "./contrast";

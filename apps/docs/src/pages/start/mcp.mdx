@@ -7,11 +7,11 @@ description: Consulta las normas, los componentes, los fundamentos, los tokens y
 
 import Code from "../../components/compose/Code.astro";
 import Terms from "../../components/compose/Terms.astro";
-import MdxH2 from "../../components/MdxH2.astro";
+import { MDX } from "../../components/mdx";
 import { API_VERSION, historyTerms } from "../../features/mcp/contract";
 import { toolTerms } from "../../features/mcp/guide";
 
-export const components = { h2: MdxH2 };
+export const components = MDX;
 
 Regula tiene un servidor MCP remoto en `https://regula.jotis.me/mcp`. Es solo de consulta: no escribe nada, no pide cuenta ni clave y no llama a otros servicios. Responde con lo mismo que publica esta web, así que una norma, una prop o un token son los de la guía y no una copia.
 
