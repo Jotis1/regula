@@ -6,7 +6,7 @@ interactive: true
 astroNote: "Sus avisos (`onSearch`, `onRemoveFilter`, `onClear`…) son funciones y la vista rápida necesita JavaScript: envuélvela en un `.tsx` y úsala con `client:load`."
 ---
 
-**Props.** `segments` + `defaultSegment` / `segmentValue` / `onSegment` (un `ButtonGroup`), `search` o `onSearch(texto)`, `searchPlaceholder`, `onOpenFilters`, `activeFilters` [{`label`}], `onRemoveFilter(i)`, `onClear`, `extra` (p. ej. un `DatePicker`), `type`, `dates`, `fields`, `conditions` / `conditionFields` / `conditionOperators` / `onConditionsChange`, `onOpenSearch`.
+**Props.** `segments` + `defaultSegment` / `segmentValue` / `onSegment` (un `ButtonGroup`), `search` o `onSearch(texto)`, `searchPlaceholder`, `onOpenFilters`, `activeFilters` [{`label`}], `onRemoveFilter(i)`, `onClear`, `extra` (p. ej. un `DatePicker`), `type`, `dates`, `fields`, `conditions` / `conditionFields` / `conditionOperators` / `onConditionsChange`, `onOpenSearch`, `labels`.
 
 **Tipos.** Los ocho del Figma (`Filters bar`, `12232:376165`), plantillas sobre las mismas props. Sin `type`, la barra de siempre. `simple` (búsqueda, `dates` y Filtros), `tabs-search` (vistas, búsqueda y Filtros), `tabs-date` (vistas, `dates` y Filtros), `date` (`extra` con los atajos de fecha y `dates`; búsqueda y Filtros), `dropdowns` (`fields` con su etiqueta y «Limpiar todo»), `dropdowns-date` (además `dates`, «Más filtros» y la lupa) y `advanced`, el constructor de condiciones (campo, operador y valor, con añadir y quitar): sin condiciones es el «inactivo» del Figma y con ellas el «activo». En una barra estrecha (container queries), Filtros queda en icono, la búsqueda ocupa el ancho y el constructor pasa a un solo botón «Filtros (N)».
 

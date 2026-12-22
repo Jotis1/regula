@@ -6,7 +6,7 @@ interactive: true
 astroNote: "Sin directiva pinta el mes sin JavaScript. Cambiar de mes y `onSelectDate` necesitan una isla `.tsx` con `client:load`. Las vistas de semana y día y el selector necesitan hidratación."
 ---
 
-**Props.** `events` [{`date`, `title`, `time`, `color` (colores de `Badge`), `duration` (minutos)}], `today`, `month`, `maxEvents` (3; el resto como "N más…"), `onSelectDate(date)`, `view` / `defaultView` / `onViewChange` (`month`, `week`, `day`), `onSelectEvent(event)`, `startHour` (8), `hours` (`[0, 24]`; el tramo de horas que se pinta), `aside`, `subtitle`, `actions`.
+**Props.** `events` [{`date`, `title`, `time`, `color` (colores de `Badge`), `duration` (minutos)}], `today`, `month`, `maxEvents` (3; el resto como "N más…"), `onSelectDate(date)`, `view` / `defaultView` / `onViewChange` (`month`, `week`, `day`), `onSelectEvent(event)`, `startHour` (8), `hours` (`[0, 24]`; el tramo de horas que se pinta), `aside`, `subtitle`, `actions`, `labels`.
 
 **Visual.** Celdas de 112px con borde `border-secondary`; días de otro mes en `bg-secondary`; hoy en círculo `bg-brand-solid`. Eventos como chips utility (`-50` fondo, `-200` borde, `-700` texto).
 

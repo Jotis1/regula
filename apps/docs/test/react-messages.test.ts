@@ -56,8 +56,23 @@ describe("textos de @jotis-me/react (LOC-003 y LOC-004)", () => {
 		expect(FILES.flatMap((file) => textsIn(file, read(file)))).toEqual([]);
 	});
 
+	it("la ficha de RegulaMessages nombra los componentes que no lo ven", () => {
+		const page = readFileSync(
+			join(import.meta.dirname, "../src/content/components/regula-messages.md"),
+			"utf8",
+		);
+		const listed = (page.match(/Los que no lo ven[\s\S]*/)?.[0].match(/: (`.*)\.$/m)?.[1] ?? "").match(
+			/\w+(?=`)/g,
+		);
+		const server = FILES.filter((f) => f.startsWith("components/"))
+			.filter((f) => /\bes\./.test(read(f)) && !read(f).includes('"use client"'))
+			.map((f) => f.slice("components/".length, -".tsx".length));
+		expect(listed).toEqual(server);
+	});
+
 	it("el detector encuentra un texto en el JSX, en un valor por defecto y en una frase a trozos", () => {
 		const code =
+			// biome-ignore lint/suspicious/noTemplateCurlyInString: it is the code the detector reads
 			'function A({ label = "Cerrar" }) { return <a title={`Página ${n} de ${t}`} className="Mal">hola</a>; }';
 		expect(textsIn("a.tsx", code).map((t) => t.split(" «")[1])).toEqual([
 			"Cerrar»",

@@ -62,4 +62,42 @@ export const estructuraDePagina: Record<string, Start> = {
 			preview: "Muestra",
 		},
 	},
+	RegulaMessages: {
+		props: { messages: { previous: "Previous", next: "Next" }, children: "Pagination" },
+		wide: true,
+		tweaks: {
+			messages: {
+				kind: "content",
+				options: [
+					{
+						label: "Inglés",
+						value: { previous: "Previous", next: "Next" },
+						code: '{ previous: "Previous", next: "Next" }',
+					},
+					{
+						label: "Portugués",
+						value: { previous: "Anterior", next: "Seguinte" },
+						code: '{ previous: "Anterior", next: "Seguinte" }',
+					},
+					{
+						label: "Solo una palabra",
+						value: { next: "Continuar" },
+						code: '{ next: "Continuar" }',
+					},
+				],
+			},
+			// The module of the example paints the component by its name (src/features/playground)
+			children: {
+				kind: "content",
+				options: [
+					{
+						label: "Pagination",
+						value: "Pagination",
+						code: '<Pagination type="page-default" total={3} />',
+						imports: ["Pagination"],
+					},
+				],
+			},
+		},
+	},
 };
