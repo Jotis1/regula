@@ -12,10 +12,10 @@ Se aplica después de fusionar la PR #102, que sube la raíz a TypeScript 7.1.2.
 ## 2. Comprobación y ejemplo
 
 - [x] 2.1 Cambiar `TS6_TOOLS` en `check-dev.ts` y su comentario. Test: un workspace de Next con `^6` falla y uno con `react-docgen-typescript` pasa
-- [ ] 2.2 Pasar `examples/next` al rango de TypeScript de la raíz. Pasan `typecheck`, `build` y sus tests de navegador
+- [x] 2.2 Pasar `examples/next` al rango de TypeScript de la raíz. Pasan `typecheck`, `build` y sus tests de navegador
 
 ## 3. Cierre
 
-- [ ] 3.1 Pasan `bunx biome ci --error-on-warnings .`, `bun run check:dev` y `bunx turbo run build typecheck test`
-- [ ] 3.2 Revisar en la web las páginas de Versiones y Seguridad, en claro, en oscuro y a 390 px
-- [ ] 3.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario para esa PR
+- [x] 3.1 Pasan `bunx biome ci --error-on-warnings .`, `bun run check:dev` y `bunx turbo run build typecheck test`
+- [x] 3.2 Revisar en la web las páginas de Versiones y Seguridad, en claro, en oscuro y a 390 px
+- [x] 3.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario para esa PR
