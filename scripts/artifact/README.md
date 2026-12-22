@@ -9,7 +9,7 @@ bun run artifact:build        # → dist-artifact/project/ y dist-artifact/manif
 
 Sin red. Escribe:
 
-- `project/`: el índice, `tokens.json` (con `meta.source` `github`), la guía (`README.md`, desde las páginas de fundamentos de la web), las fuentes, cada componente del catálogo con su ficha y su vista previa, la portada, el bundle (`@jotis-me/react` para React 18 en `window.Jotis`, con los ejemplos de la web en `Jotis.previews`), la hoja, los tipos, React 18 en `components/lib/` y los grupos de assets (iconos de app, iconos, trazos y patrones).
+- `project/`: el índice, `tokens.json` (con `meta.source` `github`), la guía (`README.md`, desde las normas de diseño de la web), las fuentes, cada componente del catálogo con su ficha y su vista previa, la portada, el bundle (`@jotis-me/react` para React 18 en `window.Jotis`, con los ejemplos de la web en `Jotis.previews`), la hoja, los tipos, React 18 en `components/lib/` y los grupos de assets (iconos de app, iconos, trazos y patrones).
 - `manifest.json`: ruta, tamaño y sha256 de cada fichero y de cada asset, y `uploads`, los assets que hay que subir antes de publicar el índice.
 
 Sin `--published` el índice es un **borrador** (`draft: true`): sus assets no tienen blob y no se puede publicar tal cual. Sirve para los tests y para revisar.

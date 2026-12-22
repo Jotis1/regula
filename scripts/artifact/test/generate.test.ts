@@ -12,7 +12,6 @@ import * as react from "@jotis-me/react";
 import { catalogComponents, slugOf } from "../../../apps/docs/src/lib/catalog";
 import { componentReadme } from "../src/content";
 import { generate, LIMITS, type Manifest } from "../src/generate";
-import { mdxToMarkdown } from "../src/guide";
 import { REACT, TOKENS } from "../src/paths";
 import { DARK_VARIANT } from "../src/sheet";
 
@@ -331,33 +330,27 @@ describe("tipos", () => {
 });
 
 describe("guía", () => {
-	it("el README es la guía de las páginas de fundamentos, sin restos de MDX", () => {
+	it("el README son las normas de diseño con su referencia, sin restos de MDX", () => {
 		const readme = text("README.md");
 		expect(readme).toMatch(/^El sistema de diseño de la suite jotis\.me/);
 		for (const h of [
-			"## Principios",
 			"## Color",
-			"## Marca e iconos de app",
+			"## Marca",
 			"## Documentos y PDF",
-			"## Stream (Twitch)",
+			"## Stream",
+			"- **CMP-001. Una acción principal por vista.** Debe.",
+			"  - Esto no: Con dos primarios juntos, ninguno es la acción principal.",
+			"- **ACC-008. ",
+			"### Tamaños en puntos",
 			"## Uso en este artefacto",
 		])
 			expect(readme).toContain(h);
 		const prose = readme.replace(/^```[\s\S]*?^```$/gm, "");
 		expect(prose).not.toMatch(/<[A-Z][A-Za-z]+|\{\/\*|^import /m);
-		expect(readme).toContain("| `border-primary` |");
-	});
-
-	it("un bloque de código pasa tal cual, con sus importaciones y sus etiquetas", () => {
-		const code = '```tsx\nimport { Page } from "x";\n\n<Page style={{ a: 1 }} />\n```';
-		expect(mdxToMarkdown(`import A from "a";\n\nAntes.\n\n${code}\n\nDespués.\n`)).toBe(
-			`Antes.\n\n${code}\n\nDespués.`,
-		);
-	});
-
-	it("un componente MDX sin conversión rompe en vez de perder texto", () => {
-		expect(() => mdxToMarkdown('<Nuevo items={["a"]} />', "prueba.mdx")).toThrow("<Nuevo>");
-		expect(mdxToMarkdown('<Terms items={[{ term: "Uno", text: "Dos." }]} />')).toBe("- **Uno.** Dos.");
+		expect(readme).toContain("- `border-primary` (");
+		// Development rules are not part of a design guide
+		expect(readme).not.toContain("ACC-001. ");
+		expect(readme).not.toContain("search_tokens");
 	});
 });
 

@@ -104,7 +104,7 @@ export function tokensJson(ref: string, date: string): { json: string; fonts: Fo
 			tokens: ["packages/tokens/src/tokens.json"],
 			fonts: ["packages/tokens/dist/fonts"],
 			assets: ["packages/assets/assets", "packages/assets/dist/app-icons"],
-			docs: ["apps/docs/src/content/foundations", "apps/docs/src/content/components"],
+			docs: ["apps/docs/src/content/standards", "apps/docs/src/content/components"],
 		},
 		components: componentSources(),
 		synced: date,
