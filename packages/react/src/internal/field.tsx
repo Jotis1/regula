@@ -41,7 +41,7 @@ export const fieldSeparator = "border-l border-primary";
 export const addonClasses = (size: FieldSize = "md") =>
 	cx(
 		"flex flex-none items-center self-stretch font-body text-md font-normal text-tertiary",
-		size === "sm" && "text-sm",
+		size === "sm" && "text-sm pointer-coarse:text-md/5",
 		fieldPadding(size),
 	);
 
@@ -49,7 +49,7 @@ export const addonClasses = (size: FieldSize = "md") =>
 export const nativeClasses = (size: FieldSize = "md") =>
 	cx(
 		"min-w-0 flex-1 border-0 bg-transparent p-0 font-body text-md font-normal text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
-		size === "sm" && "text-sm",
+		size === "sm" && "text-sm pointer-coarse:text-md/5",
 	);
 
 /**

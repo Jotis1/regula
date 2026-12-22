@@ -236,7 +236,7 @@ const PANEL =
 const FIELD_GROUP =
 	"flex h-9 min-w-0 items-stretch overflow-hidden rounded-lg bg-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-within:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)]";
 const CELL =
-	"min-w-0 flex-1 border-0 border-l border-solid border-primary bg-transparent px-2.5 font-body text-sm text-primary outline-none first:border-l-0";
+	"min-w-0 flex-1 border-0 border-l border-solid border-primary bg-transparent px-2.5 font-body text-sm text-primary outline-none first:border-l-0 pointer-coarse:text-md/5";
 const TEXT_BUTTON =
 	"inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-body text-sm font-semibold text-tertiary hover:text-tertiary_hover focus-visible:rounded-sm focus-visible:shadow-focus-ring focus-visible:outline-none [&_svg]:text-fg-quaternary";
 /** Damero de fondo para lo que tiene transparencia. */
@@ -513,7 +513,7 @@ function HexCell({
 					if (HEX.test(v)) onCommit(`#${HEX.exec(v)?.[1]?.toLowerCase()}`);
 				}}
 				onBlur={() => setDraft(null)}
-				className="min-w-0 flex-1 border-0 bg-transparent p-0 font-body text-sm text-primary outline-none"
+				className="min-w-0 flex-1 border-0 bg-transparent p-0 font-body text-sm text-primary outline-none pointer-coarse:text-md/5"
 			/>
 		</span>
 	);

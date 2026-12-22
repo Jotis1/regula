@@ -434,7 +434,7 @@ export function Dropdown({
 							<SearchLg size={16} />
 							<AriaInput
 								placeholder={searchPlaceholder}
-								className="min-w-0 flex-1 border-0 bg-transparent p-0 font-body text-sm text-primary outline-none placeholder:text-placeholder [&::-webkit-search-cancel-button]:hidden"
+								className="min-w-0 flex-1 border-0 bg-transparent p-0 font-body text-sm text-primary outline-none pointer-coarse:text-md/5 placeholder:text-placeholder [&::-webkit-search-cancel-button]:hidden"
 							/>
 						</span>
 					</SearchField>
