@@ -1,18 +1,24 @@
 ---
-// Aplica el tema antes de pintar: lo elegido antes (localStorage) o, la primera vez, lo que pida el sistema. Además
-// deja la elección en `data-tema` de <html> («sistema», «claro» u «oscuro»): el selector de la cabecera la usa para
-// enseñar desde la primera pintura el icono de lo elegido, sin esperar a que cargue su JavaScript.
+// Applies the theme before the first paint: the stored choice or, on a first visit, what the system asks for. It also
+// leaves the choice in `data-theme-choice` on <html>, so the header selector shows the right icon from the first paint
+// without waiting for its JavaScript.
 ---
 
 <script is:inline>
 	(() => {
 		let stored = null;
 		try {
-			stored = localStorage.getItem("regula-tema");
+			// Choices saved before the key and its values were renamed to English
+			const legacy = localStorage.getItem("regula-tema");
+			if (legacy) {
+				localStorage.setItem("regula-theme", legacy === "oscuro" ? "dark" : "light");
+				localStorage.removeItem("regula-tema");
+			}
+			stored = localStorage.getItem("regula-theme");
 		} catch {}
-		const choice = stored === "oscuro" || stored === "claro" ? stored : "sistema";
-		const dark = choice === "sistema" ? matchMedia("(prefers-color-scheme: dark)").matches : choice === "oscuro";
+		const choice = stored === "dark" || stored === "light" ? stored : "system";
+		const dark = choice === "system" ? matchMedia("(prefers-color-scheme: dark)").matches : choice === "dark";
 		document.documentElement.classList.toggle("dark-mode", dark);
-		document.documentElement.dataset.tema = choice;
+		document.documentElement.dataset.themeChoice = choice;
 	})();
 </script>
