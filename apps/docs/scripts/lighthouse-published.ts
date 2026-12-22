@@ -2,7 +2,7 @@
 // create-regula-design-system; spec docs-site, «Rendimiento y accesibilidad de la web»). Lo lanza a mano el workflow
 // `lighthouse-publicada.yml`.
 //
-// El tema se fija como lo haría quien visita la web: la elección guardada en `localStorage` («regula-tema»), que el
+// El tema se fija como lo haría quien visita la web: la elección guardada en `localStorage` («regula-theme»), que el
 // script de `<head>` aplica antes de pintar. Chrome corre con un perfil persistente (el mismo almacenamiento para la
 // pestaña de Playwright y las de Lighthouse) y Lighthouse no lo borra (`disableStorageReset`). Tras cada página se
 // comprueba que el tema seguía puesto: si no, la medida no valdría.
@@ -23,7 +23,7 @@ import { screenEmulationMetrics, throttling, userAgents } from "lighthouse/core/
 
 const ORIGIN = "https://regula.jotis.me";
 const PAGES = ["/", "/standards/color/", "/components/button/"];
-const THEMES = ["claro", "oscuro"] as const;
+const THEMES = ["light", "dark"] as const;
 const RUNS = 3;
 const MIN = 90;
 const PORT = 9333;
@@ -42,7 +42,7 @@ try {
 		const page = await context.newPage();
 		const cdp = await context.newCDPSession(page);
 		await page.goto(ORIGIN);
-		await page.evaluate((t) => localStorage.setItem("regula-tema", t), theme);
+		await page.evaluate((t) => localStorage.setItem("regula-theme", t), theme);
 		for (const path of PAGES) {
 			const perf: number[] = [];
 			const a11y: number[] = [];
@@ -83,7 +83,7 @@ try {
 			}
 			await page.goto(`${ORIGIN}${path}`);
 			const dark = await page.evaluate(() => document.documentElement.classList.contains("dark-mode"));
-			const themeKept = dark === (theme === "oscuro");
+			const themeKept = dark === (theme === "dark");
 			const [p, a] = [median(perf), median(a11y)];
 			const ok = themeKept && p >= MIN && a >= MIN;
 			if (!ok) failed++;

@@ -6,17 +6,17 @@ import { expect, hydrated as islandReady, test } from "./fixtures";
 const recordThemeAtBody = () => {
 	new MutationObserver((_, obs) => {
 		if (document.body) {
-			const w = window as unknown as { darkAtBody: boolean; temaAtBody: string | undefined };
+			const w = window as unknown as { darkAtBody: boolean; choiceAtBody: string | undefined };
 			w.darkAtBody = document.documentElement.classList.contains("dark-mode");
-			w.temaAtBody = document.documentElement.dataset.tema;
+			w.choiceAtBody = document.documentElement.dataset.themeChoice;
 			obs.disconnect();
 		}
 	}).observe(document, { childList: true, subtree: true });
 };
 const darkAtBody = (page: Page) =>
 	page.evaluate(() => (window as unknown as { darkAtBody: boolean }).darkAtBody);
-const temaAtBody = (page: Page) =>
-	page.evaluate(() => (window as unknown as { temaAtBody: string | undefined }).temaAtBody);
+const choiceAtBody = (page: Page) =>
+	page.evaluate(() => (window as unknown as { choiceAtBody: string | undefined }).choiceAtBody);
 
 /** El botón del selector: su nombre dice lo elegido («Tema: Claro») ya desde el HTML, antes de hidratar. */
 const trigger = (page: Page, elegido: "Sistema" | "Claro" | "Oscuro") =>
@@ -48,7 +48,7 @@ test("la primera visita sigue la preferencia del sistema", async ({ page }) => {
 	await page.addInitScript(recordThemeAtBody);
 	await page.goto("/");
 	expect(await darkAtBody(page)).toBe(true);
-	expect(await temaAtBody(page)).toBe("sistema");
+	expect(await choiceAtBody(page)).toBe("system");
 	await page.emulateMedia({ colorScheme: "light" });
 	await page.reload();
 	expect(await darkAtBody(page)).toBe(false);
@@ -63,15 +63,15 @@ test("recuerda el tema elegido y carga directamente en él, sin parpadeo", async
 
 	await page.reload();
 	expect(await darkAtBody(page)).toBe(true);
-	// `data-tema` también está antes de la primera pintura: el icono del botón es el bueno desde el principio
-	expect(await temaAtBody(page)).toBe("oscuro");
+	// `data-theme-choice` también está antes de la primera pintura: el icono del botón es el bueno desde el principio
+	expect(await choiceAtBody(page)).toBe("dark");
 	const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 	expect(bg).toBe("rgb(10, 10, 10)");
 
 	await choose(page, "Oscuro", "Claro");
 	await page.reload();
 	expect(await darkAtBody(page)).toBe(false);
-	expect(await temaAtBody(page)).toBe("claro");
+	expect(await choiceAtBody(page)).toBe("light");
 });
 
 test("en escritorio, «Sistema» deja de recordar la elección y sigue al sistema mientras la página está abierta", async ({
@@ -81,12 +81,12 @@ test("en escritorio, «Sistema» deja de recordar la elección y sigue al sistem
 	await page.goto("/");
 	await choose(page, "Sistema", "Oscuro");
 	await expect(page.locator("html")).toHaveClass(/dark-mode/);
-	expect(await page.evaluate(() => localStorage.getItem("regula-tema"))).toBe("oscuro");
+	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBe("dark");
 
 	// Con el sistema en claro, «Sistema» vuelve a claro y borra lo guardado
 	await choose(page, "Oscuro", "Sistema");
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
-	expect(await page.evaluate(() => localStorage.getItem("regula-tema"))).toBeNull();
+	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBeNull();
 
 	// Y sigue los cambios del sistema sin recargar
 	await page.emulateMedia({ colorScheme: "dark" });
@@ -201,4 +201,13 @@ test("cambiar de tema no mueve la búsqueda: el botón, que cambia de ancho, va 
 		expect(await search.boundingBox()).toEqual(before);
 		await choose(page, "Oscuro", "Sistema");
 	}
+});
+
+test("una elección guardada con la clave antigua se conserva y pasa a la nueva", async ({ page }) => {
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.goto("/");
+	await page.evaluate(() => localStorage.setItem("regula-tema", "oscuro"));
+	await page.reload();
+	await expect(page.locator("html")).toHaveClass(/dark-mode/);
+	expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ "regula-theme": "dark" });
 });

@@ -188,7 +188,7 @@ test.describe("escritorio", () => {
 	test("claro y oscuro a la vez: con la web en oscuro, la línea al 30 % deja el 30 % izquierdo en claro", async ({
 		page,
 	}) => {
-		await page.addInitScript(() => localStorage.setItem("regula-tema", "oscuro"));
+		await page.addInitScript(() => localStorage.setItem("regula-theme", "dark"));
 		await page.goto("/");
 		await expect(page.locator("html")).toHaveClass(/dark-mode/);
 		const view = section(page, "asi-t");

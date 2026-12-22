@@ -126,12 +126,12 @@ test("«Sistema» sigue al sistema y borra la elección guardada", async ({ page
 
 	await theme.getByRole("button", { name: "Oscuro" }).click();
 	await expect(page.locator("html")).toHaveClass(/dark-mode/);
-	expect(await page.evaluate(() => localStorage.getItem("regula-tema"))).toBe("oscuro");
+	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBe("dark");
 
 	// Con el sistema en claro, "Sistema" vuelve a claro y deja de recordar
 	await theme.getByRole("button", { name: "Sistema" }).click();
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
-	expect(await page.evaluate(() => localStorage.getItem("regula-tema"))).toBeNull();
+	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBeNull();
 
 	// Y sigue los cambios del sistema mientras no haya elección
 	await page.emulateMedia({ colorScheme: "dark" });
