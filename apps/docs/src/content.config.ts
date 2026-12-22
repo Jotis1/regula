@@ -35,4 +35,11 @@ const standards = defineCollection({
 	schema: area,
 });
 
-export const collections = { foundations, components, standards };
+// What helps to follow the rules of an area and is not a rule: tables, tokens, code. One optional file per area, with
+// the name of its YAML file; the page shows it after the rules.
+const standardsReference = defineCollection({
+	loader: glob({ pattern: "*.mdx", base: "./src/content/standards-reference" }),
+	schema: z.object({}),
+});
+
+export const collections = { foundations, components, standards, standardsReference };

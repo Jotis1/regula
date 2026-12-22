@@ -3,15 +3,15 @@
 ## 1. Formato
 
 - [x] 1.1 Añadir a `VER-005`, `VER-012`, `VER-013` y `SEO-006` la frase de los proyectos en 0.x
-- [ ] 1.2 Admitir `visual` en los ejemplos y pintarlo en `StandardRule.astro`. Test: un `visual` sin archivo, o un archivo sin norma, falla y se nombra
-- [ ] 1.3 Admitir la referencia de un área y pintarla tras sus normas. Test: sale en `/standards.json` con el texto de sus componentes
+- [x] 1.2 Admitir `visual` en los ejemplos y pintarlo en `StandardRule.astro`. Test: un `visual` sin dibujo, o un dibujo sin norma, falla y se nombra
+- [x] 1.3 Admitir la referencia de un área y pintarla tras sus normas. Test: sale en `/standards.json` con el texto de sus componentes
 
 ## 2. Normas
 
-- [ ] 2.1 Contenido, Color y Tipografía, con sus dibujos y su referencia
-- [ ] 2.2 Espaciado, Sombras y estados, Iconografía y Fondos
-- [ ] 2.3 Marca, Stream, Documentos y PDF, y Componentes
-- [ ] 2.4 Pasar a `ACC-004`, `ACC-005`, `ACC-008` y `LOC-002` los ejemplos que les tocan
+- [x] 2.1 Contenido, Color y Tipografía, con sus dibujos y su referencia
+- [x] 2.2 Espaciado, Sombras y estados, Iconografía y Fondos
+- [x] 2.3 Marca, Stream, Documentos y PDF, y Componentes
+- [x] 2.4 Pasar a `ACC-004`, `ACC-005`, `ACC-008` y `LOC-002` los ejemplos que les tocan
 - [ ] 2.5 Enlazar cada norma de Componentes desde la ficha de su componente
 - [ ] 2.6 Comparar los once MDX con su destino, frase a frase, y anotar en la PR lo que no se mueve
 

@@ -1,11 +1,12 @@
 ---
 // One standard on its area page: title with its ID as anchor, level and scope as text badges, statement and
-// rationale, a good/bad pair of code examples (ExampleCard, no checkerboard) and how it is verified.
+// rationale, its good and bad examples (code, or a specimen drawn with real components) and how it is verified.
 import { Badge, ExampleCard } from "@jotis-me/react";
 import { inline } from "../lib/inline";
 import { APPLIES_LABEL, anchorOf, LEVEL_LABEL, type StandardRule, VERIFY_LABEL } from "../lib/standards";
 import { CodeSnippetIsland as CodeSnippet } from "./CodeSnippetIsland";
 import SectionTitle from "./SectionTitle.astro";
+import { VISUALS } from "./standards/visuals";
 
 interface Props {
 	rule: StandardRule;
@@ -16,6 +17,8 @@ const sides = [
 	{ verdict: "do", examples: rule.examples.good },
 	{ verdict: "dont", examples: rule.examples.bad },
 ] as const;
+// Drawings fit side by side; code needs the whole width
+const drawn = sides.every((side) => side.examples.every((e) => "visual" in e));
 const verification = rule.verification;
 ---
 
@@ -45,17 +48,31 @@ const verification = rule.verification;
 			</div>
 		) : null
 	}
-	<div class="not-prose flex flex-col gap-4" data-examples>
+	<div class:list={["not-prose grid grid-cols-1 gap-4", drawn && "md:grid-cols-2"]} data-examples>
 		{
 			sides.map(({ verdict, examples }) => (
 				<div class="flex min-w-0 flex-col gap-4">
-					{examples.map((example) => (
-						<ExampleCard verdict={verdict} caption={example.caption} grid={false} minHeight={0}>
-							<div class="w-full min-w-0">
-								<CodeSnippet client:visible code={example.code} language={example.lang} lineNumbers={false} />
-							</div>
-						</ExampleCard>
-					))}
+					{examples.map((example) => {
+						if (!("visual" in example))
+							return (
+								<ExampleCard verdict={verdict} caption={example.caption} grid={false} minHeight={0}>
+									<div class="w-full min-w-0">
+										<CodeSnippet client:visible code={example.code} language={example.lang} lineNumbers={false} />
+									</div>
+								</ExampleCard>
+							);
+						const Visual = VISUALS[example.visual];
+						if (!Visual) throw new Error(`${rule.id}: no drawing named "${example.visual}"`);
+						return (
+							<ExampleCard verdict={verdict} caption={example.caption}>
+								<span slot="caption" set:html={inline(example.caption)} />
+								{/* Inert: it shows how it looks, so its buttons are not tab stops and its alerts are not announced */}
+								<div inert class="flex w-full flex-wrap items-center justify-center gap-3">
+									<Visual />
+								</div>
+							</ExampleCard>
+						);
+					})}
 				</div>
 			))
 		}

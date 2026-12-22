@@ -31,7 +31,7 @@ interface Attribute {
 }
 
 /** The part of an mdast node this reads. */
-interface Node {
+export interface Node {
 	type: string;
 	value?: string;
 	/** Language of a code block. */
@@ -161,7 +161,7 @@ const isComment = (source: string) => /^\s*\/\*[\s\S]*\*\/\s*$/.test(source);
 const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 
 /** Reads one page: the text before the first `##` and one block of Markdown per `##`. */
-function read(tree: Node, where: string) {
+export function read(tree: Node, where: string) {
 	const unknown = (what: string) =>
 		new Error(
 			`${where}: ${what}. Say in src/lib/foundations-json.ts whether it carries text of the guide, so /foundations.json does not lose it`,

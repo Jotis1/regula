@@ -13,9 +13,9 @@ Las normas son YAML validado (`src/lib/standards.ts`) del que salen las páginas
 ## Decisions
 
 - **D1. Áreas normales, sin un bloque «Diseño».** Van en la misma lista, entre Seguridad y Accesibilidad. Alternativa descartada: agrupar las áreas por familias, que volvería a separar el diseño del resto.
-- **D2. Un ejemplo es código o dibujo.** `{ caption, lang, code }` o `{ caption, visual }`, donde `visual` nombra un archivo de `src/components/standards/visuals/`. El archivo solo pinta el espécimen: la frase y el veredicto salen del YAML, para no escribirlos dos veces.
+- **D2. Un ejemplo es código o dibujo.** `{ caption, lang, code }` o `{ caption, visual }`, donde `visual` nombra un dibujo de `src/components/standards/visuals/`, con un archivo por área. El dibujo solo pinta el espécimen: la frase y el veredicto salen del YAML, para no escribirlos dos veces.
 - **D3. El dibujo no llega al JSON.** `/standards.json` y el MCP omiten `visual`. La frase tiene que entenderse sola.
-- **D4. La referencia sigue en MDX.** Un archivo opcional por área en `src/content/standards-reference/`. Su texto se extrae con el código que hoy usa `/foundations.json`, y va en el campo `reference` del área.
+- **D4. La referencia sigue en MDX.** Un archivo opcional por área en `src/content/standards-reference/`; las tablas de tokens de Tipografía, Espaciado y Sombras se añaden solas y también cuentan como referencia. Su texto se extrae con el código que hoy usa `/foundations.json`, y va en el campo `reference` del área.
 - **D5. `detail` exige `area`.** Las 198 normas completas pasarían de 170 KB, lo contrario de lo que se busca.
 - **D6. El contrato baja a `0.4.0`.** Es la siguiente a la `1.2.0`, que pasa a llamarse `0.3.0`. Bajar el número es posible porque no se publica en ningún registro: solo se anuncia. En 0.x, SemVer no promete compatibilidad, y un cambio incompatible sube la menor. Alternativas descartadas: `2.0.0` y `1.0.0-beta.0`, que anuncian una salida que no está cerca.
 - **D6b. La salvedad de 0.x va en cada norma afectada.** Una frase en las cuatro, y no una norma aparte, porque quien lee `SEO-006` no iría a buscar otra que la anula. Es «antes de la primera beta» y no «antes de la 1.0.0»: una beta ya se anuncia y alguien la prueba.
@@ -35,7 +35,7 @@ Nivel DEBE salvo donde dice (D), que es DEBERÍA. Todas se verifican en revisió
 | Iconografía (`iconography`) | `ICN-001` iconos de Untitled UI. `ICN-002` el tamaño lo pone el control. `ICN-003` el que falta se dibuja con el mismo trazo |
 | Fondos (`backgrounds`) | `BKG-001` patrones solo tras cabeceras, estados vacíos y bienvenidas, con máscara. `BKG-002` trazos a mano, uno o dos, nunca en pantallas de trabajo. `BKG-003` en una maqueta van componentes reales |
 | Marca (`brand`) | `BRA-001` «jotis.me» en la cabecera. `BRA-002` el icono de app sale de `AppIcon`, sin alterar su construcción. `BRA-003` el tono de la app solo vive en su icono. `BRA-004` letras y tono de una app nueva. `BRA-005` la variante según el tamaño y el sitio |
-| Stream (`stream`) | `STM-001` siempre en oscuro. `STM-002` los tamaños de Twitch. `STM-003` solo se anima lo que aparece o se va. `STM-004` un acento, y «En directo» no va en rojo. `STM-005` las cifras de reloj en Geist tabular |
+| Stream (`stream`) | `STM-001` siempre en oscuro. `STM-002` los tamaños de Twitch. `STM-003` solo se anima lo que aparece o se va. `STM-004` un acento, y «En directo» no va en rojo (lleva el punto verde de `StreamStatus`). `STM-005` las cifras de reloj en Geist tabular |
 | Documentos y PDF (`print`) | `PRT-001` A4 con márgenes de 20 mm. `PRT-002` nada por debajo de 9 pt. `PRT-003` colores del tema claro. `PRT-004` fondo blanco, sin sombras ni tarjetas. `PRT-005` cabecera de tabla repetida y filas enteras. `PRT-006` estados con palabra y enlaces con su dirección. `PRT-007` título, idioma y texto seleccionable |
 | Componentes (`components`) | `CMP-001` una acción principal por vista. `CMP-002` tablas mínimas, con una columna principal. `CMP-003` un banner a la vez |
 

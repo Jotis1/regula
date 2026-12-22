@@ -17,7 +17,7 @@ Las normas de diseño SHALL ser áreas de Normas, al mismo nivel que las demás:
 El ejemplo de una norma SHALL ser código o un dibujo hecho con componentes reales. Un dibujo SHALL llevar una frase que se entienda sin verlo. Los tests SHALL fallar si una norma nombra un dibujo que no existe o si un dibujo no lo usa ninguna norma.
 
 #### Scenario: Dibujo que falta
-- **WHEN** una norma nombra un dibujo que no tiene archivo
+- **WHEN** una norma nombra un dibujo que no existe
 - **THEN** los tests fallan y nombran la norma y el dibujo
 
 ### Requirement: Referencia de un área
