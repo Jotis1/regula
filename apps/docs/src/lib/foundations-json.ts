@@ -34,6 +34,8 @@ interface Attribute {
 interface Node {
 	type: string;
 	value?: string;
+	/** Language of a code block. */
+	lang?: string | null;
 	depth?: number;
 	ordered?: boolean;
 	url?: string;
@@ -240,6 +242,8 @@ function read(tree: Node, where: string) {
 				return [items(node, "").join("\n")];
 			case "table":
 				return [table(node)];
+			case "code":
+				return [`\`\`\`${node.lang ?? ""}\n${node.value ?? ""}\n\`\`\``];
 			case "mdxJsxFlowElement":
 			case "mdxJsxTextElement":
 				return jsx(node);

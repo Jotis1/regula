@@ -33,6 +33,16 @@ Pon la clase `dark-mode` en `<html>` (o en cualquier ancestro). La variante `dar
 
 Sin Tailwind, usa las variables directamente: `var(--bg-primary)`, `var(--text-tertiary)`, `var(--spacing-xl)`, `var(--radius-lg)`.
 
+## Con otro color de marca
+
+```ts
+import { brandCss } from "@jotis-me/tokens/brand";
+
+brandCss("#0057b8"); // CSS con los tokens de marca, en claro y en oscuro
+```
+
+Ponlo junto a `tokens.css`, en cualquier orden. Más en [Color](https://regula.jotis.me/foundations/color/).
+
 ## Desde código
 
 ```ts

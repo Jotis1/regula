@@ -119,6 +119,11 @@ describe("foundationsJson", () => {
 		);
 	});
 
+	it("un bloque de código sale con su lenguaje y sus saltos de línea", () => {
+		const page = only("## Uno\n\n```ts\nconst a = 1;\n\tb();\n```\n");
+		expect(page.foundations[0]?.sections[0]?.text).toBe("```ts\nconst a = 1;\n\tb();\n```");
+	});
+
 	it("las props que no llevan texto no se leen: un icono no es un literal y no molesta", () => {
 		const page = only('## Uno\n\n<Essentials icon={Inbox01} items={[{ title: "A", text: `b` }]} />\n');
 		expect(page.foundations[0]?.sections[0]?.text).toBe("**A.** b");
