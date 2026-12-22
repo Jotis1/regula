@@ -12,14 +12,12 @@ function call(name: string, args: Record<string, unknown> = {}) {
 }
 
 describe("estructura", () => {
-	it("hay nueve herramientas con nombre en inglés y snake_case", () => {
+	it("hay siete herramientas con nombre en inglés y snake_case", () => {
 		expect(TOOLS.map((t) => t.name)).toEqual([
 			"list_standards",
 			"get_standard",
 			"list_components",
 			"get_component",
-			"list_foundations",
-			"get_foundation",
 			"search_tokens",
 			"search_icons",
 			"search",
@@ -41,6 +39,17 @@ describe("normas", () => {
 			"documentation",
 			"versioning",
 			"security",
+			"content",
+			"color",
+			"typography",
+			"layout",
+			"states",
+			"iconography",
+			"backgrounds",
+			"brand",
+			"stream",
+			"print",
+			"components",
 			"accessibility",
 			"performance",
 			"seo",
@@ -56,9 +65,29 @@ describe("normas", () => {
 	it("la descripción de list_standards nombra todas las áreas de la guía, en orden", () => {
 		const description = TOOLS.find((t) => t.name === "list_standards")?.description ?? "";
 		const ids = STANDARD_AREAS.map((a) => a.slug);
-		expect(ids).toHaveLength(17);
+		expect(ids).toHaveLength(28);
 		expect(description).toContain(`(${ids.join(", ")})`);
 		expect(listStandardsDescription([...areaIds(), "inventada"])).toContain("agents, inventada)");
+	});
+
+	it("list_standards con detail trae el área entera: enunciados y referencia", () => {
+		const { json } = call("list_standards", { area: "color", detail: true });
+		const [area] = json.areas;
+		expect(area.rules[0]).toMatchObject({ id: "COL-001", statement: expect.stringContaining("token") });
+		const contrast = area.reference.find((s: { title: string }) => s.title === "Contraste");
+		expect(contrast.text).toContain("`border-primary`");
+	});
+
+	it("list_standards sin detail no trae ni enunciados ni referencia", () => {
+		const [area] = call("list_standards", { area: "color" }).json.areas;
+		expect(area).not.toHaveProperty("reference");
+		expect(area.rules[0]).not.toHaveProperty("statement");
+	});
+
+	it("list_standards con detail y sin área da un error que nombra las áreas", () => {
+		const r = call("list_standards", { detail: true });
+		expect(r.isError).toBe(true);
+		expect(r.text).toContain("needs an `area`. Areas: naming, ");
 	});
 
 	it("list_standards filtra por área", () => {
@@ -88,12 +117,12 @@ describe("normas", () => {
 		expect(json.verification.kind).toBe("review");
 	});
 
-	it("el área de agentes trae trece normas, y la guía 142", () => {
+	it("el área de agentes trae trece normas, y la guía 198", () => {
 		const { json } = call("list_standards");
 		const agents = json.areas.find((a: { id: string }) => a.id === "agents");
 		expect(agents.rules.map((r: { id: string }) => r.id).at(-1)).toBe("AGT-013");
 		expect(agents.rules).toHaveLength(13);
-		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(142);
+		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(198);
 	});
 
 	it("get_standard lee VER-002: el changeset de toda PR que cambia lo publicado", () => {
@@ -220,52 +249,6 @@ describe("componentes", () => {
 	});
 });
 
-describe("fundamentos", () => {
-	it("list_foundations trae los diez en el orden de la navegación, con su URL y los títulos de sus secciones", () => {
-		const { json } = call("list_foundations");
-		expect(json.foundations.map((f: { id: string }) => f.id)).toEqual([
-			"principles",
-			"content",
-			"color",
-			"typography",
-			"layout",
-			"states",
-			"iconography",
-			"backgrounds",
-			"stream",
-			"brand",
-			"print",
-		]);
-		const color = json.foundations[2];
-		expect(color.url).toBe("https://regula.jotis.me/foundations/color/");
-		expect(color.sections[0]).toEqual({
-			title: "Con ejemplos",
-			url: "https://regula.jotis.me/foundations/color/#con-ejemplos",
-		});
-		expect(color.sections[0]).not.toHaveProperty("text");
-	});
-
-	it("get_foundation Color trae sus secciones, con la regla precedida de «Esto sí»", () => {
-		const { json } = call("get_foundation", { id: "Color" });
-		expect(json).toEqual(data.foundations.foundations.find((f) => f.id === "color"));
-		expect(json.sections[0].text).toContain(
-			"**Esto sí.** Un estado siempre lleva palabra o icono además del color.",
-		);
-	});
-
-	it("get_foundation también entiende el título, sin tildes ni mayúsculas", () => {
-		expect(call("get_foundation", { id: "tipografía" }).json.id).toBe("typography");
-		expect(call("get_foundation", { id: "TIPOGRAFIA" }).json.id).toBe("typography");
-	});
-
-	it("get_foundation colour da error, propone color y sugiere list_foundations", () => {
-		const r = call("get_foundation", { id: "colour" });
-		expect(r.isError).toBe(true);
-		expect(r.text).toMatch(/No foundation "colour"\. Closest ids: color/);
-		expect(r.text).toContain("list_foundations");
-	});
-});
-
 describe("tokens", () => {
 	it("search_tokens text-secondary pone ese token primero, con claro y oscuro", () => {
 		const { json } = call("search_tokens", { query: "text-secondary" });
@@ -308,15 +291,14 @@ describe("búsqueda global", () => {
 		expect(json.standards[0]).toMatchObject({ id: "NAM-001", detail: "get_standard" });
 	});
 
-	it("«semánticos» trae el fundamento de color, con el ancla de su sección y get_foundation", () => {
+	it("«semánticos» trae COL-001 y dice que su detalle sale de get_standard", () => {
 		const { json } = call("search", { query: "semánticos" });
-		expect(json.foundations[0]).toMatchObject({ id: "color", detail: "get_foundation" });
-		expect(json.foundations[0].url).toMatch(/^https:\/\/regula\.jotis\.me\/foundations\/color\/#/);
+		expect(json.standards[0]).toMatchObject({ id: "COL-001", detail: "get_standard" });
 	});
 
 	it("agrupa por tipo y limita cada grupo", () => {
 		const { json } = call("search", { query: "button", limit: 2 });
-		for (const kind of ["standards", "components", "foundations", "tokens", "icons"])
+		for (const kind of ["standards", "components", "tokens", "icons"])
 			expect(json[kind].length).toBeLessThanOrEqual(2);
 		expect(json.components[0]).toMatchObject({ name: "Button", detail: "get_component" });
 	});

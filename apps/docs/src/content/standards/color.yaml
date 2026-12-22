@@ -4,7 +4,7 @@ description: Qué token va en cada sitio, en claro y en oscuro. Casi todo es gri
 order: 11
 rules:
     - id: COL-001
-      title: El color sale de un token semántico, elegido por su función
+      title: El color sale de los tokens semánticos, elegidos por su función
       level: must
       appliesTo: all
       statement: >-

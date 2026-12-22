@@ -1,10 +1,11 @@
 // The contract of the MCP server and of the public JSON files (spec mcp-server, «Versión del contrato»): its own
-// SemVer, apart from the version of the packages, because agents and programs depend on it. Adding a tool, an optional
-// parameter or a field is a minor; removing or renaming one, or changing what it means, is a major, and only after a
-// minor that marks it as deprecated (VER-012 and VER-013). The server announces it, every JSON carries it in
+// SemVer, apart from the version of the packages, because agents and programs depend on it. While Regula is in 0.x so is
+// the contract, and every change is a minor, even one that removes something. From 1.0.0, adding is a minor, and removing,
+// renaming or changing a meaning is a major. From the first beta, what goes away is marked as deprecated in a minor before
+// (VER-012 and VER-013). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "1.2.0";
+export const API_VERSION = "0.4.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -15,26 +16,28 @@ export const CONTRACT_TOOLS = [
 	"get_standard",
 	"list_components",
 	"get_component",
-	"list_foundations",
-	"get_foundation",
 	"search_tokens",
 	"search_icons",
 	"search",
 ] as const;
 
 /** The public JSON files of this version. */
-export const CONTRACT_FILES = [
-	"/standards.json",
-	"/components.json",
-	"/foundations.json",
-	"/tokens.json",
-	"/icons.json",
-] as const;
+export const CONTRACT_FILES = ["/standards.json", "/components.json", "/tokens.json", "/icons.json"] as const;
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
 	{
-		version: "1.2.0",
+		version: "0.4.0",
+		date: "2026-12-22",
+		changes: [
+			"Las normas de diseño están con las demás, en `list_standards`, `get_standard` y `/standards.json`.",
+			"`list_standards` admite `detail`: con un área, añade el enunciado de cada norma y la referencia. En `/standards.json`, la referencia va en `reference`.",
+			"Quita `list_foundations`, `get_foundation`, `/foundations.json` y el grupo `foundations` de `search`: su contenido está en las normas.",
+			"La versión del contrato pasa a 0.x, como Regula. Las que se anunciaron como 1.0.0, 1.1.0 y 1.2.0 son ahora la 0.1.0, la 0.2.0 y la 0.3.0.",
+		],
+	},
+	{
+		version: "0.3.0",
 		date: "2026-12-21",
 		changes: [
 			"El servidor manda `instructions` al conectarse: antes de crear un componente, buscar en Regula con `search` o `list_components`.",
@@ -42,7 +45,7 @@ export const API_HISTORY: readonly { version: string; date: string; changes: str
 		],
 	},
 	{
-		version: "1.1.0",
+		version: "0.2.0",
 		date: "2026-11-20",
 		changes: [
 			"Añade `list_foundations` y `get_foundation`, y `/foundations.json` con los fundamentos de diseño.",
@@ -51,7 +54,7 @@ export const API_HISTORY: readonly { version: string; date: string; changes: str
 		],
 	},
 	{
-		version: "1.0.0",
+		version: "0.1.0",
 		date: "2026-11-16",
 		changes: [
 			"Siete herramientas: `list_standards`, `get_standard`, `list_components`, `get_component`, `search_tokens`, `search_icons` y `search`.",

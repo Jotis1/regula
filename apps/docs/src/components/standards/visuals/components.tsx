@@ -35,19 +35,17 @@ export const components = {
 		</div>
 	),
 	"decorated-table": () => (
-		<table className="w-full border-collapse text-sm font-semibold text-primary">
-			<tbody>
-				{rows.map((row) => (
-					<tr key={row.id} className="odd:bg-utility-sky-50 even:bg-utility-pink-50">
-						{[row.name, row.date, row.amount].map((cell) => (
-							<td key={cell} className="border-2 border-brand px-3 py-2">
-								{cell}
-							</td>
-						))}
-					</tr>
-				))}
-			</tbody>
-		</table>
+		<div className="w-full text-sm font-semibold text-primary">
+			{rows.map((row) => (
+				<div key={row.id} className="grid grid-cols-3 odd:bg-utility-sky-50 even:bg-utility-pink-50">
+					{[row.name, row.date, row.amount].map((cell) => (
+						<span key={cell} className="border-2 border-brand px-3 py-2">
+							{cell}
+						</span>
+					))}
+				</div>
+			))}
+		</div>
 	),
 	"one-banner": () => <div className="w-full">{maintenance}</div>,
 	"two-banners": () => (

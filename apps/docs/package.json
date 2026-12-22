@@ -30,7 +30,6 @@
 		"@untitledui/country-flags": "0.0.17",
 		"@untitledui/file-icons": "0.0.9",
 		"@untitledui/icons": "0.0.23",
-		"acorn": "8.19.2",
 		"astro": "^7",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",

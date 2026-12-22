@@ -26,7 +26,7 @@ const text = (result: Awaited<ReturnType<Client["callTool"]>>) =>
 describe("conexión", () => {
 	it("initialize devuelve el nombre, la versión del contrato y la capacidad de herramientas, sin credenciales", async () => {
 		const client = await connect();
-		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "1.2.0" });
+		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.4.0" });
 		expect(client.getServerCapabilities()).toHaveProperty("tools");
 		await client.close();
 	});
@@ -40,11 +40,11 @@ describe("conexión", () => {
 		await client.close();
 	});
 
-	it("tools/list devuelve las nueve herramientas, todas de solo lectura", async () => {
+	it("tools/list devuelve las siete herramientas, todas de solo lectura", async () => {
 		const client = await connect();
 		const { tools } = await client.listTools();
 		expect(tools.map((t) => t.name)).toEqual(TOOLS.map((t) => t.name));
-		expect(tools).toHaveLength(9);
+		expect(tools).toHaveLength(7);
 		for (const t of tools) {
 			expect(t.annotations?.readOnlyHint, t.name).toBe(true);
 			expect(t.annotations?.openWorldHint, t.name).toBe(false);
@@ -90,14 +90,6 @@ describe("una llamada con éxito y, si tiene parámetros, otra con error por her
 			okText: "hierarchy",
 			bad: { name: "Botón" },
 			badText: "Button",
-		},
-		{ name: "list_foundations", ok: {}, okText: "Tipografía" },
-		{
-			name: "get_foundation",
-			ok: { id: "color" },
-			okText: "Esto sí",
-			bad: { id: "colour" },
-			badText: "list_foundations",
 		},
 		{
 			name: "search_tokens",
@@ -194,12 +186,11 @@ describe("loadData", () => {
 	const files: Record<string, unknown> = {
 		"/standards.json": data.standards,
 		"/components.json": data.components,
-		"/foundations.json": data.foundations,
 		"/tokens.json": data.tokens,
 		"/icons.json": data.icons,
 	};
 
-	it("descarga los cinco JSON del mismo origen y los guarda", async () => {
+	it("descarga los cuatro JSON del mismo origen y los guarda", async () => {
 		const asked: string[] = [];
 		const get = async (url: string) => {
 			asked.push(url);

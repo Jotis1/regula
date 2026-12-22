@@ -17,9 +17,9 @@
 
 ## 3. MCP
 
-- [ ] 3.1 `detail` en `list_standards`. Test: con área trae enunciados y referencia; sin área, un error que lo explica
-- [ ] 3.2 Quitar las herramientas de fundamentos, `/foundations.json` y su grupo de `search`; instrucciones y `/start/mcp/` al día
-- [ ] 3.3 Contrato en `0.4.0`, con el historial renumerado de `0.1.0` a `0.3.0`
+- [x] 3.1 `detail` en `list_standards`. Test: con área trae enunciados y referencia; sin área, un error que lo explica
+- [x] 3.2 Quitar las herramientas de fundamentos, `/foundations.json` y su grupo de `search`; instrucciones y `/start/mcp/` al día
+- [x] 3.3 Contrato en `0.4.0`, con el historial renumerado de `0.1.0` a `0.3.0`
 
 ## 4. Web
 

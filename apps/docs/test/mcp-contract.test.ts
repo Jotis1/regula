@@ -45,8 +45,8 @@ describe("contrato del MCP", () => {
 	});
 
 	it("la página lista una entrada por versión, con la fecha en español", () => {
-		expect(historyTerms().map((t) => t.term)).toEqual(["1.2.0", "1.1.0", "1.0.0"]);
-		expect(historyTerms()[2]?.text).toMatch(/^16 nov 2026\. Siete herramientas/);
+		expect(historyTerms().map((t) => t.term)).toEqual(["0.4.0", "0.3.0", "0.2.0", "0.1.0"]);
+		expect(historyTerms()[3]?.text).toMatch(/^16 nov 2026\. Siete herramientas/);
 	});
 
 	it("un JSON publicado lleva la versión del contrato junto a la de Regula", () => {
