@@ -2,7 +2,7 @@
 
 ## 1. Formato
 
-- [ ] 1.1 Añadir a `VER-005`, `VER-012`, `VER-013` y `SEO-006` la frase de los proyectos en 0.x
+- [x] 1.1 Añadir a `VER-005`, `VER-012`, `VER-013` y `SEO-006` la frase de los proyectos en 0.x
 - [ ] 1.2 Admitir `visual` en los ejemplos y pintarlo en `StandardRule.astro`. Test: un `visual` sin archivo, o un archivo sin norma, falla y se nombra
 - [ ] 1.3 Admitir la referencia de un área y pintarla tras sus normas. Test: sale en `/standards.json` con el texto de sus componentes
 

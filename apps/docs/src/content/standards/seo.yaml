@@ -179,7 +179,8 @@ rules:
       statement: >-
           Cuando una página cambia de URL, la anterior redirige a la nueva de forma permanente. En Astro, `redirects`
           en la configuración; en Next, `redirects()` con `permanent: true`. Una URL publicada no devuelve nunca un
-          404 por un cambio de nombre.
+          404 por un cambio de nombre. Antes de su primera beta, un proyecto en 0.x puede mover una página sin
+          redirección.
       rationale: >-
           Los enlaces de fuera, los marcadores y lo que el buscador ya sabía de la página apuntan a la URL vieja. Sin
           redirección, todo eso se pierde y quien llega encuentra un error.
