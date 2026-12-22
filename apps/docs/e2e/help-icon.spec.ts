@@ -10,10 +10,8 @@ const hydrated = (page: Page) =>
 		return !!button && window.islandReady(button);
 	});
 
-// Un ratón de verdad: llega al icono desde fuera, en varios pasos (un salto suelto no siempre dispara el hover)
-const approach = async (page: Page, el: Locator) => {
-	await el.scrollIntoViewIfNeeded();
-	// La página se desplaza con suavidad: se espera a que el icono deje de moverse
+// Waits until the page stops scrolling and the element stays in place: a scroll closes the tooltip
+const still = async (el: Locator) => {
 	let y = -1;
 	await expect
 		.poll(async () => {
@@ -22,6 +20,12 @@ const approach = async (page: Page, el: Locator) => {
 			return y === before;
 		})
 		.toBe(true);
+};
+
+// Un ratón de verdad: llega al icono desde fuera, en varios pasos (un salto suelto no siempre dispara el hover)
+const approach = async (page: Page, el: Locator) => {
+	await el.scrollIntoViewIfNeeded();
+	await still(el);
 	const b = (await el.boundingBox()) as { x: number; y: number; width: number; height: number };
 	await page.mouse.move(b.x - 60, b.y - 60);
 	await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
@@ -51,6 +55,7 @@ test("al pasar el ratón o llegar con el teclado sale el tooltip, y se cierra", 
 	await page.reload();
 	await hydrated(page);
 	await pg.getByRole("region", { name: "Vista previa" }).focus();
+	await still(icon);
 	for (let n = 0; n < 6 && !(await icon.evaluate((el) => el === document.activeElement)); n++)
 		await page.keyboard.press("Tab");
 	await expect(tip).toBeVisible();

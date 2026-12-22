@@ -338,12 +338,21 @@ describe("guía", () => {
 			"## Principios",
 			"## Color",
 			"## Marca e iconos de app",
+			"## Documentos y PDF",
 			"## Stream (Twitch)",
 			"## Uso en este artefacto",
 		])
 			expect(readme).toContain(h);
-		expect(readme).not.toMatch(/<[A-Z][A-Za-z]+|\{\/\*|^import /m);
+		const prose = readme.replace(/^```[\s\S]*?^```$/gm, "");
+		expect(prose).not.toMatch(/<[A-Z][A-Za-z]+|\{\/\*|^import /m);
 		expect(readme).toContain("| `border-primary` |");
+	});
+
+	it("un bloque de código pasa tal cual, con sus importaciones y sus etiquetas", () => {
+		const code = '```tsx\nimport { Page } from "x";\n\n<Page style={{ a: 1 }} />\n```';
+		expect(mdxToMarkdown(`import A from "a";\n\nAntes.\n\n${code}\n\nDespués.\n`)).toBe(
+			`Antes.\n\n${code}\n\nDespués.`,
+		);
 	});
 
 	it("un componente MDX sin conversión rompe en vez de perder texto", () => {

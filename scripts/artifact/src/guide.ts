@@ -117,6 +117,13 @@ export function mdxToMarkdown(source: string, file = "página"): string {
 		const rest = body.slice(i);
 		const tag = rest.match(/^<([A-Z][A-Za-z]*)/);
 		const lineStart = i === 0 || body[i - 1] === "\n";
+		// A code block goes as it is: its `import` and its tags are the example, not MDX of the page
+		const code = lineStart && rest.match(/^```[\s\S]*?\n```(?=\n|$)/)?.[0];
+		if (code) {
+			out.push(code);
+			i += code.length + 1;
+			continue;
+		}
 		if (lineStart && tag) {
 			const name = tag[1] as string;
 			// La etiqueta de apertura acaba en el primer `>` fuera de llaves y comillas

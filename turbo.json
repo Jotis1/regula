@@ -13,6 +13,11 @@
 			"dependsOn": ["build"],
 			"outputs": ["coverage/**"]
 		},
+		"me.jotis.regula.artifact#test": {
+			"dependsOn": ["build"],
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/docs/src/**"],
+			"outputs": ["coverage/**"]
+		},
 		"dev": {
 			"cache": false,
 			"persistent": true
