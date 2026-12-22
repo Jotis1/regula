@@ -47,7 +47,7 @@
 		"@types/pngjs": "^6.0.5",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
-		"lighthouse": "^13.7.0",
+		"lighthouse": "^13.9.1",
 		"pagefind": "^1.6.0",
 		"pixelmatch": "^8.0.0",
 		"pngjs": "^7.0.0",
