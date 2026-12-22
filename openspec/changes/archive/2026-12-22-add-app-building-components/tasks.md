@@ -25,7 +25,7 @@
 
 - [x] 5.1 Changeset minor de `@jotis-me/react`
 - [x] 5.2 Pasan `bunx biome ci --error-on-warnings .`, `bun run check:dev`, `bun run check:ci`, `bunx turbo run build typecheck test` y los e2e de chromium de la web
-- [ ] 5.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario para esa PR (`AGT-007`)
+- [x] 5.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario para esa PR (`AGT-007`)
 
 ## Workflow follow-up
 
