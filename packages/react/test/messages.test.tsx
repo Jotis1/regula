@@ -50,6 +50,12 @@ it("un Modal bajo el proveedor nombra su X con el texto del proveedor; sin él, 
 		</RegulaMessages>,
 	);
 	expect(names()).toEqual(["Close"]);
+	rerender(
+		<RegulaMessages messages={{ close: "Close" }}>
+			<Modal title="Borrar" onClose={() => {}} closeLabel="Descartar" contained />
+		</RegulaMessages>,
+	);
+	expect(names()).toEqual(["Descartar"]);
 });
 
 it("labels manda sobre el proveedor, y lo que no trae sigue siendo del proveedor", () => {
