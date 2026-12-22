@@ -175,6 +175,16 @@ describe("/standards.json", () => {
 		expect(rule?.statement).toContain("comenta en la PR quién le dio el permiso");
 		expect(rule?.examples.bad.map((e) => e.code).join("\n")).toContain("--admin");
 	});
+
+	it("VER-014 y SEC-021: la última versión que funciona, y un aviso grave con arreglo sin excepción", () => {
+		const rule = (id: string) => json.areas.flatMap((a) => a.rules).find((r) => r.id === id);
+		expect(rule("VER-014")).toMatchObject({ level: "must", appliesTo: "all" });
+		expect(rule("VER-014")?.statement).toContain("el motivo y lo que tiene que pasar para retirarla");
+		expect(rule("VER-014")?.statement).toContain("SEC-021");
+		expect(rule("SEC-021")).toMatchObject({ level: "must", appliesTo: "all" });
+		expect(rule("SEC-021")?.statement).toContain("sin esperar a la PR semanal");
+		expect(rule("SEC-021")?.statement).toContain("mientras no hay versión corregida");
+	});
 });
 
 // Design D2 of add-development-standards: the exceptions of a rule Biome checks are the `overrides` of biome.json
