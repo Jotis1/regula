@@ -288,7 +288,7 @@ rules:
                     // examples/next/package.json
                     "react": "^19.2.0"
       exceptions:
-          - where: "`typescript` en los workspaces con `@astrojs/check`, `next` o `dts-bundle-generator`"
+          - where: "`typescript` en los workspaces con `@astrojs/check`, `react-docgen-typescript` o `dts-bundle-generator`"
             why: "Estas herramientas leen la API de JavaScript de TypeScript 6, que TypeScript 7 no tiene."
       verification:
           kind: ci
@@ -377,3 +377,39 @@ rules:
       verification:
           kind: review
           review: Que lo que se quita llevara `Deprecated` en su descripción desde una versión menor anterior.
+
+    - id: VER-014
+      title: Cada dependencia va a la última versión que funciona
+      level: must
+      appliesTo: all
+      statement: >-
+          Cada dependencia va a la última versión estable con la que el proyecto funciona, versiones mayores incluidas.
+          Quedarse en una anterior es una excepción que lleva escritos el motivo y lo que tiene que pasar para retirarla,
+          en un comentario del `ignore` de `.github/dependabot.yml`. Si es una excepción de la guía, como la de VER-010,
+          basta con ella. Si una actualización de una PR agrupada rompe algo, se deja fuera solo esa y entra el resto.
+          Los avisos de seguridad graves no esperan ni admiten esta excepción (SEC-021).
+      rationale: >-
+          Cuanto más se espera, más grande es el salto y más cuesta saber qué lo rompe. Una PR semanal parada por una
+          sola dependencia deja atrás a todas las demás. Con el motivo escrito, quien llega después sabe si ya se puede
+          subir sin volver a investigarlo.
+      examples:
+          good:
+              - caption: Una versión retenida, con el motivo y cuándo se retira
+                lang: yaml
+                code: |-
+                    ignore:
+                      # Vitest 5.1.2 no sabe leer el Blob de jsdom 31.3.
+                      # Se quita cuando un Vitest estable lo arregle.
+                      - dependency-name: jsdom
+                        versions: ["31.3.x"]
+          bad:
+              - caption: Una versión antigua sin que nada diga por qué
+                lang: yaml
+                code: |-
+                    ignore:
+                      - dependency-name: next
+      verification:
+          kind: review
+          review: >-
+              Que la PR semanal de Dependabot no se queda parada, y que cada versión retenida lleva su motivo y su
+              condición para retirarla.

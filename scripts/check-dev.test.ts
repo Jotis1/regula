@@ -562,13 +562,17 @@ describe("check-dev", () => {
 			expect(problems[0]).toContain("apps/site/package.json");
 		});
 
-		it("lets the workspaces of Astro, Next and dts-bundle-generator pin TypeScript 6 (VER-010)", () => {
+		it("lets only the workspaces whose tools need it pin TypeScript 6 (VER-010)", () => {
 			expect(dependencyProblems(good())).toEqual([]);
 			const next = withWorkspace(good(), "apps/site", (w) => {
 				w.pkg.dependencies = { next: "^16" };
 				w.pkg.devDependencies = { typescript: "^6" };
 			});
-			expect(dependencyProblems(next)).toEqual([]);
+			expect(rules(dependencyProblems(next))).toEqual(["VER-010"]);
+			const docgen = withWorkspace(good(), "apps/site", (w) => {
+				w.pkg.devDependencies = { "react-docgen-typescript": "^2.4.0", typescript: "^6" };
+			});
+			expect(dependencyProblems(docgen)).toEqual([]);
 			const dts = withWorkspace(good(), "apps/site", (w) => {
 				w.pkg.devDependencies = { "dts-bundle-generator": "^9.5.1", typescript: "^6" };
 			});

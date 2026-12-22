@@ -566,3 +566,38 @@ rules:
       verification:
           kind: test
           check: apps/docs/test/mcp.test.ts
+
+    - id: SEC-021
+      title: Un aviso grave con arreglo se actualiza sí o sí
+      level: must
+      appliesTo: all
+      statement: >-
+          Un aviso alto o crítico con versión corregida se actualiza en cuanto se conoce, antes que el trabajo en curso y
+          sin esperar a la PR semanal. Si la app está desplegada, el arreglo llega a producción. Que la versión corregida
+          rompa algo no es motivo para esperar: se adapta el código. La excepción con caducidad (SEC-002) vale solo
+          mientras no hay versión corregida.
+      rationale: >-
+          React2Shell (`CVE-2025-55182`) permitía ejecutar código en el servidor con una sola petición, sin iniciar
+          sesión, en apps con React Server Components. Con un fallo así, cada día sin actualizar es un día en el que
+          cualquiera puede entrar.
+      examples:
+          good:
+              - caption: React2Shell, a la versión corregida en su propia PR
+                lang: json
+                code: |-
+                    // Antes: "react-server-dom-webpack": "19.2.0"
+                    "react-server-dom-webpack": "19.2.1"
+          bad:
+              - caption: Una excepción para un aviso que ya tiene arreglo
+                lang: json
+                code: |-
+                    {
+                        "id": "CVE-2025-55182",
+                        "package": "react-server-dom-webpack",
+                        "why": "Actualizar rompe un formulario"
+                    }
+      verification:
+          kind: review
+          review: >-
+              Que un aviso alto o crítico con versión corregida no espera a otra PR, no está en `audit-exceptions.json` y
+              está desplegado. El CI ya falla mientras siga abierto (SEC-001).
