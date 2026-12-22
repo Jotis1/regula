@@ -99,6 +99,31 @@ El tema lo pone una clase, no la preferencia del sistema: `dark-mode` en `<html>
 
 Se anida una vez. Un `dark-mode` dentro de un `light-mode` no está soportado: sus tokens cambian, pero las clases `dark:` no vuelven.
 
+## Con el color de un cliente
+
+Una app hecha para un cliente cambia el índigo por su color con `brandCss`, de `@jotis-me/tokens/brand`. Le das el color y devuelve el CSS con todos los tokens de marca, en claro y en oscuro, con el contraste resuelto. Los componentes no cambian: siguen usando `bg-brand-solid` y los demás.
+
+Si el color es siempre el mismo, guarda el CSS en un fichero e impórtalo junto a los estilos de Regula:
+
+```ts
+import { writeFileSync } from "node:fs";
+import { brandCss } from "@jotis-me/tokens/brand";
+
+writeFileSync("src/styles/brand.css", brandCss("#0057b8"));
+```
+
+Si cada cliente tiene el suyo, ponlo en el layout, en el servidor:
+
+```tsx
+<style dangerouslySetInnerHTML={{ __html: brandCss(client.color) }} />
+```
+
+- Los botones llevan el color tal cual si el texto blanco se lee encima (4,5:1). Si es muy claro, como un amarillo, salen en un tono más oscuro del mismo color. El color exacto queda para el logo.
+- Solo admite `#rgb` y `#rrggbb`. Con otra cosa lanza un error, así que un valor mal guardado no llega a la página.
+- Si la app tiene una CSP estricta, el `<style>` necesita su `nonce`. El fichero CSS no.
+- Un rojo de marca se confunde con los errores. Los estados siguen llevando siempre palabra o icono.
+- No cambian `CreditCard`, los iconos de app ni los `utility-indigo-*`, que son un color y no la marca.
+
 ## Contraste
 
 Todos los pares de texto principales superan 4,5:1 en ambos temas. Excepciones heredadas del archivo, que se mantienen tal cual:
