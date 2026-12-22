@@ -82,7 +82,7 @@ export const TS_FLAGS = [
 const SHARED = ["react", "react-dom", "next", "astro", "tailwindcss"];
 const SITE = "https://regula.jotis.me";
 /** Tools that read the TypeScript 6 JS API: the workspaces that depend on them keep `typescript` at 6 (VER-010). */
-const TS6_TOOLS = ["@astrojs/check", "next", "dts-bundle-generator"];
+const TS6_TOOLS = ["@astrojs/check", "react-docgen-typescript", "dts-bundle-generator"];
 
 /** The Biome block of the guide (STK-004): where it lives in `biome.json` and what it must say. */
 const BIOME_BLOCK: [path: string[], expected: unknown][] = [
@@ -472,8 +472,8 @@ export function dependencyProblems(repo: Repo): string[] {
 			out.push(`${file} (VER-011): a published package declares \`sideEffects\``);
 	}
 
-	// VER-010: one range per dependency in the whole monorepo. The exception is a framework's own convention:
-	// `astro check`, `next build` and `dts-bundle-generator` read the TypeScript 6 JS API (TypeScript 7 has none), so
+	// VER-010: one range per dependency in the whole monorepo. The exception is the tools
+	// that need it: `astro check`, `react-docgen-typescript` and `dts-bundle-generator` read the TypeScript 6 JS API (TypeScript 7 has none), so
 	// the workspaces that use them pin `typescript` 6
 	const ranges = new Map<string, Map<string, string[]>>();
 	const note = (file: string, pkg: PackageJson) => {
