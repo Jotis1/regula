@@ -8,12 +8,7 @@ import { ColorPicker, type ColorPickerProps } from "./ColorPicker.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export type ColorPickerDropdownTrigger =
-	| "swatch-sm"
-	| "swatch-md"
-	| "swatch-button"
-	| "swatch-button-link"
-	| "hex-input"
-	| "select";
+	"swatch-sm" | "swatch-md" | "swatch-button" | "swatch-button-link" | "hex-input" | "select";
 
 export interface ColorPickerDropdownProps {
 	/**

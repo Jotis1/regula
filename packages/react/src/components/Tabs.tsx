@@ -10,12 +10,7 @@ import { useControllable } from "../internal/use-controllable.js";
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 
 export type TabsType =
-	| "underline"
-	| "button-brand"
-	| "button-gray"
-	| "button-border"
-	| "button-minimal"
-	| "line";
+	"underline" | "button-brand" | "button-gray" | "button-border" | "button-minimal" | "line";
 export type TabsOrientation = "horizontal" | "vertical";
 export type TabsSize = "sm" | "md";
 

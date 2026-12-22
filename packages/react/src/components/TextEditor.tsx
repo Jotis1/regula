@@ -144,16 +144,7 @@ const SIZES: SelectOption[] = [
 ];
 
 type Item =
-	| "bold"
-	| "italic"
-	| "underline"
-	| "list"
-	| "link"
-	| "image"
-	| "generate"
-	| "left"
-	| "center"
-	| "color";
+	"bold" | "italic" | "underline" | "list" | "link" | "image" | "generate" | "left" | "center" | "color";
 const SIMPLE: Item[][] = [["bold", "italic", "underline"], ["color"], ["left", "center", "list"]];
 const ADVANCED: Item[][] = [...SIMPLE, ["link", "image"], ["generate"]];
 

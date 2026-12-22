@@ -46,12 +46,7 @@ export interface PaginationLabels {
 }
 
 export type PaginationType =
-	| "page-default"
-	| "page-minimal"
-	| "card-default"
-	| "card-minimal"
-	| "card-advanced"
-	| "card-button-group";
+	"page-default" | "page-minimal" | "card-default" | "card-minimal" | "card-advanced" | "card-button-group";
 
 export type PaginationShape = "square" | "circle";
 

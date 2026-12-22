@@ -3,12 +3,7 @@ import { cx } from "../internal/cx.js";
 
 export type BackgroundPatternName = "grid" | "grid-dot" | "grid-check" | "tech-grid" | "circles" | "squares";
 export type BackgroundPatternMask =
-	| "radial"
-	| "radial-down"
-	| "radial-up"
-	| "linear-down"
-	| "linear-up"
-	| "none";
+	"radial" | "radial-down" | "radial-up" | "linear-down" | "linear-up" | "none";
 
 export interface BackgroundPatternProps {
 	/**

@@ -42,14 +42,7 @@ export function streamMotion(state: StreamMotion | undefined): string | undefine
 
 /** `redemption` es un canje de puntos de canal (ampliación sobre la guía). */
 export type StreamEventType =
-	| "follow"
-	| "sub"
-	| "resub"
-	| "gift"
-	| "raid"
-	| "bits"
-	| "donation"
-	| "redemption";
+	"follow" | "sub" | "resub" | "gift" | "raid" | "bits" | "donation" | "redemption";
 
 /** Icono y etiqueta de cada tipo de evento, compartidos por StreamAlert y StreamEvents. */
 export const STREAM_EVENTS: Record<StreamEventType, { icon: IconComponent; label: string }> = {
