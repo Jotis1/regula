@@ -12,8 +12,8 @@
 - [x] 2.2 Espaciado, Sombras y estados, Iconografía y Fondos
 - [x] 2.3 Marca, Stream, Documentos y PDF, y Componentes
 - [x] 2.4 Pasar a `ACC-004`, `ACC-005`, `ACC-008` y `LOC-002` los ejemplos que les tocan
-- [ ] 2.5 Enlazar cada norma de Componentes desde la ficha de su componente
-- [ ] 2.6 Comparar los once MDX con su destino, frase a frase, y anotar en la PR lo que no se mueve
+- [x] 2.5 Enlazar cada norma de Componentes desde la ficha de su componente
+- [x] 2.6 Comparar los once MDX con su destino, frase a frase, y anotar en la PR lo que no se mueve
 
 ## 3. MCP
 
@@ -23,13 +23,13 @@
 
 ## 4. Web
 
-- [ ] 4.1 Quitar Fundamentos del menú, la portada, el pie y la búsqueda, y borrar sus páginas y el código que solo usaban
-- [ ] 4.2 Cambiar los enlaces internos, el README de `@jotis-me/tokens` (con su changeset) y la guía del artefacto
-- [ ] 4.3 Pasar los tests, los presupuestos de peso y Lighthouse a las páginas nuevas
+- [x] 4.1 Quitar Fundamentos del menú, la portada, el pie y la búsqueda, y borrar sus páginas y el código que solo usaban
+- [x] 4.2 Cambiar los enlaces internos, el README de `@jotis-me/tokens` (con su changeset) y la guía del artefacto
+- [x] 4.3 Pasar los tests, los presupuestos de peso y Lighthouse a las páginas nuevas
 
 ## 5. Cierre
 
-- [ ] 5.1 Pasan Biome, `check:dev`, `check:ci`, `build`, `typecheck`, `test` y los e2e
-- [ ] 5.2 Revisar las once áreas en claro, en oscuro y a 390 px
+- [x] 5.1 Pasan Biome, `check:dev`, `check:ci`, `build`, `typecheck`, `test` y los e2e
+- [x] 5.2 Revisar las once áreas en claro, en oscuro y a 390 px
 - [ ] 5.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario para esa PR
 - [ ] 5.4 Tras desplegar, comprobar el MCP público con `list_standards` y `detail`

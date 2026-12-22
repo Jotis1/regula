@@ -1,4 +1,4 @@
-// Agrupa los tokens de @jotis-me/tokens para las páginas de fundamentos.
+// Agrupa los tokens de @jotis-me/tokens para las páginas de normas.
 // Todo sale del paquete: un token nuevo aparece en su grupo sin tocar la web.
 
 import { contrast, MIN, ratio } from "./contrast";
@@ -172,7 +172,7 @@ export function explorerFamilies(colors: Record<string, ThemedToken>): ExplorerF
 }
 
 /**
- * Las secciones que añaden las tablas de tokens al final de una página de fundamentos, con su ancla, para el índice
+ * Las secciones que añaden las tablas de tokens al final de la página de un área de normas, con su ancla, para el índice
  * «En esta página»: sus `<h2>` no salen del Markdown y Astro no los cuenta entre los títulos de la página.
  */
 export function tokenSections(

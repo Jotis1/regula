@@ -3,8 +3,8 @@ import { plain, type SearchEntry, searchGroups } from "../src/features/search/en
 import { fold } from "../src/lib/fold";
 
 const entries: SearchEntry[] = [
-	{ group: "pages", label: "Tipografía", href: "/foundations/typography/" },
-	{ group: "pages", label: "Color", href: "/foundations/color/" },
+	{ group: "pages", label: "Tipografía", href: "/standards/typography/" },
+	{ group: "pages", label: "Color", href: "/standards/color/" },
 	{
 		group: "components",
 		label: "CommandMenu",
@@ -27,7 +27,7 @@ const entries: SearchEntry[] = [
 		group: "tokens",
 		label: "bg-overlay",
 		description: "Color - Fondo de modal",
-		href: "/foundations/color/",
+		href: "/standards/color/",
 	},
 	{ group: "icons", label: "Calendar", href: "/icons/?icon=Calendar" },
 ];
@@ -56,12 +56,12 @@ describe("búsqueda de la web", () => {
 				group: "text",
 				label: "Contenido y tono",
 				description: "…un modal…",
-				href: "/foundations/content/",
+				href: "/standards/content/",
 			},
 		];
 		const groups = searchGroups(entries, "modal", text);
 		expect(groups.at(-1)?.label).toBe("En el texto");
-		expect(groups.at(-1)?.entries.map((e) => e.href)).toEqual(["/foundations/content/"]);
+		expect(groups.at(-1)?.entries.map((e) => e.href)).toEqual(["/standards/content/"]);
 	});
 
 	it("una norma se encuentra por su ID y por lo que dice", () => {

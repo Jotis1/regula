@@ -8,7 +8,7 @@ import { getContainerRenderer } from "@astrojs/react";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import ComponentPage from "../src/layouts/ComponentPage.astro";
-import FoundationPage from "../src/layouts/FoundationPage.astro";
+import StandardsPage from "../src/layouts/StandardsPage.astro";
 import { splitCard } from "../src/lib/card";
 import { propsOf } from "../src/lib/props";
 
@@ -27,7 +27,7 @@ const h2s = (html: string) =>
 	[...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1]?.replace(/<[^>]+>/g, "").trim());
 
 let component = "";
-let foundation = "";
+let standards = "";
 
 beforeAll(async () => {
 	const renderers = await loadRenderers([getContainerRenderer()]);
@@ -43,19 +43,19 @@ beforeAll(async () => {
 		},
 		request: new Request("https://regula.jotis.me/components/button/"),
 	});
-	foundation = await container.renderToString(FoundationPage, {
+	standards = await container.renderToString(StandardsPage, {
 		props: {
 			slug: "color",
 			title: "Color",
 			description: "Los tokens son semánticos.",
 			headings: [
-				{ depth: 2, slug: "lo-esencial", text: "Lo esencial" },
-				{ depth: 2, slug: "contraste", text: "Contraste" },
+				{ slug: "lo-esencial", text: "Lo esencial" },
+				{ slug: "contraste", text: "Contraste" },
 			],
-			source: "apps/docs/src/content/foundations/color.mdx",
+			source: "apps/docs/src/content/standards/color.yaml",
 		},
 		slots: { default: "<p>Texto.</p>" },
-		request: new Request("https://regula.jotis.me/foundations/color/"),
+		request: new Request("https://regula.jotis.me/standards/color/"),
 	});
 });
 
@@ -68,9 +68,9 @@ describe("esqueleto común de página", () => {
 		expect(component).not.toMatch(/<h[3-6][^>]*>(Props|Código)</);
 	});
 
-	it("la de fundamentos tiene un solo h1, con el título", () => {
-		expect(h1s(foundation)).toBe(1);
-		expect(foundation).toMatch(/<h1[^>]*>Color<\/h1>/);
+	it("la de un área de normas tiene un solo h1, con el título", () => {
+		expect(h1s(standards)).toBe(1);
+		expect(standards).toMatch(/<h1[^>]*>Color<\/h1>/);
 	});
 
 	it("la importación va en un campo de solo lectura con su botón de copiar", () => {
@@ -82,7 +82,7 @@ describe("esqueleto común de página", () => {
 	});
 
 	it("el índice «En esta página» es una nav de enlaces de ancla con el primero marcado, sin el desplegable de móvil", () => {
-		for (const html of [component, foundation]) {
+		for (const html of [component, standards]) {
 			expect(html).not.toMatch(/<summary[^>]*>\s*En esta página/);
 			const nav = html.slice(html.indexOf('<nav aria-label="En esta página"'));
 			expect(nav).not.toBe("");
@@ -90,7 +90,7 @@ describe("esqueleto común de página", () => {
 			expect(count(nav.slice(0, nav.indexOf("</nav>")), /aria-current="location"/g)).toBe(1);
 		}
 		expect(component).toContain('href="#props"');
-		expect(foundation).toContain('href="#lo-esencial"');
+		expect(standards).toContain('href="#lo-esencial"');
 		// Solo se pinta en escritorio
 		expect(component).toMatch(/data-toc[^>]*class="[^"]*\bhidden\b[^"]*\bxl:flex\b/);
 	});
@@ -108,7 +108,8 @@ describe("páginas con su propia cabecera", () => {
 		"pages/icons/files.astro",
 		"pages/icons/cursors.astro",
 		"layouts/ComponentPage.astro",
-		"layouts/FoundationPage.astro",
+		"layouts/ProseMdx.astro",
+		"layouts/StandardsPage.astro",
 	];
 	for (const file of WITH_HEADER)
 		it(`${file} usa PageHeader y no pinta su propio h1`, () => {

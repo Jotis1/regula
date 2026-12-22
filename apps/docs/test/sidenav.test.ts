@@ -3,7 +3,7 @@ import { getContainerRenderer } from "@astrojs/react";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import SideNav from "../src/components/SideNav.astro";
-import { COMPONENT_GROUPS, FOUNDATIONS } from "../src/lib/catalog";
+import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
 import { navSectionOf, sidebarTree } from "../src/nav";
 
 const groups = (section: "components" | "stream") => COMPONENT_GROUPS.filter((g) => g.section === section);
@@ -26,16 +26,15 @@ describe("sidebarTree, en el lateral", () => {
 		expect(items.flatMap((i) => i.children ?? []).filter((c) => c.active)).toHaveLength(1);
 	});
 
-	it("Stream: la guía y sus cuatro grupos", () => {
+	it("Stream: sus cuatro grupos", () => {
 		const { items } = sidebarTree("/components/stream-scene/", "section");
-		expect(items[0]).toMatchObject({ href: "/foundations/stream/" });
-		expect(items.slice(1)).toHaveLength(4);
-		expect(sidebarTree("/foundations/stream/", "section").items[0]?.active).toBe(true);
+		expect(items).toHaveLength(4);
+		expect(items.every((i) => i.children)).toBe(true);
 	});
 
-	it("Fundamentos y Empezar: solo páginas, sin grupos", () => {
-		const found = sidebarTree("/foundations/color/", "section").items;
-		expect(found).toHaveLength(FOUNDATIONS.length);
+	it("Normas y Empezar: solo páginas, sin grupos", () => {
+		const found = sidebarTree("/standards/color/", "section").items;
+		expect(found).toHaveLength(STANDARD_AREAS.length + 1);
 		expect(found.every((i) => i.href && !i.children)).toBe(true);
 		const start = sidebarTree("/start/install/", "section").items;
 		expect(start.map((i) => i.href)).toEqual(["/", "/start/install/", "/start/mcp/"]);
@@ -52,15 +51,14 @@ describe("sidebarTree, en el lateral", () => {
 });
 
 describe("sidebarTree, en el menú", () => {
-	it("lleva los seis bloques y solo abre el de la página actual", () => {
-		const { items } = sidebarTree("/foundations/color/", "all");
+	it("lleva los cinco bloques y solo abre el de la página actual", () => {
+		const { items } = sidebarTree("/standards/color/", "all");
 		expect(items.map((i) => [i.label, i.defaultOpen])).toEqual([
 			["Empezar", false],
-			["Fundamentos", true],
 			["Componentes", false],
 			["Stream", false],
 			["Iconos", false],
-			["Normas", false],
+			["Normas", true],
 		]);
 	});
 
@@ -73,7 +71,7 @@ describe("sidebarTree, en el menú", () => {
 			...groups("components").map((g) => `/components/#${g.id}`),
 		]);
 		expect(keywords["/components/#datos"]).toContain("tabla");
-		expect(items.find((i) => i.label === "Stream")?.children).toHaveLength(5);
+		expect(items.find((i) => i.label === "Stream")?.children).toHaveLength(4);
 	});
 });
 
@@ -106,8 +104,8 @@ describe("SideNav", () => {
 		expect(html.lateral).toContain('aria-label="Filtrar navegación"');
 	});
 
-	it("el menú lleva los seis bloques y sus propios ids", () => {
-		expect(html.menu?.match(/<details/g)).toHaveLength(6);
+	it("el menú lleva los cinco bloques y sus propios ids", () => {
+		expect(html.menu?.match(/<details/g)).toHaveLength(5);
 		// Los ids del campo los pone React con un prefijo por componente dentro de una misma página (aquí cada
 		// render es una página aparte, así que se comprueba en el e2e); los de SideNav llevan el `idPrefix`
 		expect(html.lateral).toContain('id="docnav-keywords"');

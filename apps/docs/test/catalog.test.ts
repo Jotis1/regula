@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import {
 	COMPONENT_GROUPS,
 	catalogComponents,
-	FOUNDATIONS,
 	groupOf,
 	neighborsOf,
 	SECTIONS,
@@ -87,11 +86,10 @@ describe("catálogo de componentes", () => {
 	});
 });
 
-describe("catálogo de secciones y fundamentos", () => {
-	it("la cabecera tiene las seis secciones, en orden", () => {
+describe("catálogo de secciones", () => {
+	it("la cabecera tiene las cinco secciones, en orden", () => {
 		expect(SECTIONS.map((s) => [s.id, s.label])).toEqual([
 			["start", "Empezar"],
-			["foundations", "Fundamentos"],
 			["components", "Componentes"],
 			["stream", "Stream"],
 			["icons", "Iconos"],
@@ -100,30 +98,11 @@ describe("catálogo de secciones y fundamentos", () => {
 		expect(SECTIONS.every((s) => s.href.startsWith("/") && s.href.endsWith("/"))).toBe(true);
 	});
 
-	it("los fundamentos van en el orden de la guía, sin repetir y con las URLs nuevas", () => {
-		const slugs = FOUNDATIONS.map((f) => f.slug);
-		expect(slugs).toEqual([
-			"principles",
-			"content",
-			"color",
-			"typography",
-			"layout",
-			"states",
-			"iconography",
-			"backgrounds",
-			"brand",
-			"print",
-		]);
-		expect(new Set(slugs).size).toBe(slugs.length);
-		expect(slugs).not.toContain("spacing");
-		expect(slugs).not.toContain("shadows");
-	});
-
 	it("sectionOf marca la sección de cada ruta", () => {
 		expect(sectionOf("/")).toBeUndefined();
 		expect(sectionOf("/start/install/")).toBe("start");
-		expect(sectionOf("/foundations/color/")).toBe("foundations");
-		expect(sectionOf("/foundations/stream/")).toBe("stream");
+		expect(sectionOf("/standards/color/")).toBe("standards");
+		expect(sectionOf("/standards/stream/")).toBe("standards");
 		expect(sectionOf("/components/")).toBe("components");
 		expect(sectionOf("/components/button/")).toBe("components");
 		expect(sectionOf("/components/stream-scene/")).toBe("stream");

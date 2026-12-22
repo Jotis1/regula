@@ -35,7 +35,7 @@ for (const scheme of ["light", "dark"] as const) {
 	}) => {
 		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 		await page.emulateMedia({ colorScheme: scheme });
-		await page.goto("/foundations/color/");
+		await page.goto("/standards/color/");
 		await hydrated(page);
 		// El explorador se abre por Texto; el botón de `TokenSwatch` se llama como su utilidad
 		const button = page.getByRole("button", { name: "text-primary", exact: true });
@@ -70,7 +70,7 @@ for (const scheme of ["light", "dark"] as const) {
 
 test("un valor largo no ensancha la burbuja: sigue diciendo solo «Copiado»", async ({ page, context }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await hydrated(page);
 	// Mide con un token corto y con el copiado más largo de la tabla: la burbuja mide lo mismo
 	// La utilidad de cada token es un botón de `TokenSwatch`, que copia su propio texto

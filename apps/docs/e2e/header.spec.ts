@@ -8,7 +8,7 @@ const sections = (page: Page) => page.getByRole("navigation", { name: "Secciones
 test.use({ viewport: { width: 1440, height: 900 } });
 
 test("muestra el icono de Regula y su nombre, y lleva a la portada", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	const brand = header(page).getByRole("link", { name: "Regula, portada" });
 	await expect(brand).toHaveAttribute("href", "/");
 	await expect(brand).toContainText("Regula");
@@ -30,15 +30,14 @@ test("en claro lleva la variante Claro del icono y en oscuro la principal", asyn
 	await expect(tile(page)).toHaveAttribute("fill", "#4b004f");
 });
 
-test("tiene las seis secciones en orden", async ({ page }) => {
+test("tiene las cinco secciones en orden", async ({ page }) => {
 	await page.goto("/");
 	const links = sections(page).getByRole("link");
-	await expect(links).toHaveText(["Empezar", "Fundamentos", "Componentes", "Stream", "Iconos", "Normas"]);
+	await expect(links).toHaveText(["Empezar", "Componentes", "Stream", "Iconos", "Normas"]);
 	expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual([
 		"/start/install/",
-		"/foundations/principles/",
 		"/components/",
-		"/foundations/stream/",
+		"/components/stream-alert/",
 		"/icons/",
 		"/standards/",
 	]);
@@ -46,10 +45,10 @@ test("tiene las seis secciones en orden", async ({ page }) => {
 
 for (const [path, current] of [
 	["/start/install/", "Empezar"],
-	["/foundations/color/", "Fundamentos"],
+	["/standards/color/", "Normas"],
 	["/components/button/", "Componentes"],
 	["/components/stream-scene/", "Stream"],
-	["/foundations/stream/", "Stream"],
+	["/standards/stream/", "Normas"],
 	["/icons/", "Iconos"],
 ] as const) {
 	test(`en ${path} marca «${current}» como sección actual`, async ({ page }) => {
@@ -67,7 +66,7 @@ test("en la portada no marca ninguna sección", async ({ page }) => {
 });
 
 test("el salto al contenido aparece con el teclado y lleva al contenido", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await page.keyboard.press("Tab");
 	const skip = page.getByRole("link", { name: "Saltar al contenido" });
 	await expect(skip).toBeFocused();
@@ -163,7 +162,7 @@ test("el icono de la cabecera lleva la virgulilla, aunque vaya por debajo de 32p
 	await expect(logo.locator('svg:visible path[stroke-linecap="round"]')).toHaveCount(1);
 });
 
-test("a 1024px caben las seis secciones y la búsqueda es un botón de icono", async ({ page }) => {
+test("a 1024px caben las cinco secciones y la búsqueda es un botón de icono", async ({ page }) => {
 	await page.setViewportSize({ width: 1024, height: 800 });
 	await page.goto("/");
 	const search = await header(page)
@@ -171,6 +170,6 @@ test("a 1024px caben las seis secciones y la búsqueda es un botón de icono", a
 		.boundingBox();
 	expect(search?.width).toBe(44);
 	expect((search?.x ?? 0) + (search?.width ?? 0)).toBeLessThanOrEqual(1024);
-	await expect(sections(page).getByRole("link")).toHaveCount(6);
+	await expect(sections(page).getByRole("link")).toHaveCount(5);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1024);
 });

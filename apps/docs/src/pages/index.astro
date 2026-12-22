@@ -27,7 +27,7 @@ import { ThemeCompare } from "../components/home/ThemeCompare";
 import SectionTitle from "../components/SectionTitle.astro";
 import ShowcaseImage from "../components/ShowcaseImage.astro";
 import Base from "../layouts/Base.astro";
-import { COMPONENT_GROUPS, FOUNDATIONS } from "../lib/catalog";
+import { COMPONENT_GROUPS, STANDARD_AREAS } from "../lib/catalog";
 import { installTabs } from "../lib/readme";
 import { ICON_NAMES } from "../lib/untitled";
 
@@ -38,6 +38,7 @@ const appComponents = appGroups.reduce((n, g) => n + g.components.length, 0);
 const streamComponents = components - appComponents;
 const icons = thousands(ICON_NAMES.length);
 const colorTokens = Object.keys(colors).length;
+const rules = (await getCollection("standards")).reduce((n, area) => n + area.data.rules.length, 0);
 // En la primera pantalla va solo el comando de cada framework; la hoja de estilos y el resto, en la guía
 const install = installTabs(readme).map((t) => ({ label: t.label, code: t.code.split("\n\n")[0] ?? t.code }));
 
@@ -54,10 +55,10 @@ const apps = [
 
 const map = [
 	{
-		title: "Fundamentos",
-		href: "/foundations/principles/",
-		text: "Principios, tono, color, tipografía y el resto de la guía, con sus tokens.",
-		meta: `${FOUNDATIONS.length} apartados y ${colorTokens} tokens de color.`,
+		title: "Normas",
+		href: "/standards/",
+		text: "Cómo se diseña y se programa: color, tipografía, tono, código y proceso, con sus tokens.",
+		meta: `${rules} normas en ${STANDARD_AREAS.length} áreas y ${colorTokens} tokens de color.`,
 	},
 	{
 		title: "Componentes",
@@ -67,7 +68,7 @@ const map = [
 	},
 	{
 		title: "Stream",
-		href: "/foundations/stream/",
+		href: "/components/stream-alert/",
 		text: "Alertas, escenas, chat y paneles para Twitch. Siempre en oscuro.",
 		meta: `${streamComponents} componentes en ${streamGroups.length} grupos.`,
 	},
@@ -107,7 +108,7 @@ const sample =
 					Las reglas de la suite, con el código al lado.
 				</h1>
 				<p class="m-0 max-w-[560px] text-md text-tertiary lg:text-lg" data-counts>
-					Fundamentos, tokens, {icons} iconos y {components} componentes para Vinculum, Pecunia, Emptor, Ornatus y lo
+					{rules} normas, tokens, {icons} iconos y {components} componentes para Vinculum, Pecunia, Emptor, Ornatus y lo
 					que venga. Se consulta con una mano mientras la otra programa.
 				</p>
 				<div class="max-w-[560px]" data-install>
@@ -162,7 +163,7 @@ const sample =
 						<LinkCard as="li" href={m.href} title={m.title} className="bg-primary">
 							{/* La muestra, inerte y fuera del enlace: LinkCard estira el enlace sobre toda la card */}
 							<div slot="preview" class="hidden lg:block">
-								{m.title === "Fundamentos" && (
+								{m.title === "Normas" && (
 									<TransparencyGrid className={`${sample} gap-2`}>
 										{swatches.map((c) => (
 											<span class={`size-10 rounded-lg shadow-[inset_0_0_0_1px_var(--border-secondary)] ${c}`} />

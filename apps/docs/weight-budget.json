@@ -25,10 +25,10 @@
 		"pages": {}
 	},
 	"html": {
-		"$comment": "El HTML de cada página, medido con `check:weight` (2026-11-18), más un 10 %. Por defecto, la mayor página de componente (/components/color-picker/, 42,8 kB): 48. /foundations/color/ pinta una fila y una tarjeta por token (47,5 kB): 53. Las páginas de composiciones pintan todas las de su componente en el servidor (/components/modal/compositions/, 94,5 kB, y /components/slideout/compositions/, 83,3 kB): 104 y 92. Las /visual/ pintan todos los ejemplos de su componente (/visual/background-pattern/, 64,4 kB): 71.",
+		"$comment": "El HTML de cada página, medido con `check:weight` (2026-11-18), más un 10 %. Por defecto, la mayor página de componente (/components/color-picker/, 42,8 kB): 48. /standards/color/ pinta una fila y una tarjeta por token, y sus normas con dibujos (54,0 kB, 2026-12-22): 60. Las páginas de composiciones pintan todas las de su componente en el servidor (/components/modal/compositions/, 94,5 kB, y /components/slideout/compositions/, 83,3 kB): 104 y 92. Las /visual/ pintan todos los ejemplos de su componente (/visual/background-pattern/, 64,4 kB): 71.",
 		"default": 48,
 		"pages": {
-			"/foundations/*/": 53,
+			"/standards/color/": 60,
 			"/components/modal/compositions/": 104,
 			"/components/slideout/compositions/": 92,
 			"/visual/*/": 71

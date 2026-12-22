@@ -14,7 +14,6 @@ import { nav } from "../nav";
 
 export const GET: APIRoute = async () => {
 	const components = await getCollection("components");
-	const foundations = await getCollection("foundations");
 	const standards = await getCollection("standards");
 	// Como en el diseño (Search.dc.html), la descripción de un componente es su grupo del catálogo
 	const groupLabel = (name: string) => {
@@ -22,7 +21,7 @@ export const GET: APIRoute = async () => {
 		return group && (group.section === "stream" ? `Stream - ${group.label}` : group.label);
 	};
 	const description = (href: string) =>
-		foundations.find((f) => `/foundations/${f.id}/` === href)?.data.description;
+		standards.find((a) => `/standards/${a.id}/` === href)?.data.description;
 
 	const entries: SearchEntry[] = [
 		...nav.flatMap((section) =>
@@ -50,7 +49,7 @@ export const GET: APIRoute = async () => {
 				group: "tokens" as const,
 				label: row.utility,
 				description: `Color - ${row.usage}`,
-				href: "/foundations/color/",
+				href: "/standards/color/",
 				keywords: row.name,
 			})),
 		),
@@ -59,21 +58,21 @@ export const GET: APIRoute = async () => {
 				group: "tokens" as const,
 				label: s.name,
 				description: `Tipografía - ${s.fontSize}/${s.lineHeight}${s.usage ? ` - ${s.usage}` : ""}`,
-				href: "/foundations/typography/",
+				href: "/standards/typography/",
 			})),
 		),
 		...[...spacingRows(spacing), ...radiusRows(radius)].map((row) => ({
 			group: "tokens" as const,
 			label: row.utility ?? row.name,
 			description: `Espaciado y radios - ${row.usage}`,
-			href: "/foundations/layout/",
+			href: "/standards/layout/",
 			keywords: row.name,
 		})),
 		...shadowRows(shadows).map((row) => ({
 			group: "tokens" as const,
 			label: row.utility,
 			description: `Sombras - ${row.usage}`,
-			href: "/foundations/states/",
+			href: "/standards/states/",
 			keywords: row.name,
 		})),
 		// Each rule is findable by its ID or by what it says

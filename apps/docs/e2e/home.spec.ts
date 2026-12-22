@@ -1,15 +1,19 @@
 // Portada del rediseño (redesign-docs-site-v2, design D4; lienzo Home, HomeDark y HomeMobile): las cifras son las de
 // los paquetes, las cinco reglas se cuentan como una historia y «Así se ve» enseña los dos temas a la vez.
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { colors } from "@jotis-me/tokens";
 import type { Locator, Page } from "@playwright/test";
 // biome-ignore lint/performance/noNamespaceImport: iterates over every export of the module
 import * as lineIcons from "@untitledui/icons";
 import { STORY, thousands } from "../src/components/home/story";
-import { COMPONENT_GROUPS, FOUNDATIONS } from "../src/lib/catalog";
+import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
 import { expect, islandOf, hydrated as islandReady, test } from "./fixtures";
 
+const standards = join(import.meta.dirname, "../src/content/standards");
+const ruleCount = readdirSync(standards)
+	.map((f) => readFileSync(join(standards, f), "utf8").match(/^ {4}- id: /gm)?.length ?? 0)
+	.reduce((a, b) => a + b, 0);
 const components = readdirSync(join(import.meta.dirname, "../src/content/components")).filter((f) =>
 	f.endsWith(".md"),
 ).length;
@@ -50,7 +54,7 @@ test.describe("escritorio", () => {
 		);
 		const meta = page.locator("[data-map-meta]");
 		await expect(meta).toHaveText([
-			`${FOUNDATIONS.length} apartados y ${Object.keys(colors).length} tokens de color.`,
+			`${ruleCount} normas en ${STANDARD_AREAS.length} áreas y ${Object.keys(colors).length} tokens de color.`,
 			`${appComponents} de aplicación en ${appGroups.length} grupos.`,
 			`${components - appComponents} componentes en ${streamGroups.length} grupos.`,
 			`${iconCount} iconos.`,
@@ -230,9 +234,9 @@ test.describe("escritorio", () => {
 		const cards = section(page, "mapa-t").getByRole("link");
 		await expect(cards).toHaveCount(4);
 		for (const [i, href] of [
-			"/foundations/principles/",
+			"/standards/",
 			"/components/",
-			"/foundations/stream/",
+			"/components/stream-alert/",
 			"/icons/",
 		].entries())
 			await expect(cards.nth(i)).toHaveAttribute("href", href);

@@ -92,7 +92,7 @@ const compositionSource = inlineCompositions
 const importLine = `import { ${name} } from "@jotis-me/react"`;
 // «Cuándo usarlo» y «Evita»: el texto de la ficha con los pares de ejemplo del arranque del componente
 const usage = usageOf(card, STARTS[name]?.examples);
-// Relacionados, al final de la página (Main.dc.html): los tres siguientes de su grupo, y la guía en los de Stream
+// Relacionados, al final de la página (Main.dc.html): los tres siguientes de su grupo, y sus normas en los de Stream
 const siblings = group ? [...group.components] : [];
 const at = siblings.findIndex((c) => slugOf(c) === slugOf(name));
 const relatedCards = [
@@ -104,10 +104,9 @@ const relatedCards = [
 	...(stream
 		? [
 				{
-					href: "/foundations/stream/",
-					title: "Guía de Stream",
-					description:
-						"Componentes para directos: alertas, escenas, overlay y canal, siempre en oscuro.",
+					href: "/standards/stream/",
+					title: "Normas de Stream",
+					description: "Tamaños de Twitch, movimiento, color y texto de lo que sale en un directo.",
 				},
 			]
 		: []),

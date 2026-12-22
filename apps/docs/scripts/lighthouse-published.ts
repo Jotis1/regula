@@ -22,7 +22,7 @@ import lighthouse from "lighthouse";
 import { screenEmulationMetrics, throttling, userAgents } from "lighthouse/core/config/constants.js";
 
 const ORIGIN = "https://regula.jotis.me";
-const PAGES = ["/", "/foundations/color/", "/components/button/"];
+const PAGES = ["/", "/standards/color/", "/components/button/"];
 const THEMES = ["claro", "oscuro"] as const;
 const RUNS = 3;
 const MIN = 90;

@@ -581,7 +581,7 @@ export function SubscribeCardExample() {
 	const privacidad = (
 		<>
 			Lee nuestra{" "}
-			<a href="/foundations/content/" className="text-tertiary underline">
+			<a href="/standards/content/" className="text-tertiary underline">
 				política de privacidad
 			</a>
 			.

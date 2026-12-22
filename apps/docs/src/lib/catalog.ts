@@ -1,11 +1,11 @@
 // Catálogo único de la estructura de la web (design §2): qué secciones hay en la cabecera, en qué grupo va cada
-// componente y en qué orden van los fundamentos. De aquí salen la navegación, el índice de componentes, las
+// componente y en qué orden van las áreas de normas. De aquí salen la navegación, el índice de componentes, las
 // descripciones de la búsqueda, las migas, los relacionados y anterior/siguiente. El orden y los nombres de los
 // grupos son los de la navegación del diseño (`reference/docs-design/DocNav.dc.html`).
 // Los componentes se nombran como en su ficha (`name` del frontmatter); un test comprueba que cada uno de la
 // colección está en un solo grupo y que ningún grupo nombra uno que no existe.
 
-export type SectionId = "start" | "foundations" | "components" | "stream" | "icons" | "standards";
+export type SectionId = "start" | "components" | "stream" | "icons" | "standards";
 
 export interface Section {
 	id: SectionId;
@@ -14,12 +14,11 @@ export interface Section {
 	href: string;
 }
 
-/** Las seis secciones de la cabecera, en orden. */
+/** Las cinco secciones de la cabecera, en orden. */
 export const SECTIONS: readonly Section[] = [
 	{ id: "start", label: "Empezar", href: "/start/install/" },
-	{ id: "foundations", label: "Fundamentos", href: "/foundations/principles/" },
 	{ id: "components", label: "Componentes", href: "/components/" },
-	{ id: "stream", label: "Stream", href: "/foundations/stream/" },
+	{ id: "stream", label: "Stream", href: "/components/stream-alert/" },
 	{ id: "icons", label: "Iconos", href: "/icons/" },
 	{ id: "standards", label: "Normas", href: "/standards/" },
 ];
@@ -60,29 +59,6 @@ export const STANDARD_AREAS: readonly StandardAreaEntry[] = [
 	{ slug: "ci", label: "CI" },
 	{ slug: "process", label: "Proceso" },
 	{ slug: "agents", label: "Agentes" },
-];
-
-export interface Foundation {
-	/** Último tramo de `/foundations/<slug>/`. */
-	slug: string;
-	label: string;
-}
-
-/**
- * Los fundamentos, en el orden de la guía. Stream (Twitch) no está aquí: es la guía de la sección Stream.
- * Los slugs son los de las URLs nuevas (`layout` y `states`, antes `spacing` y `shadows`).
- */
-export const FOUNDATIONS: readonly Foundation[] = [
-	{ slug: "principles", label: "Principios" },
-	{ slug: "content", label: "Contenido y tono" },
-	{ slug: "color", label: "Color" },
-	{ slug: "typography", label: "Tipografía" },
-	{ slug: "layout", label: "Espaciado, radios y layout" },
-	{ slug: "states", label: "Sombras y estados" },
-	{ slug: "iconography", label: "Iconografía" },
-	{ slug: "backgrounds", label: "Fondos y adornos" },
-	{ slug: "brand", label: "Marca e iconos de app" },
-	{ slug: "print", label: "Documentos y PDF" },
 ];
 
 export interface ComponentGroup {
@@ -278,14 +254,12 @@ export function catalogComponents(): string[] {
 }
 
 /**
- * La sección de la cabecera a la que pertenece una ruta, o `undefined` en la portada. La guía de Stream y los
- * componentes de los grupos de Stream son de Stream; el resto de `/components/`, de Componentes.
+ * La sección de la cabecera a la que pertenece una ruta, o `undefined` en la portada. Los componentes de los grupos de
+ * Stream son de Stream; el resto de `/components/`, de Componentes.
  */
 export function sectionOf(pathname: string): SectionId | undefined {
 	const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
 	if (path.startsWith("/start/")) return "start";
-	if (path === "/foundations/stream/") return "stream";
-	if (path.startsWith("/foundations/")) return "foundations";
 	if (path.startsWith("/icons/")) return "icons";
 	if (path.startsWith("/standards/")) return "standards";
 	const component = path.match(/^\/components\/([^/]+)\//)?.[1];

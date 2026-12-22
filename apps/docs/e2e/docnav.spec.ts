@@ -1,7 +1,7 @@
 // Navegación lateral del rediseño (reference/docs-design/Main.dc.html), con el `SidebarNav` del paquete: el árbol de
 // la sección actual, con sus grupos como <details> (design D2 de redesign-docs-site-v2).
 import type { Page } from "@playwright/test";
-import { COMPONENT_GROUPS, FOUNDATIONS } from "../src/lib/catalog";
+import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
 import { expect, test } from "./fixtures";
 
 const groupsOf = (section: "components" | "stream") => COMPONENT_GROUPS.filter((g) => g.section === section);
@@ -47,7 +47,7 @@ test("el filtro no distingue tildes, encuentra por palabras clave y avisa cuando
 });
 
 test("la tecla / lleva al filtro", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await page.locator("body").press("/");
 	await expect(filterOf(page)).toBeFocused();
 });
@@ -70,21 +70,22 @@ test("Componentes: «Todos los componentes» y los doce grupos con su recuento",
 	await expect(link(page, "Todos los componentes")).toHaveAttribute("aria-current", "page");
 });
 
-test("Stream: la guía y sus cuatro grupos", async ({ page }) => {
-	await page.goto("/foundations/stream/");
+test("Stream: sus cuatro grupos", async ({ page }) => {
+	await page.goto("/components/stream-alert/");
 	const groups = groupsOf("stream");
 	expect(groups).toHaveLength(4);
-	await expect(link(page, "Guía de Stream")).toHaveAttribute("aria-current", "page");
 	await expect(docnav(page).locator("summary")).toHaveCount(groups.length);
 	await expect(group(page, "Acciones")).toHaveCount(0);
 	await page.goto("/components/stream-scene/");
 	await expect(group(page, "Escenas")).toHaveAttribute("open", "");
 });
 
-test("Fundamentos: sus páginas y nada de componentes; Empezar: instalación", async ({ page }) => {
-	await page.goto("/foundations/color/");
+test("Normas: sus áreas y nada de componentes; Empezar: instalación", async ({ page }) => {
+	await page.goto("/standards/color/");
 	await expect(link(page, "Color")).toHaveAttribute("aria-current", "page");
-	await expect(docnav(page).getByRole("link", { includeHidden: true })).toHaveCount(FOUNDATIONS.length);
+	await expect(docnav(page).getByRole("link", { includeHidden: true })).toHaveCount(
+		STANDARD_AREAS.length + 1,
+	);
 	// En Color no salen los grupos de componentes
 	await expect(docnav(page).locator("details")).toHaveCount(0);
 	await expect(docnav(page).getByRole("link", { name: "Table", includeHidden: true })).toHaveCount(0);

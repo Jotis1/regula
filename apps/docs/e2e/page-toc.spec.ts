@@ -8,7 +8,7 @@ const toc = (page: Page) => page.getByRole("navigation", { name: "En esta págin
 // Un solo h1 (el del PageHeader) y las secciones en h2 (el SectionHeader del paquete), en las páginas con el esqueleto
 for (const path of [
 	"/components/button/",
-	"/foundations/color/",
+	"/standards/color/",
 	"/start/install/",
 	"/changelog/",
 	"/components/",
@@ -69,10 +69,10 @@ test.describe("escritorio", () => {
 	});
 
 	test("pulsar un enlace lleva a su sección y la marca", async ({ page }) => {
-		await page.goto("/foundations/content/");
-		await toc(page).getByRole("link", { name: "Reglas de escritura" }).click();
-		await expect(page).toHaveURL(/#reglas-de-escritura$/);
-		await expect(toc(page).getByRole("link", { name: "Reglas de escritura" })).toHaveAttribute(
+		await page.goto("/standards/content/");
+		await toc(page).getByRole("link", { name: "CNT-003" }).click();
+		await expect(page).toHaveURL(/#cnt-003$/);
+		await expect(toc(page).getByRole("link", { name: "CNT-003" })).toHaveAttribute(
 			"aria-current",
 			"location",
 		);
@@ -82,7 +82,7 @@ test.describe("escritorio", () => {
 test.describe("móvil", () => {
 	test.use({ viewport: { width: 390, height: 844 } });
 
-	for (const path of ["/components/button/", "/foundations/color/"])
+	for (const path of ["/components/button/", "/standards/color/"])
 		test(`${path} no pinta el índice ni su desplegable`, async ({ page }) => {
 			await page.goto(path);
 			await expect(toc(page)).toBeHidden();

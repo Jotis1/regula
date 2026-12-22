@@ -1,7 +1,7 @@
 {
 	"ci": {
 		"collect": {
-			"url": ["/", "/foundations/color/", "/components/button/", "/components/"],
+			"url": ["/", "/standards/color/", "/components/button/", "/components/"],
 			"numberOfRuns": 3,
 			"settings": {
 				"chromeFlags": "--headless=new --no-sandbox"

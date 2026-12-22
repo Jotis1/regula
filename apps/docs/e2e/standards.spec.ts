@@ -49,7 +49,7 @@ test("el índice de la página enlaza a cada norma del área", async ({ page }) 
 });
 
 async function search(page: Page, text: string) {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await expect(page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
 	const dialog = page.getByRole("dialog", { name: "Buscar en Regula" });
 	await expect(async () => {

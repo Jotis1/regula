@@ -2,16 +2,6 @@ import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 import { area } from "./lib/standards";
 
-const foundations = defineCollection({
-	// Only MDX: a plain .md cannot use the components of `components/mdx.ts` and would paint bare tags
-	loader: glob({ pattern: "*.mdx", base: "./src/content/foundations" }),
-	schema: z.object({
-		title: z.string(),
-		description: z.string(),
-		order: z.number(),
-	}),
-});
-
 // Una página por componente: el cuerpo es su ficha de la guía; los ejemplos son los de la paridad visual
 // y los fragmentos de código salen de src/lib/snippets.ts.
 const components = defineCollection({
@@ -42,4 +32,4 @@ const standardsReference = defineCollection({
 	schema: z.object({}),
 });
 
-export const collections = { foundations, components, standards, standardsReference };
+export const collections = { components, standards, standardsReference };

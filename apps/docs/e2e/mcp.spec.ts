@@ -62,7 +62,7 @@ test("la navegación lateral marca la página dentro de Empezar", async ({ page 
 });
 
 test("Ctrl+K con «mcp» lleva a la página", async ({ page }) => {
-	await page.goto("/foundations/color/");
+	await page.goto("/standards/color/");
 	await expect(page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
 	const dialog = page.getByRole("dialog", { name: "Buscar en Regula" });
 	await expect(async () => {
@@ -83,7 +83,7 @@ test("vuelve a la instalación y no se mete en el recorrido de lectura", async (
 		"href",
 		"/start/install/",
 	);
-	// El siguiente de la instalación sigue siendo Principios
+	// El siguiente de la instalación son las normas
 	await page.goto("/start/install/");
-	await expect(page.locator("article").getByRole("link", { name: /Principios/ })).toBeVisible();
+	await expect(page.locator("article").getByRole("link", { name: /Siguiente\s*Normas/ })).toBeVisible();
 });
