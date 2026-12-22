@@ -5,17 +5,6 @@ regula.jotis.me es la referencia pública del sistema de diseño de la suite jot
 
 ## Requirements
 
-### Requirement: Secciones de fundamentos
-La web SHALL tener una página para cada apartado de la guía: principios, contenido y tono, color, tipografía, espaciado, radios y layout, sombras y estados, iconografía, fondos y adornos, marca e iconos de app, Stream (Twitch), y la instalación con Tailwind v4 en Next.js y Astro, con el contenido de la guía. Las URLs SHALL ser `/foundations/<apartado>/` (con `layout` y `states` para espaciado y sombras), `/foundations/stream/` y `/start/install/`.
-
-#### Scenario: Contenido y tono
-- **WHEN** se abre la página de contenido y tono
-- **THEN** aparecen la voz, las reglas de formato (tuteo, mayúscula inicial, `1.284,50 €`) y los ejemplos "en lugar de" de la guía
-
-#### Scenario: URLs del rediseño
-- **WHEN** se abren `/start/install/`, `/foundations/layout/` y `/foundations/states/`
-- **THEN** responden con la instalación, el espaciado y las sombras, y `/usage/tailwind/`, `/foundations/spacing/` y `/foundations/shadows/` ya no existen
-
 ### Requirement: Tokens mostrados desde la fuente
 Las páginas de color, tipografía, espaciado, radios y sombras SHALL generarse a partir de los tokens del paquete publicado y mostrar para cada token nombre, muestra, valor claro, valor oscuro, utilidad de Tailwind y nota de uso.
 
@@ -158,7 +147,7 @@ La web SHALL construirse con los paquetes del propio monorepo y cumplir las regl
 - **THEN** el contenido ocupa el ancho que deja la navegación lateral, sin desplazamiento horizontal de la página
 
 ### Requirement: Búsqueda y navegación
-La web SHALL tener en la cabecera las secciones Empezar, Fundamentos, Componentes, Stream, Iconos y Normas. SHALL tener también:
+La web SHALL tener en la cabecera las secciones Empezar, Componentes, Stream, Iconos y Normas. SHALL tener también:
 - una navegación lateral con filtro que enseña el árbol de la sección actual. En Componentes y Stream son los componentes agrupados por tipo; en Normas, el índice y las áreas;
 - una búsqueda global de páginas, tokens, iconos, componentes y normas, accesible con Ctrl+K / Cmd+K.
 
@@ -178,11 +167,11 @@ La portada, las páginas de iconos y la 404 no SHALL llevar navegación lateral.
 
 #### Scenario: Árbol de la sección
 - **WHEN** se abre la página de color
-- **THEN** la navegación lateral enseña las páginas de Fundamentos, con Color como actual, y no enseña los grupos de componentes
+- **THEN** la navegación lateral enseña las áreas de Normas, con Color como actual, y no enseña los grupos de componentes
 
 #### Scenario: Cabecera a 1024 px
 - **WHEN** se abre cualquier página a 1024 px de ancho
-- **THEN** las seis secciones caben, la búsqueda es un botón de icono de 44 px a la vista y la página no se desplaza en horizontal
+- **THEN** las cinco secciones caben, la búsqueda es un botón de icono de 44 px a la vista y la página no se desplaza en horizontal
 
 #### Scenario: Buscar una norma
 - **WHEN** el usuario pulsa Ctrl+K y escribe "NAM-001" o "dominio inverso"
@@ -203,7 +192,7 @@ La web SHALL servirse en `https://regula.jotis.me` con HTTPS. Todas sus páginas
 Las páginas de la web SHALL pasar axe sin violaciones serias o críticas, SHALL obtener al menos 90 en accesibilidad en Lighthouse en móvil, SHALL tener un CLS de 0,1 o menos y SHALL mantenerse dentro de sus presupuestos de peso de HTML, CSS y JS. La puntuación de rendimiento de Lighthouse SHALL medirse y enseñarse, sin ser criterio de fallo en el CI.
 
 #### Scenario: Auditoría en CI
-- **WHEN** se ejecuta la auditoría sobre la portada, el índice de componentes, una página de fundamentos y una de componente
+- **WHEN** se ejecuta la auditoría sobre la portada, el índice de componentes, una página de normas y una de componente
 - **THEN** las cuatro superan 90 en accesibilidad y tienen un CLS de 0,1 o menos, y el resumen enseña su puntuación de rendimiento
 
 #### Scenario: Página fuera de presupuesto
@@ -211,7 +200,7 @@ Las páginas de la web SHALL pasar axe sin violaciones serias o críticas, SHALL
 - **THEN** el CI falla y nombra la página
 
 ### Requirement: Portada
-La portada SHALL presentar qué es Regula, llevar a la instalación como acción principal con el comando de Next.js y de Astro a la vista, abrir la búsqueda y enlazar a Fundamentos, Componentes, Stream e Iconos con sus cifras reales, calculadas en el build. SHALL contar las cinco reglas como una historia por pasos sobre una pantalla de ejemplo hecha con componentes reales, que en móvil se recorre deslizando, y SHALL enseñar una pantalla de ejemplo en claro y en oscuro a la vez, con una línea que el usuario mueve entre los dos temas.
+La portada SHALL presentar qué es Regula, llevar a la instalación como acción principal con el comando de Next.js y de Astro a la vista, abrir la búsqueda y enlazar a Normas, Componentes, Stream e Iconos con sus cifras reales, calculadas en el build. SHALL contar las cinco reglas como una historia por pasos sobre una pantalla de ejemplo hecha con componentes reales, que en móvil se recorre deslizando, y SHALL enseñar una pantalla de ejemplo en claro y en oscuro a la vez, con una línea que el usuario mueve entre los dos temas.
 
 #### Scenario: Cifras reales
 - **WHEN** se abre la portada
@@ -300,11 +289,11 @@ La página de cada componente del catálogo SHALL ofrecer un ejemplo interactivo
 - **THEN** todos los controles activos reciben el foco, los desactivados se anuncian con su motivo y el ejemplo se actualiza
 
 ### Requirement: Navegación dentro de la página
-Las páginas de fundamentos y de componente SHALL mostrar migas de pan, un índice "En esta página" de sus secciones y enlaces a la página anterior y siguiente de su sección. El índice SHALL ser una lista de enlaces que marca la sección que se está leyendo. Las de componente SHALL enlazar además a componentes relacionados. En móvil, el índice no se muestra.
+Las páginas de normas y de componente SHALL mostrar migas de pan, un índice "En esta página" de sus secciones y enlaces a la página anterior y siguiente de su sección. El índice SHALL ser una lista de enlaces que marca la sección que se está leyendo. Las de componente SHALL enlazar además a componentes relacionados. En móvil, el índice no se muestra.
 
 #### Scenario: Anterior y siguiente
 - **WHEN** se abre la página de color
-- **THEN** enlaza a contenido y tono como anterior y a tipografía como siguiente
+- **THEN** enlaza a contenido como anterior y a tipografía como siguiente
 
 #### Scenario: Índice como enlaces
 - **WHEN** se abre la página de `Button` y se baja hasta «Props»
@@ -475,15 +464,15 @@ Todas las páginas salvo la portada y la 404 SHALL abrir con una cabecera de pá
 - **THEN** las tres empiezan con un `PageHeader` con un solo `h1`, y sus secciones son `h2` con el mismo espacio entre ellas
 
 ### Requirement: Reglas con ejemplos
-Las páginas de fundamentos que enuncian reglas y las de componente SHALL enseñar sus reglas principales con pares de ejemplos hechos con componentes reales, uno que cumple la regla y otro que no, cada uno con su veredicto en texto («Esto sí», «Esto no», «En lugar de», «Mejor») y una frase.
+Las normas de diseño y las páginas de componente SHALL enseñar sus reglas principales con pares de ejemplos hechos con componentes reales, uno que cumple la regla y otro que no, cada uno con su veredicto en texto («Esto sí», «Esto no», «En lugar de», «Mejor») y una frase.
 
 #### Scenario: Una acción principal
 - **WHEN** se abre la página de `Button`
 - **THEN** «Cuándo usarlo» enseña un ejemplo con un primario y un secundario marcado «Esto sí» y otro con dos primarios marcado «Esto no», hechos con `Button`
 
 #### Scenario: Contenido y tono
-- **WHEN** se abre la página de contenido y tono
-- **THEN** cada caso de «En lugar de esto, esto otro» se enseña con el mismo componente con el texto malo y con el bueno
+- **WHEN** se abre `/standards/content/`
+- **THEN** el texto de un botón, de un error y de un estado vacío se enseña con el mismo componente con el texto malo y con el bueno
 
 ### Requirement: Explorador de tokens
 Las páginas de tokens SHALL tener un explorador con filtro por nombre, valor o uso y una elección de familia, que enseña de cada token su nombre, su valor claro y su valor oscuro a la vez, la utilidad que se copia al pulsarla y su nota de uso. En móvil, cada token SHALL ser una tarjeta, sin tabla con desplazamiento horizontal.
@@ -568,7 +557,7 @@ Las páginas SHALL usar los componentes de Regula y el esqueleto común de pági
 - **THEN** no hay errores
 
 ### Requirement: Cada norma en su página
-Cada norma SHALL tener un ancla con su ID en minúsculas (`/standards/naming/#nam-001`). El nivel SHALL verse como texto («Debe», «Debería», «Puede») y no solo como color. Los ejemplos de código SHALL pintarse con `CodeSnippet`, con el veredicto («Esto sí», «Esto no») en texto.
+Cada norma SHALL tener un ancla con su ID en minúsculas (`/standards/naming/#nam-001`). El nivel SHALL verse como texto («Debe», «Debería», «Puede») y no solo como color. Los ejemplos de código SHALL pintarse con `CodeSnippet` y los dibujados con componentes reales, sin interacción, con el veredicto («Esto sí», «Esto no») en texto.
 
 #### Scenario: Enlace a una norma
 - **WHEN** se abre `/standards/git/#git-001`
@@ -597,11 +586,18 @@ La web SHALL servir `/robots.txt`, que permite rastrear el sitio y enlaza al sit
 
 #### Scenario: Sitemap
 - **WHEN** un buscador descarga el sitemap que nombra `/robots.txt`
-- **THEN** encuentra la portada, las páginas de fundamentos, de componentes y de normas, y ninguna de `/visual/` ni de `/showcase/`
+- **THEN** encuentra la portada, las páginas de componentes y de normas, y ninguna de `/visual/` ni de `/showcase/`
 
-### Requirement: Fundamento de documentos y PDF
-La web SHALL tener el fundamento «Documentos y PDF» en `/foundations/print/`, con el formato de página, los tamaños en puntos, los colores y las tablas de un documento impreso, y cómo hacerlo con `@react-pdf/renderer` y desde el navegador.
+### Requirement: Instalación
+La web SHALL tener en `/start/install/` la instalación con Tailwind v4 en Next.js y Astro.
 
-#### Scenario: Tamaño del texto en un PDF
-- **WHEN** alguien abre `/foundations/print/` para saber el tamaño del texto
-- **THEN** encuentra una tabla con el tamaño y la línea en puntos de cada uso
+#### Scenario: Instalar en Astro
+- **WHEN** se abre `/start/install/`
+- **THEN** aparecen los pasos para Next.js y para Astro
+
+### Requirement: Referencia en la página del área
+La página de un área con referencia SHALL enseñarla después de sus normas, y el índice «En esta página» SHALL enlazarla.
+
+#### Scenario: Explorador de tokens
+- **WHEN** se abre `/standards/color/`
+- **THEN** tras las normas aparece el explorador de tokens, y el índice lleva a él
