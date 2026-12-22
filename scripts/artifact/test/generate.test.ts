@@ -341,6 +341,18 @@ describe("guía", () => {
 			"- **CMP-001. Una acción principal por vista.** Debe.",
 			"  - Esto no: Con dos primarios juntos, ninguno es la acción principal.",
 			"- **ACC-008. ",
+			...[
+				"CMP-004",
+				"CMP-005",
+				"CMP-006",
+				"CMP-007",
+				"CMP-008",
+				"CMP-009",
+				"ICN-004",
+				"ICN-005",
+				"ICN-006",
+				"ACC-009",
+			].map((id) => `- **${id}. `),
 			"### Tamaños en puntos",
 			"## Uso en este artefacto",
 		])
