@@ -164,6 +164,7 @@ export {
 	type CommandMenuProps,
 } from "./components/CommandMenu.js";
 export { CompareSlider, type CompareSliderProps } from "./components/CompareSlider.js";
+export { Container, type ContainerProps } from "./components/Container.js";
 export { ContentDivider, type ContentDividerProps } from "./components/ContentDivider.js";
 export {
 	ContextMenu,
@@ -178,6 +179,7 @@ export {
 	type CopyTooltipLabels,
 	type CopyTooltipProps,
 } from "./components/CopyTooltip.js";
+export { CopyValue, type CopyValueLabels, type CopyValueProps } from "./components/CopyValue.js";
 export { CreditCard, type CreditCardProps, type CreditCardTheme } from "./components/CreditCard.js";
 export {
 	DatePicker,
@@ -476,6 +478,14 @@ export {
 	type TextEditorProps,
 	type TextEditorToolbar,
 } from "./components/TextEditor.js";
+export {
+	MAX_TOASTS,
+	type ToastApi,
+	ToastProvider,
+	type ToastProviderLabels,
+	type ToastProviderProps,
+	useToast,
+} from "./components/ToastProvider.js";
 export { Toggle, type ToggleProps } from "./components/Toggle.js";
 export {
 	TokenSwatch,

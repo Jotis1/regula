@@ -313,7 +313,7 @@ test("/components/ lista todos los componentes del catálogo, cada uno enlazado 
 	// Los de Stream se leen con su sección delante: «Alertas» no se confunde con «Avisos y carga»
 	await expect(page.locator("#stream-alertas h2")).toHaveText("Stream: Alertas");
 	await expect(page.locator("#acciones")).toContainText(
-		"Lo que se pulsa para que pase algo. 7 componentes.",
+		"Lo que se pulsa para que pase algo. 8 componentes.",
 	);
 });
 

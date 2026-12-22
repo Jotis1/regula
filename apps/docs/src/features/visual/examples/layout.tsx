@@ -9,6 +9,7 @@ import {
 	Button,
 	ButtonGroup,
 	CardHeader,
+	Container,
 	ContentDivider,
 	Disclosure,
 	InlineCTA,
@@ -517,6 +518,19 @@ export function LinkCardExample() {
 				preview={sample}
 			/>
 			<LinkCard href="#" title="Sin vista previa" description="Solo el título y una línea de apoyo." />
+		</div>
+	);
+}
+
+export function ContainerExample() {
+	// The striped band is the page; the solid box is the container's content, 16px in from each side below lg
+	return (
+		<div className="w-full rounded-xl bg-secondary py-6 shadow-[inset_0_0_0_1px_var(--border-secondary)]">
+			<Container>
+				<div className="rounded-lg bg-primary p-4 text-sm text-secondary shadow-[inset_0_0_0_1px_var(--border-primary)]">
+					Contenido de la página, alineado a la columna del contenedor.
+				</div>
+			</Container>
 		</div>
 	);
 }

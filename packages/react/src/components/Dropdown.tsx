@@ -85,6 +85,11 @@ export interface DropdownProps {
 	/** Disparador propio en lugar del botón: un elemento que pase `ref` y props al DOM, como un `Button` solo icono. */
 	trigger?: ReactNode;
 	/**
+	 * Nombre accesible del botón que abre el menú, si el texto visible no basta: «Acciones de Ana García» en cada fila de
+	 * una tabla que dice «Acciones». No cambia el texto ni el nombre del menú. Con `trigger` no se usa.
+	 */
+	triggerLabel?: string;
+	/**
 	 * `button` (por defecto) o `link`: texto con el chevron, sin caja, como en un campo de «Puede editar».
 	 * @default "button"
 	 */
@@ -191,6 +196,7 @@ const ACCOUNT_TRIGGER = {
 export function Dropdown({
 	label,
 	trigger,
+	triggerLabel,
 	triggerVariant = "button",
 	variant = "default",
 	header,
@@ -452,6 +458,7 @@ export function Dropdown({
 		variant in ACCOUNT_TRIGGER ? ACCOUNT_TRIGGER[variant as keyof typeof ACCOUNT_TRIGGER] : null;
 	const defaultTrigger = accountStyle ? (
 		<button
+			aria-label={triggerLabel}
 			type="button"
 			className={cx(
 				"inline-flex shrink-0 cursor-pointer items-center border-0 bg-transparent text-left font-body outline-none focus-visible:shadow-focus-ring",
@@ -490,13 +497,14 @@ export function Dropdown({
 	) : triggerVariant === "link" ? (
 		<button
 			type="button"
+			aria-label={triggerLabel}
 			className="inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent p-0 font-body text-sm font-semibold text-secondary outline-none hover:text-secondary_hover focus-visible:shadow-focus-ring"
 		>
 			{label ?? m.options}
 			<ChevronDown size={16} className="text-fg-quaternary" />
 		</button>
 	) : (
-		<Button hierarchy="secondary" iconTrailing={ChevronDown}>
+		<Button hierarchy="secondary" iconTrailing={ChevronDown} aria-label={triggerLabel}>
 			{label ?? m.options}
 		</Button>
 	);

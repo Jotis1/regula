@@ -48,6 +48,7 @@ export const es = {
 	dismiss: "Descartar",
 	closeNotice: "Cerrar aviso",
 	notice: "Aviso",
+	toasts: "Avisos",
 	yourEmail: "Tu correo",
 	subscribe: "Suscribirme",
 	moreOptions: "Más opciones",
