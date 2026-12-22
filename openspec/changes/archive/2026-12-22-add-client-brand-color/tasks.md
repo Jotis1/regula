@@ -13,4 +13,4 @@
 
 - [x] 3.1 Changeset minor de `@jotis-me/tokens`
 - [x] 3.2 Pasan Biome, `check:dev`, `check:ci`, build, tipos, tests y `check:package`
-- [ ] 3.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario (`AGT-007`)
+- [x] 3.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario (`AGT-007`)

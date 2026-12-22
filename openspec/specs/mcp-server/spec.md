@@ -152,7 +152,7 @@ Un fundamento completo SHALL traer los mismos campos que su entrada de `/foundat
 
 #### Scenario: Listar los fundamentos
 - **WHEN** se llama a `list_foundations`
-- **THEN** devuelve los diez fundamentos en el orden de la navegación (principios, contenido, color, tipografía, layout, estados, iconografía, fondos, stream y marca), cada uno con su URL `https://regula.jotis.me/foundations/<id>/`
+- **THEN** devuelve los once fundamentos en el orden de la navegación (principios, contenido, color, tipografía, layout, estados, iconografía, fondos, stream, marca y documentos), cada uno con su URL `https://regula.jotis.me/foundations/<id>/`
 
 #### Scenario: Leer el color
 - **WHEN** se llama a `get_foundation` con `Color`
