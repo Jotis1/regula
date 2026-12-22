@@ -31,5 +31,5 @@
 
 - [x] 5.1 Pasan Biome, `check:dev`, `check:ci`, `build`, `typecheck`, `test` y los e2e
 - [x] 5.2 Revisar las once áreas en claro, en oscuro y a 390 px
-- [ ] 5.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario para esa PR
-- [ ] 5.4 Tras desplegar, comprobar el MCP público con `list_standards` y `detail`
+- [x] 5.3 Abrir la PR con el CI en verde. Fusionarla solo con permiso del usuario para esa PR
+- [x] 5.4 Tras desplegar, comprobar el MCP público con `list_standards` y `detail`
