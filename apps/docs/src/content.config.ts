@@ -3,7 +3,8 @@ import { glob } from "astro/loaders";
 import { area } from "./lib/standards";
 
 const foundations = defineCollection({
-	loader: glob({ pattern: "*.{md,mdx}", base: "./src/content/foundations" }),
+	// Only MDX: a plain .md cannot use the components of `components/mdx.ts` and would paint bare tags
+	loader: glob({ pattern: "*.mdx", base: "./src/content/foundations" }),
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),

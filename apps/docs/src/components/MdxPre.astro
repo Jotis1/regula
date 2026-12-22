@@ -1,0 +1,13 @@
+---
+// A Markdown code block, on `CodeSnippet` of the package. The build gives the code as escaped HTML inside a `<code>`.
+import Code from "./compose/Code.astro";
+
+const ENTITIES: Record<string, string> = { lt: "<", gt: ">", quot: '"', apos: "'", amp: "&" };
+const code = (await Astro.slots.render("default"))
+	.replace(/<[^>]+>/g, "")
+	.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (all, hex, dec, name) =>
+		name ? (ENTITIES[name] ?? all) : String.fromCodePoint(hex ? Number.parseInt(hex, 16) : Number(dec)),
+	);
+---
+
+<Code code={code.trimEnd()} />

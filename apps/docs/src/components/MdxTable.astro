@@ -1,0 +1,13 @@
+---
+// A Markdown table, on `Table` of the package: the build gives its HTML and the head and the cells are taken from it.
+import { HtmlTable } from "./DocTables";
+
+const html = await Astro.slots.render("default");
+const cells = (row: string, tag: string) =>
+	[...row.matchAll(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "g"))].map((m) => m[1] ?? "");
+const rows = html.split("</tr>").map((row) => cells(row, "td"));
+---
+
+<div class="not-prose my-4 [&_code]:font-mono [&_code]:text-code-xs [&_code]:text-secondary">
+	<HtmlTable head={cells(html, "th")} rows={rows.filter((row) => row.length > 0)} />
+</div>

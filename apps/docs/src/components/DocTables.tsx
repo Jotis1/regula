@@ -1,0 +1,178 @@
+// The tables of the docs site, all on `Table` of the package. They are painted on the server, without `client:*`: the
+// cells are functions, which cannot cross from an .astro file.
+import { Button, Table, type TableColumn } from "@jotis-me/react";
+import { Copy01 } from "@untitledui/icons";
+import type { CSSProperties } from "react";
+import { CONTRAST_EXCEPTIONS, type ContrastException, exceptionRatio } from "../lib/contrast-exceptions";
+import { CODE, inline } from "../lib/inline";
+import type { PropRow } from "../lib/props";
+
+/** Text of the repo with its `code` and **bold**. */
+const Rich = ({ html }: { html: string }) => (
+	// biome-ignore lint/security/noDangerouslySetInnerHtml: text of this repo, escaped by `inline` or by the Markdown build
+	<span dangerouslySetInnerHTML={{ __html: html }} />
+);
+
+/** A table of text: the head and the cells are HTML of the repo. */
+export function HtmlTable({ head, rows }: { head: string[]; rows: string[][] }) {
+	const label = head.map((h) => h.replace(/<[^>]+>/g, "")).join(", ");
+	return (
+		<Table<string[]>
+			size="sm"
+			aria-label={`Tabla: ${label}`}
+			columns={head.map((h, i) => ({
+				key: String(i),
+				label: <Rich html={h} />,
+				primary: i === 0,
+				render: (row) => <Rich html={row[i] ?? ""} />,
+			}))}
+			rows={rows}
+		/>
+	);
+}
+
+const EXCEPTION_COLUMNS: TableColumn<ContrastException>[] = [
+	{
+		key: "name",
+		label: "Token",
+		primary: true,
+		render: (e) => (
+			<>
+				<span className="font-mono text-code-xs whitespace-nowrap">{e.name}</span>
+				{e.on === "white" ? (
+					<span className="block text-xs font-normal text-quaternary">con texto blanco</span>
+				) : null}
+			</>
+		),
+	},
+	{ key: "light", label: "Claro", align: "right", render: (e) => exceptionRatio(e, "light") },
+	{ key: "dark", label: "Oscuro", align: "right", render: (e) => exceptionRatio(e, "dark") },
+	{ key: "how", label: "Cómo se usa", render: (e) => <Rich html={inline(e.how)} /> },
+];
+
+/** Excepciones de contraste de la guía: los datos y el cálculo, en lib/contrast-exceptions.ts (también los usa el artefacto). */
+export function ContrastExceptions() {
+	return (
+		<div className="not-prose my-4">
+			<Table<ContrastException>
+				size="sm"
+				aria-label="Tokens por debajo del contraste recomendado y cómo usarlos"
+				columns={EXCEPTION_COLUMNS}
+				rows={[...CONTRAST_EXCEPTIONS]}
+			/>
+		</div>
+	);
+}
+
+const PROP_COLUMNS: TableColumn<PropRow>[] = [
+	{
+		key: "name",
+		label: "Prop",
+		primary: true,
+		render: (p) => (
+			<>
+				<code className={CODE}>{p.name}</code>
+				{p.required ? (
+					<span className="ml-1 text-xs font-medium text-brand-tertiary">obligatoria</span>
+				) : null}
+			</>
+		),
+	},
+	{ key: "type", label: "Tipo", render: (p) => <code className={CODE}>{p.type}</code> },
+	{
+		key: "defaultValue",
+		label: "Por defecto",
+		render: (p) =>
+			p.defaultValue === undefined ? (
+				<span className="text-quaternary">-</span>
+			) : (
+				<code className={CODE}>{p.defaultValue}</code>
+			),
+	},
+	{ key: "description", label: "Descripción", render: (p) => <Rich html={inline(p.description)} /> },
+];
+
+export const PropsDataTable = ({ rows, label }: { rows: PropRow[]; label: string }) => (
+	<Table<PropRow> size="sm" aria-label={`Props de ${label}`} columns={PROP_COLUMNS} rows={rows} />
+);
+
+export interface TokenRow {
+	/** Lo que se lee en el botón. */
+	name: string;
+	/** Lo que se copia al pulsarlo. */
+	copy: string;
+	/** La utilidad, junto al nombre, cuando el botón copia otra cosa o no la enseña. */
+	hint?: string;
+	/** Una frase pintada con el estilo del token, bajo el nombre (tipografía). */
+	text?: CSSProperties;
+	/** La muestra de la segunda columna: su clase (`spacer`, `radius-sample`, `shadow-sample`) y su estilo. */
+	sample?: { class: string; style: CSSProperties };
+	value?: string;
+	usage: string;
+}
+
+/** The name of a token, that copies on click through the `CopyTooltip` of the page (`data-copy`). */
+export const TokenCopy = ({ row }: { row: TokenRow }) => (
+	<Button
+		hierarchy="link-gray"
+		size="sm"
+		iconTrailing={Copy01}
+		data-copy={row.copy}
+		aria-label={`Copiar ${row.name}`}
+		title={row.copy === row.name ? undefined : row.copy}
+		className="font-mono [&_svg]:size-4"
+	>
+		{row.name}
+	</Button>
+);
+
+export function TokenTable({
+	title,
+	head,
+	rows,
+}: {
+	title: string;
+	head: [string, string, string];
+	rows: TokenRow[];
+}) {
+	return (
+		<Table<TokenRow>
+			size="sm"
+			aria-label={title}
+			columns={[
+				{
+					key: "name",
+					label: head[0],
+					primary: true,
+					render: (row) => (
+						<>
+							<TokenCopy row={row} />
+							{row.text ? (
+								<p className="mt-2 text-primary" style={row.text}>
+									Gasto de octubre
+								</p>
+							) : null}
+							{row.hint ? (
+								<span className="ml-2 text-xs text-quaternary">{row.hint}</span>
+							) : null}
+						</>
+					),
+				},
+				{
+					key: "value",
+					label: head[1],
+					render: (row) => (
+						<>
+							{row.sample ? (
+								<span className={row.sample.class} style={row.sample.style} />
+							) : null}
+							{row.value ? <code className={CODE}>{row.value}</code> : null}
+						</>
+					),
+				},
+				{ key: "usage", label: head[2] },
+			]}
+			rows={rows}
+		/>
+	);
+}

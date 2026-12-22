@@ -21,16 +21,12 @@
 	.prose p:not(.not-prose *),
 	.prose ul:not(.not-prose *),
 	.prose ol:not(.not-prose *),
-	.prose table:not(.not-prose *) {
-		@apply my-4;
-	}
-	/* El texto corrido no pasa de 720px; las tablas pueden ocupar más */
+	/* El texto corrido no pasa de 720px; las tablas (`Table`) y el código (`CodeSnippet`) pueden ocupar más */
 	.prose > p:not(.not-prose *),
 	.prose > ul:not(.not-prose *),
 	.prose > ol:not(.not-prose *),
 	.prose > h2:not(.not-prose *),
-	.prose > h3:not(.not-prose *),
-	.prose > pre:not(.not-prose *) {
+	.prose > h3:not(.not-prose *) {
 		@apply max-w-paragraph;
 	}
 	.prose ul:not(.not-prose *) {
@@ -54,38 +50,8 @@
 	.prose code:not(.not-prose *) {
 		@apply rounded-sm border border-secondary bg-secondary px-1 py-0.5 font-mono text-code-xs text-secondary;
 	}
-	.prose pre:not(.not-prose *) {
-		@apply my-4 overflow-x-auto rounded-xl border border-secondary bg-secondary p-4 font-mono text-code-sm text-primary;
-	}
-	.prose pre code:not(.not-prose *) {
-		@apply border-0 bg-transparent p-0 text-code-sm;
-	}
 	.prose table:not(.not-prose *) {
 		@apply w-full border-separate border-spacing-0 overflow-hidden rounded-xl border border-secondary text-sm;
-	}
-	.prose th:not(.not-prose *) {
-		@apply border-b border-secondary bg-secondary px-4 py-3 text-left text-xs font-semibold text-quaternary;
-	}
-	.prose td:not(.not-prose *) {
-		@apply border-b border-secondary px-4 py-3 align-top text-tertiary;
-	}
-	.prose tr:last-child td:not(.not-prose *) {
-		@apply border-b-0;
-	}
-	.prose td code:not(.not-prose *) {
-		@apply whitespace-nowrap;
-	}
-	.prose td:has(.swatch):not(.not-prose *) {
-		@apply whitespace-nowrap;
-	}
-	.prose td:first-child:not(.not-prose *) {
-		@apply font-medium text-primary;
-	}
-	.token-copy {
-		@apply cursor-pointer whitespace-nowrap text-left rounded-sm font-mono text-code-xs text-primary underline decoration-(--border-primary) decoration-dashed underline-offset-4 hover:text-brand-secondary focus-visible:shadow-focus-ring focus-visible:outline-none;
-	}
-	.swatch {
-		@apply mr-2 inline-block size-5 rounded-sm border border-alpha-black/10 align-middle;
 	}
 	.spacer {
 		@apply mr-2 inline-block h-3 rounded-xs bg-utility-brand-200 align-middle;
