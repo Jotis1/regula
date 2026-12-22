@@ -40,7 +40,8 @@ jobs:
             - uses: actions/setup-node@v7
               with:
                   node-version: 24
-            - run: npm install -g npm@latest
+            # Versión exacta: `latest` instalaría en cada publicación lo último que salga, sin revisar. Se sube a mano.
+            - run: npm install -g npm@12.2.3
             - run: bun install --frozen-lockfile
             - name: Build de los paquetes
               run: bunx turbo run build --filter=./packages/*
