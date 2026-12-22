@@ -1,5 +1,13 @@
 # @jotis-me/react
 
+## 0.14.1
+
+### Patch Changes
+
+- 71caf35: En pantallas táctiles, el texto de todos los campos mide 16 px, también con `size="sm"`, para que iOS no haga zoom al enfocarlos. Con ratón no cambia nada.
+- Updated dependencies [8d822a4]
+  - @jotis-me/tokens@0.14.1
+
 ## 0.14.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # @jotis-me/tokens
 
+## 0.14.1
+
+### Patch Changes
+
+- 8d822a4: El README enlaza a la norma de color en su dirección nueva, `/standards/color/`.
+
 ## 0.14.0
 
 No changes in this release.
