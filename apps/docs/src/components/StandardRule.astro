@@ -82,6 +82,6 @@ const verification = rule.verification;
 		{" "}
 		{VERIFY_LABEL[verification.kind]}:
 		{" "}
-		{verification.kind === "review" ? verification.review : <Fragment set:html={inline(`\`${verification.check}\``)} />}
+		<Fragment set:html={inline(verification.kind === "review" ? verification.review : `\`${verification.check}\``)} />
 	</p>
 </section>
