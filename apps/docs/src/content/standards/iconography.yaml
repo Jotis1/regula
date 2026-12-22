@@ -65,3 +65,60 @@ rules:
       verification:
           kind: review
           review: Poner el icono nuevo junto a tres del set y comprobar que no se distingue.
+
+    - id: ICN-004
+      title: "Un icono acompaña al texto"
+      level: should
+      appliesTo: all
+      statement: >-
+          Un icono va solo si se reconoce sin pensar (buscar, borrar, editar, cerrar) o si falta sitio, y entonces lleva su nombre en un tooltip. Una navegación no se queda solo en iconos si hay sitio para el texto.
+      rationale: >-
+          Casi ningún dibujo se entiende igual por todo el mundo. El texto evita adivinar.
+      examples:
+          good:
+              - caption: "El icono ayuda a encontrar y el texto dice qué hace."
+                visual: icon-with-text
+          bad:
+              - caption: "Tres dibujos sin nombre: hay que probarlos."
+                visual: mystery-icons
+      verification:
+          kind: review
+          review: "Por cada icono suelto, comprobar que se reconoce y que tiene tooltip."
+
+    - id: ICN-005
+      title: "Cada acción, con su icono de siempre"
+      level: must
+      appliesTo: all
+      statement: >-
+          Se usa el dibujo que la gente ya conoce (papelera para borrar, lupa para buscar, engranaje para los ajustes), y el mismo para la misma acción en toda la suite.
+      rationale: >-
+          Un icono conocido se entiende sin leer. Uno inventado, o distinto en cada app, obliga a aprender cada vez.
+      examples:
+          good:
+              - caption: "Borrar es una papelera."
+                visual: familiar-icon
+          bad:
+              - caption: "Con unas tijeras no se sabe si borra o si corta."
+                visual: clever-icon
+      verification:
+          kind: review
+          review: "Buscar en la suite la misma acción y comprobar que lleva el mismo icono."
+
+    - id: ICN-006
+      title: "Un icono de línea no pasa de 24 px"
+      level: must
+      appliesTo: all
+      statement: >-
+          Para darle más presencia va dentro de `FeaturedIcon`, sin agrandar el trazo.
+      rationale: >-
+          Al ampliar un icono de línea, el trazo engorda o el dibujo queda vacío. El contenedor da peso sin deformarlo.
+      examples:
+          good:
+              - caption: "El mismo icono, dentro de `FeaturedIcon`."
+                visual: featured-icon
+          bad:
+              - caption: "A 48 px el trazo pesa más que el texto que acompaña."
+                visual: giant-icon
+      verification:
+          kind: review
+          review: "Que ningún icono suelto lleve un tamaño de más de 24 px."

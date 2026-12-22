@@ -22,6 +22,6 @@ astroNote: "Sin directiva funciona como campo nativo dentro de un `<form>`, tamb
 
 **Estados.** Reposo: borde `border-primary` + `shadow-xs`. Foco: borde de 2px `border-brand`. Error: borde `border-error_subtle`, en foco `border-error`, icono de alerta y mensaje en `text-error-primary`. Deshabilitado: 50% de opacidad.
 
-**Reglas.** Etiqueta siempre visible (el borde del campo es suave, la etiqueta es lo que lo identifica). El placeholder es un ejemplo, nunca la etiqueta. El valor se escribe a 16px en `md`/`lg` para que iOS no haga zoom. Los desplegables son para listas cortas, como `Select`; para elegir varias cosas, `MultiSelect`.
+**Reglas.** Etiqueta siempre visible (el borde del campo es suave, la etiqueta es lo que lo identifica). El placeholder es un ejemplo, nunca la etiqueta. El valor se escribe a 16px en `md`/`lg`, y en pantallas táctiles también en `sm`, para que iOS no haga zoom (`ACC-009`). Los desplegables son para listas cortas, como `Select`; para elegir varias cosas, `MultiSelect`.
 
 **Foco.** Con el foco el borde pasa a 2px `border-brand`, como dice la ficha; con ratón y con teclado es el mismo, sin anillo exterior (en el Figma solo se dibuja el borde). El error se enlaza al campo con `aria-invalid` y `aria-describedby`.

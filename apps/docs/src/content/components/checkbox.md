@@ -11,3 +11,5 @@ astroNote: "Sin directiva es una casilla nativa que se envía con el formulario.
 **Visual.** Marcada: `bg-brand-solid` con check blanco de 1,67px. Sin marcar: borde `border-primary`. Etiqueta `text-secondary` medium; apoyo `text-tertiary`. La caja baja 2px para alinearse con la primera línea.
 
 **Por dentro.** Es un `<input type="checkbox">` nativo: espacio para marcar, envío en formularios y `required`. `indeterminate` marca la propiedad del DOM y `aria-checked="mixed"`.
+
+**Norma.** Para elegir varias, o encender algo que se guarda después ([CMP-008](/standards/components/#cmp-008)).

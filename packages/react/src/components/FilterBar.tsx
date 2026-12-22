@@ -178,9 +178,9 @@ function ClassicFilterBar({
 }
 
 const NATIVE_SELECT =
-	"h-9 w-full cursor-pointer appearance-none rounded-lg border-0 bg-primary pr-8 pl-3 font-body text-sm font-medium text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
+	"h-9 w-full cursor-pointer appearance-none rounded-lg border-0 bg-primary pr-8 pl-3 font-body text-sm pointer-coarse:text-md/5 font-medium text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
 const NATIVE_INPUT =
-	"h-9 w-full rounded-lg border-0 bg-primary px-3 font-body text-sm text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] placeholder:text-placeholder focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
+	"h-9 w-full rounded-lg border-0 bg-primary px-3 font-body text-sm pointer-coarse:text-md/5 text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] placeholder:text-placeholder focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
 
 function NativeSelect({
 	label,

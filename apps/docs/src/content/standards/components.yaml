@@ -62,3 +62,131 @@ rules:
       verification:
           kind: review
           review: Que la app no pueda enseñar dos banners a la vez.
+
+    - id: CMP-004
+      title: "El rojo, solo si borrar es la acción principal"
+      level: must
+      appliesTo: all
+      statement: >-
+          El botón que confirma un borrado lleva `destructive`. Si borrar es una opción más de la vista, es un `secondary` normal; en un menú, va al final y con `danger`.
+      rationale: >-
+          El rojo pide toda la atención. En una opción secundaria compite con la acción principal y parece que borrar es lo que se espera.
+      examples:
+          good:
+              - caption: "Guardar es lo principal y eliminar, una opción más sin rojo."
+                visual: quiet-delete
+          bad:
+              - caption: "El rojo de «Eliminar» pesa más que «Guardar»."
+                visual: loud-delete
+      verification:
+          kind: review
+          review: "Que solo vaya en rojo el botón de una vista o un modal cuya acción principal es borrar."
+
+    - id: CMP-005
+      title: "Un vacío dice por qué y qué hacer ahora"
+      level: must
+      appliesTo: all
+      statement: >-
+          Una búsqueda sin resultados repite lo buscado y ofrece limpiarla. Una lista sin estrenar explica qué habrá y ofrece crear lo primero. Un fallo de carga no se presenta como un vacío: lo dice y ofrece reintentar.
+      rationale: >-
+          Una pantalla en blanco no dice si no hay nada, si el filtro lo esconde o si algo ha fallado. Quien cree que ha perdido sus datos no sabe cómo seguir.
+      examples:
+          good:
+              - caption: "Dice qué se buscó y deja deshacerlo."
+                visual: empty-with-way-out
+          bad:
+              - caption: "«Sin datos» no dice por qué ni qué hacer."
+                visual: empty-dead-end
+      verification:
+          kind: review
+          review: "Ver cada lista sin datos, con una búsqueda sin resultados y con la petición fallida."
+
+    - id: CMP-006
+      title: "La carga se elige por lo que se sabe de ella"
+      level: must
+      appliesTo: all
+      statement: >-
+          Si se conoce la forma de lo que llega, `Skeleton`. Si la espera es corta y no tiene forma, `Spinner`. Si es larga y se puede medir, `ProgressBar`.
+      rationale: >-
+          Un esqueleto con la forma del contenido evita saltos al llegar. Una barra dice cuánto queda, y un giro sin fin en una espera larga parece un cuelgue.
+      examples:
+          good:
+              - caption: "Se sabe cuánto lleva: barra."
+                visual: measured-loading
+          bad:
+              - caption: "Una importación de minutos con un giro no dice nada."
+                visual: endless-spinner
+      verification:
+          kind: review
+          review: "Por cada espera nueva, preguntar si se conoce su forma y si se puede medir."
+
+    - id: CMP-007
+      title: "Cada aviso, en su sitio"
+      level: must
+      appliesTo: all
+      statement: >-
+          El resultado de una acción va en una `Notification`, abajo a la derecha. Lo que hay que leer antes de seguir, en un `Alert` dentro de la página. Lo que afecta a toda la app, en un `Banner`.
+      rationale: >-
+          Si cada app avisa en un sitio, hay que buscar el aviso. Y uno que se va solo no sirve para algo que impide continuar.
+      examples:
+          good:
+              - caption: "Se ha guardado: una notificación que no corta."
+                lang: tsx
+                code: |-
+                    toast.show({ color: "success", title: "Gasto guardado" })
+              - caption: "Falta un dato para seguir: un aviso en la página, junto a lo que hay que arreglar."
+                lang: tsx
+                code: |-
+                    <Alert color="warning" title="Falta tu cuenta bancaria" description="Añádela para poder cobrar." />
+          bad:
+              - caption: "Algo que impide seguir, en un aviso que desaparece."
+                lang: tsx
+                code: |-
+                    toast.show({ color: "error", title: "Falta tu cuenta bancaria", autoClose: 3000 })
+      verification:
+          kind: review
+          review: "Que los resultados salgan en `Notification` abajo a la derecha y que nada imprescindible se cierre solo."
+
+    - id: CMP-008
+      title: "Cada elección, con su control"
+      level: should
+      appliesTo: all
+      statement: >-
+          Una opción entre varias, `RadioGroup` o `Select`. Varias, `Checkbox` o `MultiSelect`. Encender o apagar con efecto inmediato, `Toggle`; si hay que guardar, `Checkbox`.
+      rationale: >-
+          El control dice cuántas cosas se pueden marcar y cuándo tiene efecto. Un interruptor que espera a «Guardar» hace creer que el cambio ya está hecho.
+      examples:
+          good:
+              - caption: "Se aplica al momento: interruptor."
+                visual: instant-toggle
+          bad:
+              - caption: "Dos radios para encender y apagar ocupan más y se leen peor."
+                visual: radios-on-off
+      verification:
+          kind: review
+          review: "Que cada campo de elección nuevo use el control de su caso."
+
+    - id: CMP-009
+      title: "Un modal, solo si merece interrumpir"
+      level: should
+      appliesTo: all
+      statement: >-
+          `Modal` para una decisión o una tarea corta. Para contenido largo sin perder de vista la página, `Slideout`. Para lo demás, una página o el propio sitio.
+      rationale: >-
+          Un modal tapa lo que se estaba haciendo y obliga a resolverlo antes de seguir. Con un formulario largo dentro, se cierra sin querer y se pierde.
+      examples:
+          good:
+              - caption: "Una pregunta corta antes de borrar."
+                lang: tsx
+                code: |-
+                    <Modal open destructive title="¿Eliminar el gasto?" actions={actions} />
+          bad:
+              - caption: "Un formulario de veinte campos dentro de un modal."
+                lang: tsx
+                code: |-
+                    <Modal open title="Ajustes de la cuenta">
+                      <LongSettingsForm />
+                    </Modal>
+      verification:
+          kind: review
+          review: "Ver que cada modal nuevo sea una decisión o una tarea corta."

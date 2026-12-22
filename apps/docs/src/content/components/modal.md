@@ -21,3 +21,5 @@ astroNote: "`onClose` es una función y abrirlo necesita estado: envuélvelo en 
 **Sin `onClose`.** No hay X y ni Escape ni el clic fuera lo cierran: úsalo solo cuando el usuario tenga que decidir sí o sí.
 
 **Detalles.** `open` vale `true` por defecto; con `open={false}` no se pinta nada. `destructive` pone el icono en `error`; el botón rojo lo pones tú en `actions`. `contained` lo pinta dentro de su contenedor (con posición relativa) sin atrapar el foco, como en esta página.
+
+**Cuándo.** Solo para una decisión o una tarea corta ([CMP-009](/standards/components/#cmp-009)).

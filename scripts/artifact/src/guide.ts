@@ -22,7 +22,7 @@ const AREAS: Record<string, true | readonly string[]> = {
 	stream: true,
 	print: true,
 	components: true,
-	accessibility: ["ACC-004", "ACC-005", "ACC-008"],
+	accessibility: ["ACC-004", "ACC-005", "ACC-008", "ACC-009"],
 	localization: ["LOC-002"],
 };
 

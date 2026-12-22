@@ -15,3 +15,5 @@ astroNote: "Sin directiva se pinta sin JavaScript: con `href` navega. Si necesit
 **Detalles que ya hace.** El texto lleva 2px extra de padding lateral y el botón 2px menos, para que con icono quede ópticamente centrado. Primario y secundario llevan `shadow-xs-skeuomorphic`; el primario además un borde interior en degradado blanco 12%→0. Deshabilitado = 50% de opacidad. Foco = `focus-ring-shadow` (anillo `focus-ring` con hueco de 2px en `bg-primary`).
 
 **No.** No apiles dos primarios. No cambies la forma: un botón tiene que parecer un botón.
+
+**Borrar.** En rojo solo si borrar es la acción principal ([CMP-004](/standards/components/#cmp-004)).

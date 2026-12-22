@@ -14,3 +14,5 @@ interactive: false
 **Ejemplos de la guía.** "Sin resultados" con "Ningún movimiento coincide con «León». Prueba con otro término o quita filtros.", y las acciones "Limpiar búsqueda" (secundaria) y "Nuevo movimiento" (primaria).
 
 **Detalles.** Sin `icon`, la lupa (`search-lg`). El título es un `<h3>`.
+
+**Norma.** Un vacío dice por qué y qué hacer ahora ([CMP-005](/standards/components/#cmp-005)).
