@@ -1,5 +1,15 @@
 # @jotis-me/react
 
+## 0.14.0
+
+### Minor Changes
+
+- e90e95c: `Table`: `aria-label` da nombre a la tabla y a su región que se desplaza cuando no lleva `title`.
+
+### Patch Changes
+
+- @jotis-me/tokens@0.14.0
+
 ## 0.13.0
 
 ### Minor Changes
