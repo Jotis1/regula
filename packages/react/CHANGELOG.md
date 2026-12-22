@@ -1,5 +1,23 @@
 # @jotis-me/react
 
+## 0.13.0
+
+### Minor Changes
+
+- 996e389: Componentes para montar una app sin escribirlos a mano: `ToastProvider` y `useToast` (cola de avisos con `Notification`, como mucho cinco), `CopyValue` (un valor con su botón de copiar) y `Container` (la caja de la página con los tokens `container-*`). `Dropdown` gana `triggerLabel`, el nombre accesible de su botón.
+- 3d4da23: Los textos de los componentes salen de un catálogo que se puede cambiar. El paquete exporta `es` (todos los textos, en español), su tipo `Messages` y `RegulaMessages`, que los sustituye en una app entera o en parte: `<RegulaMessages messages={{ close: "Close" }}>`. Con `locale`, también cambian las fechas y los números de los calendarios, `NumberInput` y `ColorPicker`. Los componentes que se pintan en el servidor no ven el proveedor: sus textos se cambian con `labels` o con su prop.
+  
+  - Ganan `labels`: `ActivityFeed`, `ActivityGauge`, `Banner`, `CalendarView`, `CodeSnippet`, `ExampleCard`, `MetricCard`, `RadarChart`, `SectionLabel` y `Spinner`. Y más claves en los de `ChatBox`, `ColorPicker`, `FilterBar`, `Message` y `Table`. `Modal` y `Slideout` ganan `closeLabel`.
+  - Los plurales siguen las reglas del idioma y los recuentos llevan separador de millares.
+  - `defaultStrings` y `Strings` siguen, como alias de `es` y `Messages`, pero quedan obsoletos. Salen del catálogo las claves que ningún componente usaba (`you`, `more`, `play`, `pause`, `mute`, `unmute`, `fullscreen`, `goal` y `counters`).
+  
+  Sin proveedor ni `labels`, los componentes dicen lo mismo que antes.
+
+### Patch Changes
+
+- Updated dependencies [7e0bd8f]
+  - @jotis-me/tokens@0.13.0
+
 ## 0.12.0
 
 ### Minor Changes

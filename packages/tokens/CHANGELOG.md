@@ -1,5 +1,11 @@
 # @jotis-me/tokens
 
+## 0.13.0
+
+### Minor Changes
+
+- 7e0bd8f: `brandCss("#0057b8")`, en `@jotis-me/tokens/brand`: el CSS que cambia los tokens de marca por los de otro color, en claro y en oscuro, con el contraste comprobado. Para apps hechas con Regula en el color de un cliente.
+
 ## 0.12.0
 
 No changes in this release.
