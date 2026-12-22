@@ -10,7 +10,7 @@ export function BorrarGasto() {
 	const close = () => setOpen(false);
 	return (
 		<>
-			<Button hierarchy="secondary" destructive iconLeading={Trash01} onClick={() => setOpen(true)}>
+			<Button hierarchy="secondary" iconLeading={Trash01} onClick={() => setOpen(true)}>
 				Eliminar gasto
 			</Button>
 			<Modal
