@@ -5,7 +5,7 @@
 import type { Locator, Page } from "@playwright/test";
 import { slugOf } from "../src/lib/catalog";
 import { STARTS } from "../src/lib/playground";
-import { expect, hydrated, test } from "./fixtures";
+import { expect, hydrated, RUNNER_CONNECTION_ERRORS, test } from "./fixtures";
 
 /** La sección del ejemplo, con su isla ya hidratada. */
 async function example(page: Page, path: string): Promise<Locator> {
@@ -424,11 +424,15 @@ test("las props: tabla desde `lg` y, por debajo, una lista plegable con el tipo 
 for (const name of Object.keys(STARTS))
 	test(`humo: ${name} se monta con el primer y el último valor de cada control sin errores`, async ({
 		page,
-	}) => {
+	}, testInfo) => {
 		const errors: string[] = [];
 		page.on("pageerror", (e) => errors.push(e.message));
 		page.on("console", (m) => {
-			if (m.type() === "error") errors.push(m.text());
+			if (m.type() !== "error") return;
+			// A file the runner refused says nothing about the component: if it was needed, a check below fails
+			if (RUNNER_CONNECTION_ERRORS.test(m.text()))
+				testInfo.annotations.push({ type: "resource-refused", description: m.text() });
+			else errors.push(m.text());
 		});
 		const pg = await example(page, `/components/${slugOf(name)}/`);
 		for (const which of ["first", "last"] as const) {

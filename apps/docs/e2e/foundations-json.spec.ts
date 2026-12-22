@@ -15,7 +15,7 @@ test("cada sección de /foundations.json es un `##` de su página, con la misma 
 	const response = await request.get("/foundations.json");
 	expect(response.ok()).toBe(true);
 	const { foundations } = (await response.json()) as { foundations: Foundation[] };
-	expect(foundations).toHaveLength(10);
+	expect(foundations).toHaveLength(11);
 	for (const foundation of foundations) {
 		expect(foundation.url).toBe(`https://regula.jotis.me/foundations/${foundation.id}/`);
 		await page.goto(`/foundations/${foundation.id}/`);

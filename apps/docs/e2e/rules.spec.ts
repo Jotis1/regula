@@ -132,7 +132,16 @@ test("Contenido y tono: cada caso de «En lugar de esto, esto otro» es el mismo
 	await expect(page.getByRole("table", { name: /lo que se evita/ })).toHaveCount(0);
 });
 
-for (const slug of ["principles", "color", "typography", "layout", "states", "iconography", "backgrounds"])
+for (const slug of [
+	"principles",
+	"color",
+	"typography",
+	"layout",
+	"states",
+	"iconography",
+	"backgrounds",
+	"print",
+])
 	test(`/foundations/${slug}/ abre con pares «Esto sí, esto no»`, async ({ page }) => {
 		await page.goto(`/foundations/${slug}/`);
 		await expect(page.locator("article h2").first()).toHaveText("Con ejemplos");

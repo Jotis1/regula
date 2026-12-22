@@ -11,8 +11,8 @@
 // nothing about the test, so `page.goto` tries once more and leaves a note in the report. Any other failure counts.
 import { test as base, expect, type Locator } from "@playwright/test";
 
-/** Connection errors seen on the runner when opening the local preview. Add one only after seeing it there. */
-const RUNNER_CONNECTION_ERRORS = /net::ERR_(CONNECTION_REFUSED|NO_BUFFER_SPACE)\b/;
+/** Connection errors seen on the runner when asking the local preview for something. Add one only after seeing it there. */
+export const RUNNER_CONNECTION_ERRORS = /net::ERR_(CONNECTION_REFUSED|NO_BUFFER_SPACE)\b/;
 
 declare global {
 	interface Window {

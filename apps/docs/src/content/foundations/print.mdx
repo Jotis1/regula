@@ -1,0 +1,149 @@
+---
+title: "Documentos y PDF"
+description: "Recibos, informes y manuales que se imprimen o se envían en PDF."
+order: 11
+---
+
+import Essentials from "../../components/compose/Essentials.astro";
+import Pair from "../../components/compose/Pair.astro";
+import Rule from "../../components/compose/Rule.astro";
+
+## Con ejemplos
+
+Un documento se lee en papel, muchas veces en blanco y negro. El color y las cajas de la pantalla ahí sobran.
+
+<Pair>
+	<Rule verdict="do" caption="Texto oscuro sobre blanco y una línea fina para separar.">
+		<div class="light-mode w-full bg-primary p-4 text-xs text-primary">
+			<p class="font-display text-lg font-semibold">Recibo de marzo</p>
+			<p class="mt-2 flex justify-between border-t border-secondary pt-2"><span>Cuota de socio</span><span>42,50 €</span></p>
+		</div>
+	</Rule>
+	<Rule verdict="dont" caption="Un fondo de color gasta tinta y en blanco y negro se queda en una mancha gris.">
+		<div class="w-full rounded-xl bg-brand-solid p-4 text-xs text-white shadow-lg">
+			<p class="font-display text-lg font-semibold">Recibo de marzo</p>
+			<p class="mt-2 flex justify-between"><span>Cuota de socio</span><span>42,50 €</span></p>
+		</div>
+	</Rule>
+</Pair>
+
+## Lo esencial
+
+<Essentials
+	items={[
+		{
+			title: "Página",
+			text: "A4 en vertical, con márgenes de 20 mm. Una sola columna. El número de página («Página 2 de 5») va abajo a la derecha, a 10 mm del borde, si hay más de una.",
+		},
+		{
+			title: "Tamaños",
+			text: "Los de la escala tipográfica, pasados a puntos: 1px son 0,75 pt. Nada por debajo de 9 pt.",
+		},
+		{
+			title: "Colores",
+			text: "Siempre los valores del tema claro, aunque la app esté en oscuro. Títulos y cifras en `text-primary`, texto en `text-secondary` y notas en `text-tertiary`. La marca, solo en el logo.",
+		},
+		{
+			title: "Superficies",
+			text: "Fondo blanco, sin sombras, tarjetas ni fondos de adorno. Para separar, espacio o una línea de 0,75 pt en `border-secondary`.",
+		},
+		{
+			title: "Tablas",
+			text: "La cabecera se repite en cada página y una fila no se parte entre dos. Las cifras van alineadas a la derecha.",
+		},
+		{
+			title: "Estados y enlaces",
+			text: "Un estado se escribe con su palabra: el color puede no imprimirse. Un enlace importante lleva su dirección a la vista.",
+		},
+		{
+			title: "El archivo",
+			text: "El PDF lleva título e idioma, y su texto se puede seleccionar: nunca una captura de pantalla. El nombre dice qué es: `recibo-2026-03.pdf`.",
+		},
+	]}
+/>
+
+## Tamaños en puntos
+
+| Uso | Estilo | Tamaño / línea |
+| --- | --- | --- |
+| Título del documento | `display-sm` semibold | 22,5 / 28,5 pt |
+| Título de sección | `text-lg` semibold | 13,5 / 21 pt |
+| Texto | `text-sm` regular | 10,5 / 15 pt |
+| Tablas, notas y número de página | `text-xs` regular | 9 / 13,5 pt |
+
+El espaciado sigue la misma cuenta: `spacing-3xl` (24px) son 18 pt.
+
+## Con @react-pdf/renderer
+
+Para generar el PDF en el servidor. No lee las fuentes de `@jotis-me/tokens`, que son WOFF2 variables: hay que darle ficheros TTF o WOFF, uno por peso. Están en `geist` y en `@fontsource/bricolage-grotesque`.
+
+```tsx
+import { colors } from "@jotis-me/tokens";
+import { Document, Font, Page, Text, View } from "@react-pdf/renderer";
+
+const geist = "node_modules/geist/dist/fonts/geist-sans";
+const bricolage = "node_modules/@fontsource/bricolage-grotesque/files";
+
+Font.register({
+	family: "Geist",
+	fonts: [
+		{ src: `${geist}/Geist-Regular.ttf`, fontWeight: 400 },
+		{ src: `${geist}/Geist-SemiBold.ttf`, fontWeight: 600 },
+	],
+});
+Font.register({
+	family: "Bricolage Grotesque",
+	src: `${bricolage}/bricolage-grotesque-latin-600-normal.woff`,
+});
+Font.registerHyphenationCallback((word) => [word]);
+
+export const Receipts = () => (
+	<Document title="Recibos de marzo" language="es">
+		<Page
+			size="A4"
+			style={{ padding: "20mm", fontFamily: "Geist", fontSize: 10.5, color: colors["text-secondary"].light }}
+		>
+			<View style={{ lineHeight: 1.43 }}>
+				<Text
+					style={{
+						fontFamily: "Bricolage Grotesque",
+						fontSize: 22.5,
+						lineHeight: 1.27,
+						color: colors["text-primary"].light,
+					}}
+				>
+					Recibos de marzo
+				</Text>
+				<Text>Lo cobrado entre el 1 y el 31 de marzo de 2026.</Text>
+			</View>
+			<Text
+				fixed
+				style={{ position: "absolute", bottom: "10mm", right: "20mm", fontSize: 9 }}
+				render={({ pageNumber, totalPages }) => `Página ${pageNumber} de ${totalPages}`}
+			/>
+		</Page>
+	</Document>
+);
+```
+
+- `registerHyphenationCallback` evita que parta las palabras con las reglas del inglés.
+- `lineHeight` va en el contenido y no en `Page`: ahí hace que el número de página desaparezca (visto en la versión 4.9).
+- `fixed` en la cabecera de una tabla la repite en cada página, y `wrap={false}` en una fila evita que se parta.
+- En Next, una ruta que lee ficheros de `node_modules` los declara en `outputFileTracingIncludes`. Si no, en producción no están.
+
+## Desde el navegador
+
+Para una página que el usuario imprime. Quita lo que no es contenido, como la navegación y los botones, con `print:hidden`, y marca el contenido con `light-mode`.
+
+```css
+@page {
+	size: A4;
+	margin: 20mm;
+}
+
+@media print {
+	tr {
+		break-inside: avoid;
+	}
+}
+```

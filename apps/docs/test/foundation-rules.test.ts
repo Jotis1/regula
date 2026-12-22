@@ -24,6 +24,7 @@ describe("fundamentos: reglas con ejemplos", () => {
 		"states",
 		"iconography",
 		"backgrounds",
+		"print",
 	];
 
 	for (const slug of WITH_RULES)
