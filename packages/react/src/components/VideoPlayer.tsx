@@ -117,7 +117,8 @@ export function VideoPlayer({ src, poster, duration = 0, size, labels, className
 	const toggle = () => {
 		const v = video.current;
 		if (!v) setPlaying((p) => !p);
-		else if (v.paused) void v.play();
+		// A refused play (autoplay policy, bad source) fires no `play` event: the button stays as it was
+		else if (v.paused) v.play().catch(() => {});
 		else v.pause();
 	};
 

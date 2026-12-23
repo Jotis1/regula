@@ -32,6 +32,8 @@ export function MessageAudioPlayer({
 					ref={audio}
 					src={src}
 					preload="none"
+					onPlay={() => setPlaying(true)}
+					onPause={() => setPlaying(false)}
 					onEnded={() => {
 						setPlaying(false);
 						setProgress(0);
@@ -50,13 +52,9 @@ export function MessageAudioPlayer({
 				onClick={() => {
 					const a = audio.current;
 					if (!a) return;
-					if (a.paused) {
-						void a.play();
-						setPlaying(true);
-					} else {
-						a.pause();
-						setPlaying(false);
-					}
+					// A refused play fires no `play` event: the button stays as it was
+					if (a.paused) a.play().catch(() => {});
+					else a.pause();
 				}}
 				className="inline-flex size-8 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-brand-solid text-fg-white hover:bg-brand-solid_hover focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-default"
 			>
