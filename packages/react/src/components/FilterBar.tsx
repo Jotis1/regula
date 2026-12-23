@@ -1,6 +1,7 @@
-import { ChevronDown, FilterLines, SearchLg, XClose } from "@untitledui/icons";
+import { FilterLines, SearchLg, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { NativeSelect } from "../internal/native-select.js";
 import { es } from "../messages/es.js";
 import { Button } from "./Button.js";
 import { ButtonGroup, type ButtonGroupItem } from "./ButtonGroup.js";
@@ -177,42 +178,8 @@ function ClassicFilterBar({
 	);
 }
 
-const NATIVE_SELECT =
-	"h-9 w-full cursor-pointer appearance-none rounded-lg border-0 bg-primary pr-8 pl-3 font-body text-sm pointer-coarse:text-md/5 font-medium text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
 const NATIVE_INPUT =
 	"h-9 w-full rounded-lg border-0 bg-primary px-3 font-body text-sm pointer-coarse:text-md/5 text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] placeholder:text-placeholder focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
-
-function NativeSelect({
-	label,
-	value,
-	options,
-	onChange,
-}: {
-	label: string;
-	value: string;
-	options: { value: string; label: string }[];
-	onChange: (v: string) => void;
-}) {
-	return (
-		<span className="relative inline-flex min-w-28 items-center">
-			<select
-				aria-label={label}
-				value={value}
-				onChange={(e) => onChange(e.target.value)}
-				className={NATIVE_SELECT}
-			>
-				{options.map((o) => (
-					<option key={o.value} value={o.value}>
-						{o.label}
-					</option>
-				))}
-			</select>
-			<span className="pointer-events-none absolute right-2.5 flex text-fg-quaternary">
-				<ChevronDown size={16} />
-			</span>
-		</span>
-	);
-}
 
 function TypedFilterBar({
 	type,
@@ -401,12 +368,14 @@ function TypedFilterBar({
 							{c ? (
 								<>
 									<NativeSelect
+										className="min-w-28"
 										label={t.field(i + 1)}
 										value={c.field}
 										options={conditionFields}
 										onChange={(v) => set(i, { field: v })}
 									/>
 									<NativeSelect
+										className="min-w-28"
 										label={t.operator(i + 1)}
 										value={c.operator}
 										options={conditionOperators}

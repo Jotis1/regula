@@ -1,11 +1,12 @@
 "use client";
 
-import { ChevronDown, Plus, XClose } from "@untitledui/icons";
+import { Plus, XClose } from "@untitledui/icons";
 // Lo que comparten `FilterMenu` y `FilterPanel` (Figma `Filters dropdown menu` y `Filters slideout menu`): las filas de
 // filtros (campo, operador y valor), el estado vacío y los botones del pie.
 import { Button } from "../components/Button.js";
 import { MultiSelect, type MultiSelectOption } from "../components/MultiSelect.js";
 import { cx } from "./cx.js";
+import { NativeSelect } from "./native-select.js";
 
 export interface FilterField {
 	value: string;
@@ -41,52 +42,8 @@ export interface FilterLabels {
 	active: (n: number) => string;
 }
 
-const NATIVE_SELECT =
-	"h-9 w-full cursor-pointer appearance-none rounded-lg border-0 bg-primary pr-8 pl-3 font-body text-sm pointer-coarse:text-md/5 font-medium text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] invalid:font-normal invalid:text-placeholder focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
 const NATIVE_INPUT =
 	"h-9 w-full min-w-0 rounded-lg border-0 bg-primary px-3 font-body text-sm pointer-coarse:text-md/5 text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] placeholder:text-placeholder focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
-
-function NativeSelect({
-	label,
-	value,
-	placeholder,
-	options,
-	onChange,
-	className,
-}: {
-	label: string;
-	value: string;
-	placeholder?: string;
-	options: { value: string; label: string }[];
-	onChange: (v: string) => void;
-	className?: string;
-}) {
-	return (
-		<span className={cx("relative inline-flex min-w-0 items-center", className)}>
-			<select
-				aria-label={label}
-				value={value}
-				required={placeholder !== undefined}
-				onChange={(e) => onChange(e.target.value)}
-				className={NATIVE_SELECT}
-			>
-				{placeholder !== undefined ? (
-					<option value="" disabled>
-						{placeholder}
-					</option>
-				) : null}
-				{options.map((o) => (
-					<option key={o.value} value={o.value}>
-						{o.label}
-					</option>
-				))}
-			</select>
-			<span className="pointer-events-none absolute right-2.5 flex text-fg-quaternary">
-				<ChevronDown size={16} />
-			</span>
-		</span>
-	);
-}
 
 const supportingOf = (o: MultiSelectOption) => (typeof o === "string" ? undefined : o.supporting);
 
