@@ -1,6 +1,6 @@
 import { Badge, Button, ChartLegend, Input } from "@jotis-me/react";
 
-const card = "w-full max-w-[300px] rounded-xl p-4";
+const card = "w-full max-w-75 rounded-xl p-4";
 
 function Bars({ colors }: { colors: string[] }) {
 	const heights = ["h-20", "h-14", "h-9"];
@@ -33,7 +33,7 @@ export const color = {
 		</>
 	),
 	"surface-levels": () => (
-		<div className="w-full max-w-[300px] overflow-hidden rounded-xl bg-primary ring-1 ring-secondary ring-inset">
+		<div className="w-full max-w-75 overflow-hidden rounded-xl bg-primary ring-1 ring-secondary ring-inset">
 			<p className="bg-secondary px-4 py-2 text-xs font-semibold text-quaternary">Concepto</p>
 			<p className="px-4 py-3 text-sm text-primary">Café</p>
 			<p className="mx-4 mb-4 rounded-lg bg-primary_alt px-3 py-2 text-sm text-secondary shadow-lg ring-1 ring-secondary">
@@ -42,7 +42,7 @@ export const color = {
 		</div>
 	),
 	"swapped-surfaces": () => (
-		<div className="w-full max-w-[300px] overflow-hidden rounded-xl bg-quaternary">
+		<div className="w-full max-w-75 overflow-hidden rounded-xl bg-quaternary">
 			<p className="bg-primary px-4 py-2 text-xs font-semibold text-quaternary">Concepto</p>
 			<p className="px-4 py-3 text-sm text-primary">Café</p>
 			<p className="mx-4 mb-4 rounded-lg bg-quaternary px-3 py-2 text-sm text-secondary">
@@ -75,13 +75,13 @@ export const color = {
 		</div>
 	),
 	"status-layers": () => (
-		<div className="flex w-full max-w-[300px] items-center gap-3 rounded-xl bg-error-primary p-4">
+		<div className="flex w-full max-w-75 items-center gap-3 rounded-xl bg-error-primary p-4">
 			<span className="size-2.5 flex-none rounded-full bg-error-solid" />
 			<p className="text-sm font-semibold text-error-primary">Recibo vencido</p>
 		</div>
 	),
 	"status-one-layer": () => (
-		<div className="w-full max-w-[300px] rounded-xl bg-error-solid p-4">
+		<div className="w-full max-w-75 rounded-xl bg-error-solid p-4">
 			<p className="text-sm font-semibold text-error-primary">Recibo vencido</p>
 		</div>
 	),

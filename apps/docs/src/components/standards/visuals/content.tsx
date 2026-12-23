@@ -50,7 +50,7 @@ export const content = {
 		</Button>
 	),
 	"error-with-fix": () => (
-		<div className="w-full max-w-[300px]">
+		<div className="w-full max-w-75">
 			<Input
 				label="Correo"
 				defaultValue="hola@pecunia"
@@ -59,7 +59,7 @@ export const content = {
 		</div>
 	),
 	"error-code": () => (
-		<div className="w-full max-w-[300px]">
+		<div className="w-full max-w-75">
 			<Input label="Correo" defaultValue="hola@pecunia" error="Error 422" />
 		</div>
 	),

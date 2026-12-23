@@ -25,10 +25,10 @@ const count = (n: number) => `${n} ${n === 1 ? "componente" : "componentes"}.`;
 // Los de Stream comparten nombres con los avisos de aplicación («Alertas»): se leen con su sección delante
 const groups = COMPONENT_GROUPS.map((g) => ({
 	...g,
-	title: g.section === "stream" ? `Stream: ${g.label}` : g.label,
+	title: g.stream ? `Stream: ${g.label}` : g.label,
 	summary: `${g.description} ${count(g.components.length)}`,
 }));
-const streamGroups = groups.filter((g) => g.section === "stream");
+const streamGroups = groups.filter((g) => g.stream);
 const streamCount = streamGroups.reduce((n, g) => n + g.components.length, 0);
 // Las tres primeras cards, las que antes se ven, no son perezosas: una de ellas suele ser el LCP
 const eagerSet = new Set((COMPONENT_GROUPS[0]?.components ?? []).slice(0, 3));
@@ -58,7 +58,7 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 				} de aplicación y {streamCount} de Stream, que van siempre en oscuro.
 			</Fragment>
 			<div class="flex flex-wrap items-end gap-3 noscript:hidden">
-				<div class="w-full max-w-[520px] min-w-0 sm:w-auto sm:min-w-[260px] sm:flex-1" data-index-search>
+				<div class="w-full max-w-130 min-w-0 sm:w-auto sm:min-w-65 sm:flex-1" data-index-search>
 					<Input
 						id="buscar-componente"
 						label="Buscar por nombre o por lo que hace"

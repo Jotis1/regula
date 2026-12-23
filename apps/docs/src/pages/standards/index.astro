@@ -30,7 +30,7 @@ const levelColor = { must: "brand", should: "warning", may: "gray" } as const;
 		<div class="flex flex-col gap-12">
 			{
 				areas.map((area) => (
-					<section aria-labelledby={`area-${area.slug}`} class="flex max-w-[720px] flex-col gap-4">
+					<section aria-labelledby={`area-${area.slug}`} class="flex max-w-paragraph flex-col gap-4">
 						<div id={`area-${area.slug}`}>
 							<SectionTitle title={area.title} description={area.description} />
 						</div>

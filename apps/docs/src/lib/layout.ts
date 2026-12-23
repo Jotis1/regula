@@ -6,7 +6,7 @@
  * `not-prose`) van al ancho del contenido.
  */
 export const PAGE_BODY =
-	"prose min-w-0 max-w-none flex-1 prose-headings:max-w-[720px] prose-ol:max-w-[720px] prose-p:max-w-[720px] prose-ul:max-w-[720px]";
+	"prose min-w-0 max-w-none flex-1 prose-headings:max-w-paragraph prose-ol:max-w-paragraph prose-p:max-w-paragraph prose-ul:max-w-paragraph";
 
 /** La página de componente reparte sus secciones en columna, a 56 px una de otra. */
 export const PAGE_SECTIONS = `${PAGE_BODY} flex flex-col gap-14`;

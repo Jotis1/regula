@@ -46,7 +46,7 @@ export const backgrounds = {
 		</div>
 	),
 	"strokes-at-work": () => (
-		<dl className="flex w-full max-w-[280px] flex-col gap-2 text-sm text-primary">
+		<dl className="flex w-full max-w-70 flex-col gap-2 text-sm text-primary">
 			{rows.map(([name, amount]) => (
 				<div key={name} className="flex items-center justify-between">
 					<dt>
