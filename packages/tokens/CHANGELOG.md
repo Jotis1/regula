@@ -1,5 +1,11 @@
 # @jotis-me/tokens
 
+## 0.15.0
+
+### Patch Changes
+
+- 4e96fc8: `tokens.json` nombra en `type.fonts` el fichero de Bricolage Grotesque que el paquete publica de verdad, `fonts/BricolageGrotesque-Variable-latin.woff2`.
+
 ## 0.14.1
 
 ### Patch Changes

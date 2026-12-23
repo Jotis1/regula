@@ -1,5 +1,11 @@
 # @jotis-me/icons
 
+## 0.15.0
+
+### Patch Changes
+
+- 44e64f9: El generador de assets usa un solo ayudante para los nombres. Lo publicado no cambia.
+
 ## 0.14.1
 
 No changes in this release.
