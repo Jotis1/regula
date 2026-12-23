@@ -20,7 +20,6 @@ export const avisosYCarga: Record<string, Start> = {
 			description: "Revisa la conexión con el banco.",
 			actions: "Reintentar y ver más",
 		},
-		wide: true,
 	},
 	Notification: {
 		props: { title: "Pago registrado", description: "Has añadido 42,50 € a Suscripciones." },
@@ -87,7 +86,6 @@ export const avisosYCarga: Record<string, Start> = {
 			description: "Ahora con presupuestos compartidos.",
 			actions: "Ver novedades",
 		},
-		wide: true,
 	},
 	EmptyState: {
 		props: {
@@ -95,7 +93,6 @@ export const avisosYCarga: Record<string, Start> = {
 			description: "Ningún movimiento coincide con «León».",
 			actions: "Limpiar filtros",
 		},
-		wide: true,
 		// Los pies son frases de la ficha (content/components/empty-state.md), letra a letra
 		examples: [
 			{
@@ -165,6 +162,5 @@ export const avisosYCarga: Record<string, Start> = {
 	},
 	ProgressSteps: {
 		props: { steps: PASOS, current: 1, "aria-label": "Alta" },
-		wide: true,
 	},
 };

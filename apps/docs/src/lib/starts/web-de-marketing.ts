@@ -12,7 +12,6 @@ const PREGUNTAS = [
 export const webDeMarketing: Record<string, Start> = {
 	MarketingNav: {
 		props: { items: "Con menús", brand: "Regula", actions: "Entrar y empezar", previewItem: "Producto" },
-		wide: true,
 	},
 	Footer: {
 		props: {
@@ -44,7 +43,6 @@ export const webDeMarketing: Record<string, Start> = {
 				{ label: "Cookies", href: "#" },
 			],
 		},
-		wide: true,
 	},
 	BlogPostCard: {
 		props: {
@@ -73,7 +71,6 @@ export const webDeMarketing: Record<string, Start> = {
 			features: PLAN,
 			actions: "Empezar y comparar",
 		},
-		wide: true,
 	},
 	JobPostCard: {
 		props: {
@@ -88,7 +85,6 @@ export const webDeMarketing: Record<string, Start> = {
 	},
 	Accordion: {
 		props: { items: PREGUNTAS, defaultExpanded: ["a"] },
-		wide: true,
 	},
 	TeamMemberCard: {
 		props: {

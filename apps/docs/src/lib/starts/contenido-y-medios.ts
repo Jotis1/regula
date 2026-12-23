@@ -11,7 +11,6 @@ export const contenidoYMedios: Record<string, Start> = {
 	},
 	CodeSnippet: {
 		props: { language: "bash", code: "bun add @jotis-me/react" },
-		wide: true,
 		tweaks: {
 			highlight: {
 				kind: "content",
@@ -24,7 +23,6 @@ export const contenidoYMedios: Record<string, Start> = {
 	},
 	Carousel: {
 		props: { slides: "Tres diapositivas" },
-		wide: true,
 	},
 	CompareSlider: {
 		props: {
@@ -34,6 +32,5 @@ export const contenidoYMedios: Record<string, Start> = {
 			beforeLabel: "Oscuro",
 			afterLabel: "Claro",
 		},
-		wide: true,
 	},
 };

@@ -143,7 +143,7 @@ function Countdown({
 
 /**
  * Aviso de ancho de página o flotante para anunciar algo a toda la app: novedades, mantenimiento, captación de
- * correo, cuenta atrás. Uno a la vez. En móvil se apila y oculta el icono.
+ * correo, cuenta atrás. Uno a la vez. En poco espacio se apila y oculta el icono.
  */
 export function Banner({
 	title,
@@ -171,7 +171,8 @@ export function Banner({
 		<section
 			aria-label={rest["aria-label"] ?? (typeof title === "string" ? title : m.notice)}
 			className={cx(
-				"font-body",
+				// It stacks by the width it has, not by the window's
+				"@container w-full font-body",
 				brand ? "bg-brand-section_subtle" : "bg-secondary",
 				layout === "floating"
 					? cx(
@@ -188,9 +189,9 @@ export function Banner({
 		>
 			<div
 				className={cx(
-					"relative flex items-center gap-4 max-[720px]:flex-wrap",
-					// En móvil el banner se apila (el estrecho conserva su relleno y su X centrada, como en la guía)
-					!slim && "max-[720px]:p-4",
+					"relative flex items-center gap-4 @max-[720px]:flex-wrap",
+					// En poco espacio el banner se apila (el estrecho conserva su relleno y su X centrada, como en la guía)
+					!slim && "@max-[720px]:p-4",
 					layout === "full"
 						? "mx-auto max-w-[var(--container-max-width-desktop)] px-8 py-3"
 						: "p-3",
@@ -203,12 +204,12 @@ export function Banner({
 						variant={brand ? "light" : "modern"}
 						size="lg"
 						color={brand ? "brand" : "gray"}
-						className="max-[720px]:hidden"
+						className="@max-[720px]:hidden"
 					/>
 				) : null}
 				<div
 					className={cx(
-						"flex min-w-0 flex-wrap gap-x-1.5 text-sm max-[720px]:basis-[calc(100%-48px)]",
+						"flex min-w-0 flex-wrap gap-x-1.5 text-sm @max-[720px]:basis-[calc(100%-48px)]",
 						slim ? "flex-initial" : "flex-1",
 					)}
 				>
@@ -224,7 +225,7 @@ export function Banner({
 				{countdown ? <Countdown labels={labels} to={countdown} now={now} brand={brand} /> : null}
 				{mail ? (
 					<form
-						className="flex w-[360px] max-w-full shrink-0 flex-wrap gap-3 max-[720px]:w-full"
+						className="flex w-[360px] max-w-full shrink-0 flex-wrap gap-3 @max-[720px]:w-full"
 						onSubmit={(e) => {
 							e.preventDefault();
 							mail.onSubmit?.(value);
@@ -255,7 +256,7 @@ export function Banner({
 						) : null}
 					</form>
 				) : null}
-				{actions ? <div className="flex shrink-0 gap-3 max-[720px]:w-full">{actions}</div> : null}
+				{actions ? <div className="flex shrink-0 gap-3 @max-[720px]:w-full">{actions}</div> : null}
 				{onClose ? (
 					<CloseButton
 						label={closeLabel ?? m.closeNotice}
@@ -264,7 +265,7 @@ export function Banner({
 							"shrink-0",
 							slim
 								? "absolute top-1/2 right-2 -translate-y-1/2"
-								: "max-[720px]:absolute max-[720px]:top-2 max-[720px]:right-2",
+								: "@max-[720px]:absolute @max-[720px]:top-2 @max-[720px]:right-2",
 							brand &&
 								"text-tertiary_on-brand hover:bg-fg-white/10 hover:text-primary_on-brand",
 						)}

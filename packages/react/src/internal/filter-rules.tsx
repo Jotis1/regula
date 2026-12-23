@@ -6,7 +6,7 @@ import { Plus, XClose } from "@untitledui/icons";
 import { Button } from "../components/Button.js";
 import { MultiSelect, type MultiSelectOption } from "../components/MultiSelect.js";
 import { cx } from "./cx.js";
-import { NativeSelect } from "./native-select.js";
+import { OptionSelect } from "./option-select.js";
 
 export interface FilterField {
 	value: string;
@@ -106,10 +106,12 @@ function RuleRow({
 	onRemove: () => void;
 }) {
 	const field = fields.find((f) => f.value === rule.field);
-	const width = layout === "row" ? "w-40 shrink" : "flex-1";
+	const width = layout === "row" ? "w-40 min-w-0 shrink" : "min-w-0 flex-1";
 	const fieldSelect = (
-		<NativeSelect
-			label={t.field(n)}
+		<OptionSelect
+			variant="field"
+			size="sm"
+			aria-label={t.field(n)}
 			value={rule.field}
 			placeholder={t.selectField}
 			options={fields}
@@ -117,16 +119,16 @@ function RuleRow({
 			onChange={(v) =>
 				onPatch({ field: v, value: fields.find((f) => f.value === v)?.options ? [] : "" })
 			}
-			className={width}
 		/>
 	);
 	const operatorSelect = (
-		<NativeSelect
-			label={t.operator(n)}
+		<OptionSelect
+			variant="field"
+			size="sm"
+			aria-label={t.operator(n)}
 			value={rule.operator}
 			options={operators}
 			onChange={(v) => onPatch({ operator: v })}
-			className={width}
 		/>
 	);
 	const valueField = field?.options ? (
@@ -170,8 +172,8 @@ function RuleRow({
 	return layout === "row" ? (
 		<li className="flex items-center gap-1">
 			<div className="flex min-w-0 flex-1 items-center gap-3">
-				{fieldSelect}
-				{operatorSelect}
+				<div className={width}>{fieldSelect}</div>
+				<div className={width}>{operatorSelect}</div>
 				{valueField}
 			</div>
 			{remove}
@@ -179,8 +181,8 @@ function RuleRow({
 	) : (
 		<li className="flex flex-col gap-3">
 			<div className="flex gap-3 pr-10">
-				{fieldSelect}
-				{operatorSelect}
+				<div className={width}>{fieldSelect}</div>
+				<div className={width}>{operatorSelect}</div>
 			</div>
 			<div className="flex items-center gap-1">
 				{valueField}

@@ -120,13 +120,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 				code: '[\n\t{\n\t\ttitle: "10 usuarios",\n\t\tdescription: "Hasta 10 personas en el equipo.",\n\t},\n\t{ title: "20 GB", description: "20 GB por persona." },\n]',
 			},
 		],
-		file: [
-			{
-				label: "Recibo",
-				value: { name: "Recibo_enero_2027.pdf", size: "200 KB" },
-				code: '{ name: "Recibo_enero_2027.pdf", size: "200 KB" }',
-			},
-		],
 		payment: [
 			{
 				label: "Método de pago",
@@ -169,13 +162,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 		],
 	},
 	Message: {
-		file: [
-			{
-				label: "Con archivo",
-				value: { name: "Presupuesto.pdf", size: "240 KB" },
-				code: '{ name: "Presupuesto.pdf", size: "240 KB" }',
-			},
-		],
 		reactions: [
 			{
 				label: "Con reacciones",

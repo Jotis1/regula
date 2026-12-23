@@ -16,7 +16,7 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 - `card-advanced`: cuadro de página, filas por página (10, 25, 50 y 100 si no pasas `pageSizes`), primera y última; `align` `left` o `center`.
 - `card-button-group`: todo en una barra con borde; `align` `left` o `right`.
 
-**Forma y móvil.** `shape="circle"` redondea los números. En móvil (por debajo de `md`) los botones quedan solo con el icono (su nombre sigue ahí para lectores de pantalla) y los números se sustituyen por «Página N de T». Sin `type` ni `shape` el componente es el de siempre y no cambia en móvil.
+**Forma y poco ancho.** `shape="circle"` redondea los números. Si su contenedor mide menos de 576 px, los botones quedan solo con el icono (su nombre sigue ahí para lectores de pantalla) y los números se sustituyen por «Página N de T».
 
 **Accesibilidad.** Va en un `<nav>` llamado "Paginación"; la página actual lleva `aria-current="page"` y cada número se anuncia como "Página N". Anterior se desactiva en la primera y Siguiente en la última. Pulsar la página actual no avisa.
 

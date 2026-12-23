@@ -262,9 +262,12 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 	};
 
 	const { start } = playground;
+	// The box has the width of the canvas, as a container in an app does: a component with `w-full` needs it from someone.
+	// What fits its content is centered: `text-center` for inline boxes and auto margins for the rest, with `:where` so the
+	// classes of the component win.
 	const stage = (
 		<div
-			className={`relative ${start.wide || start.fill ? "w-full" : "max-w-full"}`}
+			className="relative w-full text-center [:where(&>*)]:mx-auto [:where(&>*)]:text-start"
 			style={start.fill ? { height: start.fill } : undefined}
 		>
 			<Component key={mountKey} {...props}>

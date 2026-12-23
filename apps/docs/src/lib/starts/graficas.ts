@@ -13,7 +13,6 @@ export const graficas: Record<string, Start> = {
 				{ name: "Presupuesto", data: [1100, 1200, 1200] },
 			],
 		},
-		wide: true,
 	},
 	BarChart: {
 		props: {
@@ -24,7 +23,6 @@ export const graficas: Record<string, Start> = {
 				{ name: "Ocio", data: [190, 170, 210] },
 			],
 		},
-		wide: true,
 	},
 	PieChart: {
 		props: {

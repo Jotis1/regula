@@ -158,10 +158,8 @@ describe("FilterBar: los ocho tipos", () => {
 				onClear={() => {}}
 			/>,
 		);
-		await userEvent.selectOptions(
-			screen.getByRole("combobox", { name: "Operador del filtro 1" }),
-			"contiene",
-		);
+		await userEvent.click(screen.getByRole("button", { name: /Operador del filtro 1/ }));
+		await userEvent.click(await screen.findByRole("option", { name: /contiene/i }));
 		expect(onConditionsChange).toHaveBeenLastCalledWith([
 			{ field: "estado", operator: "contiene", value: "" },
 		]);

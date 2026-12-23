@@ -141,7 +141,6 @@ export const navegacion: Record<string, Start> = {
 				{ label: "Tareas", href: "#", badge: 8 },
 			],
 		},
-		wide: true,
 	},
 	CommandMenu: {
 		props: {
@@ -267,6 +266,5 @@ export const navegacion: Record<string, Start> = {
 			],
 			defaultSegment: "todo",
 		},
-		wide: true,
 	},
 };

@@ -10,7 +10,7 @@ astroNote: "La cuenta atrás, el formulario de correo y `onClose` necesitan Java
 
 **Visual.** `default`: `bg-secondary`, borde `border-secondary_alt`, título `text-secondary` semibold 14, apoyo `text-tertiary`. `brand`: `bg-brand-section_subtle`, borde `border-brand_alt`, título `text-primary_on-brand`, apoyo `text-tertiary_on-brand`. Flotante con `radius-xl` y `shadow-lg`, padding 12; `full` pegado al borde superior, sin radio.
 
-**Reglas.** Uno a la vez ([CMP-003](/standards/components/#cmp-003)). Siempre descartable salvo que el aviso bloquee algo de verdad. Para un problema dentro de una vista, `Alert`; para una invitación dentro de la página, `InlineCTA`. En móvil (hasta 720px) el banner se apila y oculta el icono.
+**Reglas.** Uno a la vez ([CMP-003](/standards/components/#cmp-003)). Siempre descartable salvo que el aviso bloquee algo de verdad. Para un problema dentro de una vista, `Alert`; para una invitación dentro de la página, `InlineCTA`. Si su contenedor mide menos de 720 px, el banner se apila y oculta el icono.
 
 **El icono.** La ficha de la guía dice 40px `modern`, pero sus vistas previas lo pintan a 48px y con `light` en el tema de marca. Aquí se sigue a las vistas previas.
 

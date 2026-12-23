@@ -76,8 +76,6 @@ export interface Start {
 	props?: Record<string, unknown>;
 	/** Texto entre las etiquetas. */
 	children?: string;
-	/** A todo el ancho del lienzo (lo que mide su contenedor, como StreamScene). */
-	wide?: boolean;
 	/**
 	 * Alto del marco, en px, para los componentes que llenan a su padre (`absolute inset-0`, como BackgroundPattern):
 	 * sin él, su padre no mide nada y no se ven. Con marco, el playground no pone su rejilla de fondo.

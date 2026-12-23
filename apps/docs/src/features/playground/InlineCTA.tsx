@@ -1,11 +1,23 @@
 // InlineCTA en el ejemplo interactivo (un fichero por componente: design D4): las acciones y la imagen son nodos, que
 // se eligen entre opciones preparadas.
 import { Button } from "@jotis-me/react";
+import { FileIcon } from "@untitledui/file-icons";
 import type { Tweak } from "../../lib/playground";
 
 export { InlineCTA as Component } from "@jotis-me/react";
 
 export const tweaks: Record<string, Tweak> = {
+	file: {
+		kind: "content",
+		options: [
+			{
+				label: "Recibo",
+				value: { name: "Recibo_enero_2027.pdf", size: "200 KB", icon: <FileIcon type="pdf" /> },
+				code: '{ name: "Recibo_enero_2027.pdf", size: "200 KB", icon: <FileIcon type="pdf" /> }',
+				imports: { "@untitledui/file-icons": ["FileIcon"] },
+			},
+		],
+	},
 	actions: {
 		kind: "content",
 		options: [

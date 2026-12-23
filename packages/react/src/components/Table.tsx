@@ -1,13 +1,14 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ChevronDown, DotsVertical, File04 } from "@untitledui/icons";
+import { ArrowDown, ArrowUp, DotsVertical, File04 } from "@untitledui/icons";
 import { type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
+import { OptionSelect } from "../internal/option-select.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { AvatarGroup } from "./AvatarGroup.js";
-import { Badge, type BadgeColor, COLOR } from "./Badge.js";
+import { Badge, type BadgeColor } from "./Badge.js";
 import { Button } from "./Button.js";
 import { Checkbox } from "./Checkbox.js";
 import { HelpIcon } from "./HelpIcon.js";
@@ -239,7 +240,8 @@ function Card({
 	return (
 		<div
 			className={cx(
-				"overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]",
+				// The border goes over the content: the background of the header would cover it at the sides
+				"relative overflow-hidden rounded-xl bg-primary font-body shadow-xs after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-secondary)] after:content-['']",
 				className,
 			)}
 		>
@@ -400,40 +402,20 @@ function CellSelect({ cell }: { cell: TableCellSelect }) {
 		setGiven(cell.value);
 		setValue(cell.value);
 	}
-	const current = cell.options.find((o) => o.value === value);
 	return (
-		<span className="relative inline-flex w-full max-w-60 items-center">
-			{current?.dot ? (
-				<span
-					aria-hidden="true"
-					className={cx(
-						"pointer-events-none absolute left-3 size-2 rounded-full",
-						COLOR[current.dot].dot,
-					)}
-				/>
-			) : null}
-			<select
+		<div className="w-full max-w-60">
+			<OptionSelect
+				variant="field"
+				size="sm"
 				aria-label={cell.label}
 				value={value}
-				onChange={(e) => {
-					setValue(e.target.value);
-					cell.onChange?.(e.target.value);
+				options={cell.options}
+				onChange={(v) => {
+					setValue(v);
+					cell.onChange?.(v);
 				}}
-				className={cx(
-					"h-9 w-full cursor-pointer appearance-none rounded-lg border-0 bg-primary pr-8 font-body text-sm pointer-coarse:text-md/5 font-medium text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none",
-					current?.dot ? "pl-7" : "pl-3",
-				)}
-			>
-				{cell.options.map((o) => (
-					<option key={o.value} value={o.value}>
-						{o.label}
-					</option>
-				))}
-			</select>
-			<span className="pointer-events-none absolute right-2.5 flex text-fg-quaternary">
-				<ChevronDown size={16} />
-			</span>
-		</span>
+			/>
+		</div>
 	);
 }
 

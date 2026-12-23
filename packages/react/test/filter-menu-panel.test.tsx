@@ -48,10 +48,8 @@ describe("FilterMenu", () => {
 		const dialog = await screen.findByRole("dialog", { name: "Filtros" });
 		expect(within(dialog).getByText("No hay filtros")).toBeTruthy();
 		await userEvent.click(within(dialog).getByRole("button", { name: "Añadir filtro" }));
-		await userEvent.selectOptions(
-			within(dialog).getByRole("combobox", { name: "Campo del filtro 1" }),
-			"status",
-		);
+		await userEvent.click(within(dialog).getByRole("button", { name: /Campo del filtro 1/ }));
+		await userEvent.click(await screen.findByRole("option", { name: "Estado" }));
 		await userEvent.type(within(dialog).getByRole("textbox", { name: "Valor del filtro 1" }), "Activo");
 		// Una segunda fila a medias no se aplica
 		await userEvent.click(within(dialog).getByRole("button", { name: "Añadir filtro" }));

@@ -12,7 +12,7 @@ import {
 	Text,
 } from "react-aria-components";
 import { Avatar, type AvatarProps } from "../components/Avatar.js";
-import { COLOR, type StatusColor } from "../components/Badge.js";
+import { type BadgeColor, COLOR } from "../components/Badge.js";
 import { cx } from "./cx.js";
 import { addonClasses, controlClasses, type FieldSize } from "./field.js";
 import { type IconProp, iconSlot } from "./icon.js";
@@ -30,7 +30,7 @@ export type SelectOption =
 			/** Avatar delante (`xs`, 24px). */
 			avatar?: Pick<AvatarProps, "src" | "alt" | "initials">;
 			/** Punto de estado delante, del color indicado. */
-			dot?: StatusColor;
+			dot?: BadgeColor;
 			disabled?: boolean;
 			/** Texto para buscar por letra y para lectores si `label` no es texto. */
 			textValue?: string;
@@ -42,7 +42,7 @@ export interface Option {
 	supporting?: ReactNode;
 	icon?: IconProp;
 	avatar?: Pick<AvatarProps, "src" | "alt" | "initials">;
-	dot?: StatusColor;
+	dot?: BadgeColor;
 	disabled?: boolean;
 	textValue: string;
 }

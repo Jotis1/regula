@@ -5,7 +5,6 @@ export const estructuraDePagina: Record<string, Start> = {
 	Container: {
 		props: { as: "main" },
 		children: "El contenido de la página, alineado a la misma columna.",
-		wide: true,
 	},
 	PageHeader: {
 		props: {
@@ -13,17 +12,14 @@ export const estructuraDePagina: Record<string, Start> = {
 			description: "Controla lo que entra y lo que sale.",
 			actions: "Exportar y nuevo gasto",
 		},
-		wide: true,
 		// The example always paints an `<h2>` (its page has the `<h1>`): the control would not change anything
 		tweaks: { headingLevel: { kind: "hidden" } },
 	},
 	CardHeader: {
 		props: { title: "Suscripciones", badge: "12 activas", description: "Pagos recurrentes de este mes." },
-		wide: true,
 	},
 	SectionHeader: {
 		props: { title: "Contactos", description: "Personas y empresas con las que tratas." },
-		wide: true,
 	},
 	SectionLabel: {
 		props: {
@@ -34,16 +30,13 @@ export const estructuraDePagina: Record<string, Start> = {
 	},
 	ContentDivider: {
 		props: { label: "o continúa con" },
-		wide: true,
 	},
 	Disclosure: {
 		props: { title: "Iconos", defaultOpen: true },
 		children: "icon, iconLeading e iconTrailing.",
-		wide: true,
 	},
 	SectionFooter: {
 		props: { actions: "Cancelar y guardar" },
-		wide: true,
 	},
 	InlineCTA: {
 		props: {
@@ -52,7 +45,6 @@ export const estructuraDePagina: Record<string, Start> = {
 			description: "Hemos publicado los estados vacíos y las gráficas.",
 			actions: "Ahora no y novedades",
 		},
-		wide: true,
 	},
 	LinkCard: {
 		props: {
@@ -64,7 +56,6 @@ export const estructuraDePagina: Record<string, Start> = {
 	},
 	RegulaMessages: {
 		props: { messages: { previous: "Previous", next: "Next" }, children: "Pagination" },
-		wide: true,
 		tweaks: {
 			messages: {
 				kind: "content",
