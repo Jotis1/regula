@@ -9,6 +9,8 @@ async function preview(page: Page, slug: string) {
 	const el = page.locator("[data-playground-preview]").first();
 	await el.scrollIntoViewIfNeeded();
 	await hydrated(islandOf(el));
+	// The example is inside a Suspense: the island is hydrated before React confirms it, and a click in between is lost
+	await expect.poll(() => el.evaluate((e) => window.islandReady(e))).toBe(true);
 	return el;
 }
 const box = async (el: Locator) => {
