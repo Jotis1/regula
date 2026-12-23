@@ -19,9 +19,9 @@ rules:
               - caption: Un cambio con su propuesta antes del código
                 lang: bash
                 code: |-
-                    /opsx:propose add-chat-select-affordance
+                    /openspec-propose add-chat-select-affordance
                     # revisar la propuesta, el diseño, las specs y las tareas
-                    /opsx:apply add-chat-select-affordance
+                    /openspec-apply-change add-chat-select-affordance
           bad:
               - caption: Una prop nueva en un componente, sin ningún cambio de OpenSpec que la describa
                 lang: text
