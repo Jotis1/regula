@@ -1,6 +1,10 @@
 // `/components.json` (spec mcp-server): every component of the collection, with its props and both snippets.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+// biome-ignore lint/performance/noNamespaceImport: looks a tag up among every export of the module
+import * as logos from "@jotis-me/assets/logos";
+// biome-ignore lint/performance/noNamespaceImport: looks a tag up among every export of the module
+import * as react from "@jotis-me/react";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { type ComponentEntry, componentsJson } from "../src/lib/components-json";
@@ -31,6 +35,30 @@ const deps = {
 const json = componentsJson(entries, deps, "1.2.3", "https://regula.jotis.me/");
 
 describe("componentsJson", () => {
+	it("cada fragmento importa todo lo que pinta de @jotis-me/react y de @jotis-me/assets/logos", () => {
+		for (const c of json.components) {
+			const [imports = "", code = ""] = c.snippets.next.split("\n\n", 2);
+			const tags = new Set([...c.snippets.next.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1] as string));
+			expect(code).not.toBe("");
+			for (const tag of tags) {
+				if (tag in react)
+					expect(imports, `${c.name}: ${tag}`).toMatch(
+						new RegExp(`\\b${tag}\\b.* from "@jotis-me/react"`),
+					);
+				if (tag in logos)
+					expect(imports, `${c.name}: ${tag}`).toMatch(
+						new RegExp(`\\b${tag}\\b.* from "@jotis-me/assets/logos"`),
+					);
+			}
+			for (const name of /{ (.*) } from "@jotis-me\/assets\/logos"/.exec(imports)?.[1]?.split(", ") ??
+				[])
+				expect(logos, c.name).toHaveProperty(name);
+		}
+		expect(json.components.find((c) => c.name === "Modal")?.snippets.next).toMatch(
+			/import { Modal, .*\bButton\b/,
+		);
+	});
+
 	it("trae todos los componentes de la colección, con la versión", () => {
 		expect(json.version).toBe("1.2.3");
 		expect(json.components).toHaveLength(entries.length);
