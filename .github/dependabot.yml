@@ -7,10 +7,6 @@ updates:
       schedule:
           interval: weekly
       ignore:
-          # Con Playwright 1.65, Firefox se cuelga en los e2e de VerificationCodeInput; con 1.64 pasan. Se quita
-          # cuando salga una versión que lo arregle, junto al override de playwright-core del package.json raíz.
-          - dependency-name: "@playwright/test"
-            versions: ["1.65.x"]
           # Grouped, it also rewrites the `^6` of the workspaces whose tools need the JS API of TypeScript 6 (VER-010).
           # It is updated by hand.
           - dependency-name: typescript
