@@ -394,6 +394,12 @@ function Stars({ value, label }: { value: number; label: string }) {
 
 function CellSelect({ cell }: { cell: TableCellSelect }) {
 	const [value, setValue] = useState(cell.value);
+	// New rows bring a new value: reset during render, without an effect
+	const [given, setGiven] = useState(cell.value);
+	if (given !== cell.value) {
+		setGiven(cell.value);
+		setValue(cell.value);
+	}
 	const current = cell.options.find((o) => o.value === value);
 	return (
 		<span className="relative inline-flex w-full max-w-60 items-center">
