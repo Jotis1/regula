@@ -56,7 +56,8 @@ export function Checkbox({
 				{indeterminate ? (
 					<Minus size={markSize} strokeWidth={1.67} />
 				) : (
-					<span className="hidden group-has-[:checked]:inline-flex">
+					// Always in the flow: an empty box has another baseline and the line would jump when checking it
+					<span className="inline-flex opacity-0 group-has-[:checked]:opacity-100">
 						<Check size={markSize} strokeWidth={1.67} />
 					</span>
 				)}

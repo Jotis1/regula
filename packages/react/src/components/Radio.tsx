@@ -35,7 +35,8 @@ export function Radio({ label, hint, size = "sm", id: givenId, className, ...res
 					"peer-checked:bg-brand-solid peer-checked:shadow-none peer-focus-visible:shadow-focus-ring peer-disabled:opacity-50",
 				)}
 			>
-				<span className={cx(radioDot(size), "hidden group-has-[:checked]:block")} />
+				{/* Always in the flow: an empty box has another baseline and the line would jump when checking it */}
+				<span className={cx(radioDot(size), "opacity-0 group-has-[:checked]:opacity-100")} />
 			</span>
 			<ChoiceText label={label} hint={hint} size={size} className="peer-disabled:opacity-50" />
 		</label>
