@@ -120,11 +120,15 @@ La web SHALL ofrecer en la cabecera, en todos los anchos, un selector de tema co
 - **THEN** el selector del menú móvil tiene "Claro" elegido
 
 ### Requirement: La web sigue el propio sistema
-La web SHALL construirse con los paquetes del propio monorepo y cumplir las reglas de la guía: textos en castellano de España con tuteo, sin emojis y una acción principal por vista. Su estructura (cabecera, navegación lateral, menú móvil, pie y búsqueda), las secciones de la portada y las piezas de cada página SHALL montarse con componentes de `@jotis-me/react`, sin rehacer a mano lo que ya hace un componente del paquete. La navegación lateral SHALL ser `SidebarNav` con submenús nativos: HTML del servidor que funciona sin JavaScript. Si a un componente le falta algo para la web, SHALL ampliarse el componente. La cabecera SHALL mostrar el icono de app de Regula junto al nombre "Regula" en Bricolage Grotesque bold y SHALL ocupar todo el ancho de la ventana, con su marca alineada con la navegación lateral. El contenido y el pie SHALL medir como máximo el ancho del contenedor de la guía (`container-max-width-desktop`, 1280 px), centrados; la navegación lateral queda fuera de ese ancho, pegada al borde izquierdo.
+La web SHALL construirse con los paquetes del propio monorepo y cumplir las reglas de la guía: textos en castellano de España con tuteo, sin emojis y una acción principal por vista. Su estructura (cabecera, navegación lateral, menú móvil, pie y búsqueda), las secciones de la portada y las piezas de cada página SHALL montarse con componentes de `@jotis-me/react`, sin rehacer a mano lo que ya hace un componente del paquete. La navegación lateral SHALL ser `SidebarNav` con submenús nativos: HTML del servidor que funciona sin JavaScript. Si a un componente le falta algo para la web, SHALL ampliarse el componente. La cabecera, el pie y el menú móvil SHALL mostrar el icono de app de Regula junto a «jotis.me» en minúsculas y en Bricolage Grotesque bold, con «Regula» al lado como nombre de la app. La cabecera SHALL ocupar todo el ancho de la ventana, con su marca alineada con la navegación lateral. El contenido y el pie SHALL medir como máximo el ancho del contenedor de la guía (`container-max-width-desktop`, 1280 px), centrados; la navegación lateral queda fuera de ese ancho, pegada al borde izquierdo.
 
 #### Scenario: Cabecera
 - **WHEN** se abre cualquier página
-- **THEN** la cabecera muestra el icono de app de Regula (`Re`, tono `fuchsia`) y "Regula" en Bricolage Grotesque bold en `text-primary`
+- **THEN** la cabecera muestra el icono de app de Regula (`Re`, tono `fuchsia`), «jotis.me» en Bricolage Grotesque bold en `text-primary` y «Regula» a su lado
+
+#### Scenario: Marca en el pie y en el menú móvil
+- **WHEN** se mira el pie de cualquier página, o se abre el menú a 390 px
+- **THEN** la marca dice «jotis.me» en Bricolage Grotesque bold, igual que en la cabecera
 
 #### Scenario: Paquetes reales en el código
 - **WHEN** se revisa cualquier fragmento de código de la web
@@ -147,8 +151,8 @@ La web SHALL construirse con los paquetes del propio monorepo y cumplir las regl
 - **THEN** el contenido ocupa el ancho que deja la navegación lateral, sin desplazamiento horizontal de la página
 
 ### Requirement: Búsqueda y navegación
-La web SHALL tener en la cabecera las secciones Empezar, Componentes, Stream, Iconos y Normas. SHALL tener también:
-- una navegación lateral con filtro que enseña el árbol de la sección actual. En Componentes y Stream son los componentes agrupados por tipo; en Normas, el índice y las áreas;
+La web SHALL tener en la cabecera las secciones Empezar, Componentes, Iconos y Normas. Ningún tipo de componente SHALL tener sección propia: los del directo son grupos de Componentes. SHALL tener también:
+- una navegación lateral con filtro que enseña el árbol de la sección actual. En Componentes son los componentes agrupados por tipo; en Normas, el índice y las áreas;
 - una búsqueda global de páginas, tokens, iconos, componentes y normas, accesible con Ctrl+K / Cmd+K.
 
 La portada, las páginas de iconos y la 404 no SHALL llevar navegación lateral.
@@ -165,13 +169,17 @@ La portada, las páginas de iconos y la 404 no SHALL llevar navegación lateral.
 - **WHEN** se abre la página de `Button`
 - **THEN** la navegación lateral tiene abierto el grupo Acciones con `Button` marcado como página actual
 
+#### Scenario: Componente del directo
+- **WHEN** se abre la página de `StreamAlert`
+- **THEN** la sección actual de la cabecera es Componentes y la navegación lateral enseña todos los grupos de componentes, con el de `StreamAlert` abierto
+
 #### Scenario: Árbol de la sección
 - **WHEN** se abre la página de color
 - **THEN** la navegación lateral enseña las áreas de Normas, con Color como actual, y no enseña los grupos de componentes
 
 #### Scenario: Cabecera a 1024 px
 - **WHEN** se abre cualquier página a 1024 px de ancho
-- **THEN** las cinco secciones caben, la búsqueda es un botón de icono de 44 px a la vista y la página no se desplaza en horizontal
+- **THEN** las cuatro secciones caben, la búsqueda es un botón de icono de 44 px a la vista y la página no se desplaza en horizontal
 
 #### Scenario: Buscar una norma
 - **WHEN** el usuario pulsa Ctrl+K y escribe "NAM-001" o "dominio inverso"
@@ -200,7 +208,7 @@ Las páginas de la web SHALL pasar axe sin violaciones serias o críticas, SHALL
 - **THEN** el CI falla y nombra la página
 
 ### Requirement: Portada
-La portada SHALL presentar qué es Regula, llevar a la instalación como acción principal con el comando de Next.js y de Astro a la vista, abrir la búsqueda y enlazar a Normas, Componentes, Stream e Iconos con sus cifras reales, calculadas en el build. SHALL contar las cinco reglas como una historia por pasos sobre una pantalla de ejemplo hecha con componentes reales, que en móvil se recorre deslizando, y SHALL enseñar una pantalla de ejemplo en claro y en oscuro a la vez, con una línea que el usuario mueve entre los dos temas.
+La portada SHALL abrir con un titular centrado, sin antetítulo, una frase con las cifras reales de componentes, iconos y normas, calculadas en el build, y un campo de búsqueda como acción principal, que abre la búsqueda global. Debajo SHALL llevar a la instalación con el comando de Next.js y de Astro a la vista, y enlazar a Normas, Componentes e Iconos con sus cifras. SHALL contar las cinco reglas como una historia por pasos sobre una pantalla de ejemplo hecha con componentes reales, que en móvil se recorre deslizando, y SHALL enseñar una pantalla de ejemplo en claro y en oscuro a la vez, con una línea que el usuario mueve entre los dos temas. Ninguna sección de la portada SHALL llevar antetítulo.
 
 #### Scenario: Cifras reales
 - **WHEN** se abre la portada
@@ -217,6 +225,22 @@ La portada SHALL presentar qué es Regula, llevar a la instalación como acción
 #### Scenario: Claro y oscuro a la vez
 - **WHEN** se abre la portada con la web en oscuro y el usuario mueve la línea de «Así se ve» al 30 % con el teclado
 - **THEN** el 30 % izquierdo de la pantalla de ejemplo se ve en claro y el resto en oscuro
+
+#### Scenario: Primera pantalla
+- **WHEN** se abre la portada a 1440 por 900 px
+- **THEN** el titular, la frase y el campo de búsqueda están centrados y a la vista sin desplazar, y encima del titular no hay ningún texto
+
+#### Scenario: Sin antetítulos
+- **WHEN** se recorre la portada entera
+- **THEN** ningún título de sección lleva encima un texto pequeño que lo presente
+
+#### Scenario: Buscar desde la portada
+- **WHEN** el usuario pulsa el campo de búsqueda de la portada o una de las búsquedas frecuentes que hay debajo
+- **THEN** se abre la búsqueda global, con el término ya escrito en el segundo caso
+
+#### Scenario: Una acción principal
+- **WHEN** se cuentan los botones primarios de la primera pantalla de la portada
+- **THEN** no hay más de uno
 
 ### Requirement: Playground de componente
 La página de cada componente del catálogo SHALL ofrecer un ejemplo interactivo que pinta el componente real y su código para Next.js y Astro, actualizados al momento con cada cambio. En escritorio, el lienzo y el código SHALL ir a la izquierda y los controles a la derecha, con desplazamiento propio, de modo que el lienzo no salga de la vista al recorrer los controles. SHALL tener:
@@ -601,3 +625,37 @@ La página de un área con referencia SHALL enseñarla después de sus normas, y
 #### Scenario: Explorador de tokens
 - **WHEN** se abre `/standards/color/`
 - **THEN** tras las normas aparece el explorador de tokens, y el índice lleva a él
+
+### Requirement: Componentes vivos en la portada
+Alrededor del titular de la portada SHALL haber al menos diez tarjetas con componentes reales de `@jotis-me/react`, desenfocadas, y al menos dos SHALL ser del directo. Un puntero de muestra SHALL ir de una a otra usando su componente, y la tarjeta en uso SHALL verse nítida mientras dura. Las tarjetas no SHALL desplazarse. Lo que hace el puntero SHALL NOT anunciarse a un lector de pantalla ni recibir el foco del teclado.
+
+#### Scenario: El puntero usa un componente
+- **WHEN** el puntero de muestra llega a la tarjeta del interruptor
+- **THEN** la tarjeta se enfoca, el interruptor cambia de estado y, al irse el puntero, la tarjeta vuelve a desenfocarse
+
+#### Scenario: Ratón del usuario
+- **WHEN** el usuario pasa su ratón por encima de una tarjeta desenfocada
+- **THEN** esa tarjeta se ve nítida mientras el ratón está encima
+
+#### Scenario: Movimiento reducido
+- **WHEN** se abre la portada con `prefers-reduced-motion: reduce`
+- **THEN** no aparece el puntero de muestra y ningún componente cambia solo
+
+#### Scenario: Teclado y lector de pantalla
+- **WHEN** se recorre la portada con el tabulador o con un lector de pantalla
+- **THEN** el foco pasa de la cabecera al campo de búsqueda sin entrar en ninguna tarjeta, y las tarjetas no se leen
+
+#### Scenario: Sin JavaScript
+- **WHEN** se abre la portada con el JavaScript desactivado
+- **THEN** el titular, el campo de búsqueda y las tarjetas se ven, quietas, y los enlaces a las secciones funcionan
+
+### Requirement: Portada en pantallas estrechas
+Por debajo del ancho en el que las tarjetas caben alrededor del titular, la portada SHALL ponerlas debajo del campo de búsqueda, nítidas, en una columna que se desvanece al final, sin puntero de muestra. Los componentes SHALL seguir cambiando solos, salvo con movimiento reducido. El código de las tarjetas que no se ven SHALL NOT descargarse.
+
+#### Scenario: Portada a 390 px
+- **WHEN** se abre la portada a 390 px de ancho
+- **THEN** el titular y el campo de búsqueda van arriba, las tarjetas debajo en una columna, no hay puntero y la página no se desplaza en horizontal
+
+#### Scenario: Campo de búsqueda en un móvil
+- **WHEN** se toca el campo de búsqueda de la portada en un móvil
+- **THEN** se abre la búsqueda global y la página no se amplía

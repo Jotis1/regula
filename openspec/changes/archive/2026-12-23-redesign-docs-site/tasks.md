@@ -87,7 +87,7 @@
 
 - [x] 11.1 Pasar lint, typecheck, tests, `check:dev`, `check:ci`, `check:audit`, build y los e2e de la web, del artefacto y de los ejemplos; verificar que todo queda en verde
 - [ ] 11.2 Mirar la web entera en claro, oscuro y 390 px, con y sin movimiento reducido; verificar contra la maqueta aprobada y las especificaciones. Pendiente: ver 5.3
-- [ ] 11.3 Añadir los changesets que falten y abrir la PR con la lista de normas arregladas, lo que la auditoría deja fuera y por qué; verificar que el CI de la PR pasa
+- [x] 11.3 Añadir los changesets que falten y abrir la PR con la lista de normas arregladas, lo que la auditoría deja fuera y por qué; verificar que el CI de la PR pasa
 
 ## Workflow follow-up
 

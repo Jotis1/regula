@@ -180,7 +180,7 @@ La descripción de `list_standards` y su texto en `/start/mcp/` SHALL nombrar to
 
 #### Scenario: Todas las áreas en la descripción
 - **WHEN** el cliente pide `tools/list`
-- **THEN** la descripción de `list_standards` nombra las 28 áreas, de `naming` a `agents`, y `/start/mcp/` nombra las mismas
+- **THEN** la descripción de `list_standards` nombra las 27 áreas, de `naming` a `agents`, y `/start/mcp/` nombra las mismas
 
 #### Scenario: Área nueva
 - **WHEN** una PR añade un área a la guía

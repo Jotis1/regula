@@ -1,6 +1,14 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"ignoreCommand": "npx -y turbo@2.11.17 query affected --packages me.jotis.regula.docs --base \"$VERCEL_GIT_PREVIOUS_SHA\" --exit-code || exit 1",
+	"redirects": [
+		{
+			"source": "/components/:slug/composiciones/",
+			"destination": "/components/:slug/compositions/",
+			"permanent": true
+		},
+		{ "source": "/standards/stream/", "destination": "/standards/components/", "permanent": true }
+	],
 	"headers": [
 		{
 			"source": "/(.*)",

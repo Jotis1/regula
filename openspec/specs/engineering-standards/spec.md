@@ -1034,7 +1034,7 @@ El área de seguridad SHALL fijar, con nivel DEBE y para todos los proyectos, un
 - **THEN** vale una excepción con su motivo y su caducidad, como dice `SEC-002`
 
 ### Requirement: Áreas de diseño
-Las normas de diseño SHALL ser áreas de Normas, al mismo nivel que las demás: Contenido, Color, Tipografía, Espaciado, Sombras y estados, Iconografía, Fondos, Marca, Stream, Documentos y PDF, y Componentes. SHALL llevar los mismos campos que cualquier norma. Una regla que ya está en otra área SHALL NOT repetirse.
+Las normas de diseño SHALL ser áreas de Normas, al mismo nivel que las demás: Contenido, Color, Tipografía, Espaciado, Sombras y estados, Iconografía, Fondos, Marca, Documentos y PDF, y Componentes. SHALL llevar los mismos campos que cualquier norma. Una regla que ya está en otra área SHALL NOT repetirse. Un tipo de componente SHALL NOT tener un área propia: sus normas van en Componentes.
 
 #### Scenario: Una acción principal
 - **WHEN** se busca cuántos botones primarios admite una vista
@@ -1043,6 +1043,10 @@ Las normas de diseño SHALL ser áreas de Normas, al mismo nivel que las demás:
 #### Scenario: Regla que ya existía
 - **WHEN** se busca en el área de color el contraste mínimo del texto
 - **THEN** no hay una norma nueva, porque lo fija `ACC-005`
+
+#### Scenario: Normas del directo
+- **WHEN** un programa descarga `/standards.json`
+- **THEN** no hay un área `stream`, y las normas de lo que sale en un directo están en el área `components`
 
 ### Requirement: Ejemplos dibujados
 El ejemplo de una norma SHALL ser código o un dibujo hecho con componentes reales. Un dibujo SHALL llevar una frase que se entienda sin verlo. Los tests SHALL fallar si una norma nombra un dibujo que no existe o si un dibujo no lo usa ninguna norma.
@@ -1072,3 +1076,92 @@ Las normas `VER-005`, `VER-012`, `VER-013` y `SEO-006` SHALL decir que, antes de
 #### Scenario: Página movida después de la beta
 - **WHEN** una web que ya ha salido en beta hace lo mismo
 - **THEN** incumple `SEO-006`
+
+### Requirement: Área de componentes: borrados y vacíos
+El área de componentes SHALL fijar con nivel DEBE:
+- que un botón va en rojo solo cuando borrar es la acción principal (`CMP-004`);
+- que un estado vacío dice por qué lo está y qué hacer ahora, y que un fallo de carga no se presenta como un vacío (`CMP-005`).
+
+#### Scenario: Borrar como opción secundaria
+- **WHEN** una vista tiene «Guardar» como acción principal y también deja eliminar
+- **THEN** `CMP-004` pide que «Eliminar» sea un botón `secondary` sin rojo
+
+#### Scenario: Lista que no se ha podido cargar
+- **WHEN** falla la petición de una lista y la pantalla dice que no hay elementos
+- **THEN** incumple `CMP-005`
+
+### Requirement: Área de componentes: cargas y avisos
+El área de componentes SHALL fijar con nivel DEBE:
+- que la carga se enseña con `Skeleton`, `Spinner` o `ProgressBar` según se conozca su forma y se pueda medir (`CMP-006`);
+- que el resultado de una acción va en `Notification`, lo que hay que leer antes de seguir en `Alert` y lo que afecta a toda la app en `Banner` (`CMP-007`).
+
+#### Scenario: Importación larga
+- **WHEN** una importación tarda minutos y se sabe cuánto lleva
+- **THEN** `CMP-006` pide `ProgressBar`
+
+#### Scenario: Gasto guardado
+- **WHEN** se busca dónde avisar de que un gasto se ha guardado
+- **THEN** `CMP-007` dice que en una `Notification`
+
+### Requirement: Área de componentes: elecciones y modales
+El área de componentes SHALL fijar con nivel DEBERÍA:
+- qué control lleva cada tipo de elección (`CMP-008`);
+- que un modal se usa solo para una decisión o una tarea corta, y que el contenido largo va en `Slideout` o en una página (`CMP-009`).
+
+#### Scenario: Ajuste con efecto inmediato
+- **WHEN** se busca qué control enciende un ajuste sin botón de guardar
+- **THEN** `CMP-008` dice que `Toggle`
+
+### Requirement: Área de iconografía: significado y tamaño máximo
+El área de iconografía SHALL fijar:
+- con nivel DEBERÍA, que un icono acompaña al texto y va solo si se reconoce sin pensar o si falta sitio, con su nombre en un tooltip (`ICN-004`);
+- con nivel DEBE, que cada acción lleva el icono que la gente ya conoce, y siempre el mismo (`ICN-005`);
+- con nivel DEBE, que un icono de línea no pasa de 24 px y que, para darle presencia, va en `FeaturedIcon` (`ICN-006`).
+
+#### Scenario: Icono grande en una bienvenida
+- **WHEN** una pantalla pinta un icono de línea a 48 px
+- **THEN** incumple `ICN-006`, que ofrece `FeaturedIcon`
+
+### Requirement: Área de accesibilidad: tamaño al escribir
+El área de accesibilidad SHALL fijar con nivel DEBE que, en pantallas táctiles, lo que se escribe o se elige en un campo mide al menos 16 px (`ACC-009`). SHALL decir que los campos de `@jotis-me/react` ya lo cumplen.
+
+#### Scenario: Campo propio a 14 px
+- **WHEN** una app pinta un `input` propio con `text-sm` también en el móvil
+- **THEN** incumple `ACC-009`
+
+### Requirement: La página 404 como error
+La norma `CNT-006` SHALL decir que la página 404 también cuenta qué ha pasado y ofrece por dónde seguir.
+
+#### Scenario: Página 404 sin salida
+- **WHEN** una app enseña «Error 404» y nada más
+- **THEN** incumple `CNT-006`
+
+### Requirement: Normas del directo en Componentes
+Las cinco normas de lo que sale en un directo SHALL estar en el área de componentes con los IDs `CMP-010` a `CMP-014`, con el mismo nivel, enunciado, ejemplos y dibujos que tenían. Los IDs `STM-001` a `STM-005` SHALL NOT volver a usarse. Toda norma o texto de la guía que citaba un ID `STM` SHALL citar el nuevo.
+
+#### Scenario: Animaciones de un directo
+- **WHEN** se pide la norma `CMP-012`
+- **THEN** dice que en un directo solo se anima lo que aparece o se va, lo mismo que decía `STM-003`
+
+#### Scenario: ID retirado
+- **WHEN** se pide la norma `STM-003`
+- **THEN** no existe, y ninguna norma de la guía la cita
+
+### Requirement: Movimiento al presentar el producto
+`STA-003` SHALL seguir prohibiendo el movimiento de adorno y SHALL permitir, donde se presenta el producto (una portada, una página de presentación, una demo o un onboarding), componentes reales de muestra que se usan solos, con cuatro condiciones: no se desplazan, con movimiento reducido nada cambia solo, la muestra no recibe el foco ni se anuncia, y no compite con la acción principal. En una pantalla de trabajo SHALL NOT valer.
+
+#### Scenario: Portada con componentes que se usan solos
+- **WHEN** una portada enseña un interruptor de muestra que un puntero enciende y apaga, y lo deja quieto con movimiento reducido
+- **THEN** cumple `STA-003`
+
+#### Scenario: Demo en un onboarding
+- **WHEN** el primer paso de un onboarding enseña cómo se filtra una tabla con una muestra que se usa sola
+- **THEN** cumple `STA-003`
+
+#### Scenario: Pantalla de trabajo
+- **WHEN** la lista de gastos de una app lleva tarjetas que cambian solas
+- **THEN** incumple `STA-003`
+
+#### Scenario: Adorno que se desplaza
+- **WHEN** una portada lleva componentes que cruzan la pantalla de un lado a otro
+- **THEN** incumple `STA-003`
