@@ -325,7 +325,7 @@ export function MultiSelect({
 					</div>
 				) : null}
 			</div>
-			{name ? <input type="hidden" name={name} value={selected.join(",")} /> : null}
+			{name ? <input type="hidden" name={name} value={selected.join(",")} disabled={disabled} /> : null}
 		</FieldShell>
 	);
 }
