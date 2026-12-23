@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
@@ -37,16 +38,35 @@ const sitemap = {
 	},
 };
 
+// Astro hashes the scripts it bundles, not the `is:inline` ones: the hash of each comes from the file that holds it,
+// with the line ends the browser hashes. Without it the script only runs while it sits before the CSP <meta>.
+function inlineScriptHash(file) {
+	const source = readFileSync(new URL(file, import.meta.url), "utf8");
+	const script = /<script is:inline>([\s\S]*?)<\/script>/.exec(source)?.[1];
+	if (script === undefined) throw new Error(`${file} has no <script is:inline>`);
+	return `sha256-${createHash("sha256").update(script.replaceAll("\r\n", "\n")).digest("base64")}`;
+}
+
 export default defineConfig({
 	site: SITE,
 	// The compositions route used to be in Spanish; old links keep working (LNG-004)
-	redirects: { "/components/[slug]/composiciones": "/components/[slug]/compositions" },
+	redirects: {
+		"/components/[slug]/composiciones": "/components/[slug]/compositions",
+		"/standards/stream": "/standards/components",
+	},
 	adapter: onVercel ? (await import("@astrojs/vercel")).default() : undefined,
 	integrations: [react(), mdx(), sitemap, ...(onVercel ? [mcpRoute] : [])],
 	// SEC-012: cada página lleva su CSP en una <meta>, con los hashes de sus scripts y estilos. frame-ancestors no
 	// cabe en una <meta>: va como cabecera en vercel.json, con las demás cabeceras de seguridad.
 	security: {
 		csp: {
+			// The two scripts that set the theme before the first paint
+			scriptDirective: {
+				hashes: [
+					inlineScriptHash("./src/components/ThemeScript.astro"),
+					inlineScriptHash("./src/pages/visual/[name].astro"),
+				],
+			},
 			styleDirective: {
 				// Los atributos `style=` que React pinta en el servidor (ancho de una barra, color de una muestra). Solo
 				// en `style-src-attr`, que no ejecuta código: `script-src` no lleva nunca `unsafe-inline`.
