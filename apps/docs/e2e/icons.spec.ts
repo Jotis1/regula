@@ -111,6 +111,13 @@ test("sin resultados lo dice", async ({ page }) => {
 	await expect(page.locator("[data-item]")).toHaveCount(96);
 });
 
+test("/icons/flags/?icon=es abre la galería de banderas con España filtrada y elegida", async ({ page }) => {
+	await page.goto("/icons/flags/?icon=es");
+	await hydrated(page.locator("astro-island").filter({ has: page.locator("#flag-search") }));
+	await expect(page.locator("#flag-search")).toHaveValue("España");
+	await expect(page.locator('[data-item="es"] button')).toHaveAttribute("aria-pressed", "true");
+});
+
 test("cambiar de set: desde /icons/, «Banderas» abre /icons/flags/ y la navegación la marca como actual", async ({
 	page,
 }) => {
