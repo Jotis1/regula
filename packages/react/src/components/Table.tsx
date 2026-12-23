@@ -473,7 +473,7 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 			return (
 				<span className="flex items-center gap-3">
 					<span className="flex size-10 flex-none items-center justify-center [&_svg]:size-10">
-						{v.icon ?? <File04 size={32} />}
+						{v.icon ?? <File04 size={24} />}
 					</span>
 					<span className="flex min-w-0 flex-col">
 						<span className="font-medium whitespace-nowrap text-primary">{v.name}</span>

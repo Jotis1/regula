@@ -269,7 +269,7 @@ function TypedInlineCTA({
 				>
 					<div className="flex min-w-0 flex-1 items-center gap-3">
 						<span className="flex size-10 flex-none items-center justify-center [&_svg]:size-10">
-							{file.icon ?? <File04 size={32} />}
+							{file.icon ?? <File04 size={24} />}
 						</span>
 						<span className="flex min-w-0 flex-col text-sm">
 							<span className="truncate font-medium text-secondary">{file.name}</span>

@@ -163,7 +163,7 @@ export function VideoPlayer({ src, poster, duration = 0, size, labels, className
 					onClick={toggle}
 					className="absolute top-1/2 left-1/2 -mt-8 -ml-8 inline-flex size-16 cursor-pointer items-center justify-center rounded-full border-0 bg-[#ffffff4d] text-[#ffffff] [backdrop-filter:var(--backdrop-blur-lg)]"
 				>
-					<Play size={28} />
+					<Play size={24} />
 				</button>
 			)}
 			{size ? (
