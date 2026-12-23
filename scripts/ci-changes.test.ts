@@ -5,22 +5,29 @@ import { join } from "node:path";
 import { changedFiles, isSkippable, needsCode } from "./ci-changes";
 
 describe("ci-changes", () => {
-	it("skips a change that only touches OpenSpec", () => {
-		expect(needsCode(["openspec/changes/x/tasks.md", "openspec/specs/docs-site/spec.md"])).toBe(false);
+	it("skips a change that only touches archived OpenSpec changes", () => {
+		expect(needsCode(["openspec/changes/archive/2026-01-01-x/tasks.md"])).toBe(false);
 	});
 
-	it("skips a change that only touches OpenSpec, .claude commands and .claude skills", () => {
-		expect(needsCode(["openspec/changes/x/proposal.md", ".claude/skills/a/SKILL.md"])).toBe(false);
+	it("checks live OpenSpec files: check:dev reads their typography (LNG-005)", () => {
+		expect(needsCode(["openspec/changes/x/tasks.md"])).toBe(true);
+		expect(needsCode(["openspec/specs/docs-site/spec.md"])).toBe(true);
+	});
+
+	it("skips a change that only touches archived OpenSpec, .claude commands and .claude skills", () => {
+		expect(needsCode(["openspec/changes/archive/x/proposal.md", ".claude/skills/a/SKILL.md"])).toBe(
+			false,
+		);
 		expect(needsCode([".claude/commands/opsx/apply.md"])).toBe(false);
 	});
 
 	it("checks everything when the shared agent configuration changes (AGT-006)", () => {
 		expect(needsCode([".claude/settings.json"])).toBe(true);
-		expect(needsCode(["openspec/changes/x/tasks.md", ".claude/settings.json"])).toBe(true);
+		expect(needsCode(["openspec/changes/archive/x/tasks.md", ".claude/settings.json"])).toBe(true);
 	});
 
 	it("checks everything when the CI changes too", () => {
-		expect(needsCode(["openspec/changes/x/tasks.md", ".github/workflows/ci.yml"])).toBe(true);
+		expect(needsCode(["openspec/changes/archive/x/tasks.md", ".github/workflows/ci.yml"])).toBe(true);
 	});
 
 	it("checks everything for root files that the jobs use", () => {
@@ -35,8 +42,8 @@ describe("ci-changes", () => {
 
 	it("does not take a similar name for a skippable path", () => {
 		expect(isSkippable("openspec-notes.md")).toBe(false);
-		expect(isSkippable("apps/docs/openspec/x.md")).toBe(false);
-		expect(isSkippable("openspec/specs/mcp-server/spec.md")).toBe(true);
+		expect(isSkippable("apps/docs/openspec/changes/archive/x.md")).toBe(false);
+		expect(isSkippable("openspec/changes/archive/2026-01-01-x/specs/mcp-server/spec.md")).toBe(true);
 	});
 
 	it("gives null when there is nothing to compare with or git fails", () => {
@@ -67,9 +74,9 @@ describe("ci-changes", () => {
 		try {
 			git("init", "-q");
 			const start = commit("README.md");
-			const spec = commit("openspec/specs/x/spec.md");
+			const spec = commit("openspec/changes/archive/x/spec.md");
 			const turbo = commit("turbo.json");
-			expect(changedFiles(start, spec, dir)).toEqual(["openspec/specs/x/spec.md"]);
+			expect(changedFiles(start, spec, dir)).toEqual(["openspec/changes/archive/x/spec.md"]);
 			expect(needsCode(changedFiles(start, spec, dir))).toBe(false);
 			expect(needsCode(changedFiles(spec, turbo, dir))).toBe(true);
 		} finally {
