@@ -40,7 +40,7 @@ rules:
       appliesTo: all
       statement: >-
           Las dependencias se instalan con Bun y los scripts del repo se ejecutan con Bun. `packageManager` fija la versión
-          exacta (`bun@1.4.3`), el único lockfile es `bun.lock` y el CI instala la versión que dice `packageManager` con
+          exacta (`bun@1.5.0`), el único lockfile es `bun.lock` y el CI instala la versión que dice `packageManager` con
           `bun-version-file: package.json`.
       rationale: >-
           Cada gestor resuelve las versiones a su manera: con dos lockfiles, el repo instala una cosa en local y otra en el
@@ -50,7 +50,7 @@ rules:
               - caption: La versión exacta en el package.json y el CI que la lee
                 lang: yaml
                 code: |-
-                    # package.json: "packageManager": "bun@1.4.3"
+                    # package.json: "packageManager": "bun@1.5.0"
                     - uses: oven-sh/setup-bun@v2
                       with:
                           bun-version-file: package.json
@@ -58,7 +58,7 @@ rules:
               - caption: Un rango de versiones y dos lockfiles
                 lang: text
                 code: |-
-                    "packageManager": "bun@^1.4"
+                    "packageManager": "bun@^1.5"
 
                     bun.lock
                     package-lock.json
