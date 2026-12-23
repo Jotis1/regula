@@ -12,6 +12,7 @@ import {
 	CheckItem,
 	ContentDivider,
 	CreditCard,
+	DatePicker,
 	FileUpload,
 	Input,
 	Modal,
@@ -1262,8 +1263,8 @@ export function ModalDatePickerExample() {
 				}
 			>
 				<div className="grid grid-cols-2 gap-4">
-					<Input label="Desde" type="date" defaultValue="2027-01-08" />
-					<Input label="Hasta" type="date" defaultValue="2027-01-14" />
+					<DatePicker label="Desde" defaultValue={{ start: new Date(2027, 0, 8) }} />
+					<DatePicker label="Hasta" defaultValue={{ start: new Date(2027, 0, 14) }} />
 				</div>
 			</Modal>
 		</Lienzo>
@@ -1518,8 +1519,8 @@ export function ModalCreateEventExample() {
 				<div className="flex flex-col gap-4">
 					<Input label="Título" required defaultValue="Pagar el seguro del coche" />
 					<div className="grid grid-cols-2 gap-4">
-						<Input label="Desde" type="date" defaultValue="2027-01-08" />
-						<Input label="Hasta" type="date" defaultValue="2027-01-14" />
+						<DatePicker label="Desde" defaultValue={{ start: new Date(2027, 0, 8) }} />
+						<DatePicker label="Hasta" defaultValue={{ start: new Date(2027, 0, 14) }} />
 					</div>
 					<Input label="Lugar" icon={<MarkerPin01 size={20} />} placeholder="Añade un lugar" />
 					<Textarea label="Descripción" placeholder="Escribe una descripción" />

@@ -1632,17 +1632,29 @@ export const ATAJOS: Record<string, Shortcut[]> = {
 			label: "Una fecha",
 			props: {
 				range: false,
+				inline: false,
+			},
+		},
+		{
+			label: "Fecha y hora",
+			props: {
+				range: false,
+				inline: false,
+				time: true,
+				label: "Empieza",
 			},
 		},
 		{
 			label: "Rango",
 			props: {
 				range: true,
+				inline: true,
 			},
 		},
 		{
 			label: "Con horas",
 			props: {
+				inline: true,
 				times: ["09:00", "10:30", "12:00", "16:30"],
 			},
 		},

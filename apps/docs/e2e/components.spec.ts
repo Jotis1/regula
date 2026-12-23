@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Locator, Page } from "@playwright/test";
 import { COMPONENT_GROUPS, labelOf } from "../src/lib/catalog";
-import { expect, hydrated as islandReady, test } from "./fixtures";
+import { expect, islandOf, hydrated as islandReady, test } from "./fixtures";
 
 /** El bloque de código (CodeSnippet) es una isla `client:visible`: sus pestañas responden después de hidratarse. */
 async function hydrated(page: Page, selector: string) {
@@ -58,6 +58,12 @@ test("los ejemplos vivos no heredan los estilos del texto largo (tablas, listas,
 	page,
 }) => {
 	await page.goto("/components/date-picker/");
+	// The example starts as a field: the shortcut of the range shows the calendar
+	const shortcuts = page.locator("[data-playground-shortcuts]").getByRole("button", { name: "Atajos" });
+	await shortcuts.scrollIntoViewIfNeeded();
+	await islandReady(islandOf(shortcuts));
+	await shortcuts.click();
+	await page.getByRole("option", { name: "Rango", exact: true }).click();
 	const grid = page.locator("[data-playground-preview] table").first();
 	await grid.scrollIntoViewIfNeeded();
 	const css = await grid.evaluate((t) => {

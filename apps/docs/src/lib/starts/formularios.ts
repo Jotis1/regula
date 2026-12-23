@@ -93,7 +93,7 @@ export const formularios: Record<string, Start> = {
 		props: { "aria-label": "Volumen" },
 	},
 	DatePicker: {
-		props: { inline: true },
+		props: { label: "Fecha de nacimiento" },
 	},
 	FileUpload: {
 		props: { accept: ".csv", hint: "CSV (máx. 10 MB)" },
