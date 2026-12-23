@@ -14,11 +14,12 @@ describe("ci-changes", () => {
 		expect(needsCode(["openspec/specs/docs-site/spec.md"])).toBe(true);
 	});
 
-	it("skips a change that only touches archived OpenSpec, .claude commands and .claude skills", () => {
+	it("skips a change that only touches archived OpenSpec, agent commands and agent skills", () => {
 		expect(needsCode(["openspec/changes/archive/x/proposal.md", ".claude/skills/a/SKILL.md"])).toBe(
 			false,
 		);
 		expect(needsCode([".claude/commands/opsx/apply.md"])).toBe(false);
+		expect(needsCode([".agents/skills/openspec/SKILL.md"])).toBe(false);
 	});
 
 	it("checks everything when the shared agent configuration changes (AGT-006)", () => {

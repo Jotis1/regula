@@ -13,6 +13,7 @@ export const SKIP_PATHS = [
 	"openspec/changes/archive/**",
 	".claude/commands/**",
 	".claude/skills/**",
+	".agents/skills/**",
 ] as const;
 
 const globs = SKIP_PATHS.map((p) => new Glob(p));
