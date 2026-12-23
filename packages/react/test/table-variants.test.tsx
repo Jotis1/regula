@@ -226,7 +226,11 @@ describe("Table: tipos de celda", () => {
 		expect(screen.getByText("+2")).toBeTruthy();
 		expect(screen.getByText(/Baja/)).toBeTruthy();
 		expect(screen.getByText("+3")).toBeTruthy();
-		await userEvent.selectOptions(screen.getByRole("combobox", { name: "Estado" }), "hecho");
+		await userEvent.click(screen.getByRole("button", { name: /Estado/ }));
+		const option = await screen.findByRole("option", { name: "Hecho" });
+		// The table cuts what overflows: the list is painted outside
+		expect(option.closest("table")).toBeNull();
+		await userEvent.click(option);
 		expect(onSelect).toHaveBeenCalledWith("hecho");
 		expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("60");
 		expect(screen.getByRole("img", { name: "4,5 de 5" })).toBeTruthy();
@@ -259,9 +263,9 @@ describe("Table: celda select con filas nuevas", () => {
 		const row = (value: string): Cells => ({ id: "a", select: { ...(cell.select as object), value } });
 		const columns: TableColumn<Cells>[] = [{ key: "select", label: "Estado", type: "select" }];
 		const { rerender } = render(<Table<Cells> columns={columns} rows={[row("en-curso")]} />);
-		const select = () => screen.getByRole("combobox", { name: "Estado" }) as HTMLSelectElement;
-		expect(select().value).toBe("en-curso");
+		const select = () => screen.getByRole("button", { name: /Estado/ });
+		expect(select().textContent).toContain("En curso");
 		rerender(<Table<Cells> columns={columns} rows={[row("hecho")]} />);
-		expect(select().value).toBe("hecho");
+		expect(select().textContent).toContain("Hecho");
 	});
 });

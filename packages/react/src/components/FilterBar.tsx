@@ -1,7 +1,7 @@
 import { FilterLines, SearchLg, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { NativeSelect } from "../internal/native-select.js";
+import { OptionSelect } from "../internal/option-select.js";
 import { es } from "../messages/es.js";
 import { Button } from "./Button.js";
 import { ButtonGroup, type ButtonGroupItem } from "./ButtonGroup.js";
@@ -368,20 +368,26 @@ function TypedFilterBar({
 							)}
 							{c ? (
 								<>
-									<NativeSelect
-										className="min-w-28"
-										label={t.field(i + 1)}
-										value={c.field}
-										options={conditionFields}
-										onChange={(v) => set(i, { field: v })}
-									/>
-									<NativeSelect
-										className="min-w-28"
-										label={t.operator(i + 1)}
-										value={c.operator}
-										options={conditionOperators}
-										onChange={(v) => set(i, { operator: v })}
-									/>
+									<div className="w-40">
+										<OptionSelect
+											variant="field"
+											size="sm"
+											aria-label={t.field(i + 1)}
+											value={c.field}
+											options={conditionFields}
+											onChange={(v) => set(i, { field: v })}
+										/>
+									</div>
+									<div className="w-40">
+										<OptionSelect
+											variant="field"
+											size="sm"
+											aria-label={t.operator(i + 1)}
+											value={c.operator}
+											options={conditionOperators}
+											onChange={(v) => set(i, { operator: v })}
+										/>
+									</div>
 									<input
 										aria-label={t.value(i + 1)}
 										value={c.value}

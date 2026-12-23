@@ -176,7 +176,15 @@ export function MessageInput({
 
 	if (variant === "advanced")
 		return (
-			<div className={cx(FRAME, "flex flex-col overflow-hidden", disabled && "opacity-50", className)}>
+			<div
+				className={cx(
+					FRAME,
+					// The border goes over the content too: the background of the bar would cover it
+					"relative flex flex-col overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-[''] focus-within:after:shadow-[inset_0_0_0_2px_var(--border-brand)]",
+					disabled && "opacity-50",
+					className,
+				)}
+			>
 				<div className="flex items-start gap-2 px-3.5 pt-3 pb-2">
 					{field(4, "min-w-0 flex-1")}
 					{voice}
@@ -221,7 +229,7 @@ export function MessageInput({
 	return (
 		<div
 			className={cx(
-				"flex flex-col gap-2 rounded-lg bg-primary pt-3 pr-3 pb-2 pl-3.5 font-body shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-within:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] has-[textarea:focus-visible]:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand),var(--focus-ring-shadow)]",
+				"flex flex-col gap-2 rounded-lg bg-primary pt-3 pr-3 pb-2 pl-3.5 font-body shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-within:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)]",
 				disabled && "opacity-50",
 				className,
 			)}

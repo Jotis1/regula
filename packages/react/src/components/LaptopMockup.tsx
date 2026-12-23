@@ -8,8 +8,15 @@ export interface LaptopMockupProps extends ScreenContent {
 	shadow?: boolean;
 }
 
-// La pantalla del MacBook del Figma: 101,9/18,5 de 828,6 × 517,1 en 1024 × 598
-const LAPTOP_SCREEN: CSSProperties = { left: "9.95%", top: "3.1%", width: "80.92%", height: "86.46%" };
+// In the 1024 × 598 drawing the body goes from 88 to 936: a screen of 820 × 517 at 102/18.5 leaves 14 at each side, with
+// corners of 12. In percentages, so everything scales with the width.
+const LAPTOP_SCREEN: CSSProperties = {
+	left: "9.961%",
+	top: "3.1%",
+	width: "80.078%",
+	height: "86.46%",
+	borderRadius: "1.46% / 2.32%",
+};
 
 /**
  * Portátil (Figma `Macbook Pro mockup`, `1316:213`) con la captura o el contenido en su pantalla. Ancho máximo 1024,

@@ -25,7 +25,7 @@ export interface PaginationLabels {
 	nav: string;
 	/** Nombre de cada número. @default (n) => `Página ${n}` */
 	page: (n: number) => string;
-	/** Texto de página actual de las variantes `card-*` y del móvil. @default (n, total) => `Página ${n} de ${total}` */
+	/** Texto de página actual de las variantes `card-*` y en estrecho. @default (n, total) => `Página ${n} de ${total}` */
 	pageOf: (n: number, total: number) => string;
 	/** Texto de cada tamaño de página. @default (n) => `${n} por página` */
 	perPage: (n: number) => string;
@@ -66,7 +66,7 @@ export interface PaginationProps {
 	 * Los diez del Figma. `page-default` lleva Anterior y Siguiente como texto; `page-minimal` (el de siempre) como botones;
 	 * `card-default` es el mismo con el relleno de una tarjeta; `card-minimal` es «Página N de T» con botones (`align`
 	 * `left`, `center` o `right`); `card-advanced` suma cuadro de página, filas por página y primera y última página
-	 * (`align` `left` o `center`); `card-button-group` agrupa todo en una barra (`align` `left` o `right`). En móvil, los
+	 * (`align` `left` o `center`); `card-button-group` agrupa todo en una barra (`align` `left` o `right`). En estrecho, los
 	 * botones quedan solo con el icono y los números se sustituyen por «Página N de T».
 	 * @default "page-minimal"
 	 */
@@ -104,8 +104,9 @@ export function pageList(current: number, total: number): (number | "…")[] {
 
 const NUMBER =
 	"cursor-pointer border-0 bg-transparent font-body text-sm font-medium text-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary focus-visible:shadow-focus-ring focus-visible:outline-none aria-[current=page]:bg-primary_hover aria-[current=page]:text-secondary";
-const MOBILE_ICON = "max-md:px-2!";
-const HIDE_MOBILE = "max-md:hidden";
+// Narrow is the width of the control itself, not of the window: numbers and texts fit from 36rem
+const NARROW_ICON = "@max-xl:gap-0! @max-xl:px-2! @max-xl:[&>span]:p-0!";
+const HIDE_NARROW = "@max-xl:hidden";
 
 interface Ctx {
 	/** The page that is showing, from 1. */
@@ -127,7 +128,7 @@ function Numbers({ ctx, size, grouped }: { ctx: Ctx; size: NumberSize; grouped?:
 	const round = shape === "circle" ? "rounded-full" : "rounded-lg";
 	return (
 		<>
-			<div className={cx("flex", grouped ? "gap-0" : "gap-0.5", HIDE_MOBILE)}>
+			<div className={cx("flex", grouped ? "gap-0" : "gap-0.5", HIDE_NARROW)}>
 				{pageList(current, pages).map((n, i) =>
 					n === "…" ? (
 						<span
@@ -160,7 +161,7 @@ function Numbers({ ctx, size, grouped }: { ctx: Ctx; size: NumberSize; grouped?:
 					),
 				)}
 			</div>
-			<span className="text-sm font-medium text-secondary md:hidden">
+			<span className="text-sm font-medium text-secondary @xl:hidden">
 				{text.pageOf(current, pages)}
 			</span>
 		</>
@@ -187,9 +188,9 @@ function Nav({
 			{...(previous ? { iconLeading: ArrowLeft } : { iconTrailing: ArrowRight })}
 			disabled={previous ? current <= 1 : current >= pages}
 			onClick={() => go(previous ? current - 1 : current + 1)}
-			className={cx(MOBILE_ICON, grouped && "rounded-none")}
+			className={cx(NARROW_ICON, grouped && "rounded-none")}
 		>
-			<span className="max-md:sr-only">{previous ? text.previous : text.next}</span>
+			<span className="@max-xl:sr-only">{previous ? text.previous : text.next}</span>
 		</Button>
 	);
 }
@@ -279,64 +280,8 @@ function PageInput({ ctx }: { ctx: Ctx }) {
 	);
 }
 
-function LegacyPagination({ ctx, className }: { ctx: Ctx; className?: string }) {
-	const { current, pages, go, text } = ctx;
-	return (
-		<nav
-			aria-label={text.nav}
-			className={cx(
-				"flex items-center justify-between gap-3 pt-3 font-body shadow-[inset_0_1px_0_var(--border-secondary)]",
-				className,
-			)}
-		>
-			<Button
-				hierarchy="secondary"
-				size="sm"
-				iconLeading={ArrowLeft}
-				disabled={current <= 1}
-				onClick={() => go(current - 1)}
-			>
-				{text.previous}
-			</Button>
-			<div className="flex gap-0.5">
-				{pageList(current, pages).map((n, i) =>
-					n === "…" ? (
-						<span
-							// biome-ignore lint/suspicious/noArrayIndexKey: puede haber dos huecos; su posición los distingue
-							key={`gap-${i}`}
-							aria-hidden="true"
-							className="w-10 text-center text-sm leading-10 text-quaternary"
-						>
-							…
-						</span>
-					) : (
-						<button
-							key={n}
-							type="button"
-							aria-label={text.page(n)}
-							aria-current={n === current ? "page" : undefined}
-							onClick={() => go(n)}
-							className="size-10 cursor-pointer rounded-lg border-0 bg-transparent font-body text-sm font-medium text-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary focus-visible:shadow-focus-ring focus-visible:outline-none aria-[current=page]:bg-primary_hover aria-[current=page]:text-secondary"
-						>
-							{n}
-						</button>
-					),
-				)}
-			</div>
-			<Button
-				hierarchy="secondary"
-				size="sm"
-				iconTrailing={ArrowRight}
-				disabled={current >= pages}
-				onClick={() => go(current + 1)}
-			>
-				{text.next}
-			</Button>
-		</nav>
-	);
-}
-
-const ROW = "flex items-center gap-3 font-body shadow-[inset_0_1px_0_var(--border-secondary)]";
+const ROW =
+	"@container flex w-full items-center gap-3 font-body shadow-[inset_0_1px_0_var(--border-secondary)]";
 const CARD = "px-6 pt-3 pb-4 max-md:px-4 max-md:py-3";
 
 /** Paginación de tabla, de página o de tarjeta, separada del contenido por una línea `border-secondary`. */
@@ -345,8 +290,8 @@ export function Pagination({
 	page,
 	defaultPage = 1,
 	onChange,
-	type: typeProp,
-	shape: shapeProp,
+	type = "page-minimal",
+	shape = "square",
 	align,
 	pageSizes,
 	pageSize,
@@ -357,10 +302,6 @@ export function Pagination({
 }: PaginationProps) {
 	const m = useMessages();
 	const [rawCurrent, setCurrent] = useControllable(page, defaultPage);
-	// sin `type` ni `shape` sale el HTML de siempre, sin las clases de móvil
-	const legacy = typeProp === undefined && shapeProp === undefined;
-	const type = typeProp ?? "page-minimal";
-	const shape = shapeProp ?? "square";
 	const sizes = pageSizes ?? (type === "card-advanced" ? [10, 25, 50, 100] : undefined);
 	const [size, setSize] = useControllable(pageSize, defaultPageSize ?? sizes?.[0] ?? 10, onPageSizeChange);
 	const pages = Math.max(1, total);
@@ -380,7 +321,6 @@ export function Pagination({
 		onChange?.(n);
 	};
 	const ctx: Ctx = { current, pages, go, text, shape };
-	if (legacy) return <LegacyPagination ctx={ctx} className={className} />;
 
 	let body: ReactNode;
 	let root: string;
@@ -392,7 +332,7 @@ export function Pagination({
 					{text.pageOf(current, pages)}
 				</span>
 				{sizes ? (
-					<span className="max-md:hidden">
+					<span className={HIDE_NARROW}>
 						<PageSizeSelect sizes={sizes} value={size} onChange={setSize} text={text} />
 					</span>
 				) : null}
@@ -441,7 +381,7 @@ export function Pagination({
 			<span
 				className={cx(
 					"inline-flex items-center gap-2 whitespace-nowrap text-sm text-secondary",
-					HIDE_MOBILE,
+					HIDE_NARROW,
 				)}
 			>
 				<span>{text.rowsPerPage}</span>
@@ -453,7 +393,7 @@ export function Pagination({
 				<div
 					className={cx(
 						"flex items-center gap-3 whitespace-nowrap text-sm text-secondary",
-						HIDE_MOBILE,
+						HIDE_NARROW,
 					)}
 				>
 					<span className="inline-flex items-center gap-2">

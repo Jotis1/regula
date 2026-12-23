@@ -28,8 +28,8 @@ describe("mockups", () => {
 	it("la imagen ocupa la pantalla del portátil", () => {
 		const { container } = render(<LaptopMockup src="/panel.png" alt="Panel" />);
 		const screenBox = container.querySelector("img")?.parentElement as HTMLElement;
-		expect(screenBox.style.left).toBe("9.95%");
-		expect(screenBox.style.width).toBe("80.92%");
+		expect(screenBox.style.left).toBe("9.961%");
+		expect(screenBox.style.width).toBe("80.078%");
 		expect(container.querySelector("img")?.className).toContain("object-cover");
 	});
 
