@@ -26,7 +26,7 @@ const text = (result: Awaited<ReturnType<Client["callTool"]>>) =>
 describe("conexión", () => {
 	it("initialize devuelve el nombre, la versión del contrato y la capacidad de herramientas, sin credenciales", async () => {
 		const client = await connect();
-		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.4.0" });
+		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.5.0" });
 		expect(client.getServerCapabilities()).toHaveProperty("tools");
 		await client.close();
 	});
@@ -128,6 +128,17 @@ describe("una llamada con éxito y, si tiene parámetros, otra con error por her
 		});
 		expect(result.isError).toBe(true);
 		expect(text(result)).toContain("limit");
+		await client.close();
+	});
+
+	it("un texto de más de 200 caracteres es un error de herramienta que nombra el parámetro", async () => {
+		const client = await connect();
+		const result = await client.callTool({
+			name: "get_component",
+			arguments: { name: "a".repeat(201) },
+		});
+		expect(result.isError).toBe(true);
+		expect(text(result)).toContain("name");
 		await client.close();
 	});
 });
