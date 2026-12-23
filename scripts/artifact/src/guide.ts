@@ -19,7 +19,6 @@ const AREAS: Record<string, true | readonly string[]> = {
 	iconography: true,
 	backgrounds: true,
 	brand: true,
-	stream: true,
 	print: true,
 	components: true,
 	accessibility: ["ACC-004", "ACC-005", "ACC-008", "ACC-009"],

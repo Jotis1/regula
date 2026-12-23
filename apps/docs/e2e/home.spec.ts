@@ -19,9 +19,6 @@ const components = readdirSync(join(import.meta.dirname, "../src/content/compone
 ).length;
 // Cifras del catálogo, sin números escritos: crecen con cada componente
 const iconCount = thousands(Object.keys(lineIcons).length);
-const appGroups = COMPONENT_GROUPS.filter((g) => g.section === "components");
-const streamGroups = COMPONENT_GROUPS.filter((g) => g.section === "stream");
-const appComponents = appGroups.reduce((n, g) => n + g.components.length, 0);
 
 const section = (page: Page, id: string) => page.locator(`section[aria-labelledby='${id}']`);
 /** Waits until the island that holds `inside` is hydrated and has run its effects. */
@@ -50,27 +47,38 @@ test.describe("escritorio", () => {
 	test("cifras reales: componentes, iconos y tokens son los de los paquetes", async ({ page }) => {
 		await page.goto("/");
 		await expect(page.locator("[data-counts]")).toContainText(
-			`${iconCount} iconos y ${components} componentes para Vinculum`,
+			`${components} componentes, ${iconCount} iconos y ${ruleCount} normas para las apps de jotis.me.`,
 		);
 		const meta = page.locator("[data-map-meta]");
 		await expect(meta).toHaveText([
 			`${ruleCount} normas en ${STANDARD_AREAS.length} áreas y ${Object.keys(colors).length} tokens de color.`,
-			`${appComponents} de aplicación en ${appGroups.length} grupos.`,
-			`${components - appComponents} componentes en ${streamGroups.length} grupos.`,
+			`${components} componentes en ${COMPONENT_GROUPS.length} grupos.`,
 			`${iconCount} iconos.`,
+			"Normas, componentes, tokens e iconos.",
 		]);
 	});
 
-	test("un solo titular, y la instalación es la única acción principal de la página", async ({ page }) => {
+	test("un solo titular sin nada encima, y la instalación es la única acción principal de la página", async ({
+		page,
+	}) => {
 		await page.goto("/");
-		await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-			"Las reglas de la suite, con el código al lado.",
-		);
+		const h1 = page.getByRole("heading", { level: 1 });
+		await expect(h1).toHaveText("Busca antes de construir.");
+		// No eyebrow: the headline is the first text of the hero
+		expect(await h1.evaluate((el) => el.previousElementSibling)).toBeNull();
+		// The headline, the sentence and the search fit in the first screen, centred
+		const field = page.locator("main").getByRole("textbox", { name: "Buscar en Regula" });
+		const box = await field.boundingBox();
+		expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThan(900);
+		const title = await h1.boundingBox();
+		const width = page.viewportSize()?.width ?? 0;
+		expect(Math.abs((title?.x ?? 0) + (title?.width ?? 0) / 2 - width / 2)).toBeLessThan(2);
 		await expect(page.getByRole("link", { name: "Seguir la instalación" })).toHaveAttribute(
 			"href",
 			"/start/install/",
 		);
 		await expect(page.locator("main h2")).toHaveText([
+			"Instálalo en un minuto",
 			"Llega así. En cinco pasos, deja de doler.",
 			"Una pantalla, dos temas, cero capturas.",
 			"Por dónde seguir",
@@ -84,7 +92,7 @@ test.describe("escritorio", () => {
 			page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" }).first(),
 		).toBeAttached();
 		const field = page.locator("main").getByRole("textbox", { name: "Buscar en Regula" });
-		await expect(field).toHaveAttribute("placeholder", "Busca lo que te falte");
+		await expect(field).toHaveAttribute("placeholder", "Prueba con «fecha» o «aviso»");
 		await expect(field).toHaveAttribute("readonly", "");
 		const dialog = page.getByRole("dialog", { name: "Buscar en Regula" });
 		await field.click();
@@ -96,20 +104,96 @@ test.describe("escritorio", () => {
 		await expect(dialog).toBeVisible();
 	});
 
-	test("el formulario son componentes de verdad: se escribe y se cambia la divisa", async ({ page }) => {
+	test("una búsqueda frecuente abre la búsqueda con su término escrito", async ({ page }) => {
+		// The search island arrives after the click: the click is not lost
+		let release = () => {};
+		const held = new Promise<void>((resolve) => {
+			release = resolve;
+		});
+		await page.route(/SiteSearch[^/]*\.js/, async (route) => {
+			await held;
+			await route.continue();
+		});
 		await page.goto("/");
-		const hero = section(page, "hero-t");
-		const amount = hero.getByLabel("Importe");
-		await hydrated(page, amount);
-		await expect(hero.getByRole("region", { name: "pecunia.jotis.me/gastos/nuevo" })).toBeVisible();
-		await amount.fill("12,00");
-		await expect(amount).toHaveValue("12,00");
-		await expect(hero.getByText("Ese correo no parece un correo. Revísalo.")).toBeVisible();
-		const currency = hero.getByRole("button", { name: /Divisa/ });
-		await expect(currency).toContainText("EUR");
-		await currency.click();
-		await page.getByRole("option", { name: "USD" }).click();
-		await expect(currency).toContainText("USD");
+		await page.locator("[data-frequent]").getByRole("button", { name: "Fechas" }).click();
+		const dialog = page.getByRole("dialog", { name: "Buscar en Regula" });
+		await expect(dialog).toHaveCount(0);
+		release();
+		await expect(dialog).toBeVisible();
+		await expect(dialog.getByRole("combobox")).toHaveValue("fechas");
+	});
+
+	const stage = (page: Page) => page.locator("[data-home-stage]");
+	const tile = (page: Page, id: string) => stage(page).locator(`[data-tile="${id}"]`);
+
+	test("alrededor del titular hay al menos diez componentes de verdad, dos de ellos del directo", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		expect(await stage(page).locator("[data-tile]").count()).toBeGreaterThanOrEqual(10);
+		await expect(tile(page, "alert")).toContainText("Nuevo seguidor");
+		await expect(tile(page, "goal")).toContainText("Meta de seguidores");
+		// Out of the tab order and of the accessibility tree
+		await expect(stage(page)).toHaveAttribute("aria-hidden", "true");
+		await page.getByRole("navigation", { name: "Secciones" }).getByRole("link").last().focus();
+		for (let i = 0; i < 4; i++) {
+			await page.keyboard.press("Tab");
+			expect(await page.evaluate(() => !!document.activeElement?.closest("[data-home-stage]"))).toBe(
+				false,
+			);
+		}
+	});
+
+	test("el puntero de muestra usa el interruptor: su tarjeta se enfoca y cambia, y luego se desenfoca", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const toggle = tile(page, "toggle");
+		await expect(toggle.getByRole("switch", { includeHidden: true })).toBeChecked();
+		await expect(toggle).toHaveAttribute("data-active", "", { timeout: 10_000 });
+		await expect(toggle).toHaveCSS("filter", "none");
+		await expect(stage(page).locator("[data-pointer]")).toHaveCSS("opacity", "1");
+		await expect(toggle.getByRole("switch", { includeHidden: true })).not.toBeChecked();
+		await expect(toggle).not.toHaveAttribute("data-active", "");
+		await expect(toggle).not.toHaveCSS("filter", "none");
+	});
+
+	test("una tarjeta desenfocada se enfoca al pasar el ratón por encima", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.goto("/");
+		const keys = tile(page, "keys");
+		await expect(keys).not.toHaveCSS("filter", "none");
+		await keys.hover();
+		await expect(keys).toHaveCSS("filter", "none");
+	});
+
+	test("con movimiento reducido no hay puntero y nada cambia solo", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.clock.install();
+		await page.goto("/");
+		await expect(page.locator("astro-island:not([ssr])").filter({ has: stage(page) })).toBeAttached();
+		// What a person sees, not the markup: React Aria settles its ids at some point after hydrating
+		const seen = async () => ({
+			text: await stage(page).innerText(),
+			fields: await stage(page)
+				.locator("input")
+				.evaluateAll((all) =>
+					all.map((el) => [(el as HTMLInputElement).value, (el as HTMLInputElement).checked]),
+				),
+		});
+		const before = await seen();
+		await page.clock.runFor(30_000);
+		expect(await seen()).toEqual(before);
+		await expect(stage(page).locator("[data-pointer]")).toHaveCSS("opacity", "0");
+		await expect(stage(page).locator("[data-active]")).toHaveCount(0);
+	});
+
+	test("ninguna sección lleva antetítulo: lo primero de cada una es su título", async ({ page }) => {
+		await page.goto("/");
+		for (const id of ["instalar-t", "reglas-t", "asi-t", "mapa-t", "suite-t"]) {
+			const first = (await section(page, id).innerText()).trim().split("\n")[0];
+			expect(first, id).toBe(await section(page, id).locator("h2").first().innerText());
+		}
 	});
 
 	test("la instalación sale del README, con los comandos de Next.js y de Astro", async ({ page }) => {
@@ -233,12 +317,7 @@ test.describe("escritorio", () => {
 		await page.goto("/");
 		const cards = section(page, "mapa-t").getByRole("link");
 		await expect(cards).toHaveCount(4);
-		for (const [i, href] of [
-			"/standards/",
-			"/components/",
-			"/components/stream-alert/",
-			"/icons/",
-		].entries())
+		for (const [i, href] of ["/standards/", "/components/", "/icons/", "/start/mcp/"].entries())
 			await expect(cards.nth(i)).toHaveAttribute("href", href);
 		// Las muestras son perezosas: ninguna imagen del mapa se pide al cargar
 		for (const img of await section(page, "mapa-t").locator("img").all())
@@ -319,9 +398,19 @@ test.describe("móvil", () => {
 		});
 	});
 
-	test("en móvil el formulario también se ve y la acción principal ocupa el ancho", async ({ page }) => {
+	test("en móvil las tarjetas van bajo el buscador, sin puntero, y la acción principal ocupa el ancho", async ({
+		page,
+	}) => {
 		await page.goto("/");
-		await expect(section(page, "hero-t").getByLabel("Importe")).toBeVisible();
+		await expect(page.locator("[data-home-stage]")).toBeHidden();
+		const column = page.locator("[data-home-column]");
+		await expect(column).toBeVisible();
+		await expect(column.locator("[data-tile]")).toHaveCount(5);
+		await expect(column.locator("[data-pointer]")).toHaveCount(0);
+		const field = page.locator("main").getByRole("textbox", { name: "Buscar en Regula" });
+		const [fieldBox, columnBox] = [await field.boundingBox(), await column.boundingBox()];
+		expect(columnBox?.y).toBeGreaterThan((fieldBox?.y ?? 0) + (fieldBox?.height ?? 0));
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 		const cta = await page.getByRole("link", { name: "Seguir la instalación" }).boundingBox();
 		expect(cta?.width).toBeGreaterThan(300);
 		// El mapa va sin muestras y la pantalla de «Así se ve», sin tabla

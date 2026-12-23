@@ -45,7 +45,10 @@ const limitParam = z
 	.default(DEFAULT_LIMIT)
 	.describe(`Maximum number of results (default ${DEFAULT_LIMIT}, at most ${MAX_LIMIT}).`);
 
-const queryParam = (what: string) => z.string().trim().min(1).describe(what);
+// Bounded: `closest` runs Levenshtein over the input, quadratic in its length
+const MAX_TEXT = 200;
+
+const queryParam = (what: string) => z.string().trim().min(1).max(MAX_TEXT).describe(what);
 
 function page<T>(all: T[], limit: number) {
 	return { total: all.length, shown: Math.min(all.length, limit), results: all.slice(0, limit) };
@@ -65,7 +68,7 @@ const listStandards = defineTool({
 	title: "List standards",
 	description: listStandardsDescription(),
 	inputSchema: {
-		area: z.string().trim().min(1).optional().describe("Area id, e.g. `git`."),
+		area: z.string().trim().min(1).max(MAX_TEXT).optional().describe("Area id, e.g. `git`."),
 		detail: z
 			.boolean()
 			.default(false)
@@ -125,7 +128,7 @@ const listComponents = defineTool({
 	title: "List components",
 	description:
 		"List the Regula components grouped as the guide groups them, with a one-line description each. Optionally filter by group id or label (e.g. `acciones`, `Formularios`).",
-	inputSchema: { group: z.string().trim().min(1).optional().describe("Group id or label.") },
+	inputSchema: { group: z.string().trim().min(1).max(MAX_TEXT).optional().describe("Group id or label.") },
 	run: ({ components }, { group }) => {
 		const wanted = group ? fold(group) : undefined;
 		const groups = components.groups.filter(

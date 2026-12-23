@@ -21,11 +21,6 @@ export interface ColorRow {
 	dark: string;
 	usage: string;
 }
-export interface ColorGroup {
-	title: string;
-	rows: ColorRow[];
-}
-
 /** Utilidad de Tailwind que expone un token de color. */
 export function utilityFor(name: string): string {
 	if (name.startsWith("bg-") || name.startsWith("text-") || name.startsWith("border-")) return name;
@@ -33,33 +28,6 @@ export function utilityFor(name: string): string {
 	if (name.startsWith("focus-ring")) return `ring-${name}`;
 	if (name.startsWith("alpha-")) return `bg-${name.replace(/-(\d+)$/, "/$1")}`;
 	return `bg-${name}`;
-}
-
-const GROUPS: [string, (name: string) => boolean][] = [
-	["Texto", (n) => n.startsWith("text-")],
-	["Fondos", (n) => n.startsWith("bg-")],
-	["Bordes", (n) => n.startsWith("border-")],
-	["Iconos", (n) => n.startsWith("fg-")],
-	["Foco", (n) => n.startsWith("focus-ring")],
-	["Transparencias", (n) => n.startsWith("alpha-")],
-];
-
-/** Colores por grupo: semánticos, escalas utility por tono y, al final, los de componentes. */
-export function colorGroups(colors: Record<string, ThemedToken>): ColorGroup[] {
-	const groups = new Map<string, ColorRow[]>();
-	const push = (title: string, row: ColorRow) => groups.set(title, [...(groups.get(title) ?? []), row]);
-	for (const [name, t] of Object.entries(colors)) {
-		const row = { name, utility: utilityFor(name), light: t.light, dark: t.dark, usage: t.usage };
-		const group = GROUPS.find(([, test]) => test(name))?.[0];
-		if (group) push(group, row);
-		else if (name.startsWith("utility-")) push(`Utility - ${name.split("-")[1]}`, row);
-		else push("Componentes", row);
-	}
-	const order = [...GROUPS.map(([t]) => t)];
-	const rank = (t: string) => (order.includes(t) ? order.indexOf(t) : t.startsWith("Utility") ? 50 : 99);
-	return [...groups]
-		.map(([title, rows]) => ({ title, rows }))
-		.sort((a, b) => rank(a.title) - rank(b.title) || a.title.localeCompare(b.title, "es"));
 }
 
 export interface PlainRow {

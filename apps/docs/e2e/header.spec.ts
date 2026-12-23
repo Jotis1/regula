@@ -7,19 +7,21 @@ const sections = (page: Page) => page.getByRole("navigation", { name: "Secciones
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test("muestra el icono de Regula y su nombre, y lleva a la portada", async ({ page }) => {
+test("muestra el icono de Regula, «jotis.me» y el nombre de la app, y lleva a la portada", async ({
+	page,
+}) => {
 	await page.goto("/standards/color/");
-	const brand = header(page).getByRole("link", { name: "Regula, portada" });
+	const brand = header(page).getByRole("link", { name: "jotis.me Regula" });
 	await expect(brand).toHaveAttribute("href", "/");
+	await expect(brand).toContainText("jotis.me");
 	await expect(brand).toContainText("Regula");
 	await expect(brand.locator("span.font-display")).toHaveCSS("font-weight", "700");
 	await expect(brand.locator("span.font-display")).toHaveCSS("font-family", /Bricolage Grotesque/);
-	await expect(header(page)).not.toContainText("jotis.me");
 });
 
 // Fondo de la baldosa de Regula (fuchsia): variante Claro (50) en el tema claro, principal (950) en el oscuro
 const tile = (page: Page) =>
-	header(page).getByRole("link", { name: "Regula, portada" }).locator("svg:visible path").first();
+	header(page).getByRole("link", { name: "jotis.me Regula" }).locator("svg:visible path").first();
 
 test("en claro lleva la variante Claro del icono y en oscuro la principal", async ({ page }) => {
 	await page.emulateMedia({ colorScheme: "light" });
@@ -30,14 +32,13 @@ test("en claro lleva la variante Claro del icono y en oscuro la principal", asyn
 	await expect(tile(page)).toHaveAttribute("fill", "#4b004f");
 });
 
-test("tiene las cinco secciones en orden", async ({ page }) => {
+test("tiene las cuatro secciones en orden", async ({ page }) => {
 	await page.goto("/");
 	const links = sections(page).getByRole("link");
-	await expect(links).toHaveText(["Empezar", "Componentes", "Stream", "Iconos", "Normas"]);
+	await expect(links).toHaveText(["Empezar", "Componentes", "Iconos", "Normas"]);
 	expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual([
 		"/start/install/",
 		"/components/",
-		"/components/stream-alert/",
 		"/icons/",
 		"/standards/",
 	]);
@@ -47,8 +48,7 @@ for (const [path, current] of [
 	["/start/install/", "Empezar"],
 	["/standards/color/", "Normas"],
 	["/components/button/", "Componentes"],
-	["/components/stream-scene/", "Stream"],
-	["/standards/stream/", "Normas"],
+	["/components/stream-scene/", "Componentes"],
 	["/icons/", "Iconos"],
 ] as const) {
 	test(`en ${path} marca «${current}» como sección actual`, async ({ page }) => {
@@ -85,7 +85,7 @@ test("la búsqueda tiene aspecto de campo y el selector de tema dice lo elegido"
 	await expect(header(page).getByRole("button", { name: "Tema: Sistema" })).toBeVisible();
 });
 
-// Medidas de Header.dc.html a 1440px: alto 64, padding lateral 32, icono 28, huecos de 32 entre bloques y 24
+// Medidas de Header.dc.html a 1440px: alto 64, padding lateral 32, icono 32 (BRA-005), huecos de 32 entre bloques y 24
 // entre secciones, y la sección actual subrayada 2px en fg-brand-primary_alt. La cabecera ocupa todo el ancho
 // (`fullWidth` de HeaderNav, design D1 de redesign-docs-site-v2): sin más margen que el padding de 32px.
 const MARGIN = 0;
@@ -94,10 +94,13 @@ test("a 1440px tiene las medidas del diseño", async ({ page }) => {
 	const box = await header(page).boundingBox();
 	expect(box?.height).toBe(64);
 	expect(box?.width).toBe(1440);
-	const brand = await header(page).getByRole("link", { name: "Regula, portada" }).boundingBox();
+	const brand = await header(page).getByRole("link", { name: "jotis.me Regula" }).boundingBox();
 	expect(brand?.x).toBe(MARGIN + 32);
-	const icon = await header(page).locator("a[aria-label='Regula, portada'] svg:visible").boundingBox();
-	expect([icon?.width, icon?.height]).toEqual([28, 28]);
+	const icon = await header(page)
+		.getByRole("link", { name: "jotis.me Regula" })
+		.locator("svg:visible")
+		.boundingBox();
+	expect([icon?.width, icon?.height]).toEqual([32, 32]);
 	const nav = await sections(page).boundingBox();
 	expect((nav?.x ?? 0) - ((brand?.x ?? 0) + (brand?.width ?? 0))).toBe(32);
 	const [first, second] = await sections(page)
@@ -127,7 +130,7 @@ test("a 1440px tiene las medidas del diseño", async ({ page }) => {
 test("a 1920px la marca sigue alineada con el lateral, en el mismo borde izquierdo que a 1440px", async ({
 	page,
 }) => {
-	const brand = (p: Page) => header(p).getByRole("link", { name: "Regula, portada" });
+	const brand = (p: Page) => header(p).getByRole("link", { name: "jotis.me Regula" });
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/components/button/");
 	const at1440 = await brand(page).boundingBox();
@@ -158,11 +161,11 @@ test("favicon: el icono de app de Regula, en SVG y PNG, servido como fichero", a
 
 test("el icono de la cabecera lleva la virgulilla, aunque vaya por debajo de 32px", async ({ page }) => {
 	await page.goto("/");
-	const logo = header(page).getByRole("link", { name: "Regula, portada" });
+	const logo = header(page).getByRole("link", { name: "jotis.me Regula" });
 	await expect(logo.locator('svg:visible path[stroke-linecap="round"]')).toHaveCount(1);
 });
 
-test("a 1024px caben las cinco secciones y la búsqueda es un botón de icono", async ({ page }) => {
+test("a 1024px caben las cuatro secciones y la búsqueda es un botón de icono", async ({ page }) => {
 	await page.setViewportSize({ width: 1024, height: 800 });
 	await page.goto("/");
 	const search = await header(page)
@@ -170,6 +173,6 @@ test("a 1024px caben las cinco secciones y la búsqueda es un botón de icono", 
 		.boundingBox();
 	expect(search?.width).toBe(44);
 	expect((search?.x ?? 0) + (search?.width ?? 0)).toBeLessThanOrEqual(1024);
-	await expect(sections(page).getByRole("link")).toHaveCount(5);
+	await expect(sections(page).getByRole("link")).toHaveCount(4);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1024);
 });

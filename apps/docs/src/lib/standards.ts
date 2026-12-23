@@ -66,13 +66,6 @@ export const anchorOf = (id: string) => id.toLowerCase();
 /** Where a rule lives: `/standards/<area>/#nam-001`. */
 export const hrefOf = (areaId: string, id: string) => `/standards/${areaId}/#${anchorOf(id)}`;
 
-/** One sentence on how a rule is verified, for the page and the JSON consumers. */
-export function verificationText(v: StandardRule["verification"]): string {
-	return v.kind === "review"
-		? `${VERIFY_LABEL.review}: ${v.review}`
-		: `${VERIFY_LABEL[v.kind]}: ${v.check}`;
-}
-
 /** What the cross-checks need to know about the repo; the test fills it from the real files. */
 export interface CheckContext {
 	/** `name` of every job and step in .github/workflows/ci.yml. */

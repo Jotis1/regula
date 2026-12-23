@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Locator, Page } from "@playwright/test";
-import { COMPONENT_GROUPS, groupOf, labelOf } from "../src/lib/catalog";
+import { COMPONENT_GROUPS, labelOf } from "../src/lib/catalog";
 import { expect, hydrated as islandReady, test } from "./fixtures";
 
 /** El bloque de código (CodeSnippet) es una isla `client:visible`: sus pestañas responden después de hidratarse. */
@@ -20,17 +20,12 @@ const pages = readdirSync(dir)
 	}))
 	.map((p) => ({ ...p, label: labelOf(p.name) }));
 
-// El lateral lleva el árbol de su sección: Componentes y Stream se reparten las páginas
-for (const [section, start] of [
-	["components", "/components/button/"],
-	["stream", "/components/stream-scene/"],
-] as const)
-	test(`la navegación lateral de ${section} lista sus páginas de componente`, async ({ page }) => {
+// The side tree is the same on every component page, stream pieces included
+for (const start of ["/components/button/", "/components/stream-scene/"])
+	test(`la navegación lateral de ${start} lista todas las páginas de componente`, async ({ page }) => {
 		await page.goto(start);
 		const nav = page.getByRole("navigation", { name: "Documentación" });
-		const own = pages.filter((p) => groupOf(p.name)?.section === section);
-		expect(own.length).toBeGreaterThan(0);
-		for (const { label, slug } of own)
+		for (const { label, slug } of pages)
 			await expect(
 				nav.getByRole("link", { name: label, exact: true, includeHidden: true }),
 			).toHaveAttribute("href", `/components/${slug}/`);
@@ -52,7 +47,10 @@ for (const { slug, name, label } of pages) {
 		await expect(example.locator("[data-playground-preview]")).toBeVisible();
 		expect(await page.locator("section[aria-labelledby=props] tbody tr").count()).toBeGreaterThan(0);
 		const code = page.locator("[data-code-tabs]");
-		await expect(code.getByRole("tabpanel")).toContainText(`import { ${name} } from "@jotis-me/react";`);
+		await expect(code.getByRole("tabpanel")).toContainText(
+			// The snippet also imports the other components it uses
+			new RegExp(`import \\{ ${name}(, \\w+)* \\} from "@jotis-me/react";`),
+		);
 	});
 }
 
@@ -266,10 +264,10 @@ test("Button: migas con su grupo, importación, índice, relacionados y anterior
 		"href",
 		"/components/button-group/",
 	);
-	// En Stream, las migas empiezan por Stream y anterior/siguiente no salen de la sección
+	// Stream is one more type of component: its crumbs start at Componentes too
 	await page.goto("/components/stream-alert/");
 	await expect(page.getByRole("navigation", { name: /migas/i }).getByRole("link").first()).toHaveText(
-		"Stream",
+		"Componentes",
 	);
 	await expect(page.getByRole("navigation", { name: "Anterior y siguiente" }).getByRole("link")).toHaveText(
 		/Stream scene/,
@@ -332,7 +330,7 @@ test("/components/ - Mapa de grupos: antes de las cards hay un enlace por cada u
 		const n = g.components.length;
 		const link = map.locator(`a[href="#${g.id}"]`);
 		await expect(link).toHaveCount(1);
-		await expect(link).toContainText(g.section === "stream" ? `Stream: ${g.label}` : g.label);
+		await expect(link).toContainText(g.stream ? `Stream: ${g.label}` : g.label);
 		await expect(link).toContainText(`${g.description} ${n} ${n === 1 ? "componente" : "componentes"}.`);
 	}
 	// El mapa va antes de la primera card

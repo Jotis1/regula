@@ -42,7 +42,8 @@ export function formatBytes(bytes: number): string {
 	const units = ["KB", "MB", "GB"];
 	let v = bytes / 1024;
 	let i = 0;
-	while (v >= 1024 && i < units.length - 1) {
+	// Compares the rounded value, so 1.048.575 bytes is "1 MB" and not "1.024 KB"
+	while (Math.round(v * 10) / 10 >= 1024 && i < units.length - 1) {
 		v /= 1024;
 		i++;
 	}

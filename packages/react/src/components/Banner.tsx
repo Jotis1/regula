@@ -101,6 +101,8 @@ function Countdown({
 	return (
 		<div
 			role="timer"
+			// Without `now`, server and browser can be a second apart
+			suppressHydrationWarning
 			aria-label={(labels?.countdown ?? m.countdown)(days, hours, minutes, seconds)}
 			className="flex shrink-0 gap-2"
 		>
@@ -116,6 +118,7 @@ function Countdown({
 					)}
 				>
 					<span
+						suppressHydrationWarning
 						className={cx(
 							"text-lg font-semibold tabular-nums",
 							brand ? "text-primary_on-brand" : "text-primary",

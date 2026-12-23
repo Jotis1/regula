@@ -77,6 +77,24 @@ export interface FileUploadProps {
 	className?: string;
 }
 
+/** Whether `file` passes an `accept` list: extensions (`.pdf`), exact MIME types and `type/*` wildcards. */
+function accepts(file: File, accept?: string): boolean {
+	const rules = (accept ?? "")
+		.split(",")
+		.map((r) => r.trim().toLowerCase())
+		.filter(Boolean);
+	if (!rules.length) return true;
+	const name = file.name.toLowerCase();
+	const type = file.type.toLowerCase();
+	return rules.some((r) =>
+		r.startsWith(".")
+			? name.endsWith(r)
+			: r.endsWith("/*")
+				? type.startsWith(r.slice(0, -1))
+				: type === r,
+	);
+}
+
 /** Zona para subir archivos con clic o arrastrando, y lista de archivos con su progreso. */
 export function FileUpload({
 	accept,
@@ -106,13 +124,15 @@ export function FileUpload({
 		...labels,
 	};
 	const [dragging, setDragging] = useState(false);
-	const take = (list: FileList | null) => {
+	const take = (list: FileList | File[] | null) => {
 		if (!disabled && onFiles && list?.length) onFiles(Array.from(list));
 	};
 	const onDrop = (e: DragEvent) => {
 		e.preventDefault();
 		setDragging(false);
-		take(e.dataTransfer.files);
+		// A drop skips the checks the browser does in the file dialog
+		const dropped = Array.from(e.dataTransfer.files).filter((f) => accepts(f, accept));
+		take(multiple ? dropped : dropped.slice(0, 1));
 	};
 
 	return (

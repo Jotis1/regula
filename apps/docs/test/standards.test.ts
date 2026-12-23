@@ -145,7 +145,6 @@ describe("/standards.json", () => {
 			"iconography",
 			"backgrounds",
 			"brand",
-			"stream",
 			"print",
 			"components",
 			"accessibility",

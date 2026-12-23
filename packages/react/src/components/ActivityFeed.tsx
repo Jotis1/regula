@@ -94,7 +94,7 @@ function Supporting({ item }: { item: ActivitySupporting }) {
 		return (
 			<div className="flex items-start gap-3">
 				<span className="flex size-10 shrink-0 items-center justify-center text-fg-quaternary">
-					{item.icon ?? <File04 size={32} />}
+					{item.icon ?? <File04 size={24} />}
 				</span>
 				<div className="flex min-w-0 flex-col text-sm">
 					<span className="font-medium text-secondary">{item.name}</span>

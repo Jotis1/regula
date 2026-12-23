@@ -277,3 +277,16 @@ describe("MessageInput: variantes", () => {
 		},
 	);
 });
+
+describe("Message: audio con play rechazado", () => {
+	it("si el navegador rechaza play, el botón sigue en reproducir", async () => {
+		const play = vi
+			.spyOn(HTMLMediaElement.prototype, "play")
+			.mockRejectedValue(new Error("NotAllowedError"));
+		render(<Message type="audio" author="Phoenix" audio={{ src: "/voz.mp3", duration: "00:28" }} />);
+		await userEvent.click(screen.getByRole("button", { name: "Reproducir el audio" }));
+		expect(play).toHaveBeenCalledOnce();
+		expect(screen.getByRole("button", { name: "Reproducir el audio" })).toBeTruthy();
+		play.mockRestore();
+	});
+});

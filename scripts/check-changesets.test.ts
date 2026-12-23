@@ -56,12 +56,17 @@ describe("changesWhatShips", () => {
 		expect(changesWhatShips(pkg(), ["packages/react/styles.css"])).toBe(true);
 	});
 
+	it("counts the folders the build turns into dist: assets/ and scripts/", () => {
+		const assets = pkg({ name: "@jotis-me/assets", dir: "packages/assets", files: ["dist"] });
+		expect(changesWhatShips(assets, ["packages/assets/assets/logos/acme.svg"])).toBe(true);
+		expect(changesWhatShips(assets, ["packages/assets/scripts/generate.ts"])).toBe(true);
+	});
+
 	it("does not count tests, the build output, the README or another package", () => {
 		for (const file of [
 			"packages/react/test/button.test.tsx",
 			"packages/react/dist/index.js",
 			"packages/react/README.md",
-			"packages/react/scripts/check-size.ts",
 			"packages/tokens/src/tokens.json",
 		])
 			expect(changesWhatShips(pkg(), [file])).toBe(false);

@@ -199,3 +199,13 @@ describe("CalendarView: tramo de horas", () => {
 		expect(screen.queryByRole("separator")).toBeNull();
 	});
 });
+
+describe("CalendarView: desplazamiento", () => {
+	it("volver a pintar no devuelve el desplazamiento al principio", () => {
+		const { container, rerender } = render(<CalendarView today={TODAY} view="week" />);
+		const scroller = container.querySelector("section.overflow-y-auto") as HTMLElement;
+		scroller.scrollTop = 123;
+		rerender(<CalendarView today={TODAY} view="week" />);
+		expect(scroller.scrollTop).toBe(123);
+	});
+});

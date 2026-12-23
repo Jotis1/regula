@@ -176,3 +176,10 @@ describe("lienzo de tamaño fijo", () => {
 		expect(html).toContain("aspect-ratio:1200 / 480");
 	});
 });
+
+describe("meses en singular", () => {
+	it("un mes no es «1 meses»", () => {
+		expect(streamDetail("resub", { months: 1 })).toBe("Lleva 1 mes por aquí.");
+		expect(streamShort("resub", { months: 1 })).toBe("Suscripción renovada - 1 mes");
+	});
+});

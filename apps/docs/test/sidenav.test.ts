@@ -3,19 +3,17 @@ import { getContainerRenderer } from "@astrojs/react";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import SideNav from "../src/components/SideNav.astro";
-import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
+import { COMPONENT_GROUPS, groupTitle, STANDARD_AREAS } from "../src/lib/catalog";
 import { navSectionOf, sidebarTree } from "../src/nav";
 
-const groups = (section: "components" | "stream") => COMPONENT_GROUPS.filter((g) => g.section === section);
-
 describe("sidebarTree, en el lateral", () => {
-	it("Componentes: «Todos los componentes» y los doce grupos con su recuento", () => {
+	it("Componentes: «Todos los componentes» y todos los grupos con su recuento, los del directo incluidos", () => {
 		const { items } = sidebarTree("/components/button/", "section");
 		expect(items[0]).toMatchObject({ label: "Todos los componentes", href: "/components/" });
 		const parents = items.slice(1);
-		expect(parents).toHaveLength(12);
+		expect(parents).toHaveLength(16);
 		expect(parents.map((p) => [p.label, p.badge])).toEqual(
-			groups("components").map((g) => [g.label, String(g.components.length)]),
+			COMPONENT_GROUPS.map((g) => [groupTitle(g), String(g.components.length)]),
 		);
 	});
 
@@ -26,10 +24,10 @@ describe("sidebarTree, en el lateral", () => {
 		expect(items.flatMap((i) => i.children ?? []).filter((c) => c.active)).toHaveLength(1);
 	});
 
-	it("Stream: sus cuatro grupos", () => {
+	it("un componente del directo: el mismo árbol de Componentes, con su grupo marcado", () => {
 		const { items } = sidebarTree("/components/stream-scene/", "section");
-		expect(items).toHaveLength(4);
-		expect(items.every((i) => i.children)).toBe(true);
+		expect(items).toHaveLength(17);
+		expect(items.find((i) => i.label === "Stream: Escenas")?.children?.some((c) => c.active)).toBe(true);
 	});
 
 	it("Normas y Empezar: solo páginas, sin grupos", () => {
@@ -51,12 +49,11 @@ describe("sidebarTree, en el lateral", () => {
 });
 
 describe("sidebarTree, en el menú", () => {
-	it("lleva los cinco bloques y solo abre el de la página actual", () => {
+	it("lleva los cuatro bloques y solo abre el de la página actual", () => {
 		const { items } = sidebarTree("/standards/color/", "all");
 		expect(items.map((i) => [i.label, i.defaultOpen])).toEqual([
 			["Empezar", false],
 			["Componentes", false],
-			["Stream", false],
 			["Iconos", false],
 			["Normas", true],
 		]);
@@ -68,10 +65,10 @@ describe("sidebarTree, en el menú", () => {
 		expect(components?.defaultOpen).toBe(true);
 		expect(components?.children?.map((c) => c.href)).toEqual([
 			"/components/",
-			...groups("components").map((g) => `/components/#${g.id}`),
+			...COMPONENT_GROUPS.map((g) => `/components/#${g.id}`),
 		]);
 		expect(keywords["/components/#datos"]).toContain("tabla");
-		expect(items.find((i) => i.label === "Stream")?.children).toHaveLength(4);
+		expect(items.find((i) => i.label === "Stream")).toBeUndefined();
 	});
 });
 
@@ -96,7 +93,7 @@ describe("SideNav", () => {
 		expect(lateral).toContain('aria-label="Documentación"');
 		expect(lateral).toMatch(/<details[^>]* open[^>]*>/);
 		expect(lateral).toContain('aria-current="page"');
-		expect(lateral.match(/<details/g)).toHaveLength(12);
+		expect(lateral.match(/<details/g)).toHaveLength(16);
 	});
 
 	it("esconde el filtro hasta que el script lo activa", () => {
@@ -104,8 +101,8 @@ describe("SideNav", () => {
 		expect(html.lateral).toContain('aria-label="Filtrar navegación"');
 	});
 
-	it("el menú lleva los cinco bloques y sus propios ids", () => {
-		expect(html.menu?.match(/<details/g)).toHaveLength(5);
+	it("el menú lleva los cuatro bloques y sus propios ids", () => {
+		expect(html.menu?.match(/<details/g)).toHaveLength(4);
 		// Los ids del campo los pone React con un prefijo por componente dentro de una misma página (aquí cada
 		// render es una página aparte, así que se comprueba en el e2e); los de SideNav llevan el `idPrefix`
 		expect(html.lateral).toContain('id="docnav-keywords"');

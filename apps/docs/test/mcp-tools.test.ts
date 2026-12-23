@@ -47,7 +47,6 @@ describe("normas", () => {
 			"iconography",
 			"backgrounds",
 			"brand",
-			"stream",
 			"print",
 			"components",
 			"accessibility",
@@ -65,7 +64,7 @@ describe("normas", () => {
 	it("la descripción de list_standards nombra todas las áreas de la guía, en orden", () => {
 		const description = TOOLS.find((t) => t.name === "list_standards")?.description ?? "";
 		const ids = STANDARD_AREAS.map((a) => a.slug);
-		expect(ids).toHaveLength(28);
+		expect(ids).toHaveLength(27);
 		expect(description).toContain(`(${ids.join(", ")})`);
 		expect(listStandardsDescription([...areaIds(), "inventada"])).toContain("agents, inventada)");
 	});

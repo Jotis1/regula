@@ -240,3 +240,20 @@ describe("VideoPlayer", () => {
 		await expectAccessibleInThemes(<VideoPlayer duration={252} />);
 	});
 });
+
+describe("VideoPlayer: play rechazado", () => {
+	it("si el navegador rechaza play, el botón sigue en reproducir y el rechazo no queda sin atender", async () => {
+		// Assigned by hand: a vitest spy attaches its own handlers to the promise, which would hide the bug
+		const original = HTMLMediaElement.prototype.play;
+		HTMLMediaElement.prototype.play = () => Promise.reject(new Error("NotAllowedError"));
+		const unhandled = vi.fn();
+		process.on("unhandledRejection", unhandled);
+		render(<VideoPlayer src="/v.mp4" />);
+		await userEvent.click(screen.getByRole("button", { name: "Reproducir" }));
+		await new Promise((r) => setTimeout(r, 0));
+		process.off("unhandledRejection", unhandled);
+		HTMLMediaElement.prototype.play = original;
+		expect(unhandled).not.toHaveBeenCalled();
+		expect(screen.getByRole("button", { name: "Reproducir" })).toBeTruthy();
+	});
+});

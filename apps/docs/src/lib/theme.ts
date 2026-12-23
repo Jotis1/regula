@@ -24,9 +24,6 @@ export function themeChoice(): ThemeChoice {
 	return stored === "light" || stored === "dark" ? stored : "system";
 }
 
-/** Whether the page is dark right now. */
-export const isDark = () => document.documentElement.classList.contains("dark-mode");
-
 function paint(dark: boolean) {
 	document.documentElement.classList.toggle("dark-mode", dark);
 	window.dispatchEvent(new CustomEvent(EVENT));

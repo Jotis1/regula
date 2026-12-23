@@ -36,7 +36,3 @@ export function initToc(): void {
 		mark();
 	}
 }
-
-/** Clases de un enlace suelto de la columna del índice (los relacionados). */
-export const TOC_LINK =
-	"block py-1 pl-3 text-[13px] leading-5 text-tertiary hover:text-primary focus-visible:rounded-sm focus-visible:shadow-focus-ring focus-visible:outline-none";

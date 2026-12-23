@@ -181,6 +181,12 @@ export interface FontFile {
 	unicodeRange?: string;
 }
 
+/** The `type.fonts` files of tokens.json (`fonts/<file>`) that are not among the font files the package ships. */
+export function unshippedFonts(tokens: TokensFile, shipped: FontFile[]): string[] {
+	const files = new Set(shipped.map((f) => `fonts/${f.file}`));
+	return tokens.type.fonts.map((f) => f.file).filter((file) => !files.has(file));
+}
+
 /** `fonts.css`: one `@font-face` per font file, with `font-display: swap` and its `unicode-range` when it has one. */
 export function fontsCss(fonts: FontFile[]): string {
 	const faces = fonts.map(

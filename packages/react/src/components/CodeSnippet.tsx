@@ -155,7 +155,7 @@ export function CodeSnippet({
 	};
 	const vertical = variant === "vertical";
 	const lineNumbers = lineNumbersProp ?? !vertical;
-	const list = tabs ?? [{ label: language ?? l.code, code: code ?? "" }];
+	const list = tabs?.length ? tabs : [{ label: language ?? l.code, code: code ?? "" }];
 	const [index, setIndex] = useState(0);
 	const [copied, setCopied] = useState(false);
 	const [expanded, setExpanded] = useState(false);

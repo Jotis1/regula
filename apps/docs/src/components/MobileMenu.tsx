@@ -1,6 +1,6 @@
 // Menú móvil a pantalla completa (reference/docs-design/MobileMenu.dc.html) sobre el Slideout de @jotis-me/react,
 // que trae el foco atrapado, Escape y el foco de vuelta al botón (design §7). Dentro: la búsqueda, el lateral de toda
-// la web (llega como hijos desde Astro, ya pintado: los cinco bloques, plegados salvo el de la página actual, con su
+// la web (llega como hijos desde Astro, ya pintado: los cuatro bloques, plegados salvo el de la página actual, con su
 // filtro) y el tema en tres estados (design §8).
 import { AppIcon, Button, ButtonGroup, Slideout } from "@jotis-me/react";
 import { Menu01, SearchLg } from "@untitledui/icons";
@@ -54,7 +54,8 @@ export function MobileMenu({ children }: { children?: ReactNode }) {
 						<span aria-hidden="true" className="hidden dark:flex">
 							<AppIcon app="regula" size={24} tilde />
 						</span>
-						<span className="font-display text-lg font-bold tracking-[-0.02em]">Regula</span>
+						<span className="font-display text-lg font-bold tracking-[-0.02em]">jotis.me</span>
+						<span className="text-sm font-medium text-tertiary">Regula</span>
 					</span>
 				}
 				actions={

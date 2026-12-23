@@ -40,6 +40,8 @@ const changed = execFileSync(
 		"packages/assets/assets",
 		"packages/assets/src",
 		"packages/assets/scripts",
+		"packages/react/src/app-icon",
+		"scripts/artifact/src/content.ts",
 	],
 	{
 		encoding: "utf8",
@@ -47,7 +49,7 @@ const changed = execFileSync(
 ).trim();
 if (changed) {
 	console.error(
-		`packages/assets ha cambiado desde ${commit}: lista los assets publicados para saber qué blobs siguen valiendo.\n${changed}`,
+		`Lo que genera los assets ha cambiado desde ${commit}: lista los assets publicados para saber qué blobs siguen valiendo.\n${changed}`,
 	);
 	process.exit(1);
 }

@@ -91,7 +91,7 @@ export function Playground({ playground, rows }: { playground: Data; rows: PropR
 }
 
 /** El nombre de la prop, en la letra del código, como etiqueta de su control. */
-const propName = (prop: string) => <span className="font-mono text-[13px] text-primary">{prop}</span>;
+const propName = (prop: string) => <span className="font-mono text-sm text-primary">{prop}</span>;
 
 function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] }) {
 	const { Component, tweaks } = use(load(data.name));
@@ -355,7 +355,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 								onRemove={() => reset(prop, "strip")}
 								removeLabel={`Quitar el cambio de ${prop}`}
 							>
-								<span className="font-mono text-[13px]" data-change={prop}>
+								<span className="font-mono text-sm" data-change={prop}>
 									{changeLabel(playground, state, prop)}
 								</span>
 							</Tag>

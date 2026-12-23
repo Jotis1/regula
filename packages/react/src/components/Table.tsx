@@ -394,6 +394,12 @@ function Stars({ value, label }: { value: number; label: string }) {
 
 function CellSelect({ cell }: { cell: TableCellSelect }) {
 	const [value, setValue] = useState(cell.value);
+	// New rows bring a new value: reset during render, without an effect
+	const [given, setGiven] = useState(cell.value);
+	if (given !== cell.value) {
+		setGiven(cell.value);
+		setValue(cell.value);
+	}
 	const current = cell.options.find((o) => o.value === value);
 	return (
 		<span className="relative inline-flex w-full max-w-60 items-center">
@@ -467,7 +473,7 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 			return (
 				<span className="flex items-center gap-3">
 					<span className="flex size-10 flex-none items-center justify-center [&_svg]:size-10">
-						{v.icon ?? <File04 size={32} />}
+						{v.icon ?? <File04 size={24} />}
 					</span>
 					<span className="flex min-w-0 flex-col">
 						<span className="font-medium whitespace-nowrap text-primary">{v.name}</span>

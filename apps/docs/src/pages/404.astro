@@ -9,7 +9,7 @@ import Base from "../layouts/Base.astro";
 
 <Base title="Página no encontrada" description="Esta dirección no lleva a ninguna página de Regula." noindex>
 	<section class="relative flex flex-col items-center px-4 py-16 text-center lg:py-24" data-not-found>
-		<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 flex h-[360px] justify-center">
+		<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 flex h-90 justify-center">
 			<BackgroundPattern pattern="grid-dot" size="md" mask="radial" width={640} height={360} />
 		</div>
 		<div class="relative flex flex-col items-center gap-6">
@@ -19,7 +19,7 @@ import Base from "../layouts/Base.astro";
 				<h1 class="font-display text-display-sm font-semibold tracking-[-0.02em] text-primary lg:text-display-md">
 					Esta página no existe
 				</h1>
-				<p class="mx-auto max-w-[480px] text-md text-tertiary lg:text-lg">
+				<p class="mx-auto max-w-120 text-md text-tertiary lg:text-lg">
 					O se ha mudado con el rediseño, o la dirección tiene una errata. Búscala o vuelve a la portada.
 				</p>
 			</div>
@@ -32,7 +32,9 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <script>
+	import { openSearch } from "../lib/open-search";
+
 	// El botón abre la búsqueda global (SiteSearch escucha este evento)
 	for (const b of document.querySelectorAll("[data-open-search]"))
-		b.addEventListener("click", () => window.dispatchEvent(new CustomEvent("regula:search")));
+		b.addEventListener("click", () => openSearch());
 </script>

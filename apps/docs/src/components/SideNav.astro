@@ -1,7 +1,7 @@
 ---
 // Navegación lateral (reference/docs-design/Main.dc.html y Menu.dc.html) con el `SidebarNav` del paquete: `simple`,
 // con los submenús como <details> (`disclosure="native"`), que se pintan en el servidor y se abren y se cierran sin
-// JavaScript (design D2). En el lateral lleva el árbol de la sección actual; en el menú móvil, los cinco bloques de la
+// JavaScript (design D2). En el lateral lleva el árbol de la sección actual; en el menú móvil, los cuatro bloques de la
 // web. El filtro es el `search` del componente, que solo se ve cuando hay JavaScript: lo muestra y lo hace funcionar
 // src/lib/docnav.ts.
 import { Kbd, SidebarNav } from "@jotis-me/react";
@@ -12,7 +12,7 @@ interface Props {
 	current: string;
 	/** Distingue esta navegación de la otra de la página (el lateral y el menú móvil): el id de sus datos del filtro. */
 	idPrefix?: string;
-	/** Por defecto, el árbol de la sección en el lateral y los cinco bloques en cualquier otra (el menú móvil). */
+	/** Por defecto, el árbol de la sección en el lateral y los cuatro bloques en cualquier otra (el menú móvil). */
 	scope?: NavScope;
 }
 const { current, idPrefix = "docnav", scope = idPrefix === "docnav" ? "section" : "all" } = Astro.props;

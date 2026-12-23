@@ -1,6 +1,16 @@
+import source from "@jotis-me/tokens/tokens.json";
 import { describe, expect, it } from "vitest";
-import { plain, type SearchEntry, searchGroups } from "../src/features/search/entries";
+import {
+	iconEntries,
+	plain,
+	type SearchEntry,
+	searchGroups,
+	tokenEntries,
+} from "../src/features/search/entries";
 import { fold } from "../src/lib/fold";
+import { galleryEntries } from "../src/lib/gallery-entries";
+import { GALLERIES, iconsJson } from "../src/lib/icons-json";
+import { type TokensSource, tokensJson } from "../src/lib/tokens-json";
 
 const entries: SearchEntry[] = [
 	{ group: "pages", label: "Tipografía", href: "/standards/typography/" },
@@ -47,6 +57,47 @@ describe("búsqueda de la web", () => {
 		expect(fold("Tipografía")).toBe("tipografia");
 		expect(searchGroups(entries, "TIPOGRAFIA")[0]?.entries[0]?.label).toBe("Tipografía");
 		expect(searchGroups(entries, "cal")[0]?.entries[0]?.href).toBe("/icons/?icon=Calendar");
+	});
+
+	it("varias palabras coinciden en cualquier orden, entre la etiqueta y las palabras clave", () => {
+		const input: SearchEntry = {
+			group: "components",
+			label: "Input",
+			href: "/components/input/",
+			keywords: "campo texto formulario",
+		};
+		for (const q of ["texto campo", "input texto"])
+			expect(searchGroups([...entries, input], q)[0]?.entries[0]?.label, q).toBe("Input");
+		expect(searchGroups([...entries, input], "texto zzzz")).toEqual([]);
+	});
+
+	it("el índice trae los tokens de /tokens.json y los iconos de /icons.json, todas las galerías", () => {
+		const { tokens } = tokensJson(source as unknown as TokensSource, "");
+		const tokenIndex = tokenEntries(tokens, (t) => (t.name === "bg-overlay" ? "bg-overlay" : undefined));
+		expect(tokenIndex).toHaveLength(tokens.length);
+		expect(tokenIndex.find((e) => e.label === "width-xl")).toMatchObject({
+			group: "tokens",
+			href: "/standards/layout/",
+		});
+		expect(tokenIndex.find((e) => e.label === "backdrop-blur-sm")?.href).toBe("/standards/states/");
+		expect(tokenIndex.find((e) => e.label === "display-2xl-semibold")?.description).toMatch(
+			/^Tipografía - \d+px\/\d+px/,
+		);
+
+		const galleries = Object.fromEntries(GALLERIES.map((kind) => [kind, galleryEntries(kind)]));
+		const icons = iconsJson(galleries as Parameters<typeof iconsJson>[0], "", "https://regula.jotis.me/");
+		const iconIndex = iconEntries(icons.entries);
+		expect(iconIndex).toHaveLength(icons.entries.length);
+		expect(iconIndex.find((e) => e.label === "España")).toMatchObject({
+			description: "Bandera",
+			href: "/icons/flags/?icon=es",
+		});
+		expect(iconIndex.find((e) => e.label === "Calendar")?.href).toBe("/icons/?icon=Calendar");
+		for (const kind of GALLERIES)
+			expect(
+				iconIndex.some((e) => e.href.startsWith(kind === "icons" ? "/icons/?" : `/icons/${kind}/?`)),
+				kind,
+			).toBe(true);
 	});
 
 	it("el texto completo va al final y sin repetir lo ya visible", () => {

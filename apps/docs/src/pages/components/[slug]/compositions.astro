@@ -36,7 +36,7 @@ const source = readFileSync(
 	"utf8",
 );
 const group = groupOf(name);
-const section = SECTIONS.find((s) => s.id === (group?.section ?? "components"));
+const section = SECTIONS.find((s) => s.id === "components");
 const crumbs = [
 	...(section ? [{ label: section.label, href: section.href }] : []),
 	{ label, href: `/components/${slugOf(name)}/` },
@@ -69,7 +69,7 @@ const intro = `Los ${list.length} tipos del Figma de ${label}, hechos solo con c
 						tabindex="0"
 						class="not-prose my-4 overflow-x-auto rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] focus-visible:shadow-focus-ring focus-visible:outline-none"
 					>
-						<div class="min-w-[640px]">
+						<div class="min-w-160">
 							<VisualExample client:visible name={c.name} />
 						</div>
 					</div>

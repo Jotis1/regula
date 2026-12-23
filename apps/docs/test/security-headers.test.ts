@@ -1,6 +1,8 @@
 // SEC-012 (A02): las cabeceras de seguridad que Vercel envía en todas las rutas de la web. `astro preview` no lee
 // vercel.json, así que el e2e no las ve: este test lee el archivo, y tras el despliegue se mira la respuesta real.
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
@@ -47,5 +49,35 @@ describe("cabeceras de seguridad de la web (SEC-012)", () => {
 		const policy = headers.get("permissions-policy") ?? "";
 		for (const feature of ["camera", "microphone", "geolocation"])
 			expect(policy).toContain(`${feature}=()`);
+	});
+});
+
+// The CSP of each built page (the <meta> Astro writes): reads `dist/`, so it runs after the build, as pages.test.ts.
+describe("CSP de las páginas construidas (SEC-012)", () => {
+	const dist = fileURLToPath(new URL("../dist", import.meta.url));
+	const pages = existsSync(dist)
+		? (readdirSync(dist, { recursive: true }) as string[]).filter((f) => f.endsWith("index.html"))
+		: [];
+	const hash = (script: string) => `'sha256-${createHash("sha256").update(script).digest("base64")}'`;
+
+	it("hay build", () => {
+		expect(pages.length).toBeGreaterThan(100);
+	});
+
+	it("cada script en línea de cada página, también el del tema, tiene su hash en script-src", () => {
+		const missing: string[] = [];
+		for (const page of pages) {
+			const html = readFileSync(join(dist, page), "utf8");
+			const csp = /<meta http-equiv="content-security-policy" content="([^"]*)"/.exec(html)?.[1];
+			// A redirect stub has neither CSP nor scripts
+			if (csp === undefined && !html.includes("<script")) continue;
+			const allowed = /script-src ([^;]*)/.exec(csp ?? "")?.[1]?.split(" ") ?? [];
+			for (const [, attrs = "", body = ""] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+				// Data blocks do not run and files are covered by 'self'
+				if (!body || /\bsrc=|type="application\/(ld\+)?json"/.test(attrs)) continue;
+				if (!allowed.includes(hash(body))) missing.push(`${page}: ${body.trim().slice(0, 60)}`);
+			}
+		}
+		expect([...new Set(missing)].slice(0, 10)).toEqual([]);
 	});
 });

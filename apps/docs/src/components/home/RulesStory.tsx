@@ -27,7 +27,7 @@ export function RulesStory() {
 					onChange={go}
 				>
 					{(at) => (
-						<div className="flex max-w-[440px] flex-col gap-2 pb-1">
+						<div className="flex max-w-110 flex-col gap-2 pb-1">
 							<p className="text-md text-tertiary">{STORY[at]?.text}</p>
 							<p className="flex items-start gap-2 text-sm font-medium text-secondary">
 								<ArrowRight

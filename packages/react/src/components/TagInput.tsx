@@ -82,9 +82,12 @@ export function TagInput({
 	const inside = placement === "inside";
 
 	const add = () => {
-		const tag = text.trim();
+		// Pasted text can bring several tags: the comma separates them, as the key does
+		const fresh = [...new Set(text.split(",").map((s) => s.trim()))].filter(
+			(s) => s && !tags.includes(s),
+		);
 		setText("");
-		if (tag && !tags.includes(tag)) setTags([...tags, tag]);
+		if (fresh.length) setTags([...tags, ...fresh]);
 	};
 	const remove = (tag: string) => {
 		setTags(tags.filter((t) => t !== tag));

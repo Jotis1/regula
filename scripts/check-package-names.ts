@@ -3,8 +3,9 @@
 // the `@jotis-me` scope. The product prefix is the root package's own name, so the same script works in any
 // repository of the suite.
 // Usage: bun run scripts/check-package-names.ts   (exits 1 and lists the offending packages)
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { workspaceDirs } from "./check-dev";
 
 export interface WorkspacePackage {
 	/** Directory relative to the repository root, with `/` (`apps/docs`). */
@@ -47,24 +48,13 @@ export function nameProblems(rootName: string, packages: WorkspacePackage[]): st
 	return problems;
 }
 
-/** The directories a `workspaces` entry stands for: `packages/*` lists its subfolders, anything else is one folder. */
-function expand(root: string, pattern: string): string[] {
-	if (!pattern.endsWith("/*")) return [pattern];
-	const base = pattern.slice(0, -2);
-	return readdirSync(join(root, base), { withFileTypes: true })
-		.filter((d) => d.isDirectory() && existsSync(join(root, base, d.name, "package.json")))
-		.map((d) => `${base}/${d.name}`);
-}
-
 export function readWorkspace(root: string): { rootName: string; packages: WorkspacePackage[] } {
 	const read = (dir: string) => JSON.parse(readFileSync(join(root, dir, "package.json"), "utf8"));
 	const rootPkg = read(".");
-	const packages = (rootPkg.workspaces as string[])
-		.flatMap((w) => expand(root, w))
-		.map((dir) => {
-			const pkg = read(dir);
-			return { dir, name: pkg.name as string, private: pkg.private === true };
-		});
+	const packages = workspaceDirs(root, rootPkg.workspaces as string[]).map((dir) => {
+		const pkg = read(dir);
+		return { dir, name: pkg.name as string, private: pkg.private === true };
+	});
 	return { rootName: rootPkg.name as string, packages };
 }
 

@@ -3,7 +3,7 @@ import { Button } from "@jotis-me/react";
 /** A page with a dialog on top; `backdrop` is what goes between them. */
 function Dialog({ backdrop }: { backdrop: string }) {
 	return (
-		<div className="relative h-44 w-full max-w-[320px] overflow-hidden rounded-lg bg-primary ring-1 ring-secondary">
+		<div className="relative h-44 w-full max-w-80 overflow-hidden rounded-lg bg-primary ring-1 ring-secondary">
 			<p className="p-4 text-sm text-tertiary">
 				Café, 2,40 €. Metro, 12,20 €. Libro, 18,90 €. Cena, 32,00 €. Pan, 1,60 €. Cine, 9,50 €. Taxi,
 				14,00 €.

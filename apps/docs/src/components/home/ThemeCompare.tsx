@@ -121,7 +121,7 @@ export function ThemeCompare() {
 				afterLabel="Oscuro"
 				value={at}
 				onChange={setAt}
-				className="h-[420px]! lg:h-[640px]!"
+				className="h-105! lg:h-160!"
 			/>
 		</div>
 	);

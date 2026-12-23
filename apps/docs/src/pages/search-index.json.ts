@@ -2,23 +2,33 @@
 // mismas fuentes que la web. La isla de búsqueda lo descarga al abrirse; el texto completo lo pone Pagefind.
 
 import { getCollection } from "astro:content";
-import { colors, radius, shadows, spacing, type } from "@jotis-me/tokens";
+import { radius, shadows, spacing } from "@jotis-me/tokens";
+import tokensSource from "@jotis-me/tokens/tokens.json";
 import type { APIRoute } from "astro";
-import type { SearchEntry } from "../features/search/entries";
+import { iconEntries, type SearchEntry, tokenEntries } from "../features/search/entries";
 import { COMPONENT_KEYWORDS, groupOf, labelOf, slugOf } from "../lib/catalog";
-import { kebab } from "../lib/gallery";
+import { galleryEntries } from "../lib/gallery-entries";
+import { GALLERIES, iconsJson } from "../lib/icons-json";
 import { hrefOf } from "../lib/standards";
-import { colorGroups, radiusRows, shadowRows, spacingRows } from "../lib/tokens";
-import { ICON_NAMES } from "../lib/untitled";
+import { radiusRows, shadowRows, spacingRows, utilityFor } from "../lib/tokens";
+import { type TokensSource, tokensJson } from "../lib/tokens-json";
 import { nav } from "../nav";
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ site }) => {
 	const components = await getCollection("components");
+	// The same tokens and icons as `/tokens.json` and `/icons.json`, so the search finds what the MCP finds
+	const rowUtility = new Map(
+		[...spacingRows(spacing), ...radiusRows(radius), ...shadowRows(shadows)].map((r) => [
+			r.name,
+			r.utility,
+		]),
+	);
+	const galleries = Object.fromEntries(GALLERIES.map((kind) => [kind, galleryEntries(kind)]));
 	const standards = await getCollection("standards");
 	// Como en el diseño (Search.dc.html), la descripción de un componente es su grupo del catálogo
 	const groupLabel = (name: string) => {
 		const group = groupOf(name);
-		return group && (group.section === "stream" ? `Stream - ${group.label}` : group.label);
+		return group && (group.stream ? `Stream - ${group.label}` : group.label);
 	};
 	const description = (href: string) =>
 		standards.find((a) => `/standards/${a.id}/` === href)?.data.description;
@@ -44,37 +54,9 @@ export const GET: APIRoute = async () => {
 					.join(" "),
 			}))
 			.sort((a, b) => a.label.localeCompare(b.label)),
-		...colorGroups(colors).flatMap((g) =>
-			g.rows.map((row) => ({
-				group: "tokens" as const,
-				label: row.utility,
-				description: `Color - ${row.usage}`,
-				href: "/standards/color/",
-				keywords: row.name,
-			})),
+		...tokenEntries(tokensJson(tokensSource as unknown as TokensSource, "").tokens, (t) =>
+			t.category === "color" ? utilityFor(t.name) : rowUtility.get(t.name),
 		),
-		...type.groups.flatMap((g) =>
-			g.styles.map((s) => ({
-				group: "tokens" as const,
-				label: s.name,
-				description: `Tipografía - ${s.fontSize}/${s.lineHeight}${s.usage ? ` - ${s.usage}` : ""}`,
-				href: "/standards/typography/",
-			})),
-		),
-		...[...spacingRows(spacing), ...radiusRows(radius)].map((row) => ({
-			group: "tokens" as const,
-			label: row.utility ?? row.name,
-			description: `Espaciado y radios - ${row.usage}`,
-			href: "/standards/layout/",
-			keywords: row.name,
-		})),
-		...shadowRows(shadows).map((row) => ({
-			group: "tokens" as const,
-			label: row.utility,
-			description: `Sombras - ${row.usage}`,
-			href: "/standards/states/",
-			keywords: row.name,
-		})),
 		// Each rule is findable by its ID or by what it says
 		...standards.flatMap((area) =>
 			area.data.rules.map((rule) => ({
@@ -85,13 +67,9 @@ export const GET: APIRoute = async () => {
 				keywords: `${rule.statement} ${rule.rationale}`,
 			})),
 		),
-		...ICON_NAMES.map((name) => ({
-			group: "icons" as const,
-			label: name,
-			description: "Icono de Untitled UI",
-			href: `/icons/?icon=${name}`,
-			keywords: kebab(name),
-		})),
+		...iconEntries(
+			iconsJson(galleries as Parameters<typeof iconsJson>[0], "", (site as URL).href).entries,
+		),
 	];
 	return new Response(JSON.stringify(entries), { headers: { "Content-Type": "application/json" } });
 };

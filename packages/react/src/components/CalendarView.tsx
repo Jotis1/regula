@@ -255,10 +255,11 @@ function TimeGrid({
 	t: Messages;
 }) {
 	const scroller = useRef<HTMLElement>(null);
-	useEffect(() => {
-		if (scroller.current) scroller.current.scrollTop = Math.max(0, (startHour - hours[0] - 0.5) * HOUR);
-	}, [startHour, hours]);
 	const [from, to] = hours;
+	// Depends on `from`, not on `hours`: the default array is a new one on every render
+	useEffect(() => {
+		if (scroller.current) scroller.current.scrollTop = Math.max(0, (startHour - from - 0.5) * HOUR);
+	}, [startHour, from]);
 	const origin = from * 60;
 	const nowMin = minutesOf(now);
 	const todayShown = days.some((d) => same(d, today));

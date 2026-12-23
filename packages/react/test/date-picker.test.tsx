@@ -188,3 +188,24 @@ describe("DatePicker", () => {
 		);
 	});
 });
+
+describe("DatePicker: open controlado", () => {
+	it("Escape y Cancelar avisan con onOpenChange(false)", async () => {
+		const onOpenChange = vi.fn();
+		render(<DatePicker open onOpenChange={onOpenChange} today={TODAY} />);
+		await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+		expect(onOpenChange).toHaveBeenLastCalledWith(false);
+		onOpenChange.mockClear();
+		await userEvent.keyboard("{Escape}");
+		expect(onOpenChange).toHaveBeenLastCalledWith(false);
+	});
+
+	it("un rango con times se puede aplicar sin hora", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker inline range today={TODAY} times={["09:00"]} onApply={onApply} />);
+		await userEvent.click(cell(6));
+		await userEvent.click(cell(17));
+		await userEvent.click(screen.getByRole("button", { name: "Aplicar" }));
+		expect(onApply).toHaveBeenCalledWith({ start: new Date(2026, 9, 6), end: new Date(2026, 9, 17) });
+	});
+});

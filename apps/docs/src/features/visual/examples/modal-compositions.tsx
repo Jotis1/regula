@@ -628,7 +628,7 @@ export function ModalUserInviteExample() {
 									supporting={correo}
 									initials={(nombre as string).slice(0, 1)}
 								/>
-								<Button hierarchy="link-gray" destructive size="sm">
+								<Button hierarchy="link-gray" size="sm">
 									Quitar
 								</Button>
 							</li>

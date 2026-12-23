@@ -11,7 +11,7 @@ export function CopyError({ onClose }: { onClose: () => void }) {
 				description="El navegador no ha dejado usar el portapapeles. Selecciona el texto y cópialo a mano."
 				autoClose={false}
 				onClose={onClose}
-				className="w-full max-w-[400px]"
+				className="w-full max-w-100"
 			/>
 		</div>
 	);

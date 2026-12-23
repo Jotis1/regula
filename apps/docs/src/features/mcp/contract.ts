@@ -5,7 +5,7 @@
 // (VER-012 and VER-013). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "0.4.0";
+export const API_VERSION = "0.5.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -26,6 +26,14 @@ export const CONTRACT_FILES = ["/standards.json", "/components.json", "/tokens.j
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.5.0",
+		date: "2026-12-23",
+		changes: [
+			"Los textos que recibe una herramienta (`query`, `id`, `name`, `area` y `group`) admiten como mucho 200 caracteres.",
+			"El área `stream` desaparece: sus cinco normas pasan a `components` como `CMP-010` a `CMP-014` (antes `STM-001` a `STM-005`). Quedan 27 áreas.",
+		],
+	},
 	{
 		version: "0.4.0",
 		date: "2026-12-22",

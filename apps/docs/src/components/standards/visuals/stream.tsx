@@ -3,7 +3,7 @@ import { Badge, StreamCountdown, StreamGoal, StreamStatus } from "@jotis-me/reac
 export const stream = {
 	"always-dark": () => <StreamGoal label="Meta de subs" current={64} goal={100} width={280} />,
 	"light-overlay": () => (
-		<div className="light-mode w-[280px] rounded-xl bg-primary p-4 ring-1 ring-secondary ring-inset">
+		<div className="light-mode w-70 rounded-xl bg-primary p-4 ring-1 ring-secondary ring-inset">
 			<p className="flex justify-between text-sm font-semibold text-primary">
 				Meta de subs <span>64 / 100</span>
 			</p>

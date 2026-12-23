@@ -26,7 +26,7 @@ export function componentReadme(name: string): string {
 export function groupLabel(name: string): string {
 	const group = COMPONENT_GROUPS.find((g) => g.components.includes(name));
 	if (!group) throw new Error(`${name} no está en ningún grupo del catálogo`);
-	return group.section === "stream" ? `Stream - ${group.label}` : group.label;
+	return group.stream ? `Stream - ${group.label}` : group.label;
 }
 
 /**
@@ -78,22 +78,19 @@ export interface FontFile {
 }
 
 /**
- * `tokens.json` del paquete con la procedencia del repo. Las fuentes que el paquete parte por alfabeto
- * (Bricolage: `-latin` y `-latin-ext`) se nombran con el fichero `-latin`: `type.fonts` no admite `unicode-range`
- * y el latín básico y Latin-1 cubren el castellano.
+ * `tokens.json` del paquete con la procedencia del repo. De las fuentes que el paquete parte por alfabeto
+ * (Bricolage: `-latin` y `-latin-ext`), tokens.json nombra el fichero `-latin`: `type.fonts` no admite
+ * `unicode-range` y el latín básico y Latin-1 cubren el castellano.
  */
 export function tokensJson(ref: string, date: string): { json: string; fonts: FontFile[] } {
 	const tokens = JSON.parse(readFileSync(join(TOKENS, "src/tokens.json"), "utf8"));
 	const fontsDir = join(TOKENS, "dist/fonts");
 	const fonts: FontFile[] = [];
 	for (const font of tokens.type.fonts as { file: string }[]) {
-		const base = font.file.replace(/^fonts\//, "");
-		const file = [base, base.replace(/\.woff2$/, "-latin.woff2")].find((f) =>
-			existsSync(join(fontsDir, f)),
-		);
-		if (!file) throw new Error(`No está la fuente ${font.file} en packages/tokens/dist/fonts`);
-		font.file = `fonts/${file}`;
-		fonts.push({ path: `fonts/${file}`, source: join(fontsDir, file) });
+		const source = join(fontsDir, font.file.replace(/^fonts\//, ""));
+		if (!existsSync(source))
+			throw new Error(`No está la fuente ${font.file} en packages/tokens/dist/fonts`);
+		fonts.push({ path: font.file, source });
 	}
 	tokens.meta = {
 		source: "github",

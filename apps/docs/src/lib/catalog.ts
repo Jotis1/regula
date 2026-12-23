@@ -5,7 +5,7 @@
 // Los componentes se nombran como en su ficha (`name` del frontmatter); un test comprueba que cada uno de la
 // colección está en un solo grupo y que ningún grupo nombra uno que no existe.
 
-export type SectionId = "start" | "components" | "stream" | "icons" | "standards";
+export type SectionId = "start" | "components" | "icons" | "standards";
 
 export interface Section {
 	id: SectionId;
@@ -14,11 +14,10 @@ export interface Section {
 	href: string;
 }
 
-/** Las cinco secciones de la cabecera, en orden. */
+/** The four sections of the header, in order. No component type gets its own: stream pieces are groups of Componentes. */
 export const SECTIONS: readonly Section[] = [
 	{ id: "start", label: "Empezar", href: "/start/install/" },
 	{ id: "components", label: "Componentes", href: "/components/" },
-	{ id: "stream", label: "Stream", href: "/components/stream-alert/" },
 	{ id: "icons", label: "Iconos", href: "/icons/" },
 	{ id: "standards", label: "Normas", href: "/standards/" },
 ];
@@ -48,7 +47,6 @@ export const STANDARD_AREAS: readonly StandardAreaEntry[] = [
 	{ slug: "iconography", label: "Iconografía" },
 	{ slug: "backgrounds", label: "Fondos" },
 	{ slug: "brand", label: "Marca" },
-	{ slug: "stream", label: "Stream" },
 	{ slug: "print", label: "Documentos y PDF" },
 	{ slug: "components", label: "Componentes" },
 	{ slug: "accessibility", label: "Accesibilidad" },
@@ -67,13 +65,16 @@ export interface ComponentGroup {
 	label: string;
 	/** Para qué sirve el grupo, en una frase: la del mapa de grupos y la cabecera del grupo en `/components/`. */
 	description: string;
-	/** Los cuatro grupos de Stream cuelgan de su sección, no de Componentes. */
-	section: "components" | "stream";
+	/** Live-stream pieces: always dark, and titled with «Stream:» because their labels repeat those of app groups. */
+	stream?: true;
 	/** Nombres de componente, en el orden en que se muestran. */
 	components: readonly string[];
 }
 
 const names = (list: string): string[] => list.split(" ");
+
+/** The name of a group where groups of both kinds are listed together. */
+export const groupTitle = (g: ComponentGroup): string => (g.stream ? `Stream: ${g.label}` : g.label);
 
 /** Los grupos de componentes, en orden: los de aplicación primero y los cuatro de Stream al final. */
 export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
@@ -81,7 +82,6 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "acciones",
 		label: "Acciones",
 		description: "Lo que se pulsa para que pase algo.",
-		section: "components",
 		components: names(
 			"Button ButtonGroup ButtonUtility CloseButton CopyValue SocialButton SocialButtonGroup AppStoreBadge",
 		),
@@ -90,7 +90,6 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "formularios",
 		label: "Formularios",
 		description: "Para pedir datos sin que duela.",
-		section: "components",
 		components: names(
 			"Input NumberInput TagInput VerificationCodeInput Textarea Select MultiSelect Checkbox Radio RadioGroup Toggle Slider DatePicker FileUpload ColorPicker ColorPickerDropdown TextEditor",
 		),
@@ -99,7 +98,6 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "navegacion",
 		label: "Navegación",
 		description: "Para moverse y saber dónde estás.",
-		section: "components",
 		components: names(
 			"Tabs Breadcrumbs Pagination PaginationDots Pager SidebarNav Dropdown ContextMenu HeaderNav CommandMenu TreeView FilterBar",
 		),
@@ -108,14 +106,12 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "capas",
 		label: "Capas",
 		description: "Lo que aparece encima de la página.",
-		section: "components",
 		components: names("Modal Slideout Tooltip HelpIcon CopyTooltip Spotlight"),
 	},
 	{
 		id: "avisos-y-carga",
 		label: "Avisos y carga",
 		description: "Para decir qué pasa y cuánto falta.",
-		section: "components",
 		components: names(
 			"Alert Notification ToastProvider Banner EmptyState ProgressBar ProgressCircle ProgressSteps Spinner Skeleton",
 		),
@@ -124,7 +120,6 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "etiquetas-e-identidad",
 		label: "Etiquetas e identidad",
 		description: "Estados, personas y marcas.",
-		section: "components",
 		components: names(
 			"Badge BadgeGroup Tag Avatar AvatarGroup AvatarLabel AvatarProfilePhoto CheckIcon CheckItem Rating RatingBadge FeaturedIcon Kbd IconTile TokenSwatch",
 		),
@@ -133,21 +128,18 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "datos",
 		label: "Datos",
 		description: "Tablas, listas y cifras.",
-		section: "components",
 		components: names("Table MetricCard ActivityFeed CalendarView FilterMenu FilterPanel"),
 	},
 	{
 		id: "graficas",
 		label: "Gráficas",
 		description: "Números que se miran.",
-		section: "components",
 		components: names("LineChart BarChart PieChart ActivityGauge RadarChart ChartMarker ChartLegend"),
 	},
 	{
 		id: "estructura-de-pagina",
 		label: "Estructura de página",
 		description: "Cabeceras, secciones y pies.",
-		section: "components",
 		components: names(
 			"Container PageHeader CardHeader SectionHeader SectionLabel SectionFooter ContentDivider Disclosure InlineCTA LinkCard RegulaMessages",
 		),
@@ -156,14 +148,12 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "contenido-y-medios",
 		label: "Contenido y medios",
 		description: "Texto largo, código y vídeo.",
-		section: "components",
 		components: names("Message MessageInput CodeSnippet VideoPlayer Carousel CompareSlider"),
 	},
 	{
 		id: "fondos-y-maquetas",
 		label: "Fondos y maquetas",
 		description: "Decorado y marcos.",
-		section: "components",
 		components: names(
 			"BackgroundPattern BackgroundOverlay TransparencyGrid ExampleCard ScaledPreview CreditCard BrowserFrame ScreenMockup LaptopMockup PhoneMockup AppIcon",
 		),
@@ -172,7 +162,6 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "web-de-marketing",
 		label: "Web de marketing",
 		description: "Para contar la app a quien no la tiene.",
-		section: "components",
 		components: names(
 			"MarketingNav Footer BlogPostCard SubscribeCard PricingCard JobPostCard Accordion TeamMemberCard Testimonial",
 		),
@@ -181,21 +170,21 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "stream-alertas",
 		label: "Alertas",
 		description: "Lo que salta en pantalla.",
-		section: "stream",
+		stream: true,
 		components: names("StreamAlert"),
 	},
 	{
 		id: "stream-escenas",
 		label: "Escenas",
 		description: "Pantallas completas del directo.",
-		section: "stream",
+		stream: true,
 		components: names("StreamScene StreamCountdown"),
 	},
 	{
 		id: "stream-overlay",
 		label: "Overlay",
 		description: "Lo que va encima del juego.",
-		section: "stream",
+		stream: true,
 		components: names(
 			"CamFrame ChatBox ChatBadge StreamGoal StreamEvents NowPlaying StreamStatus StreamPoll StreamCounter StreamMeter StreamPinnedMessage",
 		),
@@ -204,7 +193,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "stream-canal",
 		label: "Canal",
 		description: "La página del canal.",
-		section: "stream",
+		stream: true,
 		components: names("ChannelPanel ChannelBanner"),
 	},
 ];
@@ -254,17 +243,14 @@ export function catalogComponents(): string[] {
 }
 
 /**
- * La sección de la cabecera a la que pertenece una ruta, o `undefined` en la portada. Los componentes de los grupos de
- * Stream son de Stream; el resto de `/components/`, de Componentes.
+ * La sección de la cabecera a la que pertenece una ruta, o `undefined` en la portada.
  */
 export function sectionOf(pathname: string): SectionId | undefined {
 	const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
 	if (path.startsWith("/start/")) return "start";
 	if (path.startsWith("/icons/")) return "icons";
 	if (path.startsWith("/standards/")) return "standards";
-	const component = path.match(/^\/components\/([^/]+)\//)?.[1];
-	if (component) return groupOf(component)?.section === "stream" ? "stream" : "components";
-	if (path === "/components/") return "components";
+	if (path.startsWith("/components/")) return "components";
 	return undefined;
 }
 
@@ -281,9 +267,7 @@ export function groupOf(nameOrSlug: string): ComponentGroup | undefined {
 export function neighborsOf(name: string): { prev?: string; next?: string; related: string[] } {
 	const group = groupOf(name);
 	if (!group) return { related: [] };
-	const list = COMPONENT_GROUPS.filter((g) => g.section === group.section).flatMap((g) => [
-		...g.components,
-	]);
+	const list = COMPONENT_GROUPS.filter((g) => g.stream === group.stream).flatMap((g) => [...g.components]);
 	const i = list.findIndex((c) => slugOf(c) === slugOf(name));
 	return {
 		prev: list[i - 1],

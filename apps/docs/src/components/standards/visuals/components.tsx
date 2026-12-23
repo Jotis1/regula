@@ -77,7 +77,7 @@ export const components = {
 	),
 	"empty-dead-end": () => <EmptyState size="sm" title="Sin datos" />,
 	"measured-loading": () => (
-		<div className="w-full max-w-[280px]">
+		<div className="w-full max-w-70">
 			<ProgressBar value={60} label="right" aria-label="Importando gastos" />
 		</div>
 	),

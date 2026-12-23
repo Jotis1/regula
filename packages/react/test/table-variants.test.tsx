@@ -253,3 +253,15 @@ describe("Table: tipos de celda", () => {
 		);
 	});
 });
+
+describe("Table: celda select con filas nuevas", () => {
+	it("al cambiar las filas muestra el valor nuevo", () => {
+		const row = (value: string): Cells => ({ id: "a", select: { ...(cell.select as object), value } });
+		const columns: TableColumn<Cells>[] = [{ key: "select", label: "Estado", type: "select" }];
+		const { rerender } = render(<Table<Cells> columns={columns} rows={[row("en-curso")]} />);
+		const select = () => screen.getByRole("combobox", { name: "Estado" }) as HTMLSelectElement;
+		expect(select().value).toBe("en-curso");
+		rerender(<Table<Cells> columns={columns} rows={[row("hecho")]} />);
+		expect(select().value).toBe("hecho");
+	});
+});

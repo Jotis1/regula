@@ -57,17 +57,17 @@ describe("catálogo de componentes", () => {
 	});
 
 	it("hay 12 grupos de aplicación y los cuatro de Stream, y entre todos reparten el catálogo", () => {
-		const count = (s: "components" | "stream") =>
-			COMPONENT_GROUPS.filter((g) => g.section === s).flatMap((g) => g.components).length;
-		expect(COMPONENT_GROUPS.filter((g) => g.section === "components")).toHaveLength(12);
-		expect(COMPONENT_GROUPS.filter((g) => g.section === "stream").map((g) => g.label)).toEqual([
+		const count = (stream: boolean) =>
+			COMPONENT_GROUPS.filter((g) => !!g.stream === stream).flatMap((g) => g.components).length;
+		expect(COMPONENT_GROUPS.filter((g) => !g.stream)).toHaveLength(12);
+		expect(COMPONENT_GROUPS.filter((g) => g.stream).map((g) => g.label)).toEqual([
 			"Alertas",
 			"Escenas",
 			"Overlay",
 			"Canal",
 		]);
-		expect(count("components") + count("stream")).toBe(catalogComponents().length);
-		expect(count("stream")).toBeGreaterThan(0);
+		expect(count(false) + count(true)).toBe(catalogComponents().length);
+		expect(count(true)).toBeGreaterThan(0);
 	});
 
 	it("cada grupo tiene su frase: una sola, corta, con punto final y distinta de las demás", () => {
@@ -87,11 +87,10 @@ describe("catálogo de componentes", () => {
 });
 
 describe("catálogo de secciones", () => {
-	it("la cabecera tiene las cinco secciones, en orden", () => {
+	it("la cabecera tiene las cuatro secciones, en orden, y ningún tipo de componente tiene la suya", () => {
 		expect(SECTIONS.map((s) => [s.id, s.label])).toEqual([
 			["start", "Empezar"],
 			["components", "Componentes"],
-			["stream", "Stream"],
 			["icons", "Iconos"],
 			["standards", "Normas"],
 		]);
@@ -102,12 +101,11 @@ describe("catálogo de secciones", () => {
 		expect(sectionOf("/")).toBeUndefined();
 		expect(sectionOf("/start/install/")).toBe("start");
 		expect(sectionOf("/standards/color/")).toBe("standards");
-		expect(sectionOf("/standards/stream/")).toBe("standards");
 		expect(sectionOf("/components/")).toBe("components");
 		expect(sectionOf("/components/button/")).toBe("components");
-		expect(sectionOf("/components/stream-scene/")).toBe("stream");
-		expect(sectionOf("/components/stream-scene/full/")).toBe("stream");
-		expect(sectionOf("/components/channel-banner")).toBe("stream");
+		expect(sectionOf("/components/stream-scene/")).toBe("components");
+		expect(sectionOf("/components/stream-scene/full/")).toBe("components");
+		expect(sectionOf("/components/channel-banner")).toBe("components");
 		expect(sectionOf("/icons/")).toBe("icons");
 		expect(sectionOf("/changelog/")).toBeUndefined();
 	});

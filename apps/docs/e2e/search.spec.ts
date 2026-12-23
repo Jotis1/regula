@@ -5,7 +5,7 @@ import { expect, test } from "./fixtures";
 /** La isla de búsqueda se hidrata con `client:idle`: hasta entonces el atajo no responde. La cabecera lleva una por versión (escritorio y móvil). */
 async function ready(page: Page, path = "/") {
 	await page.goto(path);
-	await expect(page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
+	await expect(page.locator("header astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
 }
 
 const dialog = (page: Page) => page.getByRole("dialog", { name: "Buscar en Regula" });
@@ -112,4 +112,33 @@ test("busca también en el texto de las páginas (Pagefind)", async ({ page }) =
 	const text = page.getByRole("group", { name: "En el texto" });
 	// Pagefind carga su WebAssembly y el índice al primer uso: con el equipo cargado tarda más de 5 s
 	await expect(text.getByRole("option").first()).toBeVisible({ timeout: 15_000 });
+});
+
+test("un resultado de texto que llega tarde, de una consulta anterior, no se pinta", async ({ page }) => {
+	// A Pagefind that answers when the test says so
+	await page.route("**/pagefind/pagefind.js", (route) =>
+		route.fulfill({
+			contentType: "text/javascript",
+			body: `export const debouncedSearch = (q) => new Promise((resolve) => {
+				window.answer = () => resolve({ results: [{ data: async () => ({ url: "/late/", excerpt: q, meta: { title: "Tarde: " + q } }) }] });
+			});`,
+		}),
+	);
+	await ready(page);
+	await open(page);
+	const field = page.getByRole("combobox", { name: "Buscar en Regula" });
+	const answer = () => page.evaluate(() => (window as unknown as { answer: () => void }).answer());
+	const pending = () => page.waitForFunction(() => "answer" in window);
+	await field.fill("virgulilla");
+	await pending();
+	await answer();
+	await expect(page.getByRole("option", { name: /Tarde: virgulilla/ })).toBeVisible();
+	await page.evaluate(() => Reflect.deleteProperty(window, "answer"));
+	await field.fill("bricolage");
+	await pending();
+	await field.fill("b");
+	await answer();
+	await expect(field).toHaveValue("b");
+	await expect(page.getByRole("option").first()).toBeVisible();
+	await expect(page.getByRole("option", { name: /Tarde/ })).toHaveCount(0);
 });

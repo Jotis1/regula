@@ -296,14 +296,14 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 
 	// `/icons/?icon=calendar`: llega desde la búsqueda (Ctrl+K) con el icono ya filtrado y elegido
 	useEffect(() => {
-		if (kind !== "icons") return;
 		const wanted = new URLSearchParams(location.search).get("icon");
 		const hit = wanted ? entries.find((e) => e.name === wanted) : undefined;
 		if (hit) {
-			setQuery(hit.name);
+			// A flag's name is its two-letter code, which filters almost nothing: its title does
+			setQuery(hit.title ?? hit.name);
 			setSelected(hit);
 		}
-	}, [kind, entries]);
+	}, [entries]);
 
 	const variantOf = (e: GalleryEntry, key: string) =>
 		e.variants.find((v) => v.key === key) ?? (e.variants[0] as GalleryVariant);

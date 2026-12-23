@@ -90,9 +90,11 @@ export interface CommandMenuProps {
 	filter?: boolean;
 }
 
+// Without accents or case: "configuracion" finds "Configuración"
+const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
 const matches = (item: CommandItem, needle: string) =>
-	!needle ||
-	`${item.label} ${item.description ?? ""} ${item.keywords ?? ""}`.toLowerCase().includes(needle);
+	!needle || fold(`${item.label} ${item.description ?? ""} ${item.keywords ?? ""}`).includes(needle);
 
 /**
  * Menú de comandos (⌘K) para saltar entre apps de la suite y lanzar acciones escribiendo.
@@ -143,7 +145,7 @@ export function CommandMenu({
 		}
 	}, [open, defaultQuery]);
 
-	const needle = filter ? query.trim().toLowerCase() : "";
+	const needle = filter ? fold(query.trim()) : "";
 	const visible = groups
 		.map((g) => ({ label: g.label, items: g.items.filter((it) => matches(it, needle)) }))
 		.filter((g) => g.items.length);

@@ -155,3 +155,17 @@ describe("FileUpload", () => {
 		await expectAccessibleInThemes(<FileUpload hint="CSV" files={FILES} />);
 	});
 });
+
+describe("FileUpload: soltar respeta accept y multiple", () => {
+	it("con image/* y sin multiple, de un exe, un pdf y un png solo entra el png", () => {
+		const onFiles = vi.fn();
+		render(<FileUpload accept="image/*" onFiles={onFiles} />);
+		const zone = screen.getByText("Haz clic para subir").closest("label") as HTMLElement;
+		const exe = new File(["x"], "virus.exe", { type: "application/x-msdownload" });
+		const pdf = new File(["x"], "doc.pdf", { type: "application/pdf" });
+		const png = new File(["x"], "foto.png", { type: "image/png" });
+		const jpg = new File(["x"], "otra.jpg", { type: "image/jpeg" });
+		fireEvent.drop(zone, { dataTransfer: { files: [exe, pdf, png, jpg] } });
+		expect(onFiles).toHaveBeenCalledWith([png]);
+	});
+});

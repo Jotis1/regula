@@ -20,11 +20,13 @@ const PAGEFIND = "/pagefind/pagefind.js";
 export function SiteSearch() {
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
+	const [seed, setSeed] = useState<string>();
 	const [entries, setEntries] = useState<SearchEntry[]>([]);
 	const [text, setText] = useState<SearchEntry[]>([]);
 	const [mac, setMac] = useState(false);
 	const pagefind = useRef<Promise<Pagefind | null> | null>(null);
 	const loaded = useRef(false);
+	const latest = useRef("");
 	const trigger = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
@@ -39,8 +41,13 @@ export function SiteSearch() {
 			}
 		};
 		// El menú móvil abre la búsqueda con este evento (no comparte estado con esta isla)
-		const onOpen = () => {
-			if (shown()) setOpen(true);
+		// The home page sends a term with its frequent searches: the search opens with it already typed
+		const onOpen = (e: Event) => {
+			if (!shown()) return;
+			e.preventDefault(); // taken: `openSearch` stops asking
+			const term = (e as CustomEvent<unknown>).detail;
+			setSeed(typeof term === "string" ? term : undefined);
+			setOpen(true);
 		};
 		window.addEventListener("keydown", onKey);
 		window.addEventListener("regula:search", onOpen);
@@ -64,11 +71,14 @@ export function SiteSearch() {
 
 	const onQueryChange = async (q: string) => {
 		setQuery(q);
+		latest.current = q;
 		if (q.trim().length < 2) return setText([]);
 		const pf = await pagefind.current;
 		const found = await pf?.debouncedSearch(q);
 		if (!found) return; // sin Pagefind (dev) o superada por otra búsqueda
 		const data = await Promise.all(found.results.slice(0, 6).map((r) => r.data()));
+		// Pagefind only drops a search superseded by another search: a shorter query or a closed menu never reach it
+		if (latest.current !== q) return;
 		setText(
 			data.map((d) => ({
 				group: "text",
@@ -82,6 +92,7 @@ export function SiteSearch() {
 	const close = () => {
 		setOpen(false);
 		setQuery("");
+		latest.current = "";
 		setText([]);
 	};
 
@@ -106,7 +117,7 @@ export function SiteSearch() {
 				onClick={() => setOpen(true)}
 				aria-keyshortcuts="Control+K Meta+K"
 				// Botón de icono de 44px hasta xl (HeaderM.dc.html; con seis secciones, el campo de 300px no cabe a 1024); desde xl, el campo
-				className="flex size-11 items-center justify-center gap-2 rounded-lg text-left text-sm text-quaternary transition-colors duration-100 hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none xl:h-10 xl:w-[300px] xl:justify-start xl:border xl:border-primary xl:bg-primary xl:pr-2 xl:pl-3 xl:shadow-xs"
+				className="flex size-11 items-center justify-center gap-2 rounded-lg text-left text-sm text-quaternary transition-colors duration-100 hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none xl:h-10 xl:w-75 xl:justify-start xl:border xl:border-primary xl:bg-primary xl:pr-2 xl:pl-3 xl:shadow-xs"
 			>
 				<SearchLg size={20} className="shrink-0 text-fg-quaternary" />
 				<span className="sr-only min-w-0 grow truncate xl:not-sr-only">Buscar en Regula</span>
@@ -118,6 +129,7 @@ export function SiteSearch() {
 				<CommandMenu
 					onClose={close}
 					filter={false}
+					defaultQuery={seed}
 					onQueryChange={onQueryChange}
 					groups={groups}
 					placeholder="Busca páginas, componentes, tokens o iconos"

@@ -8,8 +8,8 @@ const fields = (
 );
 
 export const layout = {
-	"fields-apart": () => <div className="flex w-full max-w-[280px] flex-col gap-4">{fields}</div>,
-	"fields-stuck": () => <div className="flex w-full max-w-[280px] flex-col gap-1">{fields}</div>,
+	"fields-apart": () => <div className="flex w-full max-w-70 flex-col gap-4">{fields}</div>,
+	"fields-stuck": () => <div className="flex w-full max-w-70 flex-col gap-1">{fields}</div>,
 	"control-radius": () => (
 		<>
 			<Button hierarchy="secondary">Cancelar</Button>

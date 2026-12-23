@@ -42,7 +42,8 @@ export function changesWhatShips(pkg: PublishedPackage, changed: readonly string
 	const dir = `${pkg.dir}/`;
 	const entries = pkg.files.filter((f) => f !== "dist" && f !== "dist/");
 	for (const file of changed) {
-		if (file.startsWith(`${dir}src/`)) return true;
+		// assets/ and scripts/ are what the build turns into the published dist (assets' SVGs, tokens' CSS)
+		if (["src/", "assets/", "scripts/"].some((d) => file.startsWith(`${dir}${d}`))) return true;
 		if (entries.some((e) => file === `${dir}${e}` || file.startsWith(`${dir}${e.replace(/\/$/, "")}/`)))
 			return true;
 	}

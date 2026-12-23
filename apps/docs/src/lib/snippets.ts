@@ -1,5 +1,6 @@
 // Fragmentos de código de cada página de componente. Se escriben una vez (el JSX de uso) y se envuelven
 // para Next.js (página de servidor) y para Astro (con `client:load` si el componente es interactivo).
+import { catalogComponents } from "./catalog";
 
 const usage: Record<string, string> = {
 	Button: `<Button iconLeading={Plus}>Nuevo gasto</Button>
@@ -706,12 +707,22 @@ const indent = (code: string, tabs: number) =>
 		.map((line) => (line ? "\t".repeat(tabs) + line : line))
 		.join("\n");
 
+// What a snippet imports from `@jotis-me/react` besides its own component: the catalog, plus the exports with no page.
+const REACT_EXPORTS = new Set([...catalogComponents(), "NavMenu", "SidebarCards"]);
+// Every logo component of `@jotis-me/assets/logos` ends like this (a test checks each one is a real export).
+const LOGO = /Logo(Gray)?$/;
+
 /** Fragmentos de Next.js y Astro del componente `name`. */
 export function snippetsOf(name: string, interactive: boolean): { next: string; astro: string } {
 	const code = usage[name];
 	if (!code) throw new Error(`Falta el fragmento de uso de ${name} en src/lib/snippets.ts`);
 	const icons = iconsOf(code);
-	const imp = `import { ${name} } from "@jotis-me/react";${icons.length ? `\nimport { ${icons.join(", ")} } from "@untitledui/icons";` : ""}`;
+	const tags = [...new Set([...code.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1] as string))].sort();
+	const logos = tags.filter((t) => LOGO.test(t));
+	const others = tags.filter((t) => t !== name && REACT_EXPORTS.has(t));
+	const from = (names: string[], module: string) =>
+		names.length ? `\nimport { ${names.join(", ")} } from "${module}";` : "";
+	const imp = `import { ${[name, ...others].join(", ")} } from "@jotis-me/react";${from(logos, "@jotis-me/assets/logos")}${from(icons, "@untitledui/icons")}`;
 	// Un icono como componente es una función: no cruza de un `.astro` a una isla (`client:*`)
 	const islandNote =
 		interactive && icons.length

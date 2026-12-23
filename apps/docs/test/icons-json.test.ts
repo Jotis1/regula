@@ -31,6 +31,7 @@ describe("iconsJson", () => {
 		expect(find("flags", "es")).toMatchObject({
 			title: "España",
 			import: 'import { FlagEs } from "@untitledui/country-flags";',
+			url: "https://regula.jotis.me/icons/flags/?icon=es",
 		});
 	});
 
