@@ -26,7 +26,7 @@
 - [x] 4.5 Disposición estrecha: columna de cinco tarjetas bajo el buscador con desvanecido, sin puntero, cargando solo sus componentes; verificar con e2e a 390 px que no hay desplazamiento horizontal y que el campo mide 16 px de texto
 - [x] 4.6 Resto de la portada: conservar la historia de las reglas, la comparación de claro y oscuro, la instalación, el mapa y la suite, quitando todos los antetítulos; verificar con e2e que ningún título de sección lleva texto encima y que los e2e de la historia y de la comparación siguen pasando
 - [x] 4.7 Medir el JavaScript de `/` y ajustar el límite si hace falta, con la cifra anotada; verificar que el paso de peso por página pasa
-- [x] 4.8 Mirar la portada con movimiento reducido, en claro, oscuro y 390 px. No tiene capturas aprobadas en `e2e/visual/approved/`, así que no hay ninguna que regenerar
+- [ ] 4.8 Mirar la portada con movimiento reducido, en claro, oscuro y 390 px. No tiene capturas aprobadas en `e2e/visual/approved/`, así que no hay ninguna que regenerar. Pendiente en móvil y en oscuro con movimiento reducido
 
 ## 5. Repaso de las páginas contra las normas de diseño
 
