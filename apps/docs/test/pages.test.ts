@@ -4,6 +4,7 @@
 // the redirects. Each failure names its pages.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { isNoindex } from "../src/lib/sitemap";
 
@@ -75,6 +76,20 @@ describe("páginas construidas", () => {
 		expect(
 			failing(redirects, (html) => isNoindex(html) && !!canonicalOf(html)?.startsWith(`${SITE}/`)),
 		).toEqual([]);
+	});
+
+	// The adapter only redirects the path without the final slash, and the links of the site carry it
+	it("cada redirección vale también con la barra final (vercel.json)", () => {
+		const read = (file: string) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8");
+		const block = /redirects: \{([^}]*)\}/.exec(read("../astro.config.mjs"))?.[1] ?? "";
+		const declared = [...block.matchAll(/"([^"]+)": "([^"]+)"/g)].map(([, from, to]) =>
+			[from, to].map((p) => `${p?.replace("[slug]", ":slug")}/`),
+		);
+		const { redirects: inVercel } = JSON.parse(read("../vercel.json")) as {
+			redirects: { source: string; destination: string }[];
+		};
+		expect(declared.length).toBeGreaterThan(0);
+		expect(inVercel.map((r) => [r.source, r.destination])).toEqual(declared);
 	});
 
 	it("SEO-007: cada página indexable lleva su tarjeta de Open Graph", () => {
