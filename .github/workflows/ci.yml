@@ -42,7 +42,8 @@ jobs:
               id: detect
               run: bun run scripts/ci-changes.ts "$BASE" "$HEAD"
               env:
-                  BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+                  # Vacía en un push a main: sin base se comprueba todo, porque de ahí se publica
+                  BASE: ${{ github.event.pull_request.base.sha }}
                   HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
 
     # Comprobaciones sin navegador: formato y lint, tipos, tests unitarios (con axe en jsdom), build, colores,
@@ -52,9 +53,10 @@ jobs:
         needs: changes
         if: github.event_name != 'workflow_dispatch' && needs.changes.outputs.code == 'true'
         runs-on: ubuntu-latest
-        # INT-006: caché remota de Turbo del equipo de Vercel. Sin el secreto (PR desde forks), Turbo construye en local
+        # INT-006: caché remota de Turbo del equipo de Vercel, solo en main. Una PR ejecuta código sin revisar: no recibe
+        # el token y construye en local
         env:
-            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
             TURBO_TEAM: ${{ vars.TURBO_TEAM }}
         steps:
             - uses: actions/checkout@v7
@@ -69,7 +71,7 @@ jobs:
             # NAM-001 y NAM-002: los paquetes privados en dominio inverso y los publicados bajo @jotis-me
             - name: Nombres de paquete
               run: bun run check:names
-            # INT-001, INT-003, INT-005, INT-006 e INT-008, sobre este mismo workflow y los vercel.json de las apps
+            # INT-001, INT-002, INT-003, INT-005, INT-006 e INT-008, sobre este mismo workflow y los vercel.json de las apps
             - name: Normas de CI
               run: bun run check:ci
             # STK, COD, DOC y VER: stack, tsconfig, supresiones, JSDoc, README y dependencias
@@ -152,7 +154,7 @@ jobs:
             matrix:
                 shard: [1, 2, 3]
         env:
-            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
             TURBO_TEAM: ${{ vars.TURBO_TEAM }}
         steps:
             - uses: actions/checkout@v7
@@ -185,7 +187,7 @@ jobs:
         if: github.event_name != 'workflow_dispatch' && needs.changes.outputs.code == 'true'
         runs-on: windows-latest
         env:
-            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
             TURBO_TEAM: ${{ vars.TURBO_TEAM }}
         steps:
             - uses: actions/checkout@v7
@@ -265,7 +267,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         runs-on: windows-latest
         env:
-            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
             TURBO_TEAM: ${{ vars.TURBO_TEAM }}
         steps:
             - uses: actions/checkout@v7

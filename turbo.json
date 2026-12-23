@@ -18,6 +18,11 @@
 			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/docs/src/**"],
 			"outputs": ["coverage/**"]
 		},
+		"me.jotis.regula.docs#test": {
+			"dependsOn": ["build"],
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.json", "$TURBO_ROOT$/.github/workflows/ci.yml"],
+			"outputs": ["coverage/**"]
+		},
 		"dev": {
 			"cache": false,
 			"persistent": true

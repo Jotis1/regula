@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { changedFiles, isSkippable, needsCode } from "./ci-changes";
@@ -80,6 +80,13 @@ describe("ci-changes", () => {
 			expect(changedFiles(start, spec, dir)).toEqual(["openspec/changes/archive/x/spec.md"]);
 			expect(needsCode(changedFiles(start, spec, dir))).toBe(false);
 			expect(needsCode(changedFiles(spec, turbo, dir))).toBe(true);
+
+			// Moving code to a skippable path is a code change too
+			const code = commit("packages/react/src/a.ts");
+			renameSync(join(dir, "packages/react/src/a.ts"), join(dir, "openspec/changes/archive/x/a.ts"));
+			git("add", "-A");
+			git("commit", "-q", "-m", "move");
+			expect(needsCode(changedFiles(code, git("rev-parse", "HEAD"), dir))).toBe(true);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}

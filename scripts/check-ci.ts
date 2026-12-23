@@ -1,4 +1,4 @@
-// Checks the CI standards that a machine can see (INT-001, INT-003, INT-005, INT-006 and INT-008) in the CI
+// Checks the CI standards that a machine can see (INT-001, INT-002, INT-003, INT-005, INT-006 and INT-008) in the CI
 // workflow, the root package.json and the vercel.json of every app. The rest of the area is checked in review.
 // Usage: bun run scripts/check-ci.ts   (exits 1 and lists every problem with its file and rule)
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -37,6 +37,9 @@ export interface CiInput {
 
 /** Name of the gate job (INT-003): the only check the ruleset requires. */
 export const GATE = "CI";
+/** The remote cache token only reaches the jobs that run on main (INT-006): a PR runs code nobody has reviewed. */
+// biome-ignore lint/suspicious/noTemplateCurlyInString: a GitHub Actions expression, not a template
+export const TURBO_TOKEN_ON_MAIN = "${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}";
 const PR_FILTERS = ["paths", "paths-ignore", "branches", "branches-ignore"];
 
 /** Jobs that only run on a manual dispatch are not part of a PR, so the gate does not wait for them. */
@@ -63,6 +66,12 @@ export function ciProblems({ workflowPath, workflow, turboVersion, vercel }: CiI
 		where(
 			"INT-008",
 			"the workflow needs `concurrency` with a group per ref and `cancel-in-progress: true`",
+		);
+
+	if (JSON.stringify(workflow).includes("github.event.before"))
+		where(
+			"INT-002",
+			"compares a push with the previous one, which may have failed: on main every job runs",
 		);
 
 	const jobs = Object.entries(workflow.jobs ?? {});
@@ -97,6 +106,8 @@ export function ciProblems({ workflowPath, workflow, turboVersion, vercel }: CiI
 		for (const key of ["TURBO_TOKEN", "TURBO_TEAM"])
 			if (!(key in env))
 				where("INT-006", `job "${id}" runs Turbo without \`${key}\` for the remote cache`);
+		if ("TURBO_TOKEN" in env && env.TURBO_TOKEN !== TURBO_TOKEN_ON_MAIN)
+			where("INT-006", `job "${id}" gets \`TURBO_TOKEN\` outside main; use \`${TURBO_TOKEN_ON_MAIN}\``);
 	}
 
 	for (const { path, config } of vercel) {
