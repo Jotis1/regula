@@ -3,7 +3,7 @@
 
 import { Badge, Button, Pagination, Table } from "@jotis-me/react";
 import { FileIcon } from "@untitledui/file-icons";
-import { Download01, Edit02, Trash01, UploadCloud02 } from "@untitledui/icons";
+import { Check, Download01, Edit02, Trash01, UploadCloud02 } from "@untitledui/icons";
 
 type Movimiento = { c: string; f: string; ok: boolean; i: string };
 
@@ -109,7 +109,7 @@ const ventas = [
 	estado: {
 		label: estado,
 		color: estado === "Pagada" ? "success" : estado === "Cancelada" ? "error" : "gray",
-		icon: estado === "Pagada" ? "check" : undefined,
+		icon: estado === "Pagada" ? Check : undefined,
 	},
 	cliente: {
 		name: cliente,
