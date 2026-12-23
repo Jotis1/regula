@@ -428,3 +428,40 @@ rules:
           kind: review
           review: >-
               Que la PR no traiga un componente que Regula ya ofrece, o que diga qué se buscó y por qué no servía.
+
+    - id: AGT-014
+      title: El agente no escribe código hasta que una persona aprueba la propuesta
+      level: must
+      appliesTo: all
+      statement: >-
+          En un cambio que sigue los pasos de `PRO-001`, el agente no escribe código en el repo hasta que una persona
+          aprueba la propuesta ya revisada. Una issue, un fallo o una idea abren la exploración: no dan permiso para
+          programar. Mientras explora puede leer, medir y reproducir, sin dejar nada en el repo. El permiso para proponer
+          no cubre aplicar, y la aprobación vale solo para ese cambio. La PR dice qué cambio de OpenSpec aplica y quién lo
+          aprobó.
+      rationale: >-
+          Un agente tarda menos en escribir un arreglo que en preguntar, y con el código delante ya no se discute la idea,
+          solo cómo quedó. La aprobación se da en una conversación que quien revisa no ve: por eso queda escrita en la PR.
+      examples:
+          good:
+              - caption: La issue se explora, y el código espera a la aprobación
+                lang: text
+                code: |-
+                    Persona: tienes la issue 115.
+                    Agente:  la he medido: la casilla baja 1 px al marcarla.
+                             ¿Creo la propuesta para arreglarla?
+              - caption: La PR dice qué cambio aplica y quién lo aprobó
+                lang: markdown
+                code: |-
+                    Aplica `fix-choice-mark-shift`. Propuesta aprobada por Ana el 2026-12-23.
+          bad:
+              - caption: La issue se toma como permiso para programar
+                lang: text
+                code: |-
+                    Persona: tienes la issue 115.
+                    Agente:  ya está arreglada en Checkbox.tsx, abro la PR.
+      verification:
+          kind: review
+          review: >-
+              Que la PR de un agente diga qué cambio de OpenSpec aplica y quién aprobó la propuesta, o que el cambio sea
+              trivial según `PRO-001`.

@@ -38,5 +38,5 @@ bun run check:audit  # auditoría de dependencias
 ## Cómo se trabaja
 
 - Las normas son la guía en <https://regula.jotis.me/standards/>. No se copian aquí: se consultan en la web, en `/standards.json` o con el MCP de Regula (`.mcp.json`, herramientas `list_standards` y `get_standard`).
-- Todo cambio no trivial pasa por OpenSpec antes del código: `/openspec-propose`, `/openspec-apply-change` y `/openspec-archive-change`.
+- Todo cambio de código no trivial sigue los cinco pasos de [`PRO-001`](https://regula.jotis.me/standards/process/#pro-001): explorar (`/openspec-explore`), proponer (`/openspec-propose`), revisar, aplicar (`/openspec-apply-change`) y archivar (`/openspec-archive-change`). El código espera a que una persona apruebe la propuesta: una issue no es permiso para programar.
 - Todo entra en `main` por PR, con las comprobaciones en verde.

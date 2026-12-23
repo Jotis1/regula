@@ -116,12 +116,19 @@ describe("normas", () => {
 		expect(json.verification.kind).toBe("review");
 	});
 
-	it("el área de agentes trae trece normas, y la guía 208", () => {
+	it("get_standard lee AGT-014: sin código hasta que se aprueba la propuesta", () => {
+		const { json } = call("get_standard", { id: "AGT-014" });
+		expect(json).toMatchObject({ id: "AGT-014", level: "must", appliesTo: "all", area: "agents" });
+		expect(json.statement).toContain("`PRO-001`");
+		expect(json.verification.kind).toBe("review");
+	});
+
+	it("el área de agentes trae catorce normas, y la guía 209", () => {
 		const { json } = call("list_standards");
 		const agents = json.areas.find((a: { id: string }) => a.id === "agents");
-		expect(agents.rules.map((r: { id: string }) => r.id).at(-1)).toBe("AGT-013");
-		expect(agents.rules).toHaveLength(13);
-		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(208);
+		expect(agents.rules.map((r: { id: string }) => r.id).at(-1)).toBe("AGT-014");
+		expect(agents.rules).toHaveLength(14);
+		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(209);
 	});
 
 	it("get_standard lee VER-002: el changeset de toda PR que cambia lo publicado", () => {
