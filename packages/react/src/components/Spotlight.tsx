@@ -4,9 +4,9 @@ import { cx } from "../internal/cx.js";
 export type SpotlightPlacement = "top" | "bottom" | "left" | "right";
 
 export interface SpotlightProps {
-	/** Rodea el contenido con el anillo y enseña la nota. Sin él, solo se pinta el contenido. */
+	/** Rodea el contenido con el marco y enseña la nota. Sin él, solo se pinta el contenido. */
 	active?: boolean;
-	/** Lo que quieres decir de esta zona: «Ahora en gris». Va en una burbuja junto al anillo. */
+	/** Lo que quieres decir de esta zona: «Ahora en gris». Va en una burbuja junto al marco. */
 	note?: ReactNode;
 	/**
 	 * Lado del contenido en el que sale la nota.
@@ -17,8 +17,8 @@ export interface SpotlightProps {
 	children: ReactNode;
 }
 
-// Clases enteras, no compuestas: Tailwind solo genera las que encuentra escritas. El anillo está a 8px del contenido y
-// la nota a otros 8px del anillo.
+// Clases enteras, no compuestas: Tailwind solo genera las que encuentra escritas. El marco está a 8px del contenido y
+// la nota a otros 8px del marco.
 const PLACEMENT: Record<SpotlightPlacement, string> = {
 	top: "bottom-[calc(100%+16px)] left-1/2 -translate-x-1/2",
 	bottom: "top-[calc(100%+16px)] left-1/2 -translate-x-1/2",
@@ -26,10 +26,14 @@ const PLACEMENT: Record<SpotlightPlacement, string> = {
 	right: "left-[calc(100%+16px)] top-1/2 -translate-y-1/2",
 };
 
+// A white square centered on each corner of the frame, like a selection in Figma
+const HANDLE = "absolute size-2 border border-brand bg-fg-white";
+const CORNERS = ["-top-1 -left-1", "-top-1 -right-1", "-bottom-1 -left-1", "-right-1 -bottom-1"];
+
 const FADE = "transition-opacity duration-150 starting:opacity-0 motion-reduce:transition-none";
 
 /**
- * Señala una zona: con `active` la rodea de un anillo de marca y enseña su nota, enlazada al contenido como descripción y
+ * Señala una zona: con `active` la rodea de un marco de selección y enseña su nota, enlazada al contenido como descripción y
  * anunciada al activarse. Sin `active` solo pinta el contenido. Entra con un fundido de 150 ms, que se quita con
  * movimiento reducido. Es una sola zona; no lleva fondo oscurecido ni pasos encadenados.
  */
@@ -44,11 +48,12 @@ export function Spotlight({ active = false, note, notePlacement = "bottom", chil
 				<span
 					aria-hidden="true"
 					data-spotlight-ring
-					className={cx(
-						"pointer-events-none absolute -inset-2 rounded-xl border-2 border-brand",
-						FADE,
-					)}
-				/>
+					className={cx("pointer-events-none absolute -inset-2 border border-brand", FADE)}
+				>
+					{CORNERS.map((corner) => (
+						<span key={corner} className={cx(HANDLE, corner)} />
+					))}
+				</span>
 			) : null}
 			{withNote ? (
 				<div

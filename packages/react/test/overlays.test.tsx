@@ -82,6 +82,13 @@ function BottomOpener({ onCloseSpy }: { onCloseSpy?: () => void }) {
 }
 
 describe("Modal", () => {
+	it("without actions, it leaves at the bottom the margin of the sides", () => {
+		const { rerender } = render(<Modal contained title="Listo" />);
+		expect(screen.getByRole("dialog").className).toContain("pb-6");
+		rerender(<Modal contained title="Listo" actions={actions} />);
+		expect(screen.getByRole("dialog").className).not.toContain("pb-6");
+	});
+
 	it("con teclado: el foco recorre solo el modal, Escape lo cierra y el foco vuelve al botón que lo abrió", async () => {
 		render(<ModalOpener />);
 		const opener = screen.getByRole("button", { name: "Borrar gasto" });

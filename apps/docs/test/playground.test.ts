@@ -107,6 +107,11 @@ describe("playground", () => {
 			const pg = playgroundOf(name, rowsOf(name, source), { interactive, dark: false });
 			if (!pg) continue;
 			count++;
+			// Being open has no control: passing it would leave the example stuck, open or closed
+			expect(
+				pg.controls.filter((c) => /^(is|default)?open$/i.test(c.prop)),
+				name,
+			).toEqual([]);
 			// Los estados extremos de los selectores e interruptores; el resto de controles, como empiezan
 			const extreme = (pick: "first" | "last"): State => {
 				const out: State = {};
