@@ -527,6 +527,7 @@ describe("check-dev", () => {
 				"openspec/changes/archive/2026-11-01-x/proposal.md",
 				"packages/react/CHANGELOG.md",
 				".claude/commands/opsx/apply.md",
+				".agents/skills/openspec/SKILL.md",
 				"packages/assets/assets/logos/a.svg",
 				"src/icons.generated.ts",
 				"bun.lock",

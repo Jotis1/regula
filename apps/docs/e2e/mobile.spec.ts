@@ -6,7 +6,7 @@ import { expect, hydrated, test } from "./fixtures";
 test.use({ viewport: { width: 390, height: 844 } });
 
 const menuButton = (page: Page) => page.getByRole("button", { name: "Abrir menú" });
-const menu = (page: Page) => page.getByRole("dialog", { name: "jotis.me Regula", exact: true });
+const menu = (page: Page) => page.getByRole("dialog", { name: "jotis.me", exact: true });
 
 async function openMenu(page: Page) {
 	// El botón es de una isla que se hidrata en pantallas estrechas
@@ -19,7 +19,7 @@ test("la cabecera móvil tiene marca, búsqueda, tema y menú, sin las secciones
 	await page.goto("/standards/color/");
 	const header = page.locator("body > header");
 	expect((await header.boundingBox())?.height).toBe(56);
-	await expect(header.getByRole("link", { name: "jotis.me Regula" })).toBeVisible();
+	await expect(header.getByRole("link", { name: "jotis.me", exact: true })).toBeVisible();
 	await expect(header.getByRole("button", { name: /Buscar en Regula/ })).toBeVisible();
 	await expect(header.getByRole("button", { name: /^Tema/ })).toBeVisible();
 	await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");

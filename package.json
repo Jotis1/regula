@@ -3,7 +3,7 @@
 	"private": true,
 	"description": "Sistema de diseño de la suite jotis.me",
 	"license": "MIT",
-	"packageManager": "bun@1.4.3",
+	"packageManager": "bun@1.5.0",
 	"workspaces": [
 		"packages/*",
 		"apps/*",

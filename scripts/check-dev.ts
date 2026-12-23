@@ -556,7 +556,7 @@ const MENTION = new RegExp(`«[ ]?${DASH}[ ]?»|\`${DASH}\``, "g");
 const TEXT_FILE = /\.(md|mdx|ya?ml|jsonc?|tsx?|mts|astro|mjs|cjs|js|css|html|svg|txt)$/;
 /** History, frozen copies, files written by outside tools and generated output stay as they are. */
 const OUT_OF_TYPOGRAPHY =
-	/^(reference\/|openspec\/changes\/archive\/|\.claude\/|packages\/assets\/assets\/)|(^|\/)CHANGELOG\.md$|\.generated\./;
+	/^(reference\/|openspec\/changes\/archive\/|\.claude\/|\.agents\/|packages\/assets\/assets\/)|(^|\/)CHANGELOG\.md$|\.generated\./;
 
 /** Whether LNG-005 applies to a file tracked by Git. */
 export const inTypographyScope = (path: string): boolean =>

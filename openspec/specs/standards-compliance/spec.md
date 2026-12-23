@@ -46,10 +46,10 @@ El PR de versión que abre changesets y su commit SHALL llamarse `chore(release)
 - **THEN** el PR de versión que se abre y su commit se llaman `chore(release): versión de los paquetes`
 
 ### Requirement: CI de Regula con detección y puerta
-El CI de Regula SHALL decidir en un job de detección si hay que comprobar código: SHALL saltarse los jobs pesados solo si todo lo cambiado está en `openspec/**`, `.claude/commands/**` o `.claude/skills/**`. Un job puerta llamado «CI» SHALL depender de todos los demás y fallar si alguno falló o se canceló. El ruleset de `main` SHALL exigir solo «CI».
+El CI de Regula SHALL decidir en un job de detección si hay que comprobar código: SHALL saltarse los jobs pesados solo si todo lo cambiado está en `openspec/changes/archive/**`, `.claude/commands/**`, `.claude/skills/**` o `.agents/skills/**`. Un job puerta llamado «CI» SHALL depender de todos los demás y fallar si alguno falló o se canceló. El ruleset de `main` SHALL exigir solo «CI».
 
-#### Scenario: PR solo de OpenSpec
-- **WHEN** una PR solo cambia archivos de `openspec/`
+#### Scenario: PR solo de cambios archivados de OpenSpec
+- **WHEN** una PR solo cambia archivos de `openspec/changes/archive/`
 - **THEN** los jobs de comprobaciones y de navegador salen saltados, «Commits» corre, y «CI» pasa en menos de 5 minutos
 
 #### Scenario: PR que toca el CI

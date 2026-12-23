@@ -38,5 +38,5 @@ bun run check:audit  # auditoría de dependencias
 ## Cómo se trabaja
 
 - Las normas son la guía en <https://regula.jotis.me/standards/>. No se copian aquí: se consultan en la web, en `/standards.json` o con el MCP de Regula (`.mcp.json`, herramientas `list_standards` y `get_standard`).
-- Todo cambio no trivial pasa por OpenSpec antes del código: `/opsx:propose`, `/opsx:apply` y `/opsx:archive`.
+- Todo cambio no trivial pasa por OpenSpec antes del código: `/openspec-propose`, `/openspec-apply-change` y `/openspec-archive-change`.
 - Todo entra en `main` por PR, con las comprobaciones en verde.

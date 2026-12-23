@@ -1,8 +1,8 @@
 ---
 // Cabecera de la web, montada con el `HeaderNav` del paquete (tipo `underline`, design D5 de
-// docs-site-with-own-components): en escritorio, reference/docs-design/Header.dc.html (icono de Regula, «jotis.me» como pide BRA-001 y el nombre de la app, las cuatro
+// docs-site-with-own-components): en escritorio, reference/docs-design/Header.dc.html (icono de Regula, «jotis.me» como pide BRA-001, las cuatro
 // secciones con la actual subrayada, búsqueda con aspecto de campo y selector de tema); por debajo de lg,
-// HeaderM.dc.html (icono y nombre, botones de búsqueda y tema, y el menú a pantalla completa, que es de la web y
+// HeaderM.dc.html (icono y «jotis.me», botones de búsqueda y tema, y el menú a pantalla completa, que es de la web y
 // entra por `mobileBar`). HeaderNav pinta las dos versiones y la CSS elige por su ancho, así que las islas de la
 // derecha van una vez por versión; la búsqueda solo responde en la que se ve. El icono va en la variante Claro en
 // el tema claro, como pide la guía dentro de una interfaz clara, y en la principal en el oscuro (design §9).
@@ -34,8 +34,6 @@ const items = SECTIONS.map((s) => ({ label: s.label, href: s.href, current: curr
 		<span aria-hidden="true" class="hidden lg:flex lg:dark:hidden"><AppIcon app="regula" variant="light" size={32} /></span>
 		<span aria-hidden="true" class="hidden lg:dark:flex"><AppIcon app="regula" size={32} /></span>
 		<span class="font-display text-lg font-bold tracking-[-0.02em] lg:text-xl">jotis.me</span>
-		{/* The name of the link is its text: the spaces keep the words apart for a screen reader */}
-		<span class="sr-only text-sm font-medium text-tertiary lg:not-sr-only">{" Regula"}</span>
 	</a>
 	<div slot="actions" class="flex items-center gap-8">
 		{/* El tema va antes que la búsqueda: su ancho cambia con lo elegido y así no mueve la búsqueda */}

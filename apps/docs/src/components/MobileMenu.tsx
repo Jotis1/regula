@@ -55,7 +55,6 @@ export function MobileMenu({ children }: { children?: ReactNode }) {
 							<AppIcon app="regula" size={24} tilde />
 						</span>
 						<span className="font-display text-lg font-bold tracking-[-0.02em]">jotis.me</span>
-						<span className="text-sm font-medium text-tertiary">Regula</span>
 					</span>
 				}
 				actions={
