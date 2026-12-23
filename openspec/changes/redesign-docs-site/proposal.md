@@ -14,7 +14,7 @@ La web de Regula no cumple varias de las normas de diseño que publica: su cabec
 - **Repaso de todas las páginas contra las normas de diseño**, con sus arreglos: tamaños de texto fuera de la escala, anchos de página fuera de `Container`, y lo que salga del repaso página a página.
 - **Lo pendiente de `add-figma-design-rules`:** iconos de línea de 28 y 32 px (`ICN-006`) y dos composiciones con «Quitar» en rojo (`CMP-004`).
 - **Artefacto para Claude Design:** el bundle expone los iconos de Untitled UI y la hoja trae toda la escala de texto y las familias como variables.
-- **Arreglos de la auditoría del repo**, los que estén confirmados; se listan en `tasks.md`. Entre ellos, que `Input` y `Breadcrumbs` carguen en diferido su añadido opcional.
+- **Arreglos de la auditoría del repo**, los que estén confirmados; se listan en `tasks.md`. Que `Input` y `Breadcrumbs` carguen en diferido su añadido opcional queda fuera: rompe el render en servidor (tarea 8.12).
 
 Queda fuera: pasar comentarios y JSDoc a inglés.
 
