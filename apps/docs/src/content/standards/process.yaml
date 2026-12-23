@@ -4,24 +4,35 @@ description: Cómo se decide un cambio antes de escribirlo, y cómo se queda reg
 order: 27
 rules:
     - id: PRO-001
-      title: Los cambios no triviales se proponen con OpenSpec antes del código
+      title: "Un cambio de código pasa por cinco pasos: explorar, proponer, revisar, aplicar y archivar"
       level: must
       appliesTo: all
       statement: >-
-          Todo cambio no trivial pasa por OpenSpec (propuesta, specs, diseño y tareas) antes de tocar el código. Son
-          triviales las erratas, los cambios de formato, las subidas de dependencias sin cambios de API y los arreglos
-          de una línea sin cambio de comportamiento.
+          Todo cambio de código no trivial sigue cinco pasos, en este orden. Explorar: entender la idea y discutirla.
+          Proponer: escribirla con OpenSpec (propuesta, specs, diseño y tareas). Revisar: una persona lee el plan y se
+          corrige hasta que lo aprueba. Aplicar: escribir el código. Archivar: cerrar el cambio y llevar sus specs a las
+          del repo. Son triviales las erratas, los cambios de formato, las subidas de dependencias sin cambios de API y
+          los arreglos de una línea sin cambio de comportamiento. Arreglar un fallo nunca es trivial, aunque sea una
+          línea.
       rationale: >-
           Un agente (o una persona) que programa sin spec decide a su manera lo que no está escrito. Con la spec delante,
-          el cambio se revisa contra lo pedido y no contra lo que parece razonable.
+          el cambio se revisa contra lo pedido y no contra lo que parece razonable. Explorar antes evita proponer lo que
+          no hacía falta, y corregir un plan cuesta menos que corregir el código. Un fallo no es trivial porque
+          arreglarlo cambia lo que hace el código. Para uno pequeño basta una propuesta corta.
       examples:
           good:
-              - caption: Un cambio con su propuesta antes del código
+              - caption: Los cinco pasos, con la aprobación antes del código
                 lang: bash
                 code: |-
-                    /openspec-propose add-chat-select-affordance
-                    # revisar la propuesta, el diseño, las specs y las tareas
-                    /openspec-apply-change add-chat-select-affordance
+                    # 1. Explorar y discutir la idea
+                    /openspec-explore
+                    # 2. Proponer
+                    /openspec-propose fix-chat-scroll
+                    # 3. Revisar: una persona lo aprueba
+                    # 4. Aplicar
+                    /openspec-apply-change fix-chat-scroll
+                    # 5. Archivar
+                    /openspec-archive-change fix-chat-scroll
           bad:
               - caption: Una prop nueva en un componente, sin ningún cambio de OpenSpec que la describa
                 lang: text
