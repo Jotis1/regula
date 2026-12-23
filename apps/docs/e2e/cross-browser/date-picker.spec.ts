@@ -1,4 +1,4 @@
-// DatePicker in Chromium, Firefox and WebKit: the caret, the paste and the native lists depend on each browser.
+// DatePicker in Chromium, Firefox and WebKit: the caret, the paste and the lists depend on each browser.
 import type { Page } from "@playwright/test";
 import { expect, test } from "../fixtures";
 
@@ -75,8 +75,26 @@ test("a far date in the calendar: year, month and day", async ({ page }) => {
 	const { field, sent } = await open(page);
 	await page.getByRole("button", { name: "Elegir fecha" }).first().click();
 	const dialog = page.getByRole("dialog", { name: "Selector de fecha" });
-	await dialog.getByLabel("Año").selectOption("1989");
-	await dialog.getByLabel("Mes", { exact: true }).selectOption("Marzo");
+	const year = dialog.getByRole("combobox", { name: "Año" });
+	await year.click();
+	const list = page.getByRole("listbox");
+	await expect(list).toBeVisible();
+	// Two hundred years scroll inside the list, instead of covering the screen
+	expect((await list.boundingBox())?.height).toBeLessThanOrEqual(288);
+	await expect(page.getByRole("option", { name: "2026" })).toBeInViewport();
+	await page.keyboard.press("Escape");
+	await expect(list).toBeHidden();
+	await expect(dialog).toBeVisible();
+	await year.fill("198");
+	await expect(page.getByRole("option")).toHaveCount(10);
+	// The whole year is in view, in the field and in the list
+	for (const el of [year, page.getByRole("option", { name: "1989" }).getByText("1989").first()])
+		expect(await el.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+	await page.getByRole("option", { name: "1989" }).click();
+	await expect(year).toHaveValue("1989");
+	expect(await year.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+	await dialog.getByRole("button", { name: /Mes$/ }).click();
+	await page.getByRole("option", { name: "Marzo" }).click();
 	await dialog.getByRole("button", { name: /14 de marzo de 1989/ }).click();
 	await dialog.getByRole("button", { name: "Aplicar" }).click();
 	await expect(dialog).toBeHidden();
@@ -100,7 +118,7 @@ test("a typed range shows in the calendar", async ({ page }) => {
 	await start.fill("");
 	await page.keyboard.type("01032026");
 	await expect(start).toHaveValue("01/03/2026");
-	await expect(panel.getByLabel("Mes", { exact: true }).locator("option:checked")).toHaveText("Marzo");
+	await expect(panel.getByRole("button", { name: /Mes$/ })).toHaveText("Marzo");
 	await panel.getByLabel("Fin").fill("");
 	await page.keyboard.type("28022026");
 	await expect(panel.getByRole("alert")).toHaveText("El fin no puede ser anterior al inicio.");

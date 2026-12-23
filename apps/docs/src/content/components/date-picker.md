@@ -14,11 +14,11 @@ astroNote: "`onApply` es una función y no cruza de Astro a una isla: envuélvel
 
 **En un formulario.** Con `name` envía la fecha en ISO: `1989-03-14`, o `2028-04-16T10:30` con hora. Un rango no se envía solo: usa dos `DatePicker`, «Desde» y «Hasta», o guarda lo que recibe `onApply`. Sin JavaScript solo se envía `defaultValue`.
 
-**Visual.** Con una fecha, el marco de `Input` con el botón del calendario (20px) delante. Con un rango, botón secundario `sm` con icono de calendario. Panel `bg-primary`, `radius-2xl`, `shadow-xl`; presets a la izquierda (152px); celdas redondas de 40px, seleccionada `bg-brand-solid` con texto blanco, días intermedios `bg-secondary_hover`, hoy con punto `fg-brand-primary`. El mes y el año se eligen en dos desplegables; sin `min` ni `max` hay cien años hacia cada lado. La semana empieza en lunes y los meses van en castellano.
+**Visual.** Con una fecha, el marco de `Input` con el botón del calendario (20px) delante. Con un rango, botón secundario `sm` con icono de calendario. Panel `bg-primary`, `radius-2xl`, `shadow-xl`; presets a la izquierda (152px); celdas redondas de 40px, seleccionada `bg-brand-solid` con texto blanco, días intermedios `bg-secondary_hover`, hoy con punto `fg-brand-primary`. El mes y el año se eligen en dos listas como la de `Select`, y la del año tiene buscador: `198` deja de 1980 a 1989. Sin `min` ni `max` hay cien años hacia cada lado. La semana empieza en lunes y los meses van en castellano.
 
 **Reglas.** Lo que se elige o se escribe en el panel no se aplica hasta pulsar **Aplicar**: así se puede elegir un rango sin recargar la tabla dos veces. Para filtros de Pecunia, ofrece presets ("Este mes", "Mes pasado").
 
-**Teclado.** Las flechas mueven el día (y cambian de mes al salir), Enter elige, Escape cierra sin aplicar y devuelve el foco al botón.
+**Teclado.** Las flechas mueven el día (y cambian de mes al salir), Enter elige, Escape cierra sin aplicar y devuelve el foco al botón. Con la lista de meses o de años abierta, Escape cierra solo la lista.
 
 **Presets sin fin.** En un selector de rango, un preset sin `end` ("Hoy") es un rango de un solo día y se puede aplicar.
 

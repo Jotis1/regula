@@ -25,10 +25,10 @@ const boxes = () =>
 const values = () => boxes().map((b) => b.value);
 const field = () => screen.getByRole<HTMLInputElement>("textbox");
 const opener = () => screen.getByRole("button", { name: "Elegir fecha" });
-const month = () => {
-	const [m, y] = ["Mes", "Año"].map((name) => screen.getByRole<HTMLSelectElement>("combobox", { name }));
-	return `${m?.selectedOptions[0]?.text} ${y?.selectedOptions[0]?.text}`;
-};
+const monthButton = () => screen.getByRole("button", { name: /Mes$/ });
+const yearBox = () => screen.getByRole<HTMLInputElement>("combobox", { name: "Año" });
+const month = () => `${monthButton().textContent} ${yearBox().value}`;
+const options = () => screen.getAllByRole("option").map((o) => o.textContent);
 
 describe("DatePicker", () => {
 	it("el campo y el botón de rango muestran el texto por defecto, el placeholder o la fecha en es-ES", () => {
@@ -222,22 +222,42 @@ describe("DatePicker: month and year", () => {
 	it("reaches a far year in two choices", async () => {
 		const onApply = vi.fn();
 		render(<DatePicker inline today={TODAY} onApply={onApply} />);
-		const year = screen.getByRole<HTMLSelectElement>("combobox", { name: "Año" });
-		expect(year.options[0]?.text).toBe("1926");
-		await userEvent.selectOptions(year, "1989");
-		await userEvent.selectOptions(screen.getByRole("combobox", { name: "Mes" }), "Marzo");
+		await userEvent.click(yearBox());
+		expect(options()[0]).toBe("1926");
+		await userEvent.clear(yearBox());
+		await userEvent.type(yearBox(), "198");
+		expect(options()).toEqual(Array.from({ length: 10 }, (_, i) => `198${i}`));
+		await userEvent.click(screen.getByRole("option", { name: "1989" }));
+		await userEvent.click(monthButton());
+		await userEvent.click(screen.getByRole("option", { name: "Marzo" }));
 		expect(month()).toBe("Marzo 1989");
 		await userEvent.click(cell(14));
 		await userEvent.click(screen.getByRole("button", { name: "Aplicar" }));
 		expect(onApply).toHaveBeenCalledWith({ start: new Date(1989, 2, 14) });
 	});
 
-	it("min and max cut the years and the days, also in a range", () => {
+	it("the year follows the arrows of the calendar", async () => {
+		render(<DatePicker inline today={new Date(2026, 11, 23)} />);
+		await userEvent.click(screen.getByRole("button", { name: "Mes siguiente" }));
+		expect(month()).toBe("Enero 2027");
+	});
+
+	it("Escape closes the list of years and leaves the calendar open", async () => {
+		render(<DatePicker today={TODAY} />);
+		await userEvent.click(opener());
+		await userEvent.click(yearBox());
+		expect(screen.getByRole("listbox")).toBeTruthy();
+		await userEvent.keyboard("{Escape}");
+		expect(screen.queryByRole("listbox")).toBeNull();
+		expect(month()).toBe("Octubre 2026");
+	});
+
+	it("min and max cut the years and the days, also in a range", async () => {
 		render(<DatePicker inline range today={TODAY} min={new Date(1950, 0, 1)} max={TODAY} />);
-		const years = [...screen.getByRole<HTMLSelectElement>("combobox", { name: "Año" }).options];
-		expect([years[0]?.text, years.at(-1)?.text]).toEqual(["1950", "2026"]);
 		expect(cell(30).getAttribute("aria-disabled")).toBe("true");
 		expect(cell(29).getAttribute("aria-disabled")).toBeNull();
+		await userEvent.click(yearBox());
+		expect([options()[0], options().at(-1)]).toEqual(["1950", "2026"]);
 	});
 });
 

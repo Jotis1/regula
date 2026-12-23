@@ -40,7 +40,8 @@ import {
 	nativeClasses,
 } from "../internal/field.js";
 import { formatDate } from "../internal/format.js";
-import { NativeSelect } from "../internal/native-select.js";
+import { OptionCombobox } from "../internal/option-combobox.js";
+import { OptionSelect } from "../internal/option-select.js";
 import { OVERLAY, OVERLAY_POSITION } from "../internal/overlay.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Button } from "./Button.js";
@@ -458,26 +459,40 @@ export function DatePicker({
 				<div className="flex min-w-0 items-center gap-1">
 					<CalendarMonthPicker format="long">
 						{({ value, onChange, items }) => (
-							<NativeSelect
-								label={t.month}
-								value={String(value)}
-								options={items.map((i) => ({
-									value: String(i.id),
-									label: capital(i.formatted),
-								}))}
-								onChange={(v) => onChange(Number(v))}
-							/>
+							<div className="w-31">
+								<OptionSelect
+									variant="field"
+									size="sm"
+									aria-label={t.month}
+									value={String(value)}
+									options={items.map((i) => ({
+										value: String(i.id),
+										label: capital(i.formatted),
+									}))}
+									onChange={(v) => onChange(Number(v))}
+								/>
+							</div>
 						)}
 					</CalendarMonthPicker>
 					{/* A hundred years each way from the month in view, cut by `min` and `max` */}
 					<CalendarYearPicker visibleYears={200}>
 						{({ value, onChange, items }) => (
-							<NativeSelect
-								label={t.year}
-								value={String(value)}
-								options={items.map((i) => ({ value: String(i.id), label: i.formatted }))}
-								onChange={(v) => onChange(Number(v))}
-							/>
+							<div className="w-24">
+								<OptionCombobox
+									size="sm"
+									icon={null}
+									aria-label={t.year}
+									// By year, not by `id`: it is the place in the list, which moves with the year in view
+									value={String(items[value as number]?.date.year)}
+									options={items.map((i) => ({
+										value: String(i.date.year),
+										label: i.formatted,
+									}))}
+									onChange={(v) =>
+										onChange(items.findIndex((i) => String(i.date.year) === v))
+									}
+								/>
+							</div>
 						)}
 					</CalendarYearPicker>
 				</div>
