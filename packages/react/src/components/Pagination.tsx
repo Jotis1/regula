@@ -356,7 +356,7 @@ export function Pagination({
 	className,
 }: PaginationProps) {
 	const m = useMessages();
-	const [current, setCurrent] = useControllable(page, defaultPage);
+	const [rawCurrent, setCurrent] = useControllable(page, defaultPage);
 	// sin `type` ni `shape` sale el HTML de siempre, sin las clases de móvil
 	const legacy = typeProp === undefined && shapeProp === undefined;
 	const type = typeProp ?? "page-minimal";
@@ -364,6 +364,8 @@ export function Pagination({
 	const sizes = pageSizes ?? (type === "card-advanced" ? [10, 25, 50, 100] : undefined);
 	const [size, setSize] = useControllable(pageSize, defaultPageSize ?? sizes?.[0] ?? 10, onPageSizeChange);
 	const pages = Math.max(1, total);
+	// `total` can shrink below the page we are on
+	const current = Math.min(Math.max(rawCurrent, 1), pages);
 	const text: PaginationLabels = {
 		previous: m.previous,
 		next: m.next,

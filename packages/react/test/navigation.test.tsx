@@ -227,3 +227,14 @@ describe("Pagination", () => {
 		await expectAccessibleInThemes(<Pagination total={10} defaultPage={5} />);
 	});
 });
+
+describe("Pagination: total que encoge", () => {
+	it("la página actual se ajusta al nuevo total y Anterior sigue funcionando", async () => {
+		const onChange = vi.fn();
+		const { rerender } = render(<Pagination total={5} defaultPage={5} onChange={onChange} />);
+		rerender(<Pagination total={3} defaultPage={5} onChange={onChange} />);
+		expect(screen.getByRole("button", { name: "Página 3" }).getAttribute("aria-current")).toBe("page");
+		await userEvent.click(screen.getByRole("button", { name: "Anterior" }));
+		expect(onChange).toHaveBeenLastCalledWith(2);
+	});
+});
