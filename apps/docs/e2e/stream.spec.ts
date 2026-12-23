@@ -35,10 +35,7 @@ test("StreamScene: insignias, ejemplos en oscuro, nota del tema con enlace a tam
 	await expect(header.getByText("Stream - Escenas")).toBeVisible();
 	await expect(header.getByText("Siempre en oscuro")).toBeVisible();
 	const crumbs = page.getByRole("navigation", { name: /migas/i });
-	await expect(crumbs.getByRole("link", { name: "Stream" })).toHaveAttribute(
-		"href",
-		"/components/stream-alert/",
-	);
+	await expect(crumbs.getByRole("link", { name: "Componentes" })).toHaveAttribute("href", "/components/");
 	// El playground va en oscuro y debajo va la nota, con el enlace a tamaño real
 	await expect(page.locator("section[aria-labelledby=ejemplo] [data-playground-preview]")).toHaveClass(
 		/dark-mode/,
@@ -68,7 +65,7 @@ test("un componente de Stream sin lienzo fijo no enlaza a tamaño real; uno de a
 	await expect(
 		page
 			.getByRole("navigation", { name: "Relacionados" })
-			.getByRole("link", { name: "Normas de Stream" }),
+			.getByRole("link", { name: "Normas del directo" }),
 	).toBeVisible();
 	await page.goto("/components/button/");
 	await expect(page.locator("[data-stream-note], [data-obs-note]")).toHaveCount(0);

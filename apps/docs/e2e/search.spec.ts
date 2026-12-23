@@ -5,7 +5,7 @@ import { expect, test } from "./fixtures";
 /** La isla de búsqueda se hidrata con `client:idle`: hasta entonces el atajo no responde. La cabecera lleva una por versión (escritorio y móvil). */
 async function ready(page: Page, path = "/") {
 	await page.goto(path);
-	await expect(page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
+	await expect(page.locator("header astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
 }
 
 const dialog = (page: Page) => page.getByRole("dialog", { name: "Buscar en Regula" });

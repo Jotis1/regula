@@ -47,7 +47,10 @@ for (const { slug, name, label } of pages) {
 		await expect(example.locator("[data-playground-preview]")).toBeVisible();
 		expect(await page.locator("section[aria-labelledby=props] tbody tr").count()).toBeGreaterThan(0);
 		const code = page.locator("[data-code-tabs]");
-		await expect(code.getByRole("tabpanel")).toContainText(`import { ${name} } from "@jotis-me/react";`);
+		await expect(code.getByRole("tabpanel")).toContainText(
+			// The snippet also imports the other components it uses
+			new RegExp(`import \\{ ${name}(, \\w+)* \\} from "@jotis-me/react";`),
+		);
 	});
 }
 
@@ -261,10 +264,10 @@ test("Button: migas con su grupo, importación, índice, relacionados y anterior
 		"href",
 		"/components/button-group/",
 	);
-	// En Stream, las migas empiezan por Stream y anterior/siguiente no salen de la sección
+	// Stream is one more type of component: its crumbs start at Componentes too
 	await page.goto("/components/stream-alert/");
 	await expect(page.getByRole("navigation", { name: /migas/i }).getByRole("link").first()).toHaveText(
-		"Stream",
+		"Componentes",
 	);
 	await expect(page.getByRole("navigation", { name: "Anterior y siguiente" }).getByRole("link")).toHaveText(
 		/Stream scene/,
