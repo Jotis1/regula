@@ -91,6 +91,7 @@ export const formularios: Record<string, Start> = {
 	},
 	Slider: {
 		props: { "aria-label": "Volumen" },
+		wide: true,
 	},
 	DatePicker: {
 		props: { label: "Fecha de nacimiento" },
