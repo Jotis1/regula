@@ -214,11 +214,13 @@ const sample =
 </Base>
 
 <script>
+	import { openSearch } from "../lib/open-search";
+
 	// El campo de búsqueda de la portada abre la búsqueda global (SiteSearch escucha este evento): es de solo lectura,
 	// así que escribir en él no hace nada; se abre con el ratón, con Intro y con la barra espaciadora
 	for (const field of document.querySelectorAll<HTMLElement>("[data-open-search]")) {
 		// A frequent search opens it with its term already typed
-		const open = () => window.dispatchEvent(new CustomEvent("regula:search", { detail: field.dataset.query }));
+		const open = () => openSearch(field.dataset.query);
 		field.addEventListener("click", open);
 		field.addEventListener("keydown", (e) => {
 			if (e.key !== "Enter" && e.key !== " ") return;

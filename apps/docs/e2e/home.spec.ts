@@ -105,12 +105,20 @@ test.describe("escritorio", () => {
 	});
 
 	test("una búsqueda frecuente abre la búsqueda con su término escrito", async ({ page }) => {
+		// The search island arrives after the click: the click is not lost
+		let release = () => {};
+		const held = new Promise<void>((resolve) => {
+			release = resolve;
+		});
+		await page.route(/SiteSearch[^/]*\.js/, async (route) => {
+			await held;
+			await route.continue();
+		});
 		await page.goto("/");
-		await expect(
-			page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" }).first(),
-		).toBeAttached();
 		await page.locator("[data-frequent]").getByRole("button", { name: "Fechas" }).click();
 		const dialog = page.getByRole("dialog", { name: "Buscar en Regula" });
+		await expect(dialog).toHaveCount(0);
+		release();
 		await expect(dialog).toBeVisible();
 		await expect(dialog.getByRole("combobox")).toHaveValue("fechas");
 	});

@@ -32,7 +32,9 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <script>
+	import { openSearch } from "../lib/open-search";
+
 	// El botón abre la búsqueda global (SiteSearch escucha este evento)
 	for (const b of document.querySelectorAll("[data-open-search]"))
-		b.addEventListener("click", () => window.dispatchEvent(new CustomEvent("regula:search")));
+		b.addEventListener("click", () => openSearch());
 </script>

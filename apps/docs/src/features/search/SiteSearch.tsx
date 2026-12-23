@@ -44,6 +44,7 @@ export function SiteSearch() {
 		// The home page sends a term with its frequent searches: the search opens with it already typed
 		const onOpen = (e: Event) => {
 			if (!shown()) return;
+			e.preventDefault(); // taken: `openSearch` stops asking
 			const term = (e as CustomEvent<unknown>).detail;
 			setSeed(typeof term === "string" ? term : undefined);
 			setOpen(true);
