@@ -65,14 +65,14 @@ test.describe("escritorio", () => {
 		const h1 = page.getByRole("heading", { level: 1 });
 		await expect(h1).toHaveText("Busca antes de construir.");
 		// No eyebrow: the headline is the first text of the hero
-		expect((await section(page, "hero-t").innerText()).trim().split("\n")[0]).toBe(
-			"Busca antes de construir.",
-		);
+		expect(await h1.evaluate((el) => el.previousElementSibling)).toBeNull();
 		// The headline, the sentence and the search fit in the first screen, centred
 		const field = page.locator("main").getByRole("textbox", { name: "Buscar en Regula" });
 		const box = await field.boundingBox();
 		expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThan(900);
-		expect(Math.abs((box?.x ?? 0) + (box?.width ?? 0) / 2 - 720)).toBeLessThan(2);
+		const title = await h1.boundingBox();
+		const width = page.viewportSize()?.width ?? 0;
+		expect(Math.abs((title?.x ?? 0) + (title?.width ?? 0) / 2 - width / 2)).toBeLessThan(2);
 		await expect(page.getByRole("link", { name: "Seguir la instalación" })).toHaveAttribute(
 			"href",
 			"/start/install/",
@@ -161,10 +161,13 @@ test.describe("escritorio", () => {
 
 	test("con movimiento reducido no hay puntero y nada cambia solo", async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.clock.install();
 		await page.goto("/");
 		await expect(page.locator("astro-island:not([ssr])").filter({ has: stage(page) })).toBeAttached();
+		// React Aria settles its ids right after hydrating: the picture is taken once that is done
+		await page.clock.runFor(1000);
 		const before = await stage(page).innerHTML();
-		await page.waitForTimeout(3000);
+		await page.clock.runFor(10_000);
 		expect(await stage(page).innerHTML()).toBe(before);
 		await expect(stage(page).locator("[data-pointer]")).toHaveCSS("opacity", "0");
 		await expect(stage(page).locator("[data-active]")).toHaveCount(0);

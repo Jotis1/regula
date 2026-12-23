@@ -75,6 +75,7 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 	),
 };
 
+// The cards rest at half the smallest blur of the scale: the whole of it hides what each component is
 const ORDER = Object.keys(PLACES) as TileId[];
 const paint = (id: TileId, s: DemoState) => OWN[id]?.(s) ?? TILES[id as StepId]?.(s);
 
@@ -122,7 +123,7 @@ export function HomeStage() {
 						key={id}
 						data-tile={id}
 						data-active={active === id ? "" : undefined}
-						className={`absolute ${BARE.includes(id) ? "" : CARD} opacity-50 blur-xs transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
+						className={`absolute ${BARE.includes(id) ? "" : CARD} opacity-50 blur-[calc(var(--blur-sm)/2)] transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
 						style={{ left: `calc(50% + ${x}rem)`, top: `calc(50% + ${y}rem)`, width: `${w}rem` }}
 					>
 						<div inert>{paint(id, state)}</div>
