@@ -164,7 +164,7 @@ export function TagInput({
 					{...describedBy(id, { hint, error })}
 					className={cx(nativeClasses(multiline ? "md" : size), "min-w-24", multiline && "py-px")}
 				/>
-				{name ? <input type="hidden" name={name} value={tags.join(",")} /> : null}
+				{name ? <input type="hidden" name={name} value={tags.join(",")} disabled={disabled} /> : null}
 			</div>
 			{inside ? null : list}
 		</FieldShell>

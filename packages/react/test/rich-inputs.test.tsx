@@ -484,6 +484,32 @@ describe("VerificationCodeInput", () => {
 		expect(onChange).toHaveBeenLastCalledWith("482913");
 	});
 
+	it("pasting another whole code replaces it from the first box, wherever the focus is, and calls onComplete", async () => {
+		const onComplete = vi.fn();
+		render(<VerificationCodeInput label="Código" defaultValue="482913" onComplete={onComplete} />);
+		await userEvent.click(cells()[5] as HTMLInputElement);
+		await userEvent.paste("705518");
+		expect(values()).toBe("705518");
+		expect(onComplete).toHaveBeenCalledExactlyOnceWith("705518");
+	});
+
+	it("correcting one digit of a whole code does not call onComplete", async () => {
+		const onComplete = vi.fn();
+		const onChange = vi.fn();
+		render(
+			<VerificationCodeInput
+				label="Código"
+				defaultValue="482913"
+				onComplete={onComplete}
+				onChange={onChange}
+			/>,
+		);
+		await userEvent.click(cells()[2] as HTMLInputElement);
+		await userEvent.keyboard("7");
+		expect(onChange).toHaveBeenLastCalledWith("487913");
+		expect(onComplete).not.toHaveBeenCalled();
+	});
+
 	it("el autocompletado (valor entero en la primera casilla) también reparte", () => {
 		const onComplete = vi.fn();
 		render(<VerificationCodeInput label="Código" digits={4} onComplete={onComplete} />);

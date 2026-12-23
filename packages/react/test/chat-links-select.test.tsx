@@ -50,6 +50,14 @@ describe("splitLinks", () => {
 		expect(splitLinks("")).toEqual([{ text: "", link: false }]);
 	});
 
+	it("a message made to be slow is split in linear time", () => {
+		const tail = ".)".repeat(50_000);
+		const start = performance.now();
+		expect(links(`https://jotis.me${tail}`)).toEqual(["https://jotis.me"]);
+		// It takes about 2 ms; the time used to grow with the square of the length
+		expect(performance.now() - start).toBeLessThan(1000);
+	});
+
 	it("los trozos juntos dan el texto de partida", () => {
 		for (const t of ["mira https://jotis.me.", "a www.b.c d https://e.f/(g) h", "nada"])
 			expect(

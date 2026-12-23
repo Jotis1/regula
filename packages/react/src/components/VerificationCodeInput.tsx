@@ -22,7 +22,7 @@ export interface VerificationCodeInputProps extends FieldProps {
 	defaultValue?: string;
 	/** Cada cambio, con el código escrito hasta ahora (sin huecos). */
 	onChange?: (code: string) => void;
-	/** Una vez cada vez que se rellenan todas las casillas, con el código completo. */
+	/** Cuando se rellena la última casilla que faltaba, y siempre que se pega o se autocompleta un código entero. */
 	onComplete?: (code: string) => void;
 	/** Disables the control. */
 	disabled?: boolean;
@@ -91,21 +91,24 @@ export function VerificationCodeInput({
 		el?.focus();
 		el?.select();
 	};
-	const commit = (next: string[]) => {
+	/** `whole`: the entire code arrived at once, so it is reported even if there was another one. */
+	const commit = (next: string[], whole = false) => {
 		const wasComplete = cells.every(Boolean);
 		if (value === undefined) setInner(next);
 		const code = next.join("");
 		onChange?.(code);
-		if (!wasComplete && next.every(Boolean)) onComplete?.(code);
+		if ((whole || !wasComplete) && next.every(Boolean)) onComplete?.(code);
 	};
 	// Reparte las cifras de `text` desde la casilla `i` (escritura, pegado o autocompletado).
 	const fill = (i: number, text: string) => {
 		const typed = text.replace(/\D/g, "");
 		if (!typed) return;
+		const whole = typed.length >= digits;
+		const from = whole ? 0 : i;
 		const next = [...cells];
-		for (let k = 0; k < typed.length && i + k < digits; k++) next[i + k] = typed[k] as string;
-		commit(next);
-		focus(i + typed.length);
+		for (let k = 0; k < typed.length && from + k < digits; k++) next[from + k] = typed[k] as string;
+		commit(next, whole);
+		focus(from + typed.length);
 	};
 	const onKeyDown = (i: number, e: KeyboardEvent<HTMLInputElement>) => {
 		if (e.key === "Backspace") {
@@ -209,7 +212,7 @@ export function VerificationCodeInput({
 						</span>
 					</span>
 				))}
-				{name ? <input type="hidden" name={name} value={cells.join("")} /> : null}
+				{name ? <input type="hidden" name={name} value={cells.join("")} disabled={disabled} /> : null}
 			</fieldset>
 		</FieldShell>
 	);

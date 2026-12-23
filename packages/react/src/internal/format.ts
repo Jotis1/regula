@@ -3,8 +3,8 @@
 const LOCALE = "es-ES";
 
 // En es-ES, Intl no agrupa los números de cuatro cifras (1284,50); la guía pide 1.284,50.
-const number = (options: Intl.NumberFormatOptions) =>
-	new Intl.NumberFormat(LOCALE, { useGrouping: "always", ...options } as Intl.NumberFormatOptions);
+const number = (options: Intl.NumberFormatOptions, locale = LOCALE) =>
+	new Intl.NumberFormat(locale, { useGrouping: "always", ...options } as Intl.NumberFormatOptions);
 
 /** `1284.5` → `1.284,50 €`. */
 export function formatCurrency(value: number, currency = "EUR"): string {
@@ -37,7 +37,7 @@ export function formatMonth(date: Date, locale = LOCALE): string {
 }
 
 /** `204800` → `200 KB`. */
-export function formatBytes(bytes: number): string {
+export function formatBytes(bytes: number, locale = LOCALE): string {
 	if (bytes < 1024) return `${bytes} B`;
 	const units = ["KB", "MB", "GB"];
 	let v = bytes / 1024;
@@ -47,5 +47,5 @@ export function formatBytes(bytes: number): string {
 		v /= 1024;
 		i++;
 	}
-	return `${formatNumber(Math.round(v * 10) / 10)} ${units[i]}`;
+	return `${number({}, locale).format(Math.round(v * 10) / 10)} ${units[i]}`;
 }

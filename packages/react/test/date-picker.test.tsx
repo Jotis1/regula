@@ -384,6 +384,23 @@ describe("DatePicker: typing the time", () => {
 		expect(field().value).toBe("08/01/2027, 09:00");
 	});
 
+	it("changing only the time applies it, and leaving with no change does not", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker time defaultValue={{ start: new Date(2028, 3, 16, 10, 30) }} onApply={onApply} />);
+		await userEvent.clear(field());
+		await userEvent.type(field(), "160420281145");
+		await userEvent.tab();
+		expect(field().value).toBe("16/04/2028, 11:45");
+		expect(onApply).toHaveBeenCalledExactlyOnceWith({
+			start: new Date(2028, 3, 16, 11, 45),
+			time: "11:45",
+		});
+		await userEvent.clear(field());
+		await userEvent.type(field(), "160420281145");
+		await userEvent.tab();
+		expect(onApply).toHaveBeenCalledTimes(1);
+	});
+
 	it("with times, only takes the ones on the list", async () => {
 		render(<DatePicker times={["09:00", "09:30"]} />);
 		await userEvent.type(field(), "160420281015");

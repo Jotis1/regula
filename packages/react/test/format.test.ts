@@ -28,6 +28,7 @@ describe("formatos es-ES", () => {
 	it("tamaños de archivo", () => {
 		expect(formatBytes(204800)).toBe("200 KB");
 		expect(formatBytes(3355443)).toBe("3,2 MB");
+		expect(formatBytes(3355443, "en-GB")).toBe("3.2 MB");
 	});
 	it("al redondear pasa a la unidad siguiente en vez de dar 1.024 KB", () => {
 		expect(formatBytes(1048575)).toBe("1 MB");
