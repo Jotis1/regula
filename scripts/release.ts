@@ -45,8 +45,6 @@ if (import.meta.main) {
 		}
 		const args = ["publish", tgz, "--access", "public", "--provenance", ...(dryRun ? ["--dry-run"] : [])];
 		execFileSync("npm", args, { stdio: "inherit", shell: true });
-		// changesets/action lee estas líneas para saber qué se ha publicado.
-		console.log(`New tag: ${name}@${version}`);
 		count++;
 	}
 	if (count && !dryRun) {

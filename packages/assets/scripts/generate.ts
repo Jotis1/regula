@@ -119,11 +119,6 @@ interface Family {
 	/** Lo que la entrada reexporta de `logo.ts`. */
 	fromLogo: string;
 }
-const pascalCase = (s: string) =>
-	s
-		.split("-")
-		.map((p) => p.charAt(0).toUpperCase() + p.slice(1))
-		.join("");
 
 function generateFamily(f: Family) {
 	const dir = join(import.meta.dirname, "../assets", f.dir);
@@ -178,7 +173,7 @@ generateFamily({
 	fromLogo: 'export type { LogoProps as PaymentProps } from "./logo.js";',
 	componentName: (slug) => {
 		const m = slug.match(/^(.*)-(sm|md)$/) as RegExpMatchArray;
-		return `Payment${pascalCase(m[1] as string)}${pascalCase(m[2] as string)}`;
+		return `Payment${pascal(m[1] as string)}${pascal(m[2] as string)}`;
 	},
 });
 
@@ -193,5 +188,5 @@ generateFamily({
 // lleva el punto activo del cursor: se pone en la regla de CSS. Aparte de los iconos de línea para que la entrada
 // principal no los cargue.`,
 	fromLogo: 'export type { LogoProps as CursorProps } from "./logo.js";',
-	componentName: (slug) => `Cursor${pascalCase(slug)}`,
+	componentName: (slug) => `Cursor${pascal(slug)}`,
 });

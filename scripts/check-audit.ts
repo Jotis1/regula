@@ -4,6 +4,7 @@
 // Usage: bun run scripts/check-audit.ts   (exits 1 and names each problem)
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isDay } from "./check-dev";
 
 /** What `bun audit --json` prints: the advisories of each affected package. */
 export type AuditReport = Record<string, { id: number; url: string; title: string; severity: string }[]>;
@@ -42,9 +43,6 @@ export function advisoriesOf(report: AuditReport): Advisory[] {
 		})),
 	);
 }
-
-const isDay = (value: string) =>
-	/^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 
 /** The exceptions of the file, and what is wrong with the ones that are malformed (those are left out). */
 export function parseExceptions(raw: unknown): { exceptions: AuditException[]; problems: string[] } {
