@@ -304,3 +304,15 @@ describe("TreeView", () => {
 		);
 	});
 });
+
+describe("CommandMenu: acentos", () => {
+	it("busca sin acentos: «configuracion» encuentra «Configuración»", async () => {
+		render(
+			<CommandMenu
+				groups={[{ label: "Apps", items: [{ label: "Configuración" }, { label: "Pecunia" }] }]}
+			/>,
+		);
+		await userEvent.type(screen.getByRole("combobox"), "configuracion");
+		expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["Configuración"]);
+	});
+});
