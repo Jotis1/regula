@@ -52,23 +52,37 @@ rules:
       appliesTo: all
       statement: >-
           Nada se mueve por adorno. Las transiciones duran de 100 a 150 ms y son de color, o del mando del toggle. En un
-          directo vale lo que dice STM-003.
+          directo vale lo que dice CMP-012. Donde se presenta el producto (una portada, una página de presentación, una demo
+          o un onboarding) se pueden enseñar componentes reales que se usan solos, con cuatro condiciones: no se desplazan,
+          lo único que viaja es un puntero de muestra; con `prefers-reduced-motion` nada cambia solo; la muestra no recibe
+          el foco ni se anuncia; y no compite con la acción principal. En una pantalla de trabajo no vale.
       rationale: >-
-          Una animación que no informa distrae y hace esperar. Por debajo de 150 ms el cambio se nota y no se espera.
+          Una animación que no informa distrae y hace esperar. Por debajo de 150 ms el cambio se nota y no se espera. Un
+          componente que se usa solo en una presentación sí informa: enseña qué hace antes de que nadie lo toque.
       examples:
           good:
               - caption: Una transición corta de color
                 lang: tsx
                 code: |-
                     <a className="transition-colors duration-100 hover:text-primary" href="/gastos">Gastos</a>
+              - caption: Una muestra en una portada, quieta con movimiento reducido y fuera del foco y del lector
+                lang: tsx
+                code: |-
+                    <div aria-hidden="true" inert>
+                      <Toggle label="Avisos por correo" checked={reducedMotion ? true : demo.on} onChange={noop} />
+                    </div>
           bad:
+              - caption: Tarjetas que cruzan la portada de un lado a otro
+                lang: tsx
+                code: |-
+                    <div className="animate-marquee">{cards}</div>
               - caption: Un icono que rebota sin parar
                 lang: tsx
                 code: |-
                     <Bell01 className="animate-bounce" />
       verification:
           kind: review
-          review: Que cada animación nueva informe de algo y que las transiciones no pasen de 150 ms.
+          review: Que cada animación nueva informe de algo, que las transiciones no pasen de 150 ms y que una muestra que se usa sola esté en una presentación y cumpla sus cuatro condiciones.
 
     - id: STA-004
       title: El fondo de un modal es un velo con desenfoque

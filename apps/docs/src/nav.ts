@@ -5,6 +5,7 @@ import type { SidebarNavItem } from "@jotis-me/react";
 import {
 	COMPONENT_GROUPS,
 	COMPONENT_KEYWORDS,
+	groupTitle,
 	labelOf,
 	SECTIONS,
 	type SectionId,
@@ -26,7 +27,7 @@ export interface NavGroup {
 	items: NavItem[];
 }
 export interface NavSection {
-	id: "start" | "icons" | "components" | "stream" | "standards";
+	id: "start" | "icons" | "components" | "standards";
 	title: string;
 	items: NavItem[];
 	groups: NavGroup[];
@@ -34,22 +35,18 @@ export interface NavSection {
 	count?: number;
 }
 
-const groupsOf = (section: "components" | "stream"): NavGroup[] =>
-	COMPONENT_GROUPS.filter((g) => g.section === section).map((g) => ({
-		id: g.id,
-		label: g.label,
-		items: g.components.map((name) => ({
-			label: labelOf(name),
-			href: `/components/${slugOf(name)}/`,
-			keywords: [name, COMPONENT_KEYWORDS[slugOf(name)]].filter(Boolean).join(" "),
-		})),
-	}));
+const components: NavGroup[] = COMPONENT_GROUPS.map((g) => ({
+	id: g.id,
+	label: groupTitle(g),
+	items: g.components.map((name) => ({
+		label: labelOf(name),
+		href: `/components/${slugOf(name)}/`,
+		keywords: [name, COMPONENT_KEYWORDS[slugOf(name)]].filter(Boolean).join(" "),
+	})),
+}));
 const countOf = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
 
-const components = groupsOf("components");
-const stream = groupsOf("stream");
-
-/** La navegación lateral, con las secciones de la cabecera: Empezar, Iconos, Componentes, Stream y Normas. */
+/** La navegación lateral, con las secciones de la cabecera: Empezar, Iconos, Componentes y Normas. */
 export const docNav: NavSection[] = [
 	{
 		id: "start",
@@ -79,7 +76,6 @@ export const docNav: NavSection[] = [
 		groups: [],
 	},
 	{ id: "components", title: "Componentes", items: [], groups: components, count: countOf(components) },
-	{ id: "stream", title: "Stream", items: [], groups: stream, count: countOf(stream) },
 	{
 		id: "standards",
 		title: "Normas",
@@ -98,7 +94,7 @@ export const docNav: NavSection[] = [
 /** Las páginas que no son de componente (portada, instalación, iconos y normas), por sección. */
 export const nav = docNav.filter((s) => s.items.length > 0).map((s) => ({ title: s.title, items: s.items }));
 
-/** Qué lleva la navegación lateral: el árbol de la sección actual o, en el menú móvil, los cinco bloques de la web. */
+/** Qué lleva la navegación lateral: el árbol de la sección actual o, en el menú móvil, los cuatro bloques de la web. */
 export type NavScope = "section" | "all";
 
 export interface SidebarTree {
@@ -115,8 +111,8 @@ const ALL_COMPONENTS: NavItem = { label: "Todos los componentes", href: "/compon
 const wordsOf = (item: NavItem) => (item.keywords ? fold(item.keywords) : undefined);
 
 /**
- * Los elementos de `SidebarNav` de una página. `section`: el árbol de su sección (los grupos de Componentes y de
- * Stream son desplegables, con el de la página actual abierto). `all`: los cinco bloques en el orden de la
+ * Los elementos de `SidebarNav` de una página. `section`: el árbol de su sección (los grupos de Componentes son
+ * desplegables, con el de la página actual abierto). `all`: los cuatro bloques en el orden de la
  * cabecera, plegados salvo el de la página actual; como `SidebarNav` solo anida un nivel, los grupos de componentes
  * son ahí enlaces a su ancla de `/components/`, y el filtro los encuentra también por los componentes que traen.
  */

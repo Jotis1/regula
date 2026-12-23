@@ -65,7 +65,7 @@ const {
 } = Astro.props;
 
 const group = groupOf(name);
-const section = SECTIONS.find((s) => s.id === (group?.section ?? "components"));
+const section = SECTIONS.find((s) => s.id === "components");
 const label = labelOf(name);
 const crumbs = [
 	...(section ? [{ label: section.label, href: section.href }] : []),
@@ -75,8 +75,8 @@ const crumbs = [
 const { prev, next: following } = neighborsOf(name);
 const href = (c: string) => `/components/${slugOf(c)}/`;
 // Los de Stream (Scene.dc.html): insignia «Siempre en oscuro», nota del tema bajo el primer ejemplo, nota de OBS
-// bajo el código y la guía de Stream entre los relacionados
-const stream = group?.section === "stream";
+// bajo el código y las normas del directo entre los relacionados
+const stream = group?.stream === true;
 
 // Los tipos del Figma montados como composiciones (design D7), en su propia página
 const compositions = compositionsOf(name);
@@ -104,8 +104,8 @@ const relatedCards = [
 	...(stream
 		? [
 				{
-					href: "/standards/stream/",
-					title: "Normas de Stream",
+					href: "/standards/components/#cmp-010",
+					title: "Normas del directo",
 					description: "Tamaños de Twitch, movimiento, color y texto de lo que sale en un directo.",
 				},
 			]
@@ -136,10 +136,10 @@ const toc = [
 				)
 			}
 			{/* La copia la hace `CopyTooltip` de Base: pulsar cualquier elemento con `data-copy` copia su valor */}
-			<div class="max-w-[520px]" data-copy={importLine} data-import>
+			<div class="max-w-130" data-copy={importLine} data-import>
 				<Input size="sm" label="Importación" readOnly value={importLine} trailingButton={{ label: "Copiar", icon: Copy01 }} />
 			</div>
-			<p class="m-0 max-w-[720px] text-sm text-tertiary">
+			<p class="m-0 max-w-paragraph text-sm text-tertiary">
 				<span class="font-semibold text-secondary">En Astro.</span>{" "}
 				{interactive ? <>Isla con <code class="font-mono">client:load</code>.</> : "Sin isla: se pinta en el servidor."}
 			</p>
@@ -178,7 +178,7 @@ const toc = [
 											tabindex="0"
 											class="not-prose my-4 overflow-x-auto rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] focus-visible:shadow-focus-ring focus-visible:outline-none"
 										>
-											<div class="min-w-[640px]">
+											<div class="min-w-160">
 												<VisualExample client:visible name={c.name} />
 											</div>
 										</div>

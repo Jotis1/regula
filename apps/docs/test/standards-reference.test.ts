@@ -15,8 +15,8 @@ describe("referencia de un área", () => {
 			"layout",
 			"states",
 			"brand",
-			"stream",
 			"print",
+			"components",
 		]);
 		expect(titles("layout")).toEqual(["Escala de espaciado", "Radios", "Anchos"]);
 		expect(text("layout", "Radios")).toContain("`search_tokens`, categoría `radius`");

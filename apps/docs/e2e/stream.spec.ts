@@ -52,9 +52,9 @@ test("StreamScene: insignias, ejemplos en oscuro, nota del tema con enlace a tam
 	await expect(page.locator("[data-playground-preview]")).toHaveClass(/dark-mode/);
 	await expect(page.locator("section[aria-labelledby=codigo] [data-obs-note]")).toContainText("En OBS.");
 	const toc = page.getByRole("navigation", { name: "Relacionados" });
-	await expect(toc.getByRole("link", { name: "Normas de Stream" })).toHaveAttribute(
+	await expect(toc.getByRole("link", { name: "Normas del directo" })).toHaveAttribute(
 		"href",
-		"/standards/stream/",
+		"/standards/components/#cmp-010",
 	);
 });
 

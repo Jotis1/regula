@@ -11,7 +11,6 @@ const AREAS = [
 	"iconography",
 	"backgrounds",
 	"brand",
-	"stream",
 	"print",
 	"components",
 ];

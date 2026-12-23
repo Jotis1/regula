@@ -44,7 +44,9 @@ export function componentsJson(
 			return {
 				name,
 				slug: entry.id,
-				group: group ? { id: group.id, label: group.label, section: group.section } : null,
+				group: group
+					? { id: group.id, label: group.label, section: group.stream ? "stream" : "components" }
+					: null,
 				description,
 				guide: (entry.body ?? "").trim(),
 				interactive,
@@ -57,11 +59,12 @@ export function componentsJson(
 		})
 		.sort((a, b) => a.name.localeCompare(b.name, "en"));
 	// Groups in the order of the site, so a client can list them as the guide does
-	const groups = COMPONENT_GROUPS.map(({ id, label, description, section, components }) => ({
+	const groups = COMPONENT_GROUPS.map(({ id, label, description, stream, components }) => ({
 		id,
 		label,
 		description,
-		section,
+		// Kept in the contract: the site has no Stream section any more, but clients read this field
+		section: stream ? "stream" : "components",
 		components: [...components],
 	}));
 	return { version, groups, components };
