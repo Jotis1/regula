@@ -1,5 +1,17 @@
 # @jotis-me/react
 
+## 0.16.0
+
+### Minor Changes
+
+- b84fae3: `Spotlight` **cambia de aspecto**: el anillo redondeado pasa a ser un marco de selección, recto y con un cuadradito blanco en cada esquina. Además: `ButtonGroup` enseña entero su borde, `TextEditor` en foco lleva solo el borde de marca, `Pager` ya no se estira en el móvil, `FilterBar` centra su icono en estrecho y `Modal` deja 24 px por debajo cuando no lleva `actions` (si tu contenido ya ponía ese margen, quítalo).
+- 52c77f4: `DatePicker` sirve para toda fecha. Con una sola fecha pasa de botón a **campo donde se escribe** (cambia de aspecto en las apps que ya lo usan): pone las barras, deja pegar, avisa si la fecha no existe y se envía con el formulario (`name`). El calendario deja elegir mes y año, con buscador de años (pesa más: unos 40 kB, o 12 si la app ya usa `Select`), `time` pide una hora libre, y `min` y `max` ponen límites. En un rango también se pueden escribir las fechas en el panel.
+
+### Patch Changes
+
+- 16957a6: La lista de `Select` mide 288 px como mucho y se desplaza por dentro. Con muchas opciones ocupaba toda la pantalla.
+- @jotis-me/tokens@0.16.0
+
 ## 0.15.1
 
 ### Patch Changes
