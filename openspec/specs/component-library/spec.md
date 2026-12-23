@@ -336,11 +336,15 @@ Un `Input` con `type="password"` SHALL incluir un botón para mostrar u ocultar 
 - **THEN** no reciben foco ni clics, y no aparecen en el árbol de accesibilidad
 
 ### Requirement: Anterior y siguiente
-`Pager` SHALL pintar al final de una página una navegación «Anterior y siguiente» con hasta dos enlaces, cada uno con su dirección y el nombre de la página a la que lleva. Sin ninguno de los dos, no SHALL pintar nada.
+`Pager` SHALL pintar al final de una página una navegación «Anterior y siguiente» con hasta dos enlaces, cada uno con su dirección y el nombre de la página a la que lleva. Sin ninguno de los dos, no SHALL pintar nada. El alto de cada enlace SHALL ser el de su contenido, en cualquier ancho.
 
 #### Scenario: Solo siguiente
 - **WHEN** se pinta un `Pager` con `next={{ href: "/b/", label: "Button group" }}` y sin `prev`
 - **THEN** hay una navegación llamada «Anterior y siguiente» con un solo enlace, que lleva a `/b/` y dice «Siguiente» y «Button group»
+
+#### Scenario: En un móvil
+- **WHEN** se pinta un `Pager` con los dos enlaces en una pantalla de 390 px
+- **THEN** van uno encima del otro y miden de alto lo mismo que en escritorio
 
 ### Requirement: Copiar con aviso junto a lo pulsado
 El hook `useCopy` SHALL copiar un texto al portapapeles y avisar con `CopyTooltip`: una burbuja como la de `Tooltip`, junto al elemento pulsado, que dice solo «Copiado» (sin repetir lo copiado) o que no se pudo copiar. El aviso SHALL anunciarse sin mover el foco y desaparecer solo. `CodeSnippet` SHALL conservar su propia confirmación.
@@ -984,15 +988,15 @@ Los campos con etiqueta (`Input`, `Textarea`, `Select`, `MultiSelect`, `NumberIn
 - **THEN** la línea está al 30 % y las dos capas se ven a su lado
 
 ### Requirement: Foco sobre una zona
-`Spotlight` SHALL envolver un contenido y, con `active`, rodearlo de un anillo de marca y mostrar su nota, que SHALL enlazarse al contenido como descripción y anunciarse al activarse. Sin `active`, SHALL pintar solo el contenido.
+`Spotlight` SHALL envolver un contenido y, con `active`, rodearlo de un marco de selección y mostrar su nota, que SHALL enlazarse al contenido como descripción y anunciarse al activarse. El marco SHALL ser recto, de color de marca y con un cuadradito blanco de borde de marca en cada esquina, en claro y en oscuro. Sin `active`, SHALL pintar solo el contenido.
 
 #### Scenario: Señalar un cambio
 - **WHEN** un `Spotlight` con `note="Ahora en gris"` pasa a `active`
-- **THEN** el contenido lleva el anillo, la nota aparece junto a él y un lector oye «Ahora en gris»
+- **THEN** el contenido lleva el marco con sus cuatro cuadraditos, la nota aparece junto a él y un lector oye «Ahora en gris»
 
 #### Scenario: Movimiento reducido
 - **WHEN** el sistema pide movimiento reducido
-- **THEN** el anillo y la nota aparecen sin transición
+- **THEN** el marco y la nota aparecen sin transición
 
 ### Requirement: Bloque plegable
 `Disclosure` SHALL pintar un bloque con título, un acompañante opcional a la derecha y un contenido que se abre y se cierra con `<details>`, sin JavaScript, en `sm` y `md`.
@@ -1470,3 +1474,17 @@ La lista de `Select`, con y sin buscador, SHALL medir 288 px de alto como mucho 
 #### Scenario: Muchas opciones
 - **WHEN** se abre un `Select` con 200 opciones
 - **THEN** la lista mide 288 px o menos y enseña la opción elegida
+
+### Requirement: Borde del grupo de botones
+`ButtonGroup` SHALL enseñar entero su borde exterior, también en las esquinas y junto al botón elegido. El anillo de foco de cada botón SHALL verse entero.
+
+#### Scenario: Borde a la vista
+- **WHEN** se pinta un `ButtonGroup` con el primer botón elegido
+- **THEN** el borde `border-primary` rodea el grupo sin cortes
+
+### Requirement: Modal sin botones
+Sin `actions`, `Modal` SHALL dejar bajo su contenido el mismo margen que a los lados.
+
+#### Scenario: Solo título y descripción
+- **WHEN** se pinta un `Modal` con título y descripción y sin `actions`
+- **THEN** quedan 24 px entre la descripción y el borde de abajo
