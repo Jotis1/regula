@@ -611,7 +611,7 @@ export function SlideoutProjectDetailsExample() {
 									supporting={correo}
 									initials={iniciales(nombre as string)}
 								/>
-								<Button hierarchy="link-color" destructive size="sm">
+								<Button hierarchy="link-color" size="sm">
 									Quitar
 								</Button>
 							</li>
@@ -1012,7 +1012,7 @@ export function SlideoutAIAssistantIntroExample() {
 			<Slideout contained title="Asistente" onClose={cerrar} width={440} actions={preguntar}>
 				<div className="flex flex-col items-center gap-4 pt-10 text-center">
 					<span className="flex size-14 items-center justify-center rounded-full bg-brand-solid text-primary_on-brand">
-						<Stars02 size={28} />
+						<Stars02 size={24} />
 					</span>
 					<div>
 						<p className="m-0 text-lg text-tertiary">Hola, Ana:</p>
