@@ -38,6 +38,11 @@ export function packAll(): Packed[] {
 			stdio: ["ignore", "ignore", "inherit"],
 		});
 	}
+	return readPacked();
+}
+
+/** The packages already in `.pack/`: the job that publishes gets them from another one and does not build. */
+export function readPacked(): Packed[] {
 	const tgzs = readdirSync(PACK_DIR).filter((f) => f.endsWith(".tgz"));
 	if (tgzs.length !== PACKAGES.length)
 		throw new Error(`Se esperaban ${PACKAGES.length} .tgz y hay ${tgzs.length}`);

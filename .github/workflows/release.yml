@@ -1,6 +1,9 @@
 # Publicación con Changesets. Solo corre cuando CI termina bien tras un push a main (workflow_run), y trabaja
 # sobre el mismo commit que CI probó. Si hay changesets pendientes abre o actualiza el PR de versión; al fusionar
-# ese PR, empaqueta con `bun pm pack` y publica cada .tgz con procedencia.
+# ese PR, un job empaqueta con `bun pm pack` y otro publica cada .tgz con procedencia.
+#
+# Tres jobs para repartir los permisos: el que puede publicar en npm no instala ni construye, solo recibe los .tgz.
+# Así una dependencia comprometida no tiene a mano la credencial. Lo vigila scripts/release.test.ts.
 #
 # npm con trusted publishing (SEC-005): sin ningún token. En npmjs.com, cada paquete tiene que tener como editor de
 # confianza este repositorio (Jotis1/regula) y este flujo (release.yml). Un paquete nuevo necesita una primera
@@ -20,14 +23,15 @@ concurrency:
 permissions: {}
 
 jobs:
-    release:
-        name: Versión y publicación
+    version:
+        name: Versión
         if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
         runs-on: ubuntu-latest
         permissions:
-            contents: write # etiquetas y rama del PR de versión
+            contents: write # rama del PR de versión
             pull-requests: write # PR de versión
-            id-token: write # trusted publishing y procedencia
+        outputs:
+            hasChangesets: ${{ steps.changesets.outputs.hasChangesets }}
         steps:
             - uses: actions/checkout@v7
               with:
@@ -36,15 +40,7 @@ jobs:
             - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
               with:
                   bun-version-file: package.json
-            # Trusted publishing necesita npm ≥ 11.5.1. Sin `registry-url`: así no se configura ningún token.
-            - uses: actions/setup-node@v7
-              with:
-                  node-version: 24
-            # Versión exacta: `latest` instalaría en cada publicación lo último que salga, sin revisar. Se sube a mano.
-            - run: npm install -g npm@12.2.3
             - run: bun install --frozen-lockfile
-            - name: Build de los paquetes
-              run: bunx turbo run build --filter=./packages/*
             # La acción solo abre o actualiza el PR de versión. No le pasamos `publish`: cuando publica escribe su
             # propio ~/.npmrc con un token (vacío, sin secreto), y eso estorbaría a trusted publishing.
             - name: PR de versión
@@ -56,10 +52,63 @@ jobs:
                   commit: "chore(release): versión de los paquetes"
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    pack:
+        name: Paquetes
+        needs: version
+        if: needs.version.outputs.hasChangesets == 'false'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: ${{ github.event.workflow_run.head_sha }}
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+            - run: bun install --frozen-lockfile
+            - name: Build de los paquetes
+              run: bunx turbo run build --filter=./packages/*
+            - name: Empaquetado
+              run: bun run scripts/pack.ts
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: paquetes
+                  path: .pack/*.tgz
+                  # `.pack` es una carpeta oculta: sin esto, upload-artifact la deja fuera.
+                  include-hidden-files: true
+                  if-no-files-found: error
+                  retention-days: 7
+
+    publish:
+        name: Publicación
+        needs: pack
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write # etiquetas
+            id-token: write # trusted publishing y procedencia
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: ${{ github.event.workflow_run.head_sha }}
+                  # Con las etiquetas que ya existen, para no repetirlas
+                  fetch-depth: 0
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+            # Trusted publishing necesita npm ≥ 11.5.1, y Node 24 ya lo trae: no se instala otro. Sin `registry-url`: así
+            # no se configura ningún token.
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+            - uses: actions/download-artifact@v8
+              with:
+                  name: paquetes
+                  path: .pack
             # Lo que trusted publishing necesita para funcionar, sin enseñar ningún valor secreto: npm ≥ 11.5.1 y
             # las variables de OIDC de GitHub (solo si existen). Si npm no las ve, falla con ENEEDAUTH sin más.
             - name: Diagnóstico de npm (trusted publishing)
-              if: steps.changesets.outputs.hasChangesets == 'false'
               run: |
                   echo "node $(node --version) - npm $(npm --version) - npm en $(command -v npm)"
                   for v in GITHUB_ACTIONS ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN; do
@@ -68,7 +117,6 @@ jobs:
                   npm config get registry
                   ls -la "$HOME/.npmrc" 2>/dev/null || echo "sin ~/.npmrc"
             - name: Publicación
-              if: steps.changesets.outputs.hasChangesets == 'false'
               # verbose: npm cuenta el intento de OIDC y, si falla, por qué
               env:
                   NPM_CONFIG_LOGLEVEL: verbose
