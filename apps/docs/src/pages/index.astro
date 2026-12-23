@@ -137,12 +137,12 @@ const sample =
 				title="Instálalo en un minuto"
 				description="Un paquete para los componentes, otro para los tokens. Next.js o Astro, con Tailwind."
 			/>
-			<div class="flex flex-col gap-4 lg:flex-row lg:items-start">
-				<div class="min-w-0 lg:flex-1" data-install>
-					<CodeSnippet client:visible tabs={install} lineNumbers={false} />
-				</div>
-				<Button size="lg" href="/start/install/" iconTrailing={ArrowRight}>Seguir la instalación</Button>
+			<div class="min-w-0" data-install>
+				<CodeSnippet client:visible tabs={install} lineNumbers={false} />
 			</div>
+			<Button hierarchy="link-color" size="lg" href="/start/install/" iconTrailing={ArrowRight} className="self-start">
+				Seguir la instalación
+			</Button>
 		</section>
 
 		<section id="reglas" aria-labelledby="reglas-t" class="flex flex-col gap-6">

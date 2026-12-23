@@ -58,7 +58,7 @@ test.describe("escritorio", () => {
 		]);
 	});
 
-	test("un solo titular sin nada encima, y la instalación es la única acción principal de la página", async ({
+	test("un solo titular sin nada encima, y la instalación sigue en un enlace bajo el comando", async ({
 		page,
 	}) => {
 		await page.goto("/");
@@ -73,10 +73,12 @@ test.describe("escritorio", () => {
 		const title = await h1.boundingBox();
 		const width = page.viewportSize()?.width ?? 0;
 		expect(Math.abs((title?.x ?? 0) + (title?.width ?? 0) / 2 - width / 2)).toBeLessThan(2);
-		await expect(page.getByRole("link", { name: "Seguir la instalación" })).toHaveAttribute(
-			"href",
-			"/start/install/",
-		);
+		const follow = page.getByRole("link", { name: "Seguir la instalación" });
+		await expect(follow).toHaveAttribute("href", "/start/install/");
+		const command = await page.locator("[data-install]").boundingBox();
+		const link = await follow.boundingBox();
+		expect(link?.x).toBe(command?.x);
+		expect(link?.y ?? 0).toBeGreaterThanOrEqual((command?.y ?? 0) + (command?.height ?? 0));
 		await expect(page.locator("main h2")).toHaveText([
 			"Instálalo en un minuto",
 			"Llega así. En cinco pasos, deja de doler.",
@@ -398,9 +400,7 @@ test.describe("móvil", () => {
 		});
 	});
 
-	test("en móvil las tarjetas van bajo el buscador, sin puntero, y la acción principal ocupa el ancho", async ({
-		page,
-	}) => {
+	test("en móvil las tarjetas van bajo el buscador y sin puntero", async ({ page }) => {
 		await page.goto("/");
 		await expect(page.locator("[data-home-stage]")).toBeHidden();
 		const column = page.locator("[data-home-column]");
@@ -411,8 +411,6 @@ test.describe("móvil", () => {
 		const [fieldBox, columnBox] = [await field.boundingBox(), await column.boundingBox()];
 		expect(columnBox?.y).toBeGreaterThan((fieldBox?.y ?? 0) + (fieldBox?.height ?? 0));
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-		const cta = await page.getByRole("link", { name: "Seguir la instalación" }).boundingBox();
-		expect(cta?.width).toBeGreaterThan(300);
 		// El mapa va sin muestras y la pantalla de «Así se ve», sin tabla
 		await expect(section(page, "mapa-t").locator("img:visible")).toHaveCount(0);
 		await expect(section(page, "asi-t").locator("table:visible")).toHaveCount(0);
