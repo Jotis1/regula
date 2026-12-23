@@ -42,7 +42,8 @@ jobs:
               id: detect
               run: bun run scripts/ci-changes.ts "$BASE" "$HEAD"
               env:
-                  BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+                  # Vacía en un push a main: sin base se comprueba todo, porque de ahí se publica
+                  BASE: ${{ github.event.pull_request.base.sha }}
                   HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
 
     # Comprobaciones sin navegador: formato y lint, tipos, tests unitarios (con axe en jsdom), build, colores,
@@ -69,7 +70,7 @@ jobs:
             # NAM-001 y NAM-002: los paquetes privados en dominio inverso y los publicados bajo @jotis-me
             - name: Nombres de paquete
               run: bun run check:names
-            # INT-001, INT-003, INT-005, INT-006 e INT-008, sobre este mismo workflow y los vercel.json de las apps
+            # INT-001, INT-002, INT-003, INT-005, INT-006 e INT-008, sobre este mismo workflow y los vercel.json de las apps
             - name: Normas de CI
               run: bun run check:ci
             # STK, COD, DOC y VER: stack, tsconfig, supresiones, JSDoc, README y dependencias

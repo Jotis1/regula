@@ -29,12 +29,12 @@ export function needsCode(files: readonly string[] | null): boolean {
 
 /**
  * Files changed between `base` and `head` (from their merge base, as a PR shows them), in the repository at `cwd`;
- * `null` if git fails.
+ * `null` if git fails. A moved file counts with both paths: Git would only name the new one, which may be skippable.
  */
 export function changedFiles(base: string, head: string, cwd?: string): string[] | null {
-	// A push that creates a branch has no previous commit (`0000…`): there is nothing to compare with
+	// A push to main gives no base: everything is checked, because that is what gets published
 	if (!base || /^0+$/.test(base)) return null;
-	const diff = Bun.spawnSync(["git", "diff", "--name-only", `${base}...${head}`], { cwd });
+	const diff = Bun.spawnSync(["git", "diff", "--name-only", "--no-renames", `${base}...${head}`], { cwd });
 	if (diff.exitCode !== 0) return null;
 	return diff.stdout
 		.toString()

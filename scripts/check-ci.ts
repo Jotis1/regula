@@ -1,4 +1,4 @@
-// Checks the CI standards that a machine can see (INT-001, INT-003, INT-005, INT-006 and INT-008) in the CI
+// Checks the CI standards that a machine can see (INT-001, INT-002, INT-003, INT-005, INT-006 and INT-008) in the CI
 // workflow, the root package.json and the vercel.json of every app. The rest of the area is checked in review.
 // Usage: bun run scripts/check-ci.ts   (exits 1 and lists every problem with its file and rule)
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -68,6 +68,12 @@ export function ciProblems({ workflowPath, workflow, turboVersion, vercel }: CiI
 	const jobs = Object.entries(workflow.jobs ?? {});
 	const gate = jobs.find(([, j]) => j.name === GATE);
 	if (!gate) where("INT-003", `there is no job named "${GATE}" to be the only required check`);
+	if (JSON.stringify(workflow).includes("github.event.before"))
+		where(
+			"INT-002",
+			"compares a push with the previous one, which may have failed: on main every job runs",
+		);
+
 	else {
 		const [gateId, gateJob] = gate;
 		if (!/\balways\(\)/.test(gateJob.if ?? ""))

@@ -44,11 +44,12 @@ rules:
           Un job de detección compara lo cambiado con una lista explícita de rutas que ninguna comprobación lee, como
           `openspec/changes/archive/**`. Los jobs de código solo se saltan si todos los archivos cambiados están en la lista. Basta uno
           fuera para que corra todo. El CI, la config de Turbo y de Biome, el lockfile y los scripts de la raíz nunca
-          están en la lista.
+          están en la lista. En la rama principal no se salta ninguno.
       rationale: >-
           Equivocarse al saltar deja pasar código sin comprobar; equivocarse al correr solo cuesta unos minutos. Por
           eso se declara lo inofensivo y no lo afectado: `turbo query affected` no ve los archivos que el CI ejecuta
-          fuera de Turbo, y con un cambio en `ci.yml` diría que no hay nada que comprobar.
+          fuera de Turbo, y con un cambio en `ci.yml` diría que no hay nada que comprobar. En la rama principal corre
+          todo porque de ahí se publica: comparar con el push anterior daría por bueno uno que falló.
       examples:
           good:
               - caption: La lista de rutas seguras, con lo justo
