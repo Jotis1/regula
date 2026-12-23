@@ -582,3 +582,18 @@ describe("VerificationCodeInput", () => {
 		);
 	});
 });
+
+describe("TagInput: varias de una vez", () => {
+	it("pegar «rojo,verde» y Enter crea dos etiquetas", async () => {
+		render(<TagInput label="Etiquetas" defaultValue={["verde"]} />);
+		const field = screen.getByRole("textbox", { name: "Etiquetas" });
+		await userEvent.click(field);
+		await userEvent.paste("rojo, verde,,azul,rojo");
+		await userEvent.keyboard("{Enter}");
+		expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+			"verde",
+			"rojo",
+			"azul",
+		]);
+	});
+});
