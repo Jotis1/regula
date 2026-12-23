@@ -26,7 +26,9 @@ export async function buildSheet(): Promise<string> {
 	// `source(none)`: sin detección automática; solo las fuentes declaradas (las de styles.css y los ejemplos)
 	const input = [
 		'@import "tailwindcss" source(none);',
-		'@import "@jotis-me/react/styles.css";',
+		// `theme(static)`: every variable of the theme is declared, also the ones no component uses (the whole type
+		// scale and the three families), so a design can write `var(--text-display-2xl)`
+		'@import "@jotis-me/react/styles.css" theme(static);',
 		`@source "${EXAMPLES.replaceAll("\\", "/")}";`,
 		DARK_VARIANT,
 	].join("\n");

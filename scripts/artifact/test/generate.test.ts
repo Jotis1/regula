@@ -150,6 +150,21 @@ describe("límites del tipo", () => {
 		expect(bundle).not.toMatch(/<\/script/i);
 		expect(bundle).not.toContain("<!--");
 	});
+
+	it("el bundle trae los iconos de línea por su nombre, también los que no usa ningún componente", () => {
+		const bundle = text("components/bundle.js");
+		// Rocket02 is in no component and in no example
+		for (const name of ["SearchLg", "Rocket02"]) expect(bundle).toContain(name);
+		expect(bundle).toMatch(/previews[^;]{0,40}icons/);
+	});
+
+	it("la hoja declara toda la escala de texto y las tres familias, con los valores del tema de tokens", () => {
+		const sheet = text("components/bundle.css");
+		const theme = readFileSync(join(TOKENS, "dist/theme.css"), "utf8");
+		const names = [...theme.matchAll(/^\t(--(?:text|font)-[a-z0-9-]+): ([^;]+);/gm)];
+		expect(names.length).toBeGreaterThan(30);
+		for (const [, name, value] of names) expect(sheet, name).toContain(`${name}: ${value}`);
+	});
 });
 
 describe("tokens, fuentes y assets", () => {
@@ -337,7 +352,8 @@ describe("guía", () => {
 			"## Color",
 			"## Marca",
 			"## Documentos y PDF",
-			"## Stream",
+			"- **CMP-012. En un directo solo se anima lo que aparece o se va.** Debe.",
+			"Jotis.icons.SearchLg",
 			"- **CMP-001. Una acción principal por vista.** Debe.",
 			"  - Esto no: Con dos primarios juntos, ninguno es la acción principal.",
 			"- **ACC-008. ",
