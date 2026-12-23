@@ -8,7 +8,7 @@ const wrapper = () => screen.getByRole("button", { name: "Guardar" }).parentElem
 const content = <button type="button">Guardar</button>;
 
 describe("Spotlight", () => {
-	it("sin active solo pinta el contenido: ni anillo ni nota ni descripción", () => {
+	it("sin active solo pinta el contenido: ni marco ni nota ni descripción", () => {
 		const { container } = render(
 			<Spotlight note="Ahora en gris" notePlacement="top">
 				{content}
@@ -22,11 +22,13 @@ describe("Spotlight", () => {
 		expect(wrapper().children).toHaveLength(1);
 	});
 
-	it("con active, el contenido lleva un anillo de 2 px en border-brand a 8 px con radius-xl", () => {
+	it("con active, el contenido lleva un marco recto de 1 px en border-brand a 8 px, con un cuadradito en cada esquina", () => {
 		const { container } = render(<Spotlight active>{content}</Spotlight>);
 		const el = ring(container) as HTMLElement;
-		for (const c of ["border-2", "border-brand", "-inset-2", "rounded-xl"])
-			expect(el.className).toContain(c);
+		for (const c of ["border", "border-brand", "-inset-2"]) expect(el.classList).toContain(c);
+		expect(el.className).not.toContain("rounded");
+		expect(el.children).toHaveLength(4);
+		for (const h of el.children) expect(h.className).toContain("bg-fg-white");
 		expect(el.getAttribute("aria-hidden")).toBe("true");
 		// Sin nota no hay descripción
 		expect(wrapper().hasAttribute("aria-describedby")).toBe(false);
