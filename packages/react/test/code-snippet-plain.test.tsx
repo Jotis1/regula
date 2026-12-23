@@ -58,3 +58,10 @@ describe("CodeSnippet: sin colorear", () => {
 		await expectAccessibleInThemes(<CodeSnippet code={CODES} plain />);
 	});
 });
+
+describe("CodeSnippet: tabs vacío", () => {
+	it("con tabs={[]} pinta el código suelto en vez de romperse", () => {
+		const { container } = render(<CodeSnippet tabs={[]} code="hola" plain />);
+		expect(container.querySelector("code")?.textContent).toBe("hola");
+	});
+});

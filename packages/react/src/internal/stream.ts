@@ -13,6 +13,7 @@ import {
 import type { CSSProperties } from "react";
 import { formatCurrency, formatNumber } from "./format.js";
 import type { IconComponent } from "./icon.js";
+import { plural } from "./plural.js";
 
 /**
  * Raíz de cada componente de Stream: siempre en oscuro. `dark-mode` redefine los tokens en su subárbol (el
@@ -64,6 +65,8 @@ export interface StreamEventData {
 	reward?: string;
 }
 
+const MONTHS = { one: "# mes", other: "# meses" };
+
 /** Texto por defecto de una alerta, con la voz de la suite (`stDetail` del bundle). */
 export function streamDetail(type: StreamEventType, e: StreamEventData): string {
 	switch (type) {
@@ -72,7 +75,7 @@ export function streamDetail(type: StreamEventType, e: StreamEventData): string 
 		case "sub":
 			return e.tier ? `Suscripción de nivel ${e.tier}.` : "Gracias por el apoyo.";
 		case "resub":
-			return e.months ? `Lleva ${e.months} meses por aquí.` : "Sigue por aquí.";
+			return e.months ? `Lleva ${plural("es-ES", e.months, MONTHS)} por aquí.` : "Sigue por aquí.";
 		case "gift": {
 			const n = e.amount ?? 1;
 			return `${formatNumber(n)} ${n === 1 ? "suscripción regalada" : "suscripciones regaladas"} al chat.`;
@@ -92,7 +95,7 @@ export function streamDetail(type: StreamEventType, e: StreamEventData): string 
 export function streamShort(type: StreamEventType, e: StreamEventData): string {
 	let extra = "";
 	if (type === "donation" && typeof e.amount === "number") extra = formatCurrency(e.amount);
-	else if (type === "resub" && e.months) extra = `${e.months} meses`;
+	else if (type === "resub" && e.months) extra = plural("es-ES", e.months, MONTHS);
 	else if ((type === "bits" || type === "raid" || type === "gift") && e.amount != null)
 		extra = formatNumber(e.amount);
 	else if (type === "redemption" && e.reward) extra = e.reward;
