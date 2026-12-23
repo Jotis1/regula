@@ -82,7 +82,12 @@ export function InputExample() {
 				trailingButton={{ label: "Copiar", icon: Copy01 }}
 				hint="Botón pegado al campo."
 			/>
-			<Input label="Fecha" type="datetime-local" defaultValue="2028-04-16T10:30" />
+			<Input
+				label="Fecha del navegador"
+				type="datetime-local"
+				defaultValue="2028-04-16T10:30"
+				hint="Para pedir una fecha, mejor DatePicker."
+			/>
 			<Input label="Subir archivo" type="file" hint="SVG, PNG, JPG o GIF (máx. 800x400px)." />
 		</div>
 	);
@@ -431,6 +436,23 @@ const HORAS = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "1
 export function DatePickerExample() {
 	return (
 		<div className="flex flex-col items-start gap-6">
+			<div className="grid w-full max-w-160 gap-4 sm:grid-cols-2">
+				<DatePicker
+					label="Fecha de nacimiento"
+					name="nacimiento"
+					hint="Escribe solo los números."
+					min={new Date(1900, 0, 1)}
+					max={new Date(2026, 9, 29)}
+					today={new Date(2026, 9, 29)}
+				/>
+				<DatePicker
+					label="Empieza"
+					name="empieza"
+					time
+					today={new Date(2026, 9, 29)}
+					defaultValue={{ start: new Date(2026, 9, 29, 10, 30) }}
+				/>
+			</div>
 			<DatePickerRango />
 			<DatePicker
 				inline
@@ -443,7 +465,7 @@ export function DatePickerExample() {
 				presentation="modal"
 				today={new Date(2026, 9, 29)}
 				times={HORAS}
-				placeholder="Elegir fecha y hora (modal)"
+				label="Cita (modal)"
 			/>
 		</div>
 	);

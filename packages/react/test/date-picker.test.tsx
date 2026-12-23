@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { DatePicker, type DatePickerPreset } from "../src/index.js";
+import { DatePicker, type DatePickerPreset, RegulaMessages } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const TODAY = new Date(2026, 9, 29);
@@ -17,19 +17,30 @@ const cell = (n: number) =>
 	within(screen.getByRole("grid")).getByText(String(n), {
 		selector: "[role=button]:not([data-outside-month])",
 	}) as HTMLElement;
-const footer = () =>
-	screen.getByRole("button", { name: "Aplicar" }).closest(".justify-between") as HTMLElement;
+/** The date boxes at the foot of the panel. */
+const boxes = () =>
+	within(
+		screen.getByRole("button", { name: "Aplicar" }).closest(".justify-between") as HTMLElement,
+	).getAllByRole<HTMLInputElement>("textbox");
+const values = () => boxes().map((b) => b.value);
+const field = () => screen.getByRole<HTMLInputElement>("textbox");
+const opener = () => screen.getByRole("button", { name: "Elegir fecha" });
+const monthButton = () => screen.getByRole("button", { name: /Mes$/ });
+const yearBox = () => screen.getByRole<HTMLInputElement>("combobox", { name: "Año" });
+const month = () => `${monthButton().textContent} ${yearBox().value}`;
+const options = () => screen.getAllByRole("option").map((o) => o.textContent);
 
 describe("DatePicker", () => {
-	it("el disparador muestra el texto por defecto, el placeholder o la fecha en es-ES", () => {
+	it("el campo y el botón de rango muestran el texto por defecto, el placeholder o la fecha en es-ES", () => {
 		const { rerender } = render(<DatePicker />);
-		expect(screen.getByRole("button").textContent).toBe("Elegir fecha");
+		expect(field().placeholder).toBe("dd/mm/aaaa");
+		expect(screen.getByRole("textbox", { name: "Elegir fecha" })).toBeTruthy();
 		rerender(<DatePicker key="r" range />);
 		expect(screen.getByRole("button").textContent).toBe("Elegir fechas");
 		rerender(<DatePicker key="p" placeholder="Fecha de cobro" />);
-		expect(screen.getByRole("button").textContent).toBe("Fecha de cobro");
+		expect(field().placeholder).toBe("Fecha de cobro");
 		rerender(<DatePicker key="v" defaultValue={{ start: TODAY }} />);
-		expect(screen.getByRole("button").textContent).toBe("29 oct 2026");
+		expect(field().value).toBe("29/10/2026");
 		rerender(
 			<DatePicker
 				key="rv"
@@ -42,7 +53,7 @@ describe("DatePicker", () => {
 
 	it("mes en castellano, semana desde el lunes y punto en el día de hoy", () => {
 		render(<DatePicker inline today={TODAY} />);
-		expect(screen.getByText("Octubre 2026")).toBeTruthy();
+		expect(month()).toBe("Octubre 2026");
 		// La cabecera es aria-hidden: cada celda ya se anuncia con el día de la semana completo
 		const heads = [...document.querySelectorAll("thead th")].map((th) => th.textContent);
 		expect(heads).toEqual(["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"]);
@@ -60,7 +71,7 @@ describe("DatePicker", () => {
 	it("con teclado: abre, mueve con flechas, elige con Enter y aplica", async () => {
 		const onApply = vi.fn();
 		render(<DatePicker defaultValue={{ start: TODAY }} today={TODAY} onApply={onApply} />);
-		const trigger = screen.getByRole("button", { name: /29 oct 2026/ });
+		const trigger = opener();
 		expect(trigger.getAttribute("aria-haspopup")).toBe("dialog");
 		expect(trigger.getAttribute("aria-expanded")).toBe("false");
 		await userEvent.tab();
@@ -72,41 +83,41 @@ describe("DatePicker", () => {
 		await userEvent.keyboard("{ArrowRight}");
 		expect(document.activeElement).toBe(cell(30));
 		await userEvent.keyboard("{ArrowDown}");
-		expect(screen.getByText("Noviembre 2026")).toBeTruthy();
+		expect(month()).toBe("Noviembre 2026");
 		expect(document.activeElement).toBe(cell(6));
 		await userEvent.keyboard("{ArrowUp}{Enter}");
-		expect(within(footer()).getByText("30 oct 2026")).toBeTruthy();
+		expect(values()).toEqual(["30/10/2026"]);
 		// Nada se aplica hasta pulsar Aplicar
 		expect(onApply).not.toHaveBeenCalled();
-		expect(trigger.textContent).toBe("29 oct 2026");
+		expect(screen.getByDisplayValue("29/10/2026")).toBeTruthy();
 		await userEvent.click(screen.getByRole("button", { name: "Aplicar" }));
 		expect(onApply).toHaveBeenCalledWith({ start: new Date(2026, 9, 30) });
-		expect(trigger.textContent).toBe("30 oct 2026");
+		expect(field().value).toBe("30/10/2026");
 		expect(screen.queryByRole("dialog")).toBeNull();
 	});
 
 	it("Escape cierra sin aplicar y devuelve el foco al disparador", async () => {
 		const onApply = vi.fn();
 		render(<DatePicker defaultValue={{ start: TODAY }} today={TODAY} onApply={onApply} />);
-		const trigger = screen.getByRole("button");
+		const trigger = opener();
 		await userEvent.click(trigger);
 		await userEvent.keyboard("{ArrowLeft}{Enter}{Escape}");
 		expect(screen.queryByRole("dialog")).toBeNull();
 		expect(document.activeElement).toBe(trigger);
-		expect(trigger.textContent).toBe("29 oct 2026");
+		expect(field().value).toBe("29/10/2026");
 		// Al volver a abrir, el borrador descartado no reaparece
 		await userEvent.click(trigger);
-		expect(within(footer()).getByText("29 oct 2026")).toBeTruthy();
+		expect(values()).toEqual(["29/10/2026"]);
 		expect(onApply).not.toHaveBeenCalled();
 	});
 
 	it("Cancelar descarta el borrador y cierra", async () => {
 		render(<DatePicker defaultOpen defaultValue={{ start: TODAY }} today={TODAY} />);
 		await userEvent.click(cell(2));
-		expect(within(footer()).getByText("2 oct 2026")).toBeTruthy();
+		expect(values()).toEqual(["02/10/2026"]);
 		await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
 		expect(screen.queryByRole("dialog")).toBeNull();
-		expect(screen.getByRole("button").textContent).toBe("29 oct 2026");
+		expect(field().value).toBe("29/10/2026");
 	});
 
 	it("rango: dos clics marcan inicio, tramo y fin; Aplicar espera al segundo", async () => {
@@ -125,10 +136,7 @@ describe("DatePicker", () => {
 		expect(cell(17).className).toContain("linear-gradient(to_left");
 		expect(cell(10).className).toContain("bg-secondary_hover");
 		expect(cell(18).className).not.toContain("bg-secondary_hover");
-		const values = within(footer())
-			.getAllByText(/oct 2026/)
-			.map((e) => e.textContent);
-		expect(values).toEqual(["6 oct 2026", "17 oct 2026"]);
+		expect(values()).toEqual(["06/10/2026", "17/10/2026"]);
 		await userEvent.click(apply);
 		expect(onApply).toHaveBeenCalledWith({ start: new Date(2026, 9, 6), end: new Date(2026, 9, 17) });
 	});
@@ -138,22 +146,19 @@ describe("DatePicker", () => {
 		const last = screen.getByRole("button", { name: "Mes pasado" });
 		await userEvent.click(last);
 		expect(last.getAttribute("aria-pressed")).toBe("true");
-		expect(screen.getByText("Septiembre 2026")).toBeTruthy();
-		const values = within(footer())
-			.getAllByText(/sept? 2026/)
-			.map((e) => e.textContent);
-		expect(values).toEqual(["1 sept 2026", "30 sept 2026"]);
+		expect(month()).toBe("Septiembre 2026");
+		expect(values()).toEqual(["01/09/2026", "30/09/2026"]);
 		// Sin `end`, el preset es un solo día y se puede aplicar
 		await userEvent.click(screen.getByRole("button", { name: "Hoy" }));
-		expect(screen.getByText("Octubre 2026")).toBeTruthy();
-		expect(within(footer()).getAllByText("29 oct 2026")).toHaveLength(2);
+		expect(month()).toBe("Octubre 2026");
+		expect(values()).toEqual(["29/10/2026", "29/10/2026"]);
 		expect((screen.getByRole("button", { name: "Aplicar" }) as HTMLButtonElement).disabled).toBe(false);
 		expect(last.getAttribute("aria-pressed")).toBe("false");
 	});
 
 	it("open controlado y textos sustituibles", () => {
 		const { rerender } = render(<DatePicker open={false} labels={{ pickDate: "Elige día" }} />);
-		expect(screen.getByRole("button").textContent).toBe("Elige día");
+		expect(screen.getByRole("button", { name: "Elige día" })).toBeTruthy();
 		expect(screen.queryByRole("dialog")).toBeNull();
 		rerender(<DatePicker open labels={{ apply: "Guardar", previousMonth: "Atrás" }} />);
 		expect(screen.getByRole("button", { name: "Guardar" })).toBeTruthy();
@@ -169,8 +174,8 @@ describe("DatePicker", () => {
 				defaultValue={{ start: new Date(2026, 9, 6), end: new Date(2026, 9, 17) }}
 			/>,
 		);
-		expect(html).toContain("Octubre 2026");
-		expect(html).toContain("17 oct 2026");
+		expect(html).toContain("Octubre");
+		expect(html).toContain('value="17/10/2026"');
 	});
 
 	it("sin infracciones de axe en claro y oscuro", async () => {
@@ -185,6 +190,9 @@ describe("DatePicker", () => {
 		);
 		await expectAccessibleInThemes(
 			<DatePicker defaultOpen today={TODAY} defaultValue={{ start: TODAY }} />,
+		);
+		await expectAccessibleInThemes(
+			<DatePicker label="Nacimiento" hint="Como en tu DNI" required error="Falta" />,
 		);
 	});
 });
@@ -207,5 +215,227 @@ describe("DatePicker: open controlado", () => {
 		await userEvent.click(cell(17));
 		await userEvent.click(screen.getByRole("button", { name: "Aplicar" }));
 		expect(onApply).toHaveBeenCalledWith({ start: new Date(2026, 9, 6), end: new Date(2026, 9, 17) });
+	});
+});
+
+describe("DatePicker: month and year", () => {
+	it("reaches a far year in two choices", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker inline today={TODAY} onApply={onApply} />);
+		await userEvent.click(yearBox());
+		expect(options()[0]).toBe("1926");
+		await userEvent.clear(yearBox());
+		await userEvent.type(yearBox(), "198");
+		expect(options()).toEqual(Array.from({ length: 10 }, (_, i) => `198${i}`));
+		await userEvent.click(screen.getByRole("option", { name: "1989" }));
+		await userEvent.click(monthButton());
+		await userEvent.click(screen.getByRole("option", { name: "Marzo" }));
+		expect(month()).toBe("Marzo 1989");
+		await userEvent.click(cell(14));
+		await userEvent.click(screen.getByRole("button", { name: "Aplicar" }));
+		expect(onApply).toHaveBeenCalledWith({ start: new Date(1989, 2, 14) });
+	});
+
+	it("the year follows the arrows of the calendar", async () => {
+		render(<DatePicker inline today={new Date(2026, 11, 23)} />);
+		await userEvent.click(screen.getByRole("button", { name: "Mes siguiente" }));
+		expect(month()).toBe("Enero 2027");
+	});
+
+	it("Escape closes the list of years and leaves the calendar open", async () => {
+		render(<DatePicker today={TODAY} />);
+		await userEvent.click(opener());
+		await userEvent.click(yearBox());
+		expect(screen.getByRole("listbox")).toBeTruthy();
+		await userEvent.keyboard("{Escape}");
+		expect(screen.queryByRole("listbox")).toBeNull();
+		expect(month()).toBe("Octubre 2026");
+	});
+
+	it("min and max cut the years and the days, also in a range", async () => {
+		render(<DatePicker inline range today={TODAY} min={new Date(1950, 0, 1)} max={TODAY} />);
+		expect(cell(30).getAttribute("aria-disabled")).toBe("true");
+		expect(cell(29).getAttribute("aria-disabled")).toBeNull();
+		await userEvent.click(yearBox());
+		expect([options()[0], options().at(-1)]).toEqual(["1950", "2026"]);
+	});
+});
+
+describe("DatePicker: typing in the field", () => {
+	const form = () => new FormData(document.querySelector("form") as HTMLFormElement);
+
+	it("takes the date on leaving, opens the calendar on it and sends it in ISO", async () => {
+		const onApply = vi.fn();
+		render(
+			<form>
+				<DatePicker label="Nacimiento" name="nacimiento" today={TODAY} onApply={onApply} />
+			</form>,
+		);
+		const input = screen.getByRole<HTMLInputElement>("textbox", { name: "Nacimiento" });
+		await userEvent.type(input, "14031989");
+		expect(input.value).toBe("14/03/1989");
+		expect(onApply).not.toHaveBeenCalled();
+		await userEvent.click(opener());
+		expect(onApply).toHaveBeenCalledTimes(1);
+		expect(onApply).toHaveBeenCalledWith({ start: new Date(1989, 2, 14) });
+		expect(form().get("nacimiento")).toBe("1989-03-14");
+		expect(month()).toBe("Marzo 1989");
+		expect(cell(14).className).toContain("bg-brand-solid");
+	});
+
+	it("follows the language of the catalog, not that of the browser", async () => {
+		render(
+			<RegulaMessages messages={{ locale: "en-US" }}>
+				<DatePicker defaultValue={{ start: new Date(1989, 2, 14) }} />
+			</RegulaMessages>,
+		);
+		expect(field().value).toBe("03/14/1989");
+	});
+
+	it("pastes, and changing one digit does not move the others", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker onApply={onApply} />);
+		await userEvent.click(field());
+		await userEvent.paste("1989-03-14");
+		expect(field().value).toBe("14/03/1989");
+		await userEvent.type(field(), "{Backspace}5", { initialSelectionStart: 2, initialSelectionEnd: 2 });
+		expect(field().value).toBe("15/03/1989");
+		await userEvent.keyboard("{Enter}");
+		expect(onApply).toHaveBeenLastCalledWith({ start: new Date(1989, 2, 15) });
+	});
+
+	it("a date that does not exist stays as typed, shows the error and is not sent", async () => {
+		const onApply = vi.fn();
+		render(
+			<form>
+				<DatePicker name="d" hint="Pista" defaultValue={{ start: TODAY }} onApply={onApply} />
+			</form>,
+		);
+		await userEvent.clear(field());
+		await userEvent.type(field(), "3102");
+		expect(screen.queryByText(/Escribe la fecha/)).toBeNull();
+		await userEvent.type(field(), "1989");
+		await userEvent.tab();
+		expect(field().value).toBe("31/02/1989");
+		expect(screen.getByText("Esa fecha no existe.")).toBeTruthy();
+		expect(field().getAttribute("aria-invalid")).toBe("true");
+		expect(document.querySelector("form")?.checkValidity()).toBe(false);
+		expect(form().get("d")).toBe("");
+		// The app no longer has the date from before
+		expect(onApply.mock.calls).toEqual([[{ start: null }]]);
+	});
+
+	it("says what is wrong with an unfinished date or one out of the limits, and the error of the app wins", async () => {
+		const props = { min: new Date(1900, 0, 1), max: new Date(2026, 11, 23) };
+		const { rerender } = render(<DatePicker {...props} />);
+		await userEvent.type(field(), "1403");
+		await userEvent.tab();
+		expect(screen.getByText("Escribe la fecha completa: dd/mm/aaaa")).toBeTruthy();
+		await userEvent.clear(field());
+		await userEvent.type(field(), "14032030");
+		await userEvent.tab();
+		expect(screen.getByText("Tiene que ser el 23/12/2026 o antes.")).toBeTruthy();
+		await userEvent.clear(field());
+		await userEvent.type(field(), "14031899");
+		await userEvent.tab();
+		expect(screen.getByText("Tiene que ser el 01/01/1900 o después.")).toBeTruthy();
+		rerender(<DatePicker {...props} error="Revisa la fecha" />);
+		expect(screen.getByText("Revisa la fecha")).toBeTruthy();
+		expect(screen.queryByText(/Tiene que ser/)).toBeNull();
+	});
+
+	it("emptying an optional field is not an error", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker defaultValue={{ start: TODAY }} onApply={onApply} />);
+		await userEvent.clear(field());
+		await userEvent.tab();
+		expect(onApply).toHaveBeenCalledWith({ start: null });
+		expect(field().getAttribute("aria-invalid")).toBeNull();
+	});
+
+	it("has the size, the label and the disabled state of the other fields", () => {
+		render(<DatePicker label="Fecha" size="lg" disabled name="d" defaultValue={{ start: TODAY }} />);
+		expect(field().closest(".min-h-11")).toBeTruthy();
+		expect(field().disabled).toBe(true);
+		expect((opener() as HTMLButtonElement).disabled).toBe(true);
+	});
+});
+
+describe("DatePicker: typing the time", () => {
+	it("a free time goes after the date, and is sent with it", async () => {
+		const onApply = vi.fn();
+		render(
+			<form>
+				<DatePicker time name="empieza" onApply={onApply} />
+			</form>,
+		);
+		expect(field().placeholder).toBe("dd/mm/aaaa, hh:mm");
+		await userEvent.type(field(), "160420281030");
+		await userEvent.tab();
+		expect(field().value).toBe("16/04/2028, 10:30");
+		expect(onApply).toHaveBeenCalledWith({ start: new Date(2028, 3, 16, 10, 30), time: "10:30" });
+		expect(new FormData(document.querySelector("form") as HTMLFormElement).get("empieza")).toBe(
+			"2028-04-16T10:30",
+		);
+	});
+
+	it("reads the time of the starting date", () => {
+		render(<DatePicker time defaultValue={{ start: new Date(2027, 0, 8, 9) }} />);
+		expect(field().value).toBe("08/01/2027, 09:00");
+	});
+
+	it("with times, only takes the ones on the list", async () => {
+		render(<DatePicker times={["09:00", "09:30"]} />);
+		await userEvent.type(field(), "160420281015");
+		await userEvent.tab();
+		expect(screen.getByText("Esa hora no está disponible.")).toBeTruthy();
+	});
+});
+
+describe("DatePicker: typing in the panel", () => {
+	it("cancelling keeps the error of a wrong date in the field", async () => {
+		render(<DatePicker today={TODAY} />);
+		await userEvent.type(field(), "31021989");
+		await userEvent.click(opener());
+		await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+		expect(field().value).toBe("31/02/1989");
+		expect(screen.getByText("Esa fecha no existe.")).toBeTruthy();
+	});
+
+	it("a day without its time says what is missing, and the time can be typed after it", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker inline time today={TODAY} onApply={onApply} />);
+		await userEvent.click(cell(15));
+		expect(screen.getByRole("alert").textContent).toBe("Escribe la fecha completa: dd/mm/aaaa, hh:mm");
+		await userEvent.type(field(), "1030");
+		expect(field().value).toBe("15/10/2026, 10:30");
+		await userEvent.keyboard("{Enter}");
+		expect(onApply).toHaveBeenCalledWith({ start: new Date(2026, 9, 15, 10, 30), time: "10:30" });
+	});
+
+	it("a typed range shows in the calendar and waits for Apply", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker range inline today={TODAY} onApply={onApply} />);
+		await userEvent.type(screen.getByRole("textbox", { name: "Inicio" }), "01032026");
+		await userEvent.type(screen.getByRole("textbox", { name: "Fin" }), "15042026");
+		expect(month()).toBe("Abril 2026");
+		expect(onApply).not.toHaveBeenCalled();
+		await userEvent.click(screen.getByRole("button", { name: "Aplicar" }));
+		expect(onApply).toHaveBeenCalledWith({ start: new Date(2026, 2, 1), end: new Date(2026, 3, 15) });
+	});
+
+	it("an end before the start, or a date that does not exist, cannot be applied", async () => {
+		render(<DatePicker range inline today={TODAY} />);
+		const apply = screen.getByRole<HTMLButtonElement>("button", { name: "Aplicar" });
+		const end = screen.getByRole("textbox", { name: "Fin" });
+		await userEvent.type(screen.getByRole("textbox", { name: "Inicio" }), "15042026");
+		await userEvent.type(end, "01032026");
+		expect(screen.getByRole("alert").textContent).toBe("El fin no puede ser anterior al inicio.");
+		expect(apply.disabled).toBe(true);
+		await userEvent.clear(end);
+		await userEvent.type(end, "31042026");
+		await userEvent.tab();
+		expect(screen.getByRole("alert").textContent).toBe("Esa fecha no existe.");
+		expect(apply.disabled).toBe(true);
 	});
 });

@@ -63,7 +63,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	ContentDivider: 520,
 	Disclosure: 260,
 	CreditCard: 1560,
-	DatePicker: 960,
+	DatePicker: 1100,
 	Dropdown: 1290,
 	ContextMenu: 530,
 	HeaderNav: 495,

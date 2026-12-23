@@ -2,7 +2,7 @@
 
 import { CalendarDate, isSameDay } from "@internationalized/date";
 import { Calendar, ChevronLeft, ChevronRight } from "@untitledui/icons";
-import { useEffect, useRef, useState } from "react";
+import { type ComponentPropsWithRef, type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import {
 	Button as AriaButton,
 	Calendar as AriaCalendar,
@@ -13,6 +13,8 @@ import {
 	CalendarGridBody,
 	CalendarGridHeader,
 	CalendarHeaderCell,
+	CalendarMonthPicker,
+	CalendarYearPicker,
 	Dialog,
 	I18nProvider,
 	Modal,
@@ -20,7 +22,26 @@ import {
 	Popover,
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
-import { formatDate, formatMonth } from "../internal/format.js";
+import {
+	type DateOrder,
+	dateOrder,
+	dateToIso,
+	dateToText,
+	maskDate,
+	readDate,
+	type TypedDate,
+} from "../internal/date-text.js";
+import {
+	controlClasses,
+	describedBy,
+	type FieldProps,
+	FieldShell,
+	type FieldSize,
+	nativeClasses,
+} from "../internal/field.js";
+import { formatDate } from "../internal/format.js";
+import { OptionCombobox } from "../internal/option-combobox.js";
+import { OptionSelect } from "../internal/option-select.js";
 import { OVERLAY, OVERLAY_POSITION } from "../internal/overlay.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Button } from "./Button.js";
@@ -31,7 +52,7 @@ export interface DateRange {
 	start: Date | null;
 	/** Last day of the range, or `null` if none is chosen. */
 	end?: Date | null;
-	/** Hora elegida («10:30») con `times`. En `onApply`, `start` ya lleva esa hora. */
+	/** Hora elegida («10:30») con `time` o `times`. En `onApply`, `start` ya lleva esa hora. */
 	time?: string;
 }
 
@@ -45,7 +66,7 @@ export interface DatePickerPreset {
 }
 
 export interface DatePickerLabels {
-	/** Texto del disparador sin fecha y sin `placeholder`, con una fecha. */
+	/** Name of the button that opens the calendar, and of the field when it has no `label`. */
 	pickDate: string;
 	/** Texto del disparador sin fecha y sin `placeholder`, con rango. */
 	pickDates: string;
@@ -63,18 +84,44 @@ export interface DatePickerLabels {
 	apply: string;
 	/** Nombre de la lista de horas (`times`). */
 	times: string;
+	/** Name of the list of months. */
+	month: string;
+	/** Name of the list of years. */
+	year: string;
+	/** Name of the first date box in the panel of a range. */
+	startDate: string;
+	/** Name of the last date box in the panel of a range. */
+	endDate: string;
+	/** Error of a date left half written. Receives the format, such as `dd/mm/aaaa`. */
+	dateIncomplete: (format: string) => string;
+	/** Error of a date that does not exist, such as 31/02. */
+	dateNotReal: string;
+	/** Error of a time that does not exist, such as 25:00. */
+	timeNotReal: string;
+	/** Error of a time that is not in `times`. */
+	timeNotAvailable: string;
+	/** Error of a date before `min`. */
+	dateTooEarly: (date: string) => string;
+	/** Error of a date after `max`. */
+	dateTooLate: (date: string) => string;
+	/** Error of a range that ends before it starts. */
+	endBeforeStart: string;
 }
 
-export interface DatePickerProps {
+/** `label`, `required`, `hint`, `error`, `labelAside`, `size`, `name` and `disabled` are for the field of a single date. */
+export interface DatePickerProps extends FieldProps {
 	/** Elige un rango (inicio y fin) en lugar de una fecha. */
 	range?: boolean;
 	/** Valor inicial: `{ start, end }`; con una fecha, solo `start`. */
 	defaultValue?: DateRange;
-	/** Se llama al pulsar Aplicar, no al elegir cada día. */
+	/**
+	 * Called with the date on Apply, and on leaving the field (or on Enter) after typing one. An empty or wrong field
+	 * gives `start: null` if there was a date before.
+	 */
 	onApply?: (value: DateRange) => void;
 	/** Atajos a la izquierda del calendario: "Este mes", "Mes pasado". */
 	presets?: DatePickerPreset[];
-	/** Texto del disparador mientras no hay fecha aplicada. */
+	/** Text while there is no date. By default, how to type it (`dd/mm/aaaa`) or, in a range, "Elegir fechas". */
 	placeholder?: string;
 	/** Abre o cierra el panel desde fuera. */
 	open?: boolean;
@@ -82,6 +129,23 @@ export interface DatePickerProps {
 	defaultOpen?: boolean;
 	/** Called when the panel asks to open or close. With `open`, update it here or the panel never closes. */
 	onOpenChange?: (open: boolean) => void;
+	/** First day allowed. */
+	min?: Date;
+	/** Last day allowed. */
+	max?: Date;
+	/** Asks for a free time (24 h) after the date: `16/04/2028, 10:30`. Not for ranges. */
+	time?: boolean;
+	/** Name in the form. Sends the date in ISO: `1989-03-14`, or `2028-04-16T10:30` with a time. */
+	name?: string;
+	/**
+	 * Height of the field: `sm` 36, `md` 40, `lg` 44.
+	 * @default "md"
+	 */
+	size?: FieldSize;
+	/** Disables the field. */
+	disabled?: boolean;
+	/** Id of the field, for a `<label htmlFor>` to point at it. */
+	id?: string;
 	/**
 	 * Horas disponibles («09:00», «09:30»…): una lista junto al calendario para elegir la hora del día elegido. Con ella,
 	 * Aplicar espera día y hora, y `onApply` recibe `start` con la hora puesta y `time`. No es para rangos.
@@ -93,7 +157,7 @@ export interface DatePickerProps {
 	 * @default "dropdown"
 	 */
 	presentation?: "dropdown" | "modal";
-	/** Pinta el panel sin botón ni ventana flotante. */
+	/** Pinta el panel sin campo, botón ni ventana flotante. */
 	inline?: boolean;
 	/** Día marcado como hoy. Por defecto, la fecha del sistema. */
 	today?: Date;
@@ -103,13 +167,16 @@ export interface DatePickerProps {
 	className?: string;
 }
 
+type Box = "start" | "end";
 type Draft = { start: Date | null; end: Date | null; time: string | null };
 
 const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const toCalendar = (d: Date) => new CalendarDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
 const toDate = (c: CalendarDate) => new Date(c.year, c.month - 1, c.day);
+const timeOf = (d: Date) => dateToIso(d, d.toTimeString().slice(0, 5)).slice(11);
 const sameDay = (a: Date | null, b: Date | null) => !!a && !!b && a.getTime() === b.getTime();
 // "lun" → "Lu", "sáb" → "Sá": las iniciales de dos letras de la guía
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const weekday = (d: string) => d.charAt(0).toUpperCase() + d.slice(1, 2);
 
 const NAV =
@@ -144,20 +211,67 @@ function cellClass(range: boolean, today: CalendarDate) {
 			selected && start === end && "bg-brand-solid",
 			start && !end && RANGE_START,
 			end && !start && RANGE_END,
+			"data-disabled:cursor-not-allowed data-disabled:opacity-50",
 			isOutsideMonth && "hidden",
 		);
 	};
 }
 
-/** Selector de una fecha o de un rango, con presets y botones de aplicar y cancelar. */
+/** Text input that puts the separators while typing at the end, and leaves the text alone in any other edit. */
+function DateInput({
+	order,
+	withTime,
+	onText,
+	...rest
+}: Omit<ComponentPropsWithRef<"input">, "onChange"> & {
+	order: DateOrder;
+	withTime: boolean;
+	onText: (text: string) => void;
+}) {
+	return (
+		<input
+			type="text"
+			inputMode="numeric"
+			autoComplete="off"
+			{...rest}
+			onChange={(e) => {
+				const { value, selectionStart } = e.target;
+				const kind = (e.nativeEvent as InputEvent).inputType ?? "";
+				// Some Android keyboards delete with a composition event, not with "delete…"
+				const deletes =
+					kind.startsWith("delete") ||
+					(kind === "insertCompositionText" && value.length < String(rest.value).length);
+				onText(
+					!deletes && selectionStart === value.length
+						? maskDate(value, order, withTime)
+						: value.replace(/[^\d/.\-:, ]/g, ""),
+				);
+			}}
+		/>
+	);
+}
+
+/** Fecha, con o sin hora, que se escribe o se elige en el calendario, o un rango con presets. */
 export function DatePicker({
 	range = false,
 	defaultValue,
 	onApply,
 	presets,
 	times: timesProp,
+	time = false,
 	presentation = "dropdown",
 	placeholder,
+	min,
+	max,
+	name,
+	size = "md",
+	disabled,
+	id: givenId,
+	label: fieldLabel,
+	labelAside,
+	required,
+	hint,
+	error,
 	open: openProp,
 	defaultOpen = false,
 	onOpenChange,
@@ -177,24 +291,84 @@ export function DatePicker({
 		cancel: m.cancel,
 		apply: m.apply,
 		times: m.times,
+		month: m.month,
+		year: m.year,
+		startDate: m.startDate,
+		endDate: m.endDate,
+		dateIncomplete: m.dateIncomplete,
+		dateNotReal: m.dateNotReal,
+		timeNotReal: m.timeNotReal,
+		timeNotAvailable: m.timeNotAvailable,
+		dateTooEarly: m.dateTooEarly,
+		dateTooLate: m.dateTooLate,
+		endBeforeStart: m.endBeforeStart,
 		...labels,
 	};
 	// A range has no time list, so `times` must not make Apply wait for a time
 	const times = range ? undefined : timesProp;
+	const withTime = !range && (time || !!times);
+	const order = dateOrder(m.locale);
+	const letters = m.dateLetters;
+	const format =
+		order.parts.map((p) => letters[p]).join(order.separator) + (withTime ? `, ${letters.time}` : "");
+	const initialTime =
+		defaultValue?.time ?? (time && !times && defaultValue?.start ? timeOf(defaultValue.start) : null);
 	const initial: Draft = {
 		start: defaultValue?.start ? day(defaultValue.start) : null,
 		end: range && defaultValue?.end ? day(defaultValue.end) : null,
-		time: times ? (defaultValue?.time ?? null) : null,
+		time: withTime ? initialTime : null,
 	};
 	const [draft, setDraft] = useState<Draft>(initial);
 	const [applied, setApplied] = useState<Draft>(initial);
+	// Text being typed. Without it, a box shows its date
+	const [typed, setTyped] = useState<Partial<Record<Box, string>>>({});
+	const [fieldText, setFieldText] = useState<string>();
+	const [touched, setTouched] = useState<Partial<Record<Box | "field", boolean>>>({});
 	const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
 	const today = toCalendar(todayProp ?? new Date());
 	const [focused, setFocused] = useState(() => (initial.start ? toCalendar(initial.start) : today));
 	const triggerRef = useRef<HTMLDivElement>(null);
+	const fieldRef = useRef<HTMLInputElement>(null);
+	const autoId = useId();
+	const id = givenId ?? autoId;
 
-	const complete = !!draft.start && (!range || !!draft.end) && (!times || !!draft.time);
+	const read = (text: string) => readDate(text, order, withTime);
+	/** What is wrong with a date, or `undefined`. */
+	const wrong = ({ date, time: at, problem }: TypedDate) => {
+		if (problem === "incomplete") return t.dateIncomplete(format);
+		if (problem === "date") return t.dateNotReal;
+		if (problem === "time") return t.timeNotReal;
+		if (date && min && date < day(min)) return t.dateTooEarly(dateToText(min, null, order));
+		if (date && max && date > day(max)) return t.dateTooLate(dateToText(max, null, order));
+		if (times && at && !times.includes(at)) return t.timeNotAvailable;
+		return undefined;
+	};
+	const valid = (date: Date | null, at: string | null) =>
+		!!date && (!withTime || !!at) && !wrong({ date, time: at, problem: null });
+
+	const reversed = range && !!draft.start && !!draft.end && draft.end < draft.start;
+	const complete = valid(draft.start, draft.time) && (!range || (valid(draft.end, null) && !reversed));
 	const close = () => setOpen(false);
+	const clearTyped = () => {
+		setTyped({});
+		// The error of the field outside stays: its text has not changed
+		setTouched(({ field }) => ({ field }));
+	};
+	const pick = (next: Draft) => {
+		clearTyped();
+		setDraft(next);
+	};
+	const show = (date: Date) => setFocused(toCalendar(date));
+	const notify = (value: Draft) => {
+		if (withTime && value.start && value.time) {
+			const [h = 0, min = 0] = value.time.split(":").map(Number);
+			const { start: d } = value;
+			const start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, min);
+			onApply?.({ start, time: value.time });
+			return;
+		}
+		onApply?.(range ? { start: value.start, end: value.end } : { start: value.start });
+	};
 	// Al cerrar, el foco vuelve al disparador; antes no se puede, el resto de la página está inerte mientras el panel está abierto
 	const wasOpen = useRef(open);
 	useEffect(() => {
@@ -202,32 +376,79 @@ export function DatePicker({
 		wasOpen.current = open;
 	}, [open, inline]);
 	const cancel = () => {
-		setDraft(applied);
+		pick(applied);
 		setFocused(applied.start ? toCalendar(applied.start) : today);
 		close();
 	};
 	const apply = () => {
+		clearTyped();
+		setFieldText(undefined);
 		setApplied(draft);
 		close();
-		if (times && draft.start && draft.time) {
-			const [h = 0, m = 0] = draft.time.split(":").map(Number);
-			const start = new Date(
-				draft.start.getFullYear(),
-				draft.start.getMonth(),
-				draft.start.getDate(),
-				h,
-				m,
-			);
-			onApply?.({ start, time: draft.time });
-			return;
-		}
-		onApply?.(range ? { start: draft.start, end: draft.end } : { start: draft.start });
+		notify(draft);
 	};
 	const choosePreset = (p: DatePickerPreset) => {
 		const start = day(p.start);
-		setDraft({ start, end: range ? day(p.end ?? p.start) : null, time: draft.time });
-		setFocused(toCalendar(start));
+		pick({ start, end: range ? day(p.end ?? p.start) : null, time: draft.time });
+		show(start);
 	};
+
+	const shownField = fieldText ?? dateToText(applied.start, applied.time, order);
+	const fieldRead = fieldText === undefined ? undefined : read(fieldText);
+	const fieldProblem = fieldRead && fieldText ? wrong(fieldRead) : undefined;
+	const typeField = (text: string) => {
+		setFieldText(text);
+		setTouched({});
+		setTyped({});
+		const { date, time: at } = read(text);
+		setDraft({ start: date, end: null, time: at });
+		if (date) show(date);
+	};
+	/** On leaving the field: takes the date, or says what is wrong and leaves the text as it is. */
+	const commitField = () => {
+		if (fieldText === undefined || !fieldRead) return;
+		const next: Draft =
+			fieldText && !fieldProblem
+				? { start: fieldRead.date, end: null, time: fieldRead.time }
+				: { start: null, end: null, time: null };
+		if (fieldProblem) setTouched({ field: true });
+		else setFieldText(undefined);
+		if (sameDay(next.start, applied.start) ? next.time === applied.time : next.start !== applied.start) {
+			setApplied(next);
+			notify(next);
+		}
+	};
+	// The browser stops the form with the same message
+	useEffect(() => fieldRef.current?.setCustomValidity(fieldProblem ?? ""), [fieldProblem]);
+
+	const boxText = (box: Box) => typed[box] ?? dateToText(draft[box], draft.time, order);
+	const boxProblem = (box: Box) => {
+		const text = typed[box];
+		return text ? wrong(read(text)) : undefined;
+	};
+	const typeBox = (box: Box, text: string) => {
+		setTyped({ ...typed, [box]: text });
+		setTouched({ ...touched, [box]: false });
+		const { date, time: at } = read(text);
+		setDraft({ ...draft, [box]: date, time: at });
+		if (date) show(date);
+	};
+	const leaveBox = (box: Box) => {
+		if (boxProblem(box)) setTouched({ ...touched, [box]: true });
+		else setTyped({ ...typed, [box]: undefined });
+	};
+	const panelProblem =
+		(touched.start && boxProblem("start")) ||
+		(touched.end && boxProblem("end")) ||
+		(reversed && t.endBeforeStart) ||
+		// A day chosen with no time yet: says why Apply waits. With `times`, the list already shows it
+		(withTime &&
+			!times &&
+			draft.start &&
+			!draft.time &&
+			typed.start === undefined &&
+			t.dateIncomplete(format)) ||
+		undefined;
 
 	const calendarBody = (
 		<>
@@ -235,9 +456,46 @@ export function DatePicker({
 				<AriaButton slot="previous" aria-label={t.previousMonth} className={NAV}>
 					<ChevronLeft size={20} />
 				</AriaButton>
-				<span className="text-md font-semibold text-secondary">
-					{formatMonth(toDate(focused), m.locale)}
-				</span>
+				<div className="flex min-w-0 items-center gap-1">
+					<CalendarMonthPicker format="long">
+						{({ value, onChange, items }) => (
+							<div className="w-31">
+								<OptionSelect
+									variant="field"
+									size="sm"
+									aria-label={t.month}
+									value={String(value)}
+									options={items.map((i) => ({
+										value: String(i.id),
+										label: capital(i.formatted),
+									}))}
+									onChange={(v) => onChange(Number(v))}
+								/>
+							</div>
+						)}
+					</CalendarMonthPicker>
+					{/* A hundred years each way from the month in view, cut by `min` and `max` */}
+					<CalendarYearPicker visibleYears={200}>
+						{({ value, onChange, items }) => (
+							<div className="w-24">
+								<OptionCombobox
+									size="sm"
+									icon={null}
+									aria-label={t.year}
+									// By year, not by `id`: it is the place in the list, which moves with the year in view
+									value={String(items[value as number]?.date.year)}
+									options={items.map((i) => ({
+										value: String(i.date.year),
+										label: i.formatted,
+									}))}
+									onChange={(v) =>
+										onChange(items.findIndex((i) => String(i.date.year) === v))
+									}
+								/>
+							</div>
+						)}
+					</CalendarYearPicker>
+				</div>
 				<AriaButton slot="next" aria-label={t.nextMonth} className={NAV}>
 					<ChevronRight size={20} />
 				</AriaButton>
@@ -266,15 +524,43 @@ export function DatePicker({
 		firstDayOfWeek: "mon" as const,
 		focusedValue: focused,
 		onFocusChange: setFocused,
+		minValue: min && toCalendar(min),
+		maxValue: max && toCalendar(max),
 		autoFocus: !inline,
 		className: "px-6 py-5",
 	};
 
-	const dateBox = (d: Date | null, time?: string | null) => (
-		<span className="min-w-26 rounded-lg px-3 py-2 text-sm text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)]">
-			{d ? (time ? `${formatDate(d, m.locale)}, ${time}` : formatDate(d, m.locale)) : "-"}
-		</span>
-	);
+	const dateBox = (box: Box, boxLabel: string) => {
+		const bad = !!touched[box] && !!boxProblem(box);
+		return (
+			<div
+				className={cx(
+					controlClasses("sm", bad),
+					withTime ? "w-38 pointer-coarse:w-42" : "w-26 pointer-coarse:w-30",
+				)}
+			>
+				<DateInput
+					order={order}
+					withTime={withTime}
+					value={boxText(box)}
+					placeholder={format}
+					aria-label={boxLabel}
+					aria-invalid={bad || (box === "end" && reversed) || undefined}
+					aria-describedby={panelProblem ? `${id}-panel-error` : undefined}
+					onText={(text) => typeBox(box, text)}
+					onBlur={() => leaveBox(box)}
+					onKeyDown={(e: KeyboardEvent) => {
+						if (e.key !== "Enter") return;
+						// Inside a form, Enter would send it
+						e.preventDefault();
+						if (complete) apply();
+						else leaveBox(box);
+					}}
+					className={cx(nativeClasses("sm"), "w-full")}
+				/>
+			</div>
+		);
+	};
 
 	const panel = (
 		<div
@@ -313,12 +599,12 @@ export function DatePicker({
 							<AriaRangeCalendar
 								{...calendarProps}
 								value={
-									draft.start && draft.end
+									draft.start && draft.end && !reversed
 										? { start: toCalendar(draft.start), end: toCalendar(draft.end) }
 										: null
 								}
 								onChange={(v) =>
-									v && setDraft({ start: toDate(v.start), end: toDate(v.end), time: null })
+									v && pick({ start: toDate(v.start), end: toDate(v.end), time: null })
 								}
 							>
 								{calendarBody}
@@ -327,7 +613,7 @@ export function DatePicker({
 							<AriaCalendar
 								{...calendarProps}
 								value={draft.start ? toCalendar(draft.start) : null}
-								onChange={(v) => setDraft({ start: toDate(v), end: null, time: draft.time })}
+								onChange={(v) => pick({ start: toDate(v), end: null, time: draft.time })}
 							>
 								{calendarBody}
 							</AriaCalendar>
@@ -346,7 +632,7 @@ export function DatePicker({
 											key={time}
 											type="button"
 											aria-pressed={on}
-											onClick={() => setDraft({ ...draft, time })}
+											onClick={() => pick({ ...draft, time })}
 											className={cx(
 												"cursor-pointer rounded-md border-0 bg-transparent px-3 py-2 text-center text-sm font-medium text-secondary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
 												on &&
@@ -361,13 +647,13 @@ export function DatePicker({
 						</div>
 					) : null}
 				</div>
-				<div className="flex items-center justify-between gap-3 p-4 shadow-[inset_0_1px_0_var(--border-secondary)]">
+				<div className="flex flex-wrap items-center justify-between gap-3 p-4 shadow-[inset_0_1px_0_var(--border-secondary)]">
 					<div className="flex items-center gap-2">
-						{dateBox(draft.start, draft.time)}
+						{dateBox("start", range ? t.startDate : t.pickDate)}
 						{range ? (
 							<>
 								<span className="text-quaternary">-</span>
-								{dateBox(draft.end)}
+								{dateBox("end", t.endDate)}
 							</>
 						) : null}
 					</div>
@@ -379,6 +665,15 @@ export function DatePicker({
 							{t.apply}
 						</Button>
 					</div>
+					{panelProblem ? (
+						<p
+							id={`${id}-panel-error`}
+							role="alert"
+							className="m-0 w-0 min-w-full text-sm text-error-primary"
+						>
+							{panelProblem}
+						</p>
+					) : null}
 				</div>
 			</div>
 		</div>
@@ -391,13 +686,104 @@ export function DatePicker({
 			</fieldset>
 		);
 
-	const label = applied.start
-		? range && applied.end
+	const overlay =
+		presentation === "modal" ? (
+			<ModalOverlay
+				isOpen={open}
+				isDismissable
+				onOpenChange={(next) => (next ? setOpen(true) : cancel())}
+				className={cx(OVERLAY, OVERLAY_POSITION(false), "items-center justify-center")}
+			>
+				<Modal className="max-w-full outline-none">
+					<Dialog aria-label={t.dialog} className="outline-none">
+						{panel}
+					</Dialog>
+				</Modal>
+			</ModalOverlay>
+		) : (
+			<Popover
+				triggerRef={triggerRef}
+				isOpen={open}
+				onOpenChange={(next) => (next ? setOpen(true) : cancel())}
+				placement="bottom start"
+				offset={8}
+			>
+				<Dialog aria-label={t.dialog} className="outline-none">
+					{panel}
+				</Dialog>
+			</Popover>
+		);
+
+	if (!range) {
+		const message = error || (touched.field ? fieldProblem : undefined);
+		return (
+			<FieldShell
+				id={id}
+				label={fieldLabel}
+				labelAside={labelAside}
+				required={required}
+				hint={hint}
+				error={message}
+				size={size}
+				className={className}
+			>
+				<div ref={triggerRef} className={controlClasses(size, message, disabled)}>
+					<button
+						type="button"
+						aria-label={t.pickDate}
+						aria-haspopup="dialog"
+						aria-expanded={open}
+						disabled={disabled}
+						onClick={() => setOpen(!open)}
+						className="inline-flex flex-none cursor-pointer rounded-sm border-0 bg-transparent p-0 text-fg-quaternary transition-colors duration-100 hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed"
+					>
+						<Calendar size={20} />
+					</button>
+					<DateInput
+						ref={fieldRef}
+						id={id}
+						order={order}
+						withTime={withTime}
+						value={shownField}
+						placeholder={placeholder || format}
+						aria-label={fieldLabel ? undefined : placeholder || t.pickDate}
+						required={required}
+						disabled={disabled}
+						{...describedBy(id, { hint, error: message })}
+						onText={typeField}
+						onBlur={commitField}
+						onKeyDown={(e) => {
+							if (e.key === "Enter") commitField();
+						}}
+						onInvalid={() => setTouched({ field: true })}
+						className={nativeClasses(size)}
+					/>
+					{name ? (
+						<input
+							type="hidden"
+							name={name}
+							disabled={disabled}
+							value={
+								fieldRead
+									? fieldRead.date && !fieldProblem
+										? dateToIso(fieldRead.date, fieldRead.time)
+										: ""
+									: applied.start
+										? dateToIso(applied.start, applied.time)
+										: ""
+							}
+						/>
+					) : null}
+				</div>
+				{overlay}
+			</FieldShell>
+		);
+	}
+
+	const label =
+		applied.start && applied.end
 			? `${formatDate(applied.start, m.locale)} - ${formatDate(applied.end, m.locale)}`
-			: applied.time
-				? `${formatDate(applied.start, m.locale)}, ${applied.time}`
-				: formatDate(applied.start, m.locale)
-		: placeholder || (range ? t.pickDates : t.pickDate);
+			: placeholder || t.pickDates;
 
 	return (
 		<div ref={triggerRef} className={cx("inline-flex", className)}>
@@ -413,32 +799,7 @@ export function DatePicker({
 			>
 				{label}
 			</Button>
-			{presentation === "modal" ? (
-				<ModalOverlay
-					isOpen={open}
-					isDismissable
-					onOpenChange={(next) => (next ? setOpen(true) : cancel())}
-					className={cx(OVERLAY, OVERLAY_POSITION(false), "items-center justify-center")}
-				>
-					<Modal className="max-w-full outline-none">
-						<Dialog aria-label={t.dialog} className="outline-none">
-							{panel}
-						</Dialog>
-					</Modal>
-				</ModalOverlay>
-			) : (
-				<Popover
-					triggerRef={triggerRef}
-					isOpen={open}
-					onOpenChange={(next) => (next ? setOpen(true) : cancel())}
-					placement="bottom start"
-					offset={8}
-				>
-					<Dialog aria-label={t.dialog} className="outline-none">
-						{panel}
-					</Dialog>
-				</Popover>
-			)}
+			{overlay}
 		</div>
 	);
 }

@@ -209,8 +209,10 @@ export function OptionSelect({
 			<Popover
 				placement="bottom start"
 				offset={4}
+				// React Aria writes its own max-height inline, over any class
+				maxHeight={288}
 				className={cx(
-					"z-30 flex max-h-72 flex-col overflow-hidden rounded-lg bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none",
+					"z-30 flex flex-col overflow-hidden rounded-lg bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none",
 					field ? "w-[var(--trigger-width)]" : "min-w-[max(var(--trigger-width),10rem)]",
 				)}
 			>

@@ -38,8 +38,8 @@ export interface OptionComboboxProps {
 	"aria-labelledby"?: string;
 	"aria-describedby"?: string;
 	size: FieldSize;
-	/** Icono inicial. Por defecto, la lupa. */
-	icon?: IconProp;
+	/** Icono inicial. Por defecto, la lupa; `null`, ninguno. */
+	icon?: IconProp | null;
 }
 
 /**
@@ -89,7 +89,7 @@ export function OptionCombobox({
 	"aria-labelledby": labelledBy,
 	"aria-describedby": describedBy,
 	size,
-	icon,
+	icon = SearchLg,
 }: OptionComboboxProps) {
 	const m = useMessages();
 	const placeholder = placeholderProp ?? m.search;
@@ -128,9 +128,9 @@ export function OptionCombobox({
 						: "group-data-open:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)]",
 				)}
 			>
-				<span className="inline-flex flex-none text-fg-quaternary">
-					{iconSlot(icon ?? SearchLg, 20)}
-				</span>
+				{icon ? (
+					<span className="inline-flex flex-none text-fg-quaternary">{iconSlot(icon, 20)}</span>
+				) : null}
 				<Input id={id} placeholder={placeholder} className={nativeClasses(size)} />
 				<AriaButton
 					// El chevron abre y cierra la lista con el ratón; el teclado ya la maneja el campo
@@ -143,7 +143,9 @@ export function OptionCombobox({
 			<Popover
 				placement="bottom start"
 				offset={4}
-				className="z-30 flex max-h-72 w-[var(--trigger-width)] flex-col overflow-hidden rounded-lg bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none"
+				// React Aria writes its own max-height inline, over any class
+				maxHeight={288}
+				className="z-30 flex w-[var(--trigger-width)] min-w-28 flex-col overflow-hidden rounded-lg bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none"
 			>
 				<ListBox<Option>
 					renderEmptyState={() => (

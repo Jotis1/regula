@@ -133,7 +133,7 @@ describe("DatePicker: horas disponibles", () => {
 		await userEvent.click(cell(15));
 		await userEvent.click(screen.getByRole("button", { name: "09:30" }));
 		await userEvent.click(screen.getByRole("button", { name: "Aplicar" }));
-		expect(screen.getByRole("button", { name: /15 oct 2026, 09:30/ })).toBeTruthy();
+		expect(screen.getByRole<HTMLInputElement>("textbox").value).toBe("15/10/2026, 09:30");
 	});
 
 	it("cambiar de día conserva la hora elegida", async () => {
@@ -181,6 +181,6 @@ describe("DatePicker: pie con la hora", () => {
 		render(<DatePicker inline today={TODAY} times={TIMES} />);
 		await userEvent.click(cell(15));
 		await userEvent.click(screen.getByRole("button", { name: "10:30" }));
-		expect(screen.getByText("15 oct 2026, 10:30")).toBeTruthy();
+		expect(screen.getByDisplayValue("15/10/2026, 10:30")).toBeTruthy();
 	});
 });

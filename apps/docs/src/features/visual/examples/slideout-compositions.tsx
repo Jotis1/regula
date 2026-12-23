@@ -15,6 +15,7 @@ import {
 	CheckItem,
 	ContentDivider,
 	CreditCard,
+	DatePicker,
 	FileUpload,
 	Input,
 	Message,
@@ -1150,8 +1151,13 @@ export function SlideoutCreateEventExample() {
 				}
 			>
 				<Input label="Título" required defaultValue="Pagar el seguro del coche" />
-				<Input label="Empieza" required type="datetime-local" defaultValue="2027-01-08T09:00" />
-				<Input label="Termina" required type="datetime-local" defaultValue="2027-01-14T12:00" />
+				<DatePicker label="Empieza" required time defaultValue={{ start: new Date(2027, 0, 8, 9) }} />
+				<DatePicker
+					label="Termina"
+					required
+					time
+					defaultValue={{ start: new Date(2027, 0, 14, 12) }}
+				/>
 				<Input label="Lugar" icon={<MarkerPin01 size={20} />} placeholder="Añade un lugar" />
 				<Textarea label="Descripción" placeholder="Escribe una descripción" />
 				<ContentDivider />

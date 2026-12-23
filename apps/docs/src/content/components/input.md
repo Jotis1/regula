@@ -14,7 +14,7 @@ astroNote: "Sin directiva funciona como campo nativo dentro de un `<form>`, tamb
 
 **Botón detrás.** `trailingButton={{ label, icon?, onClick? }}` pone un botón pegado al campo por la derecha, con el borde compartido (`border-primary`) y el foco de 2px en `border-brand` dentro de su caja. Se llega con Tab tras el campo.
 
-**Fecha y hora.** `type="datetime-local"` es el campo nativo (se escribe por tramos y funciona el teclado y el selector de cada navegador), con el calendario de 20px delante: el botón `pickerLabel` («Elegir fecha») abre el selector nativo. El indicador nativo se oculta para no repetirlo.
+**Fecha y hora.** Para pedir una fecha, con o sin hora, usa [`DatePicker`](/components/date-picker/): con `type="date"` o `type="datetime-local"`, el orden de la fecha y el panel son los del navegador y no se pueden cambiar. `type="datetime-local"` es el campo nativo (se escribe por tramos y funciona el teclado y el selector de cada navegador), con el calendario de 20px delante: el botón `pickerLabel` («Elegir fecha») abre el selector nativo. El indicador nativo se oculta para no repetirlo.
 
 **Archivo.** `type="file"` pinta el nombre del archivo (o «Ningún archivo seleccionado», `noFileLabel`) y el botón «Elegir archivo» (`chooseFileLabel`) pegado a la derecha. El campo nativo va oculto pero enfocable: con el teclado se abre con Espacio o Enter; el botón es para el ratón y no entra en el orden de Tab. Con `multiple`, los nombres van separados por comas.
 

@@ -107,7 +107,14 @@ const usage: Record<string, string> = {
 	Toggle: `<Toggle label="Avisos por correo" defaultChecked />`,
 	Slider: `<Slider aria-label="Presupuesto" defaultValue={40} />`,
 	FileUpload: `<FileUpload accept=".csv" hint="CSV (máx. 10 MB)" onFiles={(files) => subir(files)} />`,
-	DatePicker: `<DatePicker
+	DatePicker: `// En un formulario: se escribe o se elige, y envía nacimiento=1989-03-14
+<DatePicker label="Fecha de nacimiento" name="nacimiento" max={new Date()} required />
+
+// Con una hora libre: envía empieza=2028-04-16T10:30
+<DatePicker label="Empieza" name="empieza" time />
+
+// Rango, para filtrar
+<DatePicker
 	range
 	presets={[{ label: "Este mes", start: new Date(2026, 9, 1), end: new Date(2026, 9, 31) }]}
 	onApply={({ start, end }) => filtrar(start, end)}
