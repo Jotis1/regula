@@ -27,7 +27,6 @@ const items = SECTIONS.map((s) => ({ label: s.label, href: s.href, current: curr
 	<a
 		slot="brand"
 		href="/"
-		aria-label="jotis.me Regula, portada"
 		class="flex min-h-11 shrink-0 items-center gap-2 rounded-md text-primary focus-visible:shadow-focus-ring focus-visible:outline-none lg:gap-2.5"
 	>
 		<span aria-hidden="true" class="flex lg:hidden dark:hidden"><AppIcon app="regula" variant="light" size={24} tilde /></span>
@@ -35,7 +34,8 @@ const items = SECTIONS.map((s) => ({ label: s.label, href: s.href, current: curr
 		<span aria-hidden="true" class="hidden lg:flex lg:dark:hidden"><AppIcon app="regula" variant="light" size={32} /></span>
 		<span aria-hidden="true" class="hidden lg:dark:flex"><AppIcon app="regula" size={32} /></span>
 		<span class="font-display text-lg font-bold tracking-[-0.02em] lg:text-xl">jotis.me</span>
-		<span class="hidden text-sm font-medium text-tertiary lg:inline">Regula</span>
+		{/* The name of the link is its text: the spaces keep the words apart for a screen reader */}
+		<span class="sr-only text-sm font-medium text-tertiary lg:not-sr-only">{" Regula"}</span>
 	</a>
 	<div slot="actions" class="flex items-center gap-8">
 		{/* El tema va antes que la búsqueda: su ancho cambia con lo elegido y así no mueve la búsqueda */}

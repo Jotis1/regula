@@ -19,7 +19,7 @@ test("la cabecera móvil tiene marca, búsqueda, tema y menú, sin las secciones
 	await page.goto("/standards/color/");
 	const header = page.locator("body > header");
 	expect((await header.boundingBox())?.height).toBe(56);
-	await expect(header.getByRole("link", { name: "jotis.me Regula, portada" })).toBeVisible();
+	await expect(header.getByRole("link", { name: "jotis.me Regula" })).toBeVisible();
 	await expect(header.getByRole("button", { name: /Buscar en Regula/ })).toBeVisible();
 	await expect(header.getByRole("button", { name: /^Tema/ })).toBeVisible();
 	await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
@@ -43,16 +43,18 @@ test("el menú atrapa el foco, se cierra con Escape y devuelve el foco al botón
 	await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
 });
 
-test("el menú lleva los cinco bloques de la web, plegados salvo el de la página actual", async ({ page }) => {
+test("el menú lleva los cuatro bloques de la web, plegados salvo el de la página actual", async ({
+	page,
+}) => {
 	await page.goto("/standards/color/");
 	await openMenu(page);
 	const nav = menu(page).getByRole("navigation", { name: "Documentación" });
 	const summaries = nav.locator("summary");
-	await expect(summaries).toHaveText(["Empezar", "Componentes", "Stream", "Iconos", "Normas"]);
+	await expect(summaries).toHaveText(["Empezar", "Componentes", "Iconos", "Normas"]);
 	const block = (label: string) =>
 		nav.locator("details").filter({ has: page.locator("summary", { hasText: label }) });
 	await expect(block("Normas")).toHaveAttribute("open", "");
-	for (const other of ["Empezar", "Componentes", "Stream", "Iconos"])
+	for (const other of ["Empezar", "Componentes", "Iconos"])
 		await expect(block(other)).not.toHaveAttribute("open", "");
 	await expect(nav.getByRole("link", { name: "Color", exact: true })).toHaveAttribute(
 		"aria-current",
