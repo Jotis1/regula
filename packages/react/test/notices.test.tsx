@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { Clock, HelpCircle, Mail01, Zap } from "@untitledui/icons";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Alert, Banner, Button, Notification, Tooltip } from "../src/index.js";
@@ -359,5 +360,28 @@ describe("Banner", () => {
 				/>
 			</div>,
 		);
+	});
+});
+
+describe("Banner: hidratación de la cuenta atrás", () => {
+	it("un segundo de diferencia entre servidor y navegador no da aviso de hidratación", async () => {
+		vi.useFakeTimers();
+		const banner = <Banner title="Cierre" countdown={new Date(2026, 10, 1, 0, 0, 0)} />;
+		vi.setSystemTime(new Date(2026, 9, 31, 23, 59, 50));
+		const host = document.createElement("div");
+		host.innerHTML = renderToString(banner);
+		document.body.append(host);
+		vi.setSystemTime(new Date(2026, 9, 31, 23, 59, 51));
+		const onError = vi.spyOn(console, "error").mockImplementation(() => {});
+		const onRecoverableError = vi.fn();
+		let root: ReturnType<typeof hydrateRoot> | undefined;
+		await act(async () => {
+			root = hydrateRoot(host, banner, { onRecoverableError });
+		});
+		expect(onRecoverableError).not.toHaveBeenCalled();
+		expect(onError).not.toHaveBeenCalled();
+		root?.unmount();
+		host.remove();
+		onError.mockRestore();
 	});
 });
