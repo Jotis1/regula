@@ -80,6 +80,8 @@ export interface DatePickerProps {
 	open?: boolean;
 	/** Whether the panel starts open. */
 	defaultOpen?: boolean;
+	/** Called when the panel asks to open or close. With `open`, update it here or the panel never closes. */
+	onOpenChange?: (open: boolean) => void;
 	/**
 	 * Horas disponibles («09:00», «09:30»…): una lista junto al calendario para elegir la hora del día elegido. Con ella,
 	 * Aplicar espera día y hora, y `onApply` recibe `start` con la hora puesta y `time`. No es para rangos.
@@ -153,11 +155,12 @@ export function DatePicker({
 	defaultValue,
 	onApply,
 	presets,
-	times,
+	times: timesProp,
 	presentation = "dropdown",
 	placeholder,
 	open: openProp,
 	defaultOpen = false,
+	onOpenChange,
 	inline,
 	today: todayProp,
 	labels,
@@ -176,6 +179,8 @@ export function DatePicker({
 		times: m.times,
 		...labels,
 	};
+	// A range has no time list, so `times` must not make Apply wait for a time
+	const times = range ? undefined : timesProp;
 	const initial: Draft = {
 		start: defaultValue?.start ? day(defaultValue.start) : null,
 		end: range && defaultValue?.end ? day(defaultValue.end) : null,
@@ -183,7 +188,7 @@ export function DatePicker({
 	};
 	const [draft, setDraft] = useState<Draft>(initial);
 	const [applied, setApplied] = useState<Draft>(initial);
-	const [open, setOpen] = useControllable(openProp, defaultOpen);
+	const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
 	const today = toCalendar(todayProp ?? new Date());
 	const [focused, setFocused] = useState(() => (initial.start ? toCalendar(initial.start) : today));
 	const triggerRef = useRef<HTMLDivElement>(null);
@@ -328,7 +333,7 @@ export function DatePicker({
 							</AriaCalendar>
 						)}
 					</I18nProvider>
-					{times?.length && !range ? (
+					{times?.length ? (
 						<div className="relative w-32 flex-none shadow-[inset_1px_0_0_var(--border-secondary)]">
 							<fieldset
 								aria-label={t.times}
