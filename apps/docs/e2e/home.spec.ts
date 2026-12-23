@@ -164,11 +164,18 @@ test.describe("escritorio", () => {
 		await page.clock.install();
 		await page.goto("/");
 		await expect(page.locator("astro-island:not([ssr])").filter({ has: stage(page) })).toBeAttached();
-		// React Aria settles its ids right after hydrating: the picture is taken once that is done
-		await page.clock.runFor(1000);
-		const before = await stage(page).innerHTML();
-		await page.clock.runFor(10_000);
-		expect(await stage(page).innerHTML()).toBe(before);
+		// What a person sees, not the markup: React Aria settles its ids at some point after hydrating
+		const seen = async () => ({
+			text: await stage(page).innerText(),
+			fields: await stage(page)
+				.locator("input")
+				.evaluateAll((all) =>
+					all.map((el) => [(el as HTMLInputElement).value, (el as HTMLInputElement).checked]),
+				),
+		});
+		const before = await seen();
+		await page.clock.runFor(30_000);
+		expect(await seen()).toEqual(before);
 		await expect(stage(page).locator("[data-pointer]")).toHaveCSS("opacity", "0");
 		await expect(stage(page).locator("[data-active]")).toHaveCount(0);
 	});
