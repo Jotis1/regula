@@ -10,15 +10,13 @@ import {
 	type TokensFile,
 	themeCss,
 	tokensCss,
+	unshippedFonts,
 } from "./generate.ts";
 
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
 const require = createRequire(import.meta.url);
 const tokens: TokensFile = JSON.parse(readFileSync(join(root, "src/tokens.json"), "utf8"));
-
-rmSync(dist, { recursive: true, force: true });
-mkdirSync(join(dist, "fonts"), { recursive: true });
 
 // Fuentes: mismas tipografías OFL que la guía, tomadas de npm (el artefacto no deja extraer binarios)
 const geist = join(dirname(require.resolve("geist/package.json")), "dist/fonts");
@@ -65,6 +63,16 @@ const sources: [string, FontFile][] = [
 		},
 	],
 ];
+const unshipped = unshippedFonts(
+	tokens,
+	sources.map(([, f]) => f),
+);
+if (unshipped.length)
+	throw new Error(`tokens.json names fonts the package does not ship: ${unshipped.join(", ")}`);
+
+// Only now: a build that throws above leaves the previous dist in place
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(join(dist, "fonts"), { recursive: true });
 for (const [from, font] of sources) copyFileSync(from, join(dist, "fonts", font.file));
 copyFileSync(
 	join(dirname(require.resolve("geist/package.json")), "LICENSE.txt"),

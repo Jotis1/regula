@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { type TokensFile, tokensCss } from "../scripts/generate.ts";
+import { type TokensFile, tokensCss, unshippedFonts } from "../scripts/generate.ts";
 
 const tokens: TokensFile = JSON.parse(readFileSync(join(import.meta.dirname, "../src/tokens.json"), "utf8"));
 const css = tokensCss(tokens);
@@ -11,6 +11,23 @@ function block(selector: string): Map<string, string> {
 	const body = css.slice(start, css.indexOf("\n}", start));
 	return new Map([...body.matchAll(/--([\w-]+): ([^;]+);/g)].map((m) => [m[1] as string, m[2] as string]));
 }
+
+describe("type.fonts", () => {
+	it("da los ficheros que tokens.json nombra y el paquete no publica", () => {
+		const font = { family: "Geist", weight: "100 900", style: "normal" };
+		const named = {
+			type: {
+				fonts: [
+					{ ...font, file: "fonts/a.woff2" },
+					{ ...font, file: "fonts/b.woff2" },
+				],
+			},
+		};
+		expect(unshippedFonts(named as TokensFile, [{ ...font, file: "a.woff2" }])).toEqual([
+			"fonts/b.woff2",
+		]);
+	});
+});
 
 describe("tokens.css", () => {
 	it("coincide con el snapshot", () => {
