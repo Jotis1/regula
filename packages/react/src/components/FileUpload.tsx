@@ -230,7 +230,7 @@ export function FileUpload({
 											<span className="text-error-primary">{f.error || t.failed}</span>
 										) : fill ? (
 											<>
-												{formatBytes(f.size ?? 0)}
+												{formatBytes(f.size ?? 0, m.locale)}
 												<span aria-hidden="true"> | </span>
 												{done ? (
 													<span className="font-medium text-success-primary">
@@ -246,7 +246,7 @@ export function FileUpload({
 											</>
 										) : (
 											<>
-												{formatBytes(f.size ?? 0)}
+												{formatBytes(f.size ?? 0, m.locale)}
 												<span aria-hidden="true"> | </span>
 												{done ? (
 													<span className="font-medium text-success-primary">
@@ -274,9 +274,13 @@ export function FileUpload({
 								</div>
 								<button
 									type="button"
+									disabled={disabled}
 									onClick={() => onRemove?.(i)}
 									aria-label={t.remove(f.name)}
-									className="absolute top-3 right-3 inline-flex cursor-pointer rounded-md border-0 bg-transparent p-1.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"
+									className={cx(
+										"absolute top-3 right-3 inline-flex cursor-pointer rounded-md border-0 bg-transparent p-1.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
+										disabled && "pointer-events-none opacity-50",
+									)}
 								>
 									<Trash01 size={16} />
 								</button>

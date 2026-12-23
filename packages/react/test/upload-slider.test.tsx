@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { FileUpload, Slider, type UploadFile } from "../src/index.js";
+import { FileUpload, RegulaMessages, Slider, type UploadFile } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 describe("Slider", () => {
@@ -167,5 +167,25 @@ describe("FileUpload: soltar respeta accept y multiple", () => {
 		const jpg = new File(["x"], "otra.jpg", { type: "image/jpeg" });
 		fireEvent.drop(zone, { dataTransfer: { files: [exe, pdf, png, jpg] } });
 		expect(onFiles).toHaveBeenCalledWith([png]);
+	});
+});
+
+describe("FileUpload: disabled and locale", () => {
+	it("disabled, its files cannot be removed", async () => {
+		const onRemove = vi.fn();
+		render(<FileUpload disabled files={[{ name: "a.pdf", size: 1536 }]} onRemove={onRemove} />);
+		const remove = screen.getByRole<HTMLButtonElement>("button", { name: /a\.pdf/ });
+		expect(remove.disabled).toBe(true);
+		await userEvent.click(remove);
+		expect(onRemove).not.toHaveBeenCalled();
+	});
+
+	it("writes the size in the locale of the catalogue", () => {
+		const { container } = render(
+			<RegulaMessages messages={{ locale: "en-GB" }}>
+				<FileUpload files={[{ name: "a.pdf", size: 1536 }]} />
+			</RegulaMessages>,
+		);
+		expect(container.textContent).toContain("1.5 KB");
 	});
 });
