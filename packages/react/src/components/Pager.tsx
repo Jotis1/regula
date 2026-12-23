@@ -33,7 +33,7 @@ export interface PagerProps {
 }
 
 const LINK =
-	"flex flex-1 basis-60 flex-col gap-0.5 rounded-xl p-4 text-primary no-underline shadow-[inset_0_0_0_1px_var(--border-secondary)] hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none";
+	"flex flex-1 flex-col gap-0.5 rounded-xl p-4 text-primary no-underline shadow-[inset_0_0_0_1px_var(--border-secondary)] hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none md:basis-60";
 const DIRECTION = "flex items-center gap-1.5 text-xs text-tertiary";
 
 /**

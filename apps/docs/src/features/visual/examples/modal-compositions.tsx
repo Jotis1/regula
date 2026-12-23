@@ -883,7 +883,7 @@ export function ModalSignUp02Example() {
 				description="Prueba Regula gratis durante 30 días. Cancela cuando quieras."
 				onClose={cerrar}
 			>
-				<div className="flex flex-col gap-4 pb-6">
+				<div className="flex flex-col gap-4">
 					<Input aria-label="Correo" type="email" placeholder="tu@regula.app" />
 					<Button>Empezar</Button>
 					<ContentDivider label="o" />
@@ -1732,7 +1732,7 @@ export function ModalAIAssistantExample() {
 				description="Puedo ordenar tus gastos, preparar un informe o hacer un presupuesto."
 				width={480}
 			>
-				<div className="flex flex-col gap-4 pb-6">
+				<div className="flex flex-col gap-4">
 					<div className="flex flex-wrap justify-center gap-2">
 						{[
 							"Ordena mis gastos",

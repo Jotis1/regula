@@ -245,7 +245,8 @@ function TypedFilterBar({
 			size="sm"
 			iconLeading={FilterLines}
 			onClick={onOpenFilters}
-			className="@max-md:px-2!"
+			// Narrow and without a count, only the icon is left: no gap or padding for the hidden text
+			className={cx("@max-md:px-2!", !count && "@max-md:gap-0! @max-md:[&>span]:p-0!")}
 		>
 			<span className="@max-md:sr-only">{label}</span>
 			{count ? " " : null}

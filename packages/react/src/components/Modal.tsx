@@ -93,7 +93,10 @@ export function Modal({
 			contained={contained}
 			onClose={onClose}
 			overlayClassName="items-center justify-center"
-			panelClassName="relative w-full max-w-[var(--width-sm)] rounded-2xl bg-primary_alt font-body shadow-xl"
+			panelClassName={cx(
+				"relative w-full max-w-[var(--width-sm)] rounded-2xl bg-primary_alt font-body shadow-xl",
+				!actions && "pb-6",
+			)}
 			panelStyle={width !== undefined ? { maxWidth: width } : undefined}
 			labelledBy={`${id}-title`}
 			describedBy={description ? `${id}-desc` : undefined}

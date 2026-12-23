@@ -64,7 +64,8 @@ export function ButtonGroup({
 		<fieldset
 			aria-label={rest["aria-label"]}
 			className={cx(
-				"m-0 inline-flex min-w-0 overflow-hidden border-0 p-0 rounded-lg shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]",
+				// The border goes on top: under the buttons, their background covers it
+				"relative m-0 inline-flex min-w-0 border-0 p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']",
 				className,
 			)}
 		>
@@ -94,7 +95,7 @@ export function ButtonGroup({
 							size === "sm" && withIcon ? "gap-1.5" : "gap-2",
 							"border-l border-primary bg-primary",
 							pad,
-							"font-body text-sm font-semibold text-secondary transition-colors duration-100 first:border-l-0 hover:bg-primary_hover hover:text-secondary_hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none aria-pressed:bg-secondary_hover aria-pressed:text-secondary_hover [&_svg]:text-fg-quaternary",
+							"font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg hover:bg-primary_hover hover:text-secondary_hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none aria-pressed:bg-secondary_hover aria-pressed:text-secondary_hover [&_svg]:text-fg-quaternary",
 						)}
 					>
 						{item.dot ? (
