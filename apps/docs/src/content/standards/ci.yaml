@@ -166,10 +166,11 @@ rules:
       statement: >-
           Los jobs que ejecutan Turbo reciben `TURBO_TOKEN` (secreto) y `TURBO_TEAM` (variable) para usar la caché
           remota del equipo, la misma que usan las builds de Vercel. Van en el `env` de cada job, no en el del workflow.
-          Sin el secreto, el job construye sin caché remota y no falla.
+          El token solo llega a los jobs que corren sobre la rama principal. Sin él, el job construye sin caché remota
+          y no falla.
       rationale: >-
           Varios jobs construyen lo mismo. Con la caché remota, el primero construye y los demás restauran en
-          segundos.
+          segundos. Una PR ejecuta código sin revisar: con el token, podría escribir en la caché que usan los demás.
       examples:
           good:
               - caption: Token y equipo en el job que construye
@@ -177,7 +178,7 @@ rules:
                 code: |-
                     checks:
                         env:
-                            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+                            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
                             TURBO_TEAM: ${{ vars.TURBO_TEAM }}
           bad:
               - caption: Cada job construye desde cero

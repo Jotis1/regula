@@ -53,9 +53,10 @@ jobs:
         needs: changes
         if: github.event_name != 'workflow_dispatch' && needs.changes.outputs.code == 'true'
         runs-on: ubuntu-latest
-        # INT-006: caché remota de Turbo del equipo de Vercel. Sin el secreto (PR desde forks), Turbo construye en local
+        # INT-006: caché remota de Turbo del equipo de Vercel, solo en main. Una PR ejecuta código sin revisar: no recibe
+        # el token y construye en local
         env:
-            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
             TURBO_TEAM: ${{ vars.TURBO_TEAM }}
         steps:
             - uses: actions/checkout@v7
@@ -153,7 +154,7 @@ jobs:
             matrix:
                 shard: [1, 2, 3]
         env:
-            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
             TURBO_TEAM: ${{ vars.TURBO_TEAM }}
         steps:
             - uses: actions/checkout@v7
@@ -186,7 +187,7 @@ jobs:
         if: github.event_name != 'workflow_dispatch' && needs.changes.outputs.code == 'true'
         runs-on: windows-latest
         env:
-            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
             TURBO_TEAM: ${{ vars.TURBO_TEAM }}
         steps:
             - uses: actions/checkout@v7
@@ -266,7 +267,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         runs-on: windows-latest
         env:
-            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
             TURBO_TEAM: ${{ vars.TURBO_TEAM }}
         steps:
             - uses: actions/checkout@v7
