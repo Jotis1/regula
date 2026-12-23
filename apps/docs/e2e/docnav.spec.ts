@@ -1,10 +1,8 @@
 // Navegación lateral del rediseño (reference/docs-design/Main.dc.html), con el `SidebarNav` del paquete: el árbol de
 // la sección actual, con sus grupos como <details> (design D2 de redesign-docs-site-v2).
 import type { Page } from "@playwright/test";
-import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
+import { COMPONENT_GROUPS, groupTitle, STANDARD_AREAS } from "../src/lib/catalog";
 import { expect, test } from "./fixtures";
-
-const groupsOf = (section: "components" | "stream") => COMPONENT_GROUPS.filter((g) => g.section === section);
 
 const docnav = (page: Page) => page.getByRole("navigation", { name: "Documentación" });
 const filterOf = (page: Page) => docnav(page).getByLabel("Filtrar navegación");
@@ -38,6 +36,9 @@ test("el filtro no distingue tildes, encuentra por palabras clave y avisa cuando
 	await page.goto("/components/button/");
 	await filterOf(page).fill("dialogo");
 	await expect(link(page, "Modal")).toBeVisible();
+	// Every word, in any order: the keywords of Input are «campo texto formulario»
+	await filterOf(page).fill("texto campo");
+	await expect(link(page, "Input")).toBeVisible();
 	await filterOf(page).fill("zzzz");
 	await expect(page.locator("aside [data-docnav-empty]")).toBeVisible();
 	await page.goto("/start/install/");
@@ -52,10 +53,10 @@ test("la tecla / lleva al filtro", async ({ page }) => {
 	await expect(filterOf(page)).toBeFocused();
 });
 
-test("Componentes: «Todos los componentes» y los doce grupos con su recuento", async ({ page }) => {
+test("Componentes: «Todos los componentes» y todos los grupos con su recuento", async ({ page }) => {
 	await page.goto("/components/button/");
-	const groups = groupsOf("components");
-	expect(groups).toHaveLength(12);
+	const groups = COMPONENT_GROUPS.map((g) => ({ ...g, label: groupTitle(g) }));
+	expect(groups).toHaveLength(16);
 	await expect(link(page, "Todos los componentes")).toHaveAttribute("href", "/components/");
 	await expect(docnav(page).locator("summary")).toHaveCount(groups.length);
 	for (const g of groups)
@@ -64,20 +65,18 @@ test("Componentes: «Todos los componentes» y los doce grupos con su recuento",
 		);
 	// Acciones: Button, ButtonGroup, ButtonUtility, CloseButton, CopyValue, SocialButton, SocialButtonGroup y AppStoreBadge
 	await expect(group(page, "Acciones").locator("summary")).toContainText("8");
-	// Los componentes de Stream no salen aquí: tienen su sección
-	await expect(group(page, "Escenas")).toHaveCount(0);
+	// The stream groups are groups of Componentes like any other
+	await expect(group(page, "Stream: Escenas")).toHaveCount(1);
 	await page.goto("/components/");
 	await expect(link(page, "Todos los componentes")).toHaveAttribute("aria-current", "page");
 });
 
-test("Stream: sus cuatro grupos", async ({ page }) => {
+test("un componente del directo abre su grupo dentro de Componentes", async ({ page }) => {
 	await page.goto("/components/stream-alert/");
-	const groups = groupsOf("stream");
-	expect(groups).toHaveLength(4);
-	await expect(docnav(page).locator("summary")).toHaveCount(groups.length);
-	await expect(group(page, "Acciones")).toHaveCount(0);
+	await expect(docnav(page).locator("summary")).toHaveCount(COMPONENT_GROUPS.length);
+	await expect(group(page, "Acciones")).toHaveCount(1);
 	await page.goto("/components/stream-scene/");
-	await expect(group(page, "Escenas")).toHaveAttribute("open", "");
+	await expect(group(page, "Stream: Escenas")).toHaveAttribute("open", "");
 });
 
 test("Normas: sus áreas y nada de componentes; Empezar: instalación", async ({ page }) => {

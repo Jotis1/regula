@@ -41,9 +41,11 @@ export function initDocNav(root: HTMLElement) {
 	});
 	input.addEventListener("input", () => {
 		const q = fold(input.value.trim());
+		// Every word, in any order, as the component index and the site search do; no text is one empty word
+		const needles = q.split(/\s+/);
 		let shown = 0;
 		for (const l of links) {
-			const hit = !q || l.words.includes(q);
+			const hit = needles.every((w) => l.words.includes(w));
 			l.row.hidden = !hit;
 			if (hit) shown++;
 		}
