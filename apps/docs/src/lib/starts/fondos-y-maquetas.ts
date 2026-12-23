@@ -19,13 +19,12 @@ export const fondosYMaquetas: Record<string, Start> = {
 		props: { width: 560, box: [280, 90], className: "rounded-lg border border-secondary" },
 		children: "Una pieza a 560 px de ancho, encogida a la caja",
 	},
-	BrowserFrame: { props: { url: "pecunia.jotis.me/resumen", height: 200 }, wide: true },
+	BrowserFrame: { props: { url: "pecunia.jotis.me/resumen", height: 200 } },
 	CreditCard: { props: { company: "Pecunia", holder: "Administrador", expiry: "06/29", last4: "4821" } },
 	ScreenMockup: {
 		props: {},
 		children: "Pantalla de ejemplo",
-		wide: true,
 	},
-	LaptopMockup: { props: {}, children: "Pantalla de ejemplo", wide: true },
+	LaptopMockup: { props: {}, children: "Pantalla de ejemplo" },
 	PhoneMockup: { props: {}, children: "Pantalla de ejemplo" },
 };

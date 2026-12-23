@@ -41,7 +41,6 @@ const DOS_FILTROS = [
 export const datos: Record<string, Start> = {
 	Table: {
 		props: { title: "Movimientos", count: "240", columns: COLUMNAS, rows: FILAS },
-		wide: true,
 	},
 	MetricCard: {
 		props: { label: "Gasto del mes", value: "1.284 €", change: "12%", period: "vs. septiembre" },
@@ -79,7 +78,6 @@ export const datos: Record<string, Start> = {
 	CalendarView: {
 		props: {},
 		tweaks: { defaultView: { kind: "hidden" } },
-		wide: true,
 	},
 	FilterMenu: {
 		props: { fields: CAMPOS, operators: OPERADORES },

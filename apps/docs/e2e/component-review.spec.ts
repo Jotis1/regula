@@ -71,3 +71,81 @@ test("TextEditor: in focus, only the brand border", async ({ page }) => {
 	expect(shadow).toContain("2px inset");
 	expect(shadow).not.toContain("0px 0px 0px 4px");
 });
+
+test("Table and MessageInput: a background does not cover their border", async ({ page }) => {
+	const border = (el: Locator) =>
+		el.evaluate((e) => {
+			const css = getComputedStyle(e, "::after");
+			return { inset: css.inset, position: css.position, shadow: css.boxShadow };
+		});
+	const table = (await preview(page, "table")).locator("table").locator("xpath=../..");
+	const line = await border(table);
+	expect(line).toMatchObject({ inset: "0px", position: "absolute" });
+	expect(line.shadow).toContain("1px inset");
+
+	const input = await preview(page, "message-input");
+	await page.locator("[data-playground-shortcuts] button").first().click();
+	await page.getByRole("option", { name: /avanzad/i }).click();
+	const field = input.getByRole("textbox");
+	await field.click();
+	const frame = field.locator("xpath=../..");
+	await expect.poll(async () => (await border(frame)).shadow).toContain("2px inset");
+});
+
+test("LaptopMockup: the same frame at both sides", async ({ page }) => {
+	const el = await preview(page, "laptop-mockup");
+	const body = await box(el.locator("svg rect").first());
+	const screen = await box(el.locator("svg + div"));
+	const [left, right] = [screen.x - body.x, body.x + body.width - screen.x - screen.width];
+	expect(Math.abs(left - right)).toBeLessThan(0.6);
+});
+
+test("Banner: with little room, its buttons go under the text", async ({ page }) => {
+	const el = await preview(page, "banner");
+	const text = await box(el.getByText("Ahora con presupuestos compartidos."));
+	const button = await box(el.getByRole("button", { name: "Ver novedades" }));
+	expect(button.y).toBeGreaterThanOrEqual(text.y + text.height);
+});
+
+test("Pagination: with little room, both buttons fit", async ({ page }) => {
+	const el = await preview(page, "pagination");
+	const canvas = await box(el);
+	for (const name of ["Anterior", "Siguiente"]) {
+		const b = await box(el.getByRole("button", { name }));
+		expect(b.x).toBeGreaterThan(canvas.x);
+		expect(b.x + b.width).toBeLessThan(canvas.x + canvas.width);
+	}
+});
+
+test("FilterPanel: the field is chosen with the keyboard, and Escape closes only the list", async ({
+	page,
+}) => {
+	const el = await preview(page, "filter-panel");
+	await el.getByRole("button", { name: "Añadir filtro" }).click();
+	const field = el.getByRole("button", { name: /Campo del filtro 1/ });
+	await field.focus();
+	await page.keyboard.press("Enter");
+	const list = page.getByRole("listbox");
+	await expect(list).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(list).toBeHidden();
+	await expect(field).toBeFocused();
+	await page.keyboard.press("Enter");
+	await page.keyboard.press("ArrowDown");
+	await page.keyboard.press("Enter");
+	await expect(list).toBeHidden();
+	await expect(field).not.toContainText("Elige");
+});
+
+test("FilterMenu: Escape in the list of a field leaves the menu open", async ({ page }) => {
+	const el = await preview(page, "filter-menu");
+	await el.getByRole("button", { name: "Filtros" }).click();
+	const menu = page.getByRole("dialog", { name: "Filtros" });
+	await menu.getByRole("button", { name: "Añadir filtro" }).click();
+	await menu.getByRole("button", { name: /Campo del filtro 1/ }).click();
+	const list = page.getByRole("listbox");
+	await expect(list).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(list).toBeHidden();
+	await expect(menu).toBeVisible();
+});

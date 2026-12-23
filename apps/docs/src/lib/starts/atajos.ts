@@ -1824,10 +1824,7 @@ export const ATAJOS: Record<string, Shortcut[]> = {
 			label: "Con archivo",
 			props: {
 				type: "file",
-				file: {
-					name: "Presupuesto.pdf",
-					size: "240 KB",
-				},
+				file: "Con archivo",
 			},
 		},
 		{
@@ -2547,10 +2544,7 @@ export const ATAJOS: Record<string, Shortcut[]> = {
 				type: "receipt",
 				title: "Tu último recibo ya está disponible",
 				description: "Descarga el recibo de enero de 2027.",
-				file: {
-					name: "Recibo_enero_2027.pdf",
-					size: "200 KB",
-				},
+				file: "Recibo",
 			},
 		},
 	],
