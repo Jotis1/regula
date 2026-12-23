@@ -413,7 +413,8 @@ export function DatePicker({
 				: { start: null, end: null, time: null };
 		if (fieldProblem) setTouched({ field: true });
 		else setFieldText(undefined);
-		if (sameDay(next.start, applied.start) ? next.time === applied.time : next.start !== applied.start) {
+		const dayChanged = !sameDay(next.start, applied.start) && next.start !== applied.start;
+		if (dayChanged || next.time !== applied.time) {
 			setApplied(next);
 			notify(next);
 		}
