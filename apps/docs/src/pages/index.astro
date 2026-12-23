@@ -1,13 +1,15 @@
 ---
-// Portada (design D4 de redesign-docs-site-v2; lienzo Home, HomeDark y HomeMobile). Las cifras se cuentan en el build
+// Portada. La primera pantalla es la opción A del lienzo «Regula: opciones de portada» (cambio redesign-docs-site):
+// titular centrado sin antetítulo, el buscador como acción principal y componentes vivos alrededor. El resto es de
+// redesign-docs-site-v2 (design D4), sin antetítulos. Las cifras se cuentan en el build
 // desde los paquetes y el catálogo; la instalación sale del README de @jotis-me/react; las cinco reglas, de la guía.
 // Sin cabecera de página ni lateral: lleva su propio titular. Las piezas con estado son islas de `components/home/`.
 import { getCollection } from "astro:content";
 import {
 	AppIcon,
 	appIcons,
-	BackgroundPattern,
 	Button,
+	Container,
 	type IconComponent,
 	Input,
 	Kbd,
@@ -19,7 +21,8 @@ import { colors } from "@jotis-me/tokens";
 import { ArrowRight, BarChart01, Bell01, Calendar, Lock01, SearchLg, Send01, Zap } from "@untitledui/icons";
 import readme from "../../../../packages/react/README.md?raw";
 import { CodeSnippetIsland as CodeSnippet } from "../components/CodeSnippetIsland";
-import { HeroForm } from "../components/HeroForm";
+import { HomeColumn } from "../components/home/HomeColumn";
+import { HomeStage } from "../components/home/HomeStage";
 import { RulesStory } from "../components/home/RulesStory";
 import { RulesStrip } from "../components/home/RulesStrip";
 import { thousands } from "../components/home/story";
@@ -32,10 +35,6 @@ import { installTabs } from "../lib/readme";
 import { ICON_NAMES } from "../lib/untitled";
 
 const components = (await getCollection("components")).length;
-const appGroups = COMPONENT_GROUPS.filter((g) => g.section === "components");
-const streamGroups = COMPONENT_GROUPS.filter((g) => g.section === "stream");
-const appComponents = appGroups.reduce((n, g) => n + g.components.length, 0);
-const streamComponents = components - appComponents;
 const icons = thousands(ICON_NAMES.length);
 const colorTokens = Object.keys(colors).length;
 const rules = (await getCollection("standards")).reduce((n, area) => n + area.data.rules.length, 0);
@@ -63,14 +62,8 @@ const map = [
 	{
 		title: "Componentes",
 		href: "/components/",
-		text: "Botones, formularios, navegación, capas, avisos, datos, gráficas y maquetas.",
-		meta: `${appComponents} de aplicación en ${appGroups.length} grupos.`,
-	},
-	{
-		title: "Stream",
-		href: "/components/stream-alert/",
-		text: "Alertas, escenas, chat y paneles para Twitch. Siempre en oscuro.",
-		meta: `${streamComponents} componentes en ${streamGroups.length} grupos.`,
+		text: "Botones, formularios, navegación, capas, avisos, datos, gráficas, maquetas y lo que sale en un directo.",
+		meta: `${components} componentes en ${COMPONENT_GROUPS.length} grupos.`,
 	},
 	{
 		title: "Iconos",
@@ -78,10 +71,15 @@ const map = [
 		text: "El set de línea de 24 px, con buscador y el código listo para copiar.",
 		meta: `${icons} iconos.`,
 	},
+	{
+		title: "Servidor MCP",
+		href: "/start/mcp/",
+		text: "Para que una IA lea las normas y las fichas en vez de adivinarlas.",
+		meta: "Normas, componentes, tokens e iconos.",
+	},
 ];
 
-const container = "mx-auto w-full max-w-[1280px] px-4 lg:px-8";
-const over = "m-0 text-xs font-semibold text-quaternary";
+const frequent = ["Formularios", "Tablas", "Avisos", "Fechas", "Iconos"];
 // La muestra de las cards del mapa: mismo formato que las capturas del índice (16:10), solo desde `lg`
 const sample =
 	"flex aspect-[16/10] items-center justify-center shadow-[inset_0_-1px_0_var(--border-secondary)]";
@@ -89,69 +87,72 @@ const sample =
 
 <Base title="Regula" wide>
 	<section aria-labelledby="hero-t" class="relative overflow-hidden shadow-[inset_0_-1px_0_var(--border-secondary)]">
-		<div aria-hidden="true" class="pointer-events-none absolute inset-0 flex justify-center">
-			<BackgroundPattern pattern="grid" size="lg" mask="radial-down" width={1440} height={640} />
-		</div>
-		<div
-			class={`relative grid grid-cols-1 items-center gap-10 py-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16 lg:pt-20 lg:pb-22 ${container}`}
+		{/* One or the other by width: each island downloads only its own components */}
+		<div class="hidden xl:block"><HomeStage client:media="(min-width: 80rem)" /></div>
+		<Container
+			className="pointer-events-none relative flex flex-col items-center gap-6 py-12 text-center xl:h-200 xl:justify-center xl:py-0"
 		>
-			<div class="flex min-w-0 flex-col gap-5 lg:gap-6">
-				<div class="flex items-center gap-3">
-					<span aria-hidden="true" class="flex dark:hidden"><AppIcon app="regula" variant="light" size={40} /></span>
-					<span aria-hidden="true" class="hidden dark:flex"><AppIcon app="regula" size={40} /></span>
-					<p class="m-0 text-sm font-medium text-tertiary">El sistema de diseño de la suite jotis.me</p>
-				</div>
-				<h1
-					id="hero-t"
-					class="m-0 max-w-[640px] font-display text-display-md font-semibold tracking-[-0.02em] text-balance text-primary lg:text-display-xl"
+			<h1
+				id="hero-t"
+				class="m-0 font-display text-display-md font-semibold tracking-[-0.02em] text-balance text-primary lg:text-display-xl xl:text-display-2xl"
+			>
+				Busca antes de construir.
+			</h1>
+			<p class="m-0 max-w-140 text-md text-balance text-tertiary lg:text-xl" data-counts>
+				Lo más probable es que ya exista. {components} componentes, {icons} iconos y {rules} normas para las apps de
+				jotis.me.
+			</p>
+			<div class="pointer-events-auto w-full max-w-140">
+				<Input
+					size="lg"
+					aria-label="Buscar en Regula"
+					aria-haspopup="dialog"
+					aria-keyshortcuts="Control+K Meta+K"
+					placeholder="Prueba con «fecha» o «aviso»"
+					readOnly
+					data-open-search
+					icon={SearchLg}
 				>
-					Las reglas de la suite, con el código al lado.
-				</h1>
-				<p class="m-0 max-w-[560px] text-md text-tertiary lg:text-lg" data-counts>
-					{rules} normas, tokens, {icons} iconos y {components} componentes para Vinculum, Pecunia, Emptor, Ornatus y lo
-					que venga. Se consulta con una mano mientras la otra programa.
-				</p>
-				<div class="max-w-[560px]" data-install>
-					<CodeSnippet client:visible tabs={install} lineNumbers={false} />
-				</div>
-				<div class="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center">
-					<Button size="xl" href="/start/install/" iconTrailing={ArrowRight}>Seguir la instalación</Button>
-					<div class="min-w-60 lg:max-w-80 lg:flex-1">
-						<Input
-							size="lg"
-							aria-label="Buscar en Regula"
-							aria-haspopup="dialog"
-							aria-keyshortcuts="Control+K Meta+K"
-							placeholder="Busca lo que te falte"
-							readOnly
-							data-open-search
-							icon={SearchLg}
-						>
-							<Kbd slot="trailing" variant="field">Ctrl K</Kbd>
-						</Input>
-					</div>
-				</div>
+					<Kbd slot="trailing" variant="field">Ctrl K</Kbd>
+				</Input>
 			</div>
-			<figure class="m-0 flex min-w-0 flex-col gap-3">
-				<HeroForm client:visible />
-				<figcaption class="pl-1 text-xs text-quaternary">No es una captura: son los componentes de verdad. Prueba a escribir.</figcaption>
-			</figure>
-		</div>
+			<div class="pointer-events-auto flex flex-wrap items-center justify-center gap-2" data-frequent>
+				<span class="text-sm text-tertiary">Lo que más se busca:</span>
+				{
+					frequent.map((q) => (
+						<Button hierarchy="secondary" size="sm" data-open-search data-query={q.toLowerCase()}>
+							{q}
+						</Button>
+					))
+				}
+			</div>
+		</Container>
+		<Container className="pb-12 xl:hidden"><HomeColumn client:media="(max-width: 79.99rem)" /></Container>
 	</section>
 
-	<div class={`flex flex-col gap-12 pt-10 pb-16 lg:gap-18 lg:pt-16 lg:pb-24 ${container}`}>
-		<section id="reglas" aria-labelledby="reglas-t" class="flex flex-col gap-6">
-			<div class="flex flex-col gap-2">
-				<p class={over}>Cinco reglas, una pantalla</p>
-				<div id="reglas-t"><SectionHeader title="Llega así. En cinco pasos, deja de doler." /></div>
+	<Container className="flex flex-col gap-12 pt-10 pb-16 lg:gap-18 lg:pt-16 lg:pb-24">
+		<section id="instalar" aria-labelledby="instalar-t" class="flex flex-col gap-5">
+			<SectionTitle
+				id="instalar-t"
+				title="Instálalo en un minuto"
+				description="Un paquete para los componentes, otro para los tokens. Next.js o Astro, con Tailwind."
+			/>
+			<div class="flex flex-col gap-4 lg:flex-row lg:items-start">
+				<div class="min-w-0 lg:flex-1" data-install>
+					<CodeSnippet client:visible tabs={install} lineNumbers={false} />
+				</div>
+				<Button size="lg" href="/start/install/" iconTrailing={ArrowRight}>Seguir la instalación</Button>
 			</div>
+		</section>
+
+		<section id="reglas" aria-labelledby="reglas-t" class="flex flex-col gap-6">
+			<div id="reglas-t"><SectionHeader title="Llega así. En cinco pasos, deja de doler." /></div>
 			{/* Una u otra según el ancho: la que no se ve no llega a hidratarse (`client:visible`) */}
 			<div class="hidden lg:block" data-story="steps"><RulesStory client:visible /></div>
 			<div class="lg:hidden" data-story="strip"><RulesStrip client:visible /></div>
 		</section>
 
 		<section id="asi" aria-labelledby="asi-t" class="flex flex-col gap-2">
-			<p class={over}>Así se ve</p>
 			<ThemeCompare client:visible />
 		</section>
 
@@ -171,10 +172,16 @@ const sample =
 									</TransparencyGrid>
 								)}
 								{m.title === "Componentes" && <ShowcaseImage name="Button" slug="button" />}
-								{m.title === "Stream" && <ShowcaseImage name="StreamStatus" slug="stream-status" />}
 								{m.title === "Iconos" && (
 									<TransparencyGrid className={`${sample} gap-4 text-fg-secondary`}>
 										{previewIcons.map((Icon) => <Icon size={24} />)}
+									</TransparencyGrid>
+								)}
+								{m.title === "Servidor MCP" && (
+									<TransparencyGrid className={sample}>
+										<code class="rounded-lg bg-primary px-3 py-2 font-mono text-sm text-secondary shadow-[inset_0_0_0_1px_var(--border-secondary)]">
+											get_standard("CMP-001")
+										</code>
 									</TransparencyGrid>
 								)}
 							</div>
@@ -193,8 +200,7 @@ const sample =
 				{
 					apps.map(({ app, what }) => (
 						<li class="flex items-center gap-3 rounded-xl border border-secondary p-3">
-							<span aria-hidden="true" class="flex lg:hidden"><AppIcon app={app} size={40} /></span>
-							<span aria-hidden="true" class="hidden lg:flex"><AppIcon app={app} size={48} /></span>
+							<span aria-hidden="true" class="flex"><AppIcon app={app} size={48} /></span>
 							<div class="flex min-w-0 flex-col">
 								<p class="m-0 text-sm font-semibold text-primary">{appIcons[app].name}</p>
 								<p class="m-0 text-sm text-tertiary">{what}</p>
@@ -204,14 +210,15 @@ const sample =
 				}
 			</ul>
 		</section>
-	</div>
+	</Container>
 </Base>
 
 <script>
 	// El campo de búsqueda de la portada abre la búsqueda global (SiteSearch escucha este evento): es de solo lectura,
 	// así que escribir en él no hace nada; se abre con el ratón, con Intro y con la barra espaciadora
-	const open = () => window.dispatchEvent(new CustomEvent("regula:search"));
 	for (const field of document.querySelectorAll<HTMLElement>("[data-open-search]")) {
+		// A frequent search opens it with its term already typed
+		const open = () => window.dispatchEvent(new CustomEvent("regula:search", { detail: field.dataset.query }));
 		field.addEventListener("click", open);
 		field.addEventListener("keydown", (e) => {
 			if (e.key !== "Enter" && e.key !== " ") return;
