@@ -22,7 +22,7 @@ export interface VerificationCodeInputProps extends FieldProps {
 	defaultValue?: string;
 	/** Cada cambio, con el código escrito hasta ahora (sin huecos). */
 	onChange?: (code: string) => void;
-	/** Una vez cada vez que se rellenan todas las casillas, con el código completo. */
+	/** Cuando se rellena la última casilla que faltaba, y siempre que se pega o se autocompleta un código entero. */
 	onComplete?: (code: string) => void;
 	/** Disables the control. */
 	disabled?: boolean;
