@@ -360,10 +360,11 @@ rules:
       appliesTo: all
       statement: >-
           Las dependencias salen del registro de npm, nunca de una URL de Git, de un repositorio (`org/repo`) ni de un
-          tarball. Un script que se carga de otro origen lleva `integrity`.
+          tarball. Tampoco en `overrides` ni en el lockfile. Un script que se carga de otro origen lleva `integrity`.
       rationale: >-
           Es nueva en el OWASP Top 10:2025 y entra en tercer lugar. Una dependencia de Git no tiene versión inmutable
-          ni aparece en la auditoría, y un script de otro origen sin `integrity` ejecuta lo que ese origen sirva ese
+          ni aparece en la auditoría. El lockfile guarda la dirección de cada paquete, y Bun descarga lo que diga aunque
+          el `package.json` no cambie. Un script de otro origen sin `integrity` ejecuta lo que ese origen sirva ese
           día. El resto de la categoría ya lo cubren SEC-001, SEC-002, SEC-005, SEC-007 y VER-006.
       examples:
           good:
