@@ -4,6 +4,7 @@ import {
 	agentProblems,
 	codeProblems,
 	dependencyProblems,
+	designProblems,
 	devProblems,
 	docProblems,
 	exceptionProblems,
@@ -288,6 +289,30 @@ describe("check-dev", () => {
 
 		it("does not ask an app for NodeNext", () => {
 			expect(codeProblems(good()).join("\n")).not.toContain("COD-007");
+		});
+	});
+
+	describe("design rules a search can see (TYP-003, COL-001, ICN-006)", () => {
+		const rulesOf = (path: string, text: string) =>
+			designProblems({ path, text }).map((p) => /\((\w+-\d+)\)/.exec(p)?.[1]);
+
+		it("a text size or a colour by hand fails in the web, and only there", () => {
+			const text = '<p class="text-[13px] bg-[#ff0000]">x</p>';
+			expect(rulesOf("apps/docs/src/components/A.astro", text)).toEqual(["TYP-003", "COL-001"]);
+			expect(rulesOf("packages/react/src/components/Avatar.tsx", text)).toEqual([]);
+			expect(
+				rulesOf("apps/docs/src/components/A.astro", '<p class="text-sm text-[0.875em]">x</p>'),
+			).toEqual([]);
+			// The examples of a rule done wrong break it on purpose
+			expect(rulesOf("apps/docs/src/components/standards/visuals/typography.tsx", text)).toEqual([]);
+		});
+
+		it("a line icon above 24 px fails; an app icon or an avatar of that size does not", () => {
+			const head = 'import { File04, Play as Go } from "@untitledui/icons";\n';
+			const path = "packages/react/src/components/Table.tsx";
+			expect(rulesOf(path, `${head}<File04 size={32} />`)).toEqual(["ICN-006"]);
+			expect(rulesOf(path, `${head}<Go className="x" size={28} />`)).toEqual(["ICN-006"]);
+			expect(rulesOf(path, `${head}<File04 size={24} /><AppIcon size={48} />`)).toEqual([]);
 		});
 	});
 

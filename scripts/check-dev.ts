@@ -746,6 +746,50 @@ export function exceptionProblems(repo: Repo, today: string): string[] {
 	return out;
 }
 
+// ── design rules a machine can see ─────────────────────────────────────────────────────────────────────────────────
+
+/** The examples of a rule done wrong, which break it on purpose. */
+const WRONG_ON_PURPOSE = /^apps\/docs\/src\/components\/standards\/visuals\//;
+const HAND_SIZE = /\btext-\[\d[\d.]*(?:px|rem)\]/;
+const HAND_COLOR =
+	/\b(?:bg|text|border|ring|fill|stroke|from|via|to|outline|decoration)-\[#[0-9a-fA-F]{3,8}\]/;
+const LINE_ICONS = /import\s*\{([^}]*)\}\s*from\s*"@untitledui\/icons"/g;
+
+/**
+ * In the web, a text size or a colour written by hand (TYP-003, COL-001); in the web and in the package, a line icon
+ * above 24 px (ICN-006). Only what a search can see: the rest of the design rules are checked in review.
+ */
+export function designProblems(file: SourceFile): string[] {
+	const web = file.path.startsWith("apps/docs/src/");
+	if ((!web && !file.path.startsWith("packages/react/src/")) || WRONG_ON_PURPOSE.test(file.path)) return [];
+	const icons = [...file.text.matchAll(LINE_ICONS)].flatMap((m) =>
+		(m[1] ?? "").split(",").map(
+			(n) =>
+				n
+					.trim()
+					.split(/\s+as\s+/)
+					.pop() ?? "",
+		),
+	);
+	const big = icons.length
+		? new RegExp(`<(${icons.filter(Boolean).join("|")})\\b[^>]*\\bsize=\\{(\\d+)\\}`, "g")
+		: null;
+	const out: string[] = [];
+	file.text.split("\n").forEach((line, i) => {
+		const where = `${file.path}:${i + 1}`;
+		if (web && HAND_SIZE.test(line))
+			out.push(`${where} (TYP-003): a text size written by hand; use a step of the scale`);
+		if (web && HAND_COLOR.test(line))
+			out.push(`${where} (COL-001): a colour written by hand; use a semantic token`);
+		for (const m of big ? line.matchAll(big) : [])
+			if (Number(m[2]) > 24)
+				out.push(
+					`${where} (ICN-006): the line icon \`${m[1]}\` is ${m[2]} px; 24 at most, or a FeaturedIcon`,
+				);
+	});
+	return out;
+}
+
 export function devProblems(repo: Repo, today = new Date().toISOString().slice(0, 10)): string[] {
 	return [
 		...exceptionProblems(repo, today),
@@ -758,6 +802,7 @@ export function devProblems(repo: Repo, today = new Date().toISOString().slice(0
 		...dependencyProblems(repo),
 		...structureProblems(repo),
 		...typographyProblems(repo),
+		...repo.sources.flatMap(designProblems),
 	];
 }
 
