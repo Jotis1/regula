@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 function watch(page: Page) {
 	const scripts: string[] = [];
@@ -12,6 +12,10 @@ function watch(page: Page) {
 	page.on("pageerror", (e) => problems.push(e.message));
 	return { scripts, problems };
 }
+
+// Astro drops `ssr` when the island hydrates: a click before that is lost.
+const hydrated = (inside: Locator) =>
+	expect(inside.locator("xpath=ancestor::astro-island[1]")).not.toHaveAttribute("ssr", /.*/);
 
 test("componentes sin directiva: HTML con su aspecto final y ni un script", async ({ page }) => {
 	const { scripts, problems } = watch(page);
@@ -36,6 +40,7 @@ test("isla con client:load: responde a ratón y teclado", async ({ page }) => {
 	await page.goto("/interactivo/");
 	const group = page.getByRole("group", { name: "Vista" });
 	await expect(group.getByRole("button", { name: "Lista" })).toHaveAttribute("aria-pressed", "true");
+	await hydrated(group);
 	await group.getByRole("button", { name: "Tabla" }).click();
 	await expect(group.getByRole("button", { name: "Tabla" })).toHaveAttribute("aria-pressed", "true");
 	await page.keyboard.press("Shift+Tab");
@@ -46,7 +51,9 @@ test("isla con client:load: responde a ratón y teclado", async ({ page }) => {
 
 test("envoltorio .tsx para pasar funciones a la isla", async ({ page }) => {
 	await page.goto("/interactivo/");
-	await page.getByRole("group", { name: "Periodo" }).getByRole("button", { name: "24 horas" }).click();
+	const group = page.getByRole("group", { name: "Periodo" });
+	await hydrated(group);
+	await group.getByRole("button", { name: "24 horas" }).click();
 	await expect(page.getByTestId("elegido")).toHaveText("Elegido: d");
 });
 
