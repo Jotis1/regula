@@ -22,6 +22,7 @@ import {
 import { type ChartMarkerAt, MarkerLine, MarkerOverlay } from "./chart-marker.js";
 import { ChartTip, useTapOutside } from "./chart-tip.js";
 import { cx } from "./cx.js";
+import { useHiddenSeries } from "./use-hidden-series.js";
 import { useTween } from "./use-tween.js";
 import { useWidth } from "./use-width.js";
 
@@ -110,7 +111,7 @@ export function XYChart({
 
 	const [hover, setHover] = useState<number | null>(null);
 	const [highlight, setHighlight] = useState<number | null>(null);
-	const [hiddenState, setHidden] = useState<number[]>([]);
+	const { hidden, visible, toggle } = useHiddenSeries(series);
 	const [zoom, setZoom] = useState<[number, number] | null>(null);
 	/** El tramo mientras se arrastra: se avisa con `onSelect` al soltar. */
 	const [drag, setDrag] = useState<{ from: number; to: number } | null>(null);
@@ -121,18 +122,14 @@ export function XYChart({
 	const at = (si: number, i: number) => numberAt(series[si]?.data ?? [], i);
 	const names = series.map((s, i) => s.name ?? m.chart.seriesNumber(i + 1));
 	const colors = series.map((s, i) => seriesColor(i, s.color));
-	// Si llegan menos series o menos etiquetas, lo que apuntaba a las que ya no están deja de contar
-	const someVisible = series.some((_, i) => !hiddenState.includes(i));
-	const hidden = someVisible ? hiddenState : [];
-	const visible = series.map((_, i) => i).filter((i) => !hidden.includes(i));
+	// Si llegan menos etiquetas, lo que apuntaba a las que ya no están deja de contar
+	const selected = selection.filter((i) => i >= 0 && i <= last);
 	const [from, to] = zoom && zoom[1] <= last ? zoom : [0, Math.max(0, last)];
 	const zoomed = from > 0 || to < last;
 	const active = live && hover !== null && hover >= from && hover <= to ? hover : null;
 	const total = (i: number) => visible.reduce((sum, si) => sum + at(si, i), 0);
 
-	const chosen = (drag && line ? [drag.from, drag.to] : selection)
-		.filter((i) => i >= 0 && i <= last)
-		.sort(ascending);
+	const chosen = (drag && line ? [drag.from, drag.to] : [...selected]).sort(ascending);
 	const [rangeFrom, rangeTo] = chosen;
 	const range =
 		line && rangeFrom !== undefined && rangeTo !== undefined && rangeFrom !== rangeTo
@@ -195,17 +192,12 @@ export function XYChart({
 	};
 	const pick = (i: number) =>
 		onSelection(
-			selection.includes(i) ? selection.filter((s) => s !== i) : [...selection, i].sort(ascending),
+			selected.includes(i) ? selected.filter((s) => s !== i) : [...selected, i].sort(ascending),
 		);
 	const clear = () => {
 		anchor.current = null;
 		setDrag(null);
-		if (selection.length) onSelection([]);
-	};
-	const toggle = (si: number) => {
-		if (hidden.includes(si)) setHidden(hidden.filter((h) => h !== si));
-		// Siempre queda una serie a la vista
-		else if (visible.length > 1) setHidden([...hidden, si]);
+		if (selected.length) onSelection([]);
 	};
 	useTapOutside(plotRef, live && hover !== null, () => setHover(null));
 
@@ -264,7 +256,7 @@ export function XYChart({
 			e.preventDefault();
 			setHover(current);
 			pick(current);
-		} else if (e.key === "Escape" && (hover !== null || selection.length)) {
+		} else if (e.key === "Escape" && (hover !== null || selected.length)) {
 			e.preventDefault();
 			setHover(null);
 			clear();
@@ -307,7 +299,7 @@ export function XYChart({
 		return labels.map((_, i) => {
 			if (xAt(i) < left - slot || xAt(i) > width + slot) return null;
 			const x0 = xAt(i) - bw / 2;
-			const dim = selection.length && !selection.includes(i) ? 0.3 : 1;
+			const dim = selected.length && !selected.includes(i) ? 0.3 : 1;
 			const v = (si: number) => value(si, i) * shown(si);
 			const up = drawn.reduce((sum, si) => sum + Math.max(0, v(si)), 0);
 			const down = drawn.reduce((sum, si) => sum + Math.min(0, v(si)), 0);

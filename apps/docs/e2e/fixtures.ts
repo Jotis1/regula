@@ -9,7 +9,7 @@
 // One more try for a navigation the runner refused (TST-004). On a slow Windows runner, opening a connection to the
 // local preview fails now and then (1 pass in 18, measured 2026-11-18, with ports and memory to spare). That says
 // nothing about the test, so `page.goto` tries once more and leaves a note in the report. Any other failure counts.
-import { test as base, expect, type Locator } from "@playwright/test";
+import { test as base, expect, type Locator, type Page } from "@playwright/test";
 
 /** Connection errors seen on the runner when asking the local preview for something. Add one only after seeing it there. */
 export const RUNNER_CONNECTION_ERRORS = /net::ERR_(CONNECTION_REFUSED|NO_BUFFER_SPACE)\b/;
@@ -127,3 +127,7 @@ export async function settled(el: Locator) {
 		await Promise.allSettled(moving.map((a) => a.finished));
 	});
 }
+
+/** The text in the clipboard, for `expect.poll`: the click returns before the browser has written it. Windows gives CRLF. */
+export const clipboard = (page: Page) =>
+	page.evaluate(async () => (await navigator.clipboard.readText()).replace(/\r\n/g, "\n"));

@@ -29,6 +29,20 @@ export const numberAt = (data: number[], i: number): number => {
 	return typeof v === "number" && Number.isFinite(v) ? v : 0;
 };
 
+/** Cuántos decimales trae un número. */
+export const decimals = (v: number): number => String(v).split(".")[1]?.length ?? 0;
+
+/** La parte a la que lleva una tecla en una gráfica redonda de `n` partes, dando la vuelta; `undefined` si no es de moverse. */
+export const partForKey = (key: string, current: number, n: number): number | undefined =>
+	({
+		ArrowRight: (current + 1) % n,
+		ArrowDown: (current + 1) % n,
+		ArrowLeft: (current - 1 + n) % n,
+		ArrowUp: (current - 1 + n) % n,
+		Home: 0,
+		End: n - 1,
+	})[key];
+
 /**
  * Cómo se escriben los números: una función, u opciones de `Intl.NumberFormat`. El objeto es el que sirve desde una
  * página de servidor de Next.js o en una isla de Astro, porque una función no puede viajar al navegador.

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { Page } from "@playwright/test";
 // biome-ignore lint/performance/noNamespaceImport: iterates over every export of the module
 import * as flags from "@untitledui/country-flags";
-import { expect, hydrated, test } from "./fixtures";
+import { clipboard, expect, hydrated, test } from "./fixtures";
 
 // Las galerías de banderas, pagos, archivos y cursores son la misma isla (`AssetGallery`) que la de iconos.
 const dist = (dir: string) => join(import.meta.dirname, "../../../packages/assets/dist", dir);
@@ -108,7 +108,7 @@ test("banderas: buscar «españa», elegirla y ver su código; se copia el nombr
 	// La bandera en círculo, en varios tamaños
 	await expect(panel.getByRole("list", { name: "Tamaños" }).locator("img")).toHaveCount(4);
 	await panel.getByRole("button", { name: "Copiar nombre" }).click();
-	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("es");
+	await expect.poll(() => clipboard(page)).toBe("es");
 });
 
 test("banderas: se buscan también por su código y sin tildes", async ({ page }) => {

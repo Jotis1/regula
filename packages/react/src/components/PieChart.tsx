@@ -1,7 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { type ChartFormat, chartFormatter, chartPercent, numberAt, seriesColor } from "../internal/chart.js";
+import {
+	type ChartFormat,
+	chartFormatter,
+	chartPercent,
+	decimals,
+	numberAt,
+	seriesColor,
+} from "../internal/chart.js";
 import { RoundChart } from "../internal/round-chart.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { useTween } from "../internal/use-tween.js";
@@ -54,7 +61,6 @@ export interface PieChartProps {
 }
 
 const TURN = 2 * Math.PI;
-const decimals = (v: number) => String(v).split(".")[1]?.length ?? 0;
 
 /** Gráfica circular o de dónut para el reparto de un total. Cada porción se mira al pasar y se fija al pulsar. */
 export function PieChart({

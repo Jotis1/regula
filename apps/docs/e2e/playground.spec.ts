@@ -5,7 +5,7 @@
 import type { Locator, Page } from "@playwright/test";
 import { slugOf } from "../src/lib/catalog";
 import { STARTS } from "../src/lib/playground";
-import { expect, hydrated, RUNNER_CONNECTION_ERRORS, settled, test } from "./fixtures";
+import { clipboard, expect, hydrated, RUNNER_CONNECTION_ERRORS, settled, test } from "./fixtures";
 
 /** La sección del ejemplo, con su isla ya hidratada. */
 async function example(page: Page, path: string): Promise<Locator> {
@@ -120,9 +120,9 @@ test("el código copiado del playground es el que se ve e importa de @jotis-me/r
 	const pg = await example(page, "/components/badge/");
 	await choose(pg, "type", "modern");
 	await pg.getByRole("button", { name: /copiar/i }).click();
-	// El portapapeles de Windows devuelve los saltos como \r\n
-	const copied = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n");
-	expect(copied).toBe('import { Badge } from "@jotis-me/react";\n\n<Badge type="modern">Pagado</Badge>');
+	await expect
+		.poll(() => clipboard(page))
+		.toBe('import { Badge } from "@jotis-me/react";\n\n<Badge type="modern">Pagado</Badge>');
 });
 
 test("tres zonas: la cabecera arriba, el lienzo y el código a la izquierda y el inspector, de 368 px, a la derecha", async ({
@@ -372,9 +372,8 @@ test("En móvil: a 390 px el lienzo sigue a la vista, los grupos van en una colu
 	await expect(bar).toContainText("1 cambio");
 	await bar.getByRole("button", { name: "Copiar código" }).click();
 	await expect(bar.getByRole("button", { name: "Copiado" })).toBeVisible();
-	const copied = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n");
-	expect(copied).toContain('import { Input } from "@jotis-me/react";');
-	expect(copied).toContain('size="lg"');
+	await expect.poll(() => clipboard(page)).toContain('import { Input } from "@jotis-me/react";');
+	await expect.poll(() => clipboard(page)).toContain('size="lg"');
 	await bar.getByRole("button", { name: "Restablecer", exact: true }).click();
 	await expect(bar).toContainText("Sin cambios");
 	await expect(bar.getByRole("button", { name: "Restablecer", exact: true })).toBeDisabled();
@@ -393,10 +392,11 @@ test("en móvil la barra copia la versión que se ve: con la pestaña Astro, la 
 	await expect(code(pg)).toContainText('<Button hierarchy="link-gray">Nuevo gasto</Button>');
 	await pg.getByRole("tab", { name: "Astro" }).click();
 	await pg.locator("[data-playground-bar]").getByRole("button", { name: "Copiar código" }).click();
-	const copied = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n");
-	expect(copied).toBe(
-		'---\nimport { Button } from "@jotis-me/react";\n---\n\n<Button hierarchy="link-gray">Nuevo gasto</Button>',
-	);
+	await expect
+		.poll(() => clipboard(page))
+		.toBe(
+			'---\nimport { Button } from "@jotis-me/react";\n---\n\n<Button hierarchy="link-gray">Nuevo gasto</Button>',
+		);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 

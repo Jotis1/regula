@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
 	ActivityGauge,
 	BarChart,
+	type ChartSeries,
 	es,
 	LineChart,
 	PieChart,
@@ -211,6 +212,66 @@ describe("leyenda", () => {
 		await userEvent.click(screen.getByRole("button", { name: "Ocio" }));
 		expect(screen.getByRole("button", { name: "Ocio" }).getAttribute("aria-pressed")).toBe("true");
 	});
+
+	const pressed = () =>
+		[...document.querySelectorAll("li button[aria-pressed]")].map(
+			(b) => `${b.textContent}:${b.getAttribute("aria-pressed")}`,
+		);
+	const all = ["Hogar", "Ocio", "Viajes"];
+
+	it.each([
+		["BarChart", (s: ChartSeries[]) => <BarChart labels={labels} series={s} />],
+		["RadarChart", (s: ChartSeries[]) => <RadarChart axes={labels} series={s} />],
+	])("%s: lo oculto sigue a su serie cuando llegan otras", async (_name, chart) => {
+		const make = (names: string[]) => chart(names.map((name) => ({ name, data: [1, 2, 3, 4] })));
+		const { rerender } = render(make(all));
+		await userEvent.click(screen.getByRole("button", { name: "Ocio" }));
+		rerender(make(["Ocio", "Viajes"]));
+		expect(pressed()).toEqual(["Ocio:false", "Viajes:true"]);
+		// Si solo queda lo oculto, se ve, y se puede volver a ocultar cuando hay más
+		rerender(make(["Ocio"]));
+		rerender(make(all));
+		expect(pressed()).toEqual(["Hogar:true", "Ocio:false", "Viajes:true"]);
+		// Ocultar otra mientras falta no la olvida
+		rerender(make(["Hogar", "Viajes"]));
+		await userEvent.click(screen.getByRole("button", { name: "Hogar" }));
+		rerender(make(all));
+		expect(pressed()).toEqual(["Hogar:false", "Ocio:false", "Viajes:true"]);
+	});
+
+	it("sin nombre o con uno repetido, cada serie se oculta por su cuenta", async () => {
+		render(
+			<BarChart
+				labels={labels}
+				series={[{ name: "A", data: [1] }, { name: "A", data: [2] }, { data: [3] }]}
+				legend
+			/>,
+		);
+		await userEvent.click(screen.getAllByRole("button", { name: "A" })[1] as HTMLElement);
+		expect(pressed()).toEqual(["A:true", "A:false", "Serie 3:true"]);
+	});
+});
+
+describe("selección al cambiar de datos", () => {
+	it("una barra que ya no existe no atenúa las demás ni sale en onSelect", async () => {
+		const onSelect = vi.fn();
+		const chart = (n: number) => (
+			<BarChart labels={labels.slice(0, n)} series={series} defaultSelected={[3]} onSelect={onSelect} />
+		);
+		const { container, rerender } = render(chart(4));
+		const opacities = () =>
+			new Set(
+				[...container.querySelectorAll("[data-bar] path[opacity]")].map((p) =>
+					p.getAttribute("opacity"),
+				),
+			);
+		expect(opacities()).toEqual(new Set(["0.3", "1"]));
+		rerender(chart(2));
+		expect(opacities()).toEqual(new Set(["1"]));
+		plot().focus();
+		await userEvent.keyboard("{Home}{Enter}");
+		expect(onSelect).toHaveBeenLastCalledWith([0]);
+	});
 });
 
 describe("animación", () => {
@@ -292,6 +353,29 @@ describe("dibujo", () => {
 });
 
 describe("datos y formato", () => {
+	it("ActivityGauge: un valor que no es un número sale como cero, también con format", () => {
+		const { container } = render(
+			<ActivityGauge data={[{ name: "A", value: Number.NaN }]} format={{}} legend="right" />,
+		);
+		expect(container.textContent).not.toContain("NaN");
+		expect(container.querySelector("td")?.textContent).toBe("0");
+	});
+
+	it("RadarChart: con max a cero, la misma escala que sin max y sin claves repetidas", () => {
+		const error = vi.spyOn(console, "error").mockImplementation(() => {});
+		const scale = (max?: number) => {
+			const { container, unmount } = render(
+				<RadarChart axes={labels} max={max} series={[{ data: [0, 0, 0, 0] }]} />,
+			);
+			const texts = [...container.querySelectorAll("[data-scale]")].map((t) => t.textContent);
+			unmount();
+			return texts;
+		};
+		expect(scale(0)).toEqual(scale());
+		expect(error).not.toHaveBeenCalled();
+		error.mockRestore();
+	});
+
 	it("sin format, los separadores del idioma del catálogo", () => {
 		const cell = (locale: string) => {
 			const { container, unmount } = render(

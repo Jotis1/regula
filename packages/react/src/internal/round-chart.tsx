@@ -3,7 +3,7 @@
 // Lo común de `PieChart` y `ActivityGauge`: el dibujo redondo, su centro y la lista de valores, que se resaltan a la vez.
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useRef, useState } from "react";
 import { useMessages } from "../components/RegulaMessages.js";
-import { ChartTable } from "./chart.js";
+import { ChartTable, partForKey } from "./chart.js";
 import { ChartTip } from "./chart-tip.js";
 import { cx } from "./cx.js";
 import { useWidth } from "./use-width.js";
@@ -76,16 +76,8 @@ export function RoundChart({
 		return partAt((e.clientX - box.left) * k - size / 2, (e.clientY - box.top) * k - size / 2);
 	};
 	const onKeyDown = (e: KeyboardEvent) => {
-		const n = parts.length;
 		const current = active ?? 0;
-		const next = {
-			ArrowRight: (current + 1) % n,
-			ArrowDown: (current + 1) % n,
-			ArrowLeft: (current - 1 + n) % n,
-			ArrowUp: (current - 1 + n) % n,
-			Home: 0,
-			End: n - 1,
-		}[e.key];
+		const next = partForKey(e.key, current, parts.length);
 		if (next !== undefined) setHover(next);
 		else if (e.key === "Enter" || e.key === " ") pick(current);
 		else if (e.key === "Escape" && (hover !== null || chosen !== null)) pick(-1);

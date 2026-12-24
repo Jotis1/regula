@@ -40,7 +40,7 @@ export interface ToastProviderProps {
 }
 
 interface Toast {
-	/** Lo que devuelve `notify` y recibe `dismiss`. */
+	/** Lo que devuelve `show` y recibe `dismiss`. */
 	id: string;
 	/** El aviso, tal como llegó. */
 	props: NotificationProps;
