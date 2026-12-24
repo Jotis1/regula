@@ -110,11 +110,14 @@ export function jumps(recordings: Recording[]): string[] {
 			const seen = samples.filter((s) => s !== null);
 			const values = seen.map((s) => s[key]);
 			const change = (i: number) => Math.abs((values[i] ?? 0) - (values[i - 1] ?? 0));
-			let last = values.length - 1;
+			// The tail of the curve moves too little to judge a step, but its time counts
+			let end = values.length - 1;
+			while (end > 0 && change(end) === 0) end--;
+			let last = end;
 			while (last > 0 && change(last) < 0.01) last--;
 			if (last < 1) continue;
 			const step = change(last);
-			const dt = until(last, seen) - (seen[last - 1]?.t ?? 0);
+			const dt = until(end, seen) - (seen[last - 1]?.t ?? 0);
 			const max = allowed(Math.max(...values) - Math.min(...values), dt, floor);
 			if (step > max)
 				out.push(
