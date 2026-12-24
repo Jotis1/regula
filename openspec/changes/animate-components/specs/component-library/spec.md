@@ -61,11 +61,15 @@ En `Checkbox`, `Radio`, `RadioGroup` y `MultiSelect`, la marca SHALL dibujarse o
 - **THEN** la capa se queda abierta con el foco dentro
 
 ### Requirement: Paneles que salen de su botón
-Los paneles flotantes de `Dropdown`, `Select`, `DatePicker`, `MultiSelect`, `ContextMenu` y los demás componentes con la misma capa SHALL crecer desde quien los abre en 160 ms y encoger hacia él al cerrarse. Las opciones SHALL poder elegirse desde el primer momento, con puntero y con teclado.
+Los paneles flotantes de `Dropdown`, `Select`, `DatePicker`, `MultiSelect`, `ContextMenu` y los demás componentes con la misma capa SHALL aparecer desplazándose desde quien los abre en 160 ms y volver hacia él al cerrarse, sin cambiar de tamaño. Las opciones SHALL poder elegirse desde el primer momento, con puntero y con teclado.
 
 #### Scenario: Panel hacia arriba
 - **WHEN** un `Select` se abre hacia arriba por falta de sitio
-- **THEN** el panel crece desde su borde inferior
+- **THEN** el panel aparece subiendo desde quien lo abre
+
+#### Scenario: Lista larga con una opción elegida al final
+- **WHEN** se abre un campo cuya opción elegida no cabe a la vista
+- **THEN** la lista se abre con esa opción visible, la página no se desplaza y la lista sigue abierta
 
 #### Scenario: Elegir con teclado sin esperar
 - **WHEN** se abre un `Dropdown` con Enter y se pulsa enseguida flecha abajo y Enter

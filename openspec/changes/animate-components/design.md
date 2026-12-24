@@ -50,17 +50,20 @@ Ancho, margen y posición del tirador comparten duración y curva. El estirado u
 
 Al marcar, el check se dibuja con `stroke-dashoffset`. Al desmarcar se funde entero, a la vez que el fondo: si se borra trazo a trazo, la punta redonda deja un punto que desaparece de golpe. El punto de los radios crece y se funde. `RadioGroup` y `MultiSelect` ocultan ahora la marca con `display: none`; pasan a opacidad, sin mover la línea base.
 
-### D6. El indicador es de React Aria
+### D6. Un indicador propio
 
-`Tabs` usa `SelectionIndicator`. `ButtonGroup` y las `Tabs` con enlaces usan `SharedElement`, que es la misma pieza sin colección. Son interrumpibles y no necesitan medir ni escuchar cambios de tamaño: al terminar, el indicador está colocado dentro de su opción. Si `ButtonGroup` crece más de 3 kB, se escribe a mano.
+`Tabs` y `ButtonGroup` comparten una pieza interna que, al elegir, desliza la marca desde donde se veía con `element.animate`. Es interrumpible y no escucha cambios de tamaño: al terminar, está colocada dentro de su opción. Se descartaron `SelectionIndicator` y `SharedElement` de React Aria: llaman a `getAnimations`, que no existe en jsdom, y romperían los tests de las apps.
+
+En las `Tabs` con enlaces, todos llevan su marca y el CSS enseña la del que tiene `aria-current`. Así la marca sigue también a un script que mueve ese atributo en una página estática, como el índice de las normas.
 
 ### D7. Abrir y cerrar
 
 - **`Modal` y `Slideout`:** `Layer` recibe `open` y React Aria retiene la capa hasta que acaba la salida. El fondo y el panel comparten duración, porque React Aria mira la animación del fondo y no la de sus hijos. Durante la salida, la capa no recibe el puntero.
 - **Contenido al salir:** se conserva el último contenido que se vio abierto. Si no, `open={!!gasto} title={gasto?.nombre}` se vería vacío mientras se va.
-- **Paneles flotantes:** escalan del 96 al 100 % con el origen en `--trigger-anchor-point`, así que crecen desde su botón también cuando se abren hacia arriba.
-- **`Accordion`:** el alto va con `grid-template-rows` de `0fr` a `1fr`. El margen va dentro de lo que se pliega: fuera, quedaría un resto que desaparece de golpe. Cerrado lleva `visibility: hidden`, que lo saca del foco y del lector.
-- **`Disclosure` y submenús nativos de `SidebarNav`:** siguen siendo `<details>` sin JavaScript. Se pliegan como `Accordion`, con `@starting-style` al abrir y `::details-content` con `content-visibility` en `allow-discrete` al cerrar. Probado el 2026-12-24 en Chromium 161, Firefox 162 y WebKit 27. Un navegador sin `::details-content` los cierra de golpe, como ahora. Los submenús con botón usan lo mismo que `Accordion`.
+- **El foco al cerrar:** medido, React Aria lo devuelve al desmontar la capa, cuando acaba la salida. El desplazamiento y los clics vuelven al empezar. Las capas y los paneles devuelven el foco ellos mismos en cuanto empieza la salida. En Safari, un botón pulsado con el ratón no tiene el foco: ahí se suelta. `contained` no se anima.
+- **Paneles flotantes:** se desplazan 4 px desde su botón mientras aparecen, sin cambiar de tamaño. La propuesta los hacía crecer del 96 al 100 %. Al aplicarla, una lista larga con la opción elegida lejos se cerraba sola: React Aria mide las opciones para dejarla a la vista, con el panel encogido la cuenta no cuadraba y desplazaba la página, que cierra la lista.
+- **`Accordion`:** el alto va con `grid-template-rows` de `0fr` a `1fr`. El margen va dentro de lo que se pliega: fuera, quedaría un resto que desaparece de golpe. Cerrado lleva `inert`, que lo saca del foco y del lector desde que empieza a cerrarse, y `aria-hidden`, para los tests en jsdom, que no entiende `inert`.
+- **`Disclosure` y submenús nativos de `SidebarNav`:** siguen siendo `<details>` sin JavaScript. Se pliegan como `Accordion`, con `@starting-style` al abrir y `::details-content` con `content-visibility` en `allow-discrete` al cerrar. Probado el 2026-12-24 en Chromium 161, Firefox 162 y WebKit 27. Un navegador sin `::details-content` los cierra de golpe, como ahora. Los submenús con botón, y los de `MarketingNav` en móvil, usan lo mismo que `Accordion`.
 - **`CommandMenu`:** entra y sale en 160 ms con el fondo. El foco está en el buscador desde el primer momento, así que se puede escribir sin esperar.
 - **`Tooltip`:** se funde en 100 ms, sin desplazarse, después de la espera de 300 ms que ya tiene. Al pasar de un disparador a otro con uno ya abierto, el cambio es inmediato.
 - **`ToastProvider`:** el aviso pasa a «saliendo», se pliega con su separación dentro y se quita cuando acaban sus animaciones, no con un temporizador. Los que están saliendo no cuentan para el máximo de cinco. Una `Notification` suelta no anima su salida, porque la monta y la desmonta la app.
