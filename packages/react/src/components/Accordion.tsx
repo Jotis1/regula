@@ -1,8 +1,9 @@
 "use client";
 
-import { MinusCircle, PlusCircle } from "@untitledui/icons";
+import { MinusCircle } from "@untitledui/icons";
 import { type KeyboardEvent, type ReactNode, useId, useRef } from "react";
 import { cx } from "../internal/cx.js";
+import { FOLD, FOLD_INNER, FOLD_INNER_OPEN, FOLD_OPEN, folded } from "../internal/motion.js";
 import { useControllable } from "../internal/use-controllable.js";
 
 export interface AccordionItem {
@@ -89,8 +90,18 @@ export function Accordion({
 				const isOpen = open.includes(key);
 				const id = `${base}-${i}`;
 				const icon = (
-					<span aria-hidden="true" className={cx("flex shrink-0 text-fg-quaternary", Plus)}>
-						{isOpen ? <MinusCircle size={24} /> : <PlusCircle size={24} />}
+					<span
+						aria-hidden="true"
+						className={cx("relative flex shrink-0 text-fg-quaternary", Plus)}
+					>
+						<MinusCircle size={24} />
+						{/* El palo del más, que se encoge al abrir */}
+						<span
+							className={cx(
+								"absolute top-[7px] left-[11px] h-2.5 w-0.5 rounded-full bg-current motion-safe:transition-[scale] motion-safe:duration-260 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
+								isOpen && "scale-y-0",
+							)}
+						/>
 					</span>
 				);
 				return (
@@ -121,13 +132,20 @@ export function Accordion({
 						<section
 							id={`${id}-panel`}
 							aria-labelledby={`${id}-button`}
-							hidden={!isOpen}
-							className={cx(
-								"mt-2 text-md text-tertiary",
-								iconPosition === "left" ? "pl-12" : "pr-12",
-							)}
+							{...folded(isOpen)}
+							className={cx(FOLD, isOpen && FOLD_OPEN)}
 						>
-							{item.content}
+							<div className={cx(FOLD_INNER, isOpen && FOLD_INNER_OPEN)}>
+								{/* El margen, dentro de lo que se pliega: fuera quedaría un resto que desaparece de golpe */}
+								<div
+									className={cx(
+										"pt-2 text-md text-tertiary",
+										iconPosition === "left" ? "pl-12" : "pr-12",
+									)}
+								>
+									{item.content}
+								</div>
+							</div>
 						</section>
 					</div>
 				);
