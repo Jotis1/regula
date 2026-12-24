@@ -1,6 +1,7 @@
 import { XClose } from "@untitledui/icons";
 import type { ButtonHTMLAttributes } from "react";
 import { cx } from "../internal/cx.js";
+import { PRESS } from "../internal/motion.js";
 import { es } from "../messages/es.js";
 
 export interface CloseButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
@@ -32,11 +33,11 @@ export function CloseButton({
 			aria-label={label}
 			{...rest}
 			className={cx(
-				"inline-flex",
+				"relative inline-flex",
 				sizes[size].box,
 				"shrink-0 cursor-pointer items-center justify-center rounded-lg bg-transparent p-2",
 				onDark ? "text-fg-white/70" : "text-fg-quaternary",
-				"transition-colors duration-100",
+				PRESS,
 				onDark
 					? "hover:bg-fg-white/20 hover:text-fg-white"
 					: "hover:bg-primary_hover hover:text-fg-quaternary_hover",

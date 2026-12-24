@@ -4,6 +4,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactElement } from "r
 import type { BubbleSide } from "../internal/bubble.js";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { PRESS } from "../internal/motion.js";
 import { Tooltip } from "./Tooltip.js";
 
 export type ButtonUtilityHierarchy = "secondary" | "tertiary";
@@ -52,7 +53,7 @@ type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "classN
 export type ButtonUtilityProps = Base & (AsButton | AsLink);
 
 const BASE =
-	"relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-1.5 text-fg-quaternary no-underline transition-colors duration-100 ease-linear focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 not-disabled:not-aria-disabled:hover:bg-primary_hover not-disabled:not-aria-disabled:hover:text-fg-quaternary_hover";
+	"relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-1.5 text-fg-quaternary no-underline focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 not-disabled:not-aria-disabled:hover:bg-primary_hover not-disabled:not-aria-disabled:hover:text-fg-quaternary_hover";
 
 const HIERARCHY: Record<ButtonUtilityHierarchy, string> = {
 	// Borde de 1px como sombra interior, como `Button` secundario: no suma al tamaño
@@ -75,7 +76,7 @@ export function ButtonUtility({
 	className,
 	...rest
 }: ButtonUtilityProps) {
-	const classes = cx(BASE, HIERARCHY[hierarchy], className);
+	const classes = cx(BASE, PRESS, HIERARCHY[hierarchy], className);
 	const glyph = iconSlot(icon, size === "xs" ? 16 : 20);
 	let control: ReactElement;
 	let inactive: boolean;
