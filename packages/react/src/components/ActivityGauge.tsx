@@ -1,19 +1,23 @@
+"use client";
+
 import type { ReactNode } from "react";
-import { ChartTable } from "../internal/chart.js";
+import { type ChartFormat, chartFormatter, chartPercent, numberAt, seriesColor } from "../internal/chart.js";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
-import { ChartLegend } from "./ChartLegend.js";
+import { RoundChart } from "../internal/round-chart.js";
+import { useControllable } from "../internal/use-controllable.js";
+import { useTween } from "../internal/use-tween.js";
+import { useMessages } from "./RegulaMessages.js";
 
 export type ActivityGaugeSize = "xs" | "sm" | "md" | "lg";
 
 export interface ActivityGaugeRing {
-	/** Nombre en la leyenda y en la tabla para lectores. */
+	/** Nombre en la leyenda, en el centro al mirar el anillo y en la tabla para lectores. */
 	name: string;
 	/** How much of the ring is filled, up to `max`. */
 	value: number;
 	/** El total del anillo. @default 100 */
 	max?: number;
-	/** Color propio (cualquier color CSS). Por defecto, la marca en tres tonos, de fuera adentro. */
+	/** Color propio (cualquier color CSS). Por defecto, la paleta de series en orden, de fuera adentro. */
 	color?: string;
 }
 
@@ -30,12 +34,26 @@ export interface ActivityGaugeProps {
 	/** Cifra del centro: «1.000». */
 	value?: ReactNode;
 	/**
-	 * Leyenda: `"bottom"` debajo, `"right"` en columna a la derecha, `false` ninguna.
+	 * Lista con el valor de cada anillo: `"bottom"` debajo, `"right"` a la derecha, `false` ninguna.
 	 * @default false
 	 */
 	legend?: false | "bottom" | "right";
-	/** Formato del valor de cada anillo en la tabla para lectores. Por defecto, el porcentaje: «72 %». */
-	format?: (value: number, max: number) => string;
+	/**
+	 * Cómo se escribe el valor de cada anillo: opciones de `Intl.NumberFormat` (desde el servidor o en una isla) o una
+	 * función. Por defecto, solo el porcentaje: «72 %».
+	 */
+	format?: ((value: number, max: number) => string) | Intl.NumberFormatOptions;
+	/** Posición del anillo fijo, si la lleva el padre; `null`, ninguno. */
+	selected?: number | null;
+	/** Anillo fijo al empezar. */
+	defaultSelected?: number | null;
+	/** Al fijar un anillo o soltarlo, con su posición o `null`. */
+	onSelect?: (selected: number | null) => void;
+	/**
+	 * Con `false` es solo un dibujo: no se recorre, no se selecciona y nada recibe el foco. Para maquetas y papel.
+	 * @default true
+	 */
+	interactive?: boolean;
 	/** Qué cuenta la gráfica, para lectores de pantalla. @default "Gráfica de actividad" */
 	"aria-label"?: string;
 	/** Cabeceras de la tabla de valores para lectores de pantalla, para sustituirlas. */
@@ -63,14 +81,10 @@ const VALUE: Record<ActivityGaugeSize, string> = {
 	md: "font-display text-display-sm",
 	lg: "font-display text-display-md tracking-[-0.02em]",
 };
-const RINGS = ["var(--utility-brand-700)", "var(--utility-brand-600)", "var(--utility-brand-400)"] as const;
-const ringColor = (i: number, color?: string) => color ?? RINGS[i % RINGS.length];
-
-const percent = (v: number, max: number) => `${Math.round((v / (max || 1)) * 100)} %`;
 
 /**
- * Anillos de actividad (Figma `Activity gauge`, `1078:155`): hasta tres anillos concéntricos con su avance, una cifra en
- * el centro y la leyenda debajo o a la derecha. Es una imagen con nombre y lleva sus valores en una tabla para lectores.
+ * Anillos de actividad (Figma `Activity gauge`, `1078:155`): hasta tres anillos concéntricos con su avance y una cifra
+ * en el centro, que pasa a ser la del anillo que se mira. Lleva sus valores en una tabla para lectores.
  */
 export function ActivityGauge({
 	data,
@@ -78,83 +92,91 @@ export function ActivityGauge({
 	label,
 	value,
 	legend = false,
-	format = percent,
+	format,
 	labels,
+	selected,
+	defaultSelected = null,
+	onSelect,
+	interactive = true,
 	className,
 	...rest
 }: ActivityGaugeProps) {
+	const m = useMessages();
+	const [chosen, setChosen] = useControllable(selected, defaultSelected, onSelect);
 	const { box, r: radii, w } = GEO[size];
 	const c = box / 2;
-	const name = rest["aria-label"] ?? es.chart.activity;
 	const rings = data.slice(0, 3);
+	const ratio = (ring: ActivityGaugeRing) => numberAt([ring.value], 0) / (ring.max || 100);
+	const { fill } = useTween({ fill: rings.map((ring) => Math.max(0, Math.min(1, ratio(ring)))) });
+	const write =
+		format === undefined || format === null
+			? null
+			: typeof format === "function"
+				? format
+				: chartFormatter(format as ChartFormat, m.locale);
+	const parts = rings.map((ring, i) => ({
+		name: ring.name,
+		color: seriesColor(i, ring.color),
+		value: write?.(ring.value, ring.max ?? 100),
+		percent: chartPercent(ratio(ring), m.locale),
+	}));
+	const text = (small: ReactNode, big: ReactNode) => (
+		<>
+			{small ? <span className={cx("font-medium text-tertiary", LABEL[size])}>{small}</span> : null}
+			{big ? <span className={cx("font-semibold text-primary", VALUE[size])}>{big}</span> : null}
+		</>
+	);
 	return (
-		<figure
-			className={cx(
-				"m-0 inline-flex gap-4 font-body",
-				legend === "right" ? "flex-row items-start" : "flex-col items-center",
-				className,
-			)}
+		<RoundChart
+			name={rest["aria-label"] ?? m.chart.activity}
+			size={box}
+			parts={parts}
+			columns={[labels?.series ?? m.chart.series, labels?.value ?? m.chart.value]}
+			cells={parts.map((p) => p.value ?? p.percent)}
+			legend={legend}
+			interactive={interactive}
+			selected={chosen}
+			onSelect={setChosen}
+			partAt={(x, y) => {
+				const distance = Math.hypot(x, y);
+				return radii.slice(0, rings.length).findIndex((r) => Math.abs(distance - r) <= w / 2 + 2);
+			}}
+			center={text(label, value)}
+			detail={(p) => text(p.name, p.value ?? p.percent)}
+			className={className}
 		>
-			<div className="relative shrink-0" style={{ width: box, height: box }}>
-				<svg width={box} height={box} viewBox={`0 0 ${box} ${box}`} role="img" aria-label={name}>
-					{rings.map((ring, i) => {
-						const r = radii[i] ?? 0;
-						const length = 2 * Math.PI * r;
-						const frac = Math.max(0, Math.min(1, ring.value / (ring.max ?? 100)));
-						return (
+			{(active) =>
+				rings.map((ring, i) => {
+					const r = radii[i] ?? 0;
+					const length = 2 * Math.PI * r;
+					const part = fill[i] ?? 0;
+					const color = seriesColor(i, ring.color);
+					return (
+						<g
 							// biome-ignore lint/suspicious/noArrayIndexKey: un anillo por posición, de fuera adentro
-							<g key={i} data-ring={i}>
+							key={i}
+							data-ring={i}
+							fill="none"
+							stroke={color}
+							strokeWidth={active === i ? w + 2 : w}
+							opacity={active === null || active === i ? 1 : 0.3}
+						>
+							{/* La pista, del mismo color: se sabe de qué anillo es aunque esté vacío */}
+							<circle cx={c} cy={c} r={r} opacity={0.14} />
+							{part > 0 ? (
 								<circle
 									cx={c}
 									cy={c}
 									r={r}
-									fill="none"
-									stroke="var(--bg-tertiary)"
-									strokeWidth={w}
+									strokeLinecap="round"
+									strokeDasharray={`${(part * length).toFixed(2)} ${length.toFixed(2)}`}
+									transform={`rotate(-90 ${c} ${c})`}
 								/>
-								{frac > 0 ? (
-									<circle
-										cx={c}
-										cy={c}
-										r={r}
-										fill="none"
-										stroke={ringColor(i, ring.color)}
-										strokeWidth={w}
-										strokeLinecap="round"
-										strokeDasharray={`${(frac * length).toFixed(2)} ${length.toFixed(2)}`}
-										transform={`rotate(-90 ${c} ${c})`}
-									/>
-								) : null}
-							</g>
-						);
-					})}
-				</svg>
-				{label || value ? (
-					<div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-						{label ? (
-							<span className={cx("font-medium text-tertiary", LABEL[size])}>{label}</span>
-						) : null}
-						{value ? (
-							<span className={cx("font-semibold text-primary", VALUE[size])}>{value}</span>
-						) : null}
-					</div>
-				) : null}
-			</div>
-			{legend ? (
-				<ChartLegend
-					vertical={legend === "right"}
-					series={rings.map((ring, i) => ({ name: ring.name, color: ringColor(i, ring.color) }))}
-					className={legend === "bottom" ? "justify-center" : undefined}
-				/>
-			) : null}
-			<ChartTable
-				caption={name}
-				columns={[labels?.series ?? es.chart.series, labels?.value ?? es.chart.value]}
-				rows={rings.map((ring) => ({
-					label: ring.name,
-					values: [format(ring.value, ring.max ?? 100)],
-				}))}
-			/>
-		</figure>
+							) : null}
+						</g>
+					);
+				})
+			}
+		</RoundChart>
 	);
 }

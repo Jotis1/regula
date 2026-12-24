@@ -1,18 +1,23 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { BarChart, ChartLegend, formatNumber, LineChart, PieChart } from "../src/index.js";
+import {
+	ActivityGauge,
+	BarChart,
+	ChartLegend,
+	formatNumber,
+	LineChart,
+	PieChart,
+	RadarChart,
+} from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const PALETTE = [
 	"var(--utility-brand-600)",
-	"var(--utility-brand-400)",
-	"var(--utility-brand-200)",
-	"var(--utility-sky-500)",
 	"var(--utility-pink-500)",
-	"var(--utility-neutral-400)",
+	"var(--utility-sky-500)",
+	"var(--utility-orange-500)",
+	"var(--utility-purple-400)",
 ];
 const labels = ["Ago", "Sep", "Oct"];
 const three = [
@@ -25,9 +30,19 @@ const dots = (c: HTMLElement) =>
 	[...c.querySelectorAll("li span[aria-hidden]")].map((s) => (s as HTMLElement).style.background);
 
 describe("frontera servidor", () => {
-	it.each(["LineChart", "BarChart", "PieChart", "ChartLegend"])('%s no lleva "use client"', (name) => {
-		const code = readFileSync(join(import.meta.dirname, "../src/components", `${name}.tsx`), "utf8");
-		expect(code).not.toMatch(/^\s*["']use client["']/);
+	it("sin JavaScript son un dibujo con su tabla: ni botones, ni foco, ni anuncios", () => {
+		const html = renderToString(
+			<>
+				<LineChart labels={labels} series={three} />
+				<BarChart labels={labels} series={three} />
+				<PieChart data={[{ name: "Hogar", value: 700 }]} />
+				<ActivityGauge data={[{ name: "Móvil", value: 72 }]} legend="right" />
+				<RadarChart axes={labels} series={three} />
+			</>,
+		);
+		expect(html.match(/<table/g)).toHaveLength(5);
+		expect(html.match(/role="img"/g)).toHaveLength(5);
+		expect(html).not.toMatch(/<button|tabindex|Pulsa una barra|Arrastra/i);
 	});
 
 	it("se pintan en servidor, con format, sin avisos", () => {
@@ -52,7 +67,8 @@ describe("LineChart", () => {
 		const lines = [...container.querySelectorAll('path[fill="none"]')].map((p) =>
 			p.getAttribute("stroke"),
 		);
-		expect(lines).toEqual(PALETTE.slice(0, 3));
+		// Se pintan al revés: la primera queda encima
+		expect(lines).toEqual(PALETTE.slice(0, 3).reverse());
 		expect(screen.getByRole("list")).toBeTruthy();
 		expect(dots(container)).toEqual(PALETTE.slice(0, 3));
 		expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
@@ -75,7 +91,7 @@ describe("LineChart", () => {
 
 	it("aria-label por defecto y propio; color propio de una serie", () => {
 		const { container, rerender } = render(<LineChart labels={labels} series={three} />);
-		expect(screen.getByRole("img", { name: "Gráfica de líneas" })).toBeTruthy();
+		expect(screen.getByRole("application", { name: "Gráfica de líneas" })).toBeTruthy();
 		rerender(
 			<LineChart
 				aria-label="Gastos de agosto a octubre"
@@ -83,24 +99,23 @@ describe("LineChart", () => {
 				series={[{ name: "Gastos", data: [1, 2, 3], color: "var(--utility-sky-500)" }]}
 			/>,
 		);
-		expect(screen.getByRole("img", { name: "Gastos de agosto a octubre" })).toBeTruthy();
+		expect(screen.getByRole("application", { name: "Gastos de agosto a octubre" })).toBeTruthy();
 		expect(container.querySelector('path[fill="none"]')?.getAttribute("stroke")).toBe(
 			"var(--utility-sky-500)",
 		);
 	});
 
-	it("escala desde cero hasta un techo redondo, con format en el eje y en cada punto", () => {
+	it("escala desde cero hasta un techo redondo, con format en el eje", () => {
 		const { container } = render(<LineChart labels={labels} series={three} format={euros} />);
 		const ticks = [...container.querySelectorAll('text[text-anchor="end"]')].map((t) => t.textContent);
-		expect(ticks).toEqual(["0 €", "375 €", "750 €", "1.125 €", "1.500 €"]);
-		expect(container.querySelector("circle title")?.textContent).toBe("Gastos - Ago: 1.240 €");
+		expect(ticks).toEqual(["0 €", "500 €", "1.000 €", "1.500 €"]);
 	});
 
 	it("área solo bajo la primera serie, y se puede quitar", () => {
 		const { container, rerender } = render(<LineChart labels={labels} series={three} />);
-		expect(container.querySelectorAll('path[opacity="0.08"]')).toHaveLength(1);
+		expect(container.querySelectorAll("[data-area]")).toHaveLength(1);
 		rerender(<LineChart labels={labels} series={three} area={false} />);
-		expect(container.querySelectorAll('path[opacity="0.08"]')).toHaveLength(0);
+		expect(container.querySelectorAll("[data-area]")).toHaveLength(0);
 	});
 
 	it("axe en claro y oscuro", async () => {
@@ -109,25 +124,22 @@ describe("LineChart", () => {
 });
 
 describe("BarChart", () => {
-	it("apiladas por defecto: una columna por etiqueta, esquinas solo arriba, colores en orden", () => {
+	const paths = (c: HTMLElement) => [...c.querySelectorAll('[data-bar="0"] path[fill]')];
+
+	it("apiladas por defecto: una sola forma por etiqueta, con los colores en orden", () => {
 		const { container } = render(<BarChart labels={labels} series={three} format={euros} />);
-		expect(screen.getByRole("img", { name: "Gráfica de barras" })).toBeTruthy();
-		const first = [...container.querySelectorAll("svg > g")].at(-3) as Element;
-		const rects = [...first.querySelectorAll("rect")];
-		expect(rects.map((r) => r.getAttribute("fill"))).toEqual(PALETTE.slice(0, 3));
-		expect(rects.map((r) => r.getAttribute("rx"))).toEqual(["0", "0", "4"]);
-		expect(new Set(rects.map((r) => r.getAttribute("x"))).size).toBe(1);
-		expect(Number(rects[0]?.getAttribute("width"))).toBeLessThanOrEqual(32);
-		expect(rects[0]?.querySelector("title")?.textContent).toBe("Gastos - Ago: 1.240 €");
-		expect(screen.getByRole("list")).toBeTruthy();
+		expect(screen.getByRole("application", { name: "Gráfica de barras" })).toBeTruthy();
+		expect(container.querySelectorAll("[data-bar]")).toHaveLength(3);
+		expect(container.querySelectorAll('[data-bar="0"] clipPath')).toHaveLength(1);
+		expect(paths(container).map((p) => p.getAttribute("fill"))).toEqual(PALETTE.slice(0, 3));
+		// Todas arrancan en la misma x
+		expect(new Set(paths(container).map((p) => p.getAttribute("d")?.split(" ")[0])).size).toBe(1);
 	});
 
-	it("agrupadas con stacked={false}", () => {
+	it("agrupadas con stacked={false}: cada serie en su sitio y sin recorte común", () => {
 		const { container } = render(<BarChart labels={labels} series={three} stacked={false} />);
-		const first = [...container.querySelectorAll("svg > g")].at(-3) as Element;
-		const rects = [...first.querySelectorAll("rect")];
-		expect(new Set(rects.map((r) => r.getAttribute("x"))).size).toBe(3);
-		expect(rects.map((r) => r.getAttribute("rx"))).toEqual(["4", "4", "4"]);
+		expect(container.querySelectorAll("clipPath")).toHaveLength(0);
+		expect(new Set(paths(container).map((p) => p.getAttribute("d")?.split(" ")[0])).size).toBe(3);
 	});
 
 	it("axe en claro y oscuro", async () => {
@@ -146,18 +158,23 @@ describe("PieChart", () => {
 
 	it("una porción por dato con la paleta, centro y leyenda en columna siempre", () => {
 		const { container } = render(<PieChart data={data} center="1.284 €" format={euros} />);
-		expect(screen.getByRole("img", { name: "Gráfica circular" })).toBeTruthy();
+		expect(screen.getByRole("table", { name: "Gráfica circular" })).toBeTruthy();
 		const slices = [...container.querySelectorAll("svg path")];
 		expect(slices.map((p) => p.getAttribute("fill"))).toEqual(PALETTE.slice(0, 5));
-		expect(slices[0]?.querySelector("title")?.textContent).toBe("Hogar: 700 €");
-		expect(container.querySelector("svg text")?.textContent).toBe("1.284 €");
-		expect(screen.getByRole("list").className).toContain("flex-col");
+		expect(screen.getByText("1.284 €")).toBeTruthy();
+		expect(screen.getAllByRole("button").map((b) => b.textContent?.replace(/\u00a0/g, " "))).toEqual([
+			"Hogar700 €55 %",
+			"Ocio210 €16 %",
+			"Transporte95 €7 %",
+			"Suscripciones62 €5 %",
+			"Otros217 €17 %",
+		]);
 		expect(dots(container)).toEqual(PALETTE.slice(0, 5));
 	});
 
 	it("tarta con hole={0}, anillo con un solo dato y leyenda opcional", () => {
 		const { container, rerender } = render(<PieChart data={data} hole={0} legend={false} />);
-		expect(container.querySelector("svg path")?.getAttribute("d")).toContain("L100 100 Z");
+		expect(container.querySelector("svg path")?.getAttribute("d")).toContain("L100 100Z");
 		expect(screen.queryByRole("list")).toBeNull();
 		rerender(<PieChart data={[{ name: "Todo", value: 1 }]} size={100} />);
 		const ring = container.querySelector("svg circle") as SVGCircleElement;

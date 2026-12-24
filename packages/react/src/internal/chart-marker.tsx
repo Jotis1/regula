@@ -91,8 +91,8 @@ export interface ChartMarkerAt {
 }
 
 /**
- * El dibujo y la burbuja sobre un `<svg>` que se escala al ancho: la burbuja se coloca en porcentajes del `viewBox`
- * para seguir al punto a cualquier tamaño.
+ * La burbuja sobre el `<svg>`: se coloca en porcentajes del `viewBox` para seguir al punto también antes de medir el
+ * ancho.
  */
 export function MarkerOverlay({
 	at,
@@ -117,8 +117,13 @@ export function MarkerOverlay({
 			value={at.value ?? value}
 			label={at.label ?? label}
 			type={type}
-			className="absolute -translate-x-1/2 -translate-y-full"
-			style={{ left: `${(x / width) * 100}%`, top: `calc(${(y / height) * 100}% - 14px)` }}
+			className="absolute"
+			style={{
+				left: `${(x / width) * 100}%`,
+				top: `calc(${(y / height) * 100}% - 14px)`,
+				// Centrada en el punto, sin salirse por los lados
+				transform: `translate(max(${-x}px, min(-50%, ${width - x}px - 100%)), -100%)`,
+			}}
 		/>
 	);
 }
