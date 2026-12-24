@@ -7,11 +7,13 @@ import {
 	ChartTable,
 	chartFormatter,
 	numberAt,
+	partForKey,
 	seriesColor,
 	ticks,
 } from "../internal/chart.js";
 import { ChartTip, useTapOutside } from "../internal/chart-tip.js";
 import { cx } from "../internal/cx.js";
+import { useHiddenSeries } from "../internal/use-hidden-series.js";
 import { useTween } from "../internal/use-tween.js";
 import { useWidth } from "../internal/use-width.js";
 import { ChartLegend } from "./ChartLegend.js";
@@ -78,17 +80,17 @@ export function RadarChart({
 	const live = interactive && ready && n > 0;
 	const [hover, setHover] = useState<number | null>(null);
 	const [highlight, setHighlight] = useState<number | null>(null);
-	const [hiddenState, setHidden] = useState<number[]>([]);
-	const hidden = series.some((_, i) => !hiddenState.includes(i)) ? hiddenState : [];
-	const visible = series.map((_, i) => i).filter((i) => !hidden.includes(i));
+	const { hidden, visible, toggle } = useHiddenSeries(series);
 	const active = live && hover !== null && hover < n ? hover : null;
 	const colors = series.map((s, i) => seriesColor(i, s.color));
 	const names = series.map((s, i) => s.name ?? (labels?.series ?? m.chart.seriesNumber)(i + 1));
 	const at = (si: number, i: number) => numberAt(series[si]?.data ?? [], i);
 
 	const round = ticks(0, Math.max(0, ...visible.flatMap((si) => axes.map((_, i) => at(si, i)))));
-	const goal = max ?? round[round.length - 1] ?? 1;
-	const count = levels ?? (max === undefined ? round.length - 1 : 5);
+	// Un `max` de cero, como el de unos datos vacíos, no da escala
+	const limit = max && max > 0 ? max : undefined;
+	const goal = limit ?? round[round.length - 1] ?? 1;
+	const count = levels ?? (limit === undefined ? round.length - 1 : 5);
 	const marks = Array.from({ length: count }, (_, k) => Number(((goal * (k + 1)) / count).toPrecision(12)));
 	const tween = useTween({
 		top: [goal],
@@ -127,15 +129,7 @@ export function RadarChart({
 		setHover(Math.round((((Math.atan2(x, -y) + TURN) % TURN) / TURN) * n) % n);
 	};
 	const onKeyDown = (e: KeyboardEvent) => {
-		const current = active ?? 0;
-		const next = {
-			ArrowRight: (current + 1) % n,
-			ArrowDown: (current + 1) % n,
-			ArrowLeft: (current - 1 + n) % n,
-			ArrowUp: (current - 1 + n) % n,
-			Home: 0,
-			End: n - 1,
-		}[e.key];
+		const next = partForKey(e.key, active ?? 0, n);
 		if (next !== undefined) setHover(next);
 		else if (e.key === "Escape" && hover !== null) setHover(null);
 		else return;
@@ -299,14 +293,7 @@ export function RadarChart({
 					vertical={side === "right"}
 					series={series.map((s, i) => ({ name: live ? names[i] : s.name, color: colors[i] }))}
 					aria-label={live ? m.chart.seriesGroup : undefined}
-					onToggle={
-						live
-							? (si) => {
-									if (hidden.includes(si)) setHidden(hidden.filter((h) => h !== si));
-									else if (visible.length > 1) setHidden([...hidden, si]);
-								}
-							: undefined
-					}
+					onToggle={live ? toggle : undefined}
 					hidden={hidden}
 					onHighlight={setHighlight}
 					className={cx(

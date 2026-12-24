@@ -57,6 +57,14 @@ describe("AnimatedNumber", () => {
 		expect(seen()).toBeGreaterThan(half / 2);
 	});
 
+	it("desde algo que no es un número, la cifra sale al momento", () => {
+		const { container, rerender } = render(<AnimatedNumber value={Number.NaN} />);
+		rerender(<AnimatedNumber value={5} />);
+		expect(container.innerHTML).toBe("<span>5</span>");
+		frames(100);
+		expect(container.innerHTML).toBe("<span>5</span>");
+	});
+
 	it("un porcentaje no va a saltos, y con movimiento reducido el cambio es inmediato", () => {
 		const { container, rerender } = render(<AnimatedNumber value={0} format={{ style: "percent" }} />);
 		rerender(<AnimatedNumber value={1} format={{ style: "percent" }} />);

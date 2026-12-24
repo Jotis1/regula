@@ -1,6 +1,6 @@
 "use client";
 
-import { chartFormatter } from "../internal/chart.js";
+import { chartFormatter, decimals } from "../internal/chart.js";
 import { TweenText } from "../internal/tween-text.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -13,8 +13,6 @@ export interface AnimatedNumberProps {
 	 */
 	format?: ((value: number) => string) | Intl.NumberFormatOptions;
 }
-
-const decimals = (v: number) => String(v).split(".")[1]?.length ?? 0;
 
 /**
  * Cifra que pasa por los valores intermedios en 260 ms cuando cambia, para un `MetricCard` o cualquier texto. No se

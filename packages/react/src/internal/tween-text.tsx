@@ -9,8 +9,8 @@ import { useTween } from "./use-tween.js";
 export function TweenText({ value, text }: { value: number; text: (v: number, moving: boolean) => string }) {
 	const shown = useTween({ value: [value] }).value[0] ?? value;
 	const final = text(value, false);
-	// `Object.is` y no `===`: NaN no se mueve
-	if (Object.is(shown, value)) return final;
+	// Desde o hacia algo que no es un número no hay valores intermedios
+	if (shown === value || !Number.isFinite(shown)) return final;
 	return (
 		<>
 			<span aria-hidden="true">{text(shown, true)}</span>

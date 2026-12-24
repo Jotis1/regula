@@ -117,7 +117,7 @@ export function ActivityGauge({
 	const parts = rings.map((ring, i) => ({
 		name: ring.name,
 		color: seriesColor(i, ring.color),
-		value: write?.(ring.value, ring.max ?? 100),
+		value: write?.(numberAt([ring.value], 0), ring.max ?? 100),
 		percent: chartPercent(ratio(ring), m.locale),
 	}));
 	const text = (small: ReactNode, big: ReactNode) => (
