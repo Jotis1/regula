@@ -1,8 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { Indicator, type LastIndicator } from "../internal/indicator.js";
 import { useControllable } from "../internal/use-controllable.js";
 
 interface ButtonGroupItemBase {
@@ -56,6 +57,7 @@ export function ButtonGroup({
 	...rest
 }: ButtonGroupProps) {
 	const [current, setCurrent] = useControllable<string | undefined>(value, defaultValue);
+	const last: LastIndicator = useRef(null);
 	const select = (next: string) => {
 		setCurrent(next);
 		onChange?.(next);
@@ -65,7 +67,7 @@ export function ButtonGroup({
 			aria-label={rest["aria-label"]}
 			className={cx(
 				// The border goes on top: under the buttons, their background covers it
-				"relative m-0 inline-flex min-w-0 border-0 p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']",
+				"relative isolate m-0 inline-flex min-w-0 border-0 bg-primary p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']",
 				className,
 			)}
 		>
@@ -93,11 +95,17 @@ export function ButtonGroup({
 							"cursor-pointer items-center",
 							// En `md` con `icon` se queda el hueco de siempre; `sm` y los elementos nuevos siguen las medidas del Figma.
 							size === "sm" && withIcon ? "gap-1.5" : "gap-2",
-							"border-l border-primary bg-primary",
+							"relative border-l border-primary",
 							pad,
-							"font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg hover:bg-primary_hover hover:text-secondary_hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none aria-pressed:bg-secondary_hover aria-pressed:text-secondary_hover [&_svg]:text-fg-quaternary",
+							"font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg not-aria-pressed:hover:bg-primary_hover hover:text-secondary_hover focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none aria-pressed:text-secondary_hover [&_svg]:text-fg-quaternary",
 						)}
 					>
+						{current === item.value ? (
+							<Indicator
+								last={last}
+								className="absolute inset-0 -z-10 rounded-[inherit] bg-secondary_hover"
+							/>
+						) : null}
 						{item.dot ? (
 							<span
 								aria-hidden="true"

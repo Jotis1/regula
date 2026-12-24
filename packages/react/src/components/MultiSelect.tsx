@@ -10,12 +10,11 @@ import {
 	DialogTrigger,
 	ListBox,
 	ListBoxItem,
-	Popover,
 	SearchField,
 	Text,
 	useFilter,
 } from "react-aria-components";
-import { choiceBox } from "../internal/choice.js";
+import { CHECK_ARIA, choiceBox } from "../internal/choice.js";
 import { cx } from "../internal/cx.js";
 import {
 	controlClasses,
@@ -24,6 +23,7 @@ import {
 	type FieldSize,
 	nativeClasses,
 } from "../internal/field.js";
+import { Floating } from "../internal/floating.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Button } from "./Button.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -210,7 +210,7 @@ export function MultiSelect({
 									"mt-0 group-data-selected:bg-brand-solid group-data-selected:shadow-none",
 								)}
 							>
-								<span className="hidden group-data-selected:inline-flex">
+								<span className={CHECK_ARIA}>
 									<Check size={12} strokeWidth={1.67} />
 								</span>
 							</span>
@@ -307,7 +307,7 @@ export function MultiSelect({
 						<ChevronDown size={16} />
 					</AriaButton>
 					{open && !byUser ? null : (
-						<Popover
+						<Floating
 							placement="bottom start"
 							offset={4}
 							className={cx("z-30 w-[var(--trigger-width)]", PANEL)}
@@ -315,7 +315,7 @@ export function MultiSelect({
 							<Dialog aria-label={listLabel} className="flex min-h-0 flex-col outline-none">
 								{panel}
 							</Dialog>
-						</Popover>
+						</Floating>
 					)}
 				</DialogTrigger>
 				{open && !byUser ? (

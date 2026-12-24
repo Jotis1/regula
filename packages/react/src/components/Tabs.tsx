@@ -1,8 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
 import { Tabs as AriaTabs, Tab, TabList, TabPanel } from "react-aria-components";
 import { cx } from "../internal/cx.js";
+import { Indicator, type LastIndicator } from "../internal/indicator.js";
 import { OptionSelect } from "../internal/option-select.js";
 import { useControllable } from "../internal/use-controllable.js";
 
@@ -84,31 +85,36 @@ const LIST: Record<TabsType, string> = {
 };
 
 const TAB: Record<TabsType, string> = {
-	underline:
-		"h-auto rounded-none px-1 pt-0 pb-3 data-selected:text-brand-secondary data-selected:shadow-[inset_0_-2px_0_var(--fg-brand-primary_alt)] data-selected:data-focus-visible:shadow-[inset_0_-2px_0_var(--fg-brand-primary_alt),var(--focus-ring-shadow)]",
+	underline: "h-auto rounded-none px-1 pt-0 pb-3 data-selected:text-brand-secondary",
 	"button-brand":
-		"data-hovered:bg-brand-primary_alt data-hovered:text-brand-secondary data-selected:bg-brand-primary_alt data-selected:text-brand-secondary",
-	"button-gray":
-		"data-hovered:bg-primary_hover data-hovered:text-secondary data-selected:bg-primary_hover data-selected:text-secondary",
-	"button-border": "data-selected:bg-primary_alt data-selected:text-secondary data-selected:shadow-sm",
-	"button-minimal":
-		"data-hovered:text-secondary data-selected:bg-primary data-selected:text-secondary data-selected:shadow-sm",
-	line: "h-auto rounded-none py-2 data-selected:text-brand-secondary data-selected:shadow-[inset_2px_0_0_var(--fg-brand-primary_alt)] data-selected:data-focus-visible:shadow-[inset_2px_0_0_var(--fg-brand-primary_alt),var(--focus-ring-shadow)]",
+		"data-hovered:bg-brand-primary_alt data-hovered:text-brand-secondary data-selected:text-brand-secondary",
+	"button-gray": "data-hovered:bg-primary_hover data-hovered:text-secondary data-selected:text-secondary",
+	"button-border": "data-selected:text-secondary",
+	"button-minimal": "data-hovered:text-secondary data-selected:text-secondary",
+	line: "h-auto rounded-none py-2 data-selected:text-brand-secondary",
 };
 
 // El mismo aspecto para los enlaces: `aria-current` hace de «seleccionada», y `hover:` y `focus-visible:`, de los estados de
 // React Aria. Van escritos enteros para que Tailwind los encuentre.
 const LINK_TAB: Record<TabsType, string> = {
-	underline:
-		"h-auto rounded-none px-1 pt-0 pb-3 aria-[current]:text-brand-secondary aria-[current]:shadow-[inset_0_-2px_0_var(--fg-brand-primary_alt)] aria-[current]:focus-visible:shadow-[inset_0_-2px_0_var(--fg-brand-primary_alt),var(--focus-ring-shadow)]",
+	underline: "h-auto rounded-none px-1 pt-0 pb-3 aria-[current]:text-brand-secondary",
 	"button-brand":
-		"hover:bg-brand-primary_alt hover:text-brand-secondary aria-[current]:bg-brand-primary_alt aria-[current]:text-brand-secondary",
-	"button-gray":
-		"hover:bg-primary_hover hover:text-secondary aria-[current]:bg-primary_hover aria-[current]:text-secondary",
-	"button-border": "aria-[current]:bg-primary_alt aria-[current]:text-secondary aria-[current]:shadow-sm",
-	"button-minimal":
-		"hover:text-secondary aria-[current]:bg-primary aria-[current]:text-secondary aria-[current]:shadow-sm",
-	line: "h-auto rounded-none py-2 aria-[current]:text-brand-secondary aria-[current]:shadow-[inset_2px_0_0_var(--fg-brand-primary_alt)] aria-[current]:focus-visible:shadow-[inset_2px_0_0_var(--fg-brand-primary_alt),var(--focus-ring-shadow)]",
+		"hover:bg-brand-primary_alt hover:text-brand-secondary aria-[current]:text-brand-secondary",
+	"button-gray": "hover:bg-primary_hover hover:text-secondary aria-[current]:text-secondary",
+	"button-border": "aria-[current]:text-secondary",
+	"button-minimal": "hover:text-secondary aria-[current]:text-secondary",
+	line: "h-auto rounded-none py-2 aria-[current]:text-brand-secondary",
+};
+
+// Lo que marca la elegida. Va por debajo del texto de todas (`-z-10` en la lista, que lleva `isolate`), porque al deslizarse
+// pasa por encima de las vecinas.
+const INDICATOR: Record<TabsType, string> = {
+	underline: "inset-x-0 bottom-0 h-0.5 bg-fg-brand-primary_alt",
+	"button-brand": "inset-0 rounded-md bg-brand-primary_alt",
+	"button-gray": "inset-0 rounded-md bg-primary_hover",
+	"button-border": "inset-0 rounded-md bg-primary_alt shadow-sm",
+	"button-minimal": "inset-0 rounded-md bg-primary shadow-sm",
+	line: "inset-y-0 left-0 w-0.5 bg-fg-brand-primary_alt",
 };
 
 /** Pestañas para cambiar entre vistas hermanas dentro de una página. Flechas, Inicio y Fin mueven la selección. */
@@ -140,6 +146,7 @@ export function Tabs({
 		setCurrent(id);
 		onChange?.(id);
 	};
+	const last: LastIndicator = useRef(null);
 	const withHref = items.filter((item) => item.href != null).length;
 	const linked = items.length > 0 && withHref === items.length;
 	if (withHref > 0 && !linked && typeof process !== "undefined" && process.env.NODE_ENV !== "production")
@@ -151,7 +158,7 @@ export function Tabs({
 			<nav aria-label={rest["aria-label"]} className={className}>
 				<ul
 					className={cx(
-						"m-0 flex list-none gap-1 p-0 font-body",
+						"isolate m-0 flex list-none gap-1 p-0 font-body",
 						vertical && "flex-col items-stretch",
 						stretch ? LIST[type].replace("inline-flex w-fit", "flex w-full") : LIST[type],
 					)}
@@ -168,13 +175,22 @@ export function Tabs({
 										: undefined
 								}
 								className={cx(
-									"group inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 font-semibold text-quaternary no-underline outline-none transition-colors duration-100 hover:text-secondary focus-visible:shadow-focus-ring",
+									"group relative inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 font-semibold text-quaternary no-underline outline-none transition-colors duration-100 hover:text-secondary focus-visible:shadow-focus-ring",
 									size === "md" ? "h-11 text-md" : "h-9 text-sm",
 									vertical && "w-full justify-start",
 									stretch && "flex-1 justify-center",
 									LINK_TAB[type],
 								)}
 							>
+								{/* En todos: un índice estático mueve `aria-current` con un script, y la marca lo sigue */}
+								<Indicator
+									last={last}
+									on={item.id === current}
+									className={cx(
+										"absolute -z-10 not-group-aria-[current]:hidden",
+										INDICATOR[type],
+									)}
+								/>
 								{item.label}
 								{item.count != null ? (
 									<span className="rounded-full bg-utility-neutral-50 px-2 text-xs font-medium text-utility-neutral-700 inset-ring inset-ring-utility-neutral-200 group-aria-[current]:bg-utility-brand-50 group-aria-[current]:text-utility-brand-700 group-aria-[current]:inset-ring-utility-brand-200">
@@ -198,7 +214,7 @@ export function Tabs({
 			<TabList
 				aria-label={rest["aria-label"]}
 				className={cx(
-					"flex gap-1 font-body",
+					"isolate flex gap-1 font-body",
 					// Vertical: columna en escritorio y, por debajo de `lg`, el desplegable ocupa su lugar
 					vertical && "max-lg:hidden flex-col items-stretch lg:flex-none",
 					// Los segmentados son `inline-flex w-fit`: a todo el ancho pasan a `flex w-full`
@@ -216,13 +232,16 @@ export function Tabs({
 								: ({ "aria-controls": _, ...props }) => <div {...(props as object)} />
 						}
 						className={cx(
-							"group inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 font-semibold text-quaternary outline-none transition-colors duration-100 data-hovered:text-secondary data-focus-visible:shadow-focus-ring",
+							"group relative inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 font-semibold text-quaternary outline-none transition-colors duration-100 data-hovered:text-secondary data-focus-visible:shadow-focus-ring",
 							size === "md" ? "h-11 text-md" : "h-9 text-sm",
 							vertical && "justify-start",
 							stretch && "flex-1 justify-center",
 							TAB[type],
 						)}
 					>
+						{item.id === current ? (
+							<Indicator last={last} className={cx("absolute -z-10", INDICATOR[type])} />
+						) : null}
 						{item.label}
 						{item.count != null ? (
 							<span className="rounded-full bg-utility-neutral-50 px-2 text-xs font-medium text-utility-neutral-700 inset-ring inset-ring-utility-neutral-200 group-data-selected:bg-utility-brand-50 group-data-selected:text-utility-brand-700 group-data-selected:inset-ring-utility-brand-200">

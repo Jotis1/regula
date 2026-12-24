@@ -2,7 +2,14 @@
 
 import { Check, Minus } from "@untitledui/icons";
 import { type InputHTMLAttributes, type ReactNode, useEffect, useId, useRef } from "react";
-import { type ChoiceSize, ChoiceText, choiceBox, choiceLabel, hiddenInput } from "../internal/choice.js";
+import {
+	CHECK_NATIVE,
+	type ChoiceSize,
+	ChoiceText,
+	choiceBox,
+	choiceLabel,
+	hiddenInput,
+} from "../internal/choice.js";
 import { cx } from "../internal/cx.js";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
@@ -53,14 +60,17 @@ export function Checkbox({
 					indeterminate && "bg-brand-solid shadow-none",
 				)}
 			>
-				{indeterminate ? (
-					<Minus size={markSize} strokeWidth={1.67} />
-				) : (
-					// Always in the flow: an empty box has another baseline and the line would jump when checking it
-					<span className="inline-flex opacity-0 group-has-[:checked]:opacity-100">
+				{/* Las dos marcas, siempre en su sitio: una caja vacía tiene otra línea base y el texto saltaría al marcar */}
+				<span className="inline-grid *:[grid-area:1/1]">
+					<Minus
+						size={markSize}
+						strokeWidth={1.67}
+						className={cx("transition-opacity duration-150", !indeterminate && "opacity-0")}
+					/>
+					<span className={cx(CHECK_NATIVE, indeterminate && "group-has-[:checked]:opacity-0")}>
 						<Check size={markSize} strokeWidth={1.67} />
 					</span>
-				)}
+				</span>
 			</span>
 			<ChoiceText label={label} hint={hint} size={size} className="peer-disabled:opacity-50" />
 		</label>

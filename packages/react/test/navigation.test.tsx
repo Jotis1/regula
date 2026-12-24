@@ -47,7 +47,7 @@ describe("Tabs", () => {
 	it("contador neutro que pasa a marca en la pestaña activa", () => {
 		render(<Tabs items={items} defaultValue="b" />);
 		const tab = screen.getByRole("tab", { name: /Movimientos/ });
-		const count = tab.querySelector("span") as HTMLElement;
+		const count = tab.querySelector("span:last-child") as HTMLElement;
 		expect(count.textContent).toBe("12");
 		for (const c of ["bg-utility-neutral-50", "group-data-selected:bg-utility-brand-50", "rounded-full"])
 			expect(count.className).toContain(c);
@@ -58,20 +58,21 @@ describe("Tabs", () => {
 		const { rerender } = render(<Tabs items={items} />);
 		const list = () => screen.getByRole("tablist");
 		const tab = () => screen.getAllByRole("tab")[0] as HTMLElement;
+		const mark = () => tab().querySelector("span")?.className;
 		expect(list().className).toContain("shadow-[inset_0_-1px_0_var(--border-secondary)]");
 		expect(tab().className).toContain("data-selected:text-brand-secondary");
 		expect(tab().className).toContain("h-auto");
 		expect(tab().className).not.toContain("h-9");
 		rerender(<Tabs items={items} type="button-brand" />);
-		expect(tab().className).toContain("data-selected:bg-brand-primary_alt");
+		expect(mark()).toContain("bg-brand-primary_alt");
 		expect(tab().className).toContain("h-9");
 		rerender(<Tabs items={items} type="button-gray" size="md" />);
-		expect(tab().className).toContain("data-selected:bg-primary_hover");
+		expect(mark()).toContain("bg-primary_hover");
 		expect(tab().className).toContain("h-11");
 		expect(tab().className).toContain("text-md");
 		rerender(<Tabs items={items} type="button-border" />);
 		expect(list().className).toContain("bg-secondary_alt");
-		expect(tab().className).toContain("data-selected:shadow-sm");
+		expect(mark()).toContain("shadow-sm");
 	});
 
 	it("en servidor pinta la lista con la pestaña activa", () => {
