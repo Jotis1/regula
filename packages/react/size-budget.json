@@ -3,6 +3,7 @@
 	"ActivityFeed": 20480,
 	"ActivityGauge": 19456,
 	"Alert": 17920,
+	"AnimatedNumber": 6144,
 	"AppIcon": 12288,
 	"AppStoreBadge": 11264,
 	"Avatar": 18432,

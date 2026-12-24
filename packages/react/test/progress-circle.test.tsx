@@ -38,7 +38,7 @@ describe("ProgressCircle", () => {
 		expect(arc(container)?.getAttribute("stroke-dasharray")).toBe("100 100");
 		expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("100");
 		rerender(<ProgressCircle value={-5} aria-label="x" />);
-		expect(arc(container)).toBeNull();
+		expect(arc(container)?.classList.contains("opacity-0")).toBe(true);
 		expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("0");
 	});
 

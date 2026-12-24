@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { ADVANCE } from "../internal/motion.js";
+import { Percent } from "../internal/tween-text.js";
 
 export type ProgressCircleSize = "xxs" | "xs" | "sm" | "md" | "lg";
 export type ProgressCircleShape = "circle" | "half";
@@ -64,7 +66,6 @@ export function ProgressCircle({
 	const r = d / 2 - sw / 2;
 	const half = shape === "half";
 	const height = half ? d / 2 + sw / 2 : d;
-	const text = valueText ?? `${Math.round(v)}%`;
 	const name = ariaLabel ?? (typeof label === "string" ? label : undefined);
 	const small = size === "xxs";
 	// El círculo arranca arriba y gira a la derecha; el semicírculo, de izquierda a derecha por encima
@@ -108,7 +109,11 @@ export function ProgressCircle({
 					className="block"
 				>
 					{draw("stroke-[var(--border-secondary)]")}
-					{v > 0 ? draw("stroke-[var(--fg-brand-primary)]", `${v} 100`) : null}
+					{/* Con 0 no se ve: la punta redonda dejaría un punto */}
+					{draw(
+						cx("stroke-[var(--fg-brand-primary)]", ADVANCE, v === 0 && "opacity-0"),
+						`${v} 100`,
+					)}
 				</svg>
 				<div
 					aria-hidden="true"
@@ -127,7 +132,7 @@ export function ProgressCircle({
 							VALUE[size],
 						)}
 					>
-						{text}
+						{valueText ?? <Percent value={Math.round(v)} />}
 					</span>
 				</div>
 			</div>
