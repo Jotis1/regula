@@ -29,4 +29,4 @@ Ninguna.
 
 - Código: nueve archivos de `packages/react/src`, con sus tests.
 - API: no cambia.
-- Versión: parche de los tres paquetes, la 0.18.1.
+- Versión: un parche, que sale junto con las animaciones en la 0.18.0.

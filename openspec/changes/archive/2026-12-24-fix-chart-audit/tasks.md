@@ -11,7 +11,7 @@
 ## 2. Comprobación conjunta
 
 - [x] 2.1 Changeset de parche. Verificación: `changeset status` pasa
-- [ ] 2.2 Pasar lint, tipos, tests, `check:dev`, `check:size`, accesibilidad y capturas. Verificación: todo en verde
+- [x] 2.2 Pasar lint, tipos, tests, `check:dev`, `check:size`, accesibilidad y capturas. Verificación: todo en verde
 
 ## Workflow follow-up
 

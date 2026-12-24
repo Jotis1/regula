@@ -1607,7 +1607,7 @@ Cada gráfica interactiva SHALL poder usarse entera con teclado: las flechas, In
 - **THEN** sus porciones se pueden recorrer y seleccionar igualmente con teclado
 
 ### Requirement: Seleccionar en una gráfica
-`BarChart` SHALL permitir seleccionar una o varias posiciones, `LineChart` un tramo, y `PieChart` y `ActivityGauge` una parte. Cada una SHALL avisar del cambio con `onSelect` y admitir la selección desde fuera con `selected` o de inicio con `defaultSelected`.
+`BarChart` SHALL permitir seleccionar una o varias posiciones, `LineChart` un tramo, y `PieChart` y `ActivityGauge` una parte. Cada una SHALL avisar del cambio con `onSelect` y admitir la selección desde fuera con `selected` o de inicio con `defaultSelected`. En `BarChart` y `LineChart`, una posición que ya no existe SHALL NOT contar: ni atenúa las demás ni sale en `onSelect`.
 
 #### Scenario: Dos gráficas conectadas
 - **WHEN** se seleccionan agosto y octubre en un `BarChart` cuyo `onSelect` cambia los datos de un `PieChart`
@@ -1620,6 +1620,10 @@ Cada gráfica interactiva SHALL poder usarse entera con teclado: las flechas, In
 #### Scenario: Parte fija
 - **WHEN** se pulsa una porción de un `PieChart` y se aparta el puntero
 - **THEN** su nombre, su valor y su porcentaje siguen en el centro hasta pulsarla otra vez
+
+#### Scenario: Cambiar a un periodo más corto
+- **WHEN** está seleccionada la barra 12 y la gráfica pasa a tener tres barras
+- **THEN** las tres se ven sin atenuar, y al seleccionar la primera `onSelect` recibe solo su posición
 
 ### Requirement: Resumen de la selección
 `BarChart` y `LineChart` SHALL describir la selección con texto debajo del dibujo, con un botón para quitarla, y SHALL reservar su sitio para que la página no salte.
@@ -1652,7 +1656,7 @@ Cada gráfica interactiva SHALL poder usarse entera con teclado: las flechas, In
 - **THEN** solo se ven esos meses, la escala se ajusta a ellos y hay un botón para ver todos
 
 ### Requirement: Leyenda que controla las series
-En `BarChart`, `LineChart` y `RadarChart`, la leyenda SHALL ocultar o mostrar una serie al pulsar su nombre y resaltarla al pasar o al recibir el foco. Siempre SHALL quedar una serie visible, y ninguna SHALL cambiar de color al ocultar otra. `ChartLegend` suelta SHALL ser una lista sin botones salvo que reciba `onToggle`.
+En `BarChart`, `LineChart` y `RadarChart`, la leyenda SHALL ocultar o mostrar una serie al pulsar su nombre y resaltarla al pasar o al recibir el foco. Siempre SHALL quedar una serie visible, y ninguna SHALL cambiar de color al ocultar otra. Una serie oculta SHALL seguir oculta por su nombre cuando cambian las series; sin nombre, o con uno repetido, por su posición. `ChartLegend` suelta SHALL ser una lista sin botones salvo que reciba `onToggle`.
 
 #### Scenario: Ocultar una serie
 - **WHEN** se pulsa «Hogar» en la leyenda de un `BarChart`
@@ -1665,6 +1669,10 @@ En `BarChart`, `LineChart` y `RadarChart`, la leyenda SHALL ocultar o mostrar un
 #### Scenario: Leyenda suelta
 - **WHEN** se pinta `ChartLegend` sin `onToggle`
 - **THEN** es una lista de nombres con su color, sin nada que reciba el foco
+
+#### Scenario: Llegan otras series
+- **WHEN** «Ocio» está oculta entre «Hogar», «Ocio» y «Viajes», y la app quita «Hogar»
+- **THEN** «Ocio» sigue oculta y «Viajes» sigue visible
 
 ### Requirement: Animación de los datos
 Las gráficas SHALL animar el paso de los valores anteriores a los nuevos al ocultar una serie, cambiar entre apiladas y agrupadas, ampliar un tramo o recibir datos nuevos, en 300 ms como mucho. Una acción nueva SHALL partir de lo que se ve en ese momento. Nada SHALL moverse al cargar ni sin una acción o un dato nuevo.
@@ -1682,7 +1690,7 @@ Las gráficas SHALL animar el paso de los valores anteriores a los nuevos al ocu
 - **THEN** la burbuja y la guía cambian al instante, sin transición
 
 ### Requirement: Escala de las gráficas
-`BarChart` y `LineChart` SHALL usar una escala que incluye el cero y baja de él si hay negativos, con marcas redondas que no se repiten. `LineChart`, `BarChart` y `RadarChart` SHALL mantener el texto a 12 px o más en cualquier ancho una vez activas y SHALL saltarse etiquetas del eje horizontal antes que solaparlas.
+`BarChart` y `LineChart` SHALL usar una escala que incluye el cero y baja de él si hay negativos, con marcas redondas que no se repiten. `RadarChart` con `max` a cero o menos SHALL usar la misma escala que sin `max`. Un dato que no es un número SHALL contar y escribirse como cero. `LineChart`, `BarChart` y `RadarChart` SHALL mantener el texto a 12 px o más en cualquier ancho una vez activas y SHALL saltarse etiquetas del eje horizontal antes que solaparlas.
 
 #### Scenario: Negativos
 - **WHEN** los valores van de -240 a 180
@@ -1695,6 +1703,14 @@ Las gráficas SHALL animar el paso de los valores anteriores a los nuevos al ocu
 #### Scenario: Móvil
 - **WHEN** una gráfica con doce meses se ve a 360 px
 - **THEN** el texto mide 12 px y las etiquetas no se solapan
+
+#### Scenario: Radar sin datos
+- **WHEN** un `RadarChart` recibe `max={0}` y todos sus valores son cero
+- **THEN** su escala es la misma que sin `max`, sin marcas repetidas
+
+#### Scenario: Dato que no es un número
+- **WHEN** un anillo de `ActivityGauge` con `format` recibe `NaN`
+- **THEN** se lee el cero con ese formato y en ningún sitio «NaN»
 
 ### Requirement: Dibujo de las gráficas
 `BarChart` SHALL redondear solo los extremos de la pila que no tocan el cero y separar los tramos 2 px. `LineChart` SHALL marcar con un punto solo el final y la posición recorrida, medida o señalada con `marker`. `RadarChart` SHALL pintar su escala por encima de los polígonos. `PieChart` SHALL dibujar bien cualquier porción, por pequeña que sea, y omitir las de valor cero.
@@ -1879,7 +1895,7 @@ Al cambiar `value`, la barra de `ProgressBar` y el arco de `ProgressCircle` SHAL
 - **THEN** la barra y el número avanzan juntos hasta 84 y `aria-valuenow` vale 84 al momento
 
 ### Requirement: Número animado
-La librería SHALL exportar `AnimatedNumber`, que pinta `value` con `format` (una función u opciones de `Intl.NumberFormat`) y, cuando cambia, pasa por los valores intermedios en 260 ms. Un valor nuevo a mitad SHALL partir del que se ve. Un lector de pantalla SHALL encontrar solo el valor final.
+La librería SHALL exportar `AnimatedNumber`, que pinta `value` con `format` (una función u opciones de `Intl.NumberFormat`) y, cuando cambia, pasa por los valores intermedios en 260 ms. Un valor nuevo a mitad SHALL partir del que se ve, y desde algo que no es un número SHALL salir al momento. Un lector de pantalla SHALL encontrar solo el valor final.
 
 #### Scenario: Cambiar de periodo
 - **WHEN** el valor de un `MetricCard` es un `AnimatedNumber` que pasa de 184,60 a 1.246,35 euros
@@ -1888,6 +1904,10 @@ La librería SHALL exportar `AnimatedNumber`, que pinta `value` con `format` (un
 #### Scenario: Página de servidor
 - **WHEN** una página de servidor de Next.js pinta `AnimatedNumber` con `format={{ style: "currency", currency: "EUR" }}`
 - **THEN** el HTML ya lleva la cifra final, sin errores de hidratación
+
+#### Scenario: Primer dato
+- **WHEN** el valor pasa de `NaN` a 5
+- **THEN** se lee «5» al momento, sin pasar por «NaN»
 
 ### Requirement: Movimiento sin saltos ni esperas
 Las animaciones de los componentes SHALL terminar sin saltos en todos sus tamaños, SHALL poder interrumpirse y no SHALL arrancar al cargar la página. Con movimiento reducido, cada cambio SHALL ser inmediato y completo.
