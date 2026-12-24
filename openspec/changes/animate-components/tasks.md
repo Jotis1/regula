@@ -22,7 +22,9 @@
 - [ ] 4.2 Entrada y salida de `Modal` y `Slideout`, con el último contenido (D7). Verificación: los tres escenarios de la spec, Escape, clic fuera y dos capas a la vez
 - [ ] 4.3 Entrada y salida de todos los paneles flotantes. Verificación: hacia abajo y hacia arriba, elección con teclado sin esperar y los e2e que ya tienen
 - [ ] 4.4 `Accordion` con alto animado e icono. Verificación: respuestas cortas y largas, `single`, y foco fuera de las cerradas
-- [ ] 4.5 Avisos de `ToastProvider`. Verificación: cerrar uno del medio, seis seguidos y cierre automático
+- [ ] 4.5 `Disclosure` y submenús de `SidebarNav`, con botón y nativos. Verificación: abrir y cerrar en los tres navegadores, sin JavaScript, y quietos al cargar
+- [ ] 4.6 `CommandMenu` y `Tooltip`. Verificación: escribir justo después de Ctrl+K, y pasar de un `Tooltip` a otro
+- [ ] 4.7 Avisos de `ToastProvider`. Verificación: cerrar uno del medio, seis seguidos y cierre automático
 
 ## 5. Al cambiar un dato
 

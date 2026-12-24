@@ -20,8 +20,7 @@
 **Non-Goals:**
 
 - Una prop para cambiar o quitar la animación. Se respeta el ajuste del sistema.
-- `CommandMenu` y `Tooltip`: se usan muchas veces seguidas y conviene que sean inmediatos.
-- `Disclosure` y los submenús de `SidebarNav`: son `<details>`, y animar su alto solo con CSS no funciona aún en todos los navegadores.
+- Animar los resultados de `CommandMenu` mientras se escribe: la lista cambia con cada tecla y tiene que ser inmediata.
 - La familia Stream, que tiene su propio movimiento, y las gráficas, que ya lo tienen.
 - Las vistas previas `contained` de `Modal` y `Slideout`, y los menús abiertos de inicio: siguen siendo inmediatos.
 
@@ -61,6 +60,9 @@ Al marcar, el check se dibuja con `stroke-dashoffset`. Al desmarcar se funde ent
 - **Contenido al salir:** se conserva el último contenido que se vio abierto. Si no, `open={!!gasto} title={gasto?.nombre}` se vería vacío mientras se va.
 - **Paneles flotantes:** escalan del 96 al 100 % con el origen en `--trigger-anchor-point`, así que crecen desde su botón también cuando se abren hacia arriba.
 - **`Accordion`:** el alto va con `grid-template-rows` de `0fr` a `1fr`. El margen va dentro de lo que se pliega: fuera, quedaría un resto que desaparece de golpe. Cerrado lleva `visibility: hidden`, que lo saca del foco y del lector.
+- **`Disclosure` y submenús nativos de `SidebarNav`:** siguen siendo `<details>` sin JavaScript. Se pliegan como `Accordion`, con `@starting-style` al abrir y `::details-content` con `content-visibility` en `allow-discrete` al cerrar. Probado el 2026-12-24 en Chromium 161, Firefox 162 y WebKit 27. Un navegador sin `::details-content` los cierra de golpe, como ahora. Los submenús con botón usan lo mismo que `Accordion`.
+- **`CommandMenu`:** entra y sale en 160 ms con el fondo. El foco está en el buscador desde el primer momento, así que se puede escribir sin esperar.
+- **`Tooltip`:** se funde en 100 ms, sin desplazarse, después de la espera de 300 ms que ya tiene. Al pasar de un disparador a otro con uno ya abierto, el cambio es inmediato.
 - **`ToastProvider`:** el aviso pasa a «saliendo», se pliega con su separación dentro y se quita cuando acaban sus animaciones, no con un temporizador. Los que están saliendo no cuentan para el máximo de cinco. Una `Notification` suelta no anima su salida, porque la monta y la desmonta la app.
 
 ### D8. Datos

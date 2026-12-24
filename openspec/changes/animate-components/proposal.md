@@ -8,7 +8,7 @@ Las gráficas ya responden con movimiento a lo que haces, pero el resto de compo
 
 - **Al pulsar:** `Button`, `ButtonUtility` y `CloseButton` se hunden un poco. La zona que se pulsa no encoge. Al cargar, el indicador de `Button` se abre hueco en lugar de empujar el texto de golpe.
 - **Al elegir:** el indicador de `Tabs` y `ButtonGroup` se desliza de una opción a otra, el tirador de `Toggle` se estira al mantenerlo pulsado y la marca de las casillas y los radios se dibuja o crece.
-- **Al abrir y cerrar:** `Accordion`, `Modal`, `Slideout` y todos los paneles flotantes (`Dropdown`, `Select`, `DatePicker` y los que usan la misma capa) entran y salen con movimiento. Los avisos de `ToastProvider` también, y los demás ocupan su sitio sin saltar.
+- **Al abrir y cerrar:** `Accordion`, `Modal`, `Slideout` y todos los paneles flotantes (`Dropdown`, `Select`, `DatePicker` y los que usan la misma capa) entran y salen con movimiento. También `CommandMenu`, `Tooltip`, `Disclosure` y los submenús de `SidebarNav`. Los avisos de `ToastProvider` también, y los demás ocupan su sitio sin saltar.
 - **Al cambiar un dato:** la barra de `ProgressBar` y el arco de `ProgressCircle` van hasta el valor nuevo con su número. Un componente nuevo, `AnimatedNumber`, hace lo mismo con la cifra de `MetricCard` o cualquier otra.
 - **Tests de movimiento:** recorren todos los tamaños de cada componente y fallan si algo salta al terminar, si se pierde un clic en el borde o si algo se mueve con movimiento reducido.
 

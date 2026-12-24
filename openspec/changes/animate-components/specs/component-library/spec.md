@@ -82,6 +82,31 @@ La respuesta de `Accordion` SHALL abrirse y cerrarse cambiando de alto en 260 ms
 - **WHEN** se recorre con Tab un `Accordion` cerrado cuya respuesta tiene un enlace
 - **THEN** el foco no entra en el enlace
 
+### Requirement: Bloques y submenús que se despliegan
+`Disclosure` y los submenús de `SidebarNav`, con botón o nativos, SHALL abrirse y cerrarse cambiando de alto en 260 ms. Los nativos SHALL seguir funcionando sin JavaScript. Donde el navegador no permita animar el cierre, SHALL cerrarse al momento.
+
+#### Scenario: Submenú nativo
+- **WHEN** en Chromium, Firefox o WebKit se abre y se cierra un submenú de `SidebarNav` con `disclosure="native"`
+- **THEN** los elementos de debajo se mueven de forma continua en los dos sentidos, sin un salto al final
+
+#### Scenario: Submenú abierto al cargar
+- **WHEN** se carga una página cuyo grupo actual ya está abierto
+- **THEN** el submenú se ve abierto desde la primera pintura, sin moverse
+
+### Requirement: Buscador que no hace esperar
+`CommandMenu` SHALL entrar y salir en 160 ms, con el foco en su campo desde el primer momento. Los resultados SHALL cambiar sin animación al escribir.
+
+#### Scenario: Escribir enseguida
+- **WHEN** se pulsa Ctrl+K y se escribe «modal» sin esperar
+- **THEN** el campo tiene las cinco letras
+
+### Requirement: Tooltip que aparece con fundido
+`Tooltip` SHALL aparecer y desaparecer con un fundido de 100 ms, sin desplazarse. Con uno ya abierto, pasar a otro disparador SHALL cambiarlo al momento.
+
+#### Scenario: Recorrer una barra de iconos
+- **WHEN** se pasa el puntero de un botón con `Tooltip` abierto al de al lado
+- **THEN** se ve el segundo al momento y nunca hay dos a la vez
+
 ### Requirement: Avisos que se recolocan
 En `ToastProvider`, un aviso SHALL entrar y salir con movimiento, y los demás SHALL ocupar su sitio de forma continua. Un aviso que está saliendo no SHALL contar para el máximo de cinco, ni recibir el foco ni el puntero.
 
