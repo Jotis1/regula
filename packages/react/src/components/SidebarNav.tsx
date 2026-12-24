@@ -4,6 +4,15 @@ import { ChevronDown, ChevronUp, LogOut01, Menu01, SearchLg, Star01, XClose } fr
 import { type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
+import {
+	FOLD,
+	FOLD_DETAILS,
+	FOLD_DETAILS_INNER,
+	FOLD_INNER,
+	FOLD_INNER_OPEN,
+	FOLD_OPEN,
+	folded,
+} from "../internal/motion.js";
 import { Avatar } from "./Avatar.js";
 import { AvatarLabel, type AvatarLabelProps } from "./AvatarLabel.js";
 import { Badge } from "./Badge.js";
@@ -225,14 +234,18 @@ function Disclosure({ item }: { item: SidebarNavItem }) {
 			>
 				<RowContent item={item} chevron={open ? "up" : "down"} />
 			</button>
-			<ul id={id} hidden={!open} className="m-0 mt-0.5 flex list-none flex-col gap-0.5 p-0 pl-9">
-				{item.children?.map((child, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
-					<li key={i}>
-						<Row item={child} />
-					</li>
-				))}
-			</ul>
+			<div id={id} {...folded(open)} className={cx(FOLD, open && FOLD_OPEN)}>
+				<div className={cx(FOLD_INNER, open && FOLD_INNER_OPEN)}>
+					<ul className="m-0 flex list-none flex-col gap-0.5 p-0 pt-0.5 pl-9">
+						{item.children?.map((child, i) => (
+							// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
+							<li key={i}>
+								<Row item={child} />
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
 		</>
 	);
 }
@@ -243,7 +256,10 @@ function Disclosure({ item }: { item: SidebarNavItem }) {
  */
 function NativeDisclosure({ item }: { item: SidebarNavItem }) {
 	return (
-		<details open={item.defaultOpen ?? !!hasActive(item)} className="group/disclosure">
+		<details
+			open={item.defaultOpen ?? !!hasActive(item)}
+			className={cx("group/disclosure", FOLD_DETAILS)}
+		>
 			<summary
 				className={cx(
 					ITEM,
@@ -253,14 +269,16 @@ function NativeDisclosure({ item }: { item: SidebarNavItem }) {
 			>
 				<RowContent item={item} chevron="turning" />
 			</summary>
-			<ul className="m-0 mt-0.5 flex list-none flex-col gap-0.5 p-0 pl-9">
-				{item.children?.map((child, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
-					<li key={i}>
-						<Row item={child} />
-					</li>
-				))}
-			</ul>
+			<div className={FOLD_DETAILS_INNER}>
+				<ul className="m-0 flex list-none flex-col gap-0.5 p-0 pt-0.5 pl-9">
+					{item.children?.map((child, i) => (
+						// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
+						<li key={i}>
+							<Row item={child} />
+						</li>
+					))}
+				</ul>
+			</div>
 		</details>
 	);
 }

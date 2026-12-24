@@ -34,9 +34,10 @@ describe("Tabs como enlaces", () => {
 		expect(links[1]?.getAttribute("aria-current")).toBe("location");
 		expect(links[0]?.hasAttribute("aria-current")).toBe(false);
 		expect(links[2]?.hasAttribute("aria-current")).toBe(false);
-		expect(links[1]?.className).toContain(
-			"aria-[current]:shadow-[inset_2px_0_0_var(--fg-brand-primary_alt)]",
-		);
+		expect(links[1]?.querySelector("span")?.className).toContain("left-0 w-0.5 bg-fg-brand-primary_alt");
+		// En todos, y el CSS enseña la del actual: un script que mueve `aria-current` mueve también la marca
+		for (const link of links)
+			expect(link.querySelector("span")?.className).toContain("not-group-aria-[current]:hidden");
 		expect(screen.queryByRole("tablist")).toBeNull();
 		expect(screen.queryAllByRole("tab")).toHaveLength(0);
 	});

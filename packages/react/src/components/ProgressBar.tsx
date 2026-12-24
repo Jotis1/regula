@@ -1,4 +1,6 @@
 import { cx } from "../internal/cx.js";
+import { ADVANCE } from "../internal/motion.js";
+import { Percent } from "../internal/tween-text.js";
 
 export interface ProgressBarProps {
 	/** De 0 a 100. */
@@ -40,17 +42,21 @@ export function ProgressBar({
 					aria-label={ariaLabel}
 					className="relative h-2 w-full rounded-full bg-quaternary"
 				>
-					<div className="h-full rounded-full bg-fg-brand-primary" style={{ width }} />
+					<div
+						className={cx("h-full rounded-full bg-fg-brand-primary", ADVANCE)}
+						style={{ width }}
+					/>
 					{/* Decorativa: el valor ya lo dice `aria-valuenow` */}
 					<span
 						aria-hidden="true"
 						className={cx(
 							"absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-primary_alt px-3 py-2 text-xs font-semibold leading-[18px] text-secondary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
 							top ? "bottom-[calc(100%+12px)]" : "top-4",
+							ADVANCE,
 						)}
 						style={{ left: width }}
 					>
-						{v}%
+						<Percent value={v} />
 					</span>
 				</div>
 			</div>
@@ -76,9 +82,13 @@ export function ProgressBar({
 					bottom ? "flex-none" : "flex-1",
 				)}
 			>
-				<div className="h-full rounded-full bg-fg-brand-primary" style={{ width }} />
+				<div className={cx("h-full rounded-full bg-fg-brand-primary", ADVANCE)} style={{ width }} />
 			</div>
-			{label ? <span>{v}%</span> : null}
+			{label ? (
+				<span className="tabular-nums">
+					<Percent value={v} />
+				</span>
+			) : null}
 		</div>
 	);
 }

@@ -1,9 +1,10 @@
 // Página de servidor que usa componentes interactivos: ButtonGroup ya lleva "use client"; el Modal va en un
 // envoltorio de cliente porque su estado (abierto o cerrado) no puede vivir en el servidor. Un icono que va de una página
 // de servidor a un componente de cliente se pasa como nodo (`<Clock />`): un componente (`Clock`) es una función y no cruza.
-import { BarChart, ButtonGroup } from "@jotis-me/react";
+import { AnimatedNumber, BarChart, ButtonGroup, MetricCard } from "@jotis-me/react";
 import { Clock } from "@untitledui/icons";
 import { BorrarGasto } from "./borrar-gasto";
+import { Gasto } from "./gasto";
 
 export default function Page() {
 	return (
@@ -28,6 +29,11 @@ export default function Page() {
 				]}
 				format={{ style: "currency", currency: "EUR" }}
 			/>
+			<MetricCard
+				label="Ahorro"
+				value={<AnimatedNumber value={1284.5} format={{ style: "currency", currency: "EUR" }} />}
+			/>
+			<Gasto />
 			<div>
 				<BorrarGasto />
 			</div>

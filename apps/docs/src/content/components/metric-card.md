@@ -13,3 +13,5 @@ astroNote: "Con `onMenu` necesita una función: envuélvelo en un `.tsx` y úsal
 **Detalles.** Funciona sin JavaScript. La tendencia lleva su flecha y, para lectores de pantalla, "Sube" o "Baja" delante de la cifra.
 
 **Ampliaciones sobre la guía.** En la guía el botón de tres puntos no hacía nada: aquí `onMenu` recibe el clic y `menuLabel` cambia su nombre ("Más opciones"). `menu` también admite un nodo, como un `Dropdown` con su propio `trigger`.
+
+**Movimiento.** Para que la cifra se mueva al cambiar, pasa un [`AnimatedNumber`](/components/animated-number/) en `value`.

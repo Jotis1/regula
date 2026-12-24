@@ -26,7 +26,12 @@ import { ColorPickerDropdownExample, ColorPickerExample } from "./examples/color
 // biome-ignore lint/performance/noNamespaceImport: looks exports up by name, so it needs the whole module
 import * as colorPickerCompositions from "./examples/color-picker-compositions";
 import { CompareSliderExample } from "./examples/compare-slider";
-import { ActivityFeedExample, CodeSnippetExample, MetricCardExample } from "./examples/data";
+import {
+	ActivityFeedExample,
+	AnimatedNumberExample,
+	CodeSnippetExample,
+	MetricCardExample,
+} from "./examples/data";
 import {
 	BackgroundOverlayExample,
 	LaptopMockupExample,
@@ -253,6 +258,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	EmptyState: EmptyStateExample,
 	Table: TableExample,
 	MetricCard: MetricCardExample,
+	AnimatedNumber: AnimatedNumberExample,
 	ActivityFeed: ActivityFeedExample,
 	Message: MessageExample,
 	CalendarView: CalendarViewExample,

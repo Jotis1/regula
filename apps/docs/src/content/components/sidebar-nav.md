@@ -39,3 +39,5 @@ astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=
 - La imagen de la tarjeta destacada con imagen es un hueco (`media`): el Figma enseña un vídeo.
 
 **Ampliaciones sobre la guía.** `onLogout` se llama al pulsar el botón de cerrar sesión de la ficha del usuario (en la guía no hacía nada) y `labels` cambia "Principal", "Buscar", "Cerrar sesión" y "Abrir menú".
+
+**Movimiento.** Los submenús se despliegan y se pliegan en 260 ms, con `script` y con `native`. El que ya está abierto al cargar no se mueve.

@@ -5,7 +5,7 @@
 import type { Locator, Page } from "@playwright/test";
 import { slugOf } from "../src/lib/catalog";
 import { STARTS } from "../src/lib/playground";
-import { expect, hydrated, RUNNER_CONNECTION_ERRORS, test } from "./fixtures";
+import { expect, hydrated, RUNNER_CONNECTION_ERRORS, settled, test } from "./fixtures";
 
 /** La sección del ejemplo, con su isla ya hidratada. */
 async function example(page: Page, path: string): Promise<Locator> {
@@ -28,6 +28,8 @@ async function control(pg: Locator, prop: string): Promise<Locator> {
 	const group = el.locator("xpath=ancestor::details[1]");
 	if (!(await group.evaluate((d) => (d as HTMLDetailsElement).open)))
 		await group.locator("> summary").click();
+	// Al abrir el grupo, el control se mueve hasta que termina de desplegarse
+	await settled(el);
 	await still(el);
 	return el;
 }
@@ -44,7 +46,11 @@ async function choose(pg: Locator, prop: string, value: string) {
 	const el = await control(pg, prop);
 	// El botón del campo (o el chevron del que tiene búsqueda), no el «Restablecer» de su etiqueta
 	await el.locator('button:not([aria-label^="Restablecer"])').click();
-	await pg.page().getByRole("listbox").last().getByRole("option", { name: value, exact: true }).click();
+	const lists = pg.page().getByRole("listbox");
+	const option = lists.last().getByRole("option", { name: value, exact: true });
+	await settled(option);
+	await option.click();
+	await expect(lists).toHaveCount(0);
 }
 
 /** Elige un atajo en el desplegable de la cabecera. */
@@ -463,7 +469,8 @@ test("Button: elegir un icono lo pinta y lo escribe en el código; «Ninguno» l
 	await expect(pg.locator("[data-playground-preview] button svg")).toHaveCount(1);
 	await choose(pg, "iconLeading", "Ninguno");
 	await expect(code(pg)).toContainText("<Button>Nuevo gasto</Button>");
-	await expect(pg.locator("[data-playground-preview] button svg")).toHaveCount(0);
+	// Child of the button: the spinner that waits for `loading` is in its own gap
+	await expect(pg.locator("[data-playground-preview] button > svg")).toHaveCount(0);
 });
 
 test("Button: el texto entre las etiquetas se escribe en su campo", async ({ page }) => {

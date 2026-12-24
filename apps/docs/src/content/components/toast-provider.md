@@ -17,3 +17,5 @@ astroNote: "Necesita JavaScript: envuelve la parte interactiva de la página en 
 **Accesibilidad.** La región es un `section` con nombre («Avisos»), que los lectores de pantalla ofrecen como punto de referencia. Cada aviso es una `Notification`, que se anuncia sola sin mover el foco. Lo que no deja pasar la región son los clics: la página de debajo sigue respondiendo.
 
 **Detalles.** `useToast` fuera del proveedor lanza un error que lo dice. Con dos proveedores anidados, cada uno tiene su región y `useToast` usa el más cercano: no hace falta, basta uno.
+
+**Movimiento.** Un aviso entra y sale plegándose, y los demás se recolocan en 260 ms. Uno que se está yendo ya no cuenta para el máximo de cinco.

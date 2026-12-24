@@ -2,10 +2,9 @@
 
 import { SearchLg } from "@untitledui/icons";
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
-import { OVERLAY, OVERLAY_POSITION } from "../internal/overlay.js";
+import { Layer } from "../internal/layer.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { Kbd } from "./Kbd.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -101,19 +100,43 @@ const matches = (item: CommandItem, needle: string) =>
  * Filtra mientras escribes (etiqueta, descripción y `keywords`); ↑ ↓ para moverse, ↵ para ejecutar, Esc para cerrar.
  * El atajo global lo registra la app: este componente solo se abre y se cierra con `open` y `onClose`.
  */
-export function CommandMenu({
-	open = true,
+export function CommandMenu({ open = true, contained, onClose, labels, ...rest }: CommandMenuProps) {
+	const m = useMessages();
+	// Cada apertura es un buscador nuevo, también si llega a mitad de la salida: parte otra vez de su texto inicial
+	const opening = useRef(0);
+	const wasOpen = useRef(false);
+	if (open !== wasOpen.current) {
+		wasOpen.current = open;
+		if (open) opening.current += 1;
+	}
+	return (
+		<Layer
+			open={open}
+			from="quick"
+			contained={contained}
+			// Sin `onClose` también se puede descartar, como siempre: solo que la app no se entera
+			onClose={() => onClose?.()}
+			label={labels?.dialog ?? m.commandMenu}
+			overlayClassName={cx("items-start justify-center", contained ? "pt-6" : "pt-40")}
+			panelClassName="group/cmd w-full max-w-[640px] overflow-hidden rounded-xl border border-secondary_alt bg-primary_alt font-body shadow-xl"
+		>
+			<CommandSearch key={opening.current} {...rest} onClose={onClose} labels={labels} />
+		</Layer>
+	);
+}
+
+/** El buscador y su lista. Solo está montado mientras el menú se ve. */
+function CommandSearch({
 	onClose,
 	groups,
 	placeholder,
 	emptyText,
-	contained,
 	autoFocus = true,
 	labels,
 	onQueryChange,
 	defaultQuery,
 	filter = true,
-}: CommandMenuProps) {
+}: Omit<CommandMenuProps, "open" | "contained">) {
 	const m = useMessages();
 	const t = {
 		dialog: m.commandMenu,
@@ -133,17 +156,13 @@ export function CommandMenu({
 	notify.current = onQueryChange;
 	const announced = useRef(false);
 
-	// Cerrado, el buscador vuelve al texto inicial; abierto, se avisa de él una sola vez
+	// Una sola vez por apertura
+	// biome-ignore lint/correctness/useExhaustiveDependencies: solo cuenta el texto con el que se abre
 	useEffect(() => {
-		if (!open) {
-			announced.current = false;
-			setQuery(defaultQuery ?? "");
-			setActive(0);
-		} else if (!announced.current) {
-			announced.current = true;
-			if (defaultQuery) notify.current?.(defaultQuery);
-		}
-	}, [open, defaultQuery]);
+		if (announced.current) return;
+		announced.current = true;
+		if (defaultQuery) notify.current?.(defaultQuery);
+	}, []);
 
 	const needle = filter ? fold(query.trim()) : "";
 	const visible = groups
@@ -164,8 +183,6 @@ export function CommandMenu({
 			list.scrollTop = top + el.offsetHeight - list.clientHeight;
 	});
 
-	if (!open) return null;
-
 	const run = (item: CommandItem | undefined) => {
 		if (!item) return;
 		item.onSelect?.();
@@ -182,15 +199,12 @@ export function CommandMenu({
 		} else if (e.key === "Enter") {
 			e.preventDefault();
 			run(flat[current]);
-		} else if (e.key === "Escape" && contained) {
-			// Fuera de `contained`, Escape lo gestiona el modal de React Aria
-			onClose?.();
 		}
 	};
 
 	let index = -1;
 	const listId = `${id}-list`;
-	const body = (
+	return (
 		<>
 			<div className="flex items-center gap-2 p-4 text-fg-quaternary shadow-[inset_0_-1px_0_var(--border-secondary)]">
 				<SearchLg size={20} />
@@ -292,40 +306,5 @@ export function CommandMenu({
 				</span>
 			</div>
 		</>
-	);
-	const PANEL =
-		"group/cmd w-full max-w-[640px] overflow-hidden rounded-xl border border-secondary_alt bg-primary_alt font-body shadow-xl outline-none";
-
-	if (contained) {
-		return (
-			// biome-ignore lint/a11y/noStaticElementInteractions: el clic en el fondo cierra; Escape va por el buscador
-			// biome-ignore lint/a11y/useKeyWithClickEvents: el clic en el fondo cierra; Escape va por el buscador
-			<div
-				className={cx(OVERLAY, OVERLAY_POSITION(true), "items-start justify-center pt-6")}
-				onClick={(e) => {
-					if (e.target === e.currentTarget) onClose?.();
-				}}
-			>
-				<div role="dialog" aria-label={t.dialog} className={PANEL}>
-					{body}
-				</div>
-			</div>
-		);
-	}
-	return (
-		<ModalOverlay
-			isOpen
-			isDismissable
-			onOpenChange={(next) => {
-				if (!next) onClose?.();
-			}}
-			className={cx(OVERLAY, OVERLAY_POSITION(false), "items-start justify-center pt-40")}
-		>
-			<Modal className={PANEL}>
-				<Dialog aria-label={t.dialog} className="outline-none">
-					{body}
-				</Dialog>
-			</Modal>
-		</ModalOverlay>
 	);
 }

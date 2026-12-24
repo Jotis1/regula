@@ -2,8 +2,9 @@
 
 import { ChevronDown } from "@untitledui/icons";
 import { type ReactNode, useId, useState } from "react";
-import { Button as AriaButton, Dialog, DialogTrigger, Popover } from "react-aria-components";
+import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
 import { cx } from "../internal/cx.js";
+import { Floating } from "../internal/floating.js";
 import { ColorPicker, type ColorPickerProps } from "./ColorPicker.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -178,7 +179,7 @@ export function ColorPickerDropdown({
 			) : null}
 			<DialogTrigger isOpen={open} onOpenChange={setOpen}>
 				{button}
-				<Popover placement="bottom end" offset={8} className="z-30 outline-none">
+				<Floating placement="bottom end" offset={8} className="z-30 outline-none">
 					<Dialog aria-label={label} className="outline-none">
 						<ColorPicker
 							{...pickerProps}
@@ -193,7 +194,7 @@ export function ColorPickerDropdown({
 							onClose={() => setOpen(false)}
 						/>
 					</Dialog>
-				</Popover>
+				</Floating>
 			</DialogTrigger>
 		</div>
 	);

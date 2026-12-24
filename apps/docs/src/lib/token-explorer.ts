@@ -29,7 +29,7 @@ export function initTokenExplorer(): void {
 			const cards = [...section.querySelectorAll<HTMLElement>("[data-token-search]")];
 			const rows = [...section.querySelectorAll<HTMLElement>("tbody tr")];
 			const tab = tabs.find((a) => a.hash === `#${section.id}`);
-			return { section, cards, rows, tab, count: tab?.querySelector("span") };
+			return { section, cards, rows, tab, count: tab?.querySelector("span:not([aria-hidden])") };
 		});
 		if (!input || !status || !empty || !families.length) continue;
 

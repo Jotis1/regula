@@ -15,3 +15,5 @@ astroNote: "El disparador tiene que ser un componente React (como `Button`), no 
 **El disparador.** Tiene que poder recibir el foco y pasar `ref` y props al DOM, como `Button`. Un botón solo icono necesita además su `label`: el tooltip lo describe, no le da nombre.
 
 **Detalles.** `open` lo deja fijo en línea sobre el control (así se ve en esta página).
+
+**Movimiento.** Aparece y desaparece con un fundido de 100 ms. Al pasar de un elemento a otro, el cambio es inmediato.

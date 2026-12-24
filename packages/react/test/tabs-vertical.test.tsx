@@ -42,9 +42,8 @@ describe("Tabs verticales", () => {
 	it("line: la actual lleva una raya de 2px a la izquierda en fg-brand-primary", () => {
 		render(<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" type="line" />);
 		const [first, second] = screen.getAllByRole("tab");
-		expect(first?.className).toContain(
-			"data-selected:shadow-[inset_2px_0_0_var(--fg-brand-primary_alt)]",
-		);
+		expect(first?.querySelector("span")?.className).toContain("left-0 w-0.5 bg-fg-brand-primary_alt");
+		expect(second?.querySelector("span")).toBeNull();
 		expect(first?.className).toContain("data-selected:text-brand-secondary");
 		expect(second?.getAttribute("aria-selected")).toBe("false");
 	});
@@ -58,7 +57,7 @@ describe("Tabs verticales", () => {
 		const { container } = render(
 			<Tabs aria-label="b" items={ITEMS} orientation="vertical" type="underline" />,
 		);
-		expect(container.querySelector("[role=tab]")?.className).toContain("inset_2px_0_0");
+		expect(container.querySelector("[role=tab] > span")?.className).toContain("left-0 w-0.5");
 	});
 
 	it("button-minimal: segmentado sin borde, la actual sobre bg-primary, en los dos sentidos", () => {
@@ -68,7 +67,7 @@ describe("Tabs verticales", () => {
 			);
 			expect(container.querySelector("[role=tablist]")?.className).toContain("bg-secondary_alt");
 			expect(container.querySelector("[role=tablist]")?.className).not.toContain("inset_0_0_0_1px");
-			expect(container.querySelector("[role=tab]")?.className).toContain("data-selected:bg-primary");
+			expect(container.querySelector("[role=tab] > span")?.className).toContain("bg-primary");
 			unmount();
 		}
 	});

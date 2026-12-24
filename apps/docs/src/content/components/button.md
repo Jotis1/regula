@@ -17,3 +17,5 @@ astroNote: "Sin directiva se pinta sin JavaScript: con `href` navega. Si necesit
 **No.** No apiles dos primarios. No cambies la forma: un botón tiene que parecer un botón.
 
 **Borrar.** En rojo solo si borrar es la acción principal ([CMP-004](/standards/components/#cmp-004)).
+
+**Movimiento.** Al pulsarlo encoge un 3 % y vuelve al soltar; la acción no espera. Los enlaces, los desactivados y los que están cargando no se mueven. Si va a cargar, pasa siempre `loading` (`loading={guardando}`): el indicador se abre hueco al aparecer y lo cierra al irse.

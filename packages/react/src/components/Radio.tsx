@@ -4,6 +4,7 @@ import {
 	ChoiceText,
 	choiceBox,
 	choiceLabel,
+	DOT_NATIVE,
 	hiddenInput,
 	radioDot,
 } from "../internal/choice.js";
@@ -36,7 +37,7 @@ export function Radio({ label, hint, size = "sm", id: givenId, className, ...res
 				)}
 			>
 				{/* Always in the flow: an empty box has another baseline and the line would jump when checking it */}
-				<span className={cx(radioDot(size), "opacity-0 group-has-[:checked]:opacity-100")} />
+				<span className={cx(radioDot(size), DOT_NATIVE)} />
 			</span>
 			<ChoiceText label={label} hint={hint} size={size} className="peer-disabled:opacity-50" />
 		</label>

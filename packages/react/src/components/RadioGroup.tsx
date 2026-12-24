@@ -2,7 +2,15 @@
 
 import type { ReactNode } from "react";
 import { Radio as AriaRadio, RadioGroup as AriaRadioGroup } from "react-aria-components";
-import { type ChoiceSize, ChoiceText, choiceBox, choiceLabel, radioDot } from "../internal/choice.js";
+import {
+	CHECK_ARIA,
+	type ChoiceSize,
+	ChoiceText,
+	choiceBox,
+	choiceLabel,
+	DOT_ARIA,
+	radioDot,
+} from "../internal/choice.js";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
@@ -145,9 +153,9 @@ export function RadioGroup({
 							)}
 						>
 							{indicator === "radio" ? (
-								<span className={cx(radioDot(size), "hidden group-data-selected:block")} />
+								<span className={cx(radioDot(size), DOT_ARIA)} />
 							) : (
-								<span className="hidden group-data-selected:inline-flex">
+								<span className={CHECK_ARIA}>
 									{/* El check del icono `check`, en línea: importar Icon traería el set entero a RadioGroup. */}
 									<svg
 										width={md ? 14 : 12}
@@ -189,7 +197,7 @@ export function RadioGroup({
 							"group-data-selected:bg-brand-solid group-data-selected:shadow-none group-data-focus-visible:shadow-focus-ring group-data-disabled:opacity-50",
 						)}
 					>
-						<span className={cx(radioDot(size), "hidden group-data-selected:block")} />
+						<span className={cx(radioDot(size), DOT_ARIA)} />
 					</span>
 					<ChoiceText
 						label={o.label}

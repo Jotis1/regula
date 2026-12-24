@@ -21,3 +21,5 @@ astroNote: "`onClose` es una función y abrirlo necesita estado: envuélvelo en 
 **Detalles.** El cuerpo se desplaza si el contenido no cabe; cabecera y pie se quedan fijos. `contained` lo pinta dentro de su contenedor sin atrapar el foco, como en esta página.
 
 **Cuándo.** Para contenido largo sin perder de vista la página ([CMP-009](/standards/components/#cmp-009)).
+
+**Movimiento.** Entra en 260 ms y sale en 160 ms. Para que se vea la salida, déjalo montado y cambia `open`: con `{abierto && <Slideout open />}` desaparece de golpe. Desde que empieza a cerrarse, la página se puede usar, el foco vuelve a quien lo abrió y se sigue viendo su último contenido. Con `contained` no se anima.

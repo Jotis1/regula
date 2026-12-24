@@ -10,7 +10,7 @@ import { useMessages } from "./RegulaMessages.js";
 
 export interface SlideoutProps {
 	/**
-	 * Visible. Con `false` no se pinta.
+	 * Visible. Al pasar a `false` se va con su animación: para verla, déjalo montado y cambia `open`.
 	 * @default true
 	 */
 	open?: boolean;
@@ -65,10 +65,11 @@ export function Slideout({
 }: SlideoutProps) {
 	const m = useMessages();
 	const id = useId();
-	if (!open) return null;
 	const bottom = side === "bottom";
 	return (
 		<Layer
+			open={open}
+			from={side}
 			contained={contained}
 			onClose={onClose}
 			overlayClassName={
@@ -80,8 +81,7 @@ export function Slideout({
 			}
 			panelClassName={
 				bottom
-					? // Entra subiendo desde abajo con fundido (@starting-style); con menos movimiento, solo fundido
-						"flex max-h-[85dvh] w-full flex-col rounded-t-2xl bg-primary_alt font-body shadow-[var(--shadow-xl),inset_0_1px_0_var(--border-secondary_alt)] transition-[opacity,translate] duration-250 ease-[cubic-bezier(.2,.7,.2,1)] starting:translate-y-full starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:translate-y-0"
+					? "flex max-h-[85dvh] w-full flex-col rounded-t-2xl bg-primary_alt font-body shadow-[var(--shadow-xl),inset_0_1px_0_var(--border-secondary_alt)]"
 					: cx(
 							"flex h-full w-full max-w-[400px] flex-col bg-primary_alt font-body",
 							side === "left"

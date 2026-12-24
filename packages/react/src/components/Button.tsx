@@ -8,6 +8,7 @@ import {
 } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { PRESS } from "../internal/motion.js";
 
 export type ButtonHierarchy = "primary" | "secondary" | "tertiary" | "link-color" | "link-gray";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
@@ -69,7 +70,7 @@ type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "classN
 export type ButtonProps = (WithText | IconOnly) & (AsButton | AsLink);
 
 const BASE =
-	"relative inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg font-body text-sm font-semibold no-underline cursor-pointer transition-colors duration-100 ease-linear focus-visible:outline-none focus-visible:shadow-focus-ring disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
+	"relative inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg font-body text-sm font-semibold no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-focus-ring disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
 
 const SIZE: Record<ButtonSize, string> = {
 	xs: "h-8 px-2.5 py-1.5",
@@ -135,14 +136,36 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 	const iconSize = size === "xs" ? 16 : 20;
 	const classes = cx(
 		BASE,
-		!link && SIZE[size],
+		link ? "transition-colors duration-100 ease-linear" : [SIZE[size], PRESS],
 		iconOnly && !link && ICON_ONLY[size],
 		HIERARCHY[hierarchy],
 		destructive && DESTRUCTIVE[hierarchy],
 		destructive && "focus-visible:shadow-focus-ring-error",
 		className,
 	);
-	const spinner = <Loading02 size={iconSize} className="animate-spin motion-reduce:animate-none" />;
+	const spinner = (
+		<Loading02
+			size={iconSize}
+			// Parado y no quitado: al terminar, se funde en el ángulo en el que estaba
+			className={cx(
+				"animate-spin motion-reduce:animate-none",
+				loading === false && "[animation-play-state:paused]",
+			)}
+		/>
+	);
+	const wide = !link && (size === "lg" || size === "xl");
+	// Con la prop `loading`, el hueco del indicador existe siempre y mide cero hasta que hace falta
+	const slot = (
+		<span
+			aria-hidden="true"
+			className={cx(
+				"flex flex-none overflow-hidden motion-safe:transition-[width,margin,opacity] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
+				loading ? (size === "xs" ? "w-4" : "w-5") : ["w-0 opacity-0", wide ? "-mr-1.5" : "-mr-1"],
+			)}
+		>
+			<span className="flex-none">{spinner}</span>
+		</span>
+	);
 	const content = iconOnly ? (
 		<>
 			{loading ? spinner : iconSlot(iconOnly, iconSize)}
@@ -150,7 +173,13 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 		</>
 	) : (
 		<>
-			{loading ? spinner : iconSlot(iconLeading, iconSize)}
+			{iconLeading
+				? loading
+					? spinner
+					: iconSlot(iconLeading, iconSize)
+				: loading !== undefined
+					? slot
+					: null}
 			<span className={link ? undefined : "px-0.5"}>{children}</span>
 			{iconSlot(iconTrailing, iconSize)}
 		</>

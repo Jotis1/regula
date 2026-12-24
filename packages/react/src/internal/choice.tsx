@@ -16,10 +16,21 @@ export const hiddenInput = "peer absolute size-px opacity-0";
 /** Caja de 16 o 20px que baja 2px para alinearse con la primera línea. */
 export const choiceBox = (size: ChoiceSize, radio: boolean) =>
 	cx(
-		"mt-0.5 inline-flex flex-none items-center justify-center bg-primary text-fg-white shadow-[inset_0_0_0_1px_var(--border-primary)]",
+		"mt-0.5 inline-flex flex-none items-center justify-center bg-primary text-fg-white transition-[background-color] duration-150 shadow-[inset_0_0_0_1px_var(--border-primary)]",
 		size === "md" ? "size-5 rounded-md" : "size-4 rounded-sm",
 		radio && "rounded-full",
 	);
+
+// La marca se dibuja al elegir y se funde entera al quitarla: borrada trazo a trazo, la punta redonda dejaría un punto. El
+// trazo del check mide 22,6. `_NATIVE` mira al `:checked` del input y `_ARIA`, al `data-selected` de React Aria.
+const MARK =
+	"inline-flex opacity-0 [stroke-dasharray:23] [stroke-dashoffset:23] motion-safe:[transition:opacity_160ms,stroke-dashoffset_0s_160ms]";
+export const CHECK_NATIVE = `${MARK} group-has-[:checked]:opacity-100 group-has-[:checked]:[stroke-dashoffset:0] motion-safe:group-has-[:checked]:[transition:opacity_60ms,stroke-dashoffset_200ms_cubic-bezier(.2,.7,.2,1)]`;
+export const CHECK_ARIA = `${MARK} group-data-selected:opacity-100 group-data-selected:[stroke-dashoffset:0] motion-safe:group-data-selected:[transition:opacity_60ms,stroke-dashoffset_200ms_cubic-bezier(.2,.7,.2,1)]`;
+const DOT =
+	"scale-0 opacity-0 motion-safe:transition-[scale,opacity] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]";
+export const DOT_NATIVE = `${DOT} group-has-[:checked]:scale-100 group-has-[:checked]:opacity-100`;
+export const DOT_ARIA = `${DOT} group-data-selected:scale-100 group-data-selected:opacity-100`;
 
 /** Punto blanco del radio marcado: 6px, 8px en `md`. */
 export const radioDot = (size: ChoiceSize) =>

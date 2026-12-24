@@ -43,12 +43,19 @@ export interface ToggleProps {
 	className?: string;
 }
 
+// Pulsado, el tirador se estira hacia el centro. Ancho, margen y sitio van con la misma duración y con `data-pressed` (en
+// un móvil, `:active` dura más que el toque): así llega ya con su tamaño.
+const HANDLE: Record<ChoiceSize, string> = {
+	sm: "size-4 group-data-selected:translate-x-4 motion-safe:group-data-pressed:w-5 motion-safe:group-data-selected:group-data-pressed:-ml-1 motion-safe:transition-[translate,width,margin] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
+	md: "size-5 group-data-selected:translate-x-5 motion-safe:group-data-pressed:w-6 motion-safe:group-data-selected:group-data-pressed:-ml-1 motion-safe:transition-[translate,width,margin] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
+};
+
 // Variante fina del Figma (`_Toggle base`, Type=Slim): pista sin relleno con borde `border-secondary` mientras está
 // apagada, y tirador a su misma altura con borde `toggle-border` (encendido, `toggle-slim-border_pressed`).
 const SLIM_TRACK =
 	"relative flex-none rounded-full bg-tertiary shadow-[inset_0_0_0_1px_var(--border-secondary)] transition-colors duration-150 group-data-selected:bg-brand-solid group-data-selected:shadow-none group-data-selected:group-data-hovered:bg-brand-solid_hover group-data-focus-visible:shadow-[inset_0_0_0_1px_var(--border-secondary),var(--focus-ring-shadow)] group-data-selected:group-data-focus-visible:shadow-focus-ring group-data-disabled:opacity-50";
 const SLIM_HANDLE =
-	"block rounded-full bg-fg-white shadow-[var(--shadow-sm),inset_0_0_0_1px_var(--toggle-border)] transition-transform duration-150 group-data-selected:shadow-[var(--shadow-sm),inset_0_0_0_1px_var(--toggle-slim-border_pressed)] motion-reduce:transition-none";
+	"block rounded-full bg-fg-white shadow-[var(--shadow-sm),inset_0_0_0_1px_var(--toggle-border)] group-data-selected:shadow-[var(--shadow-sm),inset_0_0_0_1px_var(--toggle-slim-border_pressed)]";
 
 /** Interruptor (`role="switch"`) para ajustes que se aplican al momento, sin botón de guardar. */
 export function Toggle({
@@ -92,21 +99,10 @@ export function Toggle({
 				}
 			>
 				<span
-					className={
-						slim
-							? cx(
-									SLIM_HANDLE,
-									md
-										? "size-5 group-data-selected:translate-x-5"
-										: "size-4 group-data-selected:translate-x-4",
-								)
-							: cx(
-									"block rounded-full bg-fg-white shadow-sm transition-transform duration-150 motion-reduce:transition-none",
-									md
-										? "size-5 group-data-selected:translate-x-5"
-										: "size-4 group-data-selected:translate-x-4",
-								)
-					}
+					className={cx(
+						slim ? SLIM_HANDLE : "block rounded-full bg-fg-white shadow-sm",
+						HANDLE[size],
+					)}
 				/>
 			</span>
 			<ChoiceText label={label} hint={hint} size={size} className="group-data-disabled:opacity-50" />

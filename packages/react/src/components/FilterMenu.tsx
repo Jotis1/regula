@@ -2,7 +2,7 @@
 
 import { ChevronDown, FilterLines } from "@untitledui/icons";
 import { useState } from "react";
-import { Button as AriaButton, Dialog, DialogTrigger, Popover } from "react-aria-components";
+import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import {
 	AddButton,
@@ -14,6 +14,7 @@ import {
 	FilterRows,
 	type FilterRule,
 } from "../internal/filter-rules.js";
+import { Floating } from "../internal/floating.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -106,7 +107,7 @@ export function FilterMenu({
 				</span>
 				<ChevronDown size={16} className="text-fg-quaternary" />
 			</AriaButton>
-			<Popover
+			<Floating
 				placement={align === "end" ? "bottom end" : "bottom start"}
 				offset={8}
 				className="z-30 w-[min(624px,calc(100vw-32px))] outline-none"
@@ -138,7 +139,7 @@ export function FilterMenu({
 						</div>
 					)}
 				</Dialog>
-			</Popover>
+			</Floating>
 		</DialogTrigger>
 	);
 }

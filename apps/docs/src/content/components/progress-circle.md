@@ -14,3 +14,5 @@ interactive: false
 **Accesibilidad.** Es un `role="progressbar"` con `aria-valuenow`, `aria-valuemin` y `aria-valuemax`; el nombre sale de `label` (si es texto) o de `aria-label`. El texto que se ve queda oculto a los lectores para que no se lea dos veces.
 
 **Detalles.** No mide nada ni usa JavaScript: el arco es un trazo SVG con `pathLength` de 100, así que se pinta igual en el servidor. Con 0 no se dibuja el arco (los extremos redondeados dejarían un punto).
+
+**Movimiento.** Al cambiar `value`, el arco y su porcentaje avanzan juntos en 260 ms. Con `valueText`, el texto cambia al momento.

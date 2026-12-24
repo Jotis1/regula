@@ -2,9 +2,11 @@
 
 import { ChevronDown, ChevronUp, Menu01, XClose } from "@untitledui/icons";
 import { type ReactNode, useId, useRef, useState } from "react";
-import { Button as AriaButton, Dialog, DialogTrigger, Popover } from "react-aria-components";
+import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
 import { cx } from "../internal/cx.js";
+import { Floating } from "../internal/floating.js";
 import { DynIcon } from "../internal/icon.js";
+import { FOLD, FOLD_INNER, FOLD_INNER_OPEN, FOLD_OPEN, folded } from "../internal/motion.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export type MarketingNavMenu = "dropdown" | "full-width";
@@ -219,7 +221,7 @@ function DesktopItem({
 				{item.label}
 				<DynIcon icon={open ? ChevronUp : ChevronDown} size={16} className="text-fg-quaternary" />
 			</AriaButton>
-			<Popover
+			<Floating
 				triggerRef={full ? headerRef : undefined}
 				placement={full ? "bottom" : "bottom start"}
 				offset={full ? 0 : 12}
@@ -231,7 +233,7 @@ function DesktopItem({
 				<Dialog aria-label={item.label} className={panelClass}>
 					<PanelBody panel={item.panel} menu={menu} type={type} />
 				</Dialog>
-			</Popover>
+			</Floating>
 		</DialogTrigger>
 	);
 }
@@ -260,18 +262,18 @@ function MobileItem({ item }: { item: MarketingNavItem }) {
 				{item.label}
 				<DynIcon icon={open ? ChevronUp : ChevronDown} size={20} className="text-fg-quaternary" />
 			</button>
-			<div
-				id={id}
-				hidden={!open}
-				className="mx-4 mb-2 flex flex-col gap-4 rounded-xl p-2 shadow-[inset_0_0_0_1px_var(--border-secondary)]"
-			>
-				{item.panel.columns.map((c, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: columnas fijas
-					<div key={i}>{c}</div>
-				))}
-				{item.panel.aside ? (
-					<div className="rounded-lg bg-secondary p-3">{item.panel.aside}</div>
-				) : null}
+			<div id={id} {...folded(open)} className={cx(FOLD, open && FOLD_OPEN)}>
+				<div className={cx(FOLD_INNER, open && FOLD_INNER_OPEN)}>
+					<div className="mx-4 mb-2 flex flex-col gap-4 rounded-xl p-2 shadow-[inset_0_0_0_1px_var(--border-secondary)]">
+						{item.panel.columns.map((c, i) => (
+							// biome-ignore lint/suspicious/noArrayIndexKey: columnas fijas
+							<div key={i}>{c}</div>
+						))}
+						{item.panel.aside ? (
+							<div className="rounded-lg bg-secondary p-3">{item.panel.aside}</div>
+						) : null}
+					</div>
+				</div>
 			</div>
 		</>
 	);
@@ -335,7 +337,7 @@ export function MarketingNav({
 					>
 						<DynIcon icon={mobileOpen ? XClose : Menu01} size={24} />
 					</AriaButton>
-					<Popover
+					<Floating
 						triggerRef={headerRef}
 						placement="bottom"
 						offset={0}
@@ -378,7 +380,7 @@ export function MarketingNav({
 								</div>
 							) : null}
 						</Dialog>
-					</Popover>
+					</Floating>
 				</DialogTrigger>
 			</div>
 		</>

@@ -23,3 +23,5 @@ astroNote: "`onChange` y `children` son funciones y no cruzan de Astro a una isl
 **Evita.** Mezclar elementos con y sin `href`: se avisa en la consola en desarrollo y se pinta como `tablist`, con los `href` sin efecto.
 
 **Detalles.** El tamaño por defecto es `sm` (36px); `md` mide 44px.
+
+**Movimiento.** Lo que marca la pestaña actual se desliza desde la anterior en 200 ms. Elegir otra a mitad cambia el rumbo desde donde está.

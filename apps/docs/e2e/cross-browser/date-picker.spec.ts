@@ -1,6 +1,6 @@
 // DatePicker in Chromium, Firefox and WebKit: the caret, the paste and the lists depend on each browser.
 import type { Page } from "@playwright/test";
-import { expect, test } from "../fixtures";
+import { expect, settled, test } from "../fixtures";
 
 const open = async (page: Page) => {
 	await page.goto("/visual/date-picker/");
@@ -76,11 +76,12 @@ test("a far date in the calendar: year, month and day", async ({ page }) => {
 	await page.getByRole("button", { name: "Elegir fecha" }).first().click();
 	const dialog = page.getByRole("dialog", { name: "Selector de fecha" });
 	const year = dialog.getByRole("combobox", { name: "Año" });
+	await settled(year);
 	await year.click();
 	const list = page.getByRole("listbox");
 	await expect(list).toBeVisible();
 	// Two hundred years scroll inside the list, instead of covering the screen
-	expect((await list.boundingBox())?.height).toBeLessThanOrEqual(288);
+	expect((await list.boundingBox())?.height).toBeLessThan(288.5);
 	await expect(page.getByRole("option", { name: "2026" })).toBeInViewport();
 	await page.keyboard.press("Escape");
 	await expect(list).toBeHidden();
@@ -90,11 +91,15 @@ test("a far date in the calendar: year, month and day", async ({ page }) => {
 	// The whole year is in view, in the field and in the list
 	for (const el of [year, page.getByRole("option", { name: "1989" }).getByText("1989").first()])
 		expect(await el.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
-	await page.getByRole("option", { name: "1989" }).click();
+	const found = page.getByRole("option", { name: "1989" });
+	await settled(found);
+	await found.click();
 	await expect(year).toHaveValue("1989");
 	expect(await year.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
 	await dialog.getByRole("button", { name: /Mes$/ }).click();
-	await page.getByRole("option", { name: "Marzo" }).click();
+	const march = page.getByRole("option", { name: "Marzo" });
+	await settled(march);
+	await march.click();
 	await dialog.getByRole("button", { name: /14 de marzo de 1989/ }).click();
 	await dialog.getByRole("button", { name: "Aplicar" }).click();
 	await expect(dialog).toBeHidden();

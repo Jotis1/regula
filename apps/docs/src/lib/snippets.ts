@@ -450,6 +450,10 @@ show({ color: "success", title: "Pago registrado" });`,
 	trend="down"
 	period="vs. septiembre"
 />`,
+	AnimatedNumber: `<MetricCard
+	label="Gasto del mes"
+	value={<AnimatedNumber value={gasto} format={{ style: "currency", currency: "EUR" }} />}
+/>`,
 	ActivityFeed: `<ActivityFeed
 	connector
 	items={[

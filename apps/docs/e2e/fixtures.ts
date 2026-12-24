@@ -109,3 +109,21 @@ export async function hydrated(island: Locator) {
 
 /** The nearest island that holds `inside` (its first match). */
 export const islandOf = (inside: Locator) => inside.first().locator("xpath=ancestor::astro-island[1]");
+
+/**
+ * Waits until what has just opened stops moving. Playwright scrolls the page on each retry of a click over something
+ * that moves, and a scroll closes an open list: a person does not do that.
+ */
+export async function settled(el: Locator) {
+	await el.waitFor();
+	await el.evaluate(async (node) => {
+		for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame);
+		const moving = document.getAnimations().filter((a) => {
+			const target = (a.effect as KeyframeEffect | null)?.target;
+			return (
+				target?.contains(node) && a.effect?.getComputedTiming().endTime !== Number.POSITIVE_INFINITY
+			);
+		});
+		await Promise.allSettled(moving.map((a) => a.finished));
+	});
+}

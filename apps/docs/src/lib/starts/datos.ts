@@ -57,6 +57,9 @@ export const datos: Record<string, Start> = {
 			},
 		],
 	},
+	AnimatedNumber: {
+		props: { value: 1284.5, format: { style: "currency", currency: "EUR" } },
+	},
 	ActivityFeed: {
 		props: {
 			items: [

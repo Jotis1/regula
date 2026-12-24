@@ -107,3 +107,15 @@ test("la página dice su idioma y empieza por un enlace de salto al contenido (L
 	await expect(skip).toHaveAttribute("href", "#contenido");
 	await expect(page.locator("main#contenido")).toBeVisible();
 });
+
+test("una cifra que cambia pasa por los intermedios y acaba en su formato", async ({ page }) => {
+	const problems = watchConsole(page);
+	await page.goto("/interactivo");
+	await expect(page.getByText("184,60 €")).toBeVisible();
+	// Pintada por la página de servidor
+	await expect(page.getByText("1.284,50 €")).toBeVisible();
+	const group = page.getByRole("group", { name: "Gasto de" });
+	await group.getByRole("button", { name: "Año" }).click();
+	await expect(page.getByText("1.246,35 €")).toBeVisible();
+	expect(problems).toEqual([]);
+});

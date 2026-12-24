@@ -7,7 +7,6 @@ import {
 	Select as AriaSelect,
 	ListBox,
 	ListBoxItem,
-	Popover,
 	SelectValue,
 	Text,
 } from "react-aria-components";
@@ -15,6 +14,7 @@ import { Avatar, type AvatarProps } from "../components/Avatar.js";
 import { type BadgeColor, COLOR } from "../components/Badge.js";
 import { cx } from "./cx.js";
 import { addonClasses, controlClasses, type FieldSize } from "./field.js";
+import { Floating } from "./floating.js";
 import { type IconProp, iconSlot } from "./icon.js";
 
 /** Opción de una lista corta: texto, o con apoyo y un icono, avatar o punto delante. */
@@ -206,7 +206,7 @@ export function OptionSelect({
 					<ChevronDown size={field ? 20 : 16} />
 				</span>
 			</AriaButton>
-			<Popover
+			<Floating
 				placement="bottom start"
 				offset={4}
 				// React Aria writes its own max-height inline, over any class
@@ -247,7 +247,7 @@ export function OptionSelect({
 						</ListBoxItem>
 					)}
 				</ListBox>
-			</Popover>
+			</Floating>
 			{/* Los huecos de descripción y de error de React Aria, vacíos: en el HTML de servidor el botón apuntaría con
 			    aria-describedby a ids que no existirían. La pista y el error los pinta el marco del campo. */}
 			<Text slot="description" className="hidden" />

@@ -23,6 +23,7 @@ export {
 	type ActivityGaugeSize,
 } from "./components/ActivityGauge.js";
 export { Alert, type AlertProps } from "./components/Alert.js";
+export { AnimatedNumber, type AnimatedNumberProps } from "./components/AnimatedNumber.js";
 export {
 	AppIcon,
 	type AppIconHue,

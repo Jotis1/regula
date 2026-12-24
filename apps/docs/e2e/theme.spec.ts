@@ -1,6 +1,6 @@
 // Tema de la web (docs-site, «Tema claro y oscuro»): selector de tres estados en la cabecera, sin parpadeo al cargar.
 import type { Page } from "@playwright/test";
-import { expect, hydrated as islandReady, test } from "./fixtures";
+import { expect, hydrated as islandReady, settled, test } from "./fixtures";
 
 // Apunta el tema que ya tenía <html> en el momento en que aparece <body>, antes de la primera pintura
 const recordThemeAtBody = () => {
@@ -38,7 +38,9 @@ async function choose(
 ) {
 	await hydrated(page);
 	await trigger(page, actual).click();
-	await page.getByRole("menuitemradio", { name: nueva, exact: true }).click();
+	const item = page.getByRole("menuitemradio", { name: nueva, exact: true });
+	await settled(item);
+	await item.click();
 	await expect(page.getByRole("menu")).toBeHidden();
 	await expect(trigger(page, nueva)).toBeVisible();
 }

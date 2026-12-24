@@ -1,5 +1,3 @@
-import { join } from "node:path";
-import { compile } from "@tailwindcss/node";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { FilterLines, InfoCircle, Trash01 } from "@untitledui/icons";
@@ -393,23 +391,15 @@ describe("Slideout", () => {
 			expect(handle.textContent).toBe("");
 		});
 
-		it("entra en vertical desde @starting-style; con menos movimiento, solo fundido", async () => {
-			render(<Slideout contained side="bottom" title="Detalle" />);
-			const panel = screen.getByRole("dialog", { name: "Detalle" });
-			const compiler = await compile('@import "tailwindcss";\n@import "../styles.css";', {
-				base: join(import.meta.dirname, "..", "test"),
-				onDependency: () => {},
-			});
-			const out = compiler.build(panel.className.split(" "));
-			expect(out).toContain("@starting-style");
-			expect(out).toMatch(/starting\\:translate-y-full\s*\{\s*--tw-translate-y: 100%/);
-			expect(out).toMatch(/starting\\:opacity-0/);
-			expect(out).toMatch(
-				/prefers-reduced-motion: reduce\)\s*\{\s*@starting-style\s*\{\s*\.motion-reduce\\:starting\\:translate-y-0\s*\{\s*--tw-translate-y: 0px/,
-			);
-			expect(out).toMatch(
-				/prefers-reduced-motion: reduce\)\s*\{\s*\.motion-reduce\\:transition-opacity\s*\{\s*transition-property: opacity/,
-			);
+		it("en la página se mueve solo sin movimiento reducido, y en su contenedor no se mueve", () => {
+			const { unmount } = render(<Slideout contained side="bottom" title="Detalle" />);
+			expect(screen.getByRole("dialog", { name: "Detalle" }).className).not.toContain("transition");
+			unmount();
+			render(<Slideout side="bottom" title="Detalle" />);
+			const panel = screen.getByRole("dialog", { name: "Detalle" }).className;
+			expect(panel).toContain("group-data-entering/layer:translate-y-full");
+			expect(panel).toContain("motion-safe:transition-[translate]");
+			expect(panel).not.toMatch(/(^| )transition/);
 		});
 	});
 

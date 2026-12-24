@@ -12,3 +12,5 @@ interactive: true
 **Uso.** Las preguntas frecuentes de una página de precios o de ayuda. Respuestas cortas; si hace falta más, enlaza a la ayuda.
 
 **Accesibilidad.** Cada pregunta es un encabezado con un botón `aria-expanded` que controla su respuesta, una región con el nombre de la pregunta. Enter y Espacio abren y cierran; las flechas arriba y abajo, Inicio y Fin mueven el foco entre preguntas. Sin JavaScript, las abiertas de inicio se ven.
+
+**Movimiento.** La respuesta se despliega y se pliega en 260 ms, y el icono pasa de más a menos. Cerrada, no recibe el foco ni se lee.

@@ -1,6 +1,7 @@
 import { ChevronRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { FOLD_DETAILS, FOLD_DETAILS_INNER } from "../internal/motion.js";
 
 export type DisclosureSize = "sm" | "md";
 
@@ -49,7 +50,12 @@ export function Disclosure({
 	return (
 		<details
 			open={defaultOpen}
-			className={cx("group/disclosure font-body", divider && "border-b border-secondary", className)}
+			className={cx(
+				"group/disclosure font-body",
+				FOLD_DETAILS,
+				divider && "border-b border-secondary",
+				className,
+			)}
 		>
 			<summary
 				className={cx(
@@ -66,7 +72,9 @@ export function Disclosure({
 				<span className="min-w-0 grow">{title}</span>
 				{aside ? <span className="ml-auto flex shrink-0 items-center">{aside}</span> : null}
 			</summary>
-			<div className="pb-4 pl-6 text-sm text-tertiary">{children}</div>
+			<div className={FOLD_DETAILS_INNER}>
+				<div className="pb-4 pl-6 text-sm text-tertiary">{children}</div>
+			</div>
 		</details>
 	);
 }
