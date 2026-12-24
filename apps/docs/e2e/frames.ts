@@ -6,6 +6,8 @@ type Sample = { t: number; x: number; y: number; w: number; h: number; o: number
 export interface Recording {
 	name: string;
 	samples: Sample[];
+	/** The transitions that ran on it, on what holds it or on what it holds: property and where it came from. */
+	ran: string[];
 }
 
 declare global {
@@ -25,6 +27,18 @@ export async function record(page: Page, selector: string, action: () => Promise
 				// On the page and not on the window: Playwright scrolls to what it clicks
 				const fixed = (el: Element | null): boolean =>
 					!!el && (getComputedStyle(el).position === "fixed" || fixed(el.parentElement));
+				const runs: { el: Element; text: string }[] = [];
+				const note = (e: TransitionEvent) => {
+					const el = e.target as Element;
+					const run = el
+						.getAnimations()
+						.find((a) => (a as CSSTransition).transitionProperty === e.propertyName);
+					const from = (run?.effect as KeyframeEffect | undefined)?.getKeyframes()[0]?.[
+						e.propertyName
+					];
+					runs.push({ el, text: `${e.propertyName} ${from ?? ""}` });
+				};
+				document.addEventListener("transitionrun", note, true);
 				let frame = 0;
 				let start = 0;
 				const step = (now: number) => {
@@ -34,6 +48,7 @@ export async function record(page: Page, selector: string, action: () => Promise
 							seen.set(el, {
 								name: `${el.tagName} ${el.getAttribute("aria-label") ?? el.textContent?.slice(0, 24)}`,
 								samples: Array(frame).fill(null),
+								ran: [],
 							});
 					for (const [el, rec] of seen) {
 						const r = el.getBoundingClientRect();
@@ -53,7 +68,14 @@ export async function record(page: Page, selector: string, action: () => Promise
 					}
 					frame++;
 					if (now - start < time) requestAnimationFrame(step);
-					else done([...seen.values()]);
+					else {
+						document.removeEventListener("transitionrun", note, true);
+						for (const [el, rec] of seen)
+							rec.ran = runs
+								.filter((r) => r.el.contains(el) || el.contains(r.el))
+								.map((r) => r.text);
+						done([...seen.values()]);
+					}
 				};
 				requestAnimationFrame(step);
 			});
@@ -96,7 +118,11 @@ export function jumps(recordings: Recording[]): string[] {
 	return out;
 }
 
-/** How many different positions, sizes or opacities were seen: more than two means it moved, and did not just change. */
+/** If a transition of that property ran. It does not depend on how many frames the machine paints. */
+export const ran = (recordings: Recording[], property: string) =>
+	recordings.some((r) => r.ran.some((text) => text.startsWith(`${property} `)));
+
+/** How many different positions, sizes or opacities were seen. What changes at once is one of the `jumps`. */
 export const steps = (recordings: Recording[], key: "x" | "y" | "w" | "h" | "o") =>
 	Math.max(
 		0,

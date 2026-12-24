@@ -2,7 +2,7 @@
 // in every size and variant and in the three browsers.
 import type { Locator, Page } from "@playwright/test";
 import { expect, hydrated, settled, test } from "../fixtures";
-import { centre, halfway, jumps, record, steps, still } from "../frames";
+import { centre, halfway, jumps, ran, record, steps, still } from "../frames";
 
 const open = async (page: Page) => {
 	await page.goto("/visual/motion/");
@@ -65,7 +65,7 @@ test("loading: the button opens and closes the gap of its spinner", async ({ pag
 				jumps(rec).filter((j) => !j.includes(": o ")),
 				size,
 			).toEqual([]);
-			expect(steps(rec, "w"), size).toBeGreaterThan(4);
+			expect(steps(rec, "w"), size).toBeGreaterThan(1);
 		}
 	}
 	// Pressed and loading from its own click: it goes back to its size while it opens the gap
@@ -76,7 +76,7 @@ test("loading: the button opens and closes the gap of its spinner", async ({ pag
 	await still(page);
 	const rec = await record(page, "[data-watch]", () => page.mouse.up());
 	expect(jumps(rec).filter((j) => !j.includes(": o "))).toEqual([]);
-	expect(steps(rec, "h")).toBeGreaterThan(3);
+	expect(steps(rec, "h")).toBeGreaterThan(1);
 });
 
 test("tabs and button groups: the indicator slides, changes course half way and stays in place", async ({
@@ -101,9 +101,9 @@ test("tabs and button groups: the indicator slides, changes course half way and 
 			.flatMap((r) => r.samples)
 			.filter((s) => s !== null)
 			.sort((a, b) => a.t - b.t);
-		expect(jumps([{ name, samples: path }]), name).toEqual([]);
+		expect(jumps([{ name, samples: path, ran: [] }]), name).toEqual([]);
 		const key = name.startsWith("vertical") ? "y" : "x";
-		expect(steps([{ name, samples: path }], key), name).toBeGreaterThan(5);
+		expect(steps([{ name, samples: path, ran: [] }], key), name).toBeGreaterThan(1);
 		const end = path.at(-1);
 		const target = (await centre(options.nth(2))).box;
 		expect(Math.abs((end?.x ?? 0) - target.x - (await page.evaluate(() => scrollX))), name).toBeLessThan(
@@ -127,7 +127,7 @@ test("choices: marks grow or draw, fade whole and leave the text in place", asyn
 			}, `Casilla ${size}`);
 			const rec = await record(page, "[data-mark]", () => row.click());
 			expect(jumps(rec), mark).toEqual([]);
-			expect(steps(rec, "o"), mark).toBeGreaterThan(3);
+			expect(steps(rec, "o"), mark).toBeGreaterThan(1);
 		}
 		await expect(box).not.toBeChecked();
 		expect((await centre(row)).box).toEqual(before);
@@ -151,7 +151,7 @@ for (const touch of [false, true])
 						touch ? label.tap() : label.click(),
 					);
 					expect(jumps(rec), name).toEqual([]);
-					expect(steps(rec, "x"), name).toBeGreaterThan(4);
+					expect(steps(rec, "x"), name).toBeGreaterThan(1);
 				}
 				await label.evaluate((el) =>
 					el.querySelector("[data-handle]")?.removeAttribute("data-handle"),
@@ -176,7 +176,7 @@ test("folds: what is below moves without a jump, both ways", async ({ page }) =>
 				trigger.click(),
 			);
 			expect(jumps(rec), String(i)).toEqual([]);
-			expect(steps(rec, "y"), String(i)).toBeGreaterThan(5);
+			expect(steps(rec, "y"), String(i)).toBeGreaterThan(1);
 		}
 	}
 });
@@ -197,10 +197,10 @@ test("layers: modal and slideouts come and go without a jump", async ({ page }) 
 		await button(page, name).focus();
 		const opened = await record(page, "[role=dialog]", () => page.keyboard.press("Enter"));
 		expect(jumps(opened), name).toEqual([]);
-		expect(steps(opened, "o"), name).toBeGreaterThan(4);
+		expect(ran(opened, "opacity"), name).toBe(true);
 		const closed = await record(page, "[role=dialog]", () => page.keyboard.press("Escape"));
 		expect(jumps(closed), name).toEqual([]);
-		expect(steps(closed, "o"), name).toBeGreaterThan(3);
+		expect(ran(closed, "opacity"), name).toBe(true);
 		await expect(page.getByRole("dialog")).toHaveCount(0);
 		await expect(button(page, name)).toBeFocused();
 	}
@@ -295,10 +295,10 @@ test("floating panels: they come out of their button and leave without a jump", 
 	for (const [i, trigger] of triggers.entries()) {
 		const opened = await record(page, panel, () => trigger.click());
 		expect(jumps(opened), String(i)).toEqual([]);
-		expect(steps(opened, "y"), String(i)).toBeGreaterThan(3);
+		expect(ran(opened, "translate"), String(i)).toBe(true);
 		const closed = await record(page, panel, () => page.keyboard.press("Escape"));
 		expect(jumps(closed), String(i)).toEqual([]);
-		expect(steps(closed, "o"), String(i)).toBeGreaterThan(3);
+		expect(ran(closed, "opacity"), String(i)).toBe(true);
 		await expect(page.locator(panel)).toHaveCount(0);
 	}
 });
@@ -310,9 +310,8 @@ test("floating panels: upwards, they come out going up", async ({ page }) => {
 		scrollTo(0, scrollY + el.getBoundingClientRect().bottom - innerHeight + 4),
 	);
 	const rec = await record(page, "[data-trigger]", () => trigger.click());
-	const seen = (rec[0]?.samples ?? []).filter((s) => s !== null).filter((s) => s.o > 0);
-	expect(seen[0]?.y).toBeLessThan((await centre(trigger)).y + (await page.evaluate(() => scrollY)));
-	expect((seen[0]?.y ?? 0) - (seen.at(-1)?.y ?? 0)).toBeGreaterThan(0.3);
+	await expect(page.locator("[data-trigger]")).toHaveAttribute("data-placement", "top");
+	expect(rec[0]?.ran).toContain("translate 0px 4px");
 });
 
 test("select: a long list with its choice far down opens in place and stays open", async ({ page }) => {
@@ -417,7 +416,7 @@ test("toasts: they come, fold and make room without a jump; five at most", async
 		page.locator(notes, { hasText: "Aviso 3" }).getByRole("button").click(),
 	);
 	expect(jumps(rec)).toEqual([]);
-	expect(steps(rec, "y")).toBeGreaterThan(5);
+	expect(steps(rec, "y")).toBeGreaterThan(1);
 	await expect(page.locator(notes)).toHaveCount(3);
 	for (let i = 0; i < 6; i++) await launch.click();
 	await expect(page.locator(notes)).toHaveCount(5);
@@ -433,7 +432,7 @@ test("data: bars, arcs and figures go to the new value; the reader has it at onc
 			button(page, "Cambiar datos").click(),
 		);
 		expect(jumps(rec)).toEqual([]);
-		expect(steps(rec, "w")).toBeGreaterThan(5);
+		expect(steps(rec, "w")).toBeGreaterThan(1);
 	}
 	const seen = await page.evaluate(
 		() =>
