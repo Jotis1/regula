@@ -542,8 +542,8 @@ export function jsxLines(
 		)
 			continue;
 		if (value === undefined) continue;
-		// Un `false` solo se escribe si quita un valor por defecto `true`
-		if (value === false && !(c?.kind === "toggle" && c.default)) continue;
+		// Un `false` solo se escribe si quita un valor por defecto `true` o si se ha elegido en un selector
+		if (value === false && c?.kind !== "choice" && !(c?.kind === "toggle" && c.default)) continue;
 		const code = c?.kind === "content" ? c.options.find((o) => o.label === state[prop])?.code : undefined;
 		attrs.push(attr(prop, value, code));
 		owners.push(prop);

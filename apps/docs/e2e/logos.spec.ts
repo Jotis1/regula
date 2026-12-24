@@ -1,4 +1,4 @@
-// Galería de logos de terceros en /icons/logos/ (docs-site, «Galería de iconos», escenario «Elegir un logo»).
+// Galería de logos de terceros en /icons/logos/ (docs-site, «Panel del icono elegido», escenario «Elegir un logo»).
 import type { Page } from "@playwright/test";
 import { expect, hydrated, test } from "./fixtures";
 

@@ -1,4 +1,4 @@
-// La estructura de la web se monta con componentes del paquete (docs-site, «La web sigue el propio sistema»; design D5
+// La estructura de la web se monta con componentes del paquete (docs-site, «Estructura con componentes del paquete»; design D5
 // de docs-site-with-own-components): cada pieza importa el componente que le toca y no pinta a mano su etiqueta de
 // página (`<header>`, `<footer>`). La navegación lateral es la excepción decidida en 3.2 (NOTAS).
 import { readdirSync, readFileSync } from "node:fs";

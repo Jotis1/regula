@@ -92,6 +92,15 @@ describe("playground", () => {
 		expect(syntaxErrors(next)).toEqual([]);
 	});
 
+	it.each([
+		["BarChart", "legend"],
+		["Tooltip", "arrow"],
+	])("%s: elegir false en %s se escribe en el código", (name, prop) => {
+		const pg = playgroundOf(name, rowsOf(name), { interactive: true, dark: false });
+		if (!pg) throw new Error(`${name} debería tener playground`);
+		expect(jsxOf(pg, { ...initialState(pg), [prop]: "false" })).toContain(`${prop}={false}`);
+	});
+
 	it("un interactivo lleva client:load en Astro y los datos van como expresiones", () => {
 		const pg = playgroundOf("Tabs", rowsOf("Tabs"), { interactive: true, dark: false });
 		if (!pg) throw new Error("Tabs debería tener playground");

@@ -23,8 +23,6 @@ Un comando del repo SHALL generar, sin red, la carpeta `project/` del artefacto 
 - el bundle, la hoja y los tipos;
 - los grupos de assets de iconos de app, adornos, patrones, logos de terceros, pagos y cursores.
 
-Los iconos de línea, los de archivo y las banderas no SHALL ir como assets: la guía del artefacto SHALL decir que se toman de los paquetes de Untitled UI.
-
 #### Scenario: Un componente por ficha
 - **WHEN** se genera el artefacto
 - **THEN** cada componente que exporta `@jotis-me/react` tiene `components/<Nombre>/README.md` y `components/<Nombre>/preview.html`, y no hay ninguno más
@@ -44,6 +42,9 @@ Los iconos de línea, los de archivo y las banderas no SHALL ir como assets: la 
 #### Scenario: Sets nuevos de assets
 - **WHEN** se genera el artefacto
 - **THEN** su índice tiene un grupo de assets para pagos y otro para cursores, con cada SVG del paquete, y no tiene grupos de iconos de línea, banderas ni archivos
+
+### Requirement: Iconos de Untitled UI fuera de los assets
+Los iconos de línea, los de archivo y las banderas no SHALL ir como assets: la guía del artefacto SHALL decir que se toman de los paquetes de Untitled UI.
 
 #### Scenario: Iconos en las vistas previas
 - **WHEN** una vista previa del artefacto monta un ejemplo que usa iconos de `@untitledui/icons`

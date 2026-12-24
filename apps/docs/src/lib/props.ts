@@ -1,6 +1,7 @@
 // Tabla de props de un componente, leída de sus tipos en el build (react-docgen-typescript).
 import { join } from "node:path";
 import { type ComponentDoc, type PropItem, withCustomConfig } from "react-docgen-typescript";
+import ts from "typescript";
 
 export interface PropRow {
 	name: string;
@@ -12,18 +13,34 @@ export interface PropRow {
 
 // Ruta desde la carpeta del build (apps/docs): import.meta.url apunta a dist/ una vez empaquetado.
 // Sin `propFilter`: `propsOf` se queda con las props propias y `nativeOf` con las heredadas de HTML/React.
-const parser = withCustomConfig(join(process.cwd(), "tsconfig.json"), {
+const tsconfig = join(process.cwd(), "tsconfig.json");
+const parser = withCustomConfig(tsconfig, {
 	shouldExtractLiteralValuesFromEnum: true,
 	shouldRemoveUndefinedFromOptional: true,
 	savePropValueAsString: true,
 });
 
-// Analizar un archivo cuesta ~0,3 s: la ficha y el JSON piden props y atributos del mismo componente
+const { options } = ts.parseJsonConfigFileContent(
+	ts.readConfigFile(tsconfig, ts.sys.readFile).config,
+	ts.sys,
+	process.cwd(),
+);
+// Every program shares the parsed files (React, the DOM types...), which is most of the cost. The program itself is not
+// shared: with one for the whole package, the values of a union come out in another order ("sm", "md", "xs").
+const host = ts.createCompilerHost(options);
+const readSource = host.getSourceFile;
+const sources = new Map<string, ts.SourceFile | undefined>();
+host.getSourceFile = (name, ...rest) => {
+	if (!sources.has(name)) sources.set(name, readSource(name, ...rest));
+	return sources.get(name);
+};
+
+// La ficha y el JSON piden props y atributos del mismo componente
 const parsed = new Map<string, ComponentDoc[]>();
 function docsOf(file: string): ComponentDoc[] {
 	let docs = parsed.get(file);
 	if (!docs) {
-		docs = parser.parse(file);
+		docs = parser.parseWithProgramProvider(file, () => ts.createProgram([file], options, host));
 		parsed.set(file, docs);
 	}
 	return docs;

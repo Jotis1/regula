@@ -1,4 +1,4 @@
-// `nativeOf` (spec docs-site, «Página por componente»): los atributos nativos que reenvía cada componente.
+// `nativeOf` (spec docs-site, «Atributos nativos de un componente»): los atributos nativos que reenvía cada componente.
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
