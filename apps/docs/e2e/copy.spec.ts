@@ -1,7 +1,7 @@
 // Copiar con aviso (component-library, «Copiar con aviso junto a lo pulsado»): la burbuja «Copiado» del paquete sale
 // sobre el botón pulsado, tanto en HTML estático (las tablas de tokens) como dentro de una isla (la galería de iconos).
 import type { Locator, Page } from "@playwright/test";
-import { expect, hydrated as islandReady, test } from "./fixtures";
+import { clipboard, expect, hydrated as islandReady, test } from "./fixtures";
 
 /** La burbuja es una isla `client:idle`: hasta que se hidrata, un clic en un `data-copy` no copia nada. */
 async function hydrated(page: Page) {
@@ -42,7 +42,7 @@ for (const scheme of ["light", "dark"] as const) {
 		await copyFrom(button);
 		await expect(tooltip(page)).toHaveText("Copiado");
 		await expectAbove(page, button);
-		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("text-primary");
+		await expect.poll(() => clipboard(page)).toBe("text-primary");
 		// Se va sola
 		await expect(tooltip(page)).toHaveText("", { timeout: 4000 });
 	});
@@ -64,7 +64,7 @@ for (const scheme of ["light", "dark"] as const) {
 		await copyFrom(button);
 		await expect(tooltip(page)).toHaveText("Copiado");
 		await expectAbove(page, button);
-		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("Calendar");
+		await expect.poll(() => clipboard(page)).toBe("Calendar");
 	});
 }
 
@@ -107,7 +107,7 @@ test("la página de CopyTooltip: useCopy desde una isla y, con dos CopyTooltip m
 	await copyFrom(button);
 	await expect(page.locator("[data-copy-tooltip]:not(:empty)")).toHaveCount(1);
 	await expect(page.locator("[data-copy-tooltip]:not(:empty)")).toHaveText("Copiado");
-	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("bun add @jotis-me/react");
+	await expect.poll(() => clipboard(page)).toBe("bun add @jotis-me/react");
 });
 
 test("copiar falla: un aviso de error dice qué ha pasado y cómo seguir, y no se cierra solo", async ({

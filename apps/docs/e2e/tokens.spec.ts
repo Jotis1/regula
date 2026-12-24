@@ -1,6 +1,6 @@
 import { colors, shadows, type } from "@jotis-me/tokens";
 import type { Page } from "@playwright/test";
-import { expect, hydrated, test } from "./fixtures";
+import { clipboard, expect, hydrated, test } from "./fixtures";
 
 const total = Object.keys(colors).length;
 const inFamily = (prefix: string) => Object.keys(colors).filter((n) => n.startsWith(`${prefix}-`)).length;
@@ -46,13 +46,13 @@ test("pulsar la utilidad de un token la copia y lo confirma", async ({ page, con
 	await table(page, "Fondos").getByRole("button", { name: "bg-brand-solid", exact: true }).click();
 	// Dice solo «Copiado», sin repetir el valor (uno largo desbordaría el aviso)
 	await expect(page.locator("[data-copy-tooltip]")).toHaveText("Copiado");
-	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("bg-brand-solid");
+	await expect.poll(() => clipboard(page)).toBe("bg-brand-solid");
 	// Un icono copia su utilidad de Tailwind, no su nombre
 	await families(page)
 		.getByRole("link", { name: /^Iconos/ })
 		.click();
 	await table(page, "Iconos").getByRole("button", { name: "text-fg-quaternary", exact: true }).click();
-	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("text-fg-quaternary");
+	await expect.poll(() => clipboard(page)).toBe("text-fg-quaternary");
 });
 
 for (const [path, sample] of [
@@ -265,7 +265,7 @@ test.describe("explorador de tokens de Color", () => {
 			await copyReady(page);
 			await card.getByRole("button", { name: "text-placeholder", exact: true }).click();
 			await expect(page.locator("[data-copy-tooltip]")).toHaveText("Copiado");
-			expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("text-placeholder");
+			await expect.poll(() => clipboard(page)).toBe("text-placeholder");
 			// La página no se desplaza en horizontal, tampoco con la familia de nombres más largos
 			const overflow = () =>
 				page.evaluate(

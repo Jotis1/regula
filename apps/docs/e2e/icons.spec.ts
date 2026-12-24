@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { Page } from "@playwright/test";
 // biome-ignore lint/performance/noNamespaceImport: iterates over every export of the module
 import * as lineIcons from "@untitledui/icons";
-import { expect, hydrated, test } from "./fixtures";
+import { clipboard, expect, hydrated, test } from "./fixtures";
 
 // Los iconos de línea son los de @untitledui/icons: el recuento sale del propio paquete
 const names = Object.keys(lineIcons)
@@ -206,7 +206,7 @@ test("elegir Calendar: el panel lo muestra y su código lo importa de @untitledu
 	await panel.getByRole("tab", { name: "SVG", exact: true }).click();
 	await expect(code).toContainText('stroke="currentColor"');
 	await panel.getByRole("button", { name: "Copiar nombre" }).click();
-	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("Calendar");
+	await expect.poll(() => clipboard(page)).toBe("Calendar");
 	// El icono en varios tamaños, y «Copiar el código» copia el uso en React con su importación
 	await expect(panel.getByRole("list", { name: "Tamaños" }).getByRole("listitem")).toHaveText([
 		"16 px",
@@ -215,11 +215,9 @@ test("elegir Calendar: el panel lo muestra y su código lo importa de @untitledu
 		"32 px",
 	]);
 	await panel.getByRole("button", { name: "Copiar el código" }).click();
-	// En Windows el portapapeles devuelve los saltos como CRLF
-	const copied = await page.evaluate(() => navigator.clipboard.readText());
-	expect(copied.replaceAll("\r\n", "\n")).toContain(
-		'import { Calendar } from "@untitledui/icons";\n\n<Calendar size={20} />',
-	);
+	await expect
+		.poll(() => clipboard(page))
+		.toContain('import { Calendar } from "@untitledui/icons";\n\n<Calendar size={20} />');
 });
 
 test("un icono que no usa ningún componente se importa igual, de @untitledui/icons", async ({ page }) => {

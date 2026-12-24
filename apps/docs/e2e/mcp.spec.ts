@@ -3,7 +3,7 @@
 
 import { API_HISTORY, API_VERSION, CONTRACT_FILES } from "../src/features/mcp/contract";
 import { TOOLS } from "../src/features/mcp/tools";
-import { expect, hydrated, test } from "./fixtures";
+import { clipboard, expect, hydrated, test } from "./fixtures";
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -46,7 +46,7 @@ test("el comando de Claude Code se copia entero", async ({ page, context }) => {
 	// CodeSnippet is an island `client:visible`: its button answers once it is hydrated
 	await hydrated(block.locator("astro-island"));
 	await block.getByRole("button", { name: "Copiar" }).click();
-	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(COMMAND);
+	await expect.poll(() => clipboard(page)).toBe(COMMAND);
 });
 
 test("la navegación lateral marca la página dentro de Empezar", async ({ page }) => {
