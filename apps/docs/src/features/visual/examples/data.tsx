@@ -1,8 +1,39 @@
 // Puertos de las vistas previas de datos de la guía (reference/components/*/preview.html).
 
-import { ActivityFeed, Button, CodeSnippet, MetricCard } from "@jotis-me/react";
+import { ActivityFeed, AnimatedNumber, Button, ButtonGroup, CodeSnippet, MetricCard } from "@jotis-me/react";
 import { FileIcon } from "@untitledui/file-icons";
 import { Eye, Settings02, TrendUp01, Zap } from "@untitledui/icons";
+import { useState } from "react";
+
+const GASTO = { mes: 1284.5, trimestre: 3920.15, año: 14306.8 };
+
+export function AnimatedNumberExample() {
+	const [periodo, setPeriodo] = useState<string>("mes");
+	return (
+		<div style={{ display: "grid", gap: 16, maxWidth: 320, justifyItems: "start" }}>
+			<ButtonGroup
+				aria-label="Periodo"
+				value={periodo}
+				onChange={setPeriodo}
+				items={[
+					{ value: "mes", label: "Mes" },
+					{ value: "trimestre", label: "Trimestre" },
+					{ value: "año", label: "Año" },
+				]}
+			/>
+			<MetricCard
+				label="Gasto"
+				value={
+					<AnimatedNumber
+						value={GASTO[periodo as keyof typeof GASTO]}
+						format={{ style: "currency", currency: "EUR" }}
+					/>
+				}
+				className="w-full"
+			/>
+		</div>
+	);
+}
 
 export function MetricCardExample() {
 	return (

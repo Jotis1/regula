@@ -20,6 +20,8 @@ astroNote: "`onClose` es una función y abrirlo necesita estado: envuélvelo en 
 
 **Sin `onClose`.** No hay X y ni Escape ni el clic fuera lo cierran: úsalo solo cuando el usuario tenga que decidir sí o sí.
 
-**Detalles.** `open` vale `true` por defecto; con `open={false}` no se pinta nada. `destructive` pone el icono en `error`; el botón rojo lo pones tú en `actions`. `contained` lo pinta dentro de su contenedor (con posición relativa) sin atrapar el foco, como en esta página.
+**Detalles.** `open` vale `true` por defecto; con `open={false}` se cierra. `destructive` pone el icono en `error`; el botón rojo lo pones tú en `actions`. `contained` lo pinta dentro de su contenedor (con posición relativa) sin atrapar el foco, como en esta página.
 
 **Cuándo.** Solo para una decisión o una tarea corta ([CMP-009](/standards/components/#cmp-009)).
+
+**Movimiento.** Entra en 260 ms y sale en 160 ms. Para que se vea la salida, déjalo montado y cambia `open`: con `{abierto && <Modal open />}` desaparece de golpe. Desde que empieza a cerrarse, la página se puede usar, el foco vuelve a quien lo abrió y se sigue viendo su último contenido. Con `contained` no se anima.

@@ -86,6 +86,7 @@ export const EXAMPLE_FILES: Record<string, string> = {
 	EmptyState: "overlays",
 	Table: "table",
 	MetricCard: "data",
+	AnimatedNumber: "data",
 	ActivityFeed: "data",
 	Message: "message",
 	CalendarView: "calendar",

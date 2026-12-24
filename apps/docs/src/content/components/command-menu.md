@@ -21,3 +21,5 @@ astroNote: "`onClose` y los `onSelect` son funciones y abrirlo necesita estado: 
 **Texto inicial.** `defaultQuery` es el texto con el que se abre el buscador: los resultados salen ya filtrados y se llama a `onQueryChange` con él una sola vez al abrir, para que una fuente externa pinte los suyos. Al cerrar y volver a abrir, el buscador parte de él otra vez.
 
 **Resultados de otra fuente (ampliación sobre la guía).** `onQueryChange` avisa de cada cambio del buscador y `filter={false}` pinta los grupos tal cual, sin filtrarlos: así la app puede pedir los resultados a un índice, como hace la búsqueda de esta web (Ctrl+K) con Pagefind. La etiqueta de cada opción no se parte en dos líneas: si no cabe, se recorta la descripción.
+
+**Movimiento.** Entra y sale en 160 ms, con el foco en el buscador desde el primer momento: se puede escribir sin esperar. Los resultados cambian sin animación. Para que se vea la salida, déjalo montado y cambia `open`.

@@ -16,3 +16,5 @@ interactive: false
 **Accesibilidad.** Es un `<details>` con su `<summary>`: el navegador anuncia el estado abierto o cerrado, se abre con Intro y Espacio y el foco se ve con el anillo de siempre. El chevron es decorativo. Con movimiento reducido, el chevron gira sin transición.
 
 **Detalles.** Funciona sin JavaScript y se pinta en el servidor. `defaultOpen` lo deja abierto al cargar; después lo manda el usuario, no la prop.
+
+**Movimiento.** Se despliega y se pliega en 260 ms, sin JavaScript. Un navegador que no lo permita lo abre y lo cierra al momento.

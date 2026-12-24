@@ -17,6 +17,7 @@ import {
 	ActivityFeed,
 	ActivityGauge,
 	Alert,
+	AnimatedNumber,
 	AppIcon,
 	AppStoreBadge,
 	Avatar,
@@ -1219,6 +1220,16 @@ export const SHOWCASES: Record<string, Showcase> = {
 						{ c: "Electricidad", ok: true, i: "48,20 €" },
 						{ c: "Seguro del coche", ok: false, i: "210,00 €" },
 					]}
+				/>
+			</div>
+		),
+	},
+	AnimatedNumber: {
+		render: () => (
+			<div style={box(260)}>
+				<MetricCard
+					label="Gasto del mes"
+					value={<AnimatedNumber value={1284.5} format={{ style: "currency", currency: "EUR" }} />}
 				/>
 			</div>
 		),

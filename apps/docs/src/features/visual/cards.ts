@@ -93,6 +93,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	TagInput: 246,
 	VerificationCodeInput: 302,
 	MetricCard: 980,
+	AnimatedNumber: 230,
 	Modal: 380,
 	Notification: 650,
 	ToastProvider: 420,
