@@ -6,6 +6,8 @@ type Sample = { t: number; x: number; y: number; w: number; h: number; o: number
 export interface Recording {
 	name: string;
 	samples: Sample[];
+	/** When it was no longer there, if it left. */
+	gone?: number;
 	/** The transitions that ran on it, on what holds it or on what it holds: property and where it came from. */
 	ran: string[];
 }
@@ -57,6 +59,7 @@ export async function record(page: Page, selector: string, action: () => Promise
 					look();
 					for (const [el, rec] of seen) {
 						const r = el.getBoundingClientRect();
+						if (!el.isConnected && rec.samples.at(-1)) rec.gone = now;
 						const [left, top] = fixed(el) ? [0, 0] : [scrollX, scrollY];
 						rec.samples.push(
 							el.isConnected
@@ -98,7 +101,10 @@ const allowed = (range: number, dt: number, floor: number) =>
 /** The jumps of a recording, in words. Empty when everything ends where its curve takes it. */
 export function jumps(recordings: Recording[]): string[] {
 	const out: string[] = [];
-	for (const { name, samples } of recordings) {
+	for (const { name, samples, gone: left } of recordings) {
+		// What a slow machine did not paint before it left also counts: the last step seen may not be the last one
+		const until = (i: number, seen: Sample[]) =>
+			(i >= seen.length - 1 ? left : undefined) ?? seen[i]?.t ?? 0;
 		for (const key of ["x", "y", "w", "h", "o"] as const) {
 			const floor = key === "o" ? 0.06 : 1.5;
 			const seen = samples.filter((s) => s !== null);
@@ -108,7 +114,7 @@ export function jumps(recordings: Recording[]): string[] {
 			while (last > 0 && change(last) < 0.01) last--;
 			if (last < 1) continue;
 			const step = change(last);
-			const dt = (seen[last]?.t ?? 0) - (seen[last - 1]?.t ?? 0);
+			const dt = until(last, seen) - (seen[last - 1]?.t ?? 0);
 			const max = allowed(Math.max(...values) - Math.min(...values), dt, floor);
 			if (step > max)
 				out.push(
@@ -117,7 +123,12 @@ export function jumps(recordings: Recording[]): string[] {
 		}
 		const gone = samples.findIndex((s, i) => s === null && samples[i - 1]);
 		const before = samples[gone - 1];
-		if (gone > 0 && before && before.h > 1 && before.o > allowed(1, 17, 0.12))
+		if (
+			gone > 0 &&
+			before &&
+			before.h > 1 &&
+			before.o > allowed(1, (left ?? before.t + 17) - before.t, 0.12)
+		)
 			out.push(`${name}: disappears with opacity ${before.o.toFixed(2)}`);
 	}
 	return out;
