@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -7,30 +5,11 @@ import { describe, expect, it, vi } from "vitest";
 import { BarChart, DatePicker, LineChart } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-const BEFORE: Record<"line" | "lineSingle" | "bar" | "barGrouped", string> = JSON.parse(
-	readFileSync(join(import.meta.dirname, "fixtures/charts-before.json"), "utf8"),
-);
-
 const labels = ["Ene", "Feb", "Mar", "Abr"];
 const series = [
 	{ name: "Ingresos", data: [10, 40, 25, 60] },
 	{ name: "Gastos", data: [5, 20, 30, 15] },
 ];
-
-describe("LineChart y BarChart: los de siempre", () => {
-	it("sin las props nuevas el HTML es el de antes", () => {
-		expect(
-			renderToStaticMarkup(<LineChart labels={labels} series={series} format={(v) => `${v} €`} />),
-		).toBe(BEFORE.line);
-		expect(renderToStaticMarkup(<LineChart labels={labels} series={series.slice(0, 1)} />)).toBe(
-			BEFORE.lineSingle,
-		);
-		expect(renderToStaticMarkup(<BarChart labels={labels} series={series} />)).toBe(BEFORE.bar);
-		expect(
-			renderToStaticMarkup(<BarChart labels={labels} series={series} stacked={false} legend={false} />),
-		).toBe(BEFORE.barGrouped);
-	});
-});
 
 describe("LineChart y BarChart: leyenda y títulos de los ejes", () => {
 	it.each([

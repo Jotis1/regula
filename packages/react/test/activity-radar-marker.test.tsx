@@ -4,7 +4,9 @@ import { ActivityGauge, BarChart, ChartMarker, LineChart, RadarChart } from "../
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const rows = (table: HTMLElement) =>
-	[...table.querySelectorAll("tbody tr")].map((tr) => [...tr.children].map((c) => c.textContent));
+	[...table.querySelectorAll("tbody tr")].map((tr) =>
+		[...tr.children].map((c) => c.textContent?.replace(/\u00a0/g, " ")),
+	);
 
 describe("ActivityGauge", () => {
 	const data = [
@@ -24,9 +26,8 @@ describe("ActivityGauge", () => {
 			/>
 		);
 		const { container } = render(ui);
-		expect(screen.getByRole("img", { name: "Uso por dispositivo" })).toBeTruthy();
 		const table = screen.getByRole("table", { name: "Uso por dispositivo" });
-		expect(table.className).toContain("sr-only");
+		expect(table.parentElement?.className).toContain("sr-only");
 		expect(rows(table)).toEqual([
 			["Móvil", "72 %"],
 			["Escritorio", "45 %"],
@@ -40,8 +41,10 @@ describe("ActivityGauge", () => {
 	it("cada anillo dibuja su fracción sobre la pista, empezando arriba", () => {
 		const { container } = render(<ActivityGauge data={[{ name: "A", value: 25 }]} size="xs" />);
 		const [track, arc] = [...container.querySelectorAll("circle")] as SVGCircleElement[];
-		expect(track?.getAttribute("stroke")).toBe("var(--bg-tertiary)");
-		expect(arc?.getAttribute("stroke-width")).toBe("8");
+		expect(track?.getAttribute("stroke")).toBeNull();
+		// La pista y el arco heredan el color y el grosor del anillo
+		expect(track?.parentElement?.getAttribute("stroke")).toBe("var(--utility-brand-600)");
+		expect(arc?.parentElement?.getAttribute("stroke-width")).toBe("8");
 		const length = 2 * Math.PI * 76;
 		expect(arc?.getAttribute("stroke-dasharray")).toBe(`${(length / 4).toFixed(2)} ${length.toFixed(2)}`);
 		expect(arc?.getAttribute("transform")).toBe("rotate(-90 80 80)");
@@ -68,13 +71,13 @@ describe("RadarChart", () => {
 		await expectAccessibleInThemes(ui);
 	});
 
-	it("cinco niveles hasta un techo redondo, un polígono por serie y la leyenda debajo", () => {
+	it("niveles redondos, un polígono por serie y la leyenda debajo", () => {
 		const { container } = render(<RadarChart axes={axes} series={series} />);
-		const svg = screen.getByRole("img", { name: "Gráfica de radar" });
-		// 5 de la rejilla y 2 de las series
-		expect(svg.querySelectorAll("polygon")).toHaveLength(7);
+		const svg = container.querySelector("svg") as SVGSVGElement;
+		// 4 de la rejilla y 2 de las series
+		expect(svg.querySelectorAll("polygon")).toHaveLength(6);
 		expect([...svg.querySelectorAll("text")].map((t) => t.textContent)).toEqual(
-			expect.arrayContaining(["1000", "800", "200", "Lun", "Vie"]),
+			expect.arrayContaining(["1.000", "750", "250", "Lun", "Vie"]),
 		);
 		expect(container.querySelector("ul")?.textContent).toContain("La anterior");
 	});
@@ -113,7 +116,7 @@ describe("ChartMarker", () => {
 		const bubbles = [...container.querySelectorAll(".bg-primary-solid")].map((b) => b.textContent);
 		// La línea, con el valor del punto y su etiqueta; la barra, con el total apilado
 		expect(bubbles).toEqual(["40 €Feb", "6Ene"]);
-		const lines = [...container.querySelectorAll("svg[role=img] line[stroke-width='2']")];
+		const lines = [...container.querySelectorAll("svg line[stroke-width='2']")];
 		expect(lines.length).toBeGreaterThanOrEqual(2);
 		expect(lines.some((l) => l.getAttribute("stroke-dasharray") === "0 6")).toBe(true);
 	});

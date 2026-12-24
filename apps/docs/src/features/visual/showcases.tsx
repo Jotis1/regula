@@ -1294,6 +1294,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={box(288)}>
 				<LineChart
+					interactive={false}
 					width={288}
 					height={120}
 					labels={MESES}
@@ -1301,7 +1302,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 						{ name: "Gastos", data: [820, 910, 1100, 880, 1240, 1284] },
 						{ name: "Presupuesto", data: [1000, 1000, 1000, 1100, 1100, 1200] },
 					]}
-					format={(v) => `${v.toLocaleString("es-ES")} €`}
+					format={{ style: "currency", currency: "EUR" }}
 				/>
 			</div>
 		),
@@ -1310,6 +1311,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={box(288)}>
 				<BarChart
+					interactive={false}
 					width={288}
 					height={120}
 					labels={MESES}
@@ -1317,7 +1319,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 						{ name: "Hogar", data: [650, 650, 650, 700, 700, 700] },
 						{ name: "Ocio", data: [120, 240, 180, 220, 260, 210] },
 					]}
-					format={(v) => `${v} €`}
+					format={{ style: "currency", currency: "EUR" }}
 				/>
 			</div>
 		),
@@ -1325,6 +1327,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	ActivityGauge: {
 		render: () => (
 			<ActivityGauge
+				interactive={false}
 				size="xs"
 				data={[
 					{ name: "Móvil", value: 72 },
@@ -1340,6 +1343,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={{ width: 288 }}>
 				<RadarChart
+					interactive={false}
 					axes={["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]}
 					series={[
 						{ name: "A", data: [820, 560, 380, 520, 440, 900, 300] },
@@ -1361,6 +1365,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	PieChart: {
 		render: () => (
 			<PieChart
+				interactive={false}
 				size={160}
 				center="1.284 €"
 				data={[

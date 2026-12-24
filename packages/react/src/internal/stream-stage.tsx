@@ -1,11 +1,9 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useRef, useState } from "react";
 import { cx } from "./cx.js";
 import { STREAM_ROOT } from "./stream.js";
-
-// En servidor useLayoutEffect avisa; allí no hay nada que medir.
-const useIsoLayoutEffect = typeof window === "undefined" ? () => {} : useLayoutEffect;
+import { useIsoLayoutEffect } from "./use-width.js";
 
 export interface StreamStageProps {
 	/** Tamaño real del lienzo en px (StreamScene 1920×1080, ChannelBanner 1200×480). */

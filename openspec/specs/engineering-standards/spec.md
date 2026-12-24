@@ -1164,7 +1164,7 @@ Las cinco normas de lo que sale en un directo SHALL estar en el área de compone
 - **THEN** no existe, y ninguna norma de la guía la cita
 
 ### Requirement: Movimiento al presentar el producto
-`STA-003` SHALL seguir prohibiendo el movimiento de adorno y SHALL permitir, donde se presenta el producto (una portada, una página de presentación, una demo o un onboarding), componentes reales de muestra que se usan solos, con cuatro condiciones: no se desplazan, con movimiento reducido nada cambia solo, la muestra no recibe el foco ni se anuncia, y no compite con la acción principal. En una pantalla de trabajo SHALL NOT valer.
+`STA-003` SHALL prohibir el movimiento de adorno fuera de los componentes y SHALL permitir, donde se presenta el producto (una portada, una página de presentación, una demo o un onboarding), componentes reales de muestra que se usan solos, con cuatro condiciones: no se desplazan, con movimiento reducido nada cambia solo, la muestra no recibe el foco ni se anuncia, y no compite con la acción principal. En una pantalla de trabajo SHALL NOT valer.
 
 #### Scenario: Portada con componentes que se usan solos
 - **WHEN** una portada enseña un interruptor de muestra que un puntero enciende y apaga, y lo deja quieto con movimiento reducido
@@ -1211,3 +1211,26 @@ El área de agentes SHALL fijar, con nivel DEBE, una norma `AGT-014`: en un camb
 #### Scenario: Cambio trivial
 - **WHEN** la persona pide corregir una errata
 - **THEN** el agente puede hacerlo sin propuesta
+
+### Requirement: Movimiento dentro de los componentes
+`STA-003` SHALL permitir que un componente se anime al usarlo o cuando cambian sus datos, con cuatro condiciones: no retrasa la acción ni aparta del puntero lo que se pulsa; responde a una acción o a un dato nuevo, sin bucles salvo los que indican una carga; dura 300 ms como mucho y se puede interrumpir; y con movimiento reducido el cambio es inmediato. Los cambios de color SHALL seguir entre 100 y 150 ms.
+
+#### Scenario: Ocultar una serie de una gráfica
+- **WHEN** al ocultar una serie las demás barras crecen hasta la escala nueva en 260 ms
+- **THEN** cumple `STA-003`
+
+#### Scenario: Botón que responde
+- **WHEN** un botón se hunde un poco al pulsarlo y la acción ocurre al momento
+- **THEN** cumple `STA-003`
+
+#### Scenario: Brillo en bucle
+- **WHEN** un botón lleva un brillo que se repite sin parar
+- **THEN** incumple `STA-003`
+
+#### Scenario: Animación al cargar
+- **WHEN** las barras de una gráfica crecen desde cero al abrir la página
+- **THEN** incumple `STA-003`
+
+#### Scenario: Imagen que rebota
+- **WHEN** una página anima una foto o un icono suelto por adorno
+- **THEN** incumple `STA-003`

@@ -42,6 +42,10 @@ test.describe("paridad visual con las capturas aprobadas", () => {
 				await page.emulateMedia({ reducedMotion: "reduce" });
 				await page.goto(`/visual/${slugOf(name)}/${theme === "dark" ? "?theme=dark" : ""}`);
 				await page.evaluate(() => document.fonts.ready);
+				// Las gráficas miden su ancho y ponen sus controles al activarse
+				await page.waitForFunction(() =>
+					window.islandReady(document.querySelector("astro-island > :not(template, script)")),
+				);
 				const shot = await page.screenshot({ animations: "disabled", caret: "hide" });
 				const result = compare(shot, readApproved(name, theme), results, `${name}-${theme}`);
 				expect(result.sameSize, "mismo tamaño que la captura aprobada").toBe(true);

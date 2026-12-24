@@ -47,24 +47,29 @@ rules:
           review: Pasar el ratón por lo nuevo y mirar sus controles deshabilitados.
 
     - id: STA-003
-      title: Sin animaciones decorativas
+      title: El movimiento va dentro de los componentes y nunca estorba
       level: must
       appliesTo: all
       statement: >-
-          Nada se mueve por adorno. Las transiciones duran de 100 a 150 ms y son de color, o del mando del toggle. En un
-          directo vale lo que dice CMP-012. Donde se presenta el producto (una portada, una página de presentación, una demo
-          o un onboarding) se pueden enseñar componentes reales que se usan solos, con cuatro condiciones: no se desplazan,
-          lo único que viaja es un puntero de muestra; con `prefers-reduced-motion` nada cambia solo; la muestra no recibe
-          el foco ni se anuncia; y no compite con la acción principal. En una pantalla de trabajo no vale.
+          Un componente puede animarse al usarlo o cuando cambian sus datos, con cuatro condiciones: no retrasa la acción ni
+          aparta del puntero lo que se pulsa; responde a una acción o a un dato nuevo, sin bucles salvo los que indican una
+          carga; dura 300 ms como mucho y se puede interrumpir; y con `prefers-reduced-motion` el cambio es inmediato. Los
+          cambios de color duran de 100 a 150 ms. Fuera de los componentes nada se mueve por adorno: ni imágenes, ni iconos,
+          ni textos, ni tarjetas. En un directo vale lo que dice CMP-012. Donde se presenta el producto (una portada, una
+          página de presentación, una demo o un onboarding) se pueden enseñar componentes reales que se usan solos, con
+          cuatro condiciones: no se desplazan, lo único que viaja es un puntero de muestra; con `prefers-reduced-motion`
+          nada cambia solo; la muestra no recibe el foco ni se anuncia; y no compite con la acción principal. En una pantalla
+          de trabajo esa muestra no vale.
       rationale: >-
-          Una animación que no informa distrae y hace esperar. Por debajo de 150 ms el cambio se nota y no se espera. Un
-          componente que se usa solo en una presentación sí informa: enseña qué hace antes de que nadie lo toque.
+          Un movimiento que responde a lo que haces explica qué ha cambiado; uno que va por su cuenta distrae y hace esperar.
+          Un bucle, además, obliga a ofrecer una pausa si dura más de cinco segundos (WCAG 2.2.2). Un componente que se usa
+          solo en una presentación sí informa: enseña qué hace antes de que nadie lo toque.
       examples:
           good:
-              - caption: Una transición corta de color
+              - caption: Un botón que se hunde un poco al pulsarlo, solo si no se ha pedido menos movimiento
                 lang: tsx
                 code: |-
-                    <a className="transition-colors duration-100 hover:text-primary" href="/gastos">Gastos</a>
+                    <button className="motion-safe:transition-transform motion-safe:duration-100 motion-safe:active:scale-98">
               - caption: Una muestra en una portada, quieta con movimiento reducido y fuera del foco y del lector
                 lang: tsx
                 code: |-
@@ -82,7 +87,7 @@ rules:
                     <Bell01 className="animate-bounce" />
       verification:
           kind: review
-          review: Que cada animación nueva informe de algo, que las transiciones no pasen de 150 ms y que una muestra que se usa sola esté en una presentación y cumpla sus cuatro condiciones.
+          review: Que cada animación nueva esté en un componente, responda a algo, no pase de 300 ms y no estorbe al pulsar, y que una muestra que se usa sola esté en una presentación y cumpla sus cuatro condiciones.
 
     - id: STA-004
       title: El fondo de un modal es un velo con desenfoque

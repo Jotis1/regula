@@ -178,7 +178,8 @@ const toc = [
 											tabindex="0"
 											class="not-prose my-4 overflow-x-auto rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] focus-visible:shadow-focus-ring focus-visible:outline-none"
 										>
-											<div class="min-w-160">
+											<!-- Los lienzos de las capas tienen ancho fijo; lo demás se adapta -->
+											<div class:list={[compositionSource.includes("<Lienzo") && "min-w-160"]}>
 												<VisualExample client:visible name={c.name} />
 											</div>
 										</div>

@@ -1,5 +1,5 @@
 ---
-import { Button, ButtonGroup } from "@jotis-me/react";
+import { BarChart, Button, ButtonGroup } from "@jotis-me/react";
 import { Periodo } from "../components/Periodo";
 import Layout from "../layouts/Layout.astro";
 ---
@@ -17,6 +17,17 @@ import Layout from "../layouts/Layout.astro";
 				{ value: "lista", label: "Lista" },
 				{ value: "tabla", label: "Tabla" },
 			]}
+		/>
+		<!-- `format` como objeto: una función no puede pasar a una isla -->
+		<BarChart
+			client:load
+			aria-label="Gasto por categoría y mes"
+			labels={["Ago", "Sep", "Oct"]}
+			series={[
+				{ name: "Hogar", data: [1700, 1700, 1700] },
+				{ name: "Ocio", data: [190, 170, 210] },
+			]}
+			format={{ style: "currency", currency: "EUR" }}
 		/>
 		<!-- Con función (onChange): a través de un envoltorio .tsx -->
 		<Periodo client:load />

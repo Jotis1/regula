@@ -282,7 +282,7 @@ export {
 export { JobPostCard, type JobPostCardProps } from "./components/JobPostCard.js";
 export { Kbd, type KbdProps, type KbdVariant } from "./components/Kbd.js";
 export { LaptopMockup, type LaptopMockupProps } from "./components/LaptopMockup.js";
-export { LineChart, type LineChartProps } from "./components/LineChart.js";
+export { LineChart, type LineChartProps, type LineChartRange } from "./components/LineChart.js";
 export { LinkCard, type LinkCardProps } from "./components/LinkCard.js";
 export {
 	MarketingNav,
@@ -520,7 +520,7 @@ export {
 	type VideoPlayerSize,
 } from "./components/VideoPlayer.js";
 export { useCopy } from "./hooks/use-copy.js";
-export type { ChartSeries } from "./internal/chart.js";
+export type { ChartFormat, ChartSeries } from "./internal/chart.js";
 export type { ChoiceSize } from "./internal/choice.js";
 export type { FieldProps, FieldSize } from "./internal/field.js";
 export {

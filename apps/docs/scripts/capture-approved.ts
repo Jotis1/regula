@@ -38,6 +38,9 @@ try {
 			});
 			await page.goto(`${BASE}/visual/${slugOf(name)}/${theme === "dark" ? "?theme=dark" : ""}`);
 			await page.evaluate(() => document.fonts.ready);
+			// Las gráficas miden su ancho y ponen sus controles al activarse
+			await page.waitForFunction(() => !document.querySelector("astro-island[ssr]"));
+			await page.waitForTimeout(300);
 			writeFileSync(
 				approvedPath(name, theme, outDir),
 				await page.screenshot({ animations: "disabled", caret: "hide" }),

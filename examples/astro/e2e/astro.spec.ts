@@ -65,6 +65,17 @@ test("sin directiva el interactivo pinta su HTML inicial pero no responde", asyn
 	await expect(group.getByRole("button", { name: "Y" })).toHaveAttribute("aria-pressed", "false");
 });
 
+test("una gráfica con `format` como objeto responde, y al ocultar una serie el eje sigue en euros", async ({
+	page,
+}) => {
+	await page.goto("/interactivo/");
+	const plot = page.getByRole("application", { name: "Gasto por categoría y mes" });
+	await expect(plot).toContainText("2.000 €");
+	await page.getByRole("button", { name: "Hogar" }).click();
+	await expect(plot).not.toContainText("2.000 €");
+	await expect(plot).toContainText("300 €");
+});
+
 test("la página dice su idioma y empieza por un enlace de salto al contenido (LOC-001, ACC-003)", async ({
 	page,
 }) => {

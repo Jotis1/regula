@@ -136,25 +136,27 @@ rules:
           review: Que cada estado nuevo use la capa que toca para el fondo, el relleno y el texto.
 
     - id: COL-007
-      title: Las series de una gráfica van en su orden, con leyenda desde tres
+      title: Las series de una gráfica van en su orden, con leyenda desde dos
       level: must
       appliesTo: all
       statement: >-
-          Las series usan, en este orden, `utility-brand-600`, `utility-brand-400`, `utility-brand-200`,
-          `utility-sky-500`, `utility-pink-500` y `utility-neutral-400`. Con tres o más, la gráfica lleva leyenda.
+          Las series usan, en este orden, `utility-brand-600`, `utility-pink-500`, `utility-sky-500`,
+          `utility-orange-500` y `utility-purple-400`. Son cinco como mucho: el resto se agrupa en «Otros». Con dos o más,
+          la gráfica lleva leyenda.
       rationale: >-
-          Con el mismo orden, dos gráficas se comparan sin releer. En oscuro la escala de marca se invierte y la tercera
-          serie queda oscura sobre fondo oscuro: la leyenda dice que está ahí.
+          Con el mismo orden, dos gráficas se comparan sin releer. Los colores vecinos se distinguen en claro, en oscuro y
+          con las formas más comunes de daltonismo. En claro, el cielo, el naranja y el morado no llegan a 3:1 con el fondo:
+          la leyenda y los valores dicen lo que el color no alcanza.
       examples:
           good:
-              - caption: Las tres primeras series de la escala de marca, con su leyenda.
+              - caption: Las tres primeras series en su orden, con su leyenda.
                 visual: series-in-order
           bad:
               - caption: Rojo, verde y amarillo, que son estados, y ninguna leyenda.
                 visual: series-at-random
       verification:
           kind: review
-          review: Que las series sigan el orden y que haya leyenda desde la tercera.
+          review: Que las series sigan el orden y que haya leyenda desde la segunda.
 
     - id: COL-008
       title: Un tema dentro de otro, un solo nivel

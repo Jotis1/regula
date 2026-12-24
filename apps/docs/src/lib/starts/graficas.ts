@@ -2,12 +2,15 @@
 import type { Start } from "../playground";
 
 const MESES = ["Ago", "Sep", "Oct"];
+const EUR = { style: "currency", currency: "EUR" };
 
 export const graficas: Record<string, Start> = {
 	LineChart: {
 		props: {
 			"aria-label": "Gastos de agosto a octubre",
 			labels: MESES,
+			format: EUR,
+			legend: "top",
 			series: [
 				{ name: "Gastos", data: [1240, 1060, 1284] },
 				{ name: "Presupuesto", data: [1100, 1200, 1200] },
@@ -18,6 +21,8 @@ export const graficas: Record<string, Start> = {
 		props: {
 			"aria-label": "Gasto por categoría y mes",
 			labels: MESES,
+			format: EUR,
+			legend: "top",
 			series: [
 				{ name: "Hogar", data: [700, 700, 700] },
 				{ name: "Ocio", data: [190, 170, 210] },
@@ -28,6 +33,7 @@ export const graficas: Record<string, Start> = {
 		props: {
 			"aria-label": "Gasto de octubre por categoría",
 			center: "1.284 €",
+			format: EUR,
 			data: [
 				{ name: "Hogar", value: 700 },
 				{ name: "Ocio", value: 210 },
@@ -52,6 +58,7 @@ export const graficas: Record<string, Start> = {
 		props: {
 			"aria-label": "Actividad por día",
 			axes: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+			legend: "bottom",
 			series: [
 				{ name: "Esta semana", data: [820, 560, 380, 520, 440, 900, 300] },
 				{ name: "La anterior", data: [360, 700, 520, 760, 560, 480, 680] },

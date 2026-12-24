@@ -133,7 +133,7 @@ describe("composiciones", () => {
 		}
 	});
 
-	it("el código copiable solo importa de Regula, sin el lienzo de la web ni `contained`", () => {
+	it("el código copiable solo importa de Regula y de React, sin el lienzo de la web ni `contained`", () => {
 		for (const c of COMPOSITIONS) {
 			const code = compositionCode(sourceOf(c.of), c.name);
 			expect(code, c.name).toContain(`export function ${c.name}()`);
@@ -141,7 +141,7 @@ describe("composiciones", () => {
 			expect(code, c.name).not.toMatch(/Lienzo|\bcontained\b/);
 			for (const [, from] of code.matchAll(/from "([^"]+)"/g))
 				expect(from, c.name).toMatch(
-					/^(@jotis-me\/(react|assets\/logos|assets\/payments)|@untitledui\/(icons|file-icons|country-flags))$/,
+					/^(react|@jotis-me\/(react|assets\/logos|assets\/payments)|@untitledui\/(icons|file-icons|country-flags))$/,
 				);
 		}
 	});
@@ -149,6 +149,8 @@ describe("composiciones", () => {
 	it("el alto de cada composición es el de su lienzo más el margen de /visual/ (32 px)", () => {
 		for (const c of COMPOSITIONS) {
 			const src = sourceOf(c.of);
+			// Las que no son una capa no necesitan lienzo: su alto es el de la captura aprobada
+			if (!src.includes("<Lienzo")) continue;
 			const body = src.slice(src.indexOf(`export function ${c.name}Example()`));
 			const own = body.match(/^[\s\S]*?(?:<Lienzo alto=\{(\d+)\}|<(\w+) )/)?.[1];
 			const alto = own ?? src.match(/function MensajeNuevo[\s\S]*?<Lienzo alto=\{(\d+)\}/)?.[1];

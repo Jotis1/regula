@@ -11,6 +11,8 @@ import {
 } from "./examples/actions";
 import { AppIconExample } from "./examples/brand";
 import { CalendarViewExample } from "./examples/calendar";
+// biome-ignore lint/performance/noNamespaceImport: looks exports up by name, so it needs the whole module
+import * as chartCompositions from "./examples/chart-compositions";
 import {
 	ActivityGaugeExample,
 	BarChartExample,
@@ -163,6 +165,7 @@ import { TableExample } from "./examples/table";
 const compositionModules: Record<string, Record<string, unknown>> = {
 	"modal-compositions": modalCompositions,
 	"slideout-compositions": slideoutCompositions,
+	"chart-compositions": chartCompositions,
 	"color-picker-compositions": colorPickerCompositions,
 };
 
