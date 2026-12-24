@@ -22,6 +22,7 @@ import {
 import { type ChartMarkerAt, MarkerLine, MarkerOverlay } from "./chart-marker.js";
 import { ChartTip, useTapOutside } from "./chart-tip.js";
 import { cx } from "./cx.js";
+import { useHiddenSeries } from "./use-hidden-series.js";
 import { useTween } from "./use-tween.js";
 import { useWidth } from "./use-width.js";
 
@@ -110,7 +111,7 @@ export function XYChart({
 
 	const [hover, setHover] = useState<number | null>(null);
 	const [highlight, setHighlight] = useState<number | null>(null);
-	const [hiddenState, setHidden] = useState<number[]>([]);
+	const { hidden, visible, toggle } = useHiddenSeries(series);
 	const [zoom, setZoom] = useState<[number, number] | null>(null);
 	/** El tramo mientras se arrastra: se avisa con `onSelect` al soltar. */
 	const [drag, setDrag] = useState<{ from: number; to: number } | null>(null);
@@ -121,10 +122,6 @@ export function XYChart({
 	const at = (si: number, i: number) => numberAt(series[si]?.data ?? [], i);
 	const names = series.map((s, i) => s.name ?? m.chart.seriesNumber(i + 1));
 	const colors = series.map((s, i) => seriesColor(i, s.color));
-	// Si llegan menos series o menos etiquetas, lo que apuntaba a las que ya no están deja de contar
-	const someVisible = series.some((_, i) => !hiddenState.includes(i));
-	const hidden = someVisible ? hiddenState : [];
-	const visible = series.map((_, i) => i).filter((i) => !hidden.includes(i));
 	const [from, to] = zoom && zoom[1] <= last ? zoom : [0, Math.max(0, last)];
 	const zoomed = from > 0 || to < last;
 	const active = live && hover !== null && hover >= from && hover <= to ? hover : null;
@@ -201,11 +198,6 @@ export function XYChart({
 		anchor.current = null;
 		setDrag(null);
 		if (selection.length) onSelection([]);
-	};
-	const toggle = (si: number) => {
-		if (hidden.includes(si)) setHidden(hidden.filter((h) => h !== si));
-		// Siempre queda una serie a la vista
-		else if (visible.length > 1) setHidden([...hidden, si]);
 	};
 	useTapOutside(plotRef, live && hover !== null, () => setHover(null));
 
