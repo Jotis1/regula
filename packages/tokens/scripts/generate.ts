@@ -234,7 +234,7 @@ export const type = ${JSON.stringify(data.type, null, "\t")};
 /** The color tokens. Same object as \`colors\`, kept for the name most people look for. */
 export const tokens = colors;
 /** The chart series colors, in the order they are used. */
-export const seriesColors = ["utility-brand-600", "utility-brand-400", "utility-brand-200", "utility-sky-500", "utility-pink-500", "utility-neutral-400"];
+export const seriesColors = ["utility-brand-600", "utility-pink-500", "utility-sky-500", "utility-orange-500", "utility-purple-400"];
 `;
 }
 

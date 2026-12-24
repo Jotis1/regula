@@ -19,11 +19,10 @@ describe("módulo de tokens tipado", () => {
 	it("trae la paleta de series de las gráficas en orden", () => {
 		expect(seriesColors).toEqual([
 			"utility-brand-600",
-			"utility-brand-400",
-			"utility-brand-200",
-			"utility-sky-500",
 			"utility-pink-500",
-			"utility-neutral-400",
+			"utility-sky-500",
+			"utility-orange-500",
+			"utility-purple-400",
 		]);
 	});
 });
