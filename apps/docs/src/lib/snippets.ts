@@ -585,7 +585,7 @@ show({ color: "success", title: "Pago registrado" });`,
 		{ name: "Gastos", data: [1240, 1060, 1284] },
 		{ name: "Presupuesto", data: [1100, 1200, 1200] },
 	]}
-	format={(v) => formatCurrency(v)}
+	format={{ style: "currency", currency: "EUR" }}
 	legend="right"
 	axisLabels={{ x: "Mes", y: "Gasto" }}
 />`,
@@ -596,13 +596,14 @@ show({ color: "success", title: "Pago registrado" });`,
 		{ name: "Hogar", data: [700, 700, 700] },
 		{ name: "Ocio", data: [190, 170, 210] },
 	]}
-	format={(v) => formatCurrency(v)}
+	format={{ style: "currency", currency: "EUR" }}
 	legend="right"
 	axisLabels={{ x: "Mes", y: "Gasto" }}
 />`,
 	PieChart: `<PieChart
 	aria-label="Gasto de octubre por categoría"
 	center="1.284 €"
+	format={{ style: "currency", currency: "EUR" }}
 	data={[
 		{ name: "Hogar", value: 700 },
 		{ name: "Ocio", value: 210 },

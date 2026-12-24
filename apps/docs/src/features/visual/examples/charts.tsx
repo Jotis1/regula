@@ -23,7 +23,7 @@ const BARRAS = [
 	{ name: "Transporte", data: [60, 80, 70, 90, 75, 60, 120, 140, 90, 85, 70, 95] },
 ];
 const EJES = { x: "Mes", y: "Gasto (€)" };
-const euros = (v: number) => `${v.toLocaleString("es-ES")} €`;
+const EUR = { style: "currency", currency: "EUR" } as const;
 
 export function LineChartExample() {
 	return (
@@ -31,27 +31,27 @@ export function LineChartExample() {
 			<LineChart
 				labels={MESES}
 				series={LINEAS}
-				format={euros}
+				format={EUR}
 				aria-label="Gastos y presupuesto, leyenda arriba"
 			/>
 			<LineChart
 				labels={MESES}
 				series={LINEAS}
-				format={euros}
+				format={EUR}
 				legend="right"
 				aria-label="Gastos y presupuesto, leyenda a la derecha"
 			/>
 			<LineChart
 				labels={MESES}
 				series={LINEAS}
-				format={euros}
+				format={EUR}
 				axisLabels={EJES}
 				aria-label="Gastos y presupuesto, con títulos de ejes"
 			/>
 			<LineChart
 				labels={MESES}
 				series={LINEAS}
-				format={euros}
+				format={EUR}
 				legend="right"
 				axisLabels={EJES}
 				aria-label="Gastos y presupuesto, leyenda y títulos"
@@ -59,7 +59,7 @@ export function LineChartExample() {
 			<LineChart
 				labels={MESES}
 				series={LINEAS}
-				format={euros}
+				format={EUR}
 				marker={{ index: 9, label: "Agosto de 2026" }}
 				aria-label="Gastos y presupuesto, con el marcador en agosto"
 			/>
@@ -73,27 +73,27 @@ export function BarChartExample() {
 			<BarChart
 				labels={MESES}
 				series={BARRAS}
-				format={(v) => `${v} €`}
+				format={EUR}
 				aria-label="Gastos por tipo, leyenda arriba"
 			/>
 			<BarChart
 				labels={MESES}
 				series={BARRAS}
-				format={(v) => `${v} €`}
+				format={EUR}
 				legend="right"
 				aria-label="Gastos por tipo, leyenda a la derecha"
 			/>
 			<BarChart
 				labels={MESES}
 				series={BARRAS}
-				format={(v) => `${v} €`}
+				format={EUR}
 				axisLabels={EJES}
 				aria-label="Gastos por tipo, con títulos de ejes"
 			/>
 			<BarChart
 				labels={MESES}
 				series={BARRAS}
-				format={(v) => `${v} €`}
+				format={EUR}
 				legend="right"
 				axisLabels={EJES}
 				aria-label="Gastos por tipo, leyenda y títulos"
@@ -107,6 +107,8 @@ export function PieChartExample() {
 		<PieChart
 			size={200}
 			center="1.284 €"
+			format={EUR}
+			aria-label="Gasto de octubre por categoría"
 			data={[
 				{ name: "Hogar", value: 700 },
 				{ name: "Ocio", value: 210 },
@@ -199,7 +201,7 @@ export function ChartMarkerExample() {
 			<BarChart
 				labels={MESES}
 				series={BARRAS}
-				format={euros}
+				format={EUR}
 				marker={{ index: 11, type: "dash", label: "Octubre de 2026" }}
 				aria-label="Gastos por categoría, con el marcador en octubre"
 			/>

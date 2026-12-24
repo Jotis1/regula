@@ -54,8 +54,9 @@ function Panel({ mobile }: { mobile?: boolean }) {
 			<LineChart
 				labels={MESES}
 				series={[{ name: "Gastos", data: GASTOS }]}
-				format={(v) => `${v} €`}
-				height={mobile ? 260 : 300}
+				format={{ style: "currency", currency: "EUR" }}
+				interactive={false}
+				height={mobile ? 535 : 500}
 				aria-label="Gastos de noviembre a octubre"
 			/>
 		</div>

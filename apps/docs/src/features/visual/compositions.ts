@@ -22,9 +22,18 @@ export const COMPOSITION_FILES: Record<string, string> = {
 	Modal: "modal-compositions",
 	Slideout: "slideout-compositions",
 	ColorPicker: "color-picker-compositions",
+	BarChart: "chart-compositions",
 };
 
 export const COMPOSITIONS: Composition[] = [
+	{
+		name: "ConnectedCharts",
+		of: "BarChart",
+		figma: "Line and bar chart",
+		title: "Dos gráficas conectadas",
+		height: 392,
+		composition: true,
+	},
 	{
 		name: "ModalHorizontal",
 		of: "Modal",
