@@ -41,8 +41,7 @@ export async function record(page: Page, selector: string, action: () => Promise
 				document.addEventListener("transitionrun", note, true);
 				let frame = 0;
 				let start = 0;
-				const step = (now: number) => {
-					start ||= now;
+				const look = () => {
 					for (const el of document.querySelectorAll(sel))
 						if (!seen.has(el))
 							seen.set(el, {
@@ -50,6 +49,12 @@ export async function record(page: Page, selector: string, action: () => Promise
 								samples: Array(frame).fill(null),
 								ran: [],
 							});
+				};
+				// Now and not on the first frame: on a slow machine, what closes can be gone by then
+				look();
+				const step = (now: number) => {
+					start ||= now;
+					look();
 					for (const [el, rec] of seen) {
 						const r = el.getBoundingClientRect();
 						const [left, top] = fixed(el) ? [0, 0] : [scrollX, scrollY];
