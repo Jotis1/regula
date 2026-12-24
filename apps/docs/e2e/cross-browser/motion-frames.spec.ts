@@ -2,7 +2,7 @@
 // in every size and variant and in the three browsers.
 import type { Locator, Page } from "@playwright/test";
 import { expect, hydrated, settled, test } from "../fixtures";
-import { centre, jumps, record, steps } from "../frames";
+import { centre, halfway, jumps, record, steps, still } from "../frames";
 
 const open = async (page: Page) => {
 	await page.goto("/visual/motion/");
@@ -28,10 +28,10 @@ test("press: a click 1 px from any edge counts, in every size and width", async 
 		] as const) {
 			await page.mouse.move(px, py);
 			await page.mouse.down();
-			await page.waitForTimeout(110);
+			await still(page);
 			await page.mouse.up();
 			// Back to its size before the next one
-			await page.waitForTimeout(120);
+			await still(page);
 			clicks++;
 		}
 	}
@@ -45,7 +45,7 @@ test("press: it shrinks 3 %, and a disabled button or a link does not", async ({
 		const { x, y, box } = await centre(el);
 		await page.mouse.move(x, y);
 		await page.mouse.down();
-		await page.waitForTimeout(200);
+		await still(page);
 		const now = (await centre(el)).box.width / box.width;
 		await page.mouse.up();
 		return now;
@@ -73,7 +73,7 @@ test("loading: the button opens and closes the gap of its spinner", async ({ pag
 	const { x, y } = await centre(save);
 	await page.mouse.move(x, y);
 	await page.mouse.down();
-	await page.waitForTimeout(150);
+	await still(page);
 	const rec = await record(page, "[data-watch]", () => page.mouse.up());
 	expect(jumps(rec).filter((j) => !j.includes(": o "))).toEqual([]);
 	expect(steps(rec, "h")).toBeGreaterThan(3);
@@ -93,7 +93,7 @@ test("tabs and button groups: the indicator slides, changes course half way and 
 		await list.scrollIntoViewIfNeeded();
 		const rec = await record(page, at, async () => {
 			await options.nth(1).click();
-			await page.waitForTimeout(70);
+			await halfway(page);
 			await options.nth(2).click();
 		});
 		// Each option draws its own: together they are one path
@@ -135,30 +135,29 @@ test("choices: marks grow or draw, fade whole and leave the text in place", asyn
 });
 
 for (const touch of [false, true])
-	test(`toggle: the handle arrives with its size, ${touch ? "touch" : "mouse"}`, async ({
-		browser,
-		browserName,
-	}) => {
-		// biome-ignore lint/suspicious/noSkippedTests: no hay forma de tocar en Firefox con Playwright
-		test.skip(touch && browserName === "firefox", "Playwright has no touch in Firefox");
-		const context = await browser.newContext({ hasTouch: touch, baseURL: "http://127.0.0.1:4321" });
-		const page = await context.newPage();
-		await page.goto("/visual/motion/");
-		await expect(page.locator("astro-island").first()).not.toHaveAttribute("ssr", /.*/);
-		await page.waitForTimeout(300);
-		for (const name of ["Toggle sm", "Toggle md", "Slim sm", "Slim md"]) {
-			const label = page.locator("label", { hasText: name });
-			await label.evaluate((el) =>
-				el.querySelector("[aria-hidden] > span")?.setAttribute("data-handle", ""),
-			);
-			for (const _ of ["on", "off"]) {
-				const rec = await record(page, "[data-handle]", () => (touch ? label.tap() : label.click()));
-				expect(jumps(rec), name).toEqual([]);
-				expect(steps(rec, "x"), name).toBeGreaterThan(4);
+	test.describe(touch ? "touch" : "mouse", () => {
+		test.use({ hasTouch: touch });
+		test("toggle: the handle arrives with its size", async ({ page, browserName }) => {
+			// biome-ignore lint/suspicious/noSkippedTests: no hay forma de tocar en Firefox con Playwright
+			test.skip(touch && browserName === "firefox", "Playwright has no touch in Firefox");
+			await open(page);
+			for (const name of ["Toggle sm", "Toggle md", "Slim sm", "Slim md"]) {
+				const label = page.locator("label", { hasText: name });
+				await label.evaluate((el) =>
+					el.querySelector("[aria-hidden] > span")?.setAttribute("data-handle", ""),
+				);
+				for (const _ of ["on", "off"]) {
+					const rec = await record(page, "[data-handle]", () =>
+						touch ? label.tap() : label.click(),
+					);
+					expect(jumps(rec), name).toEqual([]);
+					expect(steps(rec, "x"), name).toBeGreaterThan(4);
+				}
+				await label.evaluate((el) =>
+					el.querySelector("[data-handle]")?.removeAttribute("data-handle"),
+				);
 			}
-			await label.evaluate((el) => el.querySelector("[data-handle]")?.removeAttribute("data-handle"));
-		}
-		await context.close();
+		});
 	});
 
 test("folds: what is below moves without a jump, both ways", async ({ page }) => {
@@ -214,7 +213,7 @@ test("modal: while it leaves, the page works, the focus is back and the title is
 	await button(page, "Abrir modal").focus();
 	await page.keyboard.press("Enter");
 	await expect(page.getByRole("dialog", { name: "Alquiler" })).toBeVisible();
-	await page.waitForTimeout(300);
+	await still(page);
 	const during = await page.evaluate(
 		() =>
 			new Promise<{ title?: string; focus?: string | null; left: number }>((done) => {
@@ -234,7 +233,7 @@ test("modal: while it leaves, the page works, the focus is back and the title is
 	expect(during).toEqual({ title: "Alquiler", focus: "Abrir modal", left: 1 });
 	await expect(page.getByRole("dialog")).toHaveCount(0);
 	await button(page, "Abrir modal").click();
-	await page.waitForTimeout(300);
+	await still(page);
 	const target = await centre(page.locator("button", { hasText: "Pulsado" }));
 	await page.keyboard.press("Escape");
 	await page.mouse.click(target.x, target.y);
@@ -247,16 +246,16 @@ test("modal: opened again half way, it stays open with the focus inside; two at 
 	await open(page);
 	await button(page, "Abrir modal").focus();
 	await page.keyboard.press("Enter");
-	await page.waitForTimeout(300);
+	await still(page);
 	await page.keyboard.press("Escape");
 	// The focus is back on the opener: Enter opens it again
 	await page.keyboard.press("Enter");
-	await page.waitForTimeout(400);
+	await still(page);
 	const dialog = page.getByRole("dialog", { name: "Alquiler" });
 	await expect(dialog).toBeVisible();
 	expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
 	await button(page, "Otro modal").click();
-	await page.waitForTimeout(300);
+	await still(page);
 	await page.keyboard.press("Escape");
 	await expect(page.getByRole("dialog", { name: "Segundo" })).toHaveCount(0);
 	await expect(dialog).toBeVisible();
@@ -270,7 +269,7 @@ test("modal opened from a menu gives the focus back to the menu button", async (
 	await more.click();
 	await page.getByRole("menuitem", { name: "Abrir desde menú" }).click();
 	await expect(page.getByRole("dialog", { name: "Desde menú" })).toBeVisible();
-	await page.waitForTimeout(300);
+	await still(page);
 	await page.keyboard.press("Escape");
 	await expect(page.getByRole("dialog")).toHaveCount(0);
 	await expect(more).toBeFocused();
@@ -344,7 +343,7 @@ test("select: a long list with its choice far down opens in place and stays open
 	await settled(button);
 	const before = await page.evaluate(() => scrollY);
 	await press(button);
-	await page.waitForTimeout(400);
+	await still(page);
 	await expect(choice).toBeInViewport();
 	expect(await page.evaluate(() => scrollY)).toBe(before);
 });
@@ -371,11 +370,11 @@ test("select: another one opened right after choosing stays open, and the same o
 	await area.getByRole("button", { name: /Mes/ }).first().click();
 	await page.getByRole("option", { name: "Febrero" }).click();
 	await area.getByRole("button", { name: "Acciones" }).click();
-	await page.waitForTimeout(400);
+	await still(page);
 	await expect(page.getByRole("menu")).toBeVisible();
 	await page.keyboard.press("Escape");
 	await page.keyboard.press("Enter");
-	await page.waitForTimeout(400);
+	await still(page);
 	await expect(page.getByRole("menuitem", { name: "Editar" })).toBeFocused();
 });
 
@@ -386,7 +385,7 @@ test("tooltip: from one button to the next there are never two", async ({ page }
 	// In steps: React Aria only trusts the hover once it has seen the pointer move
 	await page.mouse.move(one.x, one.y, { steps: 3 });
 	await expect(page.getByRole("tooltip").filter({ hasText: "Ayuda Uno" })).toBeVisible();
-	await page.waitForTimeout(150);
+	await still(page);
 	await page.evaluate(() => {
 		const w = window as unknown as { most: number };
 		w.most = 0;
@@ -401,7 +400,7 @@ test("tooltip: from one button to the next there are never two", async ({ page }
 	});
 	await page.mouse.move(two.x, two.y, { steps: 6 });
 	await expect(page.getByRole("tooltip").filter({ hasText: "Ayuda Dos" })).toBeVisible();
-	await page.waitForTimeout(200);
+	await still(page);
 	await expect(page.getByRole("tooltip")).toHaveCount(1);
 	expect(await page.evaluate(() => (window as unknown as { most: number }).most)).toBe(1);
 });
@@ -475,7 +474,7 @@ test("on load nothing moves", async ({ page }) => {
 		document.addEventListener("transitionstart", note, true);
 	});
 	await open(page);
-	await page.waitForTimeout(500);
+	await still(page);
 	expect(await page.evaluate(() => (window as unknown as { moved: string[] }).moved)).toEqual([]);
 });
 

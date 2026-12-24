@@ -110,3 +110,26 @@ export const centre = async (el: Locator) => {
 	if (!b) throw new Error("not visible");
 	return { x: b.x + b.width / 2, y: b.y + b.height / 2, box: b };
 };
+
+/** Waits until nothing on the page is moving, except what repeats without end. */
+export const still = (page: Page) =>
+	page.evaluate(async () => {
+		for (;;) {
+			for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame);
+			const moving = document
+				.getAnimations()
+				.filter(
+					(a) =>
+						a.playState === "running" &&
+						a.effect?.getComputedTiming().endTime !== Number.POSITIVE_INFINITY,
+				);
+			if (!moving.length) return;
+			await Promise.allSettled(moving.map((a) => a.finished));
+		}
+	});
+
+/** Waits until something is part of the way there, to interrupt it. */
+export const halfway = (page: Page) =>
+	page.waitForFunction(() =>
+		document.getAnimations().some((a) => a.playState === "running" && Number(a.currentTime) > 50),
+	);
