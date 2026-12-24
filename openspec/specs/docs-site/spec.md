@@ -17,13 +17,33 @@ Las páginas de color, tipografía, espaciado, radios y sombras SHALL generarse 
 - **THEN** se copia la utilidad (`bg-brand-solid`) al portapapeles y se confirma con un aviso breve
 
 ### Requirement: Página por componente
-La web SHALL tener una página por cada componente con: descripción, su ficha repartida en "Úsalo así", "Evita", "Detalles" y "Accesibilidad" (sin reescribir su texto), su ejemplo interactivo (requisito «Playground de componente»), tabla de props generada de sus tipos, fragmento de código para Next.js y para Astro, y lo que amplía o difiere de la guía. La página no SHALL tener una galería fija de variantes y estados: lo que antes enseñaba esa galería se alcanza desde el ejemplo interactivo. La ficha de cada componente vive en el repo junto a su página y es la misma que se publica en el artefacto generado.
-
-Si el componente reenvía atributos nativos a un elemento HTML, la página SHALL decirlo bajo la tabla de props, con una línea por elemento: el elemento, los atributos propios de ese elemento que acepta el tipo del componente y la mención en bloque de los globales de HTML, `aria-*` y los eventos. Los atributos SHALL salir de los tipos del componente, como la tabla: no se listan los que el componente quita ni los que declara él mismo. Un componente que no reenvía atributos nativos no SHALL tener esa línea.
+La web SHALL tener una página por cada componente con: descripción, su ficha repartida en "Úsalo así", "Evita", "Detalles" y "Accesibilidad" (sin reescribir su texto), su ejemplo interactivo (requisito «Playground de componente»), tabla de props generada de sus tipos, fragmento de código para Next.js y para Astro, y lo que amplía o difiere de la guía. La página no SHALL tener una galería fija de variantes y estados: lo que antes enseñaba esa galería se alcanza desde el ejemplo interactivo.
 
 #### Scenario: Página de Button
 - **WHEN** se abre la página de `Button`
 - **THEN** desde su ejemplo interactivo se pueden ver las cinco jerarquías y los cinco tamaños funcionando, y la página muestra la regla de una sola acción primaria y la tabla de props con `hierarchy`, `size`, `destructive`, `iconOnly`, `loading` y `href`
+
+#### Scenario: Sin galería de variantes
+- **WHEN** se abre la página de cualquier componente
+- **THEN** no tiene la sección «Variantes y estados» ni la entrada correspondiente en «En esta página», y el ejemplo interactivo es la primera sección tras la cabecera
+
+#### Scenario: Fragmento de Astro
+- **WHEN** se abre la pestaña Astro del ejemplo de un componente interactivo
+- **THEN** el código incluye la importación del paquete y la directiva `client:*` necesaria
+
+### Requirement: Ficha única de cada componente
+La ficha de cada componente SHALL vivir en el repo junto a su página y SHALL ser la misma que se publica en el artefacto generado.
+
+#### Scenario: Ficha repartida sin reescribir
+- **WHEN** se abre la página de un componente cuya ficha tiene un párrafo "Evita"
+- **THEN** ese párrafo aparece en la sección "Evita" con el texto de la ficha sin cambios
+
+#### Scenario: Misma ficha en el artefacto
+- **WHEN** se compara la ficha de un componente en su página con su `README.md` en el artefacto generado
+- **THEN** tienen el mismo texto
+
+### Requirement: Atributos nativos de un componente
+Si el componente reenvía atributos nativos a un elemento HTML, la página SHALL decirlo bajo la tabla de props, con una línea por elemento: el elemento, los atributos propios de ese elemento que acepta el tipo del componente y la mención en bloque de los globales de HTML, `aria-*` y los eventos. Los atributos SHALL salir de los tipos del componente, como la tabla: no se listan los que el componente quita ni los que declara él mismo. Si no reenvía ninguno, no SHALL haber línea.
 
 #### Scenario: Atributos reenviados de Button
 - **WHEN** se abre la página de `Button`
@@ -37,28 +57,27 @@ Si el componente reenvía atributos nativos a un elemento HTML, la página SHALL
 - **WHEN** se abre la página de un componente cuyo tipo no hereda atributos de HTML, como `Avatar`
 - **THEN** bajo la tabla de props no hay línea de atributos reenviados
 
-#### Scenario: Sin galería de variantes
-- **WHEN** se abre la página de cualquier componente
-- **THEN** no tiene la sección «Variantes y estados» ni la entrada correspondiente en «En esta página», y el ejemplo interactivo es la primera sección tras la cabecera
-
-#### Scenario: Fragmento de Astro
-- **WHEN** se abre la pestaña Astro del ejemplo de un componente interactivo
-- **THEN** el código incluye la importación del paquete y la directiva `client:*` necesaria
-
-#### Scenario: Ficha repartida sin reescribir
-- **WHEN** se abre la página de un componente cuya ficha tiene un párrafo "Evita"
-- **THEN** ese párrafo aparece en la sección "Evita" con el texto de la ficha sin cambios
-
-#### Scenario: Misma ficha en el artefacto
-- **WHEN** se compara la ficha de un componente en su página con su `README.md` en el artefacto generado
-- **THEN** tienen el mismo texto
-
 ### Requirement: Galería de iconos
-La web SHALL mostrar los iconos de `@untitledui/icons`, las banderas de `@untitledui/country-flags`, los tipos de `@untitledui/file-icons` y los logos de terceros, pagos y cursores de `@jotis-me/assets`, cada set en su URL y unidos por una navegación común. Cada galería SHALL tener buscador por nombre y tamaño de vista previa en una sola fila. Al elegir uno SHALL mostrar un panel con el icono o recurso en varios tamaños que permita copiar su nombre y su uso en React con la importación del paquete del que sale, y, en los sets de `@jotis-me/assets`, su importación SVG y el SVG en bruto; en escritorio, el panel SHALL quedar fijo junto a la rejilla, y en móvil SHALL abrirse como hoja inferior. Cada galería SHALL cargar solo los dibujos que están a la vista y quedar dentro del límite de JavaScript de su página.
+La web SHALL mostrar los iconos de `@untitledui/icons`, las banderas de `@untitledui/country-flags`, los tipos de `@untitledui/file-icons` y los logos de terceros, pagos y cursores de `@jotis-me/assets`, cada set en su URL y unidos por una navegación común. Cada galería SHALL tener buscador por nombre y tamaño de vista previa en una sola fila. Cada galería SHALL cargar solo los dibujos que están a la vista y quedar dentro del límite de JavaScript de su página.
 
 #### Scenario: Buscar un icono
 - **WHEN** el usuario escribe "cal" en el buscador de iconos
 - **THEN** solo se muestran los iconos cuyo nombre contiene "cal"
+
+#### Scenario: Galería larga
+- **WHEN** se abre la galería de iconos
+- **THEN** se ven los primeros con el recuento total, calculado del paquete, y un botón «Mostrar más» que añade más, sin pedir los dibujos de los que no están a la vista, y el buscador recorre todos
+
+#### Scenario: Filtrar por categoría
+- **WHEN** el usuario elige la categoría «Tiempo» en la galería de iconos
+- **THEN** solo quedan los iconos de esa categoría y el recuento dice cuántos son del total
+
+#### Scenario: Cambiar de set
+- **WHEN** desde `/icons/` el usuario pulsa «Banderas» en la navegación de sets
+- **THEN** se abre `/icons/flags/`, y la navegación marca Banderas como página actual
+
+### Requirement: Panel del icono elegido
+Al elegir un icono o recurso, su galería SHALL mostrar un panel que lo enseña en varios tamaños y permite copiar su nombre y su uso en React con la importación del paquete del que sale, y, en los sets de `@jotis-me/assets`, su importación SVG y el SVG en bruto; en escritorio, el panel SHALL quedar fijo junto a la rejilla, y en móvil SHALL abrirse como hoja inferior.
 
 #### Scenario: Elegir un icono
 - **WHEN** el usuario pulsa el icono `Calendar`
@@ -72,14 +91,6 @@ La web SHALL mostrar los iconos de `@untitledui/icons`, las banderas de `@untitl
 - **WHEN** el usuario busca "github" y pulsa el logo de GitHub del set social
 - **THEN** el panel muestra sus variantes en color y en gris y su código importa ese logo de `@jotis-me/assets/logos`
 
-#### Scenario: Galería larga
-- **WHEN** se abre la galería de iconos
-- **THEN** se ven los primeros con el recuento total, calculado del paquete, y un botón «Mostrar más» que añade más, sin pedir los dibujos de los que no están a la vista, y el buscador recorre todos
-
-#### Scenario: Filtrar por categoría
-- **WHEN** el usuario elige la categoría «Tiempo» en la galería de iconos
-- **THEN** solo quedan los iconos de esa categoría y el recuento dice cuántos son del total
-
 #### Scenario: Elegir una bandera
 - **WHEN** el usuario busca "es" o "españa" en la galería de banderas y pulsa la bandera de España
 - **THEN** el panel enseña la bandera en círculo en varios tamaños y su código importa `FlagEs` de `@untitledui/country-flags`
@@ -87,10 +98,6 @@ La web SHALL mostrar los iconos de `@untitledui/icons`, las banderas de `@untitl
 #### Scenario: Elegir un icono de archivo
 - **WHEN** el usuario pulsa el tipo `pdf` en la galería de archivos
 - **THEN** el panel enseña sus variantes `default`, `gray` y `solid` y su código usa `FileIcon` de `@untitledui/file-icons`
-
-#### Scenario: Cambiar de set
-- **WHEN** desde `/icons/` el usuario pulsa «Banderas» en la navegación de sets
-- **THEN** se abre `/icons/flags/`, y la navegación marca Banderas como página actual
 
 #### Scenario: Panel en móvil
 - **WHEN** a 390 px el usuario pulsa un icono y después Escape
@@ -120,19 +127,14 @@ La web SHALL ofrecer en la cabecera, en todos los anchos, un selector de tema co
 - **THEN** el selector del menú móvil tiene "Claro" elegido
 
 ### Requirement: La web sigue el propio sistema
-La web SHALL construirse con los paquetes del propio monorepo y cumplir las reglas de la guía: textos en castellano de España con tuteo, sin emojis y una acción principal por vista. Su estructura (cabecera, navegación lateral, menú móvil, pie y búsqueda), las secciones de la portada y las piezas de cada página SHALL montarse con componentes de `@jotis-me/react`, sin rehacer a mano lo que ya hace un componente del paquete. La navegación lateral SHALL ser `SidebarNav` con submenús nativos: HTML del servidor que funciona sin JavaScript. Si a un componente le falta algo para la web, SHALL ampliarse el componente. La cabecera, el pie y el menú móvil SHALL mostrar el icono de app de Regula junto a «jotis.me» en minúsculas y en Bricolage Grotesque bold; solo el pie SHALL llevar «Regula» al lado como nombre de la app. La cabecera SHALL ocupar todo el ancho de la ventana, con su marca alineada con la navegación lateral. El contenido y el pie SHALL medir como máximo el ancho del contenedor de la guía (`container-max-width-desktop`, 1280 px), centrados; la navegación lateral queda fuera de ese ancho, pegada al borde izquierdo.
-
-#### Scenario: Cabecera
-- **WHEN** se abre cualquier página
-- **THEN** la cabecera muestra el icono de app de Regula (`Re`, tono `fuchsia`), «jotis.me» en Bricolage Grotesque bold en `text-primary` y «Regula» a su lado
-
-#### Scenario: Marca en el pie y en el menú móvil
-- **WHEN** se mira el pie de cualquier página, o se abre el menú a 390 px
-- **THEN** la marca dice «jotis.me» en Bricolage Grotesque bold, igual que en la cabecera
+La web SHALL construirse con los paquetes del propio monorepo y cumplir las reglas de la guía: textos en castellano de España con tuteo, sin emojis y una acción principal por vista.
 
 #### Scenario: Paquetes reales en el código
 - **WHEN** se revisa cualquier fragmento de código de la web
 - **THEN** solo importa de `@jotis-me/react`, `@jotis-me/tokens`, `@jotis-me/assets`, `@untitledui/icons`, `@untitledui/file-icons` o `@untitledui/country-flags`, y ninguno importa de `@jotis-me/icons`
+
+### Requirement: Estructura con componentes del paquete
+La estructura de la web (cabecera, navegación lateral, menú móvil, pie y búsqueda), las secciones de la portada y las piezas de cada página SHALL montarse con componentes de `@jotis-me/react`, sin rehacer a mano lo que ya hace un componente del paquete. La navegación lateral SHALL ser `SidebarNav` con submenús nativos: HTML del servidor que funciona sin JavaScript. Si a un componente le falta algo para la web, SHALL ampliarse el componente.
 
 #### Scenario: Estructura con el paquete
 - **WHEN** se inspecciona la cabecera, la navegación lateral, el menú móvil, el pie o la búsqueda de cualquier página
@@ -141,6 +143,20 @@ La web SHALL construirse con los paquetes del propio monorepo y cumplir las regl
 #### Scenario: Navegación lateral sin JavaScript
 - **WHEN** se abre una página de componente con el JavaScript desactivado
 - **THEN** la navegación lateral se ve entera, sus grupos se abren y se cierran, y el grupo del componente actual está abierto
+
+### Requirement: Marca de la web
+La cabecera, el pie y el menú móvil SHALL mostrar el icono de app de Regula junto a «jotis.me» en minúsculas y en Bricolage Grotesque bold; solo el pie SHALL llevar «Regula» al lado como nombre de la app.
+
+#### Scenario: Cabecera
+- **WHEN** se abre cualquier página
+- **THEN** la cabecera muestra el icono de app de Regula (`Re`, tono `fuchsia`) y «jotis.me» en Bricolage Grotesque bold en `text-primary`, sin «Regula» al lado
+
+#### Scenario: Marca en el pie y en el menú móvil
+- **WHEN** se mira el pie de cualquier página, o se abre el menú a 390 px
+- **THEN** la marca dice «jotis.me» en Bricolage Grotesque bold, igual que en la cabecera
+
+### Requirement: Anchos de la web
+La cabecera SHALL ocupar todo el ancho de la ventana, con su marca alineada con la navegación lateral. El contenido y el pie SHALL medir como máximo el ancho del contenedor de la guía (`container-max-width-desktop`, 1280 px), centrados; la navegación lateral queda fuera de ese ancho, pegada al borde izquierdo.
 
 #### Scenario: Ancho del contenedor
 - **WHEN** se abre una página de componente en una ventana de 1920 px
@@ -151,15 +167,26 @@ La web SHALL construirse con los paquetes del propio monorepo y cumplir las regl
 - **THEN** el contenido ocupa el ancho que deja la navegación lateral, sin desplazamiento horizontal de la página
 
 ### Requirement: Búsqueda y navegación
-La web SHALL tener en la cabecera las secciones Empezar, Componentes, Iconos y Normas. Ningún tipo de componente SHALL tener sección propia: los del directo son grupos de Componentes. SHALL tener también:
-- una navegación lateral con filtro que enseña el árbol de la sección actual. En Componentes son los componentes agrupados por tipo; en Normas, el índice y las áreas;
-- una búsqueda global de páginas, tokens, iconos, componentes y normas, accesible con Ctrl+K / Cmd+K.
-
-La portada, las páginas de iconos y la 404 no SHALL llevar navegación lateral.
+La web SHALL tener en la cabecera las secciones Empezar, Componentes, Iconos y Normas. Ningún tipo de componente SHALL tener sección propia: los del directo son grupos de Componentes. SHALL tener también una búsqueda global de páginas, tokens, iconos, componentes y normas, accesible con Ctrl+K / Cmd+K.
 
 #### Scenario: Atajo de búsqueda
 - **WHEN** el usuario pulsa Ctrl+K y escribe "modal"
 - **THEN** aparece la página del componente `Modal` en los resultados y Enter navega a ella
+
+#### Scenario: Componente del directo
+- **WHEN** se abre la página de `StreamAlert`
+- **THEN** la sección actual de la cabecera es Componentes y la navegación lateral enseña todos los grupos de componentes, con el de `StreamAlert` abierto
+
+#### Scenario: Cabecera a 1024 px
+- **WHEN** se abre cualquier página a 1024 px de ancho
+- **THEN** las cuatro secciones caben, la búsqueda es un botón de icono de 44 px a la vista y la página no se desplaza en horizontal
+
+#### Scenario: Buscar una norma
+- **WHEN** el usuario pulsa Ctrl+K y escribe "NAM-001" o "dominio inverso"
+- **THEN** aparece la norma de los paquetes privados, y Enter lleva a su área con la norma a la vista
+
+### Requirement: Navegación lateral
+La web SHALL tener una navegación lateral con filtro que enseña el árbol de la sección actual. En Componentes son los componentes agrupados por tipo; en Normas, el índice y las áreas. La portada, las páginas de iconos y la 404 no SHALL llevar navegación lateral.
 
 #### Scenario: Filtrar la navegación
 - **WHEN** el usuario escribe "tabla" en el filtro de la navegación lateral
@@ -169,21 +196,9 @@ La portada, las páginas de iconos y la 404 no SHALL llevar navegación lateral.
 - **WHEN** se abre la página de `Button`
 - **THEN** la navegación lateral tiene abierto el grupo Acciones con `Button` marcado como página actual
 
-#### Scenario: Componente del directo
-- **WHEN** se abre la página de `StreamAlert`
-- **THEN** la sección actual de la cabecera es Componentes y la navegación lateral enseña todos los grupos de componentes, con el de `StreamAlert` abierto
-
 #### Scenario: Árbol de la sección
 - **WHEN** se abre la página de color
 - **THEN** la navegación lateral enseña las áreas de Normas, con Color como actual, y no enseña los grupos de componentes
-
-#### Scenario: Cabecera a 1024 px
-- **WHEN** se abre cualquier página a 1024 px de ancho
-- **THEN** las cuatro secciones caben, la búsqueda es un botón de icono de 44 px a la vista y la página no se desplaza en horizontal
-
-#### Scenario: Buscar una norma
-- **WHEN** el usuario pulsa Ctrl+K y escribe "NAM-001" o "dominio inverso"
-- **THEN** aparece la norma de los paquetes privados, y Enter lleva a su área con la norma a la vista
 
 ### Requirement: Publicación en regula.jotis.me
 La web SHALL servirse en `https://regula.jotis.me` con HTTPS. Todas sus páginas SHALL prerenderizarse en el build; solo `/mcp` SHALL correr en servidor. La web SHALL indicar en el pie la versión de los paquetes que documenta, con un enlace al historial de cambios.
@@ -208,23 +223,11 @@ Las páginas de la web SHALL pasar axe sin violaciones serias o críticas, SHALL
 - **THEN** el CI falla y nombra la página
 
 ### Requirement: Portada
-La portada SHALL abrir con un titular centrado, sin antetítulo, una frase con las cifras reales de componentes, iconos y normas, calculadas en el build, y un campo de búsqueda como acción principal, que abre la búsqueda global. Debajo SHALL llevar a la instalación con el comando de Next.js y de Astro a la vista, y enlazar a Normas, Componentes e Iconos con sus cifras. SHALL contar las cinco reglas como una historia por pasos sobre una pantalla de ejemplo hecha con componentes reales, que en móvil se recorre deslizando, y SHALL enseñar una pantalla de ejemplo en claro y en oscuro a la vez, con una línea que el usuario mueve entre los dos temas. Ninguna sección de la portada SHALL llevar antetítulo.
+La portada SHALL abrir con un titular centrado, sin antetítulo, una frase con las cifras reales de componentes, iconos y normas, calculadas en el build, y un campo de búsqueda como acción principal, que abre la búsqueda global. Debajo SHALL llevar a la instalación con el comando de Next.js y de Astro a la vista, y enlazar a Normas, Componentes e Iconos con sus cifras. Ninguna sección de la portada SHALL llevar antetítulo.
 
 #### Scenario: Cifras reales
 - **WHEN** se abre la portada
 - **THEN** el número de componentes, iconos y tokens que muestra coincide con el de los paquetes
-
-#### Scenario: Historia de las reglas
-- **WHEN** en la portada el usuario pulsa «Siguiente regla» dos veces desde el principio
-- **THEN** la pantalla de ejemplo tiene aplicadas las dos primeras reglas, lo que cambió con la segunda está señalado y su paso se anuncia como actual
-
-#### Scenario: Reglas en móvil
-- **WHEN** se abre la portada a 390 px
-- **THEN** las reglas son una tira que se desliza con el dedo, con un fotograma por paso, también con el JavaScript desactivado
-
-#### Scenario: Claro y oscuro a la vez
-- **WHEN** se abre la portada con la web en oscuro y el usuario mueve la línea de «Así se ve» al 30 % con el teclado
-- **THEN** el 30 % izquierdo de la pantalla de ejemplo se ve en claro y el resto en oscuro
 
 #### Scenario: Primera pantalla
 - **WHEN** se abre la portada a 1440 por 900 px
@@ -242,15 +245,23 @@ La portada SHALL abrir con un titular centrado, sin antetítulo, una frase con l
 - **WHEN** se cuentan los botones primarios de la primera pantalla de la portada
 - **THEN** no hay más de uno
 
-### Requirement: Playground de componente
-La página de cada componente del catálogo SHALL ofrecer un ejemplo interactivo que pinta el componente real y su código para Next.js y Astro, actualizados al momento con cada cambio. En escritorio, el lienzo y el código SHALL ir a la izquierda y los controles a la derecha, con desplazamiento propio, de modo que el lienzo no salga de la vista al recorrer los controles. SHALL tener:
+### Requirement: Reglas y temas en la portada
+La portada SHALL contar las cinco reglas como una historia por pasos sobre una pantalla de ejemplo hecha con componentes reales, que en móvil se recorre deslizando, y SHALL enseñar una pantalla de ejemplo en claro y en oscuro a la vez, con una línea que el usuario mueve entre los dos temas.
 
-- **Controles** para cada prop configurable: un selector por cada prop con valores cerrados, un interruptor por cada booleano, un campo numérico (con mínimo, máximo y paso cuando tengan sentido), un selector de icono y, para las props que reciben contenido (nodos, listas u objetos), un selector de valores preparados. Las props controladas, de callback o internas no tienen control.
-- **Grupos** plegables de controles, con el primero abierto, y un filtro por nombre de prop cuando hay más de doce controles.
-- **Estados** (`disabled`, `error`, `loading` o los que tenga el componente) como controles normales.
-- **Atajos** con los tipos del Figma del componente, cuando tiene más de uno, en un único desplegable, nunca como fila de botones. Un atajo pone de una vez, sobre los valores por defecto, las props que definen ese tipo, y queda elegido mientras esas props no cambien. Todo lo que pone un atajo SHALL poder alcanzarse también con los controles.
-- **Cambios a la vista.** Cada control con un valor distinto del de por defecto SHALL marcarse con texto, no solo con color, y SHALL poder restablecerse solo; cada grupo SHALL decir cuántos cambios tiene; y SHALL haber una lista de las props cambiadas y una acción que restablece todas.
-- **Reglas de incompatibilidad.** Cada control que no aplica con los valores actuales de otros SHALL aparecer desactivado, con el motivo visible y anunciado a los lectores de pantalla, y su prop no SHALL pasarse al componente ni aparecer en el código.
+#### Scenario: Historia de las reglas
+- **WHEN** en la portada el usuario pulsa «Siguiente regla» dos veces desde el principio
+- **THEN** la pantalla de ejemplo tiene aplicadas las dos primeras reglas, lo que cambió con la segunda está señalado y su paso se anuncia como actual
+
+#### Scenario: Reglas en móvil
+- **WHEN** se abre la portada a 390 px
+- **THEN** las reglas son una tira que se desliza con el dedo, con un fotograma por paso, también con el JavaScript desactivado
+
+#### Scenario: Claro y oscuro a la vez
+- **WHEN** se abre la portada con la web en oscuro y el usuario mueve la línea de «Así se ve» al 30 % con el teclado
+- **THEN** el 30 % izquierdo de la pantalla de ejemplo se ve en claro y el resto en oscuro
+
+### Requirement: Playground de componente
+La página de cada componente del catálogo SHALL ofrecer un ejemplo interactivo que pinta el componente real y su código para Next.js y Astro, actualizados al momento con cada cambio. En escritorio, el lienzo y el código SHALL ir a la izquierda y los controles a la derecha, con desplazamiento propio, de modo que el lienzo no salga de la vista al recorrer los controles.
 
 #### Scenario: Cambiar una prop
 - **WHEN** en el ejemplo interactivo de `Button` se elige `secondary` en `hierarchy`
@@ -259,6 +270,21 @@ La página de cada componente del catálogo SHALL ofrecer un ejemplo interactivo
 #### Scenario: Todos los componentes
 - **WHEN** se abre la página de cualquiera de los componentes del catálogo, incluidos los de Stream
 - **THEN** tiene ejemplo interactivo con al menos un control
+
+#### Scenario: En móvil
+- **WHEN** se abre el ejemplo de `Input` a 390 px y se recorren sus controles
+- **THEN** el componente sigue a la vista arriba, los grupos van en una columna y «Copiar código» queda a mano en una barra inferior
+
+#### Scenario: Código copiable
+- **WHEN** el usuario copia el código del ejemplo interactivo
+- **THEN** el texto copiado es JSX válido que importa de `@jotis-me/react` y, si usa iconos, de `@untitledui/icons`
+
+#### Scenario: Con teclado
+- **WHEN** el usuario recorre los controles con Tab y cambia uno con el teclado
+- **THEN** todos los controles activos reciben el foco, los desactivados se anuncian con su motivo y el ejemplo se actualiza
+
+### Requirement: Controles del playground
+El ejemplo interactivo SHALL tener un control para cada prop configurable, estados incluidos (`disabled`, `error`, `loading`): un selector si sus valores son cerrados, un interruptor si es un booleano, un campo numérico (con mínimo, máximo y paso cuando tengan sentido), un selector de icono y, si recibe contenido (nodos, listas u objetos), un selector de valores preparados. Las props controladas, de callback o internas no tienen control.
 
 #### Scenario: Prop numérica
 - **WHEN** en el ejemplo de `ProgressBar` se escribe 75 en `value`
@@ -272,21 +298,26 @@ La página de cada componente del catálogo SHALL ofrecer un ejemplo interactivo
 - **WHEN** en el ejemplo de `Badge` se elige un avatar en `avatar`
 - **THEN** la insignia lo muestra y el código incluye el JSX equivalente
 
+#### Scenario: Estado
+- **WHEN** en el ejemplo de `Input` se activa `disabled`
+- **THEN** el campo se pinta deshabilitado y el código muestra `disabled`
+
+### Requirement: Grupos de controles del playground
+Los controles SHALL ir en grupos plegables, con el primero abierto, y SHALL haber un filtro por nombre de prop cuando hay más de doce controles.
+
+#### Scenario: Muchas props
+- **WHEN** se abre el ejemplo de `Input`, que tiene más de doce controles, y se escribe «label» en el filtro
+- **THEN** solo quedan los controles cuyo nombre contiene «label», con sus grupos abiertos
+
+### Requirement: Atajos del playground
+El ejemplo interactivo SHALL tener atajos con los tipos del Figma del componente, cuando tiene más de uno, en un único desplegable, nunca como fila de botones. Un atajo pone de una vez, sobre los valores por defecto, las props que definen ese tipo, y queda elegido mientras esas props no cambien. Todo lo que pone un atajo SHALL poder alcanzarse también con los controles.
+
 #### Scenario: Atajo de un tipo del Figma
 - **WHEN** en el ejemplo de `Input` se elige el atajo «Tarjeta de pago» en el desplegable de atajos
 - **THEN** el campo pasa a ese tipo, los controles reflejan las props que puso el atajo (`type` vale `card`) y el desplegable lo muestra elegido; no hay ninguna fila de botones de atajos
 
-#### Scenario: Prop incompatible
-- **WHEN** en el ejemplo de `Button` se activa `iconOnly`
-- **THEN** el control `iconTrailing` queda desactivado con su motivo, el botón no lo recibe y el código no lo incluye; al desactivar `iconOnly`, el control vuelve con su valor anterior
-
-#### Scenario: Reglas comprobadas
-- **WHEN** una regla de incompatibilidad nombra una prop o un valor que el componente no tiene
-- **THEN** los tests de la web fallan diciendo qué componente y qué regla
-
-#### Scenario: Estado
-- **WHEN** en el ejemplo de `Input` se activa `disabled`
-- **THEN** el campo se pinta deshabilitado y el código muestra `disabled`
+### Requirement: Cambios a la vista en el playground
+Cada control con un valor distinto del de por defecto SHALL marcarse con texto, no solo con color, y SHALL poder restablecerse solo; cada grupo SHALL decir cuántos cambios tiene; y SHALL haber una lista de las props cambiadas y una acción que restablece todas.
 
 #### Scenario: Ver lo cambiado
 - **WHEN** en el ejemplo de `Input` se cambian `size` e `icon`
@@ -296,21 +327,16 @@ La página de cada componente del catálogo SHALL ofrecer un ejemplo interactivo
 - **WHEN** se quita de la lista de cambios la etiqueta de `size`
 - **THEN** `size` vuelve a su valor por defecto, su fila deja de decir «Cambiado» y el código deja de incluirla
 
-#### Scenario: Muchas props
-- **WHEN** se abre el ejemplo de `Input`, que tiene más de doce controles, y se escribe «label» en el filtro
-- **THEN** solo quedan los controles cuyo nombre contiene «label», con sus grupos abiertos
+### Requirement: Reglas de incompatibilidad del playground
+Cada control que no aplica con los valores actuales de otros SHALL aparecer desactivado, con el motivo visible y anunciado a los lectores de pantalla, y su prop no SHALL pasarse al componente ni aparecer en el código.
 
-#### Scenario: En móvil
-- **WHEN** se abre el ejemplo de `Input` a 390 px y se recorren sus controles
-- **THEN** el componente sigue a la vista arriba, los grupos van en una columna y «Copiar código» queda a mano en una barra inferior
+#### Scenario: Prop incompatible
+- **WHEN** en el ejemplo de `Button` se activa `iconOnly`
+- **THEN** el control `iconTrailing` queda desactivado con su motivo, el botón no lo recibe y el código no lo incluye; al desactivar `iconOnly`, el control vuelve con su valor anterior
 
-#### Scenario: Código copiable
-- **WHEN** el usuario copia el código del ejemplo interactivo
-- **THEN** el texto copiado es JSX válido que importa de `@jotis-me/react` y, si usa iconos, de `@untitledui/icons`
-
-#### Scenario: Con teclado
-- **WHEN** el usuario recorre los controles con Tab y cambia uno con el teclado
-- **THEN** todos los controles activos reciben el foco, los desactivados se anuncian con su motivo y el ejemplo se actualiza
+#### Scenario: Reglas comprobadas
+- **WHEN** una regla de incompatibilidad nombra una prop o un valor que el componente no tiene
+- **THEN** los tests de la web fallan diciendo qué componente y qué regla
 
 ### Requirement: Navegación dentro de la página
 Las páginas de normas y de componente SHALL mostrar migas de pan, un índice "En esta página" de sus secciones y enlaces a la página anterior y siguiente de su sección. El índice SHALL ser una lista de enlaces que marca la sección que se está leyendo. Las de componente SHALL enlazar además a componentes relacionados. En móvil, el índice no se muestra.
