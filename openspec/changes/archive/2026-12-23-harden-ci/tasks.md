@@ -3,7 +3,7 @@
 ## 1. Detección y caché
 
 - [x] 1.1 `ci-changes.ts` con `--no-renames`. Verificación: un test mueve un archivo de código a `openspec/changes/archive/` y falla sin el arreglo
-- [ ] 1.2 `ci.yml`: sin base de comparación en `main`, con `INT-002`, y `check-ci.ts` falla si alguien la vuelve a poner. Verificación: tests, y el push de esta PR a `main` corre todos los jobs
+- [x] 1.2 `ci.yml`: sin base de comparación en `main`, con `INT-002`, y `check-ci.ts` falla si alguien la vuelve a poner. Verificación: tests, y el push de esta PR a `main` corre todos los jobs
 - [x] 1.3 `TURBO_TOKEN` solo en `main`, en los cuatro jobs, con `INT-006`, su ejemplo y `check-ci.ts`. Verificación: tests; en la PR, Turbo dice que no usa caché remota y el CI pasa
 - [x] 1.4 `turbo.json`: los archivos de la raíz que leen los tests de la web. Verificación: tocar `biome.json` cambia la huella de la tarea
 
