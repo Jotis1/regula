@@ -87,7 +87,7 @@ export const color = {
 	),
 	"series-in-order": () => (
 		<div className="flex flex-col items-center gap-4">
-			<Bars colors={["bg-utility-brand-600", "bg-utility-brand-400", "bg-utility-brand-200"]} />
+			<Bars colors={["bg-utility-brand-600", "bg-utility-pink-500", "bg-utility-sky-500"]} />
 			<ChartLegend series={[{ name: "Gastos" }, { name: "Presupuesto" }, { name: "Ahorro" }]} />
 		</div>
 	),

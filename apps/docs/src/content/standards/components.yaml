@@ -246,7 +246,7 @@ rules:
           subida, y sale en 200 ms. Con `prefers-reduced-motion`, solo el fundido. No hay ecualizadores, bucles ni brillos;
           la cuenta atrás y las barras cambian solo cuando cambia el dato.
       rationale: >-
-          Es una excepción a STA-003: en un directo hay que notar que ha llegado algo. Un bucle, en cambio, compite con el
+          Concreta STA-003 para un directo: hay que notar que ha llegado algo. Un bucle, en cambio, compite con el
           juego durante horas.
       examples:
           good:
