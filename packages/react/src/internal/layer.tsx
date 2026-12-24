@@ -1,12 +1,15 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { cx } from "./cx.js";
 import { OVERLAY, OVERLAY_POSITION } from "./overlay.js";
+import { useReturnFocus } from "./return-focus.js";
 
 export interface LayerProps {
-	/** Dentro de su contenedor (posición relativa) y sin atrapar el foco: para vistas previas. */
+	/** Al pasar a `false`, la capa se va con su última imagen y luego se desmonta. */
+	open: boolean;
+	/** Dentro de su contenedor (posición relativa) y sin atrapar el foco: para vistas previas. No se anima. */
 	contained?: boolean;
 	/** Sin él, ni Escape ni el clic fuera cierran la capa. */
 	onClose?: () => void;
@@ -14,28 +17,63 @@ export interface LayerProps {
 	overlayClassName: string;
 	panelClassName: string;
 	panelStyle?: CSSProperties;
+	/** De dónde entra el panel y hacia dónde sale. */
+	from: keyof typeof FROM;
+	/** Nombre del diálogo, si no lo da su título. */
+	label?: string;
 	/** Id del título que da nombre al diálogo. */
-	labelledBy: string;
+	labelledBy?: string;
 	describedBy?: string;
 	children: ReactNode;
 }
 
+// El fondo y el panel duran lo mismo: React Aria espera a la animación del fondo, no a la del panel
+const TIMING =
+	"motion-safe:duration-260 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] motion-safe:group-data-exiting/layer:duration-160";
+const FROM = {
+	center: `group-data-entering/layer:translate-y-2 group-data-entering/layer:scale-97 group-data-exiting/layer:translate-y-2 group-data-exiting/layer:scale-97 motion-safe:transition-[translate,scale] ${TIMING}`,
+	// El buscador, que se abre muchas veces: 160 ms también al entrar
+	quick: `group-data-entering/layer:scale-97 group-data-exiting/layer:scale-97 motion-safe:transition-[scale] ${TIMING} motion-safe:duration-160`,
+	right: `group-data-entering/layer:translate-x-full group-data-exiting/layer:translate-x-full motion-safe:transition-[translate] ${TIMING}`,
+	left: `group-data-entering/layer:-translate-x-full group-data-exiting/layer:-translate-x-full motion-safe:transition-[translate] ${TIMING}`,
+	bottom: `group-data-entering/layer:translate-y-full group-data-exiting/layer:translate-y-full motion-safe:transition-[translate] ${TIMING}`,
+};
+const FADE =
+	"group/layer data-entering:opacity-0 data-exiting:pointer-events-none data-exiting:opacity-0 motion-safe:transition-opacity motion-safe:duration-260 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] motion-safe:data-exiting:duration-160";
+
 /**
- * Capa de diálogo común a Modal y Slideout. Sobre la página usa React Aria: foco atrapado, Escape y clic fuera
- * cierran, el foco vuelve a quien la abrió y la página no se desplaza debajo. Con `contained` es un diálogo no modal
- * dentro de su contenedor; Escape y el clic en el fondo siguen cerrándolo.
+ * Capa de diálogo común a Modal, Slideout, CommandMenu y el DatePicker modal. Sobre la página usa React Aria: foco
+ * atrapado, Escape y clic fuera cierran, el foco vuelve a quien la abrió y la página no se desplaza debajo. Con
+ * `contained` es un diálogo no modal dentro de su contenedor; Escape y el clic en el fondo siguen cerrándolo.
  */
-export function Layer({
-	contained,
-	onClose,
-	overlayClassName,
-	panelClassName,
-	panelStyle,
-	labelledBy,
-	describedBy,
-	children,
-}: LayerProps) {
+export function Layer(props: LayerProps) {
+	const { open } = props;
+	// Mientras se va, se ve lo último que hubo abierto: la app suele vaciar sus datos a la vez que cierra
+	const last = useRef(props);
+	const panel = useRef<HTMLElement>(null);
+	if (open) last.current = props;
+	const {
+		contained,
+		onClose,
+		overlayClassName,
+		panelClassName,
+		panelStyle,
+		from,
+		label,
+		labelledBy,
+		describedBy,
+		children,
+	} = open ? props : last.current;
+
+	useReturnFocus(panel, open);
+	useEffect(() => {
+		// Abierta otra vez a mitad de la salida: el foco vuelve dentro
+		const el = panel.current;
+		if (open && el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+	}, [open]);
+
 	if (contained) {
+		if (!open) return null;
 		return (
 			// biome-ignore lint/a11y/noStaticElementInteractions: el clic en el fondo cierra; con teclado, Escape en el panel
 			// biome-ignore lint/a11y/useKeyWithClickEvents: el clic en el fondo cierra; con teclado, Escape en el panel
@@ -47,6 +85,7 @@ export function Layer({
 			>
 				<div
 					role="dialog"
+					aria-label={label}
 					aria-labelledby={labelledBy}
 					aria-describedby={describedBy}
 					className={panelClassName}
@@ -65,20 +104,28 @@ export function Layer({
 	}
 	return (
 		<ModalOverlay
-			isOpen
+			isOpen={open}
 			isDismissable={!!onClose}
 			isKeyboardDismissDisabled={!onClose}
-			onOpenChange={(open) => {
-				if (!open) onClose?.();
+			onOpenChange={(next) => {
+				if (!next) onClose?.();
 			}}
-			className={cx(OVERLAY, OVERLAY_POSITION(false), overlayClassName)}
+			className={cx(
+				OVERLAY,
+				OVERLAY_POSITION(false),
+				FADE,
+				from === "quick" && "motion-safe:duration-160",
+				overlayClassName,
+			)}
 		>
 			{/* El panel es el Dialog; Modal solo lo coloca */}
 			<Modal className="contents">
 				<Dialog
+					ref={panel}
+					aria-label={label}
 					aria-labelledby={labelledBy}
 					aria-describedby={describedBy}
-					className={cx(panelClassName, "outline-none")}
+					className={cx(FROM[from], panelClassName, "outline-none")}
 					style={panelStyle}
 				>
 					{children}

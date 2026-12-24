@@ -17,9 +17,6 @@ import {
 	CalendarYearPicker,
 	Dialog,
 	I18nProvider,
-	Modal,
-	ModalOverlay,
-	Popover,
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import {
@@ -39,10 +36,11 @@ import {
 	type FieldSize,
 	nativeClasses,
 } from "../internal/field.js";
+import { Floating } from "../internal/floating.js";
 import { formatDate } from "../internal/format.js";
+import { Layer } from "../internal/layer.js";
 import { OptionCombobox } from "../internal/option-combobox.js";
 import { OptionSelect } from "../internal/option-select.js";
-import { OVERLAY, OVERLAY_POSITION } from "../internal/overlay.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Button } from "./Button.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -689,20 +687,18 @@ export function DatePicker({
 
 	const overlay =
 		presentation === "modal" ? (
-			<ModalOverlay
-				isOpen={open}
-				isDismissable
-				onOpenChange={(next) => (next ? setOpen(true) : cancel())}
-				className={cx(OVERLAY, OVERLAY_POSITION(false), "items-center justify-center")}
+			<Layer
+				open={open}
+				onClose={cancel}
+				from="center"
+				label={t.dialog}
+				overlayClassName="items-center justify-center"
+				panelClassName="max-w-full"
 			>
-				<Modal className="max-w-full outline-none">
-					<Dialog aria-label={t.dialog} className="outline-none">
-						{panel}
-					</Dialog>
-				</Modal>
-			</ModalOverlay>
+				{panel}
+			</Layer>
 		) : (
-			<Popover
+			<Floating
 				triggerRef={triggerRef}
 				isOpen={open}
 				onOpenChange={(next) => (next ? setOpen(true) : cancel())}
@@ -712,7 +708,7 @@ export function DatePicker({
 				<Dialog aria-label={t.dialog} className="outline-none">
 					{panel}
 				</Dialog>
-			</Popover>
+			</Floating>
 		);
 
 	if (!range) {

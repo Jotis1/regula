@@ -43,6 +43,9 @@ export interface TooltipProps {
 	children: ReactNode;
 }
 
+// Fundido de 100 ms. Si otro sale mientras este se va, este deja de verse al momento: nunca hay dos a la vez
+const FADE =
+	"data-entering:opacity-0 data-exiting:pointer-events-none data-exiting:opacity-0 data-exiting:has-[~[role=tooltip]]:invisible motion-safe:transition-opacity motion-safe:duration-100";
 const SUB = "mt-1 block font-medium text-tooltip-supporting-text";
 /**
  * Burbuja oscura que explica un control al pasar el ratón o al enfocarlo; Escape la cierra.
@@ -103,6 +106,7 @@ export function Tooltip({ title, text, open, placement = "top", arrow = "center"
 				className={({ placement: actual }) =>
 					cx(
 						BUBBLE,
+						FADE,
 						padding,
 						staticArrow && ARROWS[(actual as BubbleSide | null) ?? placement][align],
 					)

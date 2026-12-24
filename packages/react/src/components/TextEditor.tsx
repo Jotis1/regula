@@ -14,8 +14,9 @@ import {
 	Underline01,
 } from "@untitledui/icons";
 import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { Button as AriaButton, Dialog, DialogTrigger, Popover } from "react-aria-components";
+import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
 import { cx } from "../internal/cx.js";
+import { Floating } from "../internal/floating.js";
 import { DynIcon, type IconComponent } from "../internal/icon.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -402,7 +403,7 @@ export function TextEditor({
 					/>
 				</AriaButton>
 			</Tooltip>
-			<Popover
+			<Floating
 				placement="bottom start"
 				offset={8}
 				className={cx("z-30 w-52 rounded-xl bg-primary p-3 shadow-[var(--shadow-xl)]")}
@@ -447,7 +448,7 @@ export function TextEditor({
 						</>
 					)}
 				</Dialog>
-			</Popover>
+			</Floating>
 		</DialogTrigger>
 	);
 	const item = (name: Item) => {

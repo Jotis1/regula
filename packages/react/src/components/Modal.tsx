@@ -11,7 +11,7 @@ import { useMessages } from "./RegulaMessages.js";
 
 export interface ModalProps {
 	/**
-	 * Visible. Con `false` no se pinta.
+	 * Visible. Al pasar a `false` se va con su animación: para verla, déjalo montado y cambia `open`.
 	 * @default true
 	 */
 	open?: boolean;
@@ -83,13 +83,14 @@ export function Modal({
 }: ModalProps) {
 	const m = useMessages();
 	const id = useId();
-	if (!open) return null;
 	const horizontal = layout === "horizontal";
 	const center = align === "center" && !horizontal;
 	// Sin las props nuevas, el HTML es el de siempre
 	const extended = Boolean(align || media || footerStart || dividers);
 	return (
 		<Layer
+			open={open}
+			from="center"
 			contained={contained}
 			onClose={onClose}
 			overlayClassName="items-center justify-center"

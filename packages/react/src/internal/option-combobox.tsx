@@ -9,13 +9,13 @@ import {
 	Input,
 	ListBox,
 	ListBoxItem,
-	Popover,
 	Text,
 	useFilter,
 } from "react-aria-components";
 import { useMessages } from "../components/RegulaMessages.js";
 import { cx } from "./cx.js";
 import { controlClasses, type FieldSize, nativeClasses } from "./field.js";
+import { Floating } from "./floating.js";
 import { type IconProp, iconSlot } from "./icon.js";
 import { type Option, OptionBody, type SelectOption, toOption } from "./option-select.js";
 
@@ -140,7 +140,7 @@ export function OptionCombobox({
 					<ChevronDown size={20} />
 				</AriaButton>
 			</Frame>
-			<Popover
+			<Floating
 				placement="bottom start"
 				offset={4}
 				// React Aria writes its own max-height inline, over any class
@@ -180,7 +180,7 @@ export function OptionCombobox({
 						</ListBoxItem>
 					)}
 				</ListBox>
-			</Popover>
+			</Floating>
 			<Text slot="description" className="hidden" />
 			<Text slot="errorMessage" className="hidden" />
 		</ComboBox>

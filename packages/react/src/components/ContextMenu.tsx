@@ -7,12 +7,12 @@ import {
 	MenuItem,
 	MenuSection,
 	MenuTrigger,
-	Popover,
 	Pressable,
 	Separator,
 	SubmenuTrigger,
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
+import { Floating } from "../internal/floating.js";
 import type { IconProp } from "../internal/icon.js";
 import { MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -179,14 +179,14 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 			// biome-ignore lint/suspicious/noArrayIndexKey: los submenús se identifican por su posición
 			<SubmenuTrigger key={`sub-${i}`}>
 				{row}
-				<Popover placement="end top" offset={-4} className={cx("z-30", MENU_PANEL)}>
+				<Floating placement="end top" offset={-4} className={cx("z-30", MENU_PANEL)}>
 					<Menu
 						aria-label={typeof item.label === "string" ? item.label : item.textValue}
 						className="outline-none"
 					>
 						{renderItems(item.items)}
 					</Menu>
-				</Popover>
+				</Floating>
 			</SubmenuTrigger>
 		);
 	});
@@ -277,9 +277,9 @@ export function ContextMenu({
 						style={{ left: point.x, top: point.y }}
 					/>
 				</Pressable>
-				<Popover placement="bottom start" offset={0} className={cx("z-30", MENU_PANEL)}>
+				<Floating placement="bottom start" offset={0} className={cx("z-30", MENU_PANEL)}>
 					{menu}
-				</Popover>
+				</Floating>
 			</MenuTrigger>
 			{inline ? (
 				// Vista previa abierta: el panel va en línea desde `previewAt`, sin foco ni capa

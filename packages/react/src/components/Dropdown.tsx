@@ -10,13 +10,13 @@ import {
 	MenuItem,
 	MenuSection,
 	MenuTrigger,
-	Popover,
 	Pressable,
 	SearchField,
 	Separator,
 	useFilter,
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
+import { Floating } from "../internal/floating.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
 import { MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
 import { useControllable } from "../internal/use-controllable.js";
@@ -530,9 +530,9 @@ export function Dropdown({
 				<Pressable>
 					{trigger && isValidElement(trigger) ? (trigger as ReactElement) : defaultTrigger}
 				</Pressable>
-				<Popover placement="bottom start" offset={4} className={cx("z-30", panelClass)}>
+				<Floating placement="bottom start" offset={4} className={cx("z-30", panelClass)}>
 					{panel}
-				</Popover>
+				</Floating>
 			</MenuTrigger>
 			{inline ? (
 				// Abierto de inicio (vista previa): el panel va en línea bajo el botón, como en la guía. Un popover
