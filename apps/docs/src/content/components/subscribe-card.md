@@ -3,7 +3,7 @@
 name: SubscribeCard
 description: "Tarjeta de suscripción al blog: icono, título, texto, el campo del correo y el botón."
 interactive: true
-astroNote: "`onSubscribe` es una función y no cruza de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`. Sin ella, el formulario se envía como uno normal si le pones `action` en un envoltorio."
+astroNote: "`onSubscribe` es una función y no cruza de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`. Sin JavaScript la suscripción no llega a la app."
 ---
 
 **Props.** `title` («Boletín semanal»), `description`, `type` (`default` - `line`), `onSubscribe(email)`, `placeholder`, `buttonLabel` y `privacy` (la nota bajo el campo, con su enlace).
