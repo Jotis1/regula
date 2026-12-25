@@ -62,6 +62,39 @@ test("monta el ejemplo de cada componente del catálogo sin errores en consola",
 	expect(errors).toEqual([]);
 });
 
+test("un enlace `javascript:` no se ejecuta, también con saltos de línea; los demás enlaces siguen", async ({
+	page,
+}) => {
+	await serve(page);
+	await page.goto(`${ORIGIN}/`);
+	const hrefs = await page.evaluate(async () => {
+		const w = window as unknown as {
+			React: { createElement: (c: unknown, props?: object, ...children: unknown[]) => unknown };
+			ReactDOM: { createRoot: (el: Element) => { render: (x: unknown) => void } };
+			Jotis: Record<string, unknown>;
+			hit?: boolean;
+		};
+		const out: (string | null)[] = [];
+		for (const href of ["javascript:window.hit=true", " java\nscript:window.hit=true", "/ok"]) {
+			for (const [name, props] of [
+				["Button", { href }],
+				["Breadcrumbs", { items: [{ label: "Uno", href }, { label: "Dos" }] }],
+			] as const) {
+				const el = document.createElement("div");
+				document.body.append(el);
+				w.ReactDOM.createRoot(el).render(w.React.createElement(w.Jotis[name], props, "Abrir"));
+				await new Promise((r) => setTimeout(r, 50));
+				const link = el.querySelector("a");
+				if (!link) throw new Error(`${name} sin enlace`);
+				out.push(link.getAttribute("href"));
+				if (href !== "/ok") link.click();
+			}
+		}
+		return { out, hit: w.hit ?? false };
+	});
+	expect(hrefs).toEqual({ out: [null, null, null, null, "/ok", "/ok"], hit: false });
+});
+
 for (const dark of [false, true]) {
 	test(`la hoja pinta el botón primario con bg-brand-solid (${dark ? "oscuro" : "claro"})`, async ({
 		page,

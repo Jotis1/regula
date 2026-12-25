@@ -16,13 +16,25 @@ const reactGlobals: BunPlugin = {
 			if (args.path === "react/jsx-runtime" || args.path === "react/jsx-dev-runtime")
 				return {
 					loader: "js",
-					contents: `const R = window.React;
+					contents: `const R = require("react");
 function jsx(type, props, key) { return R.createElement(type, key === undefined ? props : Object.assign({}, props, { key: key })); }
 module.exports = { jsx: jsx, jsxs: jsx, jsxDEV: jsx, Fragment: R.Fragment };`,
 				};
 			if (args.path.startsWith("react-dom"))
 				return { loader: "js", contents: "module.exports = window.ReactDOM;" };
-			if (args.path === "react") return { loader: "js", contents: "module.exports = window.React;" };
+			// React 19 blocks `javascript:` links and React 18 does not. The browser ignores spaces and line breaks in it
+			if (args.path === "react")
+				return {
+					loader: "js",
+					contents: String.raw`const R = window.React;
+const unsafe = (href) => /^javascript:/i.test(String(href).replace(/[\x00-\x20]/g, ""));
+function createElement(type, props) {
+	const args = Array.from(arguments);
+	if (typeof type === "string" && props && props.href != null && unsafe(props.href)) args[1] = Object.assign({}, props, { href: undefined });
+	return R.createElement.apply(R, args);
+}
+module.exports = Object.assign({}, R, { createElement: createElement });`,
+				};
 			throw new Error(`Import de React sin global: ${args.path}`);
 		});
 	},

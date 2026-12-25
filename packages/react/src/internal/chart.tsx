@@ -20,8 +20,9 @@ export const SERIES = [
 	"var(--utility-purple-400)",
 ] as const;
 
+/** El de la serie o, si falta o trae algo más que un color (otro estilo, una imagen), el de su posición. */
 export const seriesColor = (i: number, color?: string): string =>
-	color ?? SERIES[i % SERIES.length] ?? SERIES[0];
+	(color && /[;{}]|url\(/i.test(color) ? undefined : color) ?? SERIES[i % SERIES.length] ?? SERIES[0];
 
 /** Un dato que falta o que no es un número cuenta como cero. */
 export const numberAt = (data: number[], i: number): number => {
@@ -79,6 +80,8 @@ export function ticks(min: number, max: number): number[] {
 	const range = hi - lo;
 	const e = 10 ** Math.floor(Math.log10(range / 4));
 	const step = ([1, 2, 2.5, 5].find((s) => s * e >= (range / 4) * 0.999) ?? 10) * e;
+	// Tan cerca de cero que no da una escala: la de una gráfica sin datos
+	if (!(step > 0 && Number.isFinite(step))) return ticks(0, 0);
 	const first = Math.floor(lo / step + 1e-9);
 	const last = Math.max(first + 1, Math.ceil(hi / step - 1e-9));
 	return Array.from({ length: last - first + 1 }, (_, i) => Number(((first + i) * step).toPrecision(12)));

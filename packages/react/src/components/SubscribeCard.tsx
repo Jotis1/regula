@@ -71,7 +71,8 @@ export function SubscribeCard({
 				</h3>
 				{description ? <p className="m-0 text-md text-tertiary">{description}</p> : null}
 			</div>
-			<form onSubmit={submit} className="flex flex-col gap-4">
+			{/* `post`: si se envía antes de que cargue JavaScript, el correo no acaba en la dirección */}
+			<form method="post" onSubmit={submit} className="flex flex-col gap-4">
 				<div className="flex flex-col gap-1.5">
 					<label htmlFor={`${id}-email`} className="sr-only">
 						{placeholder}

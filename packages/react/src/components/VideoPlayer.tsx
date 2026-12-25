@@ -149,10 +149,9 @@ export function VideoPlayer({ src, poster, duration = 0, size, labels, className
 					className="block size-full object-cover"
 				/>
 			) : (
-				<div
-					className="block size-full bg-primary-solid bg-cover bg-center"
-					style={poster ? { backgroundImage: `url(${poster})` } : undefined}
-				/>
+				<div className="block size-full bg-primary-solid">
+					{poster ? <img src={poster} alt="" className="block size-full object-cover" /> : null}
+				</div>
 			)}
 			{playing ? null : (
 				// Atajo de ratón: con teclado se usa el botón de la barra, que es el mismo control

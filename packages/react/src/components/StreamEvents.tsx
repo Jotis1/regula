@@ -3,10 +3,10 @@ import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
 import {
 	keyText,
-	STREAM_EVENTS,
 	STREAM_ROOT,
 	type StreamEventType,
 	stableKeys,
+	streamEvent,
 	streamMotion,
 	streamShort,
 } from "../internal/stream.js";
@@ -90,7 +90,7 @@ export function StreamEvents({
 			</div>
 			<ul aria-labelledby={titleId} className="m-0 list-none p-0">
 				{visible.map((it, i) => {
-					const ev = STREAM_EVENTS[it.type] ?? STREAM_EVENTS.follow;
+					const ev = streamEvent(it.type);
 					return (
 						<li
 							key={keys[i]}
