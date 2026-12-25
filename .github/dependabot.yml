@@ -6,6 +6,9 @@ updates:
       directory: /
       schedule:
           interval: weekly
+      # A version that somebody poisoned is usually taken down within days. Security updates do not wait.
+      cooldown:
+          default-days: 7
       ignore:
           # Grouped, it also rewrites the `^6` of the workspaces whose tools need the JS API of TypeScript 6 (VER-010).
           # It is updated by hand.
@@ -25,6 +28,9 @@ updates:
       directory: /
       schedule:
           interval: weekly
+      # A version that somebody poisoned is usually taken down within days. Security updates do not wait.
+      cooldown:
+          default-days: 7
       groups:
           minor-patch:
               update-types: [minor, patch]
