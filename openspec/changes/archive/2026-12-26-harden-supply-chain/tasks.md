@@ -12,8 +12,8 @@
 
 - [x] 2.1 Token y equipo en el `env` del paso en todos los jobs de `ci.yml`, y `check-ci.ts` con sus tests. Verificar que un token en el job falla
 - [x] 2.2 Comprobar si las tareas de Turbo ven el token y apuntarlo en la PR
-- [ ] 2.3 `remoteCache.signature` y la clave en los pasos de `main`. Verificar en la vista previa que Vercel construye sin la clave
-- [ ] 2.4 (Dueño) Crear la clave y guardarla en GitHub y en el entorno Production de Vercel, solo ahí
+- [x] 2.3 `remoteCache.signature` y la clave en los pasos de `main`. Verificar en la vista previa que Vercel construye sin la clave
+- [x] 2.4 (Dueño) Crear la clave y guardarla en GitHub y en el entorno Production de Vercel, solo ahí
 
 ## 3. Publicación
 
