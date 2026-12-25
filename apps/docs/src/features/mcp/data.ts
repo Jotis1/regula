@@ -17,6 +17,18 @@ export interface RegulaData {
 	icons: IconsData;
 }
 
+const SITE = "https://regula.jotis.me";
+
+/**
+ * Where to read the data from. The `Host` of a request is written by whoever sends it, so it only picks among our own:
+ * the Vercel deployment that answers, or this computer in development. Anything else reads production.
+ */
+export function dataOrigin(url: URL, env: Record<string, string | undefined>): string {
+	if (url.host === env.VERCEL_URL || url.host === env.VERCEL_BRANCH_URL) return `https://${url.host}`;
+	if (!env.VERCEL && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) return url.origin;
+	return SITE;
+}
+
 export type Fetcher = (url: string) => Promise<Response>;
 
 const cache = new Map<string, Promise<RegulaData>>();
