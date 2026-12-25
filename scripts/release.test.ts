@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ORDER, releasePlan, tagOf } from "./release";
+import { checkVersions, ORDER, releasePlan, tagOf } from "./release";
 
 const packed = (name: string, version = "1.2.3") => ({ name, version, tgz: `${name}.tgz` });
 
@@ -15,11 +15,15 @@ type Jobs = Record<string, Job>;
 const RUNS_DEPENDENCIES =
 	/\b(bun|npm|pnpm|yarn) (install|i|ci|add|x|exec)\b|\b(bunx|npx|turbo)\b|\bbuild\b|pack\.ts/;
 
-/** Jobs that can publish to npm and also run code of the dependencies. */
+/** Jobs that can write (in the repo or in npm) and also run code of the dependencies, or a tool from a cache. */
 const unsafeJobs = (jobs: Jobs) =>
 	Object.entries(jobs)
-		.filter(([, job]) => job.permissions?.["id-token"] === "write")
-		.filter(([, job]) => job.steps?.some((s) => RUNS_DEPENDENCIES.test(s.run ?? "")))
+		.filter(([, job]) => Object.values(job.permissions ?? {}).includes("write"))
+		.filter(([, job]) =>
+			job.steps?.some(
+				(s) => RUNS_DEPENDENCIES.test(s.run ?? "") || !/^actions\/|^$/.test(s.uses ?? ""),
+			),
+		)
 		.map(([id]) => id);
 
 const releaseJobs = () =>
@@ -50,6 +54,28 @@ describe("releasePlan", () => {
 	});
 });
 
+describe("checkVersions", () => {
+	const commit = ORDER.map((name) => ({ name, version: "1.2.3" }));
+
+	it("accepts the packages of the commit", () => {
+		expect(() =>
+			checkVersions(
+				ORDER.map((n) => packed(n)),
+				commit,
+			),
+		).not.toThrow();
+	});
+
+	it("stops, and names the package, with another version or another package", () => {
+		const [tokens = "", react = "", assets = ""] = ORDER;
+		expect(() => checkVersions([packed(tokens), packed(react, "9.9.9"), packed(assets)], commit)).toThrow(
+			"@jotis-me/react@1.2.3",
+		);
+		expect(() => checkVersions([packed(tokens), packed("evil"), packed(assets)], commit)).toThrow(react);
+		expect(() => checkVersions([...ORDER.map((n) => packed(n)), packed("evil")], commit)).toThrow("evil");
+	});
+});
+
 describe("release.yml", () => {
 	it("has one job that can publish, and it neither installs nor builds", () => {
 		const jobs = releaseJobs();
@@ -58,7 +84,16 @@ describe("release.yml", () => {
 		expect(unsafeJobs(jobs)).toEqual([]);
 	});
 
-	it("names the job if someone adds an install or a build to it", () => {
+	it("has one job that writes the version PR, and the one that calculates it can only read", () => {
+		const jobs = releaseJobs();
+		const writers = Object.keys(jobs).filter(
+			(id) => jobs[id]?.permissions?.["pull-requests"] === "write",
+		);
+		expect(writers).toEqual(["version-pr"]);
+		expect(jobs.version?.permissions).toEqual({ contents: "read" });
+	});
+
+	it("names the job if someone adds an install, a build or an action of somebody else to it", () => {
 		for (const run of [
 			"bun install --frozen-lockfile",
 			"npm install -g npm@12",
@@ -68,5 +103,8 @@ describe("release.yml", () => {
 			jobs.publish?.steps?.push({ run });
 			expect(unsafeJobs(jobs), run).toEqual(["publish"]);
 		}
+		const jobs = releaseJobs();
+		jobs["version-pr"]?.steps?.push({ uses: "oven-sh/setup-bun@v2" });
+		expect(unsafeJobs(jobs)).toEqual(["version-pr"]);
 	});
 });

@@ -1,9 +1,12 @@
 // Publicación (release.yml): publica con `npm publish --provenance` los .tgz que scripts/pack.ts dejó en `.pack/`.
 // Aquí no se instala ni se construye nada: este paso tiene permiso para publicar. Con trusted publishing no hay token:
 // npm usa el OIDC de GitHub Actions. Salta las versiones y las etiquetas que ya existen, así que se puede repetir.
-// Uso: bun run scripts/pack.ts && bun run release [--dry-run]
+// Con Node y no con Bun, que en el CI sale de una caché que escriben otros jobs.
+// Uso: bun run scripts/pack.ts && node scripts/release.ts [--dry-run]
 import { execFileSync, spawnSync } from "node:child_process";
-import { type Packed, readPacked } from "./pack.ts";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { PACKAGES, type Packed, readPacked } from "./pack.ts";
 
 /** npm is a .cmd on Windows and needs a shell; on the runner there is none, so a file name cannot run anything. */
 const shell = process.platform === "win32";
@@ -23,6 +26,17 @@ export function releasePlan(packed: Packed[]): Packed[] {
 	return [...packed].sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
 }
 
+/** Se niega a publicar algo que no sea lo que dice el commit: los .tgz llegan de un job que ejecuta dependencias. */
+export function checkVersions(packed: Packed[], manifests: Pick<Packed, "name" | "version">[]): void {
+	const wrong = manifests.filter(
+		({ name, version }) => packed.filter((p) => p.name === name && p.version === version).length !== 1,
+	);
+	if (wrong.length || packed.length !== manifests.length)
+		throw new Error(
+			`Los .tgz no son los del commit: ${(wrong.length ? wrong : packed).map((p) => tagOf(p)).join(", ")}`,
+		);
+}
+
 /** Git tag of a published version, with the name Changesets gives it. */
 export const tagOf = ({ name, version }: Pick<Packed, "name" | "version">) => `${name}@${version}`;
 
@@ -34,6 +48,11 @@ function published(name: string, version: string): boolean {
 if (import.meta.main) {
 	const dryRun = process.argv.includes("--dry-run");
 	const packed = readPacked();
+	const root = join(import.meta.dirname, "..");
+	checkVersions(
+		packed,
+		PACKAGES.map((dir) => JSON.parse(readFileSync(join(root, dir, "package.json"), "utf8"))),
+	);
 	let plan: Packed[];
 	try {
 		plan = releasePlan(packed);

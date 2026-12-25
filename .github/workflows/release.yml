@@ -2,8 +2,9 @@
 # sobre el mismo commit que CI probó. Si hay changesets pendientes abre o actualiza el PR de versión; al fusionar
 # ese PR, un job empaqueta con `bun pm pack` y otro publica cada .tgz con procedencia.
 #
-# Tres jobs para repartir los permisos: el que puede publicar en npm no instala ni construye, solo recibe los .tgz.
-# Así una dependencia comprometida no tiene a mano la credencial. Lo vigila scripts/release.test.ts.
+# Cuatro jobs para repartir los permisos: los que instalan y ejecutan dependencias (Versión y Paquetes) solo pueden
+# leer, y los que pueden escribir en el repo o publicar en npm no instalan ni construyen, solo reciben un diff o los
+# .tgz. Así una dependencia comprometida no tiene a mano ninguna credencial. Lo vigila scripts/release.test.ts.
 #
 # npm con trusted publishing (SEC-005): sin ningún token. En npmjs.com, cada paquete tiene que tener como editor de
 # confianza este repositorio (Jotis1/regula) y este flujo (release.yml). Un paquete nuevo necesita una primera
@@ -28,10 +29,11 @@ jobs:
         if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
         runs-on: ubuntu-latest
         permissions:
-            contents: write # rama del PR de versión
-            pull-requests: write # PR de versión
+            contents: read
         outputs:
-            hasChangesets: ${{ steps.changesets.outputs.hasChangesets }}
+            hasChangesets: ${{ steps.version.outputs.hasChangesets }}
+            # Hay changesets, pero vacíos (VER-002): ni PR de versión ni publicación
+            newVersions: ${{ steps.version.outputs.newVersions }}
         steps:
             - uses: actions/checkout@v7
               with:
@@ -41,17 +43,51 @@ jobs:
               with:
                   bun-version-file: package.json
             - run: bun install --frozen-lockfile
-            # La acción solo abre o actualiza el PR de versión. No le pasamos `publish`: cuando publica escribe su
-            # propio ~/.npmrc con un token (vacío, sin secreto), y eso estorbaría a trusted publishing.
-            - name: PR de versión
-              id: changesets
-              uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+            - name: Versiones y changelogs
+              id: version
+              run: |
+                  if [ -z "$(find .changeset -name '*.md' ! -name README.md)" ]; then
+                      echo "hasChangesets=false" >> "$GITHUB_OUTPUT"
+                      exit 0
+                  fi
+                  bun run version-packages
+                  git add --all
+                  echo "hasChangesets=true" >> "$GITHUB_OUTPUT"
+                  if git diff --cached --quiet -- 'packages/*/package.json'; then exit 0; fi
+                  git diff --cached --binary --no-renames > "$RUNNER_TEMP/version.patch"
+                  echo "newVersions=true" >> "$GITHUB_OUTPUT"
+            - uses: actions/upload-artifact@v7
+              if: steps.version.outputs.newVersions == 'true'
               with:
-                  version: bun run version-packages
-                  title: "chore(release): versión de los paquetes"
-                  commit: "chore(release): versión de los paquetes"
+                  name: version
+                  path: ${{ runner.temp }}/version.patch
+                  if-no-files-found: error
+                  retention-days: 1
+
+    version-pr:
+        name: PR de versión
+        needs: version
+        if: needs.version.outputs.newVersions == 'true'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write # rama de la PR de versión
+            pull-requests: write # PR de versión
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: ${{ github.event.workflow_run.head_sha }}
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  package-manager-cache: false
+            - uses: actions/download-artifact@v8
+              with:
+                  name: version
+                  path: ${{ runner.temp }}
+            - name: Abrir o actualizar la PR
+              run: node scripts/version-pr.ts "$RUNNER_TEMP/version.patch"
               env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  GH_TOKEN: ${{ github.token }}
 
     pack:
         name: Paquetes
@@ -94,14 +130,12 @@ jobs:
                   ref: ${{ github.event.workflow_run.head_sha }}
                   # Con las etiquetas que ya existen, para no repetirlas
                   fetch-depth: 0
-            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-              with:
-                  bun-version-file: package.json
             # Trusted publishing necesita npm ≥ 11.5.1, y Node 24 ya lo trae: no se instala otro. Sin `registry-url`: así
-            # no se configura ningún token.
+            # no se configura ningún token. Sin Bun ni cachés: aquí solo entra lo que trae la máquina de GitHub.
             - uses: actions/setup-node@v7
               with:
                   node-version: 24
+                  package-manager-cache: false
             - uses: actions/download-artifact@v8
               with:
                   name: paquetes
@@ -120,4 +154,4 @@ jobs:
               # verbose: npm cuenta el intento de OIDC y, si falla, por qué
               env:
                   NPM_CONFIG_LOGLEVEL: verbose
-              run: bun run release
+              run: node scripts/release.ts
