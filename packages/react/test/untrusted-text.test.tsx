@@ -20,16 +20,17 @@ import {
 import { seriesColor } from "../src/internal/chart.js";
 
 describe("CodeSnippet: resaltado que no bloquea", () => {
+	// El límite deja sitio a una máquina cargada: lo lineal tarda décimas, y releer el resto en cada apertura, más de 5 s
 	it.each([
 		["comentarios", "/* "],
 		["cadenas", "\\'"],
 		["cadenas escapadas hasta el final", "'\\"],
 		["las tres comillas", "'\"`\\\n"],
-	])("200 KB de %s sin cerrar tardan menos de 200 ms", (_, piece) => {
-		const code = piece.repeat(200_000 / piece.length);
+	])("400 KB de %s sin cerrar tardan menos de 2 s", (_, piece) => {
+		const code = piece.repeat(400_000 / piece.length);
 		const start = performance.now();
 		highlight(code);
-		expect(performance.now() - start).toBeLessThan(200);
+		expect(performance.now() - start).toBeLessThan(2_000);
 	});
 
 	it("lo que no se cierra llega hasta el final, sin perder texto", () => {

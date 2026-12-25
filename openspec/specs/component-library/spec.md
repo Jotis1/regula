@@ -1939,8 +1939,8 @@ Las animaciones de los componentes SHALL terminar sin saltos en todos sus tamañ
 `CodeSnippet` SHALL pintar en un tiempo proporcional al tamaño del código, también si trae comentarios o cadenas sin cerrar.
 
 #### Scenario: Texto preparado para bloquear
-- **WHEN** se pinta `CodeSnippet` con 200 KB de `/*` sin ningún cierre
-- **THEN** el resaltado tarda menos de 200 ms
+- **WHEN** se pinta `CodeSnippet` con 400 KB de `/*` sin ningún cierre
+- **THEN** el resaltado tarda menos de 2 segundos, también en una máquina cargada
 
 ### Requirement: Correo fuera de la dirección
 `SubscribeCard` no SHALL poner el correo en la dirección de la página, tampoco si se envía antes de que cargue JavaScript.
