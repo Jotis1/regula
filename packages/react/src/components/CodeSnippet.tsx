@@ -75,8 +75,9 @@ export interface CodeSnippetProps {
 // Resaltado deliberadamente simple (JS, TS, bash, Python básico), el mismo que la guía
 const KEYWORDS =
 	/^(import|from|export|default|const|let|var|function|return|new|if|else|for|while|class|extends|async|await|try|catch|throw|true|false|null|undefined|def|in|of|as|type|interface)$/;
+// Lo que no se cierra llega hasta el final: si no, cada apertura volvería a leer el resto y un texto largo bloquea la página
 const TOKENS =
-	/(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)|([A-Za-z_$][\w$]*)|([\s\S])/g;
+	/(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:\\[\s\S]?|[^'\\])*(?:'|$)|"(?:\\[\s\S]?|[^"\\])*(?:"|$)|`(?:\\[\s\S]?|[^`\\])*(?:`|$))|([A-Za-z_$][\w$]*)|([\s\S])/g;
 
 /** Un trozo de código: con `cls` va en un `span` con ese color; sin él, es texto suelto. */
 type Piece = { cls?: string; text: string };

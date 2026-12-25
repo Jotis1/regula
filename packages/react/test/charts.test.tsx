@@ -27,7 +27,7 @@ const three = [
 ];
 const euros = (v: number) => `${formatNumber(v)} €`;
 const dots = (c: HTMLElement) =>
-	[...c.querySelectorAll("li span[aria-hidden]")].map((s) => (s as HTMLElement).style.background);
+	[...c.querySelectorAll("li span[aria-hidden]")].map((s) => (s as HTMLElement).style.backgroundColor);
 
 describe("frontera servidor", () => {
 	it("sin JavaScript son un dibujo con su tabla: ni botones, ni foco, ni anuncios", () => {

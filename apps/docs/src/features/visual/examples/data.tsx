@@ -261,9 +261,9 @@ export function CodeSnippetExample() {
 				tabs={[
 					{
 						label: "js",
-						code: "// Cargar el sistema\nimport { Button } from 'jotis'\n\nexport const guardar = new Button({\n  hierarchy: 'primary',\n  label: 'Guardar',\n})\n",
+						code: "// Cargar el sistema\nimport { Button } from '@jotis-me/react'\n\nexport const guardar = new Button({\n  hierarchy: 'primary',\n  label: 'Guardar',\n})\n",
 					},
-					{ label: "bash", code: "npm install jotis" },
+					{ label: "bash", code: "npm install @jotis-me/react" },
 				]}
 			/>
 			<CodeSnippet
@@ -271,14 +271,14 @@ export function CodeSnippetExample() {
 				maxHeight={220}
 				tabs={[
 					{ label: "npm", code: `export const colores = {\n${SNIPPET_LONG}\n}` },
-					{ label: "yarn", code: "yarn add jotis" },
-					{ label: "bun", code: "bun add jotis" },
+					{ label: "yarn", code: "yarn add @jotis-me/react" },
+					{ label: "bun", code: "bun add @jotis-me/react" },
 				]}
 			/>
 			<CodeSnippet
 				variant="vertical"
 				onExpand={() => {}}
-				code={"// Instalar\nnpm install jotis"}
+				code={"// Instalar\nnpm install @jotis-me/react"}
 				language="bash"
 			/>
 		</div>

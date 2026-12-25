@@ -1,6 +1,7 @@
 // The MCP server (spec mcp-server): stateless Streamable HTTP over Web `Request`/`Response`, so it runs on Vercel and
 // in a test with no network. A server and a transport are created per request and nothing is kept between requests.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { readRequestBody } from "@modelcontextprotocol/sdk/server/requestBody.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { API_VERSION } from "./contract";
 import type { RegulaData } from "./data";
@@ -67,8 +68,34 @@ const notAllowed = () =>
 		{ status: 405, headers: { Allow: "POST", Link: `<${GUIDE}>; rel="help"` } },
 	);
 
+/** Each message can run a tool, so a few are enough. The SDK accepts 100. */
+export const MAX_MESSAGES = 10;
+
+/** Reads a copy: an unreadable body or one that is too big is answered by the transport. */
+async function tooManyMessages(request: Request): Promise<boolean> {
+	try {
+		const body = await readRequestBody(request.clone());
+		const messages: unknown = body.tooLarge ? null : JSON.parse(body.text);
+		return Array.isArray(messages) && messages.length > MAX_MESSAGES;
+	} catch {
+		return false;
+	}
+}
+
 export async function handle(request: Request, options: McpOptions): Promise<Response> {
 	if (request.method !== "POST") return notAllowed();
+	if (await tooManyMessages(request))
+		return Response.json(
+			{
+				jsonrpc: "2.0",
+				error: {
+					code: -32600,
+					message: `Invalid Request: at most ${MAX_MESSAGES} messages per request`,
+				},
+				id: null,
+			},
+			{ status: 400 },
+		);
 	const server = createServer(options);
 	const transport = new WebStandardStreamableHTTPServerTransport({
 		sessionIdGenerator: undefined,

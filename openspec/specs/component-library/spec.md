@@ -159,7 +159,7 @@ Los componentes de Stream SHALL pintarse siempre con el tema oscuro, sea cual se
 - **THEN** el punto usa `fg-success-secondary` y va junto a la palabra "En directo"
 
 ### Requirement: Gráficas con la paleta de series
-LineChart, BarChart, PieChart, RadarChart y ActivityGauge SHALL asignar por defecto, en este orden, `utility-brand-600`, `utility-pink-500`, `utility-sky-500`, `utility-orange-500` y `utility-purple-400`, y SHALL mostrar leyenda por defecto cuando haya dos series o más. ActivityGauge SHALL mostrarla solo si se pide.
+LineChart, BarChart, PieChart, RadarChart y ActivityGauge SHALL asignar por defecto, en este orden, `utility-brand-600`, `utility-pink-500`, `utility-sky-500`, `utility-orange-500` y `utility-purple-400`, y SHALL mostrar leyenda por defecto cuando haya dos series o más. ActivityGauge SHALL mostrarla solo si se pide. El `color` de una serie o de una porción SHALL usarse solo como color: no SHALL cargar nada de fuera ni añadir otros estilos, y si lo intenta SHALL usarse el de la paleta.
 
 #### Scenario: Tres series
 - **WHEN** se pinta un `LineChart` con tres series sin `legend`
@@ -176,6 +176,10 @@ LineChart, BarChart, PieChart, RadarChart y ActivityGauge SHALL asignar por defe
 #### Scenario: Color propio
 - **WHEN** una serie trae `color`
 - **THEN** se pinta con ese color y las demás conservan el de su posición
+
+#### Scenario: Color que no es un color
+- **WHEN** una serie trae `color="url(https://example.com/x.png)"` o `color="red;position:fixed"`, en el navegador o en el servidor
+- **THEN** se pinta con el color de su posición, sin peticiones ni estilos de más
 
 ### Requirement: Campos de formulario con la misma forma
 Los campos de formulario nuevos (`NumberInput`, `TagInput`, `VerificationCodeInput` y `MultiSelect`) SHALL admitir las mismas props `label`, `required`, `hint` y `error` que `Input`, con el mismo aspecto y el mismo enlace accesible del error. Cuando tengan alto propio, SHALL ofrecer los tamaños `sm`, `md` y `lg` de `Input`.
@@ -728,11 +732,15 @@ Las props de icono de los componentes (`icon`, `iconLeading`, `iconTrailing`, `i
 - **THEN** aparece una barra sobre la selección con los botones de formato, y Escape la cierra
 
 ### Requirement: Tamaños del reproductor de vídeo
-`VideoPlayer` SHALL ofrecer los tamaños `sm`, `md` y `lg` del Figma, que cambian los controles y la barra de acciones.
+`VideoPlayer` SHALL ofrecer los tamaños `sm`, `md` y `lg` del Figma, que cambian los controles y la barra de acciones. El póster SHALL ser solo una imagen: su dirección no SHALL poder añadir estilos.
 
 #### Scenario: Reproductor pequeño
 - **WHEN** se pinta `VideoPlayer` con `size="sm"`
 - **THEN** la barra de acciones y sus botones son los de `sm` del Figma
+
+#### Scenario: Póster con caracteres de CSS
+- **WHEN** `poster` trae paréntesis y punto y coma y se pinta en el servidor
+- **THEN** el HTML no lleva más estilos que los del componente
 
 ### Requirement: Variantes de feed y notificación
 `ActivityFeed` SHALL ofrecer los divisores línea, divisor, conector y ninguno, el tipo de mensajes y los elementos de apoyo de etiquetas, archivo y texto. `Notification` SHALL ofrecer los tipos con imagen, con avatar y con indicador de progreso, además de los de icono.
@@ -1919,3 +1927,31 @@ Las animaciones de los componentes SHALL terminar sin saltos en todos sus tamañ
 #### Scenario: Movimiento reducido
 - **WHEN** con `prefers-reduced-motion: reduce` se cierra un `Modal`, se elige otra pestaña o cambia un `AnimatedNumber`
 - **THEN** el estado final se ve al momento y no queda nada a medio cerrar
+
+### Requirement: Datos casi cero en las gráficas
+`BarChart` y `LineChart` SHALL pintar como si fueran cero unos datos tan pequeños que no dan una escala.
+
+#### Scenario: Casi cero de los dos signos
+- **WHEN** `BarChart` recibe `5e-324` y `-5e-324`
+- **THEN** se pinta sin errores
+
+### Requirement: Resaltado que no bloquea
+`CodeSnippet` SHALL pintar en un tiempo proporcional al tamaño del código, también si trae comentarios o cadenas sin cerrar.
+
+#### Scenario: Texto preparado para bloquear
+- **WHEN** se pinta `CodeSnippet` con 200 KB de `/*` sin ningún cierre
+- **THEN** el resaltado tarda menos de 200 ms
+
+### Requirement: Correo fuera de la dirección
+`SubscribeCard` no SHALL poner el correo en la dirección de la página, tampoco si se envía antes de que cargue JavaScript.
+
+#### Scenario: Envío sin JavaScript
+- **WHEN** alguien envía el formulario sin JavaScript
+- **THEN** la dirección no lleva el correo
+
+### Requirement: Evento desconocido en el directo
+`StreamEvents` SHALL pintar un evento de un tipo que no conoce con el icono y el texto de reserva.
+
+#### Scenario: Tipo nuevo
+- **WHEN** `StreamEvents` recibe un evento con un `type` que no está en su lista
+- **THEN** pinta la fila y las demás siguen bien

@@ -181,7 +181,7 @@ export function RoundChart({
 								<span
 									aria-hidden="true"
 									className="size-2 shrink-0 rounded-full"
-									style={{ background: p.color }}
+									style={{ backgroundColor: p.color }}
 								/>
 								<span className="min-w-0 flex-1 truncate text-left">{p.name}</span>
 								{p.value === undefined ? null : (

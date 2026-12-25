@@ -57,6 +57,10 @@ export const STREAM_EVENTS: Record<StreamEventType, { icon: IconComponent; label
 	redemption: { icon: Gift01, label: "Canje de puntos" },
 };
 
+/** Un tipo que no está en la lista (los pone Twitch) usa el icono y la etiqueta de `follow`. */
+export const streamEvent = (type: StreamEventType) =>
+	Object.hasOwn(STREAM_EVENTS, type) ? STREAM_EVENTS[type] : STREAM_EVENTS.follow;
+
 export interface StreamEventData {
 	amount?: number;
 	months?: number;
@@ -99,7 +103,7 @@ export function streamShort(type: StreamEventType, e: StreamEventData): string {
 	else if ((type === "bits" || type === "raid" || type === "gift") && e.amount != null)
 		extra = formatNumber(e.amount);
 	else if (type === "redemption" && e.reward) extra = e.reward;
-	return STREAM_EVENTS[type].label + (extra ? ` - ${extra}` : "");
+	return streamEvent(type).label + (extra ? ` - ${extra}` : "");
 }
 
 /**

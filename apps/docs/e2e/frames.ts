@@ -15,13 +15,15 @@ export interface Recording {
 declare global {
 	interface Window {
 		__frames?: Promise<Recording[]>;
+		__acted?: boolean;
 	}
 }
 
-/** Runs `action` while it records every element that matches `selector`, also those that arrive later. */
+/** Runs `action` and records every element that matches `selector`, also those that arrive later, until `ms` after it. */
 export async function record(page: Page, selector: string, action: () => Promise<unknown>, ms = 600) {
 	await page.evaluate(
 		([sel, time]) => {
+			window.__acted = false;
 			window.__frames = new Promise((done) => {
 				const seen = new Map<Element, Recording>();
 				const opacity = (el: Element | null): number =>
@@ -55,7 +57,8 @@ export async function record(page: Page, selector: string, action: () => Promise
 				// Now and not on the first frame: on a slow machine, what closes can be gone by then
 				look();
 				const step = (now: number) => {
-					start ||= now;
+					// From the end of the action: on a slow machine a click alone can take longer than the recording
+					if (window.__acted) start ||= now;
 					look();
 					for (const [el, rec] of seen) {
 						const r = el.getBoundingClientRect();
@@ -75,7 +78,7 @@ export async function record(page: Page, selector: string, action: () => Promise
 						);
 					}
 					frame++;
-					if (now - start < time) requestAnimationFrame(step);
+					if (!start || now - start < time) requestAnimationFrame(step);
 					else {
 						document.removeEventListener("transitionrun", note, true);
 						for (const [el, rec] of seen)
@@ -91,7 +94,10 @@ export async function record(page: Page, selector: string, action: () => Promise
 		[selector, ms] as const,
 	);
 	await action();
-	return page.evaluate(() => window.__frames as Promise<Recording[]>);
+	return page.evaluate(() => {
+		window.__acted = true;
+		return window.__frames as Promise<Recording[]>;
+	});
 }
 
 /** What is left to move `dt` before the end, with the curve of the system and the shortest duration that applies. */

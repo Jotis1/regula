@@ -3,7 +3,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { describe, expect, it } from "vitest";
-import { loadData } from "../src/features/mcp/data";
+import { dataOrigin, loadData } from "../src/features/mcp/data";
 import { handle, SERVER_NAME } from "../src/features/mcp/server";
 import { TOOLS } from "../src/features/mcp/tools";
 import { data, VERSION } from "./mcp-fixture";
@@ -174,6 +174,41 @@ describe("errores sin trazas (SEC-020)", () => {
 		expect(await response.text()).not.toMatch(LEAK);
 	});
 
+	it("con 11 mensajes se rechaza entera, dice el límite y no carga datos; con 10 responde", async () => {
+		const call = (id: number) => ({
+			jsonrpc: "2.0",
+			id,
+			method: "tools/call",
+			params: { name: "list_components", arguments: {} },
+		});
+		const batch = (n: number) => JSON.stringify(Array.from({ length: n }, (_, i) => call(i + 1)));
+		let loads = 0;
+		const send = (n: number) =>
+			handle(
+				new Request(URL_MCP, {
+					method: "POST",
+					headers: {
+						"content-type": "application/json",
+						accept: "application/json, text/event-stream",
+					},
+					body: batch(n),
+				}),
+				{
+					load: async () => {
+						loads++;
+						return data;
+					},
+				},
+			);
+		const refused = await send(11);
+		expect(refused.status).toBe(400);
+		expect((await refused.json()).error.message).toContain("at most 10 messages");
+		expect(loads).toBe(0);
+		const answered = await send(10);
+		expect(answered.status).toBe(200);
+		expect(await answered.json()).toHaveLength(10);
+	});
+
 	it("si los datos no cargan, la herramienta da un error con el mensaje y sin la traza", async () => {
 		const failing = {
 			load: async () => {
@@ -190,6 +225,26 @@ describe("errores sin trazas (SEC-020)", () => {
 		expect(text(result)).toBe("list_components failed: No se pudo descargar /components.json");
 		expect(text(result)).not.toMatch(LEAK);
 		await client.close();
+	});
+});
+
+describe("dataOrigin", () => {
+	const preview = {
+		VERCEL: "1",
+		VERCEL_URL: "regula-abc.vercel.app",
+		VERCEL_BRANCH_URL: "regula-git-x.vercel.app",
+	};
+	it.each([
+		["https://regula.jotis.me/mcp", preview, "https://regula.jotis.me"],
+		["https://ajeno.example/mcp", preview, "https://regula.jotis.me"],
+		["https://localhost/mcp", preview, "https://regula.jotis.me"],
+		["https://regula-abc.vercel.app/mcp", preview, "https://regula-abc.vercel.app"],
+		["https://regula-git-x.vercel.app/mcp", preview, "https://regula-git-x.vercel.app"],
+		["https://otra-app.vercel.app/mcp", preview, "https://regula.jotis.me"],
+		["http://localhost:4321/mcp", {}, "http://localhost:4321"],
+		["https://ajeno.example/mcp", {}, "https://regula.jotis.me"],
+	])("%s con %o lee de %s", (url, env, origin) => {
+		expect(dataOrigin(new URL(url), env)).toBe(origin);
 	});
 });
 

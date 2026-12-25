@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import {
-	STREAM_EVENTS,
 	STREAM_ROOT,
 	type StreamEventType,
 	type StreamMotion,
 	streamDetail,
+	streamEvent,
 	streamMotion,
 } from "../internal/stream.js";
 
@@ -58,7 +58,7 @@ export function StreamAlert({
 	state,
 	className,
 }: StreamAlertProps) {
-	const ev = STREAM_EVENTS[type] ?? STREAM_EVENTS.follow;
+	const ev = streamEvent(type);
 	const text = detail ?? streamDetail(type, { amount, months, tier, reward });
 	return (
 		<div
