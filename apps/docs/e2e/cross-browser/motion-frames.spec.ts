@@ -38,7 +38,9 @@ test("press: a click 1 px from any edge counts, in every size and width", async 
 	await expect(page.locator('[data-case="press"] output')).toHaveText(String(clicks));
 });
 
-test("press: it shrinks 3 %, and a disabled button or a link does not", async ({ page }) => {
+test("press: it shrinks 3 %, and a disabled button, a link or one that opens a panel does not", async ({
+	page,
+}) => {
 	await open(page);
 	const pressed = async (selector: string) => {
 		const el = page.locator(selector).first();
@@ -53,6 +55,8 @@ test("press: it shrinks 3 %, and a disabled button or a link does not", async ({
 	expect(await pressed("[data-press]")).toBeCloseTo(0.97, 2);
 	expect(await pressed("[data-still]:disabled")).toBe(1);
 	expect(await pressed("[data-still]:not(:disabled)")).toBe(1);
+	// The panel takes its place from the button: measured while it shrinks, it stays out of line
+	expect(await pressed('[data-case="floating"] button[aria-expanded]')).toBe(1);
 });
 
 test("loading: the button opens and closes the gap of its spinner", async ({ page }) => {

@@ -3,10 +3,11 @@
 
 /**
  * Botón que cede al pulsarlo. Mientras está encogido, un pseudoelemento conserva la zona que se pulsa: sin él, un clic
- * en el borde se pierde. Va en porcentaje porque lo que encoge crece con el tamaño.
+ * en el borde se pierde. Va en porcentaje porque lo que encoge crece con el tamaño. El que abre un panel (`aria-expanded`)
+ * no encoge: el panel toma su sitio del botón y, si lo mide encogido, se queda desplazado.
  */
 export const PRESS =
-	"transition-[color,background-color,scale] duration-100 ease-linear motion-safe:not-disabled:not-aria-disabled:active:scale-97 motion-safe:active:after:absolute motion-safe:active:after:-inset-[2%] motion-safe:active:after:content-['']";
+	"transition-[color,background-color,scale] duration-100 ease-linear motion-safe:not-disabled:not-aria-disabled:not-[[aria-expanded]]:active:scale-97 motion-safe:active:after:absolute motion-safe:active:after:-inset-[2%] motion-safe:active:after:content-['']";
 
 /**
  * Panel flotante: sale de quien lo abre y vuelve hacia él. Se desplaza y no cambia de tamaño: React Aria mide las opciones
