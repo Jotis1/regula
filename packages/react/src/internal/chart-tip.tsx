@@ -53,7 +53,7 @@ export function ChartTip({
 			{rows.map((r, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: una fila por serie, en orden
 				<span key={i} className="mt-0.5 flex items-center gap-2">
-					<span className="size-2 shrink-0 rounded-full" style={{ background: r.color }} />
+					<span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: r.color }} />
 					<span className="tabular-nums">{r.value}</span>
 					<span className="min-w-0 truncate font-medium text-tooltip-supporting-text">
 						{r.name}

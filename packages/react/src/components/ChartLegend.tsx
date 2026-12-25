@@ -48,7 +48,7 @@ export function ChartLegend({
 							style={
 								off
 									? { boxShadow: "inset 0 0 0 2px var(--fg-quaternary)" }
-									: { background: color }
+									: { backgroundColor: color }
 							}
 						/>
 						{s.name}
