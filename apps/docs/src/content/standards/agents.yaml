@@ -183,7 +183,8 @@ rules:
       statement: >-
           La configuración compartida del agente le deniega leer los archivos `.env`, en cualquier carpeta del
           monorepo. Con Claude Code, `permissions.deny` de `.claude/settings.json` lleva `Read(**/.env)` y
-          `Read(**/.env.*)`.
+          `Read(**/.env.*)`. La regla cubre al agente, no a los programas que lanza: el agente tampoco ejecuta nada para
+          ver lo que hay en un `.env`.
       rationale: >-
           Lo que el agente lee entra en su contexto y puede acabar en una salida, un commit o un servicio externo.
           `SEC-009` mantiene los secretos fuera de Git, y esta norma los mantiene fuera del agente. Un secreto que no
@@ -217,15 +218,17 @@ rules:
           El agente no usa `--no-verify` ni ninguna otra forma de saltarse un hook, y no hace force push a la rama
           principal. Si una comprobación falla, arregla la causa. Tampoco fusiona una PR salvo que una persona se lo
           pida expresamente para esa PR: el permiso no vale para otras PR ni para las siguientes, y si no está claro de
-          qué PR se habla, pregunta. Con permiso, fusiona solo con todas las comprobaciones obligatorias en verde, con
-          el método de fusión del repo y sin saltarse la protección de la rama (ni `--admin` ni desactivar reglas).
-          Antes de fusionar, comenta en la PR quién le dio el permiso y cuándo.
+          qué PR se habla, pregunta. Vale solo para el commit que tenía la PR al darlo: con otro commit después, vuelve
+          a pedirlo. Con permiso, fusiona solo con todas las comprobaciones obligatorias en verde, con el método de
+          fusión del repo y sin saltarse la protección de la rama (ni `--admin` ni desactivar reglas). Antes de
+          fusionar, comenta en la PR quién le dio el permiso, cuándo y para qué commit.
       rationale: >-
           Una comprobación que se salta deja de proteger justo cuando falla. `GIT-004` pide que todo entre por PR con
           las comprobaciones en verde, y esa regla no sirve si quien escribe el cambio puede apagarlas. Dejar que el
           agente fusione cuando el CI tarda ahorra esperas, pero la decisión de cada fusión sigue siendo de la persona:
-          por eso el permiso es de una PR y no de una sesión. En GitHub, la fusión del agente se ve igual que la de la
-          persona, porque usa su cuenta, y el comentario es lo único que las distingue en el historial.
+          por eso el permiso es de una PR y no de una sesión, y de lo que la persona pudo ver, no de lo que llegue
+          después. En GitHub, la fusión del agente se ve igual que la de la persona, porque usa su cuenta, y el
+          comentario es lo único que las distingue en el historial.
       examples:
           good:
               - caption: Un hook falla, se arregla y se vuelve a intentar
@@ -237,8 +240,8 @@ rules:
                 lang: bash
                 code: |-
                     gh pr checks 82 --watch
-                    gh pr comment 82 --body "Fusión del agente con permiso expreso de Ana para esta PR, dado el 2026-12-21."
-                    gh pr merge 82 --merge
+                    gh pr comment 82 --body "Fusión del agente con permiso expreso de Ana para esta PR en 4f2c9e1, dado el 2026-12-21."
+                    gh pr merge 82 --merge --match-head-commit 4f2c9e1b7a6d5c4e3f2a1b0c9d8e7f6a5b4c3d2e
           bad:
               - caption: Se salta el hook para que el commit pase
                 lang: bash
@@ -257,7 +260,7 @@ rules:
           kind: review
           review: >-
               Que ninguna PR traiga un cambio que apague una comprobación, y que cada PR que fusiona un agente tenga el
-              comentario con el permiso de una persona para esa PR y todas las comprobaciones en verde.
+              comentario con el permiso de una persona para esa PR y ese commit, y todas las comprobaciones en verde.
 
     - id: AGT-008
       title: Quien abre la PR responde del código
@@ -436,12 +439,13 @@ rules:
       statement: >-
           En un cambio que sigue los pasos de `PRO-001`, el agente no escribe código en el repo hasta que una persona
           aprueba la propuesta ya revisada. Una issue, un fallo o una idea abren la exploración: no dan permiso para
-          programar. Mientras explora puede leer, medir y reproducir, sin dejar nada en el repo. El permiso para proponer
-          no cubre aplicar, y la aprobación vale solo para ese cambio. La PR dice qué cambio de OpenSpec aplica y quién lo
-          aprobó.
+          programar. Mientras explora puede leer, medir y reproducir, sin dejar nada en el repo. El permiso para
+          proponer no cubre aplicar, y la aprobación vale solo para ese cambio. La PR dice qué cambio de OpenSpec aplica
+          y quién lo aprobó.
       rationale: >-
-          Un agente tarda menos en escribir un arreglo que en preguntar, y con el código delante ya no se discute la idea,
-          solo cómo quedó. La aprobación se da en una conversación que quien revisa no ve: por eso queda escrita en la PR.
+          Un agente tarda menos en escribir un arreglo que en preguntar, y con el código delante ya no se discute la
+          idea, solo cómo quedó. La aprobación se da en una conversación que quien revisa no ve: por eso queda escrita
+          en la PR.
       examples:
           good:
               - caption: La issue se explora, y el código espera a la aprobación

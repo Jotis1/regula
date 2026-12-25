@@ -8,8 +8,8 @@ rules:
       level: must
       appliesTo: all
       statement: >-
-          El workflow que da los checks obligatorios arranca en cada PR. No lleva `paths`, `paths-ignore`, `branches`
-          ni `branches-ignore` en `pull_request`. Para no hacer trabajo de más, los jobs se saltan por dentro, con `if:`.
+          El workflow que da los checks obligatorios arranca en cada PR. No lleva `paths`, `paths-ignore`, `branches` ni
+          `branches-ignore` en `pull_request`. Para no hacer trabajo de más, los jobs se saltan por dentro, con `if:`.
       rationale: >-
           Si un filtro impide que el workflow arranque, sus checks no se informan nunca. La PR se queda esperando un
           estado «Pending» que no llega y no se puede fusionar. Un job saltado con `if:`, en cambio, cuenta como
@@ -42,9 +42,9 @@ rules:
       appliesTo: all
       statement: >-
           Un job de detección compara lo cambiado con una lista explícita de rutas que ninguna comprobación lee, como
-          `openspec/changes/archive/**`. Los jobs de código solo se saltan si todos los archivos cambiados están en la lista. Basta uno
-          fuera para que corra todo. El CI, la config de Turbo y de Biome, el lockfile y los scripts de la raíz nunca
-          están en la lista. En la rama principal no se salta ninguno.
+          `openspec/changes/archive/**`. Los jobs de código solo se saltan si todos los archivos cambiados están en la
+          lista. Basta uno fuera para que corra todo. El CI, la config de Turbo y de Biome, el lockfile y los scripts de
+          la raíz nunca están en la lista. En la rama principal no se salta ninguno.
       rationale: >-
           Equivocarse al saltar deja pasar código sin comprobar; equivocarse al correr solo cuesta unos minutos. Por
           eso se declara lo inofensivo y no lo afectado: `turbo query affected` no ve los archivos que el CI ejecuta
@@ -136,10 +136,10 @@ rules:
           `turbo@<versión> query affected --packages <app> --base "$VERCEL_GIT_PREVIOUS_SHA" --exit-code || exit 1`,
           con la misma versión de `turbo` que la raíz. No se usa `turbo-ignore`, que está obsoleto.
       rationale: >-
-          Desplegar sin cambios gasta builds y puede publicar algo distinto de lo que había. `turbo query affected`
-          sabe de qué paquetes depende la app. Ante la duda (una rama nueva, sin commit anterior) sale con 2, y Vercel solo
-          entiende 0 (no construir) y 1 (construir): cualquier otro código falla el despliegue, así que `|| exit 1`
-          lo convierte en «construye». La versión va fijada porque Vercel ejecuta el comando antes de instalar.
+          Desplegar sin cambios gasta builds y puede publicar algo distinto de lo que había. `turbo query affected` sabe
+          de qué paquetes depende la app. Ante la duda (una rama nueva, sin commit anterior) sale con 2, y Vercel solo
+          entiende 0 (no construir) y 1 (construir): cualquier otro código falla el despliegue, así que `|| exit 1` lo
+          convierte en «construye». La versión va fijada porque Vercel ejecuta el comando antes de instalar.
       examples:
           good:
               - caption: vercel.json de la app
@@ -160,27 +160,40 @@ rules:
           check: Normas de CI
 
     - id: INT-006
-      title: El CI usa la caché remota de Turbo
+      title: El CI usa la caché remota de Turbo, firmada
       level: should
       appliesTo: all
       statement: >-
-          Los jobs que ejecutan Turbo reciben `TURBO_TOKEN` (secreto) y `TURBO_TEAM` (variable) para usar la caché
-          remota del equipo, la misma que usan las builds de Vercel. Van en el `env` de cada job, no en el del workflow.
-          El token solo llega a los jobs que corren sobre la rama principal. Sin él, el job construye sin caché remota
-          y no falla.
+          El paso que ejecuta Turbo recibe `TURBO_TOKEN` (secreto) y `TURBO_TEAM` (variable) para usar la caché remota
+          del equipo, la misma que usan las builds de Vercel. Van en el `env` de ese paso, no en el del job ni en el del
+          workflow. El token solo llega sobre la rama principal; sin él, se construye sin caché remota y no falla. La
+          caché va firmada: `remoteCache.signature` en `turbo.json`, y la clave
+          `TURBO_REMOTE_CACHE_SIGNATURE_KEY` solo en ese paso y en el entorno Production de Vercel.
       rationale: >-
-          Varios jobs construyen lo mismo. Con la caché remota, el primero construye y los demás restauran en
-          segundos. Una PR ejecuta código sin revisar: con el token, podría escribir en la caché que usan los demás.
+          Varios jobs construyen lo mismo. Con la caché remota, el primero construye y los demás restauran en segundos.
+          Una PR ejecuta código sin revisar: con el token, podría escribir en la caché que usan los demás. En el `env`
+          del job lo leen todas las dependencias que se ejecutan en él; en el paso, solo las del build. Y una vista
+          previa de Vercel también escribe en la caché: sin firma, podría dejar archivos que use producción.
       examples:
           good:
-              - caption: Token y equipo en el job que construye
+              - caption: Token, clave y equipo en el paso que construye, y la firma en turbo.json
+                lang: yaml
+                code: |-
+                    checks:
+                        steps:
+                            - run: bunx turbo run build
+                              env:
+                                  TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
+                                  TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY || '' }}
+                                  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+                    # turbo.json: "remoteCache": { "signature": true }
+          bad:
+              - caption: El token, a la vista de todo lo que ejecuta el job
                 lang: yaml
                 code: |-
                     checks:
                         env:
-                            TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
-                            TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-          bad:
+                            TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
               - caption: Cada job construye desde cero
                 lang: yaml
                 code: |-
