@@ -71,6 +71,54 @@ test("Componentes: «Todos los componentes» y todos los grupos con su recuento"
 	await expect(link(page, "Todos los componentes")).toHaveAttribute("aria-current", "page");
 });
 
+test("going to another page does not move the navigation, and what was typed early filters", async ({
+	page,
+}) => {
+	await page.addInitScript(() => {
+		const moved: string[] = [];
+		Object.assign(window, { moved });
+		new PerformanceObserver((list) => {
+			for (const entry of list.getEntries() as (PerformanceEntry & { sources: { node?: Node }[] })[])
+				for (const { node } of entry.sources)
+					if (node?.parentElement?.closest("aside")) moved.push(node.nodeName);
+		}).observe({ type: "layout-shift", buffered: true });
+	});
+	// The scripts arrive after the text is typed
+	let release = () => {};
+	const typed = new Promise<void>((resolve) => {
+		release = resolve;
+	});
+	await page.goto("/components/button/");
+	await page.route("**/*.js", async (route) => {
+		await typed;
+		await route.continue();
+	});
+	await docnav(page).getByRole("link", { name: "Button group", exact: true }).click();
+	await page.waitForURL("**/button-group/", { waitUntil: "commit" });
+	await filterOf(page).fill("tabla");
+	release();
+	await expect(docnav(page).getByRole("link", { name: "Table", exact: true })).toBeVisible();
+	await expect(docnav(page).getByRole("link", { name: "Button group", exact: true })).toBeHidden();
+	await page.goto("/components/select/");
+	await expect(filterOf(page)).toBeVisible();
+	expect(await page.evaluate(() => (window as unknown as { moved: string[] }).moved)).toEqual([]);
+});
+
+test("each group fits in one line, also with a scrollbar that takes room", async ({ page }) => {
+	await page.goto("/components/stream-alert/");
+	const aside = page.locator("aside").filter({ has: docnav(page) });
+	// The test browser hides scrollbars; on Windows one takes up to 17px
+	await aside.evaluate((el) => {
+		el.style.paddingRight = "16px";
+	});
+	const tall = await docnav(page)
+		.locator("summary")
+		.evaluateAll((all) =>
+			all.filter((s) => s.getBoundingClientRect().height > 40).map((s) => s.textContent),
+		);
+	expect(tall).toEqual([]);
+});
+
 test("un componente del directo abre su grupo dentro de Componentes", async ({ page }) => {
 	await page.goto("/components/stream-alert/");
 	await expect(docnav(page).locator("summary")).toHaveCount(COMPONENT_GROUPS.length);

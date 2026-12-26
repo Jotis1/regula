@@ -1,6 +1,6 @@
 // Filtro de la navegación lateral (SideNav.astro), en el navegador. Se activa sobre cada `[data-docnav]`: la del
 // lateral al cargar y la del menú móvil al abrirse, que hasta entonces no está en la página. El campo es el `search`
-// del `SidebarNav`, que la CSS esconde hasta que esto marca la navegación como lista.
+// del `SidebarNav`, a la vista desde el primer pintado para que el menú no se mueva.
 import { fold } from "./fold";
 
 /** Texto extra por el que se encuentra cada enlace (`href` a texto sin tildes), de la etiqueta JSON de SideNav. */
@@ -12,7 +12,7 @@ function readKeywords(root: HTMLElement): Record<string, string> {
 	}
 }
 
-/** Muestra el filtro y lo hace funcionar. Llamarla dos veces sobre la misma navegación no hace nada. */
+/** Hace funcionar el filtro. Llamarla dos veces sobre la misma navegación no hace nada. */
 export function initDocNav(root: HTMLElement) {
 	if (root.dataset.docnavReady) return;
 	const input = root.querySelector<HTMLInputElement>("nav input");
@@ -56,6 +56,8 @@ export function initDocNav(root: HTMLElement) {
 		});
 		empty.hidden = shown > 0;
 	});
+	// Typed, or restored by the browser, before this script arrived
+	if (input.value) input.dispatchEvent(new Event("input"));
 	listenShortcut();
 }
 

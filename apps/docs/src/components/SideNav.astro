@@ -2,8 +2,7 @@
 // Navegación lateral (reference/docs-design/Main.dc.html y Menu.dc.html) con el `SidebarNav` del paquete: `simple`,
 // con los submenús como <details> (`disclosure="native"`), que se pintan en el servidor y se abren y se cierran sin
 // JavaScript (design D2). En el lateral lleva el árbol de la sección actual; en el menú móvil, los cuatro bloques de la
-// web. El filtro es el `search` del componente, que solo se ve cuando hay JavaScript: lo muestra y lo hace funcionar
-// src/lib/docnav.ts.
+// web. El filtro es el `search` del componente: lo hace funcionar src/lib/docnav.ts, y sin JavaScript no se ve.
 import { Kbd, SidebarNav } from "@jotis-me/react";
 import { type NavScope, sidebarTree } from "../nav";
 
@@ -24,7 +23,7 @@ const keywordsJson = JSON.stringify(keywords).replaceAll("<", "\\u003c");
 <div
 	data-docnav
 	data-scope={scope}
-	class="[&:not([data-docnav-ready])>nav>*:has(input)]:hidden"
+	class="noscript:[&>nav>*:has(input)]:hidden"
 >
 	<SidebarNav
 		type="simple"

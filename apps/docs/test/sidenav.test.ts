@@ -108,8 +108,9 @@ describe("SideNav", () => {
 		expect(lateral.match(/<details/g)).toHaveLength(13);
 	});
 
-	it("esconde el filtro hasta que el script lo activa", () => {
-		expect(html.lateral).toContain(":not([data-docnav-ready])&gt;nav&gt;*:has(input)]:hidden");
+	it("the filter is there from the first paint and hides only without JavaScript", () => {
+		expect(html.lateral).toContain('class="noscript:[');
+		expect(html.lateral).toContain("&gt;nav&gt;*:has(input)]:hidden");
 		expect(html.lateral).toContain('aria-label="Filtrar navegación"');
 	});
 

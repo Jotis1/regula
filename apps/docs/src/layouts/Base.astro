@@ -56,6 +56,8 @@ const ogImageUrl = new URL(ogImage, origin).href;
 	<head>
 		<meta charset="utf-8" />
 		<ThemeScript />
+		{/* Holds the first paint until <main> is complete: painted in pieces, the content blinks and the index narrows it */}
+		{hasSidebar && !bare && !wide && <link rel="expect" href="#contenido" blocking="render" />}
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" href={favicon} type="image/svg+xml" />
 		<link rel="icon" href={favicon32} type="image/png" sizes="32x32" />
