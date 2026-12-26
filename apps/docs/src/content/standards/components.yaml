@@ -303,3 +303,26 @@ rules:
       verification:
           kind: review
           review: Dejar correr el reloj diez segundos y comprobar que no se mueve de sitio.
+
+    - id: CMP-015
+      title: El tamaño del control lo pone el sitio
+      level: should
+      appliesTo: all
+      statement: >-
+          Botones, campos y listas van en `md` por defecto. En `sm` donde hay poco sitio o muchos controles: barras de
+          filtros, tablas y paneles laterales. En `lg` cuando la pantalla pide una sola cosa, como una portada o una
+          entrada, y en las acciones principales del móvil. `xs` y `xl` son solo de los botones: `xs` dentro de otro
+          componente y `xl` en una portada. En una misma fila, todos los controles miden lo mismo.
+      rationale: >-
+          El tamaño dice cuánto pesa un control y cuánto sitio tiene. Dos alturas en la misma fila parecen un descuido,
+          porque nada queda alineado.
+      examples:
+          good:
+              - caption: "El campo y el botón, los dos en `sm`: una sola línea."
+                visual: same-height-row
+          bad:
+              - caption: Un campo de 36 px junto a un botón de 44.
+                visual: mixed-height-row
+      verification:
+          kind: review
+          review: Mirar cada fila con campos y botones y comprobar que todos tienen la misma altura.
