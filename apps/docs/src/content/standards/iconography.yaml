@@ -27,24 +27,29 @@ rules:
           review: Que los iconos nuevos se importen de los paquetes de Untitled UI.
 
     - id: ICN-002
-      title: El tamaño del icono lo pone el control
+      title: El tamaño del icono sale del texto que acompaña
       level: must
       appliesTo: all
       statement: >-
-          Se pasa el componente del icono y el control le da su tamaño: 20 px en botones y campos, y 16 px en botones `xs`
-          y menús. En la navegación lateral, 24 px.
+          Un icono mide 20 px junto a texto de 14 o 16 px, y 16 px junto a texto de 12 px, en botones `xs` y en menús.
+          Llega a 24 px con texto de 18 px o más, o si va sin texto al lado. Los controles de `@jotis-me/react` ya lo
+          ponen: se les pasa el componente del icono, sin tamaño.
       rationale: >-
-          El icono acompaña al texto. Si es más grande, pesa más que lo que dice el botón y descuadra su altura.
+          El icono acompaña al texto. Si es más grande, pesa más que las palabras y descuadra la altura de la fila.
       examples:
           good:
               - caption: "El botón `xs` lo pone a 16 px y el `md`, a 20 px: solo se pasa `Plus`."
                 visual: control-sizes-icon
+              - caption: "En una navegación, 20 px junto a un nombre de 16 px."
+                visual: nav-icon
           bad:
               - caption: Un icono a 28 px dentro de un botón pesa más que su texto.
                 visual: oversized-icon
+              - caption: "A 24 px junto al mismo nombre, se ve antes el dibujo que la palabra."
+                visual: nav-icon-large
       verification:
           kind: review
-          review: Que las props de icono reciban el componente y no un nodo con su propio `size`.
+          review: Que las props de icono reciban el componente y no un nodo con su propio `size`, y que un icono propio siga el tamaño de su texto.
 
     - id: ICN-003
       title: El icono que falta se dibuja con el mismo trazo

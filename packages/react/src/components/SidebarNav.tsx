@@ -167,7 +167,7 @@ function RowContent({
 	};
 	return (
 		<>
-			{item.icon ? iconSlot(item.icon, 24) : null}
+			{item.icon ? iconSlot(item.icon, 20) : null}
 			{item.label}
 			{item.badge != null ? (
 				<Badge size="sm" color="gray" className={push()}>
@@ -236,7 +236,7 @@ function Disclosure({ item }: { item: SidebarNavItem }) {
 			</button>
 			<div id={id} {...folded(open)} className={cx(FOLD, open && FOLD_OPEN)}>
 				<div className={cx(FOLD_INNER, open && FOLD_INNER_OPEN)}>
-					<ul className="m-0 flex list-none flex-col gap-0.5 p-0 pt-0.5 pl-9">
+					<ul className="m-0 flex list-none flex-col gap-0.5 p-0 pt-0.5 pl-8">
 						{item.children?.map((child, i) => (
 							// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
 							<li key={i}>
@@ -270,7 +270,7 @@ function NativeDisclosure({ item }: { item: SidebarNavItem }) {
 				<RowContent item={item} chevron="turning" />
 			</summary>
 			<div className={FOLD_DETAILS_INNER}>
-				<ul className="m-0 flex list-none flex-col gap-0.5 p-0 pt-0.5 pl-9">
+				<ul className="m-0 flex list-none flex-col gap-0.5 p-0 pt-0.5 pl-8">
 					{item.children?.map((child, i) => (
 						// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
 						<li key={i}>

@@ -104,6 +104,19 @@ describe("SidebarNav: submenús desplegables", () => {
 });
 
 describe("SidebarNav: dos niveles y estrecho", () => {
+	it("el icono mide 20 px junto a un nombre y 24 px cuando va solo (ICN-002)", () => {
+		const size = (type?: "slim") => {
+			const { container, unmount } = render(
+				<SidebarNav type={type} items={[items[0] as SidebarNavItem]} />,
+			);
+			const width = container.querySelector("li svg")?.getAttribute("width");
+			unmount();
+			return width;
+		};
+		expect(size()).toBe("20");
+		expect(size("slim")).toBe("24");
+	});
+
 	it("dos niveles: el elemento elegido enseña su submenú en un segundo panel", async () => {
 		render(<SidebarNav type="dual-tier" items={items} />);
 		const panel = document.querySelector('[role="group"]') as HTMLElement;
