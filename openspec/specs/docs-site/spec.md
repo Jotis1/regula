@@ -362,7 +362,7 @@ La web SHALL tener en `/components/` un índice de todos los componentes del cat
 
 #### Scenario: Mapa de grupos
 - **WHEN** se abre `/components/`
-- **THEN** antes de las cards hay un enlace por cada uno de los 16 grupos, con su frase y su recuento, que lleva al grupo
+- **THEN** antes de las cards hay un enlace por cada uno de los 13 grupos, con su frase y su recuento, que lleva al grupo
 
 ### Requirement: Historial de cambios
 La web SHALL tener en `/changelog/` el historial de versiones de los paquetes, generado de sus CHANGELOG en el build. El texto de cada entrada SHALL pintarse con su formato: párrafos, listas a cualquier profundidad (también las que van dentro de una entrada o empiezan en su primera línea), tablas, negrita, también con código dentro, y código en línea. MUST NOT quedar a la vista guiones, barras ni asteriscos del Markdown.
@@ -744,3 +744,43 @@ El puntero de muestra SHALL visitar solo componentes que se pueden usar, y su pu
 #### Scenario: Una acción con resultado
 - **WHEN** «Guardar» termina de cargar
 - **THEN** la etiqueta de «Alquiler» pasa a «Pagado» y su tarjeta se ve nítida, sin que el puntero vaya a ella
+
+### Requirement: Un solo grupo para el directo
+El catálogo SHALL reunir todas las piezas del directo en un único grupo llamado «Stream», el último de la lista, y sus componentes SHALL pintarse siempre en oscuro.
+
+#### Scenario: Navegación lateral
+- **WHEN** se abre la página de `StreamAlert`
+- **THEN** la navegación lateral enseña un solo grupo «Stream», abierto, con las 16 piezas
+
+#### Scenario: Enlace antiguo
+- **WHEN** alguien abre `/components/#stream-overlay`
+- **THEN** la página lleva al grupo «Stream»
+
+### Requirement: El historial enlaza lo que nombra
+En `/changelog/`, el nombre de un componente del catálogo SHALL ser un enlace a su página, y cada versión SHALL enseñar los paquetes que se actualizan con un enlace a esa versión en npm.
+
+#### Scenario: Componente nombrado
+- **WHEN** una entrada dice «`Select`: ...»
+- **THEN** `Select` lleva a `/components/select/`
+
+#### Scenario: Código que no es un componente
+- **WHEN** una entrada nombra `formData.getAll("x")`
+- **THEN** se pinta como código, sin enlace
+
+#### Scenario: Paquetes de la versión
+- **WHEN** se mira la versión 0.19.0
+- **THEN** están `react`, `tokens` y `assets`, y cada uno lleva a su 0.19.0 en npm
+
+### Requirement: El historial está en Empezar
+El historial de cambios SHALL ser una página de la sección Empezar, en la cabecera y en la navegación lateral.
+
+#### Scenario: Abrir el historial
+- **WHEN** se abre `/changelog/`
+- **THEN** la cabecera marca Empezar y el lateral marca «Historial de cambios»
+
+### Requirement: Iconos en el primer nivel de la navegación
+Cada opción del primer nivel de la navegación lateral SHALL llevar un icono propio, distinto de los demás de su lista. Los componentes de dentro de un grupo no SHALL llevarlo.
+
+#### Scenario: Grupos de componentes
+- **WHEN** se abre `/components/button/`
+- **THEN** cada grupo del lateral tiene su icono, y `Button`, dentro de «Acciones», no
