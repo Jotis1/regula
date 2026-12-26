@@ -1,4 +1,4 @@
-# @jotis-me/icons
+# @jotis-me/assets
 
 ## 0.19.0
 

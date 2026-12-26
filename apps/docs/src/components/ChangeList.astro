@@ -1,8 +1,7 @@
 ---
-// Lista de una entrada del historial, con sus sublistas a cualquier profundidad. El texto pasa por `inline`:
+// Lista de una entrada del historial, con sus sublistas a cualquier profundidad. El texto pasa por `changeHtml`:
 // `código` y **negrita** como en el resto de la web, y todo lo demás escapado.
-import type { ChangeItem } from "../lib/changelog";
-import { inline } from "../lib/inline";
+import { type ChangeItem, changeHtml } from "../lib/changelog";
 
 interface Props {
 	items: ChangeItem[];
@@ -15,7 +14,7 @@ const { items, nested = false } = Astro.props;
 	{
 		items.map((item) => (
 			<li>
-				<span set:html={inline(item.text)} />
+				<span set:html={changeHtml(item.text)} />
 				{item.items?.length ? <Astro.self items={item.items} nested /> : null}
 			</li>
 		))

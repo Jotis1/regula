@@ -40,6 +40,26 @@ test("las subidas de dependencias no salen como arreglos", async ({ page }) => {
 	await expect(page.locator("main")).not.toContainText(/@jotis-me\/\w+@\d+\.\d+\.\d+/);
 });
 
+test("links each component to its page and each package to its version on npm", async ({ page }) => {
+	await page.goto("/changelog/");
+	const version = page.locator('[data-version="0.19.0"]');
+	await expect(version.getByRole("link", { name: "MultiSelect" })).toHaveAttribute(
+		"href",
+		"/components/multi-select/",
+	);
+	for (const pkg of ["react", "tokens", "assets"])
+		await expect(version.locator("[data-packages]").getByRole("link", { name: pkg })).toHaveAttribute(
+			"href",
+			`https://www.npmjs.com/package/@jotis-me/${pkg}/v/0.19.0`,
+		);
+	// No link of the history goes to a component that has no page
+	const hrefs = await page
+		.locator('main a[href^="/components/"]')
+		.evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href") ?? ""))]);
+	expect(hrefs.length).toBeGreaterThan(20);
+	for (const href of hrefs) expect((await page.request.get(href)).status(), href).toBe(200);
+});
+
 test("la tabla de migración de la 0.8.0 se pinta como tabla, sin barras sueltas", async ({ page }) => {
 	await page.goto("/changelog/");
 	const version = page.locator('[data-version="0.8.0"]');
