@@ -1,4 +1,5 @@
 // Variante de Stream de la página de componente (Scene.dc.html) y lienzos a tamaño real (design §10).
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
 for (const [slug, width, height] of [
@@ -100,9 +101,11 @@ test.describe("StreamAlert", () => {
 		for (const alert of await narrow.all()) {
 			const box = await alert.evaluate((el) => {
 				const right = el.getBoundingClientRect().right;
-				// The big icon behind goes out of the card on purpose, and the card cuts it
+				// The big icon behind goes out of the card on purpose, and a name that is too long is cut with an ellipsis
 				const texts = [
-					...el.querySelectorAll("span:not([aria-hidden] *, [aria-hidden]:not([data-final]))"),
+					...el.querySelectorAll(
+						"span:not([aria-hidden] *, [aria-hidden]:not([data-final]), .truncate *)",
+					),
 				];
 				return {
 					width: el.getBoundingClientRect().width,
@@ -127,4 +130,134 @@ test.describe("StreamAlert", () => {
 		await expect(raid.locator("[data-final]")).toHaveText("1.284");
 		expect(await x()).toBe(before);
 	});
+});
+
+test.describe("cifras y barras que se mueven", () => {
+	const ready = async (page: Page, slug: string, button: string) => {
+		await page.goto(`/visual/${slug}/`);
+		const add = page.getByRole("button", { name: button });
+		await expect.poll(() => add.evaluate((el) => window.islandReady(el))).toBe(true);
+		return add;
+	};
+	// Clicks twice, the second time halfway, and notes each figure and width of the bar that is seen
+	const record = (add: Locator) =>
+		add.evaluate(async (el) => {
+			const bar = document.querySelector('[role="progressbar"]') as HTMLElement;
+			const figure = bar.parentElement?.querySelector("b") as HTMLElement;
+			const seen: { figure: number; bar: number }[] = [];
+			const note = () => {
+				const text = (figure.querySelector("[aria-hidden]") ?? figure).textContent ?? "";
+				const fill = bar.firstElementChild as HTMLElement;
+				seen.push({
+					figure: Number(text.replace(/\D/g, "")),
+					bar: fill.getBoundingClientRect().width,
+				});
+			};
+			const frames = (ms: number) =>
+				new Promise<void>((done) => {
+					const start = performance.now();
+					const step = () => {
+						note();
+						if (performance.now() - start < ms) requestAnimationFrame(step);
+						else done();
+					};
+					requestAnimationFrame(step);
+				});
+			note();
+			(el as HTMLElement).click();
+			await frames(100);
+			(el as HTMLElement).click();
+			await frames(500);
+			return seen;
+		});
+
+	test("una meta que sube dos veces seguidas no vuelve atrás ni salta", async ({ page }) => {
+		const seen = await record(await ready(page, "stream-goal", "Echar 650 bits"));
+		expect(seen[0]?.figure).toBe(1300);
+		expect(seen.at(-1)?.figure).toBe(2600);
+		expect(seen.some((s) => s.figure > 1300 && s.figure < 2600 && s.figure !== 1950)).toBe(true);
+		for (const [i, s] of seen.entries()) {
+			const before = seen[i - 1] ?? s;
+			expect(s.figure).toBeGreaterThanOrEqual(before.figure);
+			expect(s.bar).toBeGreaterThanOrEqual(before.bar - 0.5);
+		}
+	});
+
+	test("con movimiento reducido no hay ningún valor intermedio", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		const seen = await record(await ready(page, "stream-goal", "Echar 650 bits"));
+		expect([...new Set(seen.map((s) => s.figure))]).toEqual([1300, 1950, 2600]);
+	});
+
+	test("una votación: los votos nuevos mueven el porcentaje y la barra", async ({ page }) => {
+		const add = await ready(page, "stream-poll", "20 votos a «Sí»");
+		const row = page.getByRole("listitem").first();
+		await expect(row).toContainText("29\u00a0%");
+		await add.click();
+		await expect(row).toContainText("52\u00a0%");
+		await expect(row.locator("[data-bar]")).toHaveCSS("opacity", "1");
+	});
+
+	test("el texto de una votación se lee sobre la barra y fuera de ella", async ({ page }) => {
+		await page.goto("/visual/stream-poll/");
+		const ratios = await page
+			.getByRole("listitem")
+			.nth(1)
+			.evaluate((row) => {
+				const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+				if (!pen) throw new Error("sin canvas");
+				const light = (color: string) => {
+					pen.fillStyle = color;
+					pen.fillRect(0, 0, 1, 1);
+					const [r = 0, g = 0, b = 0] = [...pen.getImageData(0, 0, 1, 1).data].map((c) =>
+						c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4,
+					);
+					return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+				};
+				const bar = row.querySelector("[data-bar]") as HTMLElement;
+				const text = light(getComputedStyle(row).color);
+				return [row, bar].map(
+					(el) => (text + 0.05) / (light(getComputedStyle(el).backgroundColor) + 0.05),
+				);
+			});
+		// A bar at 40 % is a colour between these two, so it reads better than the worse of them
+		for (const ratio of ratios) expect(ratio).toBeGreaterThanOrEqual(4.5);
+	});
+});
+
+test("StreamScene con el chat al lado: nada se pisa, a 1920 ni a 2580 de ancho", async ({ page }) => {
+	await page.goto("/visual/stream-scene/");
+	const facts = page.locator("dl").last();
+	await expect(facts).toBeVisible();
+	const boxes = () =>
+		facts.evaluate((dl) => {
+			const stage = dl.parentElement as HTMLElement;
+			const rect = (el: Element | null | undefined) => {
+				const r = (el as Element).getBoundingClientRect();
+				return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+			};
+			return {
+				stage: rect(stage),
+				facts: rect(dl),
+				title: rect(stage.querySelector("h1")),
+				clock: rect(stage.querySelector("[role=timer]")),
+				chat: rect(stage.querySelector("[role=log]")),
+			};
+		});
+	const check = async () => {
+		const b = await boxes();
+		expect(b.title.right).toBeLessThan(b.chat.left);
+		expect(b.clock.bottom).toBeLessThan(b.facts.top);
+		expect(b.chat.bottom).toBeLessThan(b.facts.top);
+		expect(b.chat.right).toBeLessThan(b.stage.right);
+		expect(b.facts.bottom).toBeLessThan(b.stage.bottom);
+	};
+	await check();
+	// The canvas is laid out by its edges: a wider one only makes room between the title and the chat
+	await facts.evaluate((dl) => {
+		(dl.parentElement as HTMLElement).style.width = "2580px";
+	});
+	const wide = await boxes();
+	expect(wide.title.right).toBeLessThan(wide.chat.left);
+	expect(wide.chat.bottom).toBeLessThan(wide.facts.top);
 });

@@ -9,7 +9,7 @@ interactive: false
 
 **Cuándo usarla.** En un rincón del overlay de juego, siempre a la vista. El texto va en `text-tertiary` y la cifra en `text-display-xs`, tabular y en formato español (`1.284`). Con dos, una raya `border-secondary` los separa.
 
-**Movimiento.** Al cambiar una cifra, solo esa cifra entra con un fundido de 250 ms, sin desplazarse: cambia a menudo y un salto distrae del juego.
+**Movimiento.** Al cambiar una cifra, solo esa cifra va hasta la nueva en 260 ms. Al sumar uno cambia de golpe, porque no hay nada en medio. Con `prefers-reduced-motion` salta siempre.
 
 **Evita.** Más de dos contadores: a partir del tercero no se pintan. Contadores que nadie mira: si no cambia en toda la partida, sobra.
 

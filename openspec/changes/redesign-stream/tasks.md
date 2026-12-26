@@ -30,13 +30,13 @@ Cada grupo lleva sus tests, sus fichas y sus commits.
 
 ## 5. Metas, votos, contadores y estado
 
-- [ ] 5.1 Cifras y barras que se mueven en los cuatro, con la receta de `AnimatedNumber` (D7). Verificación: e2e del cambio, interrumpido a la mitad y con movimiento reducido
-- [ ] 5.2 `icon` y `level` en `StreamGoal`, barras nuevas de `StreamPoll` y espectadores por plataforma en `StreamStatus`. Verificación: tests, contraste del texto sobre la barra a 0, 50 y 100 %, y fichas
+- [x] 5.1 Cifras y barras que se mueven en los cuatro, con la receta de `AnimatedNumber` (D7). Verificación: e2e del cambio, interrumpido a la mitad y con movimiento reducido
+- [x] 5.2 `icon` y `level` en `StreamGoal`, barras nuevas de `StreamPoll` y espectadores por plataforma en `StreamStatus`. Verificación: tests, contraste del texto sobre la barra a 0, 50 y 100 %, y fichas
 
 ## 6. Escenas y Slider
 
-- [ ] 6.1 `aside` y `facts` en `StreamScene` (D9). Verificación: a 1920 y a 2580 de ancho, y la escena de siempre sin cambios
-- [ ] 6.2 Quitar el hueco de más de `Slider` y el arreglo de la portada. Verificación: e2e que mide la caja
+- [x] 6.1 `aside` y `facts` en `StreamScene` (D9). Verificación: a 1920 y a 2580 de ancho, y la escena de siempre sin cambios
+- [x] 6.2 Quitar el hueco de más de `Slider` y el arreglo de la portada. Verificación: e2e que mide la caja
 
 ## 7. Comprobación conjunta
 

@@ -24,7 +24,7 @@ import {
 	StreamStatus,
 	TransparencyGrid,
 } from "@jotis-me/react";
-import { ArrowRight, Calendar, ShieldTick, User01 } from "@untitledui/icons";
+import { ArrowRight, Calendar, ShieldTick, User01, Zap } from "@untitledui/icons";
 import { useState } from "react";
 import { DEMO_CHAT, DEMO_EMOTES } from "../../../lib/chat-demo";
 
@@ -102,6 +102,7 @@ export function StreamStatusExample() {
 	return (
 		<div className="flex flex-col items-start gap-4 p-2">
 			<StreamStatus status="live" viewers={1284} uptime="2:14:05" category="Just Chatting" />
+			<StreamStatus viewers={{ twitch: 842, youtube: 516 }} uptime="2:14:05" />
 			<StreamStatus status="rerun" category="Reemisión del jueves" />
 			<StreamStatus status="offline" />
 		</div>
@@ -275,6 +276,7 @@ export function CamFrameExample() {
 }
 
 export function StreamPollExample() {
+	const [yes, setYes] = useState(12);
 	return (
 		<div className="flex flex-wrap items-start gap-6 p-2">
 			<StreamPoll
@@ -282,7 +284,7 @@ export function StreamPollExample() {
 				title="¿Abro la puerta?"
 				seconds={42}
 				options={[
-					{ id: "si", label: "Sí", votes: 12 },
+					{ id: "si", label: "Sí", votes: yes },
 					{ id: "no", label: "Ni loco", votes: 30 },
 				]}
 			/>
@@ -306,20 +308,27 @@ export function StreamPollExample() {
 					{ id: "no", label: "Ni loco", votes: 41 },
 				]}
 			/>
+			<Button size="sm" hierarchy="secondary" onClick={() => setYes(yes + 20)}>
+				20 votos a «Sí»
+			</Button>
 		</div>
 	);
 }
 
 export function StreamCounterExample() {
+	const [deaths, setDeaths] = useState(37);
 	return (
 		<div className="flex flex-col items-start gap-6 p-2">
 			<StreamCounter
 				items={[
-					{ label: "Muertes", value: 37 },
+					{ label: "Muertes", value: deaths },
 					{ label: "Sustos", value: 12 },
 				]}
 			/>
 			<StreamCounter items={[{ label: "Intentos", value: 1284 }]} />
+			<Button size="sm" hierarchy="secondary" onClick={() => setDeaths(deaths + 9)}>
+				Morir 9 veces
+			</Button>
 		</div>
 	);
 }
@@ -357,11 +366,23 @@ export function StreamPinnedMessageExample() {
 }
 
 export function StreamGoalExample() {
+	const [bits, setBits] = useState(1300);
 	return (
-		<div className="flex flex-wrap gap-6 p-2">
+		<div className="flex flex-wrap items-start gap-6 p-2">
+			<StreamGoal
+				label="Tren del hype"
+				icon={Zap}
+				level={2 + Math.floor(bits / 5000)}
+				current={bits % 5000}
+				goal={5000}
+				unit="bits"
+			/>
 			<StreamGoal label="Meta de seguidores" current={1284} goal={2000} />
 			<StreamGoal label="Suscripciones del mes" current={50} goal={50} unit="subs" />
 			<StreamGoal label="Café para el directo" current={0} goal={40} unit="€" />
+			<Button size="sm" hierarchy="secondary" onClick={() => setBits(bits + 650)}>
+				Echar 650 bits
+			</Button>
 		</div>
 	);
 }
@@ -398,6 +419,21 @@ export function StreamSceneExample() {
 			<StreamScene variant="brb" seconds={480} countdownLabel="Vuelvo en" />
 			<StreamScene variant="ending" next="Próximo directo: jueves, 20:00" />
 			<StreamScene variant="offline" next="Lunes, miércoles y viernes - 20:00" />
+			<StreamScene
+				className="col-span-2"
+				title="Vuelvo en"
+				variant="brb"
+				subtitle="Café, agua y seguimos donde estábamos."
+				seconds={480}
+				aside={
+					<ChatBox size="lg" width="100%" height="100%" messages={DEMO_CHAT} emotes={DEMO_EMOTES} />
+				}
+				facts={[
+					{ label: "Próximo directo", value: "Jueves a las 22:00" },
+					{ label: "Último apoyo", value: "Marta_88, 20 subs regaladas" },
+					{ label: "Me ves en", value: "Twitch y YouTube" },
+				]}
+			/>
 		</div>
 	);
 }
