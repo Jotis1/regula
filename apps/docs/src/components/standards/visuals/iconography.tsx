@@ -26,7 +26,16 @@ const Play = ({ className = "" }: { className?: string }) => (
 	</span>
 );
 
+const NavRow = ({ size }: { size: number }) => (
+	<span className="flex items-center gap-3 px-3 py-2 text-md font-semibold text-secondary">
+		<Inbox01 size={size} aria-hidden="true" className="text-fg-quaternary" />
+		Bandeja de entrada
+	</span>
+);
+
 export const iconography = {
+	"nav-icon": () => <NavRow size={20} />,
+	"nav-icon-large": () => <NavRow size={24} />,
 	"line-icon": () => <Button iconLeading={Plus}>Nuevo gasto</Button>,
 	"emoji-icon": () => <Button iconLeading={<span>💸</span>}>Nuevo gasto</Button>,
 	"control-sizes-icon": () => (
