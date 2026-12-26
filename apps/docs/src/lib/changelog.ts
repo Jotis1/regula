@@ -28,15 +28,23 @@ const KINDS: Record<string, ChangeKind> = {
 	"Patch Changes": "patch",
 };
 
-const compare = (a: string, b: string) => {
+/** Sorts versions, the newest first. */
+export const newestFirst = (a: string, b: string) => {
 	const [pa, pb] = [a, b].map((v) => v.split("-")[0]?.split(".").map(Number) ?? []);
 	for (let i = 0; i < 3; i++) {
 		const d = (pb?.[i] ?? 0) - (pa?.[i] ?? 0);
 		if (d) return d;
 	}
 	// Con los mismos números, la versión final va antes que su prerrelease (1.0.0 antes que 1.0.0-beta.1)
-	return Number(a.includes("-")) - Number(b.includes("-"));
+	const [, preA = ""] = a.split(/-(.*)/);
+	const [, preB = ""] = b.split(/-(.*)/);
+	if (!preA || !preB) return Number(Boolean(preA)) - Number(Boolean(preB));
+	return preB.localeCompare(preA, "en", { numeric: true });
 };
+
+/** Whether whoever updates may have to change their code: a major, or the mark that `VER-003` asks for. */
+export const isBreaking = (entry: ChangeEntry) =>
+	entry.kind === "major" || entry.text.includes("**Cambio que rompe");
 
 /**
  * Las versiones de un CHANGELOG de Changesets (`## 0.2.0`, `### Minor Changes`, `- abc1234: texto`). Se descartan las
@@ -99,12 +107,12 @@ export function mergeChangelogs(markdowns: string[]): ChangelogVersion[] {
 	return [...byVersion]
 		.map(([version, rest]) => ({ version, ...rest }))
 		.filter((v) => v.entries.length > 0)
-		.sort((a, b) => compare(a.version, b.version));
+		.sort((a, b) => newestFirst(a.version, b.version));
 }
 
 /** The name a package had on npm in a version: `assets` was called `icons` until 0.7.0. */
 export const npmName = (pkg: string, version: string): string =>
-	pkg === "@jotis-me/assets" && compare(version, "0.8.0") > 0 ? "@jotis-me/icons" : pkg;
+	pkg === "@jotis-me/assets" && newestFirst(version, "0.8.0") > 0 ? "@jotis-me/icons" : pkg;
 
 /** The page of a published version on npm. */
 export const npmUrl = (pkg: string, version: string): string =>
