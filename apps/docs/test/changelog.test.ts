@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { changeBlocks, changeHtml, mergeChangelogs, npmUrl, parseChangelog } from "../src/lib/changelog";
+import {
+	changeBlocks,
+	changeHtml,
+	isBreaking,
+	mergeChangelogs,
+	npmUrl,
+	parseChangelog,
+} from "../src/lib/changelog";
 
 // CHANGELOG de ejemplo con el formato de Changesets
 const react = `# @jotis-me/react
@@ -67,8 +74,20 @@ describe("historial de cambios desde los CHANGELOG de los paquetes", () => {
 	it("ordena las versiones por número, no por texto", () => {
 		const md = (v: string) => `# p\n\n## ${v}\n\n### Patch Changes\n\n- abcdef0: cambio ${v}\n`;
 		expect(
-			mergeChangelogs(["0.9.0", "0.10.0", "1.0.0-beta.1", "1.0.0"].map(md)).map((v) => v.version),
-		).toEqual(["1.0.0", "1.0.0-beta.1", "0.10.0", "0.9.0"]);
+			mergeChangelogs(
+				["0.9.0", "0.10.0", "1.0.0-beta.2", "1.0.0-beta.10", "1.0.0-beta.1", "1.0.0"].map(md),
+			).map((v) => v.version),
+		).toEqual(["1.0.0", "1.0.0-beta.10", "1.0.0-beta.2", "1.0.0-beta.1", "0.10.0", "0.9.0"]);
+	});
+
+	it("rompe una versión mayor o una entrada con su marca, no una que solo usa la palabra", () => {
+		const entry = { pkgs: ["@jotis-me/react"], kind: "minor" as const };
+		expect(isBreaking({ ...entry, text: "**Cambio que rompe:** `Select` cambia." })).toBe(true);
+		expect(isBreaking({ ...entry, text: "Resumen.\n\n**Cambio que rompe: `Select`.** Cambia." })).toBe(
+			true,
+		);
+		expect(isBreaking({ ...entry, kind: "major", text: "Todo nuevo." })).toBe(true);
+		expect(isBreaking({ ...entry, text: "`BarChart` ya no rompe la escala." })).toBe(false);
 	});
 
 	it("sin CHANGELOG no hay versiones", () => {

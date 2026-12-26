@@ -18,7 +18,7 @@ No changes in this release.
 
 - 20ee51c: Las gráficas son nuevas y se pueden usar: al pasar, al tocar o con las flechas enseñan el valor de todas las series, y la leyenda muestra y oculta cada una. `BarChart` selecciona barras y las suma, `LineChart` mide un tramo y lo amplía, y `PieChart` y `ActivityGauge` fijan una parte. `onSelect`, `selected` y `defaultSelected` conectan una gráfica con el resto de la página. Admiten números negativos y los cambios de datos se animan.
   
-  Cambios que pueden afectarte:
+  **Cambio que rompe.** Cambios que pueden afectarte:
   
   - Los colores de las series son otros (`seriesColors` pasa de seis a cinco) y se distinguen con daltonismo. Para conservar uno, pásalo en `color`.
   - `LineChart`, `BarChart`, `PieChart`, `RadarChart` y `ActivityGauge` son componentes de cliente. Desde una página de servidor de Next.js o en una isla de Astro, `format` tiene que ser un objeto: `format={{ style: "currency", currency: "EUR" }}`. En Astro, añade `client:load` o `client:visible` para que respondan; sin él se ve solo el dibujo.
@@ -100,7 +100,7 @@ No changes in this release.
 
 ### Minor Changes
 
-- a39a147: Los iconos pasan a ser los de Untitled UI. `@jotis-me/icons` desaparece (queda obsoleto en npm) y su contenido se reparte entre los paquetes oficiales de Untitled UI (MIT) y `@jotis-me/assets`, que es nuevo. Es una versión con cambios incompatibles.
+- a39a147: **Cambio que rompe:** los iconos pasan a ser los de Untitled UI. `@jotis-me/icons` desaparece (queda obsoleto en npm) y su contenido se reparte entre los paquetes oficiales de Untitled UI (MIT) y `@jotis-me/assets`, que es nuevo. Es una versión con cambios incompatibles.
 
   **Qué cambia**
   - `@jotis-me/react` trae `@untitledui/icons` como dependencia y ya no depende de `@jotis-me/icons`. Las props de icono (`icon`, `iconLeading`, `iconTrailing`, `iconOnly`, `trailing`…) aceptan un componente (`iconLeading={Plus}`) o un nodo ya pintado (`iconLeading={<Plus size={16} />}`), no un nombre en cadena (`iconLeading="plus"` es ahora un error de tipos). Desaparecen `Icon`, `IconName` e `iconNames`; se exportan los tipos `IconProp`, `IconComponent` e `IconComponentProps`.

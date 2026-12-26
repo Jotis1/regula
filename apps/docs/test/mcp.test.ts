@@ -26,7 +26,7 @@ const text = (result: Awaited<ReturnType<Client["callTool"]>>) =>
 describe("conexión", () => {
 	it("initialize devuelve el nombre, la versión del contrato y la capacidad de herramientas, sin credenciales", async () => {
 		const client = await connect();
-		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.6.0" });
+		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.7.0" });
 		expect(client.getServerCapabilities()).toHaveProperty("tools");
 		await client.close();
 	});
@@ -37,14 +37,16 @@ describe("conexión", () => {
 		expect(instructions).toContain("`search`");
 		expect(instructions).toContain("`list_components`");
 		expect(instructions).toMatch(/Before you create a component/);
+		expect(instructions).toContain("`list_changes`");
+		expect(instructions).toContain("`node_modules` or the lockfile");
 		await client.close();
 	});
 
-	it("tools/list devuelve las siete herramientas, todas de solo lectura", async () => {
+	it("tools/list devuelve las ocho herramientas, todas de solo lectura", async () => {
 		const client = await connect();
 		const { tools } = await client.listTools();
 		expect(tools.map((t) => t.name)).toEqual(TOOLS.map((t) => t.name));
-		expect(tools).toHaveLength(7);
+		expect(tools).toHaveLength(8);
 		for (const t of tools) {
 			expect(t.annotations?.readOnlyHint, t.name).toBe(true);
 			expect(t.annotations?.openWorldHint, t.name).toBe(false);
@@ -100,6 +102,13 @@ describe("una llamada con éxito y, si tiene parámetros, otra con error por her
 		},
 		{ name: "search_icons", ok: { query: "search-lg" }, okText: "SearchLg", bad: {}, badText: "query" },
 		{ name: "search", ok: { query: "dominio inverso" }, okText: "NAM-001", bad: {}, badText: "query" },
+		{
+			name: "list_changes",
+			ok: { from: "^0.16.2" },
+			okText: "0.17.0",
+			bad: { from: "latest" },
+			badText: VERSION,
+		},
 	];
 
 	for (const c of cases)
@@ -254,9 +263,10 @@ describe("loadData", () => {
 		"/components.json": data.components,
 		"/tokens.json": data.tokens,
 		"/icons.json": data.icons,
+		"/changes.json": data.changes,
 	};
 
-	it("descarga los cuatro JSON del mismo origen y los guarda", async () => {
+	it("descarga los cinco JSON del mismo origen y los guarda", async () => {
 		const asked: string[] = [];
 		const get = async (url: string) => {
 			asked.push(url);

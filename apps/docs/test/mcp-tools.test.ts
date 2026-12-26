@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { areaIds, listStandardsDescription, TOOLS } from "../src/features/mcp/tools";
 import { STANDARD_AREAS } from "../src/lib/catalog";
-import { data } from "./mcp-fixture";
+import { data, VERSION } from "./mcp-fixture";
 
 function call(name: string, args: Record<string, unknown> = {}) {
 	const tool = TOOLS.find((t) => t.name === name);
@@ -12,7 +12,7 @@ function call(name: string, args: Record<string, unknown> = {}) {
 }
 
 describe("estructura", () => {
-	it("hay siete herramientas con nombre en inglés y snake_case", () => {
+	it("hay ocho herramientas con nombre en inglés y snake_case", () => {
 		expect(TOOLS.map((t) => t.name)).toEqual([
 			"list_standards",
 			"get_standard",
@@ -21,6 +21,7 @@ describe("estructura", () => {
 			"search_tokens",
 			"search_icons",
 			"search",
+			"list_changes",
 		]);
 		for (const t of TOOLS) expect(t.name).toMatch(/^[a-z]+(_[a-z]+)*$/);
 	});
@@ -307,5 +308,74 @@ describe("búsqueda global", () => {
 		for (const kind of ["standards", "components", "tokens", "icons"])
 			expect(json[kind].length).toBeLessThanOrEqual(2);
 		expect(json.components[0]).toMatchObject({ name: "Button", detail: "get_component" });
+	});
+});
+
+describe("cambios entre versiones", () => {
+	type Version = { version: string; changes: { text: string; breaking: boolean }[] };
+	const versions = (json: { versions: Version[] }) => json.versions.map((v) => v.version);
+
+	it("trae las versiones posteriores, de la más nueva a la más antigua, y las que rompen", () => {
+		const { json } = call("list_changes", { from: "0.16.2" });
+		expect(json).toMatchObject({ from: "0.16.2", latest: VERSION });
+		expect(versions(json).slice(-4)).toEqual(["0.19.0", "0.18.1", "0.18.0", "0.17.0"]);
+		expect(json.breaking).toContain("0.19.0");
+		expect(json.breaking).toContain("0.17.0");
+		expect(json.breaking).not.toContain("0.18.1");
+	});
+
+	it("desde la 0.7.0 no falta ninguna versión y lo que rompe va primero", () => {
+		const { json } = call("list_changes", { from: "0.7.0" });
+		const all = data.changes.versions.map((v) => v.version);
+		expect(versions(json)).toEqual(all.slice(0, all.indexOf("0.7.0")));
+		const v080 = json.versions.at(-1) as Version;
+		expect(v080.version).toBe("0.8.0");
+		expect(v080.changes[0]).toMatchObject({ breaking: true });
+		expect(v080.changes.at(-1)).toMatchObject({ breaking: false });
+	});
+
+	it.each(["^0.16.2", "~0.16.2", "v0.16.2"])("%s responde lo mismo que 0.16.2", (from) => {
+		expect(call("list_changes", { from }).text).toBe(call("list_changes", { from: "0.16.2" }).text);
+	});
+
+	it("una versión que no se publicó también vale: cuenta desde donde caería", () => {
+		expect(versions(call("list_changes", { from: "0.16.9" }).json).at(-1)).toBe("0.17.0");
+	});
+
+	it("en la última no hay cambios, y no es un error", () => {
+		expect(call("list_changes", { from: VERSION }).json).toEqual({
+			from: VERSION,
+			latest: VERSION,
+			breaking: [],
+			versions: [],
+		});
+	});
+
+	it("con un componente deja sus entradas, cuenta las demás y no esconde lo que rompe", () => {
+		const { json } = call("list_changes", { from: "0.18.0", component: "MultiSelect" });
+		const v019 = json.versions.find((v: Version) => v.version === "0.19.0") as Version;
+		expect(v019.changes.length).toBeGreaterThan(0);
+		for (const c of v019.changes) expect(c.text).toContain("MultiSelect");
+		expect(json.skipped).toBeGreaterThan(0);
+		expect(json.breaking).toEqual(call("list_changes", { from: "0.18.0" }).json.breaking);
+	});
+
+	it("el componente no distingue mayúsculas y va como palabra entera", () => {
+		const { json } = call("list_changes", { from: "0.1.0", component: "button" });
+		expect(json.component).toBe("Button");
+		for (const v of json.versions as Version[])
+			for (const c of v.changes) expect(c.text).toMatch(/\bButton\b/);
+	});
+
+	it("un componente que no existe ni se nombra trae los nombres más parecidos", () => {
+		const { json } = call("list_changes", { from: "0.1.0", component: "Buton" });
+		expect(json.versions).toEqual([]);
+		expect(json.closest[0]).toBe("Button");
+	});
+
+	it.each(["latest", "99.0.0", "1".repeat(200)])("%s es un error que dice la última versión", (from) => {
+		const result = call("list_changes", { from });
+		expect(result.isError).toBe(true);
+		expect(result.text).toContain(VERSION);
 	});
 });

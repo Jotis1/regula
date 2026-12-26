@@ -60,6 +60,15 @@ test("links each component to its page and each package to its version on npm", 
 	for (const href of hrefs) expect((await page.request.get(href)).status(), href).toBe(200);
 });
 
+test("/changes.json trae las mismas versiones que la página", async ({ page, request }) => {
+	const json = (await (await request.get("/changes.json")).json()) as { versions: { version: string }[] };
+	await page.goto("/changelog/");
+	const shown = await page
+		.locator("[data-version]")
+		.evaluateAll((all) => all.map((e) => e.getAttribute("data-version")));
+	expect(json.versions.map((v) => v.version)).toEqual(shown);
+});
+
 test("la tabla de migración de la 0.8.0 se pinta como tabla, sin barras sueltas", async ({ page }) => {
 	await page.goto("/changelog/");
 	const version = page.locator('[data-version="0.8.0"]');
