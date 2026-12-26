@@ -1,6 +1,6 @@
 // Slider con `range` en Chromium real: cada mando se maneja con el teclado por separado, el mínimo no pasa del máximo
 // y arrastrar con el ratón mueve el mando más cercano.
-import { expect, test } from "./fixtures";
+import { expect, hydrated, test } from "./fixtures";
 
 test.use({ viewport: { width: 900, height: 900 } });
 
@@ -50,4 +50,54 @@ test("arrastrar la pista con el ratón mueve el mando", async ({ page }) => {
 	await page.mouse.move(box.x + box.width / 2 - 60, box.y + box.height / 2, { steps: 5 });
 	await page.mouse.up();
 	expect(Number(await min.inputValue())).toBeLessThan(25);
+});
+
+// The mouse, on the interactive example: the value is the one seen, from end to end
+test("the ends of the line are min and max, and a click near it moves the handle", async ({ page }) => {
+	await page.goto("/components/slider/");
+	const canvas = page.locator("[data-playground]").getByRole("region", { name: "Vista previa" });
+	const slider = canvas.getByRole("slider");
+	await expect(slider).toHaveValue("50");
+	await hydrated(page.locator("astro-island", { has: page.locator("[data-playground]") }).first());
+	const line = async () => {
+		const b = await canvas
+			.getByRole("group", { name: "Volumen" })
+			.locator(".bg-quaternary")
+			.boundingBox();
+		if (!b) throw new Error("not visible");
+		return { x: (percent: number) => b.x + 12 + ((b.width - 24) * percent) / 100, y: b.y + b.height / 2 };
+	};
+	await canvas.scrollIntoViewIfNeeded();
+	const { x, y } = await line();
+	for (const [percent, dy] of [
+		[10, 0],
+		[80, 10],
+		[30, -10],
+	] as const) {
+		await page.mouse.click(x(percent), y + dy);
+		await expect(slider).toHaveValue(String(percent));
+	}
+	await page.mouse.move(x(30), y);
+	await page.mouse.down();
+	await page.mouse.move(x(100), y, { steps: 8 });
+	await expect(slider).toHaveValue("100");
+	await page.mouse.move(x(0), y, { steps: 8 });
+	await expect(slider).toHaveValue("0");
+	await page.mouse.up();
+
+	// `range` on, both handles moved, and off: no NaN, and no hidden handle that stops the one left
+	const range = page.locator('[data-prop="range"]').getByRole("switch");
+	await range.press("Space");
+	await expect(canvas.getByRole("slider")).toHaveCount(2);
+	await expect(canvas.getByRole("slider").first()).toHaveValue("25");
+	await expect(canvas).not.toContainText("NaN");
+	await page.mouse.click(x(10), y);
+	await page.mouse.click(x(42), y);
+	await expect(canvas.getByRole("slider").first()).toHaveValue("42");
+	await page.mouse.click(x(60), y);
+	await expect(canvas.getByRole("slider").nth(1)).toHaveValue("60");
+	await range.press("Space");
+	await expect(slider).toHaveCount(1);
+	await page.mouse.click(x(100), y);
+	await expect(slider).toHaveValue("100");
 });

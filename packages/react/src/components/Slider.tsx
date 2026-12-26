@@ -67,6 +67,8 @@ export function Slider(props: SliderProps) {
 
 	return (
 		<AriaSlider
+			// React Aria keeps one or two values from the first render: another mode needs a new slider
+			key={props.range ? "range" : "single"}
 			minValue={min}
 			maxValue={max}
 			step={step}
@@ -92,38 +94,35 @@ export function Slider(props: SliderProps) {
 				className,
 			)}
 		>
-			<SliderTrack className="relative h-2 w-full cursor-pointer rounded-full bg-quaternary">
+			{/* The track is what the centre of the handle travels, so the value is the one seen; the line takes the 12px of
+			    each side back. `before` is the area that answers: 24px tall. */}
+			<SliderTrack className="relative mx-3 h-2 cursor-pointer before:absolute before:-inset-x-3 before:-inset-y-2">
 				{({ state }) => {
 					const percents = (props.range ? [0, 1] : [0]).map((i) => state.getThumbPercent(i));
 					const first = percents[0] as number;
 					const last = percents[percents.length - 1] as number;
 					return (
 						<>
+							<div className="absolute -inset-x-3 inset-y-0 rounded-full bg-quaternary" />
 							<div
 								className={
 									props.range
 										? "absolute inset-y-0 rounded-full bg-fg-brand-primary"
-										: "absolute inset-y-0 left-0 rounded-l-full bg-fg-brand-primary"
+										: "absolute inset-y-0 -left-3 rounded-l-full bg-fg-brand-primary"
 								}
 								style={
 									props.range
 										? { left: `${first * 100}%`, width: `${(last - first) * 100}%` }
-										: { width: `${first * 100}%` }
+										: { width: `calc(${first * 100}% + 12px)` }
 								}
 							/>
-							{/* El mando no se sale de la pista: su centro va de 12px a (ancho − 12px), como el range nativo */}
-							{percents.map((p, i) => (
+							{percents.map((_, i) => (
 								<SliderThumb
 									// biome-ignore lint/suspicious/noArrayIndexKey: los mandos son dos, fijos
 									key={i}
 									index={i}
 									aria-label={names[i]}
 									className={THUMB}
-									style={({ defaultStyle }) => ({
-										...defaultStyle,
-										left: `calc((100% - 24px) * ${p})`,
-										transform: "translateY(-50%)",
-									})}
 								>
 									{label ? (
 										// Decorativo: el valor ya lo anuncia el mando

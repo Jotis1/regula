@@ -44,8 +44,8 @@ describe("Slider", () => {
 	it("pista bg-quaternary, relleno fg-brand-primary al porcentaje y mando con los tokens del slider", () => {
 		const { container } = render(<Slider aria-label="X" defaultValue={40} />);
 		const fill = container.querySelector(".bg-fg-brand-primary") as HTMLElement;
-		expect(fill.style.width).toBe("40%");
-		expect(fill.parentElement?.className).toContain("bg-quaternary");
+		expect(fill.style.width).toBe("calc(40% + 12px)");
+		expect(fill.previousElementSibling?.className).toContain("bg-quaternary");
 		const thumb = screen.getByRole("slider").closest(".size-6") as HTMLElement;
 		for (const c of [
 			"bg-slider-handle-bg",
@@ -54,7 +54,7 @@ describe("Slider", () => {
 			"data-focus-visible:shadow-focus-ring",
 		])
 			expect(thumb.className).toContain(c);
-		expect(thumb.style.left).toBe("calc(40% - 9.6px)");
+		expect(thumb.style.left).toBe("40%");
 	});
 
 	it("se renderiza en servidor", () => {
