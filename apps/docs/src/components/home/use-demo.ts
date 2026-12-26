@@ -1,12 +1,16 @@
-// Runs the demo of the home hero: one step every two seconds. Nothing plays by itself with Reduce Motion (STA-003,
+// Runs the demo of the home hero: one step every two seconds, or a bit more if it leaves a result to look at. Nothing plays by itself with Reduce Motion (STA-003,
 // ACC), with the tab hidden or with the hero out of view.
 import { type RefObject, useEffect, useRef, useState } from "react";
-import { act, type DemoState, INITIAL, type StepId, WORDS } from "./demo";
+import { act, type DemoState, INITIAL, type StepId, saved, WORDS } from "./demo";
 
 const STEP_MS = 2000;
+const RESULT_STEP_MS = 2800;
 /** The pointer travels first, then the component changes. */
 const ACT_MS = 900;
 const KEY_MS = 110;
+const SAVE_MS = 700;
+const DRAG_MS = 500;
+const DRAG_FRAME_MS = 25;
 
 export interface Demo {
 	state: DemoState;
@@ -17,12 +21,12 @@ export interface Demo {
 /**
  * @param steps - The steps to loop over.
  * @param root - The element that has to be in view for the loop to run.
- * @param onStep - Called when a step starts and again right after its change, to place the pointer.
+ * @param onStep - Called when a step starts, to place the pointer, and while it drags the slider, to keep up with it.
  */
 export function useDemo(
 	steps: readonly StepId[],
 	root: RefObject<HTMLElement | null>,
-	onStep?: (step: StepId, state: DemoState) => void,
+	onStep?: (step: StepId, state: DemoState, dragging: boolean) => void,
 ): Demo {
 	const [state, setState] = useState(INITIAL);
 	const [active, setActive] = useState<StepId | null>(null);
@@ -41,28 +45,40 @@ export function useDemo(
 			for (const t of timers) window.clearTimeout(t);
 			timers = [];
 		};
-		const apply = (next: DemoState, step: StepId) => {
+		const apply = (next: DemoState) => {
 			latest.current = next;
 			setState(next);
-			// After the paint, so the pointer follows what moved (the handle of the slider)
-			requestAnimationFrame(() => placed.current?.(step, next));
+		};
+		const drag = () => {
+			const from = latest.current.slider;
+			const to = act(latest.current, "slider").slider;
+			const frames = DRAG_MS / DRAG_FRAME_MS;
+			for (let n = 1; n <= frames; n++)
+				later(n * DRAG_FRAME_MS, () => {
+					const slider = Math.round(from + ((to - from) * n) / frames);
+					apply({ ...latest.current, slider });
+					// After the paint, so the pointer goes where the handle is
+					requestAnimationFrame(() => placed.current?.("slider", latest.current, true));
+				});
 		};
 		const play = () => {
 			const step = steps[index % steps.length] as StepId;
 			const round = Math.floor(index / steps.length);
 			setActive(step);
-			placed.current?.(step, latest.current);
+			apply({ ...latest.current, result: null });
+			placed.current?.(step, latest.current, false);
 			later(ACT_MS, () => {
 				if (step === "input") {
 					const word = WORDS[round % WORDS.length] ?? "";
 					for (let n = 0; n <= word.length; n++)
-						later(n * KEY_MS, () => apply({ ...latest.current, typed: word.slice(0, n) }, step));
+						later(n * KEY_MS, () => apply({ ...latest.current, typed: word.slice(0, n) }));
 					return;
 				}
-				apply(act(latest.current, step, round), step);
-				if (step === "button") later(700, () => apply({ ...latest.current, saving: false }, step));
+				if (step === "slider") return drag();
+				apply(act(latest.current, step, round));
+				if (step === "button") later(SAVE_MS, () => apply(saved(latest.current)));
 			});
-			later(STEP_MS, () => {
+			later(step === "toggle" || step === "button" ? RESULT_STEP_MS : STEP_MS, () => {
 				index++;
 				play();
 			});

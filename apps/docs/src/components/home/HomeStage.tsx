@@ -1,6 +1,6 @@
 // The home hero on a wide screen (option A of the canvas «Regula: opciones de portada»): real components around the
 // headline, out of focus, and a sample pointer that goes from one to the next and uses it. The card in use comes
-// into focus, and so does the one under the visitor's mouse. Allowed by STA-003 where the product is presented: the
+// into focus, and so do the one that changes because of it and the one under the visitor's mouse. Allowed by STA-003 where the product is presented: the
 // cards do not travel, nothing plays with Reduce Motion, and the whole stage is out of the tab order and of the
 // accessibility tree.
 
@@ -8,13 +8,13 @@ import { CursorMacosDefault } from "@jotis-me/assets/cursors";
 import { AppIcon, Badge, Button, Input, Kbd, StreamAlert, Tabs } from "@jotis-me/react";
 import { SearchLg } from "@untitledui/icons";
 import { type ReactNode, useCallback, useRef, useState } from "react";
-import { type DemoState, FOLLOWERS, nextTab, STEPS, type StepId, TABS } from "./demo";
-import { BARE, CARD, TILES } from "./tiles";
+import { type DemoState, FOLLOWERS, nextBar, nextTab, type ResultId, STEPS, type StepId, TABS } from "./demo";
+import { CARD, TILES } from "./tiles";
 import { useDemo } from "./use-demo";
 
 const noop = () => {};
 
-type TileId = StepId | "apps" | "keys";
+type TileId = StepId | ResultId | "apps" | "keys";
 
 // Where each card sits, in rem from the centre of the stage: the places of a composition, not spacing between
 // elements. Nothing goes past 40rem to the sides, so it fits from `xl`.
@@ -28,9 +28,9 @@ const PLACES: Record<TileId, { x: number; y: number; w: number }> = {
 	button: { x: 23.25, y: -3.5, w: 16.25 },
 	keys: { x: 26, y: 3.5, w: 12.5 },
 	slider: { x: -39, y: 11.5, w: 18 },
-	goal: { x: -18.5, y: 13, w: 17.5 },
+	chart: { x: -18.5, y: 11.5, w: 17.5 },
 	apps: { x: 3, y: 15.5, w: 17 },
-	progress: { x: 21.5, y: 12, w: 18 },
+	number: { x: 23, y: 12, w: 14 },
 };
 
 const APPS = ["ornatus", "vinculum", "pecunia", "emptor", "scaena"] as const;
@@ -51,14 +51,13 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 	badge: (s) => (
 		<div className="flex items-center justify-between gap-3">
 			<span className="text-sm font-medium text-secondary">Alquiler</span>
-			<span data-hit>
-				<Badge color={s.paid ? "success" : "warning"} dot>
-					{s.paid ? "Pagado" : "Pendiente"}
-				</Badge>
-			</span>
+			<Badge color={s.paid ? "success" : "warning"} dot>
+				{s.paid ? "Pagado" : "Pendiente"}
+			</Badge>
 		</div>
 	),
 	// A new key mounts the alert again, which is what plays its entrance (CMP-012)
+	// The stream piece brings its own dark box (CMP-010): no card around it.
 	alert: (s) => <StreamAlert key={s.follower} type="follow" user={FOLLOWERS[s.follower] ?? "Ada"} />,
 	keys: () => (
 		<div className="flex items-center justify-between gap-3">
@@ -79,23 +78,33 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 const ORDER = Object.keys(PLACES) as TileId[];
 const paint = (id: TileId, s: DemoState) => OWN[id]?.(s) ?? TILES[id as StepId]?.(s);
 
-/** What the pointer aims at inside a card. */
+/** What the pointer aims at inside a card: the control that is about to change. */
 function target(tile: HTMLElement, step: StepId, state: DemoState): Element {
-	if (step === "tabs") {
-		const tabs = [...tile.querySelectorAll('[role="tab"]')];
-		return tabs[TABS.findIndex((t) => t.id === nextTab(state.tab))] ?? tile;
+	const all = (selector: string) => [...tile.querySelectorAll(selector)];
+	switch (step) {
+		case "tabs":
+			return all('[role="tab"]')[TABS.findIndex((t) => t.id === nextTab(state.tab))] ?? tile;
+		case "chart":
+			return all(`[data-bar="${nextBar(state.bar)}"]`)[0] ?? tile;
+		// The switch drawn next to its hidden input
+		case "toggle":
+			return all('[aria-hidden="true"]')[0] ?? tile;
+		// The input is hidden inside the handle that React Aria draws
+		case "slider":
+			return all("input")[0]?.closest("[data-rac]") ?? tile;
+		// Subtract, then add
+		case "number":
+			return all("button").at(-1) ?? tile;
+		// The first control of the card, unless another one is marked
+		default:
+			return all("[data-hit]")[0] ?? all("input, button")[0] ?? tile;
 	}
-	return (
-		tile.querySelector(
-			'[data-hit], [role="switch"], [role="slider"], input[type="range"], input, button',
-		) ?? tile
-	);
 }
 
 export function HomeStage() {
 	const root = useRef<HTMLDivElement>(null);
-	const [pointer, setPointer] = useState({ x: 0, y: 0 });
-	const place = useCallback((step: StepId, state: DemoState) => {
+	const [pointer, setPointer] = useState({ x: 0, y: 0, dragging: false });
+	const place = useCallback((step: StepId, state: DemoState, dragging: boolean) => {
 		const stage = root.current;
 		const tile = stage?.querySelector<HTMLElement>(`[data-tile="${step}"]`);
 		if (!stage || !tile) return;
@@ -104,11 +113,10 @@ export function HomeStage() {
 		const el = hit.getBoundingClientRect().width < 8 ? (hit.parentElement ?? hit) : hit;
 		const box = el.getBoundingClientRect();
 		const origin = stage.getBoundingClientRect();
-		// A native range is as wide as its track: aim at where its handle is
-		const along = el.matches('input[type="range"]') ? state.slider / 100 : 0.5;
 		setPointer({
-			x: box.left - origin.left + box.width * along,
+			x: box.left - origin.left + box.width / 2,
 			y: box.top - origin.top + box.height / 2,
+			dragging,
 		});
 	}, []);
 	const { state, active } = useDemo(STEPS, root, place);
@@ -122,8 +130,8 @@ export function HomeStage() {
 					<div
 						key={id}
 						data-tile={id}
-						data-active={active === id ? "" : undefined}
-						className={`absolute ${BARE.includes(id) ? "" : CARD} opacity-50 blur-[calc(var(--blur-sm)/2)] transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
+						data-active={active && (active === id || state.result === id) ? "" : undefined}
+						className={`absolute ${id === "alert" ? "" : CARD} opacity-50 blur-[calc(var(--blur-sm)/2)] transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
 						style={{ left: `calc(50% + ${x}rem)`, top: `calc(50% + ${y}rem)`, width: `${w}rem` }}
 					>
 						<div inert>{paint(id, state)}</div>
@@ -132,10 +140,11 @@ export function HomeStage() {
 			})}
 			<span
 				data-pointer
-				className={`pointer-events-none absolute top-0 left-0 z-10 flex text-primary transition-[translate,opacity] duration-700 ease-in-out ${active ? "opacity-100" : "opacity-0"}`}
+				className={`pointer-events-none absolute top-0 left-0 z-10 flex text-primary ease-in-out ${pointer.dragging ? "" : "transition-[translate,opacity] duration-700"} ${active ? "opacity-100" : "opacity-0"}`}
 				style={{ translate: `${pointer.x}px ${pointer.y}px` }}
 			>
-				<CursorMacosDefault size={24} />
+				{/* The drawing has a margin: this puts its tip, and not its corner, on the point */}
+				<CursorMacosDefault size={24} className="-mt-1.75 -ml-2" />
 			</span>
 		</div>
 	);

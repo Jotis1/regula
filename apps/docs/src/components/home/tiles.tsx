@@ -1,15 +1,15 @@
 // The cards both layouts of the home hero share. Each one is a real component of the package driven by the demo
 // state; `noop` because nobody but the demo changes them (the cards are inert).
-import { Checkbox, ProgressBar, Slider, StreamGoal, Toggle } from "@jotis-me/react";
+import { BarChart, Checkbox, NumberInput, Slider, Toggle } from "@jotis-me/react";
 import type { ReactNode } from "react";
-import { type DemoState, GOAL, type StepId } from "./demo";
+import { type DemoState, type StepId, WEEK } from "./demo";
 
 const noop = () => {};
 
 export const CARD = "rounded-xl bg-primary p-5 shadow-[inset_0_0_0_1px_var(--border-secondary)]";
 
-/** The stream pieces bring their own dark box (CMP-010): no card around them. */
-export const BARE: readonly string[] = ["alert", "goal"];
+const DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+const SPENDING = [{ name: "Gasto", data: WEEK }];
 
 export const TILES: Partial<Record<StepId, (s: DemoState) => ReactNode>> = {
 	toggle: (s) => (
@@ -21,12 +21,7 @@ export const TILES: Partial<Record<StepId, (s: DemoState) => ReactNode>> = {
 		/>
 	),
 	slider: (s) => <Slider aria-label="Presupuesto" label="bottom" value={s.slider} onChange={noop} />,
-	progress: (s) => (
-		<div className="flex flex-col gap-3">
-			<span className="text-sm font-medium text-secondary">Importando gastos</span>
-			<ProgressBar label="right" aria-label="Importando gastos" value={s.progress} />
-		</div>
-	),
+	number: (s) => <NumberInput label="Personas" value={s.guests} onChange={noop} />,
 	check: (s) => (
 		<div className="flex flex-col gap-3">
 			<Checkbox label="Recordarme" checked onChange={noop} />
@@ -35,5 +30,15 @@ export const TILES: Partial<Record<StepId, (s: DemoState) => ReactNode>> = {
 			</span>
 		</div>
 	),
-	goal: (s) => <StreamGoal label="Meta de seguidores" current={s.goal} goal={GOAL} width={280} />,
+	chart: (s) => (
+		<BarChart
+			aria-label="Gasto por día"
+			labels={DAYS}
+			series={SPENDING}
+			selected={s.bar === null ? [] : [s.bar]}
+			interactive={false}
+			width={240}
+			height={120}
+		/>
+	),
 };

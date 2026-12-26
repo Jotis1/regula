@@ -1,19 +1,40 @@
 import { describe, expect, it } from "vitest";
-import { act, COLUMN_STEPS, INITIAL, nextTab, STEPS, TABS, WORDS } from "../src/components/home/demo";
+import {
+	act,
+	COLUMN_STEPS,
+	type DemoState,
+	INITIAL,
+	nextBar,
+	nextTab,
+	STEPS,
+	saved,
+	TABS,
+	WEEK,
+	WORDS,
+} from "../src/components/home/demo";
 
 describe("demo de la portada", () => {
-	it("cada paso cambia su componente y deja lo demás como estaba", () => {
+	const changed = (before: DemoState, after: DemoState) =>
+		(Object.keys(INITIAL) as (keyof DemoState)[]).filter((k) => after[k] !== before[k]);
+
+	it("each step changes its own component; only turning the notifications on brings something else", () => {
 		for (const step of STEPS) {
-			const next = act(INITIAL, step);
-			const changed = Object.keys(INITIAL).filter(
-				(k) => next[k as keyof typeof next] !== INITIAL[k as keyof typeof INITIAL],
-			);
-			expect(changed, step).toHaveLength(1);
+			const expected = step === "toggle" ? ["toggle", "follower", "result"] : [expect.any(String)];
+			expect(changed(INITIAL, act(INITIAL, step)), step).toEqual(expect.arrayContaining(expected));
+			expect(changed(INITIAL, act(INITIAL, step)), step).toHaveLength(expected.length);
 		}
+		const on = { ...act(INITIAL, "toggle"), result: null };
+		expect(changed(on, act(on, "toggle"))).toEqual(["toggle"]);
 	});
 
-	it("una vuelta entera pasa por los diez pasos sin repetir, y el móvil usa cinco de ellos", () => {
-		expect(new Set(STEPS).size).toBe(10);
+	it("saving ends with the rent paid, and saving again starts from pending", () => {
+		const done = saved(act(INITIAL, "button"));
+		expect(done).toMatchObject({ saving: false, paid: true, result: "badge" });
+		expect(act(done, "button")).toMatchObject({ saving: true, paid: false });
+	});
+
+	it("a loop goes through its steps without repeating one, and the phone uses some of them", () => {
+		expect(new Set(STEPS).size).toBe(STEPS.length);
 		expect(COLUMN_STEPS.every((s) => STEPS.includes(s))).toBe(true);
 	});
 
@@ -23,12 +44,15 @@ describe("demo de la portada", () => {
 		expect([0, 1, 2, 3].map((round) => act(INITIAL, "input", round).typed)).toEqual([...WORDS, WORDS[0]]);
 	});
 
-	it("la barra y la meta vuelven a empezar al llenarse, sin pasarse", () => {
+	it("the number starts again at its maximum, and the chart goes through every bar", () => {
 		let s = INITIAL;
-		for (let i = 0; i < 12; i++) {
-			s = act(act(s, "progress"), "goal");
-			expect(s.progress).toBeLessThanOrEqual(100);
-			expect(s.goal).toBeLessThanOrEqual(500);
+		const bars = new Set<number | null>();
+		for (let n = 0; n < WEEK.length; n++) {
+			expect(act(s, "chart").bar).toBe(nextBar(s.bar));
+			s = act(act(s, "chart"), "number");
+			bars.add(s.bar);
+			expect(s.guests).toBeLessThanOrEqual(6);
 		}
+		expect(bars.size).toBe(WEEK.length);
 	});
 });
