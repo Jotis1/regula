@@ -461,6 +461,15 @@ test("BackgroundPattern: el patrón llena su marco y cambia con los controles", 
 	await expect(pg.locator("pre")).toContainText('pattern="circles"');
 });
 
+test("ContextMenu: `items` is required, so its control does not offer to remove it", async ({ page }) => {
+	const pg = await example(page, "/components/context-menu/");
+	const el = await control(pg, "items");
+	await el.locator('button:not([aria-label^="Restablecer"])').click();
+	const list = page.getByRole("listbox");
+	await expect(list.getByRole("option").first()).toBeVisible();
+	await expect(list.getByRole("option", { name: "Ninguno" })).toHaveCount(0);
+});
+
 test("Button: elegir un icono lo pinta y lo escribe en el código; «Ninguno» lo quita", async ({ page }) => {
 	const pg = await example(page, "/components/button/");
 	await choose(pg, "iconLeading", "Plus");
