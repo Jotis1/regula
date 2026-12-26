@@ -8,7 +8,7 @@ El campo no toca lo escrito sin permiso. Puede que «gmai.com» sea de verdad el
 
 ### D2. `Autocomplete`
 
-Se hace sobre el `ComboBox` de React Aria, como el `Select` con buscador, pero admite texto libre. Props: las de `Input`, más `options`, `value`, `onChange(texto)`, `onSelect(opción)` y `loading`. Con sugerencias de un servidor, la app cambia `options` según lo escrito; el campo no pide nada. La búsqueda no distingue mayúsculas ni tildes. Si no hay sugerencias, no se abre ninguna lista vacía.
+Se hace sobre el `ComboBox` de React Aria, como el `Select` con buscador, pero admite texto libre. Props: las de `Input`, más `options`, `value`, `onChange(texto)`, `onSelect(opción)` y `loading`. Con sugerencias de un servidor, la app cambia `options` según lo escrito y pone `filter={false}`; el campo no pide nada. La búsqueda no distingue mayúsculas ni tildes. Si no hay sugerencias, no se abre ninguna lista vacía.
 
 ### D3. Con `type="email"`
 

@@ -149,6 +149,7 @@ export const es = {
 	addAccount: "Añadir cuenta",
 	required: "obligatorio",
 	noData: "Sin dato",
+	didYouMean: (value: string) => `¿Querías decir ${value}?`,
 	upload: "Haz clic para subir",
 	orDrag: "o arrastra y suelta",
 	uploadComplete: "Completado",

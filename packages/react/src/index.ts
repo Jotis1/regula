@@ -39,6 +39,7 @@ export {
 	type AppStoreBadgeProps,
 	type AppStoreBadgeSize,
 } from "./components/AppStoreBadge.js";
+export { Autocomplete, type AutocompleteProps } from "./components/Autocomplete.js";
 export {
 	Avatar,
 	type AvatarBadge,
