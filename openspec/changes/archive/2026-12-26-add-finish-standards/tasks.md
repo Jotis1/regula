@@ -23,4 +23,4 @@
 ## 4. Cierre
 
 - [x] 4.1 Página con el antes y el después de cada componente que cambia de aspecto, para que la revise el dueño del repo
-- [ ] 4.2 Capturas aprobadas al día, changeset menor, todas las comprobaciones en verde, y archivar el cambio en la misma PR
+- [x] 4.2 Capturas aprobadas al día, changeset menor, todas las comprobaciones en verde, y archivar el cambio en la misma PR
