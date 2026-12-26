@@ -12,7 +12,7 @@ Usa la misma capa que `Modal`: el foco no sale, Escape cierra y el foco vuelve a
 
 ### D3. Zoom y paso
 
-- Un clic o doble toque alterna entre «cabe entera» y su tamaño real; ampliada, se arrastra. En táctil también se pellizca.
+- Un clic o doble toque alterna entre «cabe entera» y su tamaño real; ampliada, se arrastra. Con el teclado, un botón amplía y las flechas mueven. En táctil también se pellizca.
 - Flechas del teclado y botones para pasar de imagen, y deslizar el dedo cuando no está ampliada. Hay un contador, «2 de 5».
 - Con una sola imagen no hay flechas ni contador.
 

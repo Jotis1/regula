@@ -277,6 +277,12 @@ export { HelpIcon, type HelpIconProps } from "./components/HelpIcon.js";
 export { HoverCard, type HoverCardProps } from "./components/HoverCard.js";
 export { IconTile, type IconTileProps, type IconTileSize } from "./components/IconTile.js";
 export {
+	ImageViewer,
+	type ImageViewerImage,
+	type ImageViewerLabels,
+	type ImageViewerProps,
+} from "./components/ImageViewer.js";
+export {
 	InlineCTA,
 	type InlineCTAFeature,
 	type InlineCTAFile,
