@@ -25,7 +25,7 @@ const PLACES: Record<TileId, { x: number; y: number; w: number }> = {
 	check: { x: 25.5, y: -21, w: 14 },
 	input: { x: -39.5, y: -4, w: 15 },
 	badge: { x: -38.5, y: 3.5, w: 13 },
-	button: { x: 25, y: -4.5, w: 14.5 },
+	button: { x: 23.25, y: -3.5, w: 16.25 },
 	keys: { x: 26, y: 3.5, w: 12.5 },
 	slider: { x: -39, y: 11.5, w: 18 },
 	goal: { x: -18.5, y: 13, w: 17.5 },

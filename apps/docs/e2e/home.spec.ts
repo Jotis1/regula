@@ -160,6 +160,45 @@ test.describe("escritorio", () => {
 		await expect(toggle).not.toHaveCSS("filter", "none");
 	});
 
+	test("nothing sticks out of its card in a whole loop, the loading button included", async ({ page }) => {
+		await page.clock.install();
+		await page.goto("/");
+		await expect(page.locator("astro-island:not([ssr])").filter({ has: stage(page) })).toBeAttached();
+		const saving = tile(page, "button").locator('[aria-busy="true"]');
+		let saved = false;
+		// Half a second at a time: the button is loading for 700 ms of its step
+		for (let ms = 0; ms < 22_000; ms += 500) {
+			await page.clock.runFor(500);
+			saved ||= (await saving.count()) > 0;
+			const out = await stage(page).evaluate(async (el) => {
+				// What grows inside a card, not the pointer that travels between them
+				const inside = el
+					.getAnimations({ subtree: true })
+					.filter(
+						(a) =>
+							a.effect?.getComputedTiming().endTime !== Infinity &&
+							(a.effect as KeyframeEffect).target?.closest("[data-tile] *"),
+					);
+				await Promise.allSettled(inside.map((a) => a.finished));
+				return [...el.querySelectorAll<HTMLElement>("[data-tile]")].flatMap((card) => {
+					const box = card.getBoundingClientRect();
+					const { paddingLeft, paddingRight } = getComputedStyle(card);
+					return [...card.querySelectorAll("button, label, [role]")]
+						.map((x) => x.getBoundingClientRect())
+						.filter(
+							(x) =>
+								x.width > 1 &&
+								(x.left < box.left + Number.parseFloat(paddingLeft) - 1 ||
+									x.right > box.right - Number.parseFloat(paddingRight) + 1),
+						)
+						.map((x) => `${card.dataset.tile}: ${Math.round(x.width)} px`);
+				});
+			});
+			expect(out).toEqual([]);
+		}
+		expect(saved).toBe(true);
+	});
+
 	test("una tarjeta desenfocada se enfoca al pasar el ratón por encima", async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
 		await page.goto("/");
