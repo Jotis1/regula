@@ -48,8 +48,14 @@ for (const { name, watch, html, act } of CASES)
 	test(name, async ({ page }) => {
 		for (const bad of [true, false]) {
 			await page.setContent(html(bad));
-			const found = jumps(await record(page, watch, () => page.evaluate(act)));
-			if (bad) expect(found).not.toEqual([]);
-			else expect(found).toEqual([]);
+			const rec = await record(page, watch, () => page.evaluate(act));
+			if (bad) expect(jumps(rec)).not.toEqual([]);
+			else expect(jumps(rec)).toEqual([]);
 		}
 	});
+
+test("a mark that vanishes is still caught with the 60 ms of the choices", async ({ page }) => {
+	const { watch, html, act } = CASES[1] as (typeof CASES)[number];
+	await page.setContent(html(true));
+	expect(jumps(await record(page, watch, () => page.evaluate(act)), 60)).not.toEqual([]);
+});

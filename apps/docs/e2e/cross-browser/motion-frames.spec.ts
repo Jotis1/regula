@@ -130,7 +130,8 @@ test("choices: marks grow or draw, fade whole and leave the text in place", asyn
 				label?.querySelector("span:has(> svg:only-child)")?.setAttribute("data-mark", "");
 			}, `Casilla ${size}`);
 			const rec = await record(page, "[data-mark]", () => row.click());
-			expect(jumps(rec), mark).toEqual([]);
+			// The mark shows in 60 ms, while the stroke is drawn
+			expect(jumps(rec, 60), mark).toEqual([]);
 			expect(steps(rec, "o"), mark).toBeGreaterThan(1);
 		}
 		await expect(box).not.toBeChecked();
