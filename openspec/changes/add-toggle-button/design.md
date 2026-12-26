@@ -8,7 +8,7 @@
 
 ### D2. Props de `ToggleButton`
 
-`selected`, `defaultSelected`, `onChange(selected)`, `iconLeading`, `iconOnly` con `label` obligatorio, `size` (`sm` y `md`) y `disabled`. Pulsado lleva `aria-pressed` y el mismo fondo que un elegido de `ButtonGroup`. El nombre no cambia al pulsarlo: «Negrita» es siempre «Negrita», y el estado lo dice `aria-pressed`.
+`selected`, `defaultSelected`, `onChange(selected)`, `iconLeading`, `iconOnly` con `label` obligatorio, `size` (`sm` y `md`), `hierarchy` (`secondary` y `tertiary`, sin fondo, para barras) y `disabled`. Pulsado lleva `aria-pressed` y el mismo fondo que un elegido de `ButtonGroup`. El nombre no cambia al pulsarlo: «Negrita» es siempre «Negrita», y el estado lo dice `aria-pressed`.
 
 ### D3. `ButtonGroup` con varias
 

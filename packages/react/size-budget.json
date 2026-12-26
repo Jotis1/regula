@@ -130,6 +130,7 @@
 	"Textarea": 18944,
 	"ToastProvider": 22016,
 	"Toggle": 28160,
+	"ToggleButton": 11776,
 	"TokenSwatch": 16384,
 	"Tooltip": 28672,
 	"TransparencyGrid": 11264,

@@ -513,6 +513,7 @@ export {
 	useToast,
 } from "./components/ToastProvider.js";
 export { Toggle, type ToggleProps } from "./components/Toggle.js";
+export { ToggleButton, type ToggleButtonProps } from "./components/ToggleButton.js";
 export {
 	TokenSwatch,
 	type TokenSwatchLayout,
