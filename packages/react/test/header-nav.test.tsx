@@ -246,6 +246,16 @@ describe("HeaderNav (menú móvil)", () => {
 		expect(within(panel).getByText("Olivia Rhye")).toBeTruthy();
 	});
 
+	it("los iconos del panel miden 20 px, en las secciones y en el pie (ICN-002)", async () => {
+		renderMobile();
+		await userEvent.click(openButton());
+		const panel = await screen.findByRole("dialog");
+		for (const name of ["Inicio", "Ajustes"])
+			expect(
+				within(panel).getByRole("link", { name }).querySelector("svg")?.getAttribute("width"),
+			).toBe("20");
+	});
+
 	it("el foco queda atrapado en el panel y Escape lo cierra devolviendo el foco al botón", async () => {
 		renderMobile();
 		const button = openButton();

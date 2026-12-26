@@ -147,7 +147,7 @@ function MobileSection({ item, onNavigate }: { item: HeaderNavItem; onNavigate: 
 	const [open, setOpen] = useState(Boolean(item.current && item.children?.length));
 	const content = (
 		<>
-			{item.icon ? iconSlot(item.icon, 24) : null}
+			{item.icon ? iconSlot(item.icon, 20) : null}
 			{item.label}
 			{item.badge != null ? (
 				<Badge size="sm" color="gray" className="ml-auto">
@@ -189,7 +189,7 @@ function MobileSection({ item, onNavigate }: { item: HeaderNavItem; onNavigate: 
 							href={child.href}
 							aria-current={child.current ? "page" : undefined}
 							onClick={onNavigate}
-							className={cx(MOBILE_ITEM, MOBILE_LINK, "pl-12")}
+							className={cx(MOBILE_ITEM, MOBILE_LINK, "pl-11")}
 						>
 							{child.label}
 						</a>
@@ -347,7 +347,7 @@ export function HeaderNav({
 													onClick={close}
 													className={cx(MOBILE_ITEM, MOBILE_LINK)}
 												>
-													{item.icon ? iconSlot(item.icon, 24) : null}
+													{item.icon ? iconSlot(item.icon, 20) : null}
 													{item.label}
 													{item.badge != null ? (
 														<span className="ml-auto">{item.badge}</span>

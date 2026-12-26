@@ -28,7 +28,7 @@ astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=
 
 **Diseño adaptable.** Con `responsive`, por debajo de `lg` se pinta una barra de 56 px con la marca y un botón de menú que abre la navegación a ancho completo (`defaultMenuOpen` la deja abierta); el segundo panel pasa debajo del primero. Sin `responsive`, el ancho es el fijo de siempre.
 
-**Visual.** Ítems `text-md-semibold` en `text-secondary`, icono 24px `fg-quaternary`; activo `bg-secondary_hover`. Fondo `bg-primary` y línea derecha `border-secondary`; los tipos de secciones y `slim` van en tarjeta con filo y `rounded-2xl`.
+**Visual.** Ítems `text-md-semibold` en `text-secondary`, icono de 20 px en `fg-quaternary` (24 px en `slim`, donde va solo). El Figma lleva 24 px en todos: aquí manda `ICN-002`; activo `bg-secondary_hover`. Fondo `bg-primary` y línea derecha `border-secondary`; los tipos de secciones y `slim` van en tarjeta con filo y `rounded-2xl`.
 
 **Accesibilidad.** Es un `<nav>` llamado "Principal"; el ítem `active` lleva `aria-current="page"`. Un ítem sin `href` se pinta como texto, no como enlace a `#`. Un elemento con `children` es un botón con `aria-expanded` y `aria-controls`: Enter o Espacio lo abren y cierran, y cerrado su submenú no está en el árbol de accesibilidad. Con `disclosure="native"` el elemento es el `<summary>` de un `<details>`, sin `aria-expanded` ni `aria-controls`: el navegador anuncia su estado por sí solo, y Enter o Espacio lo abren y cierran igual. En `slim` el nombre de cada icono es texto oculto y además sale en el tooltip al enfocar. Cada grupo de `sections` es una lista con el nombre de su título.
 
