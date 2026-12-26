@@ -98,8 +98,11 @@ const STEP = 80;
 const DOUBLE_TAP = 300;
 
 interface View {
+	/** 1 is the image fitted to the screen. */
 	scale: number;
+	/** Pixels to the right of the center. */
 	x: number;
+	/** Pixels below the center. */
 	y: number;
 }
 const FIT: View = { scale: 1, x: 0, y: 0 };

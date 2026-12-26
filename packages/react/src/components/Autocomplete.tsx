@@ -59,7 +59,9 @@ export interface AutocompleteProps extends FieldProps {
 	name?: string;
 	/** What the browser can fill in. With `type="email"`, `email`. */
 	autoComplete?: string;
+	/** Off: it cannot be written in, and it is not sent. */
 	disabled?: boolean;
+	/** `id` of the text field. If missing, one is made. */
 	id?: string;
 	/** Name of the field when it has no visible `label`. */
 	"aria-label"?: string;
