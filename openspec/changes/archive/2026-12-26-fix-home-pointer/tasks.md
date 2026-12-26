@@ -13,5 +13,5 @@
 
 ## 3. Cierre
 
-- [ ] 3.1 Peso de la portada antes y después, y Lighthouse en verde
-- [ ] 3.2 Comprobaciones en verde y los cuatro cambios archivados en la misma PR
+- [x] 3.1 Peso de la portada antes y después, y Lighthouse en verde
+- [x] 3.2 Comprobaciones en verde y los cuatro cambios archivados en la misma PR

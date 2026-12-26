@@ -10,4 +10,4 @@
 
 ## 3. Cierre
 
-- [ ] 3.1 Comprobaciones en verde y cambio archivado en la misma PR que `hide-none-on-required-props`
+- [x] 3.1 Comprobaciones en verde y cambio archivado en la misma PR que `hide-none-on-required-props`

@@ -8,4 +8,4 @@
 ## 2. Cierre
 
 - [x] 2.1 Elegir «Ninguno» en todos los controles que lo sigan ofreciendo y ver que ningún ejemplo desaparece
-- [ ] 2.2 Changeset vacío si `VER-002` lo pide, comprobaciones en verde y cambio archivado en la misma PR
+- [x] 2.2 Changeset vacío si `VER-002` lo pide, comprobaciones en verde y cambio archivado en la misma PR

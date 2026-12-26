@@ -653,7 +653,7 @@ La página de un área con referencia SHALL enseñarla después de sus normas, y
 - **THEN** tras las normas aparece el explorador de tokens, y el índice lleva a él
 
 ### Requirement: Componentes vivos en la portada
-Alrededor del titular de la portada SHALL haber al menos diez tarjetas con componentes reales de `@jotis-me/react`, desenfocadas, y al menos dos SHALL ser del directo. Un puntero de muestra SHALL ir de una a otra usando su componente, y la tarjeta en uso SHALL verse nítida mientras dura. Las tarjetas no SHALL desplazarse. Lo que hace el puntero SHALL NOT anunciarse a un lector de pantalla ni recibir el foco del teclado.
+Alrededor del titular de la portada SHALL haber al menos diez tarjetas con componentes reales de `@jotis-me/react`, desenfocadas, y al menos una SHALL ser del directo. Un puntero de muestra SHALL ir de una a otra usando su componente, y la tarjeta en uso SHALL verse nítida mientras dura. Las tarjetas no SHALL desplazarse. Lo que hace el puntero SHALL NOT anunciarse a un lector de pantalla ni recibir el foco del teclado.
 
 #### Scenario: El puntero usa un componente
 - **WHEN** el puntero de muestra llega a la tarjeta del interruptor
@@ -715,3 +715,32 @@ El ejemplo interactivo SHALL dar al componente todo el ancho del lienzo, sin mar
 #### Scenario: Componente nuevo
 - **WHEN** se añade al catálogo un componente que se queda sin ancho o se sale del lienzo en su ejemplo
 - **THEN** un test falla y dice cuál
+
+### Requirement: Quitar el contenido de una prop en el ejemplo interactivo
+El control de un icono o de un contenido SHALL ofrecer «Ninguno» solo si su prop es opcional. Una prop obligatoria SHALL tener siempre un valor, y así ninguna elección deja el ejemplo vacío ni roto.
+
+#### Scenario: Contenido obligatorio
+- **WHEN** en el ejemplo de `ContextMenu` se abre el control de `items`, que es obligatoria
+- **THEN** ofrece los contenidos preparados y no «Ninguno»
+
+#### Scenario: Contenido opcional
+- **WHEN** en el ejemplo de `Button` se abre el control de `iconLeading`, que es opcional
+- **THEN** ofrece «Ninguno» y, al elegirlo, el botón se queda sin icono
+
+### Requirement: Las tarjetas de la portada contienen su componente
+Mientras se anima la portada, cada componente SHALL quedar dentro del margen interior de su tarjeta, también en sus estados más anchos.
+
+#### Scenario: Guardar mientras carga
+- **WHEN** el puntero de muestra pulsa «Guardar» y el botón enseña su indicador de carga
+- **THEN** el botón cabe dentro del margen de la tarjeta, y la tarjeta no cambia de tamaño
+
+### Requirement: El puntero de la portada pulsa lo que cambia
+El puntero de muestra SHALL visitar solo componentes que se pueden usar, y su punta SHALL caer en el control que cambia. Lo demás SHALL cambiar como resultado de una acción, con su tarjeta nítida a la vez.
+
+#### Scenario: El puntero acierta
+- **WHEN** el puntero de muestra usa la tarjeta de «Cancelar» y «Guardar»
+- **THEN** su punta está sobre «Guardar» y es ese botón el que carga
+
+#### Scenario: Una acción con resultado
+- **WHEN** «Guardar» termina de cargar
+- **THEN** la etiqueta de «Alquiler» pasa a «Pagado» y su tarjeta se ve nítida, sin que el puntero vaya a ella
