@@ -55,3 +55,23 @@ test("el botón detrás del campo se alcanza con Tab", async ({ page }) => {
 	await page.keyboard.press("Tab");
 	await expect(page.getByRole("button", { name: "Copiar" })).toBeFocused();
 });
+
+test("the border stays above a button that touches it, hovered and focused", async ({ page }) => {
+	for (const [slug, name] of [
+		["number-input", "Sumar"],
+		["calendar-view", "Mes siguiente"],
+	] as const) {
+		await page.goto(`/components/${slug}/`);
+		const button = page.locator("main").getByRole("button", { name }).first();
+		await button.click(); // leaves the pointer on the button
+		const frame = button.locator("xpath=..");
+		const shadows = () =>
+			frame.evaluate((el) => [
+				getComputedStyle(el).boxShadow,
+				getComputedStyle(el, "::after").boxShadow,
+			]);
+		const [own, above] = await shadows();
+		expect(own, slug).toContain("inset");
+		expect(above, slug).toBe(own);
+	}
+});

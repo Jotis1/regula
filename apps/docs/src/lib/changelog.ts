@@ -2,6 +2,9 @@
 // junta las versiones. Los tres paquetes comparten versión (`fixed`), así que cada versión sale una vez, con las
 // entradas de todos. Sin CHANGELOG (aún no se ha publicado nada) no hay versiones y la página muestra un estado vacío.
 
+import { catalogComponents, slugOf } from "./catalog";
+import { inline } from "./inline";
+
 export type ChangeKind = "major" | "minor" | "patch";
 
 export interface ChangeEntry {
@@ -14,6 +17,8 @@ export interface ChangeEntry {
 
 export interface ChangelogVersion {
 	version: string;
+	/** The packages published with it. */
+	pkgs: string[];
 	entries: ChangeEntry[];
 }
 
@@ -70,30 +75,50 @@ export function parseChangelog(markdown: string): { pkg: string; versions: Chang
 			} else if (current) current.push(line);
 		}
 		flush();
-		versions.push({ version: heading.trim(), entries });
+		versions.push({ version: heading.trim(), pkgs: [pkg], entries });
 	}
 	return { pkg, versions };
 }
 
 /** Une los CHANGELOG de varios paquetes: cada versión una vez, de la más nueva a la más antigua. */
 export function mergeChangelogs(markdowns: string[]): ChangelogVersion[] {
-	const byVersion = new Map<string, ChangeEntry[]>();
+	const byVersion = new Map<string, Omit<ChangelogVersion, "version">>();
 	for (const md of markdowns)
-		for (const { version, entries } of parseChangelog(md).versions) {
+		for (const { version, pkgs, entries } of parseChangelog(md).versions) {
 			// La misma entrada en varios paquetes (un changeset que los toca a todos) se muestra una sola vez
-			const list = byVersion.get(version) ?? [];
+			const known = byVersion.get(version) ?? { pkgs: [], entries: [] };
+			const list = known.entries;
+			known.pkgs.push(...pkgs);
 			for (const e of entries) {
 				const same = list.find((o) => o.text === e.text && o.kind === e.kind);
 				if (same) same.pkgs.push(...e.pkgs.filter((p) => !same.pkgs.includes(p)));
 				else list.push(e);
 			}
-			byVersion.set(version, list);
+			byVersion.set(version, known);
 		}
 	return [...byVersion]
-		.map(([version, entries]) => ({ version, entries }))
+		.map(([version, rest]) => ({ version, ...rest }))
 		.filter((v) => v.entries.length > 0)
 		.sort((a, b) => compare(a.version, b.version));
 }
+
+/** The name a package had on npm in a version: `assets` was called `icons` until 0.7.0. */
+export const npmName = (pkg: string, version: string): string =>
+	pkg === "@jotis-me/assets" && compare(version, "0.8.0") > 0 ? "@jotis-me/icons" : pkg;
+
+/** The page of a published version on npm. */
+export const npmUrl = (pkg: string, version: string): string =>
+	`https://www.npmjs.com/package/${npmName(pkg, version)}/v/${version}`;
+
+const COMPONENTS = new Set(catalogComponents());
+
+/** The text of an entry as HTML, with each component of the catalogue linked to its page (`Select`, `Select type="tags"`). */
+export const changeHtml = (text: string): string =>
+	inline(text).replace(/<code [^>]*>([A-Z]\w*)(?: [^<]*)?<\/code>/g, (code, name: string) =>
+		COMPONENTS.has(name)
+			? `<a href="/components/${slugOf(name)}/" class="rounded-sm underline decoration-fg-quaternary underline-offset-4 outline-none hover:decoration-fg-brand-primary focus-visible:shadow-focus-ring">${code}</a>`
+			: code,
+	);
 
 /** Un elemento de lista, con sus sublistas si las lleva. */
 export interface ChangeItem {

@@ -1,14 +1,20 @@
 ---
 // Historial de cambios (design §10): las versiones salen de los CHANGELOG.md de los paquetes en el build. Con los tres
 // paquetes en `fixed` comparten versión, así que cada una aparece una vez. Sin versiones publicadas, un estado vacío.
-import { EmptyState, PageHeader } from "@jotis-me/react";
+import { Button, EmptyState, PageHeader } from "@jotis-me/react";
 import { Clock } from "@untitledui/icons";
 import ChangeList from "../components/ChangeList.astro";
 import ChangeTable from "../components/ChangeTable.astro";
 import SectionTitle from "../components/SectionTitle.astro";
 import Base from "../layouts/Base.astro";
-import { type ChangeKind, changeBlocks, mergeChangelogs } from "../lib/changelog";
-import { inline } from "../lib/inline";
+import {
+	type ChangeKind,
+	changeBlocks,
+	changeHtml,
+	mergeChangelogs,
+	npmName,
+	npmUrl,
+} from "../lib/changelog";
 
 // Fuera del grafo de la web si no existen: `glob` devuelve `{}` y la página enseña el estado vacío
 const files = import.meta.glob<string>("../../../../packages/*/CHANGELOG.md", {
@@ -24,8 +30,8 @@ const KINDS: Record<ChangeKind, string> = {
 	patch: "Arreglos",
 };
 const ORDER: ChangeKind[] = ["major", "minor", "patch"];
-const short = (pkgs: string[]) =>
-	pkgs.length >= 3 ? "" : pkgs.map((p) => p.replace("@jotis-me/", "")).join(", ");
+const nameOf = (pkg: string) => pkg.replace("@jotis-me/", "");
+const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join(", "));
 ---
 
 <Base
@@ -33,10 +39,10 @@ const short = (pkgs: string[]) =>
 	description="Qué ha cambiado en cada versión de @jotis-me/react, @jotis-me/tokens y @jotis-me/assets."
 >
 	<div class="flex flex-col gap-10">
-		<PageHeader title="Historial de cambios" breadcrumbs={[{ label: "Historial de cambios" }]} divider={false}>
+		<PageHeader title="Historial de cambios" breadcrumbs={[{ label: "Empezar", href: "/" }, { label: "Historial de cambios" }]} divider={false}>
 			<Fragment slot="description">
 				Qué ha cambiado en cada versión. Los tres paquetes (<code class="font-mono">@jotis-me/react</code>,
-				<code class="font-mono">tokens</code> e <code class="font-mono">icons</code>) comparten número de versión.
+				<code class="font-mono">tokens</code> e <code class="font-mono">assets</code>) comparten número de versión.
 			</Fragment>
 		</PageHeader>
 	<article class="flex max-w-paragraph flex-col gap-14">
@@ -50,7 +56,17 @@ const short = (pkgs: string[]) =>
 			) : (
 				versions.map((v) => (
 					<section aria-labelledby={`v${v.version}`} class="flex flex-col gap-6" data-version={v.version}>
-						<SectionTitle id={`v${v.version}`} title={v.version} />
+						<div class="flex flex-col gap-3">
+							<SectionTitle id={`v${v.version}`} title={v.version} />
+							<p class="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-tertiary" data-packages>
+								En npm:
+								{v.pkgs.map((pkg) => (
+									<Button hierarchy="link-gray" size="sm" href={npmUrl(pkg, v.version)}>
+										{nameOf(npmName(pkg, v.version))}
+									</Button>
+								))}
+							</p>
+						</div>
 						{ORDER.filter((kind) => v.entries.some((e) => e.kind === kind)).map((kind) => (
 							<section>
 								<h3 class="mb-3 text-md font-semibold text-primary">{KINDS[kind]}</h3>
@@ -61,7 +77,7 @@ const short = (pkgs: string[]) =>
 											<li class="flex flex-col gap-2 text-md text-secondary">
 												{changeBlocks(e.text).map((b) =>
 													b.type === "p" ? (
-														<p set:html={inline(b.text)} />
+														<p set:html={changeHtml(b.text)} />
 													) : b.type === "ul" ? (
 														<ChangeList items={b.items} />
 													) : (

@@ -116,6 +116,11 @@ describe("playground", () => {
 			const pg = playgroundOf(name, rowsOf(name, source), { interactive, dark: false });
 			if (!pg) continue;
 			count++;
+			// The panel does not offer to remove a required prop, so it has to start with a value
+			const start = initialState(pg);
+			for (const c of pg.controls)
+				if ((c.kind === "icon" || c.kind === "content") && c.required)
+					expect(start[c.prop], `${name}.${c.prop}`).toBeDefined();
 			// Being open has no control: passing it would leave the example stuck, open or closed
 			expect(
 				pg.controls.filter((c) => /^(is|default)?open$/i.test(c.prop)),

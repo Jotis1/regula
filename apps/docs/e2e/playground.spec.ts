@@ -125,7 +125,7 @@ test("el código copiado del playground es el que se ve e importa de @jotis-me/r
 		.toBe('import { Badge } from "@jotis-me/react";\n\n<Badge type="modern">Pagado</Badge>');
 });
 
-test("tres zonas: la cabecera arriba, el lienzo y el código a la izquierda y el inspector, de 368 px, a la derecha", async ({
+test("tres zonas: la cabecera arriba, el lienzo y el código a la izquierda y el inspector, de 320 px, a la derecha", async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
@@ -149,9 +149,9 @@ test("tres zonas: la cabecera arriba, el lienzo y el código a la izquierda y el
 	expect(preview.y + preview.height).toBeLessThanOrEqual(strip.y + 1);
 	expect(strip.y + strip.height).toBeLessThanOrEqual(snippet.y + 1);
 	await expect(changes(pg)).toHaveText("Todo como viene de fábrica. Toca algo, que para eso está.");
-	// A la derecha, el inspector: 368 px, pegado al lienzo y con su propio desplazamiento
+	// A la derecha, el inspector: 320 px, pegado al lienzo y con su propio desplazamiento
 	const column = await pg.locator("[data-playground-controls]").locator("xpath=..").boundingBox();
-	expect(Math.round(column?.width ?? 0)).toBe(368);
+	expect(Math.round(column?.width ?? 0)).toBe(320);
 	expect(inspector.x).toBeGreaterThanOrEqual(preview.x + preview.width);
 	expect(Math.abs(inspector.y - preview.y)).toBeLessThanOrEqual(1);
 	await expect(pg.locator("[data-playground-controls]")).toHaveCSS("overflow-y", "auto");
@@ -459,6 +459,15 @@ test("BackgroundPattern: el patrón llena su marco y cambia con los controles", 
 	await choose(pg, "pattern", "circles");
 	await expect.poll(() => preview.locator("svg").innerHTML()).not.toBe(before);
 	await expect(pg.locator("pre")).toContainText('pattern="circles"');
+});
+
+test("ContextMenu: `items` is required, so its control does not offer to remove it", async ({ page }) => {
+	const pg = await example(page, "/components/context-menu/");
+	const el = await control(pg, "items");
+	await el.locator('button:not([aria-label^="Restablecer"])').click();
+	const list = page.getByRole("listbox");
+	await expect(list.getByRole("option").first()).toBeVisible();
+	await expect(list.getByRole("option", { name: "Ninguno" })).toHaveCount(0);
 });
 
 test("Button: elegir un icono lo pinta y lo escribe en el código; «Ninguno» lo quita", async ({ page }) => {

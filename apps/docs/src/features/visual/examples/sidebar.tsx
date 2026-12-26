@@ -7,7 +7,6 @@ import {
 	AvatarGroup,
 	Badge,
 	Button,
-	ButtonUtility,
 	FeaturedIcon,
 	Input,
 	ProgressBar,
@@ -175,7 +174,7 @@ function FeaturedCards() {
 			>
 				<div className="flex items-center gap-1">
 					<Input size="sm" readOnly value="jotis.me/4060020" aria-label="Tu enlace" />
-					<ButtonUtility icon={Copy01} label="Copiar enlace" />
+					<Button hierarchy="secondary" size="sm" iconOnly={Copy01} label="Copiar enlace" />
 				</div>
 			</SidebarCards.Notice>
 			<SidebarCards.Notice outline>

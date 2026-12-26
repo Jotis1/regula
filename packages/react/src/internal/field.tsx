@@ -30,6 +30,10 @@ const CONTROL_SIZE: Record<FieldSize, string> = {
 	lg: "min-h-11",
 };
 
+/** Paints the frame's own border again above its children: a solid background inside would cover it. */
+export const borderOnTop =
+	"relative isolate overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:[box-shadow:inherit] after:content-['']";
+
 /** Relleno del marco, o de cada tramo en los campos partidos (texto delante, desplegables, contador). */
 export const fieldPadding = (size: FieldSize = "md") =>
 	size === "lg" ? "gap-2 px-3.5 py-2.5" : "gap-2 px-3 py-2";
@@ -64,7 +68,7 @@ export const controlClasses = (
 ) =>
 	cx(
 		CONTROL,
-		flush ? "overflow-hidden" : fieldPadding(size),
+		flush ? borderOnTop : fieldPadding(size),
 		size && CONTROL_SIZE[size],
 		error && CONTROL_ERROR,
 		disabled && "opacity-50",

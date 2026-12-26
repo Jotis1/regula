@@ -854,7 +854,7 @@ export function SlideoutOrderSummaryExample() {
 				/>
 				<div className="flex items-end gap-3">
 					<Input label="Código de descuento" defaultValue="AMIGOS" className="flex-1" />
-					<ButtonUtility icon={Copy01} label="Copiar el código" />
+					<Button hierarchy="secondary" iconOnly={Copy01} label="Copiar el código" />
 				</div>
 				<ContentDivider />
 				<dl className="m-0 grid grid-cols-[1fr_auto] gap-3 text-sm">

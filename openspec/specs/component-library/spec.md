@@ -1545,7 +1545,7 @@ Sin `actions`, `Modal` SHALL dejar bajo su contenido el mismo margen que a los l
 - **THEN** la lista se ve entera, aunque la tabla recorte su contenido
 
 ### Requirement: Bordes a la vista
-Un fondo interior MUST NOT tapar el borde de `Table` ni de `MessageInput`.
+Un fondo interior MUST NOT tapar el borde de `Table`, de `MessageInput`, de los campos de formulario ni de los botones de cambiar de mes de `CalendarView`, tampoco al pasar el cursor.
 
 #### Scenario: Cabecera de la tabla
 - **WHEN** se pinta un `Table`
@@ -1554,6 +1554,14 @@ Un fondo interior MUST NOT tapar el borde de `Table` ni de `MessageInput`.
 #### Scenario: Mensaje avanzado en foco
 - **WHEN** el campo de un `MessageInput` con `variant="advanced"` recibe el foco
 - **THEN** un único borde de marca rodea la caja entera, también la barra de abajo
+
+#### Scenario: Botón pegado al campo
+- **WHEN** se pulsa el `trailingButton` de un `Input`, o el botón de sumar de un `NumberInput`, y el cursor sigue encima
+- **THEN** el borde de foco rodea el campo entero, también por el lado del botón
+
+#### Scenario: Cambiar de mes
+- **WHEN** el cursor está sobre «Mes siguiente» en `CalendarView`
+- **THEN** el borde del grupo se ve sin cortes
 
 ### Requirement: Banner y Pagination en poco espacio
 `Banner` y `Pagination` SHALL adaptarse al ancho de su contenedor, no al de la ventana, sin montar ni cortar su contenido.

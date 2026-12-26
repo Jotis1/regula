@@ -22,11 +22,11 @@ export function componentReadme(name: string): string {
 	return `${description}\n\n${source.slice(front[0].length).trim()}\n`;
 }
 
-/** Grupo de la tarjeta: el de la navegación de la web (los de Stream, con su prefijo, como en la guía). */
+/** Grupo de la tarjeta: el de la navegación de la web. */
 export function groupLabel(name: string): string {
 	const group = COMPONENT_GROUPS.find((g) => g.components.includes(name));
 	if (!group) throw new Error(`${name} no está en ningún grupo del catálogo`);
-	return group.stream ? `Stream - ${group.label}` : group.label;
+	return group.label;
 }
 
 /**

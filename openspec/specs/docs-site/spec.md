@@ -362,7 +362,7 @@ La web SHALL tener en `/components/` un índice de todos los componentes del cat
 
 #### Scenario: Mapa de grupos
 - **WHEN** se abre `/components/`
-- **THEN** antes de las cards hay un enlace por cada uno de los 16 grupos, con su frase y su recuento, que lleva al grupo
+- **THEN** antes de las cards hay un enlace por cada uno de los 13 grupos, con su frase y su recuento, que lleva al grupo
 
 ### Requirement: Historial de cambios
 La web SHALL tener en `/changelog/` el historial de versiones de los paquetes, generado de sus CHANGELOG en el build. El texto de cada entrada SHALL pintarse con su formato: párrafos, listas a cualquier profundidad (también las que van dentro de una entrada o empiezan en su primera línea), tablas, negrita, también con código dentro, y código en línea. MUST NOT quedar a la vista guiones, barras ni asteriscos del Markdown.
@@ -653,7 +653,7 @@ La página de un área con referencia SHALL enseñarla después de sus normas, y
 - **THEN** tras las normas aparece el explorador de tokens, y el índice lleva a él
 
 ### Requirement: Componentes vivos en la portada
-Alrededor del titular de la portada SHALL haber al menos diez tarjetas con componentes reales de `@jotis-me/react`, desenfocadas, y al menos dos SHALL ser del directo. Un puntero de muestra SHALL ir de una a otra usando su componente, y la tarjeta en uso SHALL verse nítida mientras dura. Las tarjetas no SHALL desplazarse. Lo que hace el puntero SHALL NOT anunciarse a un lector de pantalla ni recibir el foco del teclado.
+Alrededor del titular de la portada SHALL haber al menos diez tarjetas con componentes reales de `@jotis-me/react`, desenfocadas, y al menos una SHALL ser del directo. Un puntero de muestra SHALL ir de una a otra usando su componente, y la tarjeta en uso SHALL verse nítida mientras dura. Las tarjetas no SHALL desplazarse. Lo que hace el puntero SHALL NOT anunciarse a un lector de pantalla ni recibir el foco del teclado.
 
 #### Scenario: El puntero usa un componente
 - **WHEN** el puntero de muestra llega a la tarjeta del interruptor
@@ -715,3 +715,105 @@ El ejemplo interactivo SHALL dar al componente todo el ancho del lienzo, sin mar
 #### Scenario: Componente nuevo
 - **WHEN** se añade al catálogo un componente que se queda sin ancho o se sale del lienzo en su ejemplo
 - **THEN** un test falla y dice cuál
+
+### Requirement: Quitar el contenido de una prop en el ejemplo interactivo
+El control de un icono o de un contenido SHALL ofrecer «Ninguno» solo si su prop es opcional. Una prop obligatoria SHALL tener siempre un valor, y así ninguna elección deja el ejemplo vacío ni roto.
+
+#### Scenario: Contenido obligatorio
+- **WHEN** en el ejemplo de `ContextMenu` se abre el control de `items`, que es obligatoria
+- **THEN** ofrece los contenidos preparados y no «Ninguno»
+
+#### Scenario: Contenido opcional
+- **WHEN** en el ejemplo de `Button` se abre el control de `iconLeading`, que es opcional
+- **THEN** ofrece «Ninguno» y, al elegirlo, el botón se queda sin icono
+
+### Requirement: Las tarjetas de la portada contienen su componente
+Mientras se anima la portada, cada componente SHALL quedar dentro del margen interior de su tarjeta, también en sus estados más anchos.
+
+#### Scenario: Guardar mientras carga
+- **WHEN** el puntero de muestra pulsa «Guardar» y el botón enseña su indicador de carga
+- **THEN** el botón cabe dentro del margen de la tarjeta, y la tarjeta no cambia de tamaño
+
+### Requirement: El puntero de la portada pulsa lo que cambia
+El puntero de muestra SHALL visitar solo componentes que se pueden usar, y su punta SHALL caer en el control que cambia. Lo demás SHALL cambiar como resultado de una acción, con su tarjeta nítida a la vez.
+
+#### Scenario: El puntero acierta
+- **WHEN** el puntero de muestra usa la tarjeta de «Cancelar» y «Guardar»
+- **THEN** su punta está sobre «Guardar» y es ese botón el que carga
+
+#### Scenario: Una acción con resultado
+- **WHEN** «Guardar» termina de cargar
+- **THEN** la etiqueta de «Alquiler» pasa a «Pagado» y su tarjeta se ve nítida, sin que el puntero vaya a ella
+
+### Requirement: Un solo grupo para el directo
+El catálogo SHALL reunir todas las piezas del directo en un único grupo llamado «Stream», el último de la lista, y sus componentes SHALL pintarse siempre en oscuro.
+
+#### Scenario: Navegación lateral
+- **WHEN** se abre la página de `StreamAlert`
+- **THEN** la navegación lateral enseña un solo grupo «Stream», abierto, con las 16 piezas
+
+#### Scenario: Enlace antiguo
+- **WHEN** alguien abre `/components/#stream-overlay`
+- **THEN** la página lleva al grupo «Stream»
+
+### Requirement: El historial enlaza lo que nombra
+En `/changelog/`, el nombre de un componente del catálogo SHALL ser un enlace a su página, y cada versión SHALL enseñar los paquetes que se actualizan con un enlace a esa versión en npm.
+
+#### Scenario: Componente nombrado
+- **WHEN** una entrada dice «`Select`: ...»
+- **THEN** `Select` lleva a `/components/select/`
+
+#### Scenario: Código que no es un componente
+- **WHEN** una entrada nombra `formData.getAll("x")`
+- **THEN** se pinta como código, sin enlace
+
+#### Scenario: Paquetes de la versión
+- **WHEN** se mira la versión 0.19.0
+- **THEN** están `react`, `tokens` y `assets`, y cada uno lleva a su 0.19.0 en npm
+
+### Requirement: El historial está en Empezar
+El historial de cambios SHALL ser una página de la sección Empezar, en la cabecera y en la navegación lateral.
+
+#### Scenario: Abrir el historial
+- **WHEN** se abre `/changelog/`
+- **THEN** la cabecera marca Empezar y el lateral marca «Historial de cambios»
+
+### Requirement: Iconos en el primer nivel de la navegación
+Cada opción del primer nivel de la navegación lateral SHALL llevar un icono propio, distinto de los demás de su lista. Los componentes de dentro de un grupo no SHALL llevarlo.
+
+#### Scenario: Grupos de componentes
+- **WHEN** se abre `/components/button/`
+- **THEN** cada grupo del lateral tiene su icono, y `Button`, dentro de «Acciones», no
+
+### Requirement: Cambio de página sin saltos
+Al abrir una página, la navegación lateral MUST NOT moverse después del primer pintado, y su filtro SHALL verse desde ese momento si el navegador tiene JavaScript. En los navegadores que permiten esperar, el primer pintado SHALL incluir ya el contenido y el índice «En esta página».
+
+#### Scenario: De un componente a otro
+- **WHEN** se pulsa un componente en la navegación lateral
+- **THEN** el filtro no desaparece y el menú no sube ni baja
+
+#### Scenario: Página que llega a trozos
+- **WHEN** el HTML llega despacio en Chrome
+- **THEN** la página anterior sigue a la vista hasta que la nueva puede pintarse con su contenido y su índice
+
+#### Scenario: Sin JavaScript
+- **WHEN** se abre la web sin JavaScript
+- **THEN** el filtro no se ve, porque no funcionaría
+
+### Requirement: Grupos del lateral en una línea
+En la navegación lateral de escritorio, el nombre de cada grupo SHALL caber en una línea, también cuando la barra de desplazamiento ocupa sitio.
+
+#### Scenario: Grupo de nombre largo
+- **WHEN** se abre una página de componente en Windows
+- **THEN** «Etiquetas e identidad» ocupa una línea, con su icono, su cifra y su flecha
+
+### Requirement: Las tarjetas de la portada no dejan huecos de sobra
+En la portada, la tarjeta de los botones SHALL medir lo que mide su contenido y no cambiar de ancho mientras «Guardar» carga. La tarjeta del slider SHALL dejar el mismo margen por encima del mando que por debajo del número.
+
+#### Scenario: Guardar cambia a cargando
+- **WHEN** el puntero de muestra pulsa «Guardar»
+- **THEN** el botón y su tarjeta miden lo mismo que antes de pulsarlo
+
+#### Scenario: Slider en reposo
+- **WHEN** se mira la tarjeta del slider en escritorio o en móvil
+- **THEN** hay 20 px por encima del mando y 20 px por debajo del número

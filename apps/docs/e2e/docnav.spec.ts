@@ -1,7 +1,7 @@
 // Navegación lateral del rediseño (reference/docs-design/Main.dc.html), con el `SidebarNav` del paquete: el árbol de
 // la sección actual, con sus grupos como <details> (design D2 de redesign-docs-site-v2).
 import type { Page } from "@playwright/test";
-import { COMPONENT_GROUPS, groupTitle, STANDARD_AREAS } from "../src/lib/catalog";
+import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
 import { expect, test } from "./fixtures";
 
 const docnav = (page: Page) => page.getByRole("navigation", { name: "Documentación" });
@@ -55,8 +55,8 @@ test("la tecla / lleva al filtro", async ({ page }) => {
 
 test("Componentes: «Todos los componentes» y todos los grupos con su recuento", async ({ page }) => {
 	await page.goto("/components/button/");
-	const groups = COMPONENT_GROUPS.map((g) => ({ ...g, label: groupTitle(g) }));
-	expect(groups).toHaveLength(16);
+	const groups = COMPONENT_GROUPS;
+	expect(groups).toHaveLength(13);
 	await expect(link(page, "Todos los componentes")).toHaveAttribute("href", "/components/");
 	await expect(docnav(page).locator("summary")).toHaveCount(groups.length);
 	for (const g of groups)
@@ -65,10 +65,58 @@ test("Componentes: «Todos los componentes» y todos los grupos con su recuento"
 		);
 	// Acciones: Button, ButtonGroup, ButtonUtility, CloseButton, CopyValue, SocialButton, SocialButtonGroup y AppStoreBadge
 	await expect(group(page, "Acciones").locator("summary")).toContainText("8");
-	// The stream groups are groups of Componentes like any other
-	await expect(group(page, "Stream: Escenas")).toHaveCount(1);
+	// The stream pieces are one more group of Componentes
+	await expect(group(page, "Stream")).toHaveCount(1);
 	await page.goto("/components/");
 	await expect(link(page, "Todos los componentes")).toHaveAttribute("aria-current", "page");
+});
+
+test("going to another page does not move the navigation, and what was typed early filters", async ({
+	page,
+}) => {
+	await page.addInitScript(() => {
+		const moved: string[] = [];
+		Object.assign(window, { moved });
+		new PerformanceObserver((list) => {
+			for (const entry of list.getEntries() as (PerformanceEntry & { sources: { node?: Node }[] })[])
+				for (const { node } of entry.sources)
+					if (node?.parentElement?.closest("aside")) moved.push(node.nodeName);
+		}).observe({ type: "layout-shift", buffered: true });
+	});
+	// The scripts arrive after the text is typed
+	let release = () => {};
+	const typed = new Promise<void>((resolve) => {
+		release = resolve;
+	});
+	await page.goto("/components/button/");
+	await page.route("**/*.js", async (route) => {
+		await typed;
+		await route.continue();
+	});
+	await docnav(page).getByRole("link", { name: "Button group", exact: true }).click();
+	await page.waitForURL("**/button-group/", { waitUntil: "commit" });
+	await filterOf(page).fill("tabla");
+	release();
+	await expect(docnav(page).getByRole("link", { name: "Table", exact: true })).toBeVisible();
+	await expect(docnav(page).getByRole("link", { name: "Button group", exact: true })).toBeHidden();
+	await page.goto("/components/select/");
+	await expect(filterOf(page)).toBeVisible();
+	expect(await page.evaluate(() => (window as unknown as { moved: string[] }).moved)).toEqual([]);
+});
+
+test("each group fits in one line, also with a scrollbar that takes room", async ({ page }) => {
+	await page.goto("/components/stream-alert/");
+	const aside = page.locator("aside").filter({ has: docnav(page) });
+	// The test browser hides scrollbars; on Windows one takes up to 17px
+	await aside.evaluate((el) => {
+		el.style.paddingRight = "16px";
+	});
+	const tall = await docnav(page)
+		.locator("summary")
+		.evaluateAll((all) =>
+			all.filter((s) => s.getBoundingClientRect().height > 40).map((s) => s.textContent),
+		);
+	expect(tall).toEqual([]);
 });
 
 test("un componente del directo abre su grupo dentro de Componentes", async ({ page }) => {
@@ -76,7 +124,7 @@ test("un componente del directo abre su grupo dentro de Componentes", async ({ p
 	await expect(docnav(page).locator("summary")).toHaveCount(COMPONENT_GROUPS.length);
 	await expect(group(page, "Acciones")).toHaveCount(1);
 	await page.goto("/components/stream-scene/");
-	await expect(group(page, "Stream: Escenas")).toHaveAttribute("open", "");
+	await expect(group(page, "Stream")).toHaveAttribute("open", "");
 });
 
 test("Normas: sus áreas y nada de componentes; Empezar: instalación", async ({ page }) => {
@@ -94,7 +142,13 @@ test("Normas: sus áreas y nada de componentes; Empezar: instalación", async ({
 		"Qué es Regula",
 		"Instalación",
 		"Servidor MCP",
+		"Historial de cambios",
 	]);
+	await page.goto("/changelog/");
+	await expect(link(page, "Historial de cambios")).toHaveAttribute("aria-current", "page");
+	await expect(
+		page.getByRole("navigation", { name: "Secciones" }).getByRole("link", { name: "Empezar" }),
+	).toHaveAttribute("aria-current", /page|true/);
 });
 
 test("la página actual lleva aria-current y su grupo está abierto", async ({ page }) => {

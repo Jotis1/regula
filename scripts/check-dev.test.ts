@@ -2,6 +2,7 @@
 import { describe, expect, it } from "bun:test";
 import {
 	agentProblems,
+	changesetProblems,
 	codeProblems,
 	dependencyProblems,
 	designProblems,
@@ -520,6 +521,23 @@ describe("check-dev", () => {
 			expect(typographyProblems(withText("a.md", `« ${EN} »`))).toEqual([]);
 			expect(typographyProblems(withText("a.md", `\`a ${DOT} b\``))).toHaveLength(1);
 			expect(typographyProblems(withText("a.md", `\`right\` ${DOT} \`left\``))).toHaveLength(1);
+		});
+
+		it("asks a changeset for a sentence before its list, and for the way to migrate if it is major", () => {
+			const of = (type: string, body: string) =>
+				changesetProblems(
+					withText(".changeset/a.md", `---\n"@jotis-me/react": ${type}\n---\n\n${body}\n`),
+				);
+			expect(of("patch", "Las gráficas aguantan datos incompletos.\n\n- `BarChart`: algo.")).toEqual(
+				[],
+			);
+			expect(of("minor", "**Cambio que rompe:** cambia `a` por `b`.")).toEqual([]);
+			expect(of("patch", "- `BarChart`: algo.").join()).toContain("VER-003");
+			expect(of("patch", "").join()).toContain("VER-003");
+			expect(of("major", "Cambia algo.").join()).toContain("how to migrate");
+			expect(of("major", "**Cambio que rompe:** cambia `a` por `b`.")).toEqual([]);
+			expect(changesetProblems(withText(".changeset/a.md", "---\n---\n"))).toEqual([]);
+			expect(changesetProblems(withText(".changeset/README.md", "# Changesets"))).toEqual([]);
 		});
 
 		it("leaves history, frozen copies, outside tools and generated files out of scope", () => {

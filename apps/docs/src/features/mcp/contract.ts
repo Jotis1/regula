@@ -5,7 +5,7 @@
 // (VER-012 and VER-013). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "0.5.0";
+export const API_VERSION = "0.6.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -26,6 +26,13 @@ export const CONTRACT_FILES = ["/standards.json", "/components.json", "/tokens.j
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.6.0",
+		date: "2026-12-26",
+		changes: [
+			"Las piezas del directo forman un solo grupo de componentes, `stream`. Desaparecen `stream-alertas`, `stream-escenas`, `stream-overlay` y `stream-canal`. Quedan 13 grupos.",
+		],
+	},
 	{
 		version: "0.5.0",
 		date: "2026-12-23",

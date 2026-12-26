@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { changeBlocks, mergeChangelogs, parseChangelog } from "../src/lib/changelog";
+import { changeBlocks, changeHtml, mergeChangelogs, npmUrl, parseChangelog } from "../src/lib/changelog";
 
 // CHANGELOG de ejemplo con el formato de Changesets
 const react = `# @jotis-me/react
@@ -222,5 +222,21 @@ describe("tablas en una entrada", () => {
 			},
 			{ type: "p", text: "Después." },
 		]);
+	});
+
+	it("links the components of the catalogue, and only them", () => {
+		expect(changeHtml("`Select`: algo")).toContain('<a href="/components/select/"');
+		expect(changeHtml('`Select type="tags"`')).toContain('<a href="/components/select/"');
+		for (const code of ['formData.getAll("x")', "NaN", "Inventado", "<Modal />", "Modal.Footer"])
+			expect(changeHtml(`\`${code}\``), code).not.toContain("<a ");
+	});
+
+	it("each version says its packages, and `assets` was `icons` until 0.7.0", () => {
+		expect(mergeChangelogs([tokens, react])[0]?.pkgs).toEqual(["@jotis-me/tokens", "@jotis-me/react"]);
+		expect(npmUrl("@jotis-me/react", "0.19.0")).toBe(
+			"https://www.npmjs.com/package/@jotis-me/react/v/0.19.0",
+		);
+		expect(npmUrl("@jotis-me/assets", "0.8.0")).toContain("/@jotis-me/assets/v/0.8.0");
+		expect(npmUrl("@jotis-me/assets", "0.7.0")).toContain("/@jotis-me/icons/v/0.7.0");
 	});
 });

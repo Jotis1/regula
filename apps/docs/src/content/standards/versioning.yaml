@@ -77,11 +77,13 @@ rules:
       level: must
       appliesTo: package
       statement: >-
-          Un changeset cuenta qué cambia para quien usa el paquete, no cómo se ha hecho, y si rompe dice cómo migrar. Va en
-          español (LNG-002).
+          Un changeset cuenta qué cambia para quien usa el paquete, no cómo se ha hecho. Siempre con la misma forma: una
+          frase que resume el cambio y, si toca varias cosas, una lista con un punto por componente que empieza por su
+          nombre. Si rompe, empieza por «**Cambio que rompe:**» y dice qué hay que cambiar. Va en español (LNG-002).
       rationale: >-
           El changelog público sale de aquí. «Refactor del cálculo de huecos» no le dice nada a quien instala el paquete;
-          «`CalendarView` ya no solapa eventos» sí.
+          «`CalendarView` ya no solapa eventos» sí. Con la misma forma en todas las entradas, se encuentra de un vistazo si algo
+          toca a lo que usas.
       examples:
           good:
               - caption: Lo que cambia, para quien lo usa
@@ -92,6 +94,26 @@ rules:
                     ---
 
                     `CalendarView` coloca los eventos que se solapan en columnas paralelas, en lugar de apilarlos.
+              - caption: Varios componentes, con su resumen delante
+                lang: md
+                code: |-
+                    ---
+                    "@jotis-me/react": patch
+                    ---
+
+                    Las gráficas aguantan datos incompletos.
+
+                    - `BarChart`: unos datos casi cero ya no rompen la escala.
+                    - `RadarChart`: `max={0}` ya no repite la misma marca.
+              - caption: Un cambio que rompe, con lo que hay que hacer
+                lang: md
+                code: |-
+                    ---
+                    "@jotis-me/react": minor
+                    ---
+
+                    **Cambio que rompe:** `TagInput` envía un campo por cada valor. Cambia `formData.get("x")` por
+                    `formData.getAll("x")`.
           bad:
               - caption: Lo que se hizo por dentro
                 lang: md
@@ -103,7 +125,9 @@ rules:
                     Refactor del cálculo de huecos.
       verification:
           kind: review
-          review: Que el texto diga qué cambia para quien usa el paquete y que, si rompe, diga cómo migrar.
+          review: >-
+              Que el texto diga qué cambia para quien usa el paquete y que, si rompe, diga cómo migrar. Que haya una frase
+              antes de la lista lo comprueba `check:dev`.
 
     - id: VER-004
       title: Las prerreleases salen con el modo pre y una etiqueta propia

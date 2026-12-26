@@ -112,9 +112,7 @@ describe("catálogo", () => {
 		const button = text("components/Button/preview.html");
 		expect(button.split("\n")[0]).toBe('<!-- @dsCard group="Acciones" height=220 -->');
 		expect(button).toContain('window.Jotis.previews["Button"]');
-		expect(text("components/StreamAlert/preview.html").split("\n")[0]).toMatch(
-			/group="Stream - Alertas"/,
-		);
+		expect(text("components/StreamAlert/preview.html").split("\n")[0]).toMatch(/group="Stream"/);
 		expect(text("components/StreamAlert/preview.html")).toContain('setAttribute("data-theme", "dark")');
 		expect(button).not.toContain("data-theme");
 	});

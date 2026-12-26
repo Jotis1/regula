@@ -26,8 +26,9 @@ export type Control =
 	| { kind: "choice"; prop: string; values: string[]; default?: string; coerce?: boolean }
 	| { kind: "toggle"; prop: string; default: boolean }
 	| { kind: "number"; prop: string; min?: number; max?: number; step?: number; default?: number }
-	| { kind: "icon"; prop: string }
-	| { kind: "content"; prop: string; options: ContentOption[] }
+	/** `required`: the component needs the prop, so the panel does not offer to remove it. */
+	| { kind: "icon"; prop: string; required?: true }
+	| { kind: "content"; prop: string; options: ContentOption[]; required?: true }
 	/** Un campo de texto, para las props que son un texto libre (`label`, `hint`) y para el texto entre las etiquetas. */
 	| { kind: "text"; prop: string };
 
@@ -263,6 +264,7 @@ export function controlsOf(
 	const controlled = rows.some((r) => r.name === "onChange");
 	for (const row of rows) {
 		const tweak = tweaks[row.name];
+		const required = row.required ? { required: true as const } : {};
 		// Un ajuste de contenido o de selector gana a la exclusión: lo controlado de un componente puede ofrecer valores
 		// preparados, y una prop excluida por su nombre puede ser otra cosa (`state` en StreamPoll es el de la votación)
 		const declared = tweak?.kind === "content" || tweak?.kind === "choice";
@@ -279,7 +281,7 @@ export function controlsOf(
 				given === undefined || tweak.options.some((o) => same(o.value, given) || o.label === given)
 					? tweak.options
 					: [{ label: DEFAULT_OPTION, value: given, code: codeOfValue(given) }, ...tweak.options];
-			controls.push({ kind: "content", prop: row.name, options });
+			controls.push({ kind: "content", prop: row.name, options, ...required });
 			continue;
 		}
 		if (tweak?.kind === "choice") {
@@ -300,7 +302,7 @@ export function controlsOf(
 				!/^"[^"]*"( - "[^"]*")*$/.test(row.type) &&
 				row.type !== "boolean")
 		) {
-			controls.push({ kind: "icon", prop: row.name });
+			controls.push({ kind: "icon", prop: row.name, ...required });
 			continue;
 		}
 		const def = row.defaultValue === undefined ? undefined : unquote(row.defaultValue);

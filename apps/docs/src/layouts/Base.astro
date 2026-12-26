@@ -56,6 +56,8 @@ const ogImageUrl = new URL(ogImage, origin).href;
 	<head>
 		<meta charset="utf-8" />
 		<ThemeScript />
+		{/* Holds the first paint until <main> is complete: painted in pieces, the content blinks and the index narrows it */}
+		{hasSidebar && !bare && !wide && <link rel="expect" href="#contenido" blocking="render" />}
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" href={favicon} type="image/svg+xml" />
 		<link rel="icon" href={favicon32} type="image/png" sizes="32x32" />
@@ -101,7 +103,7 @@ const ogImageUrl = new URL(ogImage, origin).href;
 			) : (
 				<div class="flex">
 					{hasSidebar && (
-						<aside class="sticky top-0 hidden h-screen w-74 shrink-0 overflow-y-auto border-r border-secondary lg:block">
+						<aside class="sticky top-0 hidden h-screen w-86 shrink-0 overflow-y-auto border-r border-secondary lg:block">
 							<SideNav current={current} />
 						</aside>
 					)}

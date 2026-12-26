@@ -1,6 +1,6 @@
 ---
 // Tabla de una entrada del historial (la de migración de la 0.8.0, por ejemplo).
-import { inline } from "../lib/inline";
+import { changeHtml } from "../lib/changelog";
 import { HtmlTable } from "./DocTables";
 
 interface Props {
@@ -10,4 +10,4 @@ interface Props {
 const { head, rows } = Astro.props;
 ---
 
-<HtmlTable head={head.map(inline)} rows={rows.map((row) => row.map(inline))} />
+<HtmlTable head={head.map(changeHtml)} rows={rows.map((row) => row.map(changeHtml))} />

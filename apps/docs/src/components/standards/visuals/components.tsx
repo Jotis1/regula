@@ -1,4 +1,14 @@
-import { Banner, Button, EmptyState, ProgressBar, RadioGroup, Spinner, Table, Toggle } from "@jotis-me/react";
+import {
+	Banner,
+	Button,
+	EmptyState,
+	Input,
+	ProgressBar,
+	RadioGroup,
+	Spinner,
+	Table,
+	Toggle,
+} from "@jotis-me/react";
 
 const rows = [
 	{ id: "1", name: "Café", date: "29 oct", amount: "2,40\u00a0€" },
@@ -6,6 +16,15 @@ const rows = [
 ];
 
 const maintenance = <Banner slim title="Mantenimiento el sábado de 8:00 a 9:00." />;
+
+const searchRow = (size: "sm" | "lg") => (
+	<div className="flex w-full max-w-80 items-center gap-3">
+		<div className="min-w-0 flex-1">
+			<Input size="sm" aria-label="Buscar gasto" placeholder="Buscar gasto" />
+		</div>
+		<Button size={size}>Buscar</Button>
+	</div>
+);
 
 export const components = {
 	"one-primary": () => (
@@ -93,4 +112,6 @@ export const components = {
 			]}
 		/>
 	),
+	"same-height-row": () => searchRow("sm"),
+	"mixed-height-row": () => searchRow("lg"),
 };

@@ -3,7 +3,7 @@ import { getContainerRenderer } from "@astrojs/react";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import SideNav from "../src/components/SideNav.astro";
-import { COMPONENT_GROUPS, groupTitle, STANDARD_AREAS } from "../src/lib/catalog";
+import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
 import { navSectionOf, sidebarTree } from "../src/nav";
 
 describe("sidebarTree, en el lateral", () => {
@@ -11,9 +11,9 @@ describe("sidebarTree, en el lateral", () => {
 		const { items } = sidebarTree("/components/button/", "section");
 		expect(items[0]).toMatchObject({ label: "Todos los componentes", href: "/components/" });
 		const parents = items.slice(1);
-		expect(parents).toHaveLength(16);
+		expect(parents).toHaveLength(13);
 		expect(parents.map((p) => [p.label, p.badge])).toEqual(
-			COMPONENT_GROUPS.map((g) => [groupTitle(g), String(g.components.length)]),
+			COMPONENT_GROUPS.map((g) => [g.label, String(g.components.length)]),
 		);
 	});
 
@@ -26,8 +26,8 @@ describe("sidebarTree, en el lateral", () => {
 
 	it("un componente del directo: el mismo árbol de Componentes, con su grupo marcado", () => {
 		const { items } = sidebarTree("/components/stream-scene/", "section");
-		expect(items).toHaveLength(17);
-		expect(items.find((i) => i.label === "Stream: Escenas")?.children?.some((c) => c.active)).toBe(true);
+		expect(items).toHaveLength(14);
+		expect(items.find((i) => i.label === "Stream")?.children?.some((c) => c.active)).toBe(true);
 	});
 
 	it("Normas y Empezar: solo páginas, sin grupos", () => {
@@ -35,11 +35,23 @@ describe("sidebarTree, en el lateral", () => {
 		expect(found).toHaveLength(STANDARD_AREAS.length + 1);
 		expect(found.every((i) => i.href && !i.children)).toBe(true);
 		const start = sidebarTree("/start/install/", "section").items;
-		expect(start.map((i) => i.href)).toEqual(["/", "/start/install/", "/start/mcp/"]);
+		expect(start.map((i) => i.href)).toEqual(["/", "/start/install/", "/start/mcp/", "/changelog/"]);
 	});
 
-	it("la portada, el historial y la 404 caen en Empezar", () => {
+	it("la portada, el historial y la 404 están en Empezar", () => {
 		for (const path of ["/", "/changelog/", "/esto-no-existe/"]) expect(navSectionOf(path)).toBe("start");
+	});
+
+	it("every first-level option has its own icon, and the components of a group have none", () => {
+		const trees = ["/", "/components/", "/icons/", "/standards/"].map(
+			(p) => sidebarTree(p, "section").items,
+		);
+		for (const items of [...trees, sidebarTree("/", "all").items]) {
+			const icons = items.map((i) => i.icon);
+			expect(items.filter((i) => !i.icon).map((i) => i.label)).toEqual([]);
+			expect(new Set(icons).size, String(items[0]?.label)).toBe(items.length);
+			expect(items.flatMap((i) => i.children ?? []).filter((c) => c.icon)).toEqual([]);
+		}
 	});
 
 	it("«tabla» llega a Table por las palabras clave", () => {
@@ -93,11 +105,12 @@ describe("SideNav", () => {
 		expect(lateral).toContain('aria-label="Documentación"');
 		expect(lateral).toMatch(/<details[^>]* open[^>]*>/);
 		expect(lateral).toContain('aria-current="page"');
-		expect(lateral.match(/<details/g)).toHaveLength(16);
+		expect(lateral.match(/<details/g)).toHaveLength(13);
 	});
 
-	it("esconde el filtro hasta que el script lo activa", () => {
-		expect(html.lateral).toContain(":not([data-docnav-ready])&gt;nav&gt;*:has(input)]:hidden");
+	it("the filter is there from the first paint and hides only without JavaScript", () => {
+		expect(html.lateral).toContain('class="noscript:[');
+		expect(html.lateral).toContain("&gt;nav&gt;*:has(input)]:hidden");
 		expect(html.lateral).toContain('aria-label="Filtrar navegación"');
 	});
 

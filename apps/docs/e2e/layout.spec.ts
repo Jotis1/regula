@@ -25,7 +25,7 @@ test.describe("ancho del contenedor", () => {
 		// El contenido, centrado en lo que deja la barra lateral; el pie, en la ventana
 		const [content, footer] = boxes as [(typeof boxes)[0], (typeof boxes)[0]];
 		expect(footer.width).toBe(CONTAINER);
-		expect(content.left).toBeGreaterThanOrEqual(296); // a la derecha de la barra lateral (296 px)
+		expect(content.left).toBeGreaterThanOrEqual(344); // a la derecha de la barra lateral (344 px)
 	});
 
 	test("a 1280 px no hay desplazamiento horizontal", async ({ page }) => {
