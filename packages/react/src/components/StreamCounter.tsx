@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { formatNumber } from "../internal/format.js";
 import { STREAM_ROOT, type StreamMotion, streamMotion, TABULAR } from "../internal/stream.js";
+import { AnimatedNumber } from "./AnimatedNumber.js";
 
 export interface StreamCounterItem {
 	/** What the counter measures. */
@@ -51,13 +51,7 @@ export function StreamCounter({ items, width, state, className }: StreamCounterP
 					>
 						<dt className="truncate text-md font-medium text-tertiary">{it.label}</dt>
 						<dd className={cx(TABULAR, "m-0 text-display-xs font-semibold text-primary")}>
-							{/* La clave es la cifra: al cambiar se monta de nuevo y entra solo con fundido, sin desplazarse. */}
-							<span
-								key={value}
-								className="inline-block transition-opacity duration-250 starting:opacity-0"
-							>
-								{formatNumber(value)}
-							</span>
+							<AnimatedNumber value={value} />
 						</dd>
 					</div>
 				);

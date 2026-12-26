@@ -32,6 +32,10 @@ export const STREAM_ROOT = "dark-mode font-body text-primary antialiased";
 /** Cifras de reloj y contadores: Geist con números tabulares, para que no bailen al cambiar. */
 export const TABULAR = "font-body tabular-nums";
 
+/** A bar that changes its value: the same time and curve as `useTween`, so it goes along with its figure. */
+export const STREAM_BAR =
+	"transition-[width] duration-260 ease-[cubic-bezier(.215,.61,.355,1)] motion-reduce:transition-none";
+
 export type StreamMotion = "enter" | "exit";
 
 /**

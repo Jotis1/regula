@@ -181,6 +181,7 @@ export const es = {
 	// «Destacar el mensaje de lucia_88: ¿Has mirado detrás del cuadro?»; sin nombre en texto, sin «de …».
 	chatSelectName: (action: string, user: string, text: string) =>
 		user ? `${action} el mensaje de ${user}: ${text}` : `${action} el mensaje: ${text}`,
+	goalLevel: (level: string) => `Nivel ${level}`,
 	goalDone: "Meta conseguida. Toca poner otra.",
 	goalRemaining: (missing: string) => `Faltan ${missing} para la meta.`,
 	poll: "Encuesta",

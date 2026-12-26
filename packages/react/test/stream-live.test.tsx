@@ -1,9 +1,9 @@
 // Stream: StreamPoll, StreamCounter, StreamPinnedMessage y StreamMeter (add-live-interaction-pieces, D1-D4).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
 	StreamCounter,
 	StreamMeter,
@@ -93,7 +93,7 @@ describe("StreamPoll", () => {
 		const [si, no] = screen.getAllByRole("listitem");
 		expect(text(no)).toContain("(ganadora)");
 		expect(text(si)).not.toContain("ganadora");
-		const fill = (li: Element | undefined) => li?.querySelector("[aria-hidden=true] > div");
+		const fill = (li: Element | undefined) => li?.querySelector("[data-bar]");
 		expect(classes(fill(no))).toContain("bg-brand-solid");
 		expect(classes(fill(no))).not.toContain("opacity-40");
 		expect(classes(fill(si))).toContain("opacity-40");
@@ -117,8 +117,15 @@ describe("StreamPoll", () => {
 		);
 		for (const li of screen.getAllByRole("listitem")) {
 			expect(text(li)).toContain("0 %");
-			expect((li.querySelector("[aria-hidden=true] > div") as HTMLElement).style.width).toBe("0%");
+			expect((li.querySelector("[data-bar]") as HTMLElement).style.width).toBe("0%");
 		}
+	});
+
+	it("en marcha, la que va por delante lleva la barra entera y las demás apagada", () => {
+		render(<StreamPoll title="t" options={poll} />);
+		const [si, no] = screen.getAllByRole("listitem");
+		expect(classes(no?.querySelector("[data-bar]"))).not.toContain("opacity-40");
+		expect(classes(si?.querySelector("[data-bar]"))).toContain("opacity-40");
 	});
 
 	it("pinta como mucho 10 opciones", () => {
@@ -174,15 +181,15 @@ describe("StreamCounter", () => {
 		expect(classes(dd[0])).toContain("tabular-nums");
 	});
 
-	it("Cambio de cifra: entra con fundido y sin desplazamiento", () => {
+	it("Cambio de cifra: va hasta la nueva y no se queda a medias", () => {
+		vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
 		const { container, rerender } = render(<StreamCounter items={[{ label: "Muertes", value: 37 }]} />);
-		const before = container.querySelector("dd > span");
-		rerender(<StreamCounter items={[{ label: "Muertes", value: 38 }]} />);
-		const after = container.querySelector("dd > span");
-		expect(after).not.toBe(before);
-		expect(after?.textContent).toBe("38");
-		expect(classes(after)).toEqual(expect.arrayContaining(["transition-opacity", "starting:opacity-0"]));
-		expect(classes(after).some((c) => c.includes("translate"))).toBe(false);
+		rerender(<StreamCounter items={[{ label: "Muertes", value: 90 }]} />);
+		act(() => vi.advanceTimersByTime(100));
+		expect(container.querySelector("dd .sr-only")?.textContent).toBe("90");
+		act(() => vi.advanceTimersByTime(300));
+		expect(container.querySelector("dd")?.textContent).toBe("90");
+		vi.useRealTimers();
 	});
 
 	it("a partir del tercero no se pintan, y lo que no es un entero de 0 o más es 0", () => {

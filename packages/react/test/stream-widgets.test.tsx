@@ -177,6 +177,21 @@ describe("StreamGoal", () => {
 		);
 	});
 
+	it("icono y nivel, y la barra se sigue llamando como la meta", () => {
+		const { container } = render(
+			<StreamGoal
+				label="Tren del hype"
+				current={1200}
+				goal={5000}
+				level={2}
+				icon={<svg data-icon="" />}
+			/>,
+		);
+		expect(screen.getByRole("progressbar", { name: "Tren del hype" })).toBeTruthy();
+		expect(container.querySelector("[data-icon]")).not.toBeNull();
+		expect(container.textContent).toContain("Nivel 2");
+	});
+
 	it("meta conseguida: pie propio, barra llena y valor acotado", () => {
 		render(<StreamGoal label="Subs" current={60} goal={50} unit="subs" />);
 		const bar = screen.getByRole("progressbar");
@@ -186,7 +201,7 @@ describe("StreamGoal", () => {
 		expect(bar.parentElement?.textContent).toContain("60 / 50 subs");
 	});
 
-	it("la unidad va tras las cifras, el relleno en bg-brand-solid crece en 300 ms y los textos se sustituyen", () => {
+	it("la unidad va tras las cifras, el relleno en bg-brand-solid crece en 260 ms y los textos se sustituyen", () => {
 		render(
 			<StreamGoal
 				label="Café"
@@ -199,7 +214,7 @@ describe("StreamGoal", () => {
 		const bar = screen.getByRole("progressbar");
 		const fill = bar.firstElementChild;
 		expect(classes(fill)).toEqual(
-			expect.arrayContaining(["bg-brand-solid", "duration-300", "motion-reduce:transition-none"]),
+			expect.arrayContaining(["bg-brand-solid", "duration-260", "motion-reduce:transition-none"]),
 		);
 		expect(classes(bar)).toEqual(expect.arrayContaining(["h-3.5", "bg-quaternary"]));
 		expect(bar.parentElement?.textContent?.replace(/ /g, " ")).toBe("Café0 / 40 €Quedan 40 €.0 %");

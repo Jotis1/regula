@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
-import { STREAM_ROOT, type StreamMotion, streamMotion } from "../internal/stream.js";
+import { STREAM_BAR, STREAM_ROOT, type StreamMotion, streamMotion } from "../internal/stream.js";
 
 export interface StreamMeterProps {
 	/** Qué mide («Nivel de miedo»); también nombra la barra. */
@@ -56,7 +56,7 @@ export function StreamMeter({ label, value, full = false, width, state, classNam
 				className="mt-3 h-3.5 overflow-hidden rounded-full bg-quaternary"
 			>
 				<div
-					className="h-full rounded-full bg-brand-solid transition-[width] duration-300 motion-reduce:transition-none"
+					className={cx("h-full rounded-full bg-brand-solid", STREAM_BAR)}
 					style={{ width: `${v}%` }}
 				/>
 			</div>

@@ -311,6 +311,13 @@ describe("StreamEvents", () => {
 	});
 });
 
+/** What a screen reader finds: the figure that moves is for the eyes only. */
+const heard = (el: Element) => {
+	const copy = el.cloneNode(true) as Element;
+	for (const hidden of copy.querySelectorAll("[aria-hidden=true]")) hidden.remove();
+	return copy.textContent;
+};
+
 describe("StreamStatus", () => {
 	it("en directo: punto fg-success-secondary junto a la palabra, espectadores y tiempo", () => {
 		render(<StreamStatus status="live" viewers={1284} uptime="2:14:05" category="Just Chatting" />);
@@ -321,7 +328,7 @@ describe("StreamStatus", () => {
 		const dot = state.querySelector("[aria-hidden=true]");
 		expect(classes(dot)).toContain("bg-fg-success-secondary");
 		expect(status.querySelector("[class*=error]")).toBeNull();
-		expect(status.textContent).toBe("En directo1.284 espectadores2:14:05 en emisiónJust Chatting");
+		expect(heard(status)).toBe("En directo1.284 espectadores2:14:05 en emisiónJust Chatting");
 	});
 
 	it("reemisión y sin directo: su punto y sin espectadores ni tiempo", () => {
@@ -341,6 +348,19 @@ describe("StreamStatus", () => {
 		expect(container.querySelectorAll("svg")).toHaveLength(0);
 	});
 
+	it("espectadores de dos plataformas: la suma y cada una con su logo", () => {
+		render(<StreamStatus viewers={{ twitch: 842, youtube: 516 }} />);
+		const status = screen.getByRole("status");
+		expect(heard(status)).toBe("En directo1.358 espectadoresTwitch842YouTube516");
+		expect(screen.getByRole("img", { name: "Twitch" })).toBeTruthy();
+		expect(screen.getByRole("img", { name: "YouTube" })).toBeTruthy();
+	});
+
+	it("con una sola plataforma no hay desglose", () => {
+		render(<StreamStatus viewers={{ twitch: 842 }} />);
+		expect(heard(screen.getByRole("status"))).toBe("En directo842 espectadores");
+	});
+
 	it("las cifras son tabulares y los textos se pueden sustituir", () => {
 		render(
 			<StreamStatus
@@ -350,7 +370,7 @@ describe("StreamStatus", () => {
 			/>,
 		);
 		const status = screen.getByRole("status");
-		expect(status.textContent).toBe("Live5 viewers0:05 on air");
+		expect(heard(status)).toBe("Live5 viewers0:05 on air");
 		expect(classes(status.children[1] ?? null)).toContain("tabular-nums");
 	});
 

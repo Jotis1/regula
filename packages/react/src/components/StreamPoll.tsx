@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { formatNumber } from "../internal/format.js";
-import { STREAM_ROOT, type StreamMotion, streamMotion, TABULAR } from "../internal/stream.js";
+import { STREAM_BAR, STREAM_ROOT, type StreamMotion, streamMotion, TABULAR } from "../internal/stream.js";
 import { es } from "../messages/es.js";
+import { AnimatedNumber } from "./AnimatedNumber.js";
 import { CheckIcon } from "./CheckIcon.js";
 
 export type StreamPollVariant = "poll" | "prediction";
@@ -111,6 +112,7 @@ export function StreamPoll({
 	};
 	const shown = options.slice(0, MAX_OPTIONS);
 	const total = shown.reduce((sum, o) => sum + count(o.votes), 0);
+	const most = Math.max(...shown.map((o) => count(o.votes)));
 	const ended = state === "ended";
 	const winner = ended ? shown.find((o) => o.id === winnerId) : undefined;
 	const prediction = variant === "prediction";
@@ -137,42 +139,47 @@ export function StreamPoll({
 				) : null}
 			</div>
 			<p className="mt-1 text-lg font-semibold wrap-anywhere text-primary">{title}</p>
-			<ul className="m-0 mt-4 flex list-none flex-col gap-3 p-0">
+			<ul className="m-0 mt-4 flex list-none flex-col gap-2 p-0">
 				{shown.map((o) => {
 					const votes = count(o.votes);
 					const pct = total > 0 ? Math.round((votes / total) * 100) : 0;
 					const won = winner?.id === o.id;
 					const cifra = formatNumber(votes);
 					return (
-						<li key={o.id}>
-							<div className="flex items-baseline justify-between gap-4">
-								<span className="flex min-w-0 items-center gap-1.5 text-md font-medium text-primary">
+						<li
+							key={o.id}
+							className="relative isolate flex items-center justify-between gap-4 overflow-hidden rounded-lg bg-tertiary px-4 py-2.5 text-primary"
+						>
+							{/* The bar is the background of its row. The one ahead is solid; once it ends, only the winner is */}
+							<span
+								aria-hidden="true"
+								data-bar=""
+								className={cx(
+									"absolute inset-y-0 left-0 -z-10 bg-brand-solid",
+									STREAM_BAR,
+									(ended ? !won : votes < most) && "opacity-40",
+								)}
+								style={{ width: `${pct}%` }}
+							/>
+							<span className="min-w-0">
+								<span className="flex items-center gap-1.5 text-md font-semibold">
 									{won ? <CheckIcon size="sm" className="flex-none self-center" /> : null}
 									<span className="truncate">{o.label}</span>
 									{won ? <span className="sr-only">{` (${t.winnerMark})`}</span> : null}
 								</span>
-								<span className={cx(TABULAR, "flex-none text-sm text-tertiary")}>
-									<b className="font-semibold text-primary">{`${pct} %`}</b>
-									{` - ${prediction ? t.points(cifra) : t.votes(cifra)}`}
-								</span>
-							</div>
-							<div
-								aria-hidden="true"
-								className="mt-1.5 h-2 overflow-hidden rounded-full bg-quaternary"
-							>
-								<div
-									className={cx(
-										"h-full rounded-full bg-brand-solid transition-[width] duration-300 motion-reduce:transition-none",
-										ended && !won && "opacity-40",
-									)}
-									style={{ width: `${pct}%` }}
-								/>
-							</div>
-							{prediction ? (
-								<span className={cx(TABULAR, "mt-1 block text-xs text-tertiary")}>
-									{t.people(formatNumber(count(o.users)))}
-								</span>
-							) : null}
+								{prediction ? (
+									<span className={cx(TABULAR, "block text-xs")}>
+										{t.people(formatNumber(count(o.users)))}
+									</span>
+								) : null}
+							</span>
+							<span className={cx(TABULAR, "flex-none text-sm")}>
+								<b className="font-semibold">
+									<AnimatedNumber value={pct} />
+									{"\u00a0%"}
+								</b>
+								{` - ${prediction ? t.points(cifra) : t.votes(cifra)}`}
+							</span>
 						</li>
 					);
 				})}
