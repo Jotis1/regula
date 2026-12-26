@@ -92,9 +92,11 @@ export const STREAM_EVENTS: Record<StreamEventType, { icon: IconComponent; label
 	jewels: { icon: Diamond02, label: "Regalo con joyas" },
 };
 
-/** Un tipo que no está en la lista (los pone Twitch) usa el icono y la etiqueta de `follow`. */
-export const streamEvent = (type: StreamEventType) =>
-	Object.hasOwn(STREAM_EVENTS, type) ? STREAM_EVENTS[type] : STREAM_EVENTS.follow;
+/** Un tipo que no está en la lista (los pone Twitch) cuenta como `follow`. */
+export const streamType = (type: StreamEventType): StreamEventType =>
+	Object.hasOwn(STREAM_EVENTS, type) ? type : "follow";
+
+export const streamEvent = (type: StreamEventType) => STREAM_EVENTS[streamType(type)];
 
 export interface StreamEventData {
 	amount?: number;
@@ -122,6 +124,42 @@ const MONTHS = { one: "# mes", other: "# meses" };
 const STREAMS = { one: "# directo seguido", other: "# directos seguidos" };
 const MEMBERSHIPS = { one: "# membresía regalada", other: "# membresías regaladas" };
 const JEWELS = { one: "# joya", other: "# joyas" };
+
+// What an event counts, to go next to its figure. Money needs no word: the currency is in the figure.
+const UNITS: Partial<Record<StreamEventType, [one: string, other: string]>> = {
+	raid: ["espectador", "espectadores"],
+	bits: ["bit", "bits"],
+	gift: ["suscripción regalada", "suscripciones regaladas"],
+	memberGift: ["membresía regalada", "membresías regaladas"],
+	jewels: ["joya", "joyas"],
+};
+
+/** The figure of an event that has one: whether it is money and, if not, what it counts. */
+export function streamFigure(type: StreamEventType, amount?: number) {
+	const unit = UNITS[type];
+	if (amount == null || !(unit || MONEY.has(type))) return undefined;
+	return { money: MONEY.has(type), unit: unit?.[amount === 1 ? 0 : 1] };
+}
+
+export type StreamAlertSize = "sm" | "md" | "lg";
+
+const QUIET = new Set<StreamEventType>(["follow", "subscriber", "redemption", "streak"]);
+
+/** How big an event is (design D3 of redesign-stream). Fifty is only a lot in euros: fifty yen are not. */
+export function streamSize(
+	type: StreamEventType,
+	{ amount = 0, currency = "EUR" }: StreamEventData,
+	message?: string,
+): StreamAlertSize {
+	const big =
+		type === "raid" ||
+		type === "hype" ||
+		((type === "gift" || type === "memberGift") && amount >= 10) ||
+		(type === "bits" && amount >= 1000) ||
+		(MONEY.has(type) && currency.toUpperCase() === "EUR" && amount >= 50);
+	if (big) return "lg";
+	return QUIET.has(type) && !message ? "sm" : "md";
+}
 
 /** Texto por defecto de una alerta, con la voz de la suite (`stDetail` del bundle). */
 export function streamDetail(type: StreamEventType, e: StreamEventData): string {

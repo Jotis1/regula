@@ -1,0 +1,42 @@
+"use client";
+
+import { cx } from "./cx.js";
+import { formatNumber } from "./format.js";
+import { streamMoney } from "./stream.js";
+import { useTween } from "./use-tween.js";
+
+export interface StreamFigureProps {
+	value: number;
+	/** The figure is money, in `currency`. */
+	money?: boolean;
+	currency?: string;
+	/** Counts from zero when it appears, and not only when it changes. */
+	enter?: boolean;
+	className?: string;
+}
+
+/**
+ * A figure of the stream that goes to its new value in 260 ms (design D7 of redesign-stream). Its final width is kept
+ * from the start, so nothing around it moves. A screen reader finds the final value only, always in the same node: if it
+ * changed at the end, a live region would read it twice.
+ */
+export function StreamFigure({ value, money, currency, enter, className }: StreamFigureProps) {
+	const tween = useTween({ value: [value] }, enter ? { value: [0] } : undefined);
+	const shown = tween.value[0] ?? value;
+	const write = (v: number) => (money ? streamMoney(v, currency) : formatNumber(v));
+	const final = write(value);
+	return (
+		<span className={cx("tabular-nums", className)}>
+			<span
+				aria-hidden="true"
+				data-final={final}
+				className="inline-grid justify-items-end whitespace-nowrap before:invisible before:col-start-1 before:row-start-1 before:content-[attr(data-final)]"
+			>
+				<span className="col-start-1 row-start-1">
+					{shown === value ? final : write(Math.round(shown))}
+				</span>
+			</span>
+			<span className="sr-only">{final}</span>
+		</span>
+	);
+}

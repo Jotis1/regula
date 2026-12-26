@@ -1,14 +1,20 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { PlatformMark, type StreamPlatform } from "../internal/platform.js";
 import {
 	STREAM_ROOT,
+	type StreamAlertSize,
 	type StreamEventType,
 	type StreamMotion,
 	streamDetail,
 	streamEvent,
+	streamFigure,
 	streamMotion,
+	streamSize,
+	streamType,
 } from "../internal/stream.js";
+import { StreamFigure } from "../internal/stream-figure.js";
 
 export interface StreamAlertProps {
 	/**
@@ -16,7 +22,15 @@ export interface StreamAlertProps {
 	 * @default "follow"
 	 */
 	type?: StreamEventType;
-	/** Quien provoca el evento, en Bricolage 24/32 semibold. */
+	/**
+	 * `sm` is a pill of one line, `md` a card of 480 px and `lg` one of 640 px. Without it, the event decides: `sm` for a
+	 * follow, a YouTube subscriber, a redemption or a streak with no message; `lg` for a raid, a hype train, 10 gifts,
+	 * 1,000 bits or 50 euros and up. `sm` does not show `message`.
+	 */
+	size?: StreamAlertSize;
+	/** Where it happened, with its logo in white. For a stream that goes out on several platforms. */
+	platform?: StreamPlatform;
+	/** Quien provoca el evento. */
 	user: ReactNode;
 	/** The event's figure: gifted subs, raid viewers, bits, streams in a row or money. */
 	amount?: number;
@@ -37,21 +51,23 @@ export interface StreamAlertProps {
 	 * (por eso es `string` y no un nodo). Modéralo antes.
 	 */
 	message?: string;
-	/** Sustituye al texto por defecto del tipo ("Ya no hay vuelta atrás.", "5,00 €"…). */
+	/** Sustituye al texto por defecto del tipo ("Ya no hay vuelta atrás."…). La cifra de `amount` se sigue viendo. */
 	detail?: ReactNode;
 	/** Sustituye a la etiqueta del tipo ("Nuevo seguidor"…). */
 	label?: ReactNode;
 	/** Sustituye al icono del tipo. */
 	icon?: IconProp;
-	/** `enter` entra con fundido y 8px de subida en 250 ms; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
+	/** `enter` entra con fundido y 8px de subida en 250 ms, y su cifra cuenta desde cero; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
 	state?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
-/** Alerta de un evento del directo en una tarjeta de 480px, siempre en oscuro. */
+/** Alerta de un evento del directo, más grande cuanto más pasa, siempre en oscuro. */
 export function StreamAlert({
-	type = "follow",
+	type: given = "follow",
+	size,
+	platform,
 	user,
 	amount,
 	currency,
@@ -65,34 +81,137 @@ export function StreamAlert({
 	state,
 	className,
 }: StreamAlertProps) {
+	const type = streamType(given);
 	const ev = streamEvent(type);
-	const text = detail ?? streamDetail(type, { amount, currency, months, tier, reward });
+	const data = { amount, currency, months, tier, reward };
+	const shown = size ?? streamSize(type, data, message);
+	const live = { role: "status", "aria-live": "polite" } as const;
+	const root = cx(STREAM_ROOT, "max-w-full", streamMotion(state));
+
+	if (shown === "sm") {
+		// With no data the default text is a joke about it, not what happened: the pill has to say that
+		const what =
+			type === "redemption" ||
+			months ||
+			tier ||
+			(amount != null && type !== "follow" && type !== "subscriber")
+				? streamDetail(type, data)
+				: ev.label;
+		// It goes on after the name: no capital and no full stop
+		const says = what.charAt(0).toLowerCase() + what.slice(1).replace(/\.$/, "");
+		return (
+			<div
+				{...live}
+				className={cx(
+					root,
+					"flex w-fit items-center gap-3 rounded-full border border-secondary bg-primary_alt py-2 pr-5 pl-2 shadow-xl",
+					className,
+				)}
+			>
+				<span className="inline-flex size-10 flex-none items-center justify-center rounded-full bg-tertiary text-fg-brand-primary">
+					{iconSlot(icon ?? ev.icon, 20)}
+				</span>
+				<span className="min-w-0 truncate text-md">
+					<span className="font-semibold text-primary">{user}</span>{" "}
+					<span className="text-tertiary">{detail ?? label ?? says}</span>
+				</span>
+				<PlatformMark platform={platform} />
+			</div>
+		);
+	}
+
+	const figure = streamFigure(type, amount);
+	const text = detail ?? (figure ? null : streamDetail(type, data));
+	const count = figure ? (
+		<StreamFigure
+			value={amount as number}
+			money={figure.money}
+			currency={currency}
+			enter={state === "enter"}
+		/>
+	) : null;
+
+	if (shown === "lg")
+		return (
+			<div
+				{...live}
+				className={cx(
+					root,
+					// The figure is as big as its card lets it
+					"@container relative isolate w-[640px] overflow-hidden rounded-3xl bg-brand-solid text-white shadow-2xl",
+					className,
+				)}
+			>
+				<span
+					aria-hidden="true"
+					className="absolute -right-8 -bottom-14 -z-10 opacity-20 [&_svg]:stroke-1"
+				>
+					{iconSlot(icon ?? ev.icon, 220)}
+				</span>
+				<div className="flex flex-col p-6 @md:p-8">
+					<span className="flex items-center gap-2 text-lg font-medium">
+						<PlatformMark platform={platform} size={20} />
+						{label ?? ev.label}
+					</span>
+					<span className="mt-1 font-display text-display-xs font-semibold wrap-anywhere @md:text-display-md">
+						{user}
+					</span>
+					{figure ? (
+						<span className="mt-4 flex flex-wrap items-baseline gap-x-3">
+							<span className="font-display text-display-md font-semibold @md:text-display-2xl">
+								{count}
+							</span>
+							{figure.unit ? <span className="text-xl">{figure.unit}</span> : null}
+						</span>
+					) : null}
+					{text ? <span className="mt-3 text-lg">{text}</span> : null}
+					{message ? <span className="mt-3 text-lg wrap-anywhere">{message}</span> : null}
+				</div>
+			</div>
+		);
+
 	return (
 		<div
-			role="status"
-			aria-live="polite"
+			{...live}
 			className={cx(
-				STREAM_ROOT,
-				"flex w-[480px] max-w-full items-start gap-4 rounded-2xl border border-secondary bg-primary_alt p-6 shadow-xl",
-				streamMotion(state),
+				root,
+				"@container w-[480px] rounded-2xl border border-secondary bg-primary_alt p-6 shadow-xl",
 				className,
 			)}
 		>
-			<span className="inline-flex size-12 flex-none items-center justify-center rounded-xl bg-brand-solid text-white">
-				{iconSlot(icon ?? ev.icon, 24)}
-			</span>
-			<div className="flex min-w-0 flex-col gap-0.5">
-				<span className="block text-sm font-medium text-tertiary">{label ?? ev.label}</span>
-				<span className="font-display text-display-xs font-semibold wrap-anywhere text-primary">
-					{user}
+			<div className="flex items-start gap-4">
+				<span className="inline-flex size-12 flex-none items-center justify-center rounded-xl bg-brand-solid text-white">
+					{iconSlot(icon ?? ev.icon, 24)}
 				</span>
-				{text ? <span className="text-md text-secondary">{text}</span> : null}
-				{message ? (
-					<span className="mt-2 rounded-lg bg-tertiary px-3 py-2 text-md wrap-anywhere text-secondary">
-						{message}
-					</span>
-				) : null}
+				{/* The figure goes to the right, and under the name in a narrow card */}
+				<div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 @sm:flex-nowrap">
+					<div className="flex min-w-0 flex-1 flex-col gap-0.5">
+						<span className="flex items-center gap-1.5 text-sm font-medium text-tertiary">
+							<PlatformMark platform={platform} />
+							{label ?? ev.label}
+						</span>
+						<span className="font-display text-display-xs font-semibold wrap-anywhere text-primary">
+							{user}
+						</span>
+						{text ? <span className="text-md text-secondary">{text}</span> : null}
+					</div>
+					{figure ? (
+						<span className="flex w-full flex-wrap items-baseline gap-x-2 @sm:w-auto @sm:flex-col @sm:items-end">
+							<span className="font-display text-display-sm font-semibold text-primary">
+								{count}
+							</span>
+							{figure.unit ? (
+								<span className="text-sm text-tertiary">{figure.unit}</span>
+							) : null}
+						</span>
+					) : null}
+				</div>
 			</div>
+			{message ? (
+				<span className="mt-4 block rounded-lg bg-tertiary px-3 py-2 text-md wrap-anywhere text-secondary">
+					{message}
+				</span>
+			) : null}
 		</div>
 	);
 }
