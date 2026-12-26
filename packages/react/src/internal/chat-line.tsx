@@ -1,6 +1,6 @@
 // Fila de un mensaje del chat: la comparten ChatBox y StreamPinnedMessage para que se vean igual.
 import type { ReactNode } from "react";
-import { ChatBadge, type ChatBadgeKind } from "../components/ChatBadge.js";
+import { ChatBadge, type ChatBadgeImage, type ChatBadgeType } from "../components/ChatBadge.js";
 import { cx } from "./cx.js";
 import { splitLinks } from "./links.js";
 
@@ -18,8 +18,8 @@ export interface ChatMessage {
 	 * @default "neutral"
 	 */
 	tone?: ChatTone;
-	/** Insignias delante del nombre; no más de tres. */
-	badges?: ChatBadgeKind[];
+	/** Insignias delante del nombre, no más de tres: de la lista de `ChatBadge` o imágenes del canal con su título. */
+	badges?: (ChatBadgeType | ChatBadgeImage)[];
 	/** Clave estable. Sin ella se deriva del usuario y el texto. Con `onSelect` en ChatBox, hace falta para elegirlo. */
 	id?: string | number;
 	/**
@@ -52,9 +52,13 @@ export function ChatLine({ message: m }: { message: ChatMessage }) {
 			<span className="whitespace-nowrap">
 				{m.badges?.length ? (
 					<span className="mr-2 inline-flex h-[1lh] items-center gap-1 align-top">
-						{m.badges.map((b) => (
-							<ChatBadge key={b} kind={b} />
-						))}
+						{m.badges.map((b) =>
+							typeof b === "string" ? (
+								<ChatBadge key={b} type={b} />
+							) : (
+								<ChatBadge key={b.src} {...b} />
+							),
+						)}
 					</span>
 				) : null}
 				<span className={cx("font-semibold", TONE[m.tone ?? "neutral"] ?? TONE.neutral)}>

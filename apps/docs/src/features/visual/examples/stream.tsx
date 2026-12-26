@@ -7,6 +7,7 @@ import {
 	ChannelBanner,
 	ChannelPanel,
 	ChatBadge,
+	type ChatBadgeType,
 	ChatBox,
 	type ChatMessage,
 	NowPlaying,
@@ -87,16 +88,41 @@ export function StreamStatusExample() {
 	);
 }
 
-const KINDS = ["broadcaster", "mod", "vip", "sub", "bits"] as const;
+// Channel, support, moments and platform
+const BADGES: ChatBadgeType[][] = [
+	["broadcaster", "verified", "mod", "leadMod", "vip", "artist"],
+	["sub", "founder", "member", "gifter", "giftLeader", "bits", "bitsLeader", "hype", "charity"],
+	["predictions", "moments", "anniversary"],
+	[
+		"prime",
+		"turbo",
+		"noAudio",
+		"noVideo",
+		"bot",
+		"developer",
+		"extension",
+		"staff",
+		"admin",
+		"globalMod",
+		"ambassador",
+	],
+];
 
 export function ChatBadgeExample() {
 	return (
 		<div className="p-2 text-sm text-secondary">
+			{BADGES.map((family) => (
+				<div key={family[0]} className="mb-4 flex flex-wrap gap-3">
+					{family.map((type) => (
+						<ChatBadge key={type} type={type} size={28} />
+					))}
+				</div>
+			))}
 			{[18, 20, 28].map((size) => (
 				<div key={size} className="mb-4 flex items-center gap-3">
 					<span className="w-[72px] text-tertiary">{size} px</span>
-					{KINDS.map((k) => (
-						<ChatBadge key={k} kind={k} size={size} />
+					{(["broadcaster", "mod", "vip", "sub", "bits"] as const).map((type) => (
+						<ChatBadge key={type} type={type} size={size} />
 					))}
 				</div>
 			))}

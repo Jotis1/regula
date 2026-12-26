@@ -2832,31 +2832,31 @@ export const ATAJOS: Record<string, Shortcut[]> = {
 		{
 			label: "Streamer",
 			props: {
-				kind: "broadcaster",
+				type: "broadcaster",
 			},
 		},
 		{
 			label: "Moderador",
 			props: {
-				kind: "mod",
+				type: "mod",
 			},
 		},
 		{
 			label: "VIP",
 			props: {
-				kind: "vip",
+				type: "vip",
 			},
 		},
 		{
 			label: "Suscriptor",
 			props: {
-				kind: "sub",
+				type: "sub",
 			},
 		},
 		{
 			label: "Bits",
 			props: {
-				kind: "bits",
+				type: "bits",
 			},
 		},
 	],

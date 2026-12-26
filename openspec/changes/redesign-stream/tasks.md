@@ -11,8 +11,8 @@ Cada grupo lleva sus tests, sus fichas y sus commits.
 
 ## 2. Insignias
 
-- [ ] 2.1 Cambiar `kind` por `type`, añadir las 29 insignias y la imagen propia (D2, D4). Verificación: tests de cada una, de la imagen y de `constructor`; ningún `kind=` en el repo
-- [ ] 2.2 Ficha con las cuatro familias. Verificación: claro, oscuro y 360 px
+- [x] 2.1 Cambiar `kind` por `type`, añadir las 29 insignias y la imagen propia (D2, D4). Verificación: tests de cada una, de la imagen y de `constructor`; ningún `kind=` en el repo
+- [x] 2.2 Ficha con las cuatro familias. Verificación: claro, oscuro y 360 px
 
 ## 3. Chat
 

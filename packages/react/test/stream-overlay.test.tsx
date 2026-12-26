@@ -5,8 +5,17 @@ import { render, screen, within } from "@testing-library/react";
 import { Bell01 } from "@untitledui/icons";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ChatBadge, StreamAlert, type StreamEventItem, StreamEvents, StreamStatus } from "../src/index.js";
+import {
+	ChatBadge,
+	type ChatBadgeType,
+	ChatBox,
+	StreamAlert,
+	type StreamEventItem,
+	StreamEvents,
+	StreamStatus,
+} from "../src/index.js";
 import { streamMotion } from "../src/internal/stream.js";
+import { es } from "../src/messages/es.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const root = join(import.meta.dirname, "..");
@@ -23,7 +32,7 @@ describe("frontera servidor/cliente", () => {
 				<StreamAlert type="raid" user="TioBigotes" amount={1284} />
 				<StreamEvents items={[{ type: "follow", user: "lucia_pixel", time: "ahora" }]} />
 				<StreamStatus viewers={1284} uptime="2:14:05" />
-				<ChatBadge kind="mod" />
+				<ChatBadge type="mod" />
 			</>,
 		);
 		expect(html).toContain("TioBigotes");
@@ -250,16 +259,16 @@ describe("StreamStatus", () => {
 
 describe("ChatBadge", () => {
 	it("cada rol lleva su nombre, su icono y su tono utility, siempre en oscuro", () => {
-		const kinds = [
+		const types = [
 			["broadcaster", "Streamer", "brand"],
 			["mod", "Moderador", "emerald"],
 			["vip", "VIP", "pink"],
 			["sub", "Suscriptor", "sky"],
 			["bits", "Bits", "purple"],
 		] as const;
-		render(kinds.map(([k]) => <ChatBadge key={k} kind={k} />));
+		render(types.map(([k]) => <ChatBadge key={k} type={k} />));
 		const icons = new Set<string>();
-		for (const [, label, tone] of kinds) {
+		for (const [, label, tone] of types) {
 			const badge = screen.getByRole("img", { name: label });
 			expect(badge.getAttribute("title")).toBe(label);
 			expect(classes(badge)).toEqual(
@@ -275,13 +284,37 @@ describe("ChatBadge", () => {
 		expect(icons.size).toBe(5);
 	});
 
+	it("has 29 badges, each with its own name and icon", () => {
+		const names = Object.values(es.chatBadge);
+		render(Object.keys(es.chatBadge).map((k) => <ChatBadge key={k} type={k as ChatBadgeType} />));
+		const icons = names.map((name) => screen.getByRole("img", { name }).querySelector("svg")?.innerHTML);
+		expect(new Set(names).size).toBe(29);
+		expect(new Set(icons).size).toBe(29);
+	});
+
+	it("paints the channel's own image with its name, alone and in a message", () => {
+		const own = { src: "/12-meses.png", title: "Suscriptor de 12 meses" };
+		render(<ChatBox messages={[{ user: "lucia", text: "Hola", badges: ["mod", own] }]} />);
+		const image = screen.getByRole("img", { name: own.title });
+		expect(image.getAttribute("src")).toBe(own.src);
+		expect(image.getAttribute("width")).toBe("20");
+		expect(screen.getByRole("img", { name: "Moderador" })).toBeDefined();
+	});
+
+	it("leaves out a badge it does not know", () => {
+		const odd = ["constructor", "inventada"] as unknown as ChatBadgeType[];
+		render(<ChatBox messages={[{ user: "lucia", text: "Hola", badges: odd }]} />);
+		expect(screen.queryByRole("img")).toBeNull();
+		expect(screen.getByText("Hola")).toBeDefined();
+	});
+
 	it("20px por defecto con el icono al 65 %; `size` y `title` cambian lado y nombre", () => {
 		const { rerender } = render(<ChatBadge />);
 		let badge = screen.getByRole("img", { name: "Suscriptor" });
 		expect(badge.style.width).toBe("20px");
 		expect(badge.style.height).toBe("20px");
 		expect(badge.querySelector("svg")?.getAttribute("width")).toBe("13");
-		rerender(<ChatBadge kind="mod" size={28} title="Moderadora" />);
+		rerender(<ChatBadge type="mod" size={28} title="Moderadora" />);
 		badge = screen.getByRole("img", { name: "Moderadora" });
 		expect(badge.style.width).toBe("28px");
 		expect(badge.querySelector("svg")?.getAttribute("width")).toBe("18");
@@ -290,7 +323,7 @@ describe("ChatBadge", () => {
 	it("pasa axe en claro y oscuro", async () => {
 		await expectAccessibleInThemes(
 			<p>
-				<ChatBadge kind="broadcaster" /> <ChatBadge kind="mod" size={18} /> jotis
+				<ChatBadge type="broadcaster" /> <ChatBadge type="mod" size={18} /> jotis
 			</p>,
 		);
 	});

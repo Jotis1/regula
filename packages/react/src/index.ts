@@ -128,7 +128,12 @@ export {
 	type ChartMarkerProps,
 	type ChartMarkerType,
 } from "./components/ChartMarker.js";
-export { ChatBadge, type ChatBadgeKind, type ChatBadgeProps } from "./components/ChatBadge.js";
+export {
+	ChatBadge,
+	type ChatBadgeImage,
+	type ChatBadgeProps,
+	type ChatBadgeType,
+} from "./components/ChatBadge.js";
 export {
 	ChatBox,
 	type ChatBoxLabels,
