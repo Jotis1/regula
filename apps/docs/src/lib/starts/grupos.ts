@@ -17,7 +17,7 @@ export const GRUPOS: Record<string, Group[]> = {
 	Input: [
 		{ name: "Lo esencial", props: ["label", "type", "size"] },
 		AYUDA_Y_VALIDACION,
-		{ name: "Iconos y añadidos", props: ["icon", "prefix"] },
+		{ name: "Iconos y añadidos", props: ["icon", "prefix", "trailingButton"] },
 		{
 			name: "Solo con algunos tipos",
 			props: ["revealable", "chooseFileLabel", "noFileLabel", "pickerLabel"],
