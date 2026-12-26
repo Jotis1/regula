@@ -62,13 +62,15 @@ function ClassicSectionHeader({
 				<div className="min-w-0 flex-1">
 					<h2
 						className={cx(
-							"m-0 font-semibold text-primary",
+							"m-0 font-semibold text-primary text-balance",
 							size === "sm" ? "text-md" : "text-lg",
 						)}
 					>
 						{title}
 					</h2>
-					{description ? <p className="mt-0.5 mb-0 text-sm text-tertiary">{description}</p> : null}
+					{description ? (
+						<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
+					) : null}
 				</div>
 				{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
 			</div>
@@ -103,13 +105,15 @@ function TypedSectionHeader({
 				<div className="col-start-1 row-start-1 min-w-0">
 					<h2
 						className={cx(
-							"m-0 font-semibold text-primary",
+							"m-0 font-semibold text-primary text-balance",
 							size === "sm" ? "text-md" : "text-lg",
 						)}
 					>
 						{title}
 					</h2>
-					{description ? <p className="mt-0.5 mb-0 text-sm text-tertiary">{description}</p> : null}
+					{description ? (
+						<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
+					) : null}
 				</div>
 				{search || buttonGroup || actions ? (
 					<div className="col-span-2 row-start-2 flex flex-wrap items-center gap-3 @md:col-span-1 @md:col-start-2 @md:row-start-1">

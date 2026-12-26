@@ -147,7 +147,7 @@ function ClassicFilterBar({
 						{t.filters}
 						{count ? " " : null}
 						{count ? (
-							<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+							<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 tabular-nums inset-ring inset-ring-utility-brand-200">
 								{count}
 							</span>
 						) : null}
@@ -251,7 +251,7 @@ function TypedFilterBar({
 			<span className="@max-md:sr-only">{label}</span>
 			{count ? " " : null}
 			{count ? (
-				<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+				<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 tabular-nums inset-ring inset-ring-utility-brand-200">
 					{count}
 				</span>
 			) : null}

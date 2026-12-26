@@ -145,7 +145,7 @@ export function OptionCombobox({
 				offset={4}
 				// React Aria writes its own max-height inline, over any class
 				maxHeight={288}
-				className="z-30 flex w-[var(--trigger-width)] min-w-28 flex-col overflow-hidden rounded-lg bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none"
+				className="z-30 flex w-[var(--trigger-width)] min-w-28 flex-col overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none"
 			>
 				<ListBox<Option>
 					renderEmptyState={() => (

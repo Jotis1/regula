@@ -42,7 +42,7 @@ export interface TagInputProps extends FieldProps {
 	placeholder?: string;
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Nombre del campo al enviar el formulario: las etiquetas van separadas por comas. */
+	/** Nombre del campo al enviar el formulario: va un campo por etiqueta. Se leen con `formData.getAll(name)`. */
 	name?: string;
 	/** Nombre accesible de la X de cada etiqueta. Por defecto, "Quitar" seguido de la etiqueta. */
 	removeLabel?: (tag: string) => string;
@@ -164,7 +164,11 @@ export function TagInput({
 					{...describedBy(id, { hint, error })}
 					className={cx(nativeClasses(multiline ? "md" : size), "min-w-24", multiline && "py-px")}
 				/>
-				{name ? <input type="hidden" name={name} value={tags.join(",")} disabled={disabled} /> : null}
+				{name
+					? tags.map((tag) => (
+							<input key={tag} type="hidden" name={name} value={tag} disabled={disabled} />
+						))
+					: null}
 			</div>
 			{inside ? null : list}
 		</FieldShell>

@@ -146,7 +146,7 @@ export function Avatar({
 						<span
 							className={cx(
 								// El círculo ocupa 14 de los 16 del Figma; con dos cifras crece a lo ancho
-								"m-auto flex h-[87.5%] min-w-[87.5%] items-center justify-center rounded-full border-[1.5px] border-(--bg-primary) bg-fg-error-secondary px-px font-body font-bold leading-none text-fg-white",
+								"m-auto flex h-[87.5%] min-w-[87.5%] items-center justify-center rounded-full border-[1.5px] border-(--bg-primary) bg-fg-error-secondary px-px font-body font-bold leading-none text-fg-white tabular-nums",
 								COUNT_TEXT[size],
 							)}
 						>

@@ -93,3 +93,46 @@ rules:
       verification:
           kind: review
           review: Mirar los textos largos en una pantalla ancha y comprobar que no pasan de 720 px.
+
+    - id: TYP-005
+      title: Las cifras de un dato ocupan todas lo mismo
+      level: should
+      appliesTo: all
+      statement: >-
+          Las cifras de un dato (importes, porcentajes, contadores y horas) van con `tabular-nums`; las de una frase, no. En
+          una columna llevan además los mismos decimales, y la cabecera se alinea como su columna: a la derecha las
+          cifras y a la izquierda el texto.
+      rationale: >-
+          Con cifras de anchos distintos, las unidades no caen unas debajo de otras y no se ve de un vistazo cuál es
+          mayor. Si además cambian, todo tiembla.
+      examples:
+          good:
+              - caption: "Las unidades caen en línea, y la cabecera va con ellas."
+                visual: aligned-figures
+          bad:
+              - caption: "A la izquierda y con decimales distintos, hay que leerlas una a una."
+                visual: loose-figures
+      verification:
+          kind: review
+          review: "Que cada columna de cifras vaya a la derecha, con su cabecera, y que las unidades queden en línea."
+
+    - id: TYP-006
+      title: Un titular no deja una palabra sola
+      level: should
+      appliesTo: all
+      statement: >-
+          Un titular lleva `text-balance`, que reparte sus líneas, y el texto corto que lo acompaña, `text-pretty`. No
+          van en textos largos ni en código.
+      rationale: >-
+          Una palabra sola en la última línea parece un error y deja un hueco grande a su lado. No se arregla con un
+          salto a mano: en otro ancho cae en otro sitio.
+      examples:
+          good:
+              - caption: "Las dos líneas, repartidas."
+                visual: balanced-title
+          bad:
+              - caption: "La última palabra se queda sola."
+                visual: orphan-title
+      verification:
+          kind: review
+          review: "Mirar los titulares a 360 px y en escritorio."

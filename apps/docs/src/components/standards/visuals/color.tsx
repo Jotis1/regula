@@ -13,6 +13,15 @@ function Bars({ colors }: { colors: string[] }) {
 	);
 }
 
+/** A landscape whose sky has the colour of the card. */
+const Photo = ({ className = "" }: { className?: string }) => (
+	<div className={`${card} bg-primary`}>
+		<div
+			className={`h-32 rounded-lg bg-[linear-gradient(180deg,var(--bg-primary)_45%,var(--color-utility-green-200)_45%,var(--color-utility-green-500))] ${className}`}
+		/>
+	</div>
+);
+
 export const color = {
 	"mostly-gray": () => (
 		<>
@@ -92,4 +101,6 @@ export const color = {
 		</div>
 	),
 	"series-at-random": () => <Bars colors={["bg-error-solid", "bg-success-solid", "bg-warning-solid"]} />,
+	"outlined-photo": () => <Photo className="outline-1 -outline-offset-1 outline-[var(--alpha-black-10)]" />,
+	"borderless-photo": () => <Photo />,
 };

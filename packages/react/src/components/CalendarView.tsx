@@ -194,7 +194,7 @@ function EventBlock({
 				{event.title}
 			</span>
 			{end - start >= 45 ? (
-				<span className="font-normal" aria-hidden="true">
+				<span className="font-normal tabular-nums" aria-hidden="true">
 					{event.time ?? clock(start)}
 				</span>
 			) : null}
@@ -541,7 +541,7 @@ export function CalendarView({
 													>
 														<span className="truncate">{e.title}</span>
 														{e.time ? (
-															<span className="flex-none font-normal">
+															<span className="flex-none font-normal tabular-nums">
 																{e.time}
 															</span>
 														) : null}

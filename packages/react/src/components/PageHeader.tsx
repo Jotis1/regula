@@ -69,10 +69,12 @@ function ClassicPageHeader({
 			{breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div>
-					<Heading className="m-0 font-display text-display-sm font-semibold text-primary">
+					<Heading className="m-0 font-display text-display-sm font-semibold text-primary text-balance">
 						{title}
 					</Heading>
-					{description ? <p className="mt-1 mb-0 text-md text-tertiary">{description}</p> : null}
+					{description ? (
+						<p className="mt-1 mb-0 text-md text-tertiary text-pretty">{description}</p>
+					) : null}
 				</div>
 				{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
 			</div>
@@ -128,10 +130,12 @@ function TypedPageHeader({
 	) : null;
 	const text = (
 		<div className={cx("min-w-0", centered && "text-center")}>
-			<Heading className="m-0 font-display text-display-sm font-semibold text-primary @max-md:text-display-xs">
+			<Heading className="m-0 font-display text-display-sm font-semibold text-primary @max-md:text-display-xs text-balance">
 				{title}
 			</Heading>
-			{description ? <p className="mt-1 mb-0 text-md text-tertiary">{description}</p> : null}
+			{description ? (
+				<p className="mt-1 mb-0 text-md text-tertiary text-pretty">{description}</p>
+			) : null}
 		</div>
 	);
 	const actionsNode = actions ? (

@@ -68,7 +68,7 @@ export interface MultiSelectProps extends FieldProps {
 	size?: FieldSize;
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Nombre del campo al enviar el formulario: los valores van separados por comas. */
+	/** Nombre del campo al enviar el formulario: va un campo por valor, como en un `<select multiple>`. Se leen con `formData.getAll(name)`. */
 	name?: string;
 	/** Abierto de inicio, en línea y sin tomar el foco: para vistas previas. */
 	defaultOpen?: boolean;
@@ -91,7 +91,7 @@ export interface MultiSelectProps extends FieldProps {
 }
 
 const PANEL =
-	"flex max-h-[408px] min-w-60 flex-col overflow-hidden rounded-lg bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none";
+	"flex max-h-[408px] min-w-60 flex-col overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none";
 
 // El buscador no tiene descripción ni error. Sin un valor propio, en el HTML de servidor React Aria apuntaría
 // aria-describedby a los suyos, que no existen; vacío, no apunta a nada.
@@ -325,7 +325,11 @@ export function MultiSelect({
 					</div>
 				) : null}
 			</div>
-			{name ? <input type="hidden" name={name} value={selected.join(",")} disabled={disabled} /> : null}
+			{name
+				? selected.map((v) => (
+						<input key={v} type="hidden" name={name} value={v} disabled={disabled} />
+					))
+				: null}
 		</FieldShell>
 	);
 }

@@ -264,7 +264,7 @@ function MobileItem({ item }: { item: MarketingNavItem }) {
 			</button>
 			<div id={id} {...folded(open)} className={cx(FOLD, open && FOLD_OPEN)}>
 				<div className={cx(FOLD_INNER, open && FOLD_INNER_OPEN)}>
-					<div className="mx-4 mb-2 flex flex-col gap-4 rounded-xl p-2 shadow-[inset_0_0_0_1px_var(--border-secondary)]">
+					<div className="mx-4 mb-2 flex flex-col gap-4 rounded-2xl p-2 shadow-[inset_0_0_0_1px_var(--border-secondary)]">
 						{item.panel.columns.map((c, i) => (
 							// biome-ignore lint/suspicious/noArrayIndexKey: columnas fijas
 							<div key={i}>{c}</div>

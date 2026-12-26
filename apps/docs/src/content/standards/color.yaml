@@ -215,3 +215,24 @@ rules:
       verification:
           kind: review
           review: Que los tokens de marca de la app salgan de `brandCss` y no estén escritos a mano.
+
+    - id: COL-010
+      title: Una foto lleva un borde muy fino
+      level: should
+      appliesTo: all
+      statement: >-
+          Una foto lleva hacia dentro un borde de 1 px con `alpha-black-10`, que en oscuro ya es blanco. No lo llevan los
+          logos, los iconos, los vídeos ni la captura de una maqueta.
+      rationale: >-
+          Una foto con el borde claro se funde con la página y pierde su forma. Con un borde neutro y casi transparente
+          se ve dónde acaba, sin que parezca enmarcada.
+      examples:
+          good:
+              - caption: "Se ve dónde acaba la foto."
+                visual: outlined-photo
+          bad:
+              - caption: "El cielo se funde con la tarjeta."
+                visual: borderless-photo
+      verification:
+          kind: review
+          review: "Que una foto con los bordes claros conserve su forma en el tema claro, y una oscura, en el oscuro."

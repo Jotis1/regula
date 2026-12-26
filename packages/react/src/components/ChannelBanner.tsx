@@ -51,7 +51,7 @@ export function ChannelBanner({
 				<span className="text-xl leading-7 font-medium text-tertiary">
 					{eyebrow ?? es.channelEyebrow}
 				</span>
-				<h2 className="m-0 font-display text-[96px] leading-[1.04] font-semibold tracking-[-0.02em] wrap-anywhere text-primary">
+				<h2 className="m-0 font-display text-[96px] leading-[1.04] font-semibold tracking-[-0.02em] wrap-anywhere text-primary text-balance">
 					{name ?? es.yourChannel}
 				</h2>
 				{tagline ? <p className="m-0 text-[28px] leading-10 text-tertiary">{tagline}</p> : null}

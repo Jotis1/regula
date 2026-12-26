@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx.js";
 import { type IconProp, iconSlot } from "./icon.js";
+import { PHOTO } from "./photo.js";
 
 export interface NavMenuItemProps {
 	href: string;
@@ -140,6 +141,7 @@ export function NavMenuCard({
 				<div
 					className={cx(
 						"shrink-0 overflow-hidden rounded-md bg-tertiary [&>img]:size-full [&>img]:object-cover",
+						PHOTO,
 						horizontal ? "h-20 w-34" : "aspect-[3/2] w-full",
 					)}
 				>

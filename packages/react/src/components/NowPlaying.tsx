@@ -1,6 +1,7 @@
 import { VolumeMax } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { PHOTO } from "../internal/photo.js";
 import { STREAM_ROOT } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
@@ -60,7 +61,12 @@ export function NowPlaying({
 			)}
 			style={width == null ? undefined : { width }}
 		>
-			<div className="inline-flex size-14 flex-none items-center justify-center overflow-hidden rounded-lg bg-tertiary text-fg-secondary">
+			<div
+				className={cx(
+					"inline-flex size-14 flex-none items-center justify-center overflow-hidden rounded-lg bg-tertiary text-fg-secondary",
+					PHOTO,
+				)}
+			>
 				{cover ? (
 					<img src={cover} alt="" className="size-full object-cover" />
 				) : (

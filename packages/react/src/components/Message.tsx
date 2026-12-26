@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { MessageAudioPlayer } from "../internal/message-audio.js";
+import { PHOTO } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 
@@ -302,7 +303,11 @@ function Reactions({
 				const content = (
 					<>
 						<span aria-hidden="true">{r.emoji}</span>
-						{count > 1 ? <span aria-hidden="true">{count}</span> : null}
+						{count > 1 ? (
+							<span aria-hidden="true" className="tabular-nums">
+								{count}
+							</span>
+						) : null}
 					</>
 				);
 				return (
@@ -360,7 +365,7 @@ function LinkCard({ link, preview }: { link: MessageLink; preview: boolean }) {
 	return (
 		<div className="flex flex-col gap-2">
 			{preview && link.image ? (
-				<div className="aspect-[16/9] overflow-hidden rounded-md bg-tertiary">
+				<div className={cx("aspect-[16/9] overflow-hidden rounded-md bg-tertiary", PHOTO)}>
 					{typeof link.image === "string" ? (
 						<img src={link.image} alt="" className="block size-full object-cover" />
 					) : (
@@ -470,7 +475,7 @@ function TypedMessage({
 	} else if (type === "image" && media) {
 		body = (
 			<figure className="m-0 flex flex-col gap-1.5">
-				<div className="overflow-hidden rounded-lg shadow-[inset_0_0_0_1px_var(--border-secondary)]">
+				<div className={cx("overflow-hidden rounded-lg", PHOTO)}>
 					{media.node ??
 						(media.src ? (
 							<img src={media.src} alt={media.alt ?? ""} className="block w-full" />

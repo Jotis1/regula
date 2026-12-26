@@ -267,20 +267,20 @@ function Media({
 const TEXT: Record<EmptyStateSize, { root: string; title: string; description: string; actions: string }> = {
 	sm: {
 		root: "flex flex-col items-center gap-4 px-4 py-8 text-center font-body",
-		title: "m-0 text-md font-semibold text-primary",
-		description: "mt-1 mb-0 max-w-[352px] text-sm text-tertiary",
+		title: "m-0 text-md font-semibold text-primary text-balance",
+		description: "mt-1 mb-0 max-w-[352px] text-sm text-tertiary text-pretty",
 		actions: "mt-2 flex flex-wrap items-center justify-center gap-3",
 	},
 	md: {
 		root: "flex flex-col items-center gap-5 px-4 py-8 text-center font-body",
-		title: "m-0 text-lg font-semibold text-primary",
-		description: "mt-2 mb-0 max-w-[352px] text-sm text-tertiary",
+		title: "m-0 text-lg font-semibold text-primary text-balance",
+		description: "mt-2 mb-0 max-w-[352px] text-sm text-tertiary text-pretty",
 		actions: "mt-3 flex flex-wrap items-center justify-center gap-3",
 	},
 	lg: {
 		root: "flex flex-col items-center gap-6 px-4 py-8 text-center font-body",
-		title: "m-0 text-xl font-semibold text-primary",
-		description: "mt-2 mb-0 max-w-[352px] text-md text-tertiary",
+		title: "m-0 text-xl font-semibold text-primary text-balance",
+		description: "mt-2 mb-0 max-w-[352px] text-md text-tertiary text-pretty",
 		actions: "mt-2 flex flex-wrap items-center justify-center gap-3",
 	},
 };

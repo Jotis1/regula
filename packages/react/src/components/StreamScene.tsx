@@ -93,7 +93,7 @@ export function StreamScene({
 					/>
 					{badge ?? d.badge}
 				</span>
-				<Heading className="m-0 font-display text-[152px] leading-[1.04] font-semibold tracking-[-0.02em] text-primary">
+				<Heading className="m-0 font-display text-[152px] leading-[1.04] font-semibold tracking-[-0.02em] text-primary text-balance">
 					{title ?? d.title}
 				</Heading>
 				{subtitle !== false ? (

@@ -568,7 +568,7 @@ export function TextEditor({
 				style={{ left: float.x, top: float.y - 8 }}
 				className={cx(
 					"absolute z-20 flex -translate-x-1/2 -translate-y-full items-center gap-0.5 bg-primary shadow-[inset_0_0_0_1px_var(--border-secondary_alt),var(--shadow-lg)]",
-					small ? "rounded-md p-1" : "rounded-xl p-2",
+					small ? "rounded-lg p-1" : "rounded-xl p-2",
 				)}
 			>
 				{groups(small ? "simple" : "advanced")}

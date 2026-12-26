@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { PHOTO } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { Avatar } from "./Avatar.js";
 import { Badge, type BadgeColor } from "./Badge.js";
@@ -102,7 +103,10 @@ export function BlogPostCard({
 		<div
 			className={cx(
 				"relative shrink-0 overflow-hidden bg-tertiary [&>img]:size-full [&>img]:object-cover",
-				card ? "" : "rounded-2xl shadow-[inset_0_0_0_0.5px_var(--border-secondary_alt)]",
+				PHOTO,
+				card
+					? cx("rounded-t-2xl", horizontal && "@xl:rounded-tr-none @xl:rounded-bl-2xl")
+					: "rounded-2xl",
 				horizontal ? "@xl:aspect-auto @xl:w-[48%] aspect-[3/2] w-full" : "aspect-[3/2] w-full",
 			)}
 		>
@@ -146,7 +150,7 @@ export function BlogPostCard({
 					<div className="flex flex-col gap-2">
 						{eyebrow}
 						<div className="flex flex-col gap-1">
-							<h3 className="m-0 flex items-start justify-between gap-4 text-lg font-semibold text-primary">
+							<h3 className="m-0 flex items-start justify-between gap-4 text-lg font-semibold text-primary text-balance">
 								<a
 									href={href}
 									className="text-inherit no-underline after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:shadow-focus-ring"

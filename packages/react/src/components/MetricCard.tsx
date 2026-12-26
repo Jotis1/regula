@@ -149,12 +149,14 @@ function ClassicMetricCard({
 				className,
 			)}
 		>
-			<div className="flex items-center justify-between text-md font-semibold text-primary">
+			<div className="flex items-center justify-between text-md font-semibold text-primary text-balance">
 				{label}
 				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
 			</div>
 			<div>
-				<div className="font-display text-display-md font-semibold text-primary">{value}</div>
+				<div className="font-display text-display-md font-semibold text-primary tabular-nums">
+					{value}
+				</div>
 				{change ? (
 					<div className="flex items-center gap-2 text-sm font-medium text-tertiary">
 						<span
@@ -252,7 +254,7 @@ function TypedMetricCard({
 	const labelNode = (
 		<span
 			className={cx(
-				"min-w-0",
+				"min-w-0 text-balance",
 				titleStrong ? "text-md font-semibold text-primary" : "text-sm font-medium text-tertiary",
 			)}
 		>
@@ -260,7 +262,7 @@ function TypedMetricCard({
 		</span>
 	);
 	const valueNode = (
-		<span className="font-display text-display-sm font-semibold text-primary">{value}</span>
+		<span className="font-display text-display-sm font-semibold text-primary tabular-nums">{value}</span>
 	);
 
 	let top: ReactNode;

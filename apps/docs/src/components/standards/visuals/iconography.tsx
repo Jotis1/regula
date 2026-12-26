@@ -10,6 +10,22 @@ import {
 	Trash01,
 } from "@untitledui/icons";
 
+/** A triangle whose box is centred in the circle. */
+const Play = ({ className = "" }: { className?: string }) => (
+	<span className="inline-flex size-16 items-center justify-center rounded-full bg-brand-solid text-fg-white">
+		<svg
+			width="20"
+			height="24"
+			viewBox="0 0 20 24"
+			fill="currentColor"
+			aria-hidden="true"
+			className={className}
+		>
+			<path d="M0 0 20 12 0 24Z" />
+		</svg>
+	</span>
+);
+
 export const iconography = {
 	"line-icon": () => <Button iconLeading={Plus}>Nuevo gasto</Button>,
 	"emoji-icon": () => <Button iconLeading={<span>💸</span>}>Nuevo gasto</Button>,
@@ -74,4 +90,6 @@ export const iconography = {
 	),
 	"featured-icon": () => <FeaturedIcon icon={Inbox01} size="lg" />,
 	"giant-icon": () => <Inbox01 size={48} aria-hidden="true" className="text-fg-secondary" />,
+	"optical-center": () => <Play className="translate-x-[2px]" />,
+	"box-center": () => <Play />,
 };

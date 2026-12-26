@@ -413,7 +413,7 @@ describe("TagInput", () => {
 		expect(tagTexts()).toEqual(["fija"]);
 	});
 
-	it("error enlazado, deshabilitado sin X y name con las etiquetas separadas por comas", () => {
+	it("error enlazado, deshabilitado sin X y name con un campo por etiqueta", () => {
 		const { container } = render(
 			<TagInput
 				label="Etiquetas"
@@ -426,7 +426,9 @@ describe("TagInput", () => {
 		expect(field().getAttribute("aria-invalid")).toBe("true");
 		expect(screen.queryByRole("button")).toBeNull();
 		expect(screen.getByRole("list").getAttribute("aria-disabled")).toBe("true");
-		expect((container.querySelector('input[type="hidden"]') as HTMLInputElement).value).toBe("a,b");
+		expect(
+			[...container.querySelectorAll<HTMLInputElement>("input[name=tags]")].map((i) => i.value),
+		).toEqual(["a", "b"]);
 	});
 
 	it("se renderiza en servidor", () => {

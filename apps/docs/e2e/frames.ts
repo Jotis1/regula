@@ -100,12 +100,15 @@ export async function record(page: Page, selector: string, action: () => Promise
 	});
 }
 
-/** What is left to move `dt` before the end, with the curve of the system and the shortest duration that applies. */
-const allowed = (range: number, dt: number, floor: number) =>
-	floor + range * Math.min(1, 2 * (dt / 160) ** 2);
+/** What is left to move `dt` before the end, with the curve of the system. */
+const allowed = (range: number, dt: number, floor: number, duration: number) =>
+	floor + range * Math.min(1, 2 * (dt / duration) ** 2);
 
-/** The jumps of a recording, in words. Empty when everything ends where its curve takes it. */
-export function jumps(recordings: Recording[]): string[] {
+/**
+ * The jumps of a recording, in words. Empty when everything ends where its curve takes it. `duration` is that of the
+ * shortest animation of what is recorded: with a longer one, a slow machine sees jumps that are not there.
+ */
+export function jumps(recordings: Recording[], duration = 160): string[] {
 	const out: string[] = [];
 	for (const { name, samples, gone: left } of recordings) {
 		// What a slow machine did not paint before it left also counts: the last step seen may not be the last one
@@ -124,7 +127,7 @@ export function jumps(recordings: Recording[]): string[] {
 			if (last < 1) continue;
 			const step = change(last);
 			const dt = until(end, seen) - (seen[last - 1]?.t ?? 0);
-			const max = allowed(Math.max(...values) - Math.min(...values), dt, floor);
+			const max = allowed(Math.max(...values) - Math.min(...values), dt, floor, duration);
 			if (step > max)
 				out.push(
 					`${name}: ${key} ends with a step of ${step.toFixed(2)} (at most ${max.toFixed(2)})`,
@@ -136,7 +139,7 @@ export function jumps(recordings: Recording[]): string[] {
 			gone > 0 &&
 			before &&
 			before.h > 1 &&
-			before.o > allowed(1, (left ?? before.t + 17) - before.t, 0.12)
+			before.o > allowed(1, (left ?? before.t + 17) - before.t, 0.12, duration)
 		)
 			out.push(`${name}: disappears with opacity ${before.o.toFixed(2)}`);
 	}

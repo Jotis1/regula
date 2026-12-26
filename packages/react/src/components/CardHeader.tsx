@@ -57,7 +57,7 @@ export function CardHeader({
 			<div className="flex items-start gap-4 px-6 pt-5">
 				{avatar ? <Avatar size="lg" {...avatar} /> : null}
 				<div className="flex min-w-0 flex-1 flex-col gap-0.5">
-					<h3 className="m-0 flex items-center gap-2 text-lg font-semibold text-primary">
+					<h3 className="m-0 flex items-center gap-2 text-lg font-semibold text-primary text-balance">
 						{title}
 						{badge != null ? (
 							<Badge size="sm" color={badgeColor}>
@@ -65,7 +65,9 @@ export function CardHeader({
 							</Badge>
 						) : null}
 					</h3>
-					{description ? <p className="m-0 text-sm text-tertiary">{description}</p> : null}
+					{description ? (
+						<p className="m-0 text-sm text-tertiary text-pretty">{description}</p>
+					) : null}
 				</div>
 				{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
 				{menu === true ? (

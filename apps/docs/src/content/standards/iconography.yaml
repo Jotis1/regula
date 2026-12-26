@@ -122,3 +122,24 @@ rules:
       verification:
           kind: review
           review: "Que ningún icono suelto lleve un tamaño de más de 24 px."
+
+    - id: ICN-007
+      title: Un icono se centra por cómo se ve
+      level: should
+      appliesTo: all
+      statement: >-
+          Un icono con más peso a un lado, como el de reproducir, se mueve lo justo para que se vea centrado, aunque los
+          números digan otra cosa. La corrección va en el icono o en el componente, no en un margen suelto de la app.
+      rationale: >-
+          Un triángulo centrado por su caja parece caído hacia el lado que pesa más. El ojo busca el centro del dibujo,
+          no el del rectángulo.
+      examples:
+          good:
+              - caption: "El triángulo, un poco a la derecha."
+                visual: optical-center
+          bad:
+              - caption: "Centrado con números: parece que se va a la izquierda."
+                visual: box-center
+      verification:
+          kind: review
+          review: "Mirar los iconos asimétricos dentro de un círculo o de un botón."
