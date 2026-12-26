@@ -3,6 +3,7 @@
 // the guide's, in Spanish, and every result carries the URL of its page.
 import { z } from "zod";
 import { STANDARD_AREAS } from "../../lib/catalog";
+import { newestFirst } from "../../lib/changelog";
 import { kebab } from "../../lib/gallery";
 import { GALLERIES } from "../../lib/icons-json";
 import { TOKEN_CATEGORIES } from "../../lib/tokens-json";
@@ -219,6 +220,58 @@ const searchIcons = defineTool({
 	},
 });
 
+// ── changes ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// As it is written in a package.json: `0.16.2`, `^0.16.2`, `~0.16.2` or `v0.16.2`
+const VERSION = /^[\^~v]?(\d+\.\d+\.\d+(?:-[\w.]+)?)$/;
+
+const listChanges = defineTool({
+	name: "list_changes",
+	title: "List what changed since a version",
+	description:
+		"List what changed in Regula after the version an app uses, newest first. Call it before updating `@jotis-me/react`, `@jotis-me/tokens` or `@jotis-me/assets` in an app, with the installed version (from `node_modules` or the lockfile). `breaking` names every later version that may need changes in the app's code, whatever the filter. With `component`, only the entries that name it are listed and `skipped` says how many were left out: read them all, without the filter, before you update.",
+	inputSchema: {
+		from: queryParam("The version the app uses, such as `0.16.2` or `^0.16.2`."),
+		component: z
+			.string()
+			.trim()
+			.min(1)
+			.max(MAX_TEXT)
+			.optional()
+			.describe("Component name such as `Select`, to list only the entries that name it."),
+	},
+	run: ({ changes, components }, { from, component }) => {
+		const latest = changes.version;
+		const since = VERSION.exec(from)?.[1];
+		if (!since || newestFirst(since, latest) < 0)
+			return fail(
+				`"${from}" is not a published version. Send one such as \`0.16.2\`, up to the latest, ${latest}.`,
+			);
+		const later = changes.versions.filter((v) => newestFirst(since, v.version) > 0);
+		const result = {
+			from: since,
+			latest,
+			breaking: later.filter((v) => v.changes.some((c) => c.breaking)).map((v) => v.version),
+		};
+		if (!component) return ok({ ...result, versions: later });
+		// A component that is gone is not in the catalogue, but the entries still name it as it was called
+		const names = components.components.map((c) => c.name);
+		const name = names.find((n) => fold(n) === fold(component)) ?? component;
+		const named = (text: string) => text.split(/\W+/).includes(name);
+		const versions = later
+			.map((v) => ({ ...v, changes: v.changes.filter((c) => named(c.text)) }))
+			.filter((v) => v.changes.length > 0);
+		const count = (list: typeof later) => list.reduce((sum, v) => sum + v.changes.length, 0);
+		return ok({
+			...result,
+			component: name,
+			skipped: count(later) - count(versions),
+			...(!versions.length && !names.includes(name) && { closest: closest(name, names) }),
+			versions,
+		});
+	},
+});
+
 // ── everything ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const search = defineTool({
@@ -307,4 +360,5 @@ export const TOOLS: readonly Tool[] = [
 	searchTokens,
 	searchIcons,
 	search,
+	listChanges,
 ];

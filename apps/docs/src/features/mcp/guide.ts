@@ -21,6 +21,8 @@ export const TOOL_GUIDE: Record<string, string> = {
 	search_icons:
 		"Busca en las galerías de iconos, banderas, tipos de archivo, pagos y cursores, por nombre (`SearchLg` o `search-lg`) o por título (`España`). Cada resultado trae su `import`.",
 	search: "Busca a la vez en normas, componentes, tokens e iconos. Cada resultado dice qué herramienta da su detalle.",
+	list_changes:
+		'Lo que ha cambiado desde la versión que usa una app (`from: "0.16.2"`), de la más nueva a la más antigua, y qué versiones rompen algo. Con `component`, solo las entradas que lo nombran, y dice cuántas deja fuera.',
 };
 
 /** The list the page shows: one entry per tool, in the order of `tools/list`. */

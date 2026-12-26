@@ -5,7 +5,7 @@
 // (VER-012 and VER-013). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "0.6.0";
+export const API_VERSION = "0.7.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -19,13 +19,29 @@ export const CONTRACT_TOOLS = [
 	"search_tokens",
 	"search_icons",
 	"search",
+	"list_changes",
 ] as const;
 
 /** The public JSON files of this version. */
-export const CONTRACT_FILES = ["/standards.json", "/components.json", "/tokens.json", "/icons.json"] as const;
+export const CONTRACT_FILES = [
+	"/standards.json",
+	"/components.json",
+	"/tokens.json",
+	"/icons.json",
+	"/changes.json",
+] as const;
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.7.0",
+		date: "2026-12-26",
+		changes: [
+			"Añade `list_changes`: lo que ha cambiado en Regula desde la versión que usa una app, y qué versiones rompen algo.",
+			"Añade `/changes.json`, con el historial de versiones de los paquetes.",
+			"Las instrucciones del servidor piden mirar los cambios antes de actualizar Regula en una app.",
+		],
+	},
 	{
 		version: "0.6.0",
 		date: "2026-12-26",

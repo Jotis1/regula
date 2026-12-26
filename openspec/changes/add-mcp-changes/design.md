@@ -30,11 +30,13 @@ Sin paginar: el historial entero cabe. Se descartó meter los cambios en `get_co
 
 ### D2. Qué rompe
 
-Una entrada rompe si es `major` o lleva la marca `**Cambio que rompe`, la que ya pide `VER-003`. No se adivina por el texto. Por eso hay que repasar las entradas antiguas y ponerles la marca, sin tocar nada más de lo que dicen.
+Una entrada rompe si es `major` o lleva la marca `**Cambio que rompe`, la que ya pide `VER-003`. No se adivina por el texto. Por eso hay que repasar las entradas antiguas y ponerles la marca, sin tocar nada más de lo que dicen. Se marca lo que puede dejar una app sin compilar, sin funcionar o sin datos; un cambio solo de aspecto, no.
+
+La lista `breaking` cuenta todas las versiones posteriores, también con filtro: así un filtro no esconde algo que rompe.
 
 ### D3. Filtro por componente
 
-Se queda la entrada entera si nombra el componente entre comillas de código, también con props (`Select type="tags"`). Un cambio general, como «todos los botones», puede no nombrarlo: la respuesta dice cuántas entradas ha dejado fuera, y la descripción pide mirar también sin filtro antes de actualizar. Un nombre que no está en el catálogo se busca igual, porque pudo existir antes. Si no sale nada, se dicen los más parecidos.
+Se queda la entrada entera si nombra el componente como palabra completa. No se exige que vaya entre comillas de código: varias entradas antiguas no las llevan. Un cambio general, como «todos los botones», puede no nombrarlo: la respuesta dice cuántas entradas ha dejado fuera, y la descripción pide mirar también sin filtro antes de actualizar. Un nombre que no está en el catálogo se busca igual, porque pudo existir antes. Si no sale nada, se dicen los más parecidos.
 
 ### D4. La versión instalada, no la del rango
 

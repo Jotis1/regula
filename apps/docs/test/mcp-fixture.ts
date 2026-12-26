@@ -5,6 +5,8 @@ import { join } from "node:path";
 import source from "@jotis-me/tokens/tokens.json";
 import { parse } from "yaml";
 import type { RegulaData } from "../src/features/mcp/data";
+import { mergeChangelogs } from "../src/lib/changelog";
+import { changesJson } from "../src/lib/changes-json";
 import { type ComponentEntry, componentsJson } from "../src/lib/components-json";
 import { galleryEntries } from "../src/lib/gallery-entries";
 import { GALLERIES, iconsJson } from "../src/lib/icons-json";
@@ -36,6 +38,10 @@ const galleries = Object.fromEntries(GALLERIES.map((kind) => [kind, galleryEntri
 	typeof iconsJson
 >[0];
 
+const changelogs = ["react", "tokens", "assets"].map((name) =>
+	readFileSync(join(root, "packages", name, "CHANGELOG.md"), "utf8"),
+);
+
 export const data: RegulaData = {
 	standards: standardsJson(standards, VERSION, SITE, references),
 	components: componentsJson(
@@ -58,4 +64,5 @@ export const data: RegulaData = {
 	),
 	tokens: tokensJson(source as unknown as TokensSource, VERSION),
 	icons: iconsJson(galleries, VERSION, SITE),
+	changes: changesJson(mergeChangelogs(changelogs), VERSION, SITE),
 };
