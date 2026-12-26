@@ -6,8 +6,8 @@ Cada grupo lleva sus tests, sus fichas y sus commits.
 
 - [x] 1.1 Añadir los logos de plataforma en un archivo interno y el tipo `StreamPlatform` (D1). Verificación: un test compara los dibujos con los de `@jotis-me/assets`
 - [x] 1.2 Ampliar los eventos a 18, con icono, etiqueta, texto y `currency`. Verificación: tests de los 18 en alerta y lista, de una moneda que no existe y de un tipo desconocido
-- [ ] 1.3 Cambiar `CMP-012` y `CMP-013`, con sus dibujos, y la cita de `STA-003` si hace falta. Verificación: `check:dev` y las páginas de las normas
-- [ ] 1.4 Comprobar en las guías de marca de Twitch y YouTube el uso del logo en blanco. Verificación: enlace a cada guía en `design.md`
+- [x] 1.3 Cambiar `CMP-012` y `CMP-013`, con sus dibujos, y la cita de `STA-003` si hace falta. Verificación: `check:dev` y las páginas de las normas
+- [x] 1.4 Comprobar en las guías de marca de Twitch y YouTube el uso del logo en blanco. Verificación: enlace a cada guía en `design.md`
 
 ## 2. Insignias
 

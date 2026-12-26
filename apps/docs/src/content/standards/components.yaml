@@ -238,16 +238,18 @@ rules:
           review: Comprobar las medidas de lo que se exporta antes de subirlo a Twitch.
 
     - id: CMP-012
-      title: En un directo solo se anima lo que aparece o se va
+      title: En un directo solo se mueve lo que llega, se va o cambia
       level: must
       appliesTo: all
       statement: >-
           Lo que aparece (una alerta, el último mensaje, la primera fila de eventos) entra en 250 ms con un fundido y 8 px de
-          subida, y sale en 200 ms. Con `prefers-reduced-motion`, solo el fundido. No hay ecualizadores, bucles ni brillos;
-          la cuenta atrás y las barras cambian solo cuando cambia el dato.
+          subida, y sale en 200 ms. Una cifra o una barra va hasta su valor nuevo en 300 ms como mucho cuando cambia el dato, y
+          la cifra de una alerta cuenta desde cero al entrar. Con `prefers-reduced-motion`, solo el fundido, y el valor
+          nuevo sale al momento. No hay ecualizadores, bucles ni brillos. La excepción son los emotes animados que manda el
+          público, con su versión quieta para quien pide menos movimiento.
       rationale: >-
           Concreta STA-003 para un directo: hay que notar que ha llegado algo. Un bucle, en cambio, compite con el
-          juego durante horas.
+          juego durante horas. Un emote es parte de lo que alguien ha escrito y se va con su mensaje.
       examples:
           good:
               - caption: La alerta entra al montarse y sale con `state`
@@ -261,7 +263,7 @@ rules:
                     <StreamAlert type="follow" user="Ada" className="animate-pulse" />
       verification:
           kind: review
-          review: Mirar la escena un minuto sin que pase nada. No se tiene que mover nada más que el reloj.
+          review: Mirar la escena un minuto sin que pase nada. No se tiene que mover nada más que el reloj y los emotes del chat.
 
     - id: CMP-013
       title: Un directo lleva un solo acento, y «En directo» no va en rojo
@@ -269,10 +271,11 @@ rules:
       appliesTo: all
       statement: >-
           En un directo el acento es el índigo: `bg-brand-solid` en los iconos de alerta y el relleno de las barras, y `fg-brand-primary` en
-          los puntos. El rol de cada usuario en el chat usa las escalas `utility-*`. «En directo» lleva el punto verde de
-          `StreamStatus`, nunca rojo.
+          los puntos. El rol de cada usuario en el chat usa las escalas `utility-*`. Los logos de las plataformas van en blanco,
+          no en su color. «En directo» lleva el punto verde de `StreamStatus`, nunca rojo.
       rationale: >-
-          En el sistema el rojo es error. Un «En directo» rojo dice que algo va mal justo cuando todo va bien.
+          En el sistema el rojo es error. Un «En directo» rojo dice que algo va mal justo cuando todo va bien. El rojo de
+          YouTube y el morado de Twitch, repetidos en cada mensaje, serían dos acentos más.
       examples:
           good:
               - caption: «En directo» con el punto verde de `StreamStatus`.

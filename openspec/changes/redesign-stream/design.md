@@ -86,7 +86,7 @@ En la maqueta decía que `CMP-011` cambiaría por la alerta de 640 px. Al leerla
 - **Un emote animado es un bucle en pantalla.** → Lo manda el público y no la interfaz. `CMP-012` lo admite solo ahí y pide la versión quieta con movimiento reducido.
 - **29 iconos pesan más.** → Se mide y se anota en `size-budget.json`. Un chat los necesita todos, porque no sabe quién va a escribir.
 - **La lista de insignias de Twitch no es oficial.** No se ha encontrado una completa. → Los nombres son de Regula y la app traduce los suyos; una que falte se pone con imagen.
-- **Normas de marca de Twitch y YouTube.** El logo en blanco se comprueba en sus guías antes de publicar.
+- **Normas de marca.** Comprobado el 2026-12-26: [Twitch](https://brand.twitch.tv/brand/) admite sus logos en negro, blanco o su morado, y pide el blanco sobre fondo oscuro. [YouTube](https://www.youtube.com/intl/en_us/howyoutubeworks/resources/brand-resources/) admite el icono en rojo, casi negro o blanco. Los márgenes y el tamaño mínimo no se han mirado.
 
 ## Migration Plan
 
