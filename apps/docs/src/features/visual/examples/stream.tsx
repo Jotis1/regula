@@ -26,6 +26,7 @@ import {
 } from "@jotis-me/react";
 import { ArrowRight, Calendar, ShieldTick, User01 } from "@untitledui/icons";
 import { useState } from "react";
+import { DEMO_CHAT, DEMO_EMOTES } from "../../../lib/chat-demo";
 
 export function StreamAlertExample() {
 	const [n, setN] = useState(0);
@@ -208,6 +209,34 @@ export function ChatBoxExample() {
 				selectedId="s3"
 				aria-label="Chat del panel de control"
 			/>
+			<div className="flex flex-wrap items-start gap-6">
+				<ChatBox
+					messages={DEMO_CHAT}
+					emotes={DEMO_EMOTES}
+					height={780}
+					fade={false}
+					aria-label="Chat de dos plataformas"
+				/>
+				<ChatBox
+					messages={DEMO_CHAT.map((m, id) => ({ ...m, id }))}
+					emotes={DEMO_EMOTES}
+					size="sm"
+					height={780}
+					fade={false}
+					onSelect={() => {}}
+					selectedId={4}
+					aria-label="Chat pequeño, para elegir"
+				/>
+				<ChatBox
+					messages={DEMO_CHAT}
+					emotes={DEMO_EMOTES}
+					size="lg"
+					width={640}
+					height={960}
+					fade={false}
+					aria-label="Chat grande"
+				/>
+			</div>
 		</div>
 	);
 }

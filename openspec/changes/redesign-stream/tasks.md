@@ -16,11 +16,11 @@ Cada grupo lleva sus tests, sus fichas y sus commits.
 
 ## 3. Chat
 
-- [ ] 3.1 Tipos de mensaje, respuesta, primer mensaje y plataforma en `ChatLine`, con sus textos en el catálogo (D5). Verificación: tests de cada tipo, del texto eliminado fuera del HTML y de `onSelect`
-- [ ] 3.2 Emotes en `ChatBox` y `StreamPinnedMessage` (D6). Verificación: los cinco escenarios de la spec, y un mensaje de 500 palabras con 1.000 emotes sin pausa que se note
-- [ ] 3.3 `sevenTvEmotes`. Verificación: tests con una respuesta real guardada, recortada, y con respuestas rotas
-- [ ] 3.4 Tamaños de texto y entrada que sube (D8). Verificación: e2e fotograma a fotograma, sin saltos, y con movimiento reducido
-- [ ] 3.5 Ficha con dos plataformas, emotes y el aviso de privacidad de 7TV. Verificación: un e2e comprueba que la página no pide nada fuera
+- [x] 3.1 Tipos de mensaje, respuesta, primer mensaje y plataforma en `ChatLine`, con sus textos en el catálogo (D5). Verificación: tests de cada tipo, del texto eliminado fuera del HTML y de `onSelect`
+- [x] 3.2 Emotes en `ChatBox` y `StreamPinnedMessage` (D6). Verificación: los cinco escenarios de la spec, y un mensaje de 500 palabras con 1.000 emotes sin pausa que se note
+- [x] 3.3 `sevenTvEmotes`. Verificación: tests con una respuesta real guardada, recortada, y con respuestas rotas
+- [x] 3.4 Tamaños de texto y entrada que sube (D8). Verificación: e2e fotograma a fotograma, sin saltos, y con movimiento reducido
+- [x] 3.5 Ficha con dos plataformas, emotes y el aviso de privacidad de 7TV. Verificación: un e2e comprueba que la página no pide nada fuera
 
 ## 4. Alertas y eventos
 
