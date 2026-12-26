@@ -84,7 +84,7 @@ No changes in this release.
 
 ### Minor Changes
 
-- a39a147: Los iconos pasan a ser los de Untitled UI. `@jotis-me/icons` desaparece (queda obsoleto en npm) y su contenido se reparte entre los paquetes oficiales de Untitled UI (MIT) y `@jotis-me/assets`, que es nuevo. Es una versión con cambios incompatibles.
+- a39a147: **Cambio que rompe:** los iconos pasan a ser los de Untitled UI. `@jotis-me/icons` desaparece (queda obsoleto en npm) y su contenido se reparte entre los paquetes oficiales de Untitled UI (MIT) y `@jotis-me/assets`, que es nuevo. Es una versión con cambios incompatibles.
 
   **Qué cambia**
   - `@jotis-me/react` trae `@untitledui/icons` como dependencia y ya no depende de `@jotis-me/icons`. Las props de icono (`icon`, `iconLeading`, `iconTrailing`, `iconOnly`, `trailing`…) aceptan un componente (`iconLeading={Plus}`) o un nodo ya pintado (`iconLeading={<Plus size={16} />}`), no un nombre en cadena (`iconLeading="plus"` es ahora un error de tipos). Desaparecen `Icon`, `IconName` e `iconNames`; se exportan los tipos `IconProp`, `IconComponent` e `IconComponentProps`.
@@ -119,7 +119,7 @@ No changes in this release.
 
 - c328f41: El set completo de iconos del Figma y cuatro entradas nuevas de recursos en color.
 
-  **Cambio incompatible: `Icon name`, `IconName` e `iconNames` pasan a ser el núcleo.** El paquete pasa de 82 a 1.172 iconos de línea, pero `<Icon name="…" />` sigue aceptando solo los 82 de antes, con los mismos nombres y los mismos dibujos: son los que usan los componentes de `@jotis-me/react`, y así `Icon` no arrastra el set entero. Los otros 1.090 son componentes sueltos que un bundler deja fuera si no se importan, y cada uno lleva su propio dibujo: `import { IconRocket02 } from "@jotis-me/icons"`. `allIconNames` lista los 1.172, y hay un SVG de cada uno en `@jotis-me/icons/svg/<nombre>.svg`. Si escribías `name="rocket-02"` o similar con un nombre nuevo, ahora no compila: usa su componente. Las props de icono de `@jotis-me/react` aceptan también ese componente ya pintado.
+  **Cambio que rompe: `Icon name`, `IconName` e `iconNames` pasan a ser el núcleo.** El paquete pasa de 82 a 1.172 iconos de línea, pero `<Icon name="…" />` sigue aceptando solo los 82 de antes, con los mismos nombres y los mismos dibujos: son los que usan los componentes de `@jotis-me/react`, y así `Icon` no arrastra el set entero. Los otros 1.090 son componentes sueltos que un bundler deja fuera si no se importan, y cada uno lleva su propio dibujo: `import { IconRocket02 } from "@jotis-me/icons"`. `allIconNames` lista los 1.172, y hay un SVG de cada uno en `@jotis-me/icons/svg/<nombre>.svg`. Si escribías `name="rocket-02"` o similar con un nombre nuevo, ahora no compila: usa su componente. Las props de icono de `@jotis-me/react` aceptan también ese componente ya pintado.
 
   Entradas nuevas, aparte de la principal, cada una con un componente suelto por recurso y un SVG en `@jotis-me/icons/<entrada>/<nombre>.svg`:
   - `@jotis-me/icons/flags`: 261 países y regiones en círculo, cuadrado y rectángulo (`FlagSpainCircle`, `FlagCanaryIslandsRectangle`). El nombre es el del país o la región, no el código ISO: Portugal y las Azores comparten PT, Italia y Cerdeña IT, y 11 regiones no tienen.

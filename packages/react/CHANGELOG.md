@@ -63,7 +63,7 @@
 
 - 20ee51c: Las gráficas son nuevas y se pueden usar: al pasar, al tocar o con las flechas enseñan el valor de todas las series, y la leyenda muestra y oculta cada una. `BarChart` selecciona barras y las suma, `LineChart` mide un tramo y lo amplía, y `PieChart` y `ActivityGauge` fijan una parte. `onSelect`, `selected` y `defaultSelected` conectan una gráfica con el resto de la página. Admiten números negativos y los cambios de datos se animan.
   
-  Cambios que pueden afectarte:
+  **Cambio que rompe.** Cambios que pueden afectarte:
   
   - Los colores de las series son otros (`seriesColors` pasa de seis a cinco) y se distinguen con daltonismo. Para conservar uno, pásalo en `color`.
   - `LineChart`, `BarChart`, `PieChart`, `RadarChart` y `ActivityGauge` son componentes de cliente. Desde una página de servidor de Next.js o en una isla de Astro, `format` tiene que ser un objeto: `format={{ style: "currency", currency: "EUR" }}`. En Astro, añade `client:load` o `client:visible` para que respondan; sin él se ve solo el dibujo.
@@ -81,7 +81,7 @@
 
 ### Patch Changes
 
-- 0f037aa: `DatePicker` aplica la hora cuando es lo único que cambias al escribir. `VerificationCodeInput` admite pegar un código entero sobre otro y vuelve a llamar a `onComplete`. `MultiSelect`, `TagInput` y `VerificationCodeInput` desactivados ya no se envían con el formulario, como cualquier campo de HTML: si contabas con recibir su valor, guárdalo aparte. `FileUpload` desactivado no deja quitar archivos, y escribe el tamaño en el idioma del catálogo. Un mensaje de `ChatBox` con mucha puntuación ya no frena la pantalla.
+- 0f037aa: `DatePicker` aplica la hora cuando es lo único que cambias al escribir. `VerificationCodeInput` admite pegar un código entero sobre otro y vuelve a llamar a `onComplete`. **Cambio que rompe:** `MultiSelect`, `TagInput` y `VerificationCodeInput` desactivados ya no se envían con el formulario, como cualquier campo de HTML: si contabas con recibir su valor, guárdalo aparte. `FileUpload` desactivado no deja quitar archivos, y escribe el tamaño en el idioma del catálogo. Un mensaje de `ChatBox` con mucha puntuación ya no frena la pantalla.
 - @jotis-me/tokens@0.16.2
 
 ## 0.16.1
@@ -158,7 +158,7 @@
   
   - Ganan `labels`: `ActivityFeed`, `ActivityGauge`, `Banner`, `CalendarView`, `CodeSnippet`, `ExampleCard`, `MetricCard`, `RadarChart`, `SectionLabel` y `Spinner`. Y más claves en los de `ChatBox`, `ColorPicker`, `FilterBar`, `Message` y `Table`. `Modal` y `Slideout` ganan `closeLabel`.
   - Los plurales siguen las reglas del idioma y los recuentos llevan separador de millares.
-  - `defaultStrings` y `Strings` siguen, como alias de `es` y `Messages`, pero quedan obsoletos. Salen del catálogo las claves que ningún componente usaba (`you`, `more`, `play`, `pause`, `mute`, `unmute`, `fullscreen`, `goal` y `counters`).
+  - `defaultStrings` y `Strings` siguen, como alias de `es` y `Messages`, pero quedan obsoletos. **Cambio que rompe:** salen del catálogo las claves que ningún componente usaba (`you`, `more`, `play`, `pause`, `mute`, `unmute`, `fullscreen`, `goal` y `counters`).
   
   Sin proveedor ni `labels`, los componentes dicen lo mismo que antes.
 
@@ -270,7 +270,7 @@
   - `CodeSnippet`: `highlight`, las líneas que se destacan, en el código o en cada pestaña.
   - `CommandMenu`: `defaultQuery`, el texto con el que se abre el buscador.
   - `Slideout`: `side="bottom"`, una hoja inferior.
-- a39a147: Los iconos pasan a ser los de Untitled UI. `@jotis-me/icons` desaparece (queda obsoleto en npm) y su contenido se reparte entre los paquetes oficiales de Untitled UI (MIT) y `@jotis-me/assets`, que es nuevo. Es una versión con cambios incompatibles.
+- a39a147: **Cambio que rompe:** los iconos pasan a ser los de Untitled UI. `@jotis-me/icons` desaparece (queda obsoleto en npm) y su contenido se reparte entre los paquetes oficiales de Untitled UI (MIT) y `@jotis-me/assets`, que es nuevo. Es una versión con cambios incompatibles.
 
   **Qué cambia**
   - `@jotis-me/react` trae `@untitledui/icons` como dependencia y ya no depende de `@jotis-me/icons`. Las props de icono (`icon`, `iconLeading`, `iconTrailing`, `iconOnly`, `trailing`…) aceptan un componente (`iconLeading={Plus}`) o un nodo ya pintado (`iconLeading={<Plus size={16} />}`), no un nombre en cadena (`iconLeading="plus"` es ahora un error de tipos). Desaparecen `Icon`, `IconName` e `iconNames`; se exportan los tipos `IconProp`, `IconComponent` e `IconComponentProps`.
