@@ -73,6 +73,9 @@ function load(name: string): Promise<PlaygroundModule> {
 
 const FRAME = "overflow-clip rounded-xl border border-secondary bg-primary";
 
+/** Removes an optional icon or content from the example. */
+const NONE = { value: "", label: "Ninguno" };
+
 export function Playground({ playground, rows }: { playground: Data; rows: PropRow[] }) {
 	return (
 		<Suspense
@@ -237,7 +240,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						value={String(state[c.prop] ?? "")}
 						onChange={(v) => set(c.prop)(v === "" ? undefined : v)}
 						options={[
-							{ value: "", label: "Ninguno" },
+							...(c.required ? [] : [NONE]),
 							...PLAYGROUND_ICON_NAMES.map((n) => ({
 								value: n,
 								label: n,
@@ -252,7 +255,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						value={String(state[c.prop] ?? "")}
 						onChange={(v) => set(c.prop)(v === "" ? undefined : v)}
 						options={[
-							{ value: "", label: "Ninguno" },
+							...(c.required ? [] : [NONE]),
 							...c.options.map((o) => ({ value: o.label, label: o.label })),
 						]}
 					/>

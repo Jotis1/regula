@@ -1284,3 +1284,14 @@ Cada norma de acabado SHALL llevar un ejemplo visual bien y otro mal. Si choca c
 #### Scenario: Caja de pestañas
 - **WHEN** `LAY-006` pide 10 px, que no está en la escala de radios
 - **THEN** se usa 8 px, el menor de los dos más cercanos
+
+### Requirement: Norma del tamaño de los controles
+La guía SHALL decir qué tamaño de control va en cada sitio (`CMP-015`): `md` por defecto, `sm` donde hay poco sitio o muchos controles, y `lg` cuando la pantalla pide una sola cosa. Los controles de una misma fila SHALL medir lo mismo.
+
+#### Scenario: Barra de filtros
+- **WHEN** alguien monta una barra con un buscador, un selector y un botón
+- **THEN** `CMP-015` pide `sm` en los tres
+
+#### Scenario: Dos alturas en una fila
+- **WHEN** un campo de 40 px va al lado de un botón de 36
+- **THEN** el ejemplo «Esto no» de la norma lo enseña como error

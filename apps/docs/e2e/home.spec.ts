@@ -6,6 +6,7 @@ import { colors } from "@jotis-me/tokens";
 import type { Locator, Page } from "@playwright/test";
 // biome-ignore lint/performance/noNamespaceImport: iterates over every export of the module
 import * as lineIcons from "@untitledui/icons";
+import { STEPS } from "../src/components/home/demo";
 import { STORY, thousands } from "../src/components/home/story";
 import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
 import { expect, islandOf, hydrated as islandReady, test } from "./fixtures";
@@ -128,13 +129,12 @@ test.describe("escritorio", () => {
 	const stage = (page: Page) => page.locator("[data-home-stage]");
 	const tile = (page: Page, id: string) => stage(page).locator(`[data-tile="${id}"]`);
 
-	test("alrededor del titular hay al menos diez componentes de verdad, dos de ellos del directo", async ({
+	test("alrededor del titular hay al menos diez componentes de verdad, uno de ellos del directo", async ({
 		page,
 	}) => {
 		await page.goto("/");
 		expect(await stage(page).locator("[data-tile]").count()).toBeGreaterThanOrEqual(10);
 		await expect(tile(page, "alert")).toContainText("Nuevo seguidor");
-		await expect(tile(page, "goal")).toContainText("Meta de seguidores");
 		// Out of the tab order and of the accessibility tree
 		await expect(stage(page)).toHaveAttribute("aria-hidden", "true");
 		await page.getByRole("navigation", { name: "Secciones" }).getByRole("link").last().focus();
@@ -151,13 +151,111 @@ test.describe("escritorio", () => {
 	}) => {
 		await page.goto("/");
 		const toggle = tile(page, "toggle");
-		await expect(toggle.getByRole("switch", { includeHidden: true })).toBeChecked();
+		await expect(toggle.getByRole("switch", { includeHidden: true })).not.toBeChecked();
 		await expect(toggle).toHaveAttribute("data-active", "", { timeout: 10_000 });
 		await expect(toggle).toHaveCSS("filter", "none");
 		await expect(stage(page).locator("[data-pointer]")).toHaveCSS("opacity", "1");
-		await expect(toggle.getByRole("switch", { includeHidden: true })).not.toBeChecked();
+		await expect(toggle.getByRole("switch", { includeHidden: true })).toBeChecked();
+		// What the action brings comes into focus with it, and the pointer stays where it was
+		await expect(tile(page, "alert")).toHaveAttribute("data-active", "");
 		await expect(toggle).not.toHaveAttribute("data-active", "");
 		await expect(toggle).not.toHaveCSS("filter", "none");
+	});
+
+	test("the tip of the pointer is on the control that changes, in every step of a loop", async ({
+		page,
+	}) => {
+		await page.clock.install();
+		await page.goto("/");
+		await expect(page.locator("astro-island:not([ssr])").filter({ has: stage(page) })).toBeAttached();
+		const seen = new Set<string>();
+		// Only the first loop: in the second one some controls already start changed
+		for (let ms = 0; ms < 21_000 && seen.size < STEPS.length; ms += 100) {
+			await page.clock.runFor(100);
+			const hit = await stage(page).evaluate(async (el) => {
+				const card = [...el.querySelectorAll<HTMLElement>("[data-active]")].find((c) => {
+					const id = c.dataset.tile;
+					return id !== "alert" && id !== "badge";
+				});
+				const pointer = el.querySelector("[data-pointer]");
+				if (!card || !pointer) return null;
+				// What tells that each component has just changed is also the control to be on
+				const all = (selector: string) => [...card.querySelectorAll<HTMLElement>(selector)];
+				const input = all("input")[0] as HTMLInputElement | undefined;
+				const controls: Record<string, () => Element | null | undefined> = {
+					toggle: () => (input?.checked ? all("label")[0] : null),
+					input: () => (input?.value ? input : null),
+					slider: () => (input?.value === "75" ? input.closest("[data-rac]") : null),
+					check: () => {
+						const box = all("input")[1] as HTMLInputElement | undefined;
+						return box?.checked ? box.closest("label") : null;
+					},
+					tabs: () => {
+						const tab = all('[role="tab"][aria-selected="true"]')[0];
+						return tab?.textContent === "Movimientos" ? tab : null;
+					},
+					button: () => all('[aria-busy="true"]')[0],
+					number: () => (input?.value === "3" ? all("button").at(-1) : null),
+					chart: () => {
+						const bars = all("[data-bar]");
+						const lit = bars.filter((b) => b.querySelector('path[opacity="1"]'));
+						return lit.length === 1 ? lit[0] : null;
+					},
+				};
+				const id = card.dataset.tile ?? "";
+				const control = controls[id]?.();
+				if (!control) return null;
+				await Promise.allSettled(pointer.getAnimations().map((a) => a.finished));
+				const drawn = [...pointer.querySelectorAll("path")].map((p) => p.getBoundingClientRect());
+				const x = Math.min(...drawn.map((d) => d.left));
+				const y = Math.min(...drawn.map((d) => d.top));
+				const box = control.getBoundingClientRect();
+				return { id, on: x >= box.left && x <= box.right && y >= box.top && y <= box.bottom };
+			});
+			if (!hit) continue;
+			seen.add(hit.id);
+			expect(hit.on, hit.id).toBe(true);
+		}
+		expect([...seen].sort()).toEqual([...STEPS].sort());
+	});
+
+	test("nothing sticks out of its card in a whole loop, the loading button included", async ({ page }) => {
+		await page.clock.install();
+		await page.goto("/");
+		await expect(page.locator("astro-island:not([ssr])").filter({ has: stage(page) })).toBeAttached();
+		const saving = tile(page, "button").locator('[aria-busy="true"]');
+		let saved = false;
+		// Half a second at a time: the button is loading for 700 ms of its step
+		for (let ms = 0; ms < 22_000; ms += 500) {
+			await page.clock.runFor(500);
+			saved ||= (await saving.count()) > 0;
+			const out = await stage(page).evaluate(async (el) => {
+				// What grows inside a card, not the pointer that travels between them
+				const inside = el
+					.getAnimations({ subtree: true })
+					.filter(
+						(a) =>
+							a.effect?.getComputedTiming().endTime !== Infinity &&
+							(a.effect as KeyframeEffect).target?.closest("[data-tile] *"),
+					);
+				await Promise.allSettled(inside.map((a) => a.finished));
+				return [...el.querySelectorAll<HTMLElement>("[data-tile]")].flatMap((card) => {
+					const box = card.getBoundingClientRect();
+					const { paddingLeft, paddingRight } = getComputedStyle(card);
+					return [...card.querySelectorAll("button, label, [role]")]
+						.map((x) => x.getBoundingClientRect())
+						.filter(
+							(x) =>
+								x.width > 1 &&
+								(x.left < box.left + Number.parseFloat(paddingLeft) - 1 ||
+									x.right > box.right - Number.parseFloat(paddingRight) + 1),
+						)
+						.map((x) => `${card.dataset.tile}: ${Math.round(x.width)} px`);
+				});
+			});
+			expect(out).toEqual([]);
+		}
+		expect(saved).toBe(true);
 	});
 
 	test("una tarjeta desenfocada se enfoca al pasar el ratón por encima", async ({ page }) => {
