@@ -79,7 +79,7 @@ rules:
       appliesTo: all
       statement: >-
           `radius-md` (6) en badges, etiquetas, pestañas e ítems de menú; `radius-lg` (8) en botones, campos y tooltips;
-          `radius-xl` (12) en tarjetas, alertas y tablas; `radius-2xl` (16) en modales; `radius-full` en pills, avatares y
+          `radius-xl` (12) en tarjetas, menús, alertas y tablas; `radius-2xl` (16) en modales; `radius-full` en pills, avatares y
           toggles. En Tailwind se llaman igual: `rounded-lg`.
       rationale: >-
           El radio crece con el tamaño de la pieza, y así lo de dentro encaja con lo de fuera. Un botón con forma de pill
@@ -118,3 +118,65 @@ rules:
       verification:
           kind: review
           review: Que un modal o un panel con otro ancho diga por qué en la PR.
+
+    - id: LAY-006
+      title: El radio de fuera es el de dentro más el padding
+      level: should
+      appliesTo: all
+      statement: >-
+          Cuando una caja envuelve a otra pieza con 8 px de padding o menos, su radio es el de la pieza más el padding,
+          ajustado al más cercano de la escala, y al menor si empata. Con más padding cada una lleva el suyo (LAY-004).
+      rationale: >-
+          Con el mismo radio dentro y fuera, el hueco se ensancha en las esquinas y parece que no encajan. Con mucho
+          padding las dos esquinas ya no se leen juntas, y la cuenta daría un radio enorme.
+      examples:
+          good:
+              - caption: "Botones de 8 y 4 px de padding: la caja lleva 12."
+                visual: nested-radius
+          bad:
+              - caption: "La caja lleva 8, como los botones, y la esquina engorda."
+                visual: same-radius
+      verification:
+          kind: review
+          review: "Que el radio de cada caja con poco padding salga de esa cuenta."
+
+    - id: LAY-007
+      title: Hay más aire fuera de un grupo que dentro
+      level: should
+      appliesTo: all
+      statement: >-
+          El espacio entre dos grupos es mayor que el que separa lo que hay dentro de cada uno. Un título queda más
+          cerca de su texto que de lo que tiene encima.
+      rationale: >-
+          Lo que está cerca se lee junto. Con la misma separación en todas partes hay que leerlo todo para saber qué va
+          con qué.
+      examples:
+          good:
+              - caption: "4 px dentro de cada dato y 24 entre uno y otro."
+                visual: grouped-space
+          bad:
+              - caption: "12 px en todas partes: no se ve qué cifra es de cada nombre."
+                visual: even-space
+      verification:
+          kind: review
+          review: "Que se distingan los grupos entornando los ojos, sin leer."
+
+    - id: LAY-008
+      title: Entre dos zonas, un solo separador
+      level: should
+      appliesTo: all
+      statement: >-
+          Dos zonas se separan con una sola cosa. Primero se prueba con espacio, después con un fondo distinto y, si no
+          basta, con un borde. No se mete una tarjeta dentro de otra.
+      rationale: >-
+          Cada línea y cada caja es algo más que mirar. Tres separadores a la vez pesan más que lo que separan.
+      examples:
+          good:
+              - caption: "Una tarjeta, y dentro separa el espacio."
+                visual: one-divider
+          bad:
+              - caption: "Cajas con fondo y borde dentro de otra caja."
+                visual: many-dividers
+      verification:
+          kind: review
+          review: "Que quitar un borde o un fondo no deje la pantalla igual de clara: si la deja, sobraba."
