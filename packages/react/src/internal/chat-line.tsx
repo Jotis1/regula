@@ -187,9 +187,9 @@ export function ChatRow({ labels, ...line }: ChatLineProps & { labels?: Partial<
 		return (
 			<span className="block rounded-xl bg-brand-primary/15">
 				<span className="block rounded-t-xl bg-brand-solid px-3 py-2 text-white last:rounded-b-xl">
-					<span className="flex items-center gap-2">
+					<span className="flex flex-wrap items-center gap-x-2">
 						<PlatformMark platform={m.platform} size={mark} />
-						<span className="min-w-0 flex-1 truncate font-semibold">{m.user}</span>
+						<span className="min-w-0 flex-[1_1_8ch] truncate font-semibold">{m.user}</span>
 						{typeof m.amount === "number" ? (
 							<span className="flex-none font-semibold tabular-nums">
 								{streamMoney(m.amount, m.currency)}
