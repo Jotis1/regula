@@ -17,8 +17,14 @@ export interface StreamEventItem {
 	type: StreamEventType;
 	/** Who caused the event. */
 	user: ReactNode;
-	/** Cifra del evento: euros, bits, espectadores del raid o suscripciones regaladas. */
+	/** The event's figure: money, bits, raid viewers, gifted subs or streams in a row. */
 	amount?: number;
+	/**
+	 * ISO code of the money in `amount`: a Super Chat comes in the viewer's own. One that does not exist leaves the bare
+	 * figure.
+	 * @default "EUR"
+	 */
+	currency?: string;
 	/** Meses de una renovación. */
 	months?: number;
 	/** Nombre de la recompensa de un canje (`type="redemption"`). Texto plano. */

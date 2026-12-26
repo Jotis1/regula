@@ -109,6 +109,17 @@ describe("StreamAlert", () => {
 		);
 	});
 
+	it("money goes in the currency it came in, in the alert and in the list", () => {
+		const { container } = render(
+			<>
+				<StreamAlert type="superChat" user="Ana" amount={20} currency="GBP" />
+				<StreamEvents items={[{ type: "superChat", user: "Ana", amount: 20, currency: "GBP" }]} />
+			</>,
+		);
+		expect(container.textContent?.match(/20,00\sGBP/g)).toHaveLength(2);
+		expect(container.textContent).not.toContain("€");
+	});
+
 	it("pasa axe en claro y oscuro", async () => {
 		await expectAccessibleInThemes(
 			<StreamAlert type="raid" user="TioBigotes" amount={1284} message="Hola" />,

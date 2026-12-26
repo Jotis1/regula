@@ -1,14 +1,22 @@
 // Base común de la familia Stream (Twitch), design §12. Sin "use client": la usan componentes de servidor.
 
 import {
-	CurrencyEuro,
+	BellRinging01,
+	CalendarHeart01,
+	CoinsHand,
+	CoinsStacked02,
+	Diamond01,
+	Diamond02,
 	Gift01,
-	RefreshCw01,
+	Heart,
+	HeartHand,
+	Lightning02,
+	MessageHeartCircle,
 	Star01,
-	Stars02,
-	UserPlus01,
-	Users01,
-	Zap,
+	StickerSquare,
+	Train,
+	UserCheck01,
+	UsersRight,
 } from "@untitledui/icons";
 import type { CSSProperties } from "react";
 import { formatCurrency, formatNumber } from "./format.js";
@@ -41,20 +49,47 @@ export function streamMotion(state: StreamMotion | undefined): string | undefine
 	return undefined;
 }
 
-/** `redemption` es un canje de puntos de canal (ampliación sobre la guía). */
+/** What can happen in a stream: the first eight and `streak`, `charity` and `hype` on Twitch, the rest on YouTube. */
 export type StreamEventType =
-	"follow" | "sub" | "resub" | "gift" | "raid" | "bits" | "donation" | "redemption";
+	| "follow"
+	| "sub"
+	| "resub"
+	| "gift"
+	| "raid"
+	| "bits"
+	| "donation"
+	| "redemption"
+	| "streak"
+	| "charity"
+	| "hype"
+	| "subscriber"
+	| "member"
+	| "milestone"
+	| "memberGift"
+	| "superChat"
+	| "superSticker"
+	| "jewels";
 
 /** Icono y etiqueta de cada tipo de evento, compartidos por StreamAlert y StreamEvents. */
 export const STREAM_EVENTS: Record<StreamEventType, { icon: IconComponent; label: string }> = {
-	follow: { icon: UserPlus01, label: "Nuevo seguidor" },
+	follow: { icon: Heart, label: "Nuevo seguidor" },
 	sub: { icon: Star01, label: "Nueva suscripción" },
-	resub: { icon: RefreshCw01, label: "Suscripción renovada" },
-	gift: { icon: Stars02, label: "Suscripciones regaladas" },
-	raid: { icon: Users01, label: "Raid entrante" },
-	bits: { icon: Zap, label: "Bits" },
-	donation: { icon: CurrencyEuro, label: "Donación" },
-	redemption: { icon: Gift01, label: "Canje de puntos" },
+	resub: { icon: CalendarHeart01, label: "Suscripción renovada" },
+	gift: { icon: Gift01, label: "Suscripciones regaladas" },
+	raid: { icon: UsersRight, label: "Raid entrante" },
+	bits: { icon: Diamond01, label: "Bits" },
+	donation: { icon: CoinsHand, label: "Donación" },
+	redemption: { icon: CoinsStacked02, label: "Canje de puntos" },
+	streak: { icon: Lightning02, label: "Racha de directos" },
+	charity: { icon: HeartHand, label: "Donación benéfica" },
+	hype: { icon: Train, label: "Tren del hype" },
+	subscriber: { icon: BellRinging01, label: "Nuevo suscriptor" },
+	member: { icon: UserCheck01, label: "Nuevo miembro" },
+	milestone: { icon: CalendarHeart01, label: "Aniversario de miembro" },
+	memberGift: { icon: Gift01, label: "Membresías regaladas" },
+	superChat: { icon: MessageHeartCircle, label: "Super Chat" },
+	superSticker: { icon: StickerSquare, label: "Super Sticker" },
+	jewels: { icon: Diamond02, label: "Regalo con joyas" },
 };
 
 /** Un tipo que no está en la lista (los pone Twitch) usa el icono y la etiqueta de `follow`. */
@@ -67,9 +102,26 @@ export interface StreamEventData {
 	tier?: number | string;
 	/** Nombre de la recompensa de un canje. Texto plano: lo escribe el canal en Twitch. */
 	reward?: string;
+	/** ISO code of the money in `amount`, such as `USD`. */
+	currency?: string;
 }
 
+/** Money in its currency. The code comes from the platform: one that does not exist leaves the bare figure. */
+export function streamMoney(amount: number, currency = "EUR"): string {
+	try {
+		return formatCurrency(amount, currency);
+	} catch {
+		return formatNumber(amount);
+	}
+}
+
+const MONEY = new Set<StreamEventType>(["donation", "charity", "superChat", "superSticker"]);
+const COUNTED = new Set<StreamEventType>(["bits", "raid", "gift", "memberGift", "streak", "jewels"]);
+
 const MONTHS = { one: "# mes", other: "# meses" };
+const STREAMS = { one: "# directo seguido", other: "# directos seguidos" };
+const MEMBERSHIPS = { one: "# membresía regalada", other: "# membresías regaladas" };
+const JEWELS = { one: "# joya", other: "# joyas" };
 
 /** Texto por defecto de una alerta, con la voz de la suite (`stDetail` del bundle). */
 export function streamDetail(type: StreamEventType, e: StreamEventData): string {
@@ -89,7 +141,24 @@ export function streamDetail(type: StreamEventType, e: StreamEventData): string 
 		case "bits":
 			return `${formatNumber(e.amount ?? 0)} bits.`;
 		case "donation":
-			return typeof e.amount === "number" ? formatCurrency(e.amount) : "";
+		case "charity":
+		case "superChat":
+		case "superSticker":
+			return typeof e.amount === "number" ? streamMoney(e.amount, e.currency) : "";
+		case "streak":
+			return e.amount ? `Lleva ${plural("es-ES", e.amount, STREAMS)}.` : "No se pierde ni uno.";
+		case "hype":
+			return "El chat se ha venido arriba.";
+		case "subscriber":
+			return "Se queda por el canal.";
+		case "member":
+			return e.tier ? `Miembro de nivel ${e.tier}.` : "Gracias por el apoyo.";
+		case "milestone":
+			return e.months ? `Miembro desde hace ${plural("es-ES", e.months, MONTHS)}.` : "Sigue por aquí.";
+		case "memberGift":
+			return `${plural("es-ES", e.amount ?? 1, MEMBERSHIPS)} al chat.`;
+		case "jewels":
+			return `${plural("es-ES", e.amount ?? 0, JEWELS)}.`;
 		case "redemption":
 			return e.reward ? `Ha canjeado ${e.reward}.` : "Ha canjeado una recompensa.";
 	}
@@ -98,10 +167,10 @@ export function streamDetail(type: StreamEventType, e: StreamEventData): string 
 /** Línea corta de un evento en una lista: "Donación - 5,00 €", "Raid entrante - 1.284" (`stShort`). */
 export function streamShort(type: StreamEventType, e: StreamEventData): string {
 	let extra = "";
-	if (type === "donation" && typeof e.amount === "number") extra = formatCurrency(e.amount);
-	else if (type === "resub" && e.months) extra = plural("es-ES", e.months, MONTHS);
-	else if ((type === "bits" || type === "raid" || type === "gift") && e.amount != null)
-		extra = formatNumber(e.amount);
+	if (MONEY.has(type) && typeof e.amount === "number") extra = streamMoney(e.amount, e.currency);
+	else if ((type === "resub" || type === "milestone") && e.months)
+		extra = plural("es-ES", e.months, MONTHS);
+	else if (COUNTED.has(type) && e.amount != null) extra = formatNumber(e.amount);
 	else if (type === "redemption" && e.reward) extra = e.reward;
 	return streamEvent(type).label + (extra ? ` - ${extra}` : "");
 }

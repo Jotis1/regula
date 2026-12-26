@@ -18,8 +18,14 @@ export interface StreamAlertProps {
 	type?: StreamEventType;
 	/** Quien provoca el evento, en Bricolage 24/32 semibold. */
 	user: ReactNode;
-	/** Cifra del evento: suscripciones regaladas, espectadores del raid, bits o euros donados. */
+	/** The event's figure: gifted subs, raid viewers, bits, streams in a row or money. */
 	amount?: number;
+	/**
+	 * ISO code of the money in `amount`: a Super Chat comes in the viewer's own. One that does not exist leaves the bare
+	 * figure.
+	 * @default "EUR"
+	 */
+	currency?: string;
 	/** Meses de una renovación. */
 	months?: number;
 	/** Nivel de una suscripción. */
@@ -48,6 +54,7 @@ export function StreamAlert({
 	type = "follow",
 	user,
 	amount,
+	currency,
 	months,
 	tier,
 	reward,
@@ -59,7 +66,7 @@ export function StreamAlert({
 	className,
 }: StreamAlertProps) {
 	const ev = streamEvent(type);
-	const text = detail ?? streamDetail(type, { amount, months, tier, reward });
+	const text = detail ?? streamDetail(type, { amount, currency, months, tier, reward });
 	return (
 		<div
 			role="status"
