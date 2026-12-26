@@ -260,15 +260,16 @@ export function streamClock(total: number): string {
 }
 
 /**
- * Rejilla de `border-secondary` desvanecida hacia los bordes (`.jm-st-grid` del bundle): StreamScene la usa cada
+ * Rejilla de `border-primary` desvanecida hacia los bordes (`.jm-st-grid` del bundle): StreamScene la usa cada
  * 96px con elipse 70 % × 65 %; ChannelBanner, cada 80px con 80 % × 90 %.
+ * The lines are 2px of the canvas and never less than one of the screen: shrunk, they would disappear.
  */
 export function streamGrid(size: number, ellipse: string): CSSProperties {
 	// color-fijo: máscara de desvanecido (solo cuenta el alfa), como BackgroundPattern
 	const mask = `radial-gradient(ellipse ${ellipse} at 50% 50%, black, transparent)`;
+	const line = "max(2px, 1px / var(--stage-scale, 1))";
 	return {
-		backgroundImage:
-			"linear-gradient(to right, var(--border-secondary) 1px, transparent 1px), linear-gradient(to bottom, var(--border-secondary) 1px, transparent 1px)",
+		backgroundImage: `linear-gradient(to right, var(--border-primary) ${line}, transparent ${line}), linear-gradient(to bottom, var(--border-primary) ${line}, transparent ${line})`,
 		backgroundSize: `${size}px ${size}px`,
 		backgroundPosition: "center",
 		maskImage: mask,
