@@ -12,6 +12,7 @@ import {
 	CheckItem,
 	ContentDivider,
 	CreditCard,
+	DataList,
 	DatePicker,
 	FileUpload,
 	Input,
@@ -1128,12 +1129,16 @@ export function ModalUserSelectionExample() {
 					<div className="flex justify-center">
 						<NumberInput label="Plazas" defaultValue={32} min={1} />
 					</div>
-					<dl className="m-0 grid grid-cols-2 gap-2 text-sm">
-						<dt className="text-tertiary">Precio por plaza</dt>
-						<dd className="m-0 text-right font-semibold text-primary">10 €</dd>
-						<dt className="font-semibold text-primary">Total</dt>
-						<dd className="m-0 text-right font-semibold text-primary">320 €</dd>
-					</dl>
+					<DataList
+						align="end"
+						items={[
+							{ label: "Precio por plaza", value: "10 €" },
+							{
+								label: <strong className="font-semibold text-primary">Total</strong>,
+								value: "320 €",
+							},
+						]}
+					/>
 				</div>
 			</Modal>
 		</Lienzo>

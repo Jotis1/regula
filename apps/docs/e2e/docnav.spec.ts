@@ -63,8 +63,8 @@ test("Componentes: «Todos los componentes» y todos los grupos con su recuento"
 		await expect(group(page, g.label).locator("summary")).toHaveText(
 			new RegExp(`^\\s*${g.label}\\s*${g.components.length}$`),
 		);
-	// Acciones: Button, ButtonGroup, ButtonUtility, CloseButton, CopyValue, SocialButton, SocialButtonGroup y AppStoreBadge
-	await expect(group(page, "Acciones").locator("summary")).toContainText("8");
+	// Acciones: Button, ButtonGroup, ToggleButton, ButtonUtility, CloseButton, CopyValue, SocialButton, SocialButtonGroup y AppStoreBadge
+	await expect(group(page, "Acciones").locator("summary")).toContainText("9");
 	// The stream pieces are one more group of Componentes
 	await expect(group(page, "Stream")).toHaveCount(1);
 	await page.goto("/components/");

@@ -42,6 +42,13 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Icono y estado", props: ["icon", "disabled"] },
 		{ name: "Accesibilidad", props: ["aria-label"] },
 	],
+	Autocomplete: [
+		{ name: "Lo esencial", props: ["label", "type", "placeholder", "size"] },
+		AYUDA_Y_VALIDACION,
+		{ name: "Sugerencias", props: ["filter", "loading"] },
+		{ name: "Icono y estado", props: ["icon", "disabled"] },
+		{ name: "Accesibilidad", props: ["aria-label"] },
+	],
 	MultiSelect: [
 		{ name: "Lo esencial", props: ["label", "placeholder", "display", "size"] },
 		AYUDA_Y_VALIDACION,

@@ -8,10 +8,12 @@ import {
 	PaymentVisaMd,
 } from "@jotis-me/assets/payments";
 import {
+	Autocomplete,
 	Avatar,
 	Checkbox,
 	DatePicker,
 	FeaturedIcon,
+	FieldGroup,
 	FileUpload,
 	Input,
 	MessageInput,
@@ -648,6 +650,53 @@ export function MultiSelectExample() {
 				summarySupporting={users}
 				defaultOpen
 			/>
+		</div>
+	);
+}
+
+const CITIES = ["Barcelona", "Bilbao", "Madrid", "Málaga", "Sevilla", "Valencia", "Zaragoza"];
+
+export function AutocompleteExample() {
+	return (
+		<div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
+			<Autocomplete
+				type="email"
+				label="Correo"
+				icon={Mail01}
+				placeholder="tu@jotis.me"
+				hint="Prueba con ana@gm o ana@gmai.com."
+			/>
+			<Autocomplete label="Ciudad" options={CITIES} placeholder="Madrid" hint="O escribe otra." />
+			<Autocomplete label="Ciudad" options={CITIES} defaultValue="Mal" loading />
+			<Autocomplete label="Ciudad" required options={CITIES} error="Di dónde vives." />
+			<Autocomplete size="sm" label="Ciudad" options={CITIES} placeholder="Madrid" />
+			<Autocomplete label="Ciudad" options={CITIES} defaultValue="Madrid" disabled />
+		</div>
+	);
+}
+
+export function FieldGroupExample() {
+	const channels = (
+		<>
+			<Checkbox label="Correo" defaultChecked />
+			<Checkbox label="Móvil" />
+			<Checkbox label="Resumen semanal" />
+		</>
+	);
+	return (
+		<div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
+			<FieldGroup label="Avisos" hint="Puedes elegir varios.">
+				{channels}
+			</FieldGroup>
+			<FieldGroup label="Avisos" appearance="card" required error="Elige al menos uno.">
+				{channels}
+			</FieldGroup>
+			<FieldGroup label="Dirección" appearance="card">
+				<Input label="Calle" placeholder="Calle Mayor, 1" />
+			</FieldGroup>
+			<FieldGroup label="Avisos" appearance="card" disabled>
+				{channels}
+			</FieldGroup>
 		</div>
 	);
 }

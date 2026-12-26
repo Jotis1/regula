@@ -2,6 +2,8 @@
 import type { Start } from "../playground";
 
 export const capas: Record<string, Start> = {
+	Popover: { props: { trigger: "Botón", title: "Compartir el informe", children: "Un campo y un botón" } },
+	HoverCard: { props: { children: "Enlace", content: "Ficha de una persona" } },
 	HelpIcon: { props: { title: "Qué incluye", text: "Impuestos incluidos, sin descuentos." } },
 	Tooltip: {
 		props: {

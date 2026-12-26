@@ -25,4 +25,4 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Color.** El botón de color abre una lista de 16 muestras y un campo «Personalizado» (hex de 6 cifras y Enter). Se aplica a la selección con estilos en línea.
 
-**Accesibilidad.** El área es un `contentEditable` con `role="textbox"`; la etiqueta la nombra con `aria-labelledby` porque un área editable no admite `<label for>`. Los botones de formato llevan `aria-pressed`.
+**Accesibilidad.** El área es un `contentEditable` con `role="textbox"`; la etiqueta la nombra con `aria-labelledby` porque un área editable no admite `<label for>`. Los botones de formato son `ToggleButton` y llevan `aria-pressed`.

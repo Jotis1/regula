@@ -1,18 +1,22 @@
 // Puertos de las vistas previas de la guía (reference/components/*/preview.html) para la paridad visual.
 // `jm-stack` = columna con gap 16; `jm-row` = fila que envuelve con gap 12.
 
-import { Button, ButtonGroup, ButtonUtility, CloseButton, CopyValue } from "@jotis-me/react";
+import { Button, ButtonGroup, ButtonUtility, CloseButton, CopyValue, ToggleButton } from "@jotis-me/react";
 import {
 	AlignLeft,
 	ArrowRight,
+	Bold01,
 	Clock,
 	Copy01,
 	DotsVertical,
 	Download01,
 	Edit02,
 	Grid01,
+	Italic01,
 	Plus,
+	Star01,
 	Trash01,
+	Underline01,
 } from "@untitledui/icons";
 
 export const stack = "flex flex-col gap-4";
@@ -131,6 +135,18 @@ export function ButtonGroupExample() {
 				<ButtonGroup size="sm" defaultValue="on" aria-label="Estado (pequeño)" items={dots} />
 				<ButtonGroup size="sm" defaultValue="grid" aria-label="Vista (pequeño)" items={views} />
 			</div>
+			<div className={row}>
+				<ButtonGroup
+					selection="multiple"
+					defaultValue={["bold", "italic"]}
+					aria-label="Formato (varias)"
+					items={[
+						{ value: "bold", iconOnly: Bold01, label: "Negrita" },
+						{ value: "italic", iconOnly: Italic01, label: "Cursiva" },
+						{ value: "underline", iconOnly: Underline01, label: "Subrayado" },
+					]}
+				/>
+			</div>
 		</div>
 	);
 }
@@ -143,6 +159,35 @@ export function CopyValueExample() {
 			<div className="w-48 rounded-xl p-3 shadow-[inset_0_0_0_1px_var(--border-secondary)]">
 				<CopyValue value="INV-7F3K-92QX-PECUNIA" />
 			</div>
+		</div>
+	);
+}
+
+export function ToggleButtonExample() {
+	return (
+		<div className={stack}>
+			{(["md", "sm"] as const).map((size) => (
+				<div key={size} className={row}>
+					<ToggleButton size={size} iconLeading={Star01}>
+						Favorito
+					</ToggleButton>
+					<ToggleButton size={size} iconLeading={Star01} defaultSelected>
+						Favorito
+					</ToggleButton>
+					<ToggleButton size={size} iconOnly={Star01} label="Favorito" defaultSelected />
+					<ToggleButton size={size} hierarchy="tertiary" iconOnly={Bold01} label="Negrita" />
+					<ToggleButton
+						size={size}
+						hierarchy="tertiary"
+						iconOnly={Italic01}
+						label="Cursiva"
+						defaultSelected
+					/>
+					<ToggleButton size={size} disabled>
+						Deshabilitado
+					</ToggleButton>
+				</div>
+			))}
 		</div>
 	);
 }

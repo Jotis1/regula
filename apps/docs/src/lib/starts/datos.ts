@@ -39,6 +39,16 @@ const DOS_FILTROS = [
 ];
 
 export const datos: Record<string, Start> = {
+	DataList: {
+		props: {
+			items: [
+				{ label: "Plan", value: "Pro" },
+				{ label: "Próximo cobro", value: "3 ene 2027" },
+				{ label: "NIF", value: null },
+			],
+		},
+		rules: [{ when: { layout: "stacked" }, disable: ["align"], reason: 'Solo con layout="row".' }],
+	},
 	Table: {
 		props: { title: "Movimientos", count: "240", columns: COLUMNAS, rows: FILAS },
 	},

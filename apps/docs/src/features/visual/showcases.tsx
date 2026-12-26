@@ -20,6 +20,7 @@ import {
 	AnimatedNumber,
 	AppIcon,
 	AppStoreBadge,
+	Autocomplete,
 	Avatar,
 	AvatarGroup,
 	AvatarLabel,
@@ -61,12 +62,14 @@ import {
 	ContextMenu,
 	CopyValue,
 	CreditCard,
+	DataList,
 	DatePicker,
 	Disclosure,
 	Dropdown,
 	EmptyState,
 	ExampleCard,
 	FeaturedIcon,
+	FieldGroup,
 	FileUpload,
 	FilterBar,
 	FilterMenu,
@@ -74,7 +77,9 @@ import {
 	Footer,
 	HeaderNav,
 	HelpIcon,
+	HoverCard,
 	IconTile,
+	ImageViewer,
 	InlineCTA,
 	Input,
 	JobPostCard,
@@ -97,10 +102,12 @@ import {
 	PaginationDots,
 	PhoneMockup,
 	PieChart,
+	Popover,
 	PricingCard,
 	ProgressBar,
 	ProgressCircle,
 	ProgressSteps,
+	QRCode,
 	RadarChart,
 	Radio,
 	RadioGroup,
@@ -142,6 +149,7 @@ import {
 	Textarea,
 	TextEditor,
 	Toggle,
+	ToggleButton,
 	TokenSwatch,
 	Tooltip,
 	TransparencyGrid,
@@ -175,6 +183,8 @@ export interface Showcase {
 	/** La muestra del componente: lo más característico, en una sola forma y quieta. Se centra y se ajusta al marco de la captura. */
 	render: () => ReactNode;
 }
+
+import { PHOTOS } from "./photos";
 
 const noop = () => {};
 const row: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 };
@@ -881,6 +891,87 @@ export const SHOWCASES: Record<string, Showcase> = {
 			</div>
 		),
 	},
+	ToggleButton: {
+		render: () => (
+			<div style={row}>
+				<ToggleButton defaultSelected>Favorito</ToggleButton>
+				<ToggleButton>Silenciar</ToggleButton>
+			</div>
+		),
+	},
+	Popover: {
+		render: () => (
+			<div style={box(260, 170)}>
+				<Popover
+					contained
+					width={260}
+					trigger={<Button hierarchy="secondary">Compartir</Button>}
+					title="Compartir el informe"
+				>
+					Quien tenga el enlace podrá verlo.
+				</Popover>
+			</div>
+		),
+	},
+	HoverCard: {
+		render: () => (
+			<div style={box(260, 130)}>
+				<HoverCard
+					open
+					width={260}
+					content={<AvatarLabel initials="AD" name="Ana Díaz" supporting="Diseño de producto" />}
+				>
+					<a href="#ana" className="font-semibold text-brand-secondary">
+						Ana Díaz
+					</a>
+				</HoverCard>
+			</div>
+		),
+	},
+	Autocomplete: {
+		render: () => (
+			<div style={box(248)}>
+				<Autocomplete
+					type="email"
+					label="Correo"
+					placeholder="tu@jotis.me"
+					hint="Completa el dominio."
+				/>
+			</div>
+		),
+	},
+	FieldGroup: {
+		render: () => (
+			<div style={box(248)}>
+				<FieldGroup label="Avisos" appearance="card">
+					<Checkbox label="Correo" defaultChecked />
+					<Checkbox label="Móvil" />
+				</FieldGroup>
+			</div>
+		),
+	},
+	DataList: {
+		render: () => (
+			<div style={box(248)}>
+				<DataList
+					align="end"
+					items={[
+						{ label: "Plan", value: "Pro" },
+						{ label: "Personas", value: "12" },
+						{ label: "Próximo cobro", value: "3 ene 2027" },
+					]}
+				/>
+			</div>
+		),
+	},
+	ImageViewer: {
+		render: () => (
+			<div style={stage(320, 240)}>
+				<ImageViewer contained open onClose={() => {}} images={PHOTOS} />
+			</div>
+		),
+	},
+	QRCode: { render: () => <QRCode value="https://regula.jotis.me" label="QR para abrir Regula" /> },
 	CopyTooltip: {
 		render: () => (
 			<div style={{ paddingTop: 56 }}>

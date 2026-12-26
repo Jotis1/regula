@@ -255,8 +255,8 @@ test("Button: migas con su grupo, importación, índice, relacionados y anterior
 	await expect(related.getByRole("link")).toHaveCount(3);
 	for (const [name, slug] of [
 		["Button group", "button-group"],
+		["Toggle button", "toggle-button"],
 		["Button utility", "button-utility"],
-		["Close button", "close-button"],
 	])
 		await expect(related.getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute(
 			"href",
@@ -315,7 +315,7 @@ test("/components/ lista todos los componentes del catálogo, cada uno enlazado 
 	for (const id of ["acciones", "formularios", "stream"])
 		await expect(page.locator(`#${id} h2`)).toHaveCount(1);
 	await expect(page.locator("#acciones")).toContainText(
-		"Lo que se pulsa para que pase algo. 8 componentes.",
+		"Lo que se pulsa para que pase algo. 9 componentes.",
 	);
 });
 

@@ -14,6 +14,30 @@ const usage: Record<string, string> = {
 		{ value: "24h", label: "24 horas", icon: Clock },
 	]}
 />`,
+	ToggleButton: `<ToggleButton iconLeading={Pin01} selected={fijada} onChange={setFijada}>Fijar</ToggleButton>`,
+	Popover: `<Popover trigger={<Button hierarchy="secondary">Compartir</Button>} title="Compartir el informe">
+	<Input label="Correo" type="email" />
+</Popover>`,
+	HoverCard: `<HoverCard content={<AvatarLabel initials="AD" name="Ana Díaz" supporting="Diseño" />}>
+	<a href="/equipo/ana/">Ana Díaz</a>
+</HoverCard>`,
+	Autocomplete: `<Autocomplete type="email" label="Correo" name="email" />`,
+	FieldGroup: `<FieldGroup label="Avisos" error={error}>
+	<Checkbox name="avisos" value="correo" label="Correo" />
+	<Checkbox name="avisos" value="movil" label="Móvil" />
+</FieldGroup>`,
+	DataList: `<DataList
+	items={[
+		{ label: "Plan", value: "Pro" },
+		{ label: "Próximo cobro", value: "3 ene 2027" },
+	]}
+/>`,
+	ImageViewer: `<ImageViewer
+	open={abierto}
+	onClose={() => setAbierto(false)}
+	images={[{ src: "/fotos/puerto.jpg", alt: "El puerto al amanecer" }]}
+/>`,
+	QRCode: `<QRCode value="https://regula.jotis.me" label="QR para abrir Regula" />`,
 	AppStoreBadge: `<AppStoreBadge store="app-store" href="https://apps.apple.com/app/id1" logo={<StoreAppStoreLogo />} />`,
 	SocialButton: `<SocialButton provider="google" theme="gray" logo={<SocialGoogleLogoGray />} />`,
 	SocialButtonGroup: `<SocialButtonGroup label="Entrar con">

@@ -1,6 +1,15 @@
 // Puertos de las vistas previas de datos de la guía (reference/components/*/preview.html).
 
-import { ActivityFeed, AnimatedNumber, Button, ButtonGroup, CodeSnippet, MetricCard } from "@jotis-me/react";
+import {
+	ActivityFeed,
+	AnimatedNumber,
+	Badge,
+	Button,
+	ButtonGroup,
+	CodeSnippet,
+	DataList,
+	MetricCard,
+} from "@jotis-me/react";
 import { FileIcon } from "@untitledui/file-icons";
 import { Eye, Settings02, TrendUp01, Zap } from "@untitledui/icons";
 import { useState } from "react";
@@ -280,6 +289,31 @@ export function CodeSnippetExample() {
 				onExpand={() => {}}
 				code={"// Instalar\nnpm install @jotis-me/react"}
 				language="bash"
+			/>
+		</div>
+	);
+}
+
+export function DataListExample() {
+	const plan = [
+		{ label: "Plan", value: <Badge color="brand">Pro</Badge> },
+		{ label: "Próximo cobro", value: "3 ene 2027" },
+		{ label: "Dirección", value: "Calle de la Independencia, 24, 3.º B, 46001 Valencia" },
+		{ label: "NIF", value: null },
+	];
+	return (
+		<div className="grid grid-cols-2 gap-8">
+			<div className="col-span-2">
+				<DataList items={plan} />
+			</div>
+			<DataList items={plan} layout="stacked" />
+			<DataList
+				align="end"
+				items={[
+					{ label: "Subtotal", value: "39,67\u00a0€" },
+					{ label: "IVA (21\u00a0%)", value: "8,33\u00a0€" },
+					{ label: "Total", value: "48,00\u00a0€" },
+				]}
 			/>
 		</div>
 	);

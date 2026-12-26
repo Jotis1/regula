@@ -159,8 +159,8 @@ describe("plantilla de página de componente", () => {
 		);
 		expect(links).toEqual([
 			"/components/button-group/",
+			"/components/toggle-button/",
 			"/components/button-utility/",
-			"/components/close-button/",
 		]);
 		expect(related).toMatch(/Varias opciones pegadas, con <code>items<\/code>\./);
 		// Tras «Detalles y accesibilidad» y antes de anterior/siguiente; ya no en la columna derecha

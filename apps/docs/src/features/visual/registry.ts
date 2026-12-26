@@ -8,6 +8,7 @@ import {
 	ButtonUtilityExample,
 	CloseButtonExample,
 	CopyValueExample,
+	ToggleButtonExample,
 } from "./examples/actions";
 import { AppIconExample } from "./examples/brand";
 import { CalendarViewExample } from "./examples/calendar";
@@ -30,6 +31,7 @@ import {
 	ActivityFeedExample,
 	AnimatedNumberExample,
 	CodeSnippetExample,
+	DataListExample,
 	MetricCardExample,
 } from "./examples/data";
 import {
@@ -64,8 +66,10 @@ import {
 } from "./examples/feedback";
 import { FilterBarExample, FilterMenuExample, FilterPanelExample } from "./examples/filter-bar";
 import {
+	AutocompleteExample,
 	CheckboxExample,
 	DatePickerExample,
+	FieldGroupExample,
 	FileUploadExample,
 	InputExample,
 	MessageInputExample,
@@ -105,6 +109,7 @@ import {
 	TeamMemberCardExample,
 	TestimonialExample,
 } from "./examples/marketing";
+import { ImageViewerExample, QRCodeExample } from "./examples/media";
 import { MessageExample } from "./examples/message";
 import {
 	BackgroundPatternExample,
@@ -134,8 +139,10 @@ import {
 	CopyTooltipExample,
 	EmptyStateExample,
 	HelpIconExample,
+	HoverCardExample,
 	ModalExample,
 	NotificationExample,
+	PopoverExample,
 	SlideoutExample,
 	ToastProviderExample,
 	TooltipExample,
@@ -198,6 +205,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	TokenSwatch: TokenSwatchExample,
 	Button: ButtonExample,
 	ButtonGroup: ButtonGroupExample,
+	ToggleButton: ToggleButtonExample,
 	CloseButton: CloseButtonExample,
 	CopyValue: CopyValueExample,
 	SocialButton: SocialButtonExample,
@@ -205,7 +213,9 @@ export const visualExamples: Record<string, ComponentType> = {
 	AppStoreBadge: AppStoreBadgeExample,
 	ButtonUtility: ButtonUtilityExample,
 	Input: InputExample,
+	Autocomplete: AutocompleteExample,
 	Select: SelectExample,
+	FieldGroup: FieldGroupExample,
 	Textarea: TextareaExample,
 	Checkbox: CheckboxExample,
 	Radio: RadioExample,
@@ -248,6 +258,8 @@ export const visualExamples: Record<string, ComponentType> = {
 	Modal: ModalExample,
 	Slideout: SlideoutExample,
 	Tooltip: TooltipExample,
+	Popover: PopoverExample,
+	HoverCard: HoverCardExample,
 	Spotlight: SpotlightExample,
 	CopyTooltip: CopyTooltipExample,
 	HelpIcon: HelpIconExample,
@@ -258,6 +270,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	EmptyState: EmptyStateExample,
 	Table: TableExample,
 	MetricCard: MetricCardExample,
+	DataList: DataListExample,
 	AnimatedNumber: AnimatedNumberExample,
 	ActivityFeed: ActivityFeedExample,
 	Message: MessageExample,
@@ -286,6 +299,8 @@ export const visualExamples: Record<string, ComponentType> = {
 	CreditCard: CreditCardExample,
 	VideoPlayer: VideoPlayerExample,
 	Carousel: CarouselExample,
+	ImageViewer: ImageViewerExample,
+	QRCode: QRCodeExample,
 	CompareSlider: CompareSliderExample,
 	LineChart: LineChartExample,
 	BarChart: BarChartExample,

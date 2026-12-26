@@ -6,6 +6,18 @@ import { SELECTORES } from "./tipos-del-figma";
 const TIPOS_DE_INPUT = SELECTORES.Input?.type?.values ?? [];
 
 export const formularios: Record<string, Start> = {
+	Autocomplete: {
+		props: {
+			type: "email",
+			label: "Correo",
+			placeholder: "tu@jotis.me",
+			hint: "Prueba con ana@gm o ana@gmai.com.",
+		},
+		rules: [
+			{ when: { type: "email" }, disable: ["filter"], reason: "Con el correo se sugieren dominios." },
+		],
+	},
+	FieldGroup: { props: { label: "Avisos", hint: "Puedes elegir varios.", children: "Casillas" } },
 	Input: {
 		props: { label: "Correo", type: "email", placeholder: "tu@jotis.me" },
 		rules: [
