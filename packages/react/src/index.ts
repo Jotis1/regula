@@ -200,6 +200,7 @@ export {
 } from "./components/CopyTooltip.js";
 export { CopyValue, type CopyValueLabels, type CopyValueProps } from "./components/CopyValue.js";
 export { CreditCard, type CreditCardProps, type CreditCardTheme } from "./components/CreditCard.js";
+export { DataList, type DataListItem, type DataListProps } from "./components/DataList.js";
 export {
 	DatePicker,
 	type DatePickerLabels,
@@ -234,6 +235,7 @@ export {
 	type FeaturedIconSize,
 	type FeaturedIconVariant,
 } from "./components/FeaturedIcon.js";
+export { FieldGroup, type FieldGroupProps } from "./components/FieldGroup.js";
 export {
 	FileUpload,
 	type FileUploadLabels,

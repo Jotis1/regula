@@ -148,6 +148,7 @@ export const es = {
 	switchAccount: "Cambiar de cuenta",
 	addAccount: "Añadir cuenta",
 	required: "obligatorio",
+	noData: "Sin dato",
 	upload: "Haz clic para subir",
 	orDrag: "o arrastra y suelta",
 	uploadComplete: "Completado",

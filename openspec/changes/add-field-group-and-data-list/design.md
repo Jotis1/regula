@@ -8,7 +8,7 @@ Es un `<fieldset>` con su `<legend>`: `label`, `hint`, `error`, `required`, `dis
 
 ### D2. `DataList`
 
-Es un `<dl>` con `items` (`{ label, value }`) y `layout`: `row` (el valor al lado) o `stacked` (debajo). En un hueco estrecho, `row` pasa a `stacked` solo. Un valor vacío se pinta como «Sin dato», para que no parezca un fallo.
+Es un `<dl>` con `items` (`{ label, value }`) y `layout`: `row` (el valor al lado) o `stacked` (debajo). En un hueco estrecho, `row` pasa a `stacked` solo. `align="end"` lleva el valor al otro lado, para importes: tres de las listas hechas a mano son así. Un valor vacío se pinta como «Sin dato», para que no parezca un fallo.
 
 ### D3. `headingLevel`
 

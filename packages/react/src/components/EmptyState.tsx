@@ -52,6 +52,11 @@ export interface EmptyStateProps {
 	 * @default "sm"
 	 */
 	size?: EmptyStateSize;
+	/**
+	 * Level of the title. It changes the tag, not the look: use `1` when it is the whole page, like an error page.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -295,8 +300,10 @@ export function EmptyState({
 	illustration = "cloud",
 	items = [],
 	size = "sm",
+	headingLevel = 3,
 	className,
 }: EmptyStateProps) {
+	const Heading = `h${headingLevel}` as "h3";
 	// Clases enteras por tamaño: `sm` es el EmptyState de siempre y su HTML no cambia
 	const t = TEXT[size];
 	return (
@@ -320,7 +327,7 @@ export function EmptyState({
 				/>
 			)}
 			<div>
-				<h3 className={t.title}>{title}</h3>
+				<Heading className={t.title}>{title}</Heading>
 				{description ? <p className={t.description}>{description}</p> : null}
 			</div>
 			{actions ? <div className={t.actions}>{actions}</div> : null}
