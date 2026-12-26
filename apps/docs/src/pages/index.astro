@@ -18,7 +18,17 @@ import {
 	TransparencyGrid,
 } from "@jotis-me/react";
 import { colors } from "@jotis-me/tokens";
-import { ArrowRight, BarChart01, Bell01, Calendar, Lock01, SearchLg, Send01, Zap } from "@untitledui/icons";
+import {
+	ArrowRight,
+	BarChart01,
+	Bell01,
+	Calendar,
+	Lock01,
+	Plus,
+	SearchLg,
+	Send01,
+	Zap,
+} from "@untitledui/icons";
 import readme from "../../../../packages/react/README.md?raw";
 import { CodeSnippetIsland as CodeSnippet } from "../components/CodeSnippetIsland";
 import { HomeColumn } from "../components/home/HomeColumn";
@@ -28,7 +38,6 @@ import { RulesStrip } from "../components/home/RulesStrip";
 import { thousands } from "../components/home/story";
 import { ThemeCompare } from "../components/home/ThemeCompare";
 import SectionTitle from "../components/SectionTitle.astro";
-import ShowcaseImage from "../components/ShowcaseImage.astro";
 import Base from "../layouts/Base.astro";
 import { COMPONENT_GROUPS, STANDARD_AREAS } from "../lib/catalog";
 import { installTabs } from "../lib/readme";
@@ -171,7 +180,12 @@ const sample =
 										))}
 									</TransparencyGrid>
 								)}
-								{m.title === "Componentes" && <ShowcaseImage name="Button" slug="button" />}
+								{/* A real button, not its picture: shrunk, the picture brings a smaller grid than the other cards */}
+								{m.title === "Componentes" && (
+									<TransparencyGrid className={sample}>
+										<span inert><Button iconLeading={Plus}>Nuevo gasto</Button></span>
+									</TransparencyGrid>
+								)}
 								{m.title === "Iconos" && (
 									<TransparencyGrid className={`${sample} gap-4 text-fg-secondary`}>
 										{previewIcons.map((Icon) => <Icon size={24} />)}
