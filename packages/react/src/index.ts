@@ -374,6 +374,7 @@ export {
 	type ProgressStepsSize,
 	type ProgressStepsType,
 } from "./components/ProgressSteps.js";
+export { QRCode, type QRCodeProps } from "./components/QRCode.js";
 export { RadarChart, type RadarChartProps } from "./components/RadarChart.js";
 export { Radio, type RadioProps } from "./components/Radio.js";
 export { RadioGroup, type RadioGroupOption, type RadioGroupProps } from "./components/RadioGroup.js";

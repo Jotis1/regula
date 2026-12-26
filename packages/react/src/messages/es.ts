@@ -150,6 +150,7 @@ export const es = {
 	required: "obligatorio",
 	noData: "Sin dato",
 	didYouMean: (value: string) => `¿Querías decir ${value}?`,
+	qrTooLong: "El texto es demasiado largo para un código QR",
 	imageViewer: "Visor de imágenes",
 	previousImage: "Imagen anterior",
 	nextImage: "Imagen siguiente",

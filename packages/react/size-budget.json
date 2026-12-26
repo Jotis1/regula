@@ -93,6 +93,7 @@
 	"ProgressBar": 11264,
 	"ProgressCircle": 11776,
 	"ProgressSteps": 18944,
+	"QRCode": 21504,
 	"RadarChart": 19968,
 	"Radio": 11776,
 	"RadioGroup": 40448,
