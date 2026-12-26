@@ -24,9 +24,9 @@ Cada grupo lleva sus tests, sus fichas y sus commits.
 
 ## 4. Alertas y eventos
 
-- [ ] 4.1 Tres tamaños de `StreamAlert` y la cifra que cuenta al entrar (D3, D7). Verificación: tests de cada límite (9 y 10 regalos, 999 y 1.000 bits, 49 y 50 euros) y e2e a 320 px
-- [ ] 4.2 `StreamEvents` con plataforma y los eventos grandes marcados, separados entre sí. Verificación: test y captura con dos grandes seguidos
-- [ ] 4.3 Fichas de los dos. Verificación: claro, oscuro y 360 px
+- [x] 4.1 Tres tamaños de `StreamAlert` y la cifra que cuenta al entrar (D3, D7). Verificación: tests de cada límite (9 y 10 regalos, 999 y 1.000 bits, 49 y 50 euros) y e2e a 320 px
+- [x] 4.2 `StreamEvents` con plataforma y los eventos grandes marcados, separados entre sí. Verificación: test y captura con dos grandes seguidos
+- [x] 4.3 Fichas de los dos. Verificación: claro, oscuro y 360 px
 
 ## 5. Metas, votos, contadores y estado
 

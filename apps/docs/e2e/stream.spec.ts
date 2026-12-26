@@ -90,3 +90,41 @@ test("StreamScene: la ficha trae un ejemplo en 21:9 con width={2580} y su códig
 	await expect(wide).toContainText("width={2580}");
 	await expect(wide).toContainText("scale={4 / 3}");
 });
+
+test.describe("StreamAlert", () => {
+	test("en un hueco de 320 px y con un nombre de 25 letras, ningún tamaño se sale", async ({ page }) => {
+		await page.goto("/visual/stream-alert/");
+		await page.evaluate(() => document.fonts.ready);
+		const narrow = page.getByRole("status").filter({ hasText: "un_nombre_de_25_letras_xx" });
+		await expect(narrow).toHaveCount(3);
+		for (const alert of await narrow.all()) {
+			const box = await alert.evaluate((el) => {
+				const right = el.getBoundingClientRect().right;
+				// The big icon behind goes out of the card on purpose, and the card cuts it
+				const texts = [
+					...el.querySelectorAll("span:not([aria-hidden] *, [aria-hidden]:not([data-final]))"),
+				];
+				return {
+					width: el.getBoundingClientRect().width,
+					out: texts.filter((t) => t.getBoundingClientRect().right > right).length,
+				};
+			});
+			expect(box.width).toBeLessThanOrEqual(320);
+			expect(box.out).toBe(0);
+		}
+	});
+
+	test("al entrar, la cifra cuenta y nada se mueve a su alrededor", async ({ page }) => {
+		await page.goto("/visual/stream-alert/");
+		const repeat = page.getByRole("button", { name: "Repetir entrada" });
+		await expect.poll(() => repeat.evaluate((el) => window.islandReady(el))).toBe(true);
+		const raid = page.getByRole("status").filter({ hasText: "TioBigotes" });
+		const unit = raid.getByText("espectadores", { exact: true });
+		const x = async () => (await unit.boundingBox())?.x;
+		const before = await x();
+		await repeat.click();
+		expect(await x()).toBe(before);
+		await expect(raid.locator("[data-final]")).toHaveText("1.284");
+		expect(await x()).toBe(before);
+	});
+});

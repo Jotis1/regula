@@ -30,25 +30,44 @@ import { DEMO_CHAT, DEMO_EMOTES } from "../../../lib/chat-demo";
 
 export function StreamAlertExample() {
 	const [n, setN] = useState(0);
+	const state = n ? "enter" : undefined;
 	return (
 		<div>
-			{/* Dos columnas de 480px, como la vista previa de la guía (que también las corta a 800px). En la caja de
-			    variantes de la web, que es un contenedor, pasa a una si no caben las dos */}
-			<div className="grid grid-cols-[repeat(2,480px)] items-start gap-4 @max-[976px]:grid-cols-[480px]">
-				<StreamAlert key={`f${n}`} type="follow" user="lucia_pixel" state={n ? "enter" : undefined} />
-				<StreamAlert
-					type="sub"
-					user="nachoXL"
-					tier={1}
-					message="Primera vez que me suscribo a algo que no es una plataforma de series."
-				/>
-				<StreamAlert type="raid" user="TioBigotes" amount={1284} />
-				<StreamAlert
-					type="donation"
-					user="Marta_en_Directo"
-					amount={5}
-					message="Para el café. Que se note la ojera."
-				/>
+			{/* From the quietest to the loudest: a pill, cards and the big one. The key plays the entrance again */}
+			<div key={n} className="flex flex-col items-start gap-4">
+				<div className="flex flex-wrap gap-4">
+					<StreamAlert user="lucia_pixel" platform="twitch" state={state} />
+					<StreamAlert type="subscriber" user="Nacho Retro" platform="youtube" state={state} />
+					<StreamAlert type="redemption" user="nachoXL" reward="Hidratarse" state={state} />
+				</div>
+				<div className="flex flex-wrap items-start gap-4">
+					<StreamAlert
+						type="sub"
+						user="nachoXL"
+						tier={1}
+						message="Primera vez que me suscribo a algo que no es una plataforma de series."
+						state={state}
+					/>
+					<StreamAlert
+						type="superChat"
+						user="Marta en Directo"
+						amount={5}
+						message="Para el café. Que se note la ojera."
+						platform="youtube"
+						state={state}
+					/>
+				</div>
+				<StreamAlert type="raid" user="TioBigotes" amount={1284} platform="twitch" state={state} />
+				<div className="flex w-[320px] flex-col gap-4">
+					<StreamAlert type="follow" user="un_nombre_de_25_letras_xx" platform="twitch" />
+					<StreamAlert type="gift" user="un_nombre_de_25_letras_xx" amount={5} />
+					<StreamAlert
+						type="donation"
+						user="un_nombre_de_25_letras_xx"
+						amount={12345.5}
+						message="Y otra más."
+					/>
+				</div>
 			</div>
 			<div className="mt-4">
 				<Button hierarchy="secondary" size="sm" onClick={() => setN(n + 1)}>
@@ -61,8 +80,8 @@ export function StreamAlertExample() {
 
 const EVENTS: StreamEventItem[] = [
 	{ type: "follow", user: "lucia_pixel", time: "ahora" },
-	{ type: "donation", user: "Marta_en_Directo", amount: 5, time: "2 min" },
-	{ type: "raid", user: "TioBigotes", amount: 1284, time: "9 min" },
+	{ type: "superChat", user: "Marta en Directo", amount: 50, time: "2 min", platform: "youtube" },
+	{ type: "raid", user: "TioBigotes", amount: 1284, time: "9 min", platform: "twitch" },
 	{ type: "resub", user: "nachoXL", months: 14, time: "12 min" },
 	{ type: "gift", user: "ElSilencioso", amount: 5, time: "20 min" },
 	{ type: "bits", user: "Pixel_Panda", amount: 500, time: "31 min" },
