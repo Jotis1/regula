@@ -68,7 +68,7 @@ export interface MultiSelectProps extends FieldProps {
 	size?: FieldSize;
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Nombre del campo al enviar el formulario: los valores van separados por comas. */
+	/** Nombre del campo al enviar el formulario: va un campo por valor, como en un `<select multiple>`. Se leen con `formData.getAll(name)`. */
 	name?: string;
 	/** Abierto de inicio, en línea y sin tomar el foco: para vistas previas. */
 	defaultOpen?: boolean;
@@ -325,7 +325,11 @@ export function MultiSelect({
 					</div>
 				) : null}
 			</div>
-			{name ? <input type="hidden" name={name} value={selected.join(",")} disabled={disabled} /> : null}
+			{name
+				? selected.map((v) => (
+						<input key={v} type="hidden" name={name} value={v} disabled={disabled} />
+					))
+				: null}
 		</FieldShell>
 	);
 }

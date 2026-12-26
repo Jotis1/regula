@@ -139,7 +139,9 @@ describe("MultiSelect", () => {
 		expect(document.getElementById(field().getAttribute("aria-describedby") ?? "")?.textContent).toBe(
 			"Elige al menos uno.",
 		);
-		expect((container.querySelector('input[type="hidden"]') as HTMLInputElement).value).toBe("ing,pro");
+		expect(
+			[...container.querySelectorAll<HTMLInputElement>("input[name=equipos]")].map((i) => i.value),
+		).toEqual(["ing", "pro"]);
 	});
 
 	it("mismo alto que Input en lg", () => {

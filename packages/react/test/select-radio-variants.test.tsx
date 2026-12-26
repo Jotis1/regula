@@ -429,7 +429,7 @@ describe("Select type=tags", () => {
 		expect(field.querySelector(".flex-wrap")).toBeTruthy();
 	});
 
-	it("usa textValue si la etiqueta no es texto, y name manda los valores separados por comas", () => {
+	it("usa textValue si la etiqueta no es texto, y name manda un campo por valor", () => {
 		const { container } = render(
 			<Select
 				type="tags"
@@ -443,7 +443,9 @@ describe("Select type=tags", () => {
 			/>,
 		);
 		expect(within(screen.getByRole("button", { name: /Equipo/ })).getByText("Ana")).toBeTruthy();
-		expect((container.querySelector("input[name=equipo]") as HTMLInputElement).value).toBe("a,b");
+		expect(
+			[...container.querySelectorAll<HTMLInputElement>("input[name=equipo]")].map((i) => i.value),
+		).toEqual(["a", "b"]);
 	});
 
 	it("MultiSelect con display tags hace lo mismo, y sin display sigue resumiendo", () => {

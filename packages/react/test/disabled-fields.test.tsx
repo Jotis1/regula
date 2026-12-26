@@ -25,3 +25,26 @@ it("a disabled field is not sent with the form", () => {
 	rerender(fields(true));
 	expect(sent(container)).toEqual({});
 });
+
+it("each value is a field of its own, so one with a comma arrives whole, and with none there is no field", () => {
+	const form = (city: string[], tags: string[]) => (
+		<form>
+			<MultiSelect
+				label="Ciudades"
+				name="city"
+				options={[{ value: "A Coruña, Galicia" }, { value: "Madrid" }].map((o) => ({
+					...o,
+					label: o.value,
+				}))}
+				defaultValue={city}
+			/>
+			<TagInput label="Etiquetas" name="tags" defaultValue={tags} />
+		</form>
+	);
+	const read = (el: HTMLElement) => new FormData(el.querySelector("form") as HTMLFormElement);
+	const full = read(render(form(["A Coruña, Galicia", "Madrid"], ["pan, leche", "sal"])).container);
+	expect(full.getAll("city")).toEqual(["A Coruña, Galicia", "Madrid"]);
+	expect(full.getAll("tags")).toEqual(["pan, leche", "sal"]);
+	const empty = read(render(form([], [])).container);
+	expect([empty.has("city"), empty.has("tags")]).toEqual([false, false]);
+});
