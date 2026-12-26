@@ -583,6 +583,27 @@ export function typographyProblems(repo: Repo): string[] {
 	);
 }
 
+// ── VER ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+/** Changesets that do not follow the form of VER-003: a sentence first and, in a major one, how to migrate. */
+export function changesetProblems(repo: Repo): string[] {
+	return repo.texts
+		.filter((f) => /^\.changeset\/(?!README\.md$)[^/]+\.md$/.test(f.path))
+		.flatMap(({ path, text }) => {
+			const [, front = "", body = ""] = /^---\r?\n([\s\S]*?)---\r?\n?([\s\S]*)$/.exec(text) ?? [];
+			// An empty changeset says nothing is published
+			if (!front.trim()) return [];
+			const out: string[] = [];
+			if (!body.trim() || /^([-*+] |\d+\. |#|\|)/.test(body.trim()))
+				out.push(`${path} (VER-003): start with a sentence that sums up the change, before any list`);
+			if (/: *major\b/.test(front) && !body.trim().startsWith("**Cambio que rompe:**"))
+				out.push(
+					`${path} (VER-003): a major change starts with "**Cambio que rompe:**" and says how to migrate`,
+				);
+			return out;
+		});
+}
+
 // ── TST ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /** Test runners the suite does not use (TST-002). */
@@ -802,6 +823,7 @@ export function devProblems(repo: Repo, today = new Date().toISOString().slice(0
 		...dependencyProblems(repo),
 		...structureProblems(repo),
 		...typographyProblems(repo),
+		...changesetProblems(repo),
 		...repo.sources.flatMap(designProblems),
 	];
 }
