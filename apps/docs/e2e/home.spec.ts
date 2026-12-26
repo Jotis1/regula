@@ -225,10 +225,19 @@ test.describe("escritorio", () => {
 		await expect(page.locator("astro-island:not([ssr])").filter({ has: stage(page) })).toBeAttached();
 		const saving = tile(page, "button").locator('[aria-busy="true"]');
 		let saved = false;
+		// Saving keeps the width of the button and of its card, at rest and while it loads
+		const widths = new Set<string>();
 		// Half a second at a time: the button is loading for 700 ms of its step
 		for (let ms = 0; ms < 22_000; ms += 500) {
 			await page.clock.runFor(500);
 			saved ||= (await saving.count()) > 0;
+			widths.add(
+				await tile(page, "button").evaluate((card) =>
+					[card, ...card.querySelectorAll("button")]
+						.map((x) => Math.round(x.getBoundingClientRect().width))
+						.join(" "),
+				),
+			);
 			const out = await stage(page).evaluate(async (el) => {
 				// What grows inside a card, not the pointer that travels between them
 				const inside = el
@@ -256,6 +265,7 @@ test.describe("escritorio", () => {
 			expect(out).toEqual([]);
 		}
 		expect(saved).toBe(true);
+		expect([...widths]).toHaveLength(1);
 	});
 
 	test("una tarjeta desenfocada se enfoca al pasar el ratón por encima", async ({ page }) => {

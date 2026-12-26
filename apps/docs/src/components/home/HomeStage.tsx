@@ -6,7 +6,7 @@
 
 import { CursorMacosDefault } from "@jotis-me/assets/cursors";
 import { AppIcon, Badge, Button, Input, Kbd, StreamAlert, Tabs } from "@jotis-me/react";
-import { SearchLg } from "@untitledui/icons";
+import { Save01, SearchLg } from "@untitledui/icons";
 import { type ReactNode, useCallback, useRef, useState } from "react";
 import { type DemoState, FOLLOWERS, nextBar, nextTab, type ResultId, STEPS, type StepId, TABS } from "./demo";
 import { CARD, TILES } from "./tiles";
@@ -17,15 +17,15 @@ const noop = () => {};
 type TileId = StepId | ResultId | "apps" | "keys";
 
 // Where each card sits, in rem from the centre of the stage: the places of a composition, not spacing between
-// elements. Nothing goes past 40rem to the sides, so it fits from `xl`.
-const PLACES: Record<TileId, { x: number; y: number; w: number }> = {
+// elements. Nothing goes past 40rem to the sides, so it fits from `xl`. Without `w`, the card is as wide as its content.
+const PLACES: Record<TileId, { x: number; y: number; w?: number }> = {
 	toggle: { x: -39.5, y: -21.5, w: 17.5 },
 	tabs: { x: -19, y: -23.5, w: 23 },
 	alert: { x: 6.5, y: -23, w: 16 },
 	check: { x: 25.5, y: -21, w: 14 },
 	input: { x: -39.5, y: -4, w: 15 },
 	badge: { x: -38.5, y: 3.5, w: 13 },
-	button: { x: 23.25, y: -3.5, w: 16.25 },
+	button: { x: 23.25, y: -3.5 },
 	keys: { x: 26, y: 3.5, w: 12.5 },
 	slider: { x: -39, y: 11.5, w: 18 },
 	chart: { x: -18.5, y: 11.5, w: 17.5 },
@@ -44,7 +44,10 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 		<div className="flex gap-3">
 			<Button hierarchy="secondary">Cancelar</Button>
 			<span data-hit>
-				<Button loading={s.saving}>Guardar</Button>
+				{/* The spinner takes the place of the icon, so the button keeps its width */}
+				<Button iconLeading={Save01} loading={s.saving}>
+					Guardar
+				</Button>
 			</span>
 		</div>
 	),
@@ -132,7 +135,11 @@ export function HomeStage() {
 						data-tile={id}
 						data-active={active && (active === id || state.result === id) ? "" : undefined}
 						className={`absolute ${id === "alert" ? "" : CARD} opacity-50 blur-[calc(var(--blur-sm)/2)] transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
-						style={{ left: `calc(50% + ${x}rem)`, top: `calc(50% + ${y}rem)`, width: `${w}rem` }}
+						style={{
+							left: `calc(50% + ${x}rem)`,
+							top: `calc(50% + ${y}rem)`,
+							width: w ? `${w}rem` : "max-content",
+						}}
 					>
 						<div inert>{paint(id, state)}</div>
 					</div>
