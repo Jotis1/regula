@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight } from "@untitledui/icons";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
+import { borderOnTop } from "../internal/field.js";
 import { formatMonth } from "../internal/format.js";
 import { useControllable } from "../internal/use-controllable.js";
 import type { Messages } from "../messages/es.js";
@@ -436,7 +437,12 @@ export function CalendarView({
 					)}
 					{sub ? <p className="m-0 text-sm text-tertiary">{sub}</p> : null}
 				</div>
-				<div className="inline-flex overflow-hidden rounded-lg shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]">
+				<div
+					className={cx(
+						"inline-flex rounded-lg shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]",
+						borderOnTop,
+					)}
+				>
 					<button type="button" aria-label={prevLabel} className={NAV} onClick={() => step(-1)}>
 						<ChevronLeft size={20} />
 					</button>
