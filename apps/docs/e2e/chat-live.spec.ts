@@ -105,6 +105,74 @@ test.describe("Chat animado en el ejemplo", () => {
 	});
 });
 
+/** Turns `animate` on, stops the entry of the next message and reads where the one above is at each moment. */
+async function entry(page: Page) {
+	const pg = await example(page, "/components/chat-box/");
+	const toggle = (await control(pg, "animate")).getByRole("switch");
+	await toggle.locator("xpath=ancestor::label[1]").click();
+	// The first one opens the list: the second one arrives with the rows already in place
+	await expect(rows(pg).filter({ hasText: "Nacho Retro" })).toHaveCount(1, { timeout: 10_000 });
+	return pg.locator("[data-playground-preview] [role=log] > div").evaluate(
+		(list) =>
+			new Promise<{ tops: number[]; rest: number; props: string[] }>((resolve) => {
+				const seen = new MutationObserver(() => {
+					const row = list.lastElementChild as HTMLElement;
+					const above = row.previousElementSibling as HTMLElement;
+					const top = () => above.getBoundingClientRect().top;
+					row.getBoundingClientRect();
+					const running = row.getAnimations();
+					for (const a of running) a.pause();
+					const tops = [0, 50, 100, 150, 200, 249].map((t) => {
+						for (const a of running) a.currentTime = t;
+						return top();
+					});
+					for (const a of running) a.finish();
+					seen.disconnect();
+					resolve({
+						tops,
+						rest: top(),
+						props: running.map((a) => (a as CSSTransition).transitionProperty).sort(),
+					});
+				});
+				seen.observe(list, { childList: true });
+			}),
+	);
+}
+
+test.describe("Entrada que empuja", () => {
+	test("al llegar un mensaje, el de encima sube poco a poco y no salta al terminar", async ({ page }) => {
+		const { tops, rest, props } = await entry(page);
+		expect(props).toEqual(["grid-template-rows", "opacity"]);
+		for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeLessThanOrEqual(tops[i - 1] as number);
+		expect((tops[0] as number) - rest).toBeGreaterThan(30);
+		expect(Math.abs((tops.at(-1) as number) - rest)).toBeLessThan(1);
+	});
+
+	test("con movimiento reducido solo queda el fundido", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		const { tops, rest, props } = await entry(page);
+		expect(props).toEqual(["opacity"]);
+		for (const top of tops) expect(top).toBeCloseTo(rest, 0);
+	});
+});
+
+test.describe("Emotes en la ficha", () => {
+	test("se ven sin pedir nada a otro servidor", async ({ page, baseURL }) => {
+		const outside: string[] = [];
+		page.on("request", (r) => {
+			if (/^https?:/.test(r.url()) && !r.url().startsWith(baseURL as string)) outside.push(r.url());
+		});
+		const pg = await example(page, "/components/chat-box/");
+		const el = await control(pg, "emotes");
+		await el.locator('button:not([aria-label^="Restablecer"])').click();
+		await page.getByRole("listbox").last().getByRole("option", { name: "Los de ejemplo" }).click();
+		const cat = pg.locator("[data-playground-preview]").getByRole("img", { name: "gatoHype" });
+		await expect(cat).toBeVisible();
+		expect(await cat.evaluate((i) => (i as HTMLImageElement).decode().then(() => true))).toBe(true);
+		expect(outside).toEqual([]);
+	});
+});
+
 test.describe("Chat seleccionable en la ficha", () => {
 	test("Elegir en la ficha: el pulsado queda elegido y el anterior deja de estarlo", async ({ page }) => {
 		const pg = await example(page, "/components/chat-box/");

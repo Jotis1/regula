@@ -6,7 +6,6 @@ import { render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CamFrame, ChatBox, type ChatMessage, NowPlaying, StreamGoal } from "../src/index.js";
-import { streamMotion } from "../src/internal/stream.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const root = join(import.meta.dirname, "..");
@@ -99,22 +98,27 @@ describe("ChatBox", () => {
 		expect(out).toContain("--tw-backdrop-blur: blur(16px)");
 	});
 
-	it("con `animate` solo entra el último mensaje; al llegar otro, los demás no se vuelven a montar", () => {
-		const enter = (streamMotion("enter") ?? "").split(" ");
+	it("with `animate`, a new message opens its place and the others are not mounted again", () => {
 		const { container, rerender } = render(<ChatBox messages={msgs} animate />);
 		const rows = () => [...(container.querySelector("[role=log] > div")?.children ?? [])];
 		const before = rows();
-		expect(classes(before[2])).toEqual(expect.arrayContaining(enter));
-		expect(before.slice(0, 2).some(entering)).toBe(false);
+		// Every row can open, since several can arrive at once; with less motion only the fade is left
+		for (const row of before)
+			expect(classes(row)).toEqual(
+				expect.arrayContaining([
+					"starting:grid-rows-[0fr]",
+					"starting:opacity-0",
+					"motion-reduce:transition-opacity",
+					"motion-reduce:starting:grid-rows-[1fr]",
+				]),
+			);
 
 		// Ventana deslizante: entra uno y sale el más antiguo, con la misma longitud.
 		rerender(
 			<ChatBox messages={[...msgs.slice(1), { user: "nachoXL", text: "Primer susto." }]} animate />,
 		);
 		const after = rows();
-		expect(after[1]).toBe(before[2]);
-		expect(entering(after[1])).toBe(false);
-		expect(entering(after[2])).toBe(true);
+		expect(after.slice(0, 2)).toEqual(before.slice(1));
 		expect(after[2]).not.toBe(before[2]);
 	});
 
@@ -173,6 +177,21 @@ describe("StreamGoal", () => {
 		);
 	});
 
+	it("icono y nivel, y la barra se sigue llamando como la meta", () => {
+		const { container } = render(
+			<StreamGoal
+				label="Tren del hype"
+				current={1200}
+				goal={5000}
+				level={2}
+				icon={<svg data-icon="" />}
+			/>,
+		);
+		expect(screen.getByRole("progressbar", { name: "Tren del hype" })).toBeTruthy();
+		expect(container.querySelector("[data-icon]")).not.toBeNull();
+		expect(container.textContent).toContain("Nivel 2");
+	});
+
 	it("meta conseguida: pie propio, barra llena y valor acotado", () => {
 		render(<StreamGoal label="Subs" current={60} goal={50} unit="subs" />);
 		const bar = screen.getByRole("progressbar");
@@ -182,7 +201,7 @@ describe("StreamGoal", () => {
 		expect(bar.parentElement?.textContent).toContain("60 / 50 subs");
 	});
 
-	it("la unidad va tras las cifras, el relleno en bg-brand-solid crece en 300 ms y los textos se sustituyen", () => {
+	it("la unidad va tras las cifras, el relleno en bg-brand-solid crece en 260 ms y los textos se sustituyen", () => {
 		render(
 			<StreamGoal
 				label="Café"
@@ -195,7 +214,7 @@ describe("StreamGoal", () => {
 		const bar = screen.getByRole("progressbar");
 		const fill = bar.firstElementChild;
 		expect(classes(fill)).toEqual(
-			expect.arrayContaining(["bg-brand-solid", "duration-300", "motion-reduce:transition-none"]),
+			expect.arrayContaining(["bg-brand-solid", "duration-260", "motion-reduce:transition-none"]),
 		);
 		expect(classes(bar)).toEqual(expect.arrayContaining(["h-3.5", "bg-quaternary"]));
 		expect(bar.parentElement?.textContent?.replace(/ /g, " ")).toBe("Café0 / 40 €Quedan 40 €.0 %");

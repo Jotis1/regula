@@ -1,6 +1,7 @@
 import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
+import { PlatformMark, type StreamPlatform } from "../internal/platform.js";
 import {
 	keyText,
 	STREAM_ROOT,
@@ -9,16 +10,25 @@ import {
 	streamEvent,
 	streamMotion,
 	streamShort,
+	streamSize,
 } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
 export interface StreamEventItem {
 	/** The kind of event: it decides the icon and the text. */
 	type: StreamEventType;
+	/** Where it happened, with its logo in white. For a stream that goes out on several platforms. */
+	platform?: StreamPlatform;
 	/** Who caused the event. */
 	user: ReactNode;
-	/** Cifra del evento: euros, bits, espectadores del raid o suscripciones regaladas. */
+	/** The event's figure: money, bits, raid viewers, gifted subs or streams in a row. */
 	amount?: number;
+	/**
+	 * ISO code of the money in `amount`: a Super Chat comes in the viewer's own. One that does not exist leaves the bare
+	 * figure.
+	 * @default "EUR"
+	 */
+	currency?: string;
 	/** Meses de una renovación. */
 	months?: number;
 	/** Nombre de la recompensa de un canje (`type="redemption"`). Texto plano. */
@@ -88,18 +98,26 @@ export function StreamEvents({
 			>
 				{title ?? es.latestEvents}
 			</div>
-			<ul aria-labelledby={titleId} className="m-0 list-none p-0">
+			<ul aria-labelledby={titleId} className="m-0 flex list-none flex-col gap-1 p-2">
 				{visible.map((it, i) => {
 					const ev = streamEvent(it.type);
+					// The ones that would be a big alert stand out, each in its own box
+					const big = streamSize(it.type, it) === "lg";
 					return (
 						<li
 							key={keys[i]}
 							className={cx(
-								"flex items-center gap-3 border-b border-secondary px-4 py-3 last:border-b-0",
+								"flex items-center gap-3 rounded-lg px-2 py-2",
+								big && "bg-brand-primary/15",
 								i === 0 && animate && streamMotion("enter"),
 							)}
 						>
-							<span className="inline-flex size-8 flex-none items-center justify-center rounded-lg bg-tertiary text-fg-secondary">
+							<span
+								className={cx(
+									"inline-flex size-8 flex-none items-center justify-center rounded-lg",
+									big ? "bg-brand-solid text-white" : "bg-tertiary text-fg-secondary",
+								)}
+							>
 								<DynIcon icon={ev.icon} size={16} />
 							</span>
 							<span className="flex min-w-0 flex-1 flex-col">
@@ -108,6 +126,7 @@ export function StreamEvents({
 									{it.detail ?? streamShort(it.type, it)}
 								</span>
 							</span>
+							<PlatformMark platform={it.platform} />
 							{it.time != null ? (
 								<span className="flex-none text-xs text-quaternary">{it.time}</span>
 							) : null}

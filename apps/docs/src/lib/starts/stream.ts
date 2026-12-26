@@ -3,7 +3,8 @@ import type { Start } from "../playground";
 
 export const stream: Record<string, Start> = {
 	StreamAlert: {
-		props: { user: "TioBigotes", amount: 1284 },
+		props: { type: "raid", user: "TioBigotes", amount: 1284 },
+		tweaks: { size: { kind: "choice", values: ["sm", "md", "lg"] } },
 	},
 	StreamEvents: {
 		props: {
@@ -15,6 +16,7 @@ export const stream: Record<string, Start> = {
 	},
 	StreamStatus: {
 		props: { viewers: 1284, uptime: "2:14:05", category: "Just Chatting" },
+		tweaks: { viewers: { kind: "number", min: 0 } },
 	},
 	StreamGoal: {
 		props: { label: "Meta de seguidores", current: 840, goal: 1000, unit: "seguidores" },
@@ -75,6 +77,22 @@ export const stream: Record<string, Start> = {
 					tone: "pink",
 					badges: ["sub"],
 					text: "Esa jugada la he visto yo.",
+				},
+				{
+					id: 3,
+					platform: "youtube",
+					type: "superChat",
+					user: "Marta en Directo",
+					amount: 20,
+					text: "Para el café.",
+				},
+				{
+					id: 4,
+					platform: "twitch",
+					user: "nachoXL",
+					tone: "emerald",
+					text: "La mejor jugada del año gatoHype",
+					replyTo: { user: "lucia_pixel", text: "Esa jugada la he visto yo." },
 				},
 			],
 		},

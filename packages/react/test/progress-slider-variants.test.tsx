@@ -84,7 +84,7 @@ describe("Slider: etiquetas", () => {
 		const label = container.querySelector("[aria-hidden=true]") as HTMLElement;
 		expect(label.textContent).toBe("40%");
 		expect(label.className).toContain("top-8");
-		expect((container.firstChild as HTMLElement).className).toContain("pb-11");
+		expect((container.firstChild as HTMLElement).className).toContain("pb-7.5");
 	});
 
 	it("label top-floating pone el valor en una burbuja encima y sigue al mando", async () => {

@@ -128,12 +128,20 @@ export {
 	type ChartMarkerProps,
 	type ChartMarkerType,
 } from "./components/ChartMarker.js";
-export { ChatBadge, type ChatBadgeKind, type ChatBadgeProps } from "./components/ChatBadge.js";
+export {
+	ChatBadge,
+	type ChatBadgeImage,
+	type ChatBadgeProps,
+	type ChatBadgeType,
+} from "./components/ChatBadge.js";
 export {
 	ChatBox,
 	type ChatBoxLabels,
 	type ChatBoxProps,
+	type ChatEmote,
+	type ChatEmotes,
 	type ChatMessage,
+	type ChatMessageType,
 	type ChatTone,
 } from "./components/ChatBox.js";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox.js";
@@ -437,7 +445,12 @@ export {
 	type StreamPollState,
 	type StreamPollVariant,
 } from "./components/StreamPoll.js";
-export { StreamScene, type StreamSceneProps, type StreamSceneVariant } from "./components/StreamScene.js";
+export {
+	StreamScene,
+	type StreamSceneFact,
+	type StreamSceneProps,
+	type StreamSceneVariant,
+} from "./components/StreamScene.js";
 export {
 	StreamStatus,
 	type StreamStatusLabels,
@@ -540,5 +553,7 @@ export {
 	type NavMenuItemProps,
 	type NavMenuSectionProps,
 } from "./internal/nav-menu.js";
-export type { StreamEventType, StreamMotion, StreamTime } from "./internal/stream.js";
+export type { StreamPlatform } from "./internal/platform.js";
+export { sevenTvEmotes } from "./internal/seven-tv.js";
+export type { StreamAlertSize, StreamEventType, StreamMotion, StreamTime } from "./internal/stream.js";
 export { defaultStrings, es, type Messages, type MessagesOverride, type Strings } from "./messages/es.js";

@@ -137,6 +137,6 @@ describe("Stream: un evento de un tipo desconocido", () => {
 			"luisRaid entrante - 12",
 		]);
 		const { container } = render(<StreamAlert type={type as StreamEventType} user="ana" />);
-		expect(container.textContent).toContain("Nuevo seguidor");
+		expect(container.textContent).toBe("ana nuevo seguidor");
 	});
 });

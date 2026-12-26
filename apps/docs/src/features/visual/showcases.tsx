@@ -1853,8 +1853,8 @@ export const SHOWCASES: Record<string, Showcase> = {
 	ChatBadge: {
 		render: () => (
 			<div style={row}>
-				{(["broadcaster", "mod", "vip", "sub", "bits"] as const).map((k) => (
-					<ChatBadge key={k} kind={k} size={28} />
+				{(["broadcaster", "mod", "vip", "sub", "bits"] as const).map((type) => (
+					<ChatBadge key={type} type={type} size={28} />
 				))}
 			</div>
 		),

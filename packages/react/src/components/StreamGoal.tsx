@@ -1,14 +1,18 @@
 import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import { formatNumber } from "../internal/format.js";
-import { STREAM_ROOT, TABULAR } from "../internal/stream.js";
+import { type IconProp, iconSlot } from "../internal/icon.js";
+import { STREAM_BAR, STREAM_ROOT, TABULAR } from "../internal/stream.js";
 import { es } from "../messages/es.js";
+import { AnimatedNumber } from "./AnimatedNumber.js";
 
 export interface StreamGoalLabels {
 	/** Pie al llegar a la meta. @default "Meta conseguida. Toca poner otra." */
 	done: string;
 	/** Pie mientras falta: recibe la cifra con su unidad ("716", "40 €"). */
 	remaining: (missing: string) => string;
+	/** Takes `level`, already written. @default "Nivel 2" */
+	level: (level: string) => string;
 }
 
 export interface StreamGoalProps {
@@ -18,6 +22,10 @@ export interface StreamGoalProps {
 	current: number;
 	/** The target to reach. */
 	goal: number;
+	/** Icon before the name. */
+	icon?: IconProp;
+	/** Level reached, next to the name, for goals that go up by levels such as a hype train. */
+	level?: number;
 	/** Se añade a las cifras ("subs", "€"). */
 	unit?: string;
 	/** @default 420 */
@@ -29,7 +37,17 @@ export interface StreamGoalProps {
 }
 
 /** Barra de meta del directo con el avance, lo que falta y el porcentaje, siempre en oscuro. */
-export function StreamGoal({ label, current, goal, unit, width, labels, className }: StreamGoalProps) {
+export function StreamGoal({
+	label,
+	current,
+	goal,
+	icon,
+	level,
+	unit,
+	width,
+	labels,
+	className,
+}: StreamGoalProps) {
 	const labelId = useId();
 	const cur = current || 0;
 	const max = goal > 0 ? goal : 1;
@@ -39,6 +57,7 @@ export function StreamGoal({ label, current, goal, unit, width, labels, classNam
 	const t: StreamGoalLabels = {
 		done: es.goalDone,
 		remaining: es.goalRemaining,
+		level: es.goalLevel,
 		...labels,
 	};
 	return (
@@ -52,11 +71,19 @@ export function StreamGoal({ label, current, goal, unit, width, labels, classNam
 			style={width == null ? undefined : { width }}
 		>
 			<div className="flex items-baseline justify-between gap-4">
-				<span id={labelId} className="text-md font-semibold text-primary">
-					{label}
+				<span className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-md font-semibold text-primary">
+					{iconSlot(icon, 20, "flex-none self-center text-fg-brand-primary")}
+					<span id={labelId}>{label}</span>
+					{level != null ? (
+						<span className="rounded-md bg-brand-solid px-1.5 text-sm text-white">
+							{t.level(formatNumber(level))}
+						</span>
+					) : null}
 				</span>
-				<span className={cx(TABULAR, "text-sm text-tertiary")}>
-					<b className="font-semibold text-primary">{formatNumber(cur)}</b>
+				<span className={cx(TABULAR, "flex-none text-sm text-tertiary")}>
+					<b className="font-semibold text-primary">
+						<AnimatedNumber value={cur} />
+					</b>
 					{` / ${formatNumber(max)}${u}`}
 				</span>
 			</div>
@@ -68,15 +95,18 @@ export function StreamGoal({ label, current, goal, unit, width, labels, classNam
 				aria-valuenow={Math.min(Math.max(cur, 0), max)}
 				className="mt-3 mb-2 h-3.5 overflow-hidden rounded-full bg-quaternary"
 			>
-				{/* Crece en 300 ms cuando cambia `current` (ficha); con menos movimiento, salta. */}
+				{/* Va con su cifra cuando cambia `current` (ficha); con menos movimiento, salta. */}
 				<div
-					className="h-full rounded-[inherit] bg-brand-solid transition-[width] duration-300 ease-[ease] motion-reduce:transition-none"
+					className={cx("h-full rounded-[inherit] bg-brand-solid", STREAM_BAR)}
 					style={{ width: `${pct}%` }}
 				/>
 			</div>
 			<div className={cx(TABULAR, "flex justify-between gap-4 text-sm text-tertiary")}>
 				<span>{done ? t.done : t.remaining(`${formatNumber(max - cur)}${u}`)}</span>
-				<span>{`${Math.floor(pct)} %`}</span>
+				<span>
+					<AnimatedNumber value={Math.floor(pct)} />
+					{"\u00a0%"}
+				</span>
 			</div>
 		</div>
 	);

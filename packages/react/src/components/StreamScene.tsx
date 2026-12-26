@@ -1,10 +1,18 @@
 import type { ReactNode } from "react";
+import { cx } from "../internal/cx.js";
 import { type StreamTime, streamGrid } from "../internal/stream.js";
 import { StreamStage } from "../internal/stream-stage.js";
 import { es } from "../messages/es.js";
 import { CountdownView } from "./StreamCountdown.js";
 
 export type StreamSceneVariant = "starting" | "brb" | "ending" | "offline";
+
+export interface StreamSceneFact {
+	/** What it is, such as "Próximo directo". */
+	label: ReactNode;
+	/** The fact itself, such as "Jueves a las 22:00". */
+	value: ReactNode;
+}
 
 export interface StreamSceneProps {
 	/** @default "starting" */
@@ -37,6 +45,13 @@ export interface StreamSceneProps {
 	next?: ReactNode;
 	/** @default "twitch.tv/tucanal" */
 	handle?: ReactNode;
+	/**
+	 * Goes on the right, 640 px wide and as high as it fits, with the title and the countdown on the left. A chat:
+	 * `<ChatBox size="lg" width="100%" height="100%" />`.
+	 */
+	aside?: ReactNode;
+	/** Up to three facts at the bottom, in place of `channel`, `next` and `handle`. */
+	facts?: StreamSceneFact[];
 	/**
 	 * Ancho del lienzo lógico; el alto es siempre 1080. Para 3440×1440, `width={2580}` con `scale={4/3}`. Un entero de
 	 * al menos 1920; cualquier otro valor se trata como 1920.
@@ -74,6 +89,8 @@ export function StreamScene({
 	channel,
 	next,
 	handle,
+	aside,
+	facts,
 	width,
 	scale,
 	headingLevel = 1,
@@ -82,10 +99,30 @@ export function StreamScene({
 	const Heading = `h${headingLevel}` as "h1";
 	const d = es.streamScene[variant] ?? es.streamScene.starting;
 	const countdown = (variant === "starting" || variant === "brb") && (seconds != null || target != null);
+	const shownFacts = facts?.slice(0, 3) ?? [];
+	const beside = aside != null && aside !== false;
 	return (
 		<StreamStage width={canvasWidth(width)} height={1080} scale={scale} className={className}>
 			<div aria-hidden="true" className="pointer-events-none absolute inset-0" style={GRID} />
-			<div className="absolute inset-[0_0_128px_0] flex flex-col items-center justify-center gap-8 px-[240px] text-center">
+			{beside ? (
+				<div
+					className={cx(
+						"absolute top-20 right-20 w-[640px]",
+						shownFacts.length ? "bottom-60" : "bottom-36",
+					)}
+				>
+					{aside}
+				</div>
+			) : null}
+			<div
+				className={cx(
+					"absolute flex flex-col justify-center gap-8",
+					beside
+						? "top-20 right-[784px] left-20 items-start text-left"
+						: "inset-x-0 top-0 items-center px-[240px] text-center",
+					shownFacts.length ? "bottom-60" : beside ? "bottom-36" : "bottom-32",
+				)}
+			>
 				<span className="inline-flex h-14 items-center gap-3.5 rounded-full border-2 border-primary bg-primary_alt px-7 text-[28px] leading-9 font-medium text-secondary">
 					<span
 						aria-hidden="true"
@@ -93,7 +130,12 @@ export function StreamScene({
 					/>
 					{badge ?? d.badge}
 				</span>
-				<Heading className="m-0 font-display text-[152px] leading-[1.04] font-semibold tracking-[-0.02em] text-primary text-balance">
+				<Heading
+					className={cx(
+						"m-0 font-display leading-[1.04] font-semibold tracking-[-0.02em] text-primary text-balance",
+						beside ? "text-[104px]" : "text-[152px]",
+					)}
+				>
 					{title ?? d.title}
 				</Heading>
 				{subtitle !== false ? (
@@ -109,16 +151,30 @@ export function StreamScene({
 						paused={paused}
 						size={176}
 						label={countdownLabel}
-						className="mt-4 gap-2"
+						className={cx("mt-4 gap-2", beside && "items-start")}
 						labelClassName="text-[28px] leading-9"
 					/>
 				) : null}
 			</div>
-			<div className="absolute right-20 bottom-14 left-20 flex items-center justify-between gap-10 text-[28px] leading-9 font-medium text-tertiary">
-				<span className="font-display font-semibold text-primary">{channel ?? es.yourChannel}</span>
-				{next ? <span>{next}</span> : null}
-				<span>{handle ?? es.channelHandle}</span>
-			</div>
+			{shownFacts.length ? (
+				<dl className="absolute inset-x-20 bottom-14 m-0 flex gap-12 border-t-2 border-secondary pt-8 text-[28px] leading-10">
+					{shownFacts.map((f, i) => (
+						// biome-ignore lint/suspicious/noArrayIndexKey: three fixed places
+						<div key={i} className="min-w-0 flex-1">
+							<dt className="truncate font-medium text-tertiary">{f.label}</dt>
+							<dd className="m-0 truncate font-semibold text-primary">{f.value}</dd>
+						</div>
+					))}
+				</dl>
+			) : (
+				<div className="absolute right-20 bottom-14 left-20 flex items-center justify-between gap-10 text-[28px] leading-9 font-medium text-tertiary">
+					<span className="font-display font-semibold text-primary">
+						{channel ?? es.yourChannel}
+					</span>
+					{next ? <span>{next}</span> : null}
+					<span>{handle ?? es.channelHandle}</span>
+				</div>
+			)}
 		</StreamStage>
 	);
 }

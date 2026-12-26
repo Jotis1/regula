@@ -20,14 +20,14 @@ export const TILES: Partial<Record<StepId, (s: DemoState) => ReactNode>> = {
 			onChange={noop}
 		/>
 	),
-	// The handle sticks out of the track and the figure hangs below it: this leaves the same margin above and below
+	// The handle sticks 8px out of the track: this leaves the same margin above and below
 	slider: (s) => (
 		<Slider
 			aria-label="Presupuesto"
 			label="bottom"
 			value={s.slider}
 			onChange={noop}
-			className="block pt-2 pb-7.5"
+			className="block pt-2"
 		/>
 	),
 	number: (s) => <NumberInput label="Personas" value={s.guests} onChange={noop} />,

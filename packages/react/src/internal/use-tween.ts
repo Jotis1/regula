@@ -25,11 +25,11 @@ const mix = (from: TweenValues, to: TweenValues, t: number): TweenValues =>
 
 /**
  * Lleva los números de lo que se ve a `target` en 260 ms, frenando al final (STA-003). Un `target` nuevo parte de lo que
- * se ve en ese momento. No anima al cargar ni con movimiento reducido, ni cuando cambia la cantidad de datos.
+ * se ve en ese momento. No anima al cargar, salvo desde `initial`, ni con movimiento reducido, ni cuando cambia la cantidad de datos.
  */
-export function useTween<T extends TweenValues>(target: T): T {
+export function useTween<T extends TweenValues>(target: T, initial?: T): T {
 	const [shown, setShown] = useState<TweenValues>(target);
-	const current = useRef<TweenValues>(target);
+	const current = useRef<TweenValues>(initial ?? target);
 	const key = JSON.stringify(target);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `target` es un objeto nuevo en cada pintado; `key` dice si ha cambiado

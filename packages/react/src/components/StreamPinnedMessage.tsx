@@ -1,17 +1,22 @@
 import { Pin01 } from "@untitledui/icons";
 import { ChatLine, type ChatMessage } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
+import type { ChatEmotes } from "../internal/emotes.js";
 import { STREAM_ROOT, type StreamMotion, streamMotion } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
 export interface StreamPinnedMessageLabels {
 	/** @default "Mensaje destacado" */
 	pinned: string;
+	/** Lo que dice si el mensaje se elimina. @default "Mensaje eliminado" */
+	deleted: string;
 }
 
 export interface StreamPinnedMessageProps {
 	/** El mensaje, como en ChatBox. `text` es texto plano. */
 	message: ChatMessage;
+	/** Emotes by name, as in ChatBox. */
+	emotes?: ChatEmotes;
 	/** Texts of the card, to translate. */
 	labels?: Partial<StreamPinnedMessageLabels>;
 	/** @default 420 */
@@ -23,7 +28,14 @@ export interface StreamPinnedMessageProps {
 }
 
 /** Un mensaje del chat destacado en pantalla, con la misma fila que ChatBox, siempre en oscuro. */
-export function StreamPinnedMessage({ message, labels, width, state, className }: StreamPinnedMessageProps) {
+export function StreamPinnedMessage({
+	message,
+	emotes,
+	labels,
+	width,
+	state,
+	className,
+}: StreamPinnedMessageProps) {
 	const pinned = labels?.pinned ?? es.pinnedMessage;
 	return (
 		<div
@@ -42,7 +54,7 @@ export function StreamPinnedMessage({ message, labels, width, state, className }
 			</div>
 			{/* 500 caracteres no caben: como mucho cuatro líneas. */}
 			<p className="m-0 mt-2 line-clamp-4 text-xl wrap-anywhere text-primary">
-				<ChatLine message={message} />
+				<ChatLine message={message} emotes={emotes} deleted={labels?.deleted} />
 			</p>
 		</div>
 	);

@@ -113,3 +113,17 @@ test("the ends of the line are min and max, and a click near it moves the handle
 	await page.mouse.click(again.x(100), again.y);
 	await expect(slider).toHaveValue("100");
 });
+
+test("con la etiqueta debajo, la caja termina donde termina la etiqueta", async ({ page }) => {
+	await page.goto("/visual/slider/");
+	await page.evaluate(() => document.fonts.ready);
+	const gaps = await page.evaluate(() =>
+		[...document.querySelectorAll('span[aria-hidden="true"].text-md')].flatMap((label) => {
+			// The label hangs from the handle, and the box is the group of the slider
+			const box = label.closest('[role="group"]');
+			return box ? [box.getBoundingClientRect().bottom - label.getBoundingClientRect().bottom] : [];
+		}),
+	);
+	expect(gaps.length).toBeGreaterThan(0);
+	for (const gap of gaps) expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+});

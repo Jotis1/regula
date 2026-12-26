@@ -12,9 +12,10 @@ const FILES = ["components", "internal"].flatMap((dir) =>
 );
 const read = (file: string) => readFileSync(join(SRC, file), "utf8");
 
-// Names that no language translates: stores, fonts, the color format and the key
+// Names that no language translates: stores, platforms, fonts, the color format and the key
 const NAMES = new Set([
 	...["Google Play", "App Store", "Mac App Store", "Galaxy Store", "AppGallery"],
+	...["Twitch", "YouTube"],
 	...["Inter", "Inter, sans-serif", "Georgia", "Georgia, serif", "Mono"],
 	...["Hex", "esc", "EyeDropper"],
 ]);

@@ -138,6 +138,26 @@ describe("StreamScene", () => {
 		expect(stage.style.transform).toBe("scale(0.5)");
 	});
 
+	it("facts sustituye al pie y pinta tres como mucho; aside va al lado", () => {
+		const facts = ["Uno", "Dos", "Tres", "Cuatro"].map((label) => ({ label, value: "x" }));
+		const { container, getByText } = render(
+			<StreamScene scale={0.5} channel="Mi canal" facts={facts} aside={<p>el chat</p>} />,
+		);
+		expect([...container.querySelectorAll("dt")].map((d) => d.textContent)).toEqual([
+			"Uno",
+			"Dos",
+			"Tres",
+		]);
+		expect(container.textContent).not.toContain("Mi canal");
+		expect(getByText("el chat")).toBeTruthy();
+	});
+
+	it("sin aside ni facts, el pie de siempre y ninguna lista", () => {
+		const { container } = render(<StreamScene scale={0.5} channel="Mi canal" facts={[]} />);
+		expect(container.querySelector("dl")).toBeNull();
+		expect(container.textContent).toContain("Mi canal");
+	});
+
 	it("cuatro variantes con su insignia, titular y subtítulo por defecto", () => {
 		const expected = {
 			starting: ["Empezamos pronto", "Ya casi"],

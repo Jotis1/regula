@@ -648,8 +648,8 @@ show({ color: "success", title: "Pago registrado" });`,
 	]}
 />`,
 	StreamStatus: `<StreamStatus status="live" viewers={1284} uptime="2:14:05" category="Just Chatting" />`,
-	ChatBadge: `<ChatBadge kind="mod" />
-<ChatBadge kind="sub" size={28} />`,
+	ChatBadge: `<ChatBadge type="mod" />
+<ChatBadge type="sub" size={28} />`,
 	ChatBox: `<ChatBox
 	translucent
 	animate

@@ -134,7 +134,7 @@ test.describe("escritorio", () => {
 	}) => {
 		await page.goto("/");
 		expect(await stage(page).locator("[data-tile]").count()).toBeGreaterThanOrEqual(10);
-		await expect(tile(page, "alert")).toContainText("Nuevo seguidor");
+		await expect(tile(page, "alert")).toContainText("nuevo seguidor");
 		// Out of the tab order and of the accessibility tree
 		await expect(stage(page)).toHaveAttribute("aria-hidden", "true");
 		await page.getByRole("navigation", { name: "Secciones" }).getByRole("link").last().focus();

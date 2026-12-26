@@ -5,6 +5,7 @@ import { compile } from "@tailwindcss/node";
 import { act, render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { PlatformMark } from "../src/internal/platform.js";
 import {
 	STREAM_EVENTS,
 	STREAM_ROOT,
@@ -96,8 +97,9 @@ describe("movimiento", () => {
 describe("tipos de evento", () => {
 	const types = Object.keys(STREAM_EVENTS) as StreamEventType[];
 
-	it("los ocho tipos, cada uno con un icono del set y su etiqueta", () => {
-		expect(types).toEqual(["follow", "sub", "resub", "gift", "raid", "bits", "donation", "redemption"]);
+	it("18 types, each with an icon and its own label", () => {
+		expect(types).toHaveLength(18);
+		expect(new Set(types.map((t) => STREAM_EVENTS[t].label)).size).toBe(18);
 		expect(STREAM_EVENTS.redemption.label).toBe("Canje de puntos");
 		for (const t of types) expect(typeof STREAM_EVENTS[t].icon).toBe("function");
 		expect(STREAM_EVENTS.raid.label).toBe("Raid entrante");
@@ -120,6 +122,57 @@ describe("tipos de evento", () => {
 		expect(streamShort("raid", { amount: 1284 })).toBe("Raid entrante - 1.284");
 		expect(streamShort("resub", { months: 14 })).toBe("Suscripción renovada - 14 meses");
 		expect(streamShort("follow", {})).toBe("Nuevo seguidor");
+	});
+});
+
+describe("YouTube and the rest of Twitch", () => {
+	const text = (s: string) => s.replace(/\s/g, " ");
+
+	it.each([
+		["streak", { amount: 12 }, "Lleva 12 directos seguidos.", "Racha de directos - 12"],
+		["charity", { amount: 15 }, "15,00 €", "Donación benéfica - 15,00 €"],
+		["hype", {}, "El chat se ha venido arriba.", "Tren del hype"],
+		["subscriber", {}, "Se queda por el canal.", "Nuevo suscriptor"],
+		["member", { tier: "Compañía" }, "Miembro de nivel Compañía.", "Nuevo miembro"],
+		["milestone", { months: 1 }, "Miembro desde hace 1 mes.", "Aniversario de miembro - 1 mes"],
+		["memberGift", { amount: 1 }, "1 membresía regalada al chat.", "Membresías regaladas - 1"],
+		["superSticker", { amount: 5 }, "5,00 €", "Super Sticker - 5,00 €"],
+		["jewels", { amount: 1300 }, "1.300 joyas.", "Regalo con joyas - 1.300"],
+	] as const)("%s says what happened", (type, event, detail, short) => {
+		expect(text(streamDetail(type, event))).toBe(detail);
+		expect(text(streamShort(type, event))).toBe(short);
+	});
+
+	it("writes money in its currency, and the bare figure when the code does not exist", () => {
+		expect(streamDetail("superChat", { amount: 20, currency: "USD" })).toMatch(/^20,00\s(US)?\$$/);
+		expect(streamDetail("superChat", { amount: 20, currency: "nope" })).toBe("20");
+		expect(streamShort("superChat", { amount: 20, currency: "" })).toBe("Super Chat - 20");
+	});
+});
+
+describe("platform logos", () => {
+	it("are the ones in @jotis-me/assets", () => {
+		// Read as text: that package depends on this one, so it cannot be imported
+		const source = readFileSync(
+			join(import.meta.dirname, "../../assets/src/logos.generated.tsx"),
+			"utf8",
+		);
+		for (const [platform, logo] of [
+			["twitch", "SocialTwitchLogoGray"],
+			["youtube", "SocialYoutubeLogoGray"],
+		] as const) {
+			const line = source.split("\n").find((l) => l.startsWith(`export const ${logo} `)) ?? "";
+			const html = renderToString(<PlatformMark platform={platform} />);
+			const paths = [...html.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
+			expect(paths.length).toBeGreaterThan(0);
+			expect([...line.matchAll(/ d=\\"([^"\\]+)\\"/g)].map((m) => m[1])).toEqual(paths);
+			expect(line).toContain(/viewBox="([^"]+)"/.exec(html)?.[1]);
+		}
+	});
+
+	it("paints nothing without a platform or with one it does not know", () => {
+		expect(renderToString(<PlatformMark />)).toBe("");
+		expect(renderToString(<PlatformMark platform={"constructor" as "twitch"} />)).toBe("");
 	});
 });
 
