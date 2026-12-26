@@ -186,9 +186,9 @@ export function StreamAlert({
 				{/* The figure goes to the right, and under the name in a narrow card */}
 				<div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 @sm:flex-nowrap">
 					<div className="flex min-w-0 flex-1 flex-col gap-0.5">
-						<span className="flex items-center gap-1.5 text-sm font-medium text-tertiary">
+						<span className="flex items-center gap-1.5 text-sm font-medium text-primary">
 							<PlatformMark platform={platform} />
-							{label ?? ev.label}
+							<span className="text-tertiary">{label ?? ev.label}</span>
 						</span>
 						<span className="font-display text-display-xs font-semibold wrap-anywhere text-primary">
 							{user}
