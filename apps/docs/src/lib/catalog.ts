@@ -14,7 +14,7 @@ export interface Section {
 	href: string;
 }
 
-/** The four sections of the header, in order. No component type gets its own: stream pieces are groups of Componentes. */
+/** The four sections of the header, in order. No component type gets its own: the stream pieces are a group of Componentes. */
 export const SECTIONS: readonly Section[] = [
 	{ id: "start", label: "Empezar", href: "/start/install/" },
 	{ id: "components", label: "Componentes", href: "/components/" },
@@ -65,7 +65,7 @@ export interface ComponentGroup {
 	label: string;
 	/** Para qué sirve el grupo, en una frase: la del mapa de grupos y la cabecera del grupo en `/components/`. */
 	description: string;
-	/** Live-stream pieces: always dark, and titled with «Stream:» because their labels repeat those of app groups. */
+	/** Live-stream pieces: always dark. */
 	stream?: true;
 	/** Nombres de componente, en el orden en que se muestran. */
 	components: readonly string[];
@@ -73,10 +73,7 @@ export interface ComponentGroup {
 
 const names = (list: string): string[] => list.split(" ");
 
-/** The name of a group where groups of both kinds are listed together. */
-export const groupTitle = (g: ComponentGroup): string => (g.stream ? `Stream: ${g.label}` : g.label);
-
-/** Los grupos de componentes, en orden: los de aplicación primero y los cuatro de Stream al final. */
+/** Los grupos de componentes, en orden: los de aplicación primero y el de Stream al final. */
 export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 	{
 		id: "acciones",
@@ -167,34 +164,14 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		),
 	},
 	{
-		id: "stream-alertas",
-		label: "Alertas",
-		description: "Lo que salta en pantalla.",
+		id: "stream",
+		label: "Stream",
+		description: "Lo que se ve en un directo y en la página del canal.",
 		stream: true,
-		components: names("StreamAlert"),
-	},
-	{
-		id: "stream-escenas",
-		label: "Escenas",
-		description: "Pantallas completas del directo.",
-		stream: true,
-		components: names("StreamScene StreamCountdown"),
-	},
-	{
-		id: "stream-overlay",
-		label: "Overlay",
-		description: "Lo que va encima del juego.",
-		stream: true,
+		// Alerts, whole scenes, what goes over the game and the channel page
 		components: names(
-			"CamFrame ChatBox ChatBadge StreamGoal StreamEvents NowPlaying StreamStatus StreamPoll StreamCounter StreamMeter StreamPinnedMessage",
+			"StreamAlert StreamScene StreamCountdown CamFrame ChatBox ChatBadge StreamGoal StreamEvents NowPlaying StreamStatus StreamPoll StreamCounter StreamMeter StreamPinnedMessage ChannelPanel ChannelBanner",
 		),
-	},
-	{
-		id: "stream-canal",
-		label: "Canal",
-		description: "La página del canal.",
-		stream: true,
-		components: names("ChannelPanel ChannelBanner"),
 	},
 ];
 
@@ -247,7 +224,7 @@ export function catalogComponents(): string[] {
  */
 export function sectionOf(pathname: string): SectionId | undefined {
 	const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
-	if (path.startsWith("/start/")) return "start";
+	if (path.startsWith("/start/") || path === "/changelog/") return "start";
 	if (path.startsWith("/icons/")) return "icons";
 	if (path.startsWith("/standards/")) return "standards";
 	if (path.startsWith("/components/")) return "components";

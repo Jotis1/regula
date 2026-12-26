@@ -312,31 +312,38 @@ test("/components/ lista todos los componentes del catálogo, cada uno enlazado 
 		await expect(link.locator("span").first()).toHaveText(label);
 	}
 	// Las migas de cada página apuntan a estas anclas (/components/#acciones)
-	for (const id of ["acciones", "formularios", "stream-escenas", "stream-canal"])
+	for (const id of ["acciones", "formularios", "stream"])
 		await expect(page.locator(`#${id} h2`)).toHaveCount(1);
-	// Los de Stream se leen con su sección delante: «Alertas» no se confunde con «Avisos y carga»
-	await expect(page.locator("#stream-alertas h2")).toHaveText("Stream: Alertas");
 	await expect(page.locator("#acciones")).toContainText(
 		"Lo que se pulsa para que pase algo. 8 componentes.",
 	);
 });
 
+test("/components/: the links to the four groups the stream pieces had still get to them", async ({
+	page,
+}) => {
+	for (const id of ["stream-alertas", "stream-escenas", "stream-overlay", "stream-canal"]) {
+		await page.goto(`/components/#${id}`);
+		await expect(page.getByRole("heading", { name: "Stream", exact: true })).toBeInViewport();
+	}
+});
+
 // El índice (redesign-docs-site-v2, design D5 y D8): mapa de grupos, buscador, desplegable de grupo y estados
 const visibleCards = (page: Page) => page.locator("[data-group] > li:visible > a");
 
-test("/components/ - Mapa de grupos: antes de las cards hay un enlace por cada uno de los 16 grupos, con su frase y su recuento", async ({
+test("/components/ - Mapa de grupos: antes de las cards hay un enlace por cada uno de los 13 grupos, con su frase y su recuento", async ({
 	page,
 }) => {
 	await page.goto("/components/");
 	const map = page.getByRole("region", { name: /^Qué necesitas hacer/ });
 	const links = map.getByRole("link");
 	await expect(links).toHaveCount(COMPONENT_GROUPS.length);
-	expect(COMPONENT_GROUPS).toHaveLength(16);
+	expect(COMPONENT_GROUPS).toHaveLength(13);
 	for (const g of COMPONENT_GROUPS) {
 		const n = g.components.length;
 		const link = map.locator(`a[href="#${g.id}"]`);
 		await expect(link).toHaveCount(1);
-		await expect(link).toContainText(g.stream ? `Stream: ${g.label}` : g.label);
+		await expect(link).toContainText(g.label);
 		await expect(link).toContainText(`${g.description} ${n} ${n === 1 ? "componente" : "componentes"}.`);
 	}
 	// El mapa va antes de la primera card
@@ -423,9 +430,9 @@ test("/components/: el desplegable de grupo lleva al ancla del grupo, con ratón
 	const options = page.getByRole("option");
 	await expect(options).toHaveCount(COMPONENT_GROUPS.length + 1);
 	expect(scripts.length).toBeGreaterThan(atLoad);
-	await page.getByRole("option", { name: "Stream: Canal" }).click();
-	await expect(page).toHaveURL(/#stream-canal$/);
-	await expect(page.locator("#stream-canal")).toBeInViewport();
+	await page.getByRole("option", { name: "Stream" }).click();
+	await expect(page).toHaveURL(/#stream$/);
+	await expect(page.locator("#stream")).toBeInViewport();
 	await expect(visibleCards(page)).toHaveCount(pages.length);
 	// Ya montado, con teclado
 	await page.getByRole("button", { name: /Ir a un grupo/ }).focus();
@@ -482,7 +489,7 @@ test.describe("/components/ sin JavaScript", () => {
 	}) => {
 		await page.goto("/components/");
 		await expect(visibleCards(page)).toHaveCount(pages.length);
-		await expect(page.locator("[data-index-map] a")).toHaveCount(16);
+		await expect(page.locator("[data-index-map] a")).toHaveCount(COMPONENT_GROUPS.length);
 		await expect(page.locator("[data-index-search] input")).toBeHidden();
 		await expect(page.locator("[data-index-select]")).toBeHidden();
 		await expect(page.locator("[data-index-empty]")).toBeHidden();

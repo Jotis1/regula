@@ -56,16 +56,11 @@ describe("catálogo de componentes", () => {
 		expect(new Set(ids).size).toBe(ids.length);
 	});
 
-	it("hay 12 grupos de aplicación y los cuatro de Stream, y entre todos reparten el catálogo", () => {
+	it("hay 12 grupos de aplicación y uno de Stream, el último, y entre todos reparten el catálogo", () => {
 		const count = (stream: boolean) =>
 			COMPONENT_GROUPS.filter((g) => !!g.stream === stream).flatMap((g) => g.components).length;
 		expect(COMPONENT_GROUPS.filter((g) => !g.stream)).toHaveLength(12);
-		expect(COMPONENT_GROUPS.filter((g) => g.stream).map((g) => g.label)).toEqual([
-			"Alertas",
-			"Escenas",
-			"Overlay",
-			"Canal",
-		]);
+		expect(COMPONENT_GROUPS.filter((g) => g.stream)).toEqual([COMPONENT_GROUPS.at(-1)]);
 		expect(count(false) + count(true)).toBe(catalogComponents().length);
 		expect(count(true)).toBeGreaterThan(0);
 	});
@@ -81,7 +76,7 @@ describe("catálogo de componentes", () => {
 	it("groupOf acepta el nombre o el slug", () => {
 		expect(groupOf("Button")?.label).toBe("Acciones");
 		expect(groupOf("button-group")?.label).toBe("Acciones");
-		expect(groupOf("ChannelBanner")?.id).toBe("stream-canal");
+		expect(groupOf("ChannelBanner")?.id).toBe("stream");
 		expect(groupOf("Inexistente")).toBeUndefined();
 	});
 });
@@ -107,7 +102,7 @@ describe("catálogo de secciones", () => {
 		expect(sectionOf("/components/stream-scene/full/")).toBe("components");
 		expect(sectionOf("/components/channel-banner")).toBe("components");
 		expect(sectionOf("/icons/")).toBe("icons");
-		expect(sectionOf("/changelog/")).toBeUndefined();
+		expect(sectionOf("/changelog/")).toBe("start");
 	});
 
 	it("slugOf reproduce el de la navegación del diseño", () => {
@@ -139,7 +134,8 @@ describe("catálogo de secciones", () => {
 		expect(neighborsOf("JobPostCard").next).toBe("Accordion");
 		expect(neighborsOf("TeamMemberCard").next).toBe("Testimonial");
 		expect(neighborsOf("Testimonial").next).toBeUndefined();
-		expect(neighborsOf("StreamAlert")).toEqual({ prev: undefined, next: "StreamScene", related: [] });
+		expect(neighborsOf("StreamAlert")).toMatchObject({ prev: undefined, next: "StreamScene" });
+		expect(neighborsOf("StreamAlert").related).toHaveLength(15);
 		expect(neighborsOf("ChannelBanner").next).toBeUndefined();
 		expect(neighborsOf("Ejemplo")).toEqual({ related: [] });
 	});

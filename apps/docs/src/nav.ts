@@ -5,7 +5,6 @@ import type { SidebarNavItem } from "@jotis-me/react";
 import {
 	COMPONENT_GROUPS,
 	COMPONENT_KEYWORDS,
-	groupTitle,
 	labelOf,
 	SECTIONS,
 	type SectionId,
@@ -37,7 +36,7 @@ export interface NavSection {
 
 const components: NavGroup[] = COMPONENT_GROUPS.map((g) => ({
 	id: g.id,
-	label: groupTitle(g),
+	label: g.label,
 	items: g.components.map((name) => ({
 		label: labelOf(name),
 		href: `/components/${slugOf(name)}/`,

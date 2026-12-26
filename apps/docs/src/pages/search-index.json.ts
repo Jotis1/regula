@@ -26,10 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
 	const galleries = Object.fromEntries(GALLERIES.map((kind) => [kind, galleryEntries(kind)]));
 	const standards = await getCollection("standards");
 	// Como en el diseño (Search.dc.html), la descripción de un componente es su grupo del catálogo
-	const groupLabel = (name: string) => {
-		const group = groupOf(name);
-		return group && (group.stream ? `Stream - ${group.label}` : group.label);
-	};
+	const groupLabel = (name: string) => groupOf(name)?.label;
 	const description = (href: string) =>
 		standards.find((a) => `/standards/${a.id}/` === href)?.data.description;
 

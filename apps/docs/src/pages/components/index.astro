@@ -1,7 +1,6 @@
 ---
 // Índice de componentes (design D5 y D8 de redesign-docs-site-v2): cabecera con el buscador y el desplegable de grupo,
-// el mapa de los 16 grupos («Qué necesitas hacer») y, debajo, cada grupo con sus cards. Los cuatro de Stream van al
-// final, con «Stream:» delante.
+// el mapa de los grupos («Qué necesitas hacer») y, debajo, cada grupo con sus cards.
 //
 // La vista previa de cada card es una captura WebP de lo más característico del componente (ShowcaseImage.astro,
 // change adopt-untitled-ui-icons), en claro y en oscuro; la hace scripts/capture-showcases.ts.
@@ -22,14 +21,13 @@ const pages = await getCollection("components");
 const descriptions = new Map(pages.map((p) => [p.data.name, p.data.description]));
 const total = pages.length;
 const count = (n: number) => `${n} ${n === 1 ? "componente" : "componentes"}.`;
-// Los de Stream comparten nombres con los avisos de aplicación («Alertas»): se leen con su sección delante
 const groups = COMPONENT_GROUPS.map((g) => ({
 	...g,
-	title: g.stream ? `Stream: ${g.label}` : g.label,
 	summary: `${g.description} ${count(g.components.length)}`,
 }));
-const streamGroups = groups.filter((g) => g.stream);
-const streamCount = streamGroups.reduce((n, g) => n + g.components.length, 0);
+const streamCount = groups.find((g) => g.stream)?.components.length ?? 0;
+// The four groups the stream pieces had: a link to any of them still gets to where they are
+const OLD_STREAM_IDS = ["stream-alertas", "stream-escenas", "stream-overlay", "stream-canal"];
 // Las tres primeras cards, las que antes se ven, no son perezosas: una de ellas suele ser el LCP
 const eagerSet = new Set((COMPONENT_GROUPS[0]?.components ?? []).slice(0, 3));
 // El desplegable lleva a un ancla: la del mapa o la de un grupo. Las mismas props las usa al montarse en el navegador
@@ -39,7 +37,7 @@ const groupSelect = {
 	defaultValue: "grupos",
 	options: [
 		{ value: "grupos", label: "Todos los grupos" },
-		...groups.map((g) => ({ value: g.id, label: g.title })),
+		...groups.map((g) => ({ value: g.id, label: g.label })),
 	],
 };
 // `<` fuera del JSON para que nada cierre la etiqueta <script>
@@ -80,17 +78,18 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 			<SectionTitle
 				id="grupos"
 				title="Qué necesitas hacer"
-				description={`${groups.length} grupos: ${groups.length - streamGroups.length} de aplicación y ${streamGroups.length} de Stream. Elige por la tarea y baja al grupo.`}
+				description={`${groups.length} grupos. Elige por la tarea y baja al grupo.`}
 			/>
 			<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 xl:grid-cols-4">
-				{groups.map((g) => <LinkCard as="li" href={`#${g.id}`} title={g.title} description={g.summary} />)}
+				{groups.map((g) => <LinkCard as="li" href={`#${g.id}`} title={g.label} description={g.summary} />)}
 			</ul>
 		</section>
 
 		{
 			groups.map((group) => (
-				<section aria-labelledby={group.id} class="flex flex-col gap-5" data-index-group>
-					<SectionTitle id={group.id} title={group.title} description={group.summary} />
+				<section aria-labelledby={group.id} class="relative flex flex-col gap-5" data-index-group>
+					{group.stream && OLD_STREAM_IDS.map((id) => <span id={id} class="absolute top-0 scroll-mt-24" />)}
+					<SectionTitle id={group.id} title={group.label} description={group.summary} />
 					<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 xl:grid-cols-3 xl:gap-4" data-group={group.id}>
 						{group.components.map((name) => (
 							<LinkCard as="li" href={`/components/${slugOf(name)}/`} title={labelOf(name)}>
