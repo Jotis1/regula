@@ -149,7 +149,9 @@ export function ColorPickerDropdown({
 					<span className="sr-only">{`${label}: `}</span>
 					<span className="truncate">{shown}</span>
 				</span>
-				<span className="flex w-14 items-center border-l border-primary px-2.5">{percent}</span>
+				<span className="flex w-14 items-center border-l border-primary px-2.5 tabular-nums">
+					{percent}
+				</span>
 			</AriaButton>
 		);
 	else

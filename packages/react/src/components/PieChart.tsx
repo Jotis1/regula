@@ -151,12 +151,12 @@ export function PieChart({
 				<span className="flex flex-col text-tertiary" style={{ maxWidth: inner * 1.7 }}>
 					<span className="truncate text-xs">{p.name}</span>
 					<span
-						className="truncate font-display font-semibold text-primary"
+						className="truncate font-display font-semibold text-primary tabular-nums"
 						style={{ fontSize: size * 0.12, lineHeight: 1.2 }}
 					>
 						{p.value}
 					</span>
-					<span className="text-xs">{p.percent}</span>
+					<span className="text-xs tabular-nums">{p.percent}</span>
 				</span>
 			)}
 			className={className}

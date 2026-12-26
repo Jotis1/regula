@@ -99,7 +99,7 @@ export function FilterMenu({
 					{/* Los espacios son para el nombre accesible: «Filtros 3 filtros activos»; en flex no se ven */}
 					{count ? " " : null}
 					{count ? (
-						<span className="rounded-md bg-primary px-1.5 py-0.5 text-xs font-medium text-secondary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)]">
+						<span className="rounded-md bg-primary px-1.5 py-0.5 text-xs font-medium text-secondary tabular-nums shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)]">
 							{count}
 						</span>
 					) : null}

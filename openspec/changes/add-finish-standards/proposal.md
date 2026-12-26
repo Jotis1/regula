@@ -12,7 +12,7 @@ Las normas de diseño dicen qué piezas usar, pero no cómo rematarlas. Faltan l
 - `LAY-007`: hay más espacio fuera de un grupo que dentro.
 - `LAY-008`: entre dos zonas, un solo separador: espacio, fondo o borde.
 - `ICN-007`: un icono se centra a ojo, no solo con números.
-- `TYP-005`: las cifras que se comparan ocupan lo mismo y la cabecera se alinea con su columna.
+- `TYP-005`: las cifras de un dato ocupan todas lo mismo y la cabecera se alinea con su columna.
 - `TYP-006`: un titular no deja una palabra sola en la última línea.
 - `COL-010`: una foto lleva un borde muy fino.
 

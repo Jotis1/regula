@@ -194,7 +194,7 @@ function TypedInlineCTA({
 					</div>
 					<div className="flex flex-col gap-1 border-0 border-t border-solid border-secondary px-4 pt-4">
 						<p className="m-0 flex items-baseline gap-1">
-							<span className="font-display text-display-xs font-semibold text-primary">
+							<span className="font-display text-display-xs font-semibold text-primary tabular-nums">
 								{plan.price}
 							</span>
 							{plan.period ? (

@@ -103,7 +103,7 @@ export function pageList(current: number, total: number): (number | "…")[] {
 }
 
 const NUMBER =
-	"cursor-pointer border-0 bg-transparent font-body text-sm font-medium text-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary focus-visible:shadow-focus-ring focus-visible:outline-none aria-[current=page]:bg-primary_hover aria-[current=page]:text-secondary";
+	"tabular-nums cursor-pointer border-0 bg-transparent font-body text-sm font-medium text-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary focus-visible:shadow-focus-ring focus-visible:outline-none aria-[current=page]:bg-primary_hover aria-[current=page]:text-secondary";
 // Narrow is the width of the control itself, not of the window: numbers and texts fit from 36rem
 const NARROW_ICON = "@max-xl:gap-0! @max-xl:px-2! @max-xl:[&>span]:p-0!";
 const HIDE_NARROW = "@max-xl:hidden";

@@ -17,7 +17,7 @@ La guía SHALL fijar, con nivel DEBERÍA:
 ### Requirement: Normas de acabado: iconos, texto y fotos
 La guía SHALL fijar, con nivel DEBERÍA:
 - que un icono se centra por cómo se ve, y que la corrección va en el icono o en el componente (`ICN-007`);
-- que las cifras que se comparan o cambian usan cifras tabulares y los mismos decimales, y que la cabecera se alinea con su columna (`TYP-005`);
+- que las cifras de un dato son tabulares, y que en una columna comparten decimales y la cabecera se alinea con su columna (`TYP-005`);
 - que un titular reparte sus líneas y no deja una palabra sola en la última (`TYP-006`);
 - que una foto lleva un borde interior de 1 px, neutro y casi transparente (`COL-010`).
 

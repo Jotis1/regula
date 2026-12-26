@@ -303,7 +303,11 @@ function Reactions({
 				const content = (
 					<>
 						<span aria-hidden="true">{r.emoji}</span>
-						{count > 1 ? <span aria-hidden="true">{count}</span> : null}
+						{count > 1 ? (
+							<span aria-hidden="true" className="tabular-nums">
+								{count}
+							</span>
+						) : null}
 					</>
 				);
 				return (

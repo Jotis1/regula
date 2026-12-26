@@ -233,12 +233,12 @@ export function FileUpload({
 												{formatBytes(f.size ?? 0, m.locale)}
 												<span aria-hidden="true"> | </span>
 												{done ? (
-													<span className="font-medium text-success-primary">
+													<span className="font-medium text-success-primary tabular-nums">
 														<CheckCircle size={14} /> {percent}%
 														<span className="sr-only">, {t.complete}</span>
 													</span>
 												) : (
-													<span>
+													<span className="tabular-nums">
 														<UploadCloud02 size={14} /> {percent}%
 														<span className="sr-only">, {t.uploading}</span>
 													</span>

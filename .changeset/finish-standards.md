@@ -7,6 +7,6 @@
 El acabado de los componentes sigue siete normas nuevas:
 
 - Los menús, las listas de opciones y la paleta de comandos tienen las esquinas algo más redondas, para que encajen con sus opciones.
-- Las cifras de `MetricCard`, de `PricingCard` y de las columnas de `Table` alineadas a la derecha ocupan todas lo mismo.
+- Las cifras de los datos (importes, porcentajes, contadores y horas) ocupan todas lo mismo. En los tipos de letra de Regula, el «1» gana una base.
 - Los títulos reparten sus líneas y no dejan una palabra sola.
 - Las fotos llevan un borde muy fino.
