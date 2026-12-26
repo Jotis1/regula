@@ -235,9 +235,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 			},
 		],
 	},
-	Slider: {
-		defaultValue: [{ label: "Rango", value: [25, 75], code: "[25, 75]" }],
-	},
 	Table: {
 		columns: [
 			{
