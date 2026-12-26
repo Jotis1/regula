@@ -18,7 +18,7 @@ Ya hay normas de espacio, radio, tipografía, color e iconos, casi todas con niv
 
 **3. `TYP-006` con CSS nativo.** `text-wrap: balance` en titulares y `pretty` en textos cortos de apoyo. Donde el navegador no lo entiende, el texto se parte como hasta ahora. No va en textos largos ni en código.
 
-**4. `COL-010` con los tokens que hay.** Un `outline` de 1 px hacia dentro, con `alpha-black-10` en claro y `alpha-white-10` en oscuro. No ocupa sitio ni mueve nada. No lo llevan los logos, los iconos ni las capturas dentro de una maqueta.
+**4. `COL-010` con los tokens que hay.** Un `outline` de 1 px hacia dentro, con `alpha-black-10`, que en oscuro ya es blanco. No ocupa sitio ni mueve nada. No lo llevan los logos, los iconos, los vídeos ni las capturas dentro de una maqueta.
 
 **5. `ICN-007` se arregla en el icono o en el padding del control, dentro del componente.** Nunca con un margen suelto en la app.
 
@@ -26,7 +26,7 @@ Ya hay normas de espacio, radio, tipografía, color e iconos, casi todas con niv
 
 **7. La prueba de las casillas.** `jumps` supone que ninguna animación dura menos de 160 ms, y la marca aparece en 60. La duración pasa a ser un parámetro, y solo esa prueba da 60. El límite de las demás no cambia.
 
-**8. Ramas.** Se borra una rama solo si todo su trabajo está en `main`. En local, 52 fusionadas y `docs/security-proposals`, cuyos dos commits están en `main` con otro número. En GitHub, las 26 ya fusionadas. Se apunta el commit de cada una en la PR, por si hubiera que recuperarla. Se quedan `diag/sockets` y `feat/regula-skill`, que tienen commits que no están en `main`: las decide el dueño del repo.
+**8. Ramas.** Se borra una rama solo si todo su trabajo está en `main`. En local, 52 fusionadas y `docs/security-proposals`, cuyos dos commits están en `main` con otro número. En GitHub no quedaba ninguna: las 26 que se veían eran referencias locales atrasadas. Se apunta el commit de cada una en la PR, por si hubiera que recuperarla. `diag/sockets` y `feat/regula-skill` tenían commits que no están en `main`: se borran porque lo decidió el dueño del repo.
 
 ## Risks / Trade-offs
 
