@@ -40,10 +40,10 @@ Cada grupo lleva sus tests, sus fichas y sus commits.
 
 ## 7. Comprobación conjunta
 
-- [ ] 7.1 Revisar lo que ya usa Stream en la portada y en las maquetas de los ejemplos. Verificación: `home.spec.ts` y las páginas de muestra
-- [ ] 7.2 Renovar las capturas que cambien, revisadas una a una. Verificación: `visual.spec.ts`
-- [ ] 7.3 Medir el peso y escribir el changeset con el cambio que rompe. Verificación: `check:size`, `check:weight` y `bunx changeset status`
-- [ ] 7.4 Pasar lint, tipos, tests, normas, construcción y Playwright completo. Verificación: todo en verde
+- [x] 7.1 Revisar lo que ya usa Stream en la portada y en las maquetas de los ejemplos. Verificación: `home.spec.ts` y las páginas de muestra
+- [x] 7.2 Renovar las capturas que cambien, revisadas una a una. Verificación: `visual.spec.ts`
+- [x] 7.3 Medir el peso y escribir el changeset con el cambio que rompe. Verificación: `check:size`, `check:weight` y `bunx changeset status`
+- [x] 7.4 Pasar lint, tipos, tests, normas, construcción y Playwright completo. Verificación: todo en verde
 
 ## Workflow follow-up
 
