@@ -32,7 +32,7 @@ const keywordsJson = JSON.stringify(keywords).replaceAll("<", "\\u003c");
 		search
 		items={items}
 		labels={{ nav: "Documentación", search: "Filtrar navegación" }}
-		className={scope === "section" ? "h-auto! min-h-full shadow-none!" : "h-auto! w-full! shadow-none!"}
+		className={scope === "section" ? "h-auto! min-h-full w-full! shadow-none!" : "h-auto! w-full! shadow-none!"}
 	/>
 	<p class="px-6 pb-6 text-sm text-tertiary" data-docnav-empty hidden>
 		Nada se llama así. Prueba la búsqueda global con <Kbd variant="field">Ctrl K</Kbd>, que también mira tokens e iconos.

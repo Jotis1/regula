@@ -4,7 +4,7 @@
 //
 // Tres zonas. La cabecera, con el desplegable de atajos, el recuento de cambios y «Restablecer todo». A la izquierda, el
 // lienzo sobre damero, la tira de props cambiadas y el código, que marca sus líneas. A la derecha, el inspector, de
-// 368 px y con desplazamiento propio: los controles en grupos plegables y, con más de doce, un filtro pegado arriba.
+// 320 px y con desplazamiento propio: los controles en grupos plegables y, con más de doce, un filtro pegado arriba.
 // Por debajo de `lg`, una columna: el lienzo pegado arriba, los atajos, la tira, los grupos, el código y una barra
 // pegada abajo con el recuento, «Restablecer» y «Copiar código».
 import {
@@ -288,7 +288,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 		<div
 			ref={root}
 			data-playground
-			className={`${FRAME} flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_368px] lg:grid-rows-[auto_auto_auto_1fr]`}
+			className={`${FRAME} flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_auto_auto_1fr]`}
 		>
 			<div className="flex items-center gap-4 border-b border-secondary bg-secondary p-3 lg:col-span-2 lg:min-h-14 lg:px-4 lg:py-2">
 				{shortcuts.length > 0 && (
