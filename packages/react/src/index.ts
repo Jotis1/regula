@@ -445,7 +445,12 @@ export {
 	type StreamPollState,
 	type StreamPollVariant,
 } from "./components/StreamPoll.js";
-export { StreamScene, type StreamSceneProps, type StreamSceneVariant } from "./components/StreamScene.js";
+export {
+	StreamScene,
+	type StreamSceneFact,
+	type StreamSceneProps,
+	type StreamSceneVariant,
+} from "./components/StreamScene.js";
 export {
 	StreamStatus,
 	type StreamStatusLabels,
