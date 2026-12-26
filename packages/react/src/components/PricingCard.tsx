@@ -91,7 +91,7 @@ export function PricingCard({
 	const priceNode = (size: "lg" | "md") => (
 		<p
 			className={cx(
-				"m-0 font-display font-semibold text-primary tracking-[-0.02em]",
+				"m-0 font-display font-semibold text-primary tabular-nums tracking-[-0.02em]",
 				size === "lg" ? "text-display-lg @max-sm:text-display-md" : "text-display-md",
 			)}
 		>
@@ -103,7 +103,7 @@ export function PricingCard({
 			) : null}
 		</p>
 	);
-	const desc = description ? <p className="m-0 text-md text-tertiary">{description}</p> : null;
+	const desc = description ? <p className="m-0 text-md text-tertiary text-pretty">{description}</p> : null;
 	const list = (
 		<div className="flex flex-col gap-6">
 			{featuresTitle || featuresDescription ? (

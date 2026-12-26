@@ -154,7 +154,9 @@ function ClassicMetricCard({
 				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
 			</div>
 			<div>
-				<div className="font-display text-display-md font-semibold text-primary">{value}</div>
+				<div className="font-display text-display-md font-semibold text-primary tabular-nums">
+					{value}
+				</div>
 				{change ? (
 					<div className="flex items-center gap-2 text-sm font-medium text-tertiary">
 						<span
@@ -260,7 +262,7 @@ function TypedMetricCard({
 		</span>
 	);
 	const valueNode = (
-		<span className="font-display text-display-sm font-semibold text-primary">{value}</span>
+		<span className="font-display text-display-sm font-semibold text-primary tabular-nums">{value}</span>
 	);
 
 	let top: ReactNode;

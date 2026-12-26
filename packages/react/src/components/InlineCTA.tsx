@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { InlineCTAEmail } from "../internal/inline-cta-email.js";
+import { PHOTO } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
@@ -104,7 +105,7 @@ function ClassicInlineCTA({ title, description, actions, icon, image, imageAlt, 
 			)}
 		>
 			{image ? (
-				<div className="shrink-0 grow-0 basis-60 bg-tertiary">
+				<div className={cx("shrink-0 grow-0 basis-60 rounded-l-xl bg-tertiary", PHOTO)}>
 					{typeof image === "string" ? (
 						<img src={image} alt={imageAlt ?? ""} className="block size-full object-cover" />
 					) : (
@@ -115,8 +116,10 @@ function ClassicInlineCTA({ title, description, actions, icon, image, imageAlt, 
 			<div className="flex flex-1 flex-col gap-5 p-6">
 				{icon ? <FeaturedIcon icon={icon} variant="modern" size="lg" color="gray" /> : null}
 				<div>
-					<h3 className="m-0 text-lg font-semibold text-primary">{title}</h3>
-					{description ? <p className="mt-0.5 mb-0 text-sm text-tertiary">{description}</p> : null}
+					<h3 className="m-0 text-lg font-semibold text-primary text-balance">{title}</h3>
+					{description ? (
+						<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
+					) : null}
 				</div>
 				{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
 			</div>
@@ -149,8 +152,10 @@ function TypedInlineCTA({
 }: InlineCTAProps) {
 	const heading = (
 		<div>
-			<h3 className="m-0 text-md font-semibold text-primary">{title}</h3>
-			{description ? <p className="mt-0.5 mb-0 text-sm text-tertiary">{description}</p> : null}
+			<h3 className="m-0 text-md font-semibold text-primary text-balance">{title}</h3>
+			{description ? (
+				<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
+			) : null}
 		</div>
 	);
 	const buttons = actions ? <div className={ACTIONS}>{actions}</div> : null;
@@ -291,7 +296,12 @@ function TypedInlineCTA({
 		>
 			<div className={cx("flex", type === "image" && image ? "@max-md:flex-col" : undefined)}>
 				{type === "image" && image ? (
-					<div className="shrink-0 grow-0 basis-60 bg-tertiary @max-md:aspect-[16/9] @max-md:basis-auto">
+					<div
+						className={cx(
+							"shrink-0 grow-0 basis-60 rounded-l-xl bg-tertiary @max-md:aspect-[16/9] @max-md:basis-auto @max-md:rounded-tr-xl @max-md:rounded-bl-none",
+							PHOTO,
+						)}
+					>
 						{typeof image === "string" ? (
 							<img src={image} alt={imageAlt ?? ""} className="block size-full object-cover" />
 						) : (

@@ -6,7 +6,7 @@ interactive: true
 astroNote: "Los `onSelect` de los ítems son funciones y no cruzan de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `label` o `trigger`, `items` [{`icon`, `label`, `shortcut`, `danger`, `onSelect`, `value`} o {`divider`: true}], `header` (p. ej. un `AvatarLabel`), `footer`, `searchable`, `variant`, `accounts`, `triggerVariant`, `triggerLabel`, `open` / `defaultOpen`, `selectedValue`, `onSelectionChange`. Panel `bg-primary_alt`, `radius-lg`, `shadow-lg`, mínimo 240px; ítems de 16px de icono con `radius-md`.
+**Props.** `label` o `trigger`, `items` [{`icon`, `label`, `shortcut`, `danger`, `onSelect`, `value`} o {`divider`: true}], `header` (p. ej. un `AvatarLabel`), `footer`, `searchable`, `variant`, `accounts`, `triggerVariant`, `triggerLabel`, `open` / `defaultOpen`, `selectedValue`, `onSelectionChange`. Panel `bg-primary_alt`, `radius-xl`, `shadow-lg`, mínimo 240px; ítems de 16px de icono con `radius-md`.
 
 **Regla.** La acción destructiva va al final, tras un separador, con `danger`.
 

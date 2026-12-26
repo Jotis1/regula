@@ -5,9 +5,9 @@ import { Kbd } from "../components/Kbd.js";
 import { cx } from "./cx.js";
 import { type IconProp, iconSlot } from "./icon.js";
 
-/** Panel de un menú de opciones (`Dropdown`, `ContextMenu`): `bg-primary_alt`, `radius-lg`, `shadow-lg` y filo `border-secondary_alt`. */
+/** Panel de un menú de opciones (`Dropdown`, `ContextMenu`): `bg-primary_alt`, `radius-xl` (las opciones llevan 6 y van a 6 del borde: LAY-006), `shadow-lg` y filo `border-secondary_alt`. */
 export const MENU_PANEL =
-	"min-w-60 rounded-lg bg-primary_alt py-1 font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none";
+	"min-w-60 rounded-xl bg-primary_alt py-1 font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none";
 
 /** Clases de una opción del menú: 14px medium, `bg-primary_hover` con el ratón o el teclado, y los iconos en `fg-quaternary`. */
 export const menuItemClasses = (danger?: boolean) =>

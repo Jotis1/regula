@@ -120,11 +120,11 @@ export function Modal({
 					/>
 				) : null}
 				<div>
-					<h2 id={`${id}-title`} className="m-0 text-lg font-semibold text-primary">
+					<h2 id={`${id}-title`} className="m-0 text-lg font-semibold text-primary text-balance">
 						{title}
 					</h2>
 					{description ? (
-						<p id={`${id}-desc`} className="mt-1 mb-0 text-sm text-tertiary">
+						<p id={`${id}-desc`} className="mt-1 mb-0 text-sm text-tertiary text-pretty">
 							{description}
 						</p>
 					) : null}

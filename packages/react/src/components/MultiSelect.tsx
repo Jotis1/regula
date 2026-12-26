@@ -91,7 +91,7 @@ export interface MultiSelectProps extends FieldProps {
 }
 
 const PANEL =
-	"flex max-h-[408px] min-w-60 flex-col overflow-hidden rounded-lg bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none";
+	"flex max-h-[408px] min-w-60 flex-col overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none";
 
 // El buscador no tiene descripción ni error. Sin un valor propio, en el HTML de servidor React Aria apuntaría
 // aria-describedby a los suyos, que no existen; vacío, no apunta a nada.

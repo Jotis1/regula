@@ -262,7 +262,7 @@ export function Footer({
 	const brandSide = (
 		<div className="flex max-w-80 flex-col gap-6">
 			{brand}
-			{description ? <p className={cx("m-0 text-md", tone.text)}>{description}</p> : null}
+			{description ? <p className={cx("m-0 text-md text-pretty", tone.text)}>{description}</p> : null}
 			{extra}
 			{L.rowLinks ? <Links links={links} tone={tone} /> : null}
 		</div>
@@ -271,7 +271,7 @@ export function Footer({
 		cta ? (
 			<h2
 				className={cx(
-					"m-0 font-display font-semibold",
+					"m-0 font-display font-semibold text-balance",
 					tone.heading,
 					big ? "text-display-sm @max-3xl:text-display-xs" : "text-xl",
 				)}
@@ -371,10 +371,12 @@ export function Footer({
 				<>
 					<div className="flex flex-col gap-1">
 						{cta ? (
-							<p className={cx("m-0 text-lg font-semibold", tone.heading)}>{cta.title}</p>
+							<p className={cx("m-0 text-lg font-semibold text-balance", tone.heading)}>
+								{cta.title}
+							</p>
 						) : null}
 						{cta?.description ? (
-							<p className={cx("m-0 text-md", tone.text)}>{cta.description}</p>
+							<p className={cx("m-0 text-md text-pretty", tone.text)}>{cta.description}</p>
 						) : null}
 					</div>
 					{copy}

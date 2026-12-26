@@ -3,6 +3,7 @@
 import { UploadCloud02 } from "@untitledui/icons";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
+import { PHOTO } from "../internal/photo.js";
 import { ALERT_BASE, type AlertProps, alertBody } from "./Alert.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
@@ -109,7 +110,10 @@ export function Notification({
 				<div className="flex flex-col @md:flex-row">
 					<div
 						aria-hidden="true"
-						className="h-40 shrink-0 overflow-hidden bg-secondary @md:h-auto @md:w-40 [&>img]:size-full [&>img]:object-cover"
+						className={cx(
+							"h-40 shrink-0 overflow-hidden rounded-t-xl bg-secondary @md:h-auto @md:w-40 @md:rounded-tr-none @md:rounded-bl-xl [&>img]:size-full [&>img]:object-cover",
+							PHOTO,
+						)}
 					>
 						{typeof image === "string" ? <img src={image} alt="" /> : image}
 					</div>

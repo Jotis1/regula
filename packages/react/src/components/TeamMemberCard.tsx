@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { PHOTO } from "../internal/photo.js";
 import { Avatar } from "./Avatar.js";
 
 export type TeamMemberCardType =
@@ -112,7 +113,12 @@ export function TeamMemberCard({
 	if (glass)
 		return (
 			<article className={cx("relative aspect-[3/4] w-full overflow-hidden font-body", className)}>
-				<div className="absolute inset-0 bg-tertiary [&>img]:size-full [&>img]:object-cover">
+				<div
+					className={cx(
+						"absolute inset-0 bg-tertiary [&>img]:size-full [&>img]:object-cover",
+						PHOTO,
+					)}
+				>
 					{image}
 				</div>
 				<div
@@ -144,6 +150,7 @@ export function TeamMemberCard({
 			<div
 				className={cx(
 					"aspect-square w-full shrink-0 overflow-hidden bg-tertiary [&>img]:size-full [&>img]:object-cover",
+					PHOTO,
 					type === "image-left" && "@lg:w-[46%]",
 				)}
 			>

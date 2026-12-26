@@ -96,7 +96,7 @@ export function JobPostCard({
 						<p className="m-0 text-sm font-semibold text-brand-secondary">{category}</p>
 					) : null}
 					<div className="flex flex-wrap items-center gap-2 @max-md:flex-col @max-md:items-start">
-						<h3 className="m-0 text-md font-semibold text-primary">
+						<h3 className="m-0 text-md font-semibold text-primary text-balance">
 							<a
 								href={href}
 								className="text-inherit no-underline after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:shadow-focus-ring"
@@ -124,7 +124,7 @@ export function JobPostCard({
 				) : null}
 				{type === "card-02" ? <span className="@max-md:hidden">{place}</span> : null}
 			</div>
-			{description ? <p className="m-0 text-md text-tertiary">{description}</p> : null}
+			{description ? <p className="m-0 text-md text-tertiary text-pretty">{description}</p> : null}
 			{meta.length ? (
 				<ul className="m-0 mt-4 flex list-none flex-wrap gap-6 p-0">
 					{meta.map((m) => (

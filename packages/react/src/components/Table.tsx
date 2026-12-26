@@ -250,7 +250,7 @@ function Card({
 					<div className="flex-1">
 						<h3
 							id={titleId}
-							className="m-0 flex items-center gap-2 text-lg font-semibold text-primary"
+							className="m-0 flex items-center gap-2 text-lg font-semibold text-primary text-balance"
 						>
 							{title}
 							{count != null ? (
@@ -260,7 +260,7 @@ function Card({
 							) : null}
 						</h3>
 						{description ? (
-							<p className="mt-1 mb-0 text-sm text-tertiary">{description}</p>
+							<p className="mt-1 mb-0 text-sm text-tertiary text-pretty">{description}</p>
 						) : null}
 					</div>
 					{actions ?? null}
@@ -344,7 +344,7 @@ function ClassicTable<R>({
 										"border-b border-secondary px-6 text-sm",
 										size === "sm" ? "h-14 py-3" : "h-18 py-4",
 										c.primary ? "font-medium text-primary" : "text-tertiary",
-										c.align === "right" && "text-right",
+										c.align === "right" && "text-right tabular-nums",
 									)}
 								>
 									{c.render ? c.render(row) : (row as Record<string, ReactNode>)[c.key]}
@@ -822,7 +822,7 @@ function TypedTable<R>({
 												"border-b border-secondary px-6 text-sm whitespace-nowrap",
 												pad,
 												c.primary ? "font-medium text-primary" : "text-tertiary",
-												c.align === "right" && "text-right",
+												c.align === "right" && "text-right tabular-nums",
 											)}
 										>
 											{c.render

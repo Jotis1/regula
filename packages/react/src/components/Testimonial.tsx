@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { PHOTO } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { Rating } from "./Rating.js";
 
@@ -98,7 +99,9 @@ export function Testimonial({
 				className,
 			)}
 		>
-			<div className="absolute inset-0 bg-tertiary [&>img]:size-full [&>img]:object-cover">{image}</div>
+			<div className={cx("absolute inset-0 bg-tertiary [&>img]:size-full [&>img]:object-cover", PHOTO)}>
+				{image}
+			</div>
 			<div
 				className={cx(
 					"relative flex flex-col gap-6 bg-overlay/60 p-5 backdrop-blur-md @md:p-6",
@@ -111,7 +114,7 @@ export function Testimonial({
 				{quote ? (
 					<blockquote
 						className={cx(
-							"m-0 font-semibold text-white",
+							"m-0 font-semibold text-white text-pretty",
 							md ? "font-display text-display-xs @max-md:text-xl" : "text-lg",
 						)}
 					>

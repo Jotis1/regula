@@ -66,10 +66,10 @@ export function SubscribeCard({
 		>
 			<FeaturedIcon icon={type === "line" ? Mail01 : Send01} variant="modern" color="gray" size="xl" />
 			<div className="flex flex-col gap-2">
-				<h3 id={`${id}-title`} className="m-0 text-xl font-semibold text-primary">
+				<h3 id={`${id}-title`} className="m-0 text-xl font-semibold text-primary text-balance">
 					{title}
 				</h3>
-				{description ? <p className="m-0 text-md text-tertiary">{description}</p> : null}
+				{description ? <p className="m-0 text-md text-tertiary text-pretty">{description}</p> : null}
 			</div>
 			{/* `post`: si se envía antes de que cargue JavaScript, el correo no acaba en la dirección */}
 			<form method="post" onSubmit={submit} className="flex flex-col gap-4">

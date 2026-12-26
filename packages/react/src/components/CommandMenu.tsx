@@ -118,7 +118,7 @@ export function CommandMenu({ open = true, contained, onClose, labels, ...rest }
 			onClose={() => onClose?.()}
 			label={labels?.dialog ?? m.commandMenu}
 			overlayClassName={cx("items-start justify-center", contained ? "pt-6" : "pt-40")}
-			panelClassName="group/cmd w-full max-w-[640px] overflow-hidden rounded-xl border border-secondary_alt bg-primary_alt font-body shadow-xl"
+			panelClassName="group/cmd w-full max-w-[640px] overflow-hidden rounded-2xl border border-secondary_alt bg-primary_alt font-body shadow-xl"
 		>
 			<CommandSearch key={opening.current} {...rest} onClose={onClose} labels={labels} />
 		</Layer>

@@ -65,7 +65,10 @@ export function ChannelPanel({ title, icon, children, rows, action, width, class
 						{iconSlot(icon, 20)}
 					</span>
 				) : null}
-				<h3 id={titleId} className="m-0 font-display text-display-xs font-semibold text-primary">
+				<h3
+					id={titleId}
+					className="m-0 font-display text-display-xs font-semibold text-primary text-balance"
+				>
 					{title}
 				</h3>
 			</header>
