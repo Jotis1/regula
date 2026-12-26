@@ -90,7 +90,7 @@ export function Slider(props: SliderProps) {
 			className={cx(
 				"inline-block w-full",
 				label === "top-floating" && "pt-[46px]",
-				label === "bottom" && "pb-11",
+				label === "bottom" && "pb-7.5",
 				className,
 			)}
 		>
