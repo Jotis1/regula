@@ -271,6 +271,7 @@ export {
 	type HeaderNavType,
 } from "./components/HeaderNav.js";
 export { HelpIcon, type HelpIconProps } from "./components/HelpIcon.js";
+export { HoverCard, type HoverCardProps } from "./components/HoverCard.js";
 export { IconTile, type IconTileProps, type IconTileSize } from "./components/IconTile.js";
 export {
 	InlineCTA,
@@ -345,6 +346,7 @@ export {
 } from "./components/PaginationDots.js";
 export { PhoneMockup, type PhoneMockupProps } from "./components/PhoneMockup.js";
 export { PieChart, type PieChartProps, type PieChartSlice } from "./components/PieChart.js";
+export { Popover, type PopoverPlacement, type PopoverProps } from "./components/Popover.js";
 export { PricingCard, type PricingCardProps, type PricingCardType } from "./components/PricingCard.js";
 export { ProgressBar, type ProgressBarProps } from "./components/ProgressBar.js";
 export {
