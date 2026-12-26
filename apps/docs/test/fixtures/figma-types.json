@@ -1616,8 +1616,7 @@
 		{
 			"label": "Rango",
 			"props": {
-				"range": true,
-				"defaultValue": [25, 75]
+				"range": true
 			}
 		}
 	],

@@ -100,4 +100,16 @@ test("the ends of the line are min and max, and a click near it moves the handle
 	await expect(slider).toHaveCount(1);
 	await page.mouse.click(x(100), y);
 	await expect(slider).toHaveValue("100");
+
+	// The same from the shortcut
+	await page.locator("[data-playground-shortcuts]").getByRole("button").click();
+	await page.getByRole("option", { name: "Rango" }).click();
+	await expect(slider).toHaveCount(2);
+	await expect(page.getByRole("listbox")).toHaveCount(0);
+	await range.press("Space");
+	await expect(slider).toHaveCount(1);
+	// Choosing the shortcut can move the page: the line is measured again
+	const again = await line();
+	await page.mouse.click(again.x(100), again.y);
+	await expect(slider).toHaveValue("100");
 });

@@ -1623,7 +1623,6 @@ export const ATAJOS: Record<string, Shortcut[]> = {
 			label: "Rango",
 			props: {
 				range: true,
-				defaultValue: [25, 75],
 			},
 		},
 	],
