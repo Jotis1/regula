@@ -57,7 +57,12 @@ export function StreamStage({ width, height, scale, className, stageClassName, c
 					s == null && "invisible",
 					stageClassName,
 				)}
-				style={{ width, height, transform: s == null ? undefined : `scale(${s})` }}
+				// `--stage-scale` lets a thin line keep at least one pixel of the screen (see `streamGrid`)
+				style={
+					s == null
+						? { width, height }
+						: ({ width, height, transform: `scale(${s})`, "--stage-scale": s } as CSSProperties)
+				}
 			>
 				{children}
 			</div>

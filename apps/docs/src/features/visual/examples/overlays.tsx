@@ -17,15 +17,18 @@ import {
 import {
 	Alert,
 	Avatar,
+	AvatarLabel,
 	Banner,
 	Button,
 	CopyTooltip,
 	EmptyState,
 	FeaturedIcon,
 	HelpIcon,
+	HoverCard,
 	Input,
 	Modal,
 	Notification,
+	Popover,
 	Select,
 	Slideout,
 	Tooltip,
@@ -450,5 +453,49 @@ export function ToastProviderExample() {
 			/>
 			<Notification title="Cambios guardados" onClose={() => {}} />
 		</section>
+	);
+}
+
+export function PopoverExample() {
+	return (
+		<div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-y-64">
+			<Popover
+				contained
+				trigger={<Button hierarchy="secondary">Compartir</Button>}
+				title="Compartir el informe"
+			>
+				Quien tenga el enlace podrá verlo.
+				<div className="mt-4 flex flex-col gap-4">
+					<Input label="Correo" type="email" placeholder="tu@jotis.me" />
+					<Button>Invitar</Button>
+				</div>
+			</Popover>
+			<Popover
+				contained
+				width={260}
+				aria-label="Qué significa"
+				trigger={<Button hierarchy="tertiary" iconOnly={HelpCircle} label="Ayuda" />}
+			>
+				Los gastos sin categoría van en «Otros».
+			</Popover>
+		</div>
+	);
+}
+
+export function HoverCardExample() {
+	return (
+		<HoverCard
+			open
+			content={
+				<>
+					<AvatarLabel initials="AD" name="Ana Díaz" supporting="Diseño de producto" />
+					<p className="mt-3">Lleva los informes y la app del móvil.</p>
+				</>
+			}
+		>
+			<a href="#ana" className="font-semibold text-brand-secondary">
+				Ana Díaz
+			</a>
+		</HoverCard>
 	);
 }

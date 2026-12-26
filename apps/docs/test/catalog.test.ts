@@ -117,6 +117,7 @@ describe("catálogo de secciones", () => {
 			next: "ButtonGroup",
 			related: [
 				"ButtonGroup",
+				"ToggleButton",
 				"ButtonUtility",
 				"CloseButton",
 				"CopyValue",

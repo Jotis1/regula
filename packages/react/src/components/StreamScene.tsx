@@ -132,8 +132,9 @@ export function StreamScene({
 				</span>
 				<Heading
 					className={cx(
-						"m-0 font-display leading-[1.04] font-semibold tracking-[-0.02em] text-primary text-balance",
-						beside ? "text-[104px]" : "text-[152px]",
+						"m-0 font-display font-semibold tracking-[-0.02em] text-primary text-balance",
+						// The line height goes with the size: on its own before it, `cx` drops it
+						beside ? "text-[104px]/[1.04]" : "text-[152px]/[1.04]",
 					)}
 				>
 					{title ?? d.title}

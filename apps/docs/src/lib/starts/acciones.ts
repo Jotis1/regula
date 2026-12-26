@@ -8,6 +8,18 @@ const DIA_SEMANA_MES = [
 ];
 
 export const acciones: Record<string, Start> = {
+	ToggleButton: {
+		props: { iconLeading: "Star01" },
+		children: "Favorito",
+		rules: [
+			{
+				when: { iconOnly: true },
+				disable: ["iconLeading", "children"],
+				set: { label: "Favorito" },
+				reason: "Un botón de solo icono no lleva texto ni otro icono.",
+			},
+		],
+	},
 	Button: {
 		children: "Nuevo gasto",
 		// Los pies son frases de la ficha (content/components/button.md), letra a letra

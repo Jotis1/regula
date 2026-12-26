@@ -53,7 +53,8 @@ describe("TextEditor: barras del Figma", () => {
 		expect(screen.getByRole("button", { name: "Negrita" }).getAttribute("title")).toBe("Negrita");
 		const html = renderToStaticMarkup(<TextEditor label="Notas" defaultValue={HTML} />);
 		expect(html).toContain("rounded-xl p-5 text-md");
-		expect(html).not.toContain("relative");
+		// Only the floating bar needs a positioned editor
+		expect(html.slice(0, html.indexOf('role="toolbar"'))).not.toContain("relative");
 	});
 
 	it("simple: negrita, cursiva, subrayado, color, alineación y lista, sin selectores", () => {

@@ -13,13 +13,14 @@ import {
 	Type01,
 	Underline01,
 } from "@untitledui/icons";
-import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
 import { DynIcon, type IconComponent } from "../internal/icon.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
 import { useMessages } from "./RegulaMessages.js";
+import { ToggleButton } from "./ToggleButton.js";
 import { Tooltip } from "./Tooltip.js";
 
 export interface TextEditorLabels {
@@ -352,29 +353,40 @@ export function TextEditor({
 		name: string,
 	) => {
 		const toggles = command !== "createLink" && command !== "insertImage" && command !== "generate";
-		const control = (
+		// Con toolbar, el tooltip de React Aria; sin ella, el título nativo de siempre
+		const title = tooltips ? undefined : name;
+		// Sin perder la selección del área al pulsar
+		const keepSelection = (e: MouseEvent) => e.preventDefault();
+		const control = toggles ? (
+			<ToggleButton
+				hierarchy="tertiary"
+				iconOnly={icon}
+				label={name}
+				title={title}
+				selected={!!active[command]}
+				onChange={() => run(command)}
+				disabled={disabled}
+				onMouseDown={keepSelection}
+				className={cx(
+					BUTTON,
+					"disabled:opacity-100 [&_svg]:text-current aria-pressed:bg-primary_hover aria-pressed:text-editor-icon-fg_active aria-pressed:[&_svg]:text-current enabled:hover:text-editor-icon-fg_active enabled:hover:aria-pressed:bg-primary_hover",
+				)}
+			/>
+		) : (
 			<button
 				type="button"
 				aria-label={name}
-				// Con toolbar, el tooltip de React Aria; sin ella, el título nativo de siempre
-				title={tooltips ? undefined : name}
-				aria-pressed={toggles ? !!active[command] : undefined}
+				title={title}
 				disabled={disabled}
-				// Sin perder la selección del área al pulsar
-				onMouseDown={(e) => e.preventDefault()}
+				onMouseDown={keepSelection}
 				onClick={() => {
 					if (command === "generate") return onGenerate?.();
 					if (command === "createLink" || command === "insertImage") {
 						const url = window.prompt(command === "createLink" ? t.linkPrompt : t.imagePrompt);
 						if (url) run(command, url);
-						return;
 					}
-					run(command);
 				}}
-				className={cx(
-					BUTTON,
-					toggles && active[command] && "bg-primary_hover text-editor-icon-fg_active",
-				)}
+				className={BUTTON}
 			>
 				<DynIcon icon={icon} size={20} />
 			</button>

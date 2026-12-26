@@ -15,6 +15,7 @@ import {
 	CheckItem,
 	ContentDivider,
 	CreditCard,
+	DataList,
 	DatePicker,
 	FileUpload,
 	Input,
@@ -857,16 +858,24 @@ export function SlideoutOrderSummaryExample() {
 					<Button hierarchy="secondary" iconOnly={Copy01} label="Copiar el código" />
 				</div>
 				<ContentDivider />
-				<dl className="m-0 grid grid-cols-[1fr_auto] gap-3 text-sm">
-					<dt className="flex items-center gap-2 text-tertiary">
-						Descuento <Tag size="sm">AMIGOS</Tag>
-					</dt>
-					<dd className="m-0 text-right text-tertiary">10 % (4,90 €)</dd>
-					<dt className="text-tertiary">Envío urgente</dt>
-					<dd className="m-0 text-right text-tertiary">3,99 €</dd>
-					<dt className="font-semibold text-primary">Subtotal</dt>
-					<dd className="m-0 text-right font-semibold text-primary">48,09 €</dd>
-				</dl>
+				<DataList
+					align="end"
+					items={[
+						{
+							label: (
+								<span className="flex items-center gap-2">
+									Descuento <Tag size="sm">AMIGOS</Tag>
+								</span>
+							),
+							value: "10 % (4,90 €)",
+						},
+						{ label: "Envío urgente", value: "3,99 €" },
+						{
+							label: <strong className="font-semibold text-primary">Subtotal</strong>,
+							value: "48,09 €",
+						},
+					]}
+				/>
 				<ContentDivider />
 				<Button size="lg">Ir a pagar</Button>
 			</Slideout>

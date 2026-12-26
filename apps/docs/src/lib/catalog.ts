@@ -80,7 +80,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Acciones",
 		description: "Lo que se pulsa para que pase algo.",
 		components: names(
-			"Button ButtonGroup ButtonUtility CloseButton CopyValue SocialButton SocialButtonGroup AppStoreBadge",
+			"Button ButtonGroup ToggleButton ButtonUtility CloseButton CopyValue SocialButton SocialButtonGroup AppStoreBadge",
 		),
 	},
 	{
@@ -88,7 +88,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Formularios",
 		description: "Para pedir datos sin que duela.",
 		components: names(
-			"Input NumberInput TagInput VerificationCodeInput Textarea Select MultiSelect Checkbox Radio RadioGroup Toggle Slider DatePicker FileUpload ColorPicker ColorPickerDropdown TextEditor",
+			"Input Autocomplete NumberInput TagInput VerificationCodeInput Textarea Select MultiSelect Checkbox Radio RadioGroup FieldGroup Toggle Slider DatePicker FileUpload ColorPicker ColorPickerDropdown TextEditor",
 		),
 	},
 	{
@@ -103,7 +103,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "capas",
 		label: "Capas",
 		description: "Lo que aparece encima de la página.",
-		components: names("Modal Slideout Tooltip HelpIcon CopyTooltip Spotlight"),
+		components: names("Modal Slideout Popover Tooltip HoverCard HelpIcon CopyTooltip Spotlight"),
 	},
 	{
 		id: "avisos-y-carga",
@@ -125,7 +125,9 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "datos",
 		label: "Datos",
 		description: "Tablas, listas y cifras.",
-		components: names("Table MetricCard AnimatedNumber ActivityFeed CalendarView FilterMenu FilterPanel"),
+		components: names(
+			"Table DataList MetricCard AnimatedNumber ActivityFeed CalendarView FilterMenu FilterPanel",
+		),
 	},
 	{
 		id: "graficas",
@@ -144,8 +146,10 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 	{
 		id: "contenido-y-medios",
 		label: "Contenido y medios",
-		description: "Texto largo, código y vídeo.",
-		components: names("Message MessageInput CodeSnippet VideoPlayer Carousel CompareSlider"),
+		description: "Texto largo, código, imágenes y vídeo.",
+		components: names(
+			"Message MessageInput CodeSnippet VideoPlayer Carousel ImageViewer CompareSlider QRCode",
+		),
 	},
 	{
 		id: "fondos-y-maquetas",

@@ -29,15 +29,9 @@ export type ButtonGroupItem = ButtonGroupItemBase &
 		  }
 	);
 
-export interface ButtonGroupProps {
+interface ButtonGroupBase {
 	/** De 2 a 5 opciones cortas. */
 	items: ButtonGroupItem[];
-	/** Opción elegida (controlado). */
-	value?: string;
-	/** Opción elegida al principio (no controlado). */
-	defaultValue?: string;
-	/** Called with the `value` of the item that was chosen. */
-	onChange?: (value: string) => void;
 	/** Alto del grupo: `md` (40 px, por defecto) o `sm` (36 px). */
 	size?: "sm" | "md";
 	/** Nombre del grupo para lectores de pantalla. */
@@ -46,9 +40,38 @@ export interface ButtonGroupProps {
 	className?: string;
 }
 
-/** Botones secundarios unidos para elegir una opción entre pocas. El elegido lleva `aria-pressed`. */
+interface SingleChoice extends ButtonGroupBase {
+	/**
+	 * `single`: choosing an option leaves the one before. `multiple`: each option goes on and off by itself, and the value
+	 * is a list.
+	 * @default "single"
+	 */
+	selection?: "single";
+	/** Opción elegida (controlado). Con `selection="multiple"`, la lista de las elegidas. */
+	value?: string;
+	/** Opción elegida al principio (no controlado). Con `selection="multiple"`, la lista de las elegidas. */
+	defaultValue?: string;
+	/** Called with the `value` of the item that was chosen or, with `selection="multiple"`, with the list of the ones that are on. */
+	onChange?: (value: string) => void;
+}
+
+interface MultipleChoice extends ButtonGroupBase {
+	/** Each option goes on and off by itself. */
+	selection: "multiple";
+	/** Options that are on (controlled). */
+	value?: string[];
+	/** Options that start on (uncontrolled). */
+	defaultValue?: string[];
+	/** Called with the options that are on, in the order of `items`. */
+	onChange?: (value: string[]) => void;
+}
+
+export type ButtonGroupProps = SingleChoice | MultipleChoice;
+
+/** Botones secundarios unidos para elegir una opción entre pocas, o varias. Lo elegido lleva `aria-pressed`. */
 export function ButtonGroup({
 	items,
+	selection,
 	value,
 	defaultValue,
 	onChange,
@@ -56,11 +79,14 @@ export function ButtonGroup({
 	className,
 	...rest
 }: ButtonGroupProps) {
-	const [current, setCurrent] = useControllable<string | undefined>(value, defaultValue);
+	const [current, setCurrent] = useControllable<string | string[] | undefined>(value, defaultValue);
 	const last: LastIndicator = useRef(null);
-	const select = (next: string) => {
+	const several = selection === "multiple";
+	const isOn = (v: string) => (several ? !!current?.includes(v) : current === v);
+	const select = (v: string) => {
+		const next = several ? items.map((i) => i.value).filter((i) => isOn(i) !== (i === v)) : v;
 		setCurrent(next);
-		onChange?.(next);
+		(onChange as ((value: string | string[]) => void) | undefined)?.(next);
 	};
 	return (
 		<fieldset
@@ -87,7 +113,7 @@ export function ButtonGroup({
 					<button
 						key={item.value}
 						type="button"
-						aria-pressed={current === item.value}
+						aria-pressed={isOn(item.value)}
 						onClick={() => select(item.value)}
 						className={cx(
 							"inline-flex",
@@ -100,7 +126,15 @@ export function ButtonGroup({
 							"font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg not-aria-pressed:hover:bg-primary_hover hover:text-secondary_hover focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none aria-pressed:text-secondary_hover [&_svg]:text-fg-quaternary",
 						)}
 					>
-						{current === item.value ? (
+						{several ? (
+							<span
+								aria-hidden="true"
+								className={cx(
+									"absolute inset-0 -z-10 rounded-[inherit] bg-secondary_hover motion-safe:transition-opacity motion-safe:duration-200",
+									!isOn(item.value) && "opacity-0",
+								)}
+							/>
+						) : isOn(item.value) ? (
 							<Indicator
 								last={last}
 								className="absolute inset-0 -z-10 rounded-[inherit] bg-secondary_hover"

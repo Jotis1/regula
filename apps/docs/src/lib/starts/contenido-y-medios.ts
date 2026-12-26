@@ -2,6 +2,8 @@
 import type { Start } from "../playground";
 
 export const contenidoYMedios: Record<string, Start> = {
+	ImageViewer: { props: { open: true, contained: true, images: "Tres imágenes" }, fill: 440 },
+	QRCode: { props: { value: "https://regula.jotis.me", label: "QR para abrir Regula" } },
 	MessageInput: {
 		props: { placeholder: "Pregunta a Emptor…" },
 	},

@@ -152,7 +152,7 @@ rules:
       level: should
       appliesTo: all
       statement: >-
-          Una opción entre varias, `RadioGroup` o `Select`. Varias, `Checkbox` o `MultiSelect`. Encender o apagar con efecto inmediato, `Toggle`; si hay que guardar, `Checkbox`.
+          Una opción entre varias, `RadioGroup` o `Select`. Varias, `Checkbox` o `MultiSelect`. Encender o apagar un ajuste con efecto inmediato, `Toggle`; si hay que guardar, `Checkbox`. Una herramienta que se activa donde se usa, como negrita, `ToggleButton`. Elegir entre pocas vistas, o marcar varias herramientas juntas, `ButtonGroup`.
       rationale: >-
           El control dice cuántas cosas se pueden marcar y cuándo tiene efecto. Un interruptor que espera a «Guardar» hace creer que el cambio ya está hecho.
       examples:
@@ -329,3 +329,28 @@ rules:
       verification:
           kind: review
           review: Mirar cada fila con campos y botones y comprobar que todos tienen la misma altura.
+
+    - id: CMP-016
+      title: Un campo ayuda antes de que haya un error
+      level: should
+      appliesTo: all
+      statement: >-
+          Por este orden: si las respuestas se conocen, se eligen (`Select`, `DatePicker`). Si no, se sugieren mientras se
+          escribe (`Autocomplete`). El dato se acepta como se escriba: con espacios, con guiones o en minúsculas. Y los
+          límites se dicen antes, en `hint`. Una sugerencia nunca cambia lo escrito sin permiso, no va en rojo y no impide
+          enviar.
+      rationale: >-
+          Un error que no llega a pasar no hay que explicarlo ni corregirlo. Pero la app también se equivoca: «gmai.com»
+          puede ser de verdad el dominio de alguien, así que pregunta y la persona decide.
+      examples:
+          good:
+              - caption: "El dominio parece mal escrito: el campo lo pregunta y ofrece el arreglo."
+                visual: field-asks
+          bad:
+              - caption: "El campo espera al fallo y lo cuenta después, sin decir cómo se arregla."
+                visual: field-scolds
+      verification:
+          kind: review
+          review: >-
+              Por cada campo nuevo, pensar en el error más probable y comprobar que el campo lo evita o lo pregunta antes de
+              enviar.

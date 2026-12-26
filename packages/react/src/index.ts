@@ -39,6 +39,7 @@ export {
 	type AppStoreBadgeProps,
 	type AppStoreBadgeSize,
 } from "./components/AppStoreBadge.js";
+export { Autocomplete, type AutocompleteProps } from "./components/Autocomplete.js";
 export {
 	Avatar,
 	type AvatarBadge,
@@ -200,6 +201,7 @@ export {
 } from "./components/CopyTooltip.js";
 export { CopyValue, type CopyValueLabels, type CopyValueProps } from "./components/CopyValue.js";
 export { CreditCard, type CreditCardProps, type CreditCardTheme } from "./components/CreditCard.js";
+export { DataList, type DataListItem, type DataListProps } from "./components/DataList.js";
 export {
 	DatePicker,
 	type DatePickerLabels,
@@ -234,6 +236,7 @@ export {
 	type FeaturedIconSize,
 	type FeaturedIconVariant,
 } from "./components/FeaturedIcon.js";
+export { FieldGroup, type FieldGroupProps } from "./components/FieldGroup.js";
 export {
 	FileUpload,
 	type FileUploadLabels,
@@ -271,7 +274,14 @@ export {
 	type HeaderNavType,
 } from "./components/HeaderNav.js";
 export { HelpIcon, type HelpIconProps } from "./components/HelpIcon.js";
+export { HoverCard, type HoverCardProps } from "./components/HoverCard.js";
 export { IconTile, type IconTileProps, type IconTileSize } from "./components/IconTile.js";
+export {
+	ImageViewer,
+	type ImageViewerImage,
+	type ImageViewerLabels,
+	type ImageViewerProps,
+} from "./components/ImageViewer.js";
 export {
 	InlineCTA,
 	type InlineCTAFeature,
@@ -345,6 +355,7 @@ export {
 } from "./components/PaginationDots.js";
 export { PhoneMockup, type PhoneMockupProps } from "./components/PhoneMockup.js";
 export { PieChart, type PieChartProps, type PieChartSlice } from "./components/PieChart.js";
+export { Popover, type PopoverPlacement, type PopoverProps } from "./components/Popover.js";
 export { PricingCard, type PricingCardProps, type PricingCardType } from "./components/PricingCard.js";
 export { ProgressBar, type ProgressBarProps } from "./components/ProgressBar.js";
 export {
@@ -363,6 +374,7 @@ export {
 	type ProgressStepsSize,
 	type ProgressStepsType,
 } from "./components/ProgressSteps.js";
+export { QRCode, type QRCodeProps } from "./components/QRCode.js";
 export { RadarChart, type RadarChartProps } from "./components/RadarChart.js";
 export { Radio, type RadioProps } from "./components/Radio.js";
 export { RadioGroup, type RadioGroupOption, type RadioGroupProps } from "./components/RadioGroup.js";
@@ -511,6 +523,7 @@ export {
 	useToast,
 } from "./components/ToastProvider.js";
 export { Toggle, type ToggleProps } from "./components/Toggle.js";
+export { ToggleButton, type ToggleButtonProps } from "./components/ToggleButton.js";
 export {
 	TokenSwatch,
 	type TokenSwatchLayout,
