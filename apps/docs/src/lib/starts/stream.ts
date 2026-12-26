@@ -3,7 +3,8 @@ import type { Start } from "../playground";
 
 export const stream: Record<string, Start> = {
 	StreamAlert: {
-		props: { user: "TioBigotes", amount: 1284 },
+		props: { type: "raid", user: "TioBigotes", amount: 1284 },
+		tweaks: { size: { kind: "choice", values: ["sm", "md", "lg"] } },
 	},
 	StreamEvents: {
 		props: {
@@ -15,6 +16,7 @@ export const stream: Record<string, Start> = {
 	},
 	StreamStatus: {
 		props: { viewers: 1284, uptime: "2:14:05", category: "Just Chatting" },
+		tweaks: { viewers: { kind: "number", min: 0 } },
 	},
 	StreamGoal: {
 		props: { label: "Meta de seguidores", current: 840, goal: 1000, unit: "seguidores" },
