@@ -346,6 +346,11 @@ export const es = {
 		// El número va aparte, en su insignia
 		active: (n: number) => plural(LOCALE, n, { one: "filtro activo", other: "filtros activos" }),
 	},
+	chatHighlight: "Destacado con puntos",
+	chatAnnouncement: "Anuncio",
+	chatDeleted: "Mensaje eliminado",
+	chatFirst: "Primer mensaje en el canal",
+	chatReplyTo: "Responde a",
 	chatBadge: {
 		broadcaster: "Streamer",
 		verified: "Verificado",

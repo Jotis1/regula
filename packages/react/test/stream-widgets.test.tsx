@@ -6,7 +6,6 @@ import { render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CamFrame, ChatBox, type ChatMessage, NowPlaying, StreamGoal } from "../src/index.js";
-import { streamMotion } from "../src/internal/stream.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const root = join(import.meta.dirname, "..");
@@ -99,22 +98,27 @@ describe("ChatBox", () => {
 		expect(out).toContain("--tw-backdrop-blur: blur(16px)");
 	});
 
-	it("con `animate` solo entra el último mensaje; al llegar otro, los demás no se vuelven a montar", () => {
-		const enter = (streamMotion("enter") ?? "").split(" ");
+	it("with `animate`, a new message opens its place and the others are not mounted again", () => {
 		const { container, rerender } = render(<ChatBox messages={msgs} animate />);
 		const rows = () => [...(container.querySelector("[role=log] > div")?.children ?? [])];
 		const before = rows();
-		expect(classes(before[2])).toEqual(expect.arrayContaining(enter));
-		expect(before.slice(0, 2).some(entering)).toBe(false);
+		// Every row can open, since several can arrive at once; with less motion only the fade is left
+		for (const row of before)
+			expect(classes(row)).toEqual(
+				expect.arrayContaining([
+					"starting:grid-rows-[0fr]",
+					"starting:opacity-0",
+					"motion-reduce:transition-opacity",
+					"motion-reduce:starting:grid-rows-[1fr]",
+				]),
+			);
 
 		// Ventana deslizante: entra uno y sale el más antiguo, con la misma longitud.
 		rerender(
 			<ChatBox messages={[...msgs.slice(1), { user: "nachoXL", text: "Primer susto." }]} animate />,
 		);
 		const after = rows();
-		expect(after[1]).toBe(before[2]);
-		expect(entering(after[1])).toBe(false);
-		expect(entering(after[2])).toBe(true);
+		expect(after.slice(0, 2)).toEqual(before.slice(1));
 		expect(after[2]).not.toBe(before[2]);
 	});
 

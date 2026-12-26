@@ -1,0 +1,215 @@
+{
+	"id": "01JH0VF0VXCK1WM83GC8WFMCDR",
+	"name": "Christmas Global Emotes",
+	"flags": 0,
+	"emotes": [
+		{
+			"id": "01FHPDFPMG000DWASEV07BSCYM",
+			"name": "SteerR",
+			"flags": 1,
+			"data": {
+				"id": "01FHPDFPMG000DWASEV07BSCYM",
+				"name": "SteerR",
+				"flags": 256,
+				"animated": true,
+				"host": {
+					"url": "//cdn.7tv.app/emote/01FHPDFPMG000DWASEV07BSCYM",
+					"files": [
+						{
+							"name": "1x.webp",
+							"static_name": "1x_static.webp",
+							"width": 32,
+							"height": 32,
+							"frame_count": 19,
+							"size": 12584,
+							"format": "WEBP"
+						},
+						{
+							"name": "2x.webp",
+							"static_name": "2x_static.webp",
+							"width": 64,
+							"height": 64,
+							"frame_count": 19,
+							"size": 23306,
+							"format": "WEBP"
+						},
+						{
+							"name": "1x.avif",
+							"static_name": "1x_static.avif",
+							"width": 32,
+							"height": 32,
+							"frame_count": 19,
+							"size": 12126,
+							"format": "AVIF"
+						},
+						{
+							"name": "2x.avif",
+							"static_name": "2x_static.avif",
+							"width": 64,
+							"height": 64,
+							"frame_count": 19,
+							"size": 23509,
+							"format": "AVIF"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "01GGA4YJ1R000BT5S1SGB5R6SH",
+			"name": "AlienDance",
+			"flags": 0,
+			"data": {
+				"id": "01GGA4YJ1R000BT5S1SGB5R6SH",
+				"name": "AlienDance",
+				"flags": 0,
+				"animated": true,
+				"host": {
+					"url": "//cdn.7tv.app/emote/01GGA4YJ1R000BT5S1SGB5R6SH",
+					"files": [
+						{
+							"name": "1x.webp",
+							"static_name": "1x_static.webp",
+							"width": 32,
+							"height": 32,
+							"frame_count": 69,
+							"size": 33226,
+							"format": "WEBP"
+						},
+						{
+							"name": "2x.webp",
+							"static_name": "2x_static.webp",
+							"width": 64,
+							"height": 64,
+							"frame_count": 69,
+							"size": 73600,
+							"format": "WEBP"
+						},
+						{
+							"name": "1x.avif",
+							"static_name": "1x_static.avif",
+							"width": 32,
+							"height": 32,
+							"frame_count": 69,
+							"size": 23560,
+							"format": "AVIF"
+						},
+						{
+							"name": "2x.avif",
+							"static_name": "2x_static.avif",
+							"width": 64,
+							"height": 64,
+							"frame_count": 69,
+							"size": 44132,
+							"format": "AVIF"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "01GCVYNF0G000D8RDSXFWM2E0J",
+			"name": "EZ",
+			"flags": 0,
+			"data": {
+				"id": "01GCVYNF0G000D8RDSXFWM2E0J",
+				"name": "EZ",
+				"flags": 0,
+				"animated": false,
+				"host": {
+					"url": "//cdn.7tv.app/emote/01GCVYNF0G000D8RDSXFWM2E0J",
+					"files": [
+						{
+							"name": "1x.webp",
+							"static_name": "1x.webp",
+							"width": 32,
+							"height": 32,
+							"frame_count": 1,
+							"size": 1644,
+							"format": "WEBP"
+						},
+						{
+							"name": "2x.webp",
+							"static_name": "2x.webp",
+							"width": 64,
+							"height": 64,
+							"frame_count": 1,
+							"size": 3702,
+							"format": "WEBP"
+						},
+						{
+							"name": "1x.avif",
+							"static_name": "1x.avif",
+							"width": 32,
+							"height": 32,
+							"frame_count": 1,
+							"size": 1472,
+							"format": "AVIF"
+						},
+						{
+							"name": "2x.avif",
+							"static_name": "2x.avif",
+							"width": 64,
+							"height": 64,
+							"frame_count": 1,
+							"size": 3000,
+							"format": "AVIF"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "01GHV49NXG00005FMK0N2AHBQM",
+			"name": "SnowTime",
+			"flags": 1,
+			"data": {
+				"id": "01GHV49NXG00005FMK0N2AHBQM",
+				"name": "SnowTime",
+				"flags": 256,
+				"animated": true,
+				"host": {
+					"url": "//cdn.7tv.app/emote/01GHV49NXG00005FMK0N2AHBQM",
+					"files": [
+						{
+							"name": "1x.webp",
+							"static_name": "1x_static.webp",
+							"width": 32,
+							"height": 32,
+							"frame_count": 198,
+							"size": 163852,
+							"format": "WEBP"
+						},
+						{
+							"name": "2x.webp",
+							"static_name": "2x_static.webp",
+							"width": 64,
+							"height": 64,
+							"frame_count": 198,
+							"size": 398940,
+							"format": "WEBP"
+						},
+						{
+							"name": "1x.avif",
+							"static_name": "1x_static.avif",
+							"width": 32,
+							"height": 32,
+							"frame_count": 198,
+							"size": 125468,
+							"format": "AVIF"
+						},
+						{
+							"name": "2x.avif",
+							"static_name": "2x_static.avif",
+							"width": 64,
+							"height": 64,
+							"frame_count": 198,
+							"size": 289819,
+							"format": "AVIF"
+						}
+					]
+				}
+			}
+		}
+	]
+}

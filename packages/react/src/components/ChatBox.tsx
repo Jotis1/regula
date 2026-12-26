@@ -1,13 +1,15 @@
 import { Pin01 } from "@untitledui/icons";
-import type { CSSProperties } from "react";
-import { ChatLine, type ChatMessage } from "../internal/chat-line.js";
+import type { CSSProperties, ReactElement } from "react";
+import { type ChatMessage, ChatRow, type ChatRowLabels, hasNote, isBoxed } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
-import { keyText, STREAM_ROOT, stableKeys, streamMotion } from "../internal/stream.js";
+import type { ChatEmotes } from "../internal/emotes.js";
+import { keyText, STREAM_ROOT, stableKeys } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
-export type { ChatMessage, ChatTone } from "../internal/chat-line.js";
+export type { ChatMessage, ChatMessageType, ChatTone } from "../internal/chat-line.js";
+export type { ChatEmote, ChatEmotes } from "../internal/emotes.js";
 
-export interface ChatBoxLabels {
+export interface ChatBoxLabels extends ChatRowLabels {
 	/** La acción de elegir un mensaje: va en su marca y al principio de su nombre accesible. @default "Destacar" */
 	select: string;
 	/** La marca del elegido. @default "Destacado" */
@@ -30,7 +32,7 @@ export interface ChatBoxProps {
 	 * @default true
 	 */
 	fade?: boolean;
-	/** Solo el último mensaje entra con fundido y 8px de subida. */
+	/** A new message opens its place in 250 ms and pushes the others up. With less motion, it only fades in. */
 	animate?: boolean;
 	/**
 	 * Hace seleccionables los mensajes (ampliación sobre la guía): cada uno con `id` y sin `selectable: false` pasa a
@@ -43,7 +45,14 @@ export interface ChatBoxProps {
 	 * marca «Destacado». Solo con `onSelect`.
 	 */
 	selectedId?: string | number;
-	/** Textos de la marca y del nombre accesible de cada mensaje. Solo con `onSelect`. */
+	/** Emotes by name: each word of a message that is one of them shows its image. See `sevenTvEmotes` for 7TV. */
+	emotes?: ChatEmotes;
+	/**
+	 * Text size: `sm` (16 px), `md` (20 px) or `lg` (28 px), for a 1920 px canvas.
+	 * @default "md"
+	 */
+	size?: "sm" | "md" | "lg";
+	/** Texts of each type of message and, with `onSelect`, of the mark and the accessible name. */
 	labels?: Partial<ChatBoxLabels>;
 	/** @default "Chat del directo" */
 	"aria-label"?: string;
@@ -58,6 +67,15 @@ const FADE: CSSProperties = {
 	WebkitMaskImage: "linear-gradient(to bottom, transparent 0, black 30%)",
 };
 
+const TEXT = { sm: "text-md", md: "text-xl", lg: "text-[1.75rem] leading-10" };
+// Badges and logos, in px
+const MARK = { sm: 18, md: 20, lg: 28 };
+
+// The row opens from nothing, so the ones above go up with it instead of jumping. Every row has it, not only the last:
+// several messages can arrive at once.
+const OPEN =
+	"grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(.2,.7,.2,1)] starting:grid-rows-[0fr] starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:grid-rows-[1fr]";
+
 const contentKey = (m: ChatMessage) => `${keyText(m.user)}|${m.text}`;
 
 /** Chat del directo para overlay: anclado abajo, desvanecido arriba y siempre en oscuro. */
@@ -71,6 +89,8 @@ export function ChatBox({
 	onSelect,
 	selectedId,
 	labels,
+	emotes,
+	size = "md",
 	"aria-label": ariaLabel,
 	className,
 }: ChatBoxProps) {
@@ -78,9 +98,9 @@ export function ChatBox({
 	const selectedLabel = labels?.selected ?? es.chatSelected;
 	const selectName = labels?.selectName ?? es.chatSelectName;
 	const keys = stableKeys(messages, contentKey);
-	const size: CSSProperties = {};
-	if (width != null) size.width = width;
-	if (height != null) size.height = height;
+	const box: CSSProperties = {};
+	if (width != null) box.width = width;
+	if (height != null) box.height = height;
 	return (
 		<div
 			role="log"
@@ -95,32 +115,45 @@ export function ChatBox({
 				translucent ? "bg-primary_alt/72 backdrop-blur-lg" : "bg-primary_alt",
 				className,
 			)}
-			style={size}
+			style={box}
 		>
-			<div className="flex h-full flex-col justify-end gap-3 p-4" style={fade ? FADE : undefined}>
+			<div
+				className={cx("flex h-full flex-col justify-end px-4", animate ? "py-2.5" : "gap-3 py-4")}
+				style={fade ? FADE : undefined}
+			>
 				{messages.map((m, i) => {
-					const row = cx(
-						"text-xl wrap-anywhere text-primary",
-						i === messages.length - 1 && animate && streamMotion("enter"),
-					);
-					if (!onSelect)
-						return (
-							<div key={keys[i]} className={row}>
-								<ChatLine message={m} />
+					const key = keys[i] as string;
+					const row = cx(TEXT[size], "min-w-0 wrap-anywhere text-primary");
+					const line = <ChatRow message={m} emotes={emotes} labels={labels} mark={MARK[size]} />;
+					// Half of the gap above and half below: a focus ring needs its room inside what is cut while it opens
+					const enter = (node: ReactElement) =>
+						animate ? (
+							<div key={key} className={cx("shrink-0", OPEN)}>
+								<div className="min-h-0 min-w-0 overflow-y-clip">
+									<div className="py-1.5">{node}</div>
+								</div>
 							</div>
+						) : (
+							node
+						);
+					if (!onSelect)
+						return enter(
+							<div key={key} className={row}>
+								{line}
+							</div>,
 						);
 					// Con `onSelect`, todas las filas llevan el mismo relleno, para que no bailen entre sí.
 					const pad = "rounded-md px-2 py-1";
-					if (m.id == null || m.selectable === false)
-						return (
-							<div key={keys[i]} className={cx(row, pad)}>
-								<ChatLine message={m} />
-							</div>
+					if (m.id == null || m.selectable === false || m.type === "event" || m.type === "deleted")
+						return enter(
+							<div key={key} className={cx(row, pad)}>
+								{line}
+							</div>,
 						);
 					const selected = m.id === selectedId;
-					return (
+					return enter(
 						<button
-							key={keys[i]}
+							key={key}
 							type="button"
 							aria-pressed={selected}
 							// El nombre empieza por la acción (design D3 de clarify-chat-selection); el estado va en aria-pressed.
@@ -147,7 +180,11 @@ export function ChatBox({
 								aria-hidden="true"
 								data-chat-action=""
 								className={cx(
-									"float-right ml-3 flex h-[1lh] items-center transition-opacity duration-100",
+									"float-right ml-3 flex items-center transition-opacity duration-100",
+									// As high as the first line, so the second one has the whole width
+									hasNote(m) ? "h-5" : "h-[1lh]",
+									isBoxed(m) && "mt-2 mr-3",
+									m.type === "superChat" && "text-white",
 									!selected &&
 										"opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
 								)}
@@ -155,14 +192,16 @@ export function ChatBox({
 								<span
 									className={cx(
 										"inline-flex items-center gap-1.5 text-sm font-medium",
-										selected ? "text-brand-secondary" : "text-tertiary",
+										m.type !== "superChat" &&
+											(selected ? "text-brand-secondary" : "text-tertiary"),
 									)}
 								>
 									<Pin01
 										size={16}
 										className={cx(
 											"flex-none",
-											selected ? "text-fg-brand-primary" : "text-fg-quaternary",
+											m.type !== "superChat" &&
+												(selected ? "text-fg-brand-primary" : "text-fg-quaternary"),
 										)}
 									/>
 									<span className={cx(!selected && "[@media(hover:none)]:hidden")}>
@@ -170,10 +209,8 @@ export function ChatBox({
 									</span>
 								</span>
 							</span>
-							<span data-chat-text="">
-								<ChatLine message={m} />
-							</span>
-						</button>
+							<span data-chat-text="">{line}</span>
+						</button>,
 					);
 				})}
 			</div>

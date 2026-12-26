@@ -138,7 +138,10 @@ export {
 	ChatBox,
 	type ChatBoxLabels,
 	type ChatBoxProps,
+	type ChatEmote,
+	type ChatEmotes,
 	type ChatMessage,
+	type ChatMessageType,
 	type ChatTone,
 } from "./components/ChatBox.js";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox.js";
@@ -545,5 +548,7 @@ export {
 	type NavMenuItemProps,
 	type NavMenuSectionProps,
 } from "./internal/nav-menu.js";
+export type { StreamPlatform } from "./internal/platform.js";
+export { sevenTvEmotes } from "./internal/seven-tv.js";
 export type { StreamEventType, StreamMotion, StreamTime } from "./internal/stream.js";
 export { defaultStrings, es, type Messages, type MessagesOverride, type Strings } from "./messages/es.js";
