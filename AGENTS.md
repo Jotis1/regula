@@ -22,6 +22,7 @@ Antes de subir, además de los anteriores, corren las comprobaciones de las norm
 bun run check:dev    # normas de desarrollo (stack, código, tests, seguridad, agentes...)
 bun run check:ci     # normas del CI
 bun run check:audit  # auditoría de dependencias
+bun run check:lockfile  # de dónde sale cada dependencia
 ```
 
 ## Estructura

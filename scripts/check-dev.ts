@@ -19,8 +19,7 @@ export interface PackageJson {
 	devDependencies?: Record<string, string>;
 	peerDependencies?: Record<string, string>;
 	optionalDependencies?: Record<string, string>;
-	overrides?: Json;
-	resolutions?: Json;
+	trustedDependencies?: string[];
 }
 export interface Workspace {
 	/** Repository path (`packages/react`). */
@@ -43,8 +42,6 @@ export interface Repo {
 	rootPkg: PackageJson;
 	/** Lockfiles found anywhere in the repo, by path. */
 	lockfiles: string[];
-	/** `packages` of `bun.lock`: each entry starts with `name@version` and the address it is downloaded from. */
-	lockPackages: Record<string, unknown[]>;
 	/** Config files of tools the stack does not use (ESLint, Prettier), by path. */
 	foreignConfigs: string[];
 	biome: Json;
@@ -632,14 +629,6 @@ export function testingProblems(repo: Repo): string[] {
 /** Owners whose actions can stay on a major tag (SEC-007); a local action (`./`) has no version at all. */
 const PINNED_EXEMPT = /^(actions|github)\/|^\.\/|^docker:\/\//;
 const PINNED = /@[0-9a-f]{40}$/;
-/** A dependency that does not come from the registry (SEC-013): Git, also by SSH, a hosted repo, a URL or a tarball. */
-const OFF_REGISTRY =
-	/^(git\+|git:|ssh:|github:|gitlab:|bitbucket:|https?:|file:)|^[\w.-]+@[\w.-]+:|^[\w.-]+\/[\w.-]+(#.*)?$/;
-/** Every `[name, range]` of `overrides`, which can be nested by package. */
-const overridesOf = (value: Json = {}): [string, string][] =>
-	Object.entries(value).flatMap(([name, v]) =>
-		typeof v === "string" ? [[name, v] as [string, string]] : overridesOf(v as Json),
-	);
 const UNTRUSTED = /\$\{\{\s*github\.(event\.|head_ref\b)/;
 
 type SecStep = { name?: string; uses?: string; run?: string };
@@ -710,28 +699,16 @@ export function securityProblems(repo: Repo): string[] {
 	const ignored = repo.gitignore.split("\n").map((l) => l.trim());
 	for (const entry of [".env", ".env.*"])
 		if (!ignored.includes(entry)) add(".gitignore", "SEC-009", `does not ignore \`${entry}\``);
+	// Without the list Bun trusts its own, with hundreds of packages
+	if (!Array.isArray(repo.rootPkg.trustedDependencies))
+		add(
+			"package.json",
+			"SEC-004",
+			"declares no `trustedDependencies`; leave it empty if no package needs its script",
+		);
 	if (!repo.files.includes("SECURITY.md"))
 		add("SECURITY.md", "SEC-010", "missing: the root says how to report a vulnerability in private");
 
-	const manifests: [string, PackageJson][] = [
-		["package.json", repo.rootPkg],
-		...repo.workspaces.map((w): [string, PackageJson] => [`${w.dir}/package.json`, w.pkg]),
-	];
-	for (const [file, pkg] of manifests)
-		for (const [name, range] of [
-			...Object.entries(allDeps(pkg)),
-			...overridesOf(pkg.overrides),
-			...overridesOf(pkg.resolutions),
-		])
-			if (OFF_REGISTRY.test(range))
-				add(file, "SEC-013", `\`${name}\` comes from \`${range}\`, not from the npm registry`);
-	// Bun downloads whatever address the lockfile holds; it is empty when the package comes from the registry
-	for (const [name, [id, address]] of Object.entries(repo.lockPackages)) {
-		const version = String(id).slice(String(id).indexOf("@", 1) + 1);
-		const source = typeof address === "string" && address ? address : version;
-		if (source !== version || OFF_REGISTRY.test(version))
-			add("bun.lock", "SEC-013", `\`${name}\` comes from \`${source}\`, not from the npm registry`);
-	}
 	return out;
 }
 
@@ -884,9 +861,6 @@ export function readRepo(root: string): Repo {
 		lockfiles: tracked.filter((f) =>
 			/(^|\/)(bun\.lockb?|package-lock\.json|yarn\.lock|pnpm-lock\.yaml)$/.test(f),
 		),
-		lockPackages:
-			(Bun.JSONC.parse(readText(root, "bun.lock") ?? "{}") as { packages?: Repo["lockPackages"] })
-				.packages ?? {},
 		foreignConfigs: tracked.filter((f) =>
 			/(^|\/)(\.eslintrc[\w.]*|eslint\.config\.[\w]+|\.prettierrc[\w.]*|prettier\.config\.[\w]+)$/.test(
 				f,

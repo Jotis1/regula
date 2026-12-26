@@ -19,12 +19,14 @@
 		"check:names": "bun test scripts/check-package-names.test.ts && bun run scripts/check-package-names.ts",
 		"check:dev": "bun test scripts/check-dev.test.ts scripts/check-changesets.test.ts scripts/check-commit-typography.test.ts && bun run scripts/check-dev.ts",
 		"check:audit": "bun test scripts/check-audit.test.ts && bun run scripts/check-audit.ts",
-		"check:ci": "bun test scripts/ci-changes.test.ts scripts/ci-gate.test.ts scripts/check-ci.test.ts scripts/release.test.ts && bun run scripts/check-ci.ts",
+		"check:lockfile": "bun test scripts/check-lockfile.test.ts && bun run scripts/check-lockfile.ts",
+		"check:actions": "bun test scripts/check-action-shas.test.ts && bun run scripts/check-action-shas.ts",
+		"check:ci": "bun test scripts/ci-changes.test.ts scripts/ci-gate.test.ts scripts/check-ci.test.ts scripts/release.test.ts scripts/version-pr.test.ts && bun run scripts/check-ci.ts",
 		"artifact:build": "bun run --cwd scripts/artifact artifact:build",
 		"format": "biome format --write .",
 		"changeset": "changeset",
 		"version-packages": "changeset version && bun install && biome format --write packages",
-		"release": "bun run scripts/release.ts"
+		"release": "node scripts/release.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
@@ -34,6 +36,7 @@
 		"turbo": "^2.11.17",
 		"typescript": "^7.1.2"
 	},
+	"trustedDependencies": [],
 	"patchedDependencies": {
 		"@untitledui/country-flags@0.0.17": "patches/@untitledui%2Fcountry-flags@0.0.17.patch",
 		"@untitledui/file-icons@0.0.9": "patches/@untitledui%2Ffile-icons@0.0.9.patch"

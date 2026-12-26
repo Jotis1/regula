@@ -37,15 +37,17 @@ export interface CiInput {
 
 /** Name of the gate job (INT-003): the only check the ruleset requires. */
 export const GATE = "CI";
-/** The remote cache token only reaches the jobs that run on main (INT-006): a PR runs code nobody has reviewed. */
-// biome-ignore lint/suspicious/noTemplateCurlyInString: a GitHub Actions expression, not a template
-export const TURBO_TOKEN_ON_MAIN = "${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}";
+/** A secret of the remote cache only reaches main (INT-006): a PR runs code nobody has reviewed. */
+export const onMain = (secret: string) =>
+	`\${{ github.ref == 'refs/heads/main' && secrets.${secret} || '' }}`;
+/** The token to read and write in the cache, and the key that signs what is written. */
+const CACHE_SECRETS = ["TURBO_TOKEN", "TURBO_REMOTE_CACHE_SIGNATURE_KEY"];
 const PR_FILTERS = ["paths", "paths-ignore", "branches", "branches-ignore"];
 
 /** Jobs that only run on a manual dispatch are not part of a PR, so the gate does not wait for them. */
 const runsOnPullRequest = (job: Job) => !/github\.event_name\s*==\s*'workflow_dispatch'/.test(job.if ?? "");
 const needsOf = (job: Job) => (typeof job.needs === "string" ? [job.needs] : (job.needs ?? []));
-const runsTurbo = (job: Job) => (job.steps ?? []).some((s) => /\bturbo\b/.test(s.run ?? ""));
+const runsTurbo = (step: Step) => /\bturbo\b/.test(step.run ?? "");
 
 export function ciProblems({ workflowPath, workflow, turboVersion, vercel }: CiInput): string[] {
 	const problems: string[] = [];
@@ -101,13 +103,31 @@ export function ciProblems({ workflowPath, workflow, turboVersion, vercel }: CiI
 	}
 
 	for (const [id, job] of jobs) {
-		if (!runsTurbo(job)) continue;
-		const env = { ...workflow.env, ...job.env };
-		for (const key of ["TURBO_TOKEN", "TURBO_TEAM"])
-			if (!(key in env))
-				where("INT-006", `job "${id}" runs Turbo without \`${key}\` for the remote cache`);
-		if ("TURBO_TOKEN" in env && env.TURBO_TOKEN !== TURBO_TOKEN_ON_MAIN)
-			where("INT-006", `job "${id}" gets \`TURBO_TOKEN\` outside main; use \`${TURBO_TOKEN_ON_MAIN}\``);
+		// In the `env` of the job, every dependency that runs in it could read them
+		for (const secret of CACHE_SECRETS)
+			if (secret in { ...workflow.env, ...job.env })
+				where(
+					"INT-006",
+					`job "${id}" gets \`${secret}\` in all its steps; give it only to the one that runs Turbo`,
+				);
+		for (const step of job.steps ?? []) {
+			const env = step.env ?? {};
+			const turbo = runsTurbo(step);
+			if (turbo)
+				for (const key of [...CACHE_SECRETS, "TURBO_TEAM"])
+					if (!(key in env))
+						where("INT-006", `job "${id}" runs Turbo without \`${key}\` in the step`);
+			for (const secret of CACHE_SECRETS) {
+				if (!(secret in env)) continue;
+				if (!turbo)
+					where("INT-006", `job "${id}" gives \`${secret}\` to a step that does not run Turbo`);
+				else if (env[secret] !== onMain(secret))
+					where(
+						"INT-006",
+						`job "${id}" gets \`${secret}\` outside main; use \`${onMain(secret)}\``,
+					);
+			}
+		}
 	}
 
 	for (const { path, config } of vercel) {

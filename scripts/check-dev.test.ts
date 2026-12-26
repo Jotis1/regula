@@ -96,13 +96,10 @@ const good = (): Repo => ({
 		packageManager: "bun@1.4.3",
 		scripts: { build: "turbo run build", typecheck: "turbo run typecheck", test: "turbo run test" },
 		devDependencies: { typescript: "^7.0.2" },
+		trustedDependencies: [],
 		workspaces: ["packages/*", "apps/*"],
 	},
 	lockfiles: ["bun.lock"],
-	lockPackages: {
-		clsx: ["clsx@2.1.1", "", {}, "sha512-x"],
-		"@jotis-me/lib": ["@jotis-me/lib@workspace:packages/lib"],
-	},
 	foreignConfigs: [],
 	biome: structuredClone(BIOME),
 	workflows: [
@@ -693,6 +690,14 @@ describe("check-dev", () => {
 			expect(securityProblems(config)).toEqual([]);
 		});
 
+		it("rejects a root package.json without trustedDependencies, and accepts it empty or with packages (SEC-004)", () => {
+			const repo = good();
+			repo.rootPkg.trustedDependencies = ["sharp"];
+			expect(securityProblems(repo)).toEqual([]);
+			delete repo.rootPkg.trustedDependencies;
+			expect(securityProblems(repo)).toEqual([expect.stringContaining("package.json (SEC-004)")]);
+		});
+
 		it("rejects root permissions that write or are missing, and accepts an empty block (SEC-006)", () => {
 			const write = good();
 			(ci(write).workflow as { permissions?: unknown }).permissions = { contents: "write" };
@@ -752,64 +757,6 @@ describe("check-dev", () => {
 			repo.gitignore = "node_modules/\n";
 			repo.files = repo.files.filter((f) => f !== "SECURITY.md");
 			expect(rules(securityProblems(repo))).toEqual(["SEC-009", "SEC-009", "SEC-010"]);
-		});
-
-		it("rejects a dependency from Git, a hosted repo or a tarball URL, but not workspace: nor npm: (SEC-013)", () => {
-			const repo = withWorkspace(good(), "apps/site", (w) => {
-				w.pkg.dependencies = {
-					...w.pkg.dependencies,
-					lib: "github:org/lib",
-					short: "org/short#main",
-					tarball: "https://example.com/pkg.tgz",
-					"@jotis-me/lib": "workspace:*",
-					"react-18": "npm:react@18.3.1",
-				};
-			});
-			const problems = securityProblems(repo);
-			expect(rules(problems)).toEqual(["SEC-013", "SEC-013", "SEC-013"]);
-			expect(problems[0]).toBe(
-				"apps/site/package.json (SEC-013): `lib` comes from `github:org/lib`, not from the npm registry",
-			);
-		});
-	});
-
-	describe("where the dependencies come from (SEC-013)", () => {
-		const git = "git@github.com:org/lib.git";
-
-		it("rejects an optional dependency by SSH", () => {
-			for (const range of [git, "ssh://git@github.com/org/lib.git"]) {
-				const repo = withWorkspace(good(), "apps/site", (w) => {
-					w.pkg.optionalDependencies = { lib: range };
-				});
-				expect(securityProblems(repo)).toEqual([
-					expect.stringContaining(
-						`apps/site/package.json (SEC-013): \`lib\` comes from \`${range}\``,
-					),
-				]);
-			}
-		});
-
-		it("rejects an override, nested or not, but not one with a version", () => {
-			const repo = good();
-			repo.rootPkg.overrides = {
-				ws: "8.23.1",
-				lib: git,
-				"@vercel/routing-utils": { "path-to-regexp": git },
-			};
-			expect(securityProblems(repo)).toEqual([
-				expect.stringContaining("package.json (SEC-013): `lib`"),
-				expect.stringContaining("package.json (SEC-013): `path-to-regexp`"),
-			]);
-		});
-
-		it("rejects a lockfile that downloads from elsewhere, with the package.json untouched", () => {
-			const repo = good();
-			repo.lockPackages.clsx = ["clsx@2.1.1", "https://example.com/clsx.tgz", {}, "sha512-x"];
-			repo.lockPackages["a/@org/lib"] = ["@org/lib@github:org/lib#abc", {}, "org-lib-abc"];
-			expect(securityProblems(repo)).toEqual([
-				"bun.lock (SEC-013): `clsx` comes from `https://example.com/clsx.tgz`, not from the npm registry",
-				"bun.lock (SEC-013): `a/@org/lib` comes from `github:org/lib#abc`, not from the npm registry",
-			]);
 		});
 	});
 

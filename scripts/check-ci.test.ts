@@ -1,19 +1,28 @@
 // biome-ignore-all lint/suspicious/noTemplateCurlyInString: the fixtures hold GitHub Actions expressions, not templates
 import { describe, expect, it } from "bun:test";
-import { type CiInput, ciProblems, readCi, TURBO_TOKEN_ON_MAIN, type Workflow } from "./check-ci";
+import { type CiInput, ciProblems, onMain, readCi, type Workflow } from "./check-ci";
 
 const PATH = ".github/workflows/ci.yml";
 const IGNORE =
 	'npx -y turbo@2.11.10 query affected --packages me.jotis.regula.docs --base "$VERCEL_GIT_PREVIOUS_SHA" --exit-code || exit 1';
 
+const CACHE = {
+	TURBO_TOKEN: onMain("TURBO_TOKEN"),
+	TURBO_REMOTE_CACHE_SIGNATURE_KEY: onMain("TURBO_REMOTE_CACHE_SIGNATURE_KEY"),
+	TURBO_TEAM: "${{ vars.TURBO_TEAM }}",
+};
+
 /** A workflow that follows every rule; each test breaks one thing. */
 const good = (): Workflow => ({
 	on: { pull_request: null, push: { branches: ["main"] } },
 	concurrency: { group: "ci-${{ github.ref }}", "cancel-in-progress": true },
-	env: { TURBO_TOKEN: TURBO_TOKEN_ON_MAIN, TURBO_TEAM: "${{ vars.TURBO_TEAM }}" },
 	jobs: {
 		changes: { name: "Cambios", steps: [{ run: "bun run scripts/ci-changes.ts" }] },
-		checks: { name: "Comprobaciones", needs: "changes", steps: [{ run: "bunx turbo run build" }] },
+		checks: {
+			name: "Comprobaciones",
+			needs: "changes",
+			steps: [{ run: "bunx turbo run build", env: { ...CACHE } }],
+		},
 		capturas: { name: "Capturas", if: "github.event_name == 'workflow_dispatch'", steps: [] },
 		gate: {
 			name: "CI",
@@ -76,24 +85,39 @@ describe("check-ci", () => {
 		expect(ciProblems(input(w))).toEqual([expect.stringContaining("toJSON(needs)")]);
 	});
 
-	it("rejects a job that runs Turbo without the remote cache (INT-006)", () => {
+	it("rejects a step that runs Turbo without the remote cache (INT-006)", () => {
 		const w = good();
-		delete w.env;
-		const problems = ciProblems(input(w));
-		expect(problems).toEqual([
-			expect.stringContaining('"checks" runs Turbo without `TURBO_TOKEN`'),
-			expect.stringContaining('"checks" runs Turbo without `TURBO_TEAM`'),
-		]);
-		// At the job level is fine too
-		if (w.jobs?.checks) w.jobs.checks.env = { TURBO_TOKEN: TURBO_TOKEN_ON_MAIN, TURBO_TEAM: "y" };
-		expect(ciProblems(input(w))).toEqual([]);
+		if (w.jobs?.checks) w.jobs.checks.steps = [{ run: "bunx turbo run build" }];
+		expect(ciProblems(input(w))).toEqual(
+			["TURBO_TOKEN", "TURBO_REMOTE_CACHE_SIGNATURE_KEY", "TURBO_TEAM"].map((key) =>
+				expect.stringContaining(`"checks" runs Turbo without \`${key}\``),
+			),
+		);
 	});
 
-	it("rejects the cache token outside main (INT-006)", () => {
-		const w = good();
-		if (w.jobs?.checks) w.jobs.checks.env = { TURBO_TOKEN: "${{ secrets.TURBO_TOKEN }}" };
-		expect(ciProblems(input(w))).toEqual([
-			expect.stringContaining('"checks" gets `TURBO_TOKEN` outside main'),
+	it("rejects a secret of the cache outside main (INT-006)", () => {
+		for (const secret of ["TURBO_TOKEN", "TURBO_REMOTE_CACHE_SIGNATURE_KEY"]) {
+			const w = good();
+			const step = w.jobs?.checks?.steps?.[0];
+			if (step) step.env = { ...CACHE, [secret]: `\${{ secrets.${secret} }}` };
+			expect(ciProblems(input(w))).toEqual([
+				expect.stringContaining(`"checks" gets \`${secret}\` outside main`),
+			]);
+		}
+	});
+
+	it("rejects a secret of the cache in the job, in the workflow or in another step (INT-006)", () => {
+		const { TURBO_TOKEN } = CACHE;
+		const inJob = good();
+		if (inJob.jobs?.checks) inJob.jobs.checks.env = { TURBO_TOKEN };
+		expect(ciProblems(input(inJob))).toEqual([
+			expect.stringContaining('"checks" gets `TURBO_TOKEN` in all its steps'),
+		]);
+		expect(ciProblems(input({ ...good(), env: { TURBO_TOKEN } })).length).toBeGreaterThan(0);
+		const inStep = good();
+		inStep.jobs?.checks?.steps?.push({ run: "bunx biome ci .", env: { TURBO_TOKEN } });
+		expect(ciProblems(input(inStep))).toEqual([
+			expect.stringContaining('"checks" gives `TURBO_TOKEN` to a step that does not run Turbo'),
 		]);
 	});
 
@@ -141,6 +165,18 @@ describe("check-ci", () => {
 				]),
 			),
 		).toEqual([expect.stringContaining("must end in `|| exit 1`")]);
+	});
+
+	it("checks the dependencies in a job that installs nothing, and nobody installs before it", () => {
+		const jobs = readCi(`${import.meta.dir}/..`).workflow.jobs ?? {};
+		const runs = (id: string) => (jobs[id]?.steps ?? []).map((s) => s.run ?? "").join("\n");
+		const installs = (id: string) => /\b(bun install|bunx|npx)\b/.test(runs(id));
+		for (const check of ["check:lockfile", "check:actions", "check:audit"])
+			expect(runs("changes")).toContain(check);
+		expect(installs("changes")).toBe(false);
+		// The one that takes screenshots only runs by hand
+		for (const id of Object.keys(jobs).filter((id) => installs(id) && id !== "capturas"))
+			expect([jobs[id]?.needs].flat(), id).toContain("changes");
 	});
 
 	it("reads the root turbo version and the apps of the repository", () => {
