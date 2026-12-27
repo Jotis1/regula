@@ -3,20 +3,16 @@
 // la web (llega como hijos desde Astro, ya pintado: los cuatro bloques, plegados salvo el de la página actual, con su
 // filtro) y el tema en tres estados (design §8).
 import { AppIcon, Button, ButtonGroup, Slideout } from "@jotis-me/react";
+import { type ThemeChoice, useTheme } from "@jotis-me/react/theme";
 import { Menu01, SearchLg } from "@untitledui/icons";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { initDocNav } from "../lib/docnav";
-import { onThemeChange, setTheme, THEME_OPTIONS, type ThemeChoice, themeChoice } from "../lib/theme";
+import { THEME_OPTIONS } from "../lib/theme";
 
 export function MobileMenu({ children }: { children?: ReactNode }) {
 	const [open, setOpen] = useState(false);
-	const [theme, setChoice] = useState<ThemeChoice>("system");
+	const [theme, setTheme] = useTheme();
 	const body = useRef<HTMLDivElement>(null);
-
-	useEffect(() => {
-		setChoice(themeChoice());
-		return onThemeChange(() => setChoice(themeChoice()));
-	}, []);
 
 	// La navegación del menú solo existe con el menú abierto: su filtro se activa entonces
 	useEffect(() => {

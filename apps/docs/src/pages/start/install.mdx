@@ -41,6 +41,48 @@ En la hoja principal, lo mismo que en Next:
 
 Sin directiva, un componente se pinta en el servidor y no envía JavaScript. Los interactivos necesitan una directiva `client:*` (`client:load`, `client:visible`…). Las props que son funciones (`onChange`, `render`) no pueden cruzar de una página `.astro` a una isla: envuelve el componente en un fichero `.tsx` y pásale ahí la función.
 
+## Modo oscuro
+
+El tema lo pone la clase `dark-mode` en `<html>`. `@jotis-me/react/theme` la pone por ti: `ThemeScript` va en el `<head>` y aplica lo elegido antes de pintar, así que no hay parpadeo. Sin nada elegido, sigue al sistema.
+
+<Code
+	code={`import { ThemeScript } from "@jotis-me/react/theme";
+
+<html lang="es" suppressHydrationWarning>
+	<head>
+		<ThemeScript storageKey="mi-app-theme" />
+	</head>
+	…
+</html>`}
+/>
+
+`suppressHydrationWarning` es de Next: avisa a React de que la clase de `<html>` cambia antes de que llegue. En Astro no hace falta.
+
+Para elegir, `useTheme` da lo elegido y cómo cambiarlo, y lo recuerda en ese navegador:
+
+<Code
+	code={`import { ButtonGroup } from "@jotis-me/react";
+import { type ThemeChoice, useTheme } from "@jotis-me/react/theme";
+
+export function ThemePicker() {
+	const [theme, setTheme] = useTheme();
+	return (
+		<ButtonGroup
+			aria-label="Tema"
+			value={theme}
+			onChange={(v) => setTheme(v as ThemeChoice)}
+			items={[
+				{ value: "system", label: "Sistema" },
+				{ value: "light", label: "Claro" },
+				{ value: "dark", label: "Oscuro" },
+			]}
+		/>
+	);
+}`}
+/>
+
+Con una política de seguridad de contenido, pasa su `nonce` a `ThemeScript`. Si permites los scripts por su hash, `themeScript("mi-app-theme")` da el texto exacto.
+
 ## Nombres de las utilidades
 
 - **Colores.** Cada token es la utilidad del mismo nombre: `bg-primary`, `bg-brand-solid`, `text-secondary`, `text-brand-secondary`, `border-secondary`, `text-fg-quaternary`, `ring-focus-ring`, `bg-utility-brand-50`. Nada de hex ni de paleta cruda (`bg-indigo-600`): en el tema no existe.

@@ -3,16 +3,9 @@
 // script sets before painting: the button is right from the first paint, before this island hydrates and even though
 // the server does not know the choice.
 import { Button, Dropdown } from "@jotis-me/react";
+import { type ThemeChoice, useTheme } from "@jotis-me/react/theme";
 import { ChevronDown, Monitor01, Moon01, Sun } from "@untitledui/icons";
-import { useEffect, useState } from "react";
-import {
-	followSystem,
-	onThemeChange,
-	setTheme,
-	THEME_OPTIONS,
-	type ThemeChoice,
-	themeChoice,
-} from "../lib/theme";
+import { THEME_OPTIONS } from "../lib/theme";
 
 const ICONS = { system: Monitor01, light: Sun, dark: Moon01 } as const;
 
@@ -58,13 +51,7 @@ const TRIGGER = (
 
 export function ThemeMenu() {
 	// The choice is unknown until hydration (CSS shows it); the menu only opens once hydrated
-	const [choice, setChoice] = useState<ThemeChoice>("system");
-
-	useEffect(() => {
-		followSystem();
-		setChoice(themeChoice());
-		return onThemeChange(() => setChoice(themeChoice()));
-	}, []);
+	const [choice, setTheme] = useTheme();
 
 	return (
 		<Dropdown

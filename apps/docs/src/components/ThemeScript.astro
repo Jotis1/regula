@@ -1,24 +1,18 @@
 ---
-// Applies the theme before the first paint: the stored choice or, on a first visit, what the system asks for. It also
-// leaves the choice in `data-theme-choice` on <html>, so the header selector shows the right icon from the first paint
-// without waiting for its JavaScript.
+// The package's script applies the theme before the first paint and leaves the choice in `data-theme-choice` on <html>,
+// so the header selector shows the right icon without waiting for its JavaScript. The one before it is only of this
+// site: choices saved before the key and its values were renamed to English.
+import { ThemeScript } from "@jotis-me/react/theme";
+import { THEME_KEY } from "../lib/theme-key.mjs";
 ---
 
 <script is:inline>
-	(() => {
-		let stored = null;
-		try {
-			// Choices saved before the key and its values were renamed to English
-			const legacy = localStorage.getItem("regula-tema");
-			if (legacy) {
-				localStorage.setItem("regula-theme", legacy === "oscuro" ? "dark" : "light");
-				localStorage.removeItem("regula-tema");
-			}
-			stored = localStorage.getItem("regula-theme");
-		} catch {}
-		const choice = stored === "dark" || stored === "light" ? stored : "system";
-		const dark = choice === "system" ? matchMedia("(prefers-color-scheme: dark)").matches : choice === "dark";
-		document.documentElement.classList.toggle("dark-mode", dark);
-		document.documentElement.dataset.themeChoice = choice;
-	})();
+	try {
+		const legacy = localStorage.getItem("regula-tema");
+		if (legacy) {
+			localStorage.setItem("regula-theme", legacy === "oscuro" ? "dark" : "light");
+			localStorage.removeItem("regula-tema");
+		}
+	} catch {}
 </script>
+<ThemeScript storageKey={THEME_KEY} />
