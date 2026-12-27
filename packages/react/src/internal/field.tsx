@@ -81,6 +81,65 @@ interface FieldShellProps extends FieldProps {
 	children: ReactNode;
 }
 
+/** The row of the label. With `group` it names a group of controls, so it points at none of them. */
+export function FieldLabel({
+	id,
+	label,
+	required,
+	error,
+	labelAside,
+	group,
+}: Pick<FieldShellProps, "id" | "label" | "required" | "error" | "labelAside"> & { group?: boolean }) {
+	const Label = group ? "span" : "label";
+	const labelEl = label ? (
+		<Label
+			id={`${id}-label`}
+			htmlFor={group ? undefined : id}
+			className="text-sm font-medium text-secondary"
+		>
+			{label}
+			{required ? (
+				<span
+					aria-hidden="true"
+					className={cx("ml-0.5", error ? "text-error-primary" : "text-brand-tertiary")}
+				>
+					*
+				</span>
+			) : null}
+		</Label>
+	) : null;
+	if (labelAside == null || labelAside === false) return labelEl;
+	return (
+		<div className="flex min-w-0 items-center gap-2">
+			{labelEl}
+			<div className="ml-auto flex flex-none items-center gap-2">{labelAside}</div>
+		</div>
+	);
+}
+
+/** The hint under the control or, instead of it, the text of the error. */
+export function FieldMessage({
+	id,
+	hint,
+	error,
+	size,
+}: Pick<FieldShellProps, "id" | "hint" | "error" | "size">) {
+	const message = typeof error === "string" && error ? error : hint;
+	if (!message) return null;
+	return (
+		<p
+			id={`${id}-hint`}
+			className={cx(
+				"m-0 text-sm font-normal",
+				size === "sm" && "text-xs",
+				error ? "text-error-primary" : "text-tertiary",
+			)}
+		>
+			{message}
+		</p>
+	);
+}
+
 /** Etiqueta, control y pista o error, enlazados por `id`. Compartido por Input, Textarea y Select. */
 export function FieldShell({
 	id,
@@ -93,43 +152,11 @@ export function FieldShell({
 	labelAside,
 	children,
 }: FieldShellProps) {
-	const message = typeof error === "string" && error ? error : hint;
-	const labelEl = label ? (
-		<label id={`${id}-label`} htmlFor={id} className="text-sm font-medium text-secondary">
-			{label}
-			{required ? (
-				<span
-					aria-hidden="true"
-					className={cx("ml-0.5", error ? "text-error-primary" : "text-brand-tertiary")}
-				>
-					*
-				</span>
-			) : null}
-		</label>
-	) : null;
 	return (
 		<div className={cx("flex min-w-0 flex-col gap-1.5 font-body", className)}>
-			{labelAside != null && labelAside !== false ? (
-				<div className="flex min-w-0 items-center gap-2">
-					{labelEl}
-					<div className="ml-auto flex flex-none items-center gap-2">{labelAside}</div>
-				</div>
-			) : (
-				labelEl
-			)}
+			<FieldLabel id={id} label={label} required={required} error={error} labelAside={labelAside} />
 			{children}
-			{message ? (
-				<p
-					id={`${id}-hint`}
-					className={cx(
-						"m-0 text-sm font-normal",
-						size === "sm" && "text-xs",
-						error ? "text-error-primary" : "text-tertiary",
-					)}
-				>
-					{message}
-				</p>
-			) : null}
+			<FieldMessage id={id} hint={hint} error={error} size={size} />
 		</div>
 	);
 }

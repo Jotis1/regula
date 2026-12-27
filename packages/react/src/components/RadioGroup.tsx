@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ComponentProps, type ReactNode, useId, useState } from "react";
 import { Radio as AriaRadio, RadioGroup as AriaRadioGroup } from "react-aria-components";
 import {
 	CHECK_ARIA,
@@ -12,6 +12,7 @@ import {
 	radioDot,
 } from "../internal/choice.js";
 import { cx } from "../internal/cx.js";
+import { describedBy, FieldLabel, FieldMessage, type FieldProps } from "../internal/field.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 
@@ -39,7 +40,7 @@ export interface RadioGroupOption {
 	paymentIcon?: ReactNode;
 }
 
-export interface RadioGroupProps {
+export interface RadioGroupProps extends FieldProps {
 	/** Hasta cinco opciones; con más, `Select`. */
 	options: RadioGroupOption[];
 	/** Selected option (controlled). */
@@ -55,6 +56,8 @@ export interface RadioGroupProps {
 	size?: ChoiceSize;
 	/** Nombre del campo al enviar el formulario. */
 	name?: string;
+	/** Turns the whole group off: nothing can be chosen, and it is not sent. */
+	disabled?: boolean;
 	/**
 	 * `card`: cada opción es una tarjeta con borde `border-secondary` que pasa a 2px `border-brand` al elegirla.
 	 * `icon-simple`: la misma tarjeta pensada para llevar delante un `icon`, un `avatar` o un `paymentIcon` por opción
@@ -83,20 +86,50 @@ export function RadioGroup({
 	name,
 	appearance = "default",
 	indicator = "radio",
+	disabled,
+	label,
+	labelAside,
+	required,
+	hint,
+	error: givenError,
 	"aria-label": ariaLabel,
 	className,
 }: RadioGroupProps) {
+	const id = useId();
+	// React Aria silences what the browser says when the form is sent with nothing chosen: it goes under the group
+	const [missing, setMissing] = useState("");
+	const error = givenError || missing || undefined;
+	const group = {
+		value,
+		defaultValue,
+		onChange: (next: string) => {
+			setMissing("");
+			onChange?.(next);
+		},
+		name,
+		isDisabled: disabled,
+		isRequired: required,
+		"aria-label": label ? undefined : ariaLabel,
+		"aria-labelledby": label ? `${id}-label` : undefined,
+		// Not with `isInvalid`: it would also stop the form until the app took its error away
+		render: (props: ComponentProps<"div">) => (
+			<div
+				{...props}
+				{...describedBy(id, { hint, error })}
+				onInvalidCapture={(e) => setMissing((e.target as HTMLInputElement).validationMessage)}
+			/>
+		),
+	};
+	// The label and the message go inside the group, so that an error that comes and goes does not mount it again
+	const head = (
+		<FieldLabel group id={id} label={label} required={required} error={error} labelAside={labelAside} />
+	);
+	const foot = <FieldMessage id={id} hint={hint} error={error} />;
 	if (appearance !== "default") {
 		const md = size === "md";
 		return (
-			<AriaRadioGroup
-				value={value}
-				defaultValue={defaultValue}
-				onChange={onChange}
-				name={name}
-				aria-label={ariaLabel}
-				className={cx("flex flex-col gap-3 font-body", className)}
-			>
+			<AriaRadioGroup {...group} className={cx("flex flex-col gap-3 font-body", className)}>
+				{head}
 				{options.map((o) => (
 					<AriaRadio
 						key={o.value}
@@ -176,18 +209,16 @@ export function RadioGroup({
 						</span>
 					</AriaRadio>
 				))}
+				{foot}
 			</AriaRadioGroup>
 		);
 	}
 	return (
 		<AriaRadioGroup
-			value={value}
-			defaultValue={defaultValue}
-			onChange={onChange}
-			name={name}
-			aria-label={ariaLabel}
-			className={cx("flex flex-col gap-3", className)}
+			{...group}
+			className={cx("flex flex-col gap-3", (label || hint || error) && "font-body", className)}
 		>
+			{head}
 			{options.map((o) => (
 				<AriaRadio
 					key={o.value}
@@ -212,6 +243,7 @@ export function RadioGroup({
 					/>
 				</AriaRadio>
 			))}
+			{foot}
 		</AriaRadioGroup>
 	);
 }
