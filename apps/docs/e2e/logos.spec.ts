@@ -39,7 +39,7 @@ test("buscar «github» y elegir el social: el panel enseña color y gris y su i
 		"Color",
 		"Gris",
 	]);
-	await panel.getByRole("tab", { name: "Importar SVG" }).click();
+	await panel.getByRole("tab", { name: "Astro" }).click();
 	await expect(code).toContainText('from "@jotis-me/assets/logos/social/github.svg?raw"');
 	await panel.getByRole("tab", { name: "SVG", exact: true }).click();
 	await expect(code).toContainText('viewBox="416 16 24 24"');
