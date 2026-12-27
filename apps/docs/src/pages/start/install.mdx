@@ -41,6 +41,63 @@ En la hoja principal, lo mismo que en Next:
 
 Sin directiva, un componente se pinta en el servidor y no envía JavaScript. Los interactivos necesitan una directiva `client:*` (`client:load`, `client:visible`…). Las props que son funciones (`onChange`, `render`) no pueden cruzar de una página `.astro` a una isla: envuelve el componente en un fichero `.tsx` y pásale ahí la función.
 
+## Lo que pone tu app
+
+Con los estilos importados ya tienes la letra, el color del texto, el fondo, el color de la selección, el suavizado de letra y el color de los controles nativos. No los repitas en el `<body>`. Si quieres cambiar alguno, manda la clase que pongas tú.
+
+Lo que depende de tu app va en su layout: el idioma, `ThemeScript` para el modo oscuro y `SkipLink` para saltar al contenido con el teclado. Es la norma [`STK-008`](/standards/stack/#stk-008).
+
+En Next.js, `app/layout.tsx`:
+
+<Code
+	code={`import { SkipLink } from "@jotis-me/react";
+import { ThemeScript } from "@jotis-me/react/theme";
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export const metadata = { title: "Mi app" };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+	return (
+		<html lang="es" suppressHydrationWarning>
+			<head>
+				<ThemeScript storageKey="mi-app-theme" />
+			</head>
+			<body>
+				<SkipLink />
+				<main id="contenido">{children}</main>
+			</body>
+		</html>
+	);
+}`}
+/>
+
+En Astro, `src/layouts/Layout.astro`:
+
+<Code
+	code={`---
+import "../styles/global.css";
+import { SkipLink } from "@jotis-me/react";
+import { ThemeScript } from "@jotis-me/react/theme";
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<ThemeScript storageKey="mi-app-theme" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<SkipLink />
+		<main id="contenido"><slot /></main>
+	</body>
+</html>`}
+/>
+
 ## Modo oscuro
 
 El tema lo pone la clase `dark-mode` en `<html>`. `@jotis-me/react/theme` la pone por ti: `ThemeScript` va en el `<head>` y aplica lo elegido antes de pintar, así que no hay parpadeo. Sin nada elegido, sigue al sistema.
