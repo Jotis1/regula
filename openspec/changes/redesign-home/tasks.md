@@ -7,5 +7,5 @@
 - [x] 5. Sección del MCP como conversación que avanza sola, con las respuestas calculadas al compilar, y `PaginationDots` con `fillMs`
 - [x] 6. «Por dónde seguir» y la línea de lo que es de muestra
 - [x] 7. Borrar las piezas y las pruebas de las secciones que se van
-- [ ] 8. Pruebas en el navegador a 390, 768 y 1440 px, en claro, en oscuro, con teclado y sin JavaScript
-- [ ] 9. Comprobaciones del repo en verde, sin subir el límite de peso
+- [x] 8. Pruebas en el navegador a 390, 768 y 1440 px, en claro, en oscuro, con teclado y sin JavaScript
+- [x] 9. Comprobaciones del repo en verde, sin subir el límite de peso

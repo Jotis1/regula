@@ -7,4 +7,4 @@
 - [x] 5. `PaginationDots`: la marca que viaja, en puntos y en rayas, y las rayas pasadas llenas con `fillMs`, con tests
 - [x] 6. Los cinco en el e2e de movimiento, con ratón, con toque y con movimiento reducido
 - [x] 7. Fichas y changeset
-- [ ] 8. Comprobaciones del repo en verde
+- [x] 8. Comprobaciones del repo en verde
