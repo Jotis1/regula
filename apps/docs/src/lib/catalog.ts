@@ -167,7 +167,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Web de marketing",
 		description: "Para contar la app a quien no la tiene.",
 		components: names(
-			"MarketingNav Footer PricingCard Testimonial TeamMemberCard BlogPostCard SubscribeCard JobPostCard",
+			"Footer PricingCard Testimonial TeamMemberCard BlogPostCard SubscribeCard JobPostCard",
 		),
 	},
 	{

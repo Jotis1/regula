@@ -7,7 +7,12 @@
 			"destination": "/components/:slug/compositions/",
 			"permanent": true
 		},
-		{ "source": "/standards/stream/", "destination": "/standards/components/", "permanent": true }
+		{ "source": "/standards/stream/", "destination": "/standards/components/", "permanent": true },
+		{
+			"source": "/components/marketing-nav/",
+			"destination": "/components/header-nav/",
+			"permanent": true
+		}
 	],
 	"headers": [
 		{

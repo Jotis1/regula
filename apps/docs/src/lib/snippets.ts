@@ -274,7 +274,28 @@ const usage: Record<string, string> = {
 	account={<Dropdown label="Cuenta" items={[{ label: "Perfil" }]} />}
 />
 
-<HeaderNav fullWidth brand={<AppIcon app="regula" size={32} />} items={[{ label: "Inicio", href: "/" }]} />`,
+<HeaderNav fullWidth brand={<AppIcon app="regula" size={32} />} items={[{ label: "Inicio", href: "/" }]} />
+
+<HeaderNav
+	brand={<a href="/">Regula</a>}
+	mobileActions="menu"
+	items={[
+		{
+			label: "Recursos",
+			panel: {
+				width: "md",
+				columns: [
+					<NavMenu.Section title="Recursos">
+						<NavMenu.Item href="/blog" icon={Stars02} title="Blog" description="Ideas y guías." />
+					</NavMenu.Section>,
+				],
+				aside: <NavMenu.Card title="Ya está aquí el nuevo panel" description="Más claro y más rápido." />,
+			},
+		},
+		{ label: "Precios", href: "/precios" },
+	]}
+	actions={<Button size="sm">Empezar gratis</Button>}
+/>`,
 	ContextMenu: `<ContextMenu
 	aria-label="Acciones de la fila"
 	items={[
@@ -361,26 +382,6 @@ const usage: Record<string, string> = {
 		{ title: "Legal", links: [{ label: "Privacidad", href: "/privacidad" }] },
 	]}
 	copyright="© 2027 Regula. Todos los derechos reservados."
-/>`,
-	MarketingNav: `<MarketingNav
-	brand={<a href="/">Regula</a>}
-	menu="dropdown"
-	type="featured-card"
-	items={[
-		{
-			label: "Recursos",
-			panel: {
-				columns: [
-					<NavMenu.Section title="Recursos">
-						<NavMenu.Item href="/blog" icon={Stars02} title="Blog" description="Ideas y guías." />
-					</NavMenu.Section>,
-				],
-				aside: <NavMenu.Card title="Ya está aquí el nuevo panel" description="Más claro y más rápido." />,
-			},
-		},
-		{ label: "Precios", href: "/precios" },
-	]}
-	actions={<Button size="sm">Empezar gratis</Button>}
 />`,
 	FilterBar: `<FilterBar
 	segments={[

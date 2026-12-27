@@ -938,50 +938,6 @@
 			}
 		}
 	],
-	"MarketingNav": [
-		{
-			"label": "Sencillo",
-			"props": {
-				"type": "simple"
-			}
-		},
-		{
-			"label": "Con tarjeta destacada",
-			"props": {
-				"type": "featured-card"
-			}
-		},
-		{
-			"label": "Con pie",
-			"props": {
-				"type": "simple-with-footer"
-			}
-		},
-		{
-			"label": "Dos columnas",
-			"props": {
-				"type": "simple-2-col"
-			}
-		},
-		{
-			"label": "Ancho completo",
-			"props": {
-				"menu": "full-width"
-			}
-		},
-		{
-			"label": "Flotante",
-			"props": {
-				"floating": true
-			}
-		},
-		{
-			"label": "Solo enlaces",
-			"props": {
-				"items": "Solo enlaces"
-			}
-		}
-	],
 	"Footer": [
 		{
 			"label": "Grande 01",
@@ -2085,6 +2041,50 @@
 			"label": "Subrayada",
 			"props": {
 				"type": "underline"
+			}
+		},
+		{
+			"label": "Con menús",
+			"props": {
+				"items": "Con menús",
+				"previewItem": "Producto"
+			}
+		},
+		{
+			"label": "Con tarjeta destacada",
+			"props": {
+				"items": "Con tarjeta",
+				"previewItem": "Producto"
+			}
+		},
+		{
+			"label": "Con pie",
+			"props": {
+				"items": "Con pie",
+				"previewItem": "Producto"
+			}
+		},
+		{
+			"label": "Dos columnas",
+			"props": {
+				"items": "Dos columnas",
+				"previewItem": "Producto"
+			}
+		},
+		{
+			"label": "Menús a todo el ancho",
+			"props": {
+				"items": "Dos columnas",
+				"menu": "full-width",
+				"previewItem": "Producto"
+			}
+		},
+		{
+			"label": "Flotante",
+			"props": {
+				"items": "Con menús",
+				"floating": true,
+				"previewItem": "Producto"
 			}
 		}
 	],

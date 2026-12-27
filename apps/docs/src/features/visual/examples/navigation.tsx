@@ -9,19 +9,13 @@ import {
 	IntegrationGithubLogoGray,
 } from "@jotis-me/assets/logos";
 import {
-	AppIcon,
 	Avatar,
 	AvatarLabel,
-	Button,
 	CommandMenu,
 	ContextMenu,
 	Dropdown,
-	HeaderNav,
-	type HeaderNavItem,
-	Input,
 	Pager,
 	PaginationDots,
-	ScaledPreview,
 	SidebarNav,
 	SkipLink,
 	Tabs,
@@ -33,9 +27,7 @@ import {
 	ArrowLeft,
 	ArrowRight,
 	BarChart01,
-	Bell01,
 	BookOpen01,
-	CheckCircle,
 	Code01,
 	Copy01,
 	Download01,
@@ -49,14 +41,12 @@ import {
 	Palette,
 	Plus,
 	RefreshCw01,
-	SearchLg,
 	Settings02,
 	Star01,
 	Sun,
 	Trash01,
 	UploadCloud02,
 	User01,
-	Users01,
 } from "@untitledui/icons";
 import { useState } from "react";
 import { moveItem } from "../../../lib/move-item";
@@ -208,124 +198,6 @@ export function ContextMenuExample() {
 					Botón derecho aquí
 				</span>
 			</ContextMenu>
-		</div>
-	);
-}
-
-const headerBrand = (
-	<span className="inline-flex items-center gap-2 font-display text-lg font-bold text-primary">
-		<AppIcon app="regula" size={32} />
-		Regula
-	</span>
-);
-
-const headerItems: HeaderNavItem[] = [
-	{ label: "Inicio", href: "#", icon: HomeLine },
-	{
-		label: "Panel",
-		href: "#",
-		icon: BarChart01,
-		current: true,
-		children: [
-			{ label: "Resumen", href: "#", current: true },
-			{ label: "Avisos", href: "#", badge: 2 },
-			{ label: "Analítica", href: "#" },
-			{ label: "Informes guardados", href: "#" },
-			{ label: "Informes programados", href: "#" },
-		],
-	},
-	{ label: "Proyectos", href: "#", icon: Inbox01, children: [{ label: "Todos", href: "#" }] },
-	{ label: "Tareas", href: "#", icon: CheckCircle, badge: 8 },
-	{ label: "Usuarios", href: "#", icon: Users01 },
-];
-
-const headerActions = (
-	<>
-		<Button hierarchy="tertiary" iconOnly={SearchLg} label="Buscar" />
-		<Button hierarchy="tertiary" iconOnly={Settings02} label="Ajustes" />
-		<Button hierarchy="tertiary" iconOnly={Bell01} label="Avisos" />
-	</>
-);
-const headerAccount = <Dropdown label="Cuenta" items={[{ label: "Perfil" }, { label: "Salir" }]} />;
-const headerSearch = <Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} size="sm" />;
-
-/** Una cabecera a 1280px de ancho (la CSS elige escritorio por el ancho de la propia cabecera), encogida a la caja. */
-function HeaderPreview({ height, children }: { height: number; children: React.ReactNode }) {
-	return (
-		<ScaledPreview width={1280} scale={0.6} box={[768, Math.round(height * 0.6)]}>
-			{children}
-		</ScaledPreview>
-	);
-}
-
-export function HeaderNavExample() {
-	return (
-		<div className="flex flex-col gap-4">
-			<HeaderPreview height={65}>
-				<HeaderNav
-					brand={headerBrand}
-					items={headerItems}
-					actions={headerActions}
-					account={headerAccount}
-				/>
-			</HeaderPreview>
-			<HeaderPreview height={65}>
-				<HeaderNav
-					type="underline"
-					brand={headerBrand}
-					items={headerItems}
-					actions={headerActions}
-					account={headerAccount}
-				/>
-			</HeaderPreview>
-			<HeaderPreview height={129}>
-				<HeaderNav
-					type="dual-tier"
-					brand={headerBrand}
-					items={headerItems}
-					search={headerSearch}
-					actions={headerActions}
-					account={headerAccount}
-				/>
-			</HeaderPreview>
-			<HeaderPreview height={109}>
-				<HeaderNav
-					type="tabs"
-					brand={headerBrand}
-					items={headerItems}
-					actions={headerActions}
-					account={headerAccount}
-				/>
-			</HeaderPreview>
-			<HeaderPreview height={129}>
-				<HeaderNav
-					type="centered"
-					brand={headerBrand}
-					items={headerItems}
-					account={
-						<>
-							<Button hierarchy="secondary">Entrar</Button>
-							<Button>Hazte PRO</Button>
-						</>
-					}
-				/>
-			</HeaderPreview>
-			<div className="w-[375px] overflow-hidden rounded-xl border border-secondary">
-				<HeaderNav
-					brand={headerBrand}
-					items={headerItems}
-					search={headerSearch}
-					mobile={{
-						footerItems: [
-							{ label: "Ajustes", href: "#", icon: Settings02 },
-							{ label: "Soporte", href: "#", icon: User01 },
-						],
-						footer: (
-							<AvatarLabel initials="AD" name="Arthur Dent" supporting="arthur@example.com" />
-						),
-					}}
-				/>
-			</div>
 		</div>
 	);
 }

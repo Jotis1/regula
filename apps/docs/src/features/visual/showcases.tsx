@@ -88,7 +88,6 @@ import {
 	LaptopMockup,
 	LineChart,
 	LinkCard,
-	MarketingNav,
 	Message,
 	MessageInput,
 	MetricCard,
@@ -775,29 +774,6 @@ export const SHOWCASES: Record<string, Showcase> = {
 					}))}
 					copyright="© 2027 Regula"
 				/>
-			</div>
-		),
-	},
-	MarketingNav: {
-		render: () => (
-			<div
-				style={{
-					width: 640,
-					overflow: "hidden",
-					maskImage: "linear-gradient(to right, #000 85%, transparent)",
-				}}
-			>
-				<div style={{ width: 1100 }}>
-					<MarketingNav
-						brand={<span style={{ fontWeight: 600, fontSize: 20 }}>Regula</span>}
-						items={[
-							{ label: "Producto", href: "#" },
-							{ label: "Precios", href: "#" },
-							{ label: "Recursos", href: "#" },
-							{ label: "Quiénes somos", href: "#" },
-						]}
-					/>
-				</div>
 			</div>
 		),
 	},

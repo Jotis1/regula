@@ -56,6 +56,8 @@ export default defineConfig({
 	redirects: {
 		"/components/[slug]/composiciones": "/components/[slug]/compositions",
 		"/standards/stream": "/standards/components",
+		// `MarketingNav` is part of `HeaderNav`
+		"/components/marketing-nav": "/components/header-nav",
 	},
 	adapter: onVercel ? (await import("@astrojs/vercel")).default() : undefined,
 	integrations: [react(), mdx(), sitemap, ...(onVercel ? [mcpRoute] : [])],
