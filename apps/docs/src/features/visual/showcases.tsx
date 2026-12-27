@@ -77,6 +77,7 @@ import {
 	Footer,
 	HeaderNav,
 	HelpIcon,
+	Highlight,
 	HoverCard,
 	IconTile,
 	ImageViewer,
@@ -1664,6 +1665,13 @@ export const SHOWCASES: Record<string, Showcase> = {
 			<div style={box(288)}>
 				<MessageInput placeholder="Pregunta a Emptor…" onAttach={noop} onSend={noop} />
 			</div>
+		),
+	},
+	Highlight: {
+		render: () => (
+			<p className="m-0 font-display text-display-md font-bold text-primary">
+				Para <Highlight>toda la suite</Highlight>
+			</p>
 		),
 	},
 	Terminal: {

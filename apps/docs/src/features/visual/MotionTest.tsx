@@ -12,6 +12,7 @@ import {
 	DatePicker,
 	Disclosure,
 	Dropdown,
+	Highlight,
 	MetricCard,
 	Modal,
 	MultiSelect,
@@ -79,6 +80,7 @@ function Steps() {
 	const [page, setPage] = useState(1);
 	const [step, setStep] = useState(1);
 	const [spot, setSpot] = useState(false);
+	const [marked, setMarked] = useState(false);
 	return (
 		<Case id="steps">
 			{(["dot", "line"] as const).map((variant) =>
@@ -115,6 +117,19 @@ function Steps() {
 				</Spotlight>
 			</div>
 			<p data-spot-below="">Debajo</p>
+			<Button onClick={() => setMarked(!marked)}>Marcar</Button>
+			<div data-highlight="" className="flex w-80 flex-col gap-4">
+				<p className="m-0">
+					Puedes <Highlight active={marked}>cancelar cuando quieras</Highlight>.
+				</p>
+				<p className="m-0">
+					Aquí{" "}
+					<Highlight active={marked}>
+						hay bastante más texto, para que ocupe tres líneas en este ancho y se marque una
+						detrás de otra
+					</Highlight>
+				</p>
+			</div>
 			<Slider aria-label="Volumen" defaultValue={10} label="top-floating" />
 			<Slider aria-label="Precio" range defaultValue={[10, 20]} />
 			<div data-tree="classic" className="w-80">

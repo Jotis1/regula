@@ -446,6 +446,7 @@ show({ color: "success", title: "Pago registrado" });`,
 	Tooltip: `<Tooltip title="Exportar a CSV" text="Incluye los movimientos filtrados.">
 	<Button hierarchy="secondary" iconOnly={Download01} label="Exportar" />
 </Tooltip>`,
+	Highlight: `<h1>Un sistema para <Highlight>toda la suite</Highlight></h1>`,
 	HelpIcon: `<label>Cuota mensual <HelpIcon title="Qué incluye" text="Impuestos incluidos, sin descuentos." placement="right" /></label>`,
 	Alert: `<Alert color="error" title="No se pudo sincronizar" description="Revisa la conexión con el banco." />`,
 	Notification: `<Notification

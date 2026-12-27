@@ -146,6 +146,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	Tooltip: 170,
 	Popover: 310,
 	HoverCard: 180,
+	Highlight: 330,
 	Spotlight: 420,
 	CopyTooltip: 72,
 	HelpIcon: 460,

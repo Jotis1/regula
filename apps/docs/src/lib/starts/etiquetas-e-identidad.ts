@@ -72,6 +72,14 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 	Kbd: {
 		children: "⌘K",
 	},
+	Highlight: {
+		props: { className: "font-display text-display-md font-bold" },
+		children: "Toda la suite",
+		shortcuts: [
+			{ label: "Sin marcar", props: { active: false } },
+			{ label: "En un párrafo", props: { className: "text-md" } },
+		],
+	},
 	IconTile: {
 		props: { icon: "Mail01", label: "Mail01" },
 	},

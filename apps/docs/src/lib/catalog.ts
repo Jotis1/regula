@@ -118,7 +118,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Etiquetas e identidad",
 		description: "Estados, personas y marcas.",
 		components: names(
-			"Badge BadgeGroup Tag Avatar AvatarGroup AvatarLabel AvatarProfilePhoto CheckIcon CheckItem Rating RatingBadge FeaturedIcon Kbd IconTile TokenSwatch",
+			"Badge BadgeGroup Tag Avatar AvatarGroup AvatarLabel AvatarProfilePhoto CheckIcon CheckItem Rating RatingBadge FeaturedIcon Kbd Highlight IconTile TokenSwatch",
 		),
 	},
 	{

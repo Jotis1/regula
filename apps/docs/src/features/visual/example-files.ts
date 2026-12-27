@@ -82,6 +82,7 @@ export const EXAMPLE_FILES: Record<string, string> = {
 	Tooltip: "overlays",
 	Popover: "overlays",
 	HoverCard: "overlays",
+	Highlight: "highlight",
 	Spotlight: "spotlight",
 	CopyTooltip: "overlays",
 	HelpIcon: "overlays",

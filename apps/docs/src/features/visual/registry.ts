@@ -86,6 +86,7 @@ import {
 	ToggleExample,
 	VerificationCodeInputExample,
 } from "./examples/forms";
+import { HighlightExample } from "./examples/highlight";
 import {
 	CardHeaderExample,
 	ContainerExample,
@@ -264,6 +265,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	Tooltip: TooltipExample,
 	Popover: PopoverExample,
 	HoverCard: HoverCardExample,
+	Highlight: HighlightExample,
 	Spotlight: SpotlightExample,
 	CopyTooltip: CopyTooltipExample,
 	HelpIcon: HelpIconExample,
