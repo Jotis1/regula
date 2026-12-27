@@ -1,5 +1,5 @@
-// Los iconos que ofrece el selector de icono del ejemplo interactivo: los que usan los componentes de la librería. No son
-// los 1.181 de Untitled UI (cada página de componente cargaría el set entero); la galería de /icons/ los tiene todos.
+// Los iconos con los que empieza el ejemplo interactivo: los que usan los componentes de la librería. Los demás de Untitled
+// UI y los logos llegan con `loadAllIcons` al usar el selector: si no, cada página de componente cargaría el set entero.
 import type { IconComponent } from "@jotis-me/react";
 import {
 	AlertCircle,
@@ -186,6 +186,13 @@ export const PLAYGROUND_ICONS: Record<string, IconComponent> = {
 };
 
 export const PLAYGROUND_ICON_NAMES: string[] = Object.keys(PLAYGROUND_ICONS);
+
+/** Adds every icon and logo to the ones the example can draw, and gives their names. */
+export async function loadAllIcons(): Promise<string[]> {
+	const { ALL_ICONS } = await import("./playground-all-icons");
+	Object.assign(PLAYGROUND_ICONS, ALL_ICONS);
+	return Object.keys(ALL_ICONS);
+}
 
 /**
  * Las props con los nombres de icono (`"Plus"`) pasan a los componentes de icono, también dentro de objetos y listas

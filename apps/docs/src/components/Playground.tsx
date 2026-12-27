@@ -34,7 +34,7 @@ import {
 	type State,
 	type Tweak,
 } from "../lib/playground";
-import { PLAYGROUND_ICON_NAMES, PLAYGROUND_ICONS, resolveIcons } from "../lib/playground-icons";
+import { resolveIcons } from "../lib/playground-icons";
 import {
 	changedProps,
 	changeLabel,
@@ -51,6 +51,7 @@ import {
 	shortcutState,
 } from "../lib/playground-inspector";
 import type { PropRow } from "../lib/props";
+import { IconPicker } from "./IconPicker";
 
 /** Lo que exporta el fichero de un componente (src/features/playground/): el componente y, si los tiene, sus ajustes de cliente. */
 interface PlaygroundModule {
@@ -235,20 +236,11 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						spellCheck={false}
 					/>
 				) : c.kind === "icon" ? (
-					<Select
+					<IconPicker
 						{...shared}
-						size="sm"
-						searchable
-						value={String(state[c.prop] ?? "")}
-						onChange={(v) => set(c.prop)(v === "" ? undefined : v)}
-						options={[
-							...(c.required ? [] : [NONE]),
-							...PLAYGROUND_ICON_NAMES.map((n) => ({
-								value: n,
-								label: n,
-								icon: PLAYGROUND_ICONS[n],
-							})),
-						]}
+						value={typeof state[c.prop] === "string" ? (state[c.prop] as string) : undefined}
+						required={c.required}
+						onChange={set(c.prop)}
 					/>
 				) : (
 					<Select

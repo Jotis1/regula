@@ -41,9 +41,22 @@ async function control(pg: Locator, prop: string): Promise<Locator> {
 const still = (el: Locator) =>
 	el.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
 
-/** Abre el desplegable de un control (el `Select` del paquete) y elige una opción por su nombre. */
+/** Lo que abre el panel de iconos de un control. */
+const iconButton = (pg: Locator, prop: string) => pg.locator(`[data-prop="${prop}"] button[id$="-button"]`);
+
+/** Abre el desplegable de un control (el `Select` del paquete, o el panel de iconos) y elige una opción por su nombre. */
 async function choose(pg: Locator, prop: string, value: string) {
 	const el = await control(pg, prop);
+	if ((await el.getAttribute("data-pg-control")) === "icon") {
+		await iconButton(pg, prop).click();
+		const panel = pg.page().getByRole("dialog", { name: "Elegir un icono" });
+		if (value !== "Ninguno") await panel.getByRole("textbox").fill(value);
+		await panel
+			.getByRole("button", { name: value === "Ninguno" ? "Quitar" : value, exact: true })
+			.click();
+		await expect(panel).toHaveCount(0);
+		return;
+	}
 	// El botón del campo (o el chevron del que tiene búsqueda), no el «Restablecer» de su etiqueta
 	await el.locator('button:not([aria-label^="Restablecer"])').click();
 	const lists = pg.page().getByRole("listbox");
@@ -237,15 +250,10 @@ test("Restablecer: quitar la etiqueta de `size` la devuelve a su valor; «Restab
 	await expect(count(pg)).toHaveText("1 cambio");
 	// El foco no se pierde: se queda en la tira
 	await expect(changes(pg)).toBeFocused();
-	// Desde la fila: el foco pasa al control, que al recibirlo abre su lista. Con ella abierta lo demás queda fuera del
-	// árbol de accesibilidad, así que se cierra antes de mirar el código
+	// Desde la fila: el foco pasa al control
 	await pg.getByRole("button", { name: "Restablecer icon" }).click();
-	await expect(pg.locator('[data-prop="icon"] input')).toBeFocused();
-	await expect(page.getByRole("listbox")).toBeVisible();
-	await page.keyboard.press("Escape");
-	await expect(page.getByRole("listbox")).toHaveCount(0);
+	await expect(iconButton(pg, "icon")).toBeFocused();
 	await expect(code(pg)).not.toContainText("icon=");
-	await expect(pg.locator('[data-prop="icon"] input')).toBeFocused();
 	await expect(count(pg)).toHaveText("Sin cambios");
 	// Y todo de una vez
 	await choose(pg, "size", "sm");
@@ -515,7 +523,7 @@ test("Prop incompatible: en Button, «iconOnly» desactiva los controles que no 
 	const reason = "No aplica: un botón de solo icono no lleva texto ni iconos a los lados.";
 	// Desactivados, con el motivo a la vista y enlazado al campo: es su descripción accesible
 	for (const prop of ["iconLeading", "iconTrailing", "children"]) {
-		const field = pg.locator(`[data-prop="${prop}"] input`);
+		const field = prop === "children" ? pg.locator('[data-prop="children"] input') : iconButton(pg, prop);
 		await expect(field).toBeDisabled();
 		await expect(field).toHaveAccessibleDescription(reason);
 		await expect(pg.locator(`[data-prop="${prop}"]`)).toContainText(reason);
@@ -527,7 +535,7 @@ test("Prop incompatible: en Button, «iconOnly» desactiva los controles que no 
 	await expect(pg.locator('[data-prop="iconLeading"]').getByText("Cambiado")).toHaveCount(0);
 	// Volver a quitarlo reactiva todo, y el icono de delante vuelve con su valor anterior
 	await choose(pg, "iconOnly", "Ninguno");
-	await expect(pg.locator('[data-prop="iconLeading"] input')).toBeEnabled();
+	await expect(iconButton(pg, "iconLeading")).toBeEnabled();
 	await expect(code(pg)).toContainText("<Button iconLeading={ArrowRight}>Nuevo gasto</Button>");
 });
 
@@ -598,7 +606,7 @@ test("los controles se alinean: el motivo de uno desactivado no mueve la etiquet
 			const base = (scroller?.getBoundingClientRect().top ?? 0) - (scroller?.scrollTop ?? 0);
 			return els.map((el) => {
 				const label = el.querySelector("label");
-				const field = el.querySelector("button[aria-haspopup], input");
+				const field = el.querySelector("button[aria-haspopup], button[id$='-button'], input");
 				return {
 					prop: el.getAttribute("data-prop"),
 					labelLeft: Math.round(label?.getBoundingClientRect().left ?? 0),
@@ -625,4 +633,20 @@ test("los controles se alinean: el motivo de uno desactivado no mueve la etiquet
 		expect((a?.field ?? 0) - (a?.label ?? 0), prop).toBe((b?.field ?? 0) - (b?.label ?? 0));
 		expect(a?.labelLeft, prop).toBe(b?.labelLeft);
 	}
+});
+
+test("el selector de icono ofrece todos los iconos y logos, y solo los carga al abrirse", async ({
+	page,
+}) => {
+	const late: string[] = [];
+	page.on("request", (r) => r.url().includes("playground-all-icons") && late.push(r.url()));
+	const pg = await example(page, "/components/button/");
+	await control(pg, "iconLeading");
+	expect(late).toEqual([]);
+	await choose(pg, "iconLeading", "Rocket01");
+	expect(late.length).toBeGreaterThan(0);
+	await expect(code(pg)).toContainText('import { Rocket01 } from "@untitledui/icons";');
+	await choose(pg, "iconLeading", "SocialYoutubeLogo");
+	await expect(code(pg)).toContainText('import { SocialYoutubeLogo } from "@jotis-me/assets/logos";');
+	await expect(pg.locator("[data-playground-preview] button img")).toHaveCount(1);
 });

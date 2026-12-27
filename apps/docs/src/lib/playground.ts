@@ -488,6 +488,9 @@ const attr = (prop: string, value: unknown, code?: string) => {
 
 const REACT = "@jotis-me/react";
 const UNTITLED = "@untitledui/icons";
+const LOGOS = "@jotis-me/assets/logos";
+/** The component of a logo: `SocialYoutubeLogo`, `IntegrationFigmaLogoGray`. */
+export const LOGO_NAME = /^(App|Integration|Social|Store)[A-Z0-9]\w*Logo(Gray)?$/;
 
 /** Los imports del código: el componente, los iconos y lo que piden las opciones de contenido elegidas, por módulo. */
 export function importsOf(
@@ -498,8 +501,9 @@ export function importsOf(
 	// Los iconos que se pintan, en una prop de icono o dentro de un objeto o una lista
 	for (const [prop, value] of Object.entries(propsFor(pg, state)))
 		for (const name of iconNamesIn(prop, value)) {
-			const set = out[UNTITLED] ?? new Set<string>();
-			out[UNTITLED] = set;
+			const module = LOGO_NAME.test(name) ? LOGOS : UNTITLED;
+			const set = out[module] ?? new Set<string>();
+			out[module] = set;
 			set.add(name);
 		}
 	for (const c of pg.controls) {
