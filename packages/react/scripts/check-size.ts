@@ -4,7 +4,7 @@
 // Uso: bun run check:size [--update]  (con --update reescribe los límites: tamaño actual + 10 %, redondeado).
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 // El paquete no carga los tipos de Bun (solo `node`): basta con la parte de `Bun.build` que se usa aquí.
@@ -14,7 +14,8 @@ declare const Bun: {
 		minify: boolean;
 		external: string[];
 		target: "browser";
-	}): Promise<{ success: boolean; logs: unknown[]; outputs: { text(): Promise<string> }[] }>;
+		splitting: boolean;
+	}): Promise<{ success: boolean; logs: unknown[]; outputs: { path: string; text(): Promise<string> }[] }>;
 };
 
 const root = join(import.meta.dirname, "..");
@@ -34,10 +35,23 @@ try {
 		const entry = join(tmp, `${name}.js`);
 		const index = join(root, "dist/index.js").replaceAll("\\", "/");
 		writeFileSync(entry, `export { ${name} } from "${index}";\n`);
-		const out = await Bun.build({ entrypoints: [entry], minify: true, external, target: "browser" });
+		const out = await Bun.build({
+			entrypoints: [entry],
+			minify: true,
+			external,
+			target: "browser",
+			splitting: true,
+		});
 		if (!out.success) throw new Error(`${name}: ${out.logs.join("\n")}`);
-		const code = await out.outputs[0]?.text();
-		sizes[name] = gzipSync(code ?? "").length;
+		// What a component loads later with `import()` goes in its own file: only the entry and what it imports count
+		const files = new Map(
+			await Promise.all(out.outputs.map(async (o) => [basename(o.path), await o.text()] as const)),
+		);
+		const loaded = new Set([`${name}.js`]);
+		for (const file of loaded)
+			for (const [, next] of (files.get(file) ?? "").matchAll(/(?:from|import)\s*"\.\/([^"]+)"/g))
+				if (next) loaded.add(next);
+		sizes[name] = gzipSync([...loaded].map((file) => files.get(file) ?? "").join("")).length;
 	}
 } finally {
 	rmSync(tmp, { recursive: true, force: true });
