@@ -1,5 +1,6 @@
 import { AlertCircle, AlertTriangle, CheckCircle, InfoCircle } from "@untitledui/icons";
 import type { ReactNode } from "react";
+import { ACTIONS_WRAP } from "../internal/actions.js";
 import { cx } from "../internal/cx.js";
 import type { IconComponent, IconProp } from "../internal/icon.js";
 import { es } from "../messages/es.js";
@@ -74,16 +75,15 @@ export function alertBody({
 			)}
 			<div
 				className={cx(
-					"flex flex-1 flex-col gap-3 pr-8",
-					lead !== undefined && "min-w-0",
+					"flex min-w-0 flex-1 flex-col gap-3 pr-8 wrap-break-word",
 					// A title on its own is one line against a 40px icon: centred, or it floats at the top
 					!description && !actions && !extra && "self-center",
 				)}
 			>
 				<div>
 					{time ? (
-						<div className="flex items-baseline gap-2">
-							<div className="text-sm font-semibold text-secondary">{title}</div>
+						<div className="flex flex-wrap items-baseline gap-x-2">
+							<div className="min-w-0 text-sm font-semibold text-secondary">{title}</div>
 							<div className="text-sm text-quaternary">{time}</div>
 						</div>
 					) : (
@@ -92,7 +92,7 @@ export function alertBody({
 					{description ? <div className="mt-1 text-sm text-tertiary">{description}</div> : null}
 				</div>
 				{extra}
-				{actions ? <div className="flex gap-3">{actions}</div> : null}
+				{actions ? <div className={cx("flex gap-x-3 gap-y-2", ACTIONS_WRAP)}>{actions}</div> : null}
 			</div>
 			{onClose ? (
 				<CloseButton

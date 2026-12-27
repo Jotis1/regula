@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useState } from "react";
+import { ACTIONS_WRAP } from "../internal/actions.js";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
 import { Button } from "./Button.js";
@@ -195,7 +196,8 @@ export function Banner({
 					layout === "full"
 						? "mx-auto max-w-[var(--container-max-width-desktop)] px-8 py-3"
 						: "p-3",
-					slim && "justify-center px-4 py-3",
+					// On both sides, so that the text stays in the middle
+					slim && cx("justify-center py-3", onClose ? "px-12" : "px-4"),
 				)}
 			>
 				{icon && !slim ? (
@@ -209,8 +211,10 @@ export function Banner({
 				) : null}
 				<div
 					className={cx(
-						"flex min-w-0 flex-wrap gap-x-1.5 text-sm @max-[720px]:basis-[calc(100%-48px)]",
-						slim ? "flex-initial" : "flex-1",
+						"flex min-w-0 flex-wrap gap-x-1.5 text-sm wrap-anywhere",
+						slim ? "flex-initial" : "flex-1 @max-[720px]:basis-[calc(100%-48px)]",
+						// The X is over the corner when it stacks
+						!slim && onClose && "@max-[720px]:pr-8",
 					)}
 				>
 					<span className={cx("font-semibold", brand ? "text-primary_on-brand" : "text-secondary")}>
@@ -256,7 +260,17 @@ export function Banner({
 						) : null}
 					</form>
 				) : null}
-				{actions ? <div className="flex shrink-0 gap-3 @max-[720px]:w-full">{actions}</div> : null}
+				{actions ? (
+					<div
+						className={cx(
+							"flex gap-3",
+							ACTIONS_WRAP,
+							slim ? "min-w-0 justify-center" : "shrink-0 @max-[720px]:w-full",
+						)}
+					>
+						{actions}
+					</div>
+				) : null}
 				{onClose ? (
 					<CloseButton
 						label={closeLabel ?? m.closeNotice}
