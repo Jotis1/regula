@@ -22,8 +22,11 @@ export function initToc(): void {
 			for (const t of targets) if (t.getBoundingClientRect().top < innerHeight * 0.3) current = t;
 			if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = targets.at(-1);
 			for (const a of links) {
-				if (a.hash.slice(1) === current?.id) a.setAttribute("aria-current", "location");
-				else a.removeAttribute("aria-current");
+				if (a.hash.slice(1) === current?.id) {
+					a.setAttribute("aria-current", "location");
+					// An index taller than the window follows the reading
+					toc.scrollTop = a.offsetTop - toc.clientHeight / 2;
+				} else a.removeAttribute("aria-current");
 			}
 		};
 		addEventListener(

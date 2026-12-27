@@ -8,6 +8,6 @@
 
 **D4. Una beta es de su versión mayor.** `1.0.0-beta.1` va en 1.x.
 
-**D5. El desplegable lleva enlaces.** Cada opción es una dirección, así que se puede abrir en otra pestaña.
+**D5. El desplegable es el `Dropdown` del paquete.** Sus opciones no son enlaces, así que al elegir una se va a su página, y la actual lleva el check. Darle enlaces sería ampliar el componente solo para esto.
 
 **D6. Se prueba con versiones inventadas.** Hoy solo hay una mayor. Los tests reparten una lista con 0.x, una beta y 1.x.

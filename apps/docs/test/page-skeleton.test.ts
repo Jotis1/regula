@@ -99,7 +99,7 @@ describe("esqueleto común de página", () => {
 describe("páginas con su propia cabecera", () => {
 	const page = (file: string) => readFileSync(join(import.meta.dirname, "../src", file), "utf8");
 	const WITH_HEADER = [
-		"pages/changelog.astro",
+		"pages/changelog/[...major].astro",
 		"pages/components/index.astro",
 		"pages/icons/index.astro",
 		"pages/icons/logos.astro",

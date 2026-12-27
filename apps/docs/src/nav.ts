@@ -265,7 +265,12 @@ export function sidebarTree(current: string, scope: NavScope): SidebarTree {
 	const leaf = (item: NavItem): SidebarNavItem => {
 		const extra = wordsOf(item);
 		if (extra) keywords[item.href] = extra;
-		return { label: item.label, href: item.href, icon: iconOf(item.icon), active: item.href === current };
+		return {
+			label: item.label,
+			href: item.href,
+			icon: iconOf(item.icon),
+			active: item.href === (current.startsWith("/changelog/") ? "/changelog/" : current),
+		};
 	};
 	const groupLeaf = (group: NavGroup): SidebarNavItem => {
 		const href = `/components/#${group.id}`;

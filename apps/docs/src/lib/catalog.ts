@@ -228,7 +228,7 @@ export function catalogComponents(): string[] {
  */
 export function sectionOf(pathname: string): SectionId | undefined {
 	const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
-	if (path.startsWith("/start/") || path === "/changelog/") return "start";
+	if (path.startsWith("/start/") || path.startsWith("/changelog/")) return "start";
 	if (path.startsWith("/icons/")) return "icons";
 	if (path.startsWith("/standards/")) return "standards";
 	if (path.startsWith("/components/")) return "components";
