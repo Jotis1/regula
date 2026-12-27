@@ -2,7 +2,16 @@
 
 import { CalendarDate, isSameDay } from "@internationalized/date";
 import { Calendar, ChevronLeft, ChevronRight } from "@untitledui/icons";
-import { type ComponentPropsWithRef, type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import {
+	type ComponentPropsWithRef,
+	type KeyboardEvent,
+	type Ref,
+	useEffect,
+	useId,
+	useImperativeHandle,
+	useRef,
+	useState,
+} from "react";
 import {
 	Button as AriaButton,
 	Calendar as AriaCalendar,
@@ -113,6 +122,8 @@ export interface DatePickerLabels {
 export interface DatePickerProps extends FieldProps {
 	/** Elige un rango (inicio y fin) en lugar de una fecha. */
 	range?: boolean;
+	/** The date or the range, controlled: `{ start, end }`, or only `start`. Empty is `{ start: null }`. */
+	value?: DateRange;
 	/** Valor inicial: `{ start, end }`; con una fecha, solo `start`. */
 	defaultValue?: DateRange;
 	/**
@@ -147,6 +158,8 @@ export interface DatePickerProps extends FieldProps {
 	disabled?: boolean;
 	/** Id of the field or of the button, for a `<label htmlFor>` to point at it. */
 	id?: string;
+	/** The element that takes the focus, to call `focus()` on it: the `<input>` or, with `range`, the button. */
+	ref?: Ref<HTMLElement>;
 	/**
 	 * Horas disponibles («09:00», «09:30»…): una lista junto al calendario para elegir la hora del día elegido. Con ella,
 	 * Aplicar espera día y hora, y `onApply` recibe `start` con la hora puesta y `time`. No es para rangos.
@@ -175,6 +188,10 @@ const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const toCalendar = (d: Date) => new CalendarDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
 const toDate = (c: CalendarDate) => new Date(c.year, c.month - 1, c.day);
 const timeOf = (d: Date) => dateToIso(d, d.toTimeString().slice(0, 5)).slice(11);
+/** The date, if there is one: `new Date("")` is not. */
+const real = (d?: Date | null) => (d && !Number.isNaN(d.getTime()) ? d : null);
+const same = (a: Draft, b: Draft) =>
+	a.start?.getTime() === b.start?.getTime() && a.end?.getTime() === b.end?.getTime() && a.time === b.time;
 const sameDay = (a: Date | null, b: Date | null) => !!a && !!b && a.getTime() === b.getTime();
 // "lun" → "Lu", "sáb" → "Sá": las iniciales de dos letras de la guía
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -255,6 +272,7 @@ function DateInput({
 /** Fecha, con o sin hora, que se escribe o se elige en el calendario, o un rango con presets. */
 export function DatePicker({
 	range = false,
+	value,
 	defaultValue,
 	onApply,
 	presets,
@@ -268,6 +286,7 @@ export function DatePicker({
 	size = "md",
 	disabled,
 	id: givenId,
+	ref,
 	label: fieldLabel,
 	labelAside,
 	required,
@@ -313,13 +332,18 @@ export function DatePicker({
 	const letters = m.dateLetters;
 	const format =
 		order.parts.map((p) => letters[p]).join(order.separator) + (withTime ? `, ${letters.time}` : "");
-	const initialTime =
-		defaultValue?.time ?? (time && !times && defaultValue?.start ? timeOf(defaultValue.start) : null);
-	const initial: Draft = {
-		start: defaultValue?.start ? day(defaultValue.start) : null,
-		end: range && defaultValue?.end ? day(defaultValue.end) : null,
-		time: withTime ? initialTime : null,
+	const toDraft = (from?: DateRange): Draft => {
+		const start = real(from?.start);
+		const at = start && timeOf(start);
+		// With `times`, the hour of the date counts only if it is one of them
+		const own = at && (!times || times.includes(at)) ? at : null;
+		return {
+			start: start && day(start),
+			end: range ? real(from?.end) && day(from?.end as Date) : null,
+			time: withTime ? (from?.time ?? own) : null,
+		};
 	};
+	const initial = toDraft(value ?? defaultValue);
 	const [draft, setDraft] = useState<Draft>(initial);
 	const [applied, setApplied] = useState<Draft>(initial);
 	// Text being typed. Without it, a box shows its date
@@ -335,6 +359,20 @@ export function DatePicker({
 	const [missing, setMissing] = useState("");
 	const autoId = useId();
 	const id = givenId ?? autoId;
+	const element = () => fieldRef.current ?? triggerRef.current?.querySelector("button") ?? null;
+	useImperativeHandle(ref, element as () => HTMLElement);
+
+	/** Shows a date that did not come from the person, and forgets what was half written. */
+	const put = (next: Draft) => {
+		setFieldText(undefined);
+		setTouched({});
+		setTyped({});
+		setDraft(next);
+		setApplied(next);
+		setFocused(next.start ? toCalendar(next.start) : today);
+	};
+	// The app rules. What is being written stays while the app gives back what it was told
+	if (value !== undefined && !same(initial, applied)) put(initial);
 
 	const read = (text: string) => readDate(text, order, withTime);
 	/** What is wrong with a date, or `undefined`. */
@@ -395,22 +433,11 @@ export function DatePicker({
 		close();
 		notify(draft);
 	};
-	useFormReset(
-		() => fieldRef.current ?? triggerRef.current?.querySelector("button"),
-		() => {
-			setMissing("");
-			setFieldText(undefined);
-			setTouched({});
-			setTyped({});
-			setDraft(initial);
-			setApplied(initial);
-			setFocused(initial.start ? toCalendar(initial.start) : today);
-			const same = (["start", "end"] as const).every(
-				(k) => initial[k]?.getTime() === applied[k]?.getTime(),
-			);
-			if (!same || initial.time !== applied.time) notify(initial);
-		},
-	);
+	useFormReset(element, () => {
+		setMissing("");
+		put(initial);
+		if (value === undefined && !same(initial, applied)) notify(initial);
+	});
 	const choosePreset = (p: DatePickerPreset) => {
 		const start = day(p.start);
 		pick({ start, end: range ? day(p.end ?? p.start) : null, time: draft.time });
