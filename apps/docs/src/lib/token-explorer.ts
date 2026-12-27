@@ -3,6 +3,7 @@
 // esconde lo que no toca: elige la familia, filtra por nombre, valor o uso, anuncia el recuento y hace que la utilidad
 // de `TokenSwatch` se copie con el `CopyTooltip` de la página. Sin islas: 241 tokens no se hidratan.
 import { fold } from "./fold";
+import { slide } from "./toc";
 
 /** El recuento que se anuncia: «23 tokens de Texto», «1 de 23 tokens de Texto con «placeholder»». */
 export function tokenStatus(shown: number, total: number, family: string, term: string): string {
@@ -70,7 +71,10 @@ export function initTokenExplorer(): void {
 			f.tab?.addEventListener("click", (event) => {
 				// Sin JavaScript el enlace lleva a su familia; con él, la cambia sin mover la página
 				event.preventDefault();
+				const before = current?.tab;
 				current = f;
+				if (before && f.tab && before !== f.tab)
+					requestAnimationFrame(() => f.tab && slide(before, f.tab));
 				history.replaceState(null, "", f.tab?.hash);
 				apply();
 			});
