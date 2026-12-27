@@ -1,5 +1,13 @@
 # @jotis-me/assets
 
+## 0.23.0
+
+2026-12-27
+
+### Minor Changes
+
+- f795dae: Iter entra en la suite: `app="iter"` en `AppIcon`, con las letras `It` y el tono `rose`, y sus SVG y PNG en `dist/app-icons/`.
+
 ## 0.22.0
 
 2026-12-27
