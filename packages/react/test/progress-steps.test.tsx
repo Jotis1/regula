@@ -134,6 +134,23 @@ describe("ProgressSteps", () => {
 		expect(container.querySelector("ol")?.className).toContain("flex-col");
 	});
 
+	it("a jump goes step by step, and takes the same however many there are", () => {
+		const at = (current: number) => <ProgressSteps steps={STEPS} current={current} />;
+		const { rerender } = render(at(0));
+		const turns = () => {
+			const { style } = screen.getByRole("list");
+			const ms = (name: string) => Number.parseFloat(style.getPropertyValue(name));
+			const when = (from: string) => [0, 1, 2, 3].map((i) => Math.round(i * ms("--turn") + ms(from)));
+			return { each: Math.round(ms("--each")), line: when("--line"), mark: when("--mark") };
+		};
+		rerender(at(3));
+		// Three lines, one after another, and the mark of each step when the line before it is full
+		expect(turns()).toEqual({ each: 67, line: [0, 67, 133, 200], mark: [0, 67, 133, 200] });
+		rerender(at(1));
+		// Back: the line of the third step, then the one of the second; each mark when its line is empty
+		expect(turns()).toMatchObject({ each: 100, line: [200, 100, 0, -100], mark: [300, 200, 100, 0] });
+	});
+
 	it("text-line: una raya sobre cada texto, de marca hasta el actual y gris después, en fila o en columna", () => {
 		const { container, rerender } = render(<ProgressSteps steps={STEPS} current={1} type="text-line" />);
 		const bars = () => Array.from(container.querySelectorAll("li > span.h-1"));

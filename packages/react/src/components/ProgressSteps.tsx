@@ -2,6 +2,7 @@ import { Check } from "@untitledui/icons";
 import { type CSSProperties, type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
+import { SweepList } from "../internal/sweep-list.js";
 import { es } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
@@ -104,7 +105,8 @@ function Marker({
 			<span
 				aria-hidden="true"
 				className={cx(
-					"inline-flex motion-safe:transition-opacity motion-safe:duration-120",
+					"inline-flex motion-safe:transition-opacity motion-safe:duration-100",
+					MARK_TURN,
 					state === "pending" && "opacity-50",
 				)}
 			>
@@ -125,9 +127,8 @@ function Marker({
 			)}
 		>
 			{numbered ? (
-				state === "complete" ? null : (
-					index + 1
-				)
+				// Under the check too: going back, it is there when the check leaves
+				index + 1
 			) : (
 				<>
 					<span
@@ -139,7 +140,6 @@ function Marker({
 							OVER,
 							"bg-primary shadow-[inset_0_0_0_2px_var(--border-brand)]",
 							state === "pending" && HIDDEN,
-							state === "current" && "motion-safe:delay-160",
 						)}
 					>
 						<span
@@ -172,17 +172,19 @@ function Marker({
 	);
 }
 
-// The line is a background that grows over the grey one: it needs no other element. 180 ms, and the mark of the step it
-// leads to waits for it (STA-003).
-const GROW =
-	"bg-quaternary bg-no-repeat motion-safe:transition-[background-size] motion-safe:duration-180 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]";
+// When each one has its turn in a jump: `SweepList` gives the numbers
+const MARK_TURN = "motion-safe:delay-[calc(var(--i)*var(--turn)+var(--mark))]";
+const LINE_TURN = "motion-safe:delay-[calc(var(--i)*var(--turn)+var(--line))]";
+
+// The line is a background that grows over the grey one: it needs no other element. The mark of the step it leads to
+// waits for it.
+const GROW = `bg-quaternary bg-no-repeat motion-safe:transition-[background-size] motion-safe:duration-(--each) motion-safe:ease-linear ${LINE_TURN}`;
 const FILL = {
 	brand: `${GROW} bg-[linear-gradient(var(--bg-brand-solid),var(--bg-brand-solid))]`,
 	gray: `${GROW} bg-[linear-gradient(var(--fg-secondary),var(--fg-secondary))]`,
 };
 
-const OVER =
-	"absolute inset-0 flex items-center justify-center rounded-full motion-safe:transition-[opacity,scale] motion-safe:duration-120 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]";
+const OVER = `absolute inset-0 flex items-center justify-center rounded-full motion-safe:transition-[opacity,scale] motion-safe:duration-100 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] ${MARK_TURN}`;
 const HIDDEN = "scale-80 opacity-0";
 
 /** Color del texto de un paso: el actual en marca; los pendientes, atenuados salvo con el marcador `check`. */
@@ -319,7 +321,8 @@ export function ProgressSteps({
 	let list: ReactNode;
 	if (type === "text-line")
 		list = (
-			<ol
+			<SweepList
+				at={at}
 				aria-label={ariaLabel}
 				className={cx(
 					"m-0 flex list-none gap-4 p-0 font-body",
@@ -334,6 +337,7 @@ export function ProgressSteps({
 							// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
 							key={i}
 							aria-current={s === "current" ? "step" : undefined}
+							style={{ "--i": i } as CSSProperties}
 							className={cx("flex min-w-0 flex-col gap-2", !vertical && "flex-1")}
 						>
 							{interactive ? state(s) : null}
@@ -345,6 +349,8 @@ export function ProgressSteps({
 								<>
 									<span
 										aria-hidden="true"
+										// The line of a step is the one that leads to it, so its turn is the one before
+										style={{ "--i": i - 1 } as CSSProperties}
 										className={cx(
 											"block h-1 w-full",
 											FILL.brand,
@@ -358,7 +364,7 @@ export function ProgressSteps({
 						</li>
 					);
 				})}
-			</ol>
+			</SweepList>
 		);
 	else if (minimal)
 		list = (
@@ -370,7 +376,8 @@ export function ProgressSteps({
 				) : (
 					<span className="sr-only">{stepOf}</span>
 				)}
-				<ol
+				<SweepList
+					at={at}
 					aria-label={ariaLabel}
 					className={cx(
 						"m-0 flex list-none items-center p-0",
@@ -385,6 +392,7 @@ export function ProgressSteps({
 								// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
 								key={i}
 								aria-current={s === "current" ? "step" : undefined}
+								style={{ "--i": i } as CSSProperties}
 								className="flex items-center"
 							>
 								{interactive ? (
@@ -417,14 +425,15 @@ export function ProgressSteps({
 							</li>
 						);
 					})}
-				</ol>
+				</SweepList>
 			</div>
 		);
 	else {
 		// icons-centered e icons-text
 		const gap = sm ? "gap-3" : "gap-4";
 		list = (
-			<ol
+			<SweepList
+				at={at}
 				aria-label={ariaLabel}
 				className={cx(
 					"m-0 flex list-none p-0 font-body",
@@ -444,6 +453,7 @@ export function ProgressSteps({
 								// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
 								key={i}
 								aria-current={s === "current" ? "step" : undefined}
+								style={{ "--i": i } as CSSProperties}
 								className={cx("relative flex flex-col", !last && (sm ? "pb-6" : "pb-8"))}
 							>
 								{state(s)}
@@ -475,6 +485,7 @@ export function ProgressSteps({
 								// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
 								key={i}
 								aria-current={s === "current" ? "step" : undefined}
+								style={{ "--i": i } as CSSProperties}
 								className={cx("flex items-stretch", gap)}
 							>
 								<span className="flex flex-none flex-col items-center gap-1">
@@ -497,6 +508,7 @@ export function ProgressSteps({
 							// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
 							key={i}
 							aria-current={s === "current" ? "step" : undefined}
+							style={{ "--i": i } as CSSProperties}
 							className="relative flex min-w-0 flex-1 flex-col items-center gap-3 text-center"
 						>
 							{interactive ? state(s) : null}
@@ -525,7 +537,7 @@ export function ProgressSteps({
 						</li>
 					);
 				})}
-			</ol>
+			</SweepList>
 		);
 	}
 

@@ -18,7 +18,7 @@ astroNote: "Con `onChange` necesita una función: envuélvelo en un `.tsx` y ús
 
 **Color del texto.** El título va en `text-secondary` y el apoyo en `text-tertiary`; el actual, en `text-brand-secondary` y `text-brand-tertiary`. Con marcadores `number` o `featured`, los pendientes se atenúan a `text-quaternary`.
 
-**Movimiento.** Al avanzar, la línea se llena y entonces cambia la marca del paso. Al volver, se vacía. Son 280 ms como mucho, y nada con movimiento reducido.
+**Movimiento.** Al avanzar, la línea se llena y entonces cambia la marca del paso. Al volver, se vacía. Un salto va paso a paso y dura siempre 300 ms, sean los pasos que sean. Con movimiento reducido cambia al instante.
 
 **Accesibilidad.** Es una lista ordenada (`<ol>`). Cada paso empieza con su estado en texto solo para lectores («completo: », «actual: », «pendiente: ») y el actual lleva `aria-current="step"`. Los marcadores y las líneas son decorativos. En los tipos mínimos, que no enseñan los títulos, estos quedan para lectores junto al estado.
 

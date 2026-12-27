@@ -26,7 +26,7 @@ En `TreeView`, abrir y cerrar una carpeta SHALL desplegar y plegar sus hijos y g
 - **THEN** se pliega desde donde estaba, sin saltar
 
 ### Requirement: Línea de ProgressSteps que se llena
-En `ProgressSteps`, al avanzar, la línea SHALL llenarse antes de que cambie la marca del paso. Al volver, SHALL vaciarse.
+En `ProgressSteps`, al avanzar, la línea SHALL llenarse antes de que cambie la marca del paso. Al volver, SHALL vaciarse. Un salto de varios pasos SHALL ir paso a paso, y SHALL durar lo mismo sean los que sean.
 
 #### Scenario: Avanzar un paso
 - **WHEN** `current` pasa del segundo paso al tercero

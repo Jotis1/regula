@@ -551,6 +551,53 @@ test("steps: the line fills before the mark changes, and nothing else moves", as
 	}
 });
 
+test("steps: a jump goes line by line there and back, and ends at the same time", async ({ page }) => {
+	await open(page);
+	for (const type of ["icons-centered", "icons-text", "text-line", "minimal-connected"]) {
+		const box = page.locator(`[data-steps="${type}"]`);
+		await box.scrollIntoViewIfNeeded();
+		const jump = (n: number) =>
+			box.evaluate(async (el, at) => {
+				const lines = [...el.querySelectorAll('[class*="bg-size-"]')];
+				const full = () =>
+					lines.map((l) =>
+						Math.min(...getComputedStyle(l).backgroundSize.split(" ").map(Number.parseFloat)),
+					);
+				const seen = [full()];
+				el.querySelectorAll("button")[at]?.click();
+				const start = performance.now();
+				while (performance.now() - start < 360) {
+					await new Promise(requestAnimationFrame);
+					seen.push(full());
+				}
+				return seen;
+			}, n);
+		await box.getByRole("button").first().click();
+		await still(page);
+		const go = await jump(3);
+		for (const s of go)
+			for (let i = 1; i < s.length; i++)
+				if ((s[i] ?? 0) > 2) expect(s[i - 1], type).toBeGreaterThan(98);
+		expect(
+			go.at(-1)?.every((v) => v === 100),
+			type,
+		).toBe(true);
+		const back = await jump(0);
+		// The first bar of `text-line` is the one of the first step: it stays
+		const first = type === "text-line" ? 1 : 0;
+		for (const s of back)
+			for (let i = first; i < s.length - 1; i++)
+				if ((s[i] ?? 0) < 98) expect(s[i + 1], type).toBeLessThan(2);
+		expect(
+			back
+				.at(-1)
+				?.slice(first)
+				.every((v) => v === 0),
+			type,
+		).toBe(true);
+	}
+});
+
 test("spotlight: the frame is drawn from its corner, then the note, and leaves without moving anything", async ({
 	page,
 }) => {
