@@ -11,6 +11,38 @@ export const acciones: Record<string, Start> = {
 	ToggleButton: {
 		props: { iconLeading: "Star01" },
 		children: "Favorito",
+		// It is not in the Figma file, so its shortcuts are not in the generated ones
+		shortcuts: [
+			{ label: "Con texto", props: { iconLeading: "Star01", defaultSelected: true } },
+			{ label: "Solo icono", props: { iconOnly: "Star01", label: "Favorito", defaultSelected: true } },
+			{
+				label: "Barra de herramientas",
+				props: { hierarchy: "tertiary", iconOnly: "Bold01", label: "Negrita", defaultSelected: true },
+			},
+			{
+				label: "Me gusta",
+				props: { fill: "red", iconOnly: "Heart", label: "Me gusta", defaultSelected: true },
+			},
+			{
+				label: "Me gusta con contador",
+				props: {
+					fill: "red",
+					hierarchy: "tertiary",
+					iconLeading: "Heart",
+					label: "Me gusta, 128",
+					children: "128",
+					defaultSelected: true,
+				},
+			},
+			{
+				label: "Favorito",
+				props: { fill: "amber", iconOnly: "Star01", label: "Favorito", defaultSelected: true },
+			},
+			{
+				label: "Guardado",
+				props: { fill: "brand", iconOnly: "Bookmark", label: "Guardar", defaultSelected: true },
+			},
+		],
 		rules: [
 			{
 				when: { iconOnly: true },

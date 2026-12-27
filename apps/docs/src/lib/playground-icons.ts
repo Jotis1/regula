@@ -1,4 +1,4 @@
-// Los iconos que ofrece el selector de icono del ejemplo interactivo: los 82 que usan los componentes de la librería. No son
+// Los iconos que ofrece el selector de icono del ejemplo interactivo: los que usan los componentes de la librería. No son
 // los 1.181 de Untitled UI (cada página de componente cargaría el set entero); la galería de /icons/ los tiene todos.
 import type { IconComponent } from "@jotis-me/react";
 import {
@@ -13,6 +13,7 @@ import {
 	BarChart01,
 	Bell01,
 	Bold01,
+	Bookmark,
 	Calendar,
 	CalendarPlus01,
 	Check,
@@ -41,6 +42,7 @@ import {
 	Folder,
 	Globe01,
 	Grid01,
+	Heart,
 	HelpCircle,
 	HomeLine,
 	Image01,
@@ -104,6 +106,7 @@ export const PLAYGROUND_ICONS: Record<string, IconComponent> = {
 	BarChart01,
 	Bell01,
 	Bold01,
+	Bookmark,
 	Calendar,
 	CalendarPlus01,
 	Check,
@@ -132,6 +135,7 @@ export const PLAYGROUND_ICONS: Record<string, IconComponent> = {
 	Folder,
 	Globe01,
 	Grid01,
+	Heart,
 	HelpCircle,
 	HomeLine,
 	Image01,
