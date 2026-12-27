@@ -26,6 +26,8 @@ interface SocialButtonBase {
 	 * @default "md"
 	 */
 	size?: SocialButtonSize;
+	/** Shows a spinner in place of the logo and ignores the press meanwhile, without losing the focus. */
+	loading?: boolean;
 	/** Solo el logo; el texto queda para lectores. */
 	iconOnly?: boolean;
 	/** Texto en lugar del de por defecto («Entrar con Google»); con `iconOnly`, el nombre para lectores. */
@@ -42,17 +44,17 @@ type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "classN
 export type SocialButtonProps = SocialButtonBase & (AsButton | AsLink);
 
 // Fondos de marca del Figma (`Theme=Brand`), con su hover. Google va como `color`: su marca es el logo sobre blanco.
-// color-fijo: negro de Apple, X y Figma (Figma `Social button`, `base/black`), también en oscuro
-const BLACK = "bg-[#000000] not-disabled:hover:bg-[#000000]";
+// color-fijo: negro de Apple, X y Figma (Figma `Social button`, `base/black`), también en oscuro, y su hover más claro
+const BLACK = "bg-[#000000] not-disabled:not-aria-disabled:hover:bg-[#262626]";
 const BRAND: Record<SocialProvider, string | undefined> = {
 	google: undefined,
 	// color-fijo: azul de Facebook y su hover (Figma `Social button`), el mismo en los dos temas
-	facebook: "bg-[#1877F2] not-disabled:hover:bg-[#0C63D4]",
+	facebook: "bg-[#1877F2] not-disabled:not-aria-disabled:hover:bg-[#0C63D4]",
 	apple: BLACK,
 	x: BLACK,
 	figma: BLACK,
 	// color-fijo: rosa de Dribbble y su hover (Figma `Social button`), el mismo en los dos temas
-	dribbble: "bg-[#EA4C89] not-disabled:hover:bg-[#E62872]",
+	dribbble: "bg-[#EA4C89] not-disabled:not-aria-disabled:hover:bg-[#E62872]",
 };
 
 /**
@@ -84,7 +86,8 @@ export function SocialButton({
 		</span>
 	);
 	const classes = cx(
-		size === "md" ? "gap-1.5" : "gap-2",
+		// The spinner takes the size of the logo, so the button keeps its width
+		size === "md" ? "gap-1.5 [&>svg]:size-4" : "gap-2",
 		iconOnly && "p-3",
 		brand,
 		// El logo pone su color: el gris de los iconos del secundario no lo pisa
