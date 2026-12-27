@@ -12,13 +12,17 @@ describe("contraste WCAG", () => {
 
 	it("reproduce las excepciones que cita la guía", () => {
 		// GUIA.md, «Contraste»: warning 2,9:1 y success 3,2:1 sobre blanco; fg-quaternary 2,6:1 y 2,5:1;
-		// border-primary 1,5:1; text-placeholder 4,2:1 en oscuro
+		// border-primary 1,5:1
 		expect(contrast(colors["text-warning-primary"].light, bg.light)).toBe(2.9);
 		expect(contrast(colors["text-success-primary"].light, bg.light)).toBe(3.2);
 		expect(contrast(colors["fg-quaternary"].light, bg.light)).toBe(2.6);
 		expect(contrast(colors["fg-quaternary"].dark, bg.dark)).toBe(2.5);
 		expect(contrast(colors["border-primary"].light, bg.light)).toBe(1.5);
-		expect(contrast(colors["text-placeholder"].dark, bg.dark)).toBe(4.2);
+	});
+
+	it("the text of an empty field reads in both themes", () => {
+		for (const theme of ["light", "dark"] as const)
+			expect(contrast(colors["text-placeholder"][theme], bg[theme])).toBeGreaterThanOrEqual(4.5);
 	});
 
 	it("es simétrico y va de 1 a 21", () => {

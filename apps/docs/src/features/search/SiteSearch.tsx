@@ -109,8 +109,8 @@ export function SiteSearch() {
 	return (
 		<>
 			{/* Disparador con aspecto de campo (rg-search en reference/docs-design/lib/regula.css). El diseño le pone
-			    text-placeholder, pero es la etiqueta de un botón, no un placeholder, y en oscuro se queda en 4,2:1:
-			    text-quaternary es el mismo #737373 en claro y en oscuro pasa a 7,7:1. */}
+			    text-placeholder, pero es la etiqueta de un botón, no un placeholder: text-quaternary tiene los mismos
+			    valores. */}
 			<button
 				ref={trigger}
 				type="button"
