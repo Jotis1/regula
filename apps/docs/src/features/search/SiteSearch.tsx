@@ -132,6 +132,7 @@ export function SiteSearch() {
 					defaultQuery={seed}
 					onQueryChange={onQueryChange}
 					groups={groups}
+					shortcut={mac ? "⌘K" : "Ctrl K"}
 					placeholder="Busca páginas, componentes, tokens o iconos"
 					emptyText={
 						entries.length
