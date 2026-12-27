@@ -7,6 +7,17 @@
 - **WHEN** se envía un formulario con un `RadioGroup` con `label="Plan"`, `required` y nada elegido
 - **THEN** el formulario no se envía y el grupo se llama «Plan»
 
+### Requirement: El error no bloquea y lo que falta se dice
+Un `error` puesto por la app en `RadioGroup`, `Select`, `Autocomplete` o `NumberInput` SHALL verse y anunciarse, y no SHALL impedir enviar el formulario. Si están vacíos con `required`, el formulario no se envía y SHALL salir bajo el campo el mensaje del navegador, hasta que se rellenen.
+
+#### Scenario: Corregir y volver a enviar
+- **WHEN** un `Select` con `error="No disponible"` tiene otra opción elegida y se envía el formulario
+- **THEN** el formulario se envía
+
+#### Scenario: Falta por elegir
+- **WHEN** se envía un formulario con un `Select` con `required` y nada elegido
+- **THEN** el foco va al campo y debajo se lee por qué no se envía
+
 ### Requirement: Slider en un formulario
 `Slider` SHALL admitir `disabled` y `name`. Con `range` SHALL enviar dos campos con ese nombre, el mínimo y el máximo. Los lectores de pantalla SHALL decir el valor con el texto de `valueText` o, sin él, con el de `formatValue` cuando sea texto.
 
