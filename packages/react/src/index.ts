@@ -275,6 +275,7 @@ export {
 	type HeaderNavType,
 } from "./components/HeaderNav.js";
 export { HelpIcon, type HelpIconProps } from "./components/HelpIcon.js";
+export { Highlight, type HighlightProps } from "./components/Highlight.js";
 export { HoverCard, type HoverCardProps } from "./components/HoverCard.js";
 export { IconTile, type IconTileProps, type IconTileSize } from "./components/IconTile.js";
 export {
