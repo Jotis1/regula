@@ -6,6 +6,8 @@ const open = async (page: Page, which: "header" | "sidebar" | "public", width = 
 	await page.setViewportSize({ width, height: 700 });
 	await page.goto(`/visual/mobile-menu-test/?which=${which}`);
 	await hydrated(page.locator("astro-island"));
+	// The letter changes the width of the brand when it arrives
+	await page.evaluate(() => document.fonts.ready);
 };
 const menuOf = async (page: Page) => {
 	await page.getByRole("button", { name: "Abrir menú" }).click();
