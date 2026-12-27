@@ -26,4 +26,7 @@ it("styles every tag of a Markdown, with the tokens and with no weight of its ow
 	expect(nested.length).toBeGreaterThan(20);
 	expect(nested.filter((s) => !/^ {4}(:where\(|&:hover|@)/.test(s))).toEqual([]);
 	expect(prose).toContain("var(--text-primary)");
+	// The classes that `rehype-github-alerts` and `remark-github-blockquote-alert` write
+	for (const kind of ["tip", "important", "warning", "caution"])
+		expect(prose, kind).toContain(`.markdown-alert-${kind} > .markdown-alert-title > svg`);
 });

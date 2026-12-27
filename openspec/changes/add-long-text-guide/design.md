@@ -12,6 +12,8 @@
 
 **D6. El código y las tablas de `prose` son sencillos.** Para copiar código o para tablas con orden y selección están `CodeSnippet` y `Table`; la guía lo dice.
 
+**D7. Los avisos de GitHub, solo con CSS.** Los convertidores de Markdown más usados escriben las mismas clases (`markdown-alert` y `markdown-alert-<tipo>`), así que basta con darles estilo. El paquete no trae el convertidor: es del Markdown de cada app. El tipo lo dice el título, no solo el color.
+
 ## Riesgos
 
 - Que `prose` cambie un componente que esté dentro. La guía lo explica con `not-prose` y un test comprueba que un `Button` dentro de `not-prose` no cambia.
