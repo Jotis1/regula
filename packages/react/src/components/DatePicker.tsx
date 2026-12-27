@@ -887,7 +887,10 @@ export function DatePicker({
 							value={applied.start ? "1" : ""}
 							onChange={() => {}}
 							onInvalid={(e) => setMissing(e.currentTarget.validationMessage)}
-							onFocus={() => triggerRef.current?.querySelector("button")?.focus()}
+							// After the browser's own bubble: it closes when the field loses the focus
+							onFocus={() =>
+								setTimeout(() => triggerRef.current?.querySelector("button")?.focus())
+							}
 						/>
 					</>
 				) : null}
