@@ -31,3 +31,5 @@ La fecha es la del día en que se prepara la versión. Si tarda en fusionarse, e
 **D12. Nada se mueve al avanzar.** El comentario de `Spotlight` flota y puede tapar lo de al lado, que ya tendrá su turno. En un móvil la conversación se desplaza dentro de su caja, nunca la página.
 
 **D13. Las rayas que se llenan van en el paquete.** `PaginationDots` ya tenía las rayas. Avisa con `onFilled` y no pasa sola de página, porque quien la usa decide si sigue o se para al final.
+
+**D14. En pantallas estrechas no hay tarjetas de muestra.** Puestas en columna, nítidas y sin puntero, parecían controles para pulsar y alargaban la página. Las secciones de abajo ya enseñan componentes que sí responden.

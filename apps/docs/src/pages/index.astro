@@ -17,7 +17,6 @@ import { ArrowRight, Bell01, Calendar, Lock01, Plus, SearchLg, Zap } from "@unti
 import readme from "../../../../packages/react/README.md?raw";
 import { CodeSnippetIsland as CodeSnippet } from "../components/CodeSnippetIsland";
 import { BrandDemo } from "../components/home/BrandDemo";
-import { HomeColumn } from "../components/home/HomeColumn";
 import HomeIntro from "../components/home/HomeIntro.astro";
 import { HomeStage } from "../components/home/HomeStage";
 import { LiveDemo } from "../components/home/LiveDemo";
@@ -70,7 +69,7 @@ const sample =
 
 <Base title="Regula" wide>
 	<section aria-labelledby="hero-t" class="relative overflow-hidden shadow-[inset_0_-1px_0_var(--border-secondary)]">
-		{/* One or the other by width: each island downloads only its own components */}
+		{/* Only where it fits: a narrower screen does not download it */}
 		<div class="hidden xl:block"><HomeStage client:media="(min-width: 80rem)" /></div>
 		<Container
 			className="pointer-events-none relative flex flex-col items-center gap-6 py-12 text-center xl:h-200 xl:justify-center xl:py-0"
@@ -111,7 +110,6 @@ const sample =
 				}
 			</div>
 		</Container>
-		<Container className="pb-12 xl:hidden"><HomeColumn client:media="(max-width: 79.99rem)" /></Container>
 	</section>
 
 	<Container className="flex flex-col gap-16 pt-10 pb-20 lg:gap-28 lg:pt-16">

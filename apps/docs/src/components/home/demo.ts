@@ -1,5 +1,5 @@
 // The demo of the home hero: what each step of the loop changes. Pure, so the order and the result of every step are
-// tested without a browser; the islands (`HomeStage`, `HomeColumn`) only run it on a timer and paint the state.
+// tested without a browser; `HomeStage` only runs it on a timer and paints the state.
 
 export interface DemoState {
 	toggle: boolean;
@@ -57,8 +57,6 @@ export const STEPS: readonly StepId[] = [
 	"number",
 	"chart",
 ];
-/** The cards of the narrow layout, which has no pointer. */
-export const COLUMN_STEPS: readonly StepId[] = ["toggle", "slider", "number", "chart", "check"];
 
 /** The tab the pointer goes to next. */
 export const nextTab = (tab: string): string =>

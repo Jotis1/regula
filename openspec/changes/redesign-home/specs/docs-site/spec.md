@@ -27,6 +27,17 @@ La portada SHALL abrir con un titular centrado, una frase con las cifras reales 
 - **WHEN** se llega al final de la portada
 - **THEN** una línea dice que los nombres y las cifras del directo y de los gastos son inventados
 
+### Requirement: Portada en pantallas estrechas
+Por debajo del ancho en el que las tarjetas caben alrededor del titular, la primera pantalla de la portada SHALL llevar solo el titular, la frase, el campo de búsqueda y las búsquedas frecuentes, sin tarjetas ni puntero de muestra. El código de las tarjetas SHALL NOT descargarse.
+
+#### Scenario: Portada a 390 px
+- **WHEN** se abre la portada a 390 px de ancho
+- **THEN** no hay tarjetas ni puntero, la instalación asoma en la primera pantalla y la página no se desplaza en horizontal
+
+#### Scenario: Campo de búsqueda en un móvil
+- **WHEN** se toca el campo de búsqueda de la portada en un móvil
+- **THEN** se abre la búsqueda global y la página no se amplía
+
 ## ADDED Requirements
 
 ### Requirement: Aviso de versión en la portada

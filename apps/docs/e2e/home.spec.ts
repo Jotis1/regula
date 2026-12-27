@@ -380,17 +380,13 @@ test.describe("the stream", () => {
 		expect(await live(page).innerText()).toBe(before);
 	});
 
-	test("en móvil las tarjetas van bajo el buscador y sin puntero", async ({ page }) => {
+	test("on a phone the first screen is only the headline and the search", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.goto("/");
+		await expect(page.locator("main").getByRole("textbox", { name: "Buscar en Regula" })).toBeVisible();
 		await expect(page.locator("[data-home-stage]")).toBeHidden();
-		const column = page.locator("[data-home-column]");
-		await expect(column).toBeVisible();
-		await expect(column.locator("[data-tile]")).toHaveCount(5);
-		await expect(column.locator("[data-pointer]")).toHaveCount(0);
-		const field = page.locator("main").getByRole("textbox", { name: "Buscar en Regula" });
-		const [fieldBox, columnBox] = [await field.boundingBox(), await column.boundingBox()];
-		expect(columnBox?.y).toBeGreaterThan((fieldBox?.y ?? 0) + (fieldBox?.height ?? 0));
+		await expect(page.locator("[data-tile]:visible")).toHaveCount(0);
+		await expect(page.getByRole("heading", { name: "Instálalo en un minuto" })).toBeInViewport();
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 	});
 
