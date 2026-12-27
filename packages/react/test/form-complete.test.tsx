@@ -178,8 +178,81 @@ describe("ref", () => {
 it.each([
 	["Input", <Input key="i" label="Campo" error="Mal" />],
 	["RadioGroup", <RadioGroup key="r" label="Campo" error="Mal" options={PLANS} />],
+	["Select", <Select key="s" label="Campo" error="Mal" options={["Uno"]} />],
+	["Select searchable", <Select key="b" label="Campo" error="Mal" searchable options={["Uno"]} />],
+	["Autocomplete", <Autocomplete key="a" label="Campo" error="Mal" options={["Uno"]} />],
+	["NumberInput", <NumberInput key="n" label="Campo" error="Mal" />],
 	["MultiSelect", <MultiSelect key="m" label="Campo" error="Mal" options={["Uno"]} />],
 ])("%s: its error does not stop the form", (_, field) => {
 	render(<form aria-label="Alta">{field}</form>);
 	expect(form().checkValidity()).toBe(true);
+});
+
+describe("a required field that is empty", () => {
+	const send = () => {
+		let valid = true;
+		act(() => {
+			valid = form().checkValidity();
+		});
+		return valid;
+	};
+	const describedText = (field: HTMLElement) =>
+		(field.getAttribute("aria-describedby") ?? "")
+			.split(" ")
+			.map((id) => document.getElementById(id)?.textContent ?? "")
+			.join("");
+
+	it.each([
+		[
+			"Select",
+			<Select key="s" label="Campo" required placeholder="Elige" options={["Uno"]} />,
+			"button",
+			async () => {
+				await userEvent.click(screen.getByRole("button"));
+				await userEvent.click(screen.getByRole("option", { name: "Uno" }));
+			},
+		],
+		[
+			"Select searchable",
+			<Select key="b" label="Campo" required searchable options={["Uno"]} />,
+			"combobox",
+			() => userEvent.type(screen.getByRole("combobox"), "un{Enter}"),
+		],
+		[
+			"Autocomplete",
+			<Autocomplete key="a" label="Campo" required options={["Uno"]} />,
+			"combobox",
+			() => userEvent.type(screen.getByRole("combobox"), "otra cosa"),
+		],
+		[
+			"NumberInput",
+			<NumberInput key="n" label="Campo" required />,
+			"textbox",
+			async () => {
+				await userEvent.type(screen.getByRole("textbox"), "4");
+				await userEvent.tab();
+			},
+		],
+	] as const)("%s: says why the form is not sent, until it is filled in", async (_, node, role, fill) => {
+		render(<form aria-label="Alta">{node}</form>);
+		expect(describedText(screen.getByRole(role))).toBeFalsy();
+		expect(send()).toBe(false);
+		expect(describedText(screen.getByRole(role))).toBeTruthy();
+		await fill();
+		expect(describedText(screen.getByRole(role))).toBeFalsy();
+		expect(send()).toBe(true);
+	});
+
+	it.each(["combobox", "textbox"])("the error of the app is announced (%s)", (role) => {
+		render(
+			role === "combobox" ? (
+				<Autocomplete label="Campo" error="Mal" options={["Uno"]} />
+			) : (
+				<NumberInput label="Campo" error="Mal" />
+			),
+		);
+		const field = screen.getByRole(role);
+		expect(field.getAttribute("aria-invalid")).toBe("true");
+		expect(describedText(field)).toBe("Mal");
+	});
 });

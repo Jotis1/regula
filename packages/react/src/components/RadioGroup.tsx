@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentProps, type ReactNode, useId, useState } from "react";
+import { type ComponentProps, type ReactNode, useId } from "react";
 import { Radio as AriaRadio, RadioGroup as AriaRadioGroup } from "react-aria-components";
 import {
 	CHECK_ARIA,
@@ -14,6 +14,7 @@ import {
 import { cx } from "../internal/cx.js";
 import { describedBy, FieldLabel, FieldMessage, type FieldProps } from "../internal/field.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { useFieldError } from "../internal/use-field-error.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 
 export interface RadioGroupOption {
@@ -96,14 +97,12 @@ export function RadioGroup({
 	className,
 }: RadioGroupProps) {
 	const id = useId();
-	// React Aria silences what the browser says when the form is sent with nothing chosen: it goes under the group
-	const [missing, setMissing] = useState("");
-	const error = givenError || missing || undefined;
+	const { error, clearError, onInvalidCapture } = useFieldError(givenError, value);
 	const group = {
 		value,
 		defaultValue,
 		onChange: (next: string) => {
-			setMissing("");
+			clearError();
 			onChange?.(next);
 		},
 		name,
@@ -111,13 +110,8 @@ export function RadioGroup({
 		isRequired: required,
 		"aria-label": label ? undefined : ariaLabel,
 		"aria-labelledby": label ? `${id}-label` : undefined,
-		// Not with `isInvalid`: it would also stop the form until the app took its error away
 		render: (props: ComponentProps<"div">) => (
-			<div
-				{...props}
-				{...describedBy(id, { hint, error })}
-				onInvalidCapture={(e) => setMissing((e.target as HTMLInputElement).validationMessage)}
-			/>
+			<div {...props} {...describedBy(id, { hint, error })} onInvalidCapture={onInvalidCapture} />
 		),
 	};
 	// The label and the message go inside the group, so that an error that comes and goes does not mount it again

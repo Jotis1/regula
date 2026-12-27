@@ -5,6 +5,7 @@ import { type FieldProps, FieldShell, type FieldSize } from "../internal/field.j
 import type { IconProp } from "../internal/icon.js";
 import { OptionCombobox } from "../internal/option-combobox.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
+import { useFieldError } from "../internal/use-field-error.js";
 import { MultiSelect } from "./MultiSelect.js";
 
 export type { SelectOption };
@@ -90,6 +91,7 @@ export function Select(props: SelectProps) {
 	} = props;
 	const autoId = useId();
 	const id = givenId ?? autoId;
+	const shown = useFieldError(error, props.value);
 
 	if (props.type === "tags") {
 		return (
@@ -135,7 +137,7 @@ export function Select(props: SelectProps) {
 		form,
 		defaultOpen,
 	} = props;
-	const message = typeof error === "string" && error ? error : hint;
+	const message = typeof shown.error === "string" && shown.error ? shown.error : hint;
 	const shared = {
 		id,
 		name,
@@ -143,14 +145,17 @@ export function Select(props: SelectProps) {
 		defaultOpen,
 		value,
 		defaultValue,
-		onChange,
+		onChange: (next: string) => {
+			shown.clearError();
+			onChange?.(next);
+		},
 		options,
 		placeholder,
 		size,
 		icon,
 		disabled,
 		required,
-		invalid: Boolean(error),
+		invalid: Boolean(shown.error),
 		"aria-label": props["aria-label"],
 		"aria-labelledby": label ? `${id}-label` : undefined,
 		"aria-describedby": message ? `${id}-hint` : undefined,
@@ -162,9 +167,10 @@ export function Select(props: SelectProps) {
 			labelAside={labelAside}
 			required={required}
 			hint={hint}
-			error={error}
+			error={shown.error}
 			size={size}
 			className={className}
+			onInvalidCapture={shown.onInvalidCapture}
 		>
 			{searchable ? (
 				<OptionCombobox

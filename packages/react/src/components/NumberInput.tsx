@@ -13,6 +13,7 @@ import {
 	fieldSeparator,
 	nativeClasses,
 } from "../internal/field.js";
+import { useFieldError } from "../internal/use-field-error.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface NumberInputProps extends FieldProps {
@@ -72,7 +73,7 @@ export function NumberInput({
 	labelAside,
 	required,
 	hint,
-	error,
+	error: givenError,
 	value,
 	defaultValue,
 	onChange,
@@ -96,6 +97,7 @@ export function NumberInput({
 	const incrementLabel = incrementLabelProp ?? m.increment;
 	const autoId = useId();
 	const id = givenId ?? autoId;
+	const { error, clearError, onInvalidCapture } = useFieldError(givenError, value);
 	const message = typeof error === "string" && error ? error : hint;
 	const vertical = orientation === "vertical";
 	return (
@@ -108,19 +110,22 @@ export function NumberInput({
 			error={error}
 			size={size}
 			className={className}
+			onInvalidCapture={onInvalidCapture}
 		>
 			<I18nProvider locale={m.locale}>
 				<NumberField
 					value={value}
 					defaultValue={defaultValue}
-					onChange={onChange}
+					onChange={(next) => {
+						clearError();
+						onChange?.(next);
+					}}
 					minValue={min}
 					maxValue={max}
 					step={step}
 					formatOptions={formatOptions}
 					isDisabled={disabled}
 					isRequired={required}
-					isInvalid={!!error}
 					name={name}
 					id={id}
 					aria-labelledby={label ? `${id}-label` : undefined}
@@ -153,6 +158,7 @@ export function NumberInput({
 							<AriaInput
 								ref={ref}
 								placeholder={placeholder}
+								aria-invalid={error ? true : undefined}
 								aria-describedby={message ? `${id}-hint` : ""}
 								className={nativeClasses(size)}
 							/>

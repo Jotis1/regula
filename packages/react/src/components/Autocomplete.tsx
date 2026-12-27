@@ -17,6 +17,7 @@ import { Floating } from "../internal/floating.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { type Option, OptionBody, type SelectOption, toOption } from "../internal/option-select.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { useFieldError } from "../internal/use-field-error.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface AutocompleteProps extends FieldProps {
@@ -98,7 +99,7 @@ export function Autocomplete({
 	labelAside,
 	required,
 	hint,
-	error,
+	error: givenError,
 	ref,
 }: AutocompleteProps) {
 	const m = useMessages();
@@ -107,6 +108,7 @@ export function Autocomplete({
 	const input = useRef<HTMLInputElement>(null);
 	useImperativeHandle(ref, () => input.current as HTMLInputElement, []);
 	const [text, setText] = useControllable(value, defaultValue, onChange);
+	const { error, onInvalidCapture } = useFieldError(givenError, text);
 	// The address asked about, so that the question goes away when it changes
 	const [asked, setAsked] = useState<string | null>(null);
 	const { contains } = useFilter({ sensitivity: "base" });
@@ -130,6 +132,7 @@ export function Autocomplete({
 			error={error}
 			size={size}
 			className={className}
+			onInvalidCapture={onInvalidCapture}
 		>
 			<ComboBox
 				inputValue={text}
@@ -147,7 +150,6 @@ export function Autocomplete({
 				name={name}
 				isDisabled={disabled}
 				isRequired={required}
-				isInvalid={!!error}
 				aria-label={label ? undefined : ariaLabel}
 				aria-labelledby={label ? `${id}-label` : undefined}
 				aria-describedby={describe(id, { hint, error })["aria-describedby"]}
@@ -162,6 +164,7 @@ export function Autocomplete({
 						ref={input}
 						id={id}
 						type={type}
+						aria-invalid={error ? true : undefined}
 						autoComplete={autoComplete ?? (email ? "email" : "off")}
 						placeholder={placeholder}
 						className={nativeClasses(size)}

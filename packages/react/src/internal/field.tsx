@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { FormEventHandler, ReactNode } from "react";
 import { cx } from "./cx.js";
 
 export type FieldSize = "sm" | "md" | "lg";
@@ -78,6 +78,7 @@ interface FieldShellProps extends FieldProps {
 	id: string;
 	size?: FieldSize;
 	className?: string;
+	onInvalidCapture?: FormEventHandler;
 	children: ReactNode;
 }
 
@@ -150,10 +151,14 @@ export function FieldShell({
 	size = "md",
 	className,
 	labelAside,
+	onInvalidCapture,
 	children,
 }: FieldShellProps) {
 	return (
-		<div className={cx("flex min-w-0 flex-col gap-1.5 font-body", className)}>
+		<div
+			className={cx("flex min-w-0 flex-col gap-1.5 font-body", className)}
+			onInvalidCapture={onInvalidCapture}
+		>
 			<FieldLabel id={id} label={label} required={required} error={error} labelAside={labelAside} />
 			{children}
 			<FieldMessage id={id} hint={hint} error={error} size={size} />

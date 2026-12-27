@@ -396,7 +396,7 @@ describe("Select", () => {
 	it("error marcado, pista enlazada, chevron e icono", () => {
 		render(<Select label="Categoría" icon={SearchLg} options={["Hogar"]} error="Elige una categoría." />);
 		const select = screen.getByRole("button", { name: /Categoría/ });
-		expect(select.closest("[data-invalid]")).not.toBeNull();
+		expect(select.className).toContain("--border-error");
 		expect(description(select).trim()).toBe("Elige una categoría.");
 		expect(select.querySelectorAll("svg")).toHaveLength(2);
 	});

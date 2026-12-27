@@ -157,7 +157,6 @@ export function OptionSelect({
 			autoComplete={autoComplete}
 			isDisabled={disabled}
 			isRequired={required}
-			isInvalid={invalid}
 			defaultOpen={defaultOpen}
 			aria-label={ariaLabel}
 			aria-labelledby={labelledBy}

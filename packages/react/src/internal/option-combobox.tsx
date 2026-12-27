@@ -114,7 +114,6 @@ export function OptionCombobox({
 			form={form}
 			isDisabled={disabled}
 			isRequired={required}
-			isInvalid={invalid}
 			aria-label={ariaLabel}
 			aria-labelledby={labelledBy}
 			aria-describedby={describedBy}
@@ -133,7 +132,13 @@ export function OptionCombobox({
 				{icon ? (
 					<span className="inline-flex flex-none text-fg-quaternary">{iconSlot(icon, 20)}</span>
 				) : null}
-				<Input ref={ref} id={id} placeholder={placeholder} className={nativeClasses(size)} />
+				<Input
+					ref={ref}
+					id={id}
+					aria-invalid={invalid || undefined}
+					placeholder={placeholder}
+					className={nativeClasses(size)}
+				/>
 				<AriaButton
 					// El chevron abre y cierra la lista con el ratón; el teclado ya la maneja el campo
 					excludeFromTabOrder
