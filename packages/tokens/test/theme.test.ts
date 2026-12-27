@@ -94,4 +94,15 @@ describe("theme.css con Tailwind v4", () => {
 		expect(selector).toContain(":where(.dark-mode, .dark-mode *)");
 		expect(selector).toContain(":not(:where(.light-mode, .light-mode *))");
 	});
+
+	it("gives the page its base styles, under any class of the app", () => {
+		const css = build(["subpixel-antialiased", "accent-current"]);
+		const before = css.slice(0, css.lastIndexOf("::selection"));
+		const html = before.slice(before.lastIndexOf("html {"));
+		expect(html).toContain("font-family: var(--font-body)");
+		expect(html).toContain("accent-color: var(--bg-brand-solid)");
+		expect(html).toContain("-webkit-font-smoothing: antialiased");
+		expect(html).toContain("-moz-osx-font-smoothing: grayscale");
+		expect(rule(css, "subpixel-antialiased")).toContain("-webkit-font-smoothing: auto");
+	});
 });

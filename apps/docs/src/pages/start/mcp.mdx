@@ -13,6 +13,17 @@ import { toolTerms } from "../../features/mcp/guide";
 
 export const components = MDX;
 
+{/* The code with tabs goes here: inside a prop, MDX takes the first one of each line away */}
+
+export const MCP_CONFIG = `{
+	"mcpServers": {
+		"regula": {
+			"type": "http",
+			"url": "https://regula.jotis.me/mcp"
+		}
+	}
+}`;
+
 Regula tiene un servidor MCP remoto en `https://regula.jotis.me/mcp`. Es solo de consulta: no escribe nada, no pide cuenta ni clave y no llama a otros servicios. Responde con lo mismo que publica esta web, así que una norma, una prop o un token son los de la guía y no una copia.
 
 ## Conectar desde Claude Code
@@ -25,16 +36,7 @@ Después, `/mcp` dentro de Claude Code enseña `regula` entre los servidores con
 
 Cualquier cliente que hable Streamable HTTP se conecta con la URL. Si se configura con un JSON, este es el formato de `.mcp.json` de Claude Code; en otros clientes cambia el nombre de las claves.
 
-<Code
-	code={`{
-	"mcpServers": {
-		"regula": {
-			"type": "http",
-			"url": "https://regula.jotis.me/mcp"
-		}
-	}
-}`}
-/>
+<Code code={MCP_CONFIG} />
 
 ## Herramientas
 

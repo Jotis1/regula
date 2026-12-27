@@ -278,3 +278,40 @@ rules:
       verification:
           kind: ci
           check: Normas de desarrollo
+
+    - id: STK-008
+      title: Toda app que usa Regula empieza con la misma base
+      level: must
+      appliesTo: app
+      statement: >-
+          Una app que usa Regula pone cuatro cosas: los dos `@import` (Tailwind y `@jotis-me/react/styles.css`) en su hoja
+          principal, su idioma en `<html>` (LOC-001), `ThemeScript` en el `<head>` con una `storageKey` propia, y `SkipLink`
+          al principio del `<body>` (ACC-003). La letra, el color del texto, el fondo, el color de la selección, el suavizado
+          de letra y el color de los controles nativos ya vienen con los estilos, así que no se repiten en el `<body>`.
+      rationale: >-
+          Lo que cada app copia a mano acaba siendo distinto en cada una, y lo que falta no se nota hasta que alguien lo ve en
+          otro aparato: sin suavizado, la letra sale más gruesa en Mac, y sin `ThemeScript` el modo oscuro parpadea al cargar.
+      examples:
+          good:
+              - caption: El layout de una app de Next.js, con lo que pone la app y nada más
+                lang: tsx
+                code: |-
+                    <html lang="es" suppressHydrationWarning>
+                        <head>
+                            <ThemeScript storageKey="mi-app-theme" />
+                        </head>
+                        <body>
+                            <SkipLink />
+                            <main id="contenido">{children}</main>
+                        </body>
+                    </html>
+          bad:
+              - caption: Repite lo que ya viene con los estilos y olvida el tema y el enlace de salto
+                lang: tsx
+                code: |-
+                    <html lang="es">
+                        <body className="bg-primary font-body text-primary antialiased">{children}</body>
+                    </html>
+      verification:
+          kind: review
+          review: Que el layout de la app lleve las cuatro cosas y no repita en el `<body>` lo que viene con los estilos.

@@ -12,7 +12,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 			<head>
 				<ThemeScript storageKey="ejemplo-theme" />
 			</head>
-			<body className="bg-primary p-8 text-primary antialiased">
+			<body className="p-8">
 				<SkipLink />
 				{children}
 			</body>

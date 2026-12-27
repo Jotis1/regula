@@ -10,6 +10,79 @@ import { MDX } from "../../components/mdx";
 
 export const components = MDX;
 
+{/* The code with tabs goes here: inside a prop, MDX takes the first one of each line away */}
+
+export const NEXT_LAYOUT = `import { SkipLink } from "@jotis-me/react";
+import { ThemeScript } from "@jotis-me/react/theme";
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export const metadata = { title: "Mi app" };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+	return (
+		<html lang="es" suppressHydrationWarning>
+			<head>
+				<ThemeScript storageKey="mi-app-theme" />
+			</head>
+			<body>
+				<SkipLink />
+				<main id="contenido">{children}</main>
+			</body>
+		</html>
+	);
+}`;
+
+export const ASTRO_LAYOUT = `---
+import "../styles/global.css";
+import { SkipLink } from "@jotis-me/react";
+import { ThemeScript } from "@jotis-me/react/theme";
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<ThemeScript storageKey="mi-app-theme" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<SkipLink />
+		<main id="contenido"><slot /></main>
+	</body>
+</html>`;
+
+export const THEME_HEAD = `import { ThemeScript } from "@jotis-me/react/theme";
+
+<html lang="es" suppressHydrationWarning>
+	<head>
+		<ThemeScript storageKey="mi-app-theme" />
+	</head>
+	…
+</html>`;
+
+export const THEME_PICKER = `import { ButtonGroup } from "@jotis-me/react";
+import { type ThemeChoice, useTheme } from "@jotis-me/react/theme";
+
+export function ThemePicker() {
+	const [theme, setTheme] = useTheme();
+	return (
+		<ButtonGroup
+			aria-label="Tema"
+			value={theme}
+			onChange={(v) => setTheme(v as ThemeChoice)}
+			items={[
+				{ value: "system", label: "Sistema" },
+				{ value: "light", label: "Claro" },
+				{ value: "dark", label: "Oscuro" },
+			]}
+		/>
+	);
+}`;
+
 Tres paquetes, todos en npm: `@jotis-me/tokens` (colores, tipografía, espaciado y fuentes), `@jotis-me/react` (los componentes y el icono de app) y `@jotis-me/assets` (logos, iconos de pago, cursores, trazos a mano y los ficheros de favicon y PWA de cada app, que solo instalas si los usas). Con instalar `@jotis-me/react` llega `@jotis-me/tokens`, y con él los iconos de línea de `@untitledui/icons`.
 
 ## Next.js (App Router)
@@ -41,45 +114,31 @@ En la hoja principal, lo mismo que en Next:
 
 Sin directiva, un componente se pinta en el servidor y no envía JavaScript. Los interactivos necesitan una directiva `client:*` (`client:load`, `client:visible`…). Las props que son funciones (`onChange`, `render`) no pueden cruzar de una página `.astro` a una isla: envuelve el componente en un fichero `.tsx` y pásale ahí la función.
 
+## Lo que pone tu app
+
+Con los estilos importados ya tienes la letra, el color del texto, el fondo, el color de la selección, el suavizado de letra y el color de los controles nativos. No los repitas en el `<body>`. Si quieres cambiar alguno, manda la clase que pongas tú.
+
+Lo que depende de tu app va en su layout: el idioma, `ThemeScript` para el modo oscuro y `SkipLink` para saltar al contenido con el teclado. Es la norma [`STK-008`](/standards/stack/#stk-008).
+
+En Next.js, `app/layout.tsx`:
+
+<Code code={NEXT_LAYOUT} />
+
+En Astro, `src/layouts/Layout.astro`:
+
+<Code code={ASTRO_LAYOUT} />
+
 ## Modo oscuro
 
 El tema lo pone la clase `dark-mode` en `<html>`. `@jotis-me/react/theme` la pone por ti: `ThemeScript` va en el `<head>` y aplica lo elegido antes de pintar, así que no hay parpadeo. Sin nada elegido, sigue al sistema.
 
-<Code
-	code={`import { ThemeScript } from "@jotis-me/react/theme";
-
-<html lang="es" suppressHydrationWarning>
-	<head>
-		<ThemeScript storageKey="mi-app-theme" />
-	</head>
-	…
-</html>`}
-/>
+<Code code={THEME_HEAD} />
 
 `suppressHydrationWarning` es de Next: avisa a React de que la clase de `<html>` cambia antes de que llegue. En Astro no hace falta.
 
 Para elegir, `useTheme` da lo elegido y cómo cambiarlo, y lo recuerda en ese navegador:
 
-<Code
-	code={`import { ButtonGroup } from "@jotis-me/react";
-import { type ThemeChoice, useTheme } from "@jotis-me/react/theme";
-
-export function ThemePicker() {
-	const [theme, setTheme] = useTheme();
-	return (
-		<ButtonGroup
-			aria-label="Tema"
-			value={theme}
-			onChange={(v) => setTheme(v as ThemeChoice)}
-			items={[
-				{ value: "system", label: "Sistema" },
-				{ value: "light", label: "Claro" },
-				{ value: "dark", label: "Oscuro" },
-			]}
-		/>
-	);
-}`}
-/>
+<Code code={THEME_PICKER} />
 
 Con una política de seguridad de contenido, pasa su `nonce` a `ThemeScript`. Si permites los scripts por su hash, `themeScript("mi-app-theme")` da el texto exacto.
 
