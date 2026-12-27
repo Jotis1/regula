@@ -453,7 +453,12 @@ export function ProgressSteps({
 								// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
 								key={i}
 								aria-current={s === "current" ? "step" : undefined}
-								style={{ "--i": i } as CSSProperties}
+								style={
+									{
+										"--i": i,
+										minHeight: markHeight + (last ? 0 : sm ? 24 : 32),
+									} as CSSProperties
+								}
 								className={cx("relative flex flex-col", !last && (sm ? "pb-6" : "pb-8"))}
 							>
 								{state(s)}
@@ -461,13 +466,25 @@ export function ProgressSteps({
 									i,
 									step,
 									s,
-									cx("flex items-start", gap),
+									cx("group flex items-start focus-visible:shadow-none", gap),
 									<>
-										{mark}
+										{/* It takes no height: the button is as tall as its title, and the description comes right
+										    after. The focus ring goes around the mark. */}
+										<span className="h-0 flex-none">
+											<span
+												className={cx(
+													"flex group-focus-visible:shadow-focus-ring",
+													kind === "featured" ? "rounded-lg" : "rounded-full",
+												)}
+											>
+												{mark}
+											</span>
+										</span>
 										<span className="min-w-0 pt-0.5">{text(step, s, i)}</span>
 									</>,
 									"",
-									{ paddingInlineStart: markHeight + (sm ? 12 : 16) },
+									// A margin and not a padding: over the mark it would take its clicks
+									{ marginInlineStart: markHeight + (sm ? 12 : 16) },
 								)}
 								{last ? null : (
 									<span
@@ -476,7 +493,7 @@ export function ProgressSteps({
 										style={{ top: markHeight + 4, bottom: 0, left: markHeight / 2 - 1 }}
 									/>
 								)}
-								{live(i, { paddingInlineStart: markHeight + (sm ? 12 : 16) })}
+								{live(i, { marginInlineStart: markHeight + (sm ? 12 : 16) })}
 							</li>
 						);
 					if (vertical)
