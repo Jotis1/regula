@@ -1324,3 +1324,17 @@ El área de iconografía SHALL fijar con nivel DEBE que el tamaño de un icono s
 #### Scenario: Logo de plataforma
 - **WHEN** una pieza del directo lleva el logo de YouTube en rojo
 - **THEN** incumple `CMP-013`
+
+### Requirement: Cuándo va cada control que se marca
+`CMP-008` SHALL decir que un ajuste que se aplica al momento va en `Toggle`, una herramienta que se activa y se desactiva en `ToggleButton`, y una elección entre pocas vistas en `ButtonGroup`.
+
+#### Scenario: Consulta de la norma
+- **WHEN** se pide `CMP-008`
+- **THEN** nombra los tres controles y cuándo va cada uno
+
+### Requirement: Un campo ayuda antes de que haya un error
+La guía SHALL incluir `CMP-016`, con nivel DEBERÍA: un campo da a elegir cuando las opciones se conocen, sugiere cuando no, acepta el dato se escriba como se escriba y dice los límites antes. SHALL decir que una sugerencia nunca cambia lo escrito sin permiso.
+
+#### Scenario: Consulta de la norma
+- **WHEN** se pide `CMP-016` en la web o en el MCP
+- **THEN** trae el principio, un ejemplo bueno y uno malo, y cita `Autocomplete`

@@ -2172,3 +2172,140 @@ La librería SHALL exportar `sevenTvEmotes`, que convierte un conjunto de emotes
 #### Scenario: Escena de siempre
 - **WHEN** se pinta `StreamScene` sin contenido al lado y sin datos
 - **THEN** se ve centrada y con el pie del canal
+
+### Requirement: Popover
+La librería SHALL exportar `Popover`, un panel con contenido libre que se abre al pulsar su botón. SHALL cerrarse con Escape y al pulsar fuera, devolver el foco al botón y tener nombre accesible.
+
+#### Scenario: Abrir y cerrar con el teclado
+- **WHEN** se pulsa Intro sobre el botón y después Escape
+- **THEN** el panel se abre con el foco dentro, se cierra y el foco vuelve al botón
+
+#### Scenario: Sin sitio debajo
+- **WHEN** el botón está al final de la ventana
+- **THEN** el panel sale por el otro lado y no se corta
+
+### Requirement: HoverCard
+La librería SHALL exportar `HoverCard`, una tarjeta que se abre al pasar por encima de su elemento o al enfocarlo. SHALL seguir abierta mientras el ratón esté en el elemento o en la tarjeta, y SHALL cerrarse con Escape.
+
+#### Scenario: Llevar el ratón a la tarjeta
+- **WHEN** la tarjeta está abierta y el ratón pasa del elemento a ella
+- **THEN** no se cierra, y lo de dentro se puede pulsar
+
+#### Scenario: Pasar de largo
+- **WHEN** el ratón cruza el elemento sin pararse
+- **THEN** la tarjeta no se abre
+
+#### Scenario: Pantalla táctil
+- **WHEN** se toca un enlace con `HoverCard`
+- **THEN** se sigue el enlace y no se abre ninguna tarjeta
+
+### Requirement: Botón que se queda pulsado
+La librería SHALL exportar `ToggleButton`, un botón con dos estados que SHALL decir con `aria-pressed`. Con solo icono SHALL exigir un nombre accesible, y ese nombre SHALL NOT cambiar al pulsarlo.
+
+#### Scenario: Pulsar dos veces
+- **WHEN** se pulsa dos veces un `ToggleButton` sin controlar
+- **THEN** queda marcado y luego sin marcar, y `onChange` recibe `true` y `false`
+
+### Requirement: Grupo de botones con varias opciones
+`ButtonGroup` SHALL admitir `selection="multiple"`, con una lista de valores. Sin esa prop SHALL seguir eligiendo una sola opción.
+
+#### Scenario: Negrita y cursiva
+- **WHEN** en un grupo múltiple se marcan «Negrita» y «Cursiva»
+- **THEN** las dos llevan `aria-pressed="true"` y `onChange` recibe las dos
+
+#### Scenario: El grupo de siempre
+- **WHEN** se usa `ButtonGroup` sin `selection`
+- **THEN** elegir una opción quita la anterior y `onChange` recibe un texto
+
+### Requirement: Grupo de campos
+La librería SHALL exportar `FieldGroup`, que une varios campos bajo un título. El título, la pista y el error SHALL llegar a un lector de pantalla como los del grupo.
+
+#### Scenario: Días de la semana
+- **WHEN** siete casillas van en un `FieldGroup` con `label="Días"` y `error="Elige al menos uno"`
+- **THEN** el grupo se llama «Días» y el error se anuncia con él
+
+#### Scenario: Grupo desactivado
+- **WHEN** el grupo lleva `disabled`
+- **THEN** ninguno de sus campos se puede usar ni se envía
+
+### Requirement: Lista de datos
+La librería SHALL exportar `DataList`, una lista de pares de nombre y valor. SHALL adaptarse al ancho de su hueco sin cortar ningún valor.
+
+#### Scenario: Hueco estrecho
+- **WHEN** se pinta con `layout="row"` en 280 px y un valor largo
+- **THEN** el valor va debajo de su nombre y se lee entero
+
+#### Scenario: Valor vacío
+- **WHEN** un valor es `null` o un texto vacío
+- **THEN** se lee «Sin dato»
+
+### Requirement: Nivel del título de EmptyState
+`EmptyState` SHALL admitir `headingLevel`, de 1 a 6 y 3 por defecto, que cambia la etiqueta del título y no su aspecto.
+
+#### Scenario: Página de error
+- **WHEN** se usa `EmptyState` con `headingLevel={1}`
+- **THEN** su título es el `<h1>` de la página y se ve igual que antes
+
+### Requirement: Campo con sugerencias
+La librería SHALL exportar `Autocomplete`, un campo que enseña sugerencias mientras se escribe y SHALL admitir también un valor que no esté entre ellas. SHALL manejarse entero con el teclado y anunciar cuántas sugerencias hay.
+
+#### Scenario: Elegir con el teclado
+- **WHEN** se escribe «mad», se baja a «Madrid» y se pulsa Intro
+- **THEN** el campo vale «Madrid», la lista se cierra y el formulario no se envía
+
+#### Scenario: Valor libre
+- **WHEN** se escribe algo que no está en `options` y se sale del campo
+- **THEN** el valor se conserva y se envía tal cual
+
+#### Scenario: Sin tilde
+- **WHEN** se escribe «malaga» y hay una opción «Málaga»
+- **THEN** «Málaga» aparece entre las sugerencias
+
+### Requirement: Correo con ayuda
+`Autocomplete` con `type="email"` SHALL sugerir dominios tras la arroba y SHALL preguntar por el dominio conocido cuando el escrito se le parece mucho. SHALL NOT cambiar el valor sin que la persona lo acepte ni impedir el envío.
+
+#### Scenario: Completar
+- **WHEN** se escribe «ana@gm»
+- **THEN** la primera sugerencia es «ana@gmail.com»
+
+#### Scenario: Dominio mal escrito
+- **WHEN** se escribe «ana@gmai.com» y se sale del campo
+- **THEN** aparece «¿Querías decir ana@gmail.com?», el valor sigue siendo «ana@gmai.com» y al aceptar pasa a «ana@gmail.com»
+
+#### Scenario: Dominio propio
+- **WHEN** se escribe «hola@jotis.me» y se sale del campo
+- **THEN** no aparece ninguna pregunta
+
+### Requirement: Visor de imágenes
+La librería SHALL exportar `ImageViewer`, que enseña una o varias imágenes a pantalla completa. SHALL manejarse con teclado, ratón y dedo, y SHALL devolver el foco al cerrarse.
+
+#### Scenario: Pasar con el teclado
+- **WHEN** se abre en la primera de tres imágenes y se pulsa la flecha derecha
+- **THEN** se ve la segunda y se anuncia «2 de 3»
+
+#### Scenario: Ampliar
+- **WHEN** se pulsa sobre una imagen más grande que la ventana
+- **THEN** se ve a su tamaño real y se puede arrastrar hasta cada borde
+
+#### Scenario: Una sola imagen
+- **WHEN** `images` trae una sola
+- **THEN** no hay flechas ni contador
+
+#### Scenario: Imagen que no carga
+- **WHEN** la dirección de una imagen no responde
+- **THEN** se lee su `alt` con un aviso, y se puede pasar a las demás y cerrar
+
+### Requirement: Código QR
+La librería SHALL exportar `QRCode`, que pinta un código QR en SVG a partir de un texto. SHALL ser negro sobre blanco con su margen en los dos temas, llevar un nombre accesible y generarse sin pedir nada a ningún servidor.
+
+#### Scenario: Se lee
+- **WHEN** se pinta `QRCode` con un enlace, en claro y en oscuro
+- **THEN** un lector devuelve ese mismo enlace en los dos casos
+
+#### Scenario: Con icono
+- **WHEN** lleva `icon`
+- **THEN** un lector devuelve el mismo texto
+
+#### Scenario: Texto demasiado largo
+- **WHEN** `value` no cabe en un QR
+- **THEN** se ve un aviso en su sitio y el resto de la página sigue funcionando
