@@ -724,5 +724,10 @@ export const appicon = {
 			letters: "Sc",
 			hue: "lime",
 		},
+		iter: {
+			name: "Iter",
+			letters: "It",
+			hue: "rose",
+		},
 	},
 };
