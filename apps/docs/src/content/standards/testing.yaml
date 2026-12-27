@@ -216,7 +216,7 @@ rules:
           el estado de pulsado dura distinto que con el ratón.
       examples:
           good:
-              - caption: Se guarda el alto de cada fotograma y se mira que ningún paso sea un salto
+              - caption: Se guarda el alto de cada fotograma y se mira que el último paso no sea un salto
                 lang: ts
                 code: |-
                     const heights = await panel.evaluate(async (el) => {
