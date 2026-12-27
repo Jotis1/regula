@@ -462,6 +462,192 @@ test("data: bars, arcs and figures go to the new value; the reader has it at onc
 	expect(seen.read.map((t) => t.replace(/\s/g, " "))).toEqual(["1.246,35 €"]);
 });
 
+test("pagination dots: the mark travels in the same time to any page, and stops on it", async ({ page }) => {
+	await open(page);
+	for (const name of ["dot md", "dot lg", "line md", "line lg"]) {
+		const group = page.getByRole("group", { name, exact: true });
+		await group.scrollIntoViewIfNeeded();
+		for (const n of [8, 3]) {
+			const target = group.getByRole("button").nth(n - 1);
+			const rec = await record(page, `[aria-label="${name}"] [data-mark]`, () => target.click());
+			expect(jumps(rec), name).toEqual([]);
+			expect(steps(rec, "x"), name).toBeGreaterThan(1);
+			const mark = await group.locator("[data-mark]").boundingBox();
+			expect(mark, name).toEqual((await centre(target)).box);
+		}
+	}
+});
+
+test("pagination dots that fill: a jump goes over the lines one after another, from where the first one was", async ({
+	page,
+}) => {
+	await open(page);
+	const group = page.getByRole("group", { name: "fill", exact: true });
+	await group.scrollIntoViewIfNeeded();
+	const sweep = (n: number) =>
+		page.evaluate(async (at) => {
+			const lines = [...document.querySelectorAll('[aria-label="fill"] button')];
+			const total = () =>
+				lines.map((l) => {
+					const fill = l.querySelector("span > span") as HTMLElement;
+					return fill.getBoundingClientRect().width / l.getBoundingClientRect().width;
+				});
+			// Partly full: that is where a jump used to be seen
+			while ((total()[0] ?? 0) < 0.4 && at === 8) await new Promise(requestAnimationFrame);
+			const seen = [total()];
+			(lines[at - 1] as HTMLElement).click();
+			const start = performance.now();
+			while (performance.now() - start < 330) {
+				await new Promise(requestAnimationFrame);
+				seen.push(total());
+			}
+			return seen;
+		}, n);
+	const go = await sweep(8);
+	const first = go.map((s) => s[0] ?? 0);
+	// The first one goes on from where it was, and never goes back
+	for (const [i, v] of first.entries()) expect(v).toBeGreaterThanOrEqual((first[i - 1] ?? 0) - 0.01);
+	// One after another: a line does not start until the one before is full
+	for (const s of go)
+		for (let i = 1; i < 7; i++) if ((s[i] ?? 0) > 0.02) expect(s[i - 1]).toBeGreaterThan(0.98);
+	expect(go.some((s) => (s[3] ?? 0) < 0.5 && (s[1] ?? 0) > 0.98)).toBe(true);
+	expect(go.at(-1)?.slice(0, 7)).toEqual([1, 1, 1, 1, 1, 1, 1]);
+	const back = await sweep(3);
+	for (const s of back)
+		for (let i = 3; i < 7; i++) if ((s[i] ?? 0) < 0.98) expect(s[i + 1]).toBeLessThan(0.02);
+	expect(back.at(-1)?.slice(3)).toEqual([0, 0, 0, 0, 0]);
+	expect(back.at(-1)?.[2]).toBeLessThan(0.2);
+});
+
+test("steps: the line fills before the mark changes, and nothing else moves", async ({ page }) => {
+	await open(page);
+	for (const type of ["icons-centered", "icons-text", "minimal-connected"]) {
+		const box = page.locator(`[data-steps="${type}"]`);
+		await box.scrollIntoViewIfNeeded();
+		await box.getByRole("button").nth(1).click();
+		await still(page);
+		const before = (await centre(box)).box;
+		const seen = await box.evaluate(async (el) => {
+			const items = [...el.querySelectorAll("li")];
+			const line = items[1]?.querySelector('[class*="bg-size-"]') as HTMLElement;
+			const mark = items[2]?.querySelector('[class*="border-brand"]') as HTMLElement;
+			items[2]?.querySelector("button")?.click();
+			const out: { line: number; mark: number }[] = [];
+			const start = performance.now();
+			while (performance.now() - start < 400) {
+				await new Promise(requestAnimationFrame);
+				const size = getComputedStyle(line).backgroundSize.split(" ").map(Number.parseFloat);
+				out.push({ line: Math.min(...size), mark: Number(getComputedStyle(mark).opacity) });
+			}
+			return out;
+		});
+		expect(
+			seen.some((s) => s.line > 5 && s.line < 95),
+			type,
+		).toBe(true);
+		for (const s of seen) if (s.mark > 0.05) expect(s.line, type).toBeGreaterThan(90);
+		expect(seen.at(-1), type).toEqual({ line: 100, mark: 1 });
+		expect((await centre(box)).box, type).toEqual(before);
+	}
+});
+
+test("spotlight: the frame is drawn from its corner, then the note, and leaves without moving anything", async ({
+	page,
+}) => {
+	await open(page);
+	const below = page.locator("[data-spot-below]");
+	const place = (await centre(below)).box;
+	const ring = "[data-spotlight-ring]";
+	const rec = await record(page, ring, () => button(page, "Señalar").click());
+	expect(jumps(rec)).toEqual([]);
+	expect(steps(rec, "w")).toBeGreaterThan(1);
+	expect(steps(rec, "x")).toBe(1);
+	expect(steps(rec, "y")).toBe(1);
+	const y = async () => (await centre(below)).box.height;
+	expect(await y()).toBe(place.height);
+	const out = await record(page, `${ring}, [data-spotlight-note]`, () => button(page, "Señalar").click());
+	expect(jumps(out)).toEqual([]);
+	await expect(page.locator(ring)).toHaveCount(0);
+	// Asked for again half way out, it stays
+	await button(page, "Señalar").click();
+	await still(page);
+	await button(page, "Señalar").click();
+	await halfway(page);
+	await button(page, "Señalar").click();
+	await still(page);
+	await expect(page.locator(ring)).toHaveCSS("opacity", "1");
+	await expect(page.getByRole("status").filter({ hasText: "Una nota" })).toHaveCount(1);
+});
+
+test("slider: a click slides the handle, and pulled it stays under the pointer", async ({ page }) => {
+	await open(page);
+	const slider = page.getByRole("group", { name: "Volumen" });
+	await slider.scrollIntoViewIfNeeded();
+	const track = slider.locator("> div");
+	const thumb = '[role=group][aria-label="Volumen"] .size-6';
+	const { box, y } = await centre(track);
+	const rec = await record(page, thumb, () => page.mouse.click(box.x + box.width * 0.8, y));
+	expect(jumps(rec, 150)).toEqual([]);
+	expect(steps(rec, "x")).toBeGreaterThan(1);
+	await expect(slider.getByRole("slider")).toHaveValue("80");
+	await page.mouse.move(box.x + box.width * 0.8, y);
+	await page.mouse.down();
+	for (const at of [0.7, 0.45, 0.2]) {
+		await page.mouse.move(box.x + box.width * at, y);
+		// What is seen two frames later: sliding, it would still be far behind
+		await page.evaluate(async () => {
+			for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame);
+		});
+		const x = (await centre(page.locator(thumb))).x;
+		// One step of the slider is 1 %
+		expect(Math.abs(x - box.x - box.width * at)).toBeLessThan(box.width * 0.01);
+	}
+	await page.mouse.up();
+});
+
+test("tree: a folder unfolds and folds without a jump, also half way and with another inside", async ({
+	page,
+}) => {
+	await open(page);
+	for (const type of ["classic", "advanced"]) {
+		const box = page.locator(`[data-tree="${type}"]`);
+		await box.scrollIntoViewIfNeeded();
+		const row = (name: string) => box.getByRole("row", { name, exact: true });
+		const toggle = async (name: string) => {
+			await row(name).focus();
+			const open = (await row(name).getAttribute("aria-expanded")) === "true";
+			await page.keyboard.press(open ? "ArrowLeft" : "ArrowRight");
+		};
+		const below = `[data-tree="${type}"] [data-tree-below]`;
+		const closed = (await centre(page.locator(below))).box.y;
+		for (const name of ["src", "test", "ui", "src"]) {
+			const rec = await record(page, below, () => toggle(name));
+			expect(jumps(rec, 260), `${type} ${name}`).toEqual([]);
+			expect(steps(rec, "y"), `${type} ${name}`).toBeGreaterThan(1);
+		}
+		// Closed: the keyboard goes to the next row that is seen, and nothing is left behind
+		await expect(row("src")).toBeFocused();
+		await expect(box.getByRole("row")).toHaveCount(4);
+		await expect(box.locator("[inert]")).toHaveCount(0);
+		await page.keyboard.press("ArrowDown");
+		await expect(row("test")).toBeFocused();
+		await toggle("test");
+		// Changing its mind at once, it turns round from where it is
+		const rec = await record(page, below, async () => {
+			await toggle("src");
+			await page.waitForFunction(
+				([s, y]) =>
+					(document.querySelector(s as string)?.getBoundingClientRect().y ?? 0) > Number(y) + 8,
+				[below, closed] as const,
+			);
+			await toggle("src");
+		});
+		expect(jumps(rec, 260), `${type} back`).toEqual([]);
+		await expect(box.locator("[inert]")).toHaveCount(0);
+		expect(Math.abs((await centre(page.locator(below))).box.y - closed)).toBeLessThan(1);
+	}
+});
+
 test("on load nothing moves", async ({ page }) => {
 	await page.addInitScript(() => {
 		const w = window as unknown as { moved: string[] };
@@ -486,7 +672,17 @@ test.describe("reduced motion", () => {
 		await two("o", "[role=dialog]", () => button(page, "Abrir modal").click());
 		await page.keyboard.press("Escape");
 		await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 100 });
-		await two("y", "[role=status]", () => button(page, "Lanzar aviso").click());
+		await two("w", "[data-spotlight-ring]", () => button(page, "Señalar").click());
+		await two("y", '[data-tree="classic"] [data-tree-below]', async () => {
+			await page.getByRole("row", { name: "src", exact: true }).first().focus();
+			await page.keyboard.press("ArrowRight");
+		});
+		await two("x", '[aria-label="dot md"] [data-mark]', () =>
+			page.getByRole("group", { name: "dot md" }).getByRole("button").last().click(),
+		);
+		await two("y", "[role=status]:not([data-spotlight-note])", () =>
+			button(page, "Lanzar aviso").click(),
+		);
 		await expect(page.locator('[data-case="data"]')).toContainText("1.246,35");
 	});
 });

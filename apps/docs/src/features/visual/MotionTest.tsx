@@ -15,18 +15,23 @@ import {
 	MetricCard,
 	Modal,
 	MultiSelect,
+	PaginationDots,
 	ProgressBar,
 	ProgressCircle,
+	ProgressSteps,
 	Radio,
 	RadioGroup,
 	Select,
 	SidebarNav,
 	Slideout,
+	Slider,
+	Spotlight,
 	Tabs,
 	type TabsType,
 	ToastProvider,
 	Toggle,
 	Tooltip,
+	TreeView,
 	useToast,
 } from "@jotis-me/react";
 import { Copy01 } from "@untitledui/icons";
@@ -50,6 +55,85 @@ const Case = ({ id, children }: { id: string; children: ReactNode }) => (
 		{children}
 	</section>
 );
+
+const STEPS = ["Cesta", "Envío", "Pago", "Listo"].map((title) => ({ title }));
+const FILES = [
+	{
+		id: "src",
+		label: "src",
+		children: [
+			{
+				id: "ui",
+				label: "ui",
+				children: ["Button", "Slider", "Tabs"].map((id) => ({ id, label: id })),
+			},
+			{ id: "hooks", label: "hooks", children: [{ id: "useCopy", label: "useCopy" }] },
+			{ id: "index", label: "index" },
+		],
+	},
+	{ id: "test", label: "test", children: [{ id: "unit", label: "unit" }] },
+	{ id: "readme", label: "readme" },
+];
+
+function Steps() {
+	const [page, setPage] = useState(1);
+	const [step, setStep] = useState(1);
+	const [spot, setSpot] = useState(false);
+	return (
+		<Case id="steps">
+			{(["dot", "line"] as const).map((variant) =>
+				(["md", "lg"] as const).map((size) => (
+					<PaginationDots
+						key={`${variant} ${size}`}
+						aria-label={`${variant} ${size}`}
+						variant={variant}
+						size={size}
+						total={8}
+						current={page}
+						onChange={setPage}
+						framed={size === "lg"}
+					/>
+				)),
+			)}
+			<PaginationDots
+				aria-label="fill"
+				variant="line"
+				total={8}
+				current={page}
+				onChange={setPage}
+				fillMs={4000}
+			/>
+			{(["icons-centered", "icons-text", "text-line", "minimal-connected"] as const).map((type) => (
+				<div key={type} data-steps={type} className="w-full">
+					<ProgressSteps type={type} steps={STEPS} current={step} onChange={setStep} />
+				</div>
+			))}
+			<Button onClick={() => setSpot(!spot)}>Señalar</Button>
+			<div className="p-12">
+				<Spotlight active={spot} note="Una nota">
+					<p className="m-0 w-60">Lo que se señala</p>
+				</Spotlight>
+			</div>
+			<p data-spot-below="">Debajo</p>
+			<Slider aria-label="Volumen" defaultValue={10} label="top-floating" />
+			<Slider aria-label="Precio" range defaultValue={[10, 20]} />
+			<div data-tree="classic" className="w-80">
+				<TreeView aria-label="Archivos" items={FILES} defaultOpen={["ui"]} />
+				<p data-tree-below="">Debajo</p>
+			</div>
+			<div data-tree="advanced" className="w-80">
+				<TreeView
+					type="advanced"
+					aria-label="Marcados"
+					items={FILES}
+					defaultOpen={["ui"]}
+					onMove={() => {}}
+				/>
+				<p data-tree-below="">Debajo</p>
+			</div>
+		</Case>
+	);
+}
 
 function Loading({ size }: { size: (typeof SIZES)[number] }) {
 	const [loading, setLoading] = useState(false);
@@ -311,6 +395,7 @@ export function MotionTest() {
 					<Select label="Ciudad" searchable options={CITIES} />
 				</Case>
 				<Data />
+				<Steps />
 				<Toasts />
 			</div>
 		</ToastProvider>
