@@ -1,8 +1,16 @@
 "use client";
 
 import { ChevronDown, ChevronUp, Minus, Plus } from "@untitledui/icons";
-import { type Ref, useId } from "react";
-import { Input as AriaInput, Button, Group, I18nProvider, NumberField } from "react-aria-components";
+import { type Ref, type RefObject, useContext, useEffect, useId, useRef } from "react";
+import {
+	Input as AriaInput,
+	Button,
+	Group,
+	I18nProvider,
+	NumberField,
+	NumberFieldStateContext,
+} from "react-aria-components";
+import { flushSync } from "react-dom";
 import { cx } from "../internal/cx.js";
 import {
 	controlClasses,
@@ -28,7 +36,8 @@ export interface NumberInputProps extends FieldProps {
 	/** Largest value allowed. */
 	max?: number;
 	/**
-	 * Lo que suma o resta cada paso (botones, flechas, rueda).
+	 * Lo que suma o resta cada paso (botones y flechas). El valor se redondea a él. Sin `step`, suma de uno en uno, y si
+	 * `formatOptions` lleva decimales (divisa, porcentaje…), se conservan.
 	 * @default 1
 	 */
 	step?: number;
@@ -67,6 +76,47 @@ const SQUARE: Record<FieldSize, string> = { sm: "w-9", md: "w-10", lg: "w-11" };
 const STEPPER =
 	"flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-fg-quaternary outline-none transition-colors duration-100 data-hovered:bg-primary_hover data-hovered:text-fg-quaternary_hover data-pressed:bg-primary_hover data-disabled:cursor-not-allowed data-disabled:opacity-50";
 
+const hasDecimals = (format?: Intl.NumberFormatOptions) =>
+	format?.style === "currency" ||
+	format?.style === "percent" ||
+	Boolean(format?.maximumFractionDigits || format?.minimumFractionDigits);
+
+/** `12.50` with a comma: a dot that cannot be the one of the thousands. `1.500` stays as it is. */
+const readDot = (text: string) =>
+	/^[^.,]*\.[^.,]*$/.test(text) && !/^\D*[1-9]\d{0,2}\.\d{3}\D*$/.test(text)
+		? text.replace(".", ",")
+		: text;
+
+/** Puts the decimal comma in what is written just before React Aria reads it. */
+function DecimalDot({ field, locale }: { field: RefObject<HTMLElement | null>; locale: string }) {
+	const state = useContext(NumberFieldStateContext);
+	const latest = useRef(state);
+	useEffect(() => {
+		latest.current = state;
+	});
+	useEffect(() => {
+		const group = field.current;
+		const thousands = new Intl.NumberFormat(locale)
+			.formatToParts(1234567)
+			.find((p) => p.type === "group")?.value;
+		if (!group || thousands !== ".") return;
+		const read = (e: Event) => {
+			const typing =
+				e instanceof KeyboardEvent && !/^(Enter|ArrowUp|ArrowDown|PageUp|PageDown)$/.test(e.key);
+			const text = latest.current?.inputValue ?? "";
+			if (typing || readDot(text) === text) return;
+			// React Aria reads the number in this same event, from what is already drawn
+			flushSync(() => latest.current?.setInputValue(readDot(text)));
+		};
+		const events = ["focusout", "keydown", "pointerdown"];
+		for (const name of events) group.addEventListener(name, read);
+		return () => {
+			for (const name of events) group.removeEventListener(name, read);
+		};
+	}, [field, locale]);
+	return null;
+}
+
 /** Campo numérico con botones para restar y sumar, mínimo, máximo y paso, en formato `es-ES`. */
 export function NumberInput({
 	label,
@@ -79,7 +129,7 @@ export function NumberInput({
 	onChange,
 	min,
 	max,
-	step = 1,
+	step,
 	orientation = "horizontal",
 	size = "md",
 	formatOptions,
@@ -99,6 +149,7 @@ export function NumberInput({
 	const id = givenId ?? autoId;
 	const { error, clearError, onInvalidCapture } = useFieldError(givenError, value);
 	const message = typeof error === "string" && error ? error : hint;
+	const field = useRef<HTMLDivElement>(null);
 	const vertical = orientation === "vertical";
 	return (
 		<FieldShell
@@ -122,7 +173,9 @@ export function NumberInput({
 					}}
 					minValue={min}
 					maxValue={max}
-					step={step}
+					step={step ?? (hasDecimals(formatOptions) ? undefined : 1)}
+					// It changed the number of whoever was only going down the page
+					isWheelDisabled
 					formatOptions={formatOptions}
 					isDisabled={disabled}
 					isRequired={required}
@@ -133,10 +186,12 @@ export function NumberInput({
 					{/* Como en el campo: estas referencias mandan sobre las de React Aria, que en el HTML de servidor
 					    apuntarían a su etiqueta y su descripción, que aquí no existen. */}
 					<Group
+						ref={field}
 						aria-labelledby={label ? `${id}-label` : ""}
 						aria-describedby={message ? `${id}-hint` : ""}
 						className={controlClasses(size, error, disabled, true)}
 					>
+						<DecimalDot field={field} locale={m.locale} />
 						{vertical ? null : (
 							<Button
 								slot="decrement"

@@ -8,7 +8,7 @@ astroNote: "Pasar de casilla en casilla, pegar y autocompletar necesitan JavaScr
 
 **Cuándo usarlo.** Códigos de un solo uso que llegan por correo o SMS, y PIN cortos. Para contraseñas, `Input` con `type="password"`.
 
-**Props.** `label`, `required`, `hint`, `error` (como `Input`), `digits` (`4` o `6`, por defecto 6), `size` (casillas de 64, 80 o 96px: `sm`, `md`, `lg`), `value` / `defaultValue` (el código, sin huecos), `onChange(code)`, `onComplete(code)` (una vez cada vez que se rellena entero), `disabled`, `name`, `digitLabel(n, total)` («Dígito 1 de 6»), `autoFocus`.
+**Props.** `label`, `required`, `hint`, `error` (como `Input`), `digits` (`4` o `6`, por defecto 6), `size` (casillas de 64, 80 o 96px: `sm`, `md`, `lg`), `value` / `defaultValue` (el código, sin huecos), `onChange(code)`, `onComplete(code)` (cada vez que se rellena o se reescribe entero; al corregir una sola cifra, no), `disabled`, `name`, `digitLabel(n, total)` («Dígito 1 de 6»), `autoFocus`.
 
 **Llevar el foco.** `ref` llega a la primera casilla: `ref.current.focus()` sirve para ir al primer campo con error.
 
@@ -20,4 +20,4 @@ astroNote: "Pasar de casilla en casilla, pegar y autocompletar necesitan JavaScr
 
 **Accesibilidad.** Las casillas van en un grupo que se llama como la etiqueta, y cada una se anuncia como «Dígito n de N». La etiqueta visible lleva a la primera casilla. El error se enlaza al grupo y marca cada casilla con `aria-invalid`.
 
-**Reglas.** Di en la pista adónde se ha enviado el código. Verifica en `onComplete`, sin botón de enviar, y si falla, vacía el código y explica en `error` qué hacer.
+**Reglas.** Di en la pista adónde se ha enviado el código. Verifica en `onComplete`, sin botón de enviar, y si falla, vacía el código y explica en `error` qué hacer: el foco vuelve solo a la primera casilla.

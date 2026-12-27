@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useCallback, useState } from "react";
 import type { FieldProps } from "./field.js";
 
 /**
@@ -10,12 +10,16 @@ import type { FieldProps } from "./field.js";
  */
 export function useFieldError(given: FieldProps["error"], value: unknown) {
 	const [native, setNative] = useState<{ message: string; value: unknown } | null>(null);
+	const clearError = useCallback(() => setNative(null), []);
 	const message = native && Object.is(native.value, value) ? native.message : undefined;
 	return {
 		error: given || message,
 		/** For a field without `value`, whose change is not seen from here. */
-		clearError: () => setNative(null),
-		onInvalidCapture: (e: FormEvent) =>
-			setNative({ message: (e.target as HTMLInputElement).validationMessage, value }),
+		clearError,
+		onInvalidCapture: (e: FormEvent) => {
+			const field = e.target as HTMLInputElement;
+			setNative({ message: field.validationMessage, value });
+			field.form?.addEventListener("reset", clearError, { once: true });
+		},
 	};
 }

@@ -131,11 +131,13 @@ it("MultiSelect: says what is chosen and, required, stops the form until somethi
 	});
 	expect(valid).toBe(false);
 	const field = screen.getByRole("button", { name: /^Turno/ });
-	const message = document.getElementById(field.getAttribute("aria-describedby") ?? "");
-	expect(message?.className).toContain("text-error-primary");
+	// The first one says that the field is required
+	const message = () =>
+		document.getElementById(field.getAttribute("aria-describedby")?.split(" ")[1] ?? "");
+	expect(message()?.className).toContain("text-error-primary");
 	rerender(form(["Tarde"]));
 	expect(element.checkValidity()).toBe(true);
-	expect(field.hasAttribute("aria-describedby")).toBe(false);
+	expect(message()).toBeNull();
 });
 
 describe("FileUpload", () => {

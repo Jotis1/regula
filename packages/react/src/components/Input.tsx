@@ -8,7 +8,6 @@ import {
 	type MouseEventHandler,
 	type ReactNode,
 	type Ref,
-	useEffect,
 	useId,
 	useImperativeHandle,
 	useRef,
@@ -28,6 +27,7 @@ import {
 } from "../internal/field.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
+import { useFormReset } from "../internal/use-form-reset.js";
 import { useMessages } from "./RegulaMessages.js";
 
 /** Desplegable dentro del campo: prefijo telefónico, divisa… Su valor va aparte del texto. */
@@ -235,13 +235,13 @@ export function Input({
 		rest.onChange?.(e);
 	};
 
-	// Emptying the form empties the native field without telling React
-	useEffect(() => {
-		const form = file ? inputRef.current?.form : null;
-		const clear = () => setFileName("");
-		form?.addEventListener("reset", clear);
-		return () => form?.removeEventListener("reset", clear);
-	}, [file]);
+	useFormReset(
+		() => inputRef.current,
+		() => {
+			setFileName("");
+			setCardText(formatCardNumber(String(rest.defaultValue ?? "")));
+		},
+	);
 
 	const nativeProps = card
 		? {
@@ -394,6 +394,8 @@ export function Input({
 					<div
 						className={cx(
 							"flex min-w-0 flex-1 items-center self-stretch",
+							// Room to write in, however long the option is
+							(leadingSelect || trailingSelect) && "min-w-24",
 							fieldPadding(size),
 							prefix != null && fieldSeparator,
 							leadingSelect && prefix == null && "pl-2.5",

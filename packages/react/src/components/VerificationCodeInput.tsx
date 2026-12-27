@@ -4,6 +4,7 @@ import {
 	type ClipboardEvent,
 	type KeyboardEvent,
 	type Ref,
+	useEffect,
 	useId,
 	useImperativeHandle,
 	useRef,
@@ -11,6 +12,7 @@ import {
 } from "react";
 import { cx } from "../internal/cx.js";
 import { type FieldProps, FieldShell, type FieldSize } from "../internal/field.js";
+import { useFormReset } from "../internal/use-form-reset.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface VerificationCodeInputProps extends FieldProps {
@@ -105,23 +107,47 @@ export function VerificationCodeInput({
 		el?.focus();
 		el?.select();
 	};
-	/** `whole`: the entire code arrived at once, so it is reported even if there was another one. */
-	const commit = (next: string[], whole = false) => {
+	// The boxes written again since the last time the code was reported
+	const rewritten = useRef(new Set<number>());
+	/** `from` and `count`: the boxes just written. With all of them, the code is reported even if there was another one. */
+	const commit = (next: string[], from = 0, count = 0) => {
 		const wasComplete = cells.every(Boolean);
+		for (let i = from; i < from + count; i++) rewritten.current.add(i);
+		const whole = rewritten.current.size === digits;
 		setInner(next);
 		const code = next.join("");
 		onChange?.(code);
-		if ((whole || !wasComplete) && next.every(Boolean)) onComplete?.(code);
+		if ((whole || !wasComplete) && next.every(Boolean)) {
+			rewritten.current.clear();
+			onComplete?.(code);
+		}
 	};
+	// The app empties a wrong code: what is typed next starts in the first box
+	useEffect(() => {
+		if (value !== "" || !inner.some(Boolean)) return;
+		setInner(inner.map(() => ""));
+		rewritten.current.clear();
+		if (refs.current.some((el) => el && el === document.activeElement)) refs.current[0]?.focus();
+	}, [value, inner]);
+	useFormReset(
+		() => refs.current[0],
+		() => {
+			if (value !== undefined) return;
+			const next = cellsOf(defaultValue, digits);
+			rewritten.current.clear();
+			setInner(next);
+			onChange?.(next.join(""));
+		},
+	);
 	// Reparte las cifras de `text` desde la casilla `i` (escritura, pegado o autocompletado).
 	const fill = (i: number, text: string) => {
 		const typed = text.replace(/\D/g, "");
 		if (!typed) return;
-		const whole = typed.length >= digits;
-		const from = whole ? 0 : i;
+		const from = typed.length >= digits ? 0 : i;
 		const next = [...cells];
-		for (let k = 0; k < typed.length && from + k < digits; k++) next[from + k] = typed[k] as string;
-		commit(next, whole);
+		const count = Math.min(typed.length, digits - from);
+		for (let k = 0; k < count; k++) next[from + k] = typed[k] as string;
+		commit(next, from, count);
 		focus(from + typed.length);
 	};
 	const onKeyDown = (i: number, e: KeyboardEvent<HTMLInputElement>) => {
@@ -215,6 +241,10 @@ export function VerificationCodeInput({
 										// Se escribió junto a la cifra que ya había: queda la nueva.
 										fill(i, text.replace(cell, ""));
 									} else fill(i, text);
+								}}
+								// The same digit over itself: for React nothing changes, and the focus has to go on
+								onInput={(e) => {
+									if (cell && e.currentTarget.value === cell) fill(i, cell);
 								}}
 								onKeyDown={(e) => onKeyDown(i, e)}
 								onPaste={(e) => onPaste(i, e)}

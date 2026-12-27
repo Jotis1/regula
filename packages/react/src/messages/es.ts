@@ -146,6 +146,7 @@ export const es = {
 	currentTime: (time: string) => `Hora actual: ${time}`,
 	schedule: "Horario",
 	noResults: "Sin resultados",
+	showOptions: "Ver opciones",
 	sliderMin: "Mínimo",
 	sliderMax: "Máximo",
 	chooseFile: "Elegir archivo",

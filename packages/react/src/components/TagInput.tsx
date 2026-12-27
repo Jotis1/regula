@@ -11,6 +11,8 @@ import {
 	nativeClasses,
 } from "../internal/field.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { useFormReset } from "../internal/use-form-reset.js";
+import { useLeave } from "../internal/use-leave.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Tag } from "./Tag.js";
 
@@ -97,6 +99,14 @@ export function TagInput({
 		setTags(tags.filter((t) => t !== tag));
 		input.current?.focus();
 	};
+	const leave = useLeave(() => add(text));
+	useFormReset(
+		() => input.current,
+		() => {
+			setText("");
+			if (value === undefined) setTags(defaultValue);
+		},
+	);
 	const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
 		if (e.key === "Enter" || e.key === ",") {
 			e.preventDefault();
@@ -111,16 +121,17 @@ export function TagInput({
 		<ul
 			aria-label={typeof label === "string" ? label : undefined}
 			aria-disabled={disabled || undefined}
-			className={cx("m-0 flex list-none flex-wrap gap-1.5 p-0", !inside && "mt-0.5")}
+			className={cx("m-0 flex min-w-0 max-w-full list-none flex-wrap gap-1.5 p-0", !inside && "mt-0.5")}
 		>
 			{tags.map((tag) => (
-				<li key={tag} className="flex">
+				<li key={tag} className="flex min-w-0">
 					<Tag
 						size="md"
+						className="min-w-0"
 						onRemove={disabled ? undefined : () => remove(tag)}
 						removeLabel={(removeLabel ?? m.removeNamed)(tag)}
 					>
-						{tag}
+						<span className="truncate">{tag}</span>
 					</Tag>
 				</li>
 			))}
@@ -141,6 +152,13 @@ export function TagInput({
 			{/* biome-ignore lint/a11y/noStaticElementInteractions: el clic solo da el foco al campo, que ya se alcanza con el teclado */}
 			{/* biome-ignore lint/a11y/useKeyWithClickEvents: ídem: el teclado llega al campo con Tab */}
 			<div
+				// Pressing the box or the X of a tag does not leave the field
+				onMouseDown={(e) => {
+					if (e.target !== input.current) e.preventDefault();
+				}}
+				onBlur={(e) => {
+					if (!e.currentTarget.contains(e.relatedTarget)) leave();
+				}}
 				onClick={multiline ? () => input.current?.focus() : undefined}
 				className={
 					multiline

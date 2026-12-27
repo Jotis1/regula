@@ -25,6 +25,7 @@ import {
 } from "../internal/field.js";
 import { Floating } from "../internal/floating.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { useFormReset } from "../internal/use-form-reset.js";
 import { Button } from "./Button.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Tag } from "./Tag.js";
@@ -152,6 +153,13 @@ export function MultiSelect({
 	useImperativeHandle(ref, () => field.current as HTMLButtonElement, []);
 	// What the browser says when the form is sent with nothing chosen
 	const [missing, setMissing] = useState("");
+	useFormReset(
+		() => field.current,
+		() => {
+			setMissing("");
+			if (value === undefined) setSelected(defaultValue);
+		},
+	);
 	const error = givenError || (selected.length ? undefined : missing);
 	const message = typeof error === "string" && error ? error : hint;
 	const listLabel = typeof label === "string" ? label : searchLabel;
@@ -267,6 +275,11 @@ export function MultiSelect({
 			<div className="relative">
 				{/* A button cannot be required: this field stops the form, and its focus goes to the button */}
 				{required ? (
+					<span id={`${id}-required`} hidden>
+						{m.required}
+					</span>
+				) : null}
+				{required ? (
 					<input
 						className="sr-only bottom-0"
 						tabIndex={-1}
@@ -284,6 +297,8 @@ export function MultiSelect({
 					// aria-controls a un popover que no existe). Al pulsar el campo se abre el popover de verdad.
 					isOpen={open && byUser}
 					onOpenChange={(next) => {
+						// Emptied on opening: on closing, the whole list would be seen while it leaves
+						if (next) setSearch("");
 						setByUser(next);
 						setOpen(next);
 					}}
@@ -293,7 +308,17 @@ export function MultiSelect({
 						id={id}
 						isDisabled={disabled}
 						aria-labelledby={label ? `${id}-label ${id}-value` : undefined}
-						aria-describedby={message ? `${id}-hint` : undefined}
+						aria-describedby={
+							[required && `${id}-required`, message && `${id}-hint`]
+								.filter(Boolean)
+								.join(" ") || undefined
+						}
+						onKeyDown={(e) => {
+							if (e.key !== "ArrowDown") return;
+							setSearch("");
+							setByUser(true);
+							setOpen(true);
+						}}
 						className={cx(
 							controlClasses(size, error, disabled),
 							"w-full cursor-pointer text-left data-disabled:cursor-not-allowed",
@@ -310,8 +335,8 @@ export function MultiSelect({
 						>
 							{chosen.length && display === "tags" ? (
 								chosen.map((o) => (
-									<Tag key={o.value} size="md">
-										{o.label}
+									<Tag key={o.value} size="md" className="max-w-full">
+										<span className="truncate">{o.label}</span>
 									</Tag>
 								))
 							) : chosen.length ? (
