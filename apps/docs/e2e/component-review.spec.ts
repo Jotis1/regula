@@ -58,8 +58,11 @@ test("Pager: on a phone, each card is as tall as on a desktop", async ({ page })
 test("Modal: its buttons are inside, with the margin of the card", async ({ page }) => {
 	const el = await preview(page, "modal");
 	const dialog = el.getByRole("dialog");
-	const [d, b] = [await box(dialog), await box(dialog.getByRole("button", { name: "Eliminar" }))];
+	// The example is narrow: the buttons go one per line, and the last one is «Cancelar»
+	const [d, b] = [await box(dialog), await box(dialog.getByRole("button", { name: "Cancelar" }))];
 	expect(d.y + d.height - b.y - b.height).toBe(24);
+	const main = await box(dialog.getByRole("button", { name: "Eliminar" }));
+	expect(main.x + main.width).toBeLessThanOrEqual(d.x + d.width - 24);
 });
 
 test("TextEditor: in focus, only the brand border", async ({ page }) => {
