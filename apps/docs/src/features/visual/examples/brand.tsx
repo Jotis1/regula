@@ -3,7 +3,7 @@
 import { AppIcon, type AppName, appIcons } from "@jotis-me/react";
 import { Fragment } from "react";
 
-const apps: AppName[] = ["ornatus", "vinculum", "pecunia", "emptor", "regula", "scaena"];
+const apps: AppName[] = ["ornatus", "vinculum", "pecunia", "emptor", "regula", "scaena", "iter"];
 const cols = [
 	["default", "Principal"],
 	["solid", "Sólido"],

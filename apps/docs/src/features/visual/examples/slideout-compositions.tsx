@@ -73,11 +73,11 @@ const Seccion = ({ titulo, texto, children }: { titulo: string; texto?: string; 
 	</section>
 );
 const PERSONAS = [
-	["Candela Ruiz", "candela@regula.app", "Diseño"],
-	["Diego Prieto", "diego@regula.app", "Producto"],
-	["Elena Cano", "elena@regula.app", "Producto"],
-	["Nacho Gil", "nacho@regula.app", "Finanzas"],
-	["Rosa Vega", "rosa@regula.app", "Finanzas"],
+	["Arthur Dent", "arthur@example.com", "Diseño"],
+	["Ford Prefect", "ford@example.com", "Producto"],
+	["Trillian", "trillian@example.com", "Producto"],
+	["Marvin", "marvin@example.com", "Finanzas"],
+	["Zaphod Beeblebrox", "zaphod@example.com", "Finanzas"],
 ];
 const iniciales = (nombre: string) =>
 	nombre
@@ -121,19 +121,19 @@ export function SlideoutPlaceholderExample() {
 export function SlideoutUserProfileExample() {
 	return (
 		<Lienzo alto={760}>
-			<Slideout contained title="Autónoma" onClose={cerrar} width={440}>
+			<Slideout contained title="Autónomo" onClose={cerrar} width={440}>
 				<div className="flex flex-col gap-4">
 					<div className="relative h-32 rounded-xl bg-utility-brand-200">
 						<Avatar
 							size="2xl"
-							initials="AM"
+							initials="AD"
 							badge="verified"
 							className="absolute -bottom-12 left-4"
 						/>
 					</div>
 					<div className="mt-10 flex flex-col gap-1">
-						<p className="m-0 text-lg font-semibold text-primary">Ana Martín</p>
-						<p className="m-0 text-md text-tertiary">ana@regula.app</p>
+						<p className="m-0 text-lg font-semibold text-primary">Arthur Dent</p>
+						<p className="m-0 text-md text-tertiary">arthur@example.com</p>
 					</div>
 					<div className="flex flex-wrap gap-2">
 						<Tag size="sm">Diseño</Tag>
@@ -147,20 +147,20 @@ export function SlideoutUserProfileExample() {
 				</div>
 				<Seccion
 					titulo="Sobre mí"
-					texto="Diseñadora en Madrid. Llevo las cuentas de casa y de mi estudio con Regula."
+					texto="Diseñador en Madrid. Llevo las cuentas de casa y de mi estudio con Regula."
 				/>
 				<ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm text-tertiary">
 					<li className="flex items-center gap-2">
 						<MarkerPin01 size={16} /> Madrid, España
 					</li>
 					<li className="flex items-center gap-2">
-						<Link01 size={16} /> anamartin.es
+						<Link01 size={16} /> arthurdent.example
 					</li>
 				</ul>
 				<Seccion titulo="Experiencia">
 					{[
-						["Fundadora", "Estudio Capas", "2020 - hoy"],
-						["Diseñadora", "Panadería Rey", "2018-2020"],
+						["Fundador", "Estudio Capas", "2020 - hoy"],
+						["Diseñador", "Panadería Rey", "2018-2020"],
 					].map(([cargo, sitio, fechas]) => (
 						<div key={cargo} className="flex gap-3">
 							<Avatar size="md" initials={sitio?.slice(0, 1)} />
@@ -200,34 +200,34 @@ export function SlideoutMessagesExample() {
 					type="messages"
 					items={[
 						{
-							author: "Diego Prieto",
-							avatar: { initials: "DP" },
-							handle: "@diego",
+							author: "Ford Prefect",
+							avatar: { initials: "FP" },
+							handle: "@ford",
 							time: "Ahora",
 							text: "¡Me parece bien!",
 							unread: true,
 							online: true,
 						},
 						{
-							author: "Elena Cano",
-							avatar: { initials: "EC" },
-							handle: "@elena",
+							author: "Trillian",
+							avatar: { initials: "TR" },
+							handle: "@trillian",
 							time: "Hace 2 min",
 							text: "Gracias, me encaja.",
 							unread: true,
 						},
 						{
-							author: "Nacho Gil",
-							avatar: { initials: "NG" },
-							handle: "@nacho",
+							author: "Marvin",
+							avatar: { initials: "MA" },
+							handle: "@marvin",
 							time: "Hace 2 min",
 							text: "Te he pasado el recibo.",
 							online: true,
 						},
 						{
-							author: "Rosa Vega",
-							avatar: { initials: "RV" },
-							handle: "@rosa",
+							author: "Zaphod Beeblebrox",
+							avatar: { initials: "ZB" },
+							handle: "@zaphod",
 							time: "Hace 3 h",
 							text: "¡Qué bien veros!",
 						},
@@ -259,18 +259,18 @@ export function SlideoutMessageChatExample() {
 				/>
 				<div className="flex flex-col gap-4">
 					<Message
-						author="Nacho Gil"
-						avatar={{ initials: "NG" }}
+						author="Marvin"
+						avatar={{ initials: "MA" }}
 						time="Jueves 10:16"
 						type="audio"
 						audio={{ duration: "00:28" }}
 					/>
-					<Message author="Elena Cano" avatar={{ initials: "EC" }} time="Jueves 11:40">
+					<Message author="Trillian" avatar={{ initials: "TR" }} time="Jueves 11:40">
 						He terminado el presupuesto de las vacaciones.
 					</Message>
 					<Message
-						author="Elena Cano"
-						avatar={{ initials: "EC" }}
+						author="Trillian"
+						avatar={{ initials: "TR" }}
 						time="Jueves 11:40"
 						type="file"
 						file={{ name: "presupuesto.pdf", size: "1,2 MB" }}
@@ -279,8 +279,8 @@ export function SlideoutMessageChatExample() {
 						¡Genial, gracias!
 					</Message>
 					<ContentDivider label="Hoy" />
-					<Message author="Diego Prieto" avatar={{ initials: "DP" }} time="Viernes 14:20">
-						Ana, ¿puedes revisar el último gasto?
+					<Message author="Ford Prefect" avatar={{ initials: "FP" }} time="Viernes 14:20">
+						Arthur, ¿puedes revisar el último gasto?
 					</Message>
 				</div>
 			</Slideout>
@@ -355,12 +355,12 @@ export function SlideoutPaymentDetailsExample() {
 			>
 				<CreditCard
 					theme="brand-dark"
-					holder="Ana Martín"
+					holder="Arthur Dent"
 					expiry="06/28"
-					aria-label="Tarjeta de Ana Martín"
+					aria-label="Tarjeta de Arthur Dent"
 					className="w-full"
 				/>
-				<Input label="Nombre en la tarjeta" required defaultValue="Ana Martín" />
+				<Input label="Nombre en la tarjeta" required defaultValue="Arthur Dent" />
 				<Input label="Número de tarjeta" required defaultValue="1234 1234 1234 1234" />
 				<div className="grid grid-cols-2 gap-4">
 					<Input label="Caducidad" required defaultValue="06 / 2028" />
@@ -781,8 +781,8 @@ export function SlideoutNotificationsExample() {
 					divider="connector"
 					items={[
 						{
-							author: "Diego Prieto",
-							avatar: { initials: "DP" },
+							author: "Ford Prefect",
+							avatar: { initials: "FP" },
 							time: "Ahora",
 							text: (
 								<>
@@ -794,19 +794,19 @@ export function SlideoutNotificationsExample() {
 							online: true,
 						},
 						{
-							author: "Elena Cano",
-							avatar: { initials: "EC" },
+							author: "Trillian",
+							avatar: { initials: "TR" },
 							time: "Hace 2 min",
 							text: (
 								<>
-									Invitó a <strong>Rosa Vega</strong> al equipo
+									Invitó a <strong>Zaphod Beeblebrox</strong> al equipo
 								</>
 							),
 							unread: true,
 						},
 						{
-							author: "Nacho Gil",
-							avatar: { initials: "NG" },
+							author: "Marvin",
+							avatar: { initials: "MA" },
 							time: "Hace 3 h",
 							text: (
 								<>
@@ -815,8 +815,8 @@ export function SlideoutNotificationsExample() {
 							),
 						},
 						{
-							author: "Candela Ruiz",
-							avatar: { initials: "CR" },
+							author: "Arthur Dent",
+							avatar: { initials: "AD" },
 							time: "Hace 6 h",
 							text: (
 								<>
@@ -926,24 +926,24 @@ export function SlideoutCalendarEventExample() {
 					</ul>
 				</Seccion>
 				<Seccion titulo="Organiza">
-					<AvatarLabel size="md" name="Sara Hervás" supporting="sara@regula.app" initials="SH" />
+					<AvatarLabel size="md" name="Arthur Dent" supporting="arthur@example.com" initials="AD" />
 				</Seccion>
 				<Seccion titulo="Invitados" texto="6 invitados - 5 sí - 1 pendiente">
 					<AvatarGroup
 						size="md"
 						items={[
-							{ initials: "AM" },
-							{ initials: "LR" },
-							{ initials: "PG" },
-							{ initials: "EC" },
-							{ initials: "NG" },
-							{ initials: "OR" },
+							{ initials: "AD" },
+							{ initials: "FP" },
+							{ initials: "TR" },
+							{ initials: "ZB" },
+							{ initials: "MA" },
+							{ initials: "SL" },
 						]}
 					/>
 				</Seccion>
 				<Seccion
 					titulo="Sobre la reunión"
-					texto="Sara te invita a revisar las cuentas del trimestre y el presupuesto de la reforma. Trae los recibos que falten."
+					texto="Arthur te invita a revisar las cuentas del trimestre y el presupuesto de la reforma. Trae los recibos que falten."
 				/>
 			</Slideout>
 		</Lienzo>
@@ -955,14 +955,14 @@ export function SlideoutUserSettingsExample() {
 		<Lienzo alto={860}>
 			<Slideout
 				contained
-				title="Sara Hervás"
-				description="@sarahervas"
+				title="Arthur Dent"
+				description="@arthurdent"
 				onClose={cerrar}
 				width={440}
 				actions={guardar}
 			>
 				<div className="relative h-24 rounded-xl bg-utility-brand-200">
-					<Avatar size="xl" initials="SH" badge="verified" className="absolute -bottom-8 left-4" />
+					<Avatar size="xl" initials="AD" badge="verified" className="absolute -bottom-8 left-4" />
 				</div>
 				<dl className="m-0 mt-6 grid grid-cols-4 gap-2 text-sm">
 					{[
@@ -979,17 +979,17 @@ export function SlideoutUserSettingsExample() {
 				</dl>
 				<ContentDivider />
 				<div className="grid grid-cols-2 gap-4">
-					<Input label="Nombre" required defaultValue="Sara" />
-					<Input label="Apellidos" required defaultValue="Hervás" />
+					<Input label="Nombre" required defaultValue="Arthur" />
+					<Input label="Apellidos" required defaultValue="Dent" />
 				</div>
 				<Input
 					label="Correo"
 					required
 					icon={Mail01}
-					defaultValue="sara@regula.app"
+					defaultValue="arthur@example.com"
 					hint="Verificado el 2 de enero de 2027"
 				/>
-				<Input label="Usuario" required prefix="regula.app/@" defaultValue="sarahervas" />
+				<Input label="Usuario" required prefix="regula.app/@" defaultValue="arthurdent" />
 				<Select
 					label="País"
 					defaultValue="es"
@@ -1025,7 +1025,7 @@ export function SlideoutAIAssistantIntroExample() {
 						<Stars02 size={24} />
 					</span>
 					<div>
-						<p className="m-0 text-lg text-tertiary">Hola, Ana:</p>
+						<p className="m-0 text-lg text-tertiary">Hola, Arthur:</p>
 						<p className="m-0 text-lg font-semibold text-primary">¿En qué te ayudo?</p>
 					</div>
 					<p className="m-0 text-sm text-tertiary">
@@ -1058,16 +1058,16 @@ export function SlideoutAIAssistantMessageExample() {
 			<Slideout contained title="Asistente" onClose={cerrar} width={440} actions={preguntar}>
 				<div className="flex flex-col gap-4">
 					<Message avatar={ia}>Hola de nuevo. ¿En qué te ayudo?</Message>
-					<Message sent>Mañana como con Sara a mediodía. ¿Me cuadras la agenda?</Message>
+					<Message sent>Mañana como con Ford a mediodía. ¿Me cuadras la agenda?</Message>
 					<Message avatar={ia}>
-						Te propongo: la revisión de cuentas pasa a las 13:30 y la reunión con Sara, al jueves
+						Te propongo: la revisión de cuentas pasa a las 13:30 y la reunión con Ford, al jueves
 						a las 15:00.
 					</Message>
 					<Message
 						avatar={ia}
 						footer={<span className="text-sm text-tertiary">Cancelar - Sí, cámbialo</span>}
 					>
-						¿Cambio el calendario y aviso a Sara?
+						¿Cambio el calendario y aviso a Ford?
 					</Message>
 					<Message type="audio" sent audio={{ duration: "00:28" }} />
 					<Message avatar={ia} typing />
@@ -1125,10 +1125,10 @@ export function SlideoutShareProjectExample() {
 								<Select
 									aria-label={`Permiso de ${nombre}`}
 									size="sm"
-									defaultValue={i === 0 ? "propietaria" : "editar"}
+									defaultValue={i === 0 ? "propietario" : "editar"}
 									className="w-36"
 									options={[
-										{ value: "propietaria", label: "Propietaria" },
+										{ value: "propietario", label: "Propietario" },
 										{ value: "editar", label: "Puede editar" },
 										{ value: "ver", label: "Puede ver" },
 									]}

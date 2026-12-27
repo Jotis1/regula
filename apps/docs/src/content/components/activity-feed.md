@@ -13,7 +13,7 @@ interactive: false
 
 **Detalles.** Funciona sin JavaScript. Es una lista ordenada (`<ol>`). El punto de "sin leer" lleva ese texto para lectores de pantalla.
 
-**Mensajes (`type="messages"`).** Autor en `text-sm-medium` con la hora al lado, el usuario (`handle`, «@lana») debajo y el texto en una burbuja con borde `border-secondary` y la esquina superior izquierda recta.
+**Mensajes (`type="messages"`).** Autor en `text-sm-medium` con la hora al lado, el usuario (`handle`, «@trillian») debajo y el texto en una burbuja con borde `border-secondary` y la esquina superior izquierda recta.
 
 **Elementos de apoyo (`supporting`).** Bajo el texto, uno de tres:
 - `{ type: "tags", tags }`: etiquetas `Tag`;

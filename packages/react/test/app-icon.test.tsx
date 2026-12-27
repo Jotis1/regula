@@ -45,6 +45,9 @@ function parse(svg: string) {
 	});
 }
 
+/** Iter came after the guide, which has no drawing of it. */
+const FROM_GUIDE = (Object.keys(appIcons) as AppName[]).filter((app) => app !== "iter");
+
 const variants = [
 	["default", {}],
 	["solid", { variant: "solid" }],
@@ -54,7 +57,7 @@ const variants = [
 ] as const;
 
 describe("AppIcon frente a los SVG de la guía", () => {
-	for (const app of Object.keys(appIcons) as AppName[]) {
+	for (const app of FROM_GUIDE) {
 		for (const [file, opts] of variants) {
 			it(`${app}-${file}`, () => {
 				const expected = parse(readFileSync(join(ref, `${app}-${file}.svg`), "utf8"));

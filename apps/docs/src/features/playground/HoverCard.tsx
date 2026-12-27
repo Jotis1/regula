@@ -12,11 +12,11 @@ export const tweaks: Record<string, Tweak> = {
 			{
 				label: "Enlace",
 				value: (
-					<a href="#ana" className="rounded-xs font-semibold text-brand-secondary">
-						Ana Díaz
+					<a href="#arthur" className="rounded-xs font-semibold text-brand-secondary">
+						Arthur Dent
 					</a>
 				),
-				code: '<a href="#ana" className="rounded-xs font-semibold text-brand-secondary">Ana Díaz</a>',
+				code: '<a href="#arthur" className="rounded-xs font-semibold text-brand-secondary">Arthur Dent</a>',
 			},
 		],
 	},
@@ -27,13 +27,13 @@ export const tweaks: Record<string, Tweak> = {
 				label: "Ficha de una persona",
 				value: (
 					<>
-						<AvatarLabel initials="AD" name="Ana Díaz" supporting="Diseño de producto" />
+						<AvatarLabel initials="AD" name="Arthur Dent" supporting="Diseño de producto" />
 						<p className="mt-3">Lleva los informes y la app del móvil.</p>
 					</>
 				),
 				code: [
 					"<>",
-					'\t<AvatarLabel initials="AD" name="Ana Díaz" supporting="Diseño de producto" />',
+					'\t<AvatarLabel initials="AD" name="Arthur Dent" supporting="Diseño de producto" />',
 					'\t<p className="mt-3">Lleva los informes y la app del móvil.</p>',
 					"</>",
 				].join("\n"),

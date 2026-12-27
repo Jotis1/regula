@@ -20,7 +20,7 @@ export const backgrounds = {
 				<BackgroundPattern pattern="grid-dot" mask="radial" width={640} height={160} />
 			</div>
 			<p className="relative font-display text-display-xs font-semibold text-primary">
-				Bienvenida a Pecunia
+				Bienvenida a Regula
 			</p>
 		</div>
 	),
@@ -41,7 +41,7 @@ export const backgrounds = {
 	),
 	"one-stroke": () => (
 		<div className="flex flex-col items-center gap-1 text-primary">
-			<p className="font-display text-display-xs font-semibold">Bienvenida a Pecunia</p>
+			<p className="font-display text-display-xs font-semibold">Bienvenida a Regula</p>
 			<Underline />
 		</div>
 	),

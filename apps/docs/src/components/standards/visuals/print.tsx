@@ -27,7 +27,7 @@ export const print = {
 			</p>
 			<p className={line}>
 				<span>Tus recibos</span>
-				<span>pecunia.jotis.me/recibos</span>
+				<span>regula.jotis.me/recibos</span>
 			</p>
 		</div>
 	),

@@ -118,13 +118,13 @@ export const components = {
 	// Drawn: the real question comes out on leaving the field
 	"field-asks": () => (
 		<div className="flex w-full max-w-70 flex-col gap-1.5">
-			<Input label="Correo" defaultValue="ana@gmai.com" readOnly />
-			<p className="text-sm font-semibold text-brand-secondary">¿Querías decir ana@gmail.com?</p>
+			<Input label="Correo" defaultValue="arthur@gmai.com" readOnly />
+			<p className="text-sm font-semibold text-brand-secondary">¿Querías decir arthur@gmail.com?</p>
 		</div>
 	),
 	"field-scolds": () => (
 		<div className="w-full max-w-70">
-			<Input label="Correo" defaultValue="ana@gmai.com" readOnly error="Correo no válido." />
+			<Input label="Correo" defaultValue="arthur@gmai.com" readOnly error="Correo no válido." />
 		</div>
 	),
 	"secret-field": () => (

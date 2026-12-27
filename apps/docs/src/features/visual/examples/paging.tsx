@@ -12,8 +12,8 @@ const crumbs = [
 ];
 
 const cuentas = [
-	{ value: "caitlyn", name: "Caitlyn King", email: "caitlyn@jotis.me", initials: "CK" },
-	{ value: "sienna", name: "Sienna Hewitt", email: "sienna@jotis.me", initials: "SH" },
+	{ value: "arthur", name: "Arthur Dent", email: "arthur@example.com", initials: "AD" },
+	{ value: "ford", name: "Ford Prefect", email: "ford@example.com", initials: "FP" },
 ];
 
 export function BreadcrumbsExample() {
@@ -22,7 +22,7 @@ export function BreadcrumbsExample() {
 			<Breadcrumbs
 				items={[
 					{ label: "Inicio", icon: HomeLine, href: "/" },
-					{ label: "Pecunia", href: "/" },
+					{ label: "Regula", href: "/" },
 					{ label: "Gastos de octubre" },
 				]}
 			/>

@@ -11,4 +11,4 @@ interactive: false
 
 **Uso.** La página de equipo o «Quiénes somos», en rejilla, todas del mismo tipo.
 
-**Accesibilidad.** Un `article` con el nombre en `h3` (enlace con `href`). La foto necesita su `alt`; los iconos de redes, su nombre («X de Ana Martín»).
+**Accesibilidad.** Un `article` con el nombre en `h3` (enlace con `href`). La foto necesita su `alt`; los iconos de redes, su nombre («X de Arthur Dent»).

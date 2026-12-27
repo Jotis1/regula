@@ -49,10 +49,10 @@ function Movimientos() {
 
 const equipos = ["Diseño", "Producto", "Marketing", "Ventas", "Datos"];
 const miembros = [
-	["Olivia Rhye", "olivia", "Diseñadora de producto", 5],
-	["Phoenix Baker", "phoenix", "Responsable de producto", 4],
-	["Lana Steiner", "lana", "Desarrolladora frontend", 2],
-	["Demi Wilkinson", "demi", "Desarrolladora backend", 3],
+	["Arthur Dent", "arthur", "Diseñador de producto", 5],
+	["Ford Prefect", "ford", "Responsable de producto", 4],
+	["Trillian", "trillian", "Desarrolladora frontend", 2],
+	["Zaphod Beeblebrox", "zaphod", "Desarrollador backend", 3],
 ].map(([nombre, usuario, rol, n]) => ({
 	id: String(usuario),
 	persona: {
@@ -67,7 +67,7 @@ const miembros = [
 	},
 	estado: { label: "Activo", color: "success", dot: true },
 	rol,
-	correo: `${usuario}@jotis.me`,
+	correo: `${usuario}@example.com`,
 	equipos: { labels: equipos.slice(0, Number(n)) },
 	acciones: [
 		{ icon: Trash01, label: `Borrar a ${nombre}` },
@@ -98,10 +98,10 @@ const empresas = [
 }));
 
 const ventas = [
-	["#3066", "6 ene 2027", "Pagada", "Olivia Rhye", "1.800 €", "up"],
-	["#3065", "6 ene 2027", "Pagada", "Phoenix Baker", "1.240 €", "down"],
-	["#3064", "5 ene 2027", "Devuelta", "Lana Steiner", "420 €", "down"],
-	["#3063", "5 ene 2027", "Cancelada", "Demi Wilkinson", "980 €", "up"],
+	["#3066", "6 ene 2027", "Pagada", "Arthur Dent", "1.800 €", "up"],
+	["#3065", "6 ene 2027", "Pagada", "Ford Prefect", "1.240 €", "down"],
+	["#3064", "5 ene 2027", "Devuelta", "Trillian", "420 €", "down"],
+	["#3063", "5 ene 2027", "Cancelada", "Zaphod Beeblebrox", "980 €", "up"],
 ].map(([factura, fecha, estado, cliente, importe, dir]) => ({
 	id: String(factura),
 	factura,
@@ -113,7 +113,7 @@ const ventas = [
 	},
 	cliente: {
 		name: cliente,
-		subtitle: `${String(cliente).split(" ")[0]?.toLowerCase()}@jotis.me`,
+		subtitle: `${String(cliente).split(" ")[0]?.toLowerCase()}@example.com`,
 		avatar: {
 			initials: String(cliente)
 				.split(" ")

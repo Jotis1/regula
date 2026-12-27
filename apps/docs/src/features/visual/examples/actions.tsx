@@ -157,9 +157,9 @@ export function CopyValueExample() {
 	return (
 		<div className={stack}>
 			<CopyValue value="ES91 2100 0418 4502 0005 1332" />
-			<CopyValue value="PECUNIA-OCT-2026">Concepto: PECUNIA-OCT-2026</CopyValue>
+			<CopyValue value="REGULA-OCT-2026">Concepto: REGULA-OCT-2026</CopyValue>
 			<div className="w-48 rounded-xl p-3 shadow-[inset_0_0_0_1px_var(--border-secondary)]">
-				<CopyValue value="INV-7F3K-92QX-PECUNIA" />
+				<CopyValue value="INV-7F3K-92QX-REGULA" />
 			</div>
 		</div>
 	);

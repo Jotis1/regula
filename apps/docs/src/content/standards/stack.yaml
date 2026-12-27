@@ -19,7 +19,7 @@ rules:
                 lang: json
                 code: |-
                     {
-                      "name": "me.jotis.vinculum",
+                      "name": "me.jotis.regula",
                       "dependencies": { "astro": "^7", "@astrojs/react": "^7.1.2", "react": "^19.3.1" }
                     }
           bad:
@@ -27,7 +27,7 @@ rules:
                 lang: json
                 code: |-
                     {
-                      "name": "me.jotis.vinculum",
+                      "name": "me.jotis.regula",
                       "dependencies": { "vite": "^7", "react-router": "^7", "react": "^19.3.1" }
                     }
       verification:
@@ -234,7 +234,7 @@ rules:
                 lang: json
                 code: |-
                     {
-                      "name": "me.jotis.vinculum",
+                      "name": "me.jotis.regula",
                       "scripts": { "build": "astro build" }
                     }
       verification:

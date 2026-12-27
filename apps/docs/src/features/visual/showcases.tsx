@@ -162,6 +162,7 @@ import {
 } from "@jotis-me/react";
 import {
 	BarChart01,
+	BookOpen01,
 	Calendar,
 	CheckCircle,
 	Clock,
@@ -169,8 +170,10 @@ import {
 	CurrencyEuro,
 	Download01,
 	Edit02,
+	File04,
 	HomeLine,
 	Mail01,
+	Palette,
 	Plus,
 	SearchLg,
 	Stars02,
@@ -222,14 +225,14 @@ const CHAT: ChatMessage[] = [
 		badges: ["sub", "vip"],
 		text: "Esa jugada la he visto en un tutorial.",
 	},
-	{ user: "nachoXL", tone: "emerald", badges: ["sub"], text: "Cuenta atrás para el primer susto." },
+	{ user: "fordXL", tone: "emerald", badges: ["sub"], text: "Cuenta atrás para el primer susto." },
 	{ user: "ElSilencioso", tone: "neutral", text: "Llego tarde pero llego." },
 ];
 const EVENTS: StreamEventItem[] = [
 	{ type: "follow", user: "lucia_pixel", time: "ahora" },
-	{ type: "donation", user: "Marta_en_Directo", amount: 5, time: "2 min" },
+	{ type: "donation", user: "Zaphod_en_Directo", amount: 5, time: "2 min" },
 	{ type: "raid", user: "TioBigotes", amount: 1284, time: "9 min" },
-	{ type: "resub", user: "nachoXL", months: 14, time: "12 min" },
+	{ type: "resub", user: "fordXL", months: 14, time: "12 min" },
 ];
 
 const CODE = `<Button iconLeading={Plus}>
@@ -479,7 +482,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 			<Breadcrumbs
 				items={[
 					{ label: "Inicio", icon: HomeLine, href: "/" },
-					{ label: "Pecunia", href: "/" },
+					{ label: "Regula", href: "/" },
 					{ label: "Gastos" },
 				]}
 			/>
@@ -531,10 +534,10 @@ export const SHOWCASES: Record<string, Showcase> = {
 					items={[
 						{ icon: HomeLine, label: "Inicio", href: "/", active: true },
 						{ icon: BarChart01, label: "Panel", href: "/", badge: 3 },
-						{ icon: CurrencyEuro, label: "Pecunia", href: "/" },
-						{ icon: Users01, label: "Vinculum", href: "/" },
+						{ icon: File04, label: "Ornatus", href: "/" },
+						{ icon: BookOpen01, label: "Iter", href: "/" },
 					]}
-					user={{ initials: "AD", name: "Administrador", supporting: "admin@jotis.me" }}
+					user={{ initials: "AD", name: "Arthur Dent", supporting: "arthur@example.com" }}
 				/>
 			</div>
 		),
@@ -616,12 +619,12 @@ export const SHOWCASES: Record<string, Showcase> = {
 							label: "Apps",
 							items: [
 								{
-									icon: CurrencyEuro,
-									label: "Pecunia",
-									description: "Gastos e ingresos",
+									icon: Palette,
+									label: "Regula",
+									description: "Sistema de diseño",
 									shortcut: "G P",
 								},
-								{ icon: Users01, label: "Vinculum", description: "Contactos" },
+								{ icon: BookOpen01, label: "Iter", description: "Cursos y lecciones" },
 							],
 						},
 						{
@@ -675,7 +678,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 					category="Ahorro"
 					title="La regla del 50/30/20"
 					description="Reparte tu sueldo en tres partes."
-					author={{ name: "Ana Martín", date: "20 ene 2027" }}
+					author={{ name: "Arthur Dent", date: "20 ene 2027" }}
 				/>
 			</div>
 		),
@@ -734,8 +737,8 @@ export const SHOWCASES: Record<string, Showcase> = {
 			<div style={{ width: 288 }}>
 				<TeamMemberCard
 					type="simple-left"
-					name="Ana Martín"
-					role="Fundadora y directora"
+					name="Arthur Dent"
+					role="Fundador y director"
 					bio="Diez años ordenando cuentas."
 				/>
 			</div>
@@ -747,7 +750,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 				<Testimonial
 					className="h-[220px] min-h-0!"
 					quote="Nos ahorra horas cada mes."
-					name="Lucía Ramos"
+					name="Trillian"
 					role="Diseñadora, Capas"
 					image={
 						<div
@@ -923,10 +926,10 @@ export const SHOWCASES: Record<string, Showcase> = {
 				<HoverCard
 					open
 					width={260}
-					content={<AvatarLabel initials="AD" name="Ana Díaz" supporting="Diseño de producto" />}
+					content={<AvatarLabel initials="AD" name="Arthur Dent" supporting="Diseño de producto" />}
 				>
-					<a href="#ana" className="font-semibold text-brand-secondary">
-						Ana Díaz
+					<a href="#arthur" className="font-semibold text-brand-secondary">
+						Arthur Dent
 					</a>
 				</HoverCard>
 			</div>
@@ -1075,7 +1078,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 			<div style={box(440)}>
 				<Banner
 					icon={Zap}
-					title="Nueva versión de Pecunia."
+					title="Nueva versión de Regula."
 					description="Ahora con presupuestos compartidos."
 					actions={<Button size="sm">Ver novedades</Button>}
 					onClose={noop}
@@ -1220,9 +1223,9 @@ export const SHOWCASES: Record<string, Showcase> = {
 	Avatar: {
 		render: () => (
 			<div style={row}>
-				<Avatar size="lg" initials="AD" alt="Administrador" status="online" />
-				<Avatar size="md" initials="LM" alt="Leo Martín" />
-				<Avatar size="sm" initials="AN" alt="Ana" />
+				<Avatar size="lg" initials="AD" alt="Arthur Dent" status="online" />
+				<Avatar size="md" initials="FP" alt="Ford Prefect" />
+				<Avatar size="sm" initials="TR" alt="Trillian" />
 			</div>
 		),
 	},
@@ -1265,7 +1268,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	AvatarProfilePhoto: {
 		render: () => (
 			<div style={row}>
-				<AvatarProfilePhoto size="md" initials="OR" verified />
+				<AvatarProfilePhoto size="md" initials="AD" verified />
 				<AvatarProfilePhoto size="sm" />
 			</div>
 		),
@@ -1348,23 +1351,23 @@ export const SHOWCASES: Record<string, Showcase> = {
 				<ActivityFeed
 					items={[
 						{
-							author: "Pecunia",
-							avatar: { initials: "Pe" },
+							author: "Regula",
+							avatar: { initials: "Re" },
 							time: "Hace 2 min",
 							text: "Importado extracto-octubre.csv con 84 movimientos.",
 							unread: true,
 						},
 						{
-							author: "Emptor",
-							avatar: { initials: "Em" },
+							author: "Iter",
+							avatar: { initials: "It" },
 							time: "Hace 1 h",
-							text: "Ha bajado de precio una aspiradora.",
+							text: "Tienes una lección nueva: fracciones.",
 						},
 						{
-							author: "Vinculum",
-							avatar: { initials: "Vi" },
+							author: "Ornatus",
+							avatar: { initials: "Or" },
 							time: "Ayer",
-							text: "3 contactos fusionados.",
+							text: "3 documentos enlazados.",
 						},
 					]}
 				/>
@@ -1506,7 +1509,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={box(288)}>
 				<PageHeader
-					breadcrumbs={[{ label: "Inicio", icon: HomeLine }, { label: "Pecunia" }]}
+					breadcrumbs={[{ label: "Inicio", icon: HomeLine }, { label: "Regula" }]}
 					title="Gastos"
 					description="Controla lo que entra y lo que sale."
 					actions={<Button iconLeading={Plus}>Nuevo gasto</Button>}
@@ -1651,7 +1654,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	Message: {
 		render: () => (
 			<div style={{ display: "flex", flexDirection: "column", gap: 12, width: 288 }}>
-				<Message author="Emptor" avatar={{ initials: "Em" }} time="Jueves 18:02">
+				<Message author="Regula" avatar={{ initials: "Re" }} time="Jueves 18:02">
 					He encontrado tres aspiradoras por debajo de 300 €.
 				</Message>
 				<Message sent time="Jueves 18:03">
@@ -1663,7 +1666,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	MessageInput: {
 		render: () => (
 			<div style={box(288)}>
-				<MessageInput placeholder="Pregunta a Emptor…" onAttach={noop} onSend={noop} />
+				<MessageInput placeholder="Pregunta a Regula…" onAttach={noop} onSend={noop} />
 			</div>
 		),
 	},
@@ -1678,8 +1681,8 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={box(420)}>
 				<Terminal
-					title="iter"
-					cwd="~/iter"
+					title="regula"
+					cwd="~/regula"
 					branch="main"
 					lines={[
 						"$ bun run build",
@@ -1809,8 +1812,8 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<CreditCard
 				theme="brand-dark"
-				company="Pecunia"
-				holder="Administrador"
+				company="Regula"
+				holder="Arthur Dent"
 				expiry="06/29"
 				last4="4821"
 			/>
@@ -1875,7 +1878,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	BrowserFrame: {
 		render: () => (
 			<div style={box(288)}>
-				<BrowserFrame url="pecunia.jotis.me/resumen" height={240}>
+				<BrowserFrame url="regula.jotis.me/resumen" height={240}>
 					<div
 						style={{
 							display: "grid",
@@ -1900,15 +1903,15 @@ export const SHOWCASES: Record<string, Showcase> = {
 	AppIcon: {
 		render: () => (
 			<div style={row}>
+				<AppIcon app="ornatus" size={56} />
 				<AppIcon app="regula" size={56} />
-				<AppIcon app="pecunia" size={56} />
-				<AppIcon app="scaena" size={56} />
+				<AppIcon app="iter" size={56} />
 			</div>
 		),
 	},
 
 	// Stream
-	StreamAlert: { render: () => <StreamAlert type="sub" user="nachoXL" tier={1} /> },
+	StreamAlert: { render: () => <StreamAlert type="sub" user="fordXL" tier={1} /> },
 	StreamScene: {
 		// StreamStage no mide sin JavaScript: con `scale` fija se pinta a 288 de ancho sin medir nada (D7)
 		render: () => (

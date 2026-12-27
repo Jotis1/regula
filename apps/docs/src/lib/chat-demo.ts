@@ -38,7 +38,7 @@ export const DEMO_CHAT: ChatMessage[] = [
 	},
 	{
 		platform: "youtube",
-		user: "Nacho Retro",
+		user: "Ford Retro",
 		tone: "sky",
 		badges: ["member"],
 		text: "¿Hoy toca acabar el capítulo?",
@@ -60,7 +60,7 @@ export const DEMO_CHAT: ChatMessage[] = [
 	{
 		platform: "youtube",
 		type: "superChat",
-		user: "Marta en Directo",
+		user: "Zaphod en Directo",
 		amount: 20,
 		text: "Para el café. Que se note la ojera.",
 	},
@@ -76,7 +76,7 @@ export const DEMO_CHAT: ChatMessage[] = [
 		platform: "twitch",
 		type: "event",
 		event: "resub",
-		user: "nachoXL",
+		user: "fordXL",
 		text: "lleva 14 meses por aquí",
 	},
 	{
@@ -91,7 +91,7 @@ export const DEMO_CHAT: ChatMessage[] = [
 	{
 		platform: "youtube",
 		type: "announcement",
-		user: "Ana Torres",
+		user: "Arthur Dent",
 		tone: "pink",
 		badges: ["mod", "member"],
 		text: "A las 23:00 sorteamos dos claves del juego.",

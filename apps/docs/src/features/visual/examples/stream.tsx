@@ -37,20 +37,20 @@ export function StreamAlertExample() {
 			<div key={n} className="flex flex-col items-start gap-4">
 				<div className="flex flex-wrap gap-4">
 					<StreamAlert user="lucia_pixel" platform="twitch" state={state} />
-					<StreamAlert type="subscriber" user="Nacho Retro" platform="youtube" state={state} />
-					<StreamAlert type="redemption" user="nachoXL" reward="Hidratarse" state={state} />
+					<StreamAlert type="subscriber" user="Ford Retro" platform="youtube" state={state} />
+					<StreamAlert type="redemption" user="fordXL" reward="Hidratarse" state={state} />
 				</div>
 				<div className="flex flex-wrap items-start gap-4">
 					<StreamAlert
 						type="sub"
-						user="nachoXL"
+						user="fordXL"
 						tier={1}
 						message="Primera vez que me suscribo a algo que no es una plataforma de series."
 						state={state}
 					/>
 					<StreamAlert
 						type="superChat"
-						user="Marta en Directo"
+						user="Zaphod en Directo"
 						amount={5}
 						message="Para el café. Que se note la ojera."
 						platform="youtube"
@@ -80,9 +80,9 @@ export function StreamAlertExample() {
 
 const EVENTS: StreamEventItem[] = [
 	{ type: "follow", user: "lucia_pixel", time: "ahora" },
-	{ type: "superChat", user: "Marta en Directo", amount: 50, time: "2 min", platform: "youtube" },
+	{ type: "superChat", user: "Zaphod en Directo", amount: 50, time: "2 min", platform: "youtube" },
 	{ type: "raid", user: "TioBigotes", amount: 1284, time: "9 min", platform: "twitch" },
-	{ type: "resub", user: "nachoXL", months: 14, time: "12 min" },
+	{ type: "resub", user: "fordXL", months: 14, time: "12 min" },
 	{ type: "gift", user: "ElSilencioso", amount: 5, time: "20 min" },
 	{ type: "bits", user: "Pixel_Panda", amount: 500, time: "31 min" },
 	{ type: "sub", user: "cafeconleche", time: "40 min" },
@@ -164,9 +164,9 @@ const CHAT: ChatMessage[] = [
 		badges: ["sub", "vip"],
 		text: "Esa jugada la he visto yo en un tutorial.",
 	},
-	{ user: "nachoXL", tone: "emerald", badges: ["sub"], text: "Cuenta atrás para el primer susto." },
+	{ user: "fordXL", tone: "emerald", badges: ["sub"], text: "Cuenta atrás para el primer susto." },
 	{
-		user: "Marta_en_Directo",
+		user: "Zaphod_en_Directo",
 		tone: "purple",
 		badges: ["bits"],
 		text: "Cien bits para el café, que hace falta.",
@@ -188,7 +188,7 @@ const CHAT: ChatMessage[] = [
 const SELECTABLE: ChatMessage[] = [
 	{
 		id: "s1",
-		user: "nachoXL",
+		user: "fordXL",
 		tone: "emerald",
 		badges: ["sub"],
 		text: "Cuenta atrás para el primer susto.",
@@ -430,7 +430,7 @@ export function StreamSceneExample() {
 				}
 				facts={[
 					{ label: "Próximo directo", value: "Jueves a las 22:00" },
-					{ label: "Último apoyo", value: "Marta_88, 20 subs regaladas" },
+					{ label: "Último apoyo", value: "Zaphod_88, 20 subs regaladas" },
 					{ label: "Me ves en", value: "Twitch y YouTube" },
 				]}
 			/>

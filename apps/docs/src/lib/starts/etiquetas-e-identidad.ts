@@ -41,7 +41,7 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 		children: "Facturas",
 	},
 	Avatar: {
-		props: { initials: "AD", alt: "Administrador" },
+		props: { initials: "AD", alt: "Arthur Dent" },
 	},
 	AvatarGroup: {
 		props: { items: [{ initials: "AB" }, { initials: "CD" }, { initials: "+3" }] },
@@ -50,7 +50,7 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 		props: { initials: "AD", name: "Responsable de seguridad", supporting: "admin@jotis.me" },
 	},
 	AvatarProfilePhoto: {
-		props: { initials: "OR", alt: "Olivia Rhye" },
+		props: { initials: "AD", alt: "Arthur Dent" },
 	},
 	CheckIcon: {
 		props: {},

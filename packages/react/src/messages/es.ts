@@ -69,6 +69,8 @@ export const es = {
 	showMoreCode: "Ver más",
 	showLessCode: "Ver menos",
 	highlightedLine: "línea destacada",
+	addedLine: "añadida: ",
+	removedLine: "quitada: ",
 	weekdaysMin: ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"],
 	search: "Buscar",
 	clearAll: "Limpiar todo",

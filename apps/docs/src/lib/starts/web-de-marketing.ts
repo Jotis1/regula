@@ -51,7 +51,7 @@ export const webDeMarketing: Record<string, Start> = {
 			description: "Una guía corta para dejar las cuentas al día sin hojas de cálculo.",
 			category: "Guías",
 			readTime: "5 min",
-			author: { name: "Ana Martín", date: "29 oct 2026" },
+			author: { name: "Arthur Dent", date: "29 oct 2026" },
 			tags: [
 				{ label: "Finanzas", color: "brand" },
 				{ label: "Guías", color: "gray" },
@@ -88,8 +88,8 @@ export const webDeMarketing: Record<string, Start> = {
 	},
 	TeamMemberCard: {
 		props: {
-			name: "Ana Martín",
-			role: "Fundadora y directora",
+			name: "Arthur Dent",
+			role: "Fundador y director",
 			bio: "Diez años ordenando cuentas.",
 			image: "Foto",
 		},
@@ -97,7 +97,7 @@ export const webDeMarketing: Record<string, Start> = {
 	Testimonial: {
 		props: {
 			quote: "Nos ahorra horas cada mes.",
-			name: "Lucía Ramos",
+			name: "Trillian",
 			role: "Diseñadora",
 			company: "Capas",
 			image: "Foto",

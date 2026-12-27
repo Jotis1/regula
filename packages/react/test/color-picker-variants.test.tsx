@@ -307,3 +307,20 @@ it("goes to the new `type` when the app changes it, and keeps the color", async 
 	expect(open()).toBe("Sólido");
 	expect(screen.getByDisplayValue(/7f56d9/i)).toBeTruthy();
 });
+
+it("has the eyedropper only where the browser has one, and takes the color it gives", async () => {
+	const first = render(<ColorPicker type="solid" />);
+	expect(screen.queryByRole("button", { name: "Cuentagotas" })).toBeNull();
+	first.unmount();
+	vi.stubGlobal(
+		"EyeDropper",
+		class {
+			open = () => Promise.resolve({ sRGBHex: "#00A63E" });
+		},
+	);
+	const onChange = vi.fn();
+	render(<ColorPicker type="solid" onChange={onChange} />);
+	await userEvent.click(screen.getByRole("button", { name: "Cuentagotas" }));
+	expect(onChange.mock.lastCall?.[0]).toBe("#00a63e");
+	vi.unstubAllGlobals();
+});

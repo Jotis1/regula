@@ -117,12 +117,12 @@ export function TextareaExample() {
 }
 
 const MEMBERS = [
-	{ value: "phoenix", label: "Phoenix Baker", supporting: "@phoenix", avatar: {} },
-	{ value: "olivia", label: "Olivia Rhye", supporting: "@olivia", avatar: {} },
-	{ value: "lana", label: "Lana Steiner", supporting: "@lana", avatar: {} },
-	{ value: "demi", label: "Demi Wilkinson", supporting: "@demi", avatar: {} },
-	{ value: "candice", label: "Candice Wu", supporting: "@candice", avatar: {} },
-	{ value: "natali", label: "Natali Craig", supporting: "@natali", avatar: {} },
+	{ value: "arthur", label: "Arthur Dent", supporting: "@arthur", avatar: {} },
+	{ value: "ford", label: "Ford Prefect", supporting: "@ford", avatar: {} },
+	{ value: "trillian", label: "Trillian", supporting: "@trillian", avatar: {} },
+	{ value: "zaphod", label: "Zaphod Beeblebrox", supporting: "@zaphod", avatar: {} },
+	{ value: "marvin", label: "Marvin", supporting: "@marvin", avatar: {} },
+	{ value: "slartibartfast", label: "Slartibartfast", supporting: "@slartibartfast", avatar: {} },
 ];
 
 export function SelectExample() {
@@ -159,7 +159,7 @@ export function SelectExample() {
 					error="Elige una categoría."
 				/>
 			</div>
-			<Select label="Responsable" required defaultValue="olivia" options={MEMBERS} defaultOpen />
+			<Select label="Responsable" required defaultValue="arthur" options={MEMBERS} defaultOpen />
 			<Select
 				label="Ciudad"
 				searchable
@@ -170,7 +170,7 @@ export function SelectExample() {
 			<Select
 				type="tags"
 				label="Equipo"
-				defaultValue={["olivia", "phoenix", "lana"]}
+				defaultValue={["arthur", "ford", "trillian"]}
 				options={MEMBERS}
 			/>
 		</div>
@@ -235,21 +235,21 @@ export function RadioGroupExample() {
 					appearance="card"
 					indicator="checkbox"
 					aria-label="Responsable"
-					defaultValue="ana"
+					defaultValue="arthur"
 					options={[
 						{
-							value: "ana",
-							label: "Ana Díaz",
-							supporting: "@ana",
+							value: "arthur",
+							label: "Arthur Dent",
+							supporting: "@arthur",
 							hint: "Producto",
 							media: <Avatar initials="AD" size="sm" alt="" />,
 						},
 						{
-							value: "leo",
-							label: "Leo Martín",
-							supporting: "@leo",
+							value: "ford",
+							label: "Ford Prefect",
+							supporting: "@ford",
 							hint: "Diseño",
-							media: <Avatar initials="LM" size="sm" alt="" />,
+							media: <Avatar initials="FP" size="sm" alt="" />,
 						},
 					]}
 				/>
@@ -280,21 +280,21 @@ export function RadioGroupExample() {
 					appearance="icon-simple"
 					indicator="checkbox"
 					aria-label="Responsable"
-					defaultValue="olivia"
+					defaultValue="arthur"
 					options={[
 						{
-							value: "olivia",
-							label: "Olivia Rhye",
-							supporting: "@olivia",
+							value: "arthur",
+							label: "Arthur Dent",
+							supporting: "@arthur",
 							hint: "Producto, Integraciones",
-							avatar: { initials: "OR", alt: "" },
+							avatar: { initials: "AD", alt: "" },
 						},
 						{
-							value: "phoenix",
-							label: "Phoenix Baker",
-							supporting: "@phoenix",
+							value: "ford",
+							label: "Ford Prefect",
+							supporting: "@ford",
 							hint: "Frontend, Pagos",
-							avatar: { initials: "PB", alt: "" },
+							avatar: { initials: "FP", alt: "" },
 						},
 					]}
 				/>
@@ -524,7 +524,7 @@ export function TextEditorExample() {
 export function MessageInputExample() {
 	return (
 		<div className="max-w-[560px]">
-			<MessageInput placeholder="Pregunta a Emptor…" onAttach={() => {}} onSend={() => {}} />
+			<MessageInput placeholder="Pregunta a Regula…" onAttach={() => {}} onSend={() => {}} />
 			<div className="mt-8 flex flex-col gap-6">
 				<MessageInput variant="minimal" placeholder="Mensaje" onSend={() => {}} />
 				<MessageInput
@@ -544,7 +544,7 @@ export function MessageInputExample() {
 					onSend={() => {}}
 					toolbar={
 						<span className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary">
-							Emptor
+							Regula
 						</span>
 					}
 				/>
@@ -664,7 +664,7 @@ export function AutocompleteExample() {
 				label="Correo"
 				icon={Mail01}
 				placeholder="tu@jotis.me"
-				hint="Prueba con ana@gm o ana@gmai.com."
+				hint="Prueba con arthur@gm o arthur@gmai.com."
 			/>
 			<Autocomplete label="Ciudad" options={CITIES} placeholder="Madrid" hint="O escribe otra." />
 			<Autocomplete label="Ciudad" options={CITIES} defaultValue="Mal" loading />

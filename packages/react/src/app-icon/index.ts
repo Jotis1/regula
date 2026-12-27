@@ -32,7 +32,7 @@ export interface AppInfo {
 
 /** Apps de la suite. Para añadir una, pasa la validación de `validateApps`. */
 export const apps = data.apps as Record<
-	"ornatus" | "vinculum" | "pecunia" | "emptor" | "regula" | "scaena",
+	"ornatus" | "vinculum" | "pecunia" | "emptor" | "regula" | "scaena" | "iter",
 	AppInfo
 >;
 export type AppName = keyof typeof apps;

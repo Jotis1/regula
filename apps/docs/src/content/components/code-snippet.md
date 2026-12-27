@@ -6,13 +6,15 @@ interactive: true
 astroNote: "Sin directiva se ve el código; las pestañas y el botón de copiar necesitan `client:load`."
 ---
 
-**Props.** `code` + `language`, o `tabs` [{`label`, `code`}], `lineNumbers` (por defecto sí en `horizontal`, no en `vertical`), `highlight` (números de línea, desde 1; también en cada pestaña), `plain`, `variant` (`horizontal` - `vertical`), `maxHeight` (px), `onExpand` y `labels`.
+**Props.** `code` + `language`, o `tabs` [{`label`, `code`}], `lineNumbers` (por defecto sí en `horizontal`, no en `vertical`), `highlight` (números de línea, desde 1; también en cada pestaña), `diff` (también en cada pestaña), `plain`, `variant` (`horizontal` - `vertical`), `maxHeight` (px), `onExpand` y `labels`.
 
 **Variantes.** `horizontal` es la tarjeta con la columna de números a la izquierda. `vertical` es una tarjeta gris (`bg-secondary_alt`, `radius-3xl`) que enmarca el código en otra blanca con sombra grande; con `tabs`, estas pasan a una cabecera de texto con el botón de copiar (uno solo, que copia la pestaña activa). Con `maxHeight`, si el código no cabe se recorta con un degradado y «Ver más» lo despliega (`aria-expanded`); «Ver menos» lo recoge. Con `onExpand` sale el botón de ampliar junto al de copiar: qué amplía (un modal, una página) lo decide quien lo usa.
 
 **Visual.** Tarjeta `radius-xl` con borde `border-secondary`; números en columna `bg-secondary` y `text-quaternary`; código en Geist Mono 14/20 (`code-sm`). Resaltado con los colores del archivo: comentarios `utility-green-600`, palabras clave `utility-pink-600`, nombres y propiedades `utility-blue-600`, el resto `text-primary`. En oscuro las escalas utility se invierten solas.
 
 **Líneas destacadas (ampliación sobre la guía).** Con `highlight={[4, 5]}`, esas líneas llevan fondo `bg-brand-primary_alt` y una raya de 2px en `fg-brand-primary` a la izquierda; en oscuro los tokens cambian solos. Cada línea marcada es un elemento propio y, para lectores de pantalla, la primera de cada bloque de líneas seguidas lleva un texto oculto («línea destacada»), así que `[4, 5]` se anuncia una vez. Con `tabs`, cada pestaña puede llevar su `highlight`, que manda sobre el del bloque; los números que no son una línea del código se ignoran. Solo marca líneas enteras: no resalta trozos dentro de una línea.
+
+**Cambios.** Con `diff`, las líneas que empiezan por `+` se pintan como añadidas y las que empiezan por `-`, como quitadas: es el formato de git y el de `Terminal`. El signo va en su propia columna y un lector de pantalla oye «añadida» o «quitada» una vez por cada bloque de líneas seguidas. Los números son los del código final, y copiar da ese código, sin signos ni líneas quitadas. Con `diff`, `highlight` no se aplica. Las líneas llegan ya marcadas: el componente no compara dos textos.
 
 **Sin colorear.** Con `plain`, el código sale entero en `text-primary`, en todas las pestañas: para lo que no es código, como unas claves de recuperación, que coloreadas parecen tener un significado que no tienen. Los números, las líneas destacadas y el botón de copiar funcionan igual.
 

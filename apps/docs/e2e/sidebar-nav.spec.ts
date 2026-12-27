@@ -71,10 +71,10 @@ test("dos niveles: elegir otro elemento con submenú cambia lo que enseña el pa
 test("la tarjeta de cuenta cambia de cuenta desde el menú", async ({ page }) => {
 	await ready(page);
 	const simple = navs(page).nth(0);
-	const card = simple.getByRole("button", { name: /Olivia Rhye/ });
+	const card = simple.getByRole("button", { name: /Arthur Dent/ });
 	await card.click();
-	await page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }).click();
-	await expect(simple.getByRole("button", { name: /Sienna Hewitt/ })).toBeVisible();
+	await page.getByRole("menuitemradio", { name: /Ford Prefect/ }).click();
+	await expect(simple.getByRole("button", { name: /Ford Prefect/ })).toBeVisible();
 });
 
 test("adaptable: el botón de menú abre y cierra la navegación en pantalla estrecha", async ({ page }) => {

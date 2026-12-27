@@ -428,7 +428,7 @@ function Pie({ type, theme }: { type: FooterType; theme?: "default" | "brand" })
 				) : type === "large-04" || type === "large-05" || type === "large-12" ? (
 					<AvatarGroup
 						size="sm"
-						items={[{ initials: "AM" }, { initials: "LR" }, { initials: "PG" }]}
+						items={[{ initials: "AD" }, { initials: "TR" }, { initials: "MA" }]}
 					/>
 				) : undefined
 			}
@@ -526,7 +526,7 @@ const ENTRADA = {
 		"Reparte tu sueldo en tres partes sin hojas de cálculo y sin perder de vista lo que importa.",
 	category: "Ahorro",
 	readTime: "8 min de lectura",
-	author: { name: "Ana Martín", date: "20 ene 2027" },
+	author: { name: "Arthur Dent", date: "20 ene 2027" },
 	tags: [
 		{ label: "Ahorro" },
 		{ label: "Sueldo", color: "blue" as const },
@@ -736,7 +736,7 @@ export function AccordionExample() {
 const Retrato = ({ tono }: { tono: string }) => (
 	<div
 		role="img"
-		aria-label="Retrato de Ana Martín"
+		aria-label="Retrato de Arthur Dent"
 		className={`relative flex size-full items-end justify-center overflow-hidden ${tono}`}
 	>
 		<div className="absolute top-[22%] size-[34%] rounded-full bg-primary/70" />
@@ -754,7 +754,7 @@ const redesEquipo = (
 			<a
 				key={name}
 				href={`/redes/${name.toLowerCase()}`}
-				aria-label={`${name} de Ana Martín`}
+				aria-label={`${name} de Arthur Dent`}
 				className="flex"
 			>
 				<Logo size={20} />
@@ -780,8 +780,8 @@ export function TeamMemberCardExample() {
 					<TeamMemberCard
 						key={type}
 						type={type}
-						name="Ana Martín"
-						role="Fundadora y directora"
+						name="Arthur Dent"
+						role="Fundador y director"
 						bio="Diez años ordenando las cuentas de otros; ahora, las tuyas."
 						image={
 							<Retrato
@@ -793,14 +793,14 @@ export function TeamMemberCardExample() {
 							/>
 						}
 						socials={redesEquipo}
-						href="/equipo/ana"
+						href="/equipo/arthur"
 					/>
 				))}
 			</div>
 			<TeamMemberCard
 				type="image-left"
-				name="Ana Martín"
-				role="Fundadora y directora"
+				name="Arthur Dent"
+				role="Fundador y director"
 				bio="Diez años ordenando las cuentas de otros; ahora, las tuyas."
 				image={<Retrato tono="bg-utility-green-200" />}
 				socials={redesEquipo}
@@ -817,7 +817,7 @@ const Fondo = ({ tono }: { tono: string }) => (
 );
 const CITA = {
 	quote: "Regula nos ha ahorrado horas cada mes: ya no cuadramos las cuentas a mano.",
-	name: "Lucía Ramos",
+	name: "Trillian",
 	role: "Diseñadora, Capas",
 	company: "Agencia de diseño web",
 	rating: 5,
@@ -858,7 +858,7 @@ export function TestimonialExample() {
 					<Testimonial
 						key="b"
 						{...CITA}
-						name="Pablo Gil"
+						name="Marvin"
 						type="full-width"
 						image={<Fondo tono="bg-utility-sky-300" />}
 						className="min-h-[360px]"

@@ -5,8 +5,8 @@
 // accessibility tree.
 
 import { CursorMacosDefault } from "@jotis-me/assets/cursors";
-import { AppIcon, Badge, Button, Input, Kbd, StreamAlert, Tabs } from "@jotis-me/react";
-import { Save01, SearchLg } from "@untitledui/icons";
+import { Badge, Button, Input, Kbd, StreamAlert, Tabs } from "@jotis-me/react";
+import { Bell01, Calendar, Heart, HomeLine, Save01, SearchLg, Settings01 } from "@untitledui/icons";
 import { type ReactNode, useCallback, useRef, useState } from "react";
 import { type DemoState, FOLLOWERS, nextBar, nextTab, type ResultId, STEPS, type StepId, TABS } from "./demo";
 import { CARD, TILES } from "./tiles";
@@ -14,7 +14,7 @@ import { useDemo } from "./use-demo";
 
 const noop = () => {};
 
-type TileId = StepId | ResultId | "apps" | "keys";
+type TileId = StepId | ResultId | "icons" | "keys";
 
 // Where each card sits, in rem from the centre of the stage: the places of a composition, not spacing between
 // elements. Nothing goes past 40rem to the sides, so it fits from `xl`. Without `w`, the card is as wide as its content.
@@ -29,11 +29,11 @@ const PLACES: Record<TileId, { x: number; y: number; w?: number }> = {
 	keys: { x: 26, y: 3.5, w: 12.5 },
 	slider: { x: -39, y: 11.5, w: 18 },
 	chart: { x: -18.5, y: 11.5, w: 17.5 },
-	apps: { x: 3, y: 15.5, w: 17 },
+	icons: { x: 3, y: 15.5, w: 17 },
 	number: { x: 23, y: 12, w: 14 },
 };
 
-const APPS = ["ornatus", "vinculum", "pecunia", "emptor", "scaena"] as const;
+const ICONS = [HomeLine, Calendar, Bell01, Heart, Settings01];
 
 const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 	input: (s) => (
@@ -68,10 +68,11 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 			<Kbd variant="field">Ctrl K</Kbd>
 		</div>
 	),
-	apps: () => (
+	icons: () => (
 		<div className="flex items-center justify-between">
-			{APPS.map((app) => (
-				<AppIcon key={app} app={app} size={32} />
+			{ICONS.map((Icon, i) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: the icons are always the same
+				<Icon key={i} size={28} className="text-fg-secondary" />
 			))}
 		</div>
 	),

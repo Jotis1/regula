@@ -80,7 +80,7 @@ const Dibujo = ({ tono, alto = 160 }: { tono: string; alto?: number }) => (
 		<div className="absolute top-1/4 left-1/3 size-1/2 rounded-full bg-primary/40" />
 	</div>
 );
-const EQUIPO = [{ initials: "AM" }, { initials: "LR" }, { initials: "PG" }];
+const EQUIPO = [{ initials: "AD" }, { initials: "FP" }, { initials: "TR" }];
 
 /* --- Confirmaciones --- */
 
@@ -279,10 +279,10 @@ export function ModalStackedWithTeamAndLinkExample() {
 
 export function ModalStackedWithTeamAndInvitesExample() {
 	const personas = [
-		["Candela Ruiz", "@candela", "Admin"],
-		["Diego Prieto", "@diego", "Admin"],
-		["Elena Cano", "@elena", "Edición"],
-		["Nacho Gil", "@nacho", "Edición"],
+		["Arthur Dent", "@arthur", "Admin"],
+		["Ford Prefect", "@ford", "Admin"],
+		["Trillian", "@trillian", "Edición"],
+		["Marvin", "@marvin", "Edición"],
 	];
 	return (
 		<Lienzo alto={560}>
@@ -556,10 +556,10 @@ export function ModalDropdownExample() {
 			>
 				<Select
 					label="Persona"
-					defaultValue="ana"
+					defaultValue="arthur"
 					options={[
-						{ value: "ana", label: "Ana Martín" },
-						{ value: "luis", label: "Luis Rey" },
+						{ value: "arthur", label: "Arthur Dent" },
+						{ value: "ford", label: "Ford Prefect" },
 					]}
 				/>
 			</Modal>
@@ -599,9 +599,9 @@ export function ModalEmailInviteExample() {
 
 export function ModalUserInviteExample() {
 	const personas = [
-		["Candela Ruiz", "candela@regula.app"],
-		["Diego Prieto", "diego@regula.app"],
-		["Elena Cano", "elena@regula.app"],
+		["Arthur Dent", "arthur@example.com"],
+		["Ford Prefect", "ford@example.com"],
+		["Trillian", "trillian@example.com"],
 	];
 	return (
 		<Lienzo alto={520}>
@@ -640,8 +640,8 @@ export function ModalUserInviteExample() {
 						label="Persona del equipo"
 						placeholder="Elige a alguien"
 						options={[
-							{ value: "nacho", label: "Nacho Gil" },
-							{ value: "rosa", label: "Rosa Vega" },
+							{ value: "marvin", label: "Marvin" },
+							{ value: "zaphod", label: "Zaphod Beeblebrox" },
 						]}
 					/>
 				</div>
@@ -658,7 +658,7 @@ export function ModalAccessRequestExample() {
 				icon={<UserPlus01 size={24} />}
 				color="gray"
 				iconVariant="modern"
-				title="Candela pide permiso para editar"
+				title="Arthur pide permiso para editar"
 				description="Alguien de tu equipo pide editar el presupuesto «Vacaciones de verano»."
 				onClose={cerrar}
 				width={440}
@@ -670,9 +670,9 @@ export function ModalAccessRequestExample() {
 				}
 			>
 				<AvatarLabel
-					name="Candela Ruiz"
-					supporting="candela@regula.app"
-					initials="CR"
+					name="Arthur Dent"
+					supporting="arthur@example.com"
+					initials="AD"
 					status="online"
 				/>
 			</Modal>
@@ -749,7 +749,7 @@ export function ModalVerificationCodeExample() {
 				color="gray"
 				iconVariant="modern"
 				title="Revisa tu correo"
-				description="Te hemos enviado un código a ana@regula.app."
+				description="Te hemos enviado un código a arthur@example.com."
 				onClose={cerrar}
 				actions={
 					<>
@@ -787,7 +787,7 @@ export function ModalPasswordPromptExample() {
 				}
 			>
 				<div className="flex flex-col gap-4">
-					<Input label="Correo o usuario" icon={Mail01} defaultValue="ana@regula.app" />
+					<Input label="Correo o usuario" icon={Mail01} defaultValue="arthur@example.com" />
 					<Input
 						label="Contraseña"
 						type="password"
@@ -1043,7 +1043,7 @@ export function ModalPaymentMethodExample() {
 
 const camposTarjeta = (
 	<div className="grid grid-cols-[1fr_auto] gap-4">
-		<Input label="Nombre en la tarjeta" defaultValue="Ana Martín" />
+		<Input label="Nombre en la tarjeta" defaultValue="Arthur Dent" />
 		<Input label="Caducidad" defaultValue="06 / 2028" className="w-28" />
 		<Input label="Número de tarjeta" defaultValue="1234 1234 1234 1234" />
 		<Input label="CVV" type="password" defaultValue="123" className="w-28" />
@@ -1083,9 +1083,9 @@ export function ModalPaymentDetailsWithImageExample() {
 				media={
 					<CreditCard
 						theme="brand-dark"
-						holder="Ana Martín"
+						holder="Arthur Dent"
 						expiry="06/28"
-						aria-label="Tarjeta de Ana Martín"
+						aria-label="Tarjeta de Arthur Dent"
 						className="w-full"
 					/>
 				}
@@ -1229,12 +1229,12 @@ export function ModalProfileSettingsExample() {
 			>
 				<div className="flex flex-col gap-4">
 					<div className="flex items-start gap-4">
-						<Avatar size="xl" initials="AM" badge="verified" />
+						<Avatar size="xl" initials="AD" badge="verified" />
 						<div className="flex-1">
 							<FileUpload hint="SVG, PNG o JPG (máx. 800 × 400 px)" />
 						</div>
 					</div>
-					<Input label="Usuario" required prefix="regula.app/" defaultValue="anamartin" />
+					<Input label="Usuario" required prefix="regula.app/" defaultValue="arthurdent" />
 					<Textarea
 						label="Presentación"
 						required
@@ -1468,7 +1468,7 @@ export function ModalCalendarEventExample() {
 				iconVariant="modern"
 				color="gray"
 				title="Invitación: revisión de cuentas"
-				description="Sara Hervás - viernes, 8 de enero"
+				description="Arthur Dent - viernes, 8 de enero"
 				dividers
 				width={400}
 				footerStart={<Button hierarchy="link-gray">Quizá</Button>}
@@ -1491,8 +1491,8 @@ export function ModalCalendarEventExample() {
 							<Bell01 size={16} /> 10 minutos antes
 						</li>
 					</ul>
-					<AvatarLabel size="sm" name="Sara Hervás" supporting="Organiza" initials="SH" />
-					<AvatarGroup size="sm" items={[...EQUIPO, { initials: "OR" }]} />
+					<AvatarLabel size="sm" name="Arthur Dent" supporting="Organiza" initials="AD" />
+					<AvatarGroup size="sm" items={[...EQUIPO, { initials: "ZB" }]} />
 				</div>
 			</Modal>
 		</Lienzo>
@@ -1543,8 +1543,8 @@ export function ModalUserSettingsExample() {
 			<Modal
 				contained
 				media={<Dibujo tono="bg-utility-brand-200" alto={110} />}
-				title="Sara Hervás"
-				description="@sarahervas"
+				title="Arthur Dent"
+				description="@arthurdent"
 				width={560}
 				dividers
 				actions={
@@ -1558,16 +1558,16 @@ export function ModalUserSettingsExample() {
 			>
 				<div className="flex flex-col gap-4">
 					<div className="grid grid-cols-2 gap-4">
-						<Input label="Nombre" defaultValue="Sara" />
-						<Input label="Apellidos" defaultValue="Hervás" />
+						<Input label="Nombre" defaultValue="Arthur" />
+						<Input label="Apellidos" defaultValue="Dent" />
 					</div>
 					<Input
 						label="Correo"
 						icon={Mail01}
-						defaultValue="sara@regula.app"
+						defaultValue="arthur@example.com"
 						hint="Verificado el 2 de enero de 2027"
 					/>
-					<Input label="Usuario" prefix="regula.app/@" defaultValue="sarahervas" />
+					<Input label="Usuario" prefix="regula.app/@" defaultValue="arthurdent" />
 				</div>
 			</Modal>
 		</Lienzo>
@@ -1619,9 +1619,9 @@ export function ModalNewProjectExample() {
 
 export function ModalShareProjectExample() {
 	const personas = [
-		["Sara Hervás", "sara@regula.app", "Propietaria"],
-		["Andrés Fole", "andres@regula.app", "Puede editar"],
-		["Marta Luis", "marta@regula.app", "Puede editar"],
+		["Arthur Dent", "arthur@example.com", "Propietario"],
+		["Ford Prefect", "ford@example.com", "Puede editar"],
+		["Zaphod Beeblebrox", "zaphod@example.com", "Puede editar"],
 	];
 	return (
 		<Lienzo alto={600}>
@@ -1733,7 +1733,7 @@ export function ModalAIAssistantExample() {
 				icon={<Stars02 size={24} />}
 				iconVariant="modern"
 				color="gray"
-				title="Hola, Ana. ¿En qué te ayudo?"
+				title="Hola, Arthur. ¿En qué te ayudo?"
 				description="Puedo ordenar tus gastos, preparar un informe o hacer un presupuesto."
 				width={480}
 			>
@@ -1800,7 +1800,7 @@ function MensajeNuevo({ lleno }: { lleno?: boolean }) {
 				onClose={cerrar}
 				width={600}
 				dividers
-				footerStart={<AvatarLabel size="xs" name="Ana Martín" initials="AM" />}
+				footerStart={<AvatarLabel size="xs" name="Arthur Dent" initials="AD" />}
 				actions={
 					<>
 						<Button hierarchy="secondary">Enviar más tarde</Button>
@@ -1811,7 +1811,7 @@ function MensajeNuevo({ lleno }: { lleno?: boolean }) {
 				<div className="flex flex-col gap-3">
 					<TagInput
 						aria-label="Para"
-						defaultValue={lleno ? ["marta@regula.app", "andres@regula.app"] : []}
+						defaultValue={lleno ? ["zaphod@example.com", "ford@example.com"] : []}
 						placeholder="Para"
 					/>
 					<Input
@@ -1824,7 +1824,7 @@ function MensajeNuevo({ lleno }: { lleno?: boolean }) {
 						placeholder="Escribe aquí…"
 						defaultValue={
 							lleno
-								? "Hola a todos:\n\nOs dejo el resumen del trimestre. Si veis algo raro, decidme.\n\nGracias,\nAna"
+								? "Hola a todos:\n\nOs dejo el resumen del trimestre. Si veis algo raro, decidme.\n\nGracias,\nArthur"
 								: undefined
 						}
 					/>

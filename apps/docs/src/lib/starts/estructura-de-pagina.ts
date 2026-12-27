@@ -49,7 +49,7 @@ export const estructuraDePagina: Record<string, Start> = {
 	LinkCard: {
 		props: {
 			href: "#",
-			title: "Pecunia",
+			title: "Regula",
 			description: "Gastos e ingresos de un vistazo.",
 			preview: "Muestra",
 		},

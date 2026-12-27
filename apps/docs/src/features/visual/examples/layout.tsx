@@ -49,7 +49,7 @@ const accionesPerfil = (
 		<Button size="sm">Editar perfil</Button>
 	</>
 );
-const fotoGrande = <Avatar size="2xl" initials="OR" badge="verified" />;
+const fotoGrande = <Avatar size="2xl" initials="AD" badge="verified" />;
 
 export function PageHeaderExample() {
 	return (
@@ -58,9 +58,9 @@ export function PageHeaderExample() {
 			<PageHeader
 				breadcrumbs={migas}
 				back={{ href: "/" }}
-				avatar={<Avatar size="md" initials="OR" />}
-				title="Olivia Rhye"
-				description="olivia@jotis.me"
+				avatar={<Avatar size="md" initials="AD" />}
+				title="Arthur Dent"
+				description="arthur@example.com"
 				actions={accionesPerfil}
 			/>
 			<PageHeader
@@ -74,16 +74,16 @@ export function PageHeaderExample() {
 				banner
 				avatar={fotoGrande}
 				breadcrumbs={migas}
-				title="Olivia Rhye"
-				description="olivia@jotis.me"
+				title="Arthur Dent"
+				description="arthur@example.com"
 				actions={accionesPerfil}
 			/>
 			<PageHeader
 				banner
 				centered
 				avatar={fotoGrande}
-				title="Olivia Rhye"
-				description="olivia@jotis.me"
+				title="Arthur Dent"
+				description="arthur@example.com"
 				actions={accionesPerfil}
 			/>
 			<div style={{ width: 375 }}>
@@ -92,8 +92,8 @@ export function PageHeaderExample() {
 					avatar={fotoGrande}
 					breadcrumbs={migas}
 					back={{ href: "/" }}
-					title="Olivia Rhye"
-					description="olivia@jotis.me"
+					title="Arthur Dent"
+					description="arthur@example.com"
 					actions={accionesPerfil}
 				/>
 			</div>
@@ -104,7 +104,7 @@ export function PageHeaderExample() {
 function PageHeaderClasica() {
 	return (
 		<PageHeader
-			breadcrumbs={[{ label: "Inicio", icon: HomeLine }, { label: "Pecunia" }]}
+			breadcrumbs={[{ label: "Inicio", icon: HomeLine }, { label: "Regula" }]}
 			title="Gastos"
 			description="Controla lo que entra y lo que sale."
 			actions={
@@ -171,7 +171,7 @@ export function SectionLabelExample() {
 					}
 				/>
 				<div className="flex flex-col gap-4">
-					{field("Responsable", "Olivia Rhye")}
+					{field("Responsable", "Arthur Dent")}
 					{field("Correo del equipo", "equipo@jotis.me")}
 				</div>
 			</div>

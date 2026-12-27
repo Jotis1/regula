@@ -3,8 +3,8 @@
 import type { Start } from "../playground";
 
 const CUENTAS = [
-	{ value: "ana", name: "Ana Díaz", email: "ana@jotis.me", initials: "AD", status: "online" },
-	{ value: "luis", name: "Luis Gil", email: "luis@jotis.me", initials: "LG" },
+	{ value: "arthur", name: "Arthur Dent", email: "arthur@example.com", initials: "AD", status: "online" },
+	{ value: "ford", name: "Ford Prefect", email: "ford@example.com", initials: "FP" },
 ];
 
 const NAVEGADOR = [
@@ -161,12 +161,17 @@ export const navegacion: Record<string, Start> = {
 					label: "Apps",
 					items: [
 						{
-							icon: "CurrencyEuro",
-							label: "Pecunia",
-							description: "Gastos e ingresos",
+							icon: "Palette",
+							label: "Regula",
+							description: "Sistema de diseño",
 							shortcut: "⌘1",
 						},
-						{ icon: "Users01", label: "Vinculum", description: "Contactos", shortcut: "⌘2" },
+						{
+							icon: "BookOpen01",
+							label: "Iter",
+							description: "Cursos y lecciones",
+							shortcut: "⌘2",
+						},
 					],
 				},
 				{
@@ -232,7 +237,7 @@ export const navegacion: Record<string, Start> = {
 						{ icon: "Clock", label: "Programados", href: "#" },
 					],
 				},
-				{ icon: "CurrencyEuro", label: "Pecunia", href: "#", badge: 3 },
+				{ icon: "File04", label: "Ornatus", href: "#", badge: 3 },
 				{ icon: "Users01", label: "Equipo", href: "#" },
 			],
 			sections: [
@@ -246,7 +251,7 @@ export const navegacion: Record<string, Start> = {
 				{
 					title: "Apps",
 					items: [
-						{ icon: "CurrencyEuro", label: "Pecunia", href: "#", badge: 3 },
+						{ icon: "File04", label: "Ornatus", href: "#", badge: 3 },
 						{
 							icon: "Folder",
 							label: "Carpetas",
@@ -264,13 +269,13 @@ export const navegacion: Record<string, Start> = {
 				items: [{ icon: "User01", label: "Ver perfil" }],
 				accounts: [
 					{
-						value: "ana",
-						name: "Ana Díaz",
-						email: "ana@jotis.me",
+						value: "arthur",
+						name: "Arthur Dent",
+						email: "arthur@example.com",
 						initials: "AD",
 						status: "online",
 					},
-					{ value: "luis", name: "Luis Gil", email: "luis@jotis.me", initials: "LG" },
+					{ value: "ford", name: "Ford Prefect", email: "ford@example.com", initials: "FP" },
 				],
 			},
 		},

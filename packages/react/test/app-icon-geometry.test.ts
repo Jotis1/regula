@@ -39,6 +39,9 @@ function parse(svg: string) {
 	});
 }
 
+/** Iter came after the guide, which has no drawing of it. */
+const FROM_GUIDE = (Object.keys(apps) as AppName[]).filter((app) => app !== "iter");
+
 const variants = [
 	["default", {}],
 	["solid", { variant: "solid" as const }],
@@ -48,7 +51,7 @@ const variants = [
 ] as const;
 
 describe("icono de app frente a los SVG de la guía", () => {
-	for (const app of Object.keys(apps) as AppName[]) {
+	for (const app of FROM_GUIDE) {
 		for (const [file, opts] of variants) {
 			it(`${app}-${file}`, () => {
 				const expected = parse(readFileSync(join(ref, `${app}-${file}.svg`), "utf8"));
@@ -101,6 +104,13 @@ describe("registro de apps", () => {
 	it("Scaena está en el registro: Sc, en lime", () => {
 		expect(apps.scaena).toEqual({ name: "Scaena", letters: "Sc", hue: "lime" });
 	});
+	it("Iter is in the registry: It, in rose, and the whole registry is valid", () => {
+		expect(apps.iter).toEqual({ name: "Iter", letters: "It", hue: "rose" });
+		expect(validateApps(apps)).toEqual([]);
+		expect(appIcon({ app: "iter", size: 128 }).parts.every((p) => p.d && !p.d.includes("NaN"))).toBe(
+			true,
+		);
+	});
 	it("green es vecino de lime (Scaena) y de emerald (Pecunia): el problema nombra a las dos", () => {
 		const problems = validateApps({ ...apps, nueva: { name: "Nueva", letters: "Nu", hue: "green" } });
 		expect(problems.some((p) => p.includes("scaena (lime)") && p.includes("tonos vecinos"))).toBe(true);
@@ -147,7 +157,7 @@ describe("icono maskable", () => {
 		}
 		return true;
 	};
-	for (const app of Object.keys(apps) as AppName[]) {
+	for (const app of FROM_GUIDE) {
 		it(`${app}: letras y virgulilla dentro de la zona segura y a sangre`, () => {
 			const [tileShape, ...rest] = appIcon({ app, size: 128, shape: "square" }).parts;
 			expect(tileShape?.d).toBe("M0 0H128V128H0Z");
@@ -160,7 +170,7 @@ describe("icono maskable", () => {
 // El primer raster carga resvg: con turbo corriendo todas las tareas a la vez, pasa de los 5 s por defecto
 describe("icono de app rasterizado frente a la guía", () => {
 	const raster = (svg: string) => new Resvg(svg, { fitTo: { mode: "width", value: 128 } }).render().pixels;
-	for (const app of Object.keys(apps) as AppName[]) {
+	for (const app of FROM_GUIDE) {
 		for (const [file, opts] of variants) {
 			it(`${app}-${file}: menos del 0,5 % de píxeles distintos`, () => {
 				const a = raster(readFileSync(join(ref, `${app}-${file}.svg`), "utf8"));

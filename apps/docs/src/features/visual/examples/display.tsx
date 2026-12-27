@@ -111,7 +111,7 @@ export function BadgeExample() {
 					México
 				</Badge>
 				<Badge color="success" avatar={<Avatar size="xs" />}>
-					Lucía
+					Trillian
 				</Badge>
 			</div>
 			<div className={row}>
@@ -155,7 +155,7 @@ export function TagExample() {
 					Portugal
 				</Tag>
 				<Tag size="lg" avatar={<Avatar size="xs" />} count={3}>
-					Lucía
+					Trillian
 				</Tag>
 			</div>
 			<div className={row}>
@@ -166,7 +166,7 @@ export function TagExample() {
 					México
 				</Tag>
 				<Tag size="lg" checkable defaultChecked avatar={<Avatar size="xs" />} onRemove={noop}>
-					Lucía
+					Trillian
 				</Tag>
 			</div>
 		</div>
@@ -184,7 +184,7 @@ export function AvatarExample() {
 		<div className={stack}>
 			<div className={row}>
 				{AVATAR_SIZES.map((size) => (
-					<Avatar key={size} size={size} initials="AD" alt="Administrador" />
+					<Avatar key={size} size={size} initials="AD" alt="Arthur Dent" />
 				))}
 			</div>
 			<div className={row}>
@@ -195,12 +195,7 @@ export function AvatarExample() {
 			</div>
 			<div className={row}>
 				{AVATAR_SIZES.map((size) => (
-					<Avatar key={size} size={size} initials="LP" alt="Lucía Pérez" badge="verified" />
-				))}
-			</div>
-			<div className={row}>
-				{AVATAR_SIZES.map((size) => (
-					<Avatar key={size} size={size} initials="MG" alt="Marta Gil" badge="count" count={8} />
+					<Avatar key={size} size={size} initials="TR" alt="Trillian" badge="verified" />
 				))}
 			</div>
 			<div className={row}>
@@ -208,8 +203,20 @@ export function AvatarExample() {
 					<Avatar
 						key={size}
 						size={size}
-						initials="JR"
-						alt="Javier Ruiz"
+						initials="ZB"
+						alt="Zaphod Beeblebrox"
+						badge="count"
+						count={8}
+					/>
+				))}
+			</div>
+			<div className={row}>
+				{AVATAR_SIZES.map((size) => (
+					<Avatar
+						key={size}
+						size={size}
+						initials="SL"
+						alt="Slartibartfast"
 						badge="company"
 						company={<SocialStripeLogo />}
 						badgeLabel="Stripe"
@@ -330,7 +337,7 @@ export function AvatarProfilePhotoExample() {
 							key={size}
 							size={size}
 							initials={initials}
-							alt={initials ? (initials === "OR" ? "Olivia Rhye" : "Administrador") : undefined}
+							alt={initials ? "Arthur Dent" : undefined}
 							verified={verified}
 						/>
 					))}
