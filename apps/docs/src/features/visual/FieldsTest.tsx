@@ -69,6 +69,7 @@ function Signup() {
 			<RadioGroup label="Pago" options={[{ value: "t", label: "Tarjeta" }]} defaultValue="t" />
 			<TagInput label="Avisos" name="aviso" required defaultValue={[LONG]} />
 			<Autocomplete label="Correo" type="email" />
+			<NumberInput label="Precio" formatOptions={{ style: "currency", currency: "EUR" }} />
 			<Button type="submit">Apuntarse</Button>
 			<Button type="reset" hierarchy="secondary">
 				Vaciar

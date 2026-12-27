@@ -227,3 +227,57 @@ it("Select and MultiSelect say that they are required, in the language of the ap
 	expect(said(/Turno/)).toEqual(["required", "Una"]);
 	expect(said(/Equipo/)).toEqual(["required"]);
 });
+
+const EUROS = { style: "currency", currency: "EUR" } as const;
+
+it.each([
+	["12.50", 12.5],
+	["12,5", 12.5],
+	["12.50 €", 12.5],
+	["0.500", 0.5],
+	["1.500", 1500],
+	["1.234.567", 1234567],
+	["1.234,5", 1234.5],
+])("NumberInput: %s in euros is %d", async (text, value) => {
+	const onChange = vi.fn();
+	render(<NumberInput label="Precio" formatOptions={EUROS} onChange={onChange} />);
+	const field = screen.getByRole("textbox") as HTMLInputElement;
+	await userEvent.type(field, text);
+	await userEvent.tab();
+	expect(onChange.mock.calls).toEqual([[value]]);
+	expect(field.value).toBe(new Intl.NumberFormat("es-ES", EUROS).format(value));
+});
+
+it("NumberInput: the format keeps its decimals, and the steps go one by one", async () => {
+	inForm(
+		<>
+			<NumberInput label="Precio" name="p" formatOptions={EUROS} defaultValue={1234.5} />
+			<NumberInput label="Personas" name="n" defaultValue={2.4} />
+			<NumberInput label="Horas" name="h" step={0.5} />
+		</>,
+	);
+	expect(sent()).toBe("p=1234.5&n=2&h=");
+	const price = screen.getByRole("textbox", { name: "Precio" }) as HTMLInputElement;
+	await userEvent.clear(price);
+	await userEvent.type(price, "12.50{ArrowUp}{ArrowUp}");
+	expect(sent()).toBe("p=14&n=2&h=");
+	await userEvent.clear(price);
+	await userEvent.type(price, "12.50");
+	await userEvent.click(screen.getAllByRole("button", { name: /Restar/ })[0] as HTMLElement);
+	expect(sent()).toBe("p=12&n=2&h=");
+	const hours = screen.getByRole("textbox", { name: "Horas" });
+	await userEvent.type(hours, "1.5{Enter}");
+	expect(sent()).toBe("p=12&n=2&h=1.5");
+});
+
+it("NumberInput: where the dot is already the decimal one, it is not touched", async () => {
+	const onChange = vi.fn();
+	render(
+		<RegulaMessages messages={{ locale: "en-GB" }}>
+			<NumberInput label="Price" step={0.5} onChange={onChange} />
+		</RegulaMessages>,
+	);
+	await userEvent.type(screen.getByRole("textbox"), "12.5");
+	await userEvent.tab();
+	expect(onChange.mock.calls).toEqual([[12.5]]);
+});

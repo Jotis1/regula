@@ -193,4 +193,20 @@ test.describe("fields as they are used", () => {
 		await remove.scrollIntoViewIfNeeded();
 		await expect(remove).toBeInViewport({ ratio: 1 });
 	});
+
+	test("a price written with a dot keeps its cents, and the wheel does not change it", async ({ page }) => {
+		const price = page.getByRole("textbox", { name: "Precio" });
+		await price.scrollIntoViewIfNeeded();
+		await price.click();
+		await page.keyboard.type("12.50");
+		await page.keyboard.press("Enter");
+		await expect(price).toHaveValue("12,50\u00a0€");
+		await price.hover();
+		const top = () => page.evaluate(() => scrollY);
+		const before = await top();
+		await page.mouse.wheel(0, -100);
+		// The page moves, and not the number
+		await expect.poll(top).toBeLessThan(before);
+		await expect(price).toHaveValue("12,50\u00a0€");
+	});
 });
