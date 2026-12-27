@@ -146,6 +146,7 @@ import {
 	Tag,
 	TagInput,
 	TeamMemberCard,
+	Terminal,
 	Testimonial,
 	Textarea,
 	TextEditor,
@@ -1662,6 +1663,23 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={box(288)}>
 				<MessageInput placeholder="Pregunta a Emptor…" onAttach={noop} onSend={noop} />
+			</div>
+		),
+	},
+	Terminal: {
+		render: () => (
+			<div style={box(420)}>
+				<Terminal
+					title="iter"
+					cwd="~/iter"
+					branch="main"
+					lines={[
+						"$ bun run build",
+						{ task: "Comprobar los tipos", state: "done", time: "1,8 s" },
+						{ task: "Compilar", state: "done", time: "4,2 s" },
+						"✓ Listo",
+					]}
+				/>
 			</div>
 		),
 	},

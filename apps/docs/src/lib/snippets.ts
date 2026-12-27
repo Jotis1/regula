@@ -523,6 +523,17 @@ show({ color: "success", title: "Pago registrado" });`,
 
 // Líneas destacadas: números desde 1
 <CodeSnippet language="ts" code={cambio} highlight={[4, 5]} />`,
+	Terminal: `<Terminal
+	title="iter"
+	cwd="~/iter"
+	branch="main"
+	lines={[
+		"$ bun run build",
+		{ task: "Compilar", state: "done", time: "4,2 s" },
+		{ file: "src/Form.tsx", diff: "- <Button>Guardar</Button>\\n+ <Button>Publicar</Button>" },
+		"✓ Listo",
+	]}
+/>`,
 	PageHeader: `<PageHeader
 	breadcrumbs={[{ label: "Inicio", href: "/", icon: HomeLine }, { label: "Pecunia" }]}
 	title="Gastos"

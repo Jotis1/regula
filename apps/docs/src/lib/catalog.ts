@@ -148,7 +148,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Contenido y medios",
 		description: "Texto largo, código, imágenes y vídeo.",
 		components: names(
-			"Message MessageInput CodeSnippet VideoPlayer Carousel ImageViewer CompareSlider QRCode",
+			"Message MessageInput CodeSnippet Terminal VideoPlayer Carousel ImageViewer CompareSlider QRCode",
 		),
 	},
 	{

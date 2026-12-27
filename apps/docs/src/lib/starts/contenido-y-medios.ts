@@ -20,6 +20,14 @@ export const contenidoYMedios: Record<string, Start> = {
 			},
 		},
 	},
+	Terminal: {
+		props: { title: "iter", cwd: "~/iter", branch: "main", lines: "Instalar y compilar" },
+		shortcuts: [
+			{ label: "Una instalación", props: { lines: "Texto plano" } },
+			{ label: "Salida plegada", props: { maxLines: 2 } },
+			{ label: "Se escribe sola", props: { typing: true } },
+		],
+	},
 	VideoPlayer: {
 		props: { duration: 125 },
 	},

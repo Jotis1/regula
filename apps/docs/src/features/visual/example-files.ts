@@ -98,6 +98,7 @@ export const EXAMPLE_FILES: Record<string, string> = {
 	Message: "message",
 	CalendarView: "calendar",
 	CodeSnippet: "data",
+	Terminal: "terminal",
 	Container: "layout",
 	PageHeader: "layout",
 	CardHeader: "layout",

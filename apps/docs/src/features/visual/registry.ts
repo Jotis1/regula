@@ -1,5 +1,6 @@
 // Ejemplos para la paridad visual: cada uno reproduce la vista previa de la guía de su componente
 // (reference/components/<Nombre>/preview.html) con los componentes de @jotis-me/react.
+
 import type { ComponentType } from "react";
 import { COMPOSITION_FILES, COMPOSITIONS } from "./compositions";
 import {
@@ -173,6 +174,7 @@ import {
 	StreamStatusExample,
 } from "./examples/stream";
 import { TableExample } from "./examples/table";
+import { TerminalExample } from "./examples/terminal";
 
 // Las composiciones (design D7): un módulo por componente, en el registro con su nombre
 const compositionModules: Record<string, Record<string, unknown>> = {
@@ -278,6 +280,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	Message: MessageExample,
 	CalendarView: CalendarViewExample,
 	CodeSnippet: CodeSnippetExample,
+	Terminal: TerminalExample,
 	Container: ContainerExample,
 	PageHeader: PageHeaderExample,
 	CardHeader: CardHeaderExample,
