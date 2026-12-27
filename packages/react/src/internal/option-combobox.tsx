@@ -18,6 +18,7 @@ import { controlClasses, type FieldSize, nativeClasses } from "./field.js";
 import { Floating } from "./floating.js";
 import { type IconProp, iconSlot } from "./icon.js";
 import { type Option, OptionBody, type SelectOption, toOption } from "./option-select.js";
+import { useControllable } from "./use-controllable.js";
 
 export interface OptionComboboxProps {
 	ref?: Ref<HTMLInputElement>;
@@ -99,18 +100,21 @@ export function OptionCombobox({
 	const items = options.map(toOption);
 	const { contains } = useFilter({ sensitivity: "base" });
 	const text = size === "sm" ? "text-sm" : "text-md";
+	const [chosen, setChosen] = useControllable(value, defaultValue ?? "", onChange);
 
 	return (
 		<ComboBox
-			{...(value !== undefined ? { selectedKey: value } : { defaultSelectedKey: defaultValue })}
+			// Always controlled: on its own, React Aria forgets the option when the text is erased
+			selectedKey={chosen || null}
 			onSelectionChange={(key) => {
-				if (key != null) onChange?.(String(key));
+				if (key != null) setChosen(String(key));
 			}}
 			defaultItems={items}
 			defaultFilter={contains}
 			menuTrigger="focus"
 			allowsEmptyCollection
-			name={name}
+			// React Aria sends it also when it is disabled
+			name={disabled ? undefined : name}
 			form={form}
 			isDisabled={disabled}
 			isRequired={required}
@@ -142,6 +146,8 @@ export function OptionCombobox({
 				<AriaButton
 					// El chevron abre y cierra la lista con el ratón; el teclado ya la maneja el campo
 					excludeFromTabOrder
+					// React Aria would say it in the language of the browser
+					aria-label={m.showOptions}
 					className="inline-flex flex-none cursor-pointer rounded-sm border-0 bg-transparent p-0 text-fg-quaternary outline-none data-disabled:cursor-not-allowed"
 				>
 					<ChevronDown size={20} />
