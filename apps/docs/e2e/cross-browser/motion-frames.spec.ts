@@ -430,6 +430,44 @@ test("toasts: they come, fold and make room without a jump; five at most", async
 	await expect(page.getByText("Se va solo")).toHaveCount(0);
 });
 
+// Firefox shows the end of an entry before its start when something measures the page as it comes in, as a real page does,
+// and the entry is a transition from `@starting-style` that changes a size or a place
+test("entries: measured as they come in, none is seen whole before it starts", async ({ page }) => {
+	await open(page);
+	for (const [name, selector] of [
+		["Señalar", "[data-spotlight-ring]"],
+		["Escribir", '[data-case="chat"] [role=log] > div > div:last-child'],
+		["Lanzar aviso", "section[aria-label=Avisos] > div > div:last-child"],
+	] as const) {
+		const heights = await button(page, name).evaluate(async (el, sel) => {
+			const before = document.querySelector(sel);
+			(el as HTMLElement).click();
+			// React paints a click in a microtask
+			while (document.querySelector(sel) === before) await Promise.resolve();
+			const height = () => document.querySelector(sel)?.getBoundingClientRect().height ?? 0;
+			const seen = [height()];
+			for (let i = 0; i < 3; i++) {
+				await new Promise(requestAnimationFrame);
+				seen.push(height());
+			}
+			const moving = document.querySelector(sel)?.getAnimations() ?? [];
+			await Promise.allSettled(moving.map((a) => a.finished));
+			return { seen, end: height() };
+		}, selector);
+		expect(heights.end, name).toBeGreaterThan(20);
+		expect(heights.seen[0], `${name}: ${heights.seen}`).toBeLessThan(heights.end / 2);
+	}
+});
+
+test("chat: a message opens its room from nothing", async ({ page }) => {
+	await open(page);
+	const rec = await record(page, '[data-case="chat"] [role=log] > div > div', () =>
+		button(page, "Escribir").click(),
+	);
+	expect(jumps(rec)).toEqual([]);
+	expect(steps(rec, "h")).toBeGreaterThan(1);
+});
+
 test("data: bars, arcs and figures go to the new value; the reader has it at once", async ({ page }) => {
 	await open(page);
 	for (const _ of ["up", "down"]) {
