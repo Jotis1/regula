@@ -21,3 +21,10 @@ Al pasar `active` a verdadero, la selección de `Highlight` SHALL avanzar de pri
 #### Scenario: Movimiento reducido
 - **WHEN** quien usa la web prefiere menos movimiento
 - **THEN** el texto aparece marcado al momento
+
+### Requirement: Color de la selección
+Los estilos de Regula SHALL dar al texto seleccionado un color de la escala de marca, en los dos temas, y un color de texto que se lea encima. SHALL ser el mismo que el de `Highlight`, y los dos SHALL seguir a la marca de la app.
+
+#### Scenario: Una app con otra marca
+- **WHEN** una app cambia la marca y alguien selecciona un texto
+- **THEN** la selección y `Highlight` llevan el color de esa marca

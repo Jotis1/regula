@@ -6,7 +6,7 @@ Es el elemento de HTML para texto destacado. Los tiradores son decorado: van ocu
 
 ## D2. El fondo es un degradado que crece
 
-El navegador reparte el fondo de un texto en varias líneas como si fuera una sola tira, así que al crecer pasa de una línea a la siguiente sin medir nada. En una sola línea, el tirador del final viaja con el borde. En varias, aparece cuando llega al final.
+El navegador reparte el fondo de un texto en varias líneas como si fuera una sola tira, así que al crecer pasa de una línea a la siguiente sin medir nada. Entre la barra y la letra hay un poco de aire, que está también sin marcar, para que el texto no se desplace. En una sola línea, el tirador del final viaja con el borde. En varias, aparece cuando llega al final.
 
 ## D3. `active`, encendido por defecto
 
@@ -18,4 +18,4 @@ En `Spotlight` está apagado porque señala algo un momento. Aquí lo normal es 
 
 ## D5. Color
 
-Fondo `utility-brand-200` y tiradores `fg-brand-primary`, los dos con su versión oscura. El texto pasa a `text-primary`, para que se lea también donde el resto va en gris.
+Fondo `utility-brand-200` y tiradores `fg-brand-primary`, los dos con su versión oscura. Ambos salen de la escala de marca, así que siguen a la de cada app. Cada tirador lleva un punto blanco. El texto pasa a `text-primary`, para que se lea también donde el resto va en gris.
