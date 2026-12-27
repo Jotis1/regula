@@ -14,6 +14,8 @@ astroNote: "Sin `onChange` es solo un indicador y funciona sin JavaScript. Con `
 
 **Comportamiento.** Sin `onChange` es un indicador: no se puede pulsar. Con `onChange`, cada marca es un botón que lleva a su página, con un área de pulsación algo mayor que el punto, el color un escalón más oscuro al pasar el ratón y el anillo de foco con teclado.
 
-**Que avance solo.** Con `variant="line"`, `onChange` y `fillMs`, la raya actual se llena en ese tiempo. `onFilled` avisa al completarse: ahí pasas a la siguiente o te paras en la última. `paused` la deja donde está. Pon siempre un botón para pararlo, y con movimiento reducido empieza en pausa.
+**Movimiento.** Al cambiar de página, la marca viaja hasta la actual en 200 ms, esté donde esté. Con movimiento reducido cambia al instante.
+
+**Que avance solo.** Con `variant="line"`, `onChange` y `fillMs`, la raya actual se llena en ese tiempo y las anteriores se quedan llenas. Al saltar a otra, las del camino se llenan una detrás de otra, o se vacían al volver, siempre en 260 ms. `onFilled` avisa al completarse: ahí pasas a la siguiente o te paras en la última. `paused` la deja donde está. Pon siempre un botón para pararlo, y con movimiento reducido empieza en pausa.
 
 **Accesibilidad.** El indicador dice «2 de 5» solo para lectores y sus marcas son decorativas. Con `onChange` es un grupo de botones con nombre «Ir a la página n de N» y `aria-current` en la actual.

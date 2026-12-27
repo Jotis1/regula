@@ -8,7 +8,7 @@
 | `TreeView` | Alto de los hijos y giro de la flecha | 260 ms y 200 ms |
 | `ProgressSteps` | Línea, y la marca desde los 160 ms | 180 ms y 280 ms en total |
 | `Slider` | Mando y relleno a la vez | 150 ms |
-| `PaginationDots` | Marca que viaja, o rayas que se llenan y se vacían | 200 ms |
+| `PaginationDots` | Marca que viaja, o rayas que se llenan y se vacían | 200 ms; las rayas, 260 ms en total |
 
 **D2. El `Slider` cambia de valor al instante.** Solo se mueve el dibujo: `onChange` y lo que oye un lector de pantalla no esperan. Al arrastrar no hay transición, porque el mando se quedaría detrás del dedo.
 

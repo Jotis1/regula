@@ -44,8 +44,8 @@ En `Slider`, un clic en la pista o una tecla SHALL deslizar el mando hasta su va
 - **THEN** su centro va siempre bajo el puntero
 
 ### Requirement: Marca de PaginationDots que viaja
-En `PaginationDots`, al cambiar de página, la marca SHALL viajar hasta la actual. Con `fillMs`, las rayas anteriores a la actual SHALL quedarse llenas, y al saltar SHALL llenarse o vaciarse.
+En `PaginationDots`, al cambiar de página, la marca SHALL viajar hasta la actual. Con `fillMs`, las rayas anteriores a la actual SHALL quedarse llenas. Al saltar, las del camino SHALL llenarse o vaciarse una detrás de otra desde donde estaba la primera, y el salto entero SHALL durar lo mismo sean las que sean.
 
 #### Scenario: Pulsar una raya más adelante
 - **WHEN** con `fillMs` y la primera raya actual se pulsa la cuarta
-- **THEN** las tres primeras quedan llenas y la cuarta empieza a llenarse
+- **THEN** se llena lo que falta de la primera, después la segunda y después la tercera, y entonces empieza la cuarta
