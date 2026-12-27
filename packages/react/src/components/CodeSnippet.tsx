@@ -5,6 +5,7 @@ import { Fragment, type KeyboardEvent, type ReactNode, useEffect, useId, useRef,
 import { reportCopyFailure } from "../internal/copy.js";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
+import { readDiff } from "../internal/terminal-lines.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface CodeSnippetTab {
@@ -14,6 +15,8 @@ export interface CodeSnippetTab {
 	code: string;
 	/** Líneas de esta pestaña que se destacan (desde 1). Mandan sobre el `highlight` del bloque. */
 	highlight?: number[];
+	/** The lines of this tab carry their `+` or `-` in front. It wins over the `diff` of the block. */
+	diff?: boolean;
 }
 
 export interface CodeSnippetLabels {
@@ -31,6 +34,10 @@ export interface CodeSnippetLabels {
 	showLess: string;
 	/** Read before a highlighted block of lines. */
 	highlightedLine: string;
+	/** Read before some added lines, with `diff`. */
+	addedLine: string;
+	/** Read before some removed lines, with `diff`. */
+	removedLine: string;
 }
 
 export interface CodeSnippetProps {
@@ -51,6 +58,12 @@ export interface CodeSnippetProps {
 	 * Con `tabs`, cada pestaña puede llevar el suyo.
 	 */
 	highlight?: number[];
+	/**
+	 * The code is a change, as git writes it: the lines with a `+` in front are added and the ones with a `-`, removed.
+	 * The numbers and the copy button go by the final code: no signs and no removed lines. `highlight` does not apply.
+	 * @default false
+	 */
+	diff?: boolean;
 	/** Pinta el código sin colorear la sintaxis, en el color del texto: para lo que no es código, como unas claves de recuperación. */
 	plain?: boolean;
 	/**
@@ -129,6 +142,27 @@ function highlightLines(src: string): ReactNode[][] {
 	return lines;
 }
 
+type Mark = "highlighted" | "added" | "removed";
+const SIGN: Record<string, Mark | undefined> = { "+": "added", "-": "removed" };
+const MARK: Record<Mark, string> = {
+	highlighted: "bg-brand-primary_alt shadow-[inset_2px_0_0_var(--fg-brand-primary)]",
+	added: "bg-success-primary",
+	removed: "bg-error-primary",
+};
+
+/** The column of the signs. It is not part of the code: it is not read, nor selected with the mouse. */
+const Sign = ({ sign }: { sign?: string }) => (
+	<span
+		aria-hidden="true"
+		className={cx(
+			"inline-block w-[2ch] select-none",
+			sign === "+" ? "text-utility-green-700" : "text-utility-red-700",
+		)}
+	>
+		{sign}
+	</span>
+);
+
 /** Bloque de código con números de línea, resaltado sencillo, pestañas y botón de copiar. */
 export function CodeSnippet({
 	code,
@@ -136,6 +170,7 @@ export function CodeSnippet({
 	tabs,
 	lineNumbers: lineNumbersProp,
 	highlight: highlightProp,
+	diff = false,
 	plain = false,
 	variant = "horizontal",
 	maxHeight,
@@ -152,6 +187,8 @@ export function CodeSnippet({
 		showMore: m.showMoreCode,
 		showLess: m.showLessCode,
 		highlightedLine: m.highlightedLine,
+		addedLine: m.addedLine,
+		removedLine: m.removedLine,
 		...labels,
 	};
 	const vertical = variant === "vertical";
@@ -164,18 +201,27 @@ export function CodeSnippet({
 	const id = useId();
 	const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 	const current = list[Math.min(index, list.length - 1)] as CodeSnippetTab;
-	const lines = current.code.replace(/\n$/, "").split("\n");
-	const marked = new Set(
-		(current.highlight ?? highlightProp ?? []).filter(
-			(n) => Number.isInteger(n) && n >= 1 && n <= lines.length,
-		),
+	const rows = (current.diff ?? diff) ? readDiff(current.code) : undefined;
+	const lines = rows ? rows.map((r) => r.text) : current.code.replace(/\n$/, "").split("\n");
+	const highlighted = rows ? [] : (current.highlight ?? highlightProp ?? []);
+	/** What each line is, if it is not like the others. */
+	const marks = lines.map((_, i): Mark | undefined =>
+		rows ? SIGN[rows[i]?.sign ?? ""] : highlighted.includes(i + 1) ? "highlighted" : undefined,
 	);
+	const final = rows ? rows.filter((r) => r.sign !== "-").map((r) => r.text) : lines;
+	const byLine = rows !== undefined || marks.some(Boolean);
+	const said: Record<Mark, string> = {
+		highlighted: l.highlightedLine,
+		added: l.addedLine,
+		removed: l.removedLine,
+	};
+	let number = 0;
 
 	useEffect(() => () => clearTimeout(timer.current), []);
 
 	const copy = async (anchor: Element) => {
 		try {
-			await navigator.clipboard.writeText(current.code);
+			await navigator.clipboard.writeText(rows ? final.join("\n") : current.code);
 		} catch {
 			// Sin permiso de portapapeles: no se confirma, y el `CopyTooltip` de la página (si lo hay) lo avisa
 			reportCopyFailure(anchor);
@@ -285,7 +331,7 @@ export function CodeSnippet({
 				>
 					{lines.map((_, i) => (
 						// biome-ignore lint/suspicious/noArrayIndexKey: un número por línea
-						<div key={i}>{i + 1}</div>
+						<div key={i}>{marks[i] === "removed" ? "\u00a0" : ++number}</div>
 					))}
 				</div>
 			) : null}
@@ -297,8 +343,8 @@ export function CodeSnippet({
 			>
 				{/* Con líneas destacadas, el código mide lo que su línea más larga (y como poco el bloque), para que el
 				    destacado llegue hasta el final aunque el bloque se desplace en horizontal. */}
-				<code className={marked.size === 0 ? undefined : "block w-max min-w-full"}>
-					{marked.size === 0
+				<code className={byLine ? "block w-max min-w-full" : undefined}>
+					{!byLine
 						? plain
 							? lines.join("\n")
 							: highlight(lines.join("\n"))
@@ -306,23 +352,28 @@ export function CodeSnippet({
 								(nodes, i) => (
 									// biome-ignore lint/suspicious/noArrayIndexKey: una entrada por línea
 									<Fragment key={i}>
-										{marked.has(i + 1) ? (
+										{marks[i] ? (
 											<span
 												className={cx(
 													// Cubre el relleno del bloque a los dos lados: 20px a la izquierda y el de los botones a la derecha
-													"-ml-5 inline-block min-h-5 bg-brand-primary_alt pl-5 align-top shadow-[inset_2px_0_0_var(--fg-brand-primary)]",
+													"-ml-5 inline-block min-h-5 pl-5 align-top",
+													MARK[marks[i]],
 													onExpand
 														? "-mr-20 min-w-[calc(100%+6.25rem)] pr-20"
 														: "-mr-14 min-w-[calc(100%+4.75rem)] pr-14",
 												)}
 											>
-												{marked.has(i) ? null : (
-													<span className="sr-only">{l.highlightedLine}</span>
+												{marks[i - 1] === marks[i] ? null : (
+													<span className="sr-only">{said[marks[i]]}</span>
 												)}
+												{rows ? <Sign sign={rows[i]?.sign} /> : null}
 												{nodes}
 											</span>
 										) : (
-											nodes
+											<>
+												{rows ? <Sign /> : null}
+												{nodes}
+											</>
 										)}
 										{i < lines.length - 1 ? "\n" : null}
 									</Fragment>
