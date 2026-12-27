@@ -22,6 +22,15 @@ interface SliderBaseProps {
 	label?: "bottom" | "top-floating";
 	/** Cómo se escribe cada valor en `label`. Por defecto, el número tal cual. */
 	formatValue?: (value: number) => ReactNode;
+	/**
+	 * What a screen reader says for each value, such as "40 %". Without it, the text of `formatValue` or, if there is
+	 * none, the number.
+	 */
+	valueText?: (value: number) => string;
+	/** Turns it off: it cannot be moved, and it is not sent. */
+	disabled?: boolean;
+	/** Name of the field when the form is sent. With `range` two fields go, read with `formData.getAll(name)`. */
+	name?: string;
 	/** Qué se ajusta: "Presupuesto", "Volumen". */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
@@ -60,8 +69,13 @@ const THUMB =
 /** Control deslizante para un valor, o para un rango con dos mandos; flechas, Inicio y Fin con teclado en cada mando. */
 export function Slider(props: SliderProps) {
 	const m = useMessages();
-	const { min = 0, max = 100, step, label, formatValue, "aria-label": ariaLabel, className } = props;
+	const { min = 0, max = 100, step, label, formatValue, valueText, disabled, name } = props;
+	const { "aria-label": ariaLabel, className } = props;
 	const format = formatValue ?? ((v: number) => v);
+	const spoken = (v: number) => {
+		const text = valueText ? valueText(v) : formatValue?.(v);
+		return typeof text === "string" ? text : undefined;
+	};
 	const names = props.range ? (props.thumbLabels ?? [m.sliderMin, m.sliderMax]) : [];
 	const controlled = props.value !== undefined;
 	// Pulled by the pointer, the handle stays under it. With a click or a key, it slides to its place (STA-003).
@@ -103,6 +117,7 @@ export function Slider(props: SliderProps) {
 				if (props.range) props.onChange?.(v as [number, number]);
 				else props.onChange?.(v as number);
 			}}
+			isDisabled={disabled}
 			aria-label={ariaLabel}
 			// inline-block como el range nativo: el borde inferior se apoya en la línea base.
 			// La burbuja de encima y el texto de debajo sobresalen de la pista: su hueco se reserva con relleno.
@@ -110,6 +125,7 @@ export function Slider(props: SliderProps) {
 				"inline-block w-full",
 				label === "top-floating" && "pt-[46px]",
 				label === "bottom" && "pb-7.5",
+				disabled && "opacity-50",
 				className,
 			)}
 		>
@@ -117,9 +133,15 @@ export function Slider(props: SliderProps) {
 			    each side back. `before` is the area that answers: 24px tall. */}
 			<SliderTrack
 				onPointerDownCapture={press}
-				className="relative mx-3 h-2 cursor-pointer before:absolute before:-inset-x-3 before:-inset-y-2"
+				className={cx(
+					"relative mx-3 h-2 cursor-pointer before:absolute before:-inset-x-3 before:-inset-y-2",
+					disabled && "cursor-not-allowed",
+				)}
 			>
 				{({ state }) => {
+					// React Aria only takes a number format; the state is new on each render, and the handles read this one
+					const numberLabel = state.getThumbValueLabel;
+					state.getThumbValueLabel = (i) => spoken(state.values[i] as number) ?? numberLabel(i);
 					const percents = (props.range ? [0, 1] : [0]).map((i) => state.getThumbPercent(i));
 					const first = percents[0] as number;
 					const last = percents[percents.length - 1] as number;
@@ -143,6 +165,7 @@ export function Slider(props: SliderProps) {
 									// biome-ignore lint/suspicious/noArrayIndexKey: los mandos son dos, fijos
 									key={i}
 									index={i}
+									name={name}
 									aria-label={names[i]}
 									className={cx(THUMB, slide)}
 								>
