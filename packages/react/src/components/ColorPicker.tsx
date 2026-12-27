@@ -188,6 +188,10 @@ export interface ColorPickerProps {
 	 * @default ["solid", "gradient", "image"]
 	 */
 	tabs?: ColorPickerTab[];
+	/** The color in hex, controlled. */
+	value?: string;
+	/** The opacity from 0 to 1, controlled (with `type`). */
+	alpha?: number;
 	/** Color inicial en hex, de tres o seis cifras. Por defecto, el índigo de la marca. */
 	defaultValue?: string;
 	/** Opacidad inicial, de 0 a 1 (con `type`). @default 1 */
@@ -243,6 +247,11 @@ const toHsba = (hex: string, alpha = 1) =>
 		.withChannelValue("alpha", alpha);
 const hexOf = (c: Color) => c.toString("hex").toLowerCase();
 const alphaOf = (c: Color) => c.getChannelValue("alpha");
+/** Whether the app asks for another color. A gray has no hue in hex, so the same hex keeps the color, hue included. */
+const isOther = (value: string | undefined, color: Color) => {
+	if (value === undefined || fullHex(value) === hexOf(color)) return false;
+	return hexOf(toHsb(value)) !== hexOf(color);
+};
 const pct = (a: number) => Math.round(a * 100);
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 /** Un hex y una opacidad menor que 1 → su `rgba(…)`; opaco, el hex tal cual. */
@@ -330,8 +339,8 @@ export function ColorPicker(props: ColorPickerProps) {
 
 /** El de siempre: área, tono, hex y muestras. Su HTML no cambia. */
 function LegacyColorPicker({
-	// color-fijo: valor inicial, el índigo de marca de la vista previa (ficha de ColorPicker)
-	defaultValue = "#4f39f6",
+	value,
+	defaultValue = INDIGO,
 	onChange,
 	swatches,
 	swatchesLabel: swatchesLabelProp,
@@ -343,9 +352,13 @@ function LegacyColorPicker({
 	const swatchesLabel = swatchesLabelProp ?? m.savedColors;
 	const hexLabel = hexLabelProp ?? m.hex;
 	const hueLabel = hueLabelProp ?? m.hue;
-	const [color, setColor] = useState(() => toHsb(defaultValue));
+	const [color, setColor] = useState(() => toHsb(value ?? defaultValue));
 	// Lo que se está tecleando en el campo hex, hasta que sea un color válido
 	const [typing, setTyping] = useState<string | null>(null);
+	if (value !== undefined && isOther(value, color)) {
+		setColor(toHsb(value));
+		setTyping(null);
+	}
 	const hex = hexOf(color);
 	const set = (next: Color) => {
 		setColor(next);
@@ -1213,8 +1226,9 @@ function ImageEditor({
 function FullColorPicker({
 	type = "solid",
 	tabs,
-	// color-fijo: valor inicial, el índigo de marca de la vista previa (ficha de ColorPicker)
-	defaultValue = "#4f39f6",
+	value,
+	alpha: alphaProp,
+	defaultValue = INDIGO,
 	defaultAlpha = 1,
 	onChange,
 	model: modelProp,
@@ -1241,7 +1255,13 @@ function FullColorPicker({
 	const hexLabel = hexLabelProp ?? m.hex;
 	const hueLabel = hueLabelProp ?? m.hue;
 	const t: ColorPickerLabels = { ...m.colorPicker, ...labels };
-	const [color, setColor] = useState(() => toHsba(defaultValue, defaultAlpha));
+	const [first] = useState(() => toHsba(value ?? defaultValue, alphaProp ?? defaultAlpha));
+	const [color, setColor] = useState(first);
+	const other = isOther(value, color);
+	if (other || (alphaProp !== undefined && !Object.is(alphaProp, alphaOf(color))))
+		setColor(
+			(other ? toHsba(value as string) : color).withChannelValue("alpha", alphaProp ?? alphaOf(color)),
+		);
 	const [model, setModel] = useControllable(modelProp, defaultModel, onModelChange);
 	const shown = tabs?.length ? tabs : TABS;
 	const [picked, setTab] = useState<string>(type);
@@ -1255,13 +1275,13 @@ function FullColorPicker({
 	const [stops, setStopsState] = useState<GradientStop[]>(
 		() =>
 			defaultGradient ?? [
-				{ offset: 0, color: hexOf(toHsba(defaultValue)), alpha: 1 },
+				{ offset: 0, color: hexOf(first), alpha: 1 },
 				{
 					offset: 100,
 					color: hexOf(
-						toHsba(defaultValue).withChannelValue(
+						first.withChannelValue(
 							"brightness",
-							Math.max(0, toHsba(defaultValue).getChannelValue("brightness") - 35),
+							Math.max(0, first.getChannelValue("brightness") - 35),
 						),
 					),
 					alpha: 1,
@@ -1483,7 +1503,7 @@ function FullColorPicker({
 							<button
 								type="button"
 								onClick={() => {
-									set(toHsba(defaultValue, defaultAlpha));
+									set(first);
 									onReset();
 								}}
 								className={TEXT_BUTTON}
