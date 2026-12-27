@@ -6,13 +6,15 @@ interactive: true
 astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `defaultValue` (hex, de tres o seis cifras), `onChange(hex, opacidad)`, `swatches` (lista de hex), `swatchesLabel`. Con `type`: `defaultAlpha`, `model` / `defaultModel` / `onModelChange`, `onAddSwatch`, `defaultGradient` / `defaultGradientKind` / `onGradientChange`, `onImageChange` / `onImageAdjust`, `tabs`, `onClose`, `source`, `docsHref`, `onReset` y `labels`. Panel `radius-2xl` con `shadow-xl`; mandos blancos de 20px. Funciona con ratón, táctil y flechas del teclado.
+**Props.** `value` / `defaultValue` (hex, de tres o seis cifras), `onChange(hex, opacidad)`, `swatches` (lista de hex), `swatchesLabel`. Con `type`: `alpha` / `defaultAlpha`, `model` / `defaultModel` / `onModelChange`, `onAddSwatch`, `defaultGradient` / `defaultGradientKind` / `onGradientChange`, `onImageChange` / `onImageAdjust`, `tabs`, `onClose`, `source`, `docsHref`, `onReset` y `labels`. Panel `radius-2xl` con `shadow-xl`; mandos blancos de 20px. Funciona con ratón, táctil y flechas del teclado.
 
 **Tipos.** Los doce del Figma (`Color picker`, `12423:52680`). Sin `type`, el de siempre.
 - `solid`, `gradient` e `image`: el panel con las pestañas Sólido, Degradado e Imagen, abierto en esa. `tabs` dice cuáles salen: `tabs={["solid", "gradient"]}` quita la imagen, y con una sola, como `tabs={["solid"]}`, no hay fila de pestañas. Sólido: área, cuentagotas (solo en los navegadores que lo tienen), tono, opacidad, modelo de color y guardados.
 - `swatch`, `saved-sm`, `saved-md`, `brand` y `gray`: muestras. `brand` y `gray` traen los 600 de Tailwind si no pasas `swatches`, con `source`, `docsHref` y `onReset` en la cabecera y el pie. «Restablecer» vuelve al color inicial y llama a `onReset`.
 - `minimal`, `hue-slider` y `transparency-slider`: barras de tono y opacidad.
 - `palette`: rejilla de 18 tonos × 11 luminosidades, opacidad, modelo y guardados.
+
+**Desde la app.** Con `value`, manda la app: guarda el color que recibe `onChange` y devuélvelo ahí. Pasar por un gris no pierde el tono elegido, aunque el hex de un gris no lo lleve.
 
 **Modelos.** `model` (`hex`, `rgb`, `css`, `hsl`, `hsb`, `_Color inputs` `12304:616891`) cambia los campos, no el color: cambiar de modelo enseña el mismo color en el otro. Cada campo avisa en cuanto lo escrito es válido; al salir vuelve al valor real. Un hex de tres cifras (`0f0`) se toma al salir del campo o con Enter, porque puede ser el principio de uno de seis. Enter no envía el formulario. `onChange` recibe siempre el hex de seis cifras y, con `type`, la opacidad de 0 a 1.
 

@@ -8,7 +8,9 @@ astroNote: "`onApply` es una función y no cruza de Astro a una isla: envuélvel
 
 **Cuándo usarlo.** Para toda fecha: una de memoria, como la de nacimiento, una cita con hora o un rango para filtrar. No uses `Input` con `type="date"`: su formato y su panel son los del navegador.
 
-**Props.** Con una fecha: `size` (`sm`, `md`, `lg`), `name`, `time` (hora libre) y `times` (horas disponibles). En todos: `label`, `labelAside`, `required`, `hint`, `error`, `disabled`, `range` (rango en lugar de una fecha), `defaultValue` ({`start`, `end`}), `onApply({start, end})`, `min`, `max`, `presets` [{`label`, `start`, `end`?}], `placeholder`, `open` / `defaultOpen`, `inline` (solo el panel), `today`, `presentation` (`dropdown` o `modal`).
+**Props.** Con una fecha: `size` (`sm`, `md`, `lg`), `name`, `time` (hora libre) y `times` (horas disponibles). En todos: `label`, `labelAside`, `required`, `hint`, `error`, `disabled`, `range` (rango en lugar de una fecha), `value` / `defaultValue` ({`start`, `end`}), `onApply({start, end})`, `min`, `max`, `presets` [{`label`, `start`, `end`?}], `placeholder`, `open` / `defaultOpen`, `inline` (solo el panel), `today`, `presentation` (`dropdown` o `modal`).
+
+**Desde la app.** Con `value`, manda la app: guarda lo que recibe `onApply` y devuélvelo ahí. `{ start: null }` es vacío, así un botón «Quitar filtros» vacía el rango. Lo que se está escribiendo no se borra mientras la app devuelva lo último que recibió. `ref` da el campo o, en un rango, su botón, para enfocarlo.
 
 **Escribir la fecha.** Con una sola fecha es un campo: pone las barras solo (`14031989` se ve `14/03/1989`), en el orden del idioma de la app, y se puede pegar. La fecha se toma al salir del campo o con Enter. Si no existe, está a medias o queda fuera de `min` y `max`, el texto no se toca, sale un error y el formulario no se envía. El año lleva cuatro cifras.
 
@@ -30,6 +32,6 @@ astroNote: "`onApply` es una función y no cruza de Astro a una isla: envuélvel
 
 **Detalles.** `today` decide qué día lleva el punto (por defecto, la fecha del sistema). Mientras eliges un rango, tras el primer clic el pie sigue mostrando el rango anterior hasta el segundo; el calendario ya marca el día. Los textos se pueden cambiar con `labels`.
 
-**Horas disponibles.** Con `times` (["09:00", "09:30"…]) hay una lista de horas a la derecha del calendario (`Date picker`, `1150:16803`). Hay que elegir día y hora para poder aplicar; cambiar de día conserva la hora. `onApply` recibe `start` con la hora puesta y `time`, y el campo enseña «15/10/2026, 10:30». La hora elegida lleva `aria-pressed`. No es para rangos.
+**Horas disponibles.** La hora inicial es `time` o la de `start`, si está en la lista. Con `times` (["09:00", "09:30"…]) hay una lista de horas a la derecha del calendario (`Date picker`, `1150:16803`). Hay que elegir día y hora para poder aplicar; cambiar de día conserva la hora. `onApply` recibe `start` con la hora puesta y `time`, y el campo enseña «15/10/2026, 10:30». La hora elegida lleva `aria-pressed`. No es para rangos.
 
 **Modal.** `presentation="modal"` (`1547:269867`) abre el mismo panel centrado sobre la página, con el fondo y el desenfoque de `Modal`, el foco atrapado y Escape o un clic fuera para cerrar; el foco vuelve al botón.

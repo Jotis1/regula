@@ -10,8 +10,10 @@ import {
 import {
 	Autocomplete,
 	Avatar,
+	Button,
 	Checkbox,
 	DatePicker,
+	type DateRange,
 	FeaturedIcon,
 	FieldGroup,
 	FileUpload,
@@ -31,6 +33,7 @@ import {
 } from "@jotis-me/react";
 import { FileIcon } from "@untitledui/file-icons";
 import { Copy01, CurrencyEuro, Globe01, Mail01, SearchLg, Star01, Users01, Zap } from "@untitledui/icons";
+import { useState } from "react";
 import { row, stack } from "./actions";
 
 export function InputExample() {
@@ -493,6 +496,7 @@ export function DatePickerExample() {
 				/>
 			</div>
 			<DatePickerRango />
+			<FiltroPorFechas />
 			<DatePicker
 				inline
 				today={new Date(2026, 9, 29)}
@@ -506,6 +510,33 @@ export function DatePickerExample() {
 				times={HORAS}
 				label="Cita (modal)"
 			/>
+		</div>
+	);
+}
+
+/** The app rules the range: a button outside takes it away. */
+function FiltroPorFechas() {
+	const [periodo, setPeriodo] = useState<DateRange>({
+		start: new Date(2026, 9, 6),
+		end: new Date(2026, 9, 17),
+	});
+	return (
+		<div className="flex flex-wrap items-end gap-3">
+			<DatePicker
+				range
+				label="Periodo"
+				today={new Date(2026, 9, 29)}
+				value={periodo}
+				onApply={setPeriodo}
+			/>
+			<Button
+				hierarchy="tertiary"
+				size="sm"
+				disabled={!periodo.start}
+				onClick={() => setPeriodo({ start: null, end: null })}
+			>
+				Quitar filtros
+			</Button>
 		</div>
 	);
 }
