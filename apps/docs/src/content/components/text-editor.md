@@ -6,7 +6,7 @@ interactive: true
 astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `label`, `defaultValue` (HTML), `onChange(html)`, `placeholder`, `maxLength` (muestra los caracteres restantes) o `hint`, `minHeight`, `disabled`, `toolbar`, `size` y `onGenerate`.
+**Props.** `label`, `defaultValue` (HTML), `onChange(html)` (`""` si no queda nada), `placeholder`, `maxLength` (muestra los caracteres restantes o los que sobran) o `hint`, `minHeight`, `disabled`, `toolbar`, `size` y `onGenerate`.
 
 **Barras (`toolbar`).** Sin la prop, la barra de siempre (negrita, cursiva, subrayado, lista, enlace y las tres alineaciones). Con ella, la del Figma:
 - `simple`: negrita, cursiva, subrayado, color del texto, alinear a la izquierda, centrar y lista.
@@ -19,10 +19,14 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Límites.** Usa el modo de edición nativo del navegador: vale para notas y descripciones. Para documentos largos o Markdown, mejor un editor dedicado. Limpia el HTML antes de guardarlo, y también antes de pasarlo en `defaultValue`: se pinta tal cual, así que solo admite HTML de confianza. Un texto que escribió un usuario (un formulario público, un comentario) puede llevar un `<img onerror>` que se ejecuta en el navegador de quien abre el editor.
 
-**Recuento.** `maxLength` muestra "421 caracteres restantes", contando los saltos entre párrafos y elementos de lista, pero no corta el texto.
+**Enlaces e imágenes.** Un enlace puede ir a una dirección `http`, `https`, `mailto` o `tel`, a una ruta (`/ayuda`) o a un ancla (`#precios`); una imagen, a `http`, `https` o una ruta. A un dominio sin nada delante (`jotis.me`) le pone `https://`, y a un correo, `mailto:`. Cualquier otra dirección, como `javascript:`, no se pone.
+
+**Pegar y soltar.** Lo que llega de fuera se queda con párrafos, saltos, negrita, cursiva, subrayado, listas y enlaces seguros; las imágenes, solo si la barra tiene su botón. La letra, el tamaño y los colores de origen se quedan fuera. Se puede deshacer.
+
+**Recuento.** `maxLength` muestra "421 caracteres restantes", contando los saltos entre párrafos y elementos de lista, pero no corta el texto. Al pasarse dice cuántos sobran ("Sobran 12 caracteres"), en rojo, y se anuncia al lector de pantalla.
 
 **Tooltips.** Con `toolbar`, cada botón lleva un `Tooltip` con su nombre (sin él, el `title` nativo de siempre). Los atajos del navegador (negrita, cursiva, subrayado) funcionan en el área, pero el tooltip no los escribe porque cambian con el sistema.
 
 **Color.** El botón de color abre una lista de 16 muestras y un campo «Personalizado» (hex de 6 cifras y Enter). Se aplica a la selección con estilos en línea.
 
-**Accesibilidad.** El área es un `contentEditable` con `role="textbox"`; la etiqueta la nombra con `aria-labelledby` porque un área editable no admite `<label for>`. Los botones de formato son `ToggleButton` y llevan `aria-pressed`.
+**Accesibilidad.** El área es un `contentEditable` con `role="textbox"`; la etiqueta la nombra con `aria-labelledby` porque un área editable no admite `<label for>`, y pulsarla lleva al texto. Los botones de formato son `ToggleButton` y llevan `aria-pressed`. La barra es una sola parada de tabulación: las flechas izquierda y derecha van de un botón a otro y Tab pasa al texto.
