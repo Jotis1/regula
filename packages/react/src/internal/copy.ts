@@ -18,6 +18,9 @@ export function onCopy(fn: (notice: CopyNotice) => void): () => void {
 	};
 }
 
+/** Whether a `CopyTooltip` is listening, and so tells the result of each copy. */
+export const copyIsHeard = () => listeners.size > 0;
+
 /** Avisa de una copia que ha fallado en un componente que copia por su cuenta (`CodeSnippet`). */
 export function reportCopyFailure(anchor: Element): void {
 	listeners.values().next().value?.({ ok: false, anchor });

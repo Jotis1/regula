@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Container, CopyValue } from "../src/index.js";
+import { Container, CopyTooltip, CopyValue } from "../src/index.js";
 
 const IBAN = "ES91 2100 0418 4502 0005 1332";
 
@@ -39,6 +39,31 @@ describe("CopyValue", () => {
 		expect(screen.getByText(IBAN)).toBeTruthy();
 		await press("Copiar IBAN");
 		expect(writeText).toHaveBeenCalledWith("ES9121000418450200051332");
+	});
+
+	it("tells the result to screen readers, and only once with a CopyTooltip", async () => {
+		const said = () =>
+			screen
+				.getAllByRole("status")
+				.map((el) => el.textContent)
+				.filter(Boolean);
+		const { rerender } = render(<CopyValue value={IBAN} />);
+		await press();
+		expect(said()).toEqual(["Copiado"]);
+		act(() => vi.advanceTimersByTime(1500));
+		expect(said()).toEqual([]);
+		writeText.mockRejectedValueOnce(new Error("denied"));
+		await press();
+		expect(said()).toEqual(["No se pudo copiar: selecciónalo a mano"]);
+		act(() => vi.advanceTimersByTime(1500));
+		rerender(
+			<>
+				<CopyValue value={IBAN} />
+				<CopyTooltip />
+			</>,
+		);
+		await press();
+		expect(said()).toEqual(["Copiado"]);
 	});
 
 	it("si la copia falla no enseña el check", async () => {
