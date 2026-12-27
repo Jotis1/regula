@@ -365,18 +365,14 @@ function MobilePanel({ panel, label }: { panel: HeaderNavPanel; label: ReactNode
 		bar.hidden = repeated && bar.childElementCount === 1;
 	});
 	return (
-		<div ref={box} className="flex flex-col gap-4 pt-2 pb-4">
+		<div ref={box} data-nav-rows="" className="flex flex-col gap-2 pt-0.5 pb-2 pl-8">
 			{panel.columns.map((column, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: columnas fijas
-				<div key={i} className="px-3">
-					{column}
-				</div>
+				<div key={i}>{column}</div>
 			))}
-			{panel.aside ? <div className="rounded-lg bg-secondary p-3">{panel.aside}</div> : null}
+			{panel.aside ? <div className="rounded-lg border border-secondary p-3">{panel.aside}</div> : null}
 			{panel.footer ? (
-				<div className="flex flex-wrap items-center gap-4 rounded-lg bg-secondary px-4 py-3">
-					{panel.footer}
-				</div>
+				<div className="flex flex-wrap items-center gap-4 px-3 py-2">{panel.footer}</div>
 			) : null}
 		</div>
 	);
