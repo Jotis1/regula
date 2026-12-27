@@ -9,6 +9,7 @@ import { MDX } from "../../components/mdx";
 import Code from "../../components/compose/Code.astro";
 import Terms from "../../components/compose/Terms.astro";
 import * as sample from "../../features/prose/sample.md";
+import { ALERTS } from "../../features/prose/alerts";
 import { typeScale } from "../../lib/type-scale";
 
 export const components = MDX;
@@ -75,6 +76,31 @@ En Astro, con una colección o un `.md`:
 />
 
 Si el texto lo escribe otra persona, límpialo antes de pintarlo, como pide [`SEC-015`](/standards/security/#sec-015).
+
+## Avisos como los de GitHub
+
+`prose` también da estilo a los avisos de GitHub, los que empiezan por `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` o `[!CAUTION]`:
+
+<Code
+	code={`> [!TIP]
+> Apunta el gasto el mismo día y no lo busques en marzo.`}
+/>
+
+Markdown no los trae de serie: los convierte un plugin, como `rehype-github-alerts` o `remark-github-blockquote-alert`. Lo hace al generar el HTML, así que la página no lleva JavaScript por ellos. Los títulos salen en inglés; en `rehype-github-alerts` se cambian con su opción `alerts`.
+
+<div class="prose my-6" data-prose-alerts>
+	{ALERTS.map((a) => (
+		<div class={`markdown-alert markdown-alert-${a.kind}`}>
+			<p class="markdown-alert-title">
+				<a.icon />
+				{a.title}
+			</p>
+			<p>{a.text}</p>
+		</div>
+	))}
+</div>
+
+Son para textos. En una pantalla, el aviso es [`Alert`](/components/alert/).
 
 ## Un componente en medio
 
