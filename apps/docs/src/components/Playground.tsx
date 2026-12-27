@@ -75,6 +75,8 @@ const FRAME = "overflow-clip rounded-xl border border-secondary bg-primary";
 
 /** Removes an optional icon or content from the example. */
 const NONE = { value: "", label: "Ninguno" };
+/** Leaves out a choice that the component does not need. */
+const UNSET = { value: "", label: "Sin valor" };
 
 export function Playground({ playground, rows }: { playground: Data; rows: PropRow[] }) {
 	return (
@@ -208,9 +210,9 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 					<Select
 						{...shared}
 						size="sm"
-						value={String(state[c.prop])}
-						onChange={set(c.prop)}
-						options={c.values}
+						value={String(state[c.prop] ?? "")}
+						onChange={(v) => set(c.prop)(v === "" ? undefined : v)}
+						options={[...(c.optional ? [UNSET] : []), ...c.values]}
 					/>
 				) : c.kind === "number" ? (
 					<NumberInput
