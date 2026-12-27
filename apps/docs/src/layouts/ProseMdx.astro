@@ -1,5 +1,5 @@
 ---
-// Layout of the .mdx pages of src/pages (`/start/install/` and `/start/mcp/`): PageHeader with breadcrumbs, the content in
+// Layout of the .mdx pages of src/pages (`/start/install/`, `/start/typography/` and `/start/mcp/`): PageHeader with breadcrumbs, the content in
 // the reading column, the "En esta página" index on the right (desktop only) and previous/next. Astro passes it the
 // frontmatter, the headings and the path of the file. Without JavaScript the index is a list of links; with it, the
 // section being read carries `aria-current="location"`.
@@ -10,7 +10,7 @@ import { PAGE_BODY } from "../lib/layout";
 import Base from "./Base.astro";
 
 interface Props {
-	frontmatter: { title: string; description?: string; slug: "install" | "mcp" };
+	frontmatter: { title: string; description?: string; slug: "install" | "typography" | "mcp" };
 	headings: { depth: number; slug: string; text: string }[];
 	file: string;
 }
@@ -20,9 +20,11 @@ const normalized = file.replaceAll("\\", "/");
 const source = normalized.slice(normalized.indexOf("apps/docs/"));
 const edit = `https://github.com/Jotis1/regula/edit/main/${source}`;
 const toc = headings.filter((h) => h.depth === 2);
-// The MCP is a part of Empezar and not a step of the reading path: it goes back to the installation and has no next
+// The guide of long texts and the MCP are parts of Empezar and not steps of the reading path: they go back to the
+// installation and have no next
 const { prev, next } = {
 	install: { prev: { label: "Qué es Regula", href: "/" }, next: { label: "Normas", href: "/standards/" } },
+	typography: { prev: { label: "Instalación", href: "/start/install/" }, next: undefined },
 	mcp: { prev: { label: "Instalación", href: "/start/install/" }, next: undefined },
 }[slug];
 ---

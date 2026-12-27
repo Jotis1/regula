@@ -81,6 +81,7 @@ export default defineConfig({
 		},
 	},
 	// El texto de la guía sale tal cual: sin comillas tipográficas inglesas
-	markdown: { smartypants: false },
+	// Astro does not colour the code either: `CodeSnippet` does, and the sample of `prose` shows it plain
+	markdown: { smartypants: false, syntaxHighlight: false },
 	vite: { plugins: [tailwindcss()] },
 });

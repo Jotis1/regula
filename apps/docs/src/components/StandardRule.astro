@@ -22,7 +22,7 @@ const drawn = sides.every((side) => side.examples.every((e) => "visual" in e));
 const verification = rule.verification;
 ---
 
-<section id={anchorOf(rule.id)} aria-labelledby={`${anchorOf(rule.id)}-title`} class="flex flex-col gap-4">
+<section id={anchorOf(rule.id)} aria-labelledby={`${anchorOf(rule.id)}-title`} class="flex flex-col gap-4 [&>p]:my-0">
 	<div id={`${anchorOf(rule.id)}-title`} class="not-prose">
 		<SectionTitle title={`${rule.id} - ${rule.title}`} />
 	</div>

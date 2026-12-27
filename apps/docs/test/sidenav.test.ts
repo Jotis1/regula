@@ -35,7 +35,13 @@ describe("sidebarTree, en el lateral", () => {
 		expect(found).toHaveLength(STANDARD_AREAS.length + 1);
 		expect(found.every((i) => i.href && !i.children)).toBe(true);
 		const start = sidebarTree("/start/install/", "section").items;
-		expect(start.map((i) => i.href)).toEqual(["/", "/start/install/", "/start/mcp/", "/changelog/"]);
+		expect(start.map((i) => i.href)).toEqual([
+			"/",
+			"/start/install/",
+			"/start/typography/",
+			"/start/mcp/",
+			"/changelog/",
+		]);
 	});
 
 	it("la portada, el historial y la 404 están en Empezar", () => {

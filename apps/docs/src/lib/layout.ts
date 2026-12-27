@@ -5,8 +5,7 @@
  * Columna de lectura: los textos miden 720 px como máximo; los especímenes, las tablas y el ejemplo interactivo (los
  * `not-prose`) van al ancho del contenido.
  */
-export const PAGE_BODY =
-	"prose min-w-0 max-w-none flex-1 prose-headings:max-w-paragraph prose-ol:max-w-paragraph prose-p:max-w-paragraph prose-ul:max-w-paragraph";
+export const PAGE_BODY = "prose min-w-0 max-w-none flex-1";
 
 /** La página de componente reparte sus secciones en columna, a 56 px una de otra. */
 export const PAGE_SECTIONS = `${PAGE_BODY} flex flex-col gap-14`;

@@ -168,6 +168,12 @@ export const docNav: NavSection[] = [
 				icon: Download01,
 			},
 			{
+				label: "Tipografía y textos largos",
+				href: "/start/typography/",
+				keywords: "prose markdown mdx blog letra fuente escala",
+				icon: Type01,
+			},
+			{
 				label: "Servidor MCP",
 				href: "/start/mcp/",
 				keywords: "mcp agente ia claude servidor",

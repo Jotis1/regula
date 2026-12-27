@@ -1,0 +1,98 @@
+---
+layout: ../../layouts/ProseMdx.astro
+slug: typography
+title: Tipografía y textos largos
+description: Las tres familias, los tamaños de la escala y la clase que da estilo a un Markdown entero.
+---
+
+import { MDX } from "../../components/mdx";
+import Code from "../../components/compose/Code.astro";
+import Terms from "../../components/compose/Terms.astro";
+import * as sample from "../../features/prose/sample.md";
+import { typeScale } from "../../lib/type-scale";
+
+export const components = MDX;
+
+En una pantalla, la letra la ponen los componentes. Esta página es para lo demás: un titular suelto, y sobre todo los textos que llegan ya escritos, como un Markdown, una entrada de blog o una lección. Qué hay que cumplir está en las [normas de tipografía](/standards/typography/).
+
+## Familias
+
+<Terms
+	items={[
+		{ term: "Geist", text: "`font-body`. Todo lo que se lee y se usa. Ya viene puesta." },
+		{ term: "Bricolage Grotesque", text: "`font-display`. Titulares y cifras destacadas, en grande." },
+		{ term: "Geist Mono", text: "`font-mono`. Código." },
+	]}
+/>
+
+Las tres vienen con `@jotis-me/react/styles.css`, sin pedir nada a otro servidor.
+
+## Escala
+
+Cada tamaño trae su altura de línea. Los números son el tamaño de la letra y el de la línea.
+
+<ul class="not-prose my-6 flex flex-col" data-type-scale>
+	{typeScale().map((s) => (
+		<li class="flex min-w-0 flex-col gap-1 border-b border-secondary py-4">
+			<span class={`${s.font} ${s.className} truncate font-semibold text-primary`}>Gastos</span>
+			<span class="text-sm text-tertiary">
+				<code class="font-mono text-code-sm text-secondary">{s.className}</code> {s.size}. {s.usage}
+			</span>
+		</li>
+	))}
+</ul>
+
+## Un texto largo
+
+El HTML que sale de un Markdown no lleva clases. Pon `prose` en lo que lo envuelve y cada etiqueta toma su estilo, en claro y en oscuro: títulos, listas, tareas, citas, código, teclas, tablas e imágenes con pie.
+
+Este Markdown:
+
+<Code code={sample.rawContent().trim()} />
+
+Queda así:
+
+<div class="prose my-6 rounded-2xl border border-secondary p-5 sm:p-8" data-prose-sample>
+	<sample.Content />
+</div>
+
+## En tu app
+
+En Next, con el paquete de Markdown que uses:
+
+<Code
+	code={`<article className="prose">
+	<Markdown>{leccion.texto}</Markdown>
+</article>`}
+/>
+
+En Astro, con una colección o un `.md`:
+
+<Code
+	code={`<article class="prose">
+	<Content />
+</article>`}
+/>
+
+Si el texto lo escribe otra persona, límpialo antes de pintarlo, como pide [`SEC-015`](/standards/security/#sec-015).
+
+## Un componente en medio
+
+`prose` también daría estilo a lo que hay dentro de un componente. Envuélvelo en `not-prose` y se queda como es:
+
+<Code
+	code={`<article className="prose">
+	<p>Así va el mes:</p>
+	<div className="not-prose">
+		<MetricCard label="Gastado" value="1.284,50 €" />
+	</div>
+</article>`}
+/>
+
+Para copiar el código, ordenar una tabla o elegir filas, usa [`CodeSnippet`](/components/code-snippet/) y [`Table`](/components/table/). Los de `prose` solo se leen.
+
+## Cambiar algo
+
+Una clase puesta en una etiqueta gana siempre a `prose`, sin `!important`:
+
+<Code code={`<h2 className="mt-0">Resumen</h2>`} />
