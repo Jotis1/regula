@@ -5,4 +5,4 @@
 - [x] 3. Página `/start/typography/`: familias, escala generada, Markdown de ejemplo con su resultado, y uso en Next y en Astro. En el menú, el buscador, la paginación y el sitemap
 - [x] 4. `TYP-007` con sus ejemplos
 - [x] 5. axe en la página nueva, en los dos temas, y a 390 px sin desplazamiento lateral
-- [ ] 6. Comprobaciones del repo en verde
+- [x] 6. Comprobaciones del repo en verde
