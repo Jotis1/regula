@@ -218,8 +218,11 @@ function PanelBody({ panel, menu }: { panel: HeaderNavPanel; menu: HeaderNavMenu
 }
 
 interface PanelPlace {
+	/** Under its button or as wide as the header. */
 	menu: HeaderNavMenu;
+	/** The header: what a full-width panel hangs from. */
 	headerRef: RefObject<HTMLElement | null>;
+	/** The label of the item that starts open in its place. */
 	previewItem?: string;
 }
 
