@@ -12,7 +12,7 @@ astroNote: "El enlace y la tarjeta van juntos en un `.tsx`, con `client:load`."
 
 **No.** Nada que solo esté ahí: en el móvil, un toque sigue el enlace y la tarjeta no sale (se abre al mantener pulsado).
 
-**Comportamiento.** Se abre a los 300 ms de pasar por encima, así que cruzar el ratón no la abre. Sigue abierta mientras el ratón esté en el enlace, en la tarjeta o de camino, y se cierra 200 ms después de salir.
+**Comportamiento.** Se abre a los 300 ms de pasar por encima, así que cruzar el ratón no la abre. Sigue abierta mientras el ratón esté en el enlace, en la tarjeta o de camino, y se cierra 200 ms después de salir. Si es más alta que el hueco que tiene, se desplaza por dentro.
 
 **Accesibilidad.** Se abre también al llegar con el teclado; Tab entra en ella y Escape la cierra. El enlace queda descrito por la tarjeta (`aria-describedby`).
 
