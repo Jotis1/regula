@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentProps, type ReactNode, useId } from "react";
+import { type ComponentProps, type ReactNode, useEffect, useId, useRef } from "react";
 import { Radio as AriaRadio, RadioGroup as AriaRadioGroup } from "react-aria-components";
 import {
 	CHECK_ARIA,
@@ -98,7 +98,17 @@ export function RadioGroup({
 }: RadioGroupProps) {
 	const id = useId();
 	const { error, clearError, onInvalidCapture } = useFieldError(givenError, value);
+	// Without a name, the one that React Aria gives to its radios must not be sent
+	const root = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		const radio = name ? null : root.current?.querySelector("input");
+		const form = radio?.form;
+		const drop = (e: FormDataEvent) => e.formData.delete(radio?.name ?? "");
+		form?.addEventListener("formdata", drop);
+		return () => form?.removeEventListener("formdata", drop);
+	}, [name]);
 	const group = {
+		ref: root,
 		value,
 		defaultValue,
 		onChange: (next: string) => {
