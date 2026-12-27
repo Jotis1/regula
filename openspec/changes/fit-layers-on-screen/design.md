@@ -2,7 +2,7 @@
 
 ## El alto de `Modal`
 
-El panel es una columna con el alto máximo de la ventana menos su margen. Solo se desplaza `children`. Así la X y los botones se ven siempre. `media` va con la cabecera y no se encoge; en una ventana muy baja, donde ni la cabecera ni el pie caben, se desplaza el panel entero.
+El panel es una columna con el alto máximo de la ventana menos su margen. Con `contained`, que es para vistas previas, no hay límite: no hay ventana que respetar. Solo se desplaza `children`. Así la X y los botones se ven siempre. `media` va con la cabecera y no se encoge; en una ventana muy baja, donde ni la cabecera ni el pie caben, se desplaza el panel entero.
 
 La zona que se desplaza tiene que poder usarse con teclado aunque no lleve ningún control dentro, y no debe recortar el anillo de foco de un campo pegado al borde.
 

@@ -98,7 +98,9 @@ export function Modal({
 			onClose={onClose}
 			overlayClassName="items-center justify-center"
 			panelClassName={cx(
-				"relative flex max-h-full w-full max-w-[var(--width-sm)] flex-col rounded-2xl bg-primary_alt font-body shadow-xl",
+				"relative flex w-full max-w-[var(--width-sm)] flex-col rounded-2xl bg-primary_alt font-body shadow-xl",
+				// Only over the page: a preview has no window to fit in
+				!contained && "max-h-full",
 				// Too low for the header and the footer to stay: all of it scrolls
 				"[@media(max-height:30rem)]:overflow-y-auto",
 				!actions && "pb-6",
