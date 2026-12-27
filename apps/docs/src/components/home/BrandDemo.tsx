@@ -112,6 +112,8 @@ export function BrandDemo({ start, children }: BrandDemoProps) {
 									className="m-0 flex h-11 items-center justify-center rounded-lg text-md font-semibold text-white"
 									style={{ background: hex }}
 									aria-hidden="true"
+									// It may fail the contrast on purpose: that is what it shows, with its ratio written below
+									data-contrast-sample
 								>
 									Guardar
 								</dd>
