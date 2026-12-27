@@ -542,3 +542,27 @@ test.describe("without JavaScript", () => {
 		await expect(mcp(page).getByText('search("fecha")')).toBeVisible();
 	});
 });
+
+for (const width of [360, 1440])
+	test(`every note of the console is whole inside it, at ${width} px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 900 });
+		await open(page, mcp);
+		const demo = mcp(page);
+		const note = demo.locator("[data-spotlight-note]:not([aria-hidden])");
+		for (const name of ["Un componente", "Una norma", "Una versión"]) {
+			await demo.getByRole("tab", { name }).click();
+			let last = "";
+			for (const part of [1, 2, 3, 4]) {
+				await demo.getByRole("button", { name: `Ir a la parte ${part} de 4` }).click();
+				await expect(note).not.toHaveText(last);
+				last = (await note.textContent()) ?? "";
+				const box = await note.boundingBox();
+				const frame = await demo.boundingBox();
+				if (!box || !frame) throw new Error("no note or no console");
+				expect(box.x, `${name}, ${part}: left`).toBeGreaterThan(frame.x);
+				expect(box.x + box.width, `${name}, ${part}: right`).toBeLessThan(frame.x + frame.width);
+				expect(box.y, `${name}, ${part}: top`).toBeGreaterThan(frame.y);
+				expect(box.y + box.height, `${name}, ${part}: bottom`).toBeLessThan(frame.y + frame.height);
+			}
+		}
+	});

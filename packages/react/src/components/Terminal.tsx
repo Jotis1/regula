@@ -291,7 +291,12 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 	return (
 		<div
 			ref={screen}
-			className="flex flex-1 flex-col gap-6 px-5 py-6 font-mono text-sm/6 wrap-anywhere whitespace-pre-wrap sm:px-8 sm:py-7"
+			className={cx(
+				"flex flex-1 flex-col gap-6 px-5 py-6 font-mono text-sm/6 wrap-anywhere whitespace-pre-wrap sm:px-8 sm:py-7",
+				// The text starts at the left, and so does its note: centered on a short line, the console would cut it off.
+				// shortcut: the width follows the screen, measure the console if one is ever narrower than its notes
+				"**:data-spotlight-note:-left-2 **:data-spotlight-note:max-w-[min(20rem,calc(100vw-5rem))] **:data-spotlight-note:translate-x-0",
+			)}
 		>
 			{parts}
 		</div>
