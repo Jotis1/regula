@@ -1,35 +1,31 @@
 ## MODIFIED Requirements
 
 ### Requirement: Portada
-La portada SHALL abrir con un titular centrado, una frase que diga qué es Regula y dos acciones: instalar y buscar. Encima del titular SHALL NOT haber nada más que el aviso de versión. Debajo SHALL llevar secciones que se pueden probar y enlaces a Normas, Componentes, Iconos e Historial. Ninguna sección SHALL llevar antetítulo. Lo que sea de muestra SHALL decirse en la página.
+La portada SHALL abrir con un titular centrado, una frase con las cifras reales de componentes, iconos y normas, calculadas en el build, y un campo de búsqueda como acción principal, que abre la búsqueda global. Encima del titular SHALL NOT haber nada más que el aviso de versión. Debajo SHALL llevar la instalación, las secciones que se pueden probar y enlaces a Normas, Componentes, Iconos e Historial. Ninguna sección SHALL llevar antetítulo.
 
 #### Scenario: Cifras reales
 - **WHEN** se abre la portada
-- **THEN** cada cifra de componentes o de normas que muestra coincide con la del catálogo
+- **THEN** el número de componentes, iconos y tokens que muestra coincide con el de los paquetes
 
 #### Scenario: Primera pantalla
 - **WHEN** se abre la portada a 1440 por 900 px
-- **THEN** el titular, la frase y las dos acciones están centrados y a la vista sin desplazar
+- **THEN** el titular, la frase y el campo de búsqueda están centrados y a la vista sin desplazar
 
 #### Scenario: Sin antetítulos
 - **WHEN** se recorre la portada entera
 - **THEN** ningún título de sección lleva encima un texto pequeño que lo presente
 
 #### Scenario: Buscar desde la portada
-- **WHEN** el usuario pulsa «Buscar en Regula», con el ratón o con el teclado
-- **THEN** se abre la búsqueda global
+- **WHEN** el usuario pulsa el campo de búsqueda de la portada o una de las búsquedas frecuentes que hay debajo
+- **THEN** se abre la búsqueda global, con el término ya escrito en el segundo caso
 
 #### Scenario: Una acción principal
 - **WHEN** se cuentan los botones primarios de la primera pantalla de la portada
 - **THEN** no hay más de uno
 
-#### Scenario: Portada a 390 px
-- **WHEN** se abre la portada a 390 px de ancho
-- **THEN** todas las secciones se leen y se usan, y la página no se desplaza en horizontal
-
-#### Scenario: Sin JavaScript
-- **WHEN** se abre la portada con el JavaScript desactivado
-- **THEN** se ven el titular, los títulos y los textos de cada sección, y los enlaces funcionan
+#### Scenario: Lo que es de muestra
+- **WHEN** se llega al final de la portada
+- **THEN** una línea dice que los nombres y las cifras del directo y de los gastos son inventados
 
 ## ADDED Requirements
 
@@ -90,11 +86,19 @@ La portada SHALL dejar elegir un color y SHALL pintar con su escala una pantalla
 - **THEN** la muestra cambia y el resultado se anuncia
 
 ### Requirement: Servidor MCP en la portada
-La portada SHALL contar, paso a paso, al menos tres casos de un agente que consulta Regula: buscar un componente, leer una norma y preparar una subida de versión. Las respuestas SHALL salir de las herramientas del servidor al compilar la web, y SHALL poder verse tal cual. SHALL enseñar el comando para conectarlo.
+La portada SHALL contar, como una conversación, al menos tres casos de un agente que consulta Regula: buscar un componente, leer una norma y preparar una subida de versión. Cada parte SHALL señalarse con su explicación, y la conversación SHALL avanzar sola una vez, con un botón para pausarla. Las respuestas SHALL salir de las herramientas del servidor al compilar la web, y SHALL poder verse tal cual. SHALL enseñar el comando para conectarlo.
 
 #### Scenario: Respuesta al día
 - **WHEN** cambia el texto de la norma que usa el ejemplo y se compila la web
 - **THEN** la portada enseña el texto nuevo
+
+#### Scenario: Avanza sola
+- **WHEN** la conversación está a la vista
+- **THEN** se señala una parte tras otra hasta la última, y ni la página ni la altura de la sección se mueven
+
+#### Scenario: Movimiento reducido en la conversación
+- **WHEN** se abre la portada con `prefers-reduced-motion: reduce`
+- **THEN** la conversación no avanza hasta que alguien pulsa «Seguir»
 
 #### Scenario: Ver la respuesta
 - **WHEN** el usuario activa «Ver la respuesta tal cual»
@@ -105,23 +109,3 @@ La portada SHALL contar, paso a paso, al menos tres casos de un agente que consu
 ### Requirement: Reglas y temas en la portada
 **Reason**: La portada nueva no cuenta las cinco reglas, y el claro y el oscuro se ven juntos en la sección de la marca.
 **Migration**: Las normas siguen en `/standards/`.
-
-### Requirement: Componentes vivos en la portada
-**Reason**: Las tarjetas y el puntero de muestra se cambian por tres secciones que se pueden probar.
-**Migration**: Los componentes siguen en `/components/`, con su ejemplo interactivo.
-
-### Requirement: Portada en pantallas estrechas
-**Reason**: Trataba de las tarjetas alrededor del titular, que ya no están.
-**Migration**: El comportamiento en móvil pasa a «Portada» y a cada sección nueva.
-
-### Requirement: Las tarjetas de la portada contienen su componente
-**Reason**: Ya no hay tarjetas.
-**Migration**: Ninguna.
-
-### Requirement: El puntero de la portada pulsa lo que cambia
-**Reason**: Ya no hay puntero de muestra.
-**Migration**: Ninguna.
-
-### Requirement: Las tarjetas de la portada no dejan huecos de sobra
-**Reason**: Ya no hay tarjetas.
-**Migration**: Ninguna.

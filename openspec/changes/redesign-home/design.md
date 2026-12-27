@@ -1,6 +1,6 @@
 # Diseño
 
-**D1. La maqueta es la referencia.** Textos, orden y medidas salen de ella. Se monta con componentes del paquete, y lo que la maqueta resolvió a mano se comprueba antes contra el catálogo.
+**D1. La primera pantalla no se toca, y debajo la maqueta es la referencia.** Textos y medidas de las secciones nuevas salen de ella. Se monta con componentes del paquete, y lo que la maqueta resolvió a mano se comprueba antes contra el catálogo.
 
 **D2. El aviso sale de la última versión con novedades, no de la última publicada.** Si dos días después de la 0.22.0 sale la 0.22.1 con un arreglo, el aviso de la 0.22.0 sigue hasta cumplir sus 10 días. Una versión previa, como una beta, también cuenta si trae novedades.
 
@@ -22,6 +22,12 @@ La fecha es la del día en que se prepara la versión. Si tarda en fusionarse, e
 
 **D8. El chat se mueve solo, con pausa.** Solo mientras está a la vista, con un botón para pararlo. Con movimiento reducido empieza parado. Las alertas salen solo cuando alguien pulsa. En un móvil la escena se pinta sin chat, para que el resto se pueda leer.
 
-**D9. Cada sección es su propia isla y se activa al llegar a ella.** La primera pantalla no espera a nada. El límite de peso de la portada, 290 kB de JS, no sube: la maqueta entera, con React, pesa 273. A eso hay que sumar lo que lleva la cabecera de la web, así que va justo. Si no cabe, el selector de «Otro color» y el campo de fecha se cargan al usarlos.
+**D9. Cada sección es su propia isla y se activa al llegar a ella.** La primera pantalla no espera a nada. El límite de peso de la portada, 290 kB de JS, no sube. Para que quepa, el panel de «Otro color» y el cálculo de la marca se cargan al usarlos, y el campo de fecha, al llegar a su sección.
 
 **D10. Lo inventado se dice.** Los nombres del chat y las cifras de los gastos son de muestra, y una línea al pie de la portada lo cuenta.
+
+**D11. La conversación avanza sola una vez y se para.** Cada parte dura 5 segundos. No da vueltas sin fin: `Spotlight` anuncia su comentario, y a quien usa un lector de pantalla no le puede hablar sin parar. Hay un botón para pausarla, espera si el foco está dentro y con movimiento reducido empieza parada.
+
+**D12. Nada se mueve al avanzar.** El comentario de `Spotlight` flota y puede tapar lo de al lado, que ya tendrá su turno. En un móvil la conversación se desplaza dentro de su caja, nunca la página.
+
+**D13. Las rayas que se llenan van en el paquete.** `PaginationDots` ya tenía las rayas. Avisa con `onFilled` y no pasa sola de página, porque quien la usa decide si sigue o se para al final.
