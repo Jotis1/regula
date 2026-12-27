@@ -74,7 +74,7 @@ export function LiveDemo() {
 
 	return (
 		<div className="overflow-hidden rounded-2xl border border-secondary bg-secondary" data-live>
-			<div ref={box} className="dark-mode relative aspect-video overflow-hidden bg-[#0c1124]">
+			<div ref={box} className="dark-mode relative aspect-video overflow-hidden bg-primary">
 				<GameBackdrop />
 				{/* It waits for the first measure, so it is never seen at another size */}
 				{width > 0 && (
