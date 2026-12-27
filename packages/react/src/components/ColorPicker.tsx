@@ -737,14 +737,15 @@ function Swatches({
 }
 
 function EyeDropperButton({ onPick, label }: { onPick: (hex: string) => void; label: string }) {
-	const [supported, setSupported] = useState(true);
-	useEffect(() => setSupported(typeof window !== "undefined" && "EyeDropper" in window), []);
+	// Only where it works. The server cannot know, so it comes when the browser says so
+	const [supported, setSupported] = useState(false);
+	useEffect(() => setSupported("EyeDropper" in window), []);
+	if (!supported) return null;
 	return (
 		<button
 			type="button"
 			aria-label={label}
 			title={label}
-			disabled={!supported}
 			onClick={async () => {
 				const Ctor = (
 					window as unknown as {
@@ -759,7 +760,7 @@ function EyeDropperButton({ onPick, label }: { onPick: (hex: string) => void; la
 					// El usuario canceló
 				}
 			}}
-			className="inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-lg border-0 bg-primary text-fg-quaternary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)] hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+			className="inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-lg border-0 bg-primary text-fg-quaternary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)] hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"
 		>
 			<Dropper size={16} />
 		</button>
