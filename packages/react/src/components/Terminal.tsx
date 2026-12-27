@@ -15,6 +15,7 @@ export type TerminalTaskState = "running" | "done" | "failed";
 
 /** Output that is painted as it comes, even if it starts like a command. */
 export interface TerminalOutput {
+	/** The text, with its line breaks. */
 	output: string;
 	/** In the brand colour: the name or the call that matters. */
 	highlight?: boolean;
@@ -22,7 +23,9 @@ export interface TerminalOutput {
 
 /** Something that takes a while. */
 export interface TerminalTask {
+	/** What is being done. */
 	task: string;
+	/** How it is going: its icon, and its text for a screen reader. */
 	state: TerminalTaskState;
 	/** How long it has taken, as it is read: «4,2 s». */
 	time?: string;
@@ -32,6 +35,7 @@ export interface TerminalTask {
 export interface TerminalDiff {
 	/** The rows, each with its `+` or `-` in front; without one, it has not changed. */
 	diff: string;
+	/** The file that changes, over the rows. */
 	file?: string;
 }
 
@@ -43,6 +47,7 @@ export type TerminalItem = string | TerminalOutput | TerminalTask | TerminalDiff
 
 /** Lines that are told together, one part at a time (`step`). */
 export interface TerminalPart {
+	/** The lines of this part. */
 	lines: TerminalItem[];
 	/** What is said about them while it is their turn. */
 	note?: ReactNode;
