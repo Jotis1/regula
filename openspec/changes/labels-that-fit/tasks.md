@@ -7,4 +7,4 @@
 - [x] 4. `AvatarGroup`: `max`, con tests
 - [x] 5. `Rating`: valor que no es un número, con test
 - [x] 6. Fichas, ejemplo de `AvatarGroup`, capturas y changeset
-- [ ] 7. Comprobaciones del repo en verde
+- [x] 7. Comprobaciones del repo en verde
