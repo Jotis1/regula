@@ -67,7 +67,7 @@ const usage: Record<string, string> = {
 />
 <CopyTooltip />`,
 	Avatar: `<Avatar initials="AD" alt="Arthur Dent" status="online" />`,
-	AvatarGroup: `<AvatarGroup items={[{ initials: "AB" }, { initials: "CD" }, { initials: "+3" }]} />`,
+	AvatarGroup: `<AvatarGroup max={3} items={[{ initials: "AB" }, { initials: "CD" }, { initials: "EF" }, { initials: "GH" }]} />`,
 	Rating: `<Rating value={4.5} />`,
 	RatingBadge: `<RatingBadge title="Mejor herramienta de diseño" supportingText="2.000+ reseñas" />`,
 	CheckIcon: `<CheckIcon type="filled" color="success" size="md" />`,
