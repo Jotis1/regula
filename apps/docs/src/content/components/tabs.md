@@ -12,6 +12,8 @@ astroNote: "`onChange` y `children` son funciones y no cruzan de Astro a una isl
 
 **Vertical.** Con `orientation="vertical"` las pestañas se apilan (`aria-orientation="vertical"`, ↑ y ↓ cambian de pestaña) y, con `children`, el panel queda a la derecha. Por debajo de `lg` (1024px) la lista se oculta y en su lugar sale un `Select` del paquete con las mismas opciones (el contador va como texto de apoyo), enlazado al mismo estado: elegir una cambia el panel y avisa con `onChange`. Las dos versiones van en el HTML y la CSS elige, así que no hay salto al cargar; la que está oculta con `display: none` no cuenta para los lectores.
 
+**Si no caben.** En horizontal, las pestañas se desplazan por dentro, sin barra a la vista, y la elegida queda siempre visible.
+
 **Teclado.** Solo la pestaña activa entra en el orden de Tab; las flechas, Inicio y Fin cambian de pestaña. En `underline`, la pestaña activa con foco de teclado lleva el subrayado y además el anillo de foco (en la guía el subrayado lo tapaba).
 
 **Panel (ampliación sobre la guía).** Con `children` (una función que recibe el `id` activo), el componente pinta el contenido en un `tabpanel` enlazado a su pestaña, y en Astro sin directiva el HTML ya trae el panel activo. Sin `children`, `Tabs` es solo la lista y el contenido lo pintas tú; en ese caso las pestañas no llevan `aria-controls`, porque apuntaría a un panel que no existe.
