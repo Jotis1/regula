@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle, CheckCircle, File04, Loading02, Trash01, UploadCloud02 } from "@untitledui/icons";
-import { type DragEvent, type ReactNode, useId, useState } from "react";
+import { type DragEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { formatBytes } from "../internal/format.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
@@ -39,6 +39,8 @@ export interface FileUploadLabels {
 	failed: string;
 	/** Accessible name of the button that removes the file called `name`. */
 	remove: (name: string) => string;
+	/** Text about the dropped files that `accept` does not allow. */
+	rejected: (names: string[]) => string;
 	/** Accessible name of the progress bar of the file called `name`. */
 	progress: (name: string) => string;
 }
@@ -120,10 +122,23 @@ export function FileUpload({
 		uploading: m.uploading,
 		failed: m.uploadFailed,
 		remove: m.removeFile,
+		rejected: m.filesRejected,
 		progress: m.uploadProgress,
 		...labels,
 	};
 	const [dragging, setDragging] = useState(false);
+	const [rejected, setRejected] = useState<string[]>([]);
+	const root = useRef<HTMLDivElement>(null);
+	// The file whose button was pressed, until the parent takes it out of the list
+	const removing = useRef<{ index: number; count: number } | null>(null);
+	useEffect(() => {
+		const { index, count } = removing.current ?? { index: 0, count: 0 };
+		removing.current = null;
+		// Its button took the focus with it
+		if (files.length >= count || document.activeElement !== document.body) return;
+		const buttons = root.current?.querySelectorAll<HTMLElement>("li > button");
+		(buttons?.[Math.min(index, files.length - 1)] ?? root.current?.querySelector("input"))?.focus();
+	}, [files.length]);
 	const take = (list: FileList | File[] | null) => {
 		if (!disabled && onFiles && list?.length) onFiles(Array.from(list));
 	};
@@ -131,12 +146,14 @@ export function FileUpload({
 		e.preventDefault();
 		setDragging(false);
 		// A drop skips the checks the browser does in the file dialog
-		const dropped = Array.from(e.dataTransfer.files).filter((f) => accepts(f, accept));
+		const all = Array.from(e.dataTransfer.files);
+		const dropped = all.filter((f) => accepts(f, accept));
+		if (!disabled) setRejected(all.filter((f) => !accepts(f, accept)).map((f) => f.name));
 		take(multiple ? dropped : dropped.slice(0, 1));
 	};
 
 	return (
-		<div className={cx("flex flex-col gap-4 font-body", className)}>
+		<div ref={root} className={cx("flex flex-col gap-4 font-body", className)}>
 			<label
 				htmlFor={id}
 				onDragOver={(e) => {
@@ -161,6 +178,7 @@ export function FileUpload({
 					multiple={multiple}
 					disabled={disabled}
 					onChange={(e) => {
+						setRejected([]);
 						take(e.target.files);
 						e.target.value = "";
 					}}
@@ -172,6 +190,9 @@ export function FileUpload({
 				</span>
 				{hint ? <span className="-mt-2 text-xs text-tertiary">{hint}</span> : null}
 			</label>
+			<div role="status" className="-mt-2 text-sm text-error-primary wrap-anywhere empty:hidden">
+				{rejected.length ? t.rejected(rejected) : null}
+			</div>
 			{files.length ? (
 				<ul className="m-0 flex list-none flex-col gap-3 p-0">
 					{files.map((f, i) => {
@@ -275,7 +296,10 @@ export function FileUpload({
 								<button
 									type="button"
 									disabled={disabled}
-									onClick={() => onRemove?.(i)}
+									onClick={() => {
+										removing.current = { index: i, count: files.length };
+										onRemove?.(i);
+									}}
 									aria-label={t.remove(f.name)}
 									className={cx(
 										"absolute top-3 right-3 inline-flex cursor-pointer rounded-md border-0 bg-transparent p-1.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
