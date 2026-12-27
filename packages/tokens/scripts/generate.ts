@@ -167,6 +167,11 @@ ${blur.join("\n")}
 \t\tfont-family: var(--font-body);
 \t\tcolor: var(--text-primary);
 \t\tbackground-color: var(--bg-primary);
+\t\t/* The native controls of the browser, which are blue on their own */
+\t\taccent-color: var(--bg-brand-solid);
+\t\t/* Only macOS takes them: without them, the letters are thicker there */
+\t\t-webkit-font-smoothing: antialiased;
+\t\t-moz-osx-font-smoothing: grayscale;
 \t}
 \t/* Selected text. With its own text color, so that it is also read where the text is white */
 \t::selection {
