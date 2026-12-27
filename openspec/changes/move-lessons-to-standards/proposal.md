@@ -34,6 +34,7 @@ Una contradicción que se resuelve:
 
 - `apps/docs/src/content/standards/`: `states.yaml`, `testing.yaml`, `agents.yaml` y `ci.yaml`. De ahí salen la web, `/standards.json` y el MCP.
 - Ningún componente cambia salvo que el repaso encuentre uno que incumple `STA-006`; si pasa, se corrige aquí con su changeset de parche.
+- `apps/docs/e2e/`: los tests que pulsan antes de que la página responda, como el del buscador que falló en el CI de la PR 149.
 - Sin cambios en el contrato del MCP ni dependencias nuevas.
 
 ## Fuera de este cambio

@@ -11,6 +11,7 @@
 
 - [ ] 2.1 Repasar los componentes que se animan contra `STA-006` y corregir el que incumpla, con su test y su changeset
 - [ ] 2.2 Comprobar que `turbo.json` declara todo lo que los tests leen de otro paquete
+- [ ] 2.3 Los e2e que esperan solo a que la isla pierda `ssr` esperan a `islandReady`. Empezar por `search.spec.ts`: «Cmd+K también lo abre» falló al primer intento en el CI de la PR 149. Verificar retrasando el módulo del buscador: falla antes del arreglo y pasa después
 
 ## 3. Cierre
 
