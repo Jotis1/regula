@@ -4,7 +4,8 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import SideNav from "../src/components/SideNav.astro";
 import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
-import { menuItems, navSectionOf, sidebarTree } from "../src/nav";
+import { menuItems, navSectionOf } from "../src/nav";
+import { sidebarTree } from "../src/side-nav";
 
 describe("sidebarTree, en el lateral", () => {
 	it("Componentes: «Todos los componentes» y todos los grupos con su recuento, los del directo incluidos", () => {
