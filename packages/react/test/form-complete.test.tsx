@@ -199,7 +199,9 @@ describe("a required field that is empty", () => {
 	const describedText = (field: HTMLElement) =>
 		(field.getAttribute("aria-describedby") ?? "")
 			.split(" ")
-			.map((id) => document.getElementById(id)?.textContent ?? "")
+			// The hidden word that says the field is required is not a message
+			.map((id) => document.getElementById(id))
+			.map((el) => (el?.hidden ? "" : (el?.textContent ?? "")))
 			.join("");
 
 	it.each([

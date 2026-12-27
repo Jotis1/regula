@@ -35,9 +35,54 @@ function Booking() {
 	);
 }
 
+const LONG = "Departamento de Administración y Recursos Humanos";
+
+/** Fields of every kind, emptied and sent, in a narrow screen too. The code 111111 is wrong. */
+function Signup() {
+	const [code, setCode] = useState("");
+	const [sent, setSent] = useState("");
+	return (
+		<form
+			aria-label="Alta"
+			className="mt-6 flex w-[288px] flex-col gap-4"
+			onSubmit={(event) => {
+				event.preventDefault();
+				setSent([...new FormData(event.currentTarget)].map(([k, v]) => `${k}=${v}`).join("&"));
+			}}
+		>
+			<VerificationCodeInput
+				label="Clave"
+				size="sm"
+				value={code}
+				onChange={setCode}
+				onComplete={(done) => {
+					if (done === "111111") setCode("");
+				}}
+			/>
+			<Select label="Sala" name="sala" options={["Uno", "Dos"]} defaultValue="Dos" />
+			<Select searchable label="Zona" name="zona" options={["Norte", "Sur"]} defaultValue="Sur" />
+			<Select type="tags" label="Áreas" name="area" options={[LONG]} defaultValue={[LONG]} />
+			<Input
+				label="Extensión"
+				leadingSelect={{ label: "Departamento", name: "dep", options: [LONG, "IT"] }}
+			/>
+			<RadioGroup label="Pago" options={[{ value: "t", label: "Tarjeta" }]} defaultValue="t" />
+			<TagInput label="Avisos" name="aviso" required defaultValue={[LONG]} />
+			<Autocomplete label="Correo" type="email" />
+			<Button type="submit">Apuntarse</Button>
+			<Button type="reset" hierarchy="secondary">
+				Vaciar
+			</Button>
+			<output>{sent}</output>
+		</form>
+	);
+}
+
 export function FieldsTest() {
 	const [code, setCode] = useState("123456");
 	const [sent, setSent] = useState(0);
+	// Drawn by the browser alone, as in a modal: a native select then has no first option of its own
+	const [shown, setShown] = useState(false);
 	return (
 		<>
 			<form
@@ -71,6 +116,7 @@ export function FieldsTest() {
 				<output>Enviado {sent}</output>
 			</form>
 			<Booking />
+			{shown ? <Signup /> : <Button onClick={() => setShown(true)}>Abrir el alta</Button>}
 		</>
 	);
 }
