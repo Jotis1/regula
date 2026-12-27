@@ -361,6 +361,7 @@ export function SidebarNavExample() {
 						)}
 						footerItems={footer}
 						user={person}
+						onLogout={() => {}}
 					/>,
 				)}
 			</div>
