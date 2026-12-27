@@ -183,7 +183,7 @@ export const navegacion: Record<string, Start> = {
 				},
 			],
 		},
-		fill: 380,
+		fill: 400,
 	},
 	SkipLink: {
 		props: { className: "static" },
