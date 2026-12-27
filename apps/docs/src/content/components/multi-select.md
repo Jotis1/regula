@@ -12,7 +12,7 @@ astroNote: "Abrir la lista, buscar y elegir necesitan JavaScript: úsalo en una 
 
 **Llevar el foco.** `ref` llega al botón del campo: `ref.current.focus()` sirve para ir al primer campo con error.
 
-**Comportamiento.** El campo es un botón con el marco de `Input`: sin nada elegido enseña el placeholder y, con algo elegido, el resumen en `text-primary` y su apoyo en `text-tertiary`. Al abrirlo sale la lista bajo el campo, con el buscador arriba (no distingue tildes: «mar» encuentra «Márketing»), las opciones con su casilla y su apoyo, y un pie con «Restablecer» (quita todo) y «Elegir todo». Elegir no cierra la lista ni vacía la búsqueda. Sin resultados, «Sin resultados», «Prueba con otra palabra.» y un botón «Borrar búsqueda».
+**Comportamiento.** El campo es un botón con el marco de `Input`: sin nada elegido enseña el placeholder y, con algo elegido, el resumen en `text-primary` y su apoyo en `text-tertiary`. Al abrirlo sale la lista bajo el campo, con el buscador arriba (no distingue tildes: «mar» encuentra «Márketing»), las opciones con su casilla y su apoyo, y un pie con «Restablecer» (quita todo) y «Elegir todo». Elegir no cierra la lista ni vacía la búsqueda; al volver a abrirla, el buscador está vacío. Al vaciar el formulario vuelve a su `defaultValue`. Sin resultados, «Sin resultados», «Prueba con otra palabra.» y un botón «Borrar búsqueda».
 
 **Teclado.** Enter, Espacio o flecha abajo abren la lista con el foco en el buscador; las flechas recorren las opciones y Enter las marca o desmarca; Tab llega al pie; Escape cierra sin tocar la selección y devuelve el foco al campo.
 

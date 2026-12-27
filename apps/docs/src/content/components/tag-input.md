@@ -12,7 +12,7 @@ astroNote: "Añadir y quitar etiquetas necesita JavaScript: úsalo en una isla c
 
 **Llevar el foco.** `ref` llega al campo de texto: `ref.current.focus()` sirve para ir al primer campo con error.
 
-**Comportamiento.** Enter o coma, también la del teclado de un móvil, convierten lo escrito en una etiqueta; no entran vacías ni repetidas. Retroceso con el campo vacío quita la última. Cada etiqueta es un `Tag` de tamaño `md` con su X, que se alcanza con Tab y devuelve el foco al campo al quitarla. Con `inside` el campo crece en alto cuando las etiquetas no caben en una línea.
+**Comportamiento.** Enter o coma, también la del teclado de un móvil, convierten lo escrito en una etiqueta; no entran vacías ni repetidas. Lo que quede escrito al salir del campo también se convierte en etiqueta. Una etiqueta más larga que el campo se recorta. Al vaciar el formulario vuelve a su `defaultValue`. Retroceso con el campo vacío quita la última. Cada etiqueta es un `Tag` de tamaño `md` con su X, que se alcanza con Tab y devuelve el foco al campo al quitarla. Con `inside` el campo crece en alto cuando las etiquetas no caben en una línea.
 
 **Estados.** Los del marco de `Input`. Deshabilitado: 50% de opacidad y sin X en las etiquetas.
 
