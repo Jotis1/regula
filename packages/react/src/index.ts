@@ -162,6 +162,7 @@ export {
 	type CodeSnippetTab,
 } from "./components/CodeSnippet.js";
 export {
+	type ColorGradientKind,
 	type ColorImageAdjustments,
 	type ColorImageFill,
 	type ColorModel,

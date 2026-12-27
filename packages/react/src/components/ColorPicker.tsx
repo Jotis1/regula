@@ -1,6 +1,14 @@
 "use client";
 
-import { Dropper, Minus, Plus, RefreshCw01, SwitchHorizontal01, UploadCloud02 } from "@untitledui/icons";
+import {
+	Dropper,
+	Minus,
+	Plus,
+	RefreshCw01,
+	SwitchHorizontal01,
+	Trash01,
+	UploadCloud02,
+} from "@untitledui/icons";
 import {
 	type CSSProperties,
 	type KeyboardEvent,
@@ -20,6 +28,7 @@ import {
 	SliderTrack,
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
+import { fullHex, typedHex } from "../internal/hex.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { CloseButton } from "./CloseButton.js";
 import { Input } from "./Input.js";
@@ -73,6 +82,8 @@ export interface ColorImageAdjustments {
 }
 
 export type ColorImageFill = "fill" | "fit" | "crop" | "tile";
+
+export type ColorGradientKind = "linear" | "radial";
 
 export interface ColorPickerLabels {
 	/** Name of the solid color tab. */
@@ -139,6 +150,10 @@ export interface ColorPickerLabels {
 	fills: Record<ColorImageFill, string>;
 	/** Accessible name of the button that resets the image adjustments. */
 	resetImage: string;
+	/** Accessible name of the button that takes the image away. */
+	removeImage: string;
+	/** Error when the file is not an image. */
+	imagesOnly: string;
 	/** Name of each image adjustment. */
 	adjustments: Record<keyof ColorImageAdjustments, string>;
 	/** Title of the brand colors panel. */
@@ -173,7 +188,7 @@ export interface ColorPickerProps {
 	 * @default ["solid", "gradient", "image"]
 	 */
 	tabs?: ColorPickerTab[];
-	/** Color inicial en hex. Por defecto, el índigo de la marca. */
+	/** Color inicial en hex, de tres o seis cifras. Por defecto, el índigo de la marca. */
 	defaultValue?: string;
 	/** Opacidad inicial, de 0 a 1 (con `type`). @default 1 */
 	defaultAlpha?: number;
@@ -193,19 +208,21 @@ export interface ColorPickerProps {
 	onAddSwatch?: (hex: string) => void;
 	/** Paradas iniciales de `gradient`. Por defecto, del color inicial a uno más oscuro. */
 	defaultGradient?: GradientStop[];
-	/** Avisa con la lista de paradas, ordenada por posición, en cada cambio del degradado. */
-	onGradientChange?: (stops: GradientStop[]) => void;
+	/** Forma inicial del degradado. @default "linear" */
+	defaultGradientKind?: ColorGradientKind;
+	/** Avisa con la lista de paradas, ordenada por posición, y la forma en cada cambio del degradado. */
+	onGradientChange?: (stops: GradientStop[], kind: ColorGradientKind) => void;
 	/** Avisa al subir una imagen en `image` (o `null` al quitarla). */
 	onImageChange?: (file: File | null) => void;
-	/** Avisa de los ajustes de la imagen (de -100 a 100). */
-	onImageAdjust?: (adjustments: ColorImageAdjustments) => void;
+	/** Avisa de los ajustes de la imagen (de -100 a 100) y de cómo rellena su sitio. */
+	onImageAdjust?: (adjustments: ColorImageAdjustments, fill: ColorImageFill) => void;
 	/** Con ella, la X de cerrar del panel de pestañas. */
 	onClose?: () => void;
 	/** Fuente de la paleta en `brand` y `gray`, a la derecha del título («Tailwind CSS v4.2»). */
 	source?: string;
 	/** Enlace «Documentación» del pie de `brand` y `gray`. */
 	docsHref?: string;
-	/** Con ella, «Restablecer» en el pie de `brand` y `gray`. */
+	/** Con ella, «Restablecer» en el pie de `brand` y `gray`, que vuelve al color inicial y la llama. */
 	onReset?: () => void;
 	/** Nombre accesible del campo hexadecimal. @default "Hex" */
 	hexLabel?: string;
@@ -217,10 +234,11 @@ export interface ColorPickerProps {
 	className?: string;
 }
 
-const HEX = /^#?([0-9a-f]{6})$/i;
-const toHsb = (hex: string) => parseColor(`#${HEX.exec(hex)?.[1] ?? "4f39f6"}`).toFormat("hsb");
+// color-fijo: el índigo de marca, para un texto que no es un color (ficha de ColorPicker)
+const INDIGO = "#4f39f6";
+const toHsb = (hex: string) => parseColor(fullHex(hex) ?? INDIGO).toFormat("hsb");
 const toHsba = (hex: string, alpha = 1) =>
-	parseColor(`#${HEX.exec(hex)?.[1] ?? "4f39f6"}`)
+	parseColor(fullHex(hex) ?? INDIGO)
 		.toFormat("hsba")
 		.withChannelValue("alpha", alpha);
 const hexOf = (c: Color) => c.toString("hex").toLowerCase();
@@ -232,6 +250,22 @@ const cssColor = (hex: string, alpha = 1) => {
 	if (alpha >= 1) return hex;
 	const c = toHsba(hex).toFormat("rgb");
 	return `rgba(${c.getChannelValue("red")}, ${c.getChannelValue("green")}, ${c.getChannelValue("blue")}, ${alpha})`;
+};
+
+/** Enter takes what is written in a field. Inside a form, it would send it. */
+const onEnter = (take: () => void) => (e: KeyboardEvent) => {
+	if (e.key !== "Enter") return;
+	e.preventDefault();
+	take();
+};
+/** Whether black reads better than white on a color: the better of the two always reaches 4.5 to 1. */
+const isLight = (color: Color) => {
+	const rgb = color.toFormat("rgb");
+	const [r, g, b] = (["red", "green", "blue"] as const).map((ch) => {
+		const v = rgb.getChannelValue(ch) / 255;
+		return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+	}) as [number, number, number];
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179;
 };
 
 // Mandos blancos de 20px con filo oscuro, legibles sobre cualquier color (ficha de ColorPicker)
@@ -318,6 +352,11 @@ function LegacyColorPicker({
 		setTyping(null);
 		onChange?.(hexOf(next));
 	};
+	const take = () => {
+		const typed = typing === null ? undefined : fullHex(typing);
+		if (typed && typed !== hex) set(toHsb(typed));
+		else setTyping(null);
+	};
 
 	return (
 		<I18nProvider locale={m.locale}>
@@ -363,13 +402,14 @@ function LegacyColorPicker({
 						onChange={(e) => {
 							const v = e.target.value;
 							setTyping(v);
-							if (HEX.test(v)) {
-								const next = toHsb(v);
-								setColor(next);
-								onChange?.(hexOf(next));
+							const typed = typedHex(v);
+							if (typed) {
+								setColor(toHsb(typed));
+								onChange?.(typed);
 							}
 						}}
-						onBlur={() => setTyping(null)}
+						onBlur={take}
+						onKeyDown={onEnter(take)}
 					/>
 				</div>
 				{swatches?.length ? (
@@ -377,7 +417,7 @@ function LegacyColorPicker({
 						<div className="mb-2 text-sm font-medium text-secondary">{swatchesLabel}</div>
 						<div className="flex flex-wrap gap-2">
 							{swatches.map((c) => {
-								const on = c.toLowerCase() === hex;
+								const on = fullHex(c) === hex;
 								return (
 									<button
 										key={c}
@@ -492,6 +532,7 @@ function NumberCell({
 				if (raw.trim() !== "" && Number.isFinite(n) && n >= min && n <= max) onCommit(n);
 			}}
 			onBlur={() => setDraft(null)}
+			onKeyDown={onEnter(() => setDraft(null))}
 			className={cx(CELL, "text-center", className)}
 		/>
 	);
@@ -509,6 +550,11 @@ function HexCell({
 	dot?: ReactNode;
 }) {
 	const [draft, setDraft] = useState<string | null>(null);
+	const take = () => {
+		const typed = draft === null ? undefined : fullHex(draft);
+		if (typed && typed !== fullHex(hex)) onCommit(typed);
+		setDraft(null);
+	};
 	return (
 		<span className="flex min-w-0 flex-[2] items-center gap-2 pl-2.5">
 			{dot}
@@ -519,9 +565,11 @@ function HexCell({
 				onChange={(e) => {
 					const v = e.target.value;
 					setDraft(v);
-					if (HEX.test(v)) onCommit(`#${HEX.exec(v)?.[1]?.toLowerCase()}`);
+					const typed = typedHex(v);
+					if (typed) onCommit(typed);
 				}}
-				onBlur={() => setDraft(null)}
+				onBlur={take}
+				onKeyDown={onEnter(take)}
 				className="min-w-0 flex-1 border-0 bg-transparent p-0 font-body text-sm text-primary outline-none pointer-coarse:text-md/5"
 			/>
 		</span>
@@ -641,6 +689,7 @@ function CssField({ color, onChange, label }: { color: Color; onChange: (c: Colo
 					}
 				}}
 				onBlur={() => setDraft(null)}
+				onKeyDown={onEnter(() => setDraft(null))}
 				className={cx(CELL, "px-3")}
 			/>
 		</div>
@@ -729,7 +778,7 @@ function Swatches({
 	return (
 		<fieldset aria-label={label} className="m-0 flex min-w-0 flex-wrap gap-2 border-0 p-1">
 			{list.map((c) => (
-				<SwatchButton key={c} hex={c} on={c.toLowerCase() === current} onPick={() => onPick(c)} />
+				<SwatchButton key={c} hex={c} on={fullHex(c) === current} onPick={() => onPick(c)} />
 			))}
 			{extra}
 		</fieldset>
@@ -755,7 +804,8 @@ function EyeDropperButton({ onPick, label }: { onPick: (hex: string) => void; la
 				if (!Ctor) return;
 				try {
 					const { sRGBHex } = await new Ctor().open();
-					if (HEX.test(sRGBHex)) onPick(sRGBHex.toLowerCase());
+					const picked = fullHex(sRGBHex);
+					if (picked) onPick(picked);
 				} catch {
 					// El usuario canceló
 				}
@@ -778,7 +828,7 @@ function Header({ title, aside }: { title: ReactNode; aside?: ReactNode }) {
 
 /* --- Degradado --- */
 
-const gradientCss = (stops: GradientStop[], kind: "linear" | "radial", angle: number) => {
+const gradientCss = (stops: GradientStop[], kind: ColorGradientKind, angle: number) => {
 	const list = [...stops]
 		.sort((a, b) => a.offset - b.offset)
 		.map((s) => `${cssColor(s.color, s.alpha ?? 1)} ${s.offset}%`)
@@ -789,17 +839,20 @@ const gradientCss = (stops: GradientStop[], kind: "linear" | "radial", angle: nu
 function GradientEditor({
 	stops,
 	setStops,
+	kind,
+	setKind,
 	selected,
 	setSelected,
 	t,
 }: {
 	stops: GradientStop[];
 	setStops: (s: GradientStop[]) => void;
+	kind: ColorGradientKind;
+	setKind: (k: ColorGradientKind) => void;
 	selected: number;
 	setSelected: (i: number) => void;
 	t: ColorPickerLabels;
 }) {
-	const [kind, setKind] = useState<"linear" | "radial">("linear");
 	const track = useRef<HTMLDivElement>(null);
 	const handles = useRef<(HTMLDivElement | null)[]>([]);
 	const [focusIndex, setFocusIndex] = useState<number | null>(null);
@@ -868,7 +921,7 @@ function GradientEditor({
 					size="sm"
 					aria-label={t.gradientKind}
 					value={kind}
-					onChange={(v) => setKind(v as "linear" | "radial")}
+					onChange={(v) => setKind(v as ColorGradientKind)}
 					options={[
 						{ value: "linear", label: t.linear },
 						{ value: "radial", label: t.radial },
@@ -985,20 +1038,26 @@ function GradientEditor({
 
 /* --- Imagen --- */
 
+interface ColorImage {
+	file: File | null;
+	fill: ColorImageFill;
+	adj: ColorImageAdjustments;
+}
+
 function ImageEditor({
 	t,
-	onImageChange,
-	onImageAdjust,
+	image,
+	setImage,
 }: {
 	t: ColorPickerLabels;
-	onImageChange?: (file: File | null) => void;
-	onImageAdjust?: (a: ColorImageAdjustments) => void;
+	image: ColorImage;
+	setImage: (next: Partial<ColorImage>) => void;
 }) {
+	const { file, fill, adj } = image;
 	const id = useId();
-	const [file, setFile] = useState<File | null>(null);
+	const input = useRef<HTMLInputElement>(null);
 	const [url, setUrl] = useState<string | null>(null);
-	const [fill, setFill] = useState<ColorImageFill>("fill");
-	const [adj, setAdj] = useState<ColorImageAdjustments>(NO_ADJUSTMENTS);
+	const [rejected, setRejected] = useState(false);
 	const [dragging, setDragging] = useState(false);
 	useEffect(() => {
 		if (!file || typeof URL.createObjectURL !== "function") {
@@ -1011,13 +1070,10 @@ function ImageEditor({
 	}, [file]);
 	const choose = (f: File | null | undefined) => {
 		if (!f) return;
-		setFile(f);
-		onImageChange?.(f);
-	};
-	const setOne = (k: keyof ColorImageAdjustments, v: number) => {
-		const next = { ...adj, [k]: v };
-		setAdj(next);
-		onImageAdjust?.(next);
+		// A dropped file does not go through `accept`
+		const isImage = f.type.startsWith("image/");
+		setRejected(!isImage);
+		if (isImage) setImage({ file: f });
 	};
 	const filter = `brightness(${1 + adj.exposure / 200}) contrast(${1 + adj.contrast / 100}) saturate(${1 + adj.saturation / 100}) sepia(${Math.max(0, adj.temperature) / 200}) hue-rotate(${adj.tint * 0.3}deg)`;
 	const fit = fill === "fit" ? "contain" : "cover";
@@ -1067,11 +1123,17 @@ function ImageEditor({
 					<UploadCloud02 size={20} />
 					{file ? file.name : t.upload}
 					<input
+						ref={input}
 						id={id}
 						type="file"
 						accept="image/*"
+						aria-describedby={rejected ? `${id}-error` : undefined}
 						className="sr-only"
-						onChange={(e) => choose(e.target.files?.[0])}
+						onChange={(e) => {
+							choose(e.target.files?.[0]);
+							// The same file can be chosen again after taking it away
+							e.target.value = "";
+						}}
 					/>
 				</label>
 				{file ? null : (
@@ -1080,30 +1142,48 @@ function ImageEditor({
 					</span>
 				)}
 			</div>
+			{rejected ? (
+				<p id={`${id}-error`} role="alert" className="m-0 text-sm text-error-primary">
+					{t.imagesOnly}
+				</p>
+			) : null}
 			<div className="flex items-center justify-between gap-2">
 				<Select
 					size="sm"
 					aria-label={t.fill}
 					value={fill}
-					onChange={(v) => setFill(v as ColorImageFill)}
+					onChange={(v) => setImage({ fill: v as ColorImageFill })}
 					options={(["fill", "fit", "crop", "tile"] as const).map((f) => ({
 						value: f,
 						label: t.fills[f],
 					}))}
 					className="w-32"
 				/>
-				<button
-					type="button"
-					aria-label={t.resetImage}
-					title={t.resetImage}
-					onClick={() => {
-						setAdj(NO_ADJUSTMENTS);
-						onImageAdjust?.(NO_ADJUSTMENTS);
-					}}
-					className={cx(TEXT_BUTTON, "p-1")}
-				>
-					<RefreshCw01 size={20} />
-				</button>
+				<div className="flex items-center gap-1">
+					{file ? (
+						<button
+							type="button"
+							aria-label={t.removeImage}
+							title={t.removeImage}
+							onClick={() => {
+								setImage({ file: null });
+								input.current?.focus();
+							}}
+							className={cx(TEXT_BUTTON, "p-1")}
+						>
+							<Trash01 size={20} />
+						</button>
+					) : null}
+					<button
+						type="button"
+						aria-label={t.resetImage}
+						title={t.resetImage}
+						onClick={() => setImage({ adj: NO_ADJUSTMENTS })}
+						className={cx(TEXT_BUTTON, "p-1")}
+					>
+						<RefreshCw01 size={20} />
+					</button>
+				</div>
 			</div>
 			<div className="flex flex-col gap-3">
 				{ADJUSTMENTS.map((k) => (
@@ -1116,7 +1196,7 @@ function ImageEditor({
 							min={-100}
 							max={100}
 							value={adj[k]}
-							onChange={(v) => setOne(k, v)}
+							onChange={(v) => setImage({ adj: { ...adj, [k]: v } })}
 						/>
 					</div>
 				))}
@@ -1141,6 +1221,7 @@ function FullColorPicker({
 	swatchesLabel,
 	onAddSwatch,
 	defaultGradient,
+	defaultGradientKind = "linear",
 	onGradientChange,
 	onImageChange,
 	onImageAdjust,
@@ -1185,6 +1266,9 @@ function FullColorPicker({
 			],
 	);
 	const [selected, setSelected] = useState(0);
+	const [kind, setKindState] = useState(defaultGradientKind);
+	// Here and not in its panel, which goes away with its tab
+	const [image, setImageState] = useState<ColorImage>({ file: null, fill: "fill", adj: NO_ADJUSTMENTS });
 	const hex = hexOf(color);
 	const alpha = alphaOf(color);
 	const set = (next: Color) => {
@@ -1193,9 +1277,24 @@ function FullColorPicker({
 		onChange?.(hexOf(c), alphaOf(c));
 	};
 	const pick = (h: string) => set(toHsba(h, alpha));
+	const tellGradient = (next: GradientStop[], as: ColorGradientKind) =>
+		onGradientChange?.(
+			[...next].sort((a, b) => a.offset - b.offset),
+			as,
+		);
 	const setStops = (next: GradientStop[]) => {
 		setStopsState(next);
-		onGradientChange?.([...next].sort((a, b) => a.offset - b.offset));
+		tellGradient(next, kind);
+	};
+	const setKind = (next: ColorGradientKind) => {
+		setKindState(next);
+		tellGradient(stops, next);
+	};
+	const setImage = (change: Partial<ColorImage>) => {
+		const next = { ...image, ...change };
+		setImageState(next);
+		if (change.file !== undefined) onImageChange?.(next.file);
+		else onImageAdjust?.(next.adj, next.fill);
 	};
 	const savedLabel = swatchesLabel ?? t.saved;
 	const addButton = onAddSwatch ? (
@@ -1226,12 +1325,14 @@ function FullColorPicker({
 				<GradientEditor
 					stops={stops}
 					setStops={setStops}
+					kind={kind}
+					setKind={setKind}
 					selected={selected}
 					setSelected={setSelected}
 					t={t}
 				/>
 			) : id === "image" ? (
-				<ImageEditor t={t} onImageChange={onImageChange} onImageAdjust={onImageAdjust} />
+				<ImageEditor t={t} image={image} setImage={setImage} />
 			) : (
 				<div className="flex flex-col gap-4">
 					<ColorArea
@@ -1281,19 +1382,21 @@ function FullColorPicker({
 	} else if (type === "swatch") {
 		width = "w-56";
 		padding = "p-1";
-		const light = color.toFormat("hsl").getChannelValue("lightness") > 65;
 		body = (
 			<>
 				<div
 					className={cx(
 						"flex h-32 items-center justify-center rounded-xl text-lg font-semibold",
-						light ? "text-primary" : "text-white",
+						// Almost transparent, what is behind is the panel
+						alpha < 0.5 && "text-primary",
 					)}
-					style={{ background: cssColor(hex, alpha) }}
+					style={{
+						background: cssColor(hex, alpha),
+						// color-fijo: negro o blanco, el que mejor se lee sobre la muestra (ficha de ColorPicker)
+						color: alpha < 0.5 ? undefined : isLight(color) ? "#000000" : "#ffffff",
+					}}
 				>
-					<span aria-hidden="true" className="opacity-70">
-						#
-					</span>
+					<span aria-hidden="true">#</span>
 					<span>{hex.replace("#", "").toUpperCase()}</span>
 				</div>
 				<div className="flex flex-col gap-3 px-3 pb-3">
@@ -1374,7 +1477,14 @@ function FullColorPicker({
 							<span />
 						)}
 						{onReset ? (
-							<button type="button" onClick={onReset} className={TEXT_BUTTON}>
+							<button
+								type="button"
+								onClick={() => {
+									set(toHsba(defaultValue, defaultAlpha));
+									onReset();
+								}}
+								className={TEXT_BUTTON}
+							>
 								{t.reset}
 							</button>
 						) : null}

@@ -468,6 +468,8 @@ export const es = {
 		fill: "Relleno",
 		fills: { fill: "Rellenar", fit: "Ajustar", crop: "Recortar", tile: "Mosaico" },
 		resetImage: "Restablecer los ajustes",
+		removeImage: "Quitar la imagen",
+		imagesOnly: "Solo se admiten imágenes.",
 		adjustments: {
 			exposure: "Exposición",
 			contrast: "Contraste",

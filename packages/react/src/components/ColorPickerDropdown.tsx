@@ -5,6 +5,7 @@ import { type ReactNode, useId, useState } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
+import { fullHex } from "../internal/hex.js";
 import { ColorPicker, type ColorPickerProps, type ColorPickerTab } from "./ColorPicker.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -77,10 +78,10 @@ export function ColorPickerDropdown({
 }: ColorPickerDropdownProps) {
 	const m = useMessages();
 	const label = labelProp ?? m.color;
-	const [innerHex, setInnerHex] = useState(defaultValue.toLowerCase());
+	const [innerHex, setInnerHex] = useState(defaultValue);
 	const [innerAlpha, setInnerAlpha] = useState(defaultAlpha);
 	const [innerOpen, setInnerOpen] = useState(false);
-	const hex = (value ?? innerHex).toLowerCase();
+	const hex = fullHex(value ?? innerHex) ?? FIGMA_VIOLET;
 	const a = alpha ?? innerAlpha;
 	const open = isOpen ?? innerOpen;
 	const setOpen = (o: boolean) => {
@@ -179,7 +180,13 @@ export function ColorPickerDropdown({
 		);
 
 	return (
-		<div className={cx("inline-flex flex-col gap-1.5", trigger === "select" && "w-80", className)}>
+		<div
+			className={cx(
+				"inline-flex max-w-full flex-col gap-1.5",
+				trigger === "select" && "w-80",
+				className,
+			)}
+		>
 			{trigger === "select" ? (
 				<span id={labelId} className="font-body text-sm font-medium text-secondary">
 					{label}
@@ -201,6 +208,8 @@ export function ColorPickerDropdown({
 								onChange?.(h, al ?? a);
 							}}
 							onClose={() => setOpen(false)}
+							// In a phone, 12px free on each side
+							className="max-w-[calc(100vw-24px)]"
 						/>
 					</Dialog>
 				</Floating>

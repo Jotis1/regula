@@ -104,11 +104,14 @@ describe("ColorPicker: degradado", () => {
 		const third = screen.getByRole("slider", { name: "Parada 3" });
 		expect(third.getAttribute("aria-valuenow")).toBe("50");
 		expect(document.activeElement).toBe(third);
-		expect(onGradientChange).toHaveBeenLastCalledWith([
-			{ offset: 0, color: "#7f56d9" },
-			{ offset: 50, color: "#7f56d9", alpha: 1 },
-			{ offset: 100, color: "#432e73" },
-		]);
+		expect(onGradientChange).toHaveBeenLastCalledWith(
+			[
+				{ offset: 0, color: "#7f56d9" },
+				{ offset: 50, color: "#7f56d9", alpha: 1 },
+				{ offset: 100, color: "#432e73" },
+			],
+			"linear",
+		);
 		await userEvent.keyboard("{ArrowRight}");
 		expect(third.getAttribute("aria-valuenow")).toBe("51");
 		await userEvent.keyboard("{Shift>}{ArrowLeft}{/Shift}");
