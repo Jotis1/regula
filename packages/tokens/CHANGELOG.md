@@ -2,6 +2,8 @@
 
 ## 0.22.0
 
+2026-12-27
+
 ### Patch Changes
 
 - 68843cd: El texto de un campo vacío se lee bien en oscuro: `text-placeholder` pasa de 4,2:1 a 7,7:1 en ese tema.

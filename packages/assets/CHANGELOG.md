@@ -2,6 +2,8 @@
 
 ## 0.22.0
 
+2026-12-27
+
 No changes in this release.
 
 ## 0.21.0
