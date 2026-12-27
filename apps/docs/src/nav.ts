@@ -1,7 +1,7 @@
 // Navegación de la web, desde el catálogo (src/lib/catalog.ts): las páginas que no son de componente, que usan
 // también la búsqueda y los tests, y la navegación lateral completa de DocNav.dc.html, con los componentes por
 // grupos. Los textos van en castellano; las URLs, en inglés.
-import type { IconProp, SidebarNavItem } from "@jotis-me/react";
+import type { HeaderNavItem, IconProp, SidebarNavItem } from "@jotis-me/react";
 import {
 	Announcement01,
 	BarChart01,
@@ -235,9 +235,6 @@ export const docNav: NavSection[] = [
 /** Las páginas que no son de componente (portada, instalación, iconos y normas), por sección. */
 export const nav = docNav.filter((s) => s.items.length > 0).map((s) => ({ title: s.title, items: s.items }));
 
-/** Qué lleva la navegación lateral: el árbol de la sección actual o, en el menú móvil, los cuatro bloques de la web. */
-export type NavScope = "section" | "all";
-
 export interface SidebarTree {
 	items: SidebarNavItem[];
 	/** Texto extra por el que el filtro encuentra un enlace, ya sin tildes, por `href`. Solo lo que no está en su nombre. */
@@ -251,53 +248,57 @@ const byId = (id: SectionId) => docNav.find((s) => s.id === id) as NavSection;
 const ALL_COMPONENTS: NavItem = { label: "Todos los componentes", href: "/components/", icon: Grid01 };
 const wordsOf = (item: NavItem) => (item.keywords ? fold(item.keywords) : undefined);
 
+/** The current page for the navigation: every version of the changelog is the changelog. */
+const pageOf = (current: string) => (current.startsWith("/changelog/") ? "/changelog/" : current);
+const pagesOf = (section: NavSection): NavItem[] =>
+	section.id === "components" ? [ALL_COMPONENTS, ...section.items] : section.items;
+
 /**
- * Los elementos de `SidebarNav` de una página. `section`: el árbol de su sección (los grupos de Componentes son
- * desplegables, con el de la página actual abierto). `all`: los cuatro bloques en el orden de la
- * cabecera, plegados salvo el de la página actual; como `SidebarNav` solo anida un nivel, los grupos de componentes
- * son ahí enlaces a su ancla de `/components/`, y el filtro los encuentra también por los componentes que traen.
+ * Los elementos de `SidebarNav` de una página: el árbol de su sección. Los grupos de Componentes son desplegables, con el
+ * de la página actual abierto.
  */
-export function sidebarTree(current: string, scope: NavScope): SidebarTree {
-	const here = navSectionOf(current);
+export function sidebarTree(current: string): SidebarTree {
+	const section = byId(navSectionOf(current));
 	const keywords: Record<string, string> = {};
-	// The menu nests everything inside the four sections: there, they are the first level
-	const iconOf = (icon?: IconProp) => (scope === "section" ? icon : undefined);
 	const leaf = (item: NavItem): SidebarNavItem => {
 		const extra = wordsOf(item);
 		if (extra) keywords[item.href] = extra;
-		return {
-			label: item.label,
-			href: item.href,
-			icon: iconOf(item.icon),
-			active: item.href === (current.startsWith("/changelog/") ? "/changelog/" : current),
-		};
+		return { label: item.label, href: item.href, icon: item.icon, active: item.href === pageOf(current) };
 	};
-	const groupLeaf = (group: NavGroup): SidebarNavItem => {
-		const href = `/components/#${group.id}`;
-		keywords[href] = fold(group.items.map((i) => `${i.label} ${i.keywords ?? ""}`).join(" "));
-		return { label: group.label, href };
-	};
-	const groupParent = (group: NavGroup): SidebarNavItem => ({
+	const parent = (group: NavGroup): SidebarNavItem => ({
 		label: group.label,
 		icon: group.icon,
 		badge: String(group.items.length),
 		children: group.items.map(leaf),
 	});
-	const pagesOf = (section: NavSection): NavItem[] =>
-		section.id === "components" ? [ALL_COMPONENTS, ...section.items] : section.items;
+	return { items: [...pagesOf(section).map(leaf), ...section.groups.map(parent)], keywords };
+}
 
-	if (scope === "section") {
-		const section = byId(here);
-		return { items: [...pagesOf(section).map(leaf), ...section.groups.map(groupParent)], keywords };
-	}
-	const items = SECTIONS.map((s): SidebarNavItem => {
+/**
+ * The menu of the header on a narrow screen: the four sections in the order of the header, each with what its side
+ * navigation has. Only the sections have an icon.
+ */
+export function menuItems(current: string): HeaderNavItem[] {
+	const here = navSectionOf(current);
+	const leaf = (item: NavItem): HeaderNavItem => ({
+		label: item.label,
+		href: item.href,
+		current: item.href === pageOf(current),
+	});
+	return SECTIONS.map((s) => {
 		const section = byId(s.id);
 		return {
 			label: section.title,
 			icon: SECTION_ICONS[s.id],
-			defaultOpen: section.id === here,
-			children: [...pagesOf(section).map(leaf), ...section.groups.map(groupLeaf)],
+			current: section.id === here,
+			children: [
+				...pagesOf(section).map(leaf),
+				...section.groups.map((group) => ({
+					label: group.label,
+					badge: String(group.items.length),
+					children: group.items.map(leaf),
+				})),
+			],
 		};
 	});
-	return { items, keywords };
 }

@@ -1,45 +1,34 @@
 ---
-// Cabecera de la web, montada con el `HeaderNav` del paquete (tipo `underline`, design D5 de
-// docs-site-with-own-components): en escritorio, reference/docs-design/Header.dc.html (icono de Regula, «jotis.me» como pide BRA-001, las cuatro
-// secciones con la actual subrayada, búsqueda con aspecto de campo y selector de tema); por debajo de lg,
-// HeaderM.dc.html (icono y «jotis.me», botones de búsqueda y tema, y el menú a pantalla completa, que es de la web y
-// entra por `mobileBar`). HeaderNav pinta las dos versiones y la CSS elige por su ancho, así que las islas de la
-// derecha van una vez por versión; la búsqueda solo responde en la que se ve. El icono va en la variante Claro en
-// el tema claro, como pide la guía dentro de una interfaz clara, y en la principal en el oscuro (design §9).
+// Cabecera de la web, con el `HeaderNav` del paquete (tipo `underline`, design D5 de docs-site-with-own-components). En
+// escritorio va aquí, sin hidratar: el icono de Regula, «jotis.me» como pide BRA-001, las cuatro secciones con la actual
+// subrayada, la búsqueda con aspecto de campo y el selector de tema, que son sus dos islas. Por debajo de lg va
+// SiteHeaderMobile, una isla que solo se hidrata ahí. El icono va en la variante Claro en el tema claro, como pide la guía
+// dentro de una interfaz clara, y en la principal en el oscuro (design §9).
 import { AppIcon, HeaderNav, SkipLink } from "@jotis-me/react";
 import { SiteSearch } from "../features/search/SiteSearch";
 import { SECTIONS, sectionOf } from "../lib/catalog";
-import { MobileMenu } from "./MobileMenu";
-import SideNav from "./SideNav.astro";
+import { SiteHeaderMobile } from "./SiteHeaderMobile";
 import { ThemeMenu } from "./ThemeMenu";
 
 const current = sectionOf(Astro.url.pathname);
 const items = SECTIONS.map((s) => ({ label: s.label, href: s.href, current: current === s.id }));
 ---
 <SkipLink />
-{/* @ts-expect-error: los slots de Astro llegan a HeaderNav como props (brand, actions y mobileBar), que el tipado de la plantilla no ve */}
-<HeaderNav type="underline" fullWidth items={items} labels={{ nav: "Secciones" }} className="bg-primary">
+{/* @ts-expect-error: los slots de Astro llegan a HeaderNav como props (brand y actions), que el tipado de la plantilla no ve */}
+<HeaderNav type="underline" fullWidth items={items} labels={{ nav: "Secciones" }} className="max-lg:hidden">
 	<a
 		slot="brand"
 		href="/"
-		class="flex min-h-11 shrink-0 items-center gap-2 rounded-md text-primary focus-visible:shadow-focus-ring focus-visible:outline-none lg:gap-2.5"
+		class="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md text-primary focus-visible:shadow-focus-ring focus-visible:outline-none"
 	>
-		<span aria-hidden="true" class="flex lg:hidden dark:hidden"><AppIcon app="regula" variant="light" size={24} tilde /></span>
-		<span aria-hidden="true" class="hidden dark:flex lg:dark:hidden"><AppIcon app="regula" size={24} tilde /></span>
-		<span aria-hidden="true" class="hidden lg:flex lg:dark:hidden"><AppIcon app="regula" variant="light" size={32} /></span>
-		<span aria-hidden="true" class="hidden lg:dark:flex"><AppIcon app="regula" size={32} /></span>
-		<span class="font-display text-lg font-bold tracking-[-0.02em] lg:text-xl">jotis.me</span>
+		<span aria-hidden="true" class="flex dark:hidden"><AppIcon app="regula" variant="light" size={32} /></span>
+		<span aria-hidden="true" class="hidden dark:flex"><AppIcon app="regula" size={32} /></span>
+		<span class="font-display text-xl font-bold tracking-[-0.02em]">jotis.me</span>
 	</a>
 	<div slot="actions" class="flex items-center gap-8">
 		{/* El tema va antes que la búsqueda: su ancho cambia con lo elegido y así no mueve la búsqueda */}
 		<ThemeMenu client:idle />
 		<SiteSearch client:idle />
 	</div>
-	<Fragment slot="mobileBar">
-		<ThemeMenu client:idle />
-		<SiteSearch client:idle />
-		<MobileMenu client:media="(max-width: 1023.98px)">
-			<SideNav current={Astro.url.pathname} idPrefix="menu" />
-		</MobileMenu>
-	</Fragment>
 </HeaderNav>
+<SiteHeaderMobile client:media="(max-width: 1023.98px)" current={Astro.url.pathname} />

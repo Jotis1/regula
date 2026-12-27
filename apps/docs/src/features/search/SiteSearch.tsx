@@ -31,8 +31,10 @@ export function SiteSearch() {
 
 	useEffect(() => {
 		setMac(/Mac|iPhone|iPad/.test(navigator.platform));
-		// La cabecera pinta escritorio y móvil, cada uno con su isla: solo responde la que se ve
-		const shown = () => (trigger.current?.getClientRects().length ?? 0) > 0;
+		// La cabecera pinta escritorio y móvil, y el menú móvil repite su barra: solo responde la que se ve y no está tapada
+		const shown = () =>
+			(trigger.current?.getClientRects().length ?? 0) > 0 &&
+			!trigger.current?.closest("[inert], [aria-hidden=true]");
 		const onKey = (e: KeyboardEvent) => {
 			if (!shown()) return;
 			if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
@@ -40,7 +42,6 @@ export function SiteSearch() {
 				setOpen((o) => !o);
 			}
 		};
-		// El menú móvil abre la búsqueda con este evento (no comparte estado con esta isla)
 		// The home page sends a term with its frequent searches: the search opens with it already typed
 		const onOpen = (e: Event) => {
 			if (!shown()) return;

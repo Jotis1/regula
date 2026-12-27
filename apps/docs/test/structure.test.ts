@@ -14,7 +14,7 @@ const importsFromPackage = (code: string, name: string) =>
 const PIECES: { file: string; uses: string }[] = [
 	{ file: "components/SiteHeader.astro", uses: "HeaderNav" },
 	{ file: "components/SiteFooter.astro", uses: "Footer" },
-	{ file: "components/MobileMenu.tsx", uses: "Slideout" },
+	{ file: "components/SiteHeaderMobile.tsx", uses: "HeaderNav" },
 	{ file: "components/ThemeMenu.tsx", uses: "Dropdown" },
 	{ file: "features/search/SiteSearch.tsx", uses: "CommandMenu" },
 	{ file: "pages/index.astro", uses: "LinkCard" },
@@ -34,9 +34,7 @@ const EXEMPT: string[] = [];
 const HAND_MADE: Record<string, { tag: string; why: string }[]> = {
 	"components/SiteHeader.astro": [{ tag: "a", why: "la marca, que entra en el slot `brand` de HeaderNav" }],
 	"components/SiteFooter.astro": [],
-	"components/MobileMenu.tsx": [
-		{ tag: "button", why: "disparador de la búsqueda con aspecto de campo (NOTAS 3.4)" },
-	],
+	"components/SiteHeaderMobile.tsx": [{ tag: "a", why: "la marca, que entra en `brand` de HeaderNav" }],
 	"components/ThemeMenu.tsx": [],
 	"features/search/SiteSearch.tsx": [
 		{ tag: "button", why: "disparador de la búsqueda con aspecto de campo (NOTAS 3.4)" },
