@@ -27,7 +27,7 @@ Los elementos con panel se ven como los demás de la barra, con una flecha. Mant
 
 ## En el móvil
 
-Un elemento con `panel` es una fila con flecha. Al abrirla salen sus columnas, una debajo de otra, y después la tarjeta y el pie. Si el menú no tiene nada dentro, no hay botón de menú.
+Un elemento con `panel` es una fila con flecha. Al abrirla salen sus columnas, una debajo de otra, y después la tarjeta y el pie. Sus elementos se ven como las subsecciones normales, sin descripción: un menú, un estilo. Si el menú no tiene nada dentro, no hay botón de menú.
 
 ## El peso
 

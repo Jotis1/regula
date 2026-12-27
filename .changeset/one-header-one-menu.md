@@ -4,7 +4,7 @@
 
 Una sola cabecera y un solo menú en el móvil: `MarketingNav` pasa a ser parte de `HeaderNav`.
 
-- `HeaderNav`: un elemento con `panel` abre un menú grande, bajo su botón o a todo el ancho con `menu="full-width"`. También gana `floating` y `previewItem`.
+- `HeaderNav`: un elemento con `panel` abre un menú grande, bajo su botón o a todo el ancho con `menu="full-width"`. En el móvil se ve como una sección más, sin las descripciones. También gana `floating` y `previewItem`.
 - `HeaderNav` y `SidebarNav` con `responsive` abren el mismo menú en el móvil. Cubre la pantalla bajo la barra, admite tres niveles y enseña la página actual.
 - `HeaderNav`: en el móvil, tocar una sección con subsecciones la despliega. Su página es la primera fila, «Ir a Proyectos», si ninguna subsección lleva a ella.
 - `HeaderNav`: `mobile.section` añade al menú una sección que no está en la cabecera. `mobileActions="menu"` lleva las acciones al pie del menú.
