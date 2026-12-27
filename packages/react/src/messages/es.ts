@@ -178,6 +178,7 @@ export const es = {
 	removeFile: (name: string) => `Quitar ${name}`,
 	uploadProgress: (name: string) => `Progreso de ${name}`,
 	showMore: (n: number) => plural(LOCALE, n, { one: "# más…", other: "# más…" }),
+	morePeople: (n: number) => `${n} más`,
 	help: (title: string) => `Ayuda: ${title}`,
 	stepComplete: "completo",
 	stepCurrent: "actual",
