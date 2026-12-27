@@ -44,7 +44,7 @@ export function CheckItem({
 			className={cx("flex list-none items-start gap-3 font-body text-tertiary", TEXT[size], className)}
 		>
 			<CheckIcon type={type} color={color} size={size} />
-			<span className="min-w-0 pt-px">{children}</span>
+			<span className="min-w-0 pt-px wrap-break-word">{children}</span>
 		</Tag>
 	);
 }
