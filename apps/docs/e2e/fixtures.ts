@@ -107,13 +107,17 @@ export async function hydrated(island: Locator) {
 	await expect(island).toHaveAttribute("data-effects", "");
 }
 
-/** Waits until the search answers: the header carries one for desktop and one for mobile, and each listens for itself. */
-export async function searchReady(page: Page) {
-	const islands = page.locator("header astro-island").filter({ hasText: "Buscar" });
-	await expect(islands).toHaveCount(2);
-	await hydrated(islands.first());
-	await hydrated(islands.last());
-}
+/** The header of the site that shows: the one for wide screens is static, and the one for narrow ones is a whole island. */
+export const siteHeader = (page: Page) =>
+	page.locator("body > header, body > astro-island > header").filter({ visible: true });
+
+/** Waits until the theme button of the header answers. */
+export const themeReady = (page: Page) =>
+	hydrated(islandOf(siteHeader(page).getByRole("button", { name: /^Tema/ })));
+
+/** Waits until the search answers. */
+export const searchReady = (page: Page) =>
+	hydrated(islandOf(siteHeader(page).getByRole("button", { name: /Buscar en Regula/ })));
 
 /** The nearest island that holds `inside` (its first match). */
 export const islandOf = (inside: Locator) => inside.first().locator("xpath=ancestor::astro-island[1]");

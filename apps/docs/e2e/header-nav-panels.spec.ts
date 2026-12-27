@@ -1,4 +1,4 @@
-// MarketingNav en Chromium: el menú se abre con el teclado, el foco entra y Escape lo devuelve, en escritorio (a todo
+// Los paneles de HeaderNav en Chromium: el menú se abre con el teclado, el foco entra y Escape lo devuelve, en escritorio (a todo
 // el ancho) y en móvil.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
@@ -9,7 +9,7 @@ const hydrated = (page: Page) =>
 test.describe("escritorio", () => {
 	test.use({ viewport: { width: 1440, height: 900 } });
 	test("a todo el ancho: Enter abre, el foco entra y Escape lo devuelve", async ({ page }) => {
-		await page.goto("/visual/marketing-nav/");
+		await page.goto("/visual/header-nav/");
 		await hydrated(page);
 		// La cabecera móvil de la última demo está oculta: el primer botón visible «Producto» es de escritorio
 		const trigger = page.getByRole("button", { name: "Producto" }).filter({ visible: true }).nth(3);
@@ -29,9 +29,9 @@ test.describe("móvil", () => {
 	test("el botón de menú abre el menú, se despliega un apartado y Escape devuelve el foco", async ({
 		page,
 	}) => {
-		await page.goto("/visual/marketing-nav/");
+		await page.goto("/visual/header-nav/");
 		await hydrated(page);
-		const open = page.getByRole("button", { name: "Abrir menú" }).filter({ visible: true }).first();
+		const open = page.getByRole("button", { name: "Abrir menú" }).filter({ visible: true }).last();
 		await open.focus();
 		await page.keyboard.press("Enter");
 		const dialog = page.getByRole("dialog", { name: "Principal" });
