@@ -92,7 +92,7 @@ function casesOf({ component, standard, version }: HomeAnswers): Case[] {
 			does: "Ya hay un DatePicker. Lo uso en vez de hacer otro.",
 			result: (
 				<Card className="w-80 max-w-full">
-					<Suspense fallback={<div className="h-17" />}>
+					<Suspense fallback={<div className="h-16.5" />}>
 						<DatePicker label="Fecha de entrega" placeholder="Elige una fecha" />
 					</Suspense>
 				</Card>

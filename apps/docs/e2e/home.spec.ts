@@ -469,7 +469,7 @@ test.describe("the MCP server", () => {
 	});
 
 	const current = (page: Page) => mcp(page).locator("li[aria-current=step]");
-	const note = (page: Page) => mcp(page).locator("[data-spotlight-note]");
+	const note = (page: Page) => mcp(page).locator("[data-spotlight-note]:not([aria-hidden])");
 	const line = (page: Page, n: number) =>
 		mcp(page).getByRole("button", { name: `Ir a la parte ${n} de 4` });
 
