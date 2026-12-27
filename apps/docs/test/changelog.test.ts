@@ -4,6 +4,7 @@ import {
 	changeBlocks,
 	changeHtml,
 	isBreaking,
+	lastWithNews,
 	mergeChangelogs,
 	npmUrl,
 	parseChangelog,
@@ -34,6 +35,34 @@ describe("one page per major version", () => {
 			"https://regula.test/changelog/#v1.0.0",
 			"https://regula.test/changelog/0.x/#v0.30.0",
 		]);
+	});
+});
+
+describe("the date of a version and the one the home announces", () => {
+	const changelog = (dated: boolean) => `# @jotis-me/react
+
+## 0.22.1
+${dated ? "\n2027-01-07\n" : ""}
+### Patch Changes
+
+- abc1234: A fix.
+
+## 0.22.0
+${dated ? "\n2027-01-05\n" : ""}
+### Minor Changes
+
+- def5678: Something new.
+`;
+
+	it("the date is read apart from the entries, which stay the same", () => {
+		const [dated, plain] = [true, false].map((d) => mergeChangelogs([changelog(d)]));
+		expect(dated?.map((v) => v.date)).toEqual(["2027-01-07", "2027-01-05"]);
+		expect(plain?.map((v) => v.date)).toEqual([undefined, undefined]);
+		expect(dated?.map((v) => v.entries)).toEqual(plain?.map((v) => v.entries));
+	});
+
+	it("a later version with only fixes does not take the place of the one with news", () => {
+		expect(lastWithNews(mergeChangelogs([changelog(true)]))?.version).toBe("0.22.0");
 	});
 });
 

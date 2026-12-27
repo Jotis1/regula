@@ -190,7 +190,7 @@ export function assetCode(
 	const tabs = [{ label: "React", code: react }];
 	if (hasSvgModule(kind))
 		tabs.push({
-			label: "Importar SVG",
+			label: "Astro",
 			code: `---\nimport svg from "${mod}?raw";\n---\n\n<Fragment set:html={svg} />`,
 		});
 	tabs.push({ label: "SVG", code: svg ?? "Cargando…" });

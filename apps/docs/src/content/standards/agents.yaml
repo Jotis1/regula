@@ -478,3 +478,41 @@ rules:
           review: >-
               Que la PR de un agente diga qué cambio de OpenSpec aplica y quién aprobó la propuesta, o que el cambio sea
               trivial según `PRO-001`.
+
+    - id: AGT-015
+      title: Ante una duda que cambia el resultado, el agente pregunta
+      level: must
+      appliesTo: all
+      statement: >-
+          La duda que se resuelve mirando el código, las normas o la documentación, el agente la mira. Si sigue y la
+          respuesta cambia lo que se entrega, cuesta deshacerla o toca datos, dinero, seguridad o permisos, pregunta, y
+          nunca lo da por hecho. La pregunta trae lo que él haría. Que la persona responda a otra cosa no es un sí: la
+          duda sigue abierta. Los detalles que se cambian en un momento los decide él, y los cuenta al terminar y en la PR
+          bajo «Cosas que he decidido por mi cuenta».
+      rationale: >-
+          Un agente escribe con la misma seguridad lo que sabe y lo que supone, y quien revisa no se entera de que hubo una
+          duda. Pero preguntarlo todo cansa y se acaba contestando sin leer: por eso lo pequeño se decide y se cuenta.
+      examples:
+          good:
+              - caption: Pregunta lo que cambia el resultado, y dice lo que haría
+                lang: text
+                code: |-
+                    Agente:  «Quitar» puede borrar el gasto o archivarlo. Yo lo archivaría, porque se puede
+                             deshacer. ¿Lo hago así?
+              - caption: Lo pequeño, decidido y contado
+                lang: markdown
+                code: |-
+                    ## Cosas que he decidido por mi cuenta
+
+                    - El botón lleva el icono `archive` y no `trash`.
+          bad:
+              - caption: Lo supone y no lo dice
+                lang: text
+                code: |-
+                    Persona: pon un botón para quitar un gasto.
+                    Agente:  hecho: el botón borra el gasto.
+      verification:
+          kind: review
+          review: >-
+              Que la PR de un agente lleve la lista de lo que ha decidido por su cuenta, y que no haya en ella nada que
+              cambie el resultado, cueste deshacer o toque datos, dinero, seguridad o permisos.

@@ -118,7 +118,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Etiquetas e identidad",
 		description: "Estados, personas y marcas.",
 		components: names(
-			"Badge BadgeGroup Tag Avatar AvatarGroup AvatarLabel AvatarProfilePhoto CheckIcon CheckItem Rating RatingBadge FeaturedIcon Kbd IconTile TokenSwatch",
+			"Badge BadgeGroup Tag Avatar AvatarGroup AvatarLabel AvatarProfilePhoto CheckIcon CheckItem Rating RatingBadge FeaturedIcon Kbd Highlight IconTile TokenSwatch",
 		),
 	},
 	{
@@ -148,7 +148,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Contenido y medios",
 		description: "Texto largo, código, imágenes y vídeo.",
 		components: names(
-			"Message MessageInput CodeSnippet VideoPlayer Carousel ImageViewer CompareSlider QRCode",
+			"Message MessageInput CodeSnippet Terminal VideoPlayer Carousel ImageViewer CompareSlider QRCode",
 		),
 	},
 	{

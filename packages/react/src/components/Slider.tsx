@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type PointerEvent, type ReactNode, useState } from "react";
 import { Slider as AriaSlider, SliderThumb, SliderTrack } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -64,6 +64,25 @@ export function Slider(props: SliderProps) {
 	const format = formatValue ?? ((v: number) => v);
 	const names = props.range ? (props.thumbLabels ?? [m.sliderMin, m.sliderMax]) : [];
 	const controlled = props.value !== undefined;
+	// Pulled by the pointer, the handle stays under it. With a click or a key, it slides to its place (STA-003).
+	const [pulled, setPulled] = useState(false);
+	const slide = pulled
+		? undefined
+		: "motion-safe:transition-[left,width] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]";
+	const press = (down: PointerEvent) => {
+		const move = (e: globalThis.PointerEvent) => {
+			if (Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) > 3) setPulled(true);
+		};
+		const end = () => {
+			setPulled(false);
+			window.removeEventListener("pointermove", move);
+			window.removeEventListener("pointerup", end);
+			window.removeEventListener("pointercancel", end);
+		};
+		window.addEventListener("pointermove", move);
+		window.addEventListener("pointerup", end);
+		window.addEventListener("pointercancel", end);
+	};
 
 	return (
 		<AriaSlider
@@ -96,7 +115,10 @@ export function Slider(props: SliderProps) {
 		>
 			{/* The track is what the centre of the handle travels, so the value is the one seen; the line takes the 12px of
 			    each side back. `before` is the area that answers: 24px tall. */}
-			<SliderTrack className="relative mx-3 h-2 cursor-pointer before:absolute before:-inset-x-3 before:-inset-y-2">
+			<SliderTrack
+				onPointerDownCapture={press}
+				className="relative mx-3 h-2 cursor-pointer before:absolute before:-inset-x-3 before:-inset-y-2"
+			>
 				{({ state }) => {
 					const percents = (props.range ? [0, 1] : [0]).map((i) => state.getThumbPercent(i));
 					const first = percents[0] as number;
@@ -105,11 +127,11 @@ export function Slider(props: SliderProps) {
 						<>
 							<div className="absolute -inset-x-3 inset-y-0 rounded-full bg-quaternary" />
 							<div
-								className={
-									props.range
-										? "absolute inset-y-0 rounded-full bg-fg-brand-primary"
-										: "absolute inset-y-0 -left-3 rounded-l-full bg-fg-brand-primary"
-								}
+								className={cx(
+									"absolute inset-y-0 bg-fg-brand-primary",
+									props.range ? "rounded-full" : "-left-3 rounded-l-full",
+									slide,
+								)}
 								style={
 									props.range
 										? { left: `${first * 100}%`, width: `${(last - first) * 100}%` }
@@ -122,7 +144,7 @@ export function Slider(props: SliderProps) {
 									key={i}
 									index={i}
 									aria-label={names[i]}
-									className={THUMB}
+									className={cx(THUMB, slide)}
 								>
 									{label ? (
 										// Decorativo: el valor ya lo anuncia el mando

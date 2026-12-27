@@ -1,0 +1,158 @@
+// A stream to try on the home: whoever visits sends an event and sees its alert, its line in the chat and the goal.
+import { Button, ChatBox, type ChatMessage, StreamAlert, StreamGoal, StreamStatus } from "@jotis-me/react";
+import { Heart, MessageHeartCircle, PauseCircle, PlayCircle, UsersRight } from "@untitledui/icons";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { GameBackdrop } from "./GameBackdrop";
+import { EVENTS, type EventId, TALK } from "./live";
+
+const ICONS = { follow: Heart, raid: UsersRight, superChat: MessageHeartCircle };
+const IDS = Object.keys(EVENTS) as EventId[];
+const GOAL = 1000;
+/** Lines kept in the chat: more than fit, so none is seen to go. */
+const KEPT = 24;
+const TALK_MS = 2200;
+const ALERT_MS = 5000;
+/** A little longer than the 200 ms that `StreamAlert` takes to leave. */
+const LEAVE_MS = 220;
+
+export function LiveDemo() {
+	const box = useRef<HTMLDivElement>(null);
+	const count = useRef(TALK.length);
+	const [width, setWidth] = useState(0);
+	const [seen, setSeen] = useState(false);
+	const [playing, setPlaying] = useState(false);
+	const [alert, setAlert] = useState<{ key: number; id: EventId; leaving?: boolean }>();
+	const [chat, setChat] = useState<ChatMessage[]>(() => TALK.map((line, id) => ({ ...line, id })));
+	const [followers, setFollowers] = useState(842);
+
+	useEffect(() => {
+		const el = box.current;
+		if (!el) return;
+		setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+		const size = new ResizeObserver(() => setWidth(el.clientWidth));
+		const view = new IntersectionObserver(([entry]) => setSeen(entry?.isIntersecting ?? false));
+		size.observe(el);
+		view.observe(el);
+		return () => {
+			size.disconnect();
+			view.disconnect();
+		};
+	}, []);
+
+	const say = useCallback((line: Omit<ChatMessage, "id">) => {
+		const id = count.current++;
+		setChat((lines) => [...lines, { ...line, id }].slice(-KEPT));
+		return id;
+	}, []);
+
+	useEffect(() => {
+		if (!playing || !seen) return;
+		const timer = setInterval(() => {
+			const line = TALK[count.current % TALK.length];
+			if (line) say(line);
+		}, TALK_MS);
+		return () => clearInterval(timer);
+	}, [playing, seen, say]);
+
+	useEffect(() => {
+		if (!alert) return;
+		const timer = setTimeout(
+			() => setAlert(alert.leaving ? undefined : { ...alert, leaving: true }),
+			alert.leaving ? LEAVE_MS : ALERT_MS,
+		);
+		return () => clearTimeout(timer);
+	}, [alert]);
+
+	const send = (id: EventId) => {
+		setAlert({ key: say(EVENTS[id].line), id });
+		if (id === "follow") setFollowers((n) => Math.min(n + 1, GOAL));
+	};
+
+	// On a phone the scene is drawn at 640 and without the chat, so its texts can still be read
+	const small = width < 700;
+	const base = small ? 640 : 1280;
+
+	return (
+		<div className="overflow-hidden rounded-2xl border border-secondary bg-secondary" data-live>
+			<div ref={box} className="dark-mode relative aspect-video overflow-hidden bg-primary">
+				<GameBackdrop />
+				{/* It waits for the first measure, so it is never seen at another size */}
+				{width > 0 && (
+					<div
+						className="absolute top-0 left-0 aspect-video origin-top-left"
+						style={{ width: base, transform: `scale(${width / base})` }}
+					>
+						<div className="absolute top-6 left-6">
+							<StreamStatus status="live" viewers={1358} uptime="2:14:07" />
+						</div>
+						<div className="absolute bottom-6 left-6">
+							<StreamGoal
+								label="Seguidores"
+								current={followers}
+								goal={GOAL}
+								width={small ? 300 : 380}
+							/>
+						</div>
+						{!small && (
+							<div className="absolute top-6 right-6 bottom-6 w-90">
+								<ChatBox
+									messages={chat}
+									size="sm"
+									width="100%"
+									height="100%"
+									translucent
+									animate
+								/>
+							</div>
+						)}
+						<div
+							className={
+								small
+									? "absolute inset-x-0 top-17.5 flex justify-center"
+									: "absolute top-32.5 right-102 left-6 flex justify-center"
+							}
+						>
+							{alert && (
+								<StreamAlert
+									key={alert.key}
+									{...EVENTS[alert.id].alert}
+									{...(small && { size: alert.id === "follow" ? "sm" : "md" })}
+									state={alert.leaving ? "exit" : "enter"}
+								/>
+							)}
+						</div>
+					</div>
+				)}
+			</div>
+			<div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
+				<div className="flex items-center justify-between gap-3">
+					<span className="text-sm font-semibold text-secondary">Lanza un evento</span>
+					{!small && (
+						<Button
+							hierarchy="tertiary"
+							size="sm"
+							iconLeading={playing ? PauseCircle : PlayCircle}
+							onClick={() => setPlaying(!playing)}
+						>
+							{playing ? "Pausar el chat" : "Seguir el chat"}
+						</Button>
+					)}
+				</div>
+				<div className="grid grid-cols-3 gap-2 sm:flex sm:gap-3">
+					{IDS.map((id) => (
+						<Button
+							key={id}
+							hierarchy="secondary"
+							size="sm"
+							iconLeading={ICONS[id]}
+							onClick={() => send(id)}
+							className="max-sm:w-full max-sm:[&_svg]:hidden"
+						>
+							{EVENTS[id].name}
+						</Button>
+					))}
+				</div>
+			</div>
+		</div>
+	);
+}

@@ -67,16 +67,25 @@ describe("Spotlight", () => {
 		expect(place("right")).toContain("left-[calc(100%+16px)]");
 	});
 
-	it("entra con un fundido de 150 ms que se quita con movimiento reducido", () => {
-		const { container } = render(
-			<Spotlight active note="Nota">
+	it("on activation the frame is drawn from a corner and the note comes after; there from the start, nothing moves", () => {
+		const at = (active: boolean) => (
+			<Spotlight active={active} note="Nota">
 				{content}
-			</Spotlight>,
+			</Spotlight>
 		);
-		for (const el of [ring(container) as HTMLElement, screen.getByText("Nota")]) {
-			for (const c of ["duration-150", "starting:opacity-0", "motion-reduce:transition-none"])
-				expect(el.className, el.className).toContain(c);
-		}
+		const { container, rerender, unmount } = render(at(false));
+		rerender(at(true));
+		expect(ring(container)?.className).toContain("starting:right-[calc(100%+8px)]");
+		expect(ring(container)?.className).toContain("motion-safe:duration-220");
+		expect(screen.getByText("Nota").className).toContain("motion-safe:delay-180");
+		// Without animations (jsdom, reduced motion) it leaves at once
+		rerender(at(false));
+		expect(ring(container)).toBeNull();
+		expect(screen.queryByText("Nota")).toBeNull();
+		unmount();
+		const born = render(at(true));
+		expect(ring(born.container)?.className).not.toContain("starting:");
+		expect(screen.getByText("Nota").className).not.toContain("starting:");
 	});
 
 	it("pasar a active no vuelve a montar el contenido: conserva su estado", () => {

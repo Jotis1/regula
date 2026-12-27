@@ -1,4 +1,6 @@
-import { type ReactNode, useId } from "react";
+"use client";
+
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 
 export type SpotlightPlacement = "top" | "bottom" | "left" | "right";
@@ -30,44 +32,83 @@ const PLACEMENT: Record<SpotlightPlacement, string> = {
 const HANDLE = "absolute size-2 border border-brand bg-fg-white";
 const CORNERS = ["-top-1 -left-1", "-top-1 -right-1", "-bottom-1 -left-1", "-right-1 -bottom-1"];
 
-const FADE = "transition-opacity duration-150 starting:opacity-0 motion-reduce:transition-none";
+// Drawn from its top left corner, like a selection, and the note when it is nearly whole: 300 ms in all (STA-003)
+const DRAW =
+	"starting:right-[calc(100%+8px)] starting:bottom-[calc(100%+8px)] motion-safe:transition-[right,bottom,opacity] motion-safe:duration-220 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]";
+const APPEAR =
+	"starting:opacity-0 motion-safe:transition-opacity motion-safe:delay-180 motion-safe:duration-120";
+const LEAVE = "opacity-0 motion-safe:transition-opacity motion-safe:duration-160";
+
+/** `still`: it was there from the start, so it is not drawn. `out`: it is leaving, and goes when it can no longer be seen. */
+type Stage = "still" | "in" | "out" | null;
+
+function useStage(active: boolean) {
+	const ring = useRef<HTMLSpanElement>(null);
+	const [stage, setStage] = useState<Stage>(active ? "still" : null);
+	const next = active ? (stage === null || stage === "out" ? "in" : stage) : stage && "out";
+	if (next !== stage) setStage(next);
+	useEffect(() => {
+		if (stage !== "out") return;
+		let stay = false;
+		const leave = () => stay || setStage(null);
+		const running = ring.current?.getAnimations?.() ?? [];
+		if (running.length) Promise.allSettled(running.map((a) => a.finished)).then(leave);
+		else leave();
+		return () => {
+			stay = true;
+		};
+	}, [stage]);
+	return { ring, stage: next };
+}
 
 /**
  * Señala una zona: con `active` la rodea de un marco de selección y enseña su nota, enlazada al contenido como descripción y
- * anunciada al activarse. Sin `active` solo pinta el contenido. Entra con un fundido de 150 ms, que se quita con
- * movimiento reducido. Es una sola zona; no lleva fondo oscurecido ni pasos encadenados.
+ * anunciada al activarse. Sin `active` solo pinta el contenido. El marco se dibuja desde una esquina y la
+ * nota sale después; con movimiento reducido, todo es inmediato. Es una sola zona; no lleva fondo oscurecido ni pasos encadenados.
  */
 export function Spotlight({ active = false, note, notePlacement = "bottom", children }: SpotlightProps) {
 	const noteId = useId();
+	const { ring, stage } = useStage(active);
 	const withNote = active && note !== undefined && note !== null && note !== false;
+	// What it said last, while it leaves: the app may empty the note at the same time
+	const said = useRef(note);
+	if (active) said.current = note;
+	const shown = active ? note : said.current;
 
 	return (
 		<div className="relative w-fit" aria-describedby={withNote ? noteId : undefined}>
 			{children}
-			{active ? (
+			{stage ? (
 				<span
+					ref={ring}
 					aria-hidden="true"
 					data-spotlight-ring
-					className={cx("pointer-events-none absolute -inset-2 border border-brand", FADE)}
+					className={cx(
+						"pointer-events-none absolute -inset-2 border border-brand",
+						stage === "in" && DRAW,
+						stage === "out" && LEAVE,
+					)}
 				>
 					{CORNERS.map((corner) => (
 						<span key={corner} className={cx(HANDLE, corner)} />
 					))}
 				</span>
 			) : null}
-			{withNote ? (
+			{stage && shown !== undefined && shown !== null && shown !== false ? (
 				<div
 					id={noteId}
 					role="status"
 					aria-live="polite"
+					aria-hidden={stage === "out" || undefined}
 					data-spotlight-note={notePlacement}
 					className={cx(
 						"pointer-events-none absolute z-20 w-max max-w-[320px] rounded-lg bg-primary_alt px-3 py-2 font-body text-xs font-semibold text-secondary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
 						PLACEMENT[notePlacement],
-						FADE,
+						stage === "in" && APPEAR,
+						stage === "out" && LEAVE,
 					)}
 				>
-					{note}
+					{shown}
 				</div>
 			) : null}
 		</div>

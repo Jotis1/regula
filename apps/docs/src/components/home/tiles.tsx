@@ -1,4 +1,4 @@
-// The cards both layouts of the home hero share. Each one is a real component of the package driven by the demo
+// Cards of the home hero. Each one is a real component of the package driven by the demo
 // state; `noop` because nobody but the demo changes them (the cards are inert).
 import { BarChart, Checkbox, NumberInput, Slider, Toggle } from "@jotis-me/react";
 import type { ReactNode } from "react";
@@ -20,14 +20,15 @@ export const TILES: Partial<Record<StepId, (s: DemoState) => ReactNode>> = {
 			onChange={noop}
 		/>
 	),
-	// The handle sticks 8px out of the track: this leaves the same margin above and below
+	// The handle sticks 8px out of the track: this leaves the same margin above and below. The demo pulls it with its
+	// pointer, so it stays under it instead of sliding.
 	slider: (s) => (
 		<Slider
 			aria-label="Presupuesto"
 			label="bottom"
 			value={s.slider}
 			onChange={noop}
-			className="block pt-2"
+			className="block pt-2 **:transition-none!"
 		/>
 	),
 	number: (s) => <NumberInput label="Personas" value={s.guests} onChange={noop} />,

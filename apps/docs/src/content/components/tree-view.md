@@ -18,6 +18,8 @@ astroNote: "`onSelect` es una función y no cruza de Astro a una isla: envuélve
 
 **Uso.** Navegación de documentos (Ornatus) o jerarquías de categorías. Más de cuatro niveles es mala señal.
 
+**Movimiento.** Al abrir una carpeta, sus filas se despliegan en 260 ms y la flecha gira. Al cerrarla, al revés. El teclado y los lectores de pantalla no esperan: el árbol cambia al instante y solo se mueve el dibujo. Con movimiento reducido no se anima.
+
 **Teclado.** Al entrar con Tab el foco va a la fila elegida. Las flechas ↑ ↓ mueven el foco sin elegir, → abre y ← cierra (o sube al padre). Clic, Enter o espacio eligen la fila y abren o cierran la carpeta, también si ya estaba elegida.
 
 **Detalles.** Sin `icon`, lo que lleva `children` va con `folder` y los archivos `file-04`. `textValue` en un elemento da el texto para buscar con el teclado cuando `label` no es texto.

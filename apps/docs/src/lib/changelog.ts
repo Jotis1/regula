@@ -17,6 +17,8 @@ export interface ChangeEntry {
 
 export interface ChangelogVersion {
 	version: string;
+	/** The day it was prepared, `2027-01-05`; the versions before 0.23.0 have none. */
+	date?: string;
 	/** The packages published with it. */
 	pkgs: string[];
 	entries: ChangeEntry[];
@@ -59,6 +61,7 @@ export function parseChangelog(markdown: string): { pkg: string; versions: Chang
 	for (const block of markdown.split(/^## /m).slice(1)) {
 		const [heading = "", ...lines] = block.split("\n");
 		const entries: ChangeEntry[] = [];
+		const date = lines.find((l) => l.trim())?.match(/^\d{4}-\d{2}-\d{2}$/)?.[0];
 		let kind: ChangeKind | undefined;
 		let current: string[] | undefined;
 		const flush = () => {
@@ -83,7 +86,7 @@ export function parseChangelog(markdown: string): { pkg: string; versions: Chang
 			} else if (current) current.push(line);
 		}
 		flush();
-		versions.push({ version: heading.trim(), pkgs: [pkg], entries });
+		versions.push({ version: heading.trim(), ...(date && { date }), pkgs: [pkg], entries });
 	}
 	return { pkg, versions };
 }
@@ -92,9 +95,9 @@ export function parseChangelog(markdown: string): { pkg: string; versions: Chang
 export function mergeChangelogs(markdowns: string[]): ChangelogVersion[] {
 	const byVersion = new Map<string, Omit<ChangelogVersion, "version">>();
 	for (const md of markdowns)
-		for (const { version, pkgs, entries } of parseChangelog(md).versions) {
+		for (const { version, date, pkgs, entries } of parseChangelog(md).versions) {
 			// La misma entrada en varios paquetes (un changeset que los toca a todos) se muestra una sola vez
-			const known = byVersion.get(version) ?? { pkgs: [], entries: [] };
+			const known = byVersion.get(version) ?? { ...(date && { date }), pkgs: [], entries: [] };
 			const list = known.entries;
 			known.pkgs.push(...pkgs);
 			for (const e of entries) {
@@ -109,6 +112,10 @@ export function mergeChangelogs(markdowns: string[]): ChangelogVersion[] {
 		.filter((v) => v.entries.length > 0)
 		.sort((a, b) => newestFirst(a.version, b.version));
 }
+
+/** The last version that brings something new, which the home announces. One with only fixes does not take its place. */
+export const lastWithNews = (versions: ChangelogVersion[]) =>
+	versions.find((v) => v.entries.some((e) => e.kind !== "patch"));
 
 /** Everything published under one major version, on its own page. */
 export interface MajorChangelog {

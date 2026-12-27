@@ -92,7 +92,7 @@ export function logoCode(logo: LogoEntry, svg: string | null) {
 			code: `import { ${components.join(", ")} } from "@jotis-me/assets/logos";\n\n${components.map((c) => `<${c} size={24} title="${logo.name}" />`).join("\n")}`,
 		},
 		{
-			label: "Importar SVG",
+			label: "Astro",
 			code: `---\nimport logo from "@jotis-me/assets/logos/${file}.svg?raw";\n---\n\n<Fragment set:html={logo} />`,
 		},
 		{ label: "SVG", code: svg ?? "Cargando…" },

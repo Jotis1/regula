@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
 	act,
-	COLUMN_STEPS,
 	type DemoState,
 	INITIAL,
 	nextBar,
@@ -33,9 +32,8 @@ describe("demo de la portada", () => {
 		expect(act(done, "button")).toMatchObject({ saving: true, paid: false });
 	});
 
-	it("a loop goes through its steps without repeating one, and the phone uses some of them", () => {
+	it("a loop goes through its steps without repeating one", () => {
 		expect(new Set(STEPS).size).toBe(STEPS.length);
-		expect(COLUMN_STEPS.every((s) => STEPS.includes(s))).toBe(true);
 	});
 
 	it("las pestañas dan la vuelta, el slider va y vuelve y la palabra cambia en cada vuelta", () => {

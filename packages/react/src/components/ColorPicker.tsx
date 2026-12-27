@@ -1160,6 +1160,12 @@ function FullColorPicker({
 	const [model, setModel] = useControllable(modelProp, defaultModel, onModelChange);
 	const shown = tabs?.length ? tabs : TABS;
 	const [picked, setTab] = useState<string>(type);
+	// Another `type` from the app opens its tab, whatever the user had chosen
+	const [asked, setAsked] = useState(type);
+	if (asked !== type) {
+		setAsked(type);
+		setTab(type);
+	}
 	const tab = shown.find((id) => id === picked) ?? (shown[0] as string);
 	const [stops, setStopsState] = useState<GradientStop[]>(
 		() =>

@@ -202,7 +202,7 @@ test("elegir Calendar: el panel lo muestra y su código lo importa de @untitledu
 	const code = panel.getByRole("tabpanel");
 	await expect(code).toContainText('import { Calendar } from "@untitledui/icons";');
 	await expect(code).toContainText("<Calendar size={20} />");
-	await expect(panel.getByRole("tab", { name: "Importar SVG" })).toHaveCount(0);
+	await expect(panel.getByRole("tab", { name: "Astro" })).toHaveCount(0);
 	await panel.getByRole("tab", { name: "SVG", exact: true }).click();
 	await expect(code).toContainText('stroke="currentColor"');
 	await panel.getByRole("button", { name: "Copiar nombre" }).click();

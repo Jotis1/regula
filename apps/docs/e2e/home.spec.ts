@@ -1,92 +1,55 @@
-// Portada del rediseño (redesign-docs-site-v2, design D4; lienzo Home, HomeDark y HomeMobile): las cifras son las de
-// los paquetes, las cinco reglas se cuentan como una historia y «Así se ve» enseña los dos temas a la vez.
+// The home (change redesign-home): the notice of a new version, the first screen and the three sections to try.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { colors } from "@jotis-me/tokens";
-import type { Locator, Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 // biome-ignore lint/performance/noNamespaceImport: iterates over every export of the module
 import * as lineIcons from "@untitledui/icons";
 import { STEPS } from "../src/components/home/demo";
-import { STORY, thousands } from "../src/components/home/story";
-import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
-import { expect, islandOf, hydrated as islandReady, searchReady, test } from "./fixtures";
+import { expect, hydrated, islandOf, searchReady, test } from "./fixtures";
 
-const standards = join(import.meta.dirname, "../src/content/standards");
-const ruleCount = readdirSync(standards)
-	.map((f) => readFileSync(join(standards, f), "utf8").match(/^ {4}- id: /gm)?.length ?? 0)
+const content = (folder: string) => join(import.meta.dirname, "../src/content", folder);
+const ruleCount = readdirSync(content("standards"))
+	.map((f) => readFileSync(join(content("standards"), f), "utf8").match(/^ {4}- id: /gm)?.length ?? 0)
 	.reduce((a, b) => a + b, 0);
-const components = readdirSync(join(import.meta.dirname, "../src/content/components")).filter((f) =>
-	f.endsWith(".md"),
-).length;
-// Cifras del catálogo, sin números escritos: crecen con cada componente
-const iconCount = thousands(Object.keys(lineIcons).length);
+const componentCount = readdirSync(content("components")).filter((f) => f.endsWith(".md")).length;
 
+const iconCount = new Intl.NumberFormat("es-ES", { useGrouping: "always" }).format(
+	Object.keys(lineIcons).length,
+);
+
+const SECTIONS = ["instalar-t", "directo-t", "marca-t", "mcp-t", "mapa-t"];
 const section = (page: Page, id: string) => page.locator(`section[aria-labelledby='${id}']`);
-/** Waits until the island that holds `inside` is hydrated and has run its effects. */
-async function hydrated(_page: Page, inside: Locator) {
-	await inside.scrollIntoViewIfNeeded();
-	// `inside` hangs from the page, not from the island: use its nearest island
-	await islandReady(islandOf(inside));
-}
-/** Suma de los tres canales de un `rgb(…)`: alta en un fondo claro, baja en uno oscuro. */
-/** Fondo y color de texto de un elemento: cambia cuando cambia su jerarquía o su color. */
-const paint = (locator: Locator) =>
-	locator.evaluate((el) => {
-		const s = getComputedStyle(el);
-		return `${s.backgroundColor} ${s.color}`;
-	});
-const brightness = (locator: Locator) =>
-	locator.evaluate((el) =>
-		(getComputedStyle(el).backgroundColor.match(/\d+/g) ?? [])
-			.slice(0, 3)
-			.reduce((n, c) => n + Number(c), 0),
-	);
+const live = (page: Page) => page.locator("[data-live]");
+const brand = (page: Page) => page.locator("[data-brand]");
+const mcp = (page: Page) => page.locator("[data-mcp]");
 
-test.describe("escritorio", () => {
+/** Opens the home and waits for one of its islands, which load when they come into view. */
+async function open(page: Page, island: (page: Page) => ReturnType<Page["locator"]>) {
+	await page.goto("/");
+	await island(page).scrollIntoViewIfNeeded();
+	await hydrated(islandOf(island(page)));
+}
+
+test.describe("first screen", () => {
 	test.use({ viewport: { width: 1440, height: 900 } });
 
-	test("cifras reales: componentes, iconos y tokens son los de los paquetes", async ({ page }) => {
-		await page.goto("/");
-		await expect(page.locator("[data-counts]")).toContainText(
-			`${components} componentes, ${iconCount} iconos y ${ruleCount} normas para las apps de jotis.me.`,
-		);
-		const meta = page.locator("[data-map-meta]");
-		await expect(meta).toHaveText([
-			`${ruleCount} normas en ${STANDARD_AREAS.length} áreas y ${Object.keys(colors).length} tokens de color.`,
-			`${components} componentes en ${COMPONENT_GROUPS.length} grupos.`,
-			`${iconCount} iconos.`,
-			"Normas, componentes, tokens e iconos.",
-		]);
-	});
-
-	test("un solo titular sin nada encima, y la instalación sigue en un enlace bajo el comando", async ({
+	test("the first screen has the figures of the packages, the title and the search, centred", async ({
 		page,
 	}) => {
 		await page.goto("/");
+		await expect(page.locator("[data-counts]")).toContainText(
+			`${componentCount} componentes, ${iconCount} iconos y ${ruleCount} normas para las apps de jotis.me.`,
+		);
 		const h1 = page.getByRole("heading", { level: 1 });
 		await expect(h1).toHaveText("Busca antes de construir.");
-		// No eyebrow: the headline is the first text of the hero
-		expect(await h1.evaluate((el) => el.previousElementSibling)).toBeNull();
-		// The headline, the sentence and the search fit in the first screen, centred
-		const field = page.locator("main").getByRole("textbox", { name: "Buscar en Regula" });
-		const box = await field.boundingBox();
-		expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThan(900);
-		const title = await h1.boundingBox();
+		const field = await page
+			.locator("main")
+			.getByRole("textbox", { name: "Buscar en Regula" })
+			.boundingBox();
+		expect((field?.y ?? 0) + (field?.height ?? 0)).toBeLessThan(900);
+		const box = await h1.boundingBox();
 		const width = page.viewportSize()?.width ?? 0;
-		expect(Math.abs((title?.x ?? 0) + (title?.width ?? 0) / 2 - width / 2)).toBeLessThan(2);
-		const follow = page.getByRole("link", { name: "Seguir la instalación" });
-		await expect(follow).toHaveAttribute("href", "/start/install/");
-		const command = await page.locator("[data-install]").boundingBox();
-		const link = await follow.boundingBox();
-		expect(link?.x).toBe(command?.x);
-		expect(link?.y ?? 0).toBeGreaterThanOrEqual((command?.y ?? 0) + (command?.height ?? 0));
-		await expect(page.locator("main h2")).toHaveText([
-			"Instálalo en un minuto",
-			"Llega así. En cinco pasos, deja de doler.",
-			"Una pantalla, dos temas, cero capturas.",
-			"Por dónde seguir",
-			"La suite",
-		]);
+		expect(Math.abs((box?.x ?? 0) + (box?.width ?? 0) / 2 - width / 2)).toBeLessThan(2);
 	});
 
 	test("el campo de búsqueda abre la búsqueda global, con el ratón y con el teclado", async ({ page }) => {
@@ -296,229 +259,310 @@ test.describe("escritorio", () => {
 		await expect(stage(page).locator("[data-active]")).toHaveCount(0);
 	});
 
-	test("ninguna sección lleva antetítulo: lo primero de cada una es su título", async ({ page }) => {
-		await page.goto("/");
-		for (const id of ["instalar-t", "reglas-t", "asi-t", "mapa-t", "suite-t"]) {
-			const first = (await section(page, id).innerText()).trim().split("\n")[0];
-			expect(first, id).toBe(await section(page, id).locator("h2").first().innerText());
-		}
-	});
-
 	test("la instalación sale del README, con los comandos de Next.js y de Astro", async ({ page }) => {
 		await page.goto("/");
 		const install = page.locator("[data-install]");
 		await expect(install).toContainText("bun add @jotis-me/react tailwindcss @tailwindcss/postcss");
 		await expect(install).not.toContainText("@jotis/regula");
-		await hydrated(page, install.getByRole("tab", { name: "Astro" }));
+		await install.scrollIntoViewIfNeeded();
+		await hydrated(islandOf(install.getByRole("tab", { name: "Astro" })));
 		await install.getByRole("tab", { name: "Astro" }).click();
 		await expect(install).toContainText("bunx astro add react");
 		await expect(install).toContainText("bun add @jotis-me/react tailwindcss @tailwindcss/vite");
 	});
 
-	test("historia de las reglas: dos veces «Siguiente regla» deja dos reglas puestas y señala la segunda", async ({
+	test("every section starts with its title, and the figures are those of the catalogue", async ({
 		page,
 	}) => {
 		await page.goto("/");
-		const story = section(page, "reglas-t").locator("[data-story='steps']");
-		const next = story.getByRole("button", { name: "Siguiente regla" });
-		await hydrated(page, next);
-		const steps = story.getByRole("list", { name: "La pantalla, regla a regla" }).locator("> li");
-		await expect(steps).toHaveCount(STORY.length);
-		await expect(steps.nth(0)).toHaveAttribute("aria-current", "step");
-		// Tal como llega: tres botones primarios, etiquetas de colores y nada señalado
-		const screen = story.locator("[data-story-screen]");
-		await expect(screen).toHaveAttribute("data-story-screen", "0");
-		await expect(story.locator("[data-spotlight-ring]")).toHaveCount(0);
-		await expect(story.getByRole("button", { name: "Anterior" })).toBeDisabled();
-		const cancelBefore = await paint(screen.getByRole("button", { name: "Cancelar" }));
-		const tagBefore = await paint(screen.getByText("Casa", { exact: true }));
-
-		await next.click();
-		await next.click();
-
-		// La segunda regla es el paso actual y su texto está a la vista
-		await expect(steps.nth(2)).toHaveAttribute("aria-current", "step");
-		await expect(story.locator("[aria-current='step']")).toHaveCount(1);
-		await expect(steps.nth(2)).toContainText(STORY[2]?.text ?? "");
-		await expect(steps.nth(2)).toContainText("De tres botones primarios queda uno: guardar.");
-		// Las dos reglas aplicadas: las etiquetas ya no son de colores (regla 1) y «Cancelar» deja de ser primario (regla 2)
-		await expect(screen).toHaveAttribute("data-story-screen", "2");
-		// Con `poll`: el color cambia con una transición de 100 ms
-		await expect.poll(() => paint(screen.getByText("Casa", { exact: true }))).not.toBe(tagBefore);
-		await expect
-			.poll(() => paint(screen.getByRole("button", { name: "Cancelar" })))
-			.not.toBe(cancelBefore);
-		// Las que no se han aplicado siguen sin aplicar: el importe sin formato y los campos sin etiqueta visible
-		await expect(screen).toContainText("1284.5 EUR");
-		await expect(screen.getByText("Concepto", { exact: true })).toHaveCount(0);
-		// Lo que cambió con la segunda, y solo eso, está señalado
-		await expect(story.locator("[data-spotlight-ring]")).toHaveCount(1);
-		await expect(screen.locator("[data-zone='acciones'] [data-spotlight-ring]")).toBeVisible();
-		await expect(story.locator("figcaption")).toHaveText(
-			"Regla 2 de 5 aplicada. El marco índigo señala lo que acaba de cambiar.",
-		);
-	});
-
-	test("historia de las reglas: los pasos, los puntos y «Anterior» también la mueven", async ({ page }) => {
-		await page.goto("/");
-		const story = section(page, "reglas-t").locator("[data-story='steps']");
-		await hydrated(page, story.getByRole("button", { name: "Siguiente regla" }));
-		const screen = story.locator("[data-story-screen]");
-		await story.getByRole("button", { name: "Cifras con formato español" }).click();
-		await expect(screen).toHaveAttribute("data-story-screen", "5");
-		await expect(screen).toContainText("1.284,50 €");
-		await expect(screen).toContainText("29 oct 2026");
-		await expect(screen.getByText("Pagado")).toBeVisible();
-		await expect(story.getByRole("button", { name: "Volver a empezar" })).toBeVisible();
-		await story.getByRole("button", { name: "Anterior" }).click();
-		await expect(screen).toHaveAttribute("data-story-screen", "4");
-		await story.getByRole("button", { name: "Ir al paso 2 de 6" }).click();
-		await expect(screen).toHaveAttribute("data-story-screen", "1");
-		await expect(screen.locator("[data-zone='etiquetas'] [data-spotlight-ring]")).toBeVisible();
-	});
-
-	test("claro y oscuro a la vez: con la web en oscuro, la línea al 30 % deja el 30 % izquierdo en claro", async ({
-		page,
-	}) => {
-		await page.addInitScript(() => localStorage.setItem("regula-theme", "dark"));
-		await page.goto("/");
-		await expect(page.locator("html")).toHaveClass(/dark-mode/);
-		const view = section(page, "asi-t");
-		const line = view.getByRole("slider", { name: "Mover la línea entre claro y oscuro" });
-		await hydrated(page, line);
-		await expect(line).toBeEnabled();
-		await expect(line).toHaveValue("55");
-
-		// Con el teclado: dos saltos de 10 y cinco pasos de 1 hacia la izquierda
-		await line.focus();
-		await page.keyboard.press("PageDown");
-		await page.keyboard.press("PageDown");
-		for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowLeft");
-		await expect(line).toHaveValue("30");
-
-		const light = view.locator("[data-theme-layer='light']");
-		const dark = view.locator("[data-theme-layer='dark']");
-		// La capa clara sigue en claro aunque la web esté en oscuro, y la oscura, en oscuro
-		expect(await brightness(light)).toBeGreaterThan(600);
-		expect(await brightness(dark)).toBeLessThan(150);
-		// La oscura va encima y se recorta por la izquierda en la línea: a su izquierda se ve la clara
-		const geometry = await dark.evaluate((el) => {
-			const clipped = el.parentElement as HTMLElement;
-			return getComputedStyle(clipped).clipPath;
-		});
-		expect(geometry).toMatch(/^inset\(0(px)? 0(px)? 0(px)? 30%\)$/);
-		// La misma pantalla en las dos capas
-		for (const layer of [light, dark]) {
-			await expect(layer.locator("table tbody tr")).toHaveCount(4);
-			await expect(layer).toContainText("1.284,50 €");
+		await expect(page.locator("main h2")).toHaveCount(SECTIONS.length);
+		for (const id of SECTIONS) {
+			const first = (await section(page, id).innerText()).trim().split("\n")[0];
+			expect(first, id).toBe(await section(page, id).locator("h2").innerText());
 		}
-
-		await view.getByRole("button", { name: "Todo oscuro" }).click();
-		await expect(line).toHaveValue("0");
-		await view.getByRole("button", { name: "Todo claro" }).click();
-		await expect(line).toHaveValue("100");
-	});
-
-	test("el mapa lleva a las cuatro secciones y la suite enseña las seis apps con su icono", async ({
-		page,
-	}) => {
-		await page.goto("/");
 		const cards = section(page, "mapa-t").getByRole("link");
-		await expect(cards).toHaveCount(4);
-		for (const [i, href] of ["/standards/", "/components/", "/icons/", "/start/mcp/"].entries())
+		for (const [i, href] of ["/standards/", "/components/", "/icons/", "/changelog/"].entries())
 			await expect(cards.nth(i)).toHaveAttribute("href", href);
-		// Las muestras son perezosas: ninguna imagen del mapa se pide al cargar
-		for (const img of await section(page, "mapa-t").locator("img").all())
-			await expect(img).toHaveAttribute("loading", "lazy");
-		const apps = section(page, "suite-t").locator("li");
-		await expect(apps).toHaveText([/Ornatus/, /Vinculum/, /Pecunia/, /Emptor/, /Regula/, /Scaena/]);
-		await expect(apps.nth(4).locator("svg:visible path").first()).toHaveAttribute("fill", "#4b004f");
+		await expect(section(page, "mapa-t")).toContainText(`${ruleCount} reglas`);
+		await expect(section(page, "mapa-t")).toContainText(`${componentCount}, para React y Astro`);
 	});
 });
 
-test.describe("móvil", () => {
-	test.use({ viewport: { width: 390, height: 844 } });
+test.describe("notice of a new version", () => {
+	const DAY = 86_400_000;
+	const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString().slice(0, 10);
+	const notice = (page: Page) => page.locator("[data-release]");
 
-	async function strip(page: Page) {
-		await page.goto("/");
-		const reglas = section(page, "reglas-t");
-		// Por debajo de `lg` no se pintan los pasos de escritorio
-		await expect(reglas.locator("[data-story='steps']")).toBeHidden();
-		const list = reglas.getByRole("list", { name: "La pantalla, regla a regla" });
-		await expect(list).toBeVisible();
-		await list.scrollIntoViewIfNeeded();
-		const frames = list.locator("> li");
-		await expect(frames).toHaveCount(STORY.length);
-		// Un fotograma por paso, con su pantalla y su texto
-		for (const [i, step] of STORY.entries()) {
-			await expect(frames.nth(i).locator(`[data-story-screen='${i}']`)).toHaveCount(1);
-			await expect(frames.nth(i).getByRole("heading", { level: 3 })).toHaveText(step.title);
-		}
-		// Es una tira: más ancha que su caja, con desplazamiento horizontal y parada en cada fotograma
-		const scroll = await list.evaluate((el) => {
-			const s = getComputedStyle(el);
-			return {
-				overflows: el.scrollWidth > el.clientWidth,
-				overflowX: s.overflowX,
-				snap: s.scrollSnapType,
-			};
+	/** The same page as if its version had been prepared on `date`. */
+	async function released(page: Page, date: string) {
+		await page.route("/", async (route) => {
+			const response = await route.fetch();
+			const body = (await response.text()).replace(/data-release(="[^"]*")?/, `data-release="${date}"`);
+			await route.fulfill({ response, body });
 		});
-		expect(scroll.overflows).toBe(true);
-		expect(scroll.overflowX).toBe("auto");
-		expect(scroll.snap).toContain("x");
-		// Y se desliza: al desplazarla, el último fotograma entra en pantalla
-		await expect(frames.last()).not.toBeInViewport();
-		await list.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
-		await expect(frames.last()).toBeInViewport();
-		await expect(frames.last()).toContainText("1.284,50 €");
-		// La página no se desplaza de lado
-		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
-			true,
-		);
-		return { list, frames };
+		await page.goto("/");
 	}
 
-	test("reglas en móvil: una tira deslizable con un fotograma por paso", async ({ page }) => {
-		const { list } = await strip(page);
-		// Hidratada, los puntos siguen a la tira
-		await hydrated(page, list);
-		await list.evaluate((el) => el.scrollTo({ left: 0, behavior: "instant" }));
-		await expect(section(page, "reglas-t").getByText("1 de 6", { exact: true })).toBeAttached();
-		await list.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
-		await expect(section(page, "reglas-t").getByText("6 de 6", { exact: true })).toBeAttached();
+	test("shows a version of 3 days ago, with its link, and nothing moves", async ({ page }) => {
+		await page.addInitScript(() => {
+			new PerformanceObserver((list) => {
+				for (const e of list.getEntries())
+					document.documentElement.dataset.shift = String(
+						Number(document.documentElement.dataset.shift ?? 0) +
+							(e as unknown as { value: number }).value,
+					);
+			}).observe({ type: "layout-shift", buffered: true });
+		});
+		await released(page, ago(3));
+		const link = notice(page).getByRole("link");
+		await expect(link).toHaveText(/Nuevo[\s\S]*Qué trae Regula \d+\.\d+\.\d+/);
+		await expect(link).toHaveAttribute("href", /^\/changelog\/#v\d+\.\d+\.\d+/);
+		await page.waitForLoadState("networkidle");
+		expect(Number(await page.locator("html").getAttribute("data-shift"))).toBeLessThan(0.02);
 	});
 
-	test.describe("sin JavaScript", () => {
-		test.use({ javaScriptEnabled: false });
-
-		test("reglas en móvil: la tira se ve y se desliza igual", async ({ page }) => {
-			await strip(page);
+	for (const [name, date] of [
+		["11 days later it is gone, with no new build", ago(11)],
+		["a version with no date never shows", ""],
+	] as const)
+		test(name, async ({ page }) => {
+			await released(page, date);
+			await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+			await expect(notice(page)).toBeHidden();
 		});
+});
 
-		test("«Así se ve» enseña los dos temas en su posición inicial, con el mando desactivado", async ({
-			page,
-		}) => {
-			await page.goto("/");
-			const view = section(page, "asi-t");
-			await expect(view.getByRole("slider")).toBeDisabled();
-			expect(await brightness(view.locator("[data-theme-layer='light']"))).toBeGreaterThan(600);
-			expect(await brightness(view.locator("[data-theme-layer='dark']"))).toBeLessThan(150);
-		});
+test.describe("the stream", () => {
+	const lines = (page: Page) => live(page).locator("[data-chat-text]");
+
+	test("an event shows its alert, which leaves on its own, and stays in the chat", async ({ page }) => {
+		await open(page, live);
+		await live(page).getByRole("button", { name: "Pausar el chat" }).click();
+		const thanks = live(page).getByText("Un año viéndote. Gracias.");
+		await expect(thanks).toHaveCount(0);
+		await live(page).getByRole("button", { name: "Super Chat" }).click();
+		await expect(thanks).toHaveCount(2);
+		await expect(thanks).toHaveCount(1, { timeout: 8000 });
 	});
 
-	test("en móvil las tarjetas van bajo el buscador y sin puntero", async ({ page }) => {
+	test("a follower moves the goal", async ({ page }) => {
+		await open(page, live);
+		await live(page).getByRole("button", { name: "Seguidor" }).click();
+		await expect(live(page).getByText("Faltan 157 para la meta.")).toBeVisible();
+	});
+
+	test("the chat talks until it is paused", async ({ page }) => {
+		await page.clock.install();
+		await open(page, live);
+		const text = () => live(page).innerText();
+		const start = await text();
+		await expect(live(page).getByRole("button", { name: "Pausar el chat" })).toBeVisible();
+		await expect
+			.poll(async () => {
+				await page.clock.runFor(2500);
+				return text();
+			})
+			.not.toBe(start);
+		await live(page).getByRole("button", { name: "Pausar el chat" }).click();
+		await page.clock.runFor(1000);
+		const paused = await text();
+		await page.clock.runFor(20_000);
+		expect(await text()).toBe(paused);
+	});
+
+	test("with reduced motion the chat starts still", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.clock.install();
+		await open(page, live);
+		await expect(live(page).getByRole("button", { name: "Seguir el chat" })).toBeVisible();
+		const before = await live(page).innerText();
+		await page.clock.runFor(20_000);
+		expect(await live(page).innerText()).toBe(before);
+	});
+
+	test("on a phone the first screen is only the headline and the search", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
 		await page.goto("/");
+		await expect(page.locator("main").getByRole("textbox", { name: "Buscar en Regula" })).toBeVisible();
 		await expect(page.locator("[data-home-stage]")).toBeHidden();
-		const column = page.locator("[data-home-column]");
-		await expect(column).toBeVisible();
-		await expect(column.locator("[data-tile]")).toHaveCount(5);
-		await expect(column.locator("[data-pointer]")).toHaveCount(0);
-		const field = page.locator("main").getByRole("textbox", { name: "Buscar en Regula" });
-		const [fieldBox, columnBox] = [await field.boundingBox(), await column.boundingBox()];
-		expect(columnBox?.y).toBeGreaterThan((fieldBox?.y ?? 0) + (fieldBox?.height ?? 0));
+		await expect(page.locator("[data-tile]:visible")).toHaveCount(0);
+		await expect(page.getByRole("heading", { name: "Instálalo en un minuto" })).toBeInViewport();
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-		// El mapa va sin muestras y la pantalla de «Así se ve», sin tabla
-		await expect(section(page, "mapa-t").locator("img:visible")).toHaveCount(0);
-		await expect(section(page, "asi-t").locator("table:visible")).toHaveCount(0);
+	});
+
+	test("on a phone the scene comes without the chat, and the page does not scroll sideways", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await open(page, live);
+		await expect(live(page).getByText("Seguidores", { exact: true })).toBeVisible();
+		await expect(lines(page)).toHaveCount(0);
+		await expect(live(page).getByRole("button", { name: /el chat$/ })).toHaveCount(0);
+		for (const id of SECTIONS) await section(page, id).scrollIntoViewIfNeeded();
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 	});
 });
+
+test.describe("the brand", () => {
+	const solid = (page: Page, mode: string) =>
+		brand(page)
+			.locator(`[data-sample=${mode}]`)
+			.getByRole("button", { name: "Añadir gasto" })
+			.evaluate((el) => getComputedStyle(el).backgroundColor);
+
+	test("a yellow is darkened for the buttons, and the page says so with both contrasts", async ({
+		page,
+	}) => {
+		await open(page, brand);
+		await expect(brand(page)).toContainText("El texto blanco no se lee sobre tu color");
+		await expect(brand(page)).toContainText("#ffd500");
+		await expect(brand(page)).toContainText("1,4:1");
+		await expect(brand(page)).toContainText("4,6:1");
+		expect(await solid(page, "light")).not.toBe("rgb(255, 213, 0)");
+	});
+
+	test("with the keyboard: the sample changes in both themes, the rest of the page does not", async ({
+		page,
+	}) => {
+		await open(page, brand);
+		const link = page.getByRole("link", { name: "Ver las piezas de Stream" });
+		const own = await link.evaluate((el) => getComputedStyle(el).color);
+		const blue = brand(page).getByRole("button", { name: "Azul", exact: true });
+		await blue.focus();
+		await page.keyboard.press("Enter");
+		await expect(blue).toHaveAttribute("aria-pressed", "true");
+		for (const mode of ["light", "dark"])
+			await expect.poll(() => solid(page, mode)).toBe("rgb(0, 87, 184)");
+		await expect(brand(page).locator("p[aria-live]")).toContainText("los botones lo usan tal cual");
+		expect(await link.evaluate((el) => getComputedStyle(el).color)).toBe(own);
+	});
+
+	test("another color can be written", async ({ page }) => {
+		await open(page, brand);
+		await brand(page).getByRole("button", { name: "Otro color" }).click();
+		const field = page.getByRole("dialog", { name: "Otro color" }).getByRole("textbox").first();
+		await field.fill("#0f766e");
+		await field.press("Enter");
+		await expect.poll(() => solid(page, "light")).toBe("rgb(15, 118, 110)");
+	});
+});
+
+test.describe("the MCP server", () => {
+	const part = (page: Page) => mcp(page).locator("[data-kind]:not(.opacity-0)").last();
+	const note = (page: Page) => mcp(page).locator("[data-spotlight-note]:not([aria-hidden])");
+	const line = (page: Page, n: number) =>
+		mcp(page).getByRole("button", { name: `Ir a la parte ${n} de 4` });
+
+	test("each case shows the answer of the server", async ({ page }) => {
+		await open(page, mcp);
+		await expect(mcp(page).getByText('regula search("fecha")')).toBeAttached();
+		await expect(mcp(page).getByText("DatePicker", { exact: true })).toBeAttached();
+
+		const { height } = (await mcp(page).boundingBox()) ?? {};
+		await mcp(page).getByRole("tab", { name: "Una norma" }).click();
+		await expect(mcp(page).getByText("Una acción principal por vista")).toBeAttached();
+		expect((await mcp(page).boundingBox())?.height).toBe(height);
+		await mcp(page).getByRole("tab", { name: "Una versión" }).click();
+		await expect(mcp(page)).toContainText(/De la \d+\.\d+\.\d+ a la \d+\.\d+\.\d+/);
+		expect((await mcp(page).boundingBox())?.height).toBe(height);
+		await expect(mcp(page).getByRole("tab", { name: "Una versión" })).toBeFocused();
+	});
+
+	test("it goes through the session once on its own, with nothing else moving", async ({ page }) => {
+		test.slow();
+		await open(page, mcp);
+		await page.mouse.move(0, 0);
+		const height = async () => (await mcp(page).boundingBox())?.height;
+		const start = await height();
+		const scroll = await page.evaluate(() => scrollY);
+		for (const text of [
+			"Pides lo que quieres",
+			"Antes de escribir",
+			"Regula responde",
+			"Con la respuesta",
+		]) {
+			await expect(note(page)).toContainText(text, { timeout: 9000 });
+			expect(await height()).toBe(start);
+		}
+		await expect(mcp(page).getByRole("button", { name: "Repetir" })).toBeVisible({
+			timeout: 9000,
+		});
+		expect(await page.evaluate(() => scrollY)).toBe(scroll);
+	});
+
+	test("it can be paused, and each line goes to its part, there at once", async ({ page }) => {
+		await open(page, mcp);
+		await mcp(page).getByRole("button", { name: "Pausar" }).click();
+		await line(page, 3).click();
+		await expect(note(page)).toContainText("Regula responde");
+		await expect(part(page)).toContainText("Campo");
+		await expect(line(page, 3)).toHaveAttribute("aria-current", "true");
+		await expect(line(page, 3).locator("[data-fill]")).toHaveCSS("animation-play-state", "paused");
+	});
+
+	test("with reduced motion it waits to be asked, and everything is there", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await open(page, mcp);
+		await expect(mcp(page).getByRole("button", { name: "Seguir" })).toBeVisible();
+		await expect(mcp(page).locator("[data-kind].opacity-0")).toHaveCount(0);
+	});
+
+	test("on a phone it fits, and going to a part does not move the page", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await open(page, mcp);
+		await mcp(page).getByRole("button", { name: "Pausar" }).click();
+		const scroll = await page.evaluate(() => scrollY);
+		await line(page, 4).click();
+		await expect(note(page)).toContainText("Con la respuesta");
+		expect(await page.evaluate(() => [scrollY, document.documentElement.scrollWidth])).toEqual([
+			scroll,
+			390,
+		]);
+	});
+
+	test("the command to connect is there", async ({ page }) => {
+		await page.goto("/");
+		await expect(page.locator("[data-connect]")).toContainText(
+			"claude mcp add --transport http regula https://regula.jotis.me/mcp",
+		);
+	});
+});
+
+test.describe("without JavaScript", () => {
+	test.use({ javaScriptEnabled: false });
+
+	test("the titles, the texts and the links are there", async ({ page }) => {
+		await page.goto("/");
+		await expect(page.locator("[data-release]")).toBeHidden();
+		for (const id of SECTIONS) await expect(section(page, id).locator("h2")).toBeVisible();
+		await expect(page.getByRole("link", { name: "Ver las piezas de Stream" })).toHaveAttribute(
+			"href",
+			"/components/#stream",
+		);
+		await expect(mcp(page).getByText('search("fecha")')).toBeVisible();
+	});
+});
+
+for (const width of [360, 1440])
+	test(`every note of the console is whole inside it, at ${width} px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 900 });
+		await open(page, mcp);
+		const demo = mcp(page);
+		const note = demo.locator("[data-spotlight-note]:not([aria-hidden])");
+		for (const name of ["Un componente", "Una norma", "Una versión"]) {
+			await demo.getByRole("tab", { name }).click();
+			let last = "";
+			for (const part of [1, 2, 3, 4]) {
+				await demo.getByRole("button", { name: `Ir a la parte ${part} de 4` }).click();
+				await expect(note).not.toHaveText(last);
+				last = (await note.textContent()) ?? "";
+				const box = await note.boundingBox();
+				const frame = await demo.boundingBox();
+				if (!box || !frame) throw new Error("no note or no console");
+				expect(box.x, `${name}, ${part}: left`).toBeGreaterThan(frame.x);
+				expect(box.x + box.width, `${name}, ${part}: right`).toBeLessThan(frame.x + frame.width);
+				expect(box.y, `${name}, ${part}: top`).toBeGreaterThan(frame.y);
+				expect(box.y + box.height, `${name}, ${part}: bottom`).toBeLessThan(frame.y + frame.height);
+			}
+		}
+	});

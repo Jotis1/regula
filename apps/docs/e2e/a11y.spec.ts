@@ -20,13 +20,18 @@ function pages(dir: string): string[] {
 // Excepciones de contraste que documenta la guía (GUIA.md, «Contraste»): `text-success-primary` (3,2:1) y
 // `text-warning-primary` (2,9:1) sobre blanco valen junto a un icono. Solo se perdonan si el texto lleva su icono.
 const ICON_EXCEPTIONS = [".text-success-primary", ".text-warning-primary"];
+// The home paints a button in the color that the visitor picks, to show when its text cannot be read and which color
+// Regula uses instead. Only that sample, hidden from screen readers, may fail.
+const CONTRAST_SAMPLE = "[data-contrast-sample][aria-hidden=true]";
 async function documentedContrastException(page: Page, rule: string, target: string): Promise<boolean> {
 	if (rule !== "color-contrast") return false;
 	return page
 		.locator(target)
 		.evaluate(
-			(el, classes) => classes.some((c) => el.matches(c)) && !!el.querySelector("svg"),
-			ICON_EXCEPTIONS,
+			(el, [sample, ...classes]) =>
+				el.matches(sample as string) ||
+				(classes.some((c) => el.matches(c)) && !!el.querySelector("svg")),
+			[CONTRAST_SAMPLE, ...ICON_EXCEPTIONS],
 		);
 }
 

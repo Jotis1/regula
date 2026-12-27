@@ -63,6 +63,7 @@
 	"Footer": 12800,
 	"HeaderNav": 45568,
 	"HelpIcon": 33792,
+	"Highlight": 11264,
 	"HoverCard": 47104,
 	"IconTile": 11264,
 	"ImageViewer": 46080,
@@ -131,6 +132,7 @@
 	"Tag": 16896,
 	"TagInput": 18432,
 	"TeamMemberCard": 19456,
+	"Terminal": 21504,
 	"Testimonial": 17920,
 	"TextEditor": 96768,
 	"Textarea": 18944,
@@ -140,7 +142,7 @@
 	"TokenSwatch": 16384,
 	"Tooltip": 28672,
 	"TransparencyGrid": 11264,
-	"TreeView": 72192,
+	"TreeView": 74240,
 	"VerificationCodeInput": 17408,
 	"VideoPlayer": 18432
 }

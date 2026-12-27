@@ -293,3 +293,17 @@ describe("ColorPicker: tabs", () => {
 		await expectAccessibleInThemes(ui);
 	});
 });
+
+it("goes to the new `type` when the app changes it, and keeps the color", async () => {
+	const { rerender } = render(<ColorPicker type="solid" defaultValue="#7f56d9" />);
+	const open = () => screen.getByRole("tab", { selected: true }).textContent;
+	rerender(<ColorPicker type="gradient" defaultValue="#7f56d9" />);
+	expect(open()).toBe("Degradado");
+	rerender(<ColorPicker type="image" defaultValue="#7f56d9" />);
+	expect(open()).toBe("Imagen");
+	// What the user picks stays until the app asks for another one
+	await userEvent.click(screen.getByRole("tab", { name: "Sólido" }));
+	rerender(<ColorPicker type="image" defaultValue="#7f56d9" />);
+	expect(open()).toBe("Sólido");
+	expect(screen.getByDisplayValue(/7f56d9/i)).toBeTruthy();
+});

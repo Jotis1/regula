@@ -104,7 +104,7 @@ test("banderas: buscar «españa», elegirla y ver su código; se copia el nombr
 	const code = panel.getByRole("tabpanel");
 	await expect(code).toContainText('import { FlagEs } from "@untitledui/country-flags";');
 	await expect(code).toContainText("<FlagEs size={24} />");
-	await expect(panel.getByRole("tab", { name: "Importar SVG" })).toHaveCount(0);
+	await expect(panel.getByRole("tab", { name: "Astro" })).toHaveCount(0);
 	// La bandera en círculo, en varios tamaños
 	await expect(panel.getByRole("list", { name: "Tamaños" }).locator("img")).toHaveCount(4);
 	await panel.getByRole("button", { name: "Copiar nombre" }).click();

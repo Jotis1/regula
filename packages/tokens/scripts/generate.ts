@@ -168,6 +168,11 @@ ${blur.join("\n")}
 \t\tcolor: var(--text-primary);
 \t\tbackground-color: var(--bg-primary);
 \t}
+\t/* Selected text. With its own text color, so that it is also read where the text is white */
+\t::selection {
+\t\tbackground-color: var(--utility-brand-200);
+\t\tcolor: var(--text-primary);
+\t}
 }
 `;
 }

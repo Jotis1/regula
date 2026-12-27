@@ -35,8 +35,10 @@ describe("Carousel type=strip", () => {
 		const { container } = render(<Carousel type="strip" aria-label="Novedades" slides={six} />);
 		expect(screen.getByText("1 de 6")).toBeTruthy();
 		const dots = container.querySelectorAll("span[aria-hidden=true]");
-		expect(dots).toHaveLength(6);
-		expect(dots[0]?.className).toContain("bg-brand-solid");
+		// Six and, over them, the mark of the current one
+		expect(dots).toHaveLength(7);
+		expect(dots[6]?.className).toContain("bg-brand-solid");
+		expect((dots[6] as HTMLElement).style.insetInlineStart).toBe("0px");
 		expect(dots[1]?.className).toContain("bg-quaternary");
 	});
 

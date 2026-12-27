@@ -275,6 +275,7 @@ export {
 	type HeaderNavType,
 } from "./components/HeaderNav.js";
 export { HelpIcon, type HelpIconProps } from "./components/HelpIcon.js";
+export { Highlight, type HighlightProps } from "./components/Highlight.js";
 export { HoverCard, type HoverCardProps } from "./components/HoverCard.js";
 export { IconTile, type IconTileProps, type IconTileSize } from "./components/IconTile.js";
 export {
@@ -508,6 +509,17 @@ export {
 	type TeamMemberCardProps,
 	type TeamMemberCardType,
 } from "./components/TeamMemberCard.js";
+export {
+	Terminal,
+	type TerminalDiff,
+	type TerminalItem,
+	type TerminalLabels,
+	type TerminalOutput,
+	type TerminalPart,
+	type TerminalProps,
+	type TerminalTask,
+	type TerminalTaskState,
+} from "./components/Terminal.js";
 export { Testimonial, type TestimonialProps } from "./components/Testimonial.js";
 export { Textarea, type TextareaProps } from "./components/Textarea.js";
 export {
