@@ -2,10 +2,10 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { BarChart01, Wallet02 } from "@untitledui/icons";
 import { describe, expect, it } from "vitest";
-import { Button, MarketingNav, type MarketingNavItem, NavMenu } from "../src/index.js";
+import { Button, HeaderNav, type HeaderNavItem, NavMenu } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-const items: MarketingNavItem[] = [
+const items: HeaderNavItem[] = [
 	{
 		label: "Producto",
 		panel: {
@@ -25,6 +25,7 @@ const items: MarketingNavItem[] = [
 					/>
 				</NavMenu.Section>,
 			],
+			width: "md",
 			aside: <NavMenu.Card title="Novedad" description="El nuevo panel ya está aquí." />,
 			footer: <a href="/precios">Ver precios</a>,
 		},
@@ -40,9 +41,9 @@ const actions = (
 	</>
 );
 
-describe("MarketingNav", () => {
+describe("HeaderNav (paneles)", () => {
 	it("abre el menú con el teclado, el foco entra y Escape lo devuelve al botón", async () => {
-		render(<MarketingNav brand={brand} items={items} actions={actions} type="featured-card" />);
+		render(<HeaderNav brand={brand} items={items} actions={actions} />);
 		const nav = screen.getAllByRole("navigation", { name: "Principal" })[0] as HTMLElement;
 		const trigger = within(nav).getByRole("button", { name: "Producto" });
 		trigger.focus();
@@ -58,7 +59,7 @@ describe("MarketingNav", () => {
 	});
 
 	it("a todo el ancho, el panel toma el ancho de la cabecera", async () => {
-		render(<MarketingNav brand={brand} items={items} menu="full-width" type="4-col-with-footer" />);
+		render(<HeaderNav brand={brand} items={items} menu="full-width" />);
 		const nav = screen.getAllByRole("navigation", { name: "Principal" })[0] as HTMLElement;
 		await userEvent.click(within(nav).getByRole("button", { name: "Producto" }));
 		const dialog = await screen.findByRole("dialog", { name: "Producto" });
@@ -68,11 +69,12 @@ describe("MarketingNav", () => {
 
 	it("móvil: el botón abre el menú; cada apartado con menú se despliega dentro", async () => {
 		render(
-			<MarketingNav
+			<HeaderNav
 				brand={brand}
 				items={items}
 				actions={actions}
-				mobileLinks={[{ label: "Ayuda", href: "/ayuda" }]}
+				mobileActions="menu"
+				mobile={{ footerItems: [{ label: "Ayuda", href: "/ayuda" }] }}
 			/>,
 		);
 		const open = screen.getByRole("button", { name: "Abrir menú" });
@@ -90,7 +92,7 @@ describe("MarketingNav", () => {
 	});
 
 	it("flotante: la barra va en una caja con borde; es accesible en los dos temas", async () => {
-		const ui = <MarketingNav brand={brand} items={items} actions={actions} floating />;
+		const ui = <HeaderNav brand={brand} items={items} actions={actions} floating />;
 		const { container } = render(ui);
 		expect(container.querySelector("header > div.rounded-2xl")).toBeTruthy();
 		await expectAccessibleInThemes(ui);
