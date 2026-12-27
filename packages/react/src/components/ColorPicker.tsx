@@ -1039,8 +1039,11 @@ function GradientEditor({
 /* --- Imagen --- */
 
 interface ColorImage {
+	/** The image, or `null` while there is none. */
 	file: File | null;
+	/** How it fills its place. */
 	fill: ColorImageFill;
+	/** Exposure, contrast and the rest, from -100 to 100. */
 	adj: ColorImageAdjustments;
 }
 
