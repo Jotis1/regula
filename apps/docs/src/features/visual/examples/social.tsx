@@ -84,6 +84,13 @@ export function SocialButtonExample() {
 			<div className={row}>
 				<SocialButton provider="google" theme="color" size="lg" logo={SOCIAL_LOGOS.google.color} />
 				<SocialButton provider="apple" size="lg" logo={SOCIAL_LOGOS.apple.brand} />
+				<SocialButton
+					provider="google"
+					theme="color"
+					size="lg"
+					loading
+					logo={SOCIAL_LOGOS.google.color}
+				/>
 				<SocialButton provider="dribbble" size="lg" iconOnly logo={SOCIAL_LOGOS.dribbble.brand} />
 			</div>
 		</div>

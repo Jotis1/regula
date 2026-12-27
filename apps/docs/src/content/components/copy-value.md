@@ -14,4 +14,4 @@ astroNote: "El botón necesita JavaScript: úsalo en una isla con `client:visibl
 
 **Visual.** El valor en `text-sm` `text-primary`, en línea, y a 8px un `ButtonUtility` terciario `xs` con `copy-01`. Al copiar, el icono pasa a `check` durante 1,5 s. Un valor largo se parte en cualquier punto antes que salirse de su caja.
 
-**Accesibilidad.** El botón se llama «Copiar» y enseña ese nombre en su tooltip. El valor es texto normal: se puede seleccionar y copiar a mano.
+**Accesibilidad.** El botón se llama «Copiar» y enseña ese nombre en su tooltip. El valor es texto normal: se puede seleccionar y copiar a mano. Al copiar, el lector anuncia «Copiado» o que no se ha podido; con un `CopyTooltip` en la página lo dice solo él.

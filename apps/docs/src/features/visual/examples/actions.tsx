@@ -67,6 +67,7 @@ export function CloseButtonExample() {
 				<CloseButton size="sm" />
 				<CloseButton size="md" />
 				<CloseButton size="lg" />
+				<CloseButton label="Cerrar (deshabilitado)" disabled />
 			</div>
 			<div className={`${row} rounded-xl bg-brand-solid p-4`}>
 				<CloseButton size="sm" onDark />
@@ -146,6 +147,14 @@ export function ButtonGroupExample() {
 						{ value: "bold", iconOnly: Bold01, label: "Negrita" },
 						{ value: "italic", iconOnly: Italic01, label: "Cursiva" },
 						{ value: "underline", iconOnly: Underline01, label: "Subrayado" },
+					]}
+				/>
+				<ButtonGroup
+					defaultValue="list"
+					aria-label="Vista (una deshabilitada)"
+					items={[
+						{ value: "list", label: "Lista" },
+						{ value: "map", label: "Mapa", disabled: true },
 					]}
 				/>
 			</div>
