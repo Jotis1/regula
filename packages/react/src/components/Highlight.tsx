@@ -24,7 +24,7 @@ const EDGE = "relative inline select-none before:content-['\\2060']";
 const BAR = "absolute inset-y-0 w-[max(2px,0.07em)] bg-fg-brand-primary";
 // White with the border in the brand color, like the squares of `Spotlight`
 const KNOB =
-	"absolute left-1/2 box-border aspect-square w-[max(9px,0.3em)] -translate-x-1/2 rounded-full border-[max(1.5px,0.05em)] border-solid border-(--fg-brand-primary) bg-fg-white";
+	"absolute left-1/2 box-border aspect-square w-[max(8px,0.24em)] -translate-x-1/2 rounded-full border-[max(2px,0.06em)] border-solid border-(--fg-brand-primary) bg-fg-white";
 
 // On the server there is no layout to read
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
