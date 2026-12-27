@@ -51,7 +51,7 @@ export interface ColorPickerDropdownProps {
 		| "onClose"
 		| "className"
 	>;
-	/** Name in the form. Sends the color in hex: `#7f56d9`, or `#7f56d980` if it is not opaque. */
+	/** Name in the form. Sends the color in hex: six digits, or eight if it is not opaque. */
 	name?: string;
 	/** Disables the button. The form does not send it. */
 	disabled?: boolean;
