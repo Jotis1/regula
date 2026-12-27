@@ -8,6 +8,8 @@ astroNote: "Sin directiva funciona como campo nativo dentro de un `<form>`, tamb
 
 **Props.** `label`, `required` (asterisco en `text-brand-tertiary`, rojo en error), `hint`, `error` (texto o `true`), `labelAside` (nodo al final de la fila de la etiqueta, a la derecha y fuera del `<label>`: un clic en sus botones no enfoca el campo), `icon` (inicial, 20px en `fg-quaternary`), `trailing` (icono final), `size` (`sm` 36px - `md` 40 - `lg` 44), `type` (los nativos y `card`), `cardLogos`, `trailingButton`, y cualquier atributo de `<input>` (`type`, `placeholder`, `value`, `onChange`, `disabled`…).
 
+**Llevar el foco.** `ref` llega al campo de texto: `ref.current.focus()` sirve para ir al primer campo con error.
+
 **Texto delante y desplegables.** `prefix` pone un texto fijo delante del valor (`https://`), en `text-tertiary` y separado por un borde `border-primary`; no forma parte del valor. `leadingSelect` y `trailingSelect` meten un desplegable nativo delante (prefijo telefónico) o detrás (divisa), sin separador: `{ options, value, defaultValue, onChange, label, name }`. Su valor va aparte del texto y `label` es obligatorio, porque es el nombre accesible del desplegable.
 
 **Tarjeta de pago.** Con `type="card"` el campo es numérico (`inputmode="numeric"`, `autocomplete="cc-number"`), deja solo los dígitos (hasta 19) y los agrupa de cuatro en cuatro; `onChange` recibe el valor ya agrupado. Delante enseña el logo de la red detectada por los primeros dígitos (Visa, Mastercard, Amex, Discover, Diners, JCB, UnionPay y Maestro) en una caja de 34×24: los logos llegan en `cardLogos` como nodos (los de `@jotis-me/assets/payments`) porque el paquete no los importa; sin el de la red, no se pinta ninguno. Amex se agrupa también de cuatro en cuatro, no en 4-6-5.

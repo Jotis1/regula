@@ -200,6 +200,36 @@ export function RadioExample() {
 export function RadioGroupExample() {
 	return (
 		<div className="flex flex-col gap-6">
+			<div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
+				<RadioGroup
+					label="Avisos"
+					required
+					hint="Puedes cambiarlo cuando quieras."
+					defaultValue="email"
+					options={[
+						{ value: "email", label: "Por correo" },
+						{ value: "app", label: "En la app" },
+					]}
+				/>
+				<RadioGroup
+					label="Entrega"
+					required
+					error="Elige cómo recibirlo."
+					options={[
+						{ value: "home", label: "A domicilio" },
+						{ value: "shop", label: "En tienda" },
+					]}
+				/>
+				<RadioGroup
+					label="Idioma"
+					disabled
+					defaultValue="es"
+					options={[
+						{ value: "es", label: "Español" },
+						{ value: "en", label: "Inglés" },
+					]}
+				/>
+			</div>
 			<RadioGroup
 				defaultValue="m"
 				aria-label="Frecuencia"
@@ -376,6 +406,13 @@ export function SliderExample() {
 				defaultValue={[25, 50]}
 				aria-label="Rango"
 				label="top-floating"
+				formatValue={percent}
+			/>
+			<Slider
+				disabled
+				defaultValue={40}
+				aria-label="Desactivado"
+				label="bottom"
 				formatValue={percent}
 			/>
 		</div>
