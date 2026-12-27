@@ -275,11 +275,19 @@ export function TextEditor({
 	const [ask, setAsk] = useState<{ image: boolean; link: HTMLAnchorElement | null; selected: boolean }>();
 	const anchor = useRef<HTMLElement | null>(null);
 	const linkButton = useRef<HTMLButtonElement>(null);
-	/** The link where the cursor is. */
+	/** The link where the cursor is, or the one selected whole: the browser can put the ends just outside it. */
 	const linkAt = () => {
-		const at = saved.current?.startContainer;
-		const link = (at instanceof Element ? at : at?.parentElement)?.closest("a");
-		return link && area.current?.contains(link) ? link : null;
+		const range = saved.current;
+		const links = [...(area.current?.querySelectorAll("a") ?? [])];
+		return (
+			(range &&
+				links.find(
+					(a) =>
+						a.contains(range.startContainer) ||
+						(!range.collapsed && range.intersectsNode(a) && range.toString() === a.textContent),
+				)) ??
+			null
+		);
 	};
 	const openPanel = (image: boolean, from: HTMLElement | null) => {
 		save();
@@ -304,6 +312,8 @@ export function TextEditor({
 		closePanel(() => {
 			if (!ask?.image && (ask?.link || ask?.selected)) {
 				selectLink();
+				// Without this, Firefox puts the new link inside the old one
+				if (ask.link) exec("unlink");
 				exec("createLink", url);
 				return;
 			}
