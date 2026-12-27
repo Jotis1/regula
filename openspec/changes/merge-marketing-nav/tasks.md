@@ -1,8 +1,8 @@
 # Tareas
 
-- [ ] 1. `HeaderNav` con `panel`, `menu`, `floating` y `previewItem`, con tests
-- [ ] 2. Paneles y acciones en el menú del móvil, y sin botón cuando no hay nada dentro, con tests
-- [ ] 3. Retirar `MarketingNav`, con sus tests pasados a `HeaderNav`
-- [ ] 4. La web: ficha, ejemplos con los veinte tipos del Figma, atajos, capturas y redirección
-- [ ] 5. Changeset con la tabla de cambios
+- [x] 1. `HeaderNav` con `panel`, `menu`, `floating` y `previewItem`, con tests
+- [x] 2. Paneles y acciones en el menú del móvil, y sin botón cuando no hay nada dentro, con tests
+- [x] 3. Retirar `MarketingNav`, con sus tests pasados a `HeaderNav`
+- [x] 4. La web: ficha, los ejemplos y atajos de antes, cómo se hace cada tipo del Figma, capturas y redirección
+- [x] 5. Changeset con la tabla de cambios
 - [ ] 6. Comprobaciones del repo en verde
