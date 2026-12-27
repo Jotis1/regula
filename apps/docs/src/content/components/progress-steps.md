@@ -16,6 +16,8 @@ astroNote: "Con `onChange` necesita una función: envuélvelo en un `.tsx` y ús
 
 **Orientación.** En vertical, cada paso pone su marcador a la izquierda y su texto a la derecha, y la línea que los une va en vertical. El Figma da en móvil la versión vertical de cada tipo; aquí la elige quien lo usa (`orientation`), sin medir la pantalla. Los tipos mínimos no cambian con ella.
 
+**Poco ancho.** En horizontal, con menos de 96px por paso, `icons-centered` y `text-line` enseñan solo el texto del paso actual, a todo el ancho. Los demás siguen ahí para lectores de pantalla.
+
 **Color del texto.** El título va en `text-secondary` y el apoyo en `text-tertiary`; el actual, en `text-brand-secondary` y `text-brand-tertiary`. Con marcadores `number` o `featured`, los pendientes se atenúan a `text-quaternary`.
 
 **Movimiento.** Al avanzar, la línea se llena y entonces cambia la marca del paso. Al volver, se vacía. Un salto va paso a paso y dura siempre 300 ms, sean los pasos que sean. Con movimiento reducido cambia al instante.

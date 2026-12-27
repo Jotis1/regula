@@ -46,9 +46,10 @@ export interface BreadcrumbsProps {
 	className?: string;
 }
 
-const LIST_BASE = "m-0 flex flex-wrap list-none items-center p-0 font-body text-sm font-semibold";
+const LIST_BASE =
+	"m-0 flex flex-wrap list-none items-center p-0 font-body text-sm font-semibold wrap-anywhere";
 const LIST: Record<BreadcrumbsType, string> = {
-	text: "m-0 flex flex-wrap list-none items-center gap-2 p-0 font-body text-sm font-semibold text-quaternary [&_svg]:text-fg-quaternary",
+	text: "m-0 flex flex-wrap list-none items-center gap-2 p-0 font-body text-sm font-semibold wrap-anywhere text-quaternary [&_svg]:text-fg-quaternary",
 	"text-line": `${LIST_BASE} gap-2 pl-2 text-quaternary max-md:gap-1.5 [&_svg]:text-fg-quaternary`,
 	button: `${LIST_BASE} gap-1 text-quaternary max-md:gap-0.5 [&_svg]:text-fg-quaternary`,
 	account: `${LIST_BASE} gap-2 text-primary max-md:gap-1.5 [&_svg]:text-fg-quaternary`,

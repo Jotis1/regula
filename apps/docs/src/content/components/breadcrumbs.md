@@ -15,7 +15,7 @@ interactive: false
 - `button`: cada elemento es un botón con fondo al pasar el ratón; la página actual lleva `bg-primary_hover`.
 - `account`: elementos en `text-primary`, con `avatar` delante del texto (el logo de la empresa). Para cambiar de cuenta, el elemento lleva en `menu` un `Dropdown` con `variant="account-breadcrumb"`, que se pinta en lugar del texto.
 
-**Móvil.** El espacio entre elementos baja de 8 a 6 px (de 4 a 2 en `button`); la ruta no cambia.
+**Móvil.** El espacio entre elementos baja de 8 a 6 px (de 4 a 2 en `button`); la ruta no cambia. Un nombre largo sin espacios se parte en varias líneas.
 
 **Accesibilidad.** Va en un `<nav>` llamado "Migas de pan" (se cambia con `aria-label`), la página actual lleva `aria-current="page"` y los separadores quedan fuera del árbol accesible. Si un elemento es solo icono, su `label` sigue ahí para lectores de pantalla.
 

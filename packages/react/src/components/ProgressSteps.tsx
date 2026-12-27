@@ -201,6 +201,14 @@ const descColor = (state: State, marker: ProgressStepsMarker) =>
 			? "text-quaternary"
 			: "text-tertiary";
 
+// Steps in a row with less than 96 px each: only the text of the current one is seen, as wide as the list. Each step is a
+// container, so `100cqi` is its width; `--gap` is what there is between two. The size it says it has is for a list that
+// takes the width of what is inside.
+const STEP_BOX = "@container/step [contain-intrinsic-inline-size:8rem]";
+const ROW_WIDTH = "@max-[96px]/step:w-[calc(var(--n)*(100cqi+var(--gap))-var(--gap))]";
+const NARROW_CENTER = `${ROW_WIDTH} @max-[96px]/step:relative @max-[96px]/step:left-[calc(((var(--n)-1)/2-var(--i))*(100cqi+var(--gap)))]`;
+const NARROW_START = `${ROW_WIDTH} @max-[96px]/step:ms-[calc(var(--i)*-1*(100cqi+var(--gap)))]`;
+
 /** Botón de un paso navegable: sin borde ni fondo, con el anillo de foco del sistema. */
 const STEP_BUTTON =
 	"cursor-pointer border-0 bg-transparent p-0 text-left outline-none focus-visible:shadow-focus-ring";
@@ -243,12 +251,21 @@ export function ProgressSteps({
 
 	// El estado de cada paso, en texto solo para lectores, antes del título
 	const state = (s: State) => <span className="sr-only">{`${l[s]}: `}</span>;
+	const narrow = (s: State) =>
+		vertical || minimal
+			? undefined
+			: s !== "current"
+				? "@max-[96px]/step:sr-only"
+				: type === "text-line"
+					? NARROW_START
+					: NARROW_CENTER;
+	const row = { "--n": total, "--gap": type === "text-line" ? "16px" : "0px" } as CSSProperties;
 	const sizes = type === "icons-centered" ? (sm ? "text-xs" : "text-sm") : sm ? "text-sm" : "text-md";
 	const desc = (step: ProgressStep, s: State, i: number, style?: CSSProperties) =>
 		step.description != null ? (
 			<span
 				id={interactive ? `${uid}-d${i}` : undefined}
-				className={cx("font-normal", descColor(s, kind), interactive && sizes)}
+				className={cx("font-normal", descColor(s, kind), interactive && [sizes, narrow(s)])}
 				style={style}
 			>
 				{step.description}
@@ -256,7 +273,7 @@ export function ProgressSteps({
 		) : null;
 	// Con `onChange`, solo el título: la descripción va fuera del botón (`hit`), para que su texto visible sea su nombre
 	const text = (step: ProgressStep, s: State, i: number, align = "") => (
-		<span className={cx("flex min-w-0 flex-col", align, sizes)}>
+		<span className={cx("flex min-w-0 flex-col", align, sizes, narrow(s))}>
 			<span
 				id={interactive ? `${uid}-t${i}` : undefined}
 				className={cx("font-semibold", titleColor(s, kind))}
@@ -326,9 +343,10 @@ export function ProgressSteps({
 				aria-label={ariaLabel}
 				className={cx(
 					"m-0 flex list-none gap-4 p-0 font-body",
-					vertical ? "flex-col" : "flex-row",
+					vertical ? "flex-col" : "min-w-0 flex-row",
 					listClass,
 				)}
+				style={vertical ? undefined : row}
 			>
 				{steps.map((step, i) => {
 					const s = stateOf(i);
@@ -338,7 +356,7 @@ export function ProgressSteps({
 							key={i}
 							aria-current={s === "current" ? "step" : undefined}
 							style={{ "--i": i } as CSSProperties}
-							className={cx("flex min-w-0 flex-col gap-2", !vertical && "flex-1")}
+							className={cx("flex min-w-0 flex-col gap-2", !vertical && ["flex-1", STEP_BOX])}
 						>
 							{interactive ? state(s) : null}
 							{hit(
@@ -437,9 +455,10 @@ export function ProgressSteps({
 				aria-label={ariaLabel}
 				className={cx(
 					"m-0 flex list-none p-0 font-body",
-					vertical ? "flex-col" : "flex-row",
+					vertical ? "flex-col" : "min-w-0 flex-row",
 					listClass,
 				)}
+				style={vertical ? undefined : row}
 			>
 				{steps.map((step, i) => {
 					const s = stateOf(i);
@@ -526,7 +545,10 @@ export function ProgressSteps({
 							key={i}
 							aria-current={s === "current" ? "step" : undefined}
 							style={{ "--i": i } as CSSProperties}
-							className="relative flex min-w-0 flex-1 flex-col items-center gap-3 text-center"
+							className={cx(
+								"relative flex min-w-0 flex-1 flex-col items-center gap-3 text-center",
+								STEP_BOX,
+							)}
 						>
 							{interactive ? state(s) : null}
 							{last ? null : (
@@ -544,12 +566,12 @@ export function ProgressSteps({
 								i,
 								step,
 								s,
-								"flex flex-col items-center gap-3 text-center",
+								"flex max-w-full flex-col items-center gap-3 text-center",
 								<>
 									{mark}
 									{text(step, s, i, "items-center")}
 								</>,
-								"items-center text-center",
+								"w-full items-center text-center",
 							)}
 						</li>
 					);
