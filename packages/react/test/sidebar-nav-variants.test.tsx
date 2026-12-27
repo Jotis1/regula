@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import {
 	BarChart01,
@@ -311,16 +311,67 @@ describe("SidebarNav: tarjetas destacadas y cuenta", () => {
 });
 
 describe("SidebarNav: diseño adaptable", () => {
-	it("con responsive, una barra con el botón de menú abre y cierra la navegación", async () => {
-		render(<SidebarNav responsive brand="jotis.me" items={items} />);
+	it("con responsive, una barra con el botón de menú abre el menú a pantalla completa", async () => {
+		const { container } = render(<SidebarNav responsive brand="jotis.me" items={items} />);
+		const wide = container.querySelector("nav > .hidden");
+		expect(wide?.className).toContain("lg:flex"); // el lateral, solo desde `lg`
 		const button = screen.getByRole("button", { name: "Abrir menú" });
 		expect(button.getAttribute("aria-expanded")).toBe("false");
-		const body = document.getElementById(button.getAttribute("aria-controls") as string) as HTMLElement;
-		expect(body.className).toContain("hidden"); // en pantalla estrecha, cerrada
-		expect(body.className).toContain("lg:flex"); // y siempre visible desde `lg`
 		await userEvent.click(button);
-		expect(button.getAttribute("aria-expanded")).toBe("true");
-		expect(body.className).not.toMatch(/(^| )hidden( |$)/);
+		const menu = await screen.findByRole("dialog", { name: "Principal" });
+		expect(within(menu).getByText("jotis.me")).toBeTruthy();
+		await userEvent.click(within(menu).getByRole("button", { name: "Cerrar menú" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+		await waitFor(() => expect(document.activeElement).toBe(button));
+	});
+
+	it("the menu is the same list in the five types, and has no repeated ids", async () => {
+		for (const type of [
+			"simple",
+			"dual-tier",
+			"slim",
+			"sections-dividers",
+			"sections-subheadings",
+		] as const) {
+			const { unmount } = render(
+				<SidebarNav
+					responsive
+					type={type}
+					brand="jotis.me"
+					items={items}
+					sections={[{ title: "Uno", items }]}
+				/>,
+			);
+			await userEvent.click(screen.getByRole("button", { name: "Abrir menú" }));
+			const menu = await screen.findByRole("dialog");
+			const parent = items.find((item) => item.children?.length);
+			const row = within(menu).getByRole("button", { name: new RegExp(String(parent?.label)) });
+			expect(row.hasAttribute("aria-expanded"), type).toBe(true);
+			expect(within(menu).queryByRole("group"), type).toBeNull();
+			const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+			expect(new Set(ids).size, type).toBe(ids.length);
+			unmount();
+		}
+	});
+
+	it("defaultMenuOpen: the menu is open in its place, without a dialog", async () => {
+		render(<SidebarNav responsive defaultMenuOpen brand="jotis.me" items={items} />);
+		expect(screen.queryByRole("dialog")).toBeNull();
+		await userEvent.click(screen.getByRole("button", { name: "Cerrar menú" }));
+		expect(screen.getByRole("button", { name: "Abrir menú" })).toBeTruthy();
+	});
+
+	it("what was typed in the search field is there when the menu opens again", async () => {
+		const typed: string[] = [];
+		render(<SidebarNav responsive search onSearch={(text) => typed.push(text)} items={items} />);
+		const open = () => userEvent.click(screen.getByRole("button", { name: "Abrir menú" }));
+		await open();
+		await userEvent.type(within(await screen.findByRole("dialog")).getByLabelText("Buscar"), "a");
+		await userEvent.keyboard("{Escape}");
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+		await open();
+		const again = within(await screen.findByRole("dialog")).getByLabelText<HTMLInputElement>("Buscar");
+		expect([again.value, typed]).toEqual(["a", ["a"]]);
 	});
 
 	it("sin responsive no hay barra ni botón de menú", () => {

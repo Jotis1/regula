@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Locator, Page } from "@playwright/test";
 import { COMPONENT_GROUPS, labelOf } from "../src/lib/catalog";
-import { expect, islandOf, hydrated as islandReady, test } from "./fixtures";
+import { expect, islandOf, hydrated as islandReady, test, themeReady } from "./fixtures";
 
 /** El bloque de código (CodeSnippet) es una isla `client:visible`: sus pestañas responden después de hidratarse. */
 async function hydrated(page: Page, selector: string) {
@@ -569,10 +569,7 @@ test("/components/: el tema cambia las capturas sin recargar; las de Stream van 
 	await expect.poll(() => shown(page, "Button")).toEqual(["light"]);
 	await expect.poll(() => shown(page, "StreamAlert")).toEqual(["dark"]);
 	// El selector de tema de la cabecera: se abre y se elige Oscuro
-	// (una isla por versión de la cabecera, escritorio y móvil: se esperan las dos)
-	const themeIslands = page.locator("body > header astro-island").filter({ hasText: "Tema:" });
-	await expect(themeIslands).toHaveCount(2);
-	for (const island of await themeIslands.all()) await islandReady(island);
+	await themeReady(page);
 	await page.getByRole("button", { name: /^Tema: / }).click();
 	await page.getByRole("menuitemradio", { name: "Oscuro", exact: true }).click();
 	await expect.poll(() => shown(page, "Button")).toEqual(["dark"]);

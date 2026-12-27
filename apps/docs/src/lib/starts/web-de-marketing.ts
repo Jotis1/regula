@@ -10,9 +10,6 @@ const PREGUNTAS = [
 ];
 
 export const webDeMarketing: Record<string, Start> = {
-	MarketingNav: {
-		props: { items: "Con menús", brand: "Regula", actions: "Entrar y empezar", previewItem: "Producto" },
-	},
 	Footer: {
 		props: {
 			type: "large-04",

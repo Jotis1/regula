@@ -193,7 +193,9 @@ describe("SidebarNav", () => {
 		const button = screen.getByRole("button", { name: "Abrir menú" });
 		await userEvent.click(button);
 		expect(button.getAttribute("aria-expanded")).toBe("true");
-		await userEvent.click(screen.getByRole("link", { name: "Inicio" }));
+		const menu = await screen.findByRole("dialog", { name: "Principal" });
+		await userEvent.click(within(menu).getByRole("link", { name: "Inicio" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 		expect(button.getAttribute("aria-expanded")).toBe("false");
 	});
 
@@ -208,7 +210,7 @@ describe("SidebarNav", () => {
 });
 
 describe("HeaderNav", () => {
-	it("in the mobile menu the subsections have their badge, and their button is named after the section", async () => {
+	it("in the mobile menu a section unfolds, with the badge of its subsections and a link to its own page", async () => {
 		render(
 			<HeaderNav
 				brand="Iter"
@@ -223,9 +225,9 @@ describe("HeaderNav", () => {
 		);
 		await userEvent.click(screen.getByRole("button", { name: "Abrir menú" }));
 		const panel = await screen.findByRole("dialog");
-		await userEvent.click(within(panel).getByRole("button", { name: "Subsecciones de Proyectos" }));
+		await userEvent.click(within(panel).getByRole("button", { name: "Proyectos" }));
 		expect(within(panel).getByRole("link", { name: /Activos/ }).textContent).toBe("Activos4");
-		await userEvent.click(within(panel).getByRole("link", { name: "Proyectos" }));
+		await userEvent.click(within(panel).getByRole("link", { name: "Ir a Proyectos" }));
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 	});
 });

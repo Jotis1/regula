@@ -1,28 +1,22 @@
 ---
 // Navegación lateral (reference/docs-design/Main.dc.html y Menu.dc.html) con el `SidebarNav` del paquete: `simple`,
 // con los submenús como <details> (`disclosure="native"`), que se pintan en el servidor y se abren y se cierran sin
-// JavaScript (design D2). En el lateral lleva el árbol de la sección actual; en el menú móvil, los cuatro bloques de la
-// web. El filtro es el `search` del componente: lo hace funcionar src/lib/docnav.ts, y sin JavaScript no se ve.
+// JavaScript (design D2), y con el árbol de la sección actual. En pantallas estrechas no sale: está el menú de la cabecera
+// (SiteHeaderMobile.tsx). El filtro es el `search` del componente: lo hace funcionar src/lib/docnav.ts, y sin JavaScript no se ve.
 import { Kbd, SidebarNav } from "@jotis-me/react";
-import { type NavScope, sidebarTree } from "../nav";
+import { sidebarTree } from "../side-nav";
 
 interface Props {
 	/** Ruta de la página actual. */
 	current: string;
-	/** Distingue esta navegación de la otra de la página (el lateral y el menú móvil): el id de sus datos del filtro. */
-	idPrefix?: string;
-	/** Por defecto, el árbol de la sección en el lateral y los cuatro bloques en cualquier otra (el menú móvil). */
-	scope?: NavScope;
 }
-const { current, idPrefix = "docnav", scope = idPrefix === "docnav" ? "section" : "all" } = Astro.props;
-const { items, keywords } = sidebarTree(current, scope);
+const { items, keywords } = sidebarTree(Astro.props.current);
 // `<` fuera del JSON para que nada cierre la etiqueta <script>
 const keywordsJson = JSON.stringify(keywords).replaceAll("<", "\\u003c");
 ---
 
 <div
 	data-docnav
-	data-scope={scope}
 	class="noscript:[&>nav>*:has(input)]:hidden"
 >
 	<SidebarNav
@@ -31,12 +25,12 @@ const keywordsJson = JSON.stringify(keywords).replaceAll("<", "\\u003c");
 		search
 		items={items}
 		labels={{ nav: "Documentación", search: "Filtrar navegación" }}
-		className={scope === "section" ? "h-auto! min-h-full w-full! shadow-none!" : "h-auto! w-full! shadow-none!"}
+		className="h-auto! min-h-full w-full! shadow-none!"
 	/>
 	<p class="px-6 pb-6 text-sm text-tertiary" data-docnav-empty hidden>
 		Nada se llama así. Prueba la búsqueda global con <Kbd variant="field">Ctrl K</Kbd>, que también mira tokens e iconos.
 	</p>
-	<script is:inline type="application/json" id={`${idPrefix}-keywords`} data-docnav-keywords set:html={keywordsJson} />
+	<script is:inline type="application/json" data-docnav-keywords set:html={keywordsJson} />
 </div>
 
 <script>

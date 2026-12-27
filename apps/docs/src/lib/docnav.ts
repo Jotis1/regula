@@ -1,6 +1,5 @@
-// Filtro de la navegación lateral (SideNav.astro), en el navegador. Se activa sobre cada `[data-docnav]`: la del
-// lateral al cargar y la del menú móvil al abrirse, que hasta entonces no está en la página. El campo es el `search`
-// del `SidebarNav`, a la vista desde el primer pintado para que el menú no se mueva.
+// Filtro de la navegación lateral (SideNav.astro), en el navegador. El campo es el `search` del `SidebarNav`, a la vista
+// desde el primer pintado para que el menú no se mueva.
 import { fold } from "./fold";
 
 /** Texto extra por el que se encuentra cada enlace (`href` a texto sin tildes), de la etiqueta JSON de SideNav. */

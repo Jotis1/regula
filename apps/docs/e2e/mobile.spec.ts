@@ -1,23 +1,22 @@
-// Cabecera móvil y menú a pantalla completa (reference/docs-design/HeaderM.dc.html y MobileMenu.dc.html), con el
-// tema en tres estados (design §7 y §8).
+// The header of the site on a narrow screen and its menu, which is the one of `HeaderNav`: its four sections with what each
+// one has in its side navigation. The theme and the search stay in the bar.
 import type { Page } from "@playwright/test";
-import { expect, hydrated, searchReady, test } from "./fixtures";
+import { expect, searchReady, settled, siteHeader, test, themeReady } from "./fixtures";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
 const menuButton = (page: Page) => page.getByRole("button", { name: "Abrir menú" });
-const menu = (page: Page) => page.getByRole("dialog", { name: "jotis.me", exact: true });
+const menu = (page: Page) => page.getByRole("dialog", { name: "Secciones", exact: true });
 
 async function openMenu(page: Page) {
-	// El botón es de una isla que se hidrata en pantallas estrechas
-	await expect(page.locator("astro-island[component-url*='MobileMenu']:not([ssr])")).toHaveCount(1);
+	await themeReady(page); // the whole header is one island
 	await menuButton(page).click();
-	await expect(menu(page)).toBeVisible();
+	await settled(menu(page));
 }
 
 test("la cabecera móvil tiene marca, búsqueda, tema y menú, sin las secciones", async ({ page }) => {
 	await page.goto("/standards/color/");
-	const header = page.locator("body > header");
+	const header = siteHeader(page);
 	expect((await header.boundingBox())?.height).toBe(56);
 	await expect(header.getByRole("link", { name: "jotis.me", exact: true })).toBeVisible();
 	await expect(header.getByRole("button", { name: /Buscar en Regula/ })).toBeVisible();
@@ -43,93 +42,107 @@ test("el menú atrapa el foco, se cierra con Escape y devuelve el foco al botón
 	await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
 });
 
-test("el menú lleva los cuatro bloques de la web, plegados salvo el de la página actual", async ({
-	page,
-}) => {
+test("the menu has the four sections, and only the one of the current page is open", async ({ page }) => {
 	await page.goto("/standards/color/");
 	await openMenu(page);
-	const nav = menu(page).getByRole("navigation", { name: "Documentación" });
-	const summaries = nav.locator("summary");
-	await expect(summaries).toHaveText(["Empezar", "Componentes", "Iconos", "Normas"]);
-	const block = (label: string) =>
-		nav.locator("details").filter({ has: page.locator("summary", { hasText: label }) });
-	await expect(block("Normas")).toHaveAttribute("open", "");
-	for (const other of ["Empezar", "Componentes", "Iconos"])
-		await expect(block(other)).not.toHaveAttribute("open", "");
-	await expect(nav.getByRole("link", { name: "Color", exact: true })).toHaveAttribute(
-		"aria-current",
-		"page",
-	);
-	// Se abre otro bloque y se llega a su página
-	await block("Iconos").locator("summary").click();
-	await expect(nav.getByRole("link", { name: "Banderas", exact: true })).toBeVisible();
-	// Sin desbordar a 390 px
+	const nav = menu(page).getByRole("navigation", { name: "Secciones" });
+	await expect(nav.getByRole("button")).toHaveText(["Empezar", "Componentes", "Iconos", "Normas"]);
+	await expect(nav.getByRole("button", { expanded: true })).toHaveText(["Normas"]);
+	await expect(nav.locator("[aria-current]")).toHaveText(["Color"]);
+	// There is one search and one theme button, those of the bar
+	await expect(nav.getByRole("textbox")).toHaveCount(0);
+	await expect(menu(page).getByRole("button", { name: /Buscar en Regula/ })).toHaveCount(1);
+	await expect(menu(page).getByRole("button", { name: /^Tema/ })).toHaveCount(1);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test("el menú abre el bloque de componentes en una página de componente", async ({ page }) => {
+test("from a component to the changelog", async ({ page }) => {
 	await page.goto("/components/button/");
 	await openMenu(page);
-	const nav = menu(page).getByRole("navigation", { name: "Documentación" });
-	await expect(nav.locator("details[open] > summary")).toHaveText(["Componentes"]);
-	await expect(nav.getByRole("link", { name: "Todos los componentes", exact: true })).toBeVisible();
+	const nav = menu(page).getByRole("navigation", { name: "Secciones" });
+	await expect(nav.getByRole("button", { expanded: true })).toHaveText([/^Componentes/, /^Acciones/]);
+	await expect(nav.getByRole("link", { name: "Button", exact: true })).toBeInViewport();
+	await nav.getByRole("button", { name: "Empezar" }).click();
+	await nav.getByRole("link", { name: "Historial de cambios" }).click();
+	await expect(page).toHaveURL(/\/changelog\/$/);
 });
 
-test("el filtro del menú encuentra los grupos por los componentes que traen y navega", async ({ page }) => {
-	await page.goto("/standards/color/");
+test("from the home page to a component, and the last ones are in view when the menu opens", async ({
+	page,
+}) => {
+	await page.goto("/");
 	await openMenu(page);
-	const nav = menu(page).getByRole("navigation", { name: "Documentación" });
-	await nav.getByLabel("Filtrar navegación").fill("tabla");
-	await expect(nav.getByRole("link", { name: "Datos", exact: true })).toBeVisible();
-	await expect(nav.getByRole("link", { name: "Color", exact: true })).toBeHidden();
-	await nav.getByRole("link", { name: "Datos", exact: true }).click();
-	await expect(page).toHaveURL(/\/components\/#datos$/);
+	const nav = menu(page).getByRole("navigation", { name: "Secciones" });
+	await nav.getByRole("button", { name: "Componentes" }).click();
+	await nav.getByRole("button", { name: /^Stream/ }).click();
+	await nav.getByRole("link", { name: "Channel banner", exact: true }).click();
+	await expect(page).toHaveURL(/\/components\/channel-banner\/$/);
+	await openMenu(page);
+	await expect(nav.getByRole("link", { name: "Channel banner", exact: true })).toBeInViewport({ ratio: 1 });
 });
 
-test("la búsqueda del menú abre la búsqueda global", async ({ page }) => {
+test("the search of the bar opens with the menu open, once", async ({ page }) => {
 	await page.goto("/");
 	await searchReady(page);
 	await openMenu(page);
-	await menu(page).getByRole("button", { name: "Buscar en Regula" }).click();
-	await expect(menu(page)).toBeHidden();
-	await expect(page.getByRole("dialog", { name: "Buscar en Regula" })).toBeVisible();
+	await menu(page)
+		.getByRole("button", { name: /Buscar en Regula/ })
+		.click();
+	const search = page.getByRole("dialog", { name: "Buscar en Regula" });
+	await expect(search).toHaveCount(1);
+	await page.keyboard.press("Escape");
+	await expect(search).toHaveCount(0);
+	await page.keyboard.press("Control+K");
+	await expect(search).toHaveCount(1);
 });
 
-test("la cabecera y el menú móvil comparten la elección de tema", async ({ page }) => {
+/** Chooses a theme in the bar: the one of the page, or the one of the menu when it is open. */
+async function choose(page: Page, from: string, to: string, bar = siteHeader(page)) {
+	await themeReady(page);
+	await bar.getByRole("button", { name: `Tema: ${from}`, exact: true }).click();
+	await page.getByRole("menuitemradio", { name: to, exact: true }).click();
+	await expect(bar.getByRole("button", { name: `Tema: ${to}`, exact: true })).toBeVisible();
+}
+
+test("the theme is chosen in the bar, also with the menu open", async ({ page }) => {
 	await page.emulateMedia({ colorScheme: "light" });
 	await page.goto("/");
-	const header = page.locator("body > header");
-	// El nombre ya vale antes de hidratar: el clic tiene que esperar a la isla
-	// (la cabecera pinta una isla del tema por versión, escritorio y móvil: se esperan las dos)
-	const islands = page.locator("body > header astro-island").filter({ hasText: "Tema:" });
-	await expect(islands).toHaveCount(2);
-	for (const island of await islands.all()) await hydrated(island);
-	await header.getByRole("button", { name: "Tema: Sistema", exact: true }).click();
-	await page.getByRole("menuitemradio", { name: "Claro", exact: true }).click();
-	await expect(header.getByRole("button", { name: "Tema: Claro", exact: true })).toBeVisible();
+	await choose(page, "Sistema", "Claro");
 	await openMenu(page);
-	const theme = menu(page).getByRole("group", { name: "Tema" });
-	await expect(theme.getByRole("button", { name: "Claro" })).toHaveAttribute("aria-pressed", "true");
-
-	// Y al revés: lo que se elige en el menú móvil lo dice el botón de la cabecera
-	await theme.getByRole("button", { name: "Oscuro" }).click();
+	await choose(page, "Claro", "Oscuro", menu(page));
 	await expect(page.locator("html")).toHaveClass(/dark-mode/);
-	await expect(header.getByRole("button", { name: "Tema: Oscuro", exact: true })).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(menu(page)).toBeHidden();
+	await expect(siteHeader(page).getByRole("button", { name: "Tema: Oscuro", exact: true })).toBeVisible();
+});
+
+test("the choice made on a wide screen is there on a narrow one", async ({ page }) => {
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/");
+	await choose(page, "Sistema", "Claro");
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(siteHeader(page).getByRole("button", { name: "Tema: Claro", exact: true })).toBeVisible();
+});
+
+test("on a wide screen the menu does not load", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	const asked: string[] = [];
+	page.on("request", (r) => asked.push(r.url()));
+	await page.goto("/components/button/");
+	await searchReady(page);
+	expect(asked.filter((url) => url.includes("SiteHeaderMobile"))).toEqual([]);
 });
 
 test("«Sistema» sigue al sistema y borra la elección guardada", async ({ page }) => {
 	await page.emulateMedia({ colorScheme: "light" });
 	await page.goto("/");
-	await openMenu(page);
-	const theme = menu(page).getByRole("group", { name: "Tema" });
-	await expect(theme.getByRole("button", { name: "Sistema" })).toHaveAttribute("aria-pressed", "true");
-
-	await theme.getByRole("button", { name: "Oscuro" }).click();
+	await choose(page, "Sistema", "Oscuro");
 	await expect(page.locator("html")).toHaveClass(/dark-mode/);
 	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBe("dark");
 
 	// Con el sistema en claro, "Sistema" vuelve a claro y deja de recordar
-	await theme.getByRole("button", { name: "Sistema" }).click();
+	await choose(page, "Oscuro", "Sistema");
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
 	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBeNull();
 
@@ -143,8 +156,7 @@ test("«Sistema» sigue al sistema y borra la elección guardada", async ({ page
 test("con una elección guardada el cambio del sistema no manda", async ({ page }) => {
 	await page.emulateMedia({ colorScheme: "light" });
 	await page.goto("/");
-	await openMenu(page);
-	await menu(page).getByRole("group", { name: "Tema" }).getByRole("button", { name: "Claro" }).click();
+	await choose(page, "Sistema", "Claro");
 	await page.emulateMedia({ colorScheme: "dark" });
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
 	await page.reload();

@@ -36,7 +36,7 @@ export interface SlideoutProps {
 	 */
 	width?: number | string;
 	/**
-	 * Lado del que sale el panel: a la derecha, a la izquierda (el menú móvil de `HeaderNav`) o desde abajo, como hoja
+	 * Lado del que sale el panel: a la derecha, a la izquierda o desde abajo, como hoja
 	 * a todo el ancho con el alto de su contenido hasta el 85 % de la pantalla (`width` no se aplica).
 	 * @default "right"
 	 */

@@ -86,6 +86,7 @@ import {
 	ToggleExample,
 	VerificationCodeInputExample,
 } from "./examples/forms";
+import { HeaderNavExample } from "./examples/header-nav";
 import { HighlightExample } from "./examples/highlight";
 import {
 	CardHeaderExample,
@@ -105,7 +106,6 @@ import {
 	BlogPostCardExample,
 	FooterExample,
 	JobPostCardExample,
-	MarketingNavExample,
 	PricingCardExample,
 	SubscribeCardExample,
 	TeamMemberCardExample,
@@ -129,7 +129,6 @@ import {
 	CommandMenuExample,
 	ContextMenuExample,
 	DropdownExample,
-	HeaderNavExample,
 	PagerExample,
 	PaginationDotsExample,
 	SkipLinkExample,
@@ -246,7 +245,6 @@ export const visualExamples: Record<string, ComponentType> = {
 	ContextMenu: ContextMenuExample,
 	HeaderNav: HeaderNavExample,
 	FilterBar: FilterBarExample,
-	MarketingNav: MarketingNavExample,
 	Footer: FooterExample,
 	BlogPostCard: BlogPostCardExample,
 	SubscribeCard: SubscribeCardExample,

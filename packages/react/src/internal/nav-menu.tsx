@@ -1,14 +1,21 @@
-// Plantillas de los menús de MarketingNav (design: «paneles con plantillas exportadas»). Se exportan juntas en el
+// Plantillas de los menús de HeaderNav (design: «paneles con plantillas exportadas»). Se exportan juntas en el
 // objeto `NavMenu` (`NavMenu.Item`, `NavMenu.Section`, `NavMenu.Card`), como `SidebarCards`.
 import type { ReactNode } from "react";
 import { cx } from "./cx.js";
 import { type IconProp, iconSlot } from "./icon.js";
 import { PHOTO } from "./photo.js";
 
+// Inside the mobile menu (`data-nav-rows`, in `HeaderNav`) the items look like any other row of it (`nav-rows.tsx`): one menu,
+// one style. It is CSS and not a context because these templates also work in a server component.
+const ROW =
+	"in-data-nav-rows:items-center in-data-nav-rows:rounded-md in-data-nav-rows:px-3 in-data-nav-rows:py-2 in-data-nav-rows:text-md in-data-nav-rows:font-semibold in-data-nav-rows:text-secondary in-data-nav-rows:hover:bg-primary_hover in-data-nav-rows:hover:text-secondary_hover";
+const ROW_ICON =
+	"in-data-nav-rows:size-5 in-data-nav-rows:bg-transparent in-data-nav-rows:p-0 in-data-nav-rows:text-fg-quaternary in-data-nav-rows:shadow-none in-data-nav-rows:[&_svg]:size-5";
+
 export interface NavMenuItemProps {
 	href: string;
 	title: ReactNode;
-	/** Una o dos líneas bajo el título. */
+	/** Una o dos líneas bajo el título. En el menú móvil no salen. */
 	description?: ReactNode;
 	/** Icono de 24 en el color de la marca: un nombre del núcleo o un nodo. */
 	icon?: IconProp;
@@ -23,7 +30,7 @@ export interface NavMenuItemProps {
 }
 
 /**
- * Elemento de un menú de `MarketingNav` (Figma `_Nav menu item`): icono, título y descripción, o solo el título como
+ * Elemento de un menú de `HeaderNav` (Figma `_Nav menu item`): icono, título y descripción, o solo el título como
  * enlace corto. Es un enlace con el fondo `bg-primary_hover` al pasar.
  */
 export function NavMenuItem({
@@ -44,27 +51,37 @@ export function NavMenuItem({
 				short
 					? "px-0 py-1.5 text-md font-semibold text-tertiary hover:bg-transparent hover:text-tertiary_hover"
 					: "p-3",
+				ROW,
 				className,
 			)}
 		>
 			{icon ? (
 				iconStyle === "boxed" ? (
-					<span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-fg-secondary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]">
+					<span
+						className={cx(
+							"flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-fg-secondary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]",
+							ROW_ICON,
+						)}
+					>
 						{iconSlot(icon, 20)}
 					</span>
 				) : (
-					<span className="flex shrink-0 pt-0.5 text-fg-brand-primary">{iconSlot(icon, 24)}</span>
+					<span className={cx("flex shrink-0 pt-0.5 text-fg-brand-primary", ROW_ICON)}>
+						{iconSlot(icon, 24)}
+					</span>
 				)
 			) : null}
 			{short ? (
 				title
 			) : (
 				<span className="flex min-w-0 flex-col gap-1">
-					<span className="flex flex-wrap items-center gap-2 text-md font-semibold text-primary">
+					<span className="flex flex-wrap items-center gap-2 text-md font-semibold text-primary in-data-nav-rows:text-inherit">
 						{title}
 						{badge}
 					</span>
-					{description ? <span className="text-sm text-tertiary">{description}</span> : null}
+					{description ? (
+						<span className="text-sm text-tertiary in-data-nav-rows:hidden">{description}</span>
+					) : null}
 				</span>
 			)}
 		</a>
@@ -83,11 +100,13 @@ export interface NavMenuSectionProps {
 /** Una columna de un menú: su título y los elementos, en lista. */
 export function NavMenuSection({ title, action, children, className }: NavMenuSectionProps) {
 	return (
-		<section className={cx("flex min-w-0 flex-col gap-2 font-body", className)}>
+		<section className={cx("flex min-w-0 flex-col gap-2 font-body in-data-nav-rows:gap-0.5", className)}>
 			{title || action ? (
-				<div className="flex items-center justify-between gap-3">
+				<div className="flex items-center justify-between gap-3 in-data-nav-rows:px-3 in-data-nav-rows:py-1">
 					{title ? (
-						<h3 className="m-0 text-sm font-semibold text-brand-secondary">{title}</h3>
+						<h3 className="m-0 text-sm font-semibold text-brand-secondary in-data-nav-rows:font-medium in-data-nav-rows:text-quaternary">
+							{title}
+						</h3>
 					) : (
 						<span />
 					)}
@@ -116,7 +135,7 @@ export interface NavMenuCardProps {
 }
 
 /**
- * Tarjeta de un menú de `MarketingNav` (Figma `_Nav menu card`): una novedad, una entrada del blog o un vídeo, con su
+ * Tarjeta de un menú de `HeaderNav` (Figma `_Nav menu card`): una novedad, una entrada del blog o un vídeo, con su
  * imagen. Con `href`, el título es el enlace.
  */
 export function NavMenuCard({
@@ -168,5 +187,5 @@ export function NavMenuCard({
 	);
 }
 
-/** Las plantillas de los menús de `MarketingNav`. */
+/** Las plantillas de los menús de `HeaderNav`. */
 export const NavMenu = { Item: NavMenuItem, Section: NavMenuSection, Card: NavMenuCard };

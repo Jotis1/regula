@@ -271,7 +271,9 @@ export {
 	HeaderNav,
 	type HeaderNavItem,
 	type HeaderNavLabels,
+	type HeaderNavMenu,
 	type HeaderNavMobile,
+	type HeaderNavPanel,
 	type HeaderNavProps,
 	type HeaderNavType,
 } from "./components/HeaderNav.js";
@@ -306,15 +308,6 @@ export { Kbd, type KbdProps, type KbdVariant } from "./components/Kbd.js";
 export { LaptopMockup, type LaptopMockupProps } from "./components/LaptopMockup.js";
 export { LineChart, type LineChartProps, type LineChartRange } from "./components/LineChart.js";
 export { LinkCard, type LinkCardProps } from "./components/LinkCard.js";
-export {
-	MarketingNav,
-	type MarketingNavItem,
-	type MarketingNavLabels,
-	type MarketingNavMenu,
-	type MarketingNavPanel,
-	type MarketingNavProps,
-	type MarketingNavType,
-} from "./components/MarketingNav.js";
 export {
 	Message,
 	type MessageAction,

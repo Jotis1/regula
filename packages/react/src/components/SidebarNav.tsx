@@ -1,19 +1,25 @@
 "use client";
 
-import { ChevronDown, ChevronUp, LogOut01, Menu01, SearchLg, Star01, XClose } from "@untitledui/icons";
+import { LogOut01, SearchLg, Star01 } from "@untitledui/icons";
 import { type ReactNode, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cx } from "../internal/cx.js";
-import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
+import { type IconProp, iconSlot } from "../internal/icon.js";
+import { MobileMenu } from "../internal/mobile-menu.js";
+import { FOLD_DETAILS, FOLD_DETAILS_INNER } from "../internal/motion.js";
 import {
-	FOLD,
-	FOLD_DETAILS,
-	FOLD_DETAILS_INNER,
-	FOLD_INNER,
-	FOLD_INNER_OPEN,
-	FOLD_OPEN,
-	folded,
-} from "../internal/motion.js";
+	activeAt,
+	Disclosure,
+	EXPANDED,
+	ITEM,
+	keyOf,
+	LINK,
+	Row,
+	RowContent,
+	Rows,
+	SLIM_ITEM,
+	useOpen,
+} from "../internal/nav-rows.js";
 import { Avatar } from "./Avatar.js";
 import { AvatarLabel, type AvatarLabelProps } from "./AvatarLabel.js";
 import { Badge } from "./Badge.js";
@@ -21,7 +27,6 @@ import { Button } from "./Button.js";
 import { CloseButton } from "./CloseButton.js";
 import { Dropdown, type DropdownProps } from "./Dropdown.js";
 import { Input } from "./Input.js";
-import { Kbd } from "./Kbd.js";
 import { ProgressBar } from "./ProgressBar.js";
 import { ProgressCircle } from "./ProgressCircle.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -110,11 +115,11 @@ export interface SidebarNavProps {
 	/** Al pulsar el botón de cerrar sesión de la ficha del usuario (ampliación sobre la guía). */
 	onLogout?: () => void;
 	/**
-	 * Diseño adaptable (variantes `Mobile` del Figma): por debajo de `lg` se pinta una barra con la marca y un botón que
-	 * abre la navegación a ancho completo; el segundo panel pasa debajo del primero.
+	 * Diseño adaptable: por debajo de `lg` se pinta una barra con la marca y un botón que abre el menú a pantalla
+	 * completa, el mismo que el de `HeaderNav`. En él, todos los tipos son una lista cuyos elementos se despliegan.
 	 */
 	responsive?: boolean;
-	/** Con `responsive`: la navegación empieza abierta en pantallas estrechas (vistas previas y capturas). */
+	/** Con `responsive`: el menú empieza abierto y en su sitio, sin atrapar el foco (vistas previas y capturas). */
 	defaultMenuOpen?: boolean;
 	/**
 	 * Cómo se despliegan los elementos con `children` en `simple`, `sections-dividers` y `sections-subheadings`:
@@ -128,150 +133,6 @@ export interface SidebarNavProps {
 	labels?: Partial<SidebarNavLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
-}
-
-const ITEM =
-	"flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-md font-semibold text-secondary no-underline [&_svg]:text-fg-quaternary";
-const LINK =
-	"cursor-pointer transition-colors duration-100 hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none aria-[current=page]:bg-secondary_hover aria-[current=page]:text-secondary_hover aria-[current=page]:[&_svg]:text-fg-tertiary";
-const CURRENT =
-	"aria-[current=page]:bg-secondary_hover aria-[current=page]:text-secondary_hover aria-[current=page]:[&_svg]:text-fg-tertiary";
-const EXPANDED =
-	"aria-expanded:bg-secondary_hover aria-expanded:text-secondary_hover aria-expanded:[&_svg]:text-fg-tertiary";
-const SLIM_ITEM = "size-10 justify-center gap-0 p-2";
-
-type Leaf = Omit<SidebarNavItem, "children" | "defaultOpen">;
-/** Where the current page is in an item: itself, the position of a child, or nowhere. */
-const activeAt = (item: SidebarNavItem) => {
-	if (item.active) return "self";
-	const at = item.children?.findIndex((child) => child.active) ?? -1;
-	return at < 0 ? undefined : at;
-};
-/** The items can change while the person searches: their position does not identify them. */
-const keyOf = (item: SidebarNavItem, i: number) =>
-	typeof item.label === "string" ? `${item.href ?? ""} ${item.label}` : i;
-
-/** If the submenu of an item is open. It opens when the current page comes to be inside, and never closes by itself. */
-function useOpen(item: SidebarNavItem) {
-	const at = activeAt(item);
-	const [open, setOpen] = useState(item.defaultOpen ?? at !== undefined);
-	const [was, setWas] = useState(at);
-	if (at !== was) {
-		setWas(at);
-		if (at !== undefined) setOpen(true);
-	}
-	return [open, setOpen] as const;
-}
-
-/** Lo que va dentro de una fila: icono, nombre y lo de la derecha. Con `slim`, el nombre solo para lectores. */
-function RowContent({
-	item,
-	slim,
-	chevron,
-}: {
-	item: Leaf;
-	slim?: boolean;
-	/** `turning` es el del modo nativo: abajo, y gira con el `details[open]` que lo contiene. */
-	chevron?: "down" | "up" | "turning";
-}) {
-	if (slim) {
-		return (
-			<>
-				{item.icon ? iconSlot(item.icon, 24) : null}
-				<span className="sr-only">{item.label}</span>
-			</>
-		);
-	}
-	// El primero de lo que va a la derecha empuja al resto con `ml-auto`
-	let pushed = false;
-	const push = () => {
-		const c = pushed ? undefined : "ml-auto";
-		pushed = true;
-		return c;
-	};
-	return (
-		<>
-			{item.icon ? iconSlot(item.icon, 20) : null}
-			{item.label}
-			{item.badge != null ? (
-				<Badge size="sm" color="gray" className={push()}>
-					{item.badge}
-				</Badge>
-			) : null}
-			{item.shortcut ? <Kbd className={push()}>{item.shortcut}</Kbd> : null}
-			{item.trailing ? <span className={cx("flex shrink-0", push())}>{item.trailing}</span> : null}
-			{chevron ? (
-				<DynIcon
-					icon={chevron === "up" ? ChevronUp : ChevronDown}
-					size={20}
-					className={cx(
-						push(),
-						chevron === "turning" &&
-							"transition-transform duration-100 group-open/disclosure:rotate-180 motion-reduce:transition-none",
-					)}
-				/>
-			) : null}
-		</>
-	);
-}
-
-/** Un elemento sin submenú: enlace con `href`, texto sin él. En `slim` lleva tooltip con su nombre. */
-function Row({ item, slim }: { item: Leaf; slim?: boolean }) {
-	const content = <RowContent item={item} slim={slim} />;
-	const row = item.href ? (
-		<a
-			href={item.href}
-			aria-current={item.active ? "page" : undefined}
-			className={cx(ITEM, LINK, slim && SLIM_ITEM)}
-		>
-			{content}
-		</a>
-	) : (
-		<span
-			aria-current={item.active ? "page" : undefined}
-			className={cx(ITEM, CURRENT, slim && SLIM_ITEM)}
-		>
-			{content}
-		</span>
-	);
-	return slim ? (
-		<Tooltip title={item.label} placement="right">
-			{row}
-		</Tooltip>
-	) : (
-		row
-	);
-}
-
-/** Elemento con submenú desplegable bajo él (`simple` y los de secciones). */
-function Disclosure({ item }: { item: SidebarNavItem }) {
-	const [open, setOpen] = useOpen(item);
-	const id = useId();
-	return (
-		<>
-			<button
-				type="button"
-				aria-expanded={open}
-				aria-controls={id}
-				onClick={() => setOpen((o) => !o)}
-				className={cx(ITEM, LINK, "aria-expanded:[&_svg]:text-fg-tertiary")}
-			>
-				<RowContent item={item} chevron={open ? "up" : "down"} />
-			</button>
-			<div id={id} {...folded(open)} className={cx(FOLD, open && FOLD_OPEN)}>
-				<div className={cx(FOLD_INNER, open && FOLD_INNER_OPEN)}>
-					<ul className="m-0 flex list-none flex-col gap-0.5 p-0 pt-0.5 pl-8">
-						{item.children?.map((child, i) => (
-							// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
-							<li key={i}>
-								<Row item={child} />
-							</li>
-						))}
-					</ul>
-				</div>
-			</div>
-		</>
-	);
 }
 
 /**
@@ -421,7 +282,6 @@ export function SidebarNav({
 	}
 	const [searching, setSearching] = useState(false);
 	const field = useRef<HTMLInputElement>(null);
-	const [menuOpen, setMenuOpen] = useState(defaultMenuOpen ?? false);
 	const panelId = useId();
 	const bodyId = useId();
 	const tier = tiered
@@ -429,7 +289,9 @@ export function SidebarNav({
 		: undefined;
 	const parent = tiered ? parents.find(({ key }) => key === openKey)?.item : undefined;
 
-	const list =
+	const [query, setQuery] = useState("");
+	/** The list, as each type has it. In the mobile menu all are the same: rows that unfold, one under another. */
+	const listOf = (mobile?: boolean) =>
 		sectioned && sections ? (
 			<div
 				className={cx(
@@ -438,7 +300,7 @@ export function SidebarNav({
 				)}
 			>
 				{sections.map((section, i) => {
-					const headingId = `${bodyId}-s${i}`;
+					const headingId = `${bodyId}-${mobile ? "m" : "s"}${i}`;
 					return (
 						// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
 						<div key={i} className="flex flex-col gap-1">
@@ -452,7 +314,7 @@ export function SidebarNav({
 							) : null}
 							<NavList
 								items={section.items}
-								native={native}
+								native={native && !mobile}
 								labelledBy={section.title ? headingId : undefined}
 							/>
 						</div>
@@ -460,31 +322,37 @@ export function SidebarNav({
 				})}
 			</div>
 		) : (
-			<NavList items={items} slim={slim} native={native} tiered={tier} />
+			<NavList
+				items={items}
+				slim={slim && !mobile}
+				native={native && !mobile}
+				tiered={mobile ? undefined : tier}
+			/>
 		);
 
 	const logout = onLogout ? (
 		<Button hierarchy="tertiary" size="sm" iconOnly={LogOut01} label={t.logout} onClick={onLogout} />
 	) : null;
-	const accountBlock = account ? (
-		<Dropdown
-			{...account}
-			variant={slim ? "account-avatar" : "account-card-md"}
-			label={account.label ?? t.nav}
-		/>
-	) : user ? (
-		slim ? (
-			<div className="flex flex-col items-center gap-2">
-				<SlimUser user={user} />
-				{logout}
-			</div>
-		) : (
-			<div className="flex items-center justify-between gap-2 px-2 pt-6 shadow-[inset_0_1px_0_var(--border-secondary)]">
-				<AvatarLabel size="md" status="online" {...user} />
-				{logout}
-			</div>
-		)
-	) : null;
+	const accountOf = (narrow: boolean) =>
+		account ? (
+			<Dropdown
+				{...account}
+				variant={narrow ? "account-avatar" : "account-card-md"}
+				label={account.label ?? t.nav}
+			/>
+		) : user ? (
+			narrow ? (
+				<div className="flex flex-col items-center gap-2">
+					<SlimUser user={user} />
+					{logout}
+				</div>
+			) : (
+				<div className="flex items-center justify-between gap-2 px-2 pt-6 shadow-[inset_0_1px_0_var(--border-secondary)]">
+					<AvatarLabel size="md" status="online" {...user} />
+					{logout}
+				</div>
+			)
+		) : null;
 
 	const brandBlock = brand ? (
 		slim ? (
@@ -496,7 +364,6 @@ export function SidebarNav({
 				className={cx(
 					"flex flex-none items-center gap-2 px-2 font-display text-lg font-bold text-primary",
 					type === "sections-subheadings" && search && "justify-between pr-0",
-					responsive && "max-lg:hidden",
 				)}
 			>
 				{type === "sections-subheadings" && search ? (
@@ -522,27 +389,32 @@ export function SidebarNav({
 	) : null;
 
 	const behindButton = type === "sections-subheadings";
+	const searchField = (mobile?: boolean) => (
+		<Input
+			ref={mobile ? undefined : field}
+			size="md"
+			icon={SearchLg}
+			placeholder={t.search}
+			aria-label={t.search}
+			// The menu paints it again each time it opens: with what was typed, which the app keeps filtering by
+			defaultValue={mobile ? query : undefined}
+			onChange={(e) => {
+				setQuery(e.target.value);
+				onSearch?.(e.target.value);
+			}}
+			className="flex-none"
+		/>
+	);
 	const tierOne = (
 		<>
 			{brandBlock}
-			{search && !slim && (!behindButton || searching || responsive) ? (
-				<Input
-					ref={field}
-					size="md"
-					icon={SearchLg}
-					placeholder={t.search}
-					aria-label={t.search}
-					onChange={(e) => onSearch?.(e.target.value)}
-					// Below `lg` there is no brand row, and so no button to show it
-					className={cx("flex-none", behindButton && !searching && "lg:hidden")}
-				/>
-			) : null}
+			{search && !slim && (!behindButton || searching) ? searchField() : null}
 			{/* What does not fit scrolls here; the margin leaves room for the focus ring */}
-			<div className="-m-1 min-h-24 overflow-y-auto p-1">{list}</div>
+			<div className="-m-1 min-h-24 overflow-y-auto p-1">{listOf()}</div>
 			<div className={cx("mt-auto flex flex-none flex-col gap-6", slim && "items-center gap-4")}>
 				{footerItems ? <NavList items={footerItems} slim={slim} native={native} /> : null}
 				{featured && !slim ? featured : null}
-				{accountBlock}
+				{accountOf(slim)}
 			</div>
 		</>
 	);
@@ -554,10 +426,7 @@ export function SidebarNav({
 			role="group"
 			aria-label={typeof parent?.label === "string" ? parent.label : undefined}
 			hidden={!parent}
-			className={cx(
-				"flex flex-col gap-1 overflow-y-auto bg-primary px-4 py-6 shadow-[inset_1px_0_0_var(--border-secondary)]",
-				responsive ? "w-full lg:w-64" : "w-64",
-			)}
+			className="flex w-64 flex-col gap-1 overflow-y-auto bg-primary px-4 py-6 shadow-[inset_1px_0_0_var(--border-secondary)]"
 		>
 			{slim && parent ? (
 				<h2 className="m-0 px-3 pb-1 text-md font-semibold text-brand-secondary">{parent.label}</h2>
@@ -573,9 +442,6 @@ export function SidebarNav({
 			: "w-[296px] px-4",
 		sectioned && "rounded-2xl shadow-[inset_0_0_0_1px_var(--border-secondary)]",
 		type === "simple" && "shadow-[inset_-1px_0_0_var(--border-secondary)]",
-		responsive && !slim && "max-lg:w-full",
-		// The second panel goes below, so both scroll together
-		responsive && tiered && "max-lg:h-auto max-lg:flex-none",
 	);
 
 	if (!tiered && !responsive) {
@@ -602,33 +468,26 @@ export function SidebarNav({
 			className={cx("flex h-full font-body", responsive ? "max-lg:flex-col" : null, className)}
 		>
 			{responsive ? (
-				<div className="flex h-14 shrink-0 items-center justify-between bg-primary px-4 shadow-[inset_0_-1px_0_var(--border-secondary)] lg:hidden">
-					<div className="flex items-center gap-2 font-display text-lg font-bold text-primary">
-						{brand}
-					</div>
-					<Button
-						hierarchy="tertiary"
-						iconOnly={menuOpen ? XClose : Menu01}
-						label={t.menu}
-						aria-expanded={menuOpen}
-						aria-controls={bodyId}
-						onClick={() => setMenuOpen((o) => !o)}
-					/>
-				</div>
+				<MobileMenu
+					brand={brand}
+					label={t.nav}
+					openLabel={t.menu}
+					inline={defaultMenuOpen}
+					className="lg:hidden"
+					barClassName="bg-primary shadow-[inset_0_-1px_0_var(--border-secondary)]"
+				>
+					{search && !slim ? searchField(true) : null}
+					<div>{listOf(true)}</div>
+					{footerItems || (featured && !slim) || account || user ? (
+						<div className="mt-auto flex flex-col gap-6">
+							{footerItems ? <Rows items={footerItems} /> : null}
+							{featured && !slim ? featured : null}
+							{accountOf(false)}
+						</div>
+					) : null}
+				</MobileMenu>
 			) : null}
-			{/* biome-ignore lint/a11y/noStaticElementInteractions: it only hears the links inside, which the keyboard also presses */}
-			{/* biome-ignore lint/a11y/useKeyWithClickEvents: it only hears the links inside, which the keyboard also presses */}
-			<div
-				id={bodyId}
-				onClick={(e) => {
-					if ((e.target as Element).closest("a[href]")) setMenuOpen(false);
-				}}
-				className={cx(
-					"min-h-0 flex-1 lg:flex",
-					responsive ? (menuOpen ? "flex flex-col" : "hidden") : "flex",
-					responsive && "max-lg:overflow-y-auto",
-				)}
-			>
+			<div className={cx("min-h-0 flex-1", responsive ? "hidden lg:flex" : "flex")}>
 				<div className={tierOneClass}>{tierOne}</div>
 				{panel}
 			</div>

@@ -144,8 +144,7 @@ describe("catálogo de secciones", () => {
 		});
 		expect(neighborsOf("AppStoreBadge").next).toBe("Input");
 		// El último de Componentes no salta a Stream, ni el primero de Stream vuelve a Componentes
-		expect(neighborsOf("ScaledPreview").next).toBe("MarketingNav");
-		expect(neighborsOf("MarketingNav").next).toBe("Footer");
+		expect(neighborsOf("ScaledPreview").next).toBe("Footer");
 		expect(neighborsOf("JobPostCard").next).toBeUndefined();
 		expect(neighborsOf("StreamAlert")).toMatchObject({ prev: undefined, next: "StreamEvents" });
 		expect(neighborsOf("StreamAlert").related).toHaveLength(15);

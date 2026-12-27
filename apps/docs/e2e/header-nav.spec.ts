@@ -1,7 +1,7 @@
-// HeaderNav a 1440px (la cabecera de escritorio, con su segunda fila) y a 390px (la fila móvil y su panel): una sola
+// HeaderNav a 1440px (la cabecera de escritorio, con su segunda fila) y a 390px (la barra y su menú): una sola
 // versión a la vista en cada ancho, sin desplazamiento horizontal de la cabecera. La CSS elige por el ancho de la propia cabecera.
 import type { Page } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import { expect, settled, test } from "./fixtures";
 
 const open = async (page: Page, width: number) => {
 	await page.setViewportSize({ width, height: 900 });
@@ -34,8 +34,8 @@ test("a 390px la cabecera es una fila con la marca y el botón de menú, y el pa
 	page,
 }) => {
 	await open(page, 390);
-	// La última cabecera del ejemplo es la móvil: una caja de 375px
-	const header = page.locator("header").last();
+	// La sexta cabecera del ejemplo es la móvil: una caja de 375px
+	const header = page.locator("header").nth(5);
 	const menu = header.getByRole("button", { name: "Abrir menú" });
 	await expect(menu).toBeVisible();
 	await expect(header.getByRole("navigation", { name: "Principal" })).toBeHidden();
@@ -43,10 +43,8 @@ test("a 390px la cabecera es una fila con la marca y el botón de menú, y el pa
 
 	await menu.click();
 	const panel = page.getByRole("dialog");
-	await expect(panel).toBeVisible();
-	const box = (await panel.boundingBox()) as { x: number; width: number };
-	expect(box.x).toBe(0); // sale desde la izquierda
-	expect(box.width).toBeLessThanOrEqual(296);
+	await settled(panel);
+	expect((await panel.boundingBox())?.width).toBe(390); // the whole screen
 	const section = panel.getByRole("button", { name: /Proyectos/ });
 	await expect(section).toHaveAttribute("aria-expanded", "false");
 	await section.click();

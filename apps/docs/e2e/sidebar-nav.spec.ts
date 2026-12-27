@@ -1,7 +1,7 @@
 // SidebarNav en Chromium real: los submenús se abren con el teclado, el estrecho enseña el nombre en un tooltip y abre
 // su segundo panel, la tarjeta de cuenta cambia de cuenta y el menú de la barra adaptable abre la navegación.
 import type { Page } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import { expect, settled, test } from "./fixtures";
 
 test.use({ viewport: { width: 800, height: 900 } });
 
@@ -85,8 +85,10 @@ test("adaptable: el botón de menú abre y cierra la navegación en pantalla est
 	await expect(open).toHaveAttribute("aria-expanded", "false");
 	await expect(bar.getByRole("link", { name: "Documentos" })).toBeHidden();
 	await open.click();
-	await expect(open).toHaveAttribute("aria-expanded", "true");
-	await expect(bar.getByRole("link", { name: "Documentos" })).toBeVisible();
-	await open.click();
-	await expect(bar.getByRole("link", { name: "Documentos" })).toBeHidden();
+	const menu = page.getByRole("dialog", { name: "Principal" });
+	await settled(menu);
+	await expect(menu.getByRole("link", { name: "Documentos" })).toBeVisible();
+	await menu.getByRole("button", { name: "Cerrar menú" }).click();
+	await expect(menu).toHaveCount(0);
+	await expect(open).toBeFocused();
 });

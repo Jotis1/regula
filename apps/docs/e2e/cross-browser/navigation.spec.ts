@@ -141,14 +141,14 @@ test("nine sections: they scroll inside the row and the button of the right stay
 	expect(await sideways(page)).toBe(0);
 });
 
-test("on a phone, a section with subsections is a link with its own button", async ({ page }) => {
+test("on a phone, a section with subsections unfolds, and its page is in the list", async ({ page }) => {
 	await open(page, 390);
 	await page.getByRole("button", { name: "Abrir menú" }).first().click();
 	const panel = page.getByRole("dialog");
 	await settled(panel);
-	await panel.getByRole("button", { name: "Subsecciones de Proyectos" }).click();
+	await panel.getByRole("button", { name: "Proyectos" }).click();
 	await expect(panel.getByRole("link", { name: "Activos" })).toBeVisible();
-	await panel.getByRole("link", { name: "Proyectos" }).click();
+	await panel.getByRole("link", { name: "Ir a Proyectos" }).click();
 	await expect(page).toHaveURL(/#proyectos$/);
 	await expect(panel).toBeHidden();
 });
@@ -158,8 +158,12 @@ for (const width of [390, 1040])
 		page,
 	}) => {
 		await open(page, width);
-		const nav = page.getByTestId("sidebar");
-		if (width < 1024) await nav.getByRole("button", { name: "Abrir menú" }).click();
+		let nav = page.getByTestId("sidebar");
+		if (width < 1024) {
+			await nav.getByRole("button", { name: "Abrir menú" }).click();
+			nav = page.getByRole("dialog");
+			await settled(nav);
+		}
 		const last = nav.getByRole("link", { name: "Elemento 18" });
 		await last.scrollIntoViewIfNeeded();
 		const whole = await box(nav);

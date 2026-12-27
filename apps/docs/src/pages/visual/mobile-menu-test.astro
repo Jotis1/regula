@@ -1,0 +1,19 @@
+---
+// Test page of the mobile menu of HeaderNav and SidebarNav, for e2e/cross-browser/mobile-menu.spec.ts: `?which=` says which one.
+// Out of the navigation and of the captures.
+import { MobileMenuTest } from "../../features/visual/MobileMenuTest";
+import "../../styles/global.css";
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Menú móvil - prueba</title>
+	</head>
+	<body class="m-0">
+		<MobileMenuTest client:only="react" />
+	</body>
+</html>

@@ -24,13 +24,13 @@ astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=
 
 **Página actual.** Un grupo se abre cuando la página actual pasa a estar dentro, y ninguno se cierra solo. En `dual-tier` y `slim`, el segundo panel cambia al de la página actual.
 
-**Más larga que la pantalla.** Dale un alto a su contenedor (`h-dvh`, por ejemplo). La lista se desplaza por dentro, y la marca y la cuenta siguen a la vista. Con `responsive` y dos paneles, en pantallas estrechas se desplaza todo junto.
+**Más larga que la pantalla.** Dale un alto a su contenedor (`h-dvh`, por ejemplo). La lista se desplaza por dentro, y la marca y la cuenta siguen a la vista.
 
 **Tarjetas destacadas.** `featured` recibe un nodo. `SidebarCards` trae tres plantillas: `Progress` (barra o `variant="circle"`), `Upgrade` (icono, etiqueta, texto y botón principal) y `Notice` (imagen o icono, texto, un hueco libre y botones). Con `Notice` se hacen las otras ocho del Figma (imagen, cookies, referidos, soporte, evento, mensaje, proyectos, prueba gratuita y QR); la vista previa las enseña todas. `onClose` pinta la X; `outline` la pasa a tarjeta blanca con filo.
 
 **Cuenta.** `account` pinta `Dropdown` con `variant="account-card-md"`: la tarjeta con la cuenta elegida, el menú y la lista para cambiar de cuenta. Sin él, `user` pinta la ficha sencilla (el `Simple` del Figma), con el botón de cerrar sesión solo si pasas `onLogout`.
 
-**Diseño adaptable.** Con `responsive`, por debajo de `lg` se pinta una barra de 56 px con la marca y un botón de menú que abre la navegación a ancho completo (`defaultMenuOpen` la deja abierta) y se cierra al elegir un enlace; el segundo panel pasa debajo del primero. Sin `responsive`, el ancho es el fijo de siempre.
+**Diseño adaptable.** Con `responsive`, por debajo de `lg` se pinta una barra de 56 px con la marca y un botón de menú. El menú es el mismo de `HeaderNav`: cubre la pantalla bajo la barra, atrapa el foco y se cierra con la X, con Escape o al elegir un enlace. Los cinco tipos se ven ahí igual, como una lista que se despliega. `defaultMenuOpen` lo deja abierto en su sitio, para vistas previas. Sin `responsive`, el ancho es el fijo de siempre. Si la página ya tiene un `HeaderNav`, no uses `responsive`: pon estos elementos en `children` de su sección.
 
 **Visual.** Ítems `text-md-semibold` en `text-secondary`, icono de 20 px en `fg-quaternary` (24 px en `slim`, donde va solo). El Figma lleva 24 px en todos: aquí manda `ICN-002`; activo `bg-secondary_hover`. Fondo `bg-primary` y línea derecha `border-secondary`; los tipos de secciones y `slim` van en tarjeta con filo y `rounded-2xl`.
 
@@ -42,6 +42,6 @@ astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=
 - No hay atajo `⌘K` en el buscador; los atajos (`shortcut`) solo se muestran, no registran nada.
 - La imagen de la tarjeta destacada con imagen es un hueco (`media`): el Figma enseña un vídeo.
 
-**Ampliaciones sobre la guía.** `onLogout` se llama al pulsar el botón de cerrar sesión de la ficha del usuario (en la guía no hacía nada) y `labels` cambia "Principal", "Buscar", "Cerrar sesión" y "Abrir menú".
+**Ampliaciones sobre la guía.** `onLogout` se llama al pulsar el botón de cerrar sesión de la ficha del usuario (en la guía no hacía nada) y `labels` cambia "Principal", "Buscar", "Cerrar sesión", "Abrir menú" y "Cerrar menú".
 
 **Movimiento.** Los submenús se despliegan y se pliegan en 260 ms, con `script` y con `native`. El que ya está abierto al cargar no se mueve.

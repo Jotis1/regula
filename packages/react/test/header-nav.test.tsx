@@ -228,13 +228,14 @@ describe("HeaderNav (menú móvil)", () => {
 		);
 	const openButton = () => screen.getByRole("button", { name: "Abrir menú" });
 
-	it("el botón de menú abre un panel desde la izquierda con el buscador, la navegación y el pie", async () => {
+	it("el botón de menú abre un menú a pantalla completa con el buscador, la navegación y el pie", async () => {
 		renderMobile();
 		expect(screen.queryByRole("dialog")).toBeNull();
 		await userEvent.click(openButton());
 		const panel = await screen.findByRole("dialog");
-		expect(panel.closest("[class*=justify-start]")).not.toBeNull();
-		expect(panel.closest("[class*=justify-end]")).toBeNull();
+		expect(within(panel).getByRole("button", { name: "Cerrar menú" }).getAttribute("aria-expanded")).toBe(
+			"true",
+		);
 		expect(within(panel).getByLabelText("Buscar")).toBeTruthy();
 		const nav = within(panel).getByRole("navigation", { name: "Principal" });
 		expect(
@@ -271,28 +272,107 @@ describe("HeaderNav (menú móvil)", () => {
 		await waitFor(() => expect(document.activeElement).toBe(button));
 	});
 
-	it("una sección con subsecciones es un enlace y, al lado, un botón aria-expanded que despliega su lista", async () => {
+	it("a section unfolds wherever it is pressed, and its page is in its list", async () => {
 		renderMobile();
 		await userEvent.click(openButton());
 		const panel = await screen.findByRole("dialog");
-		expect(
-			within(panel)
-				.getByRole("link", { name: /Proyectos/ })
-				.getAttribute("href"),
-		).toBeTruthy();
-		const projects = within(panel).getByRole("button", { name: "Subsecciones de Proyectos" });
+		const links = (list: HTMLElement) =>
+			within(list)
+				.getAllByRole("link", { hidden: true })
+				.map((a) => [a.textContent, a.getAttribute("href"), a.getAttribute("aria-current")]);
+		const listOf = (button: HTMLElement) =>
+			document.getElementById(button.getAttribute("aria-controls") as string) as HTMLElement;
+		const projects = within(panel).getByRole("button", { name: /Proyectos/ });
 		expect(projects.getAttribute("aria-expanded")).toBe("false");
-		const list = document.getElementById(projects.getAttribute("aria-controls") as string) as HTMLElement;
-		expect(list.hidden).toBe(true);
+		expect(listOf(projects).hasAttribute("inert")).toBe(true);
 		await userEvent.click(projects);
 		expect(projects.getAttribute("aria-expanded")).toBe("true");
-		expect(list.hidden).toBe(false);
-		expect(within(list).getByRole("link", { name: "Todos" })).toBeTruthy();
-		await userEvent.click(projects);
-		expect(projects.getAttribute("aria-expanded")).toBe("false");
-		// La sección actual parte desplegada
+		expect(listOf(projects).hasAttribute("inert")).toBe(false);
+		// None of its links goes to its page: the menu adds it
+		expect(links(listOf(projects))).toEqual([
+			["Ir a Proyectos", "/proyectos/", null],
+			["Todos", "/p/", null],
+		]);
+		// The current section starts open, already has its page and only that is marked
 		const current = within(panel).getByRole("button", { name: /Panel/ });
 		expect(current.getAttribute("aria-expanded")).toBe("true");
+		expect(current.hasAttribute("aria-current")).toBe(false);
+		expect(links(listOf(current))).toEqual([
+			["Resumen", "/panel/", "page"],
+			["Avisos2", "/panel/avisos/", null],
+			["Analítica", "/panel/analitica/", null],
+		]);
+	});
+
+	it("three levels: opens the section and the group of the current page, and nothing else", async () => {
+		render(
+			<HeaderNav
+				brand={brand}
+				items={[
+					{
+						label: "Componentes",
+						current: true,
+						children: [
+							{ label: "Todos los componentes", href: "/c/" },
+							{
+								label: "Acciones",
+								children: [{ label: "Button", href: "/c/button/", current: true }],
+							},
+							{ label: "Datos", children: [{ label: "Table", href: "/c/table/" }] },
+						],
+					},
+					{ label: "Normas", children: [{ label: "Color", href: "/n/color/" }] },
+				]}
+			/>,
+		);
+		// On a wide screen, a section without a page goes to the first one inside
+		const nav = screen.getByRole("navigation", { name: "Principal" });
+		expect(
+			within(nav)
+				.getAllByRole("link")
+				.map((a) => a.getAttribute("href")),
+		).toEqual(["/c/", "/n/color/"]);
+		await userEvent.click(openButton());
+		const panel = await screen.findByRole("dialog");
+		const open = within(panel)
+			.getAllByRole("button", { expanded: true })
+			.map((b) => b.textContent);
+		expect(open).toEqual(["Cerrar menú", "Componentes", "Acciones"]);
+		expect(within(panel).getByRole("link", { name: "Button" }).getAttribute("aria-current")).toBe("page");
+		expect(within(panel).getByRole("link", { name: "Todos los componentes" })).toBeTruthy();
+	});
+
+	it("mobile.section goes under the others, open, and only in the menu", async () => {
+		render(
+			<HeaderNav
+				brand={brand}
+				items={[{ label: "Inicio", href: "/" }]}
+				mobile={{
+					section: {
+						label: "Ajustes",
+						children: [{ label: "Perfil", href: "/perfil/", current: true }],
+					},
+				}}
+			/>,
+		);
+		expect(screen.queryByText("Ajustes")).toBeNull();
+		await userEvent.click(openButton());
+		const panel = await screen.findByRole("dialog");
+		expect(within(panel).getByRole("button", { name: "Ajustes" }).getAttribute("aria-expanded")).toBe(
+			"true",
+		);
+		expect(
+			within(panel)
+				.getAllByRole("link")
+				.map((a) => a.textContent),
+		).toEqual(["Inicio", "Perfil"]);
+	});
+
+	it("without anything to show there is no menu button; with only the account there is", () => {
+		const { rerender } = render(<HeaderNav brand={brand} items={[]} />);
+		expect(screen.queryByRole("button", { name: "Abrir menú" })).toBeNull();
+		rerender(<HeaderNav brand={brand} items={[]} account={account} />);
+		expect(openButton()).toBeTruthy();
 	});
 
 	it("elegir un enlace del panel lo cierra", async () => {
