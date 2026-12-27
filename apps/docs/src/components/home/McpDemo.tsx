@@ -22,6 +22,13 @@ interface Changes {
 
 /** The first line of a Markdown text, without its marks. */
 const plain = (text: string) => (text.split("\n")[0] ?? "").replace(/`|\*\*/g, "");
+/** The first sentence of a change, short enough for the console to be as tall with any version. */
+export function brief(text: string): string {
+	const sentence = plain(text)
+		.replace(/^Cambio que rompe: /, "")
+		.replace(/([.:])\s.*$/, "$1");
+	return sentence.length > 90 ? `${sentence.slice(0, 90).replace(/[\s,;:]+\S*$/, "")}…` : sentence;
+}
 const name = (output: string): TerminalItem => ({ output: `  ${output}`, highlight: true });
 const said = (output: string): TerminalItem => ({ output: `  ${output}` });
 
@@ -95,7 +102,7 @@ function casesOf({ component, standard, version }: HomeAnswers): Case[] {
 					.flatMap((v) => v.changes)
 					.sort((a, b) => Number(b.breaking) - Number(a.breaking))
 					.slice(0, 3)
-					.map((c) => said(plain(c.text))),
+					.map((c) => said(brief(c.text))),
 			],
 			does: breaks
 				? `La ${changes.breaking.join(" y la ")} cambia algo que usas. Lo adapto y después subo la versión.`
