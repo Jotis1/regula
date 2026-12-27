@@ -24,7 +24,6 @@ export const CONTRAST_EXCEPTIONS: readonly ContrastException[] = [
 		on: "ground",
 		how: "Queda por debajo del 3:1 para bordes de control, así que **todo input lleva etiqueta visible**.",
 	},
-	{ name: "text-placeholder", on: "ground", how: "Baja a 4,2:1 en oscuro." },
 ];
 
 /** Contraste de una excepción en un tema, como `2,9:1` (o `—` si el valor no es un color que se pueda medir). */

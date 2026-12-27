@@ -1,58 +1,8 @@
 @import "tailwindcss";
 @import "@jotis-me/react/styles.css";
 
-/* Texto largo de la web: solo tokens de la guía. Los ejemplos vivos van en `.not-prose` y no heredan nada de aquí */
+/* Samples of the tables of tokens. Long text is the package's `prose` */
 @layer components {
-	.prose {
-		@apply text-md text-tertiary;
-	}
-	.prose h1:not(.not-prose *) {
-		@apply font-display text-display-sm font-semibold text-primary;
-	}
-	.prose .lead:not(.not-prose *) {
-		@apply mt-2 text-lg text-tertiary;
-	}
-	.prose h2:not(.not-prose *) {
-		@apply mt-12 mb-4 font-display text-display-xs font-semibold text-primary;
-	}
-	.prose h3:not(.not-prose *) {
-		@apply mt-8 mb-3 text-lg font-semibold text-primary;
-	}
-	.prose p:not(.not-prose *),
-	.prose ul:not(.not-prose *),
-	.prose ol:not(.not-prose *),
-	/* El texto corrido no pasa de 720px; las tablas (`Table`) y el código (`CodeSnippet`) pueden ocupar más */
-	.prose > p:not(.not-prose *),
-	.prose > ul:not(.not-prose *),
-	.prose > ol:not(.not-prose *),
-	.prose > h2:not(.not-prose *),
-	.prose > h3:not(.not-prose *) {
-		@apply max-w-paragraph;
-	}
-	.prose ul:not(.not-prose *) {
-		@apply list-disc pl-6;
-	}
-	.prose ol:not(.not-prose *) {
-		@apply list-decimal pl-6;
-	}
-	.prose li:not(.not-prose *) {
-		@apply my-2 pl-1;
-	}
-	.prose li > ul:not(.not-prose *) {
-		@apply my-2;
-	}
-	.prose strong:not(.not-prose *) {
-		@apply font-semibold text-secondary;
-	}
-	.prose a:not(.not-prose *) {
-		@apply font-semibold text-brand-secondary underline-offset-2 hover:text-brand-secondary_hover hover:underline;
-	}
-	.prose code:not(.not-prose *) {
-		@apply rounded-sm border border-secondary bg-secondary px-1 py-0.5 font-mono text-code-xs text-secondary;
-	}
-	.prose table:not(.not-prose *) {
-		@apply w-full border-separate border-spacing-0 overflow-hidden rounded-xl border border-secondary text-sm;
-	}
 	.spacer {
 		@apply mr-2 inline-block h-3 rounded-xs bg-utility-brand-200 align-middle;
 	}

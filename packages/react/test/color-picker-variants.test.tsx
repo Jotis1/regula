@@ -266,3 +266,30 @@ describe("ColorPicker: muestras, barras y paleta", () => {
 		);
 	});
 });
+
+describe("ColorPicker: tabs", () => {
+	const names = () => screen.queryAllByRole("tab").map((tab) => tab.textContent);
+
+	it("shows the ones it is given, in that order, and all with an empty list", () => {
+		const { unmount } = render(<ColorPicker type="solid" tabs={["gradient", "solid"]} />);
+		expect(names()).toEqual(["Degradado", "Sólido"]);
+		expect(screen.getByRole("tab", { selected: true }).textContent).toBe("Sólido");
+		unmount();
+		render(<ColorPicker type="solid" tabs={[]} />);
+		expect(names()).toEqual(["Sólido", "Degradado", "Imagen"]);
+	});
+
+	it("opens the first one when `type` is not in the list", () => {
+		render(<ColorPicker type="image" tabs={["solid", "gradient"]} />);
+		expect(screen.getByRole("tab", { selected: true }).textContent).toBe("Sólido");
+	});
+
+	it("with one there is no row of tabs", async () => {
+		const ui = <ColorPicker type="solid" tabs={["solid"]} onClose={() => {}} />;
+		const { unmount } = render(ui);
+		expect(names()).toEqual([]);
+		expect(screen.getByRole("textbox", { name: "Hex" })).toBeTruthy();
+		unmount();
+		await expectAccessibleInThemes(ui);
+	});
+});

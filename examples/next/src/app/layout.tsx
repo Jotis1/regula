@@ -1,3 +1,5 @@
+import { SkipLink } from "@jotis-me/react";
+import { ThemeScript } from "@jotis-me/react/theme";
 import type { ReactNode } from "react";
 import "./globals.css";
 
@@ -5,14 +7,13 @@ export const metadata = { title: "Ejemplo Next - jotis.me" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
-		<html lang="es">
+		// `ThemeScript` changes the class of <html> before React hydrates
+		<html lang="es" suppressHydrationWarning>
+			<head>
+				<ThemeScript storageKey="ejemplo-theme" />
+			</head>
 			<body className="bg-primary p-8 text-primary antialiased">
-				<a
-					href="#contenido"
-					className="fixed -top-24 left-4 z-60 rounded-lg bg-primary_alt px-3 py-2 text-sm font-semibold text-primary shadow-lg focus:top-3 focus-visible:outline-none"
-				>
-					Saltar al contenido
-				</a>
+				<SkipLink />
 				{children}
 			</body>
 		</html>

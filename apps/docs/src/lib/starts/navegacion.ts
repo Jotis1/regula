@@ -171,6 +171,10 @@ export const navegacion: Record<string, Start> = {
 		},
 		fill: 380,
 	},
+	SkipLink: {
+		props: { className: "static" },
+		children: "Saltar al contenido",
+	},
 	TreeView: {
 		props: {
 			defaultOpen: ["notas", "trabajo"],

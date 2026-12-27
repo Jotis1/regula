@@ -157,6 +157,9 @@ export interface ColorPickerLabels {
 	close: string;
 }
 
+export type ColorPickerTab = "solid" | "gradient" | "image";
+const TABS: ColorPickerTab[] = ["solid", "gradient", "image"];
+
 export interface ColorPickerProps {
 	/**
 	 * Tipo del Figma. Sin él, el selector de siempre (área, tono, hex y muestras). `solid`, `gradient` e `image` son el
@@ -164,6 +167,12 @@ export interface ColorPickerProps {
 	 * `brand`, `gray` (muestras), `minimal`, `hue-slider`, `transparency-slider` (barras) y `palette` (rejilla de colores).
 	 */
 	type?: ColorPickerType;
+	/**
+	 * Which tabs the panel of `solid`, `gradient` and `image` shows, in this order. With one, there is no row of tabs. If
+	 * `type` is not in the list, the first one opens.
+	 * @default ["solid", "gradient", "image"]
+	 */
+	tabs?: ColorPickerTab[];
 	/** Color inicial en hex. Por defecto, el índigo de la marca. */
 	defaultValue?: string;
 	/** Opacidad inicial, de 0 a 1 (con `type`). @default 1 */
@@ -1119,6 +1128,7 @@ function ImageEditor({
 
 function FullColorPicker({
 	type = "solid",
+	tabs,
 	// color-fijo: valor inicial, el índigo de marca de la vista previa (ficha de ColorPicker)
 	defaultValue = "#4f39f6",
 	defaultAlpha = 1,
@@ -1148,7 +1158,9 @@ function FullColorPicker({
 	const t: ColorPickerLabels = { ...m.colorPicker, ...labels };
 	const [color, setColor] = useState(() => toHsba(defaultValue, defaultAlpha));
 	const [model, setModel] = useControllable(modelProp, defaultModel, onModelChange);
-	const [tab, setTab] = useState<string>(type === "gradient" || type === "image" ? type : "solid");
+	const shown = tabs?.length ? tabs : TABS;
+	const [picked, setTab] = useState<string>(type);
+	const tab = shown.find((id) => id === picked) ?? (shown[0] as string);
 	const [stops, setStopsState] = useState<GradientStop[]>(
 		() =>
 			defaultGradient ?? [
@@ -1201,7 +1213,40 @@ function FullColorPicker({
 	let padding = "p-4";
 
 	if (type === "solid" || type === "gradient" || type === "image") {
-		padding = "p-5 pt-3";
+		padding = shown.length === 1 && !onClose ? "p-5" : "p-5 pt-3";
+		const panel = (id: string) =>
+			id === "gradient" ? (
+				<GradientEditor
+					stops={stops}
+					setStops={setStops}
+					selected={selected}
+					setSelected={setSelected}
+					t={t}
+				/>
+			) : id === "image" ? (
+				<ImageEditor t={t} onImageChange={onImageChange} onImageAdjust={onImageAdjust} />
+			) : (
+				<div className="flex flex-col gap-4">
+					<ColorArea
+						value={color}
+						onChange={set}
+						xChannel="saturation"
+						yChannel="brightness"
+						className="h-70 w-full cursor-crosshair touch-none rounded-lg"
+					>
+						<ColorThumb className={THUMB} />
+					</ColorArea>
+					<div className="flex items-center gap-3">
+						<EyeDropperButton onPick={pick} label={t.eyedropper} />
+						<div className="flex min-w-0 flex-1 flex-col gap-3">
+							<HueSlider color={color} onChange={set} label={hueLabel} />
+							<AlphaSlider color={color} onChange={set} label={t.opacity} />
+						</div>
+					</div>
+					{modelRow}
+					{saved}
+				</div>
+			);
 		body = (
 			<div className="relative">
 				{onClose ? (
@@ -1212,59 +1257,18 @@ function FullColorPicker({
 						className="absolute top-0 right-0 z-10"
 					/>
 				) : null}
-				<Tabs
-					aria-label={t.tabs}
-					value={tab}
-					onChange={setTab}
-					items={[
-						{ id: "solid", label: t.solid },
-						{ id: "gradient", label: t.gradient },
-						{ id: "image", label: t.image },
-					]}
-				>
-					{(id) =>
-						id === "gradient" ? (
-							<div className="pt-4">
-								<GradientEditor
-									stops={stops}
-									setStops={setStops}
-									selected={selected}
-									setSelected={setSelected}
-									t={t}
-								/>
-							</div>
-						) : id === "image" ? (
-							<div className="pt-4">
-								<ImageEditor
-									t={t}
-									onImageChange={onImageChange}
-									onImageAdjust={onImageAdjust}
-								/>
-							</div>
-						) : (
-							<div className="flex flex-col gap-4 pt-4">
-								<ColorArea
-									value={color}
-									onChange={set}
-									xChannel="saturation"
-									yChannel="brightness"
-									className="h-70 w-full cursor-crosshair touch-none rounded-lg"
-								>
-									<ColorThumb className={THUMB} />
-								</ColorArea>
-								<div className="flex items-center gap-3">
-									<EyeDropperButton onPick={pick} label={t.eyedropper} />
-									<div className="flex min-w-0 flex-1 flex-col gap-3">
-										<HueSlider color={color} onChange={set} label={hueLabel} />
-										<AlphaSlider color={color} onChange={set} label={t.opacity} />
-									</div>
-								</div>
-								{modelRow}
-								{saved}
-							</div>
-						)
-					}
-				</Tabs>
+				{shown.length === 1 ? (
+					<div className={cx(onClose && "pt-10")}>{panel(tab)}</div>
+				) : (
+					<Tabs
+						aria-label={t.tabs}
+						value={tab}
+						onChange={setTab}
+						items={shown.map((id) => ({ id, label: t[id] }))}
+					>
+						{(id) => <div className="pt-4">{panel(id)}</div>}
+					</Tabs>
+				)}
 			</div>
 		);
 	} else if (type === "swatch") {

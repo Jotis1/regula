@@ -6,10 +6,10 @@ interactive: true
 astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `defaultValue` (hex), `onChange(hex, opacidad)`, `swatches` (lista de hex), `swatchesLabel`. Con `type`: `defaultAlpha`, `model` / `defaultModel` / `onModelChange`, `onAddSwatch`, `defaultGradient` / `onGradientChange`, `onImageChange` / `onImageAdjust`, `onClose`, `source`, `docsHref`, `onReset` y `labels`. Panel `radius-2xl` con `shadow-xl`; mandos blancos de 20px. Funciona con ratón, táctil y flechas del teclado.
+**Props.** `defaultValue` (hex), `onChange(hex, opacidad)`, `swatches` (lista de hex), `swatchesLabel`. Con `type`: `defaultAlpha`, `model` / `defaultModel` / `onModelChange`, `onAddSwatch`, `defaultGradient` / `onGradientChange`, `onImageChange` / `onImageAdjust`, `tabs`, `onClose`, `source`, `docsHref`, `onReset` y `labels`. Panel `radius-2xl` con `shadow-xl`; mandos blancos de 20px. Funciona con ratón, táctil y flechas del teclado.
 
 **Tipos.** Los doce del Figma (`Color picker`, `12423:52680`). Sin `type`, el de siempre.
-- `solid`, `gradient` e `image`: el panel con las pestañas Sólido, Degradado e Imagen, abierto en esa. Sólido: área, cuentagotas (solo en los navegadores que lo tienen), tono, opacidad, modelo de color y guardados.
+- `solid`, `gradient` e `image`: el panel con las pestañas Sólido, Degradado e Imagen, abierto en esa. `tabs` dice cuáles salen: `tabs={["solid", "gradient"]}` quita la imagen, y con una sola, como `tabs={["solid"]}`, no hay fila de pestañas. Sólido: área, cuentagotas (solo en los navegadores que lo tienen), tono, opacidad, modelo de color y guardados.
 - `swatch`, `saved-sm`, `saved-md`, `brand` y `gray`: muestras. `brand` y `gray` traen los 600 de Tailwind si no pasas `swatches`, con `source`, `docsHref` y `onReset` en la cabecera y el pie.
 - `minimal`, `hue-slider` y `transparency-slider`: barras de tono y opacidad.
 - `palette`: rejilla de 18 tonos × 11 luminosidades, opacidad, modelo y guardados.

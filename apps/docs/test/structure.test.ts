@@ -32,10 +32,7 @@ const EXEMPT: string[] = [];
  * Si una desaparece, se quita de aquí para que la lista siga siendo la real.
  */
 const HAND_MADE: Record<string, { tag: string; why: string }[]> = {
-	"components/SiteHeader.astro": [
-		{ tag: "a", why: "«Saltar al contenido», que va delante de HeaderNav (design D5)" },
-		{ tag: "a", why: "la marca, que entra en el slot `brand` de HeaderNav" },
-	],
+	"components/SiteHeader.astro": [{ tag: "a", why: "la marca, que entra en el slot `brand` de HeaderNav" }],
 	"components/SiteFooter.astro": [],
 	"components/MobileMenu.tsx": [
 		{ tag: "button", why: "disparador de la búsqueda con aspecto de campo (NOTAS 3.4)" },

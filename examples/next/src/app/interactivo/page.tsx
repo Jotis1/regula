@@ -5,6 +5,7 @@ import { AnimatedNumber, BarChart, ButtonGroup, MetricCard } from "@jotis-me/rea
 import { Clock } from "@untitledui/icons";
 import { BorrarGasto } from "./borrar-gasto";
 import { Gasto } from "./gasto";
+import { Tema } from "./tema";
 
 export default function Page() {
 	return (
@@ -34,6 +35,7 @@ export default function Page() {
 				value={<AnimatedNumber value={1284.5} format={{ style: "currency", currency: "EUR" }} />}
 			/>
 			<Gasto />
+			<Tema />
 			<div>
 				<BorrarGasto />
 			</div>

@@ -22,7 +22,7 @@ Todos los pares de texto principales superan 4,5:1 en ambos temas (ACC-005). Exc
 
 El tema lo pone una clase, no la preferencia del sistema: `dark-mode` en `<html>` o en cualquier contenedor redefine los tokens de ahí hacia dentro. Su pareja es `light-mode`, que los devuelve a su valor claro dentro de una página oscura y apaga las clases `dark:` de lo que contiene. Sirve para enseñar los dos temas a la vez: una vista previa de tema en los ajustes, un antes y después.
 
-<div class="dark-mode rounded-xl bg-primary p-4 ring-1 ring-secondary ring-inset">
+<div class="not-prose dark-mode rounded-xl bg-primary p-4 ring-1 ring-secondary ring-inset">
 	<p class="text-sm text-secondary">Contenedor con `dark-mode`</p>
 	<div class="light-mode mt-3 rounded-lg bg-primary p-4 ring-1 ring-secondary ring-inset">
 		<p class="text-sm font-semibold text-primary">Dentro, un contenedor con `light-mode`</p>

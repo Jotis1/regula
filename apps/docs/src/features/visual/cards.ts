@@ -149,6 +149,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	CopyTooltip: 72,
 	HelpIcon: 460,
 	TreeView: 860,
+	SkipLink: 84,
 	VideoPlayer: 1370,
 	Carousel: 700,
 	ImageViewer: 488,

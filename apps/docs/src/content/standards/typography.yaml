@@ -136,3 +136,32 @@ rules:
       verification:
           kind: review
           review: "Mirar los titulares a 360 px y en escritorio."
+
+    - id: TYP-007
+      title: El texto largo va en `prose`
+      level: should
+      appliesTo: all
+      statement: >-
+          Un texto que no se monta con componentes, como un Markdown, una entrada de blog o una lección, va dentro de un
+          elemento con la clase `prose` de `@jotis-me/react`, sin estilos propios para sus etiquetas. Un componente en medio
+          del texto va dentro de `not-prose`.
+      rationale: >-
+          El HTML de un Markdown no lleva clases, así que cada app acaba escribiendo su CSS para los títulos, las listas y
+          el código. Esas copias se separan entre ellas y se quedan atrás cuando cambia un token.
+      examples:
+          good:
+              - caption: Los estilos salen del paquete.
+                lang: tsx
+                code: |-
+                    <article className="prose">
+                        <Markdown>{leccion.texto}</Markdown>
+                    </article>
+          bad:
+              - caption: "Una copia propia, que nadie actualiza."
+                lang: css
+                code: |-
+                    .leccion h2 { margin-top: 48px; font-size: 24px; }
+                    .leccion ul { padding-left: 24px; list-style: disc; }
+      verification:
+          kind: review
+          review: "Que ningún CSS de la app dé estilo a las etiquetas de un texto largo."

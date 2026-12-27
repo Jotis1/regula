@@ -28,6 +28,10 @@
 			"types": "./dist/app-icon/index.d.ts",
 			"default": "./dist/app-icon/index.js"
 		},
+		"./theme": {
+			"types": "./dist/theme/index.d.ts",
+			"default": "./dist/theme/index.js"
+		},
 		"./styles.css": "./styles.css",
 		"./package.json": "./package.json"
 	},

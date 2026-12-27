@@ -26,6 +26,7 @@ export function ColorPickerExample() {
 				/>
 				<ColorPicker type="gradient" defaultGradient={DEGRADADO} onClose={nada} />
 				<ColorPicker type="image" onClose={nada} />
+				<ColorPicker type="solid" tabs={["solid"]} defaultValue="#7f56d9" onClose={nada} />
 			</div>
 			<div className="flex flex-wrap items-start gap-6">
 				<ColorPicker type="swatch" defaultValue="#7f56d9" onAddSwatch={nada} />

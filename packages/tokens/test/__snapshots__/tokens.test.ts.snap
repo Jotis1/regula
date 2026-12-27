@@ -314,6 +314,7 @@ exports[`tokens.css > coincide con el snapshot 1`] = `
 	--text-tertiary_on-brand: #a1a1a1;
 	--text-quaternary: #a1a1a1;
 	--text-quaternary_on-brand: #a1a1a1;
+	--text-placeholder: #a1a1a1;
 	--text-brand-primary: #fafafa;
 	--text-brand-secondary: #d4d4d4;
 	--text-brand-secondary_hover: #e5e5e5;
@@ -531,6 +532,7 @@ exports[`tokens.css > coincide con el snapshot 1`] = `
 	--text-tertiary_on-brand: #c6d2ff;
 	--text-quaternary: #737373;
 	--text-quaternary_on-brand: #a3b3ff;
+	--text-placeholder: #737373;
 	--text-brand-primary: #312c85;
 	--text-brand-secondary: #432dd7;
 	--text-brand-secondary_hover: #372aac;

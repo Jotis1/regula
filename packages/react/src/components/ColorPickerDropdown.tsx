@@ -5,7 +5,7 @@ import { type ReactNode, useId, useState } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
-import { ColorPicker, type ColorPickerProps } from "./ColorPicker.js";
+import { ColorPicker, type ColorPickerProps, type ColorPickerTab } from "./ColorPicker.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export type ColorPickerDropdownTrigger =
@@ -31,10 +31,15 @@ export interface ColorPickerDropdownProps {
 	onChange?: (hex: string, alpha: number) => void;
 	/** Texto del botón y etiqueta del campo; con las muestras solas, su nombre para lectores. @default "Color" */
 	label?: string;
+	/**
+	 * Which tabs the panel shows, in this order. With one, it goes straight to it, with no row of tabs.
+	 * @default ["solid", "gradient", "image"]
+	 */
+	tabs?: ColorPickerTab[];
 	/** Props del `ColorPicker` del panel: muestras guardadas, «Añadir», modelo… */
 	pickerProps?: Omit<
 		ColorPickerProps,
-		"type" | "defaultValue" | "defaultAlpha" | "onChange" | "onClose" | "className"
+		"type" | "tabs" | "defaultValue" | "defaultAlpha" | "onChange" | "onClose" | "className"
 	>;
 	/** Abierto (controlado). */
 	isOpen?: boolean;
@@ -64,6 +69,7 @@ export function ColorPickerDropdown({
 	defaultAlpha = 1,
 	onChange,
 	label: labelProp,
+	tabs,
 	pickerProps,
 	isOpen,
 	onOpenChange,
@@ -186,6 +192,7 @@ export function ColorPickerDropdown({
 						<ColorPicker
 							{...pickerProps}
 							type="solid"
+							tabs={tabs}
 							defaultValue={hex}
 							defaultAlpha={a}
 							onChange={(h, al) => {

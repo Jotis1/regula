@@ -76,6 +76,7 @@ export const EXAMPLE_FILES: Record<string, string> = {
 	FilterPanel: "filter-bar",
 	CommandMenu: "navigation",
 	TreeView: "navigation",
+	SkipLink: "navigation",
 	Modal: "overlays",
 	Slideout: "overlays",
 	Tooltip: "overlays",

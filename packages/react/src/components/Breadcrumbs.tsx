@@ -3,7 +3,6 @@ import { Fragment, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
 import { es } from "../messages/es.js";
-import { Dropdown, type DropdownAccount } from "./Dropdown.js";
 
 export interface BreadcrumbItem {
 	/** The text of the step. */
@@ -15,14 +14,10 @@ export interface BreadcrumbItem {
 	/** Avatar o logo delante del texto, para `type="account"` (el logo de la empresa, por ejemplo). */
 	avatar?: ReactNode;
 	/**
-	 * Cuentas entre las que se puede cambiar: el elemento pasa a ser el desplegable de cuentas del Figma
-	 * (`account-breadcrumb`), con el nombre de la elegida. Solo en `type="account"`.
+	 * A ready-made menu that takes the place of the text, to switch account:
+	 * `<Dropdown variant="account-breadcrumb" items={[{ accounts: true }]} accounts={accounts} aria-label="Cuenta" />`.
 	 */
-	accounts?: DropdownAccount[];
-	/** Cuenta elegida al principio (no controlado). Si falta, la primera. */
-	defaultAccount?: string;
-	/** Se llama con el `value` de la cuenta elegida. */
-	onAccountChange?: (value: string) => void;
+	menu?: ReactNode;
 }
 
 export type BreadcrumbsDivider = "chevron" | "slash";
@@ -96,17 +91,8 @@ export function Breadcrumbs({
 						: cx(crumb, "text-brand-secondary");
 					const sameText = account ? cx(crumb, "text-primary", item.avatar && "gap-2") : crumb;
 					let node: ReactNode;
-					if (account && item.accounts) {
-						node = (
-							<Dropdown
-								variant="account-breadcrumb"
-								items={[{ accounts: true }]}
-								accounts={item.accounts}
-								defaultAccount={item.defaultAccount}
-								onAccountChange={item.onAccountChange}
-								aria-label={item.label}
-							/>
-						);
+					if (item.menu) {
+						node = item.menu;
 					} else if (last && !account) {
 						node = (
 							<span aria-current="page" className={current}>

@@ -74,7 +74,7 @@ rules:
                 lang: astro
                 code: |-
                     <body>
-                        <a href="#contenido" class="fixed -top-24 focus:top-3">Saltar al contenido</a>
+                        <SkipLink />
                         <header>…</header>
                         <main id="contenido"><slot /></main>
                     </body>

@@ -1,7 +1,7 @@
 // Vista previa de Breadcrumbs y Pagination: todos los tipos del Figma. Van en su propio fichero para que Tabs y FilterBar
 // (que comparten `navigation.tsx`) no carguen el desplegable de cuentas ni el Select de las filas por página.
 
-import { AppIcon, Breadcrumbs, Pagination } from "@jotis-me/react";
+import { AppIcon, Breadcrumbs, Dropdown, Pagination } from "@jotis-me/react";
 import { HomeLine } from "@untitledui/icons";
 import { stack } from "./actions";
 
@@ -35,7 +35,17 @@ export function BreadcrumbsExample() {
 					aria-label="Migas con cuenta"
 					items={[
 						{ label: "Regula", avatar: <AppIcon app="regula" size={24} /> },
-						{ label: "Cuenta", accounts: cuentas },
+						{
+							label: "Cuenta",
+							menu: (
+								<Dropdown
+									variant="account-breadcrumb"
+									items={[{ accounts: true }]}
+									accounts={cuentas}
+									aria-label="Cuenta"
+								/>
+							),
+						},
 						{ label: "Ajustes", href: "/" },
 					]}
 				/>

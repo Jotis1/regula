@@ -122,6 +122,7 @@ import {
 	Select,
 	SidebarNav,
 	Skeleton,
+	SkipLink,
 	Slideout,
 	Slider,
 	SocialButton,
@@ -630,6 +631,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 			</div>
 		),
 	},
+	SkipLink: { render: () => <SkipLink className="static" /> },
 	TreeView: {
 		render: () => (
 			<div style={box(260)}>

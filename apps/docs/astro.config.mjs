@@ -2,9 +2,11 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
+import { themeScript } from "@jotis-me/react/theme";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { isNoindex, sitemapXml } from "./src/lib/sitemap.ts";
+import { THEME_KEY } from "./src/lib/theme-key.mjs";
 
 const SITE = "https://regula.jotis.me";
 
@@ -44,8 +46,9 @@ function inlineScriptHash(file) {
 	const source = readFileSync(new URL(file, import.meta.url), "utf8");
 	const script = /<script is:inline>([\s\S]*?)<\/script>/.exec(source)?.[1];
 	if (script === undefined) throw new Error(`${file} has no <script is:inline>`);
-	return `sha256-${createHash("sha256").update(script.replaceAll("\r\n", "\n")).digest("base64")}`;
+	return sha256(script.replaceAll("\r\n", "\n"));
 }
+const sha256 = (text) => `sha256-${createHash("sha256").update(text).digest("base64")}`;
 
 export default defineConfig({
 	site: SITE,
@@ -60,10 +63,11 @@ export default defineConfig({
 	// cabe en una <meta>: va como cabecera en vercel.json, con las demás cabeceras de seguridad.
 	security: {
 		csp: {
-			// The two scripts that set the theme before the first paint
+			// The scripts that set the theme before the first paint
 			scriptDirective: {
 				hashes: [
 					inlineScriptHash("./src/components/ThemeScript.astro"),
+					sha256(themeScript(THEME_KEY)),
 					inlineScriptHash("./src/pages/visual/[name].astro"),
 				],
 			},
@@ -81,6 +85,7 @@ export default defineConfig({
 		},
 	},
 	// El texto de la guía sale tal cual: sin comillas tipográficas inglesas
-	markdown: { smartypants: false },
+	// Astro does not colour the code either: `CodeSnippet` does, and the sample of `prose` shows it plain
+	markdown: { smartypants: false, syntaxHighlight: false },
 	vite: { plugins: [tailwindcss()] },
 });

@@ -5,3 +5,170 @@
 
 /* Que el Tailwind de la app genere también las clases que usan los componentes */
 @source "./dist";
+
+/*
+ * Long text: the HTML of a Markdown, a post or a lesson. `<article class="prose">` styles its tags without classes.
+ * What goes inside `not-prose` is left alone, and any class put on a tag wins (`:where()` weighs nothing).
+ * Tailwind only writes it if the app uses it.
+ */
+@utility prose {
+	@apply text-md text-tertiary;
+	overflow-wrap: break-word;
+	:where(
+		& h1:not(.not-prose, .not-prose *),
+		& h2:not(.not-prose, .not-prose *),
+		& h3:not(.not-prose, .not-prose *),
+		& h4:not(.not-prose, .not-prose *)
+	) {
+		@apply max-w-paragraph font-semibold text-primary;
+	}
+	:where(& h1:not(.not-prose, .not-prose *)) {
+		@apply mb-4 font-display text-display-sm;
+	}
+	:where(& .lead:not(.not-prose, .not-prose *)) {
+		@apply mt-2 max-w-paragraph text-lg text-tertiary;
+	}
+	:where(& h2:not(.not-prose, .not-prose *)) {
+		@apply mt-12 mb-4 font-display text-display-xs;
+	}
+	:where(& h3:not(.not-prose, .not-prose *)) {
+		@apply mt-8 mb-3 text-lg;
+	}
+	:where(& h4:not(.not-prose, .not-prose *)) {
+		@apply mt-6 mb-2 text-md;
+	}
+	:where(
+		& p:not(.not-prose, .not-prose *),
+		& ul:not(.not-prose, .not-prose *),
+		& ol:not(.not-prose, .not-prose *),
+		& blockquote:not(.not-prose, .not-prose *)
+	) {
+		@apply my-4 max-w-paragraph;
+	}
+	:where(& ul:not(.not-prose, .not-prose *)) {
+		@apply list-disc pl-6;
+	}
+	:where(& ol:not(.not-prose, .not-prose *)) {
+		@apply list-decimal pl-6;
+	}
+	:where(& li:not(.not-prose, .not-prose *)) {
+		@apply my-2 pl-1;
+	}
+	:where(
+		& li > ul:not(.not-prose, .not-prose *),
+		& li > ol:not(.not-prose, .not-prose *),
+		& li > p:not(.not-prose, .not-prose *)
+	) {
+		@apply my-2;
+	}
+	/* Task lists, as GitHub's Markdown writes them */
+	:where(& ul.contains-task-list:not(.not-prose, .not-prose *)) {
+		@apply list-none pl-0;
+	}
+	:where(
+		& li > input[type="checkbox"]:not(.not-prose, .not-prose *),
+		& li > p > input[type="checkbox"]:not(.not-prose, .not-prose *)
+	) {
+		@apply mr-2 size-4 align-[-0.1875rem];
+		accent-color: var(--bg-brand-solid);
+	}
+	:where(& strong:not(.not-prose, .not-prose *)) {
+		@apply font-semibold text-secondary;
+	}
+	:where(& a:not(.not-prose, .not-prose *)) {
+		@apply font-semibold text-brand-secondary underline-offset-2 hover:text-brand-secondary_hover hover:underline;
+	}
+	:where(& blockquote:not(.not-prose, .not-prose *)) {
+		@apply border-l-2 border-primary pl-5 text-secondary;
+	}
+	:where(& code:not(.not-prose, .not-prose *)) {
+		@apply rounded-sm border border-secondary bg-secondary px-1 py-0.5 font-mono text-code-xs text-secondary;
+	}
+	:where(& kbd:not(.not-prose, .not-prose *)) {
+		@apply rounded-sm bg-secondary px-1.5 py-0.5 font-mono text-xs font-medium text-quaternary shadow-[inset_0_0_0_1px_var(--border-secondary)];
+	}
+	:where(& pre:not(.not-prose, .not-prose *)) {
+		@apply my-6 overflow-x-auto rounded-xl border border-secondary bg-secondary p-4 font-mono text-code-sm text-secondary;
+	}
+	:where(& pre code:not(.not-prose, .not-prose *)) {
+		@apply border-0 bg-transparent p-0 text-code-sm;
+	}
+	:where(& table:not(.not-prose, .not-prose *)) {
+		@apply my-6 block w-fit max-w-full border-separate border-spacing-0 overflow-x-auto rounded-xl border border-secondary text-left text-sm;
+	}
+	:where(& th:not(.not-prose, .not-prose *)) {
+		@apply border-b border-secondary bg-secondary px-4 py-3 font-semibold text-secondary;
+	}
+	:where(& td:not(.not-prose, .not-prose *)) {
+		@apply border-b border-secondary px-4 py-3 align-top;
+	}
+	:where(& tbody tr:last-child td:not(.not-prose, .not-prose *)) {
+		@apply border-b-0;
+	}
+	:where(& img:not(.not-prose, .not-prose *), & video:not(.not-prose, .not-prose *)) {
+		@apply my-6 h-auto max-w-full rounded-xl;
+	}
+	/* GitHub's alerts (> [!NOTE]), with the classes its Markdown converters write. The title says the kind, not the colour */
+	:where(& .markdown-alert:not(.not-prose, .not-prose *)) {
+		@apply my-6 max-w-paragraph rounded-xl border border-secondary bg-secondary p-4;
+	}
+	:where(& .markdown-alert > :first-child:not(.not-prose, .not-prose *)) {
+		@apply mt-0;
+	}
+	:where(& .markdown-alert > :last-child:not(.not-prose, .not-prose *)) {
+		@apply mb-0;
+	}
+	:where(& .markdown-alert > .markdown-alert-title:not(.not-prose, .not-prose *)) {
+		@apply mb-1 font-semibold text-primary;
+	}
+	:where(& .markdown-alert-title + *:not(.not-prose, .not-prose *)) {
+		@apply mt-0;
+	}
+	:where(& .markdown-alert-title > svg:not(.not-prose, .not-prose *)) {
+		@apply mr-2 inline-block size-4 align-[-0.125rem] text-utility-blue-600;
+	}
+	:where(& .markdown-alert-title > .octicon:not(.not-prose, .not-prose *)) {
+		fill: currentColor;
+	}
+	:where(& .markdown-alert-tip > .markdown-alert-title > svg:not(.not-prose, .not-prose *)) {
+		@apply text-fg-success-primary;
+	}
+	:where(& .markdown-alert-important > .markdown-alert-title > svg:not(.not-prose, .not-prose *)) {
+		@apply text-fg-brand-primary;
+	}
+	:where(& .markdown-alert-warning > .markdown-alert-title > svg:not(.not-prose, .not-prose *)) {
+		@apply text-fg-warning-primary;
+	}
+	:where(& .markdown-alert-caution > .markdown-alert-title > svg:not(.not-prose, .not-prose *)) {
+		@apply text-fg-error-primary;
+	}
+	:where(& figure:not(.not-prose, .not-prose *)) {
+		@apply my-6;
+	}
+	:where(
+		& figure > img:not(.not-prose, .not-prose *),
+		& figure > video:not(.not-prose, .not-prose *),
+		& figure > pre:not(.not-prose, .not-prose *),
+		& p > img:not(.not-prose, .not-prose *)
+	) {
+		@apply my-0;
+	}
+	:where(& figcaption:not(.not-prose, .not-prose *)) {
+		@apply mt-3 text-sm text-tertiary;
+	}
+	:where(& hr:not(.not-prose, .not-prose *)) {
+		@apply my-10 border-0 border-t border-secondary;
+	}
+	:where(& > :first-child) {
+		margin-top: 0;
+	}
+	:where(& > :last-child) {
+		margin-bottom: 0;
+	}
+	:where(& :is(li, blockquote, td) > :first-child) {
+		margin-top: 0;
+	}
+	:where(& :is(li, blockquote, td) > :last-child) {
+		margin-bottom: 0;
+	}
+}

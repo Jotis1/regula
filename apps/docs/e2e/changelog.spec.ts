@@ -60,6 +60,17 @@ test("links each component to its page and each package to its version on npm", 
 	for (const href of hrefs) expect((await page.request.get(href)).status(), href).toBe(200);
 });
 
+test("a version number is larger than the titles of its sections", async ({ page }) => {
+	await page.goto("/changelog/");
+	const version = page.locator('[data-version="0.21.0"]');
+	const size = (level: number) =>
+		version
+			.getByRole("heading", { level })
+			.first()
+			.evaluate((h) => Number.parseFloat(getComputedStyle(h).fontSize));
+	expect(await size(2)).toBeGreaterThan((await size(3)) * 1.4);
+});
+
 test("/changes.json trae las mismas versiones que la página", async ({ page, request }) => {
 	const json = (await (await request.get("/changes.json")).json()) as { versions: { version: string }[] };
 	await page.goto("/changelog/");

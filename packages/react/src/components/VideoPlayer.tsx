@@ -1,7 +1,7 @@
 "use client";
 
-import { Maximize01, PauseCircle, Play, VolumeMax, VolumeX } from "@untitledui/icons";
-import { type CSSProperties, useRef, useState } from "react";
+import { Maximize01, Minimize01, PauseCircle, Play, VolumeMax, VolumeX } from "@untitledui/icons";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -19,6 +19,8 @@ export interface VideoPlayerLabels {
 	unmute: string;
 	/** Accessible name of the full screen button. */
 	fullscreen: string;
+	/** Accessible name of the same button in full screen, where it goes back. */
+	exitFullscreen: string;
 	/** Texto de la posición para lectores de pantalla: "1:05 de 4:12". */
 	position: (current: string, total: string) => string;
 	/** Nombre del control de volumen (`size="lg"`). */
@@ -99,6 +101,18 @@ export function VideoPlayer({ src, poster, duration = 0, size, labels, className
 	const [volume, setVolume] = useState(1);
 	const [speedIndex, setSpeedIndex] = useState(0);
 	const speed = SPEEDS[speedIndex] ?? 1;
+	const [full, setFull] = useState(false);
+	// Also leaves with Escape or from the browser, so the state is read from the document
+	useEffect(() => {
+		const read = () => setFull(!!wrap.current && document.fullscreenElement === wrap.current);
+		document.addEventListener("fullscreenchange", read);
+		return () => document.removeEventListener("fullscreenchange", read);
+	}, []);
+	// A refused request leaves everything as it was
+	const toggleFull = () => {
+		if (full) document.exitFullscreen().catch(() => {});
+		else wrap.current?.requestFullscreen?.().catch(() => {});
+	};
 
 	const seek = (n: number) => {
 		setTime(n);
@@ -277,10 +291,10 @@ export function VideoPlayer({ src, poster, duration = 0, size, labels, className
 					<button
 						type="button"
 						className={SBTN}
-						aria-label={l.fullscreen}
-						onClick={() => void wrap.current?.requestFullscreen?.()}
+						aria-label={full ? l.exitFullscreen : l.fullscreen}
+						onClick={toggleFull}
 					>
-						<Maximize01 size={16} />
+						<DynIcon icon={full ? Minimize01 : Maximize01} size={16} />
 					</button>
 				</div>
 			) : (
@@ -330,10 +344,10 @@ export function VideoPlayer({ src, poster, duration = 0, size, labels, className
 					<button
 						type="button"
 						className={BTN}
-						aria-label={l.fullscreen}
-						onClick={() => void wrap.current?.requestFullscreen?.()}
+						aria-label={full ? l.exitFullscreen : l.fullscreen}
+						onClick={toggleFull}
 					>
-						<Maximize01 size={20} />
+						<DynIcon icon={full ? Minimize01 : Maximize01} size={20} />
 					</button>
 				</div>
 			)}

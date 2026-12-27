@@ -96,7 +96,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Navegación",
 		description: "Para moverse y saber dónde estás.",
 		components: names(
-			"Tabs Breadcrumbs Pagination PaginationDots Pager SidebarNav Dropdown ContextMenu HeaderNav CommandMenu TreeView FilterBar",
+			"Tabs Breadcrumbs Pagination PaginationDots Pager SidebarNav Dropdown ContextMenu HeaderNav CommandMenu TreeView FilterBar SkipLink",
 		),
 	},
 	{

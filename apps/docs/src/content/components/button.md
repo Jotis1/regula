@@ -1,7 +1,7 @@
 ---
 
 name: Button
-description: "La acción de la pantalla: rectángulo redondeado (`radius-lg`), Geist semibold, cinco jerarquías y cinco tamaños."
+description: "Botón para la acción de la pantalla: rectángulo redondeado (`radius-lg`), Geist semibold, cinco jerarquías y cinco tamaños."
 interactive: false
 astroNote: "Sin directiva se pinta sin JavaScript: con `href` navega. Si necesitas `onClick`, ponlo en una isla `.tsx` con `client:load`."
 ---

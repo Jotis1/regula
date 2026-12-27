@@ -141,6 +141,7 @@ test("Normas: sus áreas y nada de componentes; Empezar: instalación", async ({
 	await expect(docnav(page).getByRole("link", { includeHidden: true })).toHaveText([
 		"Qué es Regula",
 		"Instalación",
+		"Tipografía y textos largos",
 		"Servidor MCP",
 		"Historial de cambios",
 	]);

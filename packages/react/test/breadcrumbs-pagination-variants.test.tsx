@@ -5,7 +5,7 @@ import { userEvent } from "@testing-library/user-event";
 import { HomeLine } from "@untitledui/icons";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { Breadcrumbs, Pagination, type PaginationType } from "../src/index.js";
+import { Breadcrumbs, Dropdown, Pagination, type PaginationType } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const BEFORE: { breadcrumbs: string; pagination: string } = JSON.parse(
@@ -57,21 +57,18 @@ describe("Breadcrumbs: divisor y tipos", () => {
 					{ label: "Warpspeed", avatar: <span data-testid="logo" /> },
 					{
 						label: "Cuenta",
-						accounts: [
-							{
-								value: "caitlyn",
-								name: "Caitlyn King",
-								email: "caitlyn@jotis.me",
-								initials: "CK",
-							},
-							{
-								value: "sienna",
-								name: "Sienna Hewitt",
-								email: "sienna@jotis.me",
-								initials: "SH",
-							},
-						],
-						onAccountChange,
+						menu: (
+							<Dropdown
+								variant="account-breadcrumb"
+								items={[{ accounts: true }]}
+								accounts={[
+									{ value: "caitlyn", name: "Caitlyn King", initials: "CK" },
+									{ value: "sienna", name: "Sienna Hewitt", initials: "SH" },
+								]}
+								onAccountChange={onAccountChange}
+								aria-label="Cuenta"
+							/>
+						),
 					},
 					{ label: "Ajustes", href: "/ajustes/" },
 				]}

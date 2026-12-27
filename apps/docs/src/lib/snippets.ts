@@ -37,6 +37,11 @@ const usage: Record<string, string> = {
 	onClose={() => setAbierto(false)}
 	images={[{ src: "/fotos/puerto.jpg", alt: "El puerto al amanecer" }]}
 />`,
+	SkipLink: `<body>
+	<SkipLink />
+	<header>…</header>
+	<main id="contenido">…</main>
+</body>`,
 	QRCode: `<QRCode value="https://regula.jotis.me" label="QR para abrir Regula" />`,
 	AppStoreBadge: `<AppStoreBadge store="app-store" href="https://apps.apple.com/app/id1" logo={<StoreAppStoreLogo />} />`,
 	SocialButton: `<SocialButton provider="google" theme="gray" logo={<SocialGoogleLogoGray />} />`,
@@ -197,7 +202,18 @@ const usage: Record<string, string> = {
 	divider="slash"
 	items={[
 		{ label: "Regula", avatar: <AppIcon app="regula" size={24} /> },
-		{ label: "Cuenta", accounts: cuentas, onAccountChange: cambiarCuenta },
+		{
+			label: "Cuenta",
+			menu: (
+				<Dropdown
+					variant="account-breadcrumb"
+					items={[{ accounts: true }]}
+					accounts={cuentas}
+					onAccountChange={cambiarCuenta}
+					aria-label="Cuenta"
+				/>
+			),
+		},
 		{ label: "Ajustes", href: "/ajustes/" },
 	]}
 />`,

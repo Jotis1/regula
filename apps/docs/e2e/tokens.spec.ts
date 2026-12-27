@@ -238,7 +238,7 @@ test.describe("explorador de tokens de Color", () => {
 		await expect(exceptions.getByRole("row", { name: /border-primary/ })).toContainText(
 			"todo input lleva etiqueta visible",
 		);
-		await expect(exceptions.getByRole("row", { name: /text-placeholder/ })).toContainText("4,2:1");
+		await expect(exceptions.getByRole("row", { name: /text-placeholder/ })).toHaveCount(0);
 	});
 
 	test.describe("En móvil", () => {

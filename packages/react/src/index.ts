@@ -168,6 +168,7 @@ export {
 	ColorPicker,
 	type ColorPickerLabels,
 	type ColorPickerProps,
+	type ColorPickerTab,
 	type ColorPickerType,
 	type GradientStop,
 } from "./components/ColorPicker.js";
@@ -413,6 +414,7 @@ export {
 	type SidebarUpgradeCardProps,
 } from "./components/SidebarNav.js";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton.js";
+export { SkipLink, type SkipLinkProps } from "./components/SkipLink.js";
 export { Slideout, type SlideoutProps } from "./components/Slideout.js";
 export {
 	type RangeSliderProps,
