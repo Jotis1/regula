@@ -6,4 +6,4 @@
 - [x] 4. `SidebarNav`: el botón de cerrar sesión solo con `onLogout`, con tests
 - [x] 5. El buscador de la web enseña el atajo de cada sistema
 - [x] 6. Fichas, ejemplos, capturas y changeset
-- [ ] 7. Comprobaciones del repo en verde
+- [x] 7. Comprobaciones del repo en verde

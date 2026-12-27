@@ -8,4 +8,4 @@
 - [x] 6. `CommandMenu`: pantallas bajas y ratón quieto, con tests
 - [x] 7. `Pagination`, `PaginationDots` y `TreeView`: foco, área y botón, con tests
 - [x] 8. Textos en el catálogo, fichas, ejemplos, capturas y changeset
-- [ ] 9. Comprobaciones del repo en verde
+- [x] 9. Comprobaciones del repo en verde
