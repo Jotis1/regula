@@ -4,4 +4,4 @@
 - [x] 2. `ColorPicker`: `value` y `alpha`, con tests del tono de un gris
 - [x] 3. `ColorPickerDropdown`: el panel al día, `disabled` y `name`, con tests
 - [x] 4. Ejemplo del filtro que se quita desde fuera, fichas y changeset
-- [ ] 5. Comprobaciones del repo en verde
+- [x] 5. Comprobaciones del repo en verde

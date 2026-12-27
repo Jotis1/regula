@@ -8,4 +8,4 @@
 - [x] 6. `TextEditor`: direcciones seguras y pegar, con tests en los tres navegadores
 - [x] 7. `TextEditor`: desactivado, texto de ayuda, etiqueta, recuento y flechas, con tests
 - [x] 8. Textos en los catálogos, fichas, ejemplos, capturas y changeset
-- [ ] 9. Comprobaciones del repo en verde
+- [x] 9. Comprobaciones del repo en verde
