@@ -202,7 +202,18 @@ const usage: Record<string, string> = {
 	divider="slash"
 	items={[
 		{ label: "Regula", avatar: <AppIcon app="regula" size={24} /> },
-		{ label: "Cuenta", accounts: cuentas, onAccountChange: cambiarCuenta },
+		{
+			label: "Cuenta",
+			menu: (
+				<Dropdown
+					variant="account-breadcrumb"
+					items={[{ accounts: true }]}
+					accounts={cuentas}
+					onAccountChange={cambiarCuenta}
+					aria-label="Cuenta"
+				/>
+			),
+		},
 		{ label: "Ajustes", href: "/ajustes/" },
 	]}
 />`,
