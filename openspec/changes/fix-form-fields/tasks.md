@@ -7,4 +7,4 @@
 - [x] 5. `MultiSelect`: `required`, nombre y error, con tests
 - [x] 6. `FileUpload`: foco y aviso de no admitidos, con tests
 - [x] 7. Tests en los tres navegadores, fichas y changeset
-- [ ] 8. Comprobaciones del repo en verde
+- [x] 8. Comprobaciones del repo en verde
