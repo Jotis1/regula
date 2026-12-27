@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown, SearchLg } from "@untitledui/icons";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import {
 	Button as AriaButton,
 	Input as AriaInput,
@@ -105,7 +105,7 @@ export function MultiSelect({
 	labelAside,
 	required,
 	hint,
-	error,
+	error: givenError,
 	options,
 	value,
 	defaultValue = [],
@@ -145,6 +145,10 @@ export function MultiSelect({
 	const { contains } = useFilter({ sensitivity: "base" });
 	const all = options.map(toOption);
 	const chosen = all.filter((o) => selected.includes(o.value));
+	const field = useRef<HTMLButtonElement>(null);
+	// What the browser says when the form is sent with nothing chosen
+	const [missing, setMissing] = useState("");
+	const error = givenError || (selected.length ? undefined : missing);
 	const message = typeof error === "string" && error ? error : hint;
 	const listLabel = typeof label === "string" ? label : searchLabel;
 
@@ -257,6 +261,20 @@ export function MultiSelect({
 			className={className}
 		>
 			<div className="relative">
+				{/* A button cannot be required: this field stops the form, and its focus goes to the button */}
+				{required ? (
+					<input
+						className="sr-only bottom-0"
+						tabIndex={-1}
+						aria-hidden="true"
+						required
+						disabled={disabled}
+						value={selected.length ? "1" : ""}
+						onChange={() => {}}
+						onInvalid={(e) => setMissing(e.currentTarget.validationMessage)}
+						onFocus={() => field.current?.focus()}
+					/>
+				) : null}
 				<DialogTrigger
 					// Abierta de inicio, la lista va en línea: para React Aria está cerrada (si no, el campo apuntaría con
 					// aria-controls a un popover que no existe). Al pulsar el campo se abre el popover de verdad.
@@ -267,8 +285,10 @@ export function MultiSelect({
 					}}
 				>
 					<AriaButton
+						ref={field}
 						id={id}
 						isDisabled={disabled}
+						aria-labelledby={label ? `${id}-label ${id}-value` : undefined}
 						aria-describedby={message ? `${id}-hint` : undefined}
 						className={cx(
 							controlClasses(size, error, disabled),
@@ -277,6 +297,7 @@ export function MultiSelect({
 						)}
 					>
 						<span
+							id={`${id}-value`}
 							className={cx(
 								"flex min-w-0 flex-1 gap-1.5",
 								size === "sm" ? "text-sm" : "text-md",

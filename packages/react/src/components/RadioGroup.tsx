@@ -26,7 +26,7 @@ export interface RadioGroupOption {
 	supporting?: ReactNode;
 	/** Solo en tarjetas: lo que va delante del texto, de 32px: un `FeaturedIcon`, un `Avatar` o un logo de pago. */
 	media?: ReactNode;
-	/** Solo en tarjetas: opción deshabilitada. */
+	/** The option is dimmed and cannot be chosen. */
 	disabled?: boolean;
 	/** Solo en tarjetas: icono en una caja de 32px (40 en `md`) con borde y sombra (`Icon simple` del Figma). */
 	icon?: IconProp;
@@ -189,7 +189,12 @@ export function RadioGroup({
 			className={cx("flex flex-col gap-3", className)}
 		>
 			{options.map((o) => (
-				<AriaRadio key={o.value} value={o.value} className={choiceLabel(size)}>
+				<AriaRadio
+					key={o.value}
+					value={o.value}
+					isDisabled={o.disabled}
+					className={choiceLabel(size)}
+				>
 					<span
 						aria-hidden="true"
 						className={cx(

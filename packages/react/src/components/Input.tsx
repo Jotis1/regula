@@ -7,6 +7,7 @@ import {
 	type InputHTMLAttributes,
 	type MouseEventHandler,
 	type ReactNode,
+	useEffect,
 	useId,
 	useRef,
 	useState,
@@ -71,6 +72,8 @@ export function formatCardNumber(value: string): string {
 			?.join(" ") ?? ""
 	);
 }
+
+const digitsIn = (text: string) => text.replace(/\D/g, "").length;
 
 /** Botón pegado al campo por la derecha, con el filo compartido (`Trailing button` del Figma). */
 export interface InputTrailingButton {
@@ -206,8 +209,14 @@ export function Input({
 	const network = card ? detectCardNetwork(cardValue) : undefined;
 	const logo = network ? cardLogos?.[network] : undefined;
 	const onCardChange = (e: ChangeEvent<HTMLInputElement>) => {
-		const next = formatCardNumber(e.target.value);
-		e.target.value = next;
+		const input = e.target;
+		const caret = digitsIn(input.value.slice(0, input.selectionStart ?? undefined));
+		const next = formatCardNumber(input.value);
+		input.value = next;
+		// Writing the value sends the caret to the end: back behind the same digit
+		let at = 0;
+		while (digitsIn(next.slice(0, at)) < caret && at < next.length) at++;
+		input.setSelectionRange(at, at);
 		setCardText(next);
 		rest.onChange?.(e);
 	};
@@ -219,6 +228,14 @@ export function Input({
 		);
 		rest.onChange?.(e);
 	};
+
+	// Emptying the form empties the native field without telling React
+	useEffect(() => {
+		const form = file ? inputRef.current?.form : null;
+		const clear = () => setFileName("");
+		form?.addEventListener("reset", clear);
+		return () => form?.removeEventListener("reset", clear);
+	}, [file]);
 
 	const nativeProps = card
 		? {
@@ -306,7 +323,6 @@ export function Input({
 			{password ? (
 				<button
 					type="button"
-					aria-pressed={revealed}
 					aria-label={
 						revealed
 							? (revealLabels?.hide ?? m.hidePassword)

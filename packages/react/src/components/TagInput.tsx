@@ -81,9 +81,9 @@ export function TagInput({
 	const input = useRef<HTMLInputElement>(null);
 	const inside = placement === "inside";
 
-	const add = () => {
+	const add = (written: string) => {
 		// Pasted text can bring several tags: the comma separates them, as the key does
-		const fresh = [...new Set(text.split(",").map((s) => s.trim()))].filter(
+		const fresh = [...new Set(written.split(",").map((s) => s.trim()))].filter(
 			(s) => s && !tags.includes(s),
 		);
 		setText("");
@@ -96,7 +96,7 @@ export function TagInput({
 	const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
 		if (e.key === "Enter" || e.key === ",") {
 			e.preventDefault();
-			add();
+			add(text);
 		} else if (e.key === "Backspace" && text === "" && tags.length) {
 			e.preventDefault();
 			setTags(tags.slice(0, -1));
@@ -159,7 +159,10 @@ export function TagInput({
 					placeholder={placeholder}
 					disabled={disabled}
 					required={required && tags.length === 0}
-					onChange={(e) => setText(e.target.value)}
+					// Some phone keyboards write the comma without telling its key
+					onChange={(e) =>
+						e.target.value.endsWith(",") ? add(e.target.value) : setText(e.target.value)
+					}
 					onKeyDown={onKeyDown}
 					{...describedBy(id, { hint, error })}
 					className={cx(nativeClasses(multiline ? "md" : size), "min-w-24", multiline && "py-px")}

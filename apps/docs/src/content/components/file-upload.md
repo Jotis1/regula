@@ -14,6 +14,8 @@ astroNote: "`onFiles` es una función y no cruza de Astro a una isla: envuélvel
 
 **Reglas.** Di siempre qué formatos se aceptan antes de que el usuario lo intente. El componente no sube nada: tú gestionas la subida y le pasas el progreso.
 
+**Al soltar y al quitar.** Los archivos soltados que `accept` no admite no llegan a `onFiles`: sale un aviso con su nombre hasta la siguiente elección. Al quitar un archivo con el teclado, el foco pasa al siguiente.
+
 **Textos.** Todos se pueden cambiar con `labels` (objeto parcial).
 
 **Diferencia con la vista previa de la guía.** Los tamaños salen con un decimal, como el resto de cifras de la librería: "12,5 KB" donde la guía redondea a "13 KB".

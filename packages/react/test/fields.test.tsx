@@ -194,13 +194,12 @@ describe("Input: texto delante, desplegables y contraseña", () => {
 		const input = screen.getByLabelText("Contraseña") as HTMLInputElement;
 		await userEvent.type(input, "secreta1");
 		const button = screen.getByRole("button", { name: "Mostrar contraseña" });
-		expect(button.getAttribute("aria-pressed")).toBe("false");
 		await userEvent.click(button);
 		expect(input.type).toBe("text");
 		expect(input.value).toBe("secreta1");
 		expect(document.activeElement).toBe(button);
 		expect(button.getAttribute("aria-label")).toBe("Ocultar contraseña");
-		expect(button.getAttribute("aria-pressed")).toBe("true");
+		expect(button.hasAttribute("aria-pressed")).toBe(false);
 		await userEvent.click(button);
 		expect(input.type).toBe("password");
 	});

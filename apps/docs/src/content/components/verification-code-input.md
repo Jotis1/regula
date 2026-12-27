@@ -10,7 +10,7 @@ astroNote: "Pasar de casilla en casilla, pegar y autocompletar necesitan JavaScr
 
 **Props.** `label`, `required`, `hint`, `error` (como `Input`), `digits` (`4` o `6`, por defecto 6), `size` (casillas de 64, 80 o 96px: `sm`, `md`, `lg`), `value` / `defaultValue` (el código, sin huecos), `onChange(code)`, `onComplete(code)` (una vez cada vez que se rellena entero), `disabled`, `name`, `digitLabel(n, total)` («Dígito 1 de 6»), `autoFocus`.
 
-**Comportamiento.** Escribir una cifra pasa a la casilla siguiente; Retroceso borra la cifra y, en una casilla vacía, borra la anterior y vuelve a ella; las flechas se mueven entre casillas. Pegar el código entero, o que el sistema lo autocomplete desde el SMS (`autocomplete="one-time-code"` en la primera casilla), rellena todas a la vez. Solo entran cifras.
+**Comportamiento.** Escribir una cifra pasa a la casilla siguiente; Retroceso borra la cifra y, en una casilla vacía, borra la anterior y vuelve a ella; las flechas se mueven entre casillas. Pegar el código entero, o que el sistema lo autocomplete desde el SMS (`autocomplete="one-time-code"` en la primera casilla), rellena todas a la vez. Solo entran cifras. Al borrar una, las demás se quedan en su casilla. Con `required`, un código incompleto no deja enviar el formulario.
 
 **Ancho.** Es fluido: con sitio, cada casilla mide lo de su `size`; si la fila no cabe (una tarjeta, un móvil de 360px), las casillas se encogen, cuadradas, y la cifra con ellas. Un código de 6 dígitos cabe en 280px. Nunca crecen por encima de su tamaño.
 

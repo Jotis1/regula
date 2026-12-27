@@ -167,6 +167,8 @@ export const es = {
 	uploadComplete: "Completado",
 	uploading: "Subiendo…",
 	uploadFailed: "No se pudo subir",
+	filesRejected: (names: string[]) =>
+		`${names.length === 1 ? "No se admite" : "No se admiten"} ${names.join(", ")}`,
 	removeFile: (name: string) => `Quitar ${name}`,
 	uploadProgress: (name: string) => `Progreso de ${name}`,
 	showMore: (n: number) => plural(LOCALE, n, { one: "# más…", other: "# más…" }),

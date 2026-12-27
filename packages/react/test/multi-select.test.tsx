@@ -13,7 +13,7 @@ const TEAMS = [
 ];
 
 // Con la lista abierta, React Aria oculta el resto de la página a la tecnología de apoyo: `hidden` lo sigue encontrando.
-const field = () => screen.getByRole("button", { name: "Equipos", hidden: true });
+const field = () => screen.getByRole("button", { name: /^Equipos/, hidden: true });
 const option = (name: string) => screen.getByRole("option", { name: new RegExp(name) });
 
 describe("MultiSelect", () => {
