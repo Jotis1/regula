@@ -79,6 +79,21 @@ describe("catálogo de componentes", () => {
 		expect(groupOf("ChannelBanner")?.id).toBe("stream");
 		expect(groupOf("Inexistente")).toBeUndefined();
 	});
+
+	it("each variant goes right after its main component, and the filters go together", () => {
+		const list = catalogComponents();
+		for (const run of [
+			"Input Textarea Select MultiSelect",
+			"Tooltip HelpIcon CopyTooltip",
+			"FilterBar FilterMenu FilterPanel",
+			"Accordion Disclosure",
+		])
+			expect(list.join(" ")).toContain(run);
+		expect(groupOf("FilterBar")?.id).toBe("datos");
+		expect(groupOf("Accordion")?.id).toBe("estructura-de-pagina");
+		expect(groupOf("AppIcon")?.id).toBe("etiquetas-e-identidad");
+		expect(groupOf("ProgressSteps")?.id).toBe("navegacion");
+	});
 });
 
 describe("catálogo de secciones", () => {
@@ -115,12 +130,12 @@ describe("catálogo de secciones", () => {
 	it("anterior y siguiente no salen de la sección y los relacionados son los de su grupo", () => {
 		expect(neighborsOf("Button")).toEqual({
 			prev: undefined,
-			next: "ButtonGroup",
+			next: "ButtonUtility",
 			related: [
-				"ButtonGroup",
-				"ToggleButton",
 				"ButtonUtility",
 				"CloseButton",
+				"ButtonGroup",
+				"ToggleButton",
 				"CopyValue",
 				"SocialButton",
 				"SocialButtonGroup",
@@ -129,14 +144,10 @@ describe("catálogo de secciones", () => {
 		});
 		expect(neighborsOf("AppStoreBadge").next).toBe("Input");
 		// El último de Componentes no salta a Stream, ni el primero de Stream vuelve a Componentes
-		expect(neighborsOf("AppIcon").next).toBe("MarketingNav");
+		expect(neighborsOf("ScaledPreview").next).toBe("MarketingNav");
 		expect(neighborsOf("MarketingNav").next).toBe("Footer");
-		expect(neighborsOf("Footer").next).toBe("BlogPostCard");
-		expect(neighborsOf("SubscribeCard").next).toBe("PricingCard");
-		expect(neighborsOf("JobPostCard").next).toBe("Accordion");
-		expect(neighborsOf("TeamMemberCard").next).toBe("Testimonial");
-		expect(neighborsOf("Testimonial").next).toBeUndefined();
-		expect(neighborsOf("StreamAlert")).toMatchObject({ prev: undefined, next: "StreamScene" });
+		expect(neighborsOf("JobPostCard").next).toBeUndefined();
+		expect(neighborsOf("StreamAlert")).toMatchObject({ prev: undefined, next: "StreamEvents" });
 		expect(neighborsOf("StreamAlert").related).toHaveLength(15);
 		expect(neighborsOf("ChannelBanner").next).toBeUndefined();
 		expect(neighborsOf("Ejemplo")).toEqual({ related: [] });
