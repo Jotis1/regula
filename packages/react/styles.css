@@ -6,6 +6,13 @@
 /* Que el Tailwind de la app genere también las clases que usan los componentes */
 @source "./dist";
 
+/* The current line of `PaginationDots` with `fillMs` */
+@keyframes regula-fill {
+	from {
+		transform: scaleX(0);
+	}
+}
+
 /*
  * Long text: the HTML of a Markdown, a post or a lesson. `<article class="prose">` styles its tags without classes.
  * What goes inside `not-prose` is left alone, and any class put on a tag wins (`:where()` weighs nothing).

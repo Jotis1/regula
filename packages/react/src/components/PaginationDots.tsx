@@ -28,6 +28,15 @@ export interface PaginationDotsProps {
 	 * @default "md"
 	 */
 	size?: PaginationDotsSize;
+	/**
+	 * With `variant="line"` and `onChange`: the milliseconds that the current line takes to fill. Give the user a way to
+	 * stop it (`paused`).
+	 */
+	fillMs?: number;
+	/** The current line is full: the moment to go to the next page, or to stop at the last one. */
+	onFilled?: () => void;
+	/** Holds the filling where it is. */
+	paused?: boolean;
 	/** Sobre una píldora blanca, para ponerlo encima de una imagen. */
 	framed?: boolean;
 	/** Texts for assistive technology, to translate. */
@@ -56,6 +65,9 @@ export function PaginationDots({
 	onChange,
 	variant = "dot",
 	size = "md",
+	fillMs,
+	onFilled,
+	paused = false,
 	framed,
 	labels,
 	"aria-label": ariaLabel,
@@ -72,6 +84,7 @@ export function PaginationDots({
 		framed && ["bg-primary", FRAME[size]],
 		className,
 	);
+	const fills = variant === "line" && fillMs !== undefined && fillMs > 0;
 	const pages = Array.from({ length: n }, (_, i) => i + 1);
 
 	if (!onChange)
@@ -102,9 +115,24 @@ export function PaginationDots({
 					className={cx(
 						shape,
 						"relative cursor-pointer border-0 p-0 transition-colors duration-100 before:absolute before:-inset-1.5 before:content-[''] focus-visible:shadow-focus-ring focus-visible:outline-none",
-						p === at ? "bg-brand-solid" : "bg-quaternary hover:bg-fg-quaternary",
+						p === at && !fills ? "bg-brand-solid" : "bg-quaternary",
+						p !== at && "hover:bg-fg-quaternary",
 					)}
-				/>
+				>
+					{fills && p === at ? (
+						<span className="absolute inset-0 overflow-hidden rounded-full">
+							<span
+								data-fill
+								className={cx(
+									"block size-full origin-left animate-[regula-fill_linear_both] bg-brand-solid",
+									paused && "[animation-play-state:paused]",
+								)}
+								style={{ animationDuration: `${fillMs}ms` }}
+								onAnimationEnd={onFilled}
+							/>
+						</span>
+					) : null}
+				</button>
 			))}
 		</div>
 	);
