@@ -14,6 +14,8 @@ astroNote: "`onClose` es una función y abrirlo necesita estado: envuélvelo en 
 
 **Reglas.** Un modal, una decisión. El botón de confirmar repite el verbo del título ("Eliminar", no "Aceptar").
 
+**Cuando no cabe.** Nunca es más alto que la ventana: la cabecera, la X y los botones se quedan a la vista y se desplaza `children`. En una ventana muy baja, como un móvil tumbado, se desplaza todo. Si los botones no caben en una fila, van uno por línea, con el último arriba.
+
 **Una acción principal por modal.** Solo un `Button` primario en `actions`: el que confirma la decisión del título. Es la norma [CMP-001](/standards/components/#cmp-001). El resto, secundarios (Cancelar) o `link`. Si un modal necesita dos acciones principales, son dos decisiones y van en dos pasos.
 
 **Accesibilidad.** Sobre la página, el foco entra en el modal y no sale de él con Tab; Escape, la X o un clic fuera lo cierran y el foco vuelve al botón que lo abrió. La página de debajo no se desplaza. El diálogo se llama como su título y se describe con `description`.

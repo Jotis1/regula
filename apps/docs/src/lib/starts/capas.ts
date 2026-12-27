@@ -27,7 +27,7 @@ export const capas: Record<string, Start> = {
 			children: "Importe 650,00 €",
 			actions: "Guardar y cancelar",
 		},
-		fill: 360,
+		fill: 440,
 	},
 	Modal: {
 		props: {

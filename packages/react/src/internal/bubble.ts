@@ -2,7 +2,7 @@
 
 /** La burbuja: fondo `bg-primary-solid`, texto blanco de 12px semibold, `radius-lg` y `shadow-lg`. */
 export const BUBBLE =
-	"z-20 w-max max-w-[320px] rounded-lg bg-primary-solid font-body text-xs font-semibold text-white shadow-lg";
+	"z-20 w-max max-w-[min(320px,calc(100vw-24px))] rounded-lg wrap-break-word bg-primary-solid font-body text-xs font-semibold text-white shadow-lg";
 
 /** Flecha de 12×6 centrada abajo, del color de la burbuja, para una burbuja sobre su elemento. */
 export const ARROW =

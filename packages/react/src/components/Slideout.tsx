@@ -4,6 +4,7 @@ import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
 import { Layer } from "../internal/layer.js";
+import { LayerActions, LayerBody } from "../internal/layer-parts.js";
 import { CloseButton } from "./CloseButton.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -101,7 +102,7 @@ export function Slideout({
 			) : null}
 			<div className={icon ? "flex gap-4 p-6" : "flex gap-2 p-6"}>
 				{icon ? <FeaturedIcon icon={icon} color="gray" size="lg" variant="modern" /> : null}
-				<div className="min-w-0 flex-1">
+				<div className="min-w-0 flex-1 wrap-break-word">
 					<h2 id={`${id}-title`} className="m-0 text-lg font-semibold text-primary text-balance">
 						{title}
 					</h2>
@@ -115,18 +116,23 @@ export function Slideout({
 					<CloseButton label={closeLabel ?? m.close} onClick={onClose} className="-mt-2 -mr-2" />
 				) : null}
 			</div>
-			<div className={cx("flex flex-1 flex-col gap-6 overflow-auto px-6 pb-6", bottom && "min-h-0")}>
+			<LayerBody
+				labelledBy={`${id}-title`}
+				className={cx("flex flex-1 flex-col gap-6 px-6 pb-6", bottom && "min-h-0")}
+			>
 				{children}
-			</div>
+			</LayerBody>
 			{actions && !footerStart ? (
-				<div className="flex justify-end gap-3 px-6 py-4 shadow-[inset_0_1px_0_var(--border-secondary)]">
-					{actions}
+				<div className="px-6 py-4 shadow-[inset_0_1px_0_var(--border-secondary)]">
+					<LayerActions className="justify-end [&>*]:flex-none">{actions}</LayerActions>
 				</div>
 			) : null}
 			{footerStart ? (
-				<div className="flex flex-wrap items-center gap-3 px-6 py-4 shadow-[inset_0_1px_0_var(--border-secondary)]">
+				<div className="flex flex-wrap-reverse items-center gap-3 px-6 py-4 shadow-[inset_0_1px_0_var(--border-secondary)]">
 					<div className="mr-auto flex items-center gap-3">{footerStart}</div>
-					{actions ? <div className="flex gap-3">{actions}</div> : null}
+					{actions ? (
+						<LayerActions className="ml-auto justify-end [&>*]:flex-none">{actions}</LayerActions>
+					) : null}
 				</div>
 			) : null}
 		</Layer>

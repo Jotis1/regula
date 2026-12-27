@@ -67,7 +67,7 @@ export function HoverCard({
 				offset={8}
 				className={cx(FLOAT, "z-30 max-w-[calc(100vw-24px)] outline-none")}
 			>
-				<div className={cx(card, "max-w-full")} style={{ width }}>
+				<div className={cx(card, "max-h-[inherit] max-w-full overflow-y-auto")} style={{ width }}>
 					{content}
 				</div>
 			</Popover>
