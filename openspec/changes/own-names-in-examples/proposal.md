@@ -10,7 +10,7 @@ Los ejemplos de la web usan unas veinte personas distintas, muchas heredadas de 
 - **La app de ejemplo es Regula**, donde hoy se nombra a otra app de la suite.
 - **El pie enlaza solo a lo que funciona:** Ornatus, Scaena e Iter.
 - **Iter tiene su icono:** letras `It` y tono `rose`.
-- **La tarjeta de iconos de la portada** enseña Ornatus, Scaena, Iter y Regula.
+- **La tarjeta de iconos de la portada** enseña iconos de línea, los que usa cualquier app, en vez de los de la suite.
 
 ## Capabilities
 
