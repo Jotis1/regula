@@ -12,7 +12,8 @@ import {
 } from "react";
 import { cx } from "../internal/cx.js";
 import { FOLD, FOLD_INNER, FOLD_INNER_OPEN, FOLD_OPEN } from "../internal/motion.js";
-import { Notification, type NotificationProps } from "./Notification.js";
+import { useIsoLayoutEffect } from "../internal/use-width.js";
+import { type NotificationProps, QueuedNotification } from "./Notification.js";
 import { useMessages } from "./RegulaMessages.js";
 
 /** Most notices on screen at once: the sixth pushes out the oldest. */
@@ -21,6 +22,11 @@ export const MAX_TOASTS = 5;
 export interface ToastApi {
 	/** Añade un aviso a la región y devuelve su id. */
 	show: (props: NotificationProps) => string;
+	/**
+	 * Cambia las props que reciba de un aviso que está en pantalla, y su tiempo empieza de nuevo. Si ya no está, no hace
+	 * nada.
+	 */
+	update: (id: string, props: Partial<NotificationProps>) => void;
 	/** Quita el aviso con ese id; si ya no está, no hace nada. */
 	dismiss: (id: string) => void;
 }
@@ -44,21 +50,30 @@ interface Toast {
 	id: string;
 	/** El aviso, tal como llegó. */
 	props: NotificationProps;
+	/** Cuántas veces ha cambiado. */
+	version: number;
 	/** Se está yendo: ya no cuenta para el máximo y se quita cuando acaba de plegarse. */
 	leaving?: boolean;
 }
 
 /** Un aviso con su hueco, que se abre al entrar y se pliega al salir para que los demás se recoloquen. */
 function ToastItem({
-	toast: { id, props, leaving },
+	toast: { id, props, version, leaving },
 	dismiss,
+	giveFocus,
 	remove,
 }: {
 	toast: Toast;
 	dismiss: (id: string) => void;
+	/** Takes the focus out of a notice that is leaving. */
+	giveFocus: (from: HTMLElement) => void;
 	remove: (id: string) => void;
 }) {
 	const ref = useRef<HTMLDivElement>(null);
+	// Before the browser takes the focus off what is now inert
+	useIsoLayoutEffect(() => {
+		if (leaving && ref.current?.contains(document.activeElement)) giveFocus(ref.current);
+	}, [leaving, giveFocus]);
 	useEffect(() => {
 		if (!leaving) return;
 		// Se quita cuando acaba de irse, no con un temporizador. Sin animación (movimiento reducido), en el acto
@@ -79,8 +94,11 @@ function ToastItem({
 			<div className={cx(FOLD_INNER, !leaving && [FOLD_INNER_OPEN, "starting:overflow-hidden"])}>
 				{/* La separación va dentro de lo que se pliega: fuera quedaría un resto que desaparece de golpe */}
 				<div className="flex justify-end pt-3">
-					<Notification
+					<QueuedNotification
 						{...props}
+						restart={version}
+						// What it tells is not over yet
+						autoClose={props.autoClose ?? ((props.progress ?? 100) < 100 ? false : undefined)}
 						className={cx("pointer-events-auto", props.className)}
 						onClose={() => {
 							// Su temporizador sigue mientras se va
@@ -105,6 +123,24 @@ export function ToastProvider({ children, labels, className }: ToastProviderProp
 	const m = useMessages();
 	const [toasts, setToasts] = useState<Toast[]>([]);
 	const next = useRef(0);
+	const region = useRef<HTMLElement>(null);
+	// Who had the focus before it went into the region
+	const before = useRef<HTMLElement | null>(null);
+	const giveFocus = useCallback((from: HTMLElement) => {
+		const open = (
+			el: Element | null | undefined,
+			step: "nextElementSibling" | "previousElementSibling",
+		) => {
+			let other = el?.[step];
+			while (other?.hasAttribute("inert")) other = other[step];
+			return other;
+		};
+		const other = open(from, "nextElementSibling") ?? open(from, "previousElementSibling");
+		// Its X is the last of its buttons
+		const close = other ? [...other.querySelectorAll("button")].at(-1) : undefined;
+		if (close) close.focus();
+		else if (before.current?.isConnected) before.current.focus();
+	}, []);
 
 	const dismiss = useCallback(
 		(id: string) => setToasts((list) => list.map((t) => (t.id === id ? { ...t, leaving: true } : t))),
@@ -115,35 +151,62 @@ export function ToastProvider({ children, labels, className }: ToastProviderProp
 		next.current += 1;
 		const id = `toast-${next.current}`;
 		setToasts((list) => {
-			const all: Toast[] = [...list, { id, props }];
+			const all: Toast[] = [...list, { id, props, version: 0 }];
 			// Los que ya se van no cuentan
 			const oldest = all.filter((t) => !t.leaving).slice(0, -MAX_TOASTS);
 			return all.map((t) => (oldest.includes(t) ? { ...t, leaving: true } : t));
 		});
 		return id;
 	}, []);
+	const update = useCallback(
+		(id: string, props: Partial<NotificationProps>) =>
+			setToasts((list) =>
+				list.map((t) =>
+					t.id === id && !t.leaving
+						? { ...t, props: { ...t.props, ...props }, version: t.version + 1 }
+						: t,
+				),
+			),
+		[],
+	);
 	// Stable value: components that only launch notices do not re-render when one arrives
-	const api = useMemo(() => ({ show, dismiss }), [show, dismiss]);
+	const api = useMemo(() => ({ show, update, dismiss }), [show, update, dismiss]);
 
 	return (
 		<ToastContext.Provider value={api}>
 			{children}
 			<section
+				ref={region}
 				aria-label={labels?.region ?? m.toasts}
+				// An open Modal does not hide it, and a press on it does not close the Modal: it is over the layers, which are z-50
+				data-react-aria-top-layer=""
+				onFocus={(e) => {
+					const from = e.relatedTarget;
+					if (from instanceof HTMLElement && !region.current?.contains(from)) before.current = from;
+				}}
 				className={cx(
-					"pointer-events-none fixed right-4 bottom-4 left-4 z-50 -mt-3 flex flex-col sm:left-auto sm:w-[min(var(--width-md),calc(100vw-32px))]",
+					// Reversed, it starts at its end, with the newest in view. The padding leaves room for the shadows it clips
+					"pointer-events-none fixed right-0 bottom-0 left-0 z-60 flex max-h-dvh flex-col-reverse overflow-x-hidden overflow-y-auto px-4 pb-4 sm:left-auto sm:w-[min(calc(var(--width-md)+32px),100vw)]",
 					className,
 				)}
 			>
-				{toasts.map((toast) => (
-					<ToastItem key={toast.id} toast={toast} dismiss={dismiss} remove={remove} />
-				))}
+				<div className="flex flex-col">
+					{toasts.map((toast) => (
+						<ToastItem
+							key={toast.id}
+							toast={toast}
+							dismiss={dismiss}
+							giveFocus={giveFocus}
+							remove={remove}
+						/>
+					))}
+				</div>
 			</section>
 		</ToastContext.Provider>
 	);
 }
 
-/** `show` y `dismiss` de la cola de avisos. Solo dentro de `ToastProvider`. */
+/** `show`, `update` y `dismiss` de la cola de avisos. Solo dentro de `ToastProvider`. */
 export function useToast(): ToastApi {
 	const api = useContext(ToastContext);
 	if (!api) throw new Error("useToast needs a ToastProvider above it: wrap the app in <ToastProvider>.");

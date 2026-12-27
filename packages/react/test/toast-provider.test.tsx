@@ -75,6 +75,31 @@ describe("ToastProvider", () => {
 		expect(within(region()).queryByText("Dos")).toBeNull();
 	});
 
+	it("update changes only what it gets, and its time starts again", () => {
+		render(
+			<ToastProvider>
+				<Grab />
+			</ToastProvider>,
+		);
+		let id = "";
+		act(() => {
+			id = grabbed.api?.show({ title: "Subiendo", description: "foto.jpg", progress: 0 }) ?? "";
+		});
+		// Half way it does not go, however long it takes
+		act(() => grabbed.api?.update(id, { progress: 60 }));
+		act(() => vi.advanceTimersByTime(60_000));
+		expect(within(region()).getByText("foto.jpg")).toBeTruthy();
+		act(() => grabbed.api?.update(id, { title: "Subido", progress: 100 }));
+		act(() => vi.advanceTimersByTime(5000));
+		act(() => grabbed.api?.update(id, { description: "1 archivo" }));
+		act(() => vi.advanceTimersByTime(5000));
+		expect(within(region()).getByText("Subido")).toBeTruthy();
+		act(() => vi.advanceTimersByTime(1000));
+		expect(within(region()).queryByText("Subido")).toBeNull();
+		act(() => grabbed.api?.update(id, { title: "Otra vez" }));
+		expect(within(region()).queryByText("Otra vez")).toBeNull();
+	});
+
 	it("acepta otro nombre para la región", () => {
 		render(<ToastProvider labels={{ region: "Notifications" }} />);
 		expect(screen.getByRole("region", { name: "Notifications" })).toBeTruthy();
