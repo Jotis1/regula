@@ -13,3 +13,9 @@
 		@apply inline-block h-10 w-16 rounded-lg border border-secondary bg-primary_alt;
 	}
 }
+
+/* Selected text. With its own text color, so that it is also read where the text is white */
+::selection {
+	background-color: var(--utility-brand-200);
+	color: var(--text-primary);
+}
