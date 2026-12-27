@@ -45,5 +45,5 @@ La web de Regula lo evitó con un menú hecho a mano, que lleva dos buscadores c
 ## Fuera de este cambio
 
 - Filtrar la lista del menú en el móvil: la lupa de la barra ya encuentra cada componente.
-- `MarketingNav`, que tiene su propio menú con tarjetas.
+- `MarketingNav`: pasa a `HeaderNav` en el cambio `merge-marketing-nav`.
 - Quitar `mobileBar` de `HeaderNav`: la web deja de usarla, pero una app puede tenerla.
