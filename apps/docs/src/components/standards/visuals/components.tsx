@@ -9,6 +9,7 @@ import {
 	Table,
 	Toggle,
 } from "@jotis-me/react";
+import { Copy01 } from "@untitledui/icons";
 
 const rows = [
 	{ id: "1", name: "Café", date: "29 oct", amount: "2,40\u00a0€" },
@@ -124,6 +125,23 @@ export const components = {
 	"field-scolds": () => (
 		<div className="w-full max-w-70">
 			<Input label="Correo" defaultValue="ana@gmai.com" readOnly error="Correo no válido." />
+		</div>
+	),
+	"secret-field": () => (
+		<div className="w-full max-w-70">
+			<Input
+				label="Token"
+				type="password"
+				defaultValue="ejemplo-de-token"
+				readOnly
+				revealable={false}
+				trailingButton={{ label: "Copiar", icon: Copy01 }}
+			/>
+		</div>
+	),
+	"secret-typed-dots": () => (
+		<div className="w-full max-w-70">
+			<Input label="Token" defaultValue="••••••••••••7f3a" disabled />
 		</div>
 	),
 };
