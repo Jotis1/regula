@@ -305,6 +305,22 @@ export const es = {
 		first: "Primera página",
 		last: "Última página",
 	},
+	terminal: {
+		/** Name of a console without `title`. */
+		name: "Terminal",
+		copy: "Copiar los comandos",
+		copied: "Copiado",
+		ok: "Bien",
+		error: "Error",
+		warning: "Aviso",
+		running: "En marcha",
+		done: "Hecho",
+		failed: "Ha fallado",
+		added: "Añadida",
+		removed: "Quitada",
+		showMore: (n: number) => plural(LOCALE, n, { one: "Ver # línea más", other: "Ver # líneas más" }),
+		showLess: "Ver menos",
+	},
 	table: {
 		selectAll: "Seleccionar todas las filas",
 		selectRow: (index: number) => `Seleccionar la fila ${index + 1}`,

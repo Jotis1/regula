@@ -508,6 +508,17 @@ export {
 	type TeamMemberCardProps,
 	type TeamMemberCardType,
 } from "./components/TeamMemberCard.js";
+export {
+	Terminal,
+	type TerminalDiff,
+	type TerminalItem,
+	type TerminalLabels,
+	type TerminalOutput,
+	type TerminalPart,
+	type TerminalProps,
+	type TerminalTask,
+	type TerminalTaskState,
+} from "./components/Terminal.js";
 export { Testimonial, type TestimonialProps } from "./components/Testimonial.js";
 export { Textarea, type TextareaProps } from "./components/Textarea.js";
 export {
