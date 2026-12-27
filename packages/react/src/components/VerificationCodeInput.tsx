@@ -80,9 +80,11 @@ export function VerificationCodeInput({
 	const digitLabel = digitLabelProp ?? m.digitOf;
 	const autoId = useId();
 	const id = givenId ?? autoId;
-	const [inner, setInner] = useState(() => cellsOf(defaultValue, digits));
-	// Controlado: las casillas salen del código del padre (sin huecos).
-	const cells = value !== undefined ? cellsOf(value, digits) : inner;
+	const [inner, setInner] = useState(() => cellsOf(value ?? defaultValue, digits));
+	// The code of the parent has no gaps: while it says the same as the boxes, they keep theirs, so that erasing a digit
+	// does not move the others
+	const given = value === undefined ? inner : cellsOf(value, digits);
+	const cells = inner.length === given.length && inner.join("") === given.join("") ? inner : given;
 	const refs = useRef<(HTMLInputElement | null)[]>([]);
 	const message = typeof error === "string" && error ? error : hint;
 
@@ -94,7 +96,7 @@ export function VerificationCodeInput({
 	/** `whole`: the entire code arrived at once, so it is reported even if there was another one. */
 	const commit = (next: string[], whole = false) => {
 		const wasComplete = cells.every(Boolean);
-		if (value === undefined) setInner(next);
+		setInner(next);
 		const code = next.join("");
 		onChange?.(code);
 		if ((whole || !wasComplete) && next.every(Boolean)) onComplete?.(code);
@@ -189,6 +191,7 @@ export function VerificationCodeInput({
 								placeholder="0"
 								value={cell}
 								disabled={disabled}
+								required={required}
 								onFocus={(e) => e.target.select()}
 								onChange={(e) => {
 									const text = e.target.value;
