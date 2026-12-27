@@ -1,10 +1,12 @@
 "use client";
 
 import { ChevronDown } from "@untitledui/icons";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
+import { fullHex } from "../internal/hex.js";
+import { useFormReset } from "../internal/use-form-reset.js";
 import { ColorPicker, type ColorPickerProps, type ColorPickerTab } from "./ColorPicker.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -39,8 +41,20 @@ export interface ColorPickerDropdownProps {
 	/** Props del `ColorPicker` del panel: muestras guardadas, «Añadir», modelo… */
 	pickerProps?: Omit<
 		ColorPickerProps,
-		"type" | "tabs" | "defaultValue" | "defaultAlpha" | "onChange" | "onClose" | "className"
+		| "type"
+		| "tabs"
+		| "value"
+		| "alpha"
+		| "defaultValue"
+		| "defaultAlpha"
+		| "onChange"
+		| "onClose"
+		| "className"
 	>;
+	/** Name in the form. Sends the color in hex: six digits, or eight if it is not opaque. */
+	name?: string;
+	/** Disables the button. The form does not send it. */
+	disabled?: boolean;
 	/** Abierto (controlado). */
 	isOpen?: boolean;
 	/** Called with `true` or `false` when the panel opens or closes. */
@@ -51,11 +65,16 @@ export interface ColorPickerDropdownProps {
 
 // color-fijo: el violeta de ejemplo del Figma (`Color picker dropdown`), color inicial del selector
 const FIGMA_VIOLET = "#7f56d9";
-const RING = "outline-none focus-visible:shadow-focus-ring";
+const RING = "outline-none focus-visible:shadow-focus-ring disabled:cursor-not-allowed disabled:opacity-50";
 const SWATCH = "rounded-full shadow-[inset_0_0_0_1px_var(--border-secondary_alt)]";
 const SECONDARY =
-	"bg-primary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)] hover:bg-primary_hover";
+	"bg-primary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)] not-disabled:hover:bg-primary_hover";
 const FIELD = "rounded-lg bg-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)]";
+
+const alphaHex = (alpha: number) =>
+	Math.round(alpha * 255)
+		.toString(16)
+		.padStart(2, "0");
 
 /**
  * Selector de color en un desplegable (Figma `Color picker dropdown`, `12424:15898`): uno de los seis disparadores abre,
@@ -71,23 +90,36 @@ export function ColorPickerDropdown({
 	label: labelProp,
 	tabs,
 	pickerProps,
+	name,
+	disabled,
 	isOpen,
 	onOpenChange,
 	className,
 }: ColorPickerDropdownProps) {
 	const m = useMessages();
 	const label = labelProp ?? m.color;
-	const [innerHex, setInnerHex] = useState(defaultValue.toLowerCase());
+	const [innerHex, setInnerHex] = useState(defaultValue);
 	const [innerAlpha, setInnerAlpha] = useState(defaultAlpha);
 	const [innerOpen, setInnerOpen] = useState(false);
-	const hex = (value ?? innerHex).toLowerCase();
+	const hex = fullHex(value ?? innerHex) ?? FIGMA_VIOLET;
 	const a = alpha ?? innerAlpha;
-	const open = isOpen ?? innerOpen;
+	const open = !disabled && (isOpen ?? innerOpen);
 	const setOpen = (o: boolean) => {
 		setInnerOpen(o);
 		onOpenChange?.(o);
 	};
 	const labelId = useId();
+	const root = useRef<HTMLDivElement>(null);
+	useFormReset(
+		() => root.current?.querySelector("button"),
+		() => {
+			setInnerHex(defaultValue);
+			setInnerAlpha(defaultAlpha);
+			const first = fullHex(value ?? defaultValue) ?? FIGMA_VIOLET;
+			const firstAlpha = alpha ?? defaultAlpha;
+			if (first !== hex || firstAlpha !== a) onChange?.(first, firstAlpha);
+		},
+	);
 	const shown = hex.replace("#", "").toUpperCase();
 	const percent = `${Math.round(a * 100)}%`;
 	const swatch = (size: string) => (
@@ -100,6 +132,7 @@ export function ColorPickerDropdown({
 	if (trigger === "swatch-sm" || trigger === "swatch-md")
 		button = (
 			<AriaButton
+				isDisabled={disabled}
 				aria-label={named}
 				className={cx(
 					"inline-flex cursor-pointer rounded-full",
@@ -113,6 +146,7 @@ export function ColorPickerDropdown({
 	else if (trigger === "swatch-button")
 		button = (
 			<AriaButton
+				isDisabled={disabled}
 				className={cx(
 					"inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg px-3 py-2 font-body text-sm font-semibold text-secondary",
 					SECONDARY,
@@ -128,8 +162,9 @@ export function ColorPickerDropdown({
 	else if (trigger === "swatch-button-link")
 		button = (
 			<AriaButton
+				isDisabled={disabled}
 				className={cx(
-					"inline-flex cursor-pointer items-center gap-1.5 rounded-sm font-body text-sm font-semibold text-tertiary hover:text-tertiary_hover",
+					"inline-flex cursor-pointer items-center gap-1.5 rounded-sm font-body text-sm font-semibold text-tertiary not-disabled:hover:text-tertiary_hover",
 					RING,
 				)}
 			>
@@ -144,6 +179,7 @@ export function ColorPickerDropdown({
 	else if (trigger === "hex-input")
 		button = (
 			<AriaButton
+				isDisabled={disabled}
 				className={cx(
 					"inline-flex h-9 cursor-pointer items-stretch font-body text-sm text-primary",
 					FIELD,
@@ -163,6 +199,7 @@ export function ColorPickerDropdown({
 	else
 		button = (
 			<AriaButton
+				isDisabled={disabled}
 				aria-labelledby={`${labelId} ${labelId}-value`}
 				className={cx(
 					"flex h-10 w-full cursor-pointer items-center gap-2 py-2 pr-2.5 pl-3 font-body text-sm font-medium text-primary",
@@ -179,11 +216,26 @@ export function ColorPickerDropdown({
 		);
 
 	return (
-		<div className={cx("inline-flex flex-col gap-1.5", trigger === "select" && "w-80", className)}>
+		<div
+			ref={root}
+			className={cx(
+				"inline-flex max-w-full flex-col gap-1.5",
+				trigger === "select" && "w-80",
+				className,
+			)}
+		>
 			{trigger === "select" ? (
 				<span id={labelId} className="font-body text-sm font-medium text-secondary">
 					{label}
 				</span>
+			) : null}
+			{name ? (
+				<input
+					type="hidden"
+					name={name}
+					disabled={disabled}
+					value={a < 1 ? hex + alphaHex(a) : hex}
+				/>
 			) : null}
 			<DialogTrigger isOpen={open} onOpenChange={setOpen}>
 				{button}
@@ -193,14 +245,16 @@ export function ColorPickerDropdown({
 							{...pickerProps}
 							type="solid"
 							tabs={tabs}
-							defaultValue={hex}
-							defaultAlpha={a}
+							value={hex}
+							alpha={a}
 							onChange={(h, al) => {
 								setInnerHex(h);
 								if (al !== undefined) setInnerAlpha(al);
 								onChange?.(h, al ?? a);
 							}}
 							onClose={() => setOpen(false)}
+							// In a phone, 12px free on each side
+							className="max-w-[calc(100vw-24px)]"
 						/>
 					</Dialog>
 				</Floating>

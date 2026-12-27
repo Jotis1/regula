@@ -86,23 +86,6 @@ describe("TextEditor: barras del Figma", () => {
 		expect(onGenerate).toHaveBeenCalledTimes(1);
 	});
 
-	it("imagen y enlace piden la dirección; cancelar no hace nada", async () => {
-		const exec = vi.fn(() => true);
-		document.execCommand = exec;
-		const prompt = vi
-			.spyOn(window, "prompt")
-			.mockReturnValueOnce("https://jotis.me/a.png")
-			.mockReturnValueOnce(null);
-		render(<TextEditor toolbar="advanced" />);
-		const image = screen.getByRole("button", { name: "Insertar imagen" });
-		await userEvent.click(image);
-		expect(prompt).toHaveBeenCalledWith("Dirección de la imagen");
-		expect(exec).toHaveBeenCalledWith("insertImage", false, "https://jotis.me/a.png");
-		await userEvent.click(image);
-		expect(exec).toHaveBeenCalledTimes(1);
-		prompt.mockRestore();
-	});
-
 	it("el color se aplica con un clic en una muestra o con un hex y Enter", async () => {
 		const exec = vi.fn(() => true);
 		document.execCommand = exec;

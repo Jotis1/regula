@@ -2,7 +2,16 @@
 
 import { CalendarDate, isSameDay } from "@internationalized/date";
 import { Calendar, ChevronLeft, ChevronRight } from "@untitledui/icons";
-import { type ComponentPropsWithRef, type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import {
+	type ComponentPropsWithRef,
+	type KeyboardEvent,
+	type Ref,
+	useEffect,
+	useId,
+	useImperativeHandle,
+	useRef,
+	useState,
+} from "react";
 import {
 	Button as AriaButton,
 	Calendar as AriaCalendar,
@@ -42,6 +51,7 @@ import { Layer } from "../internal/layer.js";
 import { OptionCombobox } from "../internal/option-combobox.js";
 import { OptionSelect } from "../internal/option-select.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { useFormReset } from "../internal/use-form-reset.js";
 import { Button } from "./Button.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -80,6 +90,8 @@ export interface DatePickerLabels {
 	cancel: string;
 	/** Text of the apply button. */
 	apply: string;
+	/** Text of the button that takes the dates of a range away. */
+	clear: string;
 	/** Nombre de la lista de horas (`times`). */
 	times: string;
 	/** Name of the list of months. */
@@ -106,10 +118,12 @@ export interface DatePickerLabels {
 	endBeforeStart: string;
 }
 
-/** `label`, `required`, `hint`, `error`, `labelAside`, `size`, `name` and `disabled` are for the field of a single date. */
+/** `size` and `name` are for the field of a single date. */
 export interface DatePickerProps extends FieldProps {
 	/** Elige un rango (inicio y fin) en lugar de una fecha. */
 	range?: boolean;
+	/** The date or the range, controlled: `{ start, end }`, or only `start`. Empty is `{ start: null }`. */
+	value?: DateRange;
 	/** Valor inicial: `{ start, end }`; con una fecha, solo `start`. */
 	defaultValue?: DateRange;
 	/**
@@ -140,10 +154,12 @@ export interface DatePickerProps extends FieldProps {
 	 * @default "md"
 	 */
 	size?: FieldSize;
-	/** Disables the field. */
+	/** Disables the field, or the button of a range. */
 	disabled?: boolean;
-	/** Id of the field, for a `<label htmlFor>` to point at it. */
+	/** Id of the field or of the button, for a `<label htmlFor>` to point at it. */
 	id?: string;
+	/** The element that takes the focus, to call `focus()` on it: the `<input>` or, with `range`, the button. */
+	ref?: Ref<HTMLElement>;
 	/**
 	 * Horas disponibles («09:00», «09:30»…): una lista junto al calendario para elegir la hora del día elegido. Con ella,
 	 * Aplicar espera día y hora, y `onApply` recibe `start` con la hora puesta y `time`. No es para rangos.
@@ -172,13 +188,17 @@ const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const toCalendar = (d: Date) => new CalendarDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
 const toDate = (c: CalendarDate) => new Date(c.year, c.month - 1, c.day);
 const timeOf = (d: Date) => dateToIso(d, d.toTimeString().slice(0, 5)).slice(11);
+/** The date, if there is one: `new Date("")` is not. */
+const real = (d?: Date | null) => (d && !Number.isNaN(d.getTime()) ? d : null);
+const same = (a: Draft, b: Draft) =>
+	a.start?.getTime() === b.start?.getTime() && a.end?.getTime() === b.end?.getTime() && a.time === b.time;
 const sameDay = (a: Date | null, b: Date | null) => !!a && !!b && a.getTime() === b.getTime();
 // "lun" → "Lu", "sáb" → "Sá": las iniciales de dos letras de la guía
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const weekday = (d: string) => d.charAt(0).toUpperCase() + d.slice(1, 2);
 
 const NAV =
-	"inline-flex cursor-pointer rounded-lg border-0 bg-transparent p-2 text-fg-quaternary outline-none transition-colors duration-100 data-hovered:bg-primary_hover data-hovered:text-fg-quaternary_hover data-focus-visible:shadow-focus-ring";
+	"inline-flex cursor-pointer rounded-lg border-0 bg-transparent p-2 max-sm:p-1 text-fg-quaternary outline-none transition-colors duration-100 data-hovered:bg-primary_hover data-hovered:text-fg-quaternary_hover data-focus-visible:shadow-focus-ring";
 const TODAY_DOT =
 	"after:absolute after:bottom-[5px] after:left-1/2 after:-ml-[2.5px] after:size-[5px] after:rounded-full after:content-['']";
 // Extremos del rango: círculo de marca sobre media celda del tono del tramo, hacia dentro
@@ -201,7 +221,7 @@ function cellClass(range: boolean, today: CalendarDate) {
 		const between = range && isSelected && !start && !end;
 		const isToday = isSameDay(date, today);
 		return cx(
-			"relative flex size-10 cursor-pointer items-center justify-center rounded-full text-sm text-secondary outline-none transition-colors duration-100 data-focus-visible:shadow-focus-ring",
+			"relative flex size-10 max-sm:aspect-square max-sm:h-auto max-sm:w-full cursor-pointer items-center justify-center rounded-full text-sm text-secondary outline-none transition-colors duration-100 data-focus-visible:shadow-focus-ring",
 			!selected && !between && "data-hovered:bg-primary_hover",
 			isToday && `bg-tertiary font-medium ${TODAY_DOT} after:bg-fg-brand-primary`,
 			between && "rounded-none bg-secondary_hover",
@@ -252,6 +272,7 @@ function DateInput({
 /** Fecha, con o sin hora, que se escribe o se elige en el calendario, o un rango con presets. */
 export function DatePicker({
 	range = false,
+	value,
 	defaultValue,
 	onApply,
 	presets,
@@ -265,6 +286,7 @@ export function DatePicker({
 	size = "md",
 	disabled,
 	id: givenId,
+	ref,
 	label: fieldLabel,
 	labelAside,
 	required,
@@ -288,6 +310,7 @@ export function DatePicker({
 		nextMonth: m.nextMonth,
 		cancel: m.cancel,
 		apply: m.apply,
+		clear: m.remove,
 		times: m.times,
 		month: m.month,
 		year: m.year,
@@ -309,13 +332,18 @@ export function DatePicker({
 	const letters = m.dateLetters;
 	const format =
 		order.parts.map((p) => letters[p]).join(order.separator) + (withTime ? `, ${letters.time}` : "");
-	const initialTime =
-		defaultValue?.time ?? (time && !times && defaultValue?.start ? timeOf(defaultValue.start) : null);
-	const initial: Draft = {
-		start: defaultValue?.start ? day(defaultValue.start) : null,
-		end: range && defaultValue?.end ? day(defaultValue.end) : null,
-		time: withTime ? initialTime : null,
+	const toDraft = (from?: DateRange): Draft => {
+		const start = real(from?.start);
+		const at = start && timeOf(start);
+		// With `times`, the hour of the date counts only if it is one of them
+		const own = at && (!times || times.includes(at)) ? at : null;
+		return {
+			start: start && day(start),
+			end: range ? real(from?.end) && day(from?.end as Date) : null,
+			time: withTime ? (from?.time ?? own) : null,
+		};
 	};
+	const initial = toDraft(value ?? defaultValue);
 	const [draft, setDraft] = useState<Draft>(initial);
 	const [applied, setApplied] = useState<Draft>(initial);
 	// Text being typed. Without it, a box shows its date
@@ -327,8 +355,24 @@ export function DatePicker({
 	const [focused, setFocused] = useState(() => (initial.start ? toCalendar(initial.start) : today));
 	const triggerRef = useRef<HTMLDivElement>(null);
 	const fieldRef = useRef<HTMLInputElement>(null);
+	// What the browser says when the form is sent with no range chosen
+	const [missing, setMissing] = useState("");
 	const autoId = useId();
 	const id = givenId ?? autoId;
+	const element = () => fieldRef.current ?? triggerRef.current?.querySelector("button") ?? null;
+	useImperativeHandle(ref, element as () => HTMLElement);
+
+	/** Shows a date that did not come from the person, and forgets what was half written. */
+	const put = (next: Draft) => {
+		setFieldText(undefined);
+		setTouched({});
+		setTyped({});
+		setDraft(next);
+		setApplied(next);
+		setFocused(next.start ? toCalendar(next.start) : today);
+	};
+	// The app rules. What is being written stays while the app gives back what it was told
+	if (value !== undefined && !same(initial, applied)) put(initial);
 
 	const read = (text: string) => readDate(text, order, withTime);
 	/** What is wrong with a date, or `undefined`. */
@@ -345,7 +389,11 @@ export function DatePicker({
 		!!date && (!withTime || !!at) && !wrong({ date, time: at, problem: null });
 
 	const reversed = range && !!draft.start && !!draft.end && draft.end < draft.start;
-	const complete = valid(draft.start, draft.time) && (!range || (valid(draft.end, null) && !reversed));
+	// A range can be taken away: both boxes empty, when there was one
+	const cleared =
+		range && !required && !!applied.start && !draft.start && !draft.end && !typed.start && !typed.end;
+	const complete =
+		cleared || (valid(draft.start, draft.time) && (!range || (valid(draft.end, null) && !reversed)));
 	const close = () => setOpen(false);
 	const clearTyped = () => {
 		setTyped({});
@@ -385,6 +433,11 @@ export function DatePicker({
 		close();
 		notify(draft);
 	};
+	useFormReset(element, () => {
+		setMissing("");
+		put(initial);
+		if (value === undefined && !same(initial, applied)) notify(initial);
+	});
 	const choosePreset = (p: DatePickerPreset) => {
 		const start = day(p.start);
 		pick({ start, end: range ? day(p.end ?? p.start) : null, time: draft.time });
@@ -436,9 +489,16 @@ export function DatePicker({
 		if (boxProblem(box)) setTouched({ ...touched, [box]: true });
 		else setTyped({ ...typed, [box]: undefined });
 	};
+	/** A date that was not typed, such as the one of a preset, can be out of the limits too. */
+	const outOfLimits = (box: Box) =>
+		typed[box] === undefined && draft[box]
+			? wrong({ date: draft[box], time: null, problem: null })
+			: undefined;
 	const panelProblem =
 		(touched.start && boxProblem("start")) ||
 		(touched.end && boxProblem("end")) ||
+		outOfLimits("start") ||
+		outOfLimits("end") ||
 		(reversed && t.endBeforeStart) ||
 		// A day chosen with no time yet: says why Apply waits. With `times`, the list already shows it
 		(withTime &&
@@ -502,7 +562,7 @@ export function DatePicker({
 			{/* Separación vertical de 4px entre filas, como la rejilla de la guía; el margen negativo quita la de los bordes */}
 			<CalendarGrid
 				weekdayStyle="short"
-				className="-my-1 border-separate border-spacing-x-0 border-spacing-y-1"
+				className="-my-1 border-separate border-spacing-x-0 border-spacing-y-1 max-sm:mx-auto max-sm:w-full max-sm:max-w-70 max-sm:table-fixed"
 			>
 				<CalendarGridHeader>
 					{(d) => (
@@ -526,7 +586,7 @@ export function DatePicker({
 		minValue: min && toCalendar(min),
 		maxValue: max && toCalendar(max),
 		autoFocus: !inline,
-		className: "px-6 py-5",
+		className: "px-6 py-5 max-sm:px-3",
 	};
 
 	const dateBox = (box: Box, boxLabel: string) => {
@@ -535,7 +595,7 @@ export function DatePicker({
 			<div
 				className={cx(
 					controlClasses("sm", bad),
-					withTime ? "w-38 pointer-coarse:w-42" : "w-26 pointer-coarse:w-30",
+					withTime ? "w-38 pointer-coarse:w-42 max-sm:w-46" : "w-26 pointer-coarse:w-30",
 				)}
 			>
 				<DateInput
@@ -564,12 +624,15 @@ export function DatePicker({
 	const panel = (
 		<div
 			className={cx(
-				"overflow-hidden rounded-2xl bg-primary font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)]",
-				inline ? "inline-flex" : "flex",
+				"overflow-hidden rounded-2xl bg-primary font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)] max-sm:flex-col",
+				// In a phone, 12px free on each side, and the presets and the times in rows that scroll
+				inline
+					? "inline-flex max-sm:w-full max-sm:max-w-82"
+					: "flex max-sm:w-[min(calc(100vw-24px),328px)]",
 			)}
 		>
 			{presets?.length ? (
-				<div className="flex w-38 flex-none flex-col gap-0.5 p-3 shadow-[inset_-1px_0_0_var(--border-secondary)]">
+				<div className="flex w-38 flex-none flex-col gap-0.5 p-3 shadow-[inset_-1px_0_0_var(--border-secondary)] max-sm:w-full max-sm:flex-row max-sm:overflow-x-auto max-sm:shadow-[inset_0_-1px_0_var(--border-secondary)]">
 					{presets.map((p) => {
 						const on =
 							sameDay(draft.start, day(p.start)) &&
@@ -581,7 +644,7 @@ export function DatePicker({
 								aria-pressed={on}
 								onClick={() => choosePreset(p)}
 								className={cx(
-									"cursor-pointer rounded-md border-0 bg-transparent px-3 py-2 text-left text-sm font-medium text-secondary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
+									"cursor-pointer rounded-md border-0 bg-transparent px-3 py-2 text-left text-sm max-sm:flex-none max-sm:whitespace-nowrap font-medium text-secondary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
 									on && "bg-primary_hover text-secondary_hover",
 								)}
 							>
@@ -591,8 +654,8 @@ export function DatePicker({
 					})}
 				</div>
 			) : null}
-			<div className="flex flex-col">
-				<div className="flex">
+			<div className="flex min-w-0 flex-col">
+				<div className="flex justify-center max-sm:flex-col">
 					<I18nProvider locale={m.locale}>
 						{range ? (
 							<AriaRangeCalendar
@@ -619,10 +682,10 @@ export function DatePicker({
 						)}
 					</I18nProvider>
 					{times?.length ? (
-						<div className="relative w-32 flex-none shadow-[inset_1px_0_0_var(--border-secondary)]">
+						<div className="relative w-32 flex-none shadow-[inset_1px_0_0_var(--border-secondary)] max-sm:w-full max-sm:shadow-[inset_0_1px_0_var(--border-secondary)]">
 							<fieldset
 								aria-label={t.times}
-								className="absolute inset-0 m-0 flex min-w-0 flex-col gap-0.5 overflow-y-auto border-0 p-3"
+								className="absolute inset-0 m-0 flex min-w-0 flex-col gap-0.5 overflow-y-auto border-0 p-3 max-sm:static max-sm:flex-row max-sm:overflow-x-auto"
 							>
 								{times.map((time) => {
 									const on = draft.time === time;
@@ -633,7 +696,7 @@ export function DatePicker({
 											aria-pressed={on}
 											onClick={() => pick({ ...draft, time })}
 											className={cx(
-												"cursor-pointer rounded-md border-0 bg-transparent px-3 py-2 text-center text-sm font-medium text-secondary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
+												"cursor-pointer rounded-md border-0 bg-transparent px-3 py-2 text-center text-sm max-sm:flex-none font-medium text-secondary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
 												on &&
 													"bg-brand-solid text-white hover:bg-brand-solid_hover hover:text-white",
 											)}
@@ -646,7 +709,7 @@ export function DatePicker({
 						</div>
 					) : null}
 				</div>
-				<div className="flex flex-wrap items-center justify-between gap-3 p-4 shadow-[inset_0_1px_0_var(--border-secondary)]">
+				<div className="flex flex-wrap items-center justify-between gap-3 p-4 shadow-[inset_0_1px_0_var(--border-secondary)] max-sm:p-3">
 					<div className="flex items-center gap-2">
 						{dateBox("start", range ? t.startDate : t.pickDate)}
 						{range ? (
@@ -657,6 +720,16 @@ export function DatePicker({
 						) : null}
 					</div>
 					<div className="flex gap-3">
+						{range && !required && applied.start ? (
+							<Button
+								hierarchy="tertiary"
+								size="sm"
+								disabled={cleared}
+								onClick={() => pick({ start: null, end: null, time: null })}
+							>
+								{t.clear}
+							</Button>
+						) : null}
 						<Button hierarchy="secondary" size="sm" onClick={cancel}>
 							{t.cancel}
 						</Button>
@@ -680,7 +753,10 @@ export function DatePicker({
 
 	if (inline)
 		return (
-			<fieldset aria-label={t.dialog} className={cx("m-0 inline-flex min-w-0 border-0 p-0", className)}>
+			<fieldset
+				aria-label={t.dialog}
+				className={cx("m-0 inline-flex min-w-0 border-0 p-0 max-sm:w-full", className)}
+			>
 				{panel}
 			</fieldset>
 		);
@@ -782,21 +858,65 @@ export function DatePicker({
 			? `${formatDate(applied.start, m.locale)} - ${formatDate(applied.end, m.locale)}`
 			: placeholder || t.pickDates;
 
+	const message = error || (applied.start ? undefined : missing);
+	const described = describedBy(id, { hint, error: message })["aria-describedby"];
+
 	return (
-		<div ref={triggerRef} className={cx("inline-flex", className)}>
-			<Button
-				hierarchy="secondary"
-				size="sm"
-				iconLeading={Calendar}
-				aria-haspopup="dialog"
-				aria-expanded={open}
-				onClick={() => setOpen(!open)}
-				// `text-tertiary` y no `text-placeholder`: en un botón el texto tiene que llegar a 4,5:1 (en oscuro el de placeholder no llega)
-				className={applied.start ? undefined : "text-tertiary"}
-			>
-				{label}
-			</Button>
+		<FieldShell
+			id={id}
+			label={fieldLabel}
+			labelAside={labelAside}
+			required={required}
+			hint={hint}
+			error={message}
+			className={cx("inline-flex", className)}
+		>
+			<div ref={triggerRef} className="relative inline-flex">
+				{/* A button cannot be required: this field stops the form, and its focus goes to the button */}
+				{required ? (
+					<>
+						<span id={`${id}-required`} hidden>
+							{m.required}
+						</span>
+						<input
+							className="sr-only bottom-0"
+							tabIndex={-1}
+							aria-hidden="true"
+							required
+							disabled={disabled}
+							value={applied.start ? "1" : ""}
+							onChange={() => {}}
+							onInvalid={(e) => setMissing(e.currentTarget.validationMessage)}
+							// After the browser's own bubble: it closes when the field loses the focus
+							onFocus={() =>
+								setTimeout(() => triggerRef.current?.querySelector("button")?.focus())
+							}
+						/>
+					</>
+				) : null}
+				<Button
+					id={id}
+					hierarchy="secondary"
+					size="sm"
+					iconLeading={Calendar}
+					disabled={disabled}
+					aria-haspopup="dialog"
+					aria-expanded={open}
+					aria-labelledby={fieldLabel ? `${id}-label ${id}-value` : undefined}
+					aria-describedby={
+						[required && `${id}-required`, described].filter(Boolean).join(" ") || undefined
+					}
+					onClick={() => setOpen(!open)}
+					className={cx(
+						// `text-tertiary` y no `text-placeholder`: en un botón el texto tiene que llegar a 4,5:1 (en oscuro el de placeholder no llega)
+						!applied.start && "text-tertiary",
+						message && "shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-error_subtle)]",
+					)}
+				>
+					<span id={`${id}-value`}>{label}</span>
+				</Button>
+			</div>
 			{overlay}
-		</div>
+		</FieldShell>
 	);
 }

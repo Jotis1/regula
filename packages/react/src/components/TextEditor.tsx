@@ -13,8 +13,20 @@ import {
 	Type01,
 	Underline01,
 } from "@untitledui/icons";
-import { type MouseEvent, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
+import {
+	type ClipboardEvent,
+	type DragEvent,
+	type MouseEvent,
+	type ReactNode,
+	useEffect,
+	useId,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react";
+import { Button as AriaButton, Dialog, DialogTrigger, Toolbar } from "react-aria-components";
+import { AddressPanel } from "../internal/address-panel.js";
+import { cleanHtml } from "../internal/clean-html.js";
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
 import { DynIcon, type IconComponent } from "../internal/icon.js";
@@ -36,8 +48,12 @@ export interface TextEditorLabels {
 	list: string;
 	/** Accessible name of the link button. */
 	link: string;
-	/** Question asked when the user adds a link. */
+	/** Label of the address of a link. */
 	linkPrompt: string;
+	/** Label of the text of a link, asked when nothing is selected. */
+	linkText: string;
+	/** Text of the button that takes a link away. */
+	removeLink: string;
 	/** Accessible name of the align left button. */
 	alignLeft: string;
 	/** Accessible name of the align center button. */
@@ -46,10 +62,20 @@ export interface TextEditorLabels {
 	alignRight: string;
 	/** Text of the counter: `n` characters are left. */
 	charactersLeft: (n: number) => string;
+	/** Text of the counter when the text goes past `maxLength` by `n` characters. */
+	charactersOver: (n: number) => string;
 	/** Accessible name of the image button. */
 	image: string;
-	/** Question asked when the user adds an image. */
+	/** Label of the address of an image. */
 	imagePrompt: string;
+	/** Label of the description of an image, kept in `alt`. */
+	imageAlt: string;
+	/** Hint of the description of an image. */
+	imageAltHint: string;
+	/** Error of an address that cannot be used. */
+	addressInvalid: string;
+	/** Text of the button that puts the link or the image. */
+	apply: string;
 	/** Accessible name of the generate button. */
 	generate: string;
 	/** Accessible name of the text color button and its panel. */
@@ -73,11 +99,11 @@ export interface TextEditorProps {
 	 * comentario), límpialo antes de pasarlo (con DOMPurify u otro), o un `<img onerror>` se ejecuta al abrir el editor.
 	 */
 	defaultValue?: string;
-	/** Recibe el HTML en cada cambio. Límpialo antes de guardarlo. */
+	/** Recibe el HTML en cada cambio, o `""` si no queda nada. Límpialo antes de guardarlo. */
 	onChange?: (html: string) => void;
 	/** @default "Escribe aquí…" */
 	placeholder?: string;
-	/** Muestra los caracteres que quedan en lugar de `hint`. No corta el texto. */
+	/** Muestra los caracteres que quedan, o los que sobran, en lugar de `hint`. No corta el texto. */
 	maxLength?: number;
 	/** Pista bajo el área, si no hay `maxLength`. */
 	hint?: ReactNode;
@@ -201,12 +227,19 @@ export function TextEditor({
 		list: m.list,
 		link: m.link,
 		linkPrompt: m.linkPrompt,
+		linkText: m.linkText,
+		removeLink: m.removeLink,
 		alignLeft: m.alignLeft,
 		alignCenter: m.alignCenter,
 		alignRight: m.alignRight,
 		charactersLeft: m.charactersLeft,
+		charactersOver: m.charactersOver,
 		image: m.image,
 		imagePrompt: m.imagePrompt,
+		imageAlt: m.imageAlt,
+		imageAltHint: m.imageAltHint,
+		addressInvalid: m.addressInvalid,
+		apply: m.apply,
 		generate: m.generate,
 		textColor: m.textColor,
 		customColor: m.customColor,
@@ -223,15 +256,73 @@ export function TextEditor({
 	const [initial] = useState(() => ({ __html: defaultValue ?? "" }));
 	const [active, setActive] = useState<Partial<Record<Command, boolean>>>({});
 	const [count, setCount] = useState(() => textLength(defaultValue ?? ""));
+	const [empty, setEmpty] = useState(() => count === 0 && !HAS_CONTENT.test(defaultValue ?? ""));
 	// Sin elegir, la muestra es el color de texto del tema (en oscuro, claro)
 	const [textColor, setTextColor] = useState<string | null>(null);
 	// Barra flotante: dónde está (relativo al editor) o null si no se ve
 	const [float, setFloat] = useState<{ x: number; y: number } | null>(null);
 	const dismissed = useRef(false);
 	const holding = useRef(false);
+	// A drag that starts in the text moves it: the browser takes care of it
+	const ownDrag = useRef(false);
 	// La selección del área, guardada al salir el foco a un menú o a un selector
 	const saved = useRef<Range | null>(null);
 	const floating = toolbar === "floating";
+	const full = toolbar === "advanced" || (floating && size === "md");
+	const [inLink, setInLink] = useState(false);
+	// The panel of the link or of the image. What it asks stays while it goes away
+	const [asking, setAsking] = useState(false);
+	const [ask, setAsk] = useState<{ image: boolean; link: HTMLAnchorElement | null; selected: boolean }>();
+	const anchor = useRef<HTMLElement | null>(null);
+	const linkButton = useRef<HTMLButtonElement>(null);
+	/** The link where the cursor is, or the one selected whole: the browser can put the ends just outside it. */
+	const linkAt = () => {
+		const range = saved.current;
+		const links = [...(area.current?.querySelectorAll("a") ?? [])];
+		return (
+			(range &&
+				links.find(
+					(a) =>
+						a.contains(range.startContainer) ||
+						(!range.collapsed && range.intersectsNode(a) && range.toString() === a.textContent),
+				)) ??
+			null
+		);
+	};
+	const openPanel = (image: boolean, from: HTMLElement | null) => {
+		save();
+		const link = image ? null : linkAt();
+		setAsk({ image, link, selected: !!saved.current && !saved.current.collapsed });
+		anchor.current = from;
+		holding.current = true;
+		setAsking(true);
+	};
+	const closePanel = (apply?: () => void) => {
+		setAsking(false);
+		afterMenu(() => {
+			holding.current = false;
+			apply?.();
+		}, !!apply);
+	};
+	/** The whole link, to change it or to take it away without selecting it. */
+	const selectLink = () => {
+		if (ask?.link) window.getSelection()?.selectAllChildren(ask.link);
+	};
+	const putAddress = (url: string, extra: string) =>
+		closePanel(() => {
+			if (!ask?.image && (ask?.link || ask?.selected)) {
+				selectLink();
+				// Without this, Firefox puts the new link inside the old one
+				if (ask.link) exec("unlink");
+				exec("createLink", url);
+				return;
+			}
+			const el = document.createElement(ask?.image ? "img" : "a");
+			el.setAttribute(ask?.image ? "src" : "href", url);
+			if (ask?.image) el.setAttribute("alt", extra);
+			else el.textContent = extra || url;
+			exec("insertHTML", el.outerHTML);
+		});
 
 	const refresh = () => {
 		const next: Partial<Record<Command, boolean>> = {};
@@ -243,13 +334,58 @@ export function TextEditor({
 			}
 		}
 		setActive(next);
-		setCount(visibleLength(area.current));
+		save();
+		setInLink(!!linkAt());
+		measure();
+	};
+	/** Whether there is nothing to see. The browser leaves a `<br>` where the last text was. */
+	const measure = () => {
+		const length = visibleLength(area.current);
+		const none = length === 0 && !HAS_CONTENT.test(area.current?.innerHTML ?? "");
+		setCount(length);
+		setEmpty(none);
+		return none;
 	};
 	const changed = () => {
 		refresh();
-		if (area.current) onChange?.(area.current.innerHTML);
+		if (area.current) onChange?.(measure() ? "" : area.current.innerHTML);
+	};
+	/** Puts what comes from outside with only the format of the editor. As one more edit, so undo takes it away. */
+	const insert = (e: ClipboardEvent | DragEvent, data: DataTransfer) => {
+		// Plain text is safe as the browser puts it. A file, such as a screenshot, would go whole inside the HTML
+		if (!data.types.includes("text/html")) {
+			if (data.files.length) e.preventDefault();
+			return;
+		}
+		e.preventDefault();
+		const html = data.getData("text/html");
+		const text = data.getData("text/plain");
+		return () => {
+			const clean = cleanHtml(html, full);
+			if (clean) exec("insertHTML", clean);
+			// A browser can say that there is HTML and not give it
+			else if (!html && text) exec("insertText", text);
+		};
+	};
+	const drop = (e: DragEvent) => {
+		if (ownDrag.current) return;
+		const put = insert(e, e.dataTransfer);
+		if (!put) return;
+		const at = document.caretPositionFromPoint?.(e.clientX, e.clientY);
+		// Safari before 26.2 only has the old name
+		const range = at ? null : document.caretRangeFromPoint?.(e.clientX, e.clientY);
+		area.current?.focus();
+		window
+			.getSelection()
+			?.collapse(
+				at?.offsetNode ?? range?.startContainer ?? area.current,
+				at?.offset ?? range?.startOffset,
+			);
+		put();
 	};
 	const save = () => {
+		// While a panel is open, and until the selection is back, the one of the area is not the person's
+		if (holding.current) return;
 		const sel = window.getSelection();
 		if (sel?.rangeCount && area.current?.contains(sel.anchorNode))
 			saved.current = sel.getRangeAt(0).cloneRange();
@@ -278,12 +414,12 @@ export function TextEditor({
 	};
 	// Con un menú abierto, React Aria deja el resto de la página inerte y la selección no puede estar en el área: se
 	// recupera cuando el menú se ha cerrado y ha devuelto el foco, y entonces se aplica el formato.
-	const afterMenu = (apply?: () => void) => {
+	const afterMenu = (apply?: () => void, changes = !!apply) => {
 		requestAnimationFrame(() =>
 			requestAnimationFrame(() => {
 				restore();
-				if (!apply) return;
-				apply();
+				apply?.();
+				if (!changes) return;
 				save();
 				changed();
 			}),
@@ -297,8 +433,9 @@ export function TextEditor({
 			exec("foreColor", color);
 		});
 	};
+	// biome-ignore lint/correctness/useExhaustiveDependencies: only once, to count what the server could not
 	useEffect(() => {
-		setCount(visibleLength(area.current));
+		measure();
 	}, []);
 
 	// Guarda la selección del área y, con la barra flotante, la sigue
@@ -374,19 +511,23 @@ export function TextEditor({
 			/>
 		) : (
 			<button
+				ref={command === "createLink" ? linkButton : undefined}
 				type="button"
+				aria-haspopup={command === "generate" ? undefined : "dialog"}
+				aria-pressed={command === "createLink" ? inLink : undefined}
 				aria-label={name}
 				title={title}
 				disabled={disabled}
 				onMouseDown={keepSelection}
-				onClick={() => {
-					if (command === "generate") return onGenerate?.();
-					if (command === "createLink" || command === "insertImage") {
-						const url = window.prompt(command === "createLink" ? t.linkPrompt : t.imagePrompt);
-						if (url) run(command, url);
-					}
-				}}
-				className={BUTTON}
+				onClick={(e) =>
+					command === "generate"
+						? onGenerate?.()
+						: openPanel(command === "insertImage", e.currentTarget)
+				}
+				className={cx(
+					BUTTON,
+					"aria-pressed:bg-primary_hover aria-pressed:text-editor-icon-fg_active",
+				)}
 			>
 				<DynIcon icon={icon} size={20} />
 			</button>
@@ -396,9 +537,9 @@ export function TextEditor({
 	const colorButton = (
 		<DialogTrigger
 			onOpenChange={(open) => {
-				holding.current = open;
 				if (open) save();
-				else afterMenu();
+				holding.current = open;
+				if (!open) afterMenu();
 			}}
 		>
 			<Tooltip title={t.textColor}>
@@ -505,6 +646,7 @@ export function TextEditor({
 			<div className="w-[152px]">
 				<OptionSelect
 					options={FONTS}
+					disabled={disabled}
 					onChange={(v) =>
 						afterMenu(() => {
 							exec("styleWithCSS", "true");
@@ -520,6 +662,7 @@ export function TextEditor({
 			<div className="w-[88px]">
 				<OptionSelect
 					options={SIZES}
+					disabled={disabled}
 					defaultValue="3"
 					onChange={(v) =>
 						afterMenu(() => {
@@ -534,7 +677,13 @@ export function TextEditor({
 			</div>
 		</div>
 	);
-	const below = maxLength !== undefined ? t.charactersLeft(Math.max(0, maxLength - count)) : (hint ?? null);
+	const over = maxLength === undefined ? 0 : Math.max(0, count - maxLength);
+	const below =
+		maxLength === undefined
+			? (hint ?? null)
+			: over
+				? t.charactersOver(over)
+				: t.charactersLeft(maxLength - count);
 	const small = size === "sm";
 
 	let bar: ReactNode = null;
@@ -543,7 +692,7 @@ export function TextEditor({
 			<span aria-hidden="true" className="mx-1.5 h-5 w-px bg-[var(--border-secondary)]" />
 		);
 		bar = (
-			<div role="toolbar" aria-label={t.toolbar} className="flex flex-wrap items-center gap-0.5">
+			<Toolbar aria-label={t.toolbar} className="flex flex-wrap items-center gap-0.5">
 				{button("bold", Bold01, t.bold)}
 				{button("italic", Italic01, t.italic)}
 				{button("underline", Underline01, t.underline)}
@@ -554,24 +703,19 @@ export function TextEditor({
 				{button("justifyLeft", AlignLeft, t.alignLeft)}
 				{button("justifyCenter", AlignCenter, t.alignCenter)}
 				{button("justifyRight", AlignRight, t.alignRight)}
-			</div>
+			</Toolbar>
 		);
 	} else if (toolbar === "simple" || toolbar === "advanced") {
 		bar = (
-			<div
-				role="toolbar"
-				aria-label={t.toolbar}
-				className="flex flex-wrap items-center gap-x-3 gap-y-2"
-			>
+			<Toolbar aria-label={t.toolbar} className="flex flex-wrap items-center gap-x-3 gap-y-2">
 				{toolbar === "advanced" ? selects : null}
 				<div className="flex flex-wrap items-center gap-0.5">{groups(toolbar)}</div>
-			</div>
+			</Toolbar>
 		);
 	} else if (float) {
 		bar = (
-			<div
+			<Toolbar
 				ref={floatBar}
-				role="toolbar"
 				aria-label={t.toolbar}
 				onMouseDown={(e) => {
 					// Entre los botones, sin perder la selección
@@ -584,7 +728,7 @@ export function TextEditor({
 				)}
 			>
 				{groups(small ? "simple" : "advanced")}
-			</div>
+			</Toolbar>
 		);
 	}
 
@@ -608,7 +752,12 @@ export function TextEditor({
 		>
 			{label ? (
 				// El área editable no admite <label for>: la etiqueta la nombra con aria-labelledby
-				<span id={`${id}-label`} className="text-sm font-medium text-secondary">
+				// biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: a click takes the focus to the text, as a <label> does; with the keyboard, Tab does it
+				<span
+					id={`${id}-label`}
+					onClick={disabled ? undefined : () => area.current?.focus()}
+					className="text-sm font-medium text-secondary"
+				>
 					{label}
 				</span>
 			) : null}
@@ -624,29 +773,100 @@ export function TextEditor({
 				aria-label={label ? undefined : placeholder}
 				aria-describedby={below !== null ? `${id}-hint` : undefined}
 				aria-disabled={disabled || undefined}
+				aria-invalid={over > 0 || undefined}
 				contentEditable={!disabled}
 				suppressContentEditableWarning
 				data-placeholder={placeholder}
+				data-empty={empty || undefined}
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: el HTML inicial lo da quien usa el componente (la ficha pide limpiarlo antes de guardar)
 				dangerouslySetInnerHTML={initial}
 				onInput={changed}
+				onPaste={(e) => {
+					insert(e, e.clipboardData)?.();
+				}}
+				onDragStart={() => {
+					ownDrag.current = true;
+				}}
+				onDragEnd={() => {
+					ownDrag.current = false;
+				}}
+				onDrop={drop}
+				onKeyDown={(e) => {
+					const linkKey =
+						(e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
+					if (!linkKey || disabled || !(full || toolbar === undefined)) return;
+					// The app can have its search in the same keys
+					e.preventDefault();
+					e.stopPropagation();
+					openPanel(false, linkButton.current ?? area.current);
+				}}
 				onKeyUp={refresh}
 				onMouseUp={refresh}
 				style={minHeight ? { minHeight } : undefined}
 				className={cx(
-					"min-h-40 bg-primary text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] outline-none [overflow-wrap:anywhere] focus:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] empty:before:text-placeholder empty:before:content-[attr(data-placeholder)] [&_a]:text-brand-secondary [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-10 [&_p]:mt-0 [&_p]:mb-2 [&_ul]:mt-0 [&_ul]:mb-2 [&_ul]:list-disc [&_ul]:pl-10",
+					"min-h-40 bg-primary text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] outline-none [overflow-wrap:anywhere] focus:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] data-empty:before:pointer-events-none data-empty:before:float-left data-empty:before:h-0 data-empty:before:text-placeholder data-empty:before:content-[attr(data-placeholder)] [&_a]:text-brand-secondary [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-10 [&_p]:mt-0 [&_p]:mb-2 [&_ul]:mt-0 [&_ul]:mb-2 [&_ul]:list-disc [&_ul]:pl-10",
 					small ? "rounded-md p-4 text-sm pointer-coarse:text-md/5" : "rounded-xl p-5 text-md",
 					toolbar !== undefined && "[&_img]:max-w-full",
 				)}
 			/>
+			{full || toolbar === undefined ? (
+				<Floating
+					triggerRef={anchor}
+					isOpen={asking}
+					onOpenChange={(open) => {
+						if (!open) closePanel();
+					}}
+					placement="bottom start"
+					offset={8}
+					className="z-30 w-72 max-w-[calc(100vw-24px)] rounded-xl bg-primary p-3 shadow-[var(--shadow-xl)]"
+				>
+					<AddressPanel
+						name={ask?.image ? t.image : t.link}
+						label={ask?.image ? t.imagePrompt : t.linkPrompt}
+						image={ask?.image}
+						defaultUrl={ask?.link?.getAttribute("href") ?? ""}
+						extra={
+							ask?.image
+								? { label: t.imageAlt, hint: t.imageAltHint }
+								: ask?.link || ask?.selected
+									? undefined
+									: { label: t.linkText }
+						}
+						invalid={t.addressInvalid}
+						apply={t.apply}
+						onApply={putAddress}
+						remove={t.removeLink}
+						onRemove={
+							ask?.link
+								? () =>
+										closePanel(() => {
+											selectLink();
+											exec("unlink");
+										})
+								: undefined
+						}
+					/>
+				</Floating>
+			) : null}
 			{below !== null ? (
-				<p id={`${id}-hint`} className="m-0 text-sm text-tertiary">
+				<p
+					id={`${id}-hint`}
+					className={cx("m-0 text-sm", over ? "text-error-primary" : "text-tertiary")}
+				>
 					{below}
 				</p>
+			) : null}
+			{maxLength !== undefined ? (
+				<span role="status" className="sr-only">
+					{over ? below : ""}
+				</span>
 			) : null}
 		</div>
 	);
 }
+
+/** What counts as something with no letters in it. */
+const HAS_CONTENT = /<(?:img|li)\b/i;
 
 /** Caracteres del área como los ve el usuario: innerText separa bloques con saltos de línea. */
 function visibleLength(el: HTMLElement | null): number {

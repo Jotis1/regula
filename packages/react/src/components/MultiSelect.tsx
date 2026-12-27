@@ -289,7 +289,8 @@ export function MultiSelect({
 						value={selected.length ? "1" : ""}
 						onChange={() => {}}
 						onInvalid={(e) => setMissing(e.currentTarget.validationMessage)}
-						onFocus={() => field.current?.focus()}
+						// After the browser's own bubble: it closes when the field loses the focus
+						onFocus={() => setTimeout(() => field.current?.focus())}
 					/>
 				) : null}
 				<DialogTrigger
