@@ -1,5 +1,5 @@
 // Text search for the tools. Same normalisation and order as the site's search (src/features/search/entries.ts): no case, no
-// accents, and the best match first: equal, starts with, contains in the name, contains elsewhere.
+// accents, and the best match first: equal, starts with, contains in the name, starts the text, contains elsewhere.
 import { fold } from "../../lib/fold";
 
 export { fold };
@@ -15,7 +15,10 @@ export interface Searchable<T> {
 	text: string;
 }
 
-/** The items matching `query`, best first. A query of several words matches when every word is in the text. */
+/**
+ * The items matching `query`, best first. A query of several words matches when every word is in the text. If that finds
+ * nothing, the ones with the most words of it match, without counting those under four letters («una», «con»).
+ */
 export function rank<T>(entries: readonly Searchable<T>[], query: string): T[] {
 	const needle = fold(query.trim());
 	if (!needle) return [];
@@ -29,10 +32,20 @@ export function rank<T>(entries: readonly Searchable<T>[], query: string): T[] {
 		else if (names.some((n) => n.includes(needle))) score = 2;
 		else {
 			const haystack = `${names.join(" ")} ${fold(entry.text)}`;
-			if (words.every((w) => haystack.includes(w))) score = 3;
+			if (words.every((w) => haystack.includes(w))) score = fold(entry.text).startsWith(needle) ? 3 : 4;
 		}
 		if (score >= 0) ranked.push({ item: entry.item, score, index });
 	});
+	if (!ranked.length) {
+		const long = words.filter((w) => w.length > 3);
+		entries.forEach((entry, index) => {
+			const haystack = fold(`${entry.names.join(" ")} ${entry.text}`);
+			const found = long.filter((w) => haystack.includes(w)).length;
+			if (found) ranked.push({ item: entry.item, score: -found, index });
+		});
+		const best = Math.min(...ranked.map((r) => r.score));
+		return ranked.filter((r) => r.score === best).map((r) => r.item);
+	}
 	return ranked.sort((a, b) => a.score - b.score || a.index - b.index).map((r) => r.item);
 }
 
