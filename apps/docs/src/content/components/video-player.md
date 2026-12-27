@@ -11,7 +11,7 @@ interactive: true
 
 **Accesibilidad.** El botón grande del centro es un atajo para el ratón: con teclado se usa el de la barra, que hace lo mismo, y así un lector de pantalla no oye dos "Reproducir". La barra de posición se lee como "1:05 de 4:12".
 
-**Ampliación sobre la guía.** `labels` sustituye sus textos (Reproducir, Pausa, Posición, Silenciar, Activar sonido, Pantalla completa y el de la posición).
+**Ampliación sobre la guía.** `labels` sustituye sus textos (Reproducir, Pausa, Posición, Silenciar, Activar sonido, Pantalla completa, Salir de pantalla completa y el de la posición).
 
 **Tamaños (`size`).** Los del Figma, que cambian la barra de acciones; los botones llevan 8px de relleno e iconos de 16:
 - `sm` (320 × 180): reproducir, volumen y pantalla completa, sin barra de progreso. Esquinas `radius-lg`.

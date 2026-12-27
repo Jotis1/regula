@@ -319,6 +319,7 @@ export const es = {
 		mute: "Silenciar",
 		unmute: "Activar sonido",
 		fullscreen: "Pantalla completa",
+		exitFullscreen: "Salir de pantalla completa",
 		position: (current: string, total: string) => `${current} de ${total}`,
 		volume: "Volumen",
 		speed: "Velocidad",

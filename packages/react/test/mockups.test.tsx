@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -209,6 +209,25 @@ describe("VideoPlayer", () => {
 		(container.firstElementChild as HTMLElement).requestFullscreen = full;
 		await userEvent.click(screen.getByRole("button", { name: "Pantalla completa" }));
 		expect(full).toHaveBeenCalledOnce();
+	});
+
+	it("the full screen button also goes back, and follows Escape", async () => {
+		const { container } = render(<VideoPlayer duration={252} size="md" />);
+		const box = container.firstElementChild as HTMLElement;
+		const show = (element: Element | null) => {
+			Object.defineProperty(document, "fullscreenElement", { value: element, configurable: true });
+			fireEvent(document, new Event("fullscreenchange"));
+		};
+		box.requestFullscreen = vi.fn(async () => show(box));
+		document.exitFullscreen = vi.fn(async () => show(null));
+		await userEvent.click(screen.getByRole("button", { name: "Pantalla completa" }));
+		await userEvent.click(screen.getByRole("button", { name: "Salir de pantalla completa" }));
+		expect(document.exitFullscreen).toHaveBeenCalledOnce();
+		expect(screen.getByRole("button", { name: "Pantalla completa" })).toBeTruthy();
+		// Escape leaves without the button: only the event tells
+		show(box);
+		show(null);
+		expect(screen.getByRole("button", { name: "Pantalla completa" })).toBeTruthy();
 	});
 
 	it("con teclado: Tab llega a los controles en orden", async () => {
