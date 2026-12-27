@@ -452,70 +452,76 @@ test.describe("the brand", () => {
 });
 
 test.describe("the MCP server", () => {
-	test("each case shows the answer of the server, drawn and as it comes", async ({ page }) => {
-		await open(page, mcp);
-		await expect(mcp(page).getByText('search("fecha")')).toBeVisible();
-		await expect(mcp(page).locator("strong", { hasText: "DatePicker" })).toBeVisible();
-
-		await mcp(page).getByRole("tab", { name: "Una norma" }).click();
-		await expect(mcp(page).getByText("Una acción principal por vista")).toBeVisible();
-		await mcp(page).getByText("Ver la respuesta tal cual").click();
-		await expect(mcp(page)).toContainText('"id": "CMP-001"');
-
-		// Another case starts drawn again
-		await mcp(page).getByRole("tab", { name: "Una versión" }).click();
-		await expect(mcp(page).getByRole("switch")).not.toBeChecked();
-		await expect(mcp(page)).toContainText(/De la \d+\.\d+\.\d+ a la \d+\.\d+\.\d+/);
-	});
-
-	const current = (page: Page) => mcp(page).locator("li[aria-current=step]");
+	const part = (page: Page) => mcp(page).locator("[data-kind]:not(.opacity-0)").last();
 	const note = (page: Page) => mcp(page).locator("[data-spotlight-note]:not([aria-hidden])");
 	const line = (page: Page, n: number) =>
 		mcp(page).getByRole("button", { name: `Ir a la parte ${n} de 4` });
 
-	test("it goes through the conversation once on its own, with nothing else moving", async ({ page }) => {
+	test("each case shows the answer of the server", async ({ page }) => {
+		await open(page, mcp);
+		await expect(mcp(page).getByText('regula search("fecha")')).toBeAttached();
+		await expect(mcp(page).getByText("DatePicker", { exact: true })).toBeAttached();
+
+		const { height } = (await mcp(page).boundingBox()) ?? {};
+		await mcp(page).getByRole("tab", { name: "Una norma" }).click();
+		await expect(mcp(page).getByText("Una acción principal por vista")).toBeAttached();
+		expect((await mcp(page).boundingBox())?.height).toBe(height);
+		await mcp(page).getByRole("tab", { name: "Una versión" }).click();
+		await expect(mcp(page)).toContainText(/De la \d+\.\d+\.\d+ a la \d+\.\d+\.\d+/);
+		expect((await mcp(page).boundingBox())?.height).toBe(height);
+		await expect(mcp(page).getByRole("tab", { name: "Una versión" })).toBeFocused();
+	});
+
+	test("it goes through the session once on its own, with nothing else moving", async ({ page }) => {
 		test.slow();
 		await open(page, mcp);
 		await page.mouse.move(0, 0);
 		const height = async () => (await mcp(page).boundingBox())?.height;
 		const start = await height();
 		const scroll = await page.evaluate(() => scrollY);
-		await expect(current(page)).toContainText("Pon un campo para la fecha de entrega.");
-		for (const text of ['search("fecha")', "CalendarView", "Ya hay un DatePicker."]) {
-			await expect(current(page)).toContainText(text, { timeout: 8000 });
-			await expect(note(page)).toHaveCount(1);
+		for (const text of [
+			"Pides lo que quieres",
+			"Antes de escribir",
+			"Regula responde",
+			"Con la respuesta",
+		]) {
+			await expect(note(page)).toContainText(text, { timeout: 9000 });
 			expect(await height()).toBe(start);
 		}
-		await expect(mcp(page).getByRole("button", { name: "Volver a empezar" })).toBeVisible({
-			timeout: 8000,
+		await expect(mcp(page).getByRole("button", { name: "Repetir" })).toBeVisible({
+			timeout: 9000,
 		});
 		expect(await page.evaluate(() => scrollY)).toBe(scroll);
 	});
 
-	test("it can be paused, and each line goes to its part", async ({ page }) => {
+	test("it can be paused, and each line goes to its part, there at once", async ({ page }) => {
 		await open(page, mcp);
 		await mcp(page).getByRole("button", { name: "Pausar" }).click();
 		await line(page, 3).click();
-		await expect(current(page)).toContainText("CalendarView");
 		await expect(note(page)).toContainText("Regula responde");
+		await expect(part(page)).toContainText("Campo");
 		await expect(line(page, 3)).toHaveAttribute("aria-current", "true");
 		await expect(line(page, 3).locator("[data-fill]")).toHaveCSS("animation-play-state", "paused");
 	});
 
-	test("with reduced motion it waits to be asked", async ({ page }) => {
+	test("with reduced motion it waits to be asked, and everything is there", async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
 		await open(page, mcp);
 		await expect(mcp(page).getByRole("button", { name: "Seguir" })).toBeVisible();
+		await expect(mcp(page).locator("[data-kind].opacity-0")).toHaveCount(0);
 	});
 
-	test("on a phone, a part is shown inside its box and the page stays", async ({ page }) => {
+	test("on a phone it fits, and going to a part does not move the page", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await open(page, mcp);
 		await mcp(page).getByRole("button", { name: "Pausar" }).click();
 		const scroll = await page.evaluate(() => scrollY);
 		await line(page, 4).click();
-		await expect(current(page).getByText("Ya hay un DatePicker.")).toBeInViewport();
-		expect(await page.evaluate(() => scrollY)).toBe(scroll);
+		await expect(note(page)).toContainText("Con la respuesta");
+		expect(await page.evaluate(() => [scrollY, document.documentElement.scrollWidth])).toEqual([
+			scroll,
+			390,
+		]);
 	});
 
 	test("the command to connect is there", async ({ page }) => {
