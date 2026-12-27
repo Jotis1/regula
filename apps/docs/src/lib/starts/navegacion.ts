@@ -179,6 +179,7 @@ export const navegacion: Record<string, Start> = {
 		props: {
 			defaultOpen: ["notas", "trabajo"],
 			defaultSelected: "roadmap",
+			onMove: "Mover con el asa",
 			items: [
 				{
 					id: "notas",
@@ -268,6 +269,7 @@ export const navegacion: Record<string, Start> = {
 	},
 	FilterBar: {
 		props: {
+			type: "simple",
 			segments: [
 				{ value: "todo", label: "Todo" },
 				{ value: "gastos", label: "Gastos" },
