@@ -1,6 +1,14 @@
 "use client";
 
-import { type ClipboardEvent, type KeyboardEvent, useId, useRef, useState } from "react";
+import {
+	type ClipboardEvent,
+	type KeyboardEvent,
+	type Ref,
+	useId,
+	useImperativeHandle,
+	useRef,
+	useState,
+} from "react";
 import { cx } from "../internal/cx.js";
 import { type FieldProps, FieldShell, type FieldSize } from "../internal/field.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -34,6 +42,8 @@ export interface VerificationCodeInputProps extends FieldProps {
 	autoFocus?: boolean;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
+	/** The first box, to call `focus()` on it. */
+	ref?: Ref<HTMLInputElement>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -75,6 +85,7 @@ export function VerificationCodeInput({
 	autoFocus,
 	id: givenId,
 	className,
+	ref,
 }: VerificationCodeInputProps) {
 	const m = useMessages();
 	const digitLabel = digitLabelProp ?? m.digitOf;
@@ -86,6 +97,7 @@ export function VerificationCodeInput({
 	const given = value === undefined ? inner : cellsOf(value, digits);
 	const cells = inner.length === given.length && inner.join("") === given.join("") ? inner : given;
 	const refs = useRef<(HTMLInputElement | null)[]>([]);
+	useImperativeHandle(ref, () => refs.current[0] as HTMLInputElement, []);
 	const message = typeof error === "string" && error ? error : hint;
 
 	const focus = (i: number) => {

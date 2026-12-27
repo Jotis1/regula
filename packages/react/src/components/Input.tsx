@@ -7,8 +7,10 @@ import {
 	type InputHTMLAttributes,
 	type MouseEventHandler,
 	type ReactNode,
+	type Ref,
 	useEffect,
 	useId,
+	useImperativeHandle,
 	useRef,
 	useState,
 } from "react";
@@ -129,6 +131,8 @@ export interface InputProps
 	revealable?: boolean;
 	/** Nombres del botón de la contraseña. Por defecto, "Mostrar contraseña" y "Ocultar contraseña". */
 	revealLabels?: { show: string; hide: string };
+	/** The `<input>`, to call `focus()` on it or read what is written. */
+	ref?: Ref<HTMLInputElement>;
 }
 
 function AddonSelect({
@@ -183,6 +187,7 @@ export function Input({
 	className,
 	disabled,
 	type,
+	ref,
 	...rest
 }: InputProps) {
 	const m = useMessages();
@@ -192,6 +197,7 @@ export function Input({
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const inputRef = useRef<HTMLInputElement>(null);
+	useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, []);
 	const [revealed, setRevealed] = useState(false);
 	const [cardText, setCardText] = useState(() =>
 		formatCardNumber(String(rest.value ?? rest.defaultValue ?? "")),

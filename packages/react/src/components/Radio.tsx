@@ -1,4 +1,4 @@
-import { type InputHTMLAttributes, type ReactNode, useId } from "react";
+import { type InputHTMLAttributes, type ReactNode, type Ref, useId } from "react";
 import {
 	type ChoiceSize,
 	ChoiceText,
@@ -20,6 +20,8 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 	 * @default "sm"
 	 */
 	size?: ChoiceSize;
+	/** The element that takes the focus, to call `focus()` on it. */
+	ref?: Ref<HTMLInputElement>;
 }
 
 /** Botón de opción suelto, con `<input type="radio">` nativo. En grupo, usa `RadioGroup`. */

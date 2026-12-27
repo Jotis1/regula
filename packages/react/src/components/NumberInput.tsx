@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, ChevronUp, Minus, Plus } from "@untitledui/icons";
-import { useId } from "react";
+import { type Ref, useId } from "react";
 import { Input as AriaInput, Button, Group, I18nProvider, NumberField } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import {
@@ -55,6 +55,8 @@ export interface NumberInputProps extends FieldProps {
 	incrementLabel?: string;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
+	/** The element that takes the focus, to call `focus()` on it. */
+	ref?: Ref<HTMLInputElement>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -87,6 +89,7 @@ export function NumberInput({
 	incrementLabel: incrementLabelProp,
 	id: givenId,
 	className,
+	ref,
 }: NumberInputProps) {
 	const m = useMessages();
 	const decrementLabel = decrementLabelProp ?? m.decrement;
@@ -148,6 +151,7 @@ export function NumberInput({
 							    aria-describedby los ids de su descripción y su error, que aquí no existen: este valor
 							    manda sobre el suyo (vacío, sin pista). */}
 							<AriaInput
+								ref={ref}
 								placeholder={placeholder}
 								aria-describedby={message ? `${id}-hint` : ""}
 								className={nativeClasses(size)}

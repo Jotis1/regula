@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { type Ref, useId } from "react";
 import { type FieldProps, FieldShell, type FieldSize } from "../internal/field.js";
 import type { IconProp } from "../internal/icon.js";
 import { OptionCombobox } from "../internal/option-combobox.js";
@@ -35,6 +35,8 @@ interface SelectBaseProps extends FieldProps {
 	defaultOpen?: boolean;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
+	/** The element that takes the focus, to call `focus()` on it: a button or, with `searchable`, an `<input>`. */
+	ref?: Ref<HTMLElement>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -93,6 +95,7 @@ export function Select(props: SelectProps) {
 		return (
 			<MultiSelect
 				display="tags"
+				ref={props.ref as Ref<HTMLButtonElement>}
 				id={id}
 				label={label}
 				labelAside={labelAside}
@@ -164,9 +167,13 @@ export function Select(props: SelectProps) {
 			className={className}
 		>
 			{searchable ? (
-				<OptionCombobox {...shared} emptyLabel={emptyLabel} />
+				<OptionCombobox
+					{...shared}
+					ref={props.ref as Ref<HTMLInputElement>}
+					emptyLabel={emptyLabel}
+				/>
 			) : (
-				<OptionSelect {...shared} variant="field" />
+				<OptionSelect {...shared} ref={props.ref as Ref<HTMLButtonElement>} variant="field" />
 			)}
 		</FieldShell>
 	);

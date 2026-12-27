@@ -1,7 +1,15 @@
 "use client";
 
 import { Check, Minus } from "@untitledui/icons";
-import { type InputHTMLAttributes, type ReactNode, useEffect, useId, useRef } from "react";
+import {
+	type InputHTMLAttributes,
+	type ReactNode,
+	type Ref,
+	useEffect,
+	useId,
+	useImperativeHandle,
+	useRef,
+} from "react";
 import {
 	CHECK_NATIVE,
 	type ChoiceSize,
@@ -24,6 +32,8 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
 	 * @default "sm"
 	 */
 	size?: ChoiceSize;
+	/** The element that takes the focus, to call `focus()` on it. */
+	ref?: Ref<HTMLInputElement>;
 }
 
 /** Casilla para activar opciones independientes, con etiqueta y texto de apoyo. */
@@ -34,11 +44,13 @@ export function Checkbox({
 	size = "sm",
 	id: givenId,
 	className,
+	ref: givenRef,
 	...rest
 }: CheckboxProps) {
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const ref = useRef<HTMLInputElement>(null);
+	useImperativeHandle(givenRef, () => ref.current as HTMLInputElement, []);
 	// La propiedad `indeterminate` no existe en HTML: se pone al montar, y `aria-checked="mixed"` con ella, para
 	// que el HTML de servidor no anuncie "mixed" en una casilla nativa que todavía no lo está
 	useEffect(() => {

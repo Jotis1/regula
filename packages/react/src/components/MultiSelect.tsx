@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown, SearchLg } from "@untitledui/icons";
-import { type ReactNode, useId, useRef, useState } from "react";
+import { type ReactNode, type Ref, useId, useImperativeHandle, useRef, useState } from "react";
 import {
 	Button as AriaButton,
 	Input as AriaInput,
@@ -88,6 +88,8 @@ export interface MultiSelectProps extends FieldProps {
 	id?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
+	/** The element that takes the focus, to call `focus()` on it. */
+	ref?: Ref<HTMLButtonElement>;
 }
 
 const PANEL =
@@ -126,6 +128,7 @@ export function MultiSelect({
 	selectAllLabel: selectAllLabelProp,
 	id: givenId,
 	className,
+	ref,
 }: MultiSelectProps) {
 	const m = useMessages();
 	const summary = summaryProp ?? ((selected) => m.selectedCount(selected.length));
@@ -146,6 +149,7 @@ export function MultiSelect({
 	const all = options.map(toOption);
 	const chosen = all.filter((o) => selected.includes(o.value));
 	const field = useRef<HTMLButtonElement>(null);
+	useImperativeHandle(ref, () => field.current as HTMLButtonElement, []);
 	// What the browser says when the form is sent with nothing chosen
 	const [missing, setMissing] = useState("");
 	const error = givenError || (selected.length ? undefined : missing);

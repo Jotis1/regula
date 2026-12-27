@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown } from "@untitledui/icons";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import {
 	Button as AriaButton,
 	Select as AriaSelect,
@@ -82,6 +82,7 @@ export function OptionBody({ option }: { option: Option }) {
 }
 
 export interface OptionSelectProps {
+	ref?: Ref<HTMLButtonElement>;
 	options: SelectOption[];
 	value?: string;
 	defaultValue?: string;
@@ -137,6 +138,7 @@ export function OptionSelect({
 	position = "trailing",
 	icon,
 	className,
+	ref,
 }: OptionSelectProps) {
 	const items = options.map(toOption);
 	const field = variant === "field";
@@ -163,6 +165,7 @@ export function OptionSelect({
 			className={cx("group relative flex min-w-0", field ? "w-full" : "flex-none self-stretch")}
 		>
 			<AriaButton
+				ref={ref}
 				id={id}
 				className={
 					field

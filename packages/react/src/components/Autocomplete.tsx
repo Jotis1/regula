@@ -1,7 +1,7 @@
 "use client";
 
 import { Loading02 } from "@untitledui/icons";
-import { useId, useRef, useState } from "react";
+import { type Ref, useId, useImperativeHandle, useRef, useState } from "react";
 import { ComboBox, Input, ListBox, ListBoxItem, Text, useFilter } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { completeEmail, EMAIL_DOMAINS, meantEmail } from "../internal/email-domains.js";
@@ -67,6 +67,8 @@ export interface AutocompleteProps extends FieldProps {
 	"aria-label"?: string;
 	/** Texts the component brings, to replace them. */
 	labels?: { didYouMean?: (value: string) => string };
+	/** The element that takes the focus, to call `focus()` on it. */
+	ref?: Ref<HTMLInputElement>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -97,11 +99,13 @@ export function Autocomplete({
 	required,
 	hint,
 	error,
+	ref,
 }: AutocompleteProps) {
 	const m = useMessages();
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const input = useRef<HTMLInputElement>(null);
+	useImperativeHandle(ref, () => input.current as HTMLInputElement, []);
 	const [text, setText] = useControllable(value, defaultValue, onChange);
 	// The address asked about, so that the question goes away when it changes
 	const [asked, setAsked] = useState<string | null>(null);
