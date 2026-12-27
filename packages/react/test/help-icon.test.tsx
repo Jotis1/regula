@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { HelpIcon } from "../src/index.js";
@@ -37,6 +37,23 @@ describe("HelpIcon", () => {
 		render(<HelpIcon title={<b>Qué</b>} label="Más información" open placement="bottom" />);
 		expect(screen.getByRole("button", { name: "Más información" })).toBeTruthy();
 		expect(screen.getByRole("tooltip").className).toContain("top-[calc(100%+10px)]");
+	});
+
+	it("a tap opens it and another one closes it; a click of the mouse does not open it", async () => {
+		render(<HelpIcon title="Qué es esto" />);
+		const user = userEvent.setup();
+		const button = screen.getByRole("button");
+		await user.pointer({ keys: "[TouchA]", target: button });
+		expect(await screen.findByRole("tooltip")).toBeTruthy();
+		await user.pointer({ keys: "[TouchA]", target: button });
+		await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
+		await user.pointer({ keys: "[TouchA]", target: button });
+		await screen.findByRole("tooltip");
+		await user.pointer({ keys: "[TouchA]", target: document.body });
+		await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
+		fireEvent.pointerDown(button, { pointerType: "mouse" });
+		fireEvent.click(button);
+		expect(screen.queryByRole("tooltip")).toBeNull();
 	});
 
 	it("axe en claro y oscuro", async () => {
