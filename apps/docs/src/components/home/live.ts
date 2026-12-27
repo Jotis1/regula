@@ -28,7 +28,7 @@ export const EVENTS = {
 		name: "Super Chat",
 		alert: {
 			type: "superChat",
-			user: "Marta en Directo",
+			user: "Zaphod en Directo",
 			amount: 20,
 			message: "Un año viéndote. Gracias.",
 			platform: "youtube",
@@ -36,7 +36,7 @@ export const EVENTS = {
 		},
 		line: {
 			type: "superChat",
-			user: "Marta en Directo",
+			user: "Zaphod en Directo",
 			text: "Un año viéndote. Gracias.",
 			amount: 20,
 			platform: "youtube",
@@ -49,15 +49,15 @@ export type EventId = keyof typeof EVENTS;
 /** The conversation, which goes round and round. */
 export const TALK: Omit<ChatMessage, "id">[] = [
 	{ user: "lucia_pixel", text: "Acabo de llegar, ¿qué me he perdido?", tone: "purple" },
-	{ user: "nachoXL", text: "Dos caídas y un jefe.", tone: "orange", badges: ["mod"] },
+	{ user: "fordXL", text: "Dos caídas y un jefe.", tone: "orange", badges: ["mod"] },
 	{ user: "TioBigotes", text: "¡Cuidado a la derecha!", tone: "brand", badges: ["sub"] },
 	{ user: "Pixel_Panda", text: "Uf, por los pelos.", tone: "sky", badges: ["sub"] },
-	{ user: "Marta_88", text: "Hoy cae la torre, lo noto.", tone: "pink", badges: ["vip"] },
+	{ user: "Zaphod_88", text: "Hoy cae la torre, lo noto.", tone: "pink", badges: ["vip"] },
 	{ user: "cafeconleche", text: "Eso dijiste ayer.", tone: "pink" },
 	{ user: "ElSilencioso", text: "Sube el volumen del juego, porfa.", tone: "emerald", badges: ["vip"] },
 	{ user: "SalaRetro", text: "Esta música es una maravilla.", tone: "indigo" },
 	{ user: "Pixel_Panda", text: "Buenas, ¿por dónde vamos?", tone: "sky", badges: ["sub"] },
-	{ user: "nachoXL", text: "Por la torre. Queda poco.", tone: "orange", badges: ["mod"] },
+	{ user: "fordXL", text: "Por la torre. Queda poco.", tone: "orange", badges: ["mod"] },
 	{ user: "cafeconleche", text: "Ese salto no lo haces.", tone: "pink" },
 	{ user: "ElSilencioso", text: "Yo digo que sí.", tone: "emerald", badges: ["vip"] },
 ];

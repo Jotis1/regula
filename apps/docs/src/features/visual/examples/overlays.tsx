@@ -213,10 +213,10 @@ export function NotificationExample() {
 				}
 			/>
 			<Notification
-				title="Katherine Moss"
+				title="Trillian"
 				time="Hace 2 min"
 				description="He terminado mis notas. Lo revisamos cuando quieras."
-				avatar={{ initials: "KM", status: "online" }}
+				avatar={{ initials: "TR", status: "online" }}
 				onClose={() => {}}
 				actions={
 					<>
@@ -238,7 +238,7 @@ export function NotificationExample() {
 				}
 			/>
 			<Notification
-				title="Nueva versión de Pecunia"
+				title="Nueva versión de Regula"
 				description="Los presupuestos y las exportaciones cargan más rápido."
 				image={
 					<div className="flex size-full items-center justify-center bg-brand-secondary">
@@ -262,7 +262,7 @@ export function BannerExample() {
 		<div className={stack}>
 			<Banner
 				icon={Zap}
-				title="Nueva versión de Pecunia."
+				title="Nueva versión de Regula."
 				description="Ahora con presupuestos compartidos."
 				actions={
 					<>
@@ -488,13 +488,13 @@ export function HoverCardExample() {
 			open
 			content={
 				<>
-					<AvatarLabel initials="AD" name="Ana Díaz" supporting="Diseño de producto" />
+					<AvatarLabel initials="AD" name="Arthur Dent" supporting="Diseño de producto" />
 					<p className="mt-3">Lleva los informes y la app del móvil.</p>
 				</>
 			}
 		>
-			<a href="#ana" className="font-semibold text-brand-secondary">
-				Ana Díaz
+			<a href="#arthur" className="font-semibold text-brand-secondary">
+				Arthur Dent
 			</a>
 		</HoverCard>
 	);

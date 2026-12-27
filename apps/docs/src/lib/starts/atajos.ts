@@ -472,7 +472,7 @@ export const ATAJOS: Record<string, Shortcut[]> = {
 		{
 			label: "Con iniciales",
 			props: {
-				initials: "OR",
+				initials: "AD",
 			},
 		},
 		{

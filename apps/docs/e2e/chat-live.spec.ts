@@ -111,7 +111,7 @@ async function entry(page: Page) {
 	const toggle = (await control(pg, "animate")).getByRole("switch");
 	await toggle.locator("xpath=ancestor::label[1]").click();
 	// The first one opens the list: the second one arrives with the rows already in place
-	await expect(rows(pg).filter({ hasText: "Nacho Retro" })).toHaveCount(1, { timeout: 10_000 });
+	await expect(rows(pg).filter({ hasText: "Ford Retro" })).toHaveCount(1, { timeout: 10_000 });
 	return pg.locator("[data-playground-preview] [role=log] > div").evaluate(
 		(list) =>
 			new Promise<{ tops: number[]; rest: number; props: string[] }>((resolve) => {
@@ -204,7 +204,7 @@ test.describe("Qué hace el clic", () => {
 	}) => {
 		await page.goto("/visual/chat-box/?theme=dark");
 		await page.evaluate(() => document.fonts.ready);
-		const row = selectable(page).getByRole("button", { name: /^Destacar el mensaje de nachoXL/ });
+		const row = selectable(page).getByRole("button", { name: /^Destacar el mensaje de fordXL/ });
 		const mark = row.locator("[data-chat-action]");
 		await expect(mark).toHaveText("Destacar");
 		await expect(mark).toHaveCSS("opacity", "0");
@@ -238,7 +238,7 @@ test.describe("En táctil", () => {
 	}) => {
 		await page.goto("/visual/chat-box/?theme=dark");
 		expect(await page.evaluate(() => matchMedia("(hover: none)").matches)).toBe(true);
-		const row = selectable(page).getByRole("button", { name: /^Destacar el mensaje de nachoXL/ });
+		const row = selectable(page).getByRole("button", { name: /^Destacar el mensaje de fordXL/ });
 		const mark = row.locator("[data-chat-action]");
 		await expect(mark).toHaveCSS("opacity", "1");
 		await expect(mark.locator("svg")).toBeVisible();

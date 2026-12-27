@@ -11,25 +11,25 @@ const field = async (page: import("@playwright/test").Page, name: string) => {
 test("completes the email domain with the keyboard", async ({ page }) => {
 	const input = await field(page, "Correo");
 	await input.click();
-	await page.keyboard.type("ana@gm");
-	await expect(page.getByRole("option", { name: "ana@gmail.com" })).toBeVisible();
+	await page.keyboard.type("arthur@gm");
+	await expect(page.getByRole("option", { name: "arthur@gmail.com" })).toBeVisible();
 	await page.keyboard.press("ArrowDown");
 	await page.keyboard.press("Enter");
-	await expect(input).toHaveValue("ana@gmail.com");
+	await expect(input).toHaveValue("arthur@gmail.com");
 	await expect(page.getByRole("listbox")).toHaveCount(0);
 });
 
 test("asks about a domain that looks mistyped and changes it only when told to", async ({ page }) => {
 	const input = await field(page, "Correo");
 	await input.click();
-	await page.keyboard.type("ana@gmai.com");
+	await page.keyboard.type("arthur@gmai.com");
 	await page.keyboard.press("Tab");
-	const fix = page.getByRole("button", { name: /ana@gmail\.com/ });
+	const fix = page.getByRole("button", { name: /arthur@gmail\.com/ });
 	await expect(fix).toBeVisible();
-	await expect(input).toHaveValue("ana@gmai.com");
+	await expect(input).toHaveValue("arthur@gmai.com");
 	await expect(input).not.toHaveAttribute("aria-invalid", "true");
 	await fix.click();
-	await expect(input).toHaveValue("ana@gmail.com");
+	await expect(input).toHaveValue("arthur@gmail.com");
 	await expect(fix).toHaveCount(0);
 });
 

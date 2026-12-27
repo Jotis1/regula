@@ -23,9 +23,9 @@ rules:
               - caption: Un AGENTS.md corto, con comandos y enlace a la guía
                 lang: markdown
                 code: |-
-                    # Vinculum
+                    # Regula
 
-                    Cuentas y suscripciones de la suite jotis.me.
+                    El sistema de diseño de la suite jotis.me.
 
                     ## Comandos
 
@@ -43,7 +43,7 @@ rules:
               - caption: Un AGENTS.md que cuenta la historia del proyecto y no dice cómo probarlo
                 lang: markdown
                 code: |-
-                    # Vinculum
+                    # Regula
 
                     Nació en 2024 como una hoja de cálculo y hoy es una app...
               - caption: Instrucciones propias en el AGENTS.md de una app, fuera de la raíz
@@ -240,7 +240,7 @@ rules:
                 lang: bash
                 code: |-
                     gh pr checks 82 --watch
-                    gh pr comment 82 --body "Fusión del agente con permiso expreso de Ana para esta PR en 4f2c9e1, dado el 2026-12-21."
+                    gh pr comment 82 --body "Fusión del agente con permiso expreso de Arthur para esta PR en 4f2c9e1, dado el 2026-12-21."
                     gh pr merge 82 --merge --match-head-commit 4f2c9e1b7a6d5c4e3f2a1b0c9d8e7f6a5b4c3d2e
           bad:
               - caption: Se salta el hook para que el commit pase
@@ -466,7 +466,7 @@ rules:
               - caption: La PR dice qué cambio aplica y quién lo aprobó
                 lang: markdown
                 code: |-
-                    Aplica `fix-choice-mark-shift`. Propuesta aprobada por Ana el 2026-12-23.
+                    Aplica `fix-choice-mark-shift`. Propuesta aprobada por Arthur el 2026-12-23.
           bad:
               - caption: La issue se toma como permiso para programar
                 lang: text

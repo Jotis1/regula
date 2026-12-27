@@ -5,10 +5,10 @@ export const contenidoYMedios: Record<string, Start> = {
 	ImageViewer: { props: { open: true, contained: true, images: "Tres imágenes" }, fill: 440 },
 	QRCode: { props: { value: "https://regula.jotis.me", label: "QR para abrir Regula" } },
 	MessageInput: {
-		props: { placeholder: "Pregunta a Emptor…" },
+		props: { placeholder: "Pregunta a Regula…" },
 	},
 	Message: {
-		props: { author: "Emptor", avatar: { initials: "Em" }, time: "10:24" },
+		props: { author: "Regula", avatar: { initials: "Re" }, time: "10:24" },
 		children: "He encontrado tres opciones por debajo de 200 €.",
 	},
 	CodeSnippet: {
@@ -44,7 +44,7 @@ export const contenidoYMedios: Record<string, Start> = {
 		},
 	},
 	Terminal: {
-		props: { title: "iter", cwd: "~/iter", branch: "main", lines: "Instalar y compilar" },
+		props: { title: "regula", cwd: "~/regula", branch: "main", lines: "Instalar y compilar" },
 		shortcuts: [
 			{ label: "Una instalación", props: { lines: "Texto plano" } },
 			{ label: "Salida plegada", props: { maxLines: 2 } },

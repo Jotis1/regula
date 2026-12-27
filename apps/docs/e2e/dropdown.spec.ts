@@ -29,16 +29,16 @@ test("con searchable, escribir filtra las opciones y el foco sigue en el buscado
 test("el menú de cuentas se abre con el teclado y cambia de cuenta", async ({ page }) => {
 	await ready(page);
 	// Las migas son el último disparador de cuenta de la vista previa y su menú empieza cerrado
-	const trigger = page.getByRole("button", { name: /Olivia Rhye/ }).last();
+	const trigger = page.getByRole("button", { name: /Arthur Dent/ }).last();
 	await trigger.focus();
 	await page.keyboard.press("Enter");
 	const menu = page.getByRole("dialog").getByRole("menu");
 	await expect(menu).toBeVisible();
-	await expect(menu.getByRole("menuitemradio", { name: /Olivia Rhye/ })).toHaveAttribute(
+	await expect(menu.getByRole("menuitemradio", { name: /Arthur Dent/ })).toHaveAttribute(
 		"aria-checked",
 		"true",
 	);
-	await menu.getByRole("menuitemradio", { name: /Sienna Hewitt/ }).click();
+	await menu.getByRole("menuitemradio", { name: /Ford Prefect/ }).click();
 	await expect(menu).toHaveCount(0);
-	await expect(page.getByRole("button", { name: /Sienna Hewitt/ }).last()).toBeVisible();
+	await expect(page.getByRole("button", { name: /Ford Prefect/ }).last()).toBeVisible();
 });

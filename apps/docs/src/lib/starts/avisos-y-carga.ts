@@ -82,7 +82,7 @@ export const avisosYCarga: Record<string, Start> = {
 	Banner: {
 		props: {
 			icon: "Zap",
-			title: "Nueva versión de Pecunia.",
+			title: "Nueva versión de Regula.",
 			description: "Ahora con presupuestos compartidos.",
 			actions: "Ver novedades",
 		},

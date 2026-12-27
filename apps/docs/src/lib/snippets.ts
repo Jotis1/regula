@@ -18,8 +18,8 @@ const usage: Record<string, string> = {
 	Popover: `<Popover trigger={<Button hierarchy="secondary">Compartir</Button>} title="Compartir el informe">
 	<Input label="Correo" type="email" />
 </Popover>`,
-	HoverCard: `<HoverCard content={<AvatarLabel initials="AD" name="Ana Díaz" supporting="Diseño" />}>
-	<a href="/equipo/ana/">Ana Díaz</a>
+	HoverCard: `<HoverCard content={<AvatarLabel initials="AD" name="Arthur Dent" supporting="Diseño" />}>
+	<a href="/equipo/arthur/">Arthur Dent</a>
 </HoverCard>`,
 	Autocomplete: `<Autocomplete type="email" label="Correo" name="email" />`,
 	FieldGroup: `<FieldGroup label="Avisos" error={error}>
@@ -66,7 +66,7 @@ const usage: Record<string, string> = {
 	utility="text-primary"
 />
 <CopyTooltip />`,
-	Avatar: `<Avatar initials="AD" alt="Administrador" status="online" />`,
+	Avatar: `<Avatar initials="AD" alt="Arthur Dent" status="online" />`,
 	AvatarGroup: `<AvatarGroup items={[{ initials: "AB" }, { initials: "CD" }, { initials: "+3" }]} />`,
 	Rating: `<Rating value={4.5} />`,
 	RatingBadge: `<RatingBadge title="Mejor herramienta de diseño" supportingText="2.000+ reseñas" />`,
@@ -75,7 +75,7 @@ const usage: Record<string, string> = {
 	<CheckItem>Hasta 10 usuarios</CheckItem>
 	<CheckItem>20 GB por persona</CheckItem>
 </ul>`,
-	AvatarProfilePhoto: `<AvatarProfilePhoto size="lg" src="/fotos/olivia.jpg" alt="Olivia Rhye" verified />`,
+	AvatarProfilePhoto: `<AvatarProfilePhoto size="lg" src="/fotos/arthur.jpg" alt="Arthur Dent" verified />`,
 	AvatarLabel: `<AvatarLabel initials="AD" name="Responsable de seguridad" supporting="admin@jotis.me" />`,
 	FeaturedIcon: `<FeaturedIcon icon={AlertCircle} color="error" />`,
 	Spinner: `<Spinner label="Importando extracto…" />`,
@@ -106,7 +106,7 @@ const usage: Record<string, string> = {
 </ProgressSteps>`,
 	ProgressCircle: `<ProgressCircle value={40} label="Usuarios activos" />
 <ProgressCircle value={40} shape="half" size="sm" label="Usuarios activos" />`,
-	AppIcon: `<AppIcon app="pecunia" size={48} />`,
+	AppIcon: `<AppIcon app="regula" size={48} />`,
 	Input: `<Input label="Correo" type="email" icon={Mail01} placeholder="tu@jotis.me" required />`,
 	NumberInput: `<NumberInput label="Invitados" defaultValue={2} min={1} max={12} />`,
 	TagInput: `<TagInput label="Etiquetas" defaultValue={["diseño", "código"]} onChange={guardar} />`,
@@ -167,7 +167,7 @@ const usage: Record<string, string> = {
 	onImageChange={(archivo) => subir(archivo)}
 />`,
 	TextEditor: `<TextEditor label="Notas" maxLength={500} onChange={guardar} />`,
-	MessageInput: `<MessageInput placeholder="Pregunta a Emptor…" onSend={enviar} />`,
+	MessageInput: `<MessageInput placeholder="Pregunta a Regula…" onSend={enviar} />`,
 	Tabs: `<Tabs
 	aria-label="Secciones"
 	items={[
@@ -191,7 +191,7 @@ const usage: Record<string, string> = {
 	Breadcrumbs: `<Breadcrumbs
 	items={[
 		{ label: "Inicio", icon: HomeLine, href: "/" },
-		{ label: "Pecunia", href: "/pecunia/" },
+		{ label: "Regula", href: "/regula/" },
 		{ label: "Gastos de octubre" },
 	]}
 />
@@ -247,12 +247,12 @@ const usage: Record<string, string> = {
 				{ icon: Bell01, label: "Avisos", href: "/panel/avisos/", badge: 10 },
 			],
 		},
-		{ icon: CurrencyEuro, label: "Pecunia", href: "/pecunia/", badge: 3 },
+		{ icon: File04, label: "Ornatus", href: "/ornatus/", badge: 3 },
 	]}
 	featured={<SidebarCards.Progress title="Espacio usado" value={80} onClose={() => {}} />}
 	account={{
 		items: [{ label: "Ver perfil", shortcut: "⌘P" }],
-		accounts: [{ value: "ana", name: "Ana", email: "ana@jotis.me", initials: "AN" }],
+		accounts: [{ value: "arthur", name: "Arthur Dent", email: "arthur@example.com", initials: "AD" }],
 	}}
 />`,
 	HeaderNav: `<HeaderNav
@@ -313,7 +313,7 @@ const usage: Record<string, string> = {
 	category="Ahorro"
 	title="La regla del 50/30/20"
 	description="Reparte tu sueldo en tres partes sin hojas de cálculo."
-	author={{ name: "Ana Martín", date: "20 ene 2027" }}
+	author={{ name: "Arthur Dent", date: "20 ene 2027" }}
 />`,
 	SubscribeCard: `<SubscribeCard description="Una vez a la semana, sin spam." onSubscribe={suscribir} />`,
 	Accordion: `<Accordion
@@ -325,13 +325,13 @@ const usage: Record<string, string> = {
 />`,
 	TeamMemberCard: `<TeamMemberCard
 	type="image-top"
-	name="Ana Martín"
-	role="Fundadora y directora"
-	image={<img src="/equipo/ana.jpg" alt="Ana Martín" />}
+	name="Arthur Dent"
+	role="Fundador y director"
+	image={<img src="/equipo/arthur.jpg" alt="Arthur Dent" />}
 />`,
 	Testimonial: `<Testimonial
 	quote="Regula nos ha ahorrado horas cada mes."
-	name="Lucía Ramos"
+	name="Trillian"
 	role="Diseñadora, Capas"
 	rating={5}
 	image={<img src="/testimonios/lucia.jpg" alt="" />}
@@ -398,7 +398,7 @@ const usage: Record<string, string> = {
 	open={abierto}
 	onClose={() => setAbierto(false)}
 	groups={[
-		{ label: "Apps", items: [{ icon: CurrencyEuro, label: "Pecunia", onSelect: irAPecunia }] },
+		{ label: "Apps", items: [{ icon: Palette, label: "Regula", onSelect: irARegula }] },
 		{ label: "Acciones", items: [{ icon: Plus, label: "Nuevo gasto", shortcut: "⌘N", onSelect: nuevoGasto }] },
 	]}
 />
@@ -457,7 +457,7 @@ show({ color: "success", title: "Pago registrado" });`,
 />`,
 	Banner: `<Banner
 	icon={Zap}
-	title="Nueva versión de Pecunia."
+	title="Nueva versión de Regula."
 	description="Ahora con presupuestos compartidos."
 	actions={<Button size="sm">Ver novedades</Button>}
 	onClose={ocultar}
@@ -499,14 +499,14 @@ show({ color: "success", title: "Pago registrado" });`,
 	connector
 	items={[
 		{
-			author: "Ana Martín",
-			avatar: { initials: "AM" },
+			author: "Arthur Dent",
+			avatar: { initials: "AD" },
 			time: "Hace 2 h",
 			text: <>Ha pagado <strong>Alquiler</strong></>,
 		},
 	]}
 />`,
-	Message: `<Message author="Emptor" avatar={{ initials: "Em" }} time="10:24">
+	Message: `<Message author="Regula" avatar={{ initials: "Re" }} time="10:24">
 	He encontrado tres opciones por debajo de 200 €.
 </Message>`,
 	CalendarView: `<CalendarView
@@ -517,7 +517,7 @@ show({ color: "success", title: "Pago registrado" });`,
 // Semana y día: la hora sale de date y la duración, de duration (minutos)
 <CalendarView
 	defaultView="week"
-	events={[{ date: new Date(2027, 0, 8, 10, 0), title: "Olivia x Riley", color: "indigo", duration: 90 }]}
+	events={[{ date: new Date(2027, 0, 8, 10, 0), title: "Arthur x Ford", color: "indigo", duration: 90 }]}
 	onSelectEvent={(evento) => abrirEvento(evento)}
 />`,
 	CodeSnippet: `<CodeSnippet language="bash" code="bun add @jotis-me/react" />
@@ -532,8 +532,8 @@ show({ color: "success", title: "Pago registrado" });`,
 	code={"- <Button>Guardar</Button>\\n+ <Button>Publicar</Button>"}
 />`,
 	Terminal: `<Terminal
-	title="iter"
-	cwd="~/iter"
+	title="regula"
+	cwd="~/regula"
 	branch="main"
 	lines={[
 		"$ bun run build",
@@ -543,7 +543,7 @@ show({ color: "success", title: "Pago registrado" });`,
 	]}
 />`,
 	PageHeader: `<PageHeader
-	breadcrumbs={[{ label: "Inicio", href: "/", icon: HomeLine }, { label: "Pecunia" }]}
+	breadcrumbs={[{ label: "Inicio", href: "/", icon: HomeLine }, { label: "Regula" }]}
 	title="Gastos"
 	description="Controla lo que entra y lo que sale."
 	actions={<Button iconLeading={Plus}>Nuevo gasto</Button>}
@@ -615,10 +615,10 @@ show({ color: "success", title: "Pago registrado" });`,
 	ScreenMockup: `<ScreenMockup size="lg" src="/capturas/panel.png" alt="Panel de cuentas con el gasto del mes" />`,
 	LaptopMockup: `<LaptopMockup src="/capturas/panel.png" alt="Panel de cuentas con el gasto del mes" />`,
 	PhoneMockup: `<PhoneMockup src="/capturas/movil.png" alt="Panel de cuentas en el móvil" />`,
-	BrowserFrame: `<BrowserFrame url="pecunia.jotis.me/resumen" height={260}>
+	BrowserFrame: `<BrowserFrame url="regula.jotis.me/resumen" height={260}>
 	<MetricCard label="Gasto de octubre" value="1.284,50 €" />
 </BrowserFrame>`,
-	CreditCard: `<CreditCard theme="brand-dark" company="Pecunia" holder="Administrador" expiry="06/29" last4="4821" />`,
+	CreditCard: `<CreditCard theme="brand-dark" company="Regula" holder="Arthur Dent" expiry="06/29" last4="4821" />`,
 	Carousel: `<Carousel
 	aria-label="Novedades"
 	slides={[<Tarjeta titulo="Importa tus extractos" />, <Tarjeta titulo="Categoriza solo" />, <Tarjeta titulo="Comparte informes" />]}
@@ -702,7 +702,7 @@ show({ color: "success", title: "Pago registrado" });`,
 	animate
 	items={[
 		{ id: 3, type: "follow", user: "lucia_pixel", time: "ahora" },
-		{ id: 2, type: "donation", user: "Marta_en_Directo", amount: 5, time: "2 min" },
+		{ id: 2, type: "donation", user: "Zaphod_en_Directo", amount: 5, time: "2 min" },
 		{ id: 1, type: "raid", user: "TioBigotes", amount: 1284, time: "9 min" },
 	]}
 />`,

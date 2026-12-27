@@ -53,10 +53,10 @@ test.describe("escritorio", () => {
 		await hydrated(page, "Migas con cuenta");
 		const nav = page.getByRole("navigation", { name: "Migas con cuenta" });
 		const trigger = nav.getByRole("button");
-		await expect(trigger).toContainText("Caitlyn King");
+		await expect(trigger).toContainText("Arthur Dent");
 		await trigger.focus();
 		await page.keyboard.press("Enter");
-		await page.getByText("Sienna Hewitt").last().click();
-		await expect(trigger).toContainText("Sienna Hewitt");
+		await page.getByText("Ford Prefect").last().click();
+		await expect(trigger).toContainText("Ford Prefect");
 	});
 });

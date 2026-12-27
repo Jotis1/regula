@@ -35,8 +35,8 @@ export const tweaks: Record<string, Tweak> = {
 		options: [
 			{
 				label: "Avatar",
-				value: <Avatar size="2xl" initials="AD" alt="Administrador" />,
-				code: '<Avatar size="2xl" initials="AD" alt="Administrador" />',
+				value: <Avatar size="2xl" initials="AD" alt="Arthur Dent" />,
+				code: '<Avatar size="2xl" initials="AD" alt="Arthur Dent" />',
 				imports: ["Avatar"],
 			},
 		],

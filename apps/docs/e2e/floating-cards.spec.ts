@@ -32,7 +32,7 @@ test("Popover: fits in a 320 px window", async ({ page }) => {
 });
 
 test("HoverCard: stays while the mouse goes to the card, and closes after leaving", async ({ page }) => {
-	const link = await open(page, "hover-card", 'a:has-text("Ana Díaz")');
+	const link = await open(page, "hover-card", 'a:has-text("Arthur Dent")');
 	// A mouse that is already moving when it gets there, as a real one
 	const at = await link.boundingBox();
 	if (!at) throw new Error("the link has no box");
@@ -49,7 +49,7 @@ test("HoverCard: stays while the mouse goes to the card, and closes after leavin
 });
 
 test("HoverCard: opens with the keyboard and Escape closes it", async ({ page }) => {
-	const link = await open(page, "hover-card", 'a:has-text("Ana Díaz")');
+	const link = await open(page, "hover-card", 'a:has-text("Arthur Dent")');
 	// A key press first, so that the browser counts the focus as keyboard focus
 	await page.keyboard.press("Tab");
 	await link.focus();

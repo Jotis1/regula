@@ -11,7 +11,7 @@ export const formularios: Record<string, Start> = {
 			type: "email",
 			label: "Correo",
 			placeholder: "tu@jotis.me",
-			hint: "Prueba con ana@gm o ana@gmai.com.",
+			hint: "Prueba con arthur@gm o arthur@gmai.com.",
 		},
 		rules: [
 			{ when: { type: "email" }, disable: ["filter"], reason: "Con el correo se sugieren dominios." },

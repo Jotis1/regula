@@ -70,7 +70,7 @@ export function BackgroundPatternExample() {
 export function BrowserFrameExample() {
 	return (
 		<div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-			<BrowserFrame url="pecunia.jotis.me/resumen" height={260}>
+			<BrowserFrame url="regula.jotis.me/resumen" height={260}>
 				<div
 					style={{
 						position: "relative",
@@ -110,7 +110,7 @@ export function BrowserFrameExample() {
 					<Badge color="brand">Minimal en color</Badge>
 				</div>
 			</BrowserFrame>
-			<BrowserFrame theme="dark" url="pecunia.jotis.me/resumen" height={160}>
+			<BrowserFrame theme="dark" url="regula.jotis.me/resumen" height={160}>
 				<div style={{ position: "relative", height: "100%", padding: 24 }}>
 					<MetricCard
 						label="Gasto de octubre"
@@ -121,12 +121,12 @@ export function BrowserFrameExample() {
 					/>
 				</div>
 			</BrowserFrame>
-			<BrowserFrame variant="minimal" theme="dark" url="vinculum.jotis.me" height={80}>
+			<BrowserFrame variant="minimal" theme="dark" url="ornatus.jotis.me" height={80}>
 				<div style={{ display: "grid", placeItems: "center", height: "100%" }}>
 					<Badge>Minimal oscuro</Badge>
 				</div>
 			</BrowserFrame>
-			<BrowserFrame variant="minimal" url="vinculum.jotis.me" height={160}>
+			<BrowserFrame variant="minimal" url="ornatus.jotis.me" height={160}>
 				<div style={{ display: "grid", placeItems: "center", height: "100%" }}>
 					<EmptyState
 						icon={Users01}
@@ -144,29 +144,23 @@ export function CreditCardExample() {
 		<div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
 			<CreditCard
 				theme="brand-dark"
-				company="Pecunia"
-				holder="Administrador"
+				company="Regula"
+				holder="Arthur Dent"
 				expiry="06/29"
 				last4="4821"
 			/>
-			<CreditCard
-				theme="gray-dark"
-				company="Pecunia"
-				holder="Administrador"
-				expiry="11/28"
-				last4="0317"
-			/>
+			<CreditCard theme="gray-dark" company="Regula" holder="Arthur Dent" expiry="11/28" last4="0317" />
 			<CreditCard
 				theme="brand-light"
-				company="Pecunia"
-				holder="Administrador"
+				company="Regula"
+				holder="Arthur Dent"
 				expiry="02/30"
 				last4="7754"
 			/>
 			<CreditCard
 				theme="gray-light"
-				company="Pecunia"
-				holder="Administrador"
+				company="Regula"
+				holder="Arthur Dent"
 				expiry="09/27"
 				last4="1290"
 			/>
@@ -179,8 +173,8 @@ export function CreditCardExample() {
 			>
 				<CreditCard
 					theme="transparent"
-					company="Pecunia"
-					holder="Administrador"
+					company="Regula"
+					holder="Arthur Dent"
 					expiry="01/31"
 					last4="6608"
 				/>
@@ -208,8 +202,8 @@ export function CreditCardExample() {
 					>
 						<CreditCard
 							theme={theme}
-							company="Pecunia"
-							holder="Administrador"
+							company="Regula"
+							holder="Arthur Dent"
 							expiry="06/28"
 							last4="1234"
 						/>
@@ -218,8 +212,8 @@ export function CreditCardExample() {
 					<CreditCard
 						key={theme}
 						theme={theme}
-						company="Pecunia"
-						holder="Administrador"
+						company="Regula"
+						holder="Arthur Dent"
 						expiry="06/28"
 						last4="1234"
 					/>

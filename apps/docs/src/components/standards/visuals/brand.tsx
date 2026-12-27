@@ -16,8 +16,8 @@ export const brand = {
 	),
 	"app-icon": () => (
 		<>
-			<AppIcon app="pecunia" size={64} />
-			<AppIcon app="vinculum" size={64} />
+			<AppIcon app="regula" size={64} />
+			<AppIcon app="ornatus" size={64} />
 		</>
 	),
 	"app-icon-altered": () => (
@@ -32,16 +32,16 @@ export const brand = {
 	),
 	"hue-in-icon": () => (
 		<div className={header}>
-			<AppIcon app="pecunia" size={32} />
-			<span className="flex-1 text-sm font-semibold text-primary">Pecunia</span>
+			<AppIcon app="regula" size={32} />
+			<span className="flex-1 text-sm font-semibold text-primary">Regula</span>
 			<Button size="sm">Nuevo gasto</Button>
 		</div>
 	),
 	"hue-in-interface": () => (
 		<div className={header}>
-			<AppIcon app="pecunia" size={32} />
-			<span className="flex-1 text-sm font-semibold text-utility-emerald-700">Pecunia</span>
-			<Button size="sm" className="bg-utility-emerald-700">
+			<AppIcon app="regula" size={32} />
+			<span className="flex-1 text-sm font-semibold text-utility-fuchsia-700">Regula</span>
+			<Button size="sm" className="bg-utility-fuchsia-700">
 				Nuevo gasto
 			</Button>
 		</div>

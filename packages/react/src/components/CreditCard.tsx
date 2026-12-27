@@ -36,7 +36,7 @@ export interface CreditCardProps {
 	network?: ReactNode;
 	/**
 	 * Nombre para lectores de pantalla (ampliación sobre la guía). Por defecto resume los datos:
-	 * "Tarjeta Pecunia terminada en 4821, titular Administrador, caduca 06/29".
+	 * "Tarjeta Regula terminada en 4821, titular Arthur Dent, caduca 06/29".
 	 */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */

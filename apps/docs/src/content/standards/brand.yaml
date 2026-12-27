@@ -36,7 +36,7 @@ rules:
           baldosa con letras.
       examples:
           good:
-              - caption: Pecunia y Vinculum, de la misma familia.
+              - caption: Regula y Ornatus, de la misma familia.
                 visual: app-icon
           bad:
               - caption: Un degradado con tres letras, y una baldosa en mayúsculas con sombra y subrayado.
@@ -57,7 +57,7 @@ rules:
           se confundirían con los estados.
       examples:
           good:
-              - caption: El icono de Pecunia en su tono y el botón en índigo.
+              - caption: El icono de Regula en su tono y el botón en índigo.
                 visual: hue-in-icon
           bad:
               - caption: El verde del icono en el botón y en el nombre, que parecen un estado.
@@ -78,15 +78,15 @@ rules:
           Los iconos se ven juntos en el selector de apps. Dos con letras o tonos parecidos se confunden.
       examples:
           good:
-              - caption: Dos letras y un tono libre
+              - caption: Iter, con sus dos primeras letras y un tono que estaba libre
                 lang: tsx
                 code: |-
-                    <AppIcon letters="Sa" hue="rose" />
+                    <AppIcon letters="It" hue="rose" />
           bad:
-              - caption: Tres letras y el tono de Vinculum
+              - caption: Tres letras y el tono de Ornatus
                 lang: tsx
                 code: |-
-                    <AppIcon letters="Sal" hue="sky" />
+                    <AppIcon letters="Ite" hue="indigo" />
       verification:
           kind: review
           review: Poner el icono nuevo junto a los de la suite y comprobar que no se confunde con ninguno.

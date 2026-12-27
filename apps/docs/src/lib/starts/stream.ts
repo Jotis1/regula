@@ -9,7 +9,7 @@ export const stream: Record<string, Start> = {
 	StreamEvents: {
 		props: {
 			items: [
-				{ id: 2, type: "donation", user: "Marta_en_Directo", amount: 5, time: "2 min" },
+				{ id: 2, type: "donation", user: "Zaphod_en_Directo", amount: 5, time: "2 min" },
 				{ id: 1, type: "raid", user: "TioBigotes", amount: 1284, time: "9 min" },
 			],
 		},
@@ -82,14 +82,14 @@ export const stream: Record<string, Start> = {
 					id: 3,
 					platform: "youtube",
 					type: "superChat",
-					user: "Marta en Directo",
+					user: "Zaphod en Directo",
 					amount: 20,
 					text: "Para el café.",
 				},
 				{
 					id: 4,
 					platform: "twitch",
-					user: "nachoXL",
+					user: "fordXL",
 					tone: "emerald",
 					text: "La mejor jugada del año gatoHype",
 					replyTo: { user: "lucia_pixel", text: "Esa jugada la he visto yo." },

@@ -11,6 +11,6 @@ interactive: false
 
 **Reglas.** Los colores son fijos: la tarjeta es un objeto, no cambia con el tema. No dibujes logotipos de redes de pago; usa `network` con texto si hace falta. Tiene `role="img"` y una etiqueta que resume los datos.
 
-**Detalles.** Funciona sin JavaScript. La etiqueta por defecto es "Tarjeta Pecunia terminada en 4821, titular Administrador, caduca 06/29"; si `company` no es texto, no entra en ella.
+**Detalles.** Funciona sin JavaScript. La etiqueta por defecto es "Tarjeta Regula terminada en 4821, titular Arthur Dent, caduca 06/29"; si `company` no es texto, no entra en ella.
 
 **Ampliación sobre la guía.** `aria-label` sustituye esa etiqueta, como el resto de textos por defecto.

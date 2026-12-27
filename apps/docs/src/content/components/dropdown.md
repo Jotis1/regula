@@ -28,6 +28,6 @@ astroNote: "Los `onSelect` de los ítems son funciones y no cruzan de Astro a un
 
 **Disparador de enlace.** `triggerVariant="link"` pinta el texto con el chevron, sin caja, para campos como «Puede editar»; con `selectedValue` marca la opción elegida.
 
-**Nombre del disparador (ampliación sobre la guía).** `triggerLabel` da al botón un nombre más largo que su texto, sin cambiarlo: en cada fila de una tabla, `<Dropdown label="Acciones" triggerLabel={`Acciones de ${fila.nombre}`} items={…} />` se ve como «Acciones» y se anuncia como «Acciones de Ana García». El menú abierto se anuncia igual, porque toma el nombre de su botón. Con `trigger` no se usa: ese elemento trae su propio nombre.
+**Nombre del disparador (ampliación sobre la guía).** `triggerLabel` da al botón un nombre más largo que su texto, sin cambiarlo: en cada fila de una tabla, `<Dropdown label="Acciones" triggerLabel={`Acciones de ${fila.nombre}`} items={…} />` se ve como «Acciones» y se anuncia como «Acciones de Arthur Dent». El menú abierto se anuncia igual, porque toma el nombre de su botón. Con `trigger` no se usa: ese elemento trae su propio nombre.
 
 **Detalles.** Los atajos solo se muestran: el componente no los registra.

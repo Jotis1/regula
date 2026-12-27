@@ -65,7 +65,7 @@ const footer = [
 	{ icon: <Settings01 />, label: "Ajustes", href: "#" },
 ];
 
-const person = { initials: "OR", name: "Olivia Rhye", supporting: "olivia@jotis.me" } as const;
+const person = { initials: "AD", name: "Arthur Dent", supporting: "arthur@example.com" } as const;
 
 const account = {
 	items: [
@@ -76,13 +76,13 @@ const account = {
 	],
 	accounts: [
 		{
-			value: "olivia",
-			name: "Olivia Rhye",
-			email: "olivia@jotis.me",
-			initials: "OR",
+			value: "arthur",
+			name: "Arthur Dent",
+			email: "arthur@example.com",
+			initials: "AD",
 			status: "online" as const,
 		},
-		{ value: "sienna", name: "Sienna Hewitt", email: "sienna@jotis.me", initials: "SH" },
+		{ value: "ford", name: "Ford Prefect", email: "ford@example.com", initials: "FP" },
 	],
 	onAddAccount: () => {},
 };
@@ -233,10 +233,10 @@ function FeaturedCards() {
 					<AvatarGroup
 						size="sm"
 						items={[
-							{ initials: "SH" },
-							{ initials: "AF" },
-							{ initials: "PW" },
-							{ initials: "OS" },
+							{ initials: "AD" },
+							{ initials: "FP" },
+							{ initials: "TR" },
+							{ initials: "ZB" },
 						]}
 					/>
 				}
@@ -261,7 +261,7 @@ function FeaturedCards() {
 			<SidebarCards.Notice
 				outline
 				onClose={() => {}}
-				icon={<Avatar size="sm" initials="ML" status="online" />}
+				icon={<Avatar size="sm" initials="MA" status="online" />}
 				actions={
 					<>
 						{dismiss}
@@ -273,7 +273,7 @@ function FeaturedCards() {
 			>
 				<div className="flex flex-col gap-1 text-sm">
 					<div className="flex items-baseline gap-2">
-						<span className="font-semibold text-primary">Mathilde Lewis</span>
+						<span className="font-semibold text-primary">Marvin</span>
 						<span className="text-quaternary">hace 2 min</span>
 					</div>
 					<span className="text-secondary">He terminado mis notas. ¡Échales un vistazo!</span>

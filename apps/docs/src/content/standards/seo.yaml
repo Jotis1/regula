@@ -55,7 +55,7 @@ rules:
                 code: |-
                     // app/layout.tsx
                     export const metadata: Metadata = {
-                        metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://pecunia.jotis.me"),
+                        metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://regula.jotis.me"),
                         alternates: { canonical: "/" },
                     };
 

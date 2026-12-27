@@ -34,10 +34,10 @@ import {
 	ArrowRight,
 	BarChart01,
 	Bell01,
+	BookOpen01,
 	CheckCircle,
 	Code01,
 	Copy01,
-	CurrencyEuro,
 	Download01,
 	Edit02,
 	File04,
@@ -46,6 +46,7 @@ import {
 	LogOut01,
 	Monitor01,
 	Moon01,
+	Palette,
 	Plus,
 	RefreshCw01,
 	SearchLg,
@@ -122,12 +123,12 @@ export function SidebarNavExample() {
 				items={[
 					{ icon: HomeLine, label: "Inicio", href: "/", active: true },
 					{ icon: BarChart01, label: "Panel", href: "/", badge: 3 },
-					{ icon: CurrencyEuro, label: "Pecunia", href: "/" },
-					{ icon: Users01, label: "Vinculum", href: "/" },
+					{ icon: Palette, label: "Regula", href: "/" },
+					{ icon: BookOpen01, label: "Iter", href: "/" },
 					{ icon: File04, label: "Ornatus", href: "/" },
 				]}
 				footerItems={[{ icon: Settings02, label: "Ajustes", href: "/" }]}
-				user={{ initials: "AD", name: "Administrador", supporting: "admin@jotis.me" }}
+				user={{ initials: "AD", name: "Arthur Dent", supporting: "arthur@example.com" }}
 			/>
 		</div>
 	);
@@ -138,7 +139,7 @@ const zone =
 
 export function ContextMenuExample() {
 	const [bars, setBars] = useState(["marcadores"]);
-	const [profile, setProfile] = useState("olivia");
+	const [profile, setProfile] = useState("arthur");
 	return (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] items-start gap-6">
 			<ContextMenu
@@ -190,8 +191,8 @@ export function ContextMenuExample() {
 						selected: profile,
 						onSelectionChange: setProfile,
 						items: [
-							{ value: "olivia", label: "Olivia Rhye" },
-							{ value: "sienna", label: "Sienna Hewitt" },
+							{ value: "arthur", label: "Arthur Dent" },
+							{ value: "ford", label: "Ford Prefect" },
 						],
 					},
 					{ divider: true },
@@ -319,7 +320,9 @@ export function HeaderNavExample() {
 							{ label: "Ajustes", href: "#", icon: Settings02 },
 							{ label: "Soporte", href: "#", icon: User01 },
 						],
-						footer: <AvatarLabel initials="OR" name="Olivia Rhye" supporting="olivia@jotis.me" />,
+						footer: (
+							<AvatarLabel initials="AD" name="Arthur Dent" supporting="arthur@example.com" />
+						),
 					}}
 				/>
 			</div>
@@ -329,13 +332,13 @@ export function HeaderNavExample() {
 
 const DD_ACCOUNTS = [
 	{
-		value: "olivia",
-		name: "Olivia Rhye",
-		email: "olivia@jotis.me",
-		initials: "OR",
+		value: "arthur",
+		name: "Arthur Dent",
+		email: "arthur@example.com",
+		initials: "AD",
 		status: "online" as const,
 	},
-	{ value: "sienna", name: "Sienna Hewitt", email: "sienna@jotis.me", initials: "SH" },
+	{ value: "ford", name: "Ford Prefect", email: "ford@example.com", initials: "FP" },
 ];
 
 export function DropdownExample() {
@@ -351,8 +354,8 @@ export function DropdownExample() {
 						<AvatarLabel
 							size="md"
 							initials="AD"
-							name="Administrador"
-							supporting="admin@jotis.me"
+							name="Arthur Dent"
+							supporting="arthur@example.com"
 						/>
 					}
 					items={[
@@ -493,12 +496,12 @@ export function CommandMenuExample() {
 						label: "Apps",
 						items: [
 							{
-								icon: CurrencyEuro,
-								label: "Pecunia",
-								description: "Gastos e ingresos",
+								icon: Palette,
+								label: "Regula",
+								description: "Sistema de diseño",
 								shortcut: "G P",
 							},
-							{ icon: Users01, label: "Vinculum", description: "Contactos" },
+							{ icon: BookOpen01, label: "Iter", description: "Cursos y lecciones" },
 							{ icon: File04, label: "Ornatus", description: "Lector Markdown" },
 						],
 					},
@@ -526,9 +529,9 @@ const equipo = [
 				id: "dis",
 				label: "Diseño",
 				children: [
-					{ id: "sienna", label: "Sienna Hewitt", icon: <Avatar size="xs" initials="SH" /> },
-					{ id: "ammar", label: "Ammar Foley", icon: <Avatar size="xs" initials="AF" /> },
-					{ id: "caitlyn", label: "Caitlyn King", icon: <Avatar size="xs" initials="CK" /> },
+					{ id: "arthur", label: "Arthur Dent", icon: <Avatar size="xs" initials="AD" /> },
+					{ id: "ford", label: "Ford Prefect", icon: <Avatar size="xs" initials="FP" /> },
+					{ id: "trillian", label: "Trillian", icon: <Avatar size="xs" initials="TR" /> },
 				],
 			},
 			{ id: "prod", label: "Producto", children: [{ id: "prod1", label: "Hoja de ruta" }] },
@@ -579,7 +582,7 @@ export function TreeViewExample() {
 				aria-label="Equipo con casillas"
 				type="advanced"
 				defaultOpen={["org", "dis", "proy"]}
-				defaultChecked={["sienna", "ammar", "caitlyn", "zip"]}
+				defaultChecked={["arthur", "ford", "trillian", "zip"]}
 				items={items}
 				onMove={(move) => setItems((current) => moveItem(current, move))}
 			/>

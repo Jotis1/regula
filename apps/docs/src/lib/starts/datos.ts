@@ -74,14 +74,14 @@ export const datos: Record<string, Start> = {
 		props: {
 			items: [
 				{
-					author: "Ana Martín",
-					avatar: { initials: "AM" },
+					author: "Arthur Dent",
+					avatar: { initials: "AD" },
 					time: "Hace 2 h",
 					text: "Ha pagado el alquiler",
 				},
 				{
-					author: "Luis Gil",
-					avatar: { initials: "LG" },
+					author: "Ford Prefect",
+					avatar: { initials: "FP" },
 					time: "Ayer",
 					text: "Ha añadido una factura",
 				},

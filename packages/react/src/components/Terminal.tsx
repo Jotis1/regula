@@ -60,7 +60,7 @@ export interface TerminalProps {
 	lines: string | (TerminalItem | TerminalPart)[];
 	/** Name of the window, in its bar. */
 	title?: string;
-	/** Folder where the commands run, before each one: `~/iter`. */
+	/** Folder where the commands run, before each one: `~/regula`. */
 	cwd?: string;
 	/** Branch, next to the folder. */
 	branch?: string;

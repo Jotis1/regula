@@ -152,7 +152,7 @@ export interface MessageProps {
 	className?: string;
 }
 
-/** Mensaje de una conversación, recibido (con avatar, a la izquierda) o enviado (a la derecha). Es el chat de Emptor. */
+/** Mensaje de una conversación, recibido (con avatar, a la izquierda) o enviado (a la derecha). */
 export function Message(props: MessageProps) {
 	const { type, reactions, status, actions } = props;
 	return type === undefined && !reactions?.length && !status && !actions?.length ? (

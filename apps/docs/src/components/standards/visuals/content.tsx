@@ -53,14 +53,14 @@ export const content = {
 		<div className="w-full max-w-75">
 			<Input
 				label="Correo"
-				defaultValue="hola@pecunia"
+				defaultValue="hola@regula"
 				error="Ese correo no parece un correo. Revísalo."
 			/>
 		</div>
 	),
 	"error-code": () => (
 		<div className="w-full max-w-75">
-			<Input label="Correo" defaultValue="hola@pecunia" error="Error 422" />
+			<Input label="Correo" defaultValue="hola@regula" error="Error 422" />
 		</div>
 	),
 	"plain-notice": () => (

@@ -12,15 +12,15 @@ const today = at(8, 14, 20);
 const events: CalendarEvent[] = [
 	{ date: at(4, 9), title: "Reunión de lunes", duration: 30 },
 	{ date: at(4, 11), title: "Planificación", color: "blue", duration: 60 },
-	{ date: at(5, 10), title: "Uno a uno con Eva", color: "pink", duration: 60 },
+	{ date: at(5, 10), title: "Uno a uno con Trillian", color: "pink", duration: 60 },
 	{ date: at(5, 15, 30), title: "Ponerse al día", color: "purple", duration: 90 },
 	{ date: at(6, 9), title: "Trabajo a fondo", color: "blue", duration: 120 },
 	{ date: at(6, 10, 30), title: "Revisión de diseño", color: "indigo", duration: 60 },
 	{ date: at(6, 13, 30), title: "Plan de SEO", color: "indigo", duration: 60 },
 	{ date: at(6, 15), title: "Evento del barrio", color: "warning", duration: 120 },
-	{ date: at(7, 12), title: "Comida con Olivia", color: "success", duration: 60 },
+	{ date: at(7, 12), title: "Comida con Ford", color: "success", duration: 60 },
 	{ date: at(8, 9), title: "Reunión de viernes", duration: 30 },
-	{ date: at(8, 10), title: "Olivia x Riley", color: "indigo", duration: 90 },
+	{ date: at(8, 10), title: "Arthur x Ford", color: "indigo", duration: 90 },
 	{ date: at(8, 13, 30), title: "Demo del producto", color: "indigo", duration: 120 },
 	{ date: at(9, 11), title: "Inspección de la casa", color: "orange", duration: 30 },
 	{ date: at(10, 13, 30), title: "Fiesta de compromiso", color: "purple", duration: 90 },
@@ -60,7 +60,7 @@ export function CalendarViewExample() {
 						<h4 className="m-0 text-md font-semibold text-primary">Demo del producto</h4>
 						<p className="m-0 text-sm text-tertiary">Viernes, 8 de enero de 2027 - 13:30-15:30</p>
 						<div className="flex items-center gap-2 text-sm text-tertiary">
-							<Avatar initials="OR" size="sm" />
+							<Avatar initials="AD" size="sm" />
 							<span>6 invitados</span>
 						</div>
 						<p className="m-0 text-sm text-tertiary">

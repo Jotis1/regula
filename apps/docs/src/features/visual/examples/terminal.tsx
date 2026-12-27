@@ -19,7 +19,7 @@ const SESSION: TerminalItem[] = [
 export function TerminalExample() {
 	return (
 		<div className="flex flex-col gap-8">
-			<Terminal title="iter" cwd="~/iter" branch="main" maxLines={2} lines={SESSION} />
+			<Terminal title="regula" cwd="~/regula" branch="main" maxLines={2} lines={SESSION} />
 			<Terminal
 				title="tu agente"
 				step={1}

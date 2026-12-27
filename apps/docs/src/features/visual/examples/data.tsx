@@ -157,8 +157,8 @@ export function ActivityFeedExample() {
 			<ActivityFeed
 				items={[
 					{
-						author: "Pecunia",
-						avatar: { initials: "Pe" },
+						author: "Regula",
+						avatar: { initials: "Re" },
 						time: "Hace 2 min",
 						text: (
 							<>
@@ -168,17 +168,17 @@ export function ActivityFeedExample() {
 						unread: true,
 					},
 					{
-						author: "Emptor",
-						avatar: { initials: "Em" },
+						author: "Iter",
+						avatar: { initials: "It" },
 						time: "Hace 1 h",
-						text: "Ha bajado de precio una aspiradora que seguías.",
+						text: "Tienes una lección nueva: fracciones.",
 						unread: true,
 					},
 					{
-						author: "Vinculum",
-						avatar: { initials: "Vi" },
+						author: "Ornatus",
+						avatar: { initials: "Or" },
 						time: "Ayer",
-						text: "3 contactos fusionados.",
+						text: "3 documentos enlazados.",
 					},
 				]}
 			/>
@@ -186,20 +186,20 @@ export function ActivityFeedExample() {
 				connector
 				items={[
 					{
-						author: "Administrador",
+						author: "Arthur Dent",
 						avatar: { initials: "AD" },
 						time: "09:12",
 						text: "Creó la categoría Mascotas.",
 					},
 					{
-						author: "Administrador",
+						author: "Arthur Dent",
 						avatar: { initials: "AD" },
 						time: "09:15",
 						text: "Movió 6 gastos a Mascotas.",
 					},
 					{
-						author: "Pecunia",
-						avatar: { initials: "Pe" },
+						author: "Regula",
+						avatar: { initials: "Re" },
 						time: "09:16",
 						text: "Recalculó el presupuesto de octubre.",
 					},
@@ -209,8 +209,8 @@ export function ActivityFeedExample() {
 				divider="none"
 				items={[
 					{
-						author: "Ana Ruiz",
-						avatar: { initials: "AR" },
+						author: "Arthur Dent",
+						avatar: { initials: "AD" },
 						time: "Hace 5 min",
 						text: (
 							<>
@@ -220,8 +220,8 @@ export function ActivityFeedExample() {
 						supporting: { type: "tags", tags: ["Vacaciones", "Compartido"] },
 					},
 					{
-						author: "Luis Gil",
-						avatar: { initials: "LG" },
+						author: "Ford Prefect",
+						avatar: { initials: "FP" },
 						time: "Hace 1 h",
 						text: "Comentó en Presupuesto de octubre.",
 						supporting: { type: "text", text: "¿Subimos el límite de ocio a 150 €?" },
@@ -233,18 +233,18 @@ export function ActivityFeedExample() {
 				divider="divider"
 				items={[
 					{
-						author: "Lana Steiner",
-						avatar: { initials: "LS" },
-						handle: "@lana",
+						author: "Trillian",
+						avatar: { initials: "TR" },
+						handle: "@trillian",
 						time: "Ahora",
 						text: "Me parece bien, ¡gracias!",
 						online: true,
 						unread: true,
 					},
 					{
-						author: "Orlando Díaz",
-						avatar: { initials: "OD" },
-						handle: "@orlando",
+						author: "Marvin",
+						avatar: { initials: "MA" },
+						handle: "@marvin",
 						time: "15:42",
 						text: "Ficha técnica",
 						supporting: {
