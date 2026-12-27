@@ -5,4 +5,4 @@
 - [x] 3. Retirar `MarketingNav`, con sus tests pasados a `HeaderNav`
 - [x] 4. La web: ficha, los ejemplos y atajos de antes, cómo se hace cada tipo del Figma, capturas y redirección
 - [x] 5. Changeset con la tabla de cambios
-- [ ] 6. Comprobaciones del repo en verde
+- [x] 6. Comprobaciones del repo en verde

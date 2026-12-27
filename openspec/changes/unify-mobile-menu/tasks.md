@@ -6,4 +6,4 @@
 - [x] 4. Tests a 320 y 390 px en los tres navegadores: los dos menús miden lo mismo, foco, Escape y página quieta
 - [x] 5. La web usa el menú de `HeaderNav` y se borra el hecho a mano, sin más código en el escritorio
 - [x] 6. Fichas, ejemplos, capturas y changeset
-- [ ] 7. Comprobaciones del repo en verde
+- [x] 7. Comprobaciones del repo en verde
