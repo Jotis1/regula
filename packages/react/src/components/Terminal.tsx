@@ -80,9 +80,9 @@ export interface TerminalProps {
 const COLOR: Record<LineKind, string> = {
 	command: "font-medium text-primary",
 	ask: "font-medium text-primary",
-	ok: "text-success-primary",
-	error: "text-error-primary",
-	// `text-warning-primary` does not reach 4.5:1 at this size
+	// The `text-*-primary` of success and warning do not reach 4.5:1 at this size
+	ok: "text-utility-green-700",
+	error: "text-utility-red-700",
 	warning: "text-utility-yellow-700",
 	output: "text-tertiary",
 	task: "text-secondary",
@@ -118,8 +118,8 @@ function Diff({ diff, file, l }: { diff: string; file?: string; l: TerminalLabel
 		<div className="my-1 w-full max-w-160 overflow-hidden rounded-lg border border-secondary">
 			<div className="flex gap-3 border-b border-secondary bg-secondary px-3 py-1.5 text-tertiary">
 				<span className="min-w-0 flex-1">{file}</span>
-				{added ? <span className="text-success-primary">+{added}</span> : null}
-				{removed ? <span className="text-error-primary">-{removed}</span> : null}
+				{added ? <span className="text-utility-green-700">+{added}</span> : null}
+				{removed ? <span className="text-utility-red-700">-{removed}</span> : null}
 			</div>
 			{rows.map((row, i) => (
 				<div
@@ -136,7 +136,7 @@ function Diff({ diff, file, l }: { diff: string; file?: string; l: TerminalLabel
 						aria-hidden="true"
 						className={cx(
 							"w-[2ch] flex-none",
-							row.sign === "+" ? "text-success-primary" : "text-error-primary",
+							row.sign === "+" ? "text-utility-green-700" : "text-utility-red-700",
 						)}
 					>
 						{row.sign}
