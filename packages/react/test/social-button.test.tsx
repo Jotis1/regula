@@ -36,6 +36,14 @@ describe("SocialButton", () => {
 		expect(google.className).toContain("bg-primary");
 	});
 
+	it("loading: the spinner takes the place of the logo", () => {
+		render(<SocialButton provider="google" loading logo={<SocialGoogleLogo data-logo="" />} />);
+		const button = screen.getByRole("button", { name: "Entrar con Google" });
+		expect(button.getAttribute("aria-busy")).toBe("true");
+		expect(button.querySelector("[data-logo]")).toBeNull();
+		expect(button.querySelector("svg")?.getAttribute("class")).toContain("animate-spin");
+	});
+
 	it("solo logo: el texto queda para lectores; con href es un enlace", () => {
 		render(
 			<>

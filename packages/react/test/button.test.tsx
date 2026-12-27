@@ -71,12 +71,58 @@ describe("Button", () => {
 		expect(document.activeElement).toBe(screen.getByRole("button", { name: "Siguiente" }));
 	});
 
-	it("cargando: spinner, aria-busy y desactivado", () => {
+	it("cargando: spinner, aria-busy y aria-disabled, sin perder el foco", () => {
 		render(<Button loading>Guardando</Button>);
 		const button = screen.getByRole("button", { name: "Guardando" });
 		expect(button.getAttribute("aria-busy")).toBe("true");
-		expect((button as HTMLButtonElement).disabled).toBe(true);
+		expect(button.getAttribute("aria-disabled")).toBe("true");
+		expect((button as HTMLButtonElement).disabled).toBe(false);
 		expect(button.querySelector("svg")?.getAttribute("class")).toContain("animate-spin");
+	});
+
+	it("while it loads it keeps the focus and does not repeat the press", async () => {
+		const onClick = vi.fn();
+		const { rerender } = render(
+			<Button loading={false} onClick={onClick}>
+				Guardar
+			</Button>,
+		);
+		const button = screen.getByRole("button", { name: "Guardar" });
+		await userEvent.click(button);
+		for (const loading of [true, false]) {
+			rerender(
+				<Button loading={loading} onClick={onClick}>
+					Guardar
+				</Button>,
+			);
+			expect(document.activeElement).toBe(button);
+			if (loading) await userEvent.keyboard("{Enter}");
+		}
+		expect(onClick).toHaveBeenCalledTimes(1);
+	});
+
+	it("label names a button or a link that has text", () => {
+		render(
+			<>
+				<Button label="Borrar el gasto Alquiler">Borrar</Button>
+				<Button href="/gastos" label="Ver todos los gastos">
+					Ver
+				</Button>
+			</>,
+		);
+		expect(screen.getByRole("button", { name: "Borrar el gasto Alquiler" }).textContent).toBe("Borrar");
+		expect(screen.getByRole("link", { name: "Ver todos los gastos" })).toBeTruthy();
+	});
+
+	it("destructive is red in the link hierarchies too", () => {
+		render(
+			<Button destructive hierarchy="link-gray">
+				Borrar
+			</Button>,
+		);
+		const { className } = screen.getByRole("button");
+		expect(className).toContain("text-error-primary");
+		expect(className).not.toContain("text-tertiary");
 	});
 
 	it("con href se pinta como enlace con el mismo aspecto", () => {
@@ -122,11 +168,11 @@ describe("Button", () => {
 });
 
 const CLOSE_BEFORE = [
-	'<button type="button" aria-label="Cerrar" class="relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-transparent p-2 text-fg-quaternary transition-[color,background-color,scale] duration-100 ease-linear motion-safe:not-disabled:not-aria-disabled:not-[[aria-expanded]]:active:scale-97 motion-safe:active:after:absolute motion-safe:active:after:-inset-[2%] motion-safe:active:after:content-[&#x27;&#x27;] hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>',
-	'<button type="button" aria-label="Cerrar aviso" class="relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-transparent p-2 text-fg-quaternary transition-[color,background-color,scale] duration-100 ease-linear motion-safe:not-disabled:not-aria-disabled:not-[[aria-expanded]]:active:scale-97 motion-safe:active:after:absolute motion-safe:active:after:-inset-[2%] motion-safe:active:after:content-[&#x27;&#x27;] hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>',
+	'<button type="button" aria-label="Cerrar" class="relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-transparent p-2 text-fg-quaternary transition-[color,background-color,scale] duration-100 ease-linear motion-safe:not-disabled:not-aria-disabled:not-[[aria-expanded]]:active:scale-97 motion-safe:active:after:absolute motion-safe:active:after:-inset-[2%] motion-safe:active:after:content-[&#x27;&#x27;] enabled:hover:bg-primary_hover enabled:hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>',
+	'<button type="button" aria-label="Cerrar aviso" class="relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-transparent p-2 text-fg-quaternary transition-[color,background-color,scale] duration-100 ease-linear motion-safe:not-disabled:not-aria-disabled:not-[[aria-expanded]]:active:scale-97 motion-safe:active:after:absolute motion-safe:active:after:-inset-[2%] motion-safe:active:after:content-[&#x27;&#x27;] enabled:hover:bg-primary_hover enabled:hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>',
 ];
 const GROUP_BEFORE =
-	'<fieldset aria-label="Periodo" class="relative isolate m-0 inline-flex min-w-0 border-0 bg-primary p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-[&#x27;&#x27;]"><button type="button" aria-pressed="false" class="inline-flex h-10 cursor-pointer items-center gap-2 relative border-l border-primary px-4 py-2.5 font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg not-aria-pressed:hover:bg-primary_hover hover:text-secondary_hover focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none aria-pressed:text-secondary_hover [&amp;_svg]:text-fg-quaternary">12 meses</button><button type="button" aria-pressed="true" class="inline-flex h-10 cursor-pointer items-center gap-2 relative border-l border-primary px-4 py-2.5 font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg not-aria-pressed:hover:bg-primary_hover hover:text-secondary_hover focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none aria-pressed:text-secondary_hover [&amp;_svg]:text-fg-quaternary"><span aria-hidden="true" class="absolute inset-0 -z-10 rounded-[inherit] bg-secondary_hover"></span>30 días</button><button type="button" aria-pressed="false" class="inline-flex h-10 cursor-pointer items-center gap-2 relative border-l border-primary px-4 py-2.5 font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg not-aria-pressed:hover:bg-primary_hover hover:text-secondary_hover focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none aria-pressed:text-secondary_hover [&amp;_svg]:text-fg-quaternary"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2m6-2c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"></path></svg>24 horas</button></fieldset>';
+	'<fieldset aria-label="Periodo" class="relative isolate m-0 inline-flex min-w-0 max-w-full border-0 bg-primary p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-[&#x27;&#x27;]"><div class="flex min-w-0 overflow-x-auto rounded-[inherit] [scrollbar-width:none]"><button type="button" aria-pressed="false" class="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap gap-2 relative border-l border-primary px-4 py-2.5 font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg enabled:not-aria-pressed:hover:bg-primary_hover enabled:hover:text-secondary_hover focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:text-secondary_hover [&amp;_svg]:text-fg-quaternary">12 meses</button><button type="button" aria-pressed="true" class="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap gap-2 relative border-l border-primary px-4 py-2.5 font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg enabled:not-aria-pressed:hover:bg-primary_hover enabled:hover:text-secondary_hover focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:text-secondary_hover [&amp;_svg]:text-fg-quaternary"><span aria-hidden="true" class="absolute inset-0 -z-10 rounded-[inherit] bg-secondary_hover"></span>30 días</button><button type="button" aria-pressed="false" class="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap gap-2 relative border-l border-primary px-4 py-2.5 font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg enabled:not-aria-pressed:hover:bg-primary_hover enabled:hover:text-secondary_hover focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:text-secondary_hover [&amp;_svg]:text-fg-quaternary"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2m6-2c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"></path></svg>24 horas</button></div></fieldset>';
 
 describe("CloseButton", () => {
 	it("se llama «Cerrar» por defecto y admite otro nombre", () => {
@@ -197,6 +243,20 @@ describe("ButtonGroup", () => {
 		await userEvent.tab();
 		await userEvent.keyboard(" ");
 		expect(screen.getByRole("button", { name: "24 horas" }).getAttribute("aria-pressed")).toBe("true");
+	});
+
+	it("a disabled option, or a disabled group, cannot be chosen", async () => {
+		const onChange = vi.fn();
+		const some = [
+			{ value: "a", label: "Lista" },
+			{ value: "b", label: "Mapa", disabled: true },
+		];
+		const { rerender } = render(<ButtonGroup items={some} defaultValue="a" onChange={onChange} />);
+		await userEvent.click(screen.getByRole("button", { name: "Mapa" }));
+		rerender(<ButtonGroup items={some} defaultValue="a" onChange={onChange} disabled />);
+		await userEvent.click(screen.getByRole("button", { name: "Lista" }));
+		expect(onChange).not.toHaveBeenCalled();
+		expect(screen.getByRole("button", { name: "Lista" }).getAttribute("aria-pressed")).toBe("true");
 	});
 
 	it("controlado: manda el valor del padre", async () => {

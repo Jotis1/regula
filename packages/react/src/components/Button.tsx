@@ -8,6 +8,7 @@ import {
 } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { LoadingButton } from "../internal/loading-button.js";
 import { PRESS } from "../internal/motion.js";
 
 export type ButtonHierarchy = "primary" | "secondary" | "tertiary" | "link-color" | "link-gray";
@@ -26,7 +27,7 @@ interface ButtonBase {
 	size?: ButtonSize;
 	/** Acción destructiva. Con `primary`, solo cuando borrar es la acción principal. */
 	destructive?: boolean;
-	/** Muestra un spinner, marca `aria-busy` y desactiva el botón. */
+	/** Muestra un spinner y, mientras dura, ignora las pulsaciones sin perder el foco. Pásala siempre como `true` o `false`. */
 	loading?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -96,23 +97,23 @@ const HIGHLIGHT =
 	"before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:p-0.5 before:content-[''] before:bg-[linear-gradient(180deg,#ffffff1f,#ffffff00)] before:[mask:linear-gradient(black_0_0)_content-box_exclude,linear-gradient(black_0_0)]";
 
 const HIERARCHY: Record<ButtonHierarchy, string> = {
-	primary: `bg-brand-solid text-white shadow-xs-skeuomorphic not-disabled:hover:bg-brand-solid_hover ${HIGHLIGHT}`,
-	secondary: `bg-primary text-secondary ${SKEUO_BORDER} not-disabled:hover:bg-primary_hover not-disabled:hover:text-secondary_hover [&_svg]:text-fg-quaternary`,
+	primary: `bg-brand-solid text-white shadow-xs-skeuomorphic not-disabled:not-aria-disabled:hover:bg-brand-solid_hover ${HIGHLIGHT}`,
+	secondary: `bg-primary text-secondary ${SKEUO_BORDER} not-disabled:not-aria-disabled:hover:bg-primary_hover not-disabled:not-aria-disabled:hover:text-secondary_hover [&_svg]:text-fg-quaternary`,
 	tertiary:
-		"bg-transparent text-tertiary not-disabled:hover:bg-primary_hover not-disabled:hover:text-tertiary_hover [&_svg]:text-fg-quaternary",
+		"bg-transparent text-tertiary not-disabled:not-aria-disabled:hover:bg-primary_hover not-disabled:not-aria-disabled:hover:text-tertiary_hover [&_svg]:text-fg-quaternary",
 	"link-color":
-		"h-auto p-0 rounded-sm bg-transparent text-brand-secondary not-disabled:hover:text-brand-secondary_hover not-disabled:hover:underline underline-offset-3",
+		"h-auto p-0 rounded-sm bg-transparent text-brand-secondary not-disabled:not-aria-disabled:hover:text-brand-secondary_hover not-disabled:not-aria-disabled:hover:underline underline-offset-3",
 	"link-gray":
-		"h-auto p-0 rounded-sm bg-transparent text-tertiary not-disabled:hover:text-tertiary_hover not-disabled:hover:underline underline-offset-3",
+		"h-auto p-0 rounded-sm bg-transparent text-tertiary not-disabled:not-aria-disabled:hover:text-tertiary_hover not-disabled:not-aria-disabled:hover:underline underline-offset-3",
 };
 
 const DESTRUCTIVE: Record<ButtonHierarchy, string> = {
-	primary: "bg-error-solid not-disabled:hover:bg-error-solid_hover",
-	secondary: `text-error-primary ${SKEUO_ERROR_BORDER} not-disabled:hover:bg-error-primary not-disabled:hover:text-error-primary_hover [&_svg]:text-fg-error-secondary`,
+	primary: "bg-error-solid not-disabled:not-aria-disabled:hover:bg-error-solid_hover",
+	secondary: `text-error-primary ${SKEUO_ERROR_BORDER} not-disabled:not-aria-disabled:hover:bg-error-primary not-disabled:not-aria-disabled:hover:text-error-primary_hover [&_svg]:text-fg-error-secondary`,
 	tertiary:
-		"text-error-primary not-disabled:hover:bg-error-primary not-disabled:hover:text-error-primary_hover [&_svg]:text-fg-error-secondary",
-	"link-color": "text-error-primary",
-	"link-gray": "",
+		"text-error-primary not-disabled:not-aria-disabled:hover:bg-error-primary not-disabled:not-aria-disabled:hover:text-error-primary_hover [&_svg]:text-fg-error-secondary",
+	"link-color": "text-error-primary not-disabled:not-aria-disabled:hover:text-error-primary_hover",
+	"link-gray": "text-error-primary not-disabled:not-aria-disabled:hover:text-error-primary_hover",
 };
 
 /** La acción de la pantalla: cinco jerarquías y cinco tamaños. Acepta `ref` (al `<button>` o al `<a>`). */
@@ -185,11 +186,14 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 		</>
 	);
 
+	const name = iconOnly ? undefined : label;
+
 	if ("href" in rest && rest.href !== undefined) {
 		const { disabled, ...anchor } = rest as AsLink;
 		const inactive = disabled || loading;
 		return (
 			<a
+				aria-label={name}
 				{...anchor}
 				ref={ref as Ref<HTMLAnchorElement>}
 				className={classes}
@@ -202,17 +206,16 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 			</a>
 		);
 	}
-	const button = rest as AsButton;
-	return (
-		<button
-			type="button"
-			{...button}
-			ref={ref as Ref<HTMLButtonElement>}
-			className={classes}
-			aria-busy={loading || undefined}
-			disabled={button.disabled || loading || undefined}
-		>
-			{content}
-		</button>
+	const button = {
+		"aria-label": name,
+		...(rest as AsButton),
+		ref: ref as Ref<HTMLButtonElement>,
+		className: classes,
+		children: content,
+	};
+	return loading === undefined ? (
+		<button type="button" {...button} />
+	) : (
+		<LoadingButton {...button} loading={loading} />
 	);
 });

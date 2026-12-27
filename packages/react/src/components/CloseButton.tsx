@@ -39,9 +39,9 @@ export function CloseButton({
 				onDark ? "text-fg-white/70" : "text-fg-quaternary",
 				PRESS,
 				onDark
-					? "hover:bg-fg-white/20 hover:text-fg-white"
-					: "hover:bg-primary_hover hover:text-fg-quaternary_hover",
-				"focus-visible:shadow-focus-ring focus-visible:outline-none",
+					? "enabled:hover:bg-fg-white/20 enabled:hover:text-fg-white"
+					: "enabled:hover:bg-primary_hover enabled:hover:text-fg-quaternary_hover",
+				"focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
 				className,
 			)}
 		>
