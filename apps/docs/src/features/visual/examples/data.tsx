@@ -290,6 +290,13 @@ export function CodeSnippetExample() {
 				code={"// Instalar\nnpm install @jotis-me/react"}
 				language="bash"
 			/>
+			<CodeSnippet
+				diff
+				language="tsx"
+				code={
+					'  <Form>\n-   <Button>Guardar</Button>\n+   <Button hierarchy="secondary">Descartar</Button>\n+   <Button>Publicar</Button>\n  </Form>'
+				}
+			/>
 		</div>
 	);
 }

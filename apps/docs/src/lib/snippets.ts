@@ -523,7 +523,14 @@ show({ color: "success", title: "Pago registrado" });`,
 	CodeSnippet: `<CodeSnippet language="bash" code="bun add @jotis-me/react" />
 
 // Líneas destacadas: números desde 1
-<CodeSnippet language="ts" code={cambio} highlight={[4, 5]} />`,
+<CodeSnippet language="ts" code={cambio} highlight={[4, 5]} />
+
+// Un cambio: cada línea con su signo, como en git
+<CodeSnippet
+	diff
+	language="tsx"
+	code={"- <Button>Guardar</Button>\\n+ <Button>Publicar</Button>"}
+/>`,
 	Terminal: `<Terminal
 	title="iter"
 	cwd="~/iter"

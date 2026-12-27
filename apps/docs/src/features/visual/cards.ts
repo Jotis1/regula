@@ -57,7 +57,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	SocialButton: 420,
 	SocialButtonGroup: 480,
 	AppStoreBadge: 220,
-	CodeSnippet: 690,
+	CodeSnippet: 860,
 	Terminal: 805,
 	ColorPicker: 2800,
 	ColorPickerDropdown: 200,

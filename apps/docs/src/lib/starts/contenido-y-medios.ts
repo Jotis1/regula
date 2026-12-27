@@ -13,6 +13,29 @@ export const contenidoYMedios: Record<string, Start> = {
 	},
 	CodeSnippet: {
 		props: { language: "bash", code: "bun add @jotis-me/react" },
+		// Written again and not read from `ATAJOS`: reading it here would send every shortcut to the browser
+		shortcuts: [
+			{ label: "Horizontal", props: { variant: "horizontal" } },
+			{ label: "Vertical", props: { variant: "vertical" } },
+			{
+				label: "Con pestañas",
+				props: {
+					tabs: [
+						{ label: "bun", code: "bun add @jotis-me/react", language: "bash" },
+						{ label: "npm", code: "npm install @jotis-me/react", language: "bash" },
+					],
+				},
+			},
+			{ label: "Sin números de línea", props: { lineNumbers: false } },
+			{
+				label: "Un cambio",
+				props: {
+					diff: true,
+					language: "tsx",
+					code: "- <Button>Guardar</Button>\n+ <Button>Publicar</Button>",
+				},
+			},
+		],
 		tweaks: {
 			highlight: {
 				kind: "content",
