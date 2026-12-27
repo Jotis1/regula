@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, ChevronUp } from "@untitledui/icons";
-import { type ReactNode, type RefObject, useRef, useState } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
@@ -352,9 +352,20 @@ function NavLinks({
 }
 
 /** A panel inside the mobile menu: one column under another, and then the rest. */
-function MobilePanel({ panel }: { panel: HeaderNavPanel }) {
+function MobilePanel({ panel, label }: { panel: HeaderNavPanel; label: ReactNode }) {
+	const box = useRef<HTMLDivElement>(null);
+	// The row above already says the name: the first title goes when it only repeats it. It is read from the page because a
+	// column that comes from a server component arrives already painted.
+	useEffect(() => {
+		const title = box.current?.firstElementChild?.querySelector("h3");
+		const bar = title?.parentElement;
+		if (!title || !bar) return;
+		const repeated = title.textContent === label;
+		title.hidden = repeated;
+		bar.hidden = repeated && bar.childElementCount === 1;
+	});
 	return (
-		<div className="flex flex-col gap-4 pt-2 pb-4">
+		<div ref={box} className="flex flex-col gap-4 pt-2 pb-4">
 			{panel.columns.map((column, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: columnas fijas
 				<div key={i} className="px-3">
@@ -378,7 +389,13 @@ function MobilePanel({ panel }: { panel: HeaderNavPanel }) {
 function rowOf(item: HeaderNavItem, goTo: (name: string) => string, level = 1): NavRow {
 	const { label, icon, badge, href, current } = item;
 	if (item.panel)
-		return { label, icon, badge, defaultOpen: false, content: <MobilePanel panel={item.panel} /> };
+		return {
+			label,
+			icon,
+			badge,
+			defaultOpen: false,
+			content: <MobilePanel panel={item.panel} label={label} />,
+		};
 	if (!item.children?.length) return { label, icon, badge, href, active: current };
 	if (level > 2 && typeof process !== "undefined" && process.env.NODE_ENV !== "production")
 		console.warn("[regula] HeaderNav: the mobile menu has three levels at most.");

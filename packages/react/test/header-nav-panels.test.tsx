@@ -91,6 +91,31 @@ describe("HeaderNav (paneles)", () => {
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 	});
 
+	it("on a phone, the first title of a panel goes when it repeats the name of its row, and only then", async () => {
+		const panel = (...titles: string[]) => ({
+			columns: titles.map((title) => (
+				<NavMenu.Section key={title} title={title}>
+					<NavMenu.Item href="/a" title="Uno" />
+				</NavMenu.Section>
+			)),
+		});
+		render(
+			<HeaderNav
+				brand={brand}
+				items={[
+					{ label: "Producto", panel: panel("Producto", "Equipos") },
+					{ label: "Recursos", panel: panel("Empezar", "Recursos") },
+				]}
+			/>,
+		);
+		await userEvent.click(screen.getByRole("button", { name: "Abrir menú" }));
+		const dialog = await screen.findByRole("dialog", { name: "Principal" });
+		for (const name of ["Producto", "Recursos"])
+			await userEvent.click(within(dialog).getByRole("button", { name }));
+		const titles = within(dialog).getAllByRole("heading", { level: 3 });
+		expect(titles.map((h) => h.textContent)).toEqual(["Equipos", "Empezar", "Recursos"]);
+	});
+
 	it("flotante: la barra va en una caja con borde; es accesible en los dos temas", async () => {
 		const ui = <HeaderNav brand={brand} items={items} actions={actions} floating />;
 		const { container } = render(ui);
