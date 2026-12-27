@@ -236,6 +236,25 @@ describe("TreeView: tamaño y avanzado", () => {
 		expect(onCheckedChange).not.toHaveBeenCalled();
 	});
 
+	it("without onMove there is no handle; with it, the handle does not check the row", async () => {
+		const onCheckedChange = vi.fn();
+		const { rerender } = render(
+			<TreeView aria-label="Equipo" type="advanced" items={tree} onCheckedChange={onCheckedChange} />,
+		);
+		expect(screen.queryByRole("button", { name: /Mover/ })).toBeNull();
+		rerender(
+			<TreeView
+				aria-label="Equipo"
+				type="advanced"
+				items={tree}
+				onCheckedChange={onCheckedChange}
+				onMove={() => {}}
+			/>,
+		);
+		await userEvent.click(await screen.findByRole("button", { name: /Mover Ajustes/ }));
+		expect(onCheckedChange).not.toHaveBeenCalled();
+	});
+
 	it("advanced es accesible en claro y oscuro", async () => {
 		await expectAccessibleInThemes(
 			<TreeView
