@@ -107,6 +107,14 @@ export async function hydrated(island: Locator) {
 	await expect(island).toHaveAttribute("data-effects", "");
 }
 
+/** Waits until the search answers: the header carries one for desktop and one for mobile, and each listens for itself. */
+export async function searchReady(page: Page) {
+	const islands = page.locator("header astro-island").filter({ hasText: "Buscar" });
+	await expect(islands).toHaveCount(2);
+	await hydrated(islands.first());
+	await hydrated(islands.last());
+}
+
 /** The nearest island that holds `inside` (its first match). */
 export const islandOf = (inside: Locator) => inside.first().locator("xpath=ancestor::astro-island[1]");
 

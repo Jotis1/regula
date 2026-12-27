@@ -298,10 +298,14 @@ rules:
       appliesTo: all
       statement: >-
           Una tarea no se marca como hecha ni se informa de ella como terminada hasta haber corrido la comprobación
-          que le toca. Lo que no se ha podido comprobar se dice, y no se presenta como verificado.
+          que le toca. El resultado se lee del código de salida, no de un resumen recortado. Lo que no se ha podido comprobar
+          se dice, y no se presenta como verificado. Si lo que falla es la herramienta de medir y no el producto, se arregla
+          dos veces como mucho; después se propone cerrar, con lo que falta por escrito. Un fallo del producto se arregla
+          siempre.
       rationale: >-
           Un agente describe con la misma seguridad lo que ha probado y lo que supone que funciona. Separarlos es lo
-          que permite a quien lee fiarse del informe.
+          que permite a quien lee fiarse del informe. Un `| tail` o un `| grep` se quedan con su propio código de salida y
+          tapan el del test. Y una herramienta de medir se puede arreglar sin fin mientras el producto espera.
       examples:
           good:
               - caption: El informe distingue lo comprobado de lo pendiente
@@ -314,6 +318,10 @@ rules:
                 lang: markdown
                 code: |-
                     Listo, debería funcionar.
+              - caption: El commit se hace aunque los tests fallen, porque manda el código de `tail`
+                lang: bash
+                code: |-
+                    bun run test | tail -2 && git commit
       verification:
           kind: review
           review: Que cada tarea o cambio dé la comprobación que se corrió, y que lo no comprobado se diga.
@@ -406,8 +414,9 @@ rules:
       appliesTo: all
       statement: >-
           Antes de crear un componente propio, el agente busca en Regula, con su MCP (`search`, `list_components`,
-          `get_component`) o en la guía. Si hay uno que sirve, lo usa, aunque tenga que componerlo con otros. Si crea
-          uno propio, la PR dice qué buscó y por qué no servía lo que encontró.
+          `get_component`) o en la guía. Si hay uno que sirve, lo usa, aunque tenga que componerlo con otros, y con su
+          aspecto de serie: no le pone un botón o un disparador propio si el suyo sirve. Si crea uno propio, la PR dice qué
+          buscó y por qué no servía lo que encontró.
       rationale: >-
           Un agente que no busca escribe de nuevo lo que ya existe: un campo de código o un modal propios, con menos
           accesibilidad y sin los tokens de la suite. Cada copia hay que mantenerla aparte, y la suite deja de verse

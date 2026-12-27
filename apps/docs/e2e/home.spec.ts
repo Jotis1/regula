@@ -9,7 +9,7 @@ import * as lineIcons from "@untitledui/icons";
 import { STEPS } from "../src/components/home/demo";
 import { STORY, thousands } from "../src/components/home/story";
 import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
-import { expect, islandOf, hydrated as islandReady, test } from "./fixtures";
+import { expect, islandOf, hydrated as islandReady, searchReady, test } from "./fixtures";
 
 const standards = join(import.meta.dirname, "../src/content/standards");
 const ruleCount = readdirSync(standards)
@@ -91,9 +91,7 @@ test.describe("escritorio", () => {
 
 	test("el campo de búsqueda abre la búsqueda global, con el ratón y con el teclado", async ({ page }) => {
 		await page.goto("/");
-		await expect(
-			page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" }).first(),
-		).toBeAttached();
+		await searchReady(page);
 		const field = page.locator("main").getByRole("textbox", { name: "Buscar en Regula" });
 		await expect(field).toHaveAttribute("placeholder", "Prueba con «fecha» o «aviso»");
 		await expect(field).toHaveAttribute("readonly", "");

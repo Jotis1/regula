@@ -16,6 +16,11 @@
 			"dependsOn": ["build"],
 			"outputs": ["coverage/**"]
 		},
+		"@jotis-me/react#test": {
+			"dependsOn": ["build"],
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/assets/src/logos.generated.tsx"],
+			"outputs": ["coverage/**"]
+		},
 		"me.jotis.regula.artifact#test": {
 			"dependsOn": ["build"],
 			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/docs/src/**"],

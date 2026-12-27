@@ -103,7 +103,8 @@ rules:
       appliesTo: all
       statement: >-
           Un test da el mismo resultado cada vez que se ejecuta. No espera un tiempo fijo, sino a una condición, o
-          adelanta el reloj de la prueba (`page.clock`, `vi.useFakeTimers`). No usa red externa. Controla el reloj y
+          adelanta el reloj de la prueba (`page.clock`, `vi.useFakeTimers`). En el navegador no pulsa ni escribe hasta que esa
+          parte de la página responde, es decir, hasta que ha hidratado: que se vea no basta. No usa red externa. Controla el reloj y
           el azar cuando el resultado depende de ellos. En el CI, un test que solo pasa al reintentarlo hace fallar la
           ejecución (`failOnFlakyTests`).
       rationale: >-
@@ -202,3 +203,39 @@ rules:
       verification:
           kind: biome
           check: noFocusedTests
+
+    - id: TST-007
+      title: Una animación se mide fotograma a fotograma
+      level: should
+      appliesTo: all
+      statement: >-
+          Una animación propia se comprueba midiendo dónde está en cada fotograma, con ratón, con toque e interrumpida a
+          medias. Una captura del final no basta. Las de los componentes de Regula ya vienen medidas.
+      rationale: >-
+          Un salto dura uno o dos fotogramas: la captura del final sale bien y quien lo usa lo nota. Con el dedo, además,
+          el estado de pulsado dura distinto que con el ratón.
+      examples:
+          good:
+              - caption: Se guarda el alto de cada fotograma y se mira que el último paso no sea un salto
+                lang: ts
+                code: |-
+                    const heights = await panel.evaluate(async (el) => {
+                        const seen: number[] = [];
+                        el.previousElementSibling?.querySelector("button")?.click();
+                        do {
+                            await new Promise(requestAnimationFrame);
+                            seen.push(el.getBoundingClientRect().height);
+                        } while (el.getAnimations({ subtree: true }).length);
+                        return seen;
+                    });
+                    const steps = heights.slice(1).map((h, i) => Math.abs(h - (heights[i] ?? h)));
+                    expect(steps.at(-1)).toBeLessThan(4);
+          bad:
+              - caption: Solo se mira cómo queda
+                lang: ts
+                code: |-
+                    await page.getByRole("button", { name: "Más opciones" }).click();
+                    await expect(page).toHaveScreenshot("abierto.png");
+      verification:
+          kind: review
+          review: Que cada animación propia traiga una prueba que mida el recorrido, y no solo el final.

@@ -1,6 +1,6 @@
 // Página 404: la que se sirve para cualquier dirección que no existe.
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "./fixtures";
+import { expect, searchReady, test } from "./fixtures";
 
 test("una dirección que no existe da 404 con la página propia", async ({ page }) => {
 	const response = await page.goto("/esto-no-existe/");
@@ -17,7 +17,7 @@ test("una dirección que no existe da 404 con la página propia", async ({ page 
 
 test("«Buscar en Regula» abre la búsqueda global", async ({ page }) => {
 	await page.goto("/esto-no-existe/");
-	await expect(page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
+	await searchReady(page);
 	await page.locator("[data-not-found]").getByRole("button", { name: "Buscar en Regula" }).click();
 	await expect(page.getByRole("dialog", { name: "Buscar en Regula" })).toBeVisible();
 });

@@ -1,21 +1,18 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, settled, test } from "./fixtures";
+import { expect, searchReady, settled, test } from "./fixtures";
 
-/** La isla de búsqueda se hidrata con `client:idle`: hasta entonces el atajo no responde. La cabecera lleva una por versión (escritorio y móvil). */
 async function ready(page: Page, path = "/") {
 	await page.goto(path);
-	await expect(page.locator("header astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
+	await searchReady(page);
 }
 
 const dialog = (page: Page) => page.getByRole("dialog", { name: "Buscar en Regula" });
 
-// Ctrl+K hasta que se abra: con el equipo cargado, el atajo puede llegar antes de que el script lo escuche
-const open = (page: Page) =>
-	expect(async () => {
-		if (!(await dialog(page).isVisible())) await page.keyboard.press("Control+k");
-		await expect(dialog(page)).toBeVisible({ timeout: 2_000 });
-	}).toPass({ timeout: 20_000 });
+async function open(page: Page) {
+	await page.keyboard.press("Control+k");
+	await expect(dialog(page)).toBeVisible();
+}
 
 test('Ctrl+K, "modal" y Enter llevan a la página de Modal', async ({ page }) => {
 	await ready(page, "/standards/color/");
