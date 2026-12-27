@@ -1,9 +1,14 @@
 // Icon picker of the interactive example: a panel with a search and a grid. It starts with the icons the components use;
 // the other thousand, and the logos, arrive when it opens, so the page does not carry them.
-import { Button, Input, Popover, Spinner, ToggleButton } from "@jotis-me/react";
+import { Button, Input, Popover, ToggleButton } from "@jotis-me/react";
+import { ChevronDown } from "@untitledui/icons";
 import { type ReactNode, useId, useState } from "react";
 import { searchIcons } from "../lib/icon-search";
 import { loadAllIcons, PLAYGROUND_ICON_NAMES, PLAYGROUND_ICONS } from "../lib/playground-icons";
+
+/** The look of a `Select`: it is one more field of the form, although what opens is a panel. */
+const FIELD =
+	"w-full justify-start font-medium text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] [&>span]:px-0 [&>svg]:text-fg-quaternary [&>svg:last-child]:ml-auto";
 
 /** Drawing more than these makes typing slow. */
 const MAX = 98;
@@ -41,7 +46,7 @@ export function IconPicker({
 		setOpen(false);
 	};
 	return (
-		<div className="flex flex-col items-start gap-1.5">
+		<div className="flex min-w-0 flex-col gap-1.5">
 			<div className="flex w-full items-center justify-between gap-2">
 				<label
 					id={`${id}-label`}
@@ -71,6 +76,8 @@ export function IconPicker({
 						size="sm"
 						disabled={disabled}
 						iconLeading={value ? PLAYGROUND_ICONS[value] : undefined}
+						iconTrailing={ChevronDown}
+						className={FIELD}
 					>
 						{value ?? "Ninguno"}
 					</Button>
@@ -103,17 +110,15 @@ export function IconPicker({
 					</ul>
 					<div className="flex min-h-5 items-center justify-between gap-2 text-sm text-tertiary">
 						<span role="status">
-							{failed ? (
-								"No se han podido cargar los demás. Cierra y vuelve a abrir."
-							) : !names ? (
-								<Spinner size="sm" label="Cargando los demás iconos" />
-							) : total === 0 ? (
-								"Ningún icono con ese nombre."
-							) : total > found.length ? (
-								`${found.length} de ${total.toLocaleString("es-ES")}. Escribe para ver más.`
-							) : (
-								`${total} ${total === 1 ? "resultado" : "resultados"}`
-							)}
+							{failed
+								? "No se han podido cargar los demás. Cierra y vuelve a abrir."
+								: !names
+									? "Cargando los demás…"
+									: total === 0
+										? "Ningún icono con ese nombre."
+										: total > found.length
+											? `${found.length} de ${total.toLocaleString("es-ES")}. Escribe para ver más.`
+											: `${total} ${total === 1 ? "resultado" : "resultados"}`}
 						</span>
 						{value && !required ? (
 							<Button hierarchy="link-gray" size="sm" onClick={() => choose(undefined)}>
@@ -124,7 +129,7 @@ export function IconPicker({
 				</div>
 			</Popover>
 			{hint ? (
-				<span id={`${id}-hint`} className="text-sm text-tertiary">
+				<span id={`${id}-hint`} className="text-xs text-tertiary">
 					{hint}
 				</span>
 			) : null}

@@ -250,7 +250,7 @@ describe("atajos", () => {
 	it("cada componente con más de un tipo del Figma lleva sus atajos en el arranque", () => {
 		for (const [name, shortcuts] of Object.entries(ATAJOS)) {
 			expect(shortcuts.length, name).toBeGreaterThan(1);
-			expect(STARTS[name]?.shortcuts, name).toBe(shortcuts);
+			expect(STARTS[name]?.shortcuts, name).toEqual(expect.arrayContaining(shortcuts));
 		}
 	});
 

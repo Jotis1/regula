@@ -650,3 +650,32 @@ test("el selector de icono ofrece todos los iconos y logos, y solo los carga al 
 	await expect(code(pg)).toContainText('import { SocialYoutubeLogo } from "@jotis-me/assets/logos";');
 	await expect(pg.locator("[data-playground-preview] button img")).toHaveCount(1);
 });
+
+test("PaginationDots: se pulsa en el ejemplo, y con fillMs avanza sola", async ({ page }) => {
+	const pg = await example(page, "/components/pagination-dots/");
+	const preview = pg.locator("[data-playground-preview]");
+	const dot = (n: number) => preview.getByRole("button", { name: `Ir a la página ${n} de 5` });
+	await dot(5).click();
+	await expect(dot(5)).toHaveAttribute("aria-current", "true");
+	await shortcut(pg, "Avanza sola");
+	await dot(1).click();
+	await expect(dot(2)).toHaveAttribute("aria-current", "true", { timeout: 8000 });
+});
+
+test("el campo de un icono se ve como los demás", async ({ page }) => {
+	const pg = await example(page, "/components/input/");
+	await control(pg, "icon");
+	const look = (el: Locator) =>
+		el.evaluate((b) => {
+			const word = [...b.querySelectorAll("span")].filter((s) => s.textContent === "Ninguno").at(-1);
+			if (!word) return null;
+			const { fontSize, fontWeight, color, paddingLeft } = getComputedStyle(word);
+			const { backgroundColor, borderRadius } = getComputedStyle(b);
+			const { width, height, x } = b.getBoundingClientRect();
+			const start = word.getBoundingClientRect().x + Number.parseFloat(paddingLeft) - x;
+			return { fontSize, fontWeight, color, start, backgroundColor, borderRadius, width, height };
+		});
+	const other = await look((await control(pg, "labelAside")).locator("button[aria-haspopup=listbox]"));
+	expect(other).not.toBeNull();
+	expect(await look(iconButton(pg, "icon"))).toEqual(other);
+});

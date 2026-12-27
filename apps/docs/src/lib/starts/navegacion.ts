@@ -1,5 +1,7 @@
 // Puntos de partida del ejemplo interactivo del grupo «navegacion» del catálogo (design D3).
+
 import type { Start } from "../playground";
+import { ATAJOS } from "./atajos";
 
 const CUENTAS = [
 	{ value: "ana", name: "Ana Díaz", email: "ana@jotis.me", initials: "AD", status: "online" },
@@ -60,7 +62,12 @@ export const navegacion: Record<string, Start> = {
 		props: { total: 12, defaultPage: 3 },
 	},
 	PaginationDots: {
-		props: { total: 5, current: 2 },
+		props: { total: 5, current: 2, onChange: "Navegable" },
+		// The types of the Figma file, and the one that is only ours
+		shortcuts: [
+			...(ATAJOS.PaginationDots ?? []),
+			{ label: "Avanza sola", props: { variant: "line", fillMs: 4000 } },
+		],
 	},
 	Pager: {
 		props: { prev: "Color", next: "Tipografía" },
