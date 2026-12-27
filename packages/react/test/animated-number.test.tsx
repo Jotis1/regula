@@ -86,7 +86,7 @@ describe("Lo que no cambia con el movimiento", () => {
 		expect(container.querySelector("button > span")?.className).toContain("w-0");
 		rerender(<Button loading>Guardar</Button>);
 		expect(container.querySelector("button > span")?.className).toContain("w-5");
-		expect((screen.getByRole("button", { name: "Guardar" }) as HTMLButtonElement).disabled).toBe(true);
+		expect(screen.getByRole("button", { name: "Guardar" }).getAttribute("aria-disabled")).toBe("true");
 	});
 
 	it("Modal: sin animaciones, como en jsdom, se cierra al momento", () => {

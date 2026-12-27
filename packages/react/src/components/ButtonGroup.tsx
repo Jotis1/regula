@@ -11,6 +11,8 @@ interface ButtonGroupItemBase {
 	value: string;
 	/** Punto de color delante del texto (estado, como el del Figma). */
 	dot?: boolean;
+	/** The option is dimmed and cannot be chosen. */
+	disabled?: boolean;
 }
 
 export type ButtonGroupItem = ButtonGroupItemBase &
@@ -34,6 +36,8 @@ interface ButtonGroupBase {
 	items: ButtonGroupItem[];
 	/** Alto del grupo: `md` (40 px, por defecto) o `sm` (36 px). */
 	size?: "sm" | "md";
+	/** Dims the whole group: no option can be chosen. */
+	disabled?: boolean;
 	/** Nombre del grupo para lectores de pantalla. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
@@ -76,6 +80,7 @@ export function ButtonGroup({
 	defaultValue,
 	onChange,
 	size = "md",
+	disabled,
 	className,
 	...rest
 }: ButtonGroupProps) {
@@ -91,66 +96,71 @@ export function ButtonGroup({
 	return (
 		<fieldset
 			aria-label={rest["aria-label"]}
+			disabled={disabled}
 			className={cx(
 				// The border goes on top: under the buttons, their background covers it
-				"relative isolate m-0 inline-flex min-w-0 border-0 bg-primary p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']",
+				"relative isolate m-0 inline-flex min-w-0 max-w-full border-0 bg-primary p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']",
 				className,
 			)}
 		>
-			{items.map((item) => {
-				const only = item.iconOnly !== undefined;
-				const withIcon = !only && item.icon !== undefined;
-				const pad = only
-					? size === "md"
-						? "justify-center px-3 py-2.5"
-						: "justify-center px-2.5 py-2"
-					: size === "md"
-						? "px-4 py-2.5"
-						: withIcon
-							? "pl-3 pr-3.5 py-2"
-							: "px-3.5 py-2";
-				return (
-					<button
-						key={item.value}
-						type="button"
-						aria-pressed={isOn(item.value)}
-						onClick={() => select(item.value)}
-						className={cx(
-							"inline-flex",
-							size === "md" ? "h-10" : "h-9",
-							"cursor-pointer items-center",
-							// En `md` con `icon` se queda el hueco de siempre; `sm` y los elementos nuevos siguen las medidas del Figma.
-							size === "sm" && withIcon ? "gap-1.5" : "gap-2",
-							"relative border-l border-primary",
-							pad,
-							"font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg not-aria-pressed:hover:bg-primary_hover hover:text-secondary_hover focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none aria-pressed:text-secondary_hover [&_svg]:text-fg-quaternary",
-						)}
-					>
-						{several ? (
-							<span
-								aria-hidden="true"
-								className={cx(
-									"absolute inset-0 -z-10 rounded-[inherit] bg-secondary_hover motion-safe:transition-opacity motion-safe:duration-200",
-									!isOn(item.value) && "opacity-0",
-								)}
-							/>
-						) : isOn(item.value) ? (
-							<Indicator
-								last={last}
-								className="absolute inset-0 -z-10 rounded-[inherit] bg-secondary_hover"
-							/>
-						) : null}
-						{item.dot ? (
-							<span
-								aria-hidden="true"
-								className="size-2.5 shrink-0 rounded-full bg-utility-green-500"
-							/>
-						) : null}
-						{only ? iconSlot(item.iconOnly, 20) : iconSlot(item.icon, 20)}
-						{only ? <span className="sr-only">{item.label}</span> : item.label}
-					</button>
-				);
-			})}
+			{/* When it does not fit, the options scroll in here and the border stays still */}
+			<div className="flex min-w-0 overflow-x-auto rounded-[inherit] [scrollbar-width:none]">
+				{items.map((item) => {
+					const only = item.iconOnly !== undefined;
+					const withIcon = !only && item.icon !== undefined;
+					const pad = only
+						? size === "md"
+							? "justify-center px-3 py-2.5"
+							: "justify-center px-2.5 py-2"
+						: size === "md"
+							? "px-4 py-2.5"
+							: withIcon
+								? "pl-3 pr-3.5 py-2"
+								: "px-3.5 py-2";
+					return (
+						<button
+							key={item.value}
+							type="button"
+							disabled={item.disabled}
+							aria-pressed={isOn(item.value)}
+							onClick={() => select(item.value)}
+							className={cx(
+								"inline-flex",
+								size === "md" ? "h-10" : "h-9",
+								"shrink-0 cursor-pointer items-center whitespace-nowrap",
+								// En `md` con `icon` se queda el hueco de siempre; `sm` y los elementos nuevos siguen las medidas del Figma.
+								size === "sm" && withIcon ? "gap-1.5" : "gap-2",
+								"relative border-l border-primary",
+								pad,
+								"font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg enabled:not-aria-pressed:hover:bg-primary_hover enabled:hover:text-secondary_hover focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:text-secondary_hover [&_svg]:text-fg-quaternary",
+							)}
+						>
+							{several ? (
+								<span
+									aria-hidden="true"
+									className={cx(
+										"absolute inset-0 -z-10 rounded-[inherit] bg-secondary_hover motion-safe:transition-opacity motion-safe:duration-200",
+										!isOn(item.value) && "opacity-0",
+									)}
+								/>
+							) : isOn(item.value) ? (
+								<Indicator
+									last={last}
+									className="absolute inset-0 -z-10 rounded-[inherit] bg-secondary_hover"
+								/>
+							) : null}
+							{item.dot ? (
+								<span
+									aria-hidden="true"
+									className="size-2.5 shrink-0 rounded-full bg-utility-green-500"
+								/>
+							) : null}
+							{only ? iconSlot(item.iconOnly, 20) : iconSlot(item.icon, 20)}
+							{only ? <span className="sr-only">{item.label}</span> : item.label}
+						</button>
+					);
+				})}
+			</div>
 		</fieldset>
 	);
 }
