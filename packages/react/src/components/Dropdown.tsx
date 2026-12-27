@@ -18,7 +18,7 @@ import {
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
-import { MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
+import { MENU_LIST, MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Avatar, type AvatarStatus } from "./Avatar.js";
 import { Button } from "./Button.js";
@@ -33,6 +33,10 @@ export interface DropdownAction {
 	shortcut?: string;
 	/** Acción destructiva: va al final, tras un separador. */
 	danger?: boolean;
+	/** Disables the action: the arrow keys skip it. */
+	disabled?: boolean;
+	/** Where the action goes: it becomes a link. `onSelect` is called too. Not used in a menu with `selectedValue`. */
+	href?: string;
 	/** Called when the action is chosen. */
 	onSelect?: () => void;
 	/**
@@ -254,8 +258,14 @@ export function Dropdown({
 			key={i}
 			id={choosing ? (item.value ?? `item-${i}`) : i}
 			textValue={item.textValue ?? (typeof item.label === "string" ? item.label : undefined)}
+			isDisabled={item.disabled}
+			href={choosing ? undefined : item.href}
 			onAction={() => item.onSelect?.()}
-			className={menuItemClasses(item.danger)}
+			className={cx(
+				menuItemClasses(item.danger),
+				item.disabled && "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+				item.href && "no-underline",
+			)}
 		>
 			{({ isSelected }) => (
 				<MenuItemContent
@@ -410,7 +420,7 @@ export function Dropdown({
 						},
 					}
 				: {})}
-			className="outline-none"
+			className={MENU_LIST}
 		>
 			{rendered}
 		</Menu>
@@ -419,7 +429,7 @@ export function Dropdown({
 	const panel = (
 		<>
 			{header ? (
-				<div className="mb-1 flex items-center gap-3 px-4 py-3 shadow-[inset_0_-1px_0_var(--border-secondary)]">
+				<div className="mb-1 flex flex-none items-center gap-3 px-4 py-3 shadow-[inset_0_-1px_0_var(--border-secondary)]">
 					{header}
 				</div>
 			) : null}
@@ -428,7 +438,7 @@ export function Dropdown({
 					<SearchField
 						aria-label={searchPlaceholder}
 						autoFocus={byUser}
-						className="mb-1 flex items-center gap-2 px-3 pt-2 pb-3 shadow-[inset_0_-1px_0_var(--border-secondary)]"
+						className="mb-1 flex flex-none items-center gap-2 px-3 pt-2 pb-3 shadow-[inset_0_-1px_0_var(--border-secondary)]"
 					>
 						<span className="flex h-9 w-full items-center gap-2 rounded-lg bg-primary pr-2 pl-3 text-fg-quaternary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-within:shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-brand),var(--focus-ring-shadow)]">
 							<SearchLg size={16} />
@@ -444,7 +454,7 @@ export function Dropdown({
 				menu
 			)}
 			{footer ? (
-				<div className="-mb-1 mt-1 flex items-center justify-between gap-3 px-4 py-3 font-body text-sm text-quaternary shadow-[inset_0_1px_0_var(--border-secondary)]">
+				<div className="-mb-1 mt-1 flex flex-none items-center justify-between gap-3 px-4 py-3 font-body text-sm text-quaternary shadow-[inset_0_1px_0_var(--border-secondary)]">
 					{footer}
 				</div>
 			) : null}
