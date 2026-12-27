@@ -1,5 +1,59 @@
 # @jotis-me/react
 
+## 0.23.0
+
+2026-12-27
+
+### Minor Changes
+
+- 6d8b98a: `CodeSnippet` enseña un cambio: con `diff`, las líneas que empiezan por `+` salen en verde y las que empiezan por `-`, en rojo. Es el formato de git. Al copiar sale el código final, sin signos ni líneas quitadas.
+- ce70d30: `PaginationDots`: con `variant="line"` y `fillMs`, la raya actual se va llenando y `onFilled` avisa al completarse, para pasar sola a la siguiente. Las anteriores se quedan llenas. `paused` la detiene.
+- dffd03e: `Highlight`: texto destacado como si alguien lo hubiera seleccionado, con un tirador a cada lado.
+  
+  - Vale para una palabra, un titular o varias líneas.
+  - Con `active` se marca en directo, de la primera letra a la última.
+- f795dae: Iter entra en la suite: `app="iter"` en `AppIcon`, con las letras `It` y el tono `rose`, y sus SVG y PNG en `dist/app-icons/`.
+- a6040bf: Cinco componentes que cambiaban de golpe ahora se mueven, en 300 ms como mucho y nada con movimiento reducido.
+  
+  - `Spotlight`: el marco se dibuja desde una esquina y la nota sale después.
+  - `TreeView`: las carpetas se despliegan y se pliegan.
+  - `ProgressSteps`: la línea se llena antes de que cambie la marca.
+  - `Slider`: con un clic o una tecla, el mando se desliza hasta su sitio.
+  - `PaginationDots`: la marca viaja hasta la página que se pulsa.
+- 62bc68d: Repaso de los botones: `Button` conserva el foco mientras carga, y los demás componentes de Acciones corrigen detalles.
+  
+  - `Button`: con `loading` ya no lleva `disabled`, sino `aria-disabled`, y así no pierde el foco. Sigue sin poder pulsarse ni enviar el formulario. Si un test comprobaba `disabled` mientras carga, cámbialo por `aria-disabled`.
+  - `Button`: `label` cambia el nombre accesible también cuando lleva texto, un enlace desactivado no reacciona al ratón y `destructive` sale en rojo en todas las jerarquías.
+  - `CloseButton`: desactivado se atenúa y no reacciona al ratón.
+  - `ButtonGroup`: si no cabe, se desplaza dentro de su caja en lugar de salirse. Admite `disabled` en una opción o en el grupo entero.
+  - `SocialButton`: admite `loading`, y los de fondo negro se aclaran al pasar el ratón.
+  - `CopyValue`: anuncia a los lectores de pantalla el resultado de la copia, también sin un `CopyTooltip` en la página.
+- 2a2ff27: El texto que se selecciona lleva el color de la marca y no el azul del navegador, en claro y en oscuro.
+  
+  - Llega con los estilos, sin cambiar nada. Una app puede poner otro con su propio `::selection`.
+- def7253: `Terminal`: una ventana de consola para enseñar una sesión, escrita con texto plano.
+  
+  - `$ ` delante de un comando, y `✓`, `✗` o `!` para el color. Lo demás es salida.
+  - Tareas con su estado y cambios de código con su archivo, en la misma lista.
+  - Copia solo los comandos y pliega la salida larga con `maxLines`.
+  - Se escribe sola con `typing`, y se cuenta por partes con `step`.
+
+### Patch Changes
+
+- c174931: `ColorPicker`: si la app cambia `type` entre `solid`, `gradient` e `image`, el panel pasa a ese tipo. Antes se quedaba en el primero.
+- 08388b0: `ColorPicker` solo enseña la pipeta en los navegadores que tienen cuentagotas. Antes salía apagada, sin decir por qué.
+- 2324486: Los campos de formulario se portan bien al corregir, vaciar, quitar y enviar.
+  
+  - `VerificationCodeInput`: al borrar un dígito, los demás se quedan en su casilla también con `value`. `required` impide enviar un código incompleto.
+  - `TagInput`: separa por la coma de los teclados de móvil que no envían la tecla.
+  - `Input`: en una tarjeta, el cursor se queda donde corriges. El campo de archivo olvida el nombre al vaciar el formulario. El ojo de la contraseña ya no lleva `aria-pressed`: si un test lo buscaba así, búscalo por su nombre.
+  - `RadioGroup`: `disabled` en una opción vale también en la lista normal.
+  - `MultiSelect`: `required` impide enviar el formulario sin nada elegido, y el nombre accesible incluye lo elegido. Si un test buscaba el campo solo por su etiqueta exacta, cámbialo.
+  - `FileUpload`: al quitar un archivo con el teclado, el foco pasa al siguiente. Los archivos soltados que no se admiten salen en un aviso.
+- df1ed89: `ProgressSteps`: en vertical y con `onChange`, la descripción vuelve a ir pegada a su título.
+- Updated dependencies [2a2ff27]
+  - @jotis-me/tokens@0.23.0
+
 ## 0.22.0
 
 2026-12-27

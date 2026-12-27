@@ -1,5 +1,15 @@
 # @jotis-me/tokens
 
+## 0.23.0
+
+2026-12-27
+
+### Minor Changes
+
+- 2a2ff27: El texto que se selecciona lleva el color de la marca y no el azul del navegador, en claro y en oscuro.
+  
+  - Llega con los estilos, sin cambiar nada. Una app puede poner otro con su propio `::selection`.
+
 ## 0.22.0
 
 2026-12-27
