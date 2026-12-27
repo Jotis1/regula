@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown } from "@untitledui/icons";
-import type { ReactNode, Ref } from "react";
+import { type ReactNode, type Ref, useRef } from "react";
 import {
 	Button as AriaButton,
 	Select as AriaSelect,
@@ -12,10 +12,12 @@ import {
 } from "react-aria-components";
 import { Avatar, type AvatarProps } from "../components/Avatar.js";
 import { type BadgeColor, COLOR } from "../components/Badge.js";
+import { useMessages } from "../components/RegulaMessages.js";
 import { cx } from "./cx.js";
 import { addonClasses, controlClasses, type FieldSize } from "./field.js";
 import { Floating } from "./floating.js";
 import { type IconProp, iconSlot } from "./icon.js";
+import { useFormReset } from "./use-form-reset.js";
 
 /** Opción de una lista corta: texto, o con apoyo y un icono, avatar o punto delante. */
 export type SelectOption =
@@ -140,14 +142,26 @@ export function OptionSelect({
 	className,
 	ref,
 }: OptionSelectProps) {
+	const m = useMessages();
+	const requiredId = required && id ? `${id}-required` : undefined;
 	const items = options.map(toOption);
 	const field = variant === "field";
 	const text = size === "sm" ? "text-sm" : "text-md";
 	// Sin marcador, un <select> nativo parte con la primera opción; aquí se conserva.
 	const initial = defaultValue ?? (value === undefined && !placeholder ? items[0]?.value : undefined);
 
+	// The native select inside: drawn by the browser it has no option marked as its first one, and emptying the form would
+	// send nothing while the field still shows a value
+	const root = useRef<HTMLDivElement>(null);
+	const native = () => root.current?.querySelector("select");
+	const first = useRef(value ?? initial);
+	useFormReset(native, () => {
+		for (const o of native()?.options ?? []) o.defaultSelected = o.value === first.current;
+	});
+
 	return (
 		<AriaSelect
+			ref={root}
 			{...(value !== undefined ? { selectedKey: value } : { defaultSelectedKey: initial })}
 			onSelectionChange={(key) => {
 				if (key != null) onChange?.(String(key));
@@ -160,9 +174,15 @@ export function OptionSelect({
 			defaultOpen={defaultOpen}
 			aria-label={ariaLabel}
 			aria-labelledby={labelledBy}
-			aria-describedby={describedBy}
-			className={cx("group relative flex min-w-0", field ? "w-full" : "flex-none self-stretch")}
+			aria-describedby={[requiredId, describedBy].filter(Boolean).join(" ") || undefined}
+			className={cx("group relative flex min-w-0", field ? "w-full" : "self-stretch")}
 		>
+			{/* A button cannot be aria-required */}
+			{requiredId ? (
+				<span id={requiredId} hidden>
+					{m.required}
+				</span>
+			) : null}
 			<AriaButton
 				ref={ref}
 				id={id}
@@ -179,7 +199,7 @@ export function OptionSelect({
 						: cx(
 								addonClasses(size),
 								// Sin hueco de 8px: el chevron va a 2px del texto, como en el Figma.
-								"cursor-pointer gap-0.5 border-0 bg-transparent outline-none data-disabled:cursor-not-allowed",
+								"min-w-0 flex-initial cursor-pointer gap-0.5 border-0 bg-transparent outline-none data-disabled:cursor-not-allowed",
 								position === "leading" ? "pr-0" : size === "lg" ? "pr-3.5" : "pr-3",
 								className,
 							)
