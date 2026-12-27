@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Copy01, Lock01, Plus, RefreshCw01 } from "@untitledui/icons";
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { TrafficLights } from "../internal/traffic-lights.js";
 
 export interface BrowserFrameProps {
 	/**
@@ -39,10 +40,6 @@ export function BrowserFrame({
 }: BrowserFrameProps) {
 	const minimal = variant === "minimal" || variant === "minimal-color";
 	const colored = variant !== "minimal";
-	const dot = cx(
-		"size-3 rounded-full",
-		colored ? "shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.12)]" : "bg-[var(--border-primary)]",
-	);
 	const address = (
 		<div
 			className={cx(
@@ -72,12 +69,7 @@ export function BrowserFrame({
 					minimal ? "h-9 bg-secondary" : "h-11 bg-primary",
 				)}
 			>
-				{/* Semáforo: colores fijos de la ficha */}
-				<div aria-hidden="true" className="flex shrink-0 gap-2">
-					<span className={cx(dot, colored && "bg-[#ee6a5f]")} />
-					<span className={cx(dot, colored && "bg-[#f5bd4f]")} />
-					<span className={cx(dot, colored && "bg-[#61c454]")} />
-				</div>
+				<TrafficLights colored={colored} />
 				{minimal ? (
 					<>
 						{address}
