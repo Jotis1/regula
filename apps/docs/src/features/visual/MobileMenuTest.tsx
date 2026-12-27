@@ -15,7 +15,20 @@ const reports = { label: "Informes", icon: BarChart01 };
 const panel = {
 	columns: [
 		<NavMenu.Section key="a" title="Recursos">
-			<NavMenu.Item href="#blog" title="Blog" description="Ideas y guías para ordenar tu dinero." />
+			<NavMenu.Item
+				href="#blog"
+				icon={File04}
+				title="Blog"
+				description="Ideas y guías para ordenar tu dinero."
+			/>
+			<NavMenu.Item
+				href="#videos"
+				icon={BarChart01}
+				iconStyle="boxed"
+				title="Vídeos"
+				description="Uno."
+			/>
+			<NavMenu.Item href="#prensa" title="Prensa" />
 		</NavMenu.Section>,
 	],
 	aside: <NavMenu.Card title="Novedad" description="El nuevo panel ya está aquí." />,
@@ -52,7 +65,13 @@ const HEADERS: Record<string, React.ReactNode> = {
 			brand="Regula"
 			items={[
 				{ label: "Recursos", panel },
-				{ label: "Precios", href: "#precios" },
+				{
+					label: "Precios",
+					children: [
+						{ label: "Planes", href: "#planes", icon: HomeLine },
+						{ label: "Dudas", href: "#dudas" },
+					],
+				},
 			]}
 			mobileActions="menu"
 			actions={

@@ -120,12 +120,47 @@ test("on a public site, the panel unfolds in the menu and the actions go at the 
 	await expect(menu.getByRole("link", { name: "Ver todo" })).toBeVisible();
 	// The extra section is under the others, open
 	await expect(menu.getByRole("link", { name: "Perfil" })).toHaveAttribute("aria-current", "page");
-	const [, price] = await at(menu.getByRole("link", { name: "Precios" }));
+	const [, price] = await at(menu.getByRole("button", { name: "Precios" }));
 	const [, settings] = await at(menu.getByRole("button", { name: "Ajustes" }));
 	expect(settings).toBeGreaterThan(price ?? 0);
 	const [, , wide] = await at(menu.getByRole("button", { name: "Empezar" }));
 	expect(wide).toBe(320 - 32);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("what a panel unfolds looks like what a normal section does", async ({ page }) => {
+	await open(page, "public");
+	const menu = await menuOf(page);
+	await menu.getByRole("button", { name: "Recursos" }).click();
+	await menu.getByRole("button", { name: "Precios" }).click();
+	const look = async (name: string) => {
+		const row = menu.getByRole("link", { name, exact: true });
+		await settled(row);
+		const read = () =>
+			row.evaluate((a) => {
+				const { font, color, backgroundColor, padding, borderRadius, gap } = getComputedStyle(a);
+				const box = a.getBoundingClientRect();
+				const icon = a.querySelector("svg");
+				const at = icon?.getBoundingClientRect();
+				return {
+					style: [font, color, backgroundColor, padding, borderRadius, gap],
+					box: [box.x, box.width, box.height].map(Math.round),
+					icon: icon && at && [getComputedStyle(icon).color, at.x, at.width, at.height],
+				};
+			});
+		await page.mouse.move(0, 0);
+		await settled(menu);
+		const still = await read();
+		await row.hover();
+		await expect.poll(async () => (await read()).style[2]).not.toBe(still.style[2]);
+		await row.evaluate((a) => Promise.all(a.getAnimations().map((x) => x.finished)));
+		return { still, over: await read() };
+	};
+	const withIcon = await look("Planes");
+	expect(await look("Blog")).toEqual(withIcon);
+	expect(await look("Vídeos")).toEqual(withIcon);
+	expect(await look("Prensa")).toEqual(await look("Dudas"));
+	await expect(menu.getByText("Ideas y guías")).toBeHidden();
 });
 
 test("the window grows with the menu open: the menu goes, and the page scrolls again", async ({ page }) => {
