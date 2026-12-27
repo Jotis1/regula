@@ -271,11 +271,16 @@ describe("HeaderNav (menú móvil)", () => {
 		await waitFor(() => expect(document.activeElement).toBe(button));
 	});
 
-	it("las secciones con subsecciones son botones aria-expanded que despliegan su lista", async () => {
+	it("una sección con subsecciones es un enlace y, al lado, un botón aria-expanded que despliega su lista", async () => {
 		renderMobile();
 		await userEvent.click(openButton());
 		const panel = await screen.findByRole("dialog");
-		const projects = within(panel).getByRole("button", { name: /Proyectos/ });
+		expect(
+			within(panel)
+				.getByRole("link", { name: /Proyectos/ })
+				.getAttribute("href"),
+		).toBeTruthy();
+		const projects = within(panel).getByRole("button", { name: "Subsecciones de Proyectos" });
 		expect(projects.getAttribute("aria-expanded")).toBe("false");
 		const list = document.getElementById(projects.getAttribute("aria-controls") as string) as HTMLElement;
 		expect(list.hidden).toBe(true);

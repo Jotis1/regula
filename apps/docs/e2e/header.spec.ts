@@ -100,7 +100,8 @@ test("a 1440px tiene las medidas del diseño", async ({ page }) => {
 		.locator("svg:visible")
 		.boundingBox();
 	expect([icon?.width, icon?.height]).toEqual([32, 32]);
-	const nav = await sections(page).boundingBox();
+	// The list and not its `nav`, which is 4px bigger to leave room for the focus ring
+	const nav = await sections(page).getByRole("list").boundingBox();
 	expect((nav?.x ?? 0) - ((brand?.x ?? 0) + (brand?.width ?? 0))).toBe(32);
 	const [first, second] = await sections(page)
 		.getByRole("link")
