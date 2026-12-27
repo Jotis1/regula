@@ -10,9 +10,9 @@ astroNote: "Sin `onChange` es solo un indicador y funciona sin JavaScript. Con `
 
 **Props.** `total`, `current` (desde 1), `onChange(página)`, `variant` (`dot` - `line`), `size` (`md` - `lg`), `fillMs`, `onFilled` y `paused` (con `line` y `onChange`), `framed`, `labels` (`pageOf` y `goTo`) y `aria-label`.
 
-**Visual.** Cada marca va en `bg-quaternary` y la actual en `bg-brand-solid`. En `dot`, el punto mide 8px (`md`, a 12px del siguiente) o 10px (`lg`, a 16px); en `line`, la raya mide 44px de largo y 8 o 10 de alto. Con `framed` van sobre una píldora `bg-primary` con 8px (`md`) o 12px (`lg`) de relleno, para ponerlas encima de una imagen.
+**Visual.** Cada marca va en `bg-quaternary` y la actual en `bg-brand-solid`. En `dot`, el punto mide 8px (`md`, a 12px del siguiente, o a 16px con `onChange`) o 10px (`lg`, a 16px); en `line`, la raya mide 44px de largo y 8 o 10 de alto. Con `framed` van sobre una píldora `bg-primary` con 8px (`md`) o 12px (`lg`) de relleno, para ponerlas encima de una imagen.
 
-**Comportamiento.** Sin `onChange` es un indicador: no se puede pulsar. Con `onChange`, cada marca es un botón que lleva a su página, con un área de pulsación algo mayor que el punto, el color un escalón más oscuro al pasar el ratón y el anillo de foco con teclado.
+**Comportamiento.** Sin `onChange` es un indicador: no se puede pulsar. Con `onChange`, cada marca es un botón que lleva a su página, con un área de pulsación de al menos 24 por 24px, el color un escalón más oscuro al pasar el ratón y el anillo de foco con teclado.
 
 **Movimiento.** Al cambiar de página, la marca viaja hasta la actual en 200 ms, esté donde esté. Con movimiento reducido cambia al instante.
 

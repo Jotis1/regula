@@ -118,8 +118,8 @@ describe("Pagination: los diez tipos del Figma", () => {
 		expect(
 			within(nav)
 				.getByRole("button", { name: /Anterior/ })
-				.hasAttribute("disabled"),
-		).toBe(true);
+				.getAttribute("aria-disabled"),
+		).toBe("true");
 		await userEvent.click(within(nav).getByRole("button", { name: /Siguiente/ }));
 		expect(onChange).toHaveBeenCalledWith(2);
 	});
@@ -200,7 +200,9 @@ describe("Pagination: tamaño de página y cuadro de página", () => {
 				onPageSizeChange={onPageSizeChange}
 			/>,
 		);
-		expect(screen.getByRole("button", { name: "Primera página" }).hasAttribute("disabled")).toBe(true);
+		expect(screen.getByRole("button", { name: "Primera página" }).getAttribute("aria-disabled")).toBe(
+			"true",
+		);
 		await userEvent.click(screen.getByRole("button", { name: "Última página" }));
 		expect(onChange).toHaveBeenLastCalledWith(10);
 		const input = screen.getByRole("textbox", { name: "Ir a la página" }) as HTMLInputElement;

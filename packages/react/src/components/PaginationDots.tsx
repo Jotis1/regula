@@ -64,6 +64,11 @@ const STEP: Record<PaginationDotsVariant, Record<PaginationDotsSize, number>> = 
 	dot: { md: 20, lg: 26 },
 	line: { md: 52, lg: 54 },
 };
+// What the mark lacks to be 24 px on each side
+const AREA: Record<PaginationDotsVariant, Record<PaginationDotsSize, string>> = {
+	dot: { md: "before:-inset-2", lg: "before:-inset-[7px]" },
+	line: { md: "before:-inset-x-1 before:-inset-y-2", lg: "before:-inset-x-1 before:-inset-y-[7px]" },
+};
 const FRAME: Record<PaginationDotsSize, string> = { md: "p-2", lg: "p-3" };
 
 /** Puntos o rayas que dicen en qué página o diapositiva estás, y llevan a otra si se les da `onChange`. */
@@ -85,10 +90,12 @@ export function PaginationDots({
 	const goTo = labels?.goTo ?? es.goToPage;
 	const n = Math.max(0, Math.floor(total));
 	const at = Math.max(1, Math.min(n, Math.floor(current)));
+	// Dots to press need an area of 24 px each, and the smallest ones are too close
+	const wide = !!onChange && variant === "dot" && size === "md";
 	const shape = cx("block flex-none rounded-full", MARK[variant][size]);
 	const frame = cx(
 		"relative inline-flex items-center rounded-full font-body",
-		GAP[variant][size],
+		wide ? "gap-4" : GAP[variant][size],
 		framed && ["bg-primary", FRAME[size]],
 		className,
 	);
@@ -104,7 +111,8 @@ export function PaginationDots({
 				"pointer-events-none absolute bg-brand-solid motion-safe:transition-[inset-inline-start] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
 			)}
 			style={{
-				insetInlineStart: (framed ? (size === "lg" ? 12 : 8) : 0) + (at - 1) * STEP[variant][size],
+				insetInlineStart:
+					(framed ? (size === "lg" ? 12 : 8) : 0) + (at - 1) * (wide ? 24 : STEP[variant][size]),
 			}}
 		/>
 	) : null;
@@ -130,7 +138,8 @@ export function PaginationDots({
 			// El botón mide lo que el punto; el área de pulsación es mayor (`before`)
 			className={cx(
 				shape,
-				"relative cursor-pointer border-0 bg-quaternary p-0 transition-colors duration-100 before:absolute before:-inset-1.5 before:content-[''] focus-visible:shadow-focus-ring focus-visible:outline-none",
+				"relative cursor-pointer border-0 bg-quaternary p-0 transition-colors duration-100 before:absolute before:content-[''] focus-visible:shadow-focus-ring focus-visible:outline-none",
+				AREA[variant][size],
 				p !== at && "hover:bg-fg-quaternary",
 			)}
 		>

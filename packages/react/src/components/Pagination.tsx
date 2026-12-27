@@ -186,7 +186,8 @@ function Nav({
 			hierarchy={tone}
 			size="sm"
 			{...(previous ? { iconLeading: ArrowLeft } : { iconTrailing: ArrowRight })}
-			disabled={previous ? current <= 1 : current >= pages}
+			// Not `disabled`: a button that turns off with the focus loses it
+			aria-disabled={(previous ? current <= 1 : current >= pages) || undefined}
 			onClick={() => go(previous ? current - 1 : current + 1)}
 			className={cx(NARROW_ICON, grouped && "rounded-none")}
 		>
@@ -215,7 +216,7 @@ function Step({
 			size="sm"
 			iconOnly={icon}
 			label={label}
-			disabled={disabled}
+			aria-disabled={disabled || undefined}
 			onClick={() => ctx.go(to)}
 		/>
 	);
