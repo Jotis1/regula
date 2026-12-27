@@ -113,7 +113,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	ProgressCircle: 930,
 	ProgressSteps: 880,
 	Radio: 72,
-	RadioGroup: 700,
+	RadioGroup: 948,
 	SectionFooter: 80,
 	SectionHeader: 980,
 	SectionLabel: 330,

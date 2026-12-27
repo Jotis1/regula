@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown, SearchLg } from "@untitledui/icons";
-import { type ReactNode, useContext } from "react";
+import { type ReactNode, type Ref, useContext } from "react";
 import {
 	Button as AriaButton,
 	ComboBox,
@@ -20,6 +20,7 @@ import { type IconProp, iconSlot } from "./icon.js";
 import { type Option, OptionBody, type SelectOption, toOption } from "./option-select.js";
 
 export interface OptionComboboxProps {
+	ref?: Ref<HTMLInputElement>;
 	options: SelectOption[];
 	value?: string;
 	defaultValue?: string;
@@ -90,6 +91,7 @@ export function OptionCombobox({
 	"aria-describedby": describedBy,
 	size,
 	icon = SearchLg,
+	ref,
 }: OptionComboboxProps) {
 	const m = useMessages();
 	const placeholder = placeholderProp ?? m.search;
@@ -112,7 +114,6 @@ export function OptionCombobox({
 			form={form}
 			isDisabled={disabled}
 			isRequired={required}
-			isInvalid={invalid}
 			aria-label={ariaLabel}
 			aria-labelledby={labelledBy}
 			aria-describedby={describedBy}
@@ -131,7 +132,13 @@ export function OptionCombobox({
 				{icon ? (
 					<span className="inline-flex flex-none text-fg-quaternary">{iconSlot(icon, 20)}</span>
 				) : null}
-				<Input id={id} placeholder={placeholder} className={nativeClasses(size)} />
+				<Input
+					ref={ref}
+					id={id}
+					aria-invalid={invalid || undefined}
+					placeholder={placeholder}
+					className={nativeClasses(size)}
+				/>
 				<AriaButton
 					// El chevron abre y cierra la lista con el ratón; el teclado ya la maneja el campo
 					excludeFromTabOrder

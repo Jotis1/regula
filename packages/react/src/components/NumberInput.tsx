@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, ChevronUp, Minus, Plus } from "@untitledui/icons";
-import { useId } from "react";
+import { type Ref, useId } from "react";
 import { Input as AriaInput, Button, Group, I18nProvider, NumberField } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import {
@@ -13,6 +13,7 @@ import {
 	fieldSeparator,
 	nativeClasses,
 } from "../internal/field.js";
+import { useFieldError } from "../internal/use-field-error.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface NumberInputProps extends FieldProps {
@@ -55,6 +56,8 @@ export interface NumberInputProps extends FieldProps {
 	incrementLabel?: string;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
+	/** The element that takes the focus, to call `focus()` on it. */
+	ref?: Ref<HTMLInputElement>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -70,7 +73,7 @@ export function NumberInput({
 	labelAside,
 	required,
 	hint,
-	error,
+	error: givenError,
 	value,
 	defaultValue,
 	onChange,
@@ -87,12 +90,14 @@ export function NumberInput({
 	incrementLabel: incrementLabelProp,
 	id: givenId,
 	className,
+	ref,
 }: NumberInputProps) {
 	const m = useMessages();
 	const decrementLabel = decrementLabelProp ?? m.decrement;
 	const incrementLabel = incrementLabelProp ?? m.increment;
 	const autoId = useId();
 	const id = givenId ?? autoId;
+	const { error, clearError, onInvalidCapture } = useFieldError(givenError, value);
 	const message = typeof error === "string" && error ? error : hint;
 	const vertical = orientation === "vertical";
 	return (
@@ -105,19 +110,22 @@ export function NumberInput({
 			error={error}
 			size={size}
 			className={className}
+			onInvalidCapture={onInvalidCapture}
 		>
 			<I18nProvider locale={m.locale}>
 				<NumberField
 					value={value}
 					defaultValue={defaultValue}
-					onChange={onChange}
+					onChange={(next) => {
+						clearError();
+						onChange?.(next);
+					}}
 					minValue={min}
 					maxValue={max}
 					step={step}
 					formatOptions={formatOptions}
 					isDisabled={disabled}
 					isRequired={required}
-					isInvalid={!!error}
 					name={name}
 					id={id}
 					aria-labelledby={label ? `${id}-label` : undefined}
@@ -148,7 +156,9 @@ export function NumberInput({
 							    aria-describedby los ids de su descripción y su error, que aquí no existen: este valor
 							    manda sobre el suyo (vacío, sin pista). */}
 							<AriaInput
+								ref={ref}
 								placeholder={placeholder}
+								aria-invalid={error ? true : undefined}
 								aria-describedby={message ? `${id}-hint` : ""}
 								className={nativeClasses(size)}
 							/>

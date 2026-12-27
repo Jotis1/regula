@@ -1,10 +1,11 @@
 "use client";
 
-import { useId } from "react";
+import { type Ref, useId } from "react";
 import { type FieldProps, FieldShell, type FieldSize } from "../internal/field.js";
 import type { IconProp } from "../internal/icon.js";
 import { OptionCombobox } from "../internal/option-combobox.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
+import { useFieldError } from "../internal/use-field-error.js";
 import { MultiSelect } from "./MultiSelect.js";
 
 export type { SelectOption };
@@ -35,6 +36,8 @@ interface SelectBaseProps extends FieldProps {
 	defaultOpen?: boolean;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
+	/** The element that takes the focus, to call `focus()` on it: a button or, with `searchable`, an `<input>`. */
+	ref?: Ref<HTMLElement>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -88,11 +91,13 @@ export function Select(props: SelectProps) {
 	} = props;
 	const autoId = useId();
 	const id = givenId ?? autoId;
+	const shown = useFieldError(error, props.value);
 
 	if (props.type === "tags") {
 		return (
 			<MultiSelect
 				display="tags"
+				ref={props.ref as Ref<HTMLButtonElement>}
 				id={id}
 				label={label}
 				labelAside={labelAside}
@@ -132,7 +137,7 @@ export function Select(props: SelectProps) {
 		form,
 		defaultOpen,
 	} = props;
-	const message = typeof error === "string" && error ? error : hint;
+	const message = typeof shown.error === "string" && shown.error ? shown.error : hint;
 	const shared = {
 		id,
 		name,
@@ -140,14 +145,17 @@ export function Select(props: SelectProps) {
 		defaultOpen,
 		value,
 		defaultValue,
-		onChange,
+		onChange: (next: string) => {
+			shown.clearError();
+			onChange?.(next);
+		},
 		options,
 		placeholder,
 		size,
 		icon,
 		disabled,
 		required,
-		invalid: Boolean(error),
+		invalid: Boolean(shown.error),
 		"aria-label": props["aria-label"],
 		"aria-labelledby": label ? `${id}-label` : undefined,
 		"aria-describedby": message ? `${id}-hint` : undefined,
@@ -159,14 +167,19 @@ export function Select(props: SelectProps) {
 			labelAside={labelAside}
 			required={required}
 			hint={hint}
-			error={error}
+			error={shown.error}
 			size={size}
 			className={className}
+			onInvalidCapture={shown.onInvalidCapture}
 		>
 			{searchable ? (
-				<OptionCombobox {...shared} emptyLabel={emptyLabel} />
+				<OptionCombobox
+					{...shared}
+					ref={props.ref as Ref<HTMLInputElement>}
+					emptyLabel={emptyLabel}
+				/>
 			) : (
-				<OptionSelect {...shared} variant="field" />
+				<OptionSelect {...shared} ref={props.ref as Ref<HTMLButtonElement>} variant="field" />
 			)}
 		</FieldShell>
 	);

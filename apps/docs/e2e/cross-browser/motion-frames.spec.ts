@@ -2,7 +2,7 @@
 // in every size and variant and in the three browsers.
 import type { Locator, Page } from "@playwright/test";
 import { expect, hydrated, settled, test } from "../fixtures";
-import { centre, halfway, jumps, ran, record, steps, still } from "../frames";
+import { centre, interrupted, jumps, ran, record, steps, still } from "../frames";
 
 const open = async (page: Page) => {
 	await page.goto("/visual/motion/");
@@ -95,11 +95,13 @@ test("tabs and button groups: the indicator slides, changes course half way and 
 		const options = list.locator('[role="tab"], button');
 		const at = `[aria-label="${name}"] :is([role=tab],button) > span[aria-hidden].absolute`;
 		await list.scrollIntoViewIfNeeded();
-		const rec = await record(page, at, async () => {
-			await options.nth(1).click();
-			await halfway(page);
-			await options.nth(2).click();
-		});
+		const rec = await record(page, at, () =>
+			interrupted(
+				page,
+				() => options.nth(1).click(),
+				() => options.nth(2).click(),
+			),
+		);
 		// Each option draws its own: together they are one path
 		const path = rec
 			.flatMap((r) => r.samples)
@@ -624,9 +626,11 @@ test("spotlight: the frame is drawn from its corner, then the note, and leaves w
 	// Asked for again half way out, it stays
 	await button(page, "Señalar").click();
 	await still(page);
-	await button(page, "Señalar").click();
-	await halfway(page);
-	await button(page, "Señalar").click();
+	await interrupted(
+		page,
+		() => button(page, "Señalar").click(),
+		() => button(page, "Señalar").click(),
+	);
 	await still(page);
 	await expect(page.locator(ring)).toHaveCSS("opacity", "1");
 	await expect(page.getByRole("status").filter({ hasText: "Una nota" })).toHaveCount(1);

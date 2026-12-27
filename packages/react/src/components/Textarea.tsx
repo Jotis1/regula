@@ -1,4 +1,4 @@
-import { type TextareaHTMLAttributes, useId } from "react";
+import { type Ref, type TextareaHTMLAttributes, useId } from "react";
 import { cx } from "../internal/cx.js";
 import {
 	controlClasses,
@@ -33,6 +33,8 @@ export interface TextareaProps extends FieldProps, TextareaHTMLAttributes<HTMLTe
 	 * @default "md"
 	 */
 	size?: "sm" | "md";
+	/** The element that takes the focus, to call `focus()` on it. With `tags` it is an `<input>`. */
+	ref?: Ref<HTMLTextAreaElement>;
 }
 
 /** Campo de texto multilínea con la misma etiqueta, pista y estados que `Input`. */
@@ -61,6 +63,7 @@ export function Textarea({
 		return (
 			<TagInput
 				multiline
+				ref={rest.ref as Ref<HTMLInputElement>}
 				id={id}
 				label={label}
 				labelAside={labelAside}

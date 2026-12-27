@@ -103,7 +103,7 @@ describe("Slider: etiquetas", () => {
 		expect((container.firstChild as HTMLElement).className).not.toContain("pb-11");
 	});
 
-	it("la etiqueta no cambia lo que anuncia el mando", () => {
+	it("the handle says the text of `formatValue`", () => {
 		render(
 			<Slider
 				aria-label="Volumen"
@@ -112,7 +112,7 @@ describe("Slider: etiquetas", () => {
 				formatValue={(v) => `${v} por ciento`}
 			/>,
 		);
-		expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("40");
+		expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("40 por ciento");
 	});
 });
 

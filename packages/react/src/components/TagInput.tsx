@@ -1,6 +1,6 @@
 "use client";
 
-import { type KeyboardEvent, useId, useRef, useState } from "react";
+import { type KeyboardEvent, type Ref, useId, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import {
 	controlClasses,
@@ -48,6 +48,8 @@ export interface TagInputProps extends FieldProps {
 	removeLabel?: (tag: string) => string;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
+	/** The element that takes the focus, to call `focus()` on it. */
+	ref?: Ref<HTMLInputElement>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -71,6 +73,7 @@ export function TagInput({
 	removeLabel,
 	id: givenId,
 	className,
+	ref,
 }: TagInputProps) {
 	const m = useMessages();
 	const placeholder = placeholderProp ?? m.addTag;
@@ -79,6 +82,7 @@ export function TagInput({
 	const [tags, setTags] = useControllable(value, defaultValue, onChange);
 	const [text, setText] = useState("");
 	const input = useRef<HTMLInputElement>(null);
+	useImperativeHandle(ref, () => input.current as HTMLInputElement, []);
 	const inside = placement === "inside";
 
 	const add = (written: string) => {

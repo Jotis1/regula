@@ -16,6 +16,8 @@ declare global {
 	interface Window {
 		__frames?: Promise<Recording[]>;
 		__acted?: boolean;
+		__held: Set<Animation>;
+		__letGo: () => void;
 	}
 }
 
@@ -182,8 +184,35 @@ export const still = (page: Page) =>
 		}
 	});
 
-/** Waits until something is part of the way there, to interrupt it. */
-export const halfway = (page: Page) =>
-	page.waitForFunction(() =>
-		document.getAnimations().some((a) => a.playState === "running" && Number(a.currentTime) > 50),
-	);
+/**
+ * Does `start` and, with what it moves part of the way there, `interrupt`. The animations are held as soon as the page
+ * changes, before a frame is painted: watched from here, a slow machine would end them first.
+ */
+export async function interrupted(
+	page: Page,
+	start: () => Promise<unknown>,
+	interrupt: () => Promise<unknown>,
+) {
+	await page.evaluate(() => {
+		const held = new Set<Animation>();
+		window.__held = held;
+		const observer = new MutationObserver(() => {
+			for (const a of document.getAnimations()) {
+				if (held.has(a) || a.effect?.getComputedTiming().endTime === Number.POSITIVE_INFINITY)
+					continue;
+				a.pause();
+				a.currentTime = 60;
+				held.add(a);
+			}
+		});
+		observer.observe(document, { subtree: true, childList: true, attributes: true });
+		window.__letGo = () => observer.disconnect();
+	});
+	await start();
+	await page.waitForFunction(() => window.__held.size > 0);
+	await page.evaluate(() => window.__letGo());
+	await interrupt();
+	await page.evaluate(() => {
+		for (const a of window.__held) if (a.playState === "paused") a.play();
+	});
+}
