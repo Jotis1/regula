@@ -18,6 +18,7 @@ import { type IconProp, iconSlot } from "../internal/icon.js";
 import { type Option, OptionBody, type SelectOption, toOption } from "../internal/option-select.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { useFieldError } from "../internal/use-field-error.js";
+import { useLeave } from "../internal/use-leave.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface AutocompleteProps extends FieldProps {
@@ -111,6 +112,7 @@ export function Autocomplete({
 	const { error, onInvalidCapture } = useFieldError(givenError, text);
 	// The address asked about, so that the question goes away when it changes
 	const [asked, setAsked] = useState<string | null>(null);
+	const leave = useLeave(() => setAsked(text));
 	const { contains } = useFilter({ sensitivity: "base" });
 	const email = type === "email";
 	const completed = email ? completeEmail(text, domains) : [];
@@ -153,7 +155,7 @@ export function Autocomplete({
 				aria-label={label ? undefined : ariaLabel}
 				aria-labelledby={label ? `${id}-label` : undefined}
 				aria-describedby={describe(id, { hint, error })["aria-describedby"]}
-				onBlur={() => setAsked(text)}
+				onBlur={leave}
 				className="group relative flex w-full min-w-0"
 			>
 				<div className={cx(controlClasses(size, error, disabled), "w-full")}>
