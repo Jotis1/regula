@@ -114,6 +114,8 @@ test("on a public site, the panel unfolds in the menu and the actions go at the 
 	await expect(menu.getByRole("link", { name: "Blog" })).toBeHidden();
 	await menu.getByRole("button", { name: "Recursos" }).click();
 	await expect(menu.getByRole("link", { name: "Blog" })).toBeVisible();
+	// The name is in the row: the title of the column does not repeat it
+	await expect(menu.getByRole("heading", { name: "Recursos", includeHidden: true })).toBeHidden();
 	await expect(menu.getByText("Novedad")).toBeVisible();
 	await expect(menu.getByRole("link", { name: "Ver todo" })).toBeVisible();
 	// The extra section is under the others, open
