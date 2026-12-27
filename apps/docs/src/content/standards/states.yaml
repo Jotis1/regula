@@ -53,8 +53,9 @@ rules:
       statement: >-
           Un componente puede animarse al usarlo o cuando cambian sus datos, con cuatro condiciones: no retrasa la acción ni
           aparta del puntero lo que se pulsa; responde a una acción o a un dato nuevo, sin bucles salvo los que indican una
-          carga; dura 300 ms como mucho y se puede interrumpir; y con `prefers-reduced-motion` el cambio es inmediato. Los
-          cambios de color duran de 100 a 150 ms. Fuera de los componentes nada se mueve por adorno: ni imágenes, ni iconos,
+          carga; dura 300 ms como mucho y se puede interrumpir; y con `prefers-reduced-motion` el cambio es inmediato o un
+          fundido corto, sin desplazar ni escalar nada. Cómo se hace para que no salte lo dice STA-006. Los cambios de color
+          duran de 100 a 150 ms. Fuera de los componentes nada se mueve por adorno: ni imágenes, ni iconos,
           ni textos, ni tarjetas. En un directo vale lo que dice CMP-012. Donde se presenta el producto (una portada, una
           página de presentación, una demo o un onboarding) se pueden enseñar componentes reales que se usan solos, con
           cuatro condiciones: no se desplazan, lo único que viaja es un puntero de muestra; con `prefers-reduced-motion`
@@ -134,3 +135,46 @@ rules:
       verification:
           kind: review
           review: Recorrer lo nuevo con el tabulador y comprobar que el anillo se ve en cada parada.
+
+    - id: STA-006
+      title: Una animación llega a su sitio sin saltos
+      level: should
+      appliesTo: all
+      statement: >-
+          Se mueve lo que cambia (un valor, un tamaño, una posición), con 260 ms y frenada al final como referencia; lo que
+          se pulsa o se va, más corto. Si llega otra acción a medias, sigue desde donde está. Lo que se va se quita al
+          acabar su transición, no con un temporizador. En lo que se pliega, el relleno va dentro de lo que se recorta. Lo
+          que sigue al puntero (una burbuja, una guía, un resaltado) no se anima.
+      rationale: >-
+          Un salto al final se nota más que no animar nada. Casi siempre viene de lo mismo: un temporizador que no coincide
+          con la transición, o un relleno que no se pliega y desaparece de golpe. Y algo que persigue al puntero siempre
+          parece ir tarde.
+      examples:
+          good:
+              - caption: El relleno va dentro de lo que se recorta, y el panel se cierra del todo
+                lang: tsx
+                code: |-
+                    <div className="grid grid-rows-[0fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-260">
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="p-4">{children}</div>
+                      </div>
+                    </div>
+              - caption: Se quita cuando acaba de irse; sin animación, en el acto
+                lang: ts
+                code: |-
+                    await Promise.allSettled(panel.getAnimations().map((a) => a.finished));
+                    remove(id);
+          bad:
+              - caption: Un temporizador que corta la salida o deja un hueco
+                lang: ts
+                code: |-
+                    setTimeout(() => remove(id), 250);
+              - caption: Con el relleno fuera, queda una franja que desaparece de golpe
+                lang: tsx
+                code: |-
+                    <div className="grid grid-rows-[0fr] p-4 transition-[grid-template-rows]">
+                      <div className="overflow-hidden">{children}</div>
+                    </div>
+      verification:
+          kind: review
+          review: Abrir y cerrar lo nuevo despacio, deprisa y a medias, y comprobar que no salta. TST-007 dice cómo medirlo.

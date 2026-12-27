@@ -102,11 +102,13 @@ rules:
       appliesTo: all
       statement: >-
           Los `outputs` de una tarea de Turbo incluyen todo lo que lee un paso posterior o el despliegue, y su `env`,
-          las variables de entorno que cambian lo que genera.
+          las variables de entorno que cambian lo que genera. Sus `inputs` incluyen los archivos que lee de fuera de su
+          paquete, salvo los de un paquete del que ya depende.
       rationale: >-
           Con un acierto de caché, Turbo solo restaura lo que declara. Si falta la carpeta que publica el adaptador de
           Vercel, el build sale bien en segundos y el despliegue sale vacío: le pasó a `regula.jotis.me`, que dio 404
-          en todas sus rutas.
+          en todas sus rutas. Con los `inputs` pasa al revés: si un test lee un archivo que Turbo no conoce, ese archivo
+          cambia y la caché repite el resultado de antes, aunque ahora falle.
       examples:
           good:
               - caption: La salida del adaptador de Vercel y la variable que lo activa
@@ -115,6 +117,12 @@ rules:
                     "build": {
                         "env": ["VERCEL"],
                         "outputs": ["dist/**", ".vercel/output/**"]
+                    }
+              - caption: Un test que lee la configuración de la raíz
+                lang: json
+                code: |-
+                    "test": {
+                        "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.json"]
                     }
           bad:
               - caption: Solo `dist/`, aunque Vercel publica `.vercel/output`
