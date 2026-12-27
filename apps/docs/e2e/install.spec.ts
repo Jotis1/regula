@@ -25,6 +25,7 @@ test("tiene su índice «En esta página» y cada enlace lleva a su sección", a
 	await expect(links).toHaveText([
 		"Next.js (App Router)",
 		"Astro",
+		"Modo oscuro",
 		"Nombres de las utilidades",
 		"Sin Tailwind",
 	]);
@@ -38,7 +39,7 @@ test("la instalación usa el CodeSnippet de @jotis-me/react, con su resaltado, y
 	await page.goto("/start/install/");
 	await expect(page.locator(".astro-code")).toHaveCount(0);
 	const blocks = page.locator("[data-code]");
-	await expect(blocks).toHaveCount(4);
+	await expect(blocks).toHaveCount(6);
 	await expect(blocks.first().getByRole("button", { name: "Copiar código" })).toBeVisible();
 	// La palabra clave `import` de la hoja va en el color de la ficha (utility-pink-600)
 	await expect(blocks.nth(1).locator("span.text-utility-pink-600").first()).toHaveText("import");
