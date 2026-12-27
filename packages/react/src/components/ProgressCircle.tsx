@@ -118,10 +118,16 @@ export function ProgressCircle({
 				<div
 					aria-hidden="true"
 					className="absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center"
-					style={{ top: half ? `calc(50% + ${HALF_SHIFT[size]}px)` : "50%" }}
+					// Seven tenths of the ring: what fits inside it over the value
+					style={{ width: d * 0.7, top: half ? `calc(50% + ${HALF_SHIFT[size]}px)` : "50%" }}
 				>
 					{!small && label != null ? (
-						<span className={cx("whitespace-nowrap font-medium text-tertiary", LABEL[size])}>
+						<span
+							className={cx(
+								"max-w-full font-medium text-tertiary text-balance wrap-break-word",
+								LABEL[size],
+							)}
+						>
 							{label}
 						</span>
 					) : null}

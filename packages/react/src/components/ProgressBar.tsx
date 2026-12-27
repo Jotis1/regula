@@ -3,7 +3,7 @@ import { ADVANCE } from "../internal/motion.js";
 import { Percent } from "../internal/tween-text.js";
 
 export interface ProgressBarProps {
-	/** De 0 a 100. */
+	/** De 0 a 100. El porcentaje se enseña sin decimales. */
 	value: number;
 	/**
 	 * Porcentaje a la derecha (por defecto), debajo o sin texto. `top-floating` y `bottom-floating` lo ponen en una
@@ -24,6 +24,7 @@ export function ProgressBar({
 	className,
 }: ProgressBarProps) {
 	const v = Math.max(0, Math.min(100, value || 0));
+	const percent = Math.round(v);
 	const bottom = label === "bottom";
 	const floating = label === "top-floating" || label === "bottom-floating";
 	// Un mínimo del 3 % para que el 0 siga pareciendo una barra
@@ -36,7 +37,7 @@ export function ProgressBar({
 			<div className={cx("w-full font-body", top ? "pt-[42px]" : "pb-[38px]", className)}>
 				<div
 					role="progressbar"
-					aria-valuenow={v}
+					aria-valuenow={percent}
 					aria-valuemin={0}
 					aria-valuemax={100}
 					aria-label={ariaLabel}
@@ -54,9 +55,10 @@ export function ProgressBar({
 							top ? "bottom-[calc(100%+12px)]" : "top-4",
 							ADVANCE,
 						)}
-						style={{ left: width }}
+						// Half of «100%», the widest: it never goes over the ends of the bar
+						style={{ left: `clamp(27px, ${width}, calc(100% - 27px))` }}
 					>
-						<Percent value={v} />
+						<Percent value={percent} />
 					</span>
 				</div>
 			</div>
@@ -73,7 +75,7 @@ export function ProgressBar({
 		>
 			<div
 				role="progressbar"
-				aria-valuenow={v}
+				aria-valuenow={percent}
 				aria-valuemin={0}
 				aria-valuemax={100}
 				aria-label={ariaLabel}
@@ -86,7 +88,7 @@ export function ProgressBar({
 			</div>
 			{label ? (
 				<span className="tabular-nums">
-					<Percent value={v} />
+					<Percent value={percent} />
 				</span>
 			) : null}
 		</div>

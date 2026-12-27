@@ -36,11 +36,23 @@ export interface NotificationProps extends Omit<AlertProps, "variant"> {
 	progressLabel?: string;
 }
 
+/** What the queue adds to a notice. */
+interface QueuedProps {
+	/** Another number means other content: its time starts again. */
+	restart?: number;
+}
+
 /**
  * Aviso flotante y temporal (toast) tras una acción del usuario, de 320px de ancho (560px con imagen o avatar).
  * La app lo coloca abajo a la derecha, apilado; se cierra solo a los 6 s salvo que tenga acciones.
  */
-export function Notification({
+export function Notification(props: NotificationProps) {
+	return <QueuedNotification {...props} />;
+}
+
+/** The notice as `ToastProvider` paints it. */
+export function QueuedNotification({
+	restart,
 	autoClose = 6000,
 	className,
 	image,
@@ -49,7 +61,7 @@ export function Notification({
 	progress,
 	progressLabel,
 	...props
-}: NotificationProps) {
+}: NotificationProps & QueuedProps) {
 	const m = useMessages();
 	const { color = "gray", onClose, actions } = props;
 	const enabled = autoClose !== false && !!onClose && !actions;
@@ -60,6 +72,11 @@ export function Notification({
 	const close = useRef(onClose);
 	close.current = onClose;
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `restart` is the signal
+	useEffect(() => {
+		remaining.current = autoClose || 0;
+	}, [autoClose, restart]);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: with other content, the time that was left does not count
 	useEffect(() => {
 		if (!enabled || paused) return;
 		const start = Date.now();
@@ -68,7 +85,7 @@ export function Notification({
 			clearTimeout(timer);
 			remaining.current = Math.max(0, remaining.current - (Date.now() - start));
 		};
-	}, [enabled, paused]);
+	}, [enabled, paused, autoClose, restart]);
 
 	const hasImage = image !== undefined && image !== null && image !== false;
 	const wide = hasImage || !!avatar;

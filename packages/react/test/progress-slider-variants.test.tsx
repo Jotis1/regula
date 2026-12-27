@@ -41,7 +41,7 @@ describe("ProgressBar: etiqueta flotante", () => {
 			expect(bar.getAttribute("aria-valuenow")).toBe("50");
 			const bubble = container.querySelector("[aria-hidden=true]") as HTMLElement;
 			expect(bubble.textContent).toBe("50%");
-			expect(bubble.style.left).toBe("50%");
+			expect(bubble.style.left).toContain("50%");
 			expect(bubble.className).toContain(
 				label === "top-floating" ? "bottom-[calc(100%+12px)]" : "top-4",
 			);
