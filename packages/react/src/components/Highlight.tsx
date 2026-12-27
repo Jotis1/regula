@@ -22,9 +22,9 @@ const EASE = "cubic-bezier(.2,.7,.2,1)";
 // joiner keeps it on the line of its word, and is not copied.
 const EDGE = "relative inline select-none before:content-['\\2060']";
 const BAR = "absolute inset-y-0 w-[max(2px,0.07em)] bg-fg-brand-primary";
-// The knob, with a white point in it
+// White with the border in the brand color, like the squares of `Spotlight`
 const KNOB =
-	"absolute left-1/2 aspect-square w-[max(9px,0.3em)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_closest-side,var(--fg-white)_26%,var(--fg-brand-primary)_36%)]";
+	"absolute left-1/2 box-border aspect-square w-[max(9px,0.3em)] -translate-x-1/2 rounded-full border-[max(1.5px,0.05em)] border-solid border-(--fg-brand-primary) bg-fg-white";
 
 // On the server there is no layout to read
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -38,36 +38,46 @@ export function Highlight({ children, active = true, className }: HighlightProps
 	const start = useRef<HTMLSpanElement>(null);
 	const end = useRef<HTMLSpanElement>(null);
 	const was = useRef(active);
+	const trip = useRef<Animation[]>([]);
 
 	useBeforePaint(() => {
 		const el = text.current;
 		if (was.current === active || !el || !start.current || !end.current) return;
 		was.current = active;
 		if (!el.animate || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-		// Where it was, also halfway through another trip
-		const running = el.getAnimations()[0];
-		const from = running ? Number.parseFloat(getComputedStyle(el).backgroundSize) : active ? 0 : 100;
+		// Where it was, also halfway through another trip. Its own animations only: the color of the text has one too
+		const moving = trip.current.some((animation) => animation.playState === "running");
+		const from = moving ? Number.parseFloat(getComputedStyle(el).backgroundSize) : active ? 0 : 100;
 		const to = active ? 100 : 0;
-		for (const part of [el, start.current, end.current])
-			for (const animation of part.getAnimations()) animation.cancel();
+		const bars = [start.current, end.current].map((bar) => ({
+			bar,
+			seen: moving ? Number(getComputedStyle(bar).opacity) : active ? 0 : 1,
+		}));
+		for (const animation of trip.current) animation.cancel();
 
 		const timing = { duration: MS, easing: EASE };
-		// The browser shares out one strip of background among the lines, so it goes from one to the next by itself
-		el.animate({ backgroundSize: [`${from}% 100%`, `${to}% 100%`] }, timing);
-		start.current.animate({ opacity: [1, 1] }, timing);
 		const oneLine = el.getClientRects().length === 1;
 		const width = el.getBoundingClientRect().width;
 		const at = (percent: number) => `${((percent - 100) / 100) * width}px`;
-		if (oneLine) end.current.animate({ opacity: [1, 1], translate: [at(from), at(to)] }, timing);
-		// With several lines the last handle does not travel: it comes when the strip is about to get there
-		else if (active) end.current.animate({ opacity: [0, 0, 1], offset: [0, 0.4, 1] }, { duration: MS });
+		// The browser shares out one strip of background among the lines, so it goes from one to the next by itself
+		trip.current = [el.animate({ backgroundSize: [`${from}% 100%`, `${to}% 100%`] }, timing)];
+		if (oneLine) trip.current.push(end.current.animate({ translate: [at(from), at(to)] }, timing));
+		// The handles come at the start, and fade on the way back so that they are not cut off. With several lines the
+		// last one does not travel: it comes when the strip is about to get there, and leaves first.
+		for (const { bar, seen } of bars) {
+			const early = bar === start.current || oneLine;
+			const middle = early ? (active ? 1 : seen) : 0;
+			trip.current.push(
+				bar.animate({ opacity: [seen, middle, to / 100], offset: [0, 0.4, 1] }, { duration: MS }),
+			);
+		}
 	}, [active]);
 
 	return (
 		<mark
 			ref={text}
 			className={cx(
-				"bg-transparent bg-[linear-gradient(var(--utility-brand-200),var(--utility-brand-200))] bg-no-repeat",
+				"bg-transparent motion-safe:transition-[color] motion-safe:duration-300 bg-[linear-gradient(var(--utility-brand-200),var(--utility-brand-200))] bg-no-repeat",
 				active ? "bg-size-[100%_100%] text-primary" : "bg-size-[0%_100%] text-inherit",
 				className,
 			)}

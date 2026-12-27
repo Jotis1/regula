@@ -11,7 +11,7 @@ astroNote: "Sin directiva sale marcado; para marcarlo en directo con `active` ha
 
 **No es Spotlight.** `Spotlight` rodea una zona de la interfaz y la explica con una nota. `Highlight` va dentro de una frase.
 
-**Visual.** Fondo `utility-brand-200`, el mismo de la selección normal, y tiradores `fg-brand-primary` con un punto blanco: arriba al principio y abajo al final. Crecen con la letra. En varias líneas solo hay tirador al principio de la primera y al final de la última.
+**Visual.** Fondo `utility-brand-200`, el mismo de la selección normal, y tiradores `fg-brand-primary`, cada uno con un círculo blanco con borde, como los cuadrados de `Spotlight`: arriba al principio y abajo al final. Crecen con la letra. En varias líneas solo hay tirador al principio de la primera y al final de la última.
 
 **Espacio.** Los tiradores sobresalen de la línea. Con un texto muy apretado tocan la línea de al lado: deja un interlineado de 1,25 o más.
 

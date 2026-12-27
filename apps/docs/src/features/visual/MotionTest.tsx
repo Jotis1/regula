@@ -118,7 +118,7 @@ function Steps() {
 			</div>
 			<p data-spot-below="">Debajo</p>
 			<Button onClick={() => setMarked(!marked)}>Marcar</Button>
-			<div data-highlight="" className="flex w-80 flex-col gap-4">
+			<div data-highlight="" className="flex w-80 flex-col gap-4 text-tertiary">
 				<p className="m-0">
 					Puedes <Highlight active={marked}>cancelar cuando quieras</Highlight>.
 				</p>

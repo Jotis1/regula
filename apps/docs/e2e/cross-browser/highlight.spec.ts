@@ -45,6 +45,40 @@ test("the selection goes from the first letter to the last, with its handle at t
 	expect(new Set(seen.map((s) => s.text)).size).toBe(1);
 });
 
+test("on the way back the handles fade, and are not cut off", async ({ page }) => {
+	await open(page);
+	const button = page.getByRole("button", { name: "Marcar" });
+	await button.click();
+	await expect
+		.poll(() =>
+			page.locator("[data-highlight]").evaluate((el) => el.getAnimations({ subtree: true }).length),
+		)
+		.toBe(0);
+	const recording = page
+		.locator("[data-highlight] mark")
+		.first()
+		.evaluate(async (mark) => {
+			const bars = [mark.firstElementChild, mark.lastElementChild].map(
+				(e) => e?.firstElementChild as Element,
+			);
+			const seen: number[][] = [];
+			const end = performance.now() + 1200;
+			while (performance.now() < end) {
+				await new Promise(requestAnimationFrame);
+				seen.push(bars.map((bar) => Number(getComputedStyle(bar).opacity)));
+			}
+			return seen;
+		});
+	await button.click();
+	const seen = await recording;
+	for (const bar of [0, 1]) {
+		const opacity = seen.map((s) => s[bar] ?? 0);
+		expect(opacity.at(-1)).toBe(0);
+		expect(opacity.filter((o) => o > 0 && o < 1).length).toBeGreaterThan(3);
+		expect(opacity.every((o, i) => i === 0 || o <= (opacity[i - 1] ?? 1))).toBe(true);
+	}
+});
+
 test("the handles stay with their words, and are not copied", async ({ page, browserName }) => {
 	await open(page);
 	await page.getByRole("button", { name: "Marcar" }).click();

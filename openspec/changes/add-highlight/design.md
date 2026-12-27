@@ -18,4 +18,4 @@ En `Spotlight` está apagado porque señala algo un momento. Aquí lo normal es 
 
 ## D5. Color
 
-Fondo `utility-brand-200` y tiradores `fg-brand-primary`, los dos con su versión oscura. Ambos salen de la escala de marca, así que siguen a la de cada app. Cada tirador lleva un punto blanco. El texto pasa a `text-primary`, para que se lea también donde el resto va en gris.
+Fondo `utility-brand-200` y tiradores `fg-brand-primary`, los dos con su versión oscura. Ambos salen de la escala de marca, así que siguen a la de cada app. El círculo de cada tirador es blanco con borde de marca, como los cuadrados de `Spotlight`. El texto pasa a `text-primary`, para que se lea también donde el resto va en gris.
