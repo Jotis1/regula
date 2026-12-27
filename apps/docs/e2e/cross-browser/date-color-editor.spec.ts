@@ -116,20 +116,82 @@ test("a paste keeps the bold and the list, and takes the letter and the color of
 	await expect(area).not.toContainText("Uno");
 });
 
-test("a link that runs code is not put, and a domain goes to https", async ({ page }) => {
-	await open(page, 1000);
+test("a link is put, changed and taken away from its panel", async ({ page }) => {
+	await open(page, 320);
 	const area = page.getByRole("textbox", { name: "Notas" });
-	let answer = "javascript:alert(1)";
-	page.on("dialog", (d) => d.accept(answer));
+	const link = page.getByRole("button", { name: "Enlace" }).first();
+	const panel = page.getByRole("dialog", { name: "Enlace" });
+	const address = panel.getByLabel("Dirección del enlace");
+	await area.click();
+	await page.keyboard.type("Ver Jotis");
+	for (let i = 0; i < 5; i++) await page.keyboard.press("Shift+ArrowLeft");
+	await link.click();
+	await expect(address).toBeFocused();
+	await fits(page, panel);
+	await page.keyboard.type("javascript:alert(1)");
+	await page.keyboard.press("Enter");
+	await expect(address).toHaveAccessibleDescription(/^Escribe una dirección web/);
+	await expect(area.locator("a")).toHaveCount(0);
+	await address.fill("jotis.me");
+	await page.keyboard.press("Enter");
+	await expect(area.locator("a")).toHaveText("Jotis");
+	await expect(area.locator("a")).toHaveAttribute("href", "https://jotis.me");
+	await expect(area).toBeFocused();
+	await expect(panel).toBeHidden();
+
+	// The cursor in the middle of the link is enough
+	await page.keyboard.press("ArrowRight");
+	await page.keyboard.press("ArrowLeft");
+	await page.keyboard.press("ArrowLeft");
+	await expect(link).toHaveAttribute("aria-pressed", "true");
+	await page.keyboard.press("ControlOrMeta+k");
+	await expect(address).toHaveValue("https://jotis.me");
+	await address.fill("https://regula.jotis.me/");
+	await page.keyboard.press("Enter");
+	await expect(area.locator("a")).toHaveAttribute("href", "https://regula.jotis.me/");
+	await expect(area.locator("a")).toHaveText("Jotis");
+	await expect(panel).toBeHidden();
+	await link.click();
+	await panel.getByRole("button", { name: "Quitar enlace" }).click();
+	await expect(area.locator("a")).toHaveCount(0);
+	await expect(area).toHaveText("Ver Jotis");
+});
+
+test("Escape gives the selection back, and an image keeps its description", async ({ page }) => {
+	await open(page, 1000);
+	const area = page.getByRole("textbox", { name: "Con imágenes" });
+	await area.click();
+	await page.keyboard.type("Plano");
+	await page.keyboard.press("ControlOrMeta+a");
+	await page.keyboard.press("ControlOrMeta+k");
+	await expect(page.getByRole("dialog", { name: "Enlace" })).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(area).toBeFocused();
+	await expect.poll(() => page.evaluate(() => getSelection()?.toString().trim())).toBe("Plano");
+	await page.keyboard.press("ArrowRight");
+	await page.getByRole("button", { name: "Insertar imagen" }).click();
+	await page.keyboard.type("/favicon.svg");
+	await page.keyboard.press("Tab");
+	await page.keyboard.type("Plano de la sala");
+	await page.keyboard.press("Enter");
+	await expect(area.locator("img")).toHaveAttribute("alt", "Plano de la sala");
+	await expect(area.locator("img")).toHaveAttribute("src", "/favicon.svg");
+	await expect(area).toHaveText("Plano");
+});
+
+test("in the floating bar, the panel comes out of its button and the bar waits", async ({ page }) => {
+	await open(page, 1000);
+	const area = page.getByRole("textbox", { name: "Flotante" });
 	await area.click();
 	await page.keyboard.type("Jotis");
 	await page.keyboard.press("ControlOrMeta+a");
-	const link = page.getByRole("button", { name: "Enlace" }).first();
-	await link.click();
-	await expect(area).toHaveText("Jotis");
-	await expect(area.locator("a")).toHaveCount(0);
-	answer = "jotis.me";
-	await link.click();
+	const bar = area.locator("xpath=..").getByRole("toolbar");
+	await bar.getByRole("button", { name: "Enlace" }).click();
+	const panel = page.getByRole("dialog", { name: "Enlace" });
+	await expect(panel.getByLabel("Dirección del enlace")).toBeFocused();
+	await expect(area.locator("xpath=..").locator("[role=toolbar]")).toHaveCount(1);
+	await page.keyboard.type("jotis.me");
+	await page.keyboard.press("Enter");
 	await expect(area.locator("a")).toHaveAttribute("href", "https://jotis.me");
 });
 

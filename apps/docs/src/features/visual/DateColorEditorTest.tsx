@@ -52,6 +52,7 @@ export function DateColorEditorTest() {
 			<TextEditor label="Notas" maxLength={20} onChange={setHtml} />
 			<output aria-label="HTML">{html}</output>
 			<TextEditor label="Con imágenes" toolbar="advanced" />
+			<TextEditor label="Flotante" toolbar="floating" />
 			{/* What to copy from: a paragraph with the format of another program */}
 			<div id="source" contentEditable suppressContentEditableWarning>
 				{/* color-fijo: the black text of another program */}
