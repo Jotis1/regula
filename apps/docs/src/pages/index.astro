@@ -7,6 +7,7 @@ import {
 	Badge,
 	Button,
 	Container,
+	Highlight,
 	type IconComponent,
 	Input,
 	Kbd,
@@ -68,7 +69,7 @@ const sample =
 ---
 
 <Base title="Regula" wide>
-	<section aria-labelledby="hero-t" class="relative overflow-hidden shadow-[inset_0_-1px_0_var(--border-secondary)]">
+	<section aria-labelledby="hero-t" class="relative overflow-hidden">
 		{/* Only where it fits: a narrower screen does not download it */}
 		<div class="hidden xl:block"><HomeStage client:media="(min-width: 80rem)" /></div>
 		<Container
@@ -79,7 +80,7 @@ const sample =
 				id="hero-t"
 				class="m-0 font-display text-display-md font-semibold tracking-[-0.02em] text-balance text-primary lg:text-display-xl xl:text-display-2xl"
 			>
-				Busca antes de construir.
+				<Highlight>Busca</Highlight> antes de construir.
 			</h1>
 			<p class="m-0 max-w-140 text-md text-balance text-tertiary lg:text-xl" data-counts>
 				Lo más probable es que ya exista. {components} componentes, {icons} iconos y {rules} normas para las apps de
