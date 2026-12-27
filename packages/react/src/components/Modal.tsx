@@ -4,6 +4,7 @@ import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
 import { Layer } from "../internal/layer.js";
+import { LayerActions, LayerBody } from "../internal/layer-parts.js";
 import type { StatusColor } from "./Badge.js";
 import { CloseButton } from "./CloseButton.js";
 import { FeaturedIcon, type FeaturedIconVariant } from "./FeaturedIcon.js";
@@ -87,6 +88,8 @@ export function Modal({
 	const center = align === "center" && !horizontal;
 	// Sin las props nuevas, el HTML es el de siempre
 	const extended = Boolean(align || media || footerStart || dividers);
+	// The title starts next to the X, unless there is an icon or a photo over it
+	const besideClose = onClose && !media && (horizontal || !icon);
 	return (
 		<Layer
 			open={open}
@@ -95,17 +98,19 @@ export function Modal({
 			onClose={onClose}
 			overlayClassName="items-center justify-center"
 			panelClassName={cx(
-				"relative w-full max-w-[var(--width-sm)] rounded-2xl bg-primary_alt font-body shadow-xl",
+				"relative flex max-h-full w-full max-w-[var(--width-sm)] flex-col rounded-2xl bg-primary_alt font-body shadow-xl",
+				// Too low for the header and the footer to stay: all of it scrolls
+				"[@media(max-height:30rem)]:overflow-y-auto",
 				!actions && "pb-6",
 			)}
 			panelStyle={width !== undefined ? { maxWidth: width } : undefined}
 			labelledBy={`${id}-title`}
 			describedBy={description ? `${id}-desc` : undefined}
 		>
-			{media ? <div className="px-6 pt-6">{media}</div> : null}
+			{media ? <div className="shrink-0 px-6 pt-6">{media}</div> : null}
 			<div
 				className={cx(
-					"flex gap-4 px-6 pt-6",
+					"flex shrink-0 gap-4 px-6 pt-6",
 					horizontal ? "flex-row" : "flex-col",
 					center && "items-center text-center",
 					dividers && "pb-5 shadow-[inset_0_-1px_0_var(--border-secondary)]",
@@ -119,8 +124,14 @@ export function Modal({
 						variant={iconVariant}
 					/>
 				) : null}
-				<div>
-					<h2 id={`${id}-title`} className="m-0 text-lg font-semibold text-primary text-balance">
+				<div className="min-w-0 wrap-break-word">
+					<h2
+						id={`${id}-title`}
+						className={cx(
+							"m-0 text-lg font-semibold text-primary text-balance",
+							besideClose && (center ? "px-9" : "pr-9"),
+						)}
+					>
 						{title}
 					</h2>
 					{description ? (
@@ -130,21 +141,26 @@ export function Modal({
 					) : null}
 				</div>
 			</div>
-			{children ? <div className="px-6 pt-5">{children}</div> : null}
-			{actions && !extended ? (
-				<div
-					className={cx(
-						"flex gap-3 px-6 pt-8 pb-6",
-						horizontal ? "justify-end [&>*]:flex-none" : "[&>*]:flex-1",
-					)}
+			{children ? (
+				// The 4px at the bottom are for the focus ring of the last field
+				<LayerBody
+					labelledBy={`${id}-title`}
+					className="-mb-1 min-h-0 px-6 pt-5 pb-1 [@media(max-height:30rem)]:shrink-0"
 				>
-					{actions}
+					{children}
+				</LayerBody>
+			) : null}
+			{actions && !extended ? (
+				<div className="shrink-0 px-6 pt-8 pb-6">
+					<LayerActions className={horizontal ? "justify-end [&>*]:flex-none" : "[&>*]:flex-1"}>
+						{actions}
+					</LayerActions>
 				</div>
 			) : null}
 			{actions && extended ? (
 				<div
 					className={cx(
-						"flex flex-wrap items-center gap-3 px-6 pb-6",
+						"flex shrink-0 flex-wrap-reverse items-center gap-3 px-6 pb-6",
 						// Sin contenido entre medias basta la raya de la cabecera
 						dividers && children
 							? "mt-6 pt-6 shadow-[inset_0_1px_0_var(--border-secondary)]"
@@ -156,14 +172,17 @@ export function Modal({
 					{footerStart ? (
 						<div className="mr-auto flex items-center gap-3">{footerStart}</div>
 					) : null}
-					<div
-						className={cx(
-							"flex gap-3",
-							footerStart || horizontal ? "[&>*]:flex-none" : "flex-1 [&>*]:flex-1",
-						)}
+					<LayerActions
+						className={
+							footerStart
+								? "ml-auto justify-end [&>*]:flex-none"
+								: horizontal
+									? "[&>*]:flex-none"
+									: "flex-1 [&>*]:flex-1"
+						}
 					>
 						{actions}
-					</div>
+					</LayerActions>
 				</div>
 			) : null}
 			{onClose ? (

@@ -172,7 +172,7 @@ describe("Modal", () => {
 		expect(html({ align: undefined, media: undefined, footerStart: undefined, dividers: false })).toBe(
 			html({}),
 		);
-		expect(html({})).toContain('class="flex gap-3 px-6 pt-8 pb-6 [&amp;&gt;*]:flex-1"');
+		expect(html({})).toContain('class="shrink-0 px-6 pt-8 pb-6"');
 	});
 
 	it("align centra la cabecera; media va encima; footerStart a la izquierda del pie; dividers raya cabecera y pie", () => {
@@ -299,7 +299,7 @@ describe("Slideout", () => {
 		expect(panel.parentElement?.className).toContain("justify-end");
 		const foot = screen.getByRole("button", { name: "Guardar" }).parentElement as HTMLElement;
 		expect(foot.className).toContain("justify-end");
-		expect(foot.className).toContain("shadow-[inset_0_1px_0_var(--border-secondary)]");
+		expect(foot.parentElement?.className).toContain("shadow-[inset_0_1px_0_var(--border-secondary)]");
 		expect(screen.getByRole("textbox", { name: "Concepto" })).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Cerrar" })).toBeTruthy();
 	});
@@ -376,7 +376,7 @@ describe("Slideout", () => {
 			expect(panel.style.maxWidth).toBe("");
 			expect(panel.parentElement?.className).toContain("items-end");
 			const body = screen.getByText("Contenido").parentElement as HTMLElement;
-			expect(body.className).toContain("overflow-auto");
+			expect(body.className).toContain("overflow-y-auto");
 			expect(body.className).toContain("min-h-0");
 		});
 
