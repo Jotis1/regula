@@ -1,25 +1,30 @@
 "use client";
 
 import { Check, ChevronDown, ChevronRight, DotsGrid, File04, Folder, Minus } from "@untitledui/icons";
-import { type ReactNode, useState } from "react";
+import { lazy, type ReactElement, type ReactNode, Suspense, useState } from "react";
 import {
 	Button as AriaButton,
 	Checkbox as AriaCheckbox,
 	TreeItem as AriaTreeItem,
+	type DragAndDropHooks,
 	type Key,
 	Tree,
 	TreeItemContent,
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
+import type { DropPosition } from "../internal/tree-drag.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { useMessages } from "./RegulaMessages.js";
+
+const TreeDrag = lazy(() => import("../internal/tree-drag.js").then((m) => ({ default: m.TreeDrag })));
 
 export interface TreeItem {
 	/** Identifies the item in the selection and in the expanded list. */
 	id: string;
 	/** The text of the item. */
 	label: ReactNode;
-	/** Icono de 16px. Por defecto, `folder` si tiene hijos y `file-04` si no. También un nodo, como un `Avatar` `xs`. */
+	/** Icono de 16px. Por defecto, `folder` si lleva `children` y `file-04` si no. También un nodo, como un `Avatar` `xs`. */
 	icon?: IconProp;
 	/** Dato a la derecha, como el tamaño del archivo. */
 	meta?: ReactNode;
@@ -27,6 +32,15 @@ export interface TreeItem {
 	children?: TreeItem[];
 	/** Texto para la búsqueda por teclado si `label` no es texto. */
 	textValue?: string;
+}
+
+export interface TreeMove {
+	/** The item that moves, with everything inside it. */
+	item: TreeItem;
+	/** The item it was dropped on or next to. */
+	target: TreeItem;
+	/** `inside` only for an item with `children`, even if the list is empty. */
+	position: DropPosition;
 }
 
 export interface TreeViewProps {
@@ -47,7 +61,7 @@ export interface TreeViewProps {
 	size?: "sm" | "md";
 	/**
 	 * `advanced`: cada fila lleva casilla (marcar una carpeta marca todo lo de dentro; con parte marcada, la casilla
-	 * queda a medias), el icono de la carpeta o el archivo, el asa de arrastrar y conectores entre niveles. La flecha
+	 * queda a medias), el icono de la carpeta o el archivo y conectores entre niveles. La flecha
 	 * abre y cierra; la fila marca y desmarca.
 	 * @default "default"
 	 */
@@ -58,6 +72,11 @@ export interface TreeViewProps {
 	defaultChecked?: string[];
 	/** Avisa con las hojas marcadas. */
 	onCheckedChange?: (ids: string[]) => void;
+	/**
+	 * Lets people move the items: each row gets a handle that works with the mouse, touch and the keyboard. The tree only
+	 * tells you what was moved and where: change `items` yourself. The dragging code loads only with this prop.
+	 */
+	onMove?: (move: TreeMove) => void;
 	/** Nombre del árbol para lectores de pantalla. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
@@ -78,6 +97,48 @@ function leaves(item: TreeItem): string[] {
 	return item.children?.length ? item.children.flatMap(leaves) : [item.id];
 }
 
+/** Draws the tree, with dragging once its code arrives. Until then, and without `onMove`, it is the plain tree. */
+function Movable({
+	items,
+	onMove,
+	children,
+}: Pick<TreeViewProps, "items" | "onMove"> & { children: (hooks?: DragAndDropHooks) => ReactElement }) {
+	if (!onMove) return children();
+	return (
+		<Suspense fallback={children()}>
+			<TreeDrag
+				isFolder={(id) => !!find(items, id)?.children}
+				onMove={(id, targetId, position) => {
+					const item = find(items, id);
+					const target = find(items, targetId);
+					if (item && target) onMove({ item, target, position });
+				}}
+			>
+				{children}
+			</TreeDrag>
+		</Suspense>
+	);
+}
+
+/** Outlines the folder that something is about to drop into. */
+const DROP =
+	"data-drop-target:bg-secondary_hover data-drop-target:shadow-[inset_0_0_0_2px_var(--border-brand)]";
+
+function Handle({ name }: { name: string }) {
+	const m = useMessages();
+	return (
+		<AriaButton
+			slot="drag"
+			aria-label={m.moveItem(name)}
+			className="inline-flex flex-none cursor-grab touch-none rounded-sm border-0 bg-transparent p-0 opacity-0 outline-none group-data-hovered:opacity-100 data-focus-visible:opacity-100 data-focus-visible:shadow-focus-ring pointer-coarse:opacity-100"
+		>
+			<DotsGrid size={16} />
+		</AriaButton>
+	);
+}
+
+const nameOf = (item: TreeItem) => item.textValue ?? (typeof item.label === "string" ? item.label : item.id);
+
 /**
  * Árbol de carpetas y archivos desplegable, con guías de nivel.
  * Clic, Enter o espacio eligen el elemento y abren o cierran la carpeta; las flechas mueven el foco sin elegir (→ ← abren y cierran).
@@ -97,6 +158,7 @@ function ClassicTreeView({
 	defaultSelected,
 	selected,
 	onSelect,
+	onMove,
 	size = "sm",
 	className,
 	...rest
@@ -119,17 +181,17 @@ function ClassicTreeView({
 		onSelect?.(item);
 	};
 
-	const render = (list: TreeItem[]): ReactNode =>
+	const render = (list: TreeItem[], movable: boolean): ReactNode =>
 		list.map((item) => {
 			const kids = !!item.children?.length;
 			return (
 				<AriaTreeItem
 					key={item.id}
 					id={item.id}
-					textValue={item.textValue ?? (typeof item.label === "string" ? item.label : item.id)}
+					textValue={nameOf(item)}
 					onPress={() => choose(item.id, true)}
 					style={({ level }) => ({ paddingLeft: 8 + (level - 1) * step })}
-					className={md ? ROW_MD : ROW_SM}
+					className={cx(md ? ROW_MD : ROW_SM, movable && DROP)}
 				>
 					<TreeItemContent>
 						{({ level, isExpanded }) => (
@@ -151,17 +213,18 @@ function ClassicTreeView({
 										<DynIcon icon={isExpanded ? ChevronDown : ChevronRight} size={16} />
 									) : null}
 								</span>
-								{iconSlot(item.icon ?? (kids ? Folder : File04), md ? 20 : 16)}
+								{iconSlot(item.icon ?? (item.children ? Folder : File04), md ? 20 : 16)}
 								<span className="min-w-0 flex-1 truncate">{item.label}</span>
 								{item.meta != null ? (
 									<span className="text-xs font-medium text-quaternary group-data-selected:text-tertiary">
 										{item.meta}
 									</span>
 								) : null}
+								{movable ? <Handle name={nameOf(item)} /> : null}
 							</>
 						)}
 					</TreeItemContent>
-					{kids ? render(item.children as TreeItem[]) : null}
+					{kids ? render(item.children as TreeItem[], movable) : null}
 				</AriaTreeItem>
 			);
 		});
@@ -169,20 +232,25 @@ function ClassicTreeView({
 	// Un solo elemento raíz: React Aria deja junto al árbol una plantilla y marcadores ocultos
 	return (
 		<div className={cx(md ? "max-w-[320px]" : "max-w-[280px]", className)}>
-			<Tree
-				aria-label={rest["aria-label"]}
-				selectionMode="single"
-				selectionBehavior="toggle"
-				disallowEmptySelection
-				selectedKeys={current ? [current] : []}
-				// La selección la llevan los clics y Enter o espacio (onPress de cada fila); React Aria solo la pinta
-				onSelectionChange={() => {}}
-				expandedKeys={expanded}
-				onExpandedChange={setExpanded}
-				className="flex flex-col gap-0.5 font-body outline-none"
-			>
-				{render(items)}
-			</Tree>
+			<Movable items={items} onMove={onMove}>
+				{(hooks) => (
+					<Tree
+						dragAndDropHooks={hooks}
+						aria-label={rest["aria-label"]}
+						selectionMode="single"
+						selectionBehavior="toggle"
+						disallowEmptySelection
+						selectedKeys={current ? [current] : []}
+						// La selección la llevan los clics y Enter o espacio (onPress de cada fila); React Aria solo la pinta
+						onSelectionChange={() => {}}
+						expandedKeys={expanded}
+						onExpandedChange={setExpanded}
+						className="flex flex-col gap-0.5 font-body outline-none"
+					>
+						{render(items, !!hooks)}
+					</Tree>
+				)}
+			</Movable>
 		</div>
 	);
 }
@@ -194,6 +262,7 @@ function AdvancedTreeView({
 	checked: checkedProp,
 	defaultChecked = [],
 	onCheckedChange,
+	onMove,
 	className,
 	...rest
 }: TreeViewProps) {
@@ -230,7 +299,7 @@ function AdvancedTreeView({
 		setChecked(turnOn ? [...new Set([...checked, ...l])] : checked.filter((id) => !l.includes(id)));
 	};
 
-	const render = (list: TreeItem[], parentLast: boolean[] = []): ReactNode =>
+	const render = (list: TreeItem[], movable: boolean, parentLast: boolean[] = []): ReactNode =>
 		list.map((item, idx) => {
 			const kids = !!item.children?.length;
 			const state = stateOf(item);
@@ -239,11 +308,12 @@ function AdvancedTreeView({
 				<AriaTreeItem
 					key={item.id}
 					id={item.id}
-					textValue={item.textValue ?? (typeof item.label === "string" ? item.label : item.id)}
+					textValue={nameOf(item)}
 					style={({ level }) => ({ paddingLeft: 8 + (level - 1) * step })}
 					className={cx(
 						"group relative flex cursor-pointer items-center gap-2 rounded-md pr-2 font-medium text-secondary outline-none data-focus-visible:shadow-focus-ring data-hovered:bg-primary_hover [&_svg]:text-fg-quaternary",
 						state !== false && "bg-secondary_hover",
+						movable && DROP,
 						md ? "py-2 text-md" : "py-1.5 text-sm",
 					)}
 				>
@@ -305,44 +375,41 @@ function AdvancedTreeView({
 										</span>
 									)}
 								</AriaCheckbox>
-								{iconSlot(item.icon ?? (kids ? Folder : File04), md ? 20 : 16)}
+								{iconSlot(item.icon ?? (item.children ? Folder : File04), md ? 20 : 16)}
 								<span className="min-w-0 flex-1 truncate">{item.label}</span>
 								{item.meta != null ? (
 									<span className="text-xs font-medium text-quaternary group-data-selected:text-tertiary">
 										{item.meta}
 									</span>
 								) : null}
-								<span
-									aria-hidden="true"
-									className={cx(
-										"flex flex-none opacity-0 group-data-hovered:opacity-100",
-										state !== false && "opacity-100",
-									)}
-								>
-									<DotsGrid size={16} />
-								</span>
+								{movable ? <Handle name={nameOf(item)} /> : null}
 							</>
 						)}
 					</TreeItemContent>
-					{kids ? render(item.children as TreeItem[], [...parentLast, last]) : null}
+					{kids ? render(item.children as TreeItem[], movable, [...parentLast, last]) : null}
 				</AriaTreeItem>
 			);
 		});
 
 	return (
 		<div className={cx(md ? "max-w-[360px]" : "max-w-[320px]", className)}>
-			<Tree
-				aria-label={rest["aria-label"]}
-				selectionMode="multiple"
-				selectionBehavior="toggle"
-				selectedKeys={selectedKeys}
-				onSelectionChange={onSelectionChange}
-				expandedKeys={expanded}
-				onExpandedChange={setExpanded}
-				className="flex flex-col gap-0.5 font-body outline-none"
-			>
-				{render(items)}
-			</Tree>
+			<Movable items={items} onMove={onMove}>
+				{(hooks) => (
+					<Tree
+						dragAndDropHooks={hooks}
+						aria-label={rest["aria-label"]}
+						selectionMode="multiple"
+						selectionBehavior="toggle"
+						selectedKeys={selectedKeys}
+						onSelectionChange={onSelectionChange}
+						expandedKeys={expanded}
+						onExpandedChange={setExpanded}
+						className="flex flex-col gap-0.5 font-body outline-none"
+					>
+						{render(items, !!hooks)}
+					</Tree>
+				)}
+			</Movable>
 		</div>
 	);
 }

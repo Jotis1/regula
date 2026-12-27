@@ -29,6 +29,42 @@ describe("ToggleButton", () => {
 		expect(onChange.mock.calls).toEqual([[true], [false]]);
 	});
 
+	it("with fill, the icon takes the colour and the grey background goes away", () => {
+		const { rerender } = render(
+			<ToggleButton iconOnly={Bold01} label="Me gusta" fill="red" defaultSelected />,
+		);
+		const button = screen.getByRole("button", { name: "Me gusta", pressed: true });
+		expect(button.className).toContain("aria-pressed:[&_svg]:text-fg-error-primary");
+		expect(button.className).not.toContain("aria-pressed:bg-secondary_hover");
+		// An icon alone loses its box; with a counter it keeps it
+		expect(button.className).toContain("bg-transparent");
+		rerender(
+			<ToggleButton iconLeading={Bold01} label="Me gusta" fill="red">
+				128
+			</ToggleButton>,
+		);
+		expect(screen.getByRole("button").className).not.toContain("bg-transparent");
+	});
+
+	it("the icon moves only when someone turns it on", async () => {
+		const animate = vi.fn();
+		SVGElement.prototype.animate = animate;
+		render(
+			<>
+				<ToggleButton iconOnly={Bold01} label="Me gusta" fill="red" defaultSelected />
+				<ToggleButton iconOnly={Bold01} label="Negrita" />
+			</>,
+		);
+		expect(animate).not.toHaveBeenCalled();
+		const like = screen.getByRole("button", { name: "Me gusta" });
+		await userEvent.click(like);
+		expect(animate).not.toHaveBeenCalled();
+		await userEvent.click(like);
+		expect(animate).toHaveBeenCalledTimes(1);
+		await userEvent.click(screen.getByRole("button", { name: "Negrita" }));
+		expect(animate).toHaveBeenCalledTimes(1);
+	});
+
 	it("with selected, the parent decides; disabled, it does nothing", async () => {
 		const onChange = vi.fn();
 		const { rerender } = render(

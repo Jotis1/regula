@@ -103,6 +103,7 @@ describe("catálogo de secciones", () => {
 		expect(sectionOf("/components/channel-banner")).toBe("components");
 		expect(sectionOf("/icons/")).toBe("icons");
 		expect(sectionOf("/changelog/")).toBe("start");
+		expect(sectionOf("/changelog/0.x/")).toBe("start");
 	});
 
 	it("slugOf reproduce el de la navegación del diseño", () => {

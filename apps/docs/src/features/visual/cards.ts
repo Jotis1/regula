@@ -38,7 +38,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	PhoneMockup: 660,
 	Button: 220,
 	ButtonGroup: 304,
-	ToggleButton: 124,
+	ToggleButton: 184,
 	CalendarView: 4500,
 	CamFrame: 330,
 	CardHeader: 120,

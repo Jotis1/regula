@@ -23,6 +23,8 @@ interface CreditCardSummary {
 export const es = {
 	locale: LOCALE,
 	close: "Cerrar",
+	/** Handle of a tree row. */
+	moveItem: (name: string) => `Mover ${name}`,
 	remove: "Quitar",
 	online: "En línea",
 	offline: "Desconectado",

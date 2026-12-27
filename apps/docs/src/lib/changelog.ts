@@ -110,6 +110,24 @@ export function mergeChangelogs(markdowns: string[]): ChangelogVersion[] {
 		.sort((a, b) => newestFirst(a.version, b.version));
 }
 
+/** Everything published under one major version, on its own page. */
+export interface MajorChangelog {
+	/** `0.x`. */
+	label: string;
+	path: string;
+	versions: ChangelogVersion[];
+}
+
+/** One page per major version, the newest first: that one lives in `/changelog/`. A beta goes with its major version. */
+export function byMajor(versions: ChangelogVersion[]): MajorChangelog[] {
+	const majors = Map.groupBy(versions, (v) => `${v.version.split(".")[0]}.x`);
+	return [...majors].map(([label, list], i) => ({
+		label,
+		path: i === 0 ? "/changelog/" : `/changelog/${label}/`,
+		versions: list,
+	}));
+}
+
 /** The name a package had on npm in a version: `assets` was called `icons` until 0.7.0. */
 export const npmName = (pkg: string, version: string): string =>
 	pkg === "@jotis-me/assets" && newestFirst(version, "0.8.0") > 0 ? "@jotis-me/icons" : pkg;

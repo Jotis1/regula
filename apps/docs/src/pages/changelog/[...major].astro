@@ -1,27 +1,55 @@
 ---
-// Historial de cambios (design §10): las versiones salen de los CHANGELOG.md de los paquetes en el build. Con los tres
+// Historial de cambios (design §10), una página por versión mayor: la última en `/changelog/` y las demás en
+// `/changelog/0.x/`. Las versiones salen de los CHANGELOG.md de los paquetes en el build. Con los tres
 // paquetes en `fixed` comparten versión, así que cada una aparece una vez. Sin versiones publicadas, un estado vacío.
 import { Button, EmptyState, PageHeader } from "@jotis-me/react";
 import { Clock } from "@untitledui/icons";
-import ChangeList from "../components/ChangeList.astro";
-import ChangeTable from "../components/ChangeTable.astro";
-import Base from "../layouts/Base.astro";
+import ChangeList from "../../components/ChangeList.astro";
+import ChangeTable from "../../components/ChangeTable.astro";
+import { MajorPicker } from "../../components/MajorPicker";
+import PageToc from "../../components/PageToc.astro";
+import Base from "../../layouts/Base.astro";
 import {
+	byMajor,
 	type ChangeKind,
 	changeBlocks,
 	changeHtml,
+	type MajorChangelog,
 	mergeChangelogs,
 	npmName,
 	npmUrl,
-} from "../lib/changelog";
+} from "../../lib/changelog";
 
-// Fuera del grafo de la web si no existen: `glob` devuelve `{}` y la página enseña el estado vacío
-const files = import.meta.glob<string>("../../../../packages/*/CHANGELOG.md", {
-	query: "?raw",
-	import: "default",
-	eager: true,
-});
-const versions = mergeChangelogs(Object.values(files));
+export function getStaticPaths() {
+	// Fuera del grafo de la web si no existen: `glob` devuelve `{}` y la página enseña el estado vacío
+	const files = import.meta.glob<string>("../../../../../packages/*/CHANGELOG.md", {
+		query: "?raw",
+		import: "default",
+		eager: true,
+	});
+	const majors = byMajor(mergeChangelogs(Object.values(files)));
+	const pages: (MajorChangelog | undefined)[] = majors.length ? majors : [undefined];
+	return pages.map((page, i) => ({
+		params: { major: i === 0 ? undefined : page?.label },
+		props: { page, majors },
+	}));
+}
+
+interface Props {
+	page: MajorChangelog | undefined;
+	majors: MajorChangelog[];
+}
+const { page, majors } = Astro.props;
+const versions = page?.versions ?? [];
+const older = page && page !== majors[0];
+const title = older ? `Historial de cambios ${page.label}` : "Historial de cambios";
+const crumbs = [
+	{ label: "Empezar", href: "/" },
+	older ? { label: "Historial de cambios", href: "/changelog/" } : { label: title },
+	...(older ? [{ label: page.label }] : []),
+];
+// Where an old link to a version goes when that version is no longer on this page
+const moved = Object.fromEntries(majors.map((m) => [m.label, m.path]));
 
 const KINDS: Record<ChangeKind, string> = {
 	major: "Cambios que rompen",
@@ -34,17 +62,21 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 ---
 
 <Base
-	title="Historial de cambios"
+	title={title}
 	description="Qué ha cambiado en cada versión de @jotis-me/react, @jotis-me/tokens y @jotis-me/assets."
 >
 	<div class="flex flex-col gap-10">
-		<PageHeader title="Historial de cambios" breadcrumbs={[{ label: "Empezar", href: "/" }, { label: "Historial de cambios" }]} divider={false}>
+		<PageHeader title={title} breadcrumbs={crumbs} divider={false}>
 			<Fragment slot="description">
 				Qué ha cambiado en cada versión. Los tres paquetes (<code class="font-mono">@jotis-me/react</code>,
 				<code class="font-mono">tokens</code> e <code class="font-mono">assets</code>) comparten número de versión.
 			</Fragment>
 		</PageHeader>
-	<article class="flex max-w-paragraph flex-col gap-14">
+	{majors.length > 1 && (
+		<MajorPicker client:load majors={majors.map(({ label, path }) => ({ label, path }))} current={page?.label ?? ""} />
+	)}
+	<div class="flex items-start gap-16" data-majors={JSON.stringify(moved)}>
+	<article class="flex min-w-0 max-w-paragraph flex-1 flex-col gap-14">
 		{
 			versions.length === 0 ? (
 				<EmptyState
@@ -95,5 +127,19 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 			)
 		}
 	</article>
+	<PageToc items={versions.map((v) => ({ slug: `v${v.version}`, text: v.version }))} />
+	</div>
 	</div>
 </Base>
+
+<script>
+	import { initToc } from "../../lib/toc";
+
+	// Links written before the split point to `/changelog/#v0.21.0`, and what follows the `#` never reaches the server
+	const [, major] = location.hash.match(/^#v(\d+)\./) ?? [];
+	const majors = document.querySelector<HTMLElement>("[data-majors]")?.dataset.majors;
+	const path = major && majors && JSON.parse(majors)[`${major}.x`];
+	if (path && path !== location.pathname) location.replace(path + location.hash);
+
+	initToc();
+</script>

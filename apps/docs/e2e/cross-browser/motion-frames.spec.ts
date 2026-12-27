@@ -320,17 +320,9 @@ test("floating panels: upwards, they come out going up", async ({ page }) => {
 });
 
 test("select: a long list with its choice far down opens in place and stays open", async ({ page }) => {
-	await page.goto("/components/button/");
-	const control = page.locator('[data-playground-controls] [data-prop="iconLeading"]');
-	const button = control.locator('button:not([aria-label^="Restablecer"])');
-	await page.waitForFunction(() =>
-		window.islandReady(document.querySelector('[data-playground-controls] [data-prop="iconLeading"]')),
-	);
-	await control.evaluate((el) => {
-		const group = el.closest("details");
-		if (group) group.open = true;
-	});
-	await settled(button);
+	await open(page);
+	const control = page.locator('[data-case="long-list"]');
+	const button = control.getByRole("button");
 	await control.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
 	await settled(button);
 	const press = async (el: Locator) => {
@@ -338,7 +330,7 @@ test("select: a long list with its choice far down opens in place and stays open
 		await page.mouse.click(x, y);
 	};
 	await press(button);
-	const choice = page.getByRole("option", { name: "Plus", exact: true });
+	const choice = page.getByRole("option", { name: "Ciudad 60", exact: true });
 	await choice.evaluate((el) => el.scrollIntoView({ block: "nearest" }));
 	await settled(choice);
 	await choice.click();

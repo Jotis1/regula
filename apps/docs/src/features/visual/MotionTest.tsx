@@ -42,6 +42,7 @@ const TABS = [
 ];
 const LONG = "Una respuesta con bastante texto para ocupar varias líneas. ".repeat(8);
 const EUR = { style: "currency", currency: "EUR" } as const;
+const CITIES = Array.from({ length: 90 }, (_, i) => `Ciudad ${i + 1}`);
 const OPTIONS = ["Enero", "Febrero", "Marzo"].map((label) => ({ label, value: label }));
 
 const Case = ({ id, children }: { id: string; children: ReactNode }) => (
@@ -305,6 +306,9 @@ export function MotionTest() {
 							</Tooltip>
 						))}
 					</div>
+				</Case>
+				<Case id="long-list">
+					<Select label="Ciudad" searchable options={CITIES} />
 				</Case>
 				<Data />
 				<Toasts />

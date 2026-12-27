@@ -25,8 +25,10 @@ import {
 	SidebarNav,
 	SkipLink,
 	Tabs,
+	type TreeItem,
 	TreeView,
 } from "@jotis-me/react";
+import { FileIcon } from "@untitledui/file-icons";
 import {
 	ArrowLeft,
 	ArrowRight,
@@ -44,7 +46,6 @@ import {
 	LogOut01,
 	Monitor01,
 	Moon01,
-	Paperclip,
 	Plus,
 	RefreshCw01,
 	SearchLg,
@@ -57,6 +58,7 @@ import {
 	Users01,
 } from "@untitledui/icons";
 import { useState } from "react";
+import { moveItem } from "../../../lib/move-item";
 import { stack } from "./actions";
 
 const sections = [
@@ -536,14 +538,15 @@ const equipo = [
 		id: "proy",
 		label: "Proyectos",
 		children: [
-			{ id: "brief", label: "Brief.pdf" },
-			{ id: "zip", label: "recursos.zip", icon: Paperclip },
+			{ id: "brief", label: "Brief.pdf", icon: <FileIcon type="pdf" size={24} /> },
+			{ id: "zip", label: "recursos.zip", icon: <FileIcon type="zip" size={24} /> },
 		],
 	},
 	{ id: "ajustes", label: "Ajustes", children: [{ id: "aj1", label: "Cuenta" }] },
 ];
 
 export function TreeViewExample() {
+	const [items, setItems] = useState<TreeItem[]>(equipo);
 	return (
 		<div className="flex flex-wrap items-start gap-10">
 			<TreeView
@@ -577,7 +580,8 @@ export function TreeViewExample() {
 				type="advanced"
 				defaultOpen={["org", "dis", "proy"]}
 				defaultChecked={["sienna", "ammar", "caitlyn", "zip"]}
-				items={equipo}
+				items={items}
+				onMove={(move) => setItems((current) => moveItem(current, move))}
 			/>
 		</div>
 	);

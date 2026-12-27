@@ -279,6 +279,9 @@ export function Input({
 								// La fecha y la hora van en el color del texto, y el calendario nativo lo pinta el botón de delante
 								dateTime &&
 									"[&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-datetime-edit]:text-primary",
+								// A secret: mono, and its dots apart. The placeholder keeps the font of any other field
+								type === "password" && "not-placeholder-shown:font-mono",
+								nativeType === "password" && "not-placeholder-shown:tracking-[0.2em]",
 							)
 				}
 			/>

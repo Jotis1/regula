@@ -354,3 +354,26 @@ rules:
           review: >-
               Por cada campo nuevo, pensar en el error más probable y comprobar que el campo lo evita o lo pregunta antes de
               enviar.
+
+    - id: CMP-017
+      title: Un secreto va en su campo, tapado
+      level: must
+      appliesTo: all
+      statement: >-
+          Una contraseña, una clave o un token va en un `Input` con `type="password"`: los puntos, separados y en mono, los
+          pone él. Si ya existe y no se edita, lleva `readOnly` y un `trailingButton` para copiarlo sin enseñarlo. Si la
+          pantalla se puede ver en un directo, también `revealable={false}`. No se escriben puntos ni asteriscos a mano, ni
+          se difumina el texto.
+      rationale: >-
+          Unos puntos escritos a mano parecen la clave, pero al copiarlos no sirven. Y cada app los pinta de una forma. El
+          campo ya los tapa, los copia bien y se lee igual en todas.
+      examples:
+          good:
+              - caption: "La clave tapada, con los puntos separados. Se copia sin enseñarla."
+                visual: secret-field
+          bad:
+              - caption: "Los puntos son texto: van juntos, y copiarlos no copia la clave."
+                visual: secret-typed-dots
+      verification:
+          kind: review
+          review: Buscar «••» y «***» en el código, y comprobar que cada secreto va en un `Input` con `type="password"`.

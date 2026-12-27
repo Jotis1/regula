@@ -537,7 +537,7 @@ export {
 	type TransparencyGridProps,
 	type TransparencyGridSize,
 } from "./components/TransparencyGrid.js";
-export { type TreeItem, TreeView, type TreeViewProps } from "./components/TreeView.js";
+export { type TreeItem, type TreeMove, TreeView, type TreeViewProps } from "./components/TreeView.js";
 export {
 	VerificationCodeInput,
 	type VerificationCodeInputProps,

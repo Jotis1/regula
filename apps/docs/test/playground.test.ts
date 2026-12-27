@@ -167,6 +167,22 @@ describe("playground", () => {
 		]);
 	});
 
+	it("a choice without default starts empty, unless the component needs it", () => {
+		const row = { name: "fill", type: '"red" - "amber"', description: "" };
+		const start = (required: boolean) => {
+			const controls = controlsOf([{ ...row, required }]);
+			return initialState({ start: {}, controls }).fill;
+		};
+		expect(start(false)).toBeUndefined();
+		expect(start(true)).toBe("red");
+	});
+
+	it("a start value with decimals sets the step, so the field does not round it", () => {
+		const rows: PropRow[] = [{ name: "value", type: "number", required: true, description: "" }];
+		expect(controlsOf(rows, {}, { value: 4.5 })).toEqual([{ kind: "number", prop: "value", step: 0.1 }]);
+		expect(controlsOf(rows, {}, { value: 4 })).toEqual([{ kind: "number", prop: "value" }]);
+	});
+
 	it("un ajuste hidden quita el control y uno de content lo crea aunque el tipo no dé selector", () => {
 		const rows: PropRow[] = [
 			{ name: "size", type: '"sm" - "md"', required: false, description: "" },

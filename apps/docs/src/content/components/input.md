@@ -18,7 +18,9 @@ astroNote: "Sin directiva funciona como campo nativo dentro de un `<form>`, tamb
 
 **Archivo.** `type="file"` pinta el nombre del archivo (o «Ningún archivo seleccionado», `noFileLabel`) y el botón «Elegir archivo» (`chooseFileLabel`) pegado a la derecha. El campo nativo va oculto pero enfocable: con el teclado se abre con Espacio o Enter; el botón es para el ratón y no entra en el orden de Tab. Con `multiple`, los nombres van separados por comas.
 
-**Contraseña.** Con `type="password"` aparece detrás un botón con el ojo para mostrar u ocultar lo escrito («Mostrar contraseña» / «Ocultar contraseña», con `aria-pressed`). Cambia los textos con `revealLabels={{ show, hide }}` y quítalo con `revealable={false}`. Al pulsarlo, el texto no se pierde y el foco se queda en el botón.
+**Contraseña.** Con `type="password"` aparece detrás un botón con el ojo para mostrar u ocultar lo escrito («Mostrar contraseña» / «Ocultar contraseña», con `aria-pressed`). Cambia los textos con `revealLabels={{ show, hide }}` y quítalo con `revealable={false}`. Al pulsarlo, el texto no se pierde y el foco se queda en el botón. Lo escrito va en Geist Mono, y tapado, con los puntos separados.
+
+**Clave que se copia.** Una clave o un token que ya existe va con `type="password"`, `readOnly` y un `trailingButton` que copie su valor con `useCopy`. Con `revealable={false}` no hay ojo, para una pantalla que se puede ver en un directo. No escribas los puntos a mano ni difumines el texto ([CMP-017](/standards/components/#cmp-017)).
 
 **Estados.** Reposo: borde `border-primary` + `shadow-xs`. Foco: borde de 2px `border-brand`. Error: borde `border-error_subtle`, en foco `border-error`, icono de alerta y mensaje en `text-error-primary`. Deshabilitado: 50% de opacidad.
 

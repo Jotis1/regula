@@ -23,7 +23,8 @@ export interface ContentOption {
 }
 
 export type Control =
-	| { kind: "choice"; prop: string; values: string[]; default?: string; coerce?: boolean }
+	/** `optional`: without a value the component does something else, so it starts empty and can be emptied again. */
+	| { kind: "choice"; prop: string; values: string[]; default?: string; coerce?: boolean; optional?: true }
 	| { kind: "toggle"; prop: string; default: boolean }
 	| { kind: "number"; prop: string; min?: number; max?: number; step?: number; default?: number }
 	/** `required`: the component needs the prop, so the panel does not offer to remove it. */
@@ -265,6 +266,10 @@ export function controlsOf(
 	for (const row of rows) {
 		const tweak = tweaks[row.name];
 		const required = row.required ? { required: true as const } : {};
+		const optional =
+			!row.required && row.defaultValue === undefined && startProps[row.name] === undefined
+				? { optional: true as const }
+				: {};
 		// Un ajuste de contenido o de selector gana a la exclusión: lo controlado de un componente puede ofrecer valores
 		// preparados, y una prop excluida por su nombre puede ser otra cosa (`state` en StreamPoll es el de la votación)
 		const declared = tweak?.kind === "content" || tweak?.kind === "choice";
@@ -296,6 +301,7 @@ export function controlsOf(
 				values: tweak.values,
 				...(tweak.coerce ? { coerce: true } : {}),
 				...(d === undefined ? {} : { default: d }),
+				...optional,
 			});
 			continue;
 		}
@@ -317,9 +323,12 @@ export function controlsOf(
 		if (row.type === "number" || row.type === "string | number") {
 			const range = tweak?.kind === "number" ? tweak : {};
 			const num = def === undefined || Number.isNaN(Number(def)) ? undefined : Number(def);
+			// The field rounds to its step: a start value of 4.5 needs steps of 0.1
+			const decimals = String(startProps[row.name] ?? "").match(/^-?\d+\.(\d+)$/)?.[1]?.length;
 			controls.push({
 				kind: "number",
 				prop: row.name,
+				...(decimals ? { step: Number((10 ** -decimals).toFixed(decimals)) } : {}),
 				...range,
 				...(num === undefined ? {} : { default: num }),
 			});
@@ -338,13 +347,14 @@ export function controlsOf(
 				prop: row.name,
 				values: parts.map(unquote),
 				default: def,
+				...optional,
 				...(parts.some((p) => !p.startsWith('"')) ? { coerce: true } : {}),
 			});
 	}
 	return controls;
 }
 
-/** El valor con el que empieza cada control: el del punto de partida, su valor por defecto o el primero. */
+/** El valor con el que empieza cada control: el del punto de partida, su valor por defecto, ninguno si puede, o el primero. */
 export function initialState(pg: Pick<Playground, "start" | "controls">): State {
 	const state: State = {};
 	for (const c of pg.controls) {
@@ -354,7 +364,8 @@ export function initialState(pg: Pick<Playground, "start" | "controls">): State 
 				state[c.prop] = typeof given === "boolean" ? given : c.default;
 				break;
 			case "choice":
-				state[c.prop] = typeof given === "string" ? given : (c.default ?? (c.values[0] as string));
+				state[c.prop] =
+					typeof given === "string" ? given : (c.default ?? (c.optional ? undefined : c.values[0]));
 				break;
 			case "number":
 				state[c.prop] = typeof given === "number" ? given : c.default;
@@ -477,6 +488,9 @@ const attr = (prop: string, value: unknown, code?: string) => {
 
 const REACT = "@jotis-me/react";
 const UNTITLED = "@untitledui/icons";
+const LOGOS = "@jotis-me/assets/logos";
+/** The component of a logo: `SocialYoutubeLogo`, `IntegrationFigmaLogoGray`. */
+export const LOGO_NAME = /^(App|Integration|Social|Store)[A-Z0-9]\w*Logo(Gray)?$/;
 
 /** Los imports del código: el componente, los iconos y lo que piden las opciones de contenido elegidas, por módulo. */
 export function importsOf(
@@ -487,8 +501,9 @@ export function importsOf(
 	// Los iconos que se pintan, en una prop de icono o dentro de un objeto o una lista
 	for (const [prop, value] of Object.entries(propsFor(pg, state)))
 		for (const name of iconNamesIn(prop, value)) {
-			const set = out[UNTITLED] ?? new Set<string>();
-			out[UNTITLED] = set;
+			const module = LOGO_NAME.test(name) ? LOGOS : UNTITLED;
+			const set = out[module] ?? new Set<string>();
+			out[module] = set;
 			set.add(name);
 		}
 	for (const c of pg.controls) {

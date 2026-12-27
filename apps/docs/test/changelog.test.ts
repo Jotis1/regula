@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	byMajor,
 	changeBlocks,
 	changeHtml,
 	isBreaking,
@@ -7,6 +8,34 @@ import {
 	npmUrl,
 	parseChangelog,
 } from "../src/lib/changelog";
+import { changesJson } from "../src/lib/changes-json";
+
+describe("one page per major version", () => {
+	const pages = (...list: string[]) =>
+		byMajor(list.map((version) => ({ version, pkgs: [], entries: [] }))).map((m) => [
+			m.path,
+			m.versions.map((v) => v.version),
+		]);
+
+	it("with a single major version, everything stays in /changelog/", () => {
+		expect(pages("0.21.0", "0.20.0")).toEqual([["/changelog/", ["0.21.0", "0.20.0"]]]);
+	});
+
+	it("a beta goes with its major version, and the older ones move to their own page", () => {
+		expect(pages("1.0.0-beta.1", "0.30.0", "0.4.0")).toEqual([
+			["/changelog/", ["1.0.0-beta.1"]],
+			["/changelog/0.x/", ["0.30.0", "0.4.0"]],
+		]);
+	});
+
+	it("the JSON sends each version to its page", () => {
+		const versions = ["1.0.0", "0.30.0"].map((version) => ({ version, pkgs: [], entries: [] }));
+		expect(changesJson(versions, "1.0.0", "https://regula.test").versions.map((v) => v.url)).toEqual([
+			"https://regula.test/changelog/#v1.0.0",
+			"https://regula.test/changelog/0.x/#v0.30.0",
+		]);
+	});
+});
 
 // CHANGELOG de ejemplo con el formato de Changesets
 const react = `# @jotis-me/react

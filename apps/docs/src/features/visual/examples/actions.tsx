@@ -6,12 +6,14 @@ import {
 	AlignLeft,
 	ArrowRight,
 	Bold01,
+	Bookmark,
 	Clock,
 	Copy01,
 	DotsVertical,
 	Download01,
 	Edit02,
 	Grid01,
+	Heart,
 	Italic01,
 	Plus,
 	Star01,
@@ -188,6 +190,24 @@ export function ToggleButtonExample() {
 					</ToggleButton>
 				</div>
 			))}
+			<div className={row}>
+				<ToggleButton fill="red" iconOnly={Heart} label="Me gusta" />
+				<ToggleButton fill="red" iconOnly={Heart} label="Me gusta" defaultSelected />
+				<ToggleButton fill="amber" iconOnly={Star01} label="Favorito" defaultSelected />
+				<ToggleButton fill="brand" iconOnly={Bookmark} label="Guardar" defaultSelected />
+				<ToggleButton
+					fill="red"
+					hierarchy="tertiary"
+					iconLeading={Heart}
+					label="Me gusta, 128"
+					defaultSelected
+				>
+					128
+				</ToggleButton>
+				<ToggleButton fill="amber" iconLeading={Star01} defaultSelected>
+					Favorito
+				</ToggleButton>
+			</div>
 		</div>
 	);
 }

@@ -8,7 +8,7 @@ En la página de un componente, el selector de icono ofrece 82 iconos: los que u
 
 - El selector de icono ofrece todos los iconos, y los logos de `@jotis-me/assets`, entre ellos los de redes sociales.
 - Lo que falta se carga al abrir el selector, no con la página.
-- La lista se filtra al escribir y dice de qué grupo es cada resultado.
+- Es un panel con buscador y una rejilla de iconos, que se filtra al escribir.
 - El código que se copia lleva el import que toca, también con un logo.
 
 ## Capabilities

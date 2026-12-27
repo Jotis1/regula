@@ -205,6 +205,15 @@ describe("Input: texto delante, desplegables y contraseña", () => {
 		expect(input.type).toBe("password");
 	});
 
+	it("a secret goes in mono, with its dots apart only while hidden", async () => {
+		render(<Input label="Clave" type="password" defaultValue="abc" />);
+		const input = screen.getByLabelText("Clave");
+		expect(input.className).toMatch(/font-mono.*tracking-/);
+		await userEvent.click(screen.getByRole("button", { name: "Mostrar contraseña" }));
+		expect(input.className).toContain("font-mono");
+		expect(input.className).not.toContain("tracking-");
+	});
+
 	it("contraseña: nombres sustituibles y sin botón con revealable={false}", () => {
 		const { rerender } = render(
 			<Input label="Clave" type="password" revealLabels={{ show: "Ver", hide: "Tapar" }} />,
