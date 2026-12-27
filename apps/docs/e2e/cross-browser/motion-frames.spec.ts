@@ -314,6 +314,12 @@ test("floating panels: upwards, they come out going up", async ({ page }) => {
 	await trigger.evaluate((el) =>
 		scrollTo(0, scrollY + el.getBoundingClientRect().bottom - innerHeight + 4),
 	);
+	// Slowed down: on a slow machine it can end before the recorder reads where it came from
+	await page.evaluate(() => {
+		const slow = new CSSStyleSheet();
+		slow.replaceSync("[data-trigger] { transition-duration: 5s !important }");
+		document.adoptedStyleSheets = [...document.adoptedStyleSheets, slow];
+	});
 	const rec = await record(page, "[data-trigger]", () => trigger.click());
 	await expect(page.locator("[data-trigger]")).toHaveAttribute("data-placement", "top");
 	expect(rec[0]?.ran).toContain("translate 0px 4px");
