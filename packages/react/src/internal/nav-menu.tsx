@@ -1,4 +1,4 @@
-// Plantillas de los menús de MarketingNav (design: «paneles con plantillas exportadas»). Se exportan juntas en el
+// Plantillas de los menús de HeaderNav (design: «paneles con plantillas exportadas»). Se exportan juntas en el
 // objeto `NavMenu` (`NavMenu.Item`, `NavMenu.Section`, `NavMenu.Card`), como `SidebarCards`.
 import type { ReactNode } from "react";
 import { cx } from "./cx.js";
@@ -23,7 +23,7 @@ export interface NavMenuItemProps {
 }
 
 /**
- * Elemento de un menú de `MarketingNav` (Figma `_Nav menu item`): icono, título y descripción, o solo el título como
+ * Elemento de un menú de `HeaderNav` (Figma `_Nav menu item`): icono, título y descripción, o solo el título como
  * enlace corto. Es un enlace con el fondo `bg-primary_hover` al pasar.
  */
 export function NavMenuItem({
@@ -116,7 +116,7 @@ export interface NavMenuCardProps {
 }
 
 /**
- * Tarjeta de un menú de `MarketingNav` (Figma `_Nav menu card`): una novedad, una entrada del blog o un vídeo, con su
+ * Tarjeta de un menú de `HeaderNav` (Figma `_Nav menu card`): una novedad, una entrada del blog o un vídeo, con su
  * imagen. Con `href`, el título es el enlace.
  */
 export function NavMenuCard({
@@ -168,5 +168,5 @@ export function NavMenuCard({
 	);
 }
 
-/** Las plantillas de los menús de `MarketingNav`. */
+/** Las plantillas de los menús de `HeaderNav`. */
 export const NavMenu = { Item: NavMenuItem, Section: NavMenuSection, Card: NavMenuCard };

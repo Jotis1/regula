@@ -15,6 +15,7 @@ export interface LayerProps {
 	onClose?: () => void;
 	/** Clases del fondo, además de las comunes (colocación del panel). */
 	overlayClassName: string;
+	overlayStyle?: CSSProperties;
 	panelClassName: string;
 	panelStyle?: CSSProperties;
 	/** De dónde entra el panel y hacia dónde sale. */
@@ -36,10 +37,18 @@ const FROM = {
 	quick: `group-data-entering/layer:scale-97 group-data-exiting/layer:scale-97 motion-safe:transition-[scale] ${TIMING} motion-safe:duration-160`,
 	right: `group-data-entering/layer:translate-x-full group-data-exiting/layer:translate-x-full motion-safe:transition-[translate] ${TIMING}`,
 	left: `group-data-entering/layer:-translate-x-full group-data-exiting/layer:-translate-x-full motion-safe:transition-[translate] ${TIMING}`,
+	// The mobile menu unfolds the whole layer: see `UNFOLD`
+	menu: "",
 	bottom: `group-data-entering/layer:translate-y-full group-data-exiting/layer:translate-y-full motion-safe:transition-[translate] ${TIMING}`,
 };
 const FADE =
 	"group/layer data-entering:opacity-0 data-exiting:pointer-events-none data-exiting:opacity-0 motion-safe:transition-opacity motion-safe:duration-260 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] motion-safe:data-exiting:duration-160";
+
+/**
+ * The mobile menu: no backdrop. It unfolds down from its bar, which is there from the first moment, over the bar of the page.
+ */
+const UNFOLD =
+	"group/layer fixed inset-0 z-50 flex [clip-path:inset(0)] data-entering:[clip-path:inset(0_0_calc(100%-var(--spacing)*14)_0)] data-exiting:pointer-events-none data-exiting:[clip-path:inset(0_0_calc(100%-var(--spacing)*14)_0)] motion-safe:transition-[clip-path] motion-safe:duration-260 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] motion-safe:data-exiting:duration-160";
 
 /**
  * Capa de diálogo común a Modal, Slideout, CommandMenu y el DatePicker modal. Sobre la página usa React Aria: foco
@@ -56,6 +65,7 @@ export function Layer(props: LayerProps) {
 		contained,
 		onClose,
 		overlayClassName,
+		overlayStyle,
 		panelClassName,
 		panelStyle,
 		from,
@@ -110,13 +120,18 @@ export function Layer(props: LayerProps) {
 			onOpenChange={(next) => {
 				if (!next) onClose?.();
 			}}
-			className={cx(
-				OVERLAY,
-				OVERLAY_POSITION(false),
-				FADE,
-				from === "quick" && "motion-safe:duration-160",
-				overlayClassName,
-			)}
+			className={
+				from === "menu"
+					? cx(UNFOLD, overlayClassName)
+					: cx(
+							OVERLAY,
+							OVERLAY_POSITION(false),
+							FADE,
+							from === "quick" && "motion-safe:duration-160",
+							overlayClassName,
+						)
+			}
+			style={overlayStyle}
 		>
 			{/* El panel es el Dialog; Modal solo lo coloca */}
 			<Modal className="contents">
