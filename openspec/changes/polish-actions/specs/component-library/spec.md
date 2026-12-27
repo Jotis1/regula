@@ -1,3 +1,12 @@
+## MODIFIED Requirements
+
+### Requirement: Indicador de carga que se abre hueco
+Al pasar `loading` de `false` a `true` en un `Button` sin icono delante, el indicador SHALL aparecer abriéndose hueco, y al volver a `false` el hueco SHALL cerrarse. Un `Button` sin la prop `loading` SHALL conservar su HTML.
+
+#### Scenario: Guardar
+- **WHEN** `loading` pasa a `true` en un botón «Guardar cambios»
+- **THEN** el ancho del botón crece de forma continua hasta el definitivo y el botón ignora las pulsaciones desde el primer momento
+
 ## ADDED Requirements
 
 ### Requirement: Button conserva el foco mientras carga
