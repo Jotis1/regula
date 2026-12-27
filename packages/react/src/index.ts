@@ -168,6 +168,7 @@ export {
 	ColorPicker,
 	type ColorPickerLabels,
 	type ColorPickerProps,
+	type ColorPickerTab,
 	type ColorPickerType,
 	type GradientStop,
 } from "./components/ColorPicker.js";

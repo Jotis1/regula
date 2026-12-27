@@ -48,4 +48,14 @@ describe("ColorPickerDropdown", () => {
 		expect(container.querySelector(".w-80")).toBeTruthy();
 		await expectAccessibleInThemes(ui);
 	});
+
+	it("with one tab it goes straight to it, and still closes", async () => {
+		render(<ColorPickerDropdown tabs={["gradient"]} />);
+		await userEvent.click(screen.getByRole("button", { name: /^Color/ }));
+		const dialog = await screen.findByRole("dialog", { name: "Color" });
+		expect(dialog.querySelector("[role=tablist]")).toBeNull();
+		expect(screen.getAllByRole("slider", { name: /^Parada/ }).length).toBeGreaterThan(1);
+		await userEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+	});
 });
