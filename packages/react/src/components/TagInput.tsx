@@ -131,7 +131,7 @@ export function TagInput({
 						onRemove={disabled ? undefined : () => remove(tag)}
 						removeLabel={(removeLabel ?? m.removeNamed)(tag)}
 					>
-						<span className="truncate">{tag}</span>
+						{tag}
 					</Tag>
 				</li>
 			))}

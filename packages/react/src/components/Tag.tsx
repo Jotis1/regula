@@ -2,6 +2,7 @@ import { Check, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { hiddenInput } from "../internal/choice.js";
 import { cx } from "../internal/cx.js";
+import { isText, removeAndFocus, TOUCH } from "../internal/removable.js";
 import { es } from "../messages/es.js";
 
 export type TagSize = "sm" | "md" | "lg";
@@ -36,7 +37,7 @@ export interface TagProps {
 	onRemove?: () => void;
 	/** Nombre accesible de la X. Por defecto, "Quitar" seguido del texto. */
 	removeLabel?: string;
-	/** The text of the tag. */
+	/** The text of the tag. It is cut when it does not fit. */
 	children: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -107,7 +108,7 @@ export function Tag({
 	return (
 		<Root
 			className={cx(
-				"inline-flex items-center gap-[3px] whitespace-nowrap rounded-md bg-primary font-body font-medium text-secondary inset-ring inset-ring-primary",
+				"inline-flex max-w-full items-center gap-[3px] whitespace-nowrap rounded-md bg-primary font-body font-medium text-secondary inset-ring inset-ring-primary",
 				SIZE[size],
 				lead && LEAD_PAD[lead][size],
 				checkable && "relative cursor-pointer",
@@ -149,16 +150,22 @@ export function Tag({
 					className="m-px size-1.5 shrink-0 rounded-full bg-fg-success-secondary"
 				/>
 			) : null}
-			{children}
+			{isText(children) ? <span className="truncate">{children}</span> : children}
 			{count != null ? (
-				<span className="rounded-[3px] bg-tertiary px-[5px] text-xs text-secondary">{count}</span>
+				<span className="shrink-0 rounded-[3px] bg-tertiary px-[5px] text-xs text-secondary">
+					{count}
+				</span>
 			) : null}
 			{onRemove ? (
 				<button
 					type="button"
-					onClick={onRemove}
+					data-remove=""
+					onClick={(e) => removeAndFocus(e.currentTarget, onRemove)}
 					aria-label={label}
-					className="inline-flex cursor-pointer rounded-[3px] bg-transparent p-0.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"
+					className={cx(
+						"inline-flex shrink-0 cursor-pointer rounded-[3px] bg-transparent p-0.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
+						TOUCH,
+					)}
 				>
 					<XClose size={size === "sm" ? 12 : 14} />
 				</button>

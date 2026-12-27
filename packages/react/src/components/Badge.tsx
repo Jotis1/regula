@@ -2,6 +2,7 @@ import { XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { isText, removeAndFocus, TOUCH } from "../internal/removable.js";
 import { es } from "../messages/es.js";
 
 export type StatusColor = "gray" | "brand" | "error" | "warning" | "success";
@@ -39,7 +40,7 @@ interface BadgeWithText extends BadgeBase {
 	iconOnly?: undefined;
 	/** Not allowed with text: the text goes in `children`. */
 	label?: undefined;
-	/** Una o dos palabras: el estado no puede depender solo del color. */
+	/** Una o dos palabras: el estado no puede depender solo del color. El texto que no cabe se corta. */
 	children: ReactNode;
 }
 
@@ -190,7 +191,7 @@ export function Badge({
 	return (
 		<span
 			className={cx(
-				"inline-flex items-center gap-1.5 whitespace-nowrap font-body text-sm font-medium inset-ring",
+				"inline-flex max-w-full items-center gap-1.5 whitespace-nowrap font-body text-sm font-medium inset-ring",
 				type === "pill" ? "rounded-full" : "rounded-md",
 				size === "sm" && "gap-1 text-xs",
 				palette.badge,
@@ -229,6 +230,8 @@ export function Badge({
 					{iconSlot(iconOnly, 12)}
 					<span className="sr-only">{label}</span>
 				</>
+			) : isText(children) ? (
+				<span className="truncate">{children}</span>
 			) : (
 				children
 			)}
@@ -236,10 +239,12 @@ export function Badge({
 			{onRemove ? (
 				<button
 					type="button"
-					onClick={onRemove}
+					data-remove=""
+					onClick={(e) => removeAndFocus(e.currentTarget, onRemove)}
 					aria-label={removeLabel}
 					className={cx(
-						"-my-0.5 -mr-1 -ml-0.5 inline-flex cursor-pointer rounded-sm bg-transparent p-0.5 transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
+						"-my-0.5 -mr-1 -ml-0.5 inline-flex shrink-0 cursor-pointer rounded-sm bg-transparent p-0.5 transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
+						TOUCH,
 						palette.remove,
 						modern && MODERN_REMOVE,
 					)}
