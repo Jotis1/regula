@@ -98,3 +98,25 @@ test("una cifra que cambia pasa por los intermedios y acaba en su formato", asyn
 	await expect(page.getByText("1.246,35 €")).toBeVisible();
 	expect(problems).toEqual([]);
 });
+
+test("con el oscuro guardado, el primer pintado ya es oscuro", async ({ page }) => {
+	const problems: string[] = [];
+	page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.addInitScript(() => {
+		localStorage.setItem("ejemplo-theme", "dark");
+		// What <html> says when <body> appears, before the first paint
+		new MutationObserver((_, watch) => {
+			if (!document.body) return;
+			document.documentElement.dataset.atBody = document.documentElement.className;
+			watch.disconnect();
+		}).observe(document, { childList: true, subtree: true });
+	});
+	await page.goto("/interactivo");
+	await expect(page.locator("html")).toHaveAttribute("data-at-body", /dark-mode/);
+	const theme = page.getByRole("group", { name: "Tema" });
+	await expect(theme.getByRole("button", { name: "Oscuro" })).toHaveAttribute("aria-pressed", "true");
+	await theme.getByRole("button", { name: "Claro" }).click();
+	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
+	expect(problems).toEqual([]);
+});

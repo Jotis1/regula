@@ -2,6 +2,7 @@
 import { BarChart, Button, ButtonGroup } from "@jotis-me/react";
 import { Gasto } from "../components/Gasto";
 import { Periodo } from "../components/Periodo";
+import { Tema } from "../components/Tema";
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -33,6 +34,7 @@ import Layout from "../layouts/Layout.astro";
 		<!-- Con función (onChange): a través de un envoltorio .tsx -->
 		<Periodo client:load />
 		<Gasto client:load />
+		<Tema client:load />
 		<!-- Sin directiva: HTML inicial, sin JavaScript y sin respuesta -->
 		<div id="sin-directiva">
 			<ButtonGroup aria-label="Sin directiva" defaultValue="x" items={[{ value: "x", label: "X" }, { value: "y", label: "Y" }]} />

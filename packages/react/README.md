@@ -95,6 +95,16 @@ El icono de app (`AppIcon`) y su geometría, también sin React, están aquí: `
 
 Clase `dark-mode` en `<html>`. La variante `dark:` responde a esa clase.
 
+Para que la persona elija, `@jotis-me/react/theme` trae `ThemeScript`, que va en el `<head>` y pone el tema antes de pintar, y `useTheme`, que lo dice y lo cambia entre `system`, `light` y `dark`:
+
+```tsx
+import { useTheme } from "@jotis-me/react/theme";
+
+const [theme, setTheme] = useTheme();
+```
+
+El montaje completo, en Next y en Astro, está en [la instalación](https://regula.jotis.me/start/install/#modo-oscuro).
+
 ## Licencia
 
 MIT.
