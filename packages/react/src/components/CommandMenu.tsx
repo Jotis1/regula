@@ -1,7 +1,15 @@
 "use client";
 
 import { SearchLg } from "@untitledui/icons";
-import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+	type KeyboardEvent,
+	type MouseEvent,
+	type ReactNode,
+	useEffect,
+	useId,
+	useRef,
+	useState,
+} from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { Layer } from "../internal/layer.js";
@@ -87,13 +95,21 @@ export interface CommandMenuProps {
 	 * @default true
 	 */
 	filter?: boolean;
+	/**
+	 * The keys that open the menu, shown next to the search field: «Ctrl K» on Windows. Only text: the app registers the
+	 * shortcut. An empty text hides it.
+	 * @default "⌘K"
+	 */
+	shortcut?: string;
 }
 
 // Without accents or case: "configuracion" finds "Configuración"
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-const matches = (item: CommandItem, needle: string) =>
-	!needle || fold(`${item.label} ${item.description ?? ""} ${item.keywords ?? ""}`).includes(needle);
+const matches = (item: CommandItem, words: string[]) => {
+	const text = fold(`${item.label} ${item.description ?? ""} ${item.keywords ?? ""}`);
+	return words.every((word) => text.includes(word));
+};
 
 /**
  * Menú de comandos (⌘K) para saltar entre apps de la suite y lanzar acciones escribiendo.
@@ -117,8 +133,14 @@ export function CommandMenu({ open = true, contained, onClose, labels, ...rest }
 			// Sin `onClose` también se puede descartar, como siempre: solo que la app no se entera
 			onClose={() => onClose?.()}
 			label={labels?.dialog ?? m.commandMenu}
-			overlayClassName={cx("items-start justify-center", contained ? "pt-6" : "pt-40")}
-			panelClassName="group/cmd w-full max-w-[640px] overflow-hidden rounded-2xl border border-secondary_alt bg-primary_alt font-body shadow-xl"
+			// The space above the panel is the first thing to go when the screen is low
+			overlayClassName={cx(
+				"flex-col items-center",
+				contained
+					? "pt-6"
+					: "pb-[max(1rem,calc(100dvh-var(--visual-viewport-height,100dvh)+1rem))] before:h-36 before:shrink-[9999] before:content-['']",
+			)}
+			panelClassName="group/cmd flex min-h-0 w-full flex-col max-w-[640px] overflow-hidden rounded-2xl border border-secondary_alt bg-primary_alt font-body shadow-xl"
 		>
 			<CommandSearch key={opening.current} {...rest} onClose={onClose} labels={labels} />
 		</Layer>
@@ -136,6 +158,7 @@ function CommandSearch({
 	onQueryChange,
 	defaultQuery,
 	filter = true,
+	shortcut = "⌘K",
 }: Omit<CommandMenuProps, "open" | "contained">) {
 	const m = useMessages();
 	const t = {
@@ -164,9 +187,9 @@ function CommandSearch({
 		if (defaultQuery) notify.current?.(defaultQuery);
 	}, []);
 
-	const needle = filter ? fold(query.trim()) : "";
+	const words = filter ? fold(query).split(/\s+/).filter(Boolean) : [];
 	const visible = groups
-		.map((g) => ({ label: g.label, items: g.items.filter((it) => matches(it, needle)) }))
+		.map((g) => ({ label: g.label, items: g.items.filter((it) => matches(it, words)) }))
 		.filter((g) => g.items.length);
 	const flat = visible.flatMap((g) => g.items);
 	const current = Math.min(active, Math.max(flat.length - 1, 0));
@@ -182,6 +205,14 @@ function CommandSearch({
 		else if (top + el.offsetHeight > list.scrollTop + list.clientHeight)
 			list.scrollTop = top + el.offsetHeight - list.clientHeight;
 	});
+
+	// The list also moves under a still mouse, and then the browser says that the mouse moved
+	const mouse = useRef<string>(undefined);
+	const onMouseMove = (e: MouseEvent, i: number) => {
+		const at = `${e.clientX},${e.clientY}`;
+		if (mouse.current !== undefined && mouse.current !== at) setActive(i);
+		mouse.current = at;
+	};
 
 	const run = (item: CommandItem | undefined) => {
 		if (!item) return;
@@ -206,7 +237,7 @@ function CommandSearch({
 	const listId = `${id}-list`;
 	return (
 		<>
-			<div className="flex items-center gap-2 p-4 text-fg-quaternary shadow-[inset_0_-1px_0_var(--border-secondary)]">
+			<div className="flex flex-none items-center gap-2 p-4 text-fg-quaternary shadow-[inset_0_-1px_0_var(--border-secondary)]">
 				<SearchLg size={20} />
 				<input
 					// biome-ignore lint/a11y/noAutofocus: el buscador es lo único que hay que hacer al abrir el menú
@@ -227,7 +258,7 @@ function CommandSearch({
 					onKeyDown={onKeyDown}
 					className="min-w-0 flex-1 border-0 bg-transparent px-0.5 py-px font-body text-md text-primary outline-none placeholder:text-placeholder"
 				/>
-				<Kbd>⌘K</Kbd>
+				{shortcut ? <Kbd>{shortcut}</Kbd> : null}
 			</div>
 			{flat.length ? (
 				<div
@@ -235,7 +266,7 @@ function CommandSearch({
 					id={listId}
 					role="listbox"
 					aria-label={t.dialog}
-					className="relative max-h-[360px] overflow-auto"
+					className="relative max-h-[360px] min-h-0 overflow-auto"
 				>
 					{visible.map((g, gi) => (
 						// biome-ignore lint/a11y/useSemanticElements: grupo de opciones de un listbox; un <fieldset> no vale ahí
@@ -263,7 +294,7 @@ function CommandSearch({
 										role="option"
 										aria-selected={i === current}
 										tabIndex={-1}
-										onMouseEnter={() => setActive(i)}
+										onMouseMove={(e) => onMouseMove(e, i)}
 										onClick={() => run(item)}
 										className="mx-2 my-0.5 flex cursor-pointer items-center gap-2 rounded-lg py-2 pr-2 pl-2.5 text-sm font-medium text-secondary aria-selected:bg-primary_hover aria-selected:text-secondary_hover group-has-[input:focus]/cmd:aria-selected:shadow-focus-ring [&_svg]:text-fg-quaternary"
 									>
@@ -285,7 +316,10 @@ function CommandSearch({
 					))}
 				</div>
 			) : (
-				<div role="status" className="flex flex-col items-center gap-2 px-4 py-8 text-center">
+				<div
+					role="status"
+					className="flex min-h-0 flex-col items-center gap-2 overflow-y-auto px-4 py-8 text-center"
+				>
 					<FeaturedIcon icon={SearchLg} variant="modern" color="gray" size="md" />
 					<div className="m-0 text-md font-semibold text-primary">{t.noResults}</div>
 					<div className="mt-1 max-w-[352px] text-sm text-tertiary">
@@ -293,7 +327,7 @@ function CommandSearch({
 					</div>
 				</div>
 			)}
-			<div className="flex gap-4 bg-secondary px-4 py-3 text-xs text-tertiary">
+			<div className="flex flex-none gap-4 bg-secondary px-4 py-3 text-xs text-tertiary">
 				<span>
 					<Kbd className="mr-0.5 bg-primary">↑</Kbd>
 					<Kbd className="mr-0.5 bg-primary">↓</Kbd> {t.move}

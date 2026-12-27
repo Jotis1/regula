@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { Tabs as AriaTabs, Tab, TabList, TabPanel } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { Indicator, type LastIndicator } from "../internal/indicator.js";
@@ -117,6 +117,9 @@ const INDICATOR: Record<TabsType, string> = {
 	line: "inset-y-0 left-0 w-0.5 bg-fg-brand-primary_alt",
 };
 
+/** The tabs that do not fit scroll in here. The margin leaves room for the focus ring. */
+const SCROLLER = "-m-1 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+
 /** Pestañas para cambiar entre vistas hermanas dentro de una página. Flechas, Inicio y Fin mueven la selección. */
 export function Tabs({
 	items,
@@ -147,6 +150,17 @@ export function Tabs({
 		onChange?.(id);
 	};
 	const last: LastIndicator = useRef(null);
+	const scroller = useRef<HTMLDivElement>(null);
+	// Only the list moves: `scrollIntoView` would move the page too
+	// biome-ignore lint/correctness/useExhaustiveDependencies: it runs when the chosen tab changes
+	useLayoutEffect(() => {
+		const box = scroller.current;
+		const tab = box?.querySelector("[aria-selected=true],[aria-current]")?.getBoundingClientRect();
+		if (!box || !tab) return;
+		const view = box.getBoundingClientRect();
+		if (tab.left < view.left + 4) box.scrollLeft += tab.left - view.left - 4;
+		else if (tab.right > view.right - 4) box.scrollLeft += tab.right - view.right + 4;
+	}, [current]);
 	const withHref = items.filter((item) => item.href != null).length;
 	const linked = items.length > 0 && withHref === items.length;
 	if (withHref > 0 && !linked && typeof process !== "undefined" && process.env.NODE_ENV !== "production")
@@ -154,103 +168,124 @@ export function Tabs({
 			"Tabs: solo algunos elementos llevan `href`. Para pintar enlaces, todos tienen que llevarlo; se pintan como pestañas.",
 		);
 	if (linked) {
-		return (
-			<nav aria-label={rest["aria-label"]} className={className}>
-				<ul
-					className={cx(
-						"isolate m-0 flex list-none gap-1 p-0 font-body",
-						vertical && "flex-col items-stretch",
-						stretch ? LIST[type].replace("inline-flex w-fit", "flex w-full") : LIST[type],
-					)}
-				>
-					{items.map((item) => (
-						<li key={item.id} className={cx(stretch && "flex flex-1")}>
-							<a
-								href={item.href}
-								aria-current={
-									item.id === current
-										? item.href?.startsWith("#")
-											? "location"
-											: "page"
-										: undefined
-								}
+		const list = (
+			<ul
+				className={cx(
+					"isolate m-0 flex list-none gap-1 p-0 font-body",
+					vertical ? "flex-col items-stretch" : "min-w-max",
+					stretch ? LIST[type].replace("inline-flex w-fit", "flex w-full") : LIST[type],
+				)}
+			>
+				{items.map((item) => (
+					<li key={item.id} className={cx(stretch && "flex flex-1")}>
+						<a
+							href={item.href}
+							aria-current={
+								item.id === current
+									? item.href?.startsWith("#")
+										? "location"
+										: "page"
+									: undefined
+							}
+							className={cx(
+								"group relative inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 font-semibold text-quaternary no-underline outline-none transition-colors duration-100 hover:text-secondary focus-visible:shadow-focus-ring",
+								size === "md" ? "h-11 text-md" : "h-9 text-sm",
+								vertical && "w-full justify-start",
+								stretch && "flex-1 justify-center",
+								LINK_TAB[type],
+							)}
+						>
+							{/* En todos: un índice estático mueve `aria-current` con un script, y la marca lo sigue */}
+							<Indicator
+								last={last}
+								on={item.id === current}
 								className={cx(
-									"group relative inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 font-semibold text-quaternary no-underline outline-none transition-colors duration-100 hover:text-secondary focus-visible:shadow-focus-ring",
-									size === "md" ? "h-11 text-md" : "h-9 text-sm",
-									vertical && "w-full justify-start",
-									stretch && "flex-1 justify-center",
-									LINK_TAB[type],
+									"absolute -z-10 not-group-aria-[current]:hidden",
+									INDICATOR[type],
 								)}
-							>
-								{/* En todos: un índice estático mueve `aria-current` con un script, y la marca lo sigue */}
-								<Indicator
-									last={last}
-									on={item.id === current}
-									className={cx(
-										"absolute -z-10 not-group-aria-[current]:hidden",
-										INDICATOR[type],
-									)}
-								/>
-								{item.label}
-								{item.count != null ? (
-									<span className="rounded-full bg-utility-neutral-50 px-2 text-xs font-medium text-utility-neutral-700 inset-ring inset-ring-utility-neutral-200 group-aria-[current]:bg-utility-brand-50 group-aria-[current]:text-utility-brand-700 group-aria-[current]:inset-ring-utility-brand-200">
-										{item.count}
-									</span>
-								) : null}
-							</a>
-						</li>
-					))}
-				</ul>
+							/>
+							{item.label}
+							{item.count != null ? (
+								<span className="rounded-full bg-utility-neutral-50 px-2 text-xs font-medium text-utility-neutral-700 inset-ring inset-ring-utility-neutral-200 group-aria-[current]:bg-utility-brand-50 group-aria-[current]:text-utility-brand-700 group-aria-[current]:inset-ring-utility-brand-200">
+									{item.count}
+								</span>
+							) : null}
+						</a>
+					</li>
+				))}
+			</ul>
+		);
+		return (
+			<nav
+				aria-label={rest["aria-label"]}
+				className={cx(!vertical && "min-w-0", className) || undefined}
+			>
+				{vertical ? (
+					list
+				) : (
+					<div ref={scroller} className={SCROLLER}>
+						{list}
+					</div>
+				)}
 			</nav>
 		);
 	}
+	const list = (
+		<TabList
+			aria-label={rest["aria-label"]}
+			className={cx(
+				"isolate flex gap-1 font-body",
+				// Vertical: columna en escritorio y, por debajo de `lg`, el desplegable ocupa su lugar
+				vertical ? "max-lg:hidden flex-col items-stretch lg:flex-none" : "min-w-max",
+				// Los segmentados son `inline-flex w-fit`: a todo el ancho pasan a `flex w-full`
+				stretch ? LIST[type].replace("inline-flex w-fit", "flex w-full") : LIST[type],
+			)}
+		>
+			{items.map((item) => (
+				<Tab
+					key={item.id}
+					id={item.id}
+					// Sin paneles, React Aria apuntaría aria-controls a un id que no existe
+					render={
+						children
+							? undefined
+							: ({ "aria-controls": _, ...props }) => <div {...(props as object)} />
+					}
+					className={cx(
+						"group relative inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 font-semibold text-quaternary outline-none transition-colors duration-100 data-hovered:text-secondary data-focus-visible:shadow-focus-ring",
+						size === "md" ? "h-11 text-md" : "h-9 text-sm",
+						vertical && "justify-start",
+						stretch && "flex-1 justify-center",
+						TAB[type],
+					)}
+				>
+					{item.id === current ? (
+						<Indicator last={last} className={cx("absolute -z-10", INDICATOR[type])} />
+					) : null}
+					{item.label}
+					{item.count != null ? (
+						<span className="rounded-full bg-utility-neutral-50 px-2 text-xs font-medium text-utility-neutral-700 inset-ring inset-ring-utility-neutral-200 group-data-selected:bg-utility-brand-50 group-data-selected:text-utility-brand-700 group-data-selected:inset-ring-utility-brand-200">
+							{item.count}
+						</span>
+					) : null}
+				</Tab>
+			))}
+		</TabList>
+	);
 	return (
 		<AriaTabs
 			selectedKey={current}
 			orientation={orientation}
 			onSelectionChange={(key) => choose(String(key))}
-			className={cx(vertical && "flex flex-col gap-4 lg:flex-row lg:gap-6", className)}
+			className={cx(vertical ? "flex flex-col gap-4 lg:flex-row lg:gap-6" : "min-w-0", className)}
 		>
-			<TabList
-				aria-label={rest["aria-label"]}
-				className={cx(
-					"isolate flex gap-1 font-body",
-					// Vertical: columna en escritorio y, por debajo de `lg`, el desplegable ocupa su lugar
-					vertical && "max-lg:hidden flex-col items-stretch lg:flex-none",
-					// Los segmentados son `inline-flex w-fit`: a todo el ancho pasan a `flex w-full`
-					stretch ? LIST[type].replace("inline-flex w-fit", "flex w-full") : LIST[type],
-				)}
-			>
-				{items.map((item) => (
-					<Tab
-						key={item.id}
-						id={item.id}
-						// Sin paneles, React Aria apuntaría aria-controls a un id que no existe
-						render={
-							children
-								? undefined
-								: ({ "aria-controls": _, ...props }) => <div {...(props as object)} />
-						}
-						className={cx(
-							"group relative inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 font-semibold text-quaternary outline-none transition-colors duration-100 data-hovered:text-secondary data-focus-visible:shadow-focus-ring",
-							size === "md" ? "h-11 text-md" : "h-9 text-sm",
-							vertical && "justify-start",
-							stretch && "flex-1 justify-center",
-							TAB[type],
-						)}
-					>
-						{item.id === current ? (
-							<Indicator last={last} className={cx("absolute -z-10", INDICATOR[type])} />
-						) : null}
-						{item.label}
-						{item.count != null ? (
-							<span className="rounded-full bg-utility-neutral-50 px-2 text-xs font-medium text-utility-neutral-700 inset-ring inset-ring-utility-neutral-200 group-data-selected:bg-utility-brand-50 group-data-selected:text-utility-brand-700 group-data-selected:inset-ring-utility-brand-200">
-								{item.count}
-							</span>
-						) : null}
-					</Tab>
-				))}
-			</TabList>
+			{vertical ? (
+				list
+			) : (
+				<div ref={scroller} className={SCROLLER}>
+					{list}
+				</div>
+			)}
 			{vertical ? (
 				// El desplegable de por debajo de `lg`: las mismas opciones, enlazado al mismo estado. Con `display: none` en
 				// escritorio, no cuenta para los lectores.

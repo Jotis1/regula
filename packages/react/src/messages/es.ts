@@ -184,6 +184,7 @@ export const es = {
 	stepPending: "pendiente",
 	stepOf: (n: number, total: number) => `Paso ${n} de ${total}`,
 	subsections: "Subsecciones",
+	subsectionsOf: (name: string) => `Subsecciones de ${name}`,
 	openMenu: "Abrir menú",
 	pageOf: (n: number, total: number) => `${n} de ${total}`,
 	goToPage: (n: number, total: number) => `Ir a la página ${n} de ${total}`,

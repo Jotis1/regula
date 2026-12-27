@@ -54,7 +54,7 @@ export function Pager({ prev, next, labels, className, ...rest }: PagerProps) {
 						<ArrowLeft size={16} className="text-fg-quaternary" />
 						{t.previous}
 					</span>
-					<span className="text-md font-semibold">{prev.label}</span>
+					<span className="text-md font-semibold wrap-anywhere">{prev.label}</span>
 				</a>
 			) : null}
 			{next ? (
@@ -63,7 +63,7 @@ export function Pager({ prev, next, labels, className, ...rest }: PagerProps) {
 						{t.next}
 						<ArrowRight size={16} className="text-fg-quaternary" />
 					</span>
-					<span className="text-md font-semibold">{next.label}</span>
+					<span className="text-md font-semibold wrap-anywhere">{next.label}</span>
 				</a>
 			) : null}
 		</nav>

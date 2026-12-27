@@ -51,6 +51,7 @@ describe("SidebarNav: el de siempre", () => {
 				items={base}
 				footerItems={[{ icon: Settings02, label: "Ajustes", href: "/ajustes/" }]}
 				user={{ initials: "AD", name: "Administrador", supporting: "admin@jotis.me" }}
+				onLogout={() => {}}
 			/>,
 		);
 		expect(normalizeIds(full)).toMatchBefore(normalizeIds(BEFORE.full));
@@ -221,7 +222,7 @@ describe("SidebarNav: secciones", () => {
 
 	it("con divisores, una raya entre grupos y los hijos se despliegan", async () => {
 		const { container } = render(<SidebarNav type="sections-dividers" sections={sections} />);
-		expect(container.querySelector("nav > div")?.className).toContain("[&>*+*]:border-t");
+		expect(container.querySelector("nav > div > div")?.className).toContain("[&>*+*]:border-t");
 		await userEvent.click(screen.getByRole("button", { name: "Carpetas" }));
 		expect(screen.getByRole("link", { name: /Recientes/ })).toBeTruthy();
 	});

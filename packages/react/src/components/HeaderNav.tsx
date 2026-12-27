@@ -112,8 +112,15 @@ function NavLinks({
 	gap?: string;
 }) {
 	return (
-		<nav aria-label={label} className={className}>
-			<ul className={cx("m-0 flex list-none items-center p-0", gap)}>
+		// What does not fit scrolls inside the row; the margin leaves room for the focus ring
+		<nav
+			aria-label={label}
+			className={cx(
+				"-m-1 min-w-0 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+				className,
+			)}
+		>
+			<ul className={cx("m-0 flex w-max list-none items-center whitespace-nowrap p-0", gap)}>
 				{items.map((item, i) => (
 					// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
 					<li key={i}>
@@ -141,59 +148,56 @@ const MOBILE_ITEM =
 const MOBILE_LINK =
 	"cursor-pointer border-0 bg-transparent transition-colors duration-100 hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none aria-[current=page]:bg-secondary_hover aria-[current=page]:text-secondary_hover";
 
-/** Una sección del menú móvil: un enlace, o un botón que despliega sus subsecciones. */
-function MobileSection({ item, onNavigate }: { item: HeaderNavItem; onNavigate: () => void }) {
+/** Una sección del menú móvil: su enlace y, si tiene subsecciones, un botón al lado que las despliega. */
+function MobileSection({
+	item,
+	subnav,
+	onNavigate,
+}: {
+	item: HeaderNavItem;
+	/** The name of the button when the section's label is not text. */
+	subnav: string;
+	onNavigate: () => void;
+}) {
+	const m = useMessages();
 	const id = useId();
 	const [open, setOpen] = useState(Boolean(item.current && item.children?.length));
-	const content = (
-		<>
-			{item.icon ? iconSlot(item.icon, 20) : null}
-			{item.label}
-			{item.badge != null ? (
+	const link = (to: HeaderNavItem, className?: string) => (
+		<a
+			href={to.href}
+			aria-current={to.current ? "page" : undefined}
+			onClick={onNavigate}
+			className={cx(MOBILE_ITEM, MOBILE_LINK, className)}
+		>
+			{to.icon ? iconSlot(to.icon, 20) : null}
+			{to.label}
+			{to.badge != null ? (
 				<Badge size="sm" color="gray" className="ml-auto">
-					{item.badge}
+					{to.badge}
 				</Badge>
 			) : null}
-		</>
+		</a>
 	);
-	if (!item.children?.length)
-		return (
-			<a
-				href={item.href}
-				aria-current={item.current ? "page" : undefined}
-				onClick={onNavigate}
-				className={cx(MOBILE_ITEM, MOBILE_LINK)}
-			>
-				{content}
-			</a>
-		);
+	if (!item.children?.length) return link(item);
 	return (
 		<>
-			<button
-				type="button"
-				aria-expanded={open}
-				aria-controls={id}
-				onClick={() => setOpen(!open)}
-				className={cx(MOBILE_ITEM, MOBILE_LINK, open && "bg-secondary_hover text-secondary_hover")}
-			>
-				{content}
-				<span className={cx("inline-flex flex-none", item.badge == null && "ml-auto")}>
+			<div className="flex items-center gap-0.5">
+				{link(item, "min-w-0 flex-1")}
+				<button
+					type="button"
+					aria-label={typeof item.label === "string" ? m.subsectionsOf(item.label) : subnav}
+					aria-expanded={open}
+					aria-controls={id}
+					onClick={() => setOpen(!open)}
+					className={cx(MOBILE_ITEM, MOBILE_LINK, "size-10 flex-none justify-center p-0")}
+				>
 					<DynIcon icon={open ? ChevronUp : ChevronDown} size={20} />
-				</span>
-			</button>
+				</button>
+			</div>
 			<ul id={id} hidden={!open} className="m-0 flex list-none flex-col gap-0.5 p-0">
 				{item.children.map((child, i) => (
 					// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
-					<li key={i}>
-						<a
-							href={child.href}
-							aria-current={child.current ? "page" : undefined}
-							onClick={onNavigate}
-							className={cx(MOBILE_ITEM, MOBILE_LINK, "pl-11")}
-						>
-							{child.label}
-						</a>
-					</li>
+					<li key={i}>{link({ ...child, icon: undefined }, "pl-11")}</li>
 				))}
 			</ul>
 		</>
@@ -329,7 +333,7 @@ export function HeaderNav({
 								{items.map((item, i) => (
 									// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
 									<li key={i} className="flex flex-col gap-0.5">
-										<MobileSection item={item} onNavigate={close} />
+										<MobileSection item={item} subnav={l.subnav} onNavigate={close} />
 									</li>
 								))}
 							</ul>

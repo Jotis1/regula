@@ -119,7 +119,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	SectionLabel: 330,
 	Select: 560,
 	FieldGroup: 384,
-	SidebarNav: 5120,
+	SidebarNav: 5160,
 	Skeleton: 120,
 	Slideout: 520,
 	Slider: 460,

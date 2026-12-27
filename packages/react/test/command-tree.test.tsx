@@ -112,7 +112,9 @@ describe("CommandMenu", () => {
 		const onSelect = vi.fn();
 		render(<CommandMenu groups={groups(onSelect)} />);
 		const ornatus = screen.getByRole("option", { name: /Ornatus/ });
-		await userEvent.hover(ornatus);
+		const mouse = userEvent.setup();
+		await mouse.pointer({ target: ornatus, coords: { clientX: 10, clientY: 10 } });
+		await mouse.pointer({ target: ornatus, coords: { clientX: 11, clientY: 10 } });
 		expect(ornatus.getAttribute("aria-selected")).toBe("true");
 		await userEvent.click(ornatus);
 		expect(onSelect).toHaveBeenCalledOnce();

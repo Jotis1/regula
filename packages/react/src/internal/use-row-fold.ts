@@ -111,6 +111,8 @@ export function useRowFold(box: RefObject<HTMLElement | null>, expanded: Set<Key
 			if (found && found.height > 0) start(key, found);
 		}
 		for (const [key, ghost] of leaving.current) {
+			// The app kept it open
+			if (expanded.has(key)) continue;
 			const rows = [...box.current.querySelectorAll<HTMLElement>("[role=row]")];
 			const at = rows.findIndex((row) => row.dataset.key === String(key));
 			const folder = rows[at];

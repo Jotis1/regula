@@ -52,7 +52,11 @@ describe("SidebarNav", () => {
 
 	it("se pinta en servidor y los textos se sustituyen", () => {
 		const html = renderToString(
-			<SidebarNav {...props} labels={{ nav: "Apps", search: "Busca", logout: "Salir" }} />,
+			<SidebarNav
+				{...props}
+				onLogout={() => {}}
+				labels={{ nav: "Apps", search: "Busca", logout: "Salir" }}
+			/>,
 		);
 		expect(html).toContain('aria-label="Apps"');
 		expect(html).toContain('placeholder="Busca"');

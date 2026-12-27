@@ -177,17 +177,17 @@ describe("Pagination", () => {
 		const onChange = vi.fn();
 		render(<Pagination total={10} defaultPage={1} onChange={onChange} />);
 		expect(screen.getByRole("navigation", { name: "Paginación" })).toBeTruthy();
-		const prev = screen.getByRole("button", { name: "Anterior" }) as HTMLButtonElement;
-		const next = screen.getByRole("button", { name: "Siguiente" }) as HTMLButtonElement;
-		expect(prev.disabled).toBe(true);
+		const prev = screen.getByRole("button", { name: "Anterior" });
+		const next = screen.getByRole("button", { name: "Siguiente" });
+		expect(prev.getAttribute("aria-disabled")).toBe("true");
 		expect(screen.getByRole("button", { name: "Página 1" }).getAttribute("aria-current")).toBe("page");
 		await userEvent.click(next);
 		expect(onChange).toHaveBeenLastCalledWith(2);
 		expect(screen.getByRole("button", { name: "Página 2" }).getAttribute("aria-current")).toBe("page");
 		expect(screen.getByRole("button", { name: "Página 1" }).getAttribute("aria-current")).toBeNull();
 		await userEvent.click(screen.getByRole("button", { name: "Página 10" }));
-		expect(next.disabled).toBe(true);
-		expect(prev.disabled).toBe(false);
+		expect(next.getAttribute("aria-disabled")).toBe("true");
+		expect(prev.getAttribute("aria-disabled")).toBeNull();
 		// Pulsar la actual no avisa
 		await userEvent.click(screen.getByRole("button", { name: "Página 10" }));
 		expect(onChange.mock.calls.map((c) => c[0])).toEqual([2, 10]);

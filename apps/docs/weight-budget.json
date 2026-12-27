@@ -22,8 +22,8 @@
 		}
 	},
 	"css": {
-		"$comment": "La web lleva una sola hoja global, la misma en todas las páginas: 26,9 kB medidos con `check:weight` (2026-11-18), más un 10 %. Vale como aviso de crecimiento de la hoja, no como reparto por página. Con `prose` completo en el paquete (títulos, tareas, imágenes con pie, avisos de GitHub…), que la web usa, 30,2 kB medidos, de los que 1,2 son suyos: el límite pasa de 30 a 32.",
-		"default": 32,
+		"$comment": "La web lleva una sola hoja global, la misma en todas las páginas: 26,9 kB medidos con `check:weight` (2026-11-18), más un 10 %. Vale como aviso de crecimiento de la hoja, no como reparto por página. Con `prose` completo en el paquete (títulos, tareas, imágenes con pie, avisos de GitHub…), que la web usa, 30,2 kB medidos, de los que 1,2 son suyos: el límite pasa de 30 a 32. Con la navegación que se desplaza por dentro y se adapta a 320 px, 32,2 kB medidos: 34.",
+		"default": 34,
 		"pages": {}
 	},
 	"html": {

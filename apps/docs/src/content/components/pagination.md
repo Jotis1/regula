@@ -18,7 +18,7 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Forma y poco ancho.** `shape="circle"` redondea los números. Si su contenedor mide menos de 576 px, los botones quedan solo con el icono (su nombre sigue ahí para lectores de pantalla) y los números se sustituyen por «Página N de T».
 
-**Accesibilidad.** Va en un `<nav>` llamado "Paginación"; la página actual lleva `aria-current="page"` y cada número se anuncia como "Página N". Anterior se desactiva en la primera y Siguiente en la última. Pulsar la página actual no avisa.
+**Accesibilidad.** Va en un `<nav>` llamado "Paginación"; la página actual lleva `aria-current="page"` y cada número se anuncia como "Página N". Anterior se desactiva en la primera y Siguiente en la última: no hacen nada, pero conservan el foco, para no perder el sitio con el teclado. Pulsar la página actual no avisa.
 
 **Recorte.** Hasta 7 páginas se ven todas. Con más, cerca de los extremos se muestran `1 2 3 … 8 9 10`, y en medio `1 … 4 5 6 … 10`.
 

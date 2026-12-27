@@ -166,7 +166,7 @@ export function McpDemo({ answers }: { answers: HomeAnswers }) {
 				lines={parts.map((lines, i) => ({ note: STEPS[i], lines }))}
 				className="min-h-208 sm:min-h-165 xl:min-h-150"
 				toolbar={
-					<div className="overflow-x-auto border-b border-secondary px-3 pt-3 sm:px-5">
+					<div className="border-b border-secondary px-3 pt-3 sm:px-5">
 						<Tabs
 							aria-label="Casos"
 							size="sm"

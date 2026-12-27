@@ -338,7 +338,7 @@ export function SidebarNavExample() {
 		<div className="flex flex-col gap-10">
 			<div className="flex flex-wrap items-start gap-6">
 				{frame(
-					960,
+					1000,
 					<SidebarNav
 						brand={brand}
 						search
@@ -351,7 +351,7 @@ export function SidebarNavExample() {
 					/>,
 				)}
 				{frame(
-					960,
+					1000,
 					<SidebarNav
 						type="slim"
 						brand={brand}
@@ -361,6 +361,7 @@ export function SidebarNavExample() {
 						)}
 						footerItems={footer}
 						user={person}
+						onLogout={() => {}}
 					/>,
 				)}
 			</div>

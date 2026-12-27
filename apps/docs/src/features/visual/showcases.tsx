@@ -627,10 +627,6 @@ export const SHOWCASES: Record<string, Showcase> = {
 								{ icon: BookOpen01, label: "Iter", description: "Cursos y lecciones" },
 							],
 						},
-						{
-							label: "Acciones",
-							items: [{ icon: Plus, label: "Nuevo gasto", shortcut: "⌘N" }],
-						},
 					]}
 				/>
 			</div>

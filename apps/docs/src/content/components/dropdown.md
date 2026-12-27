@@ -6,9 +6,13 @@ interactive: true
 astroNote: "Los `onSelect` de los ítems son funciones y no cruzan de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `label` o `trigger`, `items` [{`icon`, `label`, `shortcut`, `danger`, `onSelect`, `value`} o {`divider`: true}], `header` (p. ej. un `AvatarLabel`), `footer`, `searchable`, `variant`, `accounts`, `triggerVariant`, `triggerLabel`, `open` / `defaultOpen`, `selectedValue`, `onSelectionChange`. Panel `bg-primary_alt`, `radius-xl`, `shadow-lg`, mínimo 240px; ítems de 16px de icono con `radius-md`.
+**Props.** `label` o `trigger`, `items` [{`icon`, `label`, `shortcut`, `danger`, `disabled`, `href`, `onSelect`, `value`} o {`divider`: true}], `header` (p. ej. un `AvatarLabel`), `footer`, `searchable`, `variant`, `accounts`, `triggerVariant`, `triggerLabel`, `open` / `defaultOpen`, `selectedValue`, `onSelectionChange`. Panel `bg-primary_alt`, `radius-xl`, `shadow-lg`, mínimo 240px; ítems de 16px de icono con `radius-md`.
 
 **Regla.** La acción destructiva va al final, tras un separador, con `danger`.
+
+**Enlaces y opciones desactivadas.** Una opción con `href` es un enlace de verdad, que se puede abrir en otra pestaña; `onSelect` se llama también. No se usa con `selectedValue`, porque un enlace no es una elección. Con `disabled`, la opción sale atenuada, las flechas la saltan y se anuncia como desactivada.
+
+**Menús largos.** Si no cabe a lo alto, la lista se desplaza por dentro, y la cabecera, el buscador y el pie siguen a la vista.
 
 **Teclado.** Enter, espacio o ↓ abren el menú en el primer ítem y ↑ en el último; las flechas recorren, escribir salta al ítem que empieza así, Enter elige y Escape cierra. Al cerrar, el foco vuelve al botón. Con ratón, el foco entra en el menú y cada ítem se marca al pasar por encima.
 

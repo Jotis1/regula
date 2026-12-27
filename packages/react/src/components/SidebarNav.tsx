@@ -1,7 +1,8 @@
 "use client";
 
 import { ChevronDown, ChevronUp, LogOut01, Menu01, SearchLg, Star01, XClose } from "@untitledui/icons";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
 import {
@@ -88,9 +89,12 @@ export interface SidebarNavProps {
 	/** Marca compacta de `slim`, donde no cabe el nombre. Sin ella, `brand` recortado a un cuadrado. */
 	mark?: ReactNode;
 	/**
-	 * Muestra el buscador bajo la marca (en `sections-subheadings`, un botón de lupa junto a ella, y en `slim`, nada).
+	 * Muestra el buscador bajo la marca (en `sections-subheadings`, un botón de lupa junto a ella que lo enseña, y en
+	 * `slim`, nada).
 	 */
 	search?: boolean;
+	/** Called with the text of the search field when it changes. The app decides which items it passes. */
+	onSearch?: (text: string) => void;
 	/** The items of the navigation, when it has a single list. */
 	items?: SidebarNavItem[];
 	/** Grupos con título para `sections-dividers` y `sections-subheadings`. Sustituye a `items`. */
@@ -101,7 +105,7 @@ export interface SidebarNavProps {
 	featured?: ReactNode;
 	/** Tarjeta de cuenta con menú, al pie. Con `user` también, gana `account`. */
 	account?: SidebarNavAccount;
-	/** Ficha del usuario al pie, con el botón de cerrar sesión. */
+	/** Ficha del usuario al pie, con el botón de cerrar sesión si se pasa `onLogout`. */
 	user?: AvatarLabelProps;
 	/** Al pulsar el botón de cerrar sesión de la ficha del usuario (ampliación sobre la guía). */
 	onLogout?: () => void;
@@ -137,7 +141,27 @@ const EXPANDED =
 const SLIM_ITEM = "size-10 justify-center gap-0 p-2";
 
 type Leaf = Omit<SidebarNavItem, "children" | "defaultOpen">;
-const hasActive = (item: SidebarNavItem) => item.active || item.children?.some((c) => c.active);
+/** Where the current page is in an item: itself, the position of a child, or nowhere. */
+const activeAt = (item: SidebarNavItem) => {
+	if (item.active) return "self";
+	const at = item.children?.findIndex((child) => child.active) ?? -1;
+	return at < 0 ? undefined : at;
+};
+/** The items can change while the person searches: their position does not identify them. */
+const keyOf = (item: SidebarNavItem, i: number) =>
+	typeof item.label === "string" ? `${item.href ?? ""} ${item.label}` : i;
+
+/** If the submenu of an item is open. It opens when the current page comes to be inside, and never closes by itself. */
+function useOpen(item: SidebarNavItem) {
+	const at = activeAt(item);
+	const [open, setOpen] = useState(item.defaultOpen ?? at !== undefined);
+	const [was, setWas] = useState(at);
+	if (at !== was) {
+		setWas(at);
+		if (at !== undefined) setOpen(true);
+	}
+	return [open, setOpen] as const;
+}
 
 /** Lo que va dentro de una fila: icono, nombre y lo de la derecha. Con `slim`, el nombre solo para lectores. */
 function RowContent({
@@ -221,7 +245,7 @@ function Row({ item, slim }: { item: Leaf; slim?: boolean }) {
 
 /** Elemento con submenú desplegable bajo él (`simple` y los de secciones). */
 function Disclosure({ item }: { item: SidebarNavItem }) {
-	const [open, setOpen] = useState(item.defaultOpen ?? !!hasActive(item));
+	const [open, setOpen] = useOpen(item);
 	const id = useId();
 	return (
 		<>
@@ -251,13 +275,15 @@ function Disclosure({ item }: { item: SidebarNavItem }) {
 }
 
 /**
- * Lo mismo con `disclosure="native"`: un `<details>` con su `<summary>`. Sin estado de React, así que se pinta en el
- * servidor y se abre y se cierra sin JavaScript; el navegador anuncia el estado del `<summary>` por sí solo.
+ * Lo mismo con `disclosure="native"`: un `<details>` con su `<summary>`. Se pinta en el servidor y se abre y se cierra
+ * sin JavaScript; el navegador anuncia el estado del `<summary>` por sí solo.
  */
 function NativeDisclosure({ item }: { item: SidebarNavItem }) {
+	const [open, setOpen] = useOpen(item);
 	return (
 		<details
-			open={item.defaultOpen ?? !!hasActive(item)}
+			open={open}
+			onToggle={(e) => setOpen(e.currentTarget.open)}
 			className={cx("group/disclosure", FOLD_DETAILS)}
 		>
 			<summary
@@ -283,6 +309,8 @@ function NativeDisclosure({ item }: { item: SidebarNavItem }) {
 	);
 }
 
+type ItemKey = ReturnType<typeof keyOf>;
+
 interface NavListProps {
 	/** The items of the list. */
 	items: SidebarNavItem[];
@@ -291,7 +319,7 @@ interface NavListProps {
 	/** `disclosure="native"` en un tipo de una columna: los submenús son `<details>`. */
 	native?: boolean;
 	/** Dos niveles o estrecho: los elementos con submenú eligen el segundo panel. */
-	tiered?: { openKey: number | null; onToggle: (key: number) => void; panelId: string };
+	tiered?: { openKey: ItemKey | null; onToggle: (key: ItemKey) => void; panelId: string };
 	/** Id del título del grupo, que da nombre a la lista. */
 	labelledBy?: string;
 }
@@ -300,7 +328,7 @@ function NavList({ items, slim, native, tiered, labelledBy }: NavListProps) {
 	return (
 		<ul aria-labelledby={labelledBy} className="m-0 flex list-none flex-col gap-0.5 p-0">
 			{items.map((item, i) => {
-				const key = i;
+				const key = keyOf(item, i);
 				let row: ReactNode;
 				if (item.children?.length && tiered) {
 					const button = (
@@ -326,10 +354,7 @@ function NavList({ items, slim, native, tiered, labelledBy }: NavListProps) {
 				} else {
 					row = <Row item={item} slim={slim} />;
 				}
-				return (
-					// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
-					<li key={i}>{row}</li>
-				);
+				return <li key={key}>{row}</li>;
 			})}
 		</ul>
 	);
@@ -353,6 +378,7 @@ export function SidebarNav({
 	brand,
 	mark,
 	search,
+	onSearch,
 	items = [],
 	sections,
 	footerItems,
@@ -379,18 +405,29 @@ export function SidebarNav({
 	const sectioned = type === "sections-dividers" || type === "sections-subheadings";
 	const native = disclosure === "native" && !tiered;
 	const all = sectioned && sections ? sections.flatMap((s) => s.items) : items;
-	const [openKey, setOpenKey] = useState<number | null>(() => {
-		const parents = all.map((item, key) => ({ item, key })).filter(({ item }) => item.children?.length);
-		const found = parents.find(({ item }) => item.defaultOpen ?? hasActive(item));
-		return found ? found.key : null;
-	});
+	const parents = all
+		.map((item, i) => ({ item, key: keyOf(item, i), at: activeAt(item) }))
+		.filter(({ item }) => item.children?.length);
+	const [openKey, setOpenKey] = useState<ItemKey | null>(
+		() => parents.find(({ item, at }) => item.defaultOpen ?? at !== undefined)?.key ?? null,
+	);
+	// The second panel goes to the one that has the current page, when the page changes
+	const here = parents.find(({ at }) => at !== undefined);
+	const place = here && `${here.key} ${here.at}`;
+	const [wasPlace, setWasPlace] = useState(place);
+	if (place !== wasPlace) {
+		setWasPlace(place);
+		if (here) setOpenKey(here.key);
+	}
+	const [searching, setSearching] = useState(false);
+	const field = useRef<HTMLInputElement>(null);
 	const [menuOpen, setMenuOpen] = useState(defaultMenuOpen ?? false);
 	const panelId = useId();
 	const bodyId = useId();
 	const tier = tiered
-		? { openKey, onToggle: (key: number) => setOpenKey((k) => (k === key ? null : key)), panelId }
+		? { openKey, onToggle: (key: ItemKey) => setOpenKey((k) => (k === key ? null : key)), panelId }
 		: undefined;
-	const parent = tiered && openKey !== null ? all[openKey] : undefined;
+	const parent = tiered ? parents.find(({ key }) => key === openKey)?.item : undefined;
 
 	const list =
 		sectioned && sections ? (
@@ -426,6 +463,9 @@ export function SidebarNav({
 			<NavList items={items} slim={slim} native={native} tiered={tier} />
 		);
 
+	const logout = onLogout ? (
+		<Button hierarchy="tertiary" size="sm" iconOnly={LogOut01} label={t.logout} onClick={onLogout} />
+	) : null;
 	const accountBlock = account ? (
 		<Dropdown
 			{...account}
@@ -436,37 +476,25 @@ export function SidebarNav({
 		slim ? (
 			<div className="flex flex-col items-center gap-2">
 				<SlimUser user={user} />
-				<Button
-					hierarchy="tertiary"
-					size="sm"
-					iconOnly={LogOut01}
-					label={t.logout}
-					onClick={onLogout}
-				/>
+				{logout}
 			</div>
 		) : (
 			<div className="flex items-center justify-between gap-2 px-2 pt-6 shadow-[inset_0_1px_0_var(--border-secondary)]">
 				<AvatarLabel size="md" status="online" {...user} />
-				<Button
-					hierarchy="tertiary"
-					size="sm"
-					iconOnly={LogOut01}
-					label={t.logout}
-					onClick={onLogout}
-				/>
+				{logout}
 			</div>
 		)
 	) : null;
 
 	const brandBlock = brand ? (
 		slim ? (
-			<div className="flex size-10 items-center justify-center overflow-hidden font-display text-lg font-bold text-primary">
+			<div className="flex size-10 flex-none items-center justify-center overflow-hidden font-display text-lg font-bold text-primary">
 				{mark ?? brand}
 			</div>
 		) : (
 			<div
 				className={cx(
-					"flex items-center gap-2 px-2 font-display text-lg font-bold text-primary",
+					"flex flex-none items-center gap-2 px-2 font-display text-lg font-bold text-primary",
 					type === "sections-subheadings" && search && "justify-between pr-0",
 					responsive && "max-lg:hidden",
 				)}
@@ -477,20 +505,41 @@ export function SidebarNav({
 					brand
 				)}
 				{type === "sections-subheadings" && search ? (
-					<Button hierarchy="tertiary" size="sm" iconOnly={SearchLg} label={t.search} />
+					<Button
+						hierarchy="tertiary"
+						size="sm"
+						iconOnly={SearchLg}
+						label={t.search}
+						aria-expanded={searching}
+						onClick={() => {
+							flushSync(() => setSearching(true));
+							field.current?.focus();
+						}}
+					/>
 				) : null}
 			</div>
 		)
 	) : null;
 
+	const behindButton = type === "sections-subheadings";
 	const tierOne = (
 		<>
 			{brandBlock}
-			{search && !slim && type !== "sections-subheadings" ? (
-				<Input size="md" icon={SearchLg} placeholder={t.search} aria-label={t.search} />
+			{search && !slim && (!behindButton || searching || responsive) ? (
+				<Input
+					ref={field}
+					size="md"
+					icon={SearchLg}
+					placeholder={t.search}
+					aria-label={t.search}
+					onChange={(e) => onSearch?.(e.target.value)}
+					// Below `lg` there is no brand row, and so no button to show it
+					className={cx("flex-none", behindButton && !searching && "lg:hidden")}
+				/>
 			) : null}
-			{list}
-			<div className={cx("mt-auto flex flex-col gap-6", slim && "items-center gap-4")}>
+			{/* What does not fit scrolls here; the margin leaves room for the focus ring */}
+			<div className="-m-1 min-h-24 overflow-y-auto p-1">{list}</div>
+			<div className={cx("mt-auto flex flex-none flex-col gap-6", slim && "items-center gap-4")}>
 				{footerItems ? <NavList items={footerItems} slim={slim} native={native} /> : null}
 				{featured && !slim ? featured : null}
 				{accountBlock}
@@ -506,7 +555,7 @@ export function SidebarNav({
 			aria-label={typeof parent?.label === "string" ? parent.label : undefined}
 			hidden={!parent}
 			className={cx(
-				"flex flex-col gap-1 bg-primary px-4 py-6 shadow-[inset_1px_0_0_var(--border-secondary)]",
+				"flex flex-col gap-1 overflow-y-auto bg-primary px-4 py-6 shadow-[inset_1px_0_0_var(--border-secondary)]",
 				responsive ? "w-full lg:w-64" : "w-64",
 			)}
 		>
@@ -518,13 +567,15 @@ export function SidebarNav({
 	) : null;
 
 	const tierOneClass = cx(
-		"flex h-full flex-col gap-6 bg-primary py-6",
+		"flex h-full flex-col gap-6 overflow-y-auto bg-primary py-6",
 		slim
 			? "w-[68px] items-center rounded-2xl px-3 shadow-[inset_0_0_0_1px_var(--border-secondary)]"
 			: "w-[296px] px-4",
 		sectioned && "rounded-2xl shadow-[inset_0_0_0_1px_var(--border-secondary)]",
 		type === "simple" && "shadow-[inset_-1px_0_0_var(--border-secondary)]",
 		responsive && !slim && "max-lg:w-full",
+		// The second panel goes below, so both scroll together
+		responsive && tiered && "max-lg:h-auto max-lg:flex-none",
 	);
 
 	if (!tiered && !responsive) {
@@ -533,7 +584,7 @@ export function SidebarNav({
 			<nav
 				aria-label={t.nav}
 				className={cx(
-					"flex h-full w-[296px] flex-col gap-6 bg-primary px-4 py-6 font-body",
+					"flex h-full w-[296px] flex-col gap-6 overflow-y-auto bg-primary px-4 py-6 font-body",
 					sectioned
 						? "rounded-2xl shadow-[inset_0_0_0_1px_var(--border-secondary)]"
 						: "shadow-[inset_-1px_0_0_var(--border-secondary)]",
@@ -565,8 +616,13 @@ export function SidebarNav({
 					/>
 				</div>
 			) : null}
+			{/* biome-ignore lint/a11y/noStaticElementInteractions: it only hears the links inside, which the keyboard also presses */}
+			{/* biome-ignore lint/a11y/useKeyWithClickEvents: it only hears the links inside, which the keyboard also presses */}
 			<div
 				id={bodyId}
+				onClick={(e) => {
+					if ((e.target as Element).closest("a[href]")) setMenuOpen(false);
+				}}
 				className={cx(
 					"min-h-0 flex-1 lg:flex",
 					responsive ? (menuOpen ? "flex flex-col" : "hidden") : "flex",

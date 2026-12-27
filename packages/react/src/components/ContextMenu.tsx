@@ -14,7 +14,7 @@ import {
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
 import type { IconProp } from "../internal/icon.js";
-import { MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
+import { MENU_LIST, MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
 import { useMessages } from "./RegulaMessages.js";
 
 /** Una acción del menú, o un submenú si lleva `items`. */
@@ -115,15 +115,20 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 		if (isSection(item)) {
 			const multiple = item.selection === "multiple";
 			const selected = multiple ? item.selected : [item.selected];
+			// React Aria needs ids that no other group of the menu has
+			const prefix = `${i}:`;
 			return (
 				<MenuSection
 					// biome-ignore lint/suspicious/noArrayIndexKey: los grupos se identifican por su posición
 					key={`section-${i}`}
 					aria-label={item.section}
 					selectionMode={multiple ? "multiple" : "single"}
-					selectedKeys={selected}
+					selectedKeys={selected.map((value) => prefix + value)}
 					onSelectionChange={(keys) => {
-						const next = keys === "all" ? item.items.map((c) => c.value) : [...keys].map(String);
+						const next =
+							keys === "all"
+								? item.items.map((c) => c.value)
+								: [...keys].map((key) => String(key).slice(prefix.length));
 						if (item.selection === "multiple") item.onSelectionChange(next);
 						else if (next[0] !== undefined) item.onSelectionChange(next[0]);
 					}}
@@ -131,7 +136,7 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 					{item.items.map((choice) => (
 						<MenuItem
 							key={choice.value}
-							id={choice.value}
+							id={prefix + choice.value}
 							isDisabled={choice.disabled}
 							textValue={
 								choice.textValue ??
@@ -182,7 +187,7 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 				<Floating placement="end top" offset={-4} className={cx("z-30", MENU_PANEL)}>
 					<Menu
 						aria-label={typeof item.label === "string" ? item.label : item.textValue}
-						className="outline-none"
+						className={MENU_LIST}
 					>
 						{renderItems(item.items)}
 					</Menu>
@@ -242,7 +247,7 @@ export function ContextMenu({
 			aria-label={label}
 			{...(byUser ? { autoFocus: "first" as const } : { autoFocus: false })}
 			onAction={inline ? () => setOpen(false) : undefined}
-			className="outline-none"
+			className={MENU_LIST}
 		>
 			{renderItems(items)}
 		</Menu>
