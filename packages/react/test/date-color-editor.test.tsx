@@ -312,24 +312,6 @@ describe("TextEditor", () => {
 		fireEvent.input(area());
 	};
 
-	it("only puts links and images with a safe address", async () => {
-		const exec = vi.fn(() => true);
-		document.execCommand = exec;
-		const prompt = vi.spyOn(window, "prompt");
-		render(<TextEditor toolbar="advanced" />);
-		for (const [name, url] of [
-			["Enlace", "javascript:alert(1)"],
-			["Insertar imagen", "data:image/png;base64,AA"],
-		] as const) {
-			prompt.mockReturnValueOnce(url);
-			await userEvent.click(button(name));
-		}
-		expect(exec).not.toHaveBeenCalled();
-		prompt.mockReturnValueOnce("jotis.me");
-		await userEvent.click(button("Enlace"));
-		expect(exec).toHaveBeenCalledExactlyOnceWith("createLink", false, "https://jotis.me");
-	});
-
 	it("cleans what is pasted, leaves plain text to the browser and does not take files", () => {
 		const exec = vi.fn(() => true);
 		document.execCommand = exec;

@@ -146,24 +146,6 @@ describe("TextEditor", () => {
 		expect(exec).toHaveBeenLastCalledWith("justifyCenter", false, undefined);
 	});
 
-	it("el enlace pide la dirección y no hace nada si se cancela", async () => {
-		const exec = vi.fn(() => true);
-		document.execCommand = exec;
-		const prompt = vi
-			.spyOn(window, "prompt")
-			.mockReturnValueOnce("https://jotis.me")
-			.mockReturnValueOnce(null);
-		render(<TextEditor />);
-		const link = screen.getByRole("button", { name: "Enlace" });
-		expect(link.getAttribute("aria-pressed")).toBeNull();
-		await userEvent.click(link);
-		expect(prompt).toHaveBeenCalledWith("Dirección del enlace");
-		expect(exec).toHaveBeenCalledWith("createLink", false, "https://jotis.me");
-		await userEvent.click(link);
-		expect(exec).toHaveBeenCalledTimes(1);
-		prompt.mockRestore();
-	});
-
 	it("al escribir avisa con el HTML y recuenta", () => {
 		const onChange = vi.fn();
 		render(<TextEditor maxLength={10} onChange={onChange} placeholder="Escribe una nota" />);

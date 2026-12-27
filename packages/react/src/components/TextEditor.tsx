@@ -25,12 +25,12 @@ import {
 	useState,
 } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger, Toolbar } from "react-aria-components";
+import { AddressPanel } from "../internal/address-panel.js";
 import { cleanHtml } from "../internal/clean-html.js";
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
 import { DynIcon, type IconComponent } from "../internal/icon.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
-import { safeUrl } from "../internal/safe-url.js";
 import { useMessages } from "./RegulaMessages.js";
 import { ToggleButton } from "./ToggleButton.js";
 import { Tooltip } from "./Tooltip.js";
@@ -48,8 +48,12 @@ export interface TextEditorLabels {
 	list: string;
 	/** Accessible name of the link button. */
 	link: string;
-	/** Question asked when the user adds a link. */
+	/** Label of the address of a link. */
 	linkPrompt: string;
+	/** Label of the text of a link, asked when nothing is selected. */
+	linkText: string;
+	/** Text of the button that takes a link away. */
+	removeLink: string;
 	/** Accessible name of the align left button. */
 	alignLeft: string;
 	/** Accessible name of the align center button. */
@@ -62,8 +66,16 @@ export interface TextEditorLabels {
 	charactersOver: (n: number) => string;
 	/** Accessible name of the image button. */
 	image: string;
-	/** Question asked when the user adds an image. */
+	/** Label of the address of an image. */
 	imagePrompt: string;
+	/** Label of the description of an image, kept in `alt`. */
+	imageAlt: string;
+	/** Hint of the description of an image. */
+	imageAltHint: string;
+	/** Error of an address that cannot be used. */
+	addressInvalid: string;
+	/** Text of the button that puts the link or the image. */
+	apply: string;
 	/** Accessible name of the generate button. */
 	generate: string;
 	/** Accessible name of the text color button and its panel. */
@@ -215,6 +227,8 @@ export function TextEditor({
 		list: m.list,
 		link: m.link,
 		linkPrompt: m.linkPrompt,
+		linkText: m.linkText,
+		removeLink: m.removeLink,
 		alignLeft: m.alignLeft,
 		alignCenter: m.alignCenter,
 		alignRight: m.alignRight,
@@ -222,6 +236,10 @@ export function TextEditor({
 		charactersOver: m.charactersOver,
 		image: m.image,
 		imagePrompt: m.imagePrompt,
+		imageAlt: m.imageAlt,
+		imageAltHint: m.imageAltHint,
+		addressInvalid: m.addressInvalid,
+		apply: m.apply,
 		generate: m.generate,
 		textColor: m.textColor,
 		customColor: m.customColor,
@@ -250,6 +268,51 @@ export function TextEditor({
 	// La selección del área, guardada al salir el foco a un menú o a un selector
 	const saved = useRef<Range | null>(null);
 	const floating = toolbar === "floating";
+	const full = toolbar === "advanced" || (floating && size === "md");
+	const [inLink, setInLink] = useState(false);
+	// The panel of the link or of the image. What it asks stays while it goes away
+	const [asking, setAsking] = useState(false);
+	const [ask, setAsk] = useState<{ image: boolean; link: HTMLAnchorElement | null; selected: boolean }>();
+	const anchor = useRef<HTMLElement | null>(null);
+	const linkButton = useRef<HTMLButtonElement>(null);
+	/** The link where the cursor is. */
+	const linkAt = () => {
+		const at = saved.current?.startContainer;
+		const link = (at instanceof Element ? at : at?.parentElement)?.closest("a");
+		return link && area.current?.contains(link) ? link : null;
+	};
+	const openPanel = (image: boolean, from: HTMLElement | null) => {
+		save();
+		const link = image ? null : linkAt();
+		setAsk({ image, link, selected: !!saved.current && !saved.current.collapsed });
+		anchor.current = from;
+		holding.current = true;
+		setAsking(true);
+	};
+	const closePanel = (apply?: () => void) => {
+		setAsking(false);
+		afterMenu(() => {
+			holding.current = false;
+			apply?.();
+		}, !!apply);
+	};
+	/** The whole link, to change it or to take it away without selecting it. */
+	const selectLink = () => {
+		if (ask?.link) window.getSelection()?.selectAllChildren(ask.link);
+	};
+	const putAddress = (url: string, extra: string) =>
+		closePanel(() => {
+			if (!ask?.image && (ask?.link || ask?.selected)) {
+				selectLink();
+				exec("createLink", url);
+				return;
+			}
+			const el = document.createElement(ask?.image ? "img" : "a");
+			el.setAttribute(ask?.image ? "src" : "href", url);
+			if (ask?.image) el.setAttribute("alt", extra);
+			else el.textContent = extra || url;
+			exec("insertHTML", el.outerHTML);
+		});
 
 	const refresh = () => {
 		const next: Partial<Record<Command, boolean>> = {};
@@ -261,6 +324,8 @@ export function TextEditor({
 			}
 		}
 		setActive(next);
+		save();
+		setInLink(!!linkAt());
 		measure();
 	};
 	/** Whether there is nothing to see. The browser leaves a `<br>` where the last text was. */
@@ -286,7 +351,7 @@ export function TextEditor({
 		const html = data.getData("text/html");
 		const text = data.getData("text/plain");
 		return () => {
-			const clean = cleanHtml(html, toolbar === "advanced" || (floating && size === "md"));
+			const clean = cleanHtml(html, full);
 			if (clean) exec("insertHTML", clean);
 			// A browser can say that there is HTML and not give it
 			else if (!html && text) exec("insertText", text);
@@ -309,6 +374,8 @@ export function TextEditor({
 		put();
 	};
 	const save = () => {
+		// While a panel is open, and until the selection is back, the one of the area is not the person's
+		if (holding.current) return;
 		const sel = window.getSelection();
 		if (sel?.rangeCount && area.current?.contains(sel.anchorNode))
 			saved.current = sel.getRangeAt(0).cloneRange();
@@ -337,12 +404,12 @@ export function TextEditor({
 	};
 	// Con un menú abierto, React Aria deja el resto de la página inerte y la selección no puede estar en el área: se
 	// recupera cuando el menú se ha cerrado y ha devuelto el foco, y entonces se aplica el formato.
-	const afterMenu = (apply?: () => void) => {
+	const afterMenu = (apply?: () => void, changes = !!apply) => {
 		requestAnimationFrame(() =>
 			requestAnimationFrame(() => {
 				restore();
-				if (!apply) return;
-				apply();
+				apply?.();
+				if (!changes) return;
 				save();
 				changed();
 			}),
@@ -434,20 +501,23 @@ export function TextEditor({
 			/>
 		) : (
 			<button
+				ref={command === "createLink" ? linkButton : undefined}
 				type="button"
+				aria-haspopup={command === "generate" ? undefined : "dialog"}
+				aria-pressed={command === "createLink" ? inLink : undefined}
 				aria-label={name}
 				title={title}
 				disabled={disabled}
 				onMouseDown={keepSelection}
-				onClick={() => {
-					if (command === "generate") return onGenerate?.();
-					if (command === "createLink" || command === "insertImage") {
-						const image = command === "insertImage";
-						const url = safeUrl(window.prompt(image ? t.imagePrompt : t.linkPrompt) ?? "", image);
-						if (url) run(command, url);
-					}
-				}}
-				className={BUTTON}
+				onClick={(e) =>
+					command === "generate"
+						? onGenerate?.()
+						: openPanel(command === "insertImage", e.currentTarget)
+				}
+				className={cx(
+					BUTTON,
+					"aria-pressed:bg-primary_hover aria-pressed:text-editor-icon-fg_active",
+				)}
 			>
 				<DynIcon icon={icon} size={20} />
 			</button>
@@ -457,9 +527,9 @@ export function TextEditor({
 	const colorButton = (
 		<DialogTrigger
 			onOpenChange={(open) => {
-				holding.current = open;
 				if (open) save();
-				else afterMenu();
+				holding.current = open;
+				if (!open) afterMenu();
 			}}
 		>
 			<Tooltip title={t.textColor}>
@@ -711,6 +781,15 @@ export function TextEditor({
 					ownDrag.current = false;
 				}}
 				onDrop={drop}
+				onKeyDown={(e) => {
+					const linkKey =
+						(e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
+					if (!linkKey || disabled || !(full || toolbar === undefined)) return;
+					// The app can have its search in the same keys
+					e.preventDefault();
+					e.stopPropagation();
+					openPanel(false, linkButton.current ?? area.current);
+				}}
 				onKeyUp={refresh}
 				onMouseUp={refresh}
 				style={minHeight ? { minHeight } : undefined}
@@ -720,6 +799,45 @@ export function TextEditor({
 					toolbar !== undefined && "[&_img]:max-w-full",
 				)}
 			/>
+			{full || toolbar === undefined ? (
+				<Floating
+					triggerRef={anchor}
+					isOpen={asking}
+					onOpenChange={(open) => {
+						if (!open) closePanel();
+					}}
+					placement="bottom start"
+					offset={8}
+					className="z-30 w-72 max-w-[calc(100vw-24px)] rounded-xl bg-primary p-3 shadow-[var(--shadow-xl)]"
+				>
+					<AddressPanel
+						name={ask?.image ? t.image : t.link}
+						label={ask?.image ? t.imagePrompt : t.linkPrompt}
+						image={ask?.image}
+						defaultUrl={ask?.link?.getAttribute("href") ?? ""}
+						extra={
+							ask?.image
+								? { label: t.imageAlt, hint: t.imageAltHint }
+								: ask?.link || ask?.selected
+									? undefined
+									: { label: t.linkText }
+						}
+						invalid={t.addressInvalid}
+						apply={t.apply}
+						onApply={putAddress}
+						remove={t.removeLink}
+						onRemove={
+							ask?.link
+								? () =>
+										closePanel(() => {
+											selectLink();
+											exec("unlink");
+										})
+								: undefined
+						}
+					/>
+				</Floating>
+			) : null}
 			{below !== null ? (
 				<p
 					id={`${id}-hint`}
