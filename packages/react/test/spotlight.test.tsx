@@ -75,8 +75,7 @@ describe("Spotlight", () => {
 		);
 		const { container, rerender, unmount } = render(at(false));
 		rerender(at(true));
-		expect(ring(container)?.className).toContain("starting:right-[calc(100%+8px)]");
-		expect(ring(container)?.className).toContain("motion-safe:duration-220");
+		expect(ring(container)?.className).toContain("motion-safe:animate-[regula-draw_220ms");
 		expect(screen.getByText("Nota").className).toContain("motion-safe:delay-180");
 		// Without animations (jsdom, reduced motion) it leaves at once
 		rerender(at(false));
@@ -84,7 +83,7 @@ describe("Spotlight", () => {
 		expect(screen.queryByText("Nota")).toBeNull();
 		unmount();
 		const born = render(at(true));
-		expect(ring(born.container)?.className).not.toContain("starting:");
+		expect(ring(born.container)?.className).not.toContain("animate-");
 		expect(screen.getByText("Nota").className).not.toContain("starting:");
 	});
 

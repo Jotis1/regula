@@ -17,6 +17,24 @@
 }
 
 /*
+ * What comes in by changing its size or its place. Not with `@starting-style`: Firefox paints it whole for a frame first.
+ * With opacity alone that does not happen.
+ */
+@keyframes regula-open {
+	from {
+		grid-template-rows: 0fr;
+		opacity: 0;
+		translate: 0 var(--regula-rise, 0);
+	}
+}
+@keyframes regula-draw {
+	from {
+		right: calc(100% + 8px);
+		bottom: calc(100% + 8px);
+	}
+}
+
+/*
  * Long text: the HTML of a Markdown, a post or a lesson. `<article class="prose">` styles its tags without classes.
  * What goes inside `not-prose` is left alone, and any class put on a tag wins (`:where()` weighs nothing).
  * Tailwind only writes it if the app uses it.

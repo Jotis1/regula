@@ -87,8 +87,13 @@ function ToastItem({
 			inert={leaving}
 			className={cx(
 				FOLD,
-				"motion-safe:transition-[grid-template-rows,opacity,translate] starting:translate-y-3 starting:grid-rows-[0fr] starting:opacity-0",
-				leaving ? "translate-x-6 opacity-0" : FOLD_OPEN,
+				"motion-safe:transition-[grid-template-rows,opacity,translate]",
+				leaving
+					? "translate-x-6 opacity-0"
+					: [
+							FOLD_OPEN,
+							"[--regula-rise:12px] motion-safe:animate-[regula-open_260ms_cubic-bezier(.2,.7,.2,1)]",
+						],
 			)}
 		>
 			<div className={cx(FOLD_INNER, !leaving && [FOLD_INNER_OPEN, "starting:overflow-hidden"])}>

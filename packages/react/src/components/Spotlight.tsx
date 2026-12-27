@@ -33,19 +33,20 @@ const HANDLE = "absolute size-2 border border-brand bg-fg-white";
 const CORNERS = ["-top-1 -left-1", "-top-1 -right-1", "-bottom-1 -left-1", "-right-1 -bottom-1"];
 
 // Drawn from its top left corner, like a selection, and the note when it is nearly whole: 300 ms in all (STA-003)
-const DRAW =
-	"starting:right-[calc(100%+8px)] starting:bottom-[calc(100%+8px)] motion-safe:transition-[right,bottom,opacity] motion-safe:duration-220 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]";
+const DRAW = "motion-safe:animate-[regula-draw_220ms_cubic-bezier(.2,.7,.2,1)]";
 const APPEAR =
 	"starting:opacity-0 motion-safe:transition-opacity motion-safe:delay-180 motion-safe:duration-120";
+// Asked for again while it leaves: it is whole, so it is not drawn from its corner
+const BACK = "motion-safe:transition-opacity motion-safe:duration-160";
 const LEAVE = "opacity-0 motion-safe:transition-opacity motion-safe:duration-160";
 
-/** `still`: it was there from the start, so it is not drawn. `out`: it is leaving, and goes when it can no longer be seen. */
-type Stage = "still" | "in" | "out" | null;
+/** `still`: it was there from the start, so it is not drawn. `back`: it was leaving. `out`: it is leaving, and goes when it can no longer be seen. */
+type Stage = "still" | "in" | "back" | "out" | null;
 
 function useStage(active: boolean) {
 	const ring = useRef<HTMLSpanElement>(null);
 	const [stage, setStage] = useState<Stage>(active ? "still" : null);
-	const next = active ? (stage === null || stage === "out" ? "in" : stage) : stage && "out";
+	const next = active ? (stage === null ? "in" : stage === "out" ? "back" : stage) : stage && "out";
 	if (next !== stage) setStage(next);
 	useEffect(() => {
 		if (stage !== "out") return;
@@ -86,6 +87,7 @@ export function Spotlight({ active = false, note, notePlacement = "bottom", chil
 					className={cx(
 						"pointer-events-none absolute -inset-2 border border-brand",
 						stage === "in" && DRAW,
+						stage === "back" && BACK,
 						stage === "out" && LEAVE,
 					)}
 				>
@@ -105,6 +107,7 @@ export function Spotlight({ active = false, note, notePlacement = "bottom", chil
 						"pointer-events-none absolute z-20 w-max max-w-[320px] rounded-lg bg-primary_alt px-3 py-2 font-body text-xs font-semibold text-secondary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
 						PLACEMENT[notePlacement],
 						stage === "in" && APPEAR,
+						stage === "back" && BACK,
 						stage === "out" && LEAVE,
 					)}
 				>
