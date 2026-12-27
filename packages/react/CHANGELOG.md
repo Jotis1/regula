@@ -1,5 +1,42 @@
 # @jotis-me/react
 
+## 0.21.0
+
+### Minor Changes
+
+- 4594cc8: Un campo que ayuda antes de que haya un error.
+  
+  - `Autocomplete`: sugiere mientras se escribe y admite cualquier valor. Con `type="email"` completa el dominio y pregunta si parece mal escrito, sin cambiar nada por su cuenta.
+- 7ce5ac9: Dos piezas que las apps se hacían a mano, y un estado vacío que puede ser la página entera.
+  
+  - `FieldGroup`: varios campos o casillas bajo un título, con la pista y el error del grupo.
+  - `DataList`: pares de nombre y valor, al lado, debajo o alineados al final.
+  - `EmptyState`: `headingLevel` cambia el nivel del título, que sigue en 3 por defecto.
+- e5ef1cd: Las imágenes se pueden ver a pantalla completa.
+  
+  - `ImageViewer`: una o varias, con zoom, texto debajo, teclado y gestos.
+- 730d19d: Dos paneles nuevos con contenido libre.
+  
+  - `Popover`: se abre al pulsar un botón, para un formulario corto o unas opciones.
+  - `HoverCard`: adelanta lo que hay tras un enlace, al pasar por encima o llegar con el teclado.
+- 43192f7: Códigos QR que se leen en los dos temas.
+  
+  - `QRCode`: un texto o un enlace en SVG, con un icono opcional en el centro. Se genera en la página, sin enviar el texto a ningún sitio.
+- 640071b: Botones que se quedan pulsados, solos o en grupo.
+  
+  - `ToggleButton`: nuevo, con texto, con icono o solo con icono.
+  - `ButtonGroup`: `selection="multiple"` deja marcar varias opciones. Sin ella, todo sigue igual.
+  - `TextEditor`: su barra usa `ToggleButton`, sin cambios a la vista.
+
+### Patch Changes
+
+- 76cfe67: `Breadcrumbs`: cuando la ruta no cabe, pasa a otra línea en vez de salirse de la pantalla.
+- f8dc18b: La escena del directo vuelve a respirar, y su fondo se ve.
+  
+  - `StreamScene`: la etiqueta y el subtítulo ya no se montan sobre el título.
+  - `StreamScene` y `ChannelBanner`: la rejilla del fondo se ve a cualquier tamaño, también encogida.
+- @jotis-me/tokens@0.21.0
+
 ## 0.20.0
 
 ### Minor Changes
