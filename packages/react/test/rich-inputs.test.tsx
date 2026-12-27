@@ -176,7 +176,9 @@ describe("TextEditor", () => {
 		expect(screen.getByText("6 caracteres restantes")).toBeTruthy();
 		area.textContent = "Más de diez letras";
 		fireEvent.input(area);
-		expect(screen.getByText("0 caracteres restantes")).toBeTruthy();
+		expect(screen.getAllByText("Sobran 8 caracteres")).toHaveLength(2);
+		expect(screen.getByRole("status").textContent).toBe("Sobran 8 caracteres");
+		expect(area.getAttribute("aria-invalid")).toBe("true");
 	});
 
 	it("pista sin maxLength, y deshabilitado sin edición ni botones", () => {

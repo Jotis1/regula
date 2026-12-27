@@ -225,6 +225,12 @@ export const es = {
 			other: "# caracteres restantes",
 			many: "# de caracteres restantes",
 		}),
+	charactersOver: (n: number) =>
+		plural(LOCALE, n, {
+			one: "Sobra # carácter",
+			other: "Sobran # caracteres",
+			many: "Sobran # de caracteres",
+		}),
 	showPassword: "Mostrar contraseña",
 	hidePassword: "Ocultar contraseña",
 	decrement: "Restar",
