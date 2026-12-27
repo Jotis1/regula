@@ -1,5 +1,32 @@
 # @jotis-me/react
 
+## 0.22.0
+
+### Minor Changes
+
+- 4669685: **Cambio que rompe:** `Breadcrumbs` ya no lleva dentro el desplegable de cuentas, así que él y `PageHeader` pesan mucho menos. Si usas `accounts`, `defaultAccount` u `onAccountChange` en un elemento, cámbialos por `menu: <Dropdown variant="account-breadcrumb" items={[{ accounts: true }]} accounts={cuentas} aria-label="Cuenta" />`, con esas mismas props en el `Dropdown`.
+- 23b11fc: Elige qué pestañas salen al escoger un color. Con una sola, el panel va directo a ella.
+  
+  - `ColorPicker`: `tabs`, por ejemplo `tabs={["solid", "gradient"]}`.
+  - `ColorPickerDropdown`: `tabs`, por ejemplo `tabs={["solid"]}` cuando el degradado y la imagen no sirven.
+- 032891f: Los textos largos ya tienen estilo. Pon la clase `prose` en lo que envuelve un Markdown, una entrada de blog o una lección y sus títulos, listas, código, tablas e imágenes se ven como Regula, en claro y en oscuro. También los avisos de GitHub (`> [!NOTE]`), sin JavaScript. Lo que vaya dentro de `not-prose` se queda como es. Si tu app ya tenía su propia clase `prose`, bórrala.
+- 96e8692: Lo escrito en un `Input` con `type="password"` va en Geist Mono, y mientras está tapado, con los puntos separados. No hay que cambiar nada.
+- 30511ae: `SkipLink`: el enlace para saltar al contenido con el teclado, que cada app se hacía a mano. Solo se ve al recibir el foco y no necesita JavaScript.
+- 265269e: Nueva entrada `@jotis-me/react/theme` para elegir entre claro, oscuro y el del sistema, que cada app se hacía a mano.
+  
+  - `ThemeScript`: va en el `<head>` y pone el tema antes de pintar, sin parpadeo. Admite `nonce`.
+  - `useTheme`: dice el tema elegido y lo cambia. Lo recuerda y sigue al sistema y a las demás pestañas.
+  - `themeScript`: el texto del script, para permitirlo por su hash.
+- fe13248: `ToggleButton`: con `fill` (`red`, `amber` o `brand`), el icono se rellena de color al activarlo. Para un me gusta, un favorito o un guardado.
+- 7fe7156: `TreeView` deja mover sus elementos con `onMove`: cada fila lleva un asa que funciona con ratón, con el dedo y con el teclado. El árbol avisa de qué se ha movido y dónde, y tú cambias `items`. Sin `onMove`, el asa del tipo avanzado ya no sale: no hacía nada.
+
+### Patch Changes
+
+- 68843cd: El texto de un campo vacío se lee bien en oscuro: `text-placeholder` pasa de 4,2:1 a 7,7:1 en ese tema.
+- b6077d6: `VideoPlayer`: el botón de pantalla completa también sirve para salir. Mientras está ampliado cambia de icono y de nombre.
+- Updated dependencies [68843cd]
+  - @jotis-me/tokens@0.22.0
+
 ## 0.21.0
 
 ### Minor Changes
