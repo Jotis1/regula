@@ -73,14 +73,17 @@ export interface ComponentGroup {
 
 const names = (list: string): string[] => list.split(" ");
 
-/** Los grupos de componentes, en orden: los de aplicación primero y el de Stream al final. */
+/**
+ * Los grupos de componentes, en orden: los de aplicación primero y el de Stream al final. Inside each group, the most
+ * used go first, each variant after its main component and the rare ones at the end.
+ */
 export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 	{
 		id: "acciones",
 		label: "Acciones",
 		description: "Lo que se pulsa para que pase algo.",
 		components: names(
-			"Button ButtonGroup ToggleButton ButtonUtility CloseButton CopyValue SocialButton SocialButtonGroup AppStoreBadge",
+			"Button ButtonUtility CloseButton ButtonGroup ToggleButton CopyValue SocialButton SocialButtonGroup AppStoreBadge",
 		),
 	},
 	{
@@ -88,7 +91,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Formularios",
 		description: "Para pedir datos sin que duela.",
 		components: names(
-			"Input Autocomplete NumberInput TagInput VerificationCodeInput Textarea Select MultiSelect Checkbox Radio RadioGroup FieldGroup Toggle Slider DatePicker FileUpload ColorPicker ColorPickerDropdown TextEditor",
+			"Input Textarea Select MultiSelect Autocomplete Checkbox Radio RadioGroup Toggle FieldGroup NumberInput DatePicker FileUpload Slider TagInput VerificationCodeInput ColorPicker ColorPickerDropdown TextEditor",
 		),
 	},
 	{
@@ -96,21 +99,21 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Navegación",
 		description: "Para moverse y saber dónde estás.",
 		components: names(
-			"Tabs Breadcrumbs Pagination PaginationDots Pager SidebarNav Dropdown ContextMenu HeaderNav CommandMenu TreeView FilterBar SkipLink",
+			"Tabs Dropdown ContextMenu SidebarNav HeaderNav Breadcrumbs Pagination PaginationDots Pager ProgressSteps CommandMenu TreeView SkipLink",
 		),
 	},
 	{
 		id: "capas",
 		label: "Capas",
 		description: "Lo que aparece encima de la página.",
-		components: names("Modal Slideout Popover Tooltip HoverCard HelpIcon CopyTooltip Spotlight"),
+		components: names("Modal Slideout Popover HoverCard Tooltip HelpIcon CopyTooltip Spotlight"),
 	},
 	{
 		id: "avisos-y-carga",
 		label: "Avisos y carga",
 		description: "Para decir qué pasa y cuánto falta.",
 		components: names(
-			"Alert Notification ToastProvider Banner EmptyState ProgressBar ProgressCircle ProgressSteps Spinner Skeleton",
+			"Alert Notification ToastProvider Banner EmptyState Spinner Skeleton ProgressBar ProgressCircle",
 		),
 	},
 	{
@@ -118,7 +121,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Etiquetas e identidad",
 		description: "Estados, personas y marcas.",
 		components: names(
-			"Badge BadgeGroup Tag Avatar AvatarGroup AvatarLabel AvatarProfilePhoto CheckIcon CheckItem Rating RatingBadge FeaturedIcon Kbd Highlight IconTile TokenSwatch",
+			"Badge BadgeGroup Tag Avatar AvatarGroup AvatarLabel AvatarProfilePhoto FeaturedIcon IconTile AppIcon CheckIcon CheckItem Rating RatingBadge Kbd Highlight TokenSwatch",
 		),
 	},
 	{
@@ -126,21 +129,21 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Datos",
 		description: "Tablas, listas y cifras.",
 		components: names(
-			"Table DataList MetricCard AnimatedNumber ActivityFeed CalendarView FilterMenu FilterPanel",
+			"Table FilterBar FilterMenu FilterPanel DataList MetricCard AnimatedNumber ActivityFeed CalendarView",
 		),
 	},
 	{
 		id: "graficas",
 		label: "Gráficas",
 		description: "Números que se miran.",
-		components: names("LineChart BarChart PieChart ActivityGauge RadarChart ChartMarker ChartLegend"),
+		components: names("LineChart BarChart PieChart RadarChart ActivityGauge ChartLegend ChartMarker"),
 	},
 	{
 		id: "estructura-de-pagina",
 		label: "Estructura de página",
 		description: "Cabeceras, secciones y pies.",
 		components: names(
-			"Container PageHeader CardHeader SectionHeader SectionLabel SectionFooter ContentDivider Disclosure InlineCTA LinkCard RegulaMessages",
+			"Container PageHeader SectionHeader SectionLabel SectionFooter CardHeader ContentDivider Accordion Disclosure LinkCard InlineCTA RegulaMessages",
 		),
 	},
 	{
@@ -148,7 +151,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Contenido y medios",
 		description: "Texto largo, código, imágenes y vídeo.",
 		components: names(
-			"Message MessageInput CodeSnippet Terminal VideoPlayer Carousel ImageViewer CompareSlider QRCode",
+			"Message MessageInput CodeSnippet Terminal ImageViewer Carousel CompareSlider VideoPlayer QRCode",
 		),
 	},
 	{
@@ -156,7 +159,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Fondos y maquetas",
 		description: "Decorado y marcos.",
 		components: names(
-			"BackgroundPattern BackgroundOverlay TransparencyGrid ExampleCard ScaledPreview CreditCard BrowserFrame ScreenMockup LaptopMockup PhoneMockup AppIcon",
+			"BackgroundPattern BackgroundOverlay TransparencyGrid BrowserFrame ScreenMockup LaptopMockup PhoneMockup CreditCard ExampleCard ScaledPreview",
 		),
 	},
 	{
@@ -164,7 +167,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Web de marketing",
 		description: "Para contar la app a quien no la tiene.",
 		components: names(
-			"MarketingNav Footer BlogPostCard SubscribeCard PricingCard JobPostCard Accordion TeamMemberCard Testimonial",
+			"MarketingNav Footer PricingCard Testimonial TeamMemberCard BlogPostCard SubscribeCard JobPostCard",
 		),
 	},
 	{
@@ -174,7 +177,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		stream: true,
 		// Alerts, whole scenes, what goes over the game and the channel page
 		components: names(
-			"StreamAlert StreamScene StreamCountdown CamFrame ChatBox ChatBadge StreamGoal StreamEvents NowPlaying StreamStatus StreamPoll StreamCounter StreamMeter StreamPinnedMessage ChannelPanel ChannelBanner",
+			"StreamAlert StreamEvents ChatBox ChatBadge StreamPinnedMessage StreamScene StreamCountdown CamFrame StreamGoal StreamPoll StreamCounter StreamMeter StreamStatus NowPlaying ChannelPanel ChannelBanner",
 		),
 	},
 ];

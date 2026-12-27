@@ -148,7 +148,7 @@ describe("plantilla de página de componente", () => {
 		expect(button).toContain('href="/components/"');
 		expect(button).toContain('href="/components/#acciones"');
 		expect(button).toMatch(/>Acciones<\/span>/);
-		expect(button).toMatch(/href="\/components\/button-group\/"[^>]*rel="next"/);
+		expect(button).toMatch(/href="\/components\/button-utility\/"[^>]*rel="next"/);
 		expect(button).not.toContain('rel="prev"');
 	});
 
@@ -158,15 +158,15 @@ describe("plantilla de página de componente", () => {
 			(m) => m[1],
 		);
 		expect(links).toEqual([
-			"/components/button-group/",
-			"/components/toggle-button/",
 			"/components/button-utility/",
+			"/components/close-button/",
+			"/components/button-group/",
 		]);
 		expect(related).toMatch(/Varias opciones pegadas, con <code>items<\/code>\./);
 		// Tras «Detalles y accesibilidad» y antes de anterior/siguiente; ya no en la columna derecha
 		const at = order(button, ">Props</h2>", ">Relacionados</h2>", 'rel="next"');
 		expect([...at].sort((a, b) => a - b)).toEqual(at);
-		expect(button.slice(button.indexOf("data-toc"))).not.toContain("/components/button-group/");
+		expect(button.slice(button.indexOf("data-toc"))).not.toContain("/components/button-utility/");
 	});
 
 	it("Button: «Cuándo usarlo» enseña un primario y un secundario «Esto sí» y dos primarios «Esto no», con Button", () => {

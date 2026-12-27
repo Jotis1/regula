@@ -254,9 +254,9 @@ test("Button: migas con su grupo, importación, índice, relacionados y anterior
 	const related = page.getByRole("navigation", { name: "Relacionados" });
 	await expect(related.getByRole("link")).toHaveCount(3);
 	for (const [name, slug] of [
-		["Button group", "button-group"],
-		["Toggle button", "toggle-button"],
 		["Button utility", "button-utility"],
+		["Close button", "close-button"],
+		["Button group", "button-group"],
 	])
 		await expect(related.getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute(
 			"href",
@@ -266,9 +266,9 @@ test("Button: migas con su grupo, importación, índice, relacionados y anterior
 	await expect(toc.getByRole("link", { name: "Relacionados" })).toHaveAttribute("href", "#relacionados");
 	const pager = page.getByRole("navigation", { name: "Anterior y siguiente" });
 	await expect(pager.getByRole("link")).toHaveCount(1);
-	await expect(pager.getByRole("link", { name: /Siguiente\s*Button group/ })).toHaveAttribute(
+	await expect(pager.getByRole("link", { name: /Siguiente\s*Button utility/ })).toHaveAttribute(
 		"href",
-		"/components/button-group/",
+		"/components/button-utility/",
 	);
 	// Stream is one more type of component: its crumbs start at Componentes too
 	await page.goto("/components/stream-alert/");
@@ -276,7 +276,7 @@ test("Button: migas con su grupo, importación, índice, relacionados y anterior
 		"Componentes",
 	);
 	await expect(page.getByRole("navigation", { name: "Anterior y siguiente" }).getByRole("link")).toHaveText(
-		/Stream scene/,
+		/Stream events/,
 	);
 });
 
