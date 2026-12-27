@@ -130,6 +130,7 @@ import {
 	HeaderNavExample,
 	PagerExample,
 	PaginationDotsExample,
+	SkipLinkExample,
 	TabsExample,
 	TreeViewExample,
 } from "./examples/navigation";
@@ -255,6 +256,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	FilterPanel: FilterPanelExample,
 	CommandMenu: CommandMenuExample,
 	TreeView: TreeViewExample,
+	SkipLink: SkipLinkExample,
 	Modal: ModalExample,
 	Slideout: SlideoutExample,
 	Tooltip: TooltipExample,

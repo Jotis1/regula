@@ -38,6 +38,7 @@ export const es = {
 	page: "Página",
 	pagination: "Paginación",
 	breadcrumbs: "Migas de pan",
+	skipToContent: "Saltar al contenido",
 	mainNav: "Principal",
 	logout: "Cerrar sesión",
 	view: "Vista",

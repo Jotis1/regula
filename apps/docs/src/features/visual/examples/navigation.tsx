@@ -23,6 +23,7 @@ import {
 	PaginationDots,
 	ScaledPreview,
 	SidebarNav,
+	SkipLink,
 	Tabs,
 	TreeView,
 } from "@jotis-me/react";
@@ -605,6 +606,15 @@ export function PaginationDotsExample() {
 					aria-label="Diapositivas"
 				/>
 			</div>
+		</div>
+	);
+}
+
+/** Out of its place, so it shows without the focus. */
+export function SkipLinkExample() {
+	return (
+		<div className="flex">
+			<SkipLink className="static" />
 		</div>
 	);
 }
