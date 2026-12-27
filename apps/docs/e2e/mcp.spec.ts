@@ -3,7 +3,7 @@
 
 import { API_HISTORY, API_VERSION, CONTRACT_FILES } from "../src/features/mcp/contract";
 import { TOOLS } from "../src/features/mcp/tools";
-import { clipboard, expect, hydrated, test } from "./fixtures";
+import { clipboard, expect, hydrated, searchReady, test } from "./fixtures";
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -63,12 +63,9 @@ test("la navegación lateral marca la página dentro de Empezar", async ({ page 
 
 test("Ctrl+K con «mcp» lleva a la página", async ({ page }) => {
 	await page.goto("/standards/color/");
-	await expect(page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
-	const dialog = page.getByRole("dialog", { name: "Buscar en Regula" });
-	await expect(async () => {
-		if (!(await dialog.isVisible())) await page.keyboard.press("Control+k");
-		await expect(dialog).toBeVisible({ timeout: 2_000 });
-	}).toPass({ timeout: 20_000 });
+	await searchReady(page);
+	await page.keyboard.press("Control+k");
+	await expect(page.getByRole("dialog", { name: "Buscar en Regula" })).toBeVisible();
 	await page.keyboard.type("mcp");
 	await page
 		.getByRole("option", { name: /Servidor MCP/ })

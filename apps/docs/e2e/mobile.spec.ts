@@ -1,7 +1,7 @@
 // Cabecera móvil y menú a pantalla completa (reference/docs-design/HeaderM.dc.html y MobileMenu.dc.html), con el
 // tema en tres estados (design §7 y §8).
 import type { Page } from "@playwright/test";
-import { expect, hydrated, test } from "./fixtures";
+import { expect, hydrated, searchReady, test } from "./fixtures";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -88,9 +88,7 @@ test("el filtro del menú encuentra los grupos por los componentes que traen y n
 
 test("la búsqueda del menú abre la búsqueda global", async ({ page }) => {
 	await page.goto("/");
-	await expect(
-		page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" }).first(),
-	).toBeAttached();
+	await searchReady(page);
 	await openMenu(page);
 	await menu(page).getByRole("button", { name: "Buscar en Regula" }).click();
 	await expect(menu(page)).toBeHidden();

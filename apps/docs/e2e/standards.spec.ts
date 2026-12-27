@@ -1,7 +1,7 @@
 // Standards section (spec docs-site, «Sección de normas»): index, rule pages with anchors, and search.
 import type { Page } from "@playwright/test";
 import { STANDARD_AREAS } from "../src/lib/catalog";
-import { expect, test } from "./fixtures";
+import { expect, searchReady, test } from "./fixtures";
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -50,12 +50,9 @@ test("el índice de la página enlaza a cada norma del área", async ({ page }) 
 
 async function search(page: Page, text: string) {
 	await page.goto("/standards/color/");
-	await expect(page.locator("astro-island:not([ssr])").filter({ hasText: "Buscar" })).toHaveCount(2);
-	const dialog = page.getByRole("dialog", { name: "Buscar en Regula" });
-	await expect(async () => {
-		if (!(await dialog.isVisible())) await page.keyboard.press("Control+k");
-		await expect(dialog).toBeVisible({ timeout: 2_000 });
-	}).toPass({ timeout: 20_000 });
+	await searchReady(page);
+	await page.keyboard.press("Control+k");
+	await expect(page.getByRole("dialog", { name: "Buscar en Regula" })).toBeVisible();
 	await page.keyboard.type(text);
 }
 
