@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronRight, DotsGrid, File04, Folder, Minus } from "@untitledui/icons";
-import { lazy, type ReactElement, type ReactNode, Suspense, useRef, useState } from "react";
+import { lazy, type ReactElement, type ReactNode, type RefObject, Suspense, useMemo, useRef } from "react";
 import {
 	Button as AriaButton,
 	Checkbox as AriaCheckbox,
@@ -47,8 +47,12 @@ export interface TreeMove {
 export interface TreeViewProps {
 	/** Más de cuatro niveles es mala señal. */
 	items: TreeItem[];
+	/** Ids of the open folders (controlled). */
+	open?: string[];
 	/** Ids de las carpetas abiertas al principio. */
 	defaultOpen?: string[];
+	/** Called with the ids of all the open folders when one opens or closes. */
+	onOpenChange?: (ids: string[]) => void;
 	/** Elemento seleccionado al principio (no controlado). */
 	defaultSelected?: string;
 	/** Elemento seleccionado (controlado). */
@@ -96,6 +100,23 @@ function find(items: TreeItem[], id: Key): TreeItem | undefined {
 /** Hojas (elementos sin hijos) de un elemento, o él mismo si es hoja. */
 function leaves(item: TreeItem): string[] {
 	return item.children?.length ? item.children.flatMap(leaves) : [item.id];
+}
+
+/** The open folders, which unfold and fold as they change. */
+function useExpanded(
+	box: RefObject<HTMLElement | null>,
+	open: string[] | undefined,
+	defaultOpen: string[] = [],
+	onOpenChange?: (ids: string[]) => void,
+) {
+	const [ids, setIds] = useControllable(open, defaultOpen, onOpenChange);
+	const expanded = useMemo(() => new Set<Key>(ids), [ids]);
+	const fold = useRowFold(box, expanded);
+	const setExpanded = (next: Set<Key>) => {
+		fold(next);
+		setIds([...next].map(String));
+	};
+	return [expanded, setExpanded] as const;
 }
 
 /** Draws the tree, with dragging once its code arrives. Until then, and without `onMove`, it is the plain tree. */
@@ -149,6 +170,16 @@ const Chevron = ({ open }: { open: boolean }) => (
 	</span>
 );
 
+/** Opens and closes a folder without choosing it. */
+const Toggle = ({ open }: { open: boolean }) => (
+	<AriaButton
+		slot="chevron"
+		className="relative inline-flex w-4 flex-none cursor-pointer rounded-sm border-0 bg-transparent p-0 outline-none before:absolute before:-inset-1 before:content-[''] data-focus-visible:shadow-focus-ring"
+	>
+		<Chevron open={open} />
+	</AriaButton>
+);
+
 const nameOf = (item: TreeItem) => item.textValue ?? (typeof item.label === "string" ? item.label : item.id);
 
 /**
@@ -166,7 +197,9 @@ const ROW_MD = ROW_SM.replace("py-1.5", "py-2").replace("text-sm", "text-md");
 
 function ClassicTreeView({
 	items,
-	defaultOpen = [],
+	open,
+	defaultOpen,
+	onOpenChange,
 	defaultSelected,
 	selected,
 	onSelect,
@@ -176,13 +209,8 @@ function ClassicTreeView({
 	...rest
 }: TreeViewProps) {
 	const [current, setCurrent] = useControllable<string | undefined>(selected, defaultSelected);
-	const [expanded, setOpen] = useState<Set<Key>>(() => new Set(defaultOpen));
 	const box = useRef<HTMLDivElement>(null);
-	const fold = useRowFold(box, expanded);
-	const setExpanded = (next: Set<Key>) => {
-		fold(next);
-		setOpen(next);
-	};
+	const [expanded, setExpanded] = useExpanded(box, open, defaultOpen, onOpenChange);
 	const md = size === "md";
 	const step = md ? 28 : 24;
 
@@ -226,9 +254,7 @@ function ClassicTreeView({
 										))}
 									</span>
 								) : null}
-								<span className="inline-flex w-4 flex-none">
-									{kids ? <Chevron open={isExpanded} /> : null}
-								</span>
+								{kids ? <Toggle open={isExpanded} /> : <span className="w-4 flex-none" />}
 								{iconSlot(item.icon ?? (item.children ? Folder : File04), md ? 20 : 16)}
 								<span className="min-w-0 flex-1 truncate">{item.label}</span>
 								{item.meta != null ? (
@@ -273,7 +299,9 @@ function ClassicTreeView({
 
 function AdvancedTreeView({
 	items,
-	defaultOpen = [],
+	open,
+	defaultOpen,
+	onOpenChange,
 	size = "sm",
 	checked: checkedProp,
 	defaultChecked = [],
@@ -283,13 +311,8 @@ function AdvancedTreeView({
 	...rest
 }: TreeViewProps) {
 	const [checked, setChecked] = useControllable<string[]>(checkedProp, defaultChecked, onCheckedChange);
-	const [expanded, setOpen] = useState<Set<Key>>(() => new Set(defaultOpen));
 	const box = useRef<HTMLDivElement>(null);
-	const fold = useRowFold(box, expanded);
-	const setExpanded = (next: Set<Key>) => {
-		fold(next);
-		setOpen(next);
-	};
+	const [expanded, setExpanded] = useExpanded(box, open, defaultOpen, onOpenChange);
 	const md = size === "md";
 	const step = md ? 28 : 24;
 	const on = new Set(checked);
@@ -364,16 +387,7 @@ function AdvancedTreeView({
 										/>
 									</span>
 								) : null}
-								{kids ? (
-									<AriaButton
-										slot="chevron"
-										className="inline-flex w-4 flex-none cursor-pointer rounded-sm border-0 bg-transparent p-0 outline-none data-focus-visible:shadow-focus-ring"
-									>
-										<Chevron open={isExpanded} />
-									</AriaButton>
-								) : (
-									<span className="w-4 flex-none" />
-								)}
+								{kids ? <Toggle open={isExpanded} /> : <span className="w-4 flex-none" />}
 								<AriaCheckbox
 									slot="selection"
 									isIndeterminate={state === "mixed"}
