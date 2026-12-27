@@ -63,10 +63,11 @@ export default defineConfig({
 	// cabe en una <meta>: va como cabecera en vercel.json, con las demás cabeceras de seguridad.
 	security: {
 		csp: {
-			// The scripts that set the theme before the first paint
+			// The scripts that run before the first paint: the theme and the version notice of the home
 			scriptDirective: {
 				hashes: [
 					inlineScriptHash("./src/components/ThemeScript.astro"),
+					inlineScriptHash("./src/components/home/ReleaseNotice.astro"),
 					sha256(themeScript(THEME_KEY)),
 					inlineScriptHash("./src/pages/visual/[name].astro"),
 				],

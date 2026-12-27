@@ -1,0 +1,59 @@
+// What the MCP server answers to the three questions of the home. They run at build time, on the same tools and the same
+// public JSON files as the server, so the home never shows an old answer.
+import type { APIRoute } from "astro";
+import { loadData, type RegulaData } from "../features/mcp/data";
+import { TOOLS } from "../features/mcp/tools";
+import { GET as changes } from "../pages/changes.json";
+import { GET as components } from "../pages/components.json";
+import { GET as icons } from "../pages/icons.json";
+import { GET as standards } from "../pages/standards.json";
+import { GET as tokens } from "../pages/tokens.json";
+
+const FILES: Record<string, APIRoute> = {
+	"/changes.json": changes,
+	"/components.json": components,
+	"/icons.json": icons,
+	"/standards.json": standards,
+	"/tokens.json": tokens,
+};
+
+/** A question to the server and its answer, as the agent writes and reads them. */
+export interface Asked {
+	call: string;
+	raw: string;
+}
+export interface HomeAnswers {
+	component: Asked;
+	standard: Asked;
+	version: Asked;
+}
+
+/** Asks `tool` for `value`, its only argument here. It throws if the tool is gone or it cannot answer. */
+export function ask(data: RegulaData, tool: string, arg: string, value: string): Asked {
+	const result = TOOLS.find((t) => t.name === tool)?.run(data, { limit: 5, [arg]: value });
+	if (!result || result.isError)
+		throw new Error(`home: ${tool}("${value}") does not answer: ${result?.text}`);
+	return { call: `${tool}("${value}")`, raw: result.text };
+}
+
+/** The version to update from: the one with news before the last one with news, so there is always something to read. */
+export function previousWithNews(versions: RegulaData["changes"]["versions"]): string {
+	const news = versions.filter((v) => v.changes.some((c) => c.kind !== "patch"));
+	const from = (news[1] ?? versions.at(-1))?.version;
+	if (!from) throw new Error("home: the changelog has no versions");
+	return from;
+}
+
+export async function homeAnswers(context: Parameters<APIRoute>[0]): Promise<HomeAnswers> {
+	// shortcut: `loadData` keeps what it read, so in development a change shows after a restart
+	const data = await loadData((context.site as URL).href, async (url) => {
+		const file = FILES[new URL(url).pathname];
+		if (!file) throw new Error(`home: ${url} is not a public file`);
+		return file(context);
+	});
+	return {
+		component: ask(data, "search", "query", "fecha"),
+		standard: ask(data, "get_standard", "id", "CMP-001"),
+		version: ask(data, "list_changes", "from", previousWithNews(data.changes.versions)),
+	};
+}

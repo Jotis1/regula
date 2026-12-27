@@ -1,0 +1,13 @@
+---
+// The title and the sentence that open each section of the home.
+interface Props {
+	id: string;
+	title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<div class="flex max-w-paragraph flex-col gap-3">
+	<h2 id={id} class="m-0 font-display text-display-xs font-semibold text-balance text-primary lg:text-display-sm">{title}</h2>
+	<p class="m-0 text-md text-tertiary lg:text-lg"><slot /></p>
+</div>
