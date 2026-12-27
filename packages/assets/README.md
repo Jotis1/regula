@@ -36,8 +36,8 @@ Ficheros listos en `@jotis-me/assets/app-icons/`: `{app}-{default,solid,light,mo
 
 ```json
 "icons": [
-	{ "src": "/pecunia-any-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-	{ "src": "/pecunia-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	{ "src": "/iter-any-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+	{ "src": "/iter-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
 ]
 ```
 

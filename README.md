@@ -1,6 +1,6 @@
 # Regula
 
-El sistema de diseño de la suite jotis.me (Vinculum, Pecunia, Emptor, Ornatus…): tokens, iconos, componentes React y la web [regula.jotis.me](https://regula.jotis.me).
+El sistema de diseño de la suite jotis.me (Ornatus, Scaena, Iter…): tokens, iconos, componentes React y la web [regula.jotis.me](https://regula.jotis.me).
 
 ## Paquetes
 
