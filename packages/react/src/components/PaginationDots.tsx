@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { FillingLines } from "../internal/filling-lines.js";
 import { es } from "../messages/es.js";
 
 export type PaginationDotsVariant = "dot" | "line";
@@ -29,7 +31,8 @@ export interface PaginationDotsProps {
 	 */
 	size?: PaginationDotsSize;
 	/**
-	 * With `variant="line"` and `onChange`: the milliseconds that the current line takes to fill. Give the user a way to
+	 * With `variant="line"` and `onChange`: the milliseconds that the current line takes to fill. The ones before it stay
+	 * full. Give the user a way to
 	 * stop it (`paused`).
 	 */
 	fillMs?: number;
@@ -56,6 +59,11 @@ const GAP: Record<PaginationDotsVariant, Record<PaginationDotsSize, string>> = {
 	dot: { md: "gap-3", lg: "gap-4" },
 	line: { md: "gap-2", lg: "gap-2.5" },
 };
+// From one mark to the next: its size and its gap
+const STEP: Record<PaginationDotsVariant, Record<PaginationDotsSize, number>> = {
+	dot: { md: 20, lg: 26 },
+	line: { md: 52, lg: 54 },
+};
 const FRAME: Record<PaginationDotsSize, string> = { md: "p-2", lg: "p-3" };
 
 /** Puntos o rayas que dicen en qué página o diapositiva estás, y llevan a otra si se les da `onChange`. */
@@ -79,61 +87,70 @@ export function PaginationDots({
 	const at = Math.max(1, Math.min(n, Math.floor(current)));
 	const shape = cx("block flex-none rounded-full", MARK[variant][size]);
 	const frame = cx(
-		"inline-flex items-center rounded-full font-body",
+		"relative inline-flex items-center rounded-full font-body",
 		GAP[variant][size],
 		framed && ["bg-primary", FRAME[size]],
 		className,
 	);
 	const fills = variant === "line" && fillMs !== undefined && fillMs > 0;
 	const pages = Array.from({ length: n }, (_, i) => i + 1);
+	// One mark that travels, over the grey ones (STA-003)
+	const mark = n ? (
+		<span
+			aria-hidden="true"
+			data-mark
+			className={cx(
+				shape,
+				"pointer-events-none absolute bg-brand-solid motion-safe:transition-[inset-inline-start] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
+			)}
+			style={{
+				insetInlineStart: (framed ? (size === "lg" ? 12 : 8) : 0) + (at - 1) * STEP[variant][size],
+			}}
+		/>
+	) : null;
 
 	if (!onChange)
 		return (
 			<div className={frame}>
 				<span className="sr-only">{pageOf(at, n)}</span>
 				{pages.map((p) => (
-					<span
-						key={p}
-						aria-hidden="true"
-						className={cx(shape, p === at ? "bg-brand-solid" : "bg-quaternary")}
-					/>
+					<span key={p} aria-hidden="true" className={cx(shape, "bg-quaternary")} />
 				))}
+				{mark}
 			</div>
 		);
+
+	const button = (p: number, fill?: ReactNode) => (
+		<button
+			key={p}
+			type="button"
+			aria-label={goTo(p, n)}
+			aria-current={p === at ? "true" : undefined}
+			onClick={() => onChange(p)}
+			// El botón mide lo que el punto; el área de pulsación es mayor (`before`)
+			className={cx(
+				shape,
+				"relative cursor-pointer border-0 bg-quaternary p-0 transition-colors duration-100 before:absolute before:-inset-1.5 before:content-[''] focus-visible:shadow-focus-ring focus-visible:outline-none",
+				p !== at && "hover:bg-fg-quaternary",
+			)}
+		>
+			{fill}
+		</button>
+	);
 
 	return (
 		// biome-ignore lint/a11y/useSemanticElements: un grupo de botones con nombre; un <fieldset> pintaría un marco de formulario
 		<div role="group" aria-label={ariaLabel} className={frame}>
-			{pages.map((p) => (
-				<button
-					key={p}
-					type="button"
-					aria-label={goTo(p, n)}
-					aria-current={p === at ? "true" : undefined}
-					onClick={() => onChange(p)}
-					// El botón mide lo que el punto; el área de pulsación es mayor (`before`)
-					className={cx(
-						shape,
-						"relative cursor-pointer border-0 p-0 transition-colors duration-100 before:absolute before:-inset-1.5 before:content-[''] focus-visible:shadow-focus-ring focus-visible:outline-none",
-						p === at && !fills ? "bg-brand-solid" : "bg-quaternary",
-						p !== at && "hover:bg-fg-quaternary",
-					)}
-				>
-					{fills && p === at ? (
-						<span className="absolute inset-0 overflow-hidden rounded-full">
-							<span
-								data-fill
-								className={cx(
-									"block size-full origin-left animate-[regula-fill_linear_both] bg-brand-solid",
-									paused && "[animation-play-state:paused]",
-								)}
-								style={{ animationDuration: `${fillMs}ms` }}
-								onAnimationEnd={onFilled}
-							/>
-						</span>
-					) : null}
-				</button>
-			))}
+			{fills ? (
+				<FillingLines total={n} at={at} fillMs={fillMs} paused={paused} onFilled={onFilled}>
+					{button}
+				</FillingLines>
+			) : (
+				<>
+					{pages.map((p) => button(p))}
+					{mark}
+				</>
+			)}
 		</div>
 	);
 }

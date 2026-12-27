@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, ChevronDown, ChevronRight, DotsGrid, File04, Folder, Minus } from "@untitledui/icons";
-import { lazy, type ReactElement, type ReactNode, Suspense, useState } from "react";
+import { Check, ChevronRight, DotsGrid, File04, Folder, Minus } from "@untitledui/icons";
+import { lazy, type ReactElement, type ReactNode, Suspense, useRef, useState } from "react";
 import {
 	Button as AriaButton,
 	Checkbox as AriaCheckbox,
@@ -12,9 +12,10 @@ import {
 	TreeItemContent,
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
-import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
+import { type IconProp, iconSlot } from "../internal/icon.js";
 import type { DropPosition } from "../internal/tree-drag.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { useRowFold } from "../internal/use-row-fold.js";
 import { useMessages } from "./RegulaMessages.js";
 
 const TreeDrag = lazy(() => import("../internal/tree-drag.js").then((m) => ({ default: m.TreeDrag })));
@@ -137,6 +138,17 @@ function Handle({ name }: { name: string }) {
 	);
 }
 
+const Chevron = ({ open }: { open: boolean }) => (
+	<span
+		className={cx(
+			"inline-flex motion-safe:transition-[rotate] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
+			open && "rotate-90",
+		)}
+	>
+		<ChevronRight size={16} />
+	</span>
+);
+
 const nameOf = (item: TreeItem) => item.textValue ?? (typeof item.label === "string" ? item.label : item.id);
 
 /**
@@ -164,7 +176,13 @@ function ClassicTreeView({
 	...rest
 }: TreeViewProps) {
 	const [current, setCurrent] = useControllable<string | undefined>(selected, defaultSelected);
-	const [expanded, setExpanded] = useState<Set<Key>>(() => new Set(defaultOpen));
+	const [expanded, setOpen] = useState<Set<Key>>(() => new Set(defaultOpen));
+	const box = useRef<HTMLDivElement>(null);
+	const fold = useRowFold(box, expanded);
+	const setExpanded = (next: Set<Key>) => {
+		fold(next);
+		setOpen(next);
+	};
 	const md = size === "md";
 	const step = md ? 28 : 24;
 
@@ -209,9 +227,7 @@ function ClassicTreeView({
 									</span>
 								) : null}
 								<span className="inline-flex w-4 flex-none">
-									{kids ? (
-										<DynIcon icon={isExpanded ? ChevronDown : ChevronRight} size={16} />
-									) : null}
+									{kids ? <Chevron open={isExpanded} /> : null}
 								</span>
 								{iconSlot(item.icon ?? (item.children ? Folder : File04), md ? 20 : 16)}
 								<span className="min-w-0 flex-1 truncate">{item.label}</span>
@@ -231,7 +247,7 @@ function ClassicTreeView({
 
 	// Un solo elemento raíz: React Aria deja junto al árbol una plantilla y marcadores ocultos
 	return (
-		<div className={cx(md ? "max-w-[320px]" : "max-w-[280px]", className)}>
+		<div ref={box} className={cx("relative", md ? "max-w-[320px]" : "max-w-[280px]", className)}>
 			<Movable items={items} onMove={onMove}>
 				{(hooks) => (
 					<Tree
@@ -267,7 +283,13 @@ function AdvancedTreeView({
 	...rest
 }: TreeViewProps) {
 	const [checked, setChecked] = useControllable<string[]>(checkedProp, defaultChecked, onCheckedChange);
-	const [expanded, setExpanded] = useState<Set<Key>>(() => new Set(defaultOpen));
+	const [expanded, setOpen] = useState<Set<Key>>(() => new Set(defaultOpen));
+	const box = useRef<HTMLDivElement>(null);
+	const fold = useRowFold(box, expanded);
+	const setExpanded = (next: Set<Key>) => {
+		fold(next);
+		setOpen(next);
+	};
 	const md = size === "md";
 	const step = md ? 28 : 24;
 	const on = new Set(checked);
@@ -347,7 +369,7 @@ function AdvancedTreeView({
 										slot="chevron"
 										className="inline-flex w-4 flex-none cursor-pointer rounded-sm border-0 bg-transparent p-0 outline-none data-focus-visible:shadow-focus-ring"
 									>
-										<DynIcon icon={isExpanded ? ChevronDown : ChevronRight} size={16} />
+										<Chevron open={isExpanded} />
 									</AriaButton>
 								) : (
 									<span className="w-4 flex-none" />
@@ -392,7 +414,7 @@ function AdvancedTreeView({
 		});
 
 	return (
-		<div className={cx(md ? "max-w-[360px]" : "max-w-[320px]", className)}>
+		<div ref={box} className={cx("relative", md ? "max-w-[360px]" : "max-w-[320px]", className)}>
 			<Movable items={items} onMove={onMove}>
 				{(hooks) => (
 					<Tree

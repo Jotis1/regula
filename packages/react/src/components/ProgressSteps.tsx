@@ -101,63 +101,89 @@ function Marker({
 	const base = cx("relative flex flex-none items-center justify-center rounded-full", MARK[size]);
 	if (marker === "featured" && icon)
 		return (
-			<span aria-hidden="true" className={cx("inline-flex", state === "pending" && "opacity-50")}>
-				<FeaturedIcon variant="modern" color="gray" icon={icon} size={size === "sm" ? "md" : "lg"} />
-			</span>
-		);
-	if (marker === "number" || marker === "featured") {
-		if (state === "complete")
-			return (
-				<span aria-hidden="true" className={cx(base, "bg-success-solid text-white")}>
-					<Check size={CHECK[size]} strokeWidth={2} />
-				</span>
-			);
-		return (
 			<span
 				aria-hidden="true"
 				className={cx(
-					base,
-					"bg-primary font-body font-medium shadow-[inset_0_0_0_1px_var(--border-primary)]",
-					size === "sm" ? "text-xs" : "text-sm",
-					state === "current" ? "text-primary" : "text-quaternary",
+					"inline-flex motion-safe:transition-opacity motion-safe:duration-120",
+					state === "pending" && "opacity-50",
 				)}
 			>
-				{index + 1}
+				<FeaturedIcon variant="modern" color="gray" icon={icon} size={size === "sm" ? "md" : "lg"} />
 			</span>
 		);
-	}
-	if (state === "complete")
-		return (
-			<span aria-hidden="true" className={cx(base, "bg-brand-solid text-white")}>
-				<Check size={CHECK[size]} strokeWidth={2} />
-			</span>
-		);
-	if (state === "current")
-		// Anillo de marca, un hueco y un disco de marca con un punto claro: el doble anillo del Figma
-		return (
-			<span
-				aria-hidden="true"
-				className={cx(base, "bg-primary shadow-[inset_0_0_0_2px_var(--border-brand)]")}
-			>
-				<span
-					className={cx(
-						"flex items-center justify-center rounded-full bg-brand-solid",
-						size === "sm" ? "size-4" : "size-6",
-					)}
-				>
-					<span className={cx("rounded-full bg-fg-white", size === "sm" ? "size-1.5" : "size-2")} />
-				</span>
-			</span>
-		);
+	const numbered = marker === "number" || marker === "featured";
+	// One look over another: the one on top appears or fades, and nothing is swapped. The current one stays under the
+	// check, so going back only takes the check away.
 	return (
 		<span
 			aria-hidden="true"
-			className={cx(base, "bg-primary shadow-[inset_0_0_0_1px_var(--border-primary)]")}
+			className={cx(
+				base,
+				"bg-primary shadow-[inset_0_0_0_1px_var(--border-primary)]",
+				numbered && ["font-body font-medium", size === "sm" ? "text-xs" : "text-sm"],
+				numbered && (state === "current" ? "text-primary" : "text-quaternary"),
+			)}
 		>
-			<span className={cx("rounded-full bg-fg-quaternary", size === "sm" ? "size-1.5" : "size-2")} />
+			{numbered ? (
+				state === "complete" ? null : (
+					index + 1
+				)
+			) : (
+				<>
+					<span
+						className={cx("rounded-full bg-fg-quaternary", size === "sm" ? "size-1.5" : "size-2")}
+					/>
+					{/* Anillo de marca, un hueco y un disco de marca con un punto claro: el doble anillo del Figma */}
+					<span
+						className={cx(
+							OVER,
+							"bg-primary shadow-[inset_0_0_0_2px_var(--border-brand)]",
+							state === "pending" && HIDDEN,
+							state === "current" && "motion-safe:delay-160",
+						)}
+					>
+						<span
+							className={cx(
+								"flex items-center justify-center rounded-full bg-brand-solid",
+								size === "sm" ? "size-4" : "size-6",
+							)}
+						>
+							<span
+								className={cx(
+									"rounded-full bg-fg-white",
+									size === "sm" ? "size-1.5" : "size-2",
+								)}
+							/>
+						</span>
+					</span>
+				</>
+			)}
+			<span
+				className={cx(
+					OVER,
+					"text-white",
+					numbered ? "bg-success-solid" : "bg-brand-solid",
+					state !== "complete" && HIDDEN,
+				)}
+			>
+				<Check size={CHECK[size]} strokeWidth={2} />
+			</span>
 		</span>
 	);
 }
+
+// The line is a background that grows over the grey one: it needs no other element. 180 ms, and the mark of the step it
+// leads to waits for it (STA-003).
+const GROW =
+	"bg-quaternary bg-no-repeat motion-safe:transition-[background-size] motion-safe:duration-180 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]";
+const FILL = {
+	brand: `${GROW} bg-[linear-gradient(var(--bg-brand-solid),var(--bg-brand-solid))]`,
+	gray: `${GROW} bg-[linear-gradient(var(--fg-secondary),var(--fg-secondary))]`,
+};
+
+const OVER =
+	"absolute inset-0 flex items-center justify-center rounded-full motion-safe:transition-[opacity,scale] motion-safe:duration-120 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]";
+const HIDDEN = "scale-80 opacity-0";
 
 /** Color del texto de un paso: el actual en marca; los pendientes, atenuados salvo con el marcador `check`. */
 const titleColor = (state: State, marker: ProgressStepsMarker) =>
@@ -281,11 +307,12 @@ export function ProgressSteps({
 				? [axis === "x" ? "border-t-2" : "border-l-2", "border-dotted border-secondary"]
 				: [
 						axis === "x" ? "h-0.5" : "w-0.5",
+						kind === "featured" ? FILL.gray : FILL.brand,
 						i < at
-							? kind === "featured"
-								? "bg-fg-secondary"
-								: "bg-brand-solid"
-							: "bg-quaternary",
+							? "bg-size-[100%_100%]"
+							: axis === "x"
+								? "bg-size-[0%_100%]"
+								: "bg-size-[100%_0%]",
 					],
 		);
 
@@ -320,7 +347,8 @@ export function ProgressSteps({
 										aria-hidden="true"
 										className={cx(
 											"block h-1 w-full",
-											s === "pending" ? "bg-quaternary" : "bg-brand-solid",
+											FILL.brand,
+											s === "pending" ? "bg-size-[0%_100%]" : "bg-size-[100%_100%]",
 										)}
 									/>
 									{text(step, s, i)}

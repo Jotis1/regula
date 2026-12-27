@@ -11,9 +11,12 @@ describe("PaginationDots", () => {
 		expect(screen.queryByRole("button")).toBeNull();
 		expect(screen.getByText("2 de 5").className).toContain("sr-only");
 		const marks = container.querySelectorAll("[aria-hidden=true]");
-		expect(marks).toHaveLength(5);
-		expect(marks[1]?.className).toContain("bg-brand-solid");
+		// Five grey ones and, over them, the mark that travels
+		expect(marks).toHaveLength(6);
 		expect(marks[0]?.className).toContain("bg-quaternary");
+		const mark = container.querySelector<HTMLElement>("[data-mark]");
+		expect(mark?.className).toContain("bg-brand-solid");
+		expect(mark?.style.insetInlineStart).toBe("20px");
 	});
 
 	it("con onChange, un botón «Ir a la página n de N» por punto, con aria-current en el actual", async () => {
@@ -71,6 +74,26 @@ describe("PaginationDots", () => {
 		expect(onFilled).toHaveBeenCalledOnce();
 		rerender(line(3, true));
 		expect(fill().className).toContain("[animation-play-state:paused]");
+	});
+
+	it("a jump fills the lines on the way one after another, always in 260 ms, and going back empties them", () => {
+		const lines = (current: number) => (
+			<PaginationDots variant="line" total={5} current={current} fillMs={5000} onChange={() => {}} />
+		);
+		const { container, rerender } = render(lines(1));
+		const all = () => [...container.querySelectorAll<HTMLElement>("button > span > span")];
+		const full = () => all().map((l) => l.className.includes("scale-x-100"));
+		const turns = () =>
+			all().map((l) => `${l.style.transitionDelay || "-"} ${l.style.transitionDuration}`);
+		expect(full()).toEqual([false, false, false, false, false]);
+		rerender(lines(5));
+		expect(full()).toEqual([true, true, true, true, false]);
+		expect(turns()).toEqual(["0ms 65ms", "65ms 65ms", "130ms 65ms", "195ms 65ms", "- 0ms"]);
+		// The one that arrives waits for the others
+		expect(all()[4]?.style.animationDelay).toBe("260ms");
+		rerender(lines(4));
+		expect(full()).toEqual([true, true, true, false, false]);
+		expect(turns()).toEqual(["- 0ms", "- 0ms", "- 0ms", "130ms 130ms", "0ms 130ms"]);
 	});
 
 	it("dots do not fill, and neither does an indicator with no buttons", () => {

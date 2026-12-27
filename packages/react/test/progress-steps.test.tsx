@@ -70,7 +70,7 @@ describe("ProgressSteps", () => {
 		}
 		expect(items[2]?.querySelector("[aria-hidden=true].text-primary")?.textContent).toBe("3");
 		expect(items[3]?.querySelector("[aria-hidden=true].text-quaternary")?.textContent).toBe("4");
-		expect(items[2]?.querySelector(".bg-success-solid")).toBeNull();
+		expect(items[2]?.querySelector(".bg-success-solid:not(.opacity-0)")).toBeNull();
 	});
 
 	it("marcador check: completo con check de marca, actual con doble anillo, pendiente con punto gris", () => {
@@ -137,7 +137,12 @@ describe("ProgressSteps", () => {
 	it("text-line: una raya sobre cada texto, de marca hasta el actual y gris después, en fila o en columna", () => {
 		const { container, rerender } = render(<ProgressSteps steps={STEPS} current={1} type="text-line" />);
 		const bars = () => Array.from(container.querySelectorAll("li > span.h-1"));
-		expect(bars().map((b) => b.className.includes("bg-brand-solid"))).toEqual([true, true, false, false]);
+		expect(bars().map((b) => b.className.includes("bg-size-[100%_100%]"))).toEqual([
+			true,
+			true,
+			false,
+			false,
+		]);
 		expect(container.querySelector("ol")?.className).toContain("flex-row");
 		rerender(<ProgressSteps steps={STEPS} current={1} type="text-line" orientation="vertical" />);
 		expect(container.querySelector("ol")?.className).toContain("flex-col");

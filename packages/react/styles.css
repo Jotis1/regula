@@ -9,7 +9,10 @@
 /* The current line of `PaginationDots` with `fillMs` */
 @keyframes regula-fill {
 	from {
-		transform: scaleX(0);
+		scale: 0 1;
+	}
+	to {
+		scale: 1;
 	}
 }
 
