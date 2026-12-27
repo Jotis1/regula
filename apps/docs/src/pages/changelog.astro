@@ -5,7 +5,6 @@ import { Button, EmptyState, PageHeader } from "@jotis-me/react";
 import { Clock } from "@untitledui/icons";
 import ChangeList from "../components/ChangeList.astro";
 import ChangeTable from "../components/ChangeTable.astro";
-import SectionTitle from "../components/SectionTitle.astro";
 import Base from "../layouts/Base.astro";
 import {
 	type ChangeKind,
@@ -57,7 +56,8 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 				versions.map((v) => (
 					<section aria-labelledby={`v${v.version}`} class="flex flex-col gap-6" data-version={v.version}>
 						<div class="flex flex-col gap-3">
-							<SectionTitle id={`v${v.version}`} title={v.version} />
+							{/* Larger than its sections, so the jump from one version to the next shows */}
+							<h2 id={`v${v.version}`} class="m-0 border-b border-secondary pb-4 font-display text-display-xs font-semibold text-primary">{v.version}</h2>
 							<p class="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-tertiary" data-packages>
 								En npm:
 								{v.pkgs.map((pkg) => (
