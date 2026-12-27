@@ -43,7 +43,15 @@ test("a comma that arrives as text makes the tag", async ({ page }) => {
 	await expect(tags).toHaveValue("");
 });
 
-test("an empty required MultiSelect stops the form, takes the focus and says why", async ({ page }) => {
+test("the handle of the Slider says its value as it is written", async ({ page }) => {
+	const slider = page.getByRole("slider", { name: "Volumen" });
+	await expect(slider).toHaveAttribute("aria-valuetext", "50 %");
+	await slider.focus();
+	await page.keyboard.press("ArrowRight");
+	await expect(slider).toHaveAttribute("aria-valuetext", "51 %");
+});
+
+test("an empty required field stops the form, takes the focus and says why", async ({ page }) => {
 	const field = page.getByRole("button", { name: /^Equipo/ });
 	await page.getByRole("button", { name: "Enviar" }).click();
 	await expect(field).toBeFocused();
@@ -54,6 +62,15 @@ test("an empty required MultiSelect stops the form, takes the focus and says why
 	await page.getByRole("option", { name: "Ford" }).click();
 	await page.keyboard.press("Escape");
 	await expect(field).toHaveAccessibleName("Equipo 1 elegido");
+
+	// Then the RadioGroup, which is still empty
+	const group = page.getByRole("radiogroup", { name: "Turno" });
+	await page.getByRole("button", { name: "Enviar" }).click();
+	await expect(group.getByRole("radio", { name: "Mañana" })).toBeFocused();
+	await expect(group).toHaveAccessibleDescription(/\S/);
+	await expect(page.locator("output")).toHaveText("Enviado 0");
+	await group.getByText("Tarde").click();
+	await expect(group).toHaveAccessibleDescription("");
 	await page.getByRole("button", { name: "Enviar" }).click();
 	await expect(page.locator("output")).toHaveText("Enviado 1");
 });

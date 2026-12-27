@@ -1,5 +1,13 @@
 // Test page of the form fields: what only a browser can tell. See e2e/cross-browser/fields.spec.ts.
-import { Button, Input, MultiSelect, TagInput, VerificationCodeInput } from "@jotis-me/react";
+import {
+	Button,
+	Input,
+	MultiSelect,
+	RadioGroup,
+	Slider,
+	TagInput,
+	VerificationCodeInput,
+} from "@jotis-me/react";
 import { useState } from "react";
 
 export function FieldsTest() {
@@ -23,6 +31,16 @@ export function FieldsTest() {
 				placeholder="Elige a alguien"
 				options={["Arthur", "Ford"]}
 			/>
+			<RadioGroup
+				label="Turno"
+				name="turno"
+				required
+				options={[
+					{ value: "m", label: "Mañana" },
+					{ value: "t", label: "Tarde" },
+				]}
+			/>
+			<Slider aria-label="Volumen" name="volumen" formatValue={(v) => `${v} %`} />
 			<Button type="submit">Enviar</Button>
 			<output>Enviado {sent}</output>
 		</form>
