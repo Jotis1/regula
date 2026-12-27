@@ -26,6 +26,12 @@ Se cuentan letras y no bytes, para no partir un emoji. Lo que empieza por «+» 
 
 Cero notificaciones no es un aviso. No se pinta la insignia ni se anuncia, y si hay `status`, vuelve su punto.
 
+## El destello en Firefox
+
+Firefox pinta un fotograma con el tamaño final cuando la entrada es una transición desde `@starting-style` que cambia posición o tamaño: 40 de 40 veces en una página aislada. Con `opacity` no pasa, y con `@keyframes` tampoco. Las tres entradas pasan a `@keyframes`, en `styles.css`, con los mismos tiempos y curvas. Las que solo cambian la opacidad se quedan como están, y también las de Stream que se desplazan, porque en ese fotograma son transparentes.
+
+Pasa cuando algo mide la página en el momento de entrar, que es lo que hace el test nuevo en los tres navegadores.
+
 ## La X
 
 El área crece con un pseudoelemento de 24 px alrededor del dibujo. El alto de la etiqueta y su aspecto no cambian.

@@ -17,11 +17,15 @@ En el repaso del grupo Etiquetas e identidad han salido fallos con datos reales.
 - `Avatar`: el contador «99+» cabe en su insignia, y con 0 no hay insignia.
 - `Rating`: un valor que no es un número cuenta como 0.
 
+También entra un fallo que la persona dueña del repo vio en su móvil con Firefox y pidió meter aquí: `Spotlight` se ve entero un instante antes de dibujarse. `ToastProvider` y `ChatBox` abren su hueco con la misma técnica y tienen el mismo fallo.
+
+- `Spotlight`, `ToastProvider` y `ChatBox`: en Firefox entran sin un destello previo.
+
 ## Capabilities
 
 ### Modified Capabilities
 
-- `component-library`: `Avatar`, `AvatarProfilePhoto`, `AvatarLabel`, `AvatarGroup`, `Badge`, `BadgeGroup`, `Tag`, `CheckItem`, `Highlight`, `Rating` y `RatingBadge`.
+- `component-library`: `Avatar`, `AvatarProfilePhoto`, `AvatarLabel`, `AvatarGroup`, `Badge`, `BadgeGroup`, `Tag`, `CheckItem`, `Highlight`, `Rating`, `RatingBadge`, `Spotlight`, `ToastProvider` y `ChatBox`.
 
 ## Impact
 

@@ -1,5 +1,6 @@
 # Tareas
 
+- [x] 0. `Spotlight`, `ToastProvider` y `ChatBox`: entrada sin destello en Firefox, con tests en los tres navegadores
 - [ ] 1. `Avatar` y `AvatarProfilePhoto`: foto que no carga, dos iniciales y contador, con tests
 - [ ] 2. `Badge`, `Tag` y `BadgeGroup`: área de la X, foco al quitar y texto cortado, con tests en los tres navegadores
 - [ ] 3. `AvatarLabel`, `CheckItem`, `Highlight` y `RatingBadge`: textos largos, con tests en los tres navegadores

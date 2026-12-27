@@ -55,6 +55,13 @@ En `Badge`, `Tag` y `BadgeGroup`, un texto que no cabe SHALL cortarse con puntos
 - **WHEN** `badge="count"` lleva `count={0}`
 - **THEN** no se pinta la insignia
 
+### Requirement: Entradas sin destello
+Lo que entra cambiando de tamaño o de sitio en `Spotlight`, `ToastProvider` y `ChatBox` no SHALL verse terminado antes de empezar a moverse, en Chromium, Firefox y WebKit.
+
+#### Scenario: Spotlight en Firefox
+- **WHEN** `Spotlight` pasa a `active` en Firefox
+- **THEN** el marco crece desde su esquina desde el primer fotograma
+
 ### Requirement: Valoración sin número
 `Rating` SHALL tratar como 0 un `value` que no es un número.
 
