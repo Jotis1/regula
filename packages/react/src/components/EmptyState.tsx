@@ -1,5 +1,6 @@
 import { AlertCircle, SearchLg, UploadCloud02 } from "@untitledui/icons";
 import type { CSSProperties, ReactNode } from "react";
+import { ACTIONS_WRAP } from "../internal/actions.js";
 import { cx } from "../internal/cx.js";
 import { type EmptyMediaDrawing, emptyMedia } from "../internal/empty-media.generated.js";
 import { DynIcon, type IconComponent, type IconProp } from "../internal/icon.js";
@@ -190,7 +191,7 @@ function Media({
 		return (
 			<div
 				aria-hidden="true"
-				className="relative flex items-center justify-center overflow-hidden"
+				className="relative flex max-w-full items-center justify-center overflow-hidden"
 				style={{ width: side, height: 240 * scale }}
 			>
 				<div className="pointer-events-none absolute inset-0 -z-10">
@@ -218,7 +219,7 @@ function Media({
 		return (
 			<div
 				aria-hidden="true"
-				className="flex items-center justify-center gap-3 overflow-hidden"
+				className="flex max-w-full items-center justify-center gap-3 overflow-hidden"
 				style={{ ...FADE_X, width: 512 * scale }}
 			>
 				{items.slice(0, half).map((item, i) => (
@@ -243,7 +244,7 @@ function Media({
 	return (
 		<div
 			aria-hidden="true"
-			className="flex flex-col items-center gap-3 overflow-hidden"
+			className="flex max-w-full flex-col items-center gap-3 overflow-hidden"
 			style={{ ...FADE_X, width: 512 * scale }}
 		>
 			{rows.map((row, r) => (
@@ -312,6 +313,8 @@ export function EmptyState({
 				t.root,
 				// Los fondos de rejilla y círculos van por detrás del texto y los botones
 				media !== "icon" && "isolate",
+				// Their grid is wider than a phone
+				(media === "file" || media === "folder") && "overflow-x-clip",
 				className,
 			)}
 		>
@@ -326,11 +329,11 @@ export function EmptyState({
 					scale={SCALE[size]}
 				/>
 			)}
-			<div>
+			<div className="max-w-full wrap-break-word">
 				<Heading className={t.title}>{title}</Heading>
 				{description ? <p className={t.description}>{description}</p> : null}
 			</div>
-			{actions ? <div className={t.actions}>{actions}</div> : null}
+			{actions ? <div className={cx(t.actions, ACTIONS_WRAP, "max-w-full")}>{actions}</div> : null}
 		</div>
 	);
 }
