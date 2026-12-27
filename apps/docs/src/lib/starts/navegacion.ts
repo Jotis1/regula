@@ -183,19 +183,23 @@ export const navegacion: Record<string, Start> = {
 				{
 					id: "notas",
 					label: "Notas",
-					icon: "Folder",
 					children: [
 						{
 							id: "trabajo",
 							label: "Trabajo",
-							icon: "Folder",
 							children: [
-								{ id: "roadmap", label: "roadmap.md", icon: "File04", meta: "4 KB" },
-								{ id: "pentest", label: "pentest.md", icon: "File04", meta: "2 KB" },
+								{ id: "roadmap", label: "Hoja de ruta.pdf", meta: "4 KB" },
+								{ id: "gastos", label: "Gastos.xlsx", meta: "12 KB" },
 							],
 						},
-						{ id: "leeme", label: "LEEME.md", icon: "File04", meta: "2 KB" },
+						{ id: "foto", label: "Portada.png", meta: "840 KB" },
+						{ id: "leeme", label: "LEEME.md", meta: "2 KB" },
 					],
+				},
+				{
+					id: "archivo",
+					label: "Archivo",
+					children: [{ id: "copia", label: "Copia.zip", meta: "3 MB" }],
 				},
 			],
 		},
