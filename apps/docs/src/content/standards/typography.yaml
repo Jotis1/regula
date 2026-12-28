@@ -165,3 +165,42 @@ rules:
       verification:
           kind: review
           review: "Que ningún CSS de la app dé estilo a las etiquetas de un texto largo."
+
+    - id: TYP-008
+      title: Un texto que no cabe nunca se corta en seco
+      level: should
+      appliesTo: all
+      statement: >-
+          Un texto que no cabe pasa a otra línea si el diseño lo permite. Si una palabra sola no cabe, se parte con guion.
+          Donde solo hay una línea, se corta con «…», nunca en seco. Si hace falta leerlo entero para decidir algo, como el
+          nombre de lo que se va a borrar, ahí no se corta. Cifras, correos, enlaces y código no llevan guion.
+      rationale: >-
+          Un texto cortado en seco parece un fallo, y no se sabe si falta algo. Los puntos suspensivos lo dicen. Quien
+          confirma un borrado con el nombre a medias puede borrar lo que no era. En una cifra o en un enlace, un guion
+          parece parte del dato.
+      examples:
+          good:
+              - caption: Hay sitio para dos líneas, con guion si hace falta
+                lang: tsx
+                code: |-
+                    <span className="line-clamp-2 wrap-break-word hyphens-auto">{categoria.nombre}</span>
+              - caption: Solo hay una línea
+                lang: tsx
+                code: |-
+                    <span className="truncate">{categoria.nombre}</span>
+              - caption: Un código largo se parte sin guion
+                lang: tsx
+                code: |-
+                    <code className="break-all">{reserva.codigo}</code>
+          bad:
+              - caption: Se corta en seco
+                lang: tsx
+                code: |-
+                    <span className="overflow-hidden whitespace-nowrap">{categoria.nombre}</span>
+              - caption: No se sabe qué se va a borrar
+                lang: tsx
+                code: |-
+                    <h2 className="truncate">¿Borrar {categoria.nombre}?</h2>
+      verification:
+          kind: review
+          review: "Probar cada texto con el nombre más largo que pueda llegar, a 320 px: que no se corte en seco, ni donde hay que decidir."
