@@ -16,7 +16,8 @@ const read = (code: string, language?: string) =>
 describe("colorCode", () => {
 	it.each<[string, string, string[]]>([
 		["tsx", "const a = f(1); // hola", ["K const", "N f", "C // hola"]],
-		["tsx", "<p>It's</p>\nconst b = 'x';", ["N p", "N It", "S 's</p>", "K const", "S 'x'"]],
+		["tsx", "<p>It's</p>\nconst b = 'x';", ["N p", "S 's</p>", "K const", "S 'x'"]],
+		["tsx", '<Button size="sm">Guardar</Button>', ["N Button", "N size", 'S "sm"', "N Button"]],
 		["ts", 'fetch("https://a.b") // fin', ["N fetch", 'S "https://a.b"', "C // fin"]],
 		["bash", "cd app && bun add x --dev # nota", ["N cd", "N bun", "C # nota"]],
 		["bash", 'export A="1"\necho $A', ["K export", "N A", 'S "1"', "N echo", "N $A"]],

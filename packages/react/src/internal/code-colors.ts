@@ -37,7 +37,8 @@ const script: Rules = {
 	key: words(
 		`${JS_KEYS} switch case break continue do finally typeof instanceof void delete yield this super implements enum namespace declare readonly private public protected static satisfies keyof`,
 	),
-	name: /[A-Z]|(?<=\.)|(?<=<\/?)|[\w$]+(?=\??\s*[:(])/y,
+	// After `>` comes the text of a tag, and before `="` or `={`, an attribute
+	name: /(?<!>)[A-Z]|(?<=\.)|(?<=<\/?)|[\w$]+(?=\??\s*[:(])|[\w$]+(?==["{])/y,
 };
 const bash: Rules = {
 	comment: HASH,
