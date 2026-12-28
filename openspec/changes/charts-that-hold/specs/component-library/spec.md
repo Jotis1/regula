@@ -59,11 +59,37 @@ Con `stacked={false}` y dos series o más, el resumen de `BarChart` SHALL dar ca
 - **THEN** se leen los dos valores y no se lee «3.600 €»
 
 ### Requirement: Más porciones que colores
-Con más de cinco porciones sin color propio, `PieChart` SHALL enseñar las cuatro mayores y juntar el resto en «Otros». Al seleccionarla, `onSelect` SHALL dar `data.length`. La tabla para lectores SHALL llevar todas.
+`PieChart` SHALL usar para sus porciones sin color propio los cinco colores de la paleta y un gris, sin repetir. Con más de seis porciones SHALL enseñar las cinco mayores y juntar el resto en «Otros». La tabla para lectores SHALL llevar todas.
 
-#### Scenario: Siete porciones
-- **WHEN** `PieChart` recibe siete porciones sin color
-- **THEN** se ven cinco colores distintos y la quinta es «Otros», con la suma de las tres menores
+#### Scenario: Nueve porciones
+- **WHEN** `PieChart` recibe nueve porciones sin color
+- **THEN** se ven seis colores distintos y la sexta es «Otros», con la suma de las cuatro menores
+
+#### Scenario: Seis porciones
+- **WHEN** recibe seis
+- **THEN** se ven las seis con su nombre y no hay «Otros»
+
+### Requirement: Abrir «Otros»
+Al pulsar «Otros», con el puntero o el teclado, `PieChart` SHALL enseñar solo sus porciones, con los colores de la paleta y su porcentaje del total, y un botón para volver. Abrir no SHALL llamar a `onSelect`; fijar una porción de dentro SHALL dar su posición en `data`.
+
+#### Scenario: Abrir y volver
+- **WHEN** se pulsa «Otros» y después «Volver»
+- **THEN** se ven primero sus cuatro porciones y luego las seis de antes, con el foco en «Otros»
+
+#### Scenario: Fijar una de dentro
+- **WHEN** con «Otros» abierto se pulsa la porción que está en la posición 7 de `data`
+- **THEN** `onSelect` recibe 7
+
+### Requirement: Cambio de estado animado en las gráficas
+Seleccionar o soltar una barra, una porción o un anillo, y abrir «Otros», SHALL animarse en 260 ms desde lo que se ve en ese momento. Con movimiento reducido SHALL ser inmediato, y al cargar no SHALL animarse nada.
+
+#### Scenario: Seleccionar una barra
+- **WHEN** se pulsa una barra de `BarChart`
+- **THEN** las demás se atenúan poco a poco y acaban en 260 ms
+
+#### Scenario: Movimiento reducido
+- **WHEN** el sistema pide reducir el movimiento
+- **THEN** el cambio se ve en el acto
 
 ### Requirement: Gráficas en un sitio estrecho
 A 320 px, ninguna gráfica SHALL salirse de su caja ni cortar un nombre que no se pueda leer en otra parte. La leyenda a la derecha SHALL pasar debajo si no quedan 320 px para el dibujo. El texto del centro de `PieChart` y `ActivityGauge` no SHALL pisar el anillo.

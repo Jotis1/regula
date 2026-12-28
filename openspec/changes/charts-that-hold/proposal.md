@@ -9,7 +9,8 @@ En el repaso del grupo Gráficas han salido fallos con datos reales. Un mes sin 
 - `BarChart`: `orientation="horizontal"`, con los nombres a la izquierda y las barras hacia la derecha.
 - `LineChart`, `BarChart` y `RadarChart`: un dato que falta es un hueco, y se lee «Sin datos». `data` admite `null`.
 - `BarChart` agrupado: al seleccionar se lee cada serie por separado, sin sumarlas.
-- `PieChart`: con más de cinco porciones sin color propio, las menores se juntan en «Otros».
+- `PieChart`: seis colores como mucho, los cinco de la paleta y un gris. Con más porciones, las menores se juntan en «Otros», que al pulsarla se abre y enseña las suyas.
+- Todas: el cambio al seleccionar, soltar o abrir «Otros» se anima.
 - `ActivityGauge`, `LineChart`, `BarChart` y `RadarChart`: un aviso al desarrollar si llegan más anillos o series de los que caben.
 - `LineChart`, `BarChart` y `RadarChart`: la leyenda de la derecha pasa abajo si no hay sitio.
 - `BarChart` vertical: los nombres ocupan dos líneas y se cortan con puntos suspensivos antes que desaparecer.

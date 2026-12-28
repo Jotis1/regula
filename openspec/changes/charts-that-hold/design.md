@@ -30,11 +30,21 @@ Apiladas, las series son partes de un total y se suman. Agrupadas, son cosas que
 
 ## «Otros»
 
-La paleta tiene cinco colores. Con más porciones, se quedan las cuatro mayores, en su orden, y el resto se junta en «Otros», al final. Solo pasa si alguna de las que sobran no lleva color propio.
+La paleta tiene cinco colores, y «Otros» lleva un gris: seis en total, sin repetir. Con más de seis porciones se quedan las cinco mayores, en su orden, y el resto se junta en «Otros», al final. Con seis justas no se junta nada: la menor va en gris con su nombre. Solo pasa si alguna de las que sobran no lleva color propio.
 
-`onSelect` da la posición en `data`. «Otros» no tiene ninguna, así que da la siguiente a la última, `data.length`, y `selected` la admite igual. La tabla para lectores sigue llevando todas las porciones.
+Al pulsar «Otros», en el dibujo o en la lista, se abre: las demás se encogen hasta desaparecer y las suyas ocupan todo el anillo, con los colores de la paleta desde el primero. La lista enseña solo esas, con el porcentaje del total, y encima un botón «Volver». Escape también vuelve. Si dentro hay más de seis, hay otro «Otros».
+
+Abrir no es seleccionar: no llama a `onSelect`. Dentro, cada porción se fija como siempre y da su posición en `data`. Si `selected` señala una que está dentro, la gráfica sale ya abierta. El foco pasa a «Volver» al abrir y a «Otros» al volver.
+
+Con `interactive={false}` y sin JavaScript, «Otros» no se abre: es una porción más. La tabla para lectores lleva siempre todas.
 
 En las líneas, las barras y el radar no se agrupa: sumar series puede no tener sentido. Se avisa al desarrollar.
+
+## El cambio de estado
+
+Lo que cambia por un clic, un toque o una tecla se anima con el mismo tiempo que los datos: 260 ms, frenando al final. Al seleccionar una barra, las demás se atenúan poco a poco; al soltarla, vuelven. Lo mismo hacen las porciones, los anillos y las series que se resaltan. Al abrir «Otros» se mueven los números, así que es la misma tarta la que se transforma.
+
+Un clic nuevo parte de lo que se ve en ese momento. Con movimiento reducido el cambio es inmediato, y al cargar no se anima nada. La burbuja y la guía siguen al puntero sin retraso, como hasta ahora.
 
 ## La leyenda a la derecha
 
