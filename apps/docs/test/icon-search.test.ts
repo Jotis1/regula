@@ -47,4 +47,25 @@ describe("icons of the interactive example", () => {
 		expect(logoNames.length).toBeGreaterThan(300);
 		expect(logoNames.filter((n) => !(n in logos))).toEqual([]);
 	});
+
+	it("the imports leave out what a rule disables", () => {
+		const imports = { "@untitledui/file-icons": ["FileIcon"] };
+		const pg = {
+			name: "InlineCTA",
+			start: {
+				props: { type: "receipt" },
+				rules: [{ when: { type: "email" }, disable: ["file"], reason: "Solo con type receipt." }],
+			},
+			controls: [
+				{
+					kind: "content" as const,
+					prop: "file",
+					options: [{ label: "Recibo", value: {}, code: "{}", imports }],
+				},
+				{ kind: "text" as const, prop: "type" },
+			],
+		};
+		expect(importsOf(pg, { file: "Recibo" })).toMatchObject(imports);
+		expect(importsOf(pg, { type: "email", file: "Recibo" })).not.toHaveProperty("@untitledui/file-icons");
+	});
 });
