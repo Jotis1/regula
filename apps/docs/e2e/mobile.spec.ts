@@ -1,6 +1,6 @@
 // The header of the site on a narrow screen and its menu, which is the one of `HeaderNav`: its four sections with what each
 // one has in its side navigation. The theme and the search stay in the bar.
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, searchReady, settled, siteHeader, test, themeReady } from "./fixtures";
 
 test.use({ viewport: { width: 390, height: 844 } });
@@ -12,6 +12,13 @@ async function openMenu(page: Page) {
 	await themeReady(page); // the whole header is one island
 	await menuButton(page).click();
 	await settled(menu(page));
+}
+
+/** Presses a link of a section that has just opened, once it stops moving: a click on a moving link lands beside it. */
+async function pressLink(nav: Locator, name: string) {
+	const link = nav.getByRole("link", { name, exact: true });
+	await settled(link);
+	await link.click();
 }
 
 test("la cabecera móvil tiene marca, búsqueda, tema y menú, sin las secciones", async ({ page }) => {
@@ -63,7 +70,7 @@ test("from a component to the changelog", async ({ page }) => {
 	await expect(nav.getByRole("button", { expanded: true })).toHaveText([/^Componentes/, /^Acciones/]);
 	await expect(nav.getByRole("link", { name: "Button", exact: true })).toBeInViewport();
 	await nav.getByRole("button", { name: "Empezar" }).click();
-	await nav.getByRole("link", { name: "Historial de cambios" }).click();
+	await pressLink(nav, "Historial de cambios");
 	await expect(page).toHaveURL(/\/changelog\/$/);
 });
 
@@ -75,7 +82,7 @@ test("from the home page to a component, and the last ones are in view when the 
 	const nav = menu(page).getByRole("navigation", { name: "Secciones" });
 	await nav.getByRole("button", { name: "Componentes" }).click();
 	await nav.getByRole("button", { name: /^Stream/ }).click();
-	await nav.getByRole("link", { name: "Channel banner", exact: true }).click();
+	await pressLink(nav, "Channel banner");
 	await expect(page).toHaveURL(/\/components\/channel-banner\/$/);
 	await openMenu(page);
 	await expect(nav.getByRole("link", { name: "Channel banner", exact: true })).toBeInViewport({ ratio: 1 });
