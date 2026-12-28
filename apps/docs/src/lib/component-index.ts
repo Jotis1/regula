@@ -1,7 +1,5 @@
 // El índice de componentes (`/components/`) en el navegador (design D5 y D8 de redesign-docs-site-v2): el buscador
-// filtra las cards que ya pintó el servidor, el desplegable lleva al ancla de un grupo y cada captura quita su
-// `Skeleton` al cargar. Sin isla: el `Select` del paquete se monta sobre su HTML del servidor la primera vez que se
-// usa (`group-select.tsx`, import dinámico), así que no pesa al cargar la página.
+// filtra las cards que ya pintó el servidor y cada captura quita su `Skeleton` al cargar. Sin isla.
 import { fold } from "./fold";
 
 /** Lo que se busca en una card: su nombre como se lee y como se escribe en el código, su descripción y sus palabras clave. */
@@ -89,37 +87,7 @@ export function initComponentIndex(root: HTMLElement) {
 	// El navegador puede devolver lo escrito al volver atrás
 	if (input.value) apply();
 
-	initGroupSelect(root, (id) => {
-		// Con una búsqueda a medias el grupo puede estar escondido: ir a un grupo la limpia
-		clear();
-		if (location.hash === `#${id}`) document.getElementById(id)?.scrollIntoView();
-		else location.hash = id;
-	});
 	initSkeletons(root);
-}
-
-/**
- * El desplegable de grupo. El servidor pinta el `Select` del paquete sin vida; al acercarse (ratón o foco) se pide su
- * código y al pulsarlo se monta ya abierto. Sus props viajan en `data-select`.
- */
-function initGroupSelect(root: HTMLElement, onChange: (id: string) => void) {
-	const host = root.querySelector<HTMLElement>("[data-index-select]");
-	if (!host) return;
-	let mounted = false;
-	const load = () => import("./group-select");
-	const open = async (e: Event) => {
-		if (mounted) return;
-		mounted = true;
-		e.preventDefault();
-		const { mountGroupSelect } = await load();
-		mountGroupSelect(host, { ...readJson(host.querySelector("[data-select]"), {}), onChange });
-	};
-	host.addEventListener("pointerenter", load, { once: true });
-	host.addEventListener("focusin", load, { once: true });
-	host.addEventListener("click", open);
-	host.addEventListener("keydown", (e) => {
-		if (e.key === "ArrowDown" || e.key === "ArrowUp") open(e);
-	});
 }
 
 /**

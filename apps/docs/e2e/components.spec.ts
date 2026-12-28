@@ -326,7 +326,7 @@ test("/components/: the links to the four groups the stream pieces had still get
 	}
 });
 
-// El índice (redesign-docs-site-v2, design D5 y D8): mapa de grupos, buscador, desplegable de grupo y estados
+// El índice (redesign-docs-site-v2, design D5 y D8): mapa de grupos, buscador y estados
 const visibleCards = (page: Page) => page.locator("[data-group] > li:visible > a");
 
 test("/components/ - Mapa de grupos: antes de las cards hay un enlace por cada uno de los 13 grupos, con su frase y su recuento", async ({
@@ -338,11 +338,11 @@ test("/components/ - Mapa de grupos: antes de las cards hay un enlace por cada u
 	await expect(links).toHaveCount(COMPONENT_GROUPS.length);
 	expect(COMPONENT_GROUPS).toHaveLength(13);
 	for (const g of COMPONENT_GROUPS) {
-		const n = g.components.length;
 		const link = map.locator(`a[href="#${g.id}"]`);
 		await expect(link).toHaveCount(1);
 		await expect(link).toContainText(g.label);
-		await expect(link).toContainText(`${g.description} ${n} ${n === 1 ? "componente" : "componentes"}.`);
+		await expect(link).toContainText(`${g.components.length} componentes`);
+		await expect(link).toContainText(g.description);
 	}
 	// El mapa va antes de la primera card
 	const before = await page.evaluate(() => {
@@ -410,48 +410,6 @@ test("/components/ - Sin resultados en el índice: «botonn» enseña un estado 
 	await expect(visibleCards(page)).toHaveCount(pages.length);
 });
 
-test("/components/: el desplegable de grupo lleva al ancla del grupo, con ratón y con teclado, y su código no se pide hasta usarlo", async ({
-	page,
-}) => {
-	const scripts: string[] = [];
-	page.on("request", (r) => {
-		if (r.resourceType() === "script") scripts.push(r.url());
-	});
-	await page.goto("/components/");
-	await page.waitForLoadState("networkidle");
-	const atLoad = scripts.length;
-	const select = page.getByRole("button", { name: /Ir a un grupo/ });
-	await expect(select).toContainText("Todos los grupos");
-	// Con una búsqueda a medias, ir a un grupo la limpia: el grupo podía estar escondido
-	await page.getByRole("textbox", { name: "Buscar por nombre o por lo que hace" }).fill("fecha");
-	await select.click();
-	const options = page.getByRole("option");
-	await expect(options).toHaveCount(COMPONENT_GROUPS.length + 1);
-	expect(scripts.length).toBeGreaterThan(atLoad);
-	await page.getByRole("option", { name: "Stream" }).click();
-	await expect(page).toHaveURL(/#stream$/);
-	await expect(page.locator("#stream")).toBeInViewport();
-	await expect(visibleCards(page)).toHaveCount(pages.length);
-	// Ya montado, con teclado
-	await page.getByRole("button", { name: /Ir a un grupo/ }).focus();
-	await page.keyboard.press("Enter");
-	await page.getByRole("option", { name: "Formularios" }).click();
-	await expect(page).toHaveURL(/#formularios$/);
-	await expect(page.locator("#formularios")).toBeInViewport();
-});
-
-test("/components/: con teclado y sin haberlo tocado antes, Enter abre el desplegable de grupo", async ({
-	page,
-}) => {
-	await page.goto("/components/");
-	await page.getByRole("button", { name: /Ir a un grupo/ }).focus();
-	await page.keyboard.press("Enter");
-	await expect(page.getByRole("listbox")).toBeVisible();
-	await page.keyboard.press("ArrowDown");
-	await page.keyboard.press("Enter");
-	await expect(page).toHaveURL(/#acciones$/);
-});
-
 test("/components/ - carga: cada captura lleva un Skeleton en su hueco hasta que carga su imagen", async ({
 	page,
 }) => {
@@ -482,14 +440,11 @@ test("/components/ - carga: cada captura lleva un Skeleton en su hueco hasta que
 test.describe("/components/ sin JavaScript", () => {
 	test.use({ javaScriptEnabled: false });
 
-	test("se ve entero y el buscador y el desplegable, que no harían nada, no se pintan", async ({
-		page,
-	}) => {
+	test("se ve entero y el buscador, que no haría nada, no se pinta", async ({ page }) => {
 		await page.goto("/components/");
 		await expect(visibleCards(page)).toHaveCount(pages.length);
 		await expect(page.locator("[data-index-map] a")).toHaveCount(COMPONENT_GROUPS.length);
 		await expect(page.locator("[data-index-search] input")).toBeHidden();
-		await expect(page.locator("[data-index-select]")).toBeHidden();
 		await expect(page.locator("[data-index-empty]")).toBeHidden();
 	});
 });

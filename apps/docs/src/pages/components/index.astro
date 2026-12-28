@@ -1,15 +1,14 @@
 ---
-// Índice de componentes (design D5 y D8 de redesign-docs-site-v2): cabecera con el buscador y el desplegable de grupo,
+// Índice de componentes (design D5 y D8 de redesign-docs-site-v2): cabecera con el buscador,
 // el mapa de los grupos («Qué necesitas hacer») y, debajo, cada grupo con sus cards.
 //
 // La vista previa de cada card es una captura WebP de lo más característico del componente (ShowcaseImage.astro,
 // change adopt-untitled-ui-icons), en claro y en oscuro; la hace scripts/capture-showcases.ts.
 //
-// Todo es HTML del servidor: sin JavaScript se ve entero y el buscador y el desplegable, que no harían nada, no se
-// pintan (`noscript:hidden`). Con él, src/lib/component-index.ts filtra las cards, lleva al grupo elegido y retira
-// el `Skeleton` de cada captura al cargar.
+// Todo es HTML del servidor: sin JavaScript se ve entero y el buscador, que no haría nada, no se pinta
+// (`noscript:hidden`). Con él, src/lib/component-index.ts filtra las cards y retira el `Skeleton` de cada captura al cargar.
 import { getCollection } from "astro:content";
-import { Button, EmptyState, Input, LinkCard, PageHeader, Select } from "@jotis-me/react";
+import { Badge, Button, EmptyState, Input, LinkCard, PageHeader } from "@jotis-me/react";
 import { SearchLg } from "@untitledui/icons";
 import InlineCode from "../../components/InlineCode.astro";
 import SectionTitle from "../../components/SectionTitle.astro";
@@ -20,26 +19,12 @@ import { COMPONENT_GROUPS, COMPONENT_KEYWORDS, labelOf, slugOf } from "../../lib
 const pages = await getCollection("components");
 const descriptions = new Map(pages.map((p) => [p.data.name, p.data.description]));
 const total = pages.length;
-const count = (n: number) => `${n} ${n === 1 ? "componente" : "componentes"}.`;
-const groups = COMPONENT_GROUPS.map((g) => ({
-	...g,
-	summary: `${g.description} ${count(g.components.length)}`,
-}));
+const groups = COMPONENT_GROUPS;
 const streamCount = groups.find((g) => g.stream)?.components.length ?? 0;
 // The four groups the stream pieces had: a link to any of them still gets to where they are
 const OLD_STREAM_IDS = ["stream-alertas", "stream-escenas", "stream-overlay", "stream-canal"];
 // Las tres primeras cards, las que antes se ven, no son perezosas: una de ellas suele ser el LCP
 const eagerSet = new Set((COMPONENT_GROUPS[0]?.components ?? []).slice(0, 3));
-// El desplegable lleva a un ancla: la del mapa o la de un grupo. Las mismas props las usa al montarse en el navegador
-const groupSelect = {
-	id: "ir-a-grupo",
-	label: "Ir a un grupo",
-	defaultValue: "grupos",
-	options: [
-		{ value: "grupos", label: "Todos los grupos" },
-		...groups.map((g) => ({ value: g.id, label: g.label })),
-	],
-};
 // `<` fuera del JSON para que nada cierre la etiqueta <script>
 const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
 ---
@@ -66,10 +51,6 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 						enterKeyHint="search"
 					/>
 				</div>
-				<div class="w-full sm:w-60" data-index-select>
-					<Select {...groupSelect} />
-					<script is:inline type="application/json" data-select set:html={json(groupSelect)} />
-				</div>
 				<p class="m-0 basis-full text-sm text-tertiary empty:hidden" role="status" data-index-count></p>
 			</div>
 		</PageHeader>
@@ -81,7 +62,17 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 				description={`${groups.length} grupos. Elige por la tarea y baja al grupo.`}
 			/>
 			<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 xl:grid-cols-4">
-				{groups.map((g) => <LinkCard as="li" href={`#${g.id}`} title={g.label} description={g.summary} />)}
+				{groups.map((g) => (
+					<LinkCard as="li" href={`#${g.id}`} title="" description={g.description}>
+						<Fragment slot="title">
+							{g.label}{" "}
+							<Badge size="sm" className="ml-1 align-middle">
+								{g.components.length}
+								<span class="sr-only"> componentes</span>
+							</Badge>
+						</Fragment>
+					</LinkCard>
+				))}
 			</ul>
 		</section>
 
@@ -89,7 +80,7 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 			groups.map((group) => (
 				<section aria-labelledby={group.id} class="relative flex flex-col gap-5" data-index-group>
 					{group.stream && OLD_STREAM_IDS.map((id) => <span id={id} class="absolute top-0 scroll-mt-24" />)}
-					<SectionTitle id={group.id} title={group.label} description={group.summary} />
+					<SectionTitle id={group.id} title={group.label} description={group.description} />
 					<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 xl:grid-cols-3 xl:gap-4" data-group={group.id}>
 						{group.components.map((name) => (
 							<LinkCard as="li" href={`/components/${slugOf(name)}/`} title={labelOf(name)}>

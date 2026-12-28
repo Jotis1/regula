@@ -9,6 +9,7 @@ Cada ficha tiene una tabla con sus props y, debajo, un párrafo «Props.» que l
 - Desaparece el párrafo «Props.» de todas las fichas.
 - Lo que solo estaba ahí pasa a su sitio: a la descripción de la prop si habla de una, como cuánto mide cada tamaño de `Button`, o a otro apartado de la ficha si habla del aspecto.
 - Las 48 props de la tabla que hoy no tienen descripción pasan a tenerla. Un test falla si aparece otra sin ella.
+- El índice `/components/` pierde el desplegable «Ir a un grupo», que hacía lo mismo que las tarjetas de debajo. El número de componentes de cada tarjeta pasa a un badge.
 
 ## Capabilities
 
