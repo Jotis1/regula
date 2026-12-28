@@ -13,7 +13,9 @@ const names = process.argv.slice(2).length ? process.argv.slice(2) : catalogComp
 /** Moves a control to its next value; false when there are no more. */
 async function next(page: Page, control: Locator, turn: number): Promise<boolean> {
 	const kind = await control.getAttribute("data-pg-control");
-	if (await control.locator(":is(button, input):disabled").count()) return false;
+	// A number at its limit has one of its two buttons disabled, and can still change
+	const off = kind === "number" ? "input:disabled" : ":is(button, input):disabled";
+	if (await control.locator(off).count()) return false;
 	if (kind === "toggle") {
 		if (turn) return false;
 		await control.locator("label, button, input").first().click();
@@ -22,7 +24,7 @@ async function next(page: Page, control: Locator, turn: number): Promise<boolean
 	if (kind === "text" || kind === "number") {
 		if (turn) return false;
 		const input = control.locator("input").first();
-		const value = Number(await input.inputValue());
+		const value = Number((await input.inputValue()).replace(",", "."));
 		await input.fill(
 			kind === "text" ? "Otro texto" : String(value > 1 ? Math.ceil(value / 2) : value + 1),
 		);
@@ -70,8 +72,11 @@ async function work() {
 			const prop = await control.getAttribute("data-prop");
 			let seen = false;
 			try {
-				for (let turn = 0; !seen && turn < 12 && (await next(page, control, turn)); turn++)
+				for (let turn = 0; !seen && turn < 12 && (await next(page, control, turn)); turn++) {
+					// A number is taken when its field loses the focus, and the canvas changes just after
+					await page.waitForTimeout(100);
 					seen = !(await canvas.screenshot({ animations: "disabled" })).equals(start);
+				}
 				if (!seen) unseen.push(`${prop}`);
 			} catch (error) {
 				unseen.push(`${prop} (?: ${String(error).split("\n")[0]?.slice(0, 60)})`);
