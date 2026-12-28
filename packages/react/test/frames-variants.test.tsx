@@ -105,6 +105,12 @@ describe("CreditCard: los trece temas", () => {
 		expect(container.querySelectorAll("[data-strip]")).toHaveLength(1);
 	});
 
+	it("beside a vertical band the number has fewer dots and the company stops before the band", () => {
+		render(<CreditCard theme="gray-strip-vertical" company="Asociación de Vecinos" last4="4821" />);
+		expect(screen.getByText("•• 4821")).toBeTruthy();
+		expect(screen.getByText("Asociación de Vecinos").className).toContain("truncate");
+	});
+
 	it.each(themes)("%s tiene nombre y no falla en accesibilidad", async (theme) => {
 		await expectAccessibleInThemes(<CreditCard theme={theme} last4="4821" />);
 	});
