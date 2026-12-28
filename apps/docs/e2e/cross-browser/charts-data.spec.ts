@@ -103,6 +103,48 @@ test("a horizontal bar is chosen by its row, and the others fade little by littl
 	expect(between.length).toBeGreaterThan(2);
 });
 
+test("the background and the bubble slide from row to row, and come in at their place", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await open(page, 320);
+	const plot = page.getByRole("application", { name: "Reservas por zona", exact: true });
+	await plot.scrollIntoViewIfNeeded();
+	const { x, y } = await boxOf(plot);
+	/** Where both are in each frame, from now until they stop. */
+	const watch = () =>
+		plot.evaluate(async (el) => {
+			const seen: { band: number; tip: number; opacity: number }[] = [];
+			const end = performance.now() + 700;
+			while (performance.now() < end) {
+				await new Promise(requestAnimationFrame);
+				const band = el.querySelector("[data-guide]");
+				const tip = el.querySelector("[data-chart-tip]");
+				if (band && tip)
+					seen.push({
+						band: Math.round(band.getBoundingClientRect().top),
+						tip: Math.round(tip.getBoundingClientRect().top),
+						opacity: Number(getComputedStyle(band).opacity),
+					});
+			}
+			return seen;
+		});
+	const row = (i: number) => page.mouse.move(x + 270, y + 4 + 44 * (i + 0.5));
+	const [first] = await Promise.all([watch(), row(0)]);
+	expect(new Set(first.map((s) => s.band)).size).toBe(1);
+	expect(new Set(first.map((s) => s.tip)).size).toBe(1);
+	expect(first[first.length - 1]?.opacity).toBe(1);
+	const [slide] = await Promise.all([watch(), row(2)]);
+	expect(new Set(slide.map((s) => s.band)).size).toBeGreaterThan(3);
+	expect(new Set(slide.map((s) => s.tip)).size).toBeGreaterThan(3);
+	const last = slide[slide.length - 1];
+	expect(last?.band).toBe(Math.round(y + 4 + 88));
+	for (const [i, s] of slide.entries())
+		if (i) expect(s.band).toBeGreaterThanOrEqual(slide[i - 1]?.band ?? 0);
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	const [still] = await Promise.all([watch(), row(0)]);
+	expect(new Set(still.map((s) => s.band)).size).toBeLessThanOrEqual(2);
+	expect(new Set(still.map((s) => s.tip)).size).toBeLessThanOrEqual(2);
+});
+
 test("on the last row, the bubble goes above and stays inside", async ({ page }) => {
 	await open(page, 320);
 	const plot = page.getByRole("application", { name: "Reservas por zona y estado" });
