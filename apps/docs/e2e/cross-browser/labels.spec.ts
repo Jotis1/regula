@@ -48,14 +48,15 @@ test("a photo that does not load leaves the initials", async ({ page }) => {
 	await expect(broken.getByRole("img", { name: "Ford Prefect" })).toHaveText("FP");
 });
 
-test("«99+» is whole inside its circle", async ({ page }) => {
+test("«99+» has room at its sides", async ({ page }) => {
 	await open(page, 390);
 	const spare = await page.getByText("99+", { exact: true }).evaluate((el) => {
 		const range = document.createRange();
 		range.selectNodeContents(el);
 		return el.getBoundingClientRect().width - range.getBoundingClientRect().width;
 	});
-	expect(spare).toBeGreaterThanOrEqual(0);
+	// Its edge takes 3 of them
+	expect(spare).toBeGreaterThan(9);
 });
 
 test("the X: 24 px for a finger, and the focus goes on after removing", async ({ page }) => {
