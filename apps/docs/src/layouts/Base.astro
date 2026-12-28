@@ -103,7 +103,7 @@ const ogImageUrl = new URL(ogImage, origin).href;
 			) : (
 				<div class="flex">
 					{hasSidebar && (
-						<aside class="sticky top-0 hidden h-screen w-86 shrink-0 overflow-y-auto border-r border-secondary lg:block">
+						<aside class="sticky top-(--header-nav-height) hidden h-[calc(100vh-var(--header-nav-height))] w-86 shrink-0 overflow-y-auto border-r border-secondary follows-header lg:block">
 							<SideNav current={current} />
 						</aside>
 					)}

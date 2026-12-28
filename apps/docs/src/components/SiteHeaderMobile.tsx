@@ -11,6 +11,7 @@ export function SiteHeaderMobile({ current }: { current: string }) {
 		<HeaderNav
 			type="underline"
 			className="lg:hidden"
+			revealOnScrollUp
 			brand={
 				<a
 					href="/"
