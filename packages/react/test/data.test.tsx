@@ -177,7 +177,7 @@ describe("ActivityFeed", () => {
 		expect(within(first as HTMLElement).getByText("extracto-octubre.csv").tagName).toBe("STRONG");
 		expect(within(second as HTMLElement).queryByText("Sin leer")).toBeNull();
 		// Sin avatar: iniciales del autor
-		expect(within(second as HTMLElement).getByText("Vi")).toBeTruthy();
+		expect(within(second as HTMLElement).getByText("V")).toBeTruthy();
 	});
 
 	it("connector: línea entre avatares en vez de separadores (no tras el último)", () => {

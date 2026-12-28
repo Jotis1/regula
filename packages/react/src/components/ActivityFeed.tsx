@@ -1,6 +1,7 @@
 import { File04 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { initialsOf } from "../internal/initials.js";
 import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { Tag } from "./Tag.js";
@@ -29,7 +30,7 @@ export type ActivitySupporting =
 export interface ActivityItem {
 	/** Who did it. Shown in bold before the action. */
 	author: ReactNode;
-	/** Por defecto, las dos primeras letras del autor. */
+	/** Por defecto, las iniciales del autor. */
 	avatar?: AvatarProps;
 	/** When it happened, as text (`2 hours ago`). */
 	time?: ReactNode;
@@ -83,7 +84,7 @@ function Supporting({ item }: { item: ActivitySupporting }) {
 		return (
 			<ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
 				{item.tags.map((t) => (
-					<li key={t}>
+					<li key={t} className="max-w-full min-w-0">
 						<Tag size="md">{t}</Tag>
 					</li>
 				))}
@@ -143,7 +144,7 @@ export function ActivityFeed({
 							size={size}
 							status={it.online ? "online" : undefined}
 							{...(it.avatar ?? {
-								initials: typeof it.author === "string" ? it.author.slice(0, 2) : "?",
+								initials: typeof it.author === "string" ? initialsOf(it.author) : "?",
 							})}
 						/>
 						{joined && i < items.length - 1 ? (
@@ -155,7 +156,7 @@ export function ActivityFeed({
 					</div>
 					<div
 						className={cx(
-							"flex min-w-0 flex-1 flex-col",
+							"flex min-w-0 flex-1 flex-col wrap-anywhere",
 							messages ? "gap-3" : "gap-0.5",
 							"pr-4",
 							joined && "pb-8",
@@ -169,7 +170,9 @@ export function ActivityFeed({
 											{it.author}
 										</span>
 										{it.time ? (
-											<span className="text-xs text-tertiary">{it.time}</span>
+											<span className="text-xs wrap-normal text-tertiary">
+												{it.time}
+											</span>
 										) : null}
 									</div>
 									{it.handle ? (
@@ -189,7 +192,7 @@ export function ActivityFeed({
 								<div className="flex items-baseline gap-2">
 									<span className="text-sm font-semibold text-secondary">{it.author}</span>
 									{it.time ? (
-										<span className="text-xs text-tertiary">{it.time}</span>
+										<span className="text-xs wrap-normal text-tertiary">{it.time}</span>
 									) : null}
 								</div>
 								<div className="text-sm text-tertiary [&_b]:font-semibold [&_b]:text-secondary [&_strong]:font-semibold [&_strong]:text-secondary">
