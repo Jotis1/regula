@@ -8,4 +8,4 @@
 - [x] 6. Norma BKG-003
 - [x] 7. Fichas, ejemplos sin `box` y con `inert`, y changeset
 - [x] 8. Capturas aprobadas y escaparates, una vez para los tres cambios
-- [ ] 9. Comprobaciones del repo en verde
+- [x] 9. Comprobaciones del repo en verde

@@ -9,4 +9,4 @@
 - [x] 7. `JobPostCard`: badge debajo del título en estrecho, con tests
 - [x] 8. `headingLevel`, palabras largas y `<picture>` en todas las tarjetas, con tests
 - [x] 9. Fichas, descripciones de las props que solo usan algunos tipos, capturas y changeset
-- [ ] 10. Comprobaciones del repo en verde
+- [x] 10. Comprobaciones del repo en verde
