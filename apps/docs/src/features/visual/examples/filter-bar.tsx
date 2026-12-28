@@ -77,6 +77,7 @@ export function FilterBarExample() {
 				activeFilters={[{ label: "Categoría: Hogar" }, { label: "Importe > 50 €" }]}
 				onRemoveFilter={nada}
 				onClear={nada}
+				onOpenFilters={nada}
 			/>
 			<FilterBar
 				type="simple"

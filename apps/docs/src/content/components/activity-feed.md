@@ -11,7 +11,7 @@ interactive: false
 
 **Uso.** Historial de cambios de un elemento (con `connector`) o centro de notificaciones (con separadores).
 
-**Detalles.** Funciona sin JavaScript. Es una lista ordenada (`<ol>`). El punto de "sin leer" lleva ese texto para lectores de pantalla.
+**Detalles.** Funciona sin JavaScript. Sin `avatar` se ven las iniciales del nombre y el apellido. Es una lista ordenada (`<ol>`). El punto de "sin leer" lleva ese texto para lectores de pantalla.
 
 **Mensajes (`type="messages"`).** Autor en `text-sm-medium` con la hora al lado, el usuario (`handle`, «@trillian») debajo y el texto en una burbuja con borde `border-secondary` y la esquina superior izquierda recta.
 

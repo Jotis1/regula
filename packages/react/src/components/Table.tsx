@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, DotsVertical, File04 } from "@untitledui/icons";
 import { type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
+import { initialsOf } from "../internal/initials.js";
 import { OptionSelect } from "../internal/option-select.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
@@ -131,8 +132,8 @@ export interface TableColumn<R = Record<string, unknown>> {
 	type?: TableCellType;
 	/** La cabecera es un botón que ordena por esta columna (`aria-sort`). */
 	sortable?: boolean;
-	/** Valor por el que se ordena. Por defecto, `row[key]` (texto o número). */
-	sortValue?: (row: R) => string | number;
+	/** Valor por el que se ordena. Por defecto, lo que se lee en la celda. Sin valor, la fila va al final. */
+	sortValue?: (row: R) => string | number | Date | null | undefined;
 	/** Ayuda junto al título de la columna, en un `HelpIcon`. */
 	help?: ReactNode;
 }
@@ -175,6 +176,8 @@ export interface TableProps<R = Record<string, unknown>> {
 	"aria-label"?: string;
 	/** Acciones de la cabecera (buscar, exportar): a la vista, sin esconderlas. */
 	actions?: ReactNode;
+	/** Lo que se ve sin filas, como un `EmptyState`. @default "Sin datos" */
+	empty?: ReactNode;
 	/** Pie, por ejemplo una `Pagination`. */
 	footer?: ReactNode;
 	/**
@@ -246,8 +249,8 @@ function Card({
 			)}
 		>
 			{title ? (
-				<div className="flex items-center gap-4 px-6 py-5">
-					<div className="flex-1">
+				<div className="flex flex-wrap items-center gap-4 px-6 py-5">
+					<div className="min-w-0 flex-1 basis-32 wrap-break-word">
 						<h3
 							id={titleId}
 							className="m-0 flex items-center gap-2 text-lg font-semibold text-primary text-balance"
@@ -284,6 +287,18 @@ function Card({
 	);
 }
 
+/** The row of a table with no data, under its header. */
+function EmptyRow({ span, children }: { span: number; children: ReactNode }) {
+	return (
+		<tr>
+			<td colSpan={span} className="px-6 py-8 text-center text-sm whitespace-normal text-tertiary">
+				{/* In view also when the table is wider than its card */}
+				<span className="sticky inset-x-6 inline-block">{children}</span>
+			</td>
+		</tr>
+	);
+}
+
 /** La de siempre: su HTML no cambia. */
 function ClassicTable<R>({
 	columns,
@@ -292,11 +307,13 @@ function ClassicTable<R>({
 	count,
 	description,
 	actions,
+	empty,
 	footer,
 	size = "md",
 	className,
 	"aria-label": label,
 }: TableProps<R>) {
+	const m = useMessages();
 	const id = useId();
 	const titleId = title ? `${id}-title` : undefined;
 	return (
@@ -332,6 +349,7 @@ function ClassicTable<R>({
 					</tr>
 				</thead>
 				<tbody>
+					{rows.length ? null : <EmptyRow span={columns.length}>{empty ?? m.table.empty}</EmptyRow>}
 					{rows.map((row, i) => (
 						<tr
 							key={String((row as { id?: unknown }).id ?? i)}
@@ -420,6 +438,8 @@ function CellSelect({ cell }: { cell: TableCellSelect }) {
 }
 
 function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: string): ReactNode {
+	// The menu needs no value; the rest have nothing to draw without one
+	if (type !== "menu" && missing(value)) return null;
 	switch (type) {
 		case "text": {
 			if (value && typeof value === "object" && "title" in value) {
@@ -439,7 +459,7 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 				<span className="flex items-center gap-3">
 					<Avatar
 						size="md"
-						{...(v.avatar ?? { initials: typeof v.name === "string" ? v.name.slice(0, 2) : "?" })}
+						{...(v.avatar ?? { initials: typeof v.name === "string" ? initialsOf(v.name) : "?" })}
 					/>
 					<span className="flex min-w-0 flex-col">
 						<span className="font-medium whitespace-nowrap text-primary">{v.name}</span>
@@ -597,10 +617,42 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 	}
 }
 
-const compare = (a: unknown, b: unknown) =>
+const missing = (value: unknown) =>
+	value === null || value === undefined || value === "" || Number.isNaN(value);
+
+/** What is read in a cell: what its column is sorted by. */
+function readable(type: TableCellType | undefined, value: unknown): unknown {
+	if (missing(value) || typeof value !== "object") return value;
+	switch (type) {
+		case "avatar":
+		case "file":
+			return (value as TableCellAvatar).name;
+		case "payment":
+		case "badge":
+			return (value as TableCellPayment).label;
+		case "badges":
+			return (value as TableCellBadges).labels.join(" ");
+		case "trend":
+			return (value as TableCellTrend).value;
+		case "avatar-group":
+			return (value as TableCellAvatarGroup).avatars.length;
+		case "select": {
+			const v = value as TableCellSelect;
+			return v.options.find((o) => o.value === v.value)?.label;
+		}
+		case "text":
+			return "title" in (value as object) ? (value as { title: ReactNode }).title : value;
+		default:
+			return value;
+	}
+}
+
+const sortable = (value: unknown) => (value instanceof Date ? value.getTime() : value);
+
+const compare = (a: unknown, b: unknown, locale: string) =>
 	typeof a === "number" && typeof b === "number"
 		? a - b
-		: String(a ?? "").localeCompare(String(b ?? ""), "es", { numeric: true, sensitivity: "base" });
+		: String(a).localeCompare(String(b), locale, { numeric: true, sensitivity: "base" });
 
 function TypedTable<R>({
 	columns,
@@ -609,6 +661,7 @@ function TypedTable<R>({
 	count,
 	description,
 	actions,
+	empty,
 	footer,
 	size = "md",
 	sort: sortProp,
@@ -636,17 +689,24 @@ function TypedTable<R>({
 	const keyOf = (row: R, i: number) => String((row as { id?: unknown }).id ?? i);
 	const keyed = rows.map((row, i) => ({ row, key: keyOf(row, i) }));
 	const sortCol = sort ? columns.find((c) => c.key === sort.key) : undefined;
+	const by = (row: R) =>
+		sortable(
+			sortCol?.sortValue
+				? sortCol.sortValue(row)
+				: readable(sortCol?.type, (row as Record<string, unknown>)[sortCol?.key ?? ""]),
+		);
 	const shown =
 		sort && sortCol
-			? [...keyed].sort((a, b) => {
-					const va = sortCol.sortValue
-						? sortCol.sortValue(a.row)
-						: (a.row as Record<string, unknown>)[sortCol.key];
-					const vb = sortCol.sortValue
-						? sortCol.sortValue(b.row)
-						: (b.row as Record<string, unknown>)[sortCol.key];
-					return sort.direction === "ascending" ? compare(va, vb) : compare(vb, va);
-				})
+			? keyed
+					.map((item) => ({ ...item, value: by(item.row) }))
+					.sort((a, b) => {
+						// The rows with nothing to compare go last both ways
+						const gone = Number(missing(a.value)) - Number(missing(b.value));
+						if (gone || missing(a.value)) return gone;
+						return (
+							compare(a.value, b.value, m.locale) * (sort.direction === "ascending" ? 1 : -1)
+						);
+					})
 			: keyed;
 	const toggleSort = (key: string) => {
 		const next: TableSort = {
@@ -691,6 +751,7 @@ function TypedTable<R>({
 										aria-label={t.selectAll}
 										checked={allOn}
 										indeterminate={someOn}
+										disabled={!rows.length}
 										onChange={() =>
 											setSelected(
 												allOn
@@ -726,7 +787,7 @@ function TypedTable<R>({
 											<button
 												type="button"
 												onClick={() => toggleSort(c.key)}
-												className="-mx-1 inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent px-1 font-body text-xs font-semibold text-quaternary hover:text-tertiary focus-visible:shadow-focus-ring focus-visible:outline-none"
+												className="-mx-1 -my-1 inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent px-1 font-body text-xs font-semibold text-quaternary hover:text-tertiary focus-visible:shadow-focus-ring focus-visible:outline-none"
 											>
 												{c.label}
 												<span
@@ -738,9 +799,9 @@ function TypedTable<R>({
 													)}
 												>
 													{sorted === "descending" ? (
-														<ArrowUp size={12} />
-													) : (
 														<ArrowDown size={12} />
+													) : (
+														<ArrowUp size={12} />
 													)}
 												</span>
 											</button>
@@ -755,6 +816,11 @@ function TypedTable<R>({
 					</tr>
 				</thead>
 				<tbody>
+					{rows.length ? null : (
+						<EmptyRow span={columns.length + (selection ? 1 : 0)}>
+							{empty ?? m.table.empty}
+						</EmptyRow>
+					)}
 					{shown.map(({ row, key }, i) => {
 						const on = selected.includes(key);
 						return (

@@ -7,6 +7,7 @@ import { Button } from "../components/Button.js";
 import { MultiSelect, type MultiSelectOption } from "../components/MultiSelect.js";
 import { cx } from "./cx.js";
 import { OptionSelect } from "./option-select.js";
+import { removeAndFocus } from "./removable.js";
 
 export interface FilterField {
 	value: string;
@@ -67,7 +68,12 @@ export function FilterRows({
 	t: FilterLabels;
 }) {
 	return (
-		<ul className={cx("m-0 flex list-none flex-col p-0", layout === "row" ? "gap-3" : "gap-5")}>
+		<ul
+			className={cx(
+				"m-0 flex list-none flex-col p-0",
+				layout === "row" ? "gap-3 max-sm:gap-5" : "gap-5",
+			)}
+		>
 			{rules.map((rule, i) => (
 				<RuleRow
 					// biome-ignore lint/suspicious/noArrayIndexKey: los filtros se editan por posición
@@ -106,7 +112,9 @@ function RuleRow({
 	onRemove: () => void;
 }) {
 	const field = fields.find((f) => f.value === rule.field);
-	const width = layout === "row" ? "w-40 min-w-0 shrink" : "min-w-0 flex-1";
+	const width = layout === "row" ? "w-40 min-w-0 shrink max-sm:flex-1" : "min-w-0 flex-1";
+	// In the menu on a phone, the value takes a line of its own
+	const own = layout === "row" && "max-sm:basis-full";
 	const fieldSelect = (
 		<OptionSelect
 			variant="field"
@@ -148,7 +156,7 @@ function RuleRow({
 				const unit = String(parts[0]).replace(/^\d+\s*/, "");
 				return `${nums.reduce((x, y) => x + y, 0)} ${unit}`;
 			}}
-			className="min-w-0 flex-1 gap-0"
+			className={cx("min-w-0 flex-1 gap-0", own)}
 		/>
 	) : (
 		<input
@@ -156,7 +164,7 @@ function RuleRow({
 			value={typeof rule.value === "string" ? rule.value : ""}
 			placeholder={t.enterValue}
 			onChange={(e) => onPatch({ value: e.target.value })}
-			className={cx(NATIVE_INPUT, "flex-1")}
+			className={cx(NATIVE_INPUT, "flex-1", own)}
 		/>
 	);
 	const remove = (
@@ -165,13 +173,17 @@ function RuleRow({
 			size="sm"
 			iconOnly={<XClose size={20} />}
 			label={t.remove(n)}
-			onClick={onRemove}
+			data-remove=""
+			onClick={(e) => {
+				const all = e.currentTarget.closest("[data-filters]");
+				removeAndFocus(e.currentTarget, onRemove, () => all?.querySelector("[data-add-filter]"));
+			}}
 			className="shrink-0"
 		/>
 	);
 	return layout === "row" ? (
-		<li className="flex items-center gap-1">
-			<div className="flex min-w-0 flex-1 items-center gap-3">
+		<li className="flex items-center gap-1 max-sm:items-end">
+			<div className="flex min-w-0 flex-1 items-center gap-3 max-sm:flex-wrap">
 				<div className={width}>{fieldSelect}</div>
 				<div className={width}>{operatorSelect}</div>
 				{valueField}
@@ -207,7 +219,13 @@ export function FilterEmpty({ onAdd, t }: { onAdd: () => void; t: FilterLabels }
 
 export function AddButton({ onAdd, t }: { onAdd: () => void; t: FilterLabels }) {
 	return (
-		<Button hierarchy="secondary" size="sm" iconLeading={<Plus size={16} />} onClick={onAdd}>
+		<Button
+			hierarchy="secondary"
+			size="sm"
+			iconLeading={<Plus size={16} />}
+			data-add-filter=""
+			onClick={onAdd}
+		>
 			{t.addFilter}
 		</Button>
 	);

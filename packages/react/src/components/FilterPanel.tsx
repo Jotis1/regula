@@ -51,7 +51,7 @@ export function FilterPanel({
 		onApply?.(rules.filter(isComplete));
 	};
 	return (
-		<div className={cx("flex flex-1 flex-col gap-6 font-body", className)}>
+		<div data-filters="" className={cx("flex flex-1 flex-col gap-6 font-body", className)}>
 			{draft.length ? (
 				<div className="flex flex-col items-start gap-6">
 					<div className="w-full">

@@ -279,6 +279,7 @@ describe("FilterBar", () => {
 				activeFilters={[{ label: "Categoría: Hogar" }, "Importe > 50 €"]}
 				onRemoveFilter={onRemoveFilter}
 				onClear={onClear}
+				onOpenFilters={() => {}}
 			/>,
 		);
 		expect(screen.getByRole("group", { name: "Vista" })).toBeTruthy();
@@ -296,7 +297,7 @@ describe("FilterBar", () => {
 	});
 
 	it("sin filtros: sin número ni fila de tags; sin buscador si no se pide", () => {
-		render(<FilterBar />);
+		render(<FilterBar onOpenFilters={() => {}} />);
 		expect(screen.getByRole("button", { name: "Filtros" })).toBeTruthy();
 		expect(screen.queryByRole("textbox")).toBeNull();
 		expect(screen.queryByRole("button", { name: "Limpiar todo" })).toBeNull();

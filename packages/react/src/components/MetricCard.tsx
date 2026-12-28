@@ -1,4 +1,4 @@
-import { DotsVertical, TrendDown01, TrendUp01 } from "@untitledui/icons";
+import { DotsVertical, Minus, TrendDown01, TrendUp01 } from "@untitledui/icons";
 import { isValidElement, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
@@ -19,6 +19,8 @@ export type MetricCardIconStyle = "featured" | "featured-inline" | "modern" | "m
  */
 export type MetricCardChartStyle = "sparkline" | "area" | "line" | "header";
 
+export type MetricCardTrend = "up" | "down" | "flat";
+
 export interface MetricCardProps {
 	/** What the metric measures. */
 	label: ReactNode;
@@ -27,11 +29,11 @@ export interface MetricCardProps {
 	/** Cambio frente al periodo anterior, como "12%". */
 	change?: ReactNode;
 	/**
-	 * Sube (`text-success-primary`, flecha arriba) o baja (`text-error-primary`, flecha abajo): siempre con flecha,
-	 * nunca solo color.
+	 * Sube (`text-success-primary`, flecha arriba), baja (`text-error-primary`, flecha abajo) o sigue igual (gris, con
+	 * una raya): siempre con dibujo, nunca solo color. Sin él, un cambio de cero (`0%`) es `flat`.
 	 * @default "up"
 	 */
-	trend?: "up" | "down";
+	trend?: MetricCardTrend;
 	/** Periodo de comparación, como "vs. septiembre". */
 	period?: ReactNode;
 	/**
@@ -55,32 +57,67 @@ export interface MetricCardProps {
 	changeBadge?: boolean;
 	/** Pie bajo una raya: un enlace «Ver informe» o un botón con ajustes. */
 	footer?: ReactNode;
-	/** Lo que se lee antes del cambio, para sustituirlo: «Sube» y «Baja». */
-	labels?: { rising?: string; falling?: string };
+	/** Lo que se lee antes del cambio, para sustituirlo: «Sube», «Baja» y «Sin cambios». */
+	labels?: { rising?: string; falling?: string; unchanged?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
-/** Puntos de la mini gráfica en una caja de `w`×`h`, con un margen para el trazo. */
+const TREND = {
+	up: {
+		icon: TrendUp01,
+		text: "text-success-primary",
+		mark: "text-fg-success-secondary",
+		line: "var(--fg-success-secondary)",
+		circle: "success",
+	},
+	down: {
+		icon: TrendDown01,
+		text: "text-error-primary",
+		mark: "text-fg-error-secondary",
+		line: "var(--fg-error-secondary)",
+		circle: "error",
+	},
+	flat: {
+		icon: Minus,
+		text: "text-tertiary",
+		mark: "text-fg-quaternary",
+		line: "var(--fg-quaternary)",
+		circle: "gray",
+	},
+} as const;
+
+/** «0%» or «0,0 €»: it has figures and all of them are zero. */
+const isZero = (change: ReactNode) => typeof change === "string" && /0/.test(change) && !/[1-9]/.test(change);
+
+const trendOf = ({ trend, change }: Pick<MetricCardProps, "trend" | "change">): MetricCardTrend =>
+	trend ?? (isZero(change) ? "flat" : "up");
+
+/** Puntos de la mini gráfica en una caja de `w`×`h`, con un margen para el trazo. Lo que no es un número se salta. */
 function sparkPath(data: number[], w: number, h: number) {
-	const min = Math.min(...data);
-	const max = Math.max(...data);
+	const numbers = data.filter(Number.isFinite);
+	const min = Math.min(...numbers);
+	const max = Math.max(...numbers);
 	const span = max - min || 1;
-	const pts = data.map((v, i) => [
-		data.length === 1 ? w / 2 : (i / (data.length - 1)) * w,
-		2 + (1 - (v - min) / span) * (h - 4),
-	]);
+	const pts = data
+		.map((v, i) => [
+			data.length === 1 ? w / 2 : (i / (data.length - 1)) * w,
+			2 + (1 - (v - min) / span) * (h - 4),
+		])
+		.filter(([, y]) => Number.isFinite(y));
+	const from = pts[0]?.[0] ?? 0;
+	const to = pts.at(-1)?.[0] ?? w;
 	const line = pts
 		.map(([x, y], i) => `${i ? "L" : "M"}${(x as number).toFixed(1)} ${(y as number).toFixed(1)}`)
 		.join(" ");
-	return { line, area: `${line} L${w} ${h} L0 ${h} Z` };
+	return { line, area: `${line} L${to} ${h} L${from} ${h} Z` };
 }
 
-function MiniChart({ data, up, wide }: { data: number[]; up: boolean; wide?: boolean }) {
+function MiniChart({ data, trend, wide }: { data: number[]; trend: MetricCardTrend; wide?: boolean }) {
 	const w = wide ? 320 : 112;
 	const h = wide ? 64 : 56;
 	const { line, area } = sparkPath(data, w, h);
-	const color = up ? "var(--fg-success-secondary)" : "var(--fg-error-secondary)";
+	const color = TREND[trend].line;
 	return (
 		<svg
 			viewBox={`0 0 ${w} ${h}`}
@@ -125,15 +162,19 @@ function MenuButton({ menu, onMenu, menuLabel }: Pick<MetricCardProps, "menu" | 
 	) : null;
 }
 
-const trendText = (up: boolean, labels: MetricCardProps["labels"]) =>
-	up ? (labels?.rising ?? es.rising) : (labels?.falling ?? es.falling);
+const trendText = (trend: MetricCardTrend, labels: MetricCardProps["labels"]) =>
+	({
+		up: labels?.rising ?? es.rising,
+		down: labels?.falling ?? es.falling,
+		flat: labels?.unchanged ?? es.unchanged,
+	})[trend];
 
 /** La de siempre: su HTML no cambia. */
 function ClassicMetricCard({
 	label,
 	value,
 	change,
-	trend = "up",
+	trend: given,
 	period,
 	menu,
 	onMenu,
@@ -141,7 +182,7 @@ function ClassicMetricCard({
 	labels,
 	className,
 }: MetricCardProps) {
-	const up = trend !== "down";
+	const trend = trendOf({ trend: given, change });
 	return (
 		<div
 			className={cx(
@@ -149,24 +190,19 @@ function ClassicMetricCard({
 				className,
 			)}
 		>
-			<div className="flex items-center justify-between text-md font-semibold text-primary text-balance">
+			<div className="flex items-center justify-between text-md font-semibold text-primary text-balance wrap-anywhere">
 				{label}
 				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
 			</div>
 			<div>
-				<div className="font-display text-display-md font-semibold text-primary tabular-nums">
+				<div className="font-display text-display-md font-semibold text-primary tabular-nums wrap-anywhere">
 					{value}
 				</div>
 				{change ? (
 					<div className="flex items-center gap-2 text-sm font-medium text-tertiary">
-						<span
-							className={cx(
-								"inline-flex items-center gap-1 font-medium",
-								up ? "text-success-primary" : "text-error-primary",
-							)}
-						>
-							<DynIcon icon={up ? TrendUp01 : TrendDown01} size={20} />
-							<span className="sr-only">{trendText(up, labels)} </span>
+						<span className={cx("inline-flex items-center gap-1 font-medium", TREND[trend].text)}>
+							<DynIcon icon={TREND[trend].icon} size={20} />
+							<span className="sr-only">{trendText(trend, labels)} </span>
 							{change}
 						</span>
 						{period ?? null}
@@ -179,13 +215,13 @@ function ClassicMetricCard({
 
 function Change({
 	change,
-	up,
+	trend,
 	period,
 	badge,
 	labels,
 }: {
 	change: ReactNode;
-	up: boolean;
+	trend: MetricCardTrend;
 	period?: ReactNode;
 	badge?: boolean;
 	labels: MetricCardProps["labels"];
@@ -195,20 +231,15 @@ function Change({
 			<span
 				className={cx(
 					"inline-flex items-center gap-1 font-medium",
-					up ? "text-success-primary" : "text-error-primary",
+					TREND[trend].text,
 					badge &&
 						"rounded-md bg-primary px-1.5 py-0.5 text-xs text-secondary shadow-[inset_0_0_0_1px_var(--border-primary)]",
 				)}
 			>
-				<span
-					className={cx(
-						"inline-flex",
-						badge && (up ? "text-fg-success-secondary" : "text-fg-error-secondary"),
-					)}
-				>
-					<DynIcon icon={up ? TrendUp01 : TrendDown01} size={badge ? 12 : 16} />
+				<span className={cx("inline-flex", badge && TREND[trend].mark)}>
+					<DynIcon icon={TREND[trend].icon} size={badge ? 12 : 16} />
 				</span>
-				<span className="sr-only">{trendText(up, labels)} </span>
+				<span className="sr-only">{trendText(trend, labels)} </span>
 				{change}
 			</span>
 			{period ?? null}
@@ -220,7 +251,7 @@ function TypedMetricCard({
 	label,
 	value,
 	change,
-	trend = "up",
+	trend: given,
 	period,
 	menu,
 	onMenu,
@@ -234,8 +265,8 @@ function TypedMetricCard({
 	footer,
 	className,
 }: MetricCardProps) {
-	const up = trend !== "down";
-	const hasChart = !!chart?.length;
+	const trend = trendOf({ trend: given, change });
+	const hasChart = !!chart?.length && chart.some(Number.isFinite);
 	const inline = iconStyle === "featured-inline";
 	const modernInline = iconStyle === "modern-inline";
 	const header = hasChart && chartStyle === "header";
@@ -244,17 +275,17 @@ function TypedMetricCard({
 			icon={icon}
 			size="md"
 			variant={iconStyle === "modern" || modernInline ? "modern" : "light"}
-			color={inline ? "brand" : iconStyle === "featured" ? (up ? "success" : "error") : "gray"}
+			color={inline ? "brand" : iconStyle === "featured" ? TREND[trend].circle : "gray"}
 		/>
 	) : null;
 	const changeNode = change ? (
-		<Change labels={labels} change={change} up={up} period={period} badge={changeBadge} />
+		<Change labels={labels} change={change} trend={trend} period={period} badge={changeBadge} />
 	) : null;
 	const titleStrong = inline || (hasChart && chartStyle !== "line");
 	const labelNode = (
 		<span
 			className={cx(
-				"min-w-0 text-balance",
+				"min-w-0 text-balance wrap-anywhere",
 				titleStrong ? "text-md font-semibold text-primary" : "text-sm font-medium text-tertiary",
 			)}
 		>
@@ -262,7 +293,9 @@ function TypedMetricCard({
 		</span>
 	);
 	const valueNode = (
-		<span className="font-display text-display-sm font-semibold text-primary tabular-nums">{value}</span>
+		<span className="font-display max-w-full text-display-sm font-semibold text-primary tabular-nums wrap-break-word">
+			{value}
+		</span>
 	);
 
 	let top: ReactNode;
@@ -280,7 +313,7 @@ function TypedMetricCard({
 					{valueNode}
 					{changeNode}
 				</div>
-				<MiniChart data={chart} up={up} wide />
+				<MiniChart data={chart} trend={trend} wide />
 			</div>
 		);
 	} else if (hasChart) {
@@ -294,17 +327,18 @@ function TypedMetricCard({
 			</div>
 		);
 		middle = (
-			<div className="flex items-end justify-between gap-4">
+			<div className="flex flex-wrap items-end justify-between gap-x-1 gap-y-4">
 				<div
 					className={cx(
-						"flex min-w-0",
+						// The chart goes below only when the figure does not fit at its side
+						"flex max-w-full min-w-min flex-1",
 						chartStyle === "area" ? "flex-wrap items-baseline gap-x-2" : "flex-col gap-2",
 					)}
 				>
 					{valueNode}
 					{changeNode}
 				</div>
-				<MiniChart data={chart} up={up} />
+				<MiniChart data={chart} trend={trend} />
 			</div>
 		);
 	} else if (inline) {
