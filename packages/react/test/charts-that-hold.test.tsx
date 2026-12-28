@@ -196,6 +196,24 @@ describe("more slices than colours", () => {
 		expect(document.activeElement?.textContent).toContain("Otros");
 	});
 
+	it("the focus moves too when the click arrives before the effects of the hover", async () => {
+		const { container } = render(<PieChart data={data} />);
+		const group = screen.getByRole("button", { name: /^Otros/ });
+		// Without `act`, React draws and runs the effects at different times, as in a browser
+		vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", false);
+		const drawn = new Promise<void>((resolve) => {
+			const seen = new MutationObserver(() => {
+				seen.disconnect();
+				group.click();
+				resolve();
+			});
+			seen.observe(container, { subtree: true, childList: true, attributes: true });
+		});
+		group.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+		await drawn;
+		await vi.waitFor(() => expect(document.activeElement?.textContent).toBe("Volver"));
+	});
+
 	it("with a slice of inside selected it comes open, and going back marks «Otros»", async () => {
 		const { rerender } = render(<PieChart data={data} selected={7} />);
 		expect(screen.getByRole("button", { name: /^Zona 7/ }).getAttribute("aria-pressed")).toBe("true");

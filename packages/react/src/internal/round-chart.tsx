@@ -121,15 +121,14 @@ export function RoundChart({
 	const active = (live ? inRange(hover) : null) ?? chosen;
 	const part = active === null ? undefined : parts[active];
 
-	/** Where the focus goes once the list has changed. */
-	const moved = useRef<"back" | "group" | null>(null);
+	/** Where the focus goes once the list has changed. A state, to arrive with the change and not with a render before. */
+	const [moved, setMoved] = useState<{ to: "back" | "group" }>();
 	useEffect(() => {
-		const to = moved.current;
-		moved.current = null;
-		if (to) list.current?.querySelector<HTMLElement>(`[data-${to}]`)?.focus({ preventScroll: true });
-	});
+		if (moved)
+			list.current?.querySelector<HTMLElement>(`[data-${moved.to}]`)?.focus({ preventScroll: true });
+	}, [moved]);
 	const back = () => {
-		moved.current = "group";
+		setMoved({ to: "group" });
 		setHover(null);
 		onBack?.();
 	};
@@ -137,7 +136,7 @@ export function RoundChart({
 
 	const pick = (i: number) => {
 		if (parts[i]?.opens) {
-			moved.current = "back";
+			setMoved({ to: "back" });
 			setHover(null);
 			onOpen?.();
 			return;
