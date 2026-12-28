@@ -4,12 +4,13 @@ import {
 	Button,
 	CalendarView,
 	FilterBar,
+	type FilterCondition,
 	FilterMenu,
 	MetricCard,
 	Table,
 	type TableColumn,
 } from "@jotis-me/react";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 
 const LONG = "Reserva de la terraza para la celebración del aniversario de Hipatia de Alejandría";
 const EMAIL = "hipatia.de.alejandria.y.compania@biblioteca-de-alejandria.example";
@@ -23,6 +24,7 @@ const EVENTS = [
 	{ date: day(28, 20, 45), title: "Grace Hopper, 6 personas", color: "success" as const },
 	{ date: day(28, 23), title: "Fiesta hasta las dos", color: "purple" as const, duration: 180 },
 	{ date: day(11, 14), title: "Ada Lovelace, 4 personas" },
+	{ date: day(30, 10), title: "Desayuno de equipo, 8 personas", color: "brand" as const },
 	{ date: day(24, 20, 30), title: "Cena de Nochebuena", color: "error" as const },
 ];
 
@@ -76,6 +78,9 @@ function Case({ name, title, children }: { name: string; title: string; children
 }
 
 export function DataTest() {
+	const [conditions, setConditions] = useState<FilterCondition[]>([
+		{ field: "estado", operator: "es", value: "Confirmada" },
+	]);
 	return (
 		<main className="mx-auto flex max-w-240 flex-col gap-10 bg-primary px-4 py-6 font-body">
 			<Case name="month" title="Calendario: toca un día y mira debajo">
@@ -119,7 +124,8 @@ export function DataTest() {
 			<Case name="filter-bar" title="Barra de condiciones, sin panel">
 				<FilterBar
 					type="advanced"
-					conditions={[{ field: "estado", operator: "es", value: "Confirmada" }]}
+					conditions={conditions}
+					onConditionsChange={setConditions}
 					conditionFields={FIELDS}
 					conditionOperators={OPERATORS}
 				/>

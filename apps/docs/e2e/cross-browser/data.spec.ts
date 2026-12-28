@@ -58,6 +58,30 @@ test("on a phone, touching a day lists its events below, by hour", async ({ page
 	await expect(month.getByText("Sin eventos")).toBeVisible();
 });
 
+test("on a phone, the week changes day by touching any part of its box", async ({ page }) => {
+	await open(page, 390);
+	const week = page.locator("[data-case=month]");
+	await week.getByRole("button", { name: /Vista mensual/ }).click();
+	await page.getByRole("menuitemradio", { name: "Vista semanal" }).click();
+	// The hour of now replaces the one of the clock at the side, and its line is at its height
+	await expect(week.getByText("12:00", { exact: true }).filter({ visible: true })).toHaveCount(1);
+	// The name of the day, outside the number
+	await week.getByText("Mié", { exact: true }).click({ force: true });
+	await expect(week.getByRole("list", { name: "miércoles, 30 de diciembre" })).toBeVisible();
+	await expect(week.getByRole("list", { name: "lunes, 28 de diciembre" })).toBeHidden();
+	await expect(week.getByRole("button", { name: "miércoles, 30 de diciembre, 1 evento" })).toHaveAttribute(
+		"aria-pressed",
+		"true",
+	);
+});
+
+test("without a panel, the conditions are edited in the bar", async ({ page }) => {
+	await open(page, 320);
+	const value = page.locator("[data-case=filter-bar]").getByRole("textbox");
+	await value.fill("Pendiente");
+	await expect(value).toHaveValue("Pendiente");
+});
+
 test("wide, «2 más…» opens the whole day and gives the focus back", async ({ page }) => {
 	await open(page, 1040);
 	const month = page.locator("[data-case=month]");
