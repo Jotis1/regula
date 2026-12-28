@@ -17,7 +17,7 @@ export const contenidoYMedios: Record<string, Start> = {
 		props: { value: "Una web", label: "QR para abrir Regula" },
 		tweaks: {
 			label: { kind: "hidden" },
-			size: { kind: "number", min: 96, max: 320, step: 16 },
+			size: { kind: "number", min: 96, max: 320, step: 8 },
 		},
 	},
 	MessageInput: {

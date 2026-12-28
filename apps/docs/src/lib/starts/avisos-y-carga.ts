@@ -9,8 +9,8 @@ export const avisosYCarga: Record<string, Start> = {
 		shortcuts: [{ label: "Un avatar", props: { circle: true, width: 48, height: 48 } }],
 		props: { width: 160, height: 40 },
 		tweaks: {
-			width: { kind: "number", min: 8, step: 8 },
-			height: { kind: "number", min: 8, step: 8 },
+			width: { kind: "number", min: 8 },
+			height: { kind: "number", min: 8 },
 			radius: { kind: "number", min: 0, max: 32, step: 2 },
 			lines: { kind: "number", min: 1, max: 8 },
 		},
