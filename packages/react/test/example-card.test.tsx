@@ -33,7 +33,7 @@ describe("ExampleCard", () => {
 				x
 			</ExampleCard>,
 		);
-		const badge = screen.getByText(word);
+		const badge = screen.getByText(word).parentElement as HTMLElement;
 		expect(badge.tagName).toBe("SPAN");
 		expect(badge.className).toContain(`bg-utility-${color === "success" ? "green" : "red"}-50`);
 		// el icono acompaña a la palabra: un svg decorativo dentro del badge

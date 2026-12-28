@@ -129,7 +129,7 @@ describe("CardHeader", () => {
 		);
 		const h3 = screen.getByRole("heading", { level: 3 });
 		expect(h3.textContent).toBe("Suscripciones12 activas");
-		expect(screen.getByText("12 activas").className).toContain("bg-utility-brand-50");
+		expect(screen.getByText("12 activas").parentElement?.className).toContain("bg-utility-brand-50");
 		await userEvent.click(screen.getByRole("button", { name: "Más opciones" }));
 		expect(onMenu).toHaveBeenCalledOnce();
 	});
@@ -156,7 +156,7 @@ describe("CardHeader", () => {
 				menuLabel="Opciones de Ana"
 			/>,
 		);
-		expect(screen.getByText("Nueva").className).toContain("bg-utility-green-50");
+		expect(screen.getByText("Nueva").parentElement?.className).toContain("bg-utility-green-50");
 		expect(screen.getByText("AM")).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Opciones de Ana" })).toBeTruthy();
 		rerender(<CardHeader title="Ana" menu={<button type="button">Mío</button>} />);

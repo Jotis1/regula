@@ -74,7 +74,7 @@ const MARK = { sm: 18, md: 20, lg: 28 };
 // The row opens from nothing, so the ones above go up with it instead of jumping. Every row has it, not only the last:
 // several messages can arrive at once.
 const OPEN =
-	"grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(.2,.7,.2,1)] starting:grid-rows-[0fr] starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:grid-rows-[1fr]";
+	"grid grid-rows-[1fr] motion-safe:animate-[regula-open_250ms_cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-opacity motion-reduce:duration-250 motion-reduce:starting:opacity-0";
 
 const contentKey = (m: ChatMessage) => `${keyText(m.user)}|${m.text}`;
 

@@ -44,7 +44,10 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 		props: { initials: "AD", alt: "Arthur Dent" },
 	},
 	AvatarGroup: {
-		props: { items: [{ initials: "AB" }, { initials: "CD" }, { initials: "+3" }] },
+		props: {
+			items: ["AB", "CD", "EF", "GH", "IJ"].map((initials) => ({ initials })),
+			max: 3,
+		},
 	},
 	AvatarLabel: {
 		props: { initials: "AD", name: "Responsable de seguridad", supporting: "admin@jotis.me" },

@@ -5,8 +5,10 @@ import { Avatar, type AvatarProps, type AvatarSize } from "./Avatar.js";
 import { Tooltip } from "./Tooltip.js";
 
 export interface AvatarGroupProps {
-	/** Props de cada `Avatar`. El último puede ser "+N" en `initials`. */
+	/** Props de cada `Avatar`. */
 	items: AvatarProps[];
+	/** Cuántos se ven como mucho. Los que faltan se cuentan en un «+N» al final. Sin él, se ven todos. */
+	max?: number;
 	/** Tamaño de todos los avatares. Por defecto, `sm`. */
 	size?: AvatarProps["size"];
 	/** Con `onAdd`, al final va un botón redondo de borde discontinuo con el icono de más, a 8px del grupo. */
@@ -32,10 +34,17 @@ const ADD_SIZE: Record<AvatarSize, string> = {
 const ADD_ICON: Record<AvatarSize, number> = { xs: 16, sm: 16, md: 20, lg: 20, xl: 24, "2xl": 24 };
 
 /** Avatares solapados 8px, cada uno con su anillo, para mostrar quién participa. */
-export function AvatarGroup({ items, size = "sm", onAdd, addLabel, className }: AvatarGroupProps) {
+export function AvatarGroup({ items, max, size = "sm", onAdd, addLabel, className }: AvatarGroupProps) {
+	const rest = max === undefined ? 0 : Math.max(0, items.length - Math.max(0, max));
+	const seen = rest
+		? [
+				...items.slice(0, items.length - rest),
+				{ initials: `+${Math.min(rest, 99)}`, alt: es.morePeople(rest) },
+			]
+		: items;
 	const avatars = (
 		<span className={cx("inline-flex [&>*+*]:-ml-2", onAdd ? undefined : className)}>
-			{items.map((item, i) => (
+			{seen.map((item, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: la lista no tiene ids y no se reordena
 				<Avatar key={i} size={size} ring {...item} />
 			))}

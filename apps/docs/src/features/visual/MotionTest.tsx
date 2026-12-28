@@ -5,6 +5,7 @@ import {
 	Button,
 	ButtonGroup,
 	ButtonUtility,
+	ChatBox,
 	Checkbox,
 	CloseButton,
 	CommandMenu,
@@ -239,6 +240,23 @@ function Data() {
 	);
 }
 
+function Chat() {
+	const [n, setN] = useState(2);
+	return (
+		<Case id="chat">
+			<Button hierarchy="tertiary" onClick={() => setN(n + 1)}>
+				Escribir
+			</Button>
+			<ChatBox
+				animate
+				width={320}
+				height={200}
+				messages={Array.from({ length: n }, (_, i) => ({ user: "zaphod", text: `Mensaje ${i + 1}` }))}
+			/>
+		</Case>
+	);
+}
+
 function Toasts() {
 	const { show } = useToast();
 	const [n, setN] = useState(1);
@@ -411,6 +429,7 @@ export function MotionTest() {
 				</Case>
 				<Data />
 				<Steps />
+				<Chat />
 				<Toasts />
 			</div>
 		</ToastProvider>

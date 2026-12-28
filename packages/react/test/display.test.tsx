@@ -6,6 +6,9 @@ import { describe, expect, it, vi } from "vitest";
 import { Avatar, AvatarGroup, AvatarLabel, Badge, type BadgeColor, Tag } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
+/** The badge or the tag with that text, which goes in a box of its own to be cut. */
+const chip = (text: string) => screen.getByText(text).parentElement as HTMLElement;
+
 const COLORS: [BadgeColor, string][] = [
 	["gray", "neutral"],
 	["brand", "brand"],
@@ -23,15 +26,15 @@ const COLORS: [BadgeColor, string][] = [
 
 // HTML de `Badge` antes de añadir `flag`, `avatar`, `iconTrailing` e `iconOnly` (0.6.0)
 const BADGE_BEFORE = [
-	'<span class="inline-flex items-center whitespace-nowrap font-body font-medium inset-ring rounded-full gap-1 text-xs bg-utility-brand-50 text-utility-brand-700 inset-ring-utility-brand-200 px-2 py-0.5 pl-2"><span aria-hidden="true" class="m-px size-1.5 shrink-0 rounded-full bg-utility-brand-500"></span>Activo</span>',
-	'<span class="inline-flex items-center gap-1.5 whitespace-nowrap font-body text-sm font-medium inset-ring bg-utility-red-50 text-utility-red-700 inset-ring-utility-red-200 px-2.5 py-1 rounded-lg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"></path></svg>Error<button type="button" aria-label="Quitar" class="-my-0.5 -mr-1 -ml-0.5 inline-flex cursor-pointer rounded-sm bg-transparent p-0.5 transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none text-utility-red-500 hover:bg-utility-red-200"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"></path></svg></button></span>',
-	'<span class="inline-flex items-center gap-1.5 whitespace-nowrap font-body text-sm font-medium inset-ring rounded-md bg-primary text-secondary inset-ring-primary shadow-xs px-2 py-0.5">Nuevo</span>',
+	'<span class="inline-flex max-w-full items-center whitespace-nowrap font-body font-medium inset-ring rounded-full gap-1 text-xs bg-utility-brand-50 text-utility-brand-700 inset-ring-utility-brand-200 px-2 py-0.5 pl-2"><span aria-hidden="true" class="m-px size-1.5 shrink-0 rounded-full bg-utility-brand-500"></span><span class="truncate">Activo</span></span>',
+	'<span class="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap font-body text-sm font-medium inset-ring bg-utility-red-50 text-utility-red-700 inset-ring-utility-red-200 px-2.5 py-1 rounded-lg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"></path></svg><span class="truncate">Error</span><button type="button" data-remove="" aria-label="Quitar" class="-my-0.5 -mr-1 -ml-0.5 inline-flex shrink-0 cursor-pointer rounded-sm bg-transparent p-0.5 transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none relative after:absolute after:-inset-1 after:content-[&#x27;&#x27;] text-utility-red-500 hover:bg-utility-red-200"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"></path></svg></button></span>',
+	'<span class="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap font-body text-sm font-medium inset-ring rounded-md bg-primary text-secondary inset-ring-primary shadow-xs px-2 py-0.5"><span class="truncate">Nuevo</span></span>',
 ];
 
 describe("Badge", () => {
 	it("es pill, gris y md por defecto", () => {
 		render(<Badge>Borrador</Badge>);
-		const badge = screen.getByText("Borrador");
+		const badge = chip("Borrador");
 		expect(badge.className).toContain("rounded-full");
 		expect(badge.className).toContain("bg-utility-neutral-50");
 		expect(badge.className).toContain("px-2.5");
@@ -46,7 +49,7 @@ describe("Badge", () => {
 					Estado
 				</Badge>,
 			);
-			const badge = screen.getByText("Estado");
+			const badge = chip("Estado");
 			for (const c of [
 				`bg-utility-${scale}-50`,
 				`text-utility-${scale}-700`,
@@ -66,8 +69,8 @@ describe("Badge", () => {
 				</Badge>
 			</>,
 		);
-		expect(screen.getByText("A").className).toContain("rounded-md");
-		const modern = screen.getByText("B");
+		expect(chip("A").className).toContain("rounded-md");
+		const modern = chip("B");
 		expect(modern.className).toContain("bg-primary");
 		expect(modern.className).toContain("shadow-xs");
 		expect(modern.className).not.toContain("bg-utility-green-50");
@@ -83,13 +86,13 @@ describe("Badge", () => {
 				</Badge>
 			</>,
 		);
-		expect(screen.getByText("S").className).toContain("text-xs");
-		expect(screen.getByText("L").className).toContain("rounded-lg");
+		expect(chip("S").className).toContain("text-xs");
+		expect(chip("L").className).toContain("rounded-lg");
 	});
 
 	it("con icono pinta un svg de 12", () => {
 		render(<Badge icon={Check}>Hecho</Badge>);
-		expect(screen.getByText("Hecho").querySelector("svg")?.getAttribute("width")).toBe("12");
+		expect(chip("Hecho").querySelector("svg")?.getAttribute("width")).toBe("12");
 	});
 
 	it("onRemove: botón Quitar que llama al pulsar, con texto sustituible", async () => {
@@ -150,7 +153,7 @@ describe("Badge", () => {
 					España
 				</Badge>,
 			);
-			const badge = screen.getByText("España");
+			const badge = chip("España");
 			for (const c of classes) expect(badge.className.split(" ")).toContain(c);
 			const flag = screen.getByTestId("flag").parentElement as HTMLElement;
 			expect(flag.className).toContain("size-4");
@@ -187,7 +190,7 @@ describe("Badge", () => {
 					Ver
 				</Badge>,
 			);
-			const badge = screen.getByText("Ver");
+			const badge = chip("Ver");
 			for (const c of classes) expect(badge.className.split(" ")).toContain(c);
 			const svg = badge.lastElementChild as SVGElement;
 			expect(svg.tagName).toBe("svg");
@@ -238,14 +241,14 @@ describe("Badge", () => {
 
 // HTML de `Tag` antes de añadir `flag`, `avatar` y `checkable` (0.6.0)
 const TAG_BEFORE = [
-	'<span class="inline-flex items-center gap-[3px] whitespace-nowrap rounded-md bg-primary font-body font-medium text-secondary inset-ring inset-ring-primary px-[9px] py-0.5 text-sm"><span aria-hidden="true" class="m-px size-1.5 shrink-0 rounded-full bg-fg-success-secondary"></span>Facturas<span class="rounded-[3px] bg-tertiary px-[5px] text-xs text-secondary">5</span></span>',
-	'<span class="inline-flex items-center gap-[3px] whitespace-nowrap rounded-md bg-primary font-body font-medium text-secondary inset-ring inset-ring-primary px-2.5 py-1 text-sm">León<button type="button" aria-label="Quitar León" class="inline-flex cursor-pointer rounded-[3px] bg-transparent p-0.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"></path></svg></button></span>',
+	'<span class="inline-flex max-w-full items-center gap-[3px] whitespace-nowrap rounded-md bg-primary font-body font-medium text-secondary inset-ring inset-ring-primary px-[9px] py-0.5 text-sm"><span aria-hidden="true" class="m-px size-1.5 shrink-0 rounded-full bg-fg-success-secondary"></span><span class="truncate">Facturas</span><span class="shrink-0 rounded-[3px] bg-tertiary px-[5px] text-xs text-secondary">5</span></span>',
+	'<span class="inline-flex max-w-full items-center gap-[3px] whitespace-nowrap rounded-md bg-primary font-body font-medium text-secondary inset-ring inset-ring-primary px-2.5 py-1 text-sm"><span class="truncate">León</span><button type="button" data-remove="" aria-label="Quitar León" class="inline-flex shrink-0 cursor-pointer rounded-[3px] bg-transparent p-0.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none relative after:absolute after:-inset-1 after:content-[&#x27;&#x27;]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"></path></svg></button></span>',
 ];
 
 describe("Tag", () => {
 	it("sm por defecto, neutro con borde", () => {
 		render(<Tag>Diseño</Tag>);
-		const tag = screen.getByText("Diseño");
+		const tag = chip("Diseño");
 		expect(tag.className).toContain("bg-primary");
 		expect(tag.className).toContain("inset-ring-primary");
 		expect(tag.className).toContain("text-xs");
@@ -257,7 +260,7 @@ describe("Tag", () => {
 				Facturas
 			</Tag>,
 		);
-		const tag = screen.getByText("Facturas");
+		const tag = chip("Facturas");
 		expect(tag.className).toContain("text-sm");
 		expect(screen.getByText("5").className).toContain("bg-tertiary");
 		expect(tag.querySelector("[aria-hidden]")?.className).toContain("bg-fg-success-secondary");
@@ -310,7 +313,7 @@ describe("Tag", () => {
 				España
 			</Tag>,
 		);
-		const tag = screen.getByText("España");
+		const tag = chip("España");
 		expect(tag.className.split(" ")).toContain(pad);
 		const box = screen.getByTestId("flag").parentElement as HTMLElement;
 		expect(box.className).toContain("size-[13.33px]");
@@ -419,7 +422,7 @@ const BEFORE = {
 	avatarIcon:
 		'<span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-10 text-md leading-[normal] shadow-[inset_0_0_0_0.5px_#00000029]"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21C20 19.6044 20 18.9067 19.8278 18.3389C19.44 17.0605 18.4395 16.06 17.1611 15.6722C16.5933 15.5 15.8956 15.5 14.5 15.5H9.5C8.10444 15.5 7.40665 15.5 6.83886 15.6722C5.56045 16.06 4.56004 17.0605 4.17224 18.3389C4 18.9067 4 19.6044 4 21M16.5 7.5C16.5 9.98528 14.4853 12 12 12C9.51472 12 7.5 9.98528 7.5 7.5C7.5 5.01472 9.51472 3 12 3C14.4853 3 16.5 5.01472 16.5 7.5Z"></path></svg><span aria-hidden="true" class="absolute right-0 bottom-0 size-[30%] min-h-1.5 min-w-1.5 rounded-full shadow-[0_0_0_1.5px_var(--bg-primary)] bg-fg-quaternary"></span><span class="sr-only">Desconectado</span></span>',
 	group: '<span class="inline-flex [&amp;&gt;*+*]:-ml-2 x"><span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-8 text-sm leading-[normal] shadow-[0_0_0_1.5px_var(--bg-primary),inset_0_0_0_0.5px_#00000029]"><span>AB</span></span><span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-8 text-sm leading-[normal] shadow-[0_0_0_1.5px_var(--bg-primary),inset_0_0_0_0.5px_#00000029]"><span>+3</span></span></span>',
-	label: '<span class="inline-flex items-center gap-2 font-body"><span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-10 text-md leading-[normal] shadow-[inset_0_0_0_0.5px_#00000029]"><span>AD</span><span aria-hidden="true" class="absolute right-0 bottom-0 size-[30%] min-h-1.5 min-w-1.5 rounded-full shadow-[0_0_0_1.5px_var(--bg-primary)] bg-fg-success-secondary"></span><span class="sr-only">En línea</span></span><span><span class="block text-sm font-semibold text-primary">Ana</span><span class="block text-sm text-tertiary">ana@jotis.me</span></span></span>',
+	label: '<span class="inline-flex max-w-full items-center gap-2 font-body"><span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-10 text-md leading-[normal] shadow-[inset_0_0_0_0.5px_#00000029]"><span>AD</span><span aria-hidden="true" class="absolute right-0 bottom-0 size-[30%] min-h-1.5 min-w-1.5 rounded-full shadow-[0_0_0_1.5px_var(--bg-primary)] bg-fg-success-secondary"></span><span class="sr-only">En línea</span></span><span class="min-w-0 wrap-break-word"><span class="block text-sm font-semibold text-primary">Ana</span><span class="block text-sm text-tertiary">ana@jotis.me</span></span></span>',
 };
 
 describe("Avatar", () => {

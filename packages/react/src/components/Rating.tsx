@@ -50,7 +50,8 @@ export function ratingLabel(value: number, max = 5): string {
  */
 export function Rating({ value, max = 5, color = "yellow", size = "md", label, className }: RatingProps) {
 	const count = Math.max(1, Math.min(5, Math.round(max)));
-	const v = Math.max(0, Math.min(count, value));
+	// An average without reviews is `NaN`
+	const v = Math.max(0, Math.min(count, value || 0));
 	const side = SIDE[size];
 	return (
 		<span

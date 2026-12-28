@@ -527,15 +527,10 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 		}
 		case "avatar-group": {
 			const v = value as TableCellAvatarGroup;
-			const max = v.max ?? 5;
-			const rest = v.avatars.length - max;
 			return (
 				<span className="flex items-center gap-3 whitespace-nowrap">
 					{v.label ? <span>{v.label}</span> : null}
-					<AvatarGroup
-						size="xs"
-						items={rest > 0 ? [...v.avatars.slice(0, max), { initials: `+${rest}` }] : v.avatars}
-					/>
+					<AvatarGroup size="xs" items={v.avatars} max={v.max ?? 5} />
 				</span>
 			);
 		}

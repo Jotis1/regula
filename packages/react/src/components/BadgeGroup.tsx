@@ -1,6 +1,7 @@
 import { ArrowRight } from "@untitledui/icons";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { isText } from "../internal/removable.js";
 
 export type BadgeGroupColor = "gray" | "brand" | "error" | "warning" | "success";
 export type BadgeGroupType = "pill" | "modern";
@@ -120,7 +121,7 @@ export function BadgeGroup({
 	const inner = (
 		<span
 			className={cx(
-				"inline-flex shrink-0 items-center gap-1 bg-primary inset-ring",
+				"inline-flex min-w-0 items-center gap-1 bg-primary inset-ring",
 				modern
 					? "rounded-sm text-secondary inset-ring-primary shadow-xs"
 					: cx("rounded-full", palette.badge),
@@ -130,12 +131,13 @@ export function BadgeGroup({
 			)}
 		>
 			{modern && leading ? dot : null}
-			{badge}
+			{isText(badge) ? <span className="truncate">{badge}</span> : badge}
 			{leading ? null : arrow(12)}
 		</span>
 	);
 	const message = (
-		<span className="inline-flex min-w-0 items-center gap-1.5">
+		// It gives way first, so that the badge is only cut when it does not fit alone
+		<span className="inline-flex min-w-0 shrink-9999 items-center gap-1.5">
 			{modern && !leading ? dot : null}
 			<span className="truncate">{children}</span>
 			{leading ? arrow(16) : null}

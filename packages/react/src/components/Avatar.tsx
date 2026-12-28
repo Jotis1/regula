@@ -1,5 +1,6 @@
 import { User01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
+import { AvatarPhoto } from "../internal/avatar-photo.js";
 import { cx } from "../internal/cx.js";
 import { VerifiedSeal } from "../internal/verified-seal.js";
 import { es } from "../messages/es.js";
@@ -9,11 +10,11 @@ export type AvatarStatus = "online" | "offline";
 export type AvatarBadge = "verified" | "count" | "company";
 
 export interface AvatarProps {
-	/** Foto. Sin `src` ni `initials` se muestra el icono de usuario. */
+	/** Foto. Si no carga, se ven las iniciales. Sin `src` ni `initials`, el icono de usuario. */
 	src?: string;
 	/** Texto alternativo de la foto, o nombre accesible de las iniciales. */
 	alt?: string;
-	/** Letters shown when there is no image (up to two). */
+	/** Letters shown when there is no image: the first two, or a whole «+3». */
 	initials?: string;
 	/** Diámetro: `xs` 24 - `sm` 32 - `md` 40 - `lg` 48 - `xl` 56 - `2xl` 64. */
 	size?: AvatarSize;
@@ -29,7 +30,7 @@ export interface AvatarProps {
 	 * (`company`). Mide 10 a 20px según `size` y sobresale 2px.
 	 */
 	badge?: AvatarBadge;
-	/** Número de `badge="count"`. Desde 100 se escribe «99+». */
+	/** Número de `badge="count"`. Desde 100 se escribe «99+», y con 0 no hay insignia. */
 	count?: number;
 	/**
 	 * Logo de `badge="company"`: la URL de una imagen o un nodo, como un logo de `@jotis-me/assets/logos`, que se
@@ -88,12 +89,14 @@ export function Avatar({
 	status,
 	statusLabel,
 	ring,
-	badge,
+	badge: asked,
 	count = 0,
 	company,
 	badgeLabel,
 	className,
 }: AvatarProps) {
+	// Nothing to count is not a badge
+	const badge = asked === "count" && count <= 0 ? undefined : asked;
 	// La insignia ocupa el sitio del punto de estado
 	const dot = badge ? undefined : status;
 	const statusText = dot ? (statusLabel ?? es[dot]) : undefined;
@@ -107,6 +110,17 @@ export function Avatar({
 	// Con iniciales y `alt`, el avatar es una imagen con nombre: el estado entra en el nombre
 	const named = Boolean(alt && !src);
 	const a11y = named ? { role: "img", "aria-label": [alt, announced].filter(Boolean).join(", ") } : {};
+	// By letters, so that an emoji is not cut in half
+	const letters = initials?.startsWith("+")
+		? initials
+		: Array.from(initials ?? "")
+				.slice(0, 2)
+				.join("");
+	const drawn = letters ? (
+		<span aria-hidden={alt ? true : undefined}>{letters}</span>
+	) : (
+		<User01 size={ICON_SIZE[size]} />
+	);
 	return (
 		<span
 			{...a11y}
@@ -120,11 +134,14 @@ export function Avatar({
 			)}
 		>
 			{src ? (
-				<img src={src} alt={alt ?? ""} className="size-full rounded-[inherit] object-cover" />
-			) : initials ? (
-				<span aria-hidden={alt ? true : undefined}>{initials}</span>
+				<AvatarPhoto
+					src={src}
+					alt={alt}
+					className="size-full rounded-[inherit] object-cover"
+					fallback={drawn}
+				/>
 			) : (
-				<User01 size={ICON_SIZE[size]} />
+				drawn
 			)}
 			{dot ? (
 				<span
@@ -138,7 +155,11 @@ export function Avatar({
 			{badge ? (
 				<span
 					aria-hidden="true"
-					className={cx("absolute -right-0.5 -bottom-0.5 flex", BADGE_BOX[size])}
+					className={cx(
+						// A count that is wider grows to the left
+						"absolute -right-0.5 -bottom-0.5 flex justify-end",
+						BADGE_BOX[size],
+					)}
 				>
 					{badge === "verified" ? (
 						<VerifiedSeal />
@@ -146,7 +167,9 @@ export function Avatar({
 						<span
 							className={cx(
 								// El círculo ocupa 14 de los 16 del Figma; con dos cifras crece a lo ancho
-								"m-auto flex h-[87.5%] min-w-[87.5%] items-center justify-center rounded-full border-[1.5px] border-(--bg-primary) bg-fg-error-secondary px-px font-body font-bold text-fg-white tabular-nums",
+								"m-auto flex h-[87.5%] shrink-0 min-w-[87.5%] items-center justify-center rounded-full border-[1.5px] border-(--bg-primary) bg-fg-error-secondary font-body font-bold text-fg-white tabular-nums",
+								// One figure is a circle; from two, a pill with room at its sides
+								count > 9 ? "px-[0.3em]" : "px-px",
 								COUNT_TEXT[size],
 								"leading-none",
 							)}

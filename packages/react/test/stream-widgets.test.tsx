@@ -106,10 +106,9 @@ describe("ChatBox", () => {
 		for (const row of before)
 			expect(classes(row)).toEqual(
 				expect.arrayContaining([
-					"starting:grid-rows-[0fr]",
-					"starting:opacity-0",
+					"motion-safe:animate-[regula-open_250ms_cubic-bezier(.2,.7,.2,1)]",
 					"motion-reduce:transition-opacity",
-					"motion-reduce:starting:grid-rows-[1fr]",
+					"motion-reduce:starting:opacity-0",
 				]),
 			);
 

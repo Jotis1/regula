@@ -75,11 +75,11 @@ export function RatingBadge({
 	className,
 }: RatingBadgeProps) {
 	return (
-		<div className={cx("inline-flex items-center", className)}>
+		<div className={cx("inline-flex max-w-full items-center", className)}>
 			<Wreath />
-			<div className="-mr-1 flex flex-col items-center gap-1">
+			<div className="-mr-1 flex min-w-0 flex-col items-center gap-1">
 				{stars ? <Rating value={rating} size="sm" label={ratingLabel} /> : null}
-				<div className="flex flex-col items-center whitespace-nowrap text-center">
+				<div className="flex max-w-full flex-col items-center text-center text-balance [&>p]:max-w-full wrap-break-word">
 					<p className="m-0 text-sm font-semibold text-primary">{title}</p>
 					{supportingText ? (
 						<p className="m-0 text-xs font-medium text-secondary">{supportingText}</p>

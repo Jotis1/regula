@@ -1,4 +1,5 @@
 import { User01 } from "@untitledui/icons";
+import { AvatarPhoto } from "../internal/avatar-photo.js";
 import { cx } from "../internal/cx.js";
 import { VerifiedSeal } from "../internal/verified-seal.js";
 import { es } from "../messages/es.js";
@@ -6,7 +7,7 @@ import { es } from "../messages/es.js";
 export type AvatarProfilePhotoSize = "sm" | "md" | "lg";
 
 export interface AvatarProfilePhotoProps {
-	/** URL de la foto. Sin ella, las iniciales o el icono de usuario. */
+	/** URL de la foto. Sin ella, o si no carga, las iniciales o el icono de usuario. */
 	src?: string;
 	/** Nombre de la persona: texto alternativo de la foto o nombre accesible de las iniciales. Sin él, es decorativa. */
 	alt?: string;
@@ -63,6 +64,13 @@ export function AvatarProfilePhoto({
 				"aria-label": [alt, verified ? verifiedLabel : undefined].filter(Boolean).join(", "),
 			}
 		: {};
+	const drawn = initials ? (
+		<span aria-hidden={alt ? true : undefined} className={cx("font-display font-semibold", TEXT[size])}>
+			{initials}
+		</span>
+	) : (
+		<User01 size={ICON[size]} />
+	);
 	return (
 		<span
 			{...a11y}
@@ -74,16 +82,9 @@ export function AvatarProfilePhoto({
 		>
 			<span className="flex size-full items-center justify-center overflow-hidden rounded-full bg-tertiary text-quaternary shadow-[var(--shadow-2xl),inset_0_0_0_1px_var(--border-secondary_alt)] [&_svg]:text-fg-quaternary">
 				{src ? (
-					<img src={src} alt={alt ?? ""} className="size-full object-cover" />
-				) : initials ? (
-					<span
-						aria-hidden={alt ? true : undefined}
-						className={cx("font-display font-semibold", TEXT[size])}
-					>
-						{initials}
-					</span>
+					<AvatarPhoto src={src} alt={alt} className="size-full object-cover" fallback={drawn} />
 				) : (
-					<User01 size={ICON[size]} />
+					drawn
 				)}
 			</span>
 			{verified ? (

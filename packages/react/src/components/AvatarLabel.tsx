@@ -25,9 +25,9 @@ const TEXT: Partial<Record<AvatarSize, [name: string, supporting: string]>> = {
 export function AvatarLabel({ name, supporting, size = "md", className, ...avatar }: AvatarLabelProps) {
 	const [nameText, supportingText] = TEXT[size] ?? ["text-sm", "text-sm"];
 	return (
-		<span className={cx("inline-flex items-center gap-2 font-body", className)}>
+		<span className={cx("inline-flex max-w-full items-center gap-2 font-body", className)}>
 			<Avatar size={size} {...avatar} />
-			<span>
+			<span className="min-w-0 wrap-break-word">
 				<span className={cx("block", nameText, "font-semibold text-primary")}>{name}</span>
 				{supporting ? (
 					<span className={cx("block", supportingText, "text-tertiary")}>{supporting}</span>

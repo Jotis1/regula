@@ -77,7 +77,7 @@ export function Highlight({ children, active = true, className }: HighlightProps
 		<mark
 			ref={text}
 			className={cx(
-				"bg-transparent motion-safe:transition-[color] motion-safe:duration-300 bg-[linear-gradient(var(--utility-brand-200),var(--utility-brand-200))] bg-no-repeat",
+				"bg-transparent wrap-break-word motion-safe:transition-[color] motion-safe:duration-300 bg-[linear-gradient(var(--utility-brand-200),var(--utility-brand-200))] bg-no-repeat",
 				active ? "bg-size-[100%_100%] text-primary" : "bg-size-[0%_100%] text-inherit",
 				className,
 			)}

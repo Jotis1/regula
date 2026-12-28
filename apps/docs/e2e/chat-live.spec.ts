@@ -131,7 +131,10 @@ async function entry(page: Page) {
 					resolve({
 						tops,
 						rest: top(),
-						props: running.map((a) => (a as CSSTransition).transitionProperty).sort(),
+						props: running.map(
+							(a) =>
+								(a as CSSTransition).transitionProperty ?? (a as CSSAnimation).animationName,
+						),
 					});
 				});
 				seen.observe(list, { childList: true });
@@ -142,7 +145,7 @@ async function entry(page: Page) {
 test.describe("Entrada que empuja", () => {
 	test("al llegar un mensaje, el de encima sube poco a poco y no salta al terminar", async ({ page }) => {
 		const { tops, rest, props } = await entry(page);
-		expect(props).toEqual(["grid-template-rows", "opacity"]);
+		expect(props).toEqual(["regula-open"]);
 		for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeLessThanOrEqual(tops[i - 1] as number);
 		expect((tops[0] as number) - rest).toBeGreaterThan(30);
 		expect(Math.abs((tops.at(-1) as number) - rest)).toBeLessThan(1);
