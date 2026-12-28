@@ -16,8 +16,9 @@ export const hiddenInput = "peer absolute size-px opacity-0";
 /** Caja de 16 o 20px que baja 2px para alinearse con la primera línea. */
 export const choiceBox = (size: ChoiceSize, radio: boolean) =>
 	cx(
+		// The box stays square: it does not follow the scale, where 6px does not exist
 		"mt-0.5 inline-flex flex-none items-center justify-center bg-primary text-fg-white transition-[background-color] duration-150 shadow-[inset_0_0_0_1px_var(--border-primary)]",
-		size === "md" ? "size-5 rounded-md" : "size-4 rounded-sm",
+		size === "md" ? "size-5 rounded-[6px]" : "size-4 rounded-sm",
 		radio && "rounded-full",
 	);
 

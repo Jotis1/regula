@@ -22,9 +22,15 @@ export interface ChatBoxLabels extends ChatRowLabels {
 export interface ChatBoxProps {
 	/** Del más antiguo al más reciente; no más de 12 visibles. */
 	messages: ChatMessage[];
-	/** @default 420 */
+	/**
+	 * Width, in px or as in CSS.
+	 * @default 420
+	 */
 	width?: number | string;
-	/** @default 520 */
+	/**
+	 * Height, in px or as in CSS. The messages that do not fit go out at the top.
+	 * @default 520
+	 */
 	height?: number | string;
 	/** Fondo mezclado con transparencia y desenfoque de 16px; sólido si el navegador no tiene `color-mix`. */
 	translucent?: boolean;
@@ -55,7 +61,10 @@ export interface ChatBoxProps {
 	size?: "sm" | "md" | "lg";
 	/** Texts of each type of message and, with `onSelect`, of the mark and the accessible name. */
 	labels?: Partial<ChatBoxLabels>;
-	/** @default "Chat del directo" */
+	/**
+	 * Name of the list for screen readers.
+	 * @default "Chat del directo"
+	 */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

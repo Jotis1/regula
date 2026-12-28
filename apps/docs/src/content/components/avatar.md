@@ -5,8 +5,6 @@ description: "Foto o iniciales de una persona en círculo, de 24 a 64px."
 interactive: false
 ---
 
-**Props.** `src` + `alt`, o `initials`; sin ninguno muestra el icono de usuario. `size` (`xs` 24 - `sm` 32 - `md` 40 - `lg` 48 - `xl` 56 - `2xl` 64), `status` (`online` - `offline`), `ring` (anillo `bg-primary` para apilar), `badge` (`verified` - `count` con `count` - `company` con `company`) y `badgeLabel`.
-
 **Foto que no carga.** Se ven las `initials` o, sin ellas, el icono de usuario, con el mismo nombre accesible: pasa siempre las dos cosas. Lo hace el navegador, así que en Astro necesita una isla.
 
 **Iniciales.** Se ven las dos primeras letras. Un «+3» se escribe entero.

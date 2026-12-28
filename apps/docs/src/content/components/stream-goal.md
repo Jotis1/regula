@@ -5,8 +5,6 @@ description: "Barra de meta del directo (seguidores, suscripciones, donaciones) 
 interactive: false
 ---
 
-**Props.** `label`, `current`, `goal`, `unit` (opcional, se añade a las cifras), `icon`, `level`, `width` (420 por defecto), `labels`.
-
 **Cuándo usarla.** En el overlay, una por meta y no más de dos a la vez. La barra mide 14px, con el relleno en `bg-brand-solid` sobre `bg-quaternary`, y va con su cifra hasta el valor nuevo en 260 ms cuando `current` cambia. Las cifras usan formato español (`1.284`) y números tabulares. Al llegar a la meta, el pie cambia a "Meta conseguida. Toca poner otra." y la barra se queda llena.
 
 **Por niveles.** Para un tren del hype, `level` pone «Nivel 2» junto al nombre e `icon` el icono delante. La pieza no calcula el nivel: pásale el nivel y lo que lleva dentro de él.

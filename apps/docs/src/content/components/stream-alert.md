@@ -5,8 +5,6 @@ description: "Alerta de un evento de Twitch o YouTube: una píldora, una tarjeta
 interactive: false
 ---
 
-**Props.** `type` (18 tipos, abajo), `size` (`sm`, `md`, `lg`), `platform` (`twitch` o `youtube`), `user` (obligatorio), `amount`, `currency` (`EUR` por defecto), `months`, `tier`, `reward` (la recompensa de un canje), `message`, `detail` (sustituye al texto por defecto), `label`, `icon`, `state` (`enter` o `exit`).
-
 **Cuándo usarla.** En OBS, como fuente de navegador con fondo transparente, de una en una y en cola. El icono va en `bg-brand-solid` para todos los tipos: el tipo lo dicen la etiqueta y el icono, no el color. Los textos por defecto llevan la voz de la suite; si el evento merece algo mejor, pásalo en `detail`.
 
 **Tipos.** De Twitch: `follow`, `sub`, `resub`, `gift`, `raid`, `bits`, `redemption`, `streak`, `charity` y `hype`. De YouTube: `subscriber`, `member`, `milestone`, `memberGift`, `superChat`, `superSticker` y `jewels`. De cualquiera: `donation`.

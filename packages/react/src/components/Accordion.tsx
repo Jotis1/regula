@@ -21,7 +21,10 @@ export interface AccordionProps {
 	items: AccordionItem[];
 	/** Abiertos (controlado): los `id` (o posiciones como texto). */
 	expanded?: string[];
-	/** @default [] */
+	/**
+	 * The ones open at the start (uncontrolled).
+	 * @default []
+	 */
 	defaultExpanded?: string[];
 	/** Called with the ids of the open panels whenever one opens or closes. */
 	onExpandedChange?: (expanded: string[]) => void;

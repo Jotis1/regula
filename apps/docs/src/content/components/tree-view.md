@@ -6,8 +6,6 @@ interactive: true
 astroNote: "`onSelect` es una función y no cruza de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `items` [{`id`, `label`, `icon`, `meta`, `children`}], `open` / `defaultOpen` (ids de las carpetas abiertas) y `onOpenChange(ids)`, `defaultSelected` / `selected`, `onSelect(item)`, `aria-label`, `size` (`sm` - `md`), `type` (`default` - `advanced`), `checked` / `defaultChecked` / `onCheckedChange`, `onMove({ item, target, position })`.
-
 **Avanzado.** El tipo del Figma (`Tree view`, `12451:566966`): cada fila lleva casilla, icono (carpeta, archivo o el nodo de `icon`, como un `Avatar` `xs`) y conectores entre niveles. Marcar una carpeta marca todo lo de dentro; con parte marcada, su casilla queda a medias. La flecha abre y cierra sin marcar; la fila (o Espacio) marca y desmarca. `onCheckedChange` recibe las hojas marcadas. `size="md"` sube el alto de las filas y la letra.
 
 **Carpetas abiertas.** Con `open` manda la app: `onOpenChange` recibe la lista nueva, y la carpeta cambia cuando cambias `open`. Sirve para «Abrir todo» o para abrir hasta el resultado de una búsqueda. Sin `open`, el árbol lleva la cuenta solo.

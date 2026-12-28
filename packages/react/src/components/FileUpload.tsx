@@ -222,7 +222,7 @@ export function FileUpload({
 										aria-valuemin={0}
 										aria-valuemax={100}
 										aria-valuenow={percent}
-										className="absolute top-px bottom-px left-px rounded-l-[11px] bg-secondary transition-[width] duration-200"
+										className="absolute top-px bottom-px left-px rounded-l-[13px] bg-secondary transition-[width] duration-200"
 										// 1px de margen para no tapar el borde de la tarjeta, que es una sombra interior
 										style={{ width: `calc(${percent}% - 2px)` }}
 									/>

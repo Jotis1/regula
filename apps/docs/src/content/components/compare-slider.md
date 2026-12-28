@@ -6,8 +6,6 @@ interactive: true
 astroNote: "Mover la línea necesita JavaScript: úsalo en una isla con `client:load`. Sin él se ve en `defaultValue` y no se mueve. Las capas son nodos React, así que va en un `.tsx`."
 ---
 
-**Props.** `before` y `after` (nodos: la de abajo y la de arriba), `label` (obligatorio: qué se compara), `beforeLabel` y `afterLabel` («Antes» y «Después» por defecto), `value` / `defaultValue` (de 0 a 100, 50 por defecto), `onChange`, `height` (px, 320 por defecto), `ratio` (la proporción de la caja, como `16 / 9`: con ella `height` no cuenta) y `className`.
-
 **Cuándo.** Para enseñar el efecto de un cambio con las dos versiones a la vista: una pantalla en claro y en oscuro, un diseño antes y después de un rediseño, una foto retocada. Las dos capas tienen que ser la misma cosa vista de dos maneras, con el mismo tamaño.
 
 **Evita.** Dos contenidos distintos que no se pueden comparar a ojo, y capas con controles que el usuario tenga que pulsar: el mando cubre toda la caja y se lleva los clics. Para una sola imagen con un pie de foto, usa una imagen.

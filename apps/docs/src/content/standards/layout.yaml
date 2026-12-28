@@ -78,15 +78,15 @@ rules:
       level: must
       appliesTo: all
       statement: >-
-          `radius-md` (6) en badges, etiquetas, pestañas e ítems de menú; `radius-lg` (8) en botones, campos y tooltips;
-          `radius-xl` (12) en tarjetas, menús, alertas y tablas; `radius-2xl` (16) en modales; `radius-full` en pills, avatares y
-          toggles. En Tailwind se llaman igual: `rounded-lg`.
+          `radius-md` (8) en badges, etiquetas, pestañas e ítems de menú; `radius-lg` (10) en botones, campos y tooltips;
+          `radius-xl` (14) en tarjetas, menús, alertas y tablas; `radius-2xl` (18) en modales; `radius-full` en pills, avatares y
+          toggles. En Tailwind se llaman igual: `rounded-lg`. Las casillas llevan 4 o 6, según su tamaño.
       rationale: >-
           El radio crece con el tamaño de la pieza, y así lo de dentro encaja con lo de fuera. Un botón con forma de pill
           se confunde con una etiqueta.
       examples:
           good:
-              - caption: "`radius-lg` (8) en los botones."
+              - caption: "`radius-lg` (10) en los botones."
                 visual: control-radius
           bad:
               - caption: "`radius-full` es de pills, avatares y toggles, no de botones."
@@ -131,10 +131,10 @@ rules:
           padding las dos esquinas ya no se leen juntas, y la cuenta daría un radio enorme.
       examples:
           good:
-              - caption: "Botones de 8 y 4 px de padding: la caja lleva 12."
+              - caption: "Botones de 10 y 4 px de padding: la caja lleva 14."
                 visual: nested-radius
           bad:
-              - caption: "La caja lleva 8, como los botones, y la esquina engorda."
+              - caption: "La caja lleva 10, como los botones, y la esquina engorda."
                 visual: same-radius
       verification:
           kind: review

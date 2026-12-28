@@ -26,16 +26,15 @@ describe("fichas repartidas por etiqueta", () => {
 
 	it("en todas, cada párrafo acaba una sola vez y sin cambios", () => {
 		for (const { file, body } of cards) {
-			const { sections, props } = splitCard(body);
-			const placed = [...sections.flatMap((s) => s.paragraphs), ...(props ? [props] : [])];
+			const placed = splitCard(body).sections.flatMap((s) => s.paragraphs);
 			expect(placed.map((p) => p.raw).sort(), file).toEqual(paragraphsOf(body).sort());
 			// Etiqueta y resto vuelven a dar el párrafo, letra a letra
 			for (const p of placed) expect(`**${p.label}.** ${p.text}`, file).toBe(p.raw);
 		}
 	});
 
-	it("cada ficha tiene su párrafo de props", () => {
-		for (const { file, body } of cards) expect(splitCard(body).props?.label, file).toBe("Props");
+	it("no card lists its props again: the table does it", () => {
+		for (const { file, body } of cards) expect(body, file).not.toMatch(/^\*\*Props\.\*\*/m);
 	});
 
 	it("usa el diccionario del diseño (design §3)", () => {
@@ -68,7 +67,7 @@ describe("fichas repartidas por etiqueta", () => {
 
 	it("ordena las secciones como el diseño y no deja ninguna vacía", () => {
 		const { sections } = splitCard(
-			"**Detalles.** d\n\n**Evita.** e\n\n**Cuándo usarla.** c\n\n**Props.** p\n\n**Accesibilidad.** a",
+			"**Detalles.** d\n\n**Evita.** e\n\n**Cuándo usarla.** c\n\n**Accesibilidad.** a",
 		);
 		expect(sections.map((s) => s.id)).toEqual(["uso", "evita", "accesibilidad", "detalles"]);
 		expect(sections.every((s) => s.paragraphs.length > 0)).toBe(true);

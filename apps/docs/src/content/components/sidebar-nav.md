@@ -6,8 +6,6 @@ interactive: true
 astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=\"native\"` los submenús también (son `<details>`), pero los submenús con `script`, el segundo panel, la tarjeta de cuenta y `responsive` necesitan `client:load`. `onLogout`, `account` y `featured` con funciones: envuélvelo en un `.tsx` con `client:load`."
 ---
 
-**Props.** `type` (`simple`, `dual-tier`, `slim`, `sections-dividers`, `sections-subheadings`), `brand` (texto o nodo) y `mark` (marca compacta de `slim`), `search` y `onSearch(texto)`, `items` [{`icon`, `label`, `href`, `active`, `badge`, `shortcut`, `trailing`, `children`, `defaultOpen`}], `sections` [{`title`, `items`}] para los dos tipos de secciones, `footerItems`, `featured` (un nodo), `account` (el `Dropdown` de tarjeta de cuenta: `items`, `accounts`, `onAddAccount`…), `user` (props de `AvatarLabel`), `responsive` y `defaultMenuOpen`, `disclosure` (`script` o `native`) y `labels`.
-
 **Tipos.** Los del Figma (`Sidebar navigation`, `1158:90768`):
 - `simple`: una columna de 296 px. Un elemento con `children` se despliega bajo él.
 - `dual-tier`: la columna de siempre más un segundo panel de 256 px con el submenú del elemento elegido. Empieza con el de la página actual o el que lleva `defaultOpen`; volver a pulsarlo cierra el panel.

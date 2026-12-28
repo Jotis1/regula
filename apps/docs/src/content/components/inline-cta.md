@@ -6,7 +6,7 @@ interactive: true
 astroNote: "Descartarla con `onClick` necesita una función: envuélvela en un `.tsx` y úsala como isla `client:load`. El tipo `email` también: guarda lo escrito y avisa con `onSubmit`."
 ---
 
-**Props.** `title`, `description`, `actions`, `icon` o `image` (+ `imageAlt`), `headingLevel`, `type`, y los datos de cada tipo: `onSubmit`, `emailLabel`, `emailPlaceholder` y `submitLabel` (`email`), `plan` (`change-plan`), `features` (`upgrade-plan`), `payment` (`payment-method`) y `file` (`receipt`). Tarjeta `radius-xl` con borde y `shadow-xs`.
+**Visual.** Tarjeta `radius-xl` con borde y `shadow-xs`.
 
 **Tipos.** Los siete del Figma (`Inline CTA`, `1255:131915`), plantillas sobre las mismas props. Sin `type`, la tarjeta de siempre.
 - `image` y `actions`: título, texto y botones, con la imagen a la izquierda o sin ella.

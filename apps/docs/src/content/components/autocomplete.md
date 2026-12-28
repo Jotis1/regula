@@ -6,8 +6,6 @@ interactive: true
 astroNote: "Úsalo en un `.tsx` con `client:load`: sin JavaScript no hay sugerencias."
 ---
 
-**Props.** Las de los campos (`label`, `required`, `hint`, `error`, `labelAside`, `size`, `icon`, `placeholder`, `name`, `disabled`), más `options` (textos u opciones como las de `Select`), `value` / `defaultValue`, `onChange(texto)`, `onSelect(opción)`, `type` (`text` por defecto - `email`), `domains`, `filter`, `loading` y `labels` ({`didYouMean`}).
-
 **Cuándo.** Cuando hay respuestas probables pero no se conocen todas: una ciudad, un comercio, un correo. Si solo valen las de la lista, `Select` con `searchable`; para elegir varias, `MultiSelect`.
 
 **Llevar el foco.** `ref` llega al campo de texto: `ref.current.focus()` sirve para ir al primer campo con error.

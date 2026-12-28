@@ -5,8 +5,6 @@ description: "Anillos de actividad: hasta tres avances concéntricos con una cif
 interactive: true
 ---
 
-**Props.** `data` [{`name`, `value`, `max`? (100), `color`?}] (hasta tres anillos, de fuera adentro; si llegan más, avisa al desarrollar), `size` (`xs` 160 - `sm` 200 - `md` 240, por defecto - `lg` 280), `label` y `value` (texto y cifra del centro), `legend` (`"bottom"`, `"right"` o `false`, por defecto), `format`, `selected`/`defaultSelected`/`onSelect`, `interactive`, `labels` (`series` y `value`, las cabeceras de la tabla para lectores) y `aria-label`.
-
 **Uso.** Para dos o tres avances que se comparan de un vistazo (uso por dispositivo, objetivos). Para el reparto de un total, `PieChart`; para un solo avance, `ProgressCircle`.
 
 **Interacción.** Al pasar por un anillo o por su fila, los demás se apagan y el centro enseña su nombre y su avance. Al pulsar se queda fijo, y `onSelect` recibe su posición, o `null` al soltarlo.

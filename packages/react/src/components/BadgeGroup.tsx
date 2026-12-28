@@ -36,12 +36,22 @@ interface Base {
 	className?: string;
 }
 
-type AsStatic = { href?: undefined; onClick?: undefined };
-type AsButton = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className"> & {
+type AsStatic = {
+	/** Where it goes: with it, it is a link that ends in an arrow. */
 	href?: undefined;
+	/** With it, it is a button that ends in an arrow. */
+	onClick?: undefined;
+};
+type AsButton = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className"> & {
+	/** Where it goes: with it, it is a link that ends in an arrow. */
+	href?: undefined;
+	/** With it, it is a button that ends in an arrow. */
 	onClick: ButtonHTMLAttributes<HTMLButtonElement>["onClick"];
 };
-type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> & { href: string };
+type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> & {
+	/** Where it goes: with it, it is a link that ends in an arrow. */
+	href: string;
+};
 
 export type BadgeGroupProps = Base & (AsStatic | AsButton | AsLink);
 
@@ -148,7 +158,7 @@ export function BadgeGroup({
 		"inline-flex max-w-full items-center gap-2 whitespace-nowrap font-body font-medium no-underline inset-ring",
 		size === "md" ? "text-xs" : "text-sm",
 		modern
-			? "rounded-lg bg-primary text-secondary inset-ring-primary shadow-xs"
+			? "rounded-md bg-primary text-secondary inset-ring-primary shadow-xs"
 			: cx("rounded-full", palette.pill),
 		PAD[badgePosition][size],
 		interactive &&

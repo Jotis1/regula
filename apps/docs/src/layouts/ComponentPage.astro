@@ -24,7 +24,6 @@ import { VisualExample } from "../features/visual/VisualExample";
 import { type SplitCard, usageOf, usageToc } from "../lib/card";
 import { groupOf, labelOf, neighborsOf, SECTIONS, slugOf } from "../lib/catalog";
 import { compositionCode } from "../lib/composition-code";
-import { inline } from "../lib/inline";
 import { PAGE_SECTIONS } from "../lib/layout";
 import { type Playground as PlaygroundData, STARTS } from "../lib/playground";
 import type { NativeTarget, PropRow } from "../lib/props";
@@ -216,7 +215,6 @@ const toc = [
 				<!-- Desde `lg`, la tabla en su caja; por debajo, una lista plegable, una prop por fila -->
 				<PropsTable rows={props} label={label} types={types.map((t) => t.name)} />
 				<NativeProps native={native} />
-				{card.props && <p class="m-0 text-sm text-tertiary" set:html={inline(card.props.raw)} />}
 			</section>
 
 			{

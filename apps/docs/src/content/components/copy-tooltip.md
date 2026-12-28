@@ -6,7 +6,7 @@ interactive: true
 astroNote: "El aviso necesita JavaScript: móntalo una vez con `client:idle`. Con `copyAttribute` copia el HTML estático que lleve ese atributo; con `useCopy`, el botón tiene que estar en un componente interactivo."
 ---
 
-**Props.** `copyAttribute` (un atributo cuyo valor se copia al pulsar, como `data-copy`), `labels` ({`copied`, `failed`}) y `duration` (1500 ms). El hook `useCopy()` devuelve `copy(texto, elemento)`, que copia y avisa junto a ese elemento.
+**El hook.** `useCopy()` devuelve `copy(texto, elemento)`, que copia y avisa junto a ese elemento.
 
 **Cuándo.** Al copiar un valor que el usuario no ve cambiar: una utilidad, una variable, el nombre de un icono. La burbuja queda pegada al botón pulsado, que es donde está mirando. Para avisos de estado de la aplicación, `Notification`.
 

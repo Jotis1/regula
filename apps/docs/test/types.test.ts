@@ -16,10 +16,18 @@ interface Card {
 	name: string;
 	source?: string;
 }
-const typesIn = ({ name, source }: Card) =>
-	typesOf(propsOf(join(root, source ?? `packages/react/src/components/${name}.tsx`), name));
+const propsIn = ({ name, source }: Card) =>
+	propsOf(join(root, source ?? `packages/react/src/components/${name}.tsx`), name);
+const typesIn = (card: Card) => typesOf(propsIn(card));
 const of = (name: string) => typesIn(cards.find((c) => c.name === name) as Card);
 const typeOf = (component: string, name: string) => of(component).find((t) => t.name === name);
+
+it("every prop of the catalog says what it is for: its table is the only place that explains it", () => {
+	const silent = cards.flatMap((c) =>
+		propsIn(c).flatMap((p) => (p.description ? [] : `${c.name}.${p.name}`)),
+	);
+	expect(silent).toEqual([]);
+}, 60_000);
 
 describe("typesOf", () => {
 	it("a union says what it can be, and each part has its fields", () => {

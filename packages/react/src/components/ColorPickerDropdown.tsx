@@ -27,7 +27,10 @@ export interface ColorPickerDropdownProps {
 	defaultValue?: string;
 	/** Opacidad, de 0 a 1 (controlada). */
 	alpha?: number;
-	/** @default 1 */
+	/**
+	 * Opacity at the start, from 0 to 1 (uncontrolled).
+	 * @default 1
+	 */
 	defaultAlpha?: number;
 	/** Recibe el hex en minúsculas con `#` y la opacidad en cada cambio. */
 	onChange?: (hex: string, alpha: number) => void;

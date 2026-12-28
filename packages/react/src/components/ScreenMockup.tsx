@@ -78,14 +78,14 @@ export function ScreenMockup({
 					className="absolute inset-x-6 inset-y-0 bg-primary shadow-[var(--shadow-2xl)]"
 				/>
 			) : null}
-			<div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-primary">
+			<div className="relative aspect-[3/2] overflow-hidden rounded-[8px] bg-primary">
 				<Screen src={src} alt={alt}>
 					{children}
 				</Screen>
 				{/* El filo de 4 px, encima de la pantalla */}
 				<span
 					aria-hidden="true"
-					className="pointer-events-none absolute inset-0 rounded-lg shadow-[inset_0_0_0_4px_var(--bg-primary-solid)]"
+					className="pointer-events-none absolute inset-0 rounded-[8px] shadow-[inset_0_0_0_4px_var(--bg-primary-solid)]"
 				/>
 			</div>
 		</div>

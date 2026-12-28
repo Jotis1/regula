@@ -152,7 +152,7 @@ export function Tag({
 			) : null}
 			{isText(children) ? <span className="truncate">{children}</span> : children}
 			{count != null ? (
-				<span className="shrink-0 rounded-[3px] bg-tertiary px-[5px] text-xs text-secondary">
+				<span className="shrink-0 rounded-[5px] bg-tertiary px-[5px] text-xs text-secondary">
 					{count}
 				</span>
 			) : null}
@@ -163,7 +163,7 @@ export function Tag({
 					onClick={(e) => removeAndFocus(e.currentTarget, onRemove)}
 					aria-label={label}
 					className={cx(
-						"inline-flex shrink-0 cursor-pointer rounded-[3px] bg-transparent p-0.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
+						"inline-flex shrink-0 cursor-pointer rounded-[5px] bg-transparent p-0.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
 						TOUCH,
 					)}
 				>

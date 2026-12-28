@@ -6,7 +6,7 @@ interactive: true
 astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `value` / `defaultValue` (hex, de tres o seis cifras), `onChange(hex, opacidad)`, `swatches` (lista de hex), `swatchesLabel`. Con `type`: `alpha` / `defaultAlpha`, `model` / `defaultModel` / `onModelChange`, `onAddSwatch`, `defaultGradient` / `defaultGradientKind` / `onGradientChange`, `onImageChange` / `onImageAdjust`, `tabs`, `onClose`, `source`, `docsHref`, `onReset` y `labels`. Panel `radius-2xl` con `shadow-xl`; mandos blancos de 20px. Funciona con ratón, táctil y flechas del teclado.
+**Visual.** Panel `radius-2xl` con `shadow-xl`; mandos blancos de 20px. Funciona con ratón, táctil y flechas del teclado.
 
 **Tipos.** Los doce del Figma (`Color picker`, `12423:52680`). Sin `type`, el de siempre.
 - `solid`, `gradient` e `image`: el panel con las pestañas Sólido, Degradado e Imagen, abierto en esa. `tabs` dice cuáles salen: `tabs={["solid", "gradient"]}` quita la imagen, y con una sola, como `tabs={["solid"]}`, no hay fila de pestañas. Sólido: área, cuentagotas (solo en los navegadores que lo tienen), tono, opacidad, modelo de color y guardados.

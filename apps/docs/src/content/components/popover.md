@@ -6,8 +6,6 @@ interactive: true
 astroNote: "El botón y el panel van juntos en un `.tsx`, con `client:load`."
 ---
 
-**Props.** `trigger` (el botón que lo abre), `children`, `title` o `aria-label` (uno de los dos: es su nombre), `placement` (`bottom start` por defecto - `top`, `bottom`, con `start` o `end` - `left` - `right`), `width` (320 px por defecto), `open`, `defaultOpen`, `onOpenChange(open)`, `contained` (abierto en su sitio, para vistas previas) y `className`.
-
 **Cuándo.** Para algo corto que no merece tapar la página: un formulario de uno o dos campos, unas opciones, una explicación con un enlace. Una lista de acciones va en `Dropdown`; una frase que explica un control, en `Tooltip`; más datos de un enlace, en `HoverCard`; una decisión que hay que tomar antes de seguir, en `Modal`.
 
 **No.** No abras un panel desde otro panel, ni metas un formulario largo: para eso está `Slideout`.

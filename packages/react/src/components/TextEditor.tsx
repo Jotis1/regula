@@ -102,7 +102,10 @@ export interface TextEditorProps {
 	defaultValue?: string;
 	/** Recibe el HTML en cada cambio, o `""` si no queda nada. Límpialo antes de guardarlo. */
 	onChange?: (html: string) => void;
-	/** @default "Escribe aquí…" */
+	/**
+	 * Text of the empty editor.
+	 * @default "Escribe aquí…"
+	 */
 	placeholder?: string;
 	/** Muestra los caracteres que quedan, o los que sobran, en lugar de `hint`. No corta el texto. */
 	maxLength?: number;

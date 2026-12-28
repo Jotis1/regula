@@ -4,8 +4,6 @@ description: "Enlace para saltar la cabecera e ir al contenido con el teclado. S
 interactive: false
 ---
 
-**Props.** `href` (`#contenido` por defecto), texto en `children` («Saltar al contenido» por defecto) y `className`.
-
 **Cuándo.** En todas las páginas con cabecera o menú, como pide [`ACC-003`](/standards/accessibility/#acc-003). Va el primero dentro de `<body>`, antes que la cabecera.
 
 **El destino.** El contenido lleva el `id` al que apunta: `<main id="contenido">`.

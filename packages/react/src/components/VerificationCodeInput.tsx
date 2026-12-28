@@ -55,7 +55,7 @@ export interface VerificationCodeInputProps extends FieldProps {
 // (`cqi`, the box's width) in the same ratio as the design, and never grows past the size's own font.
 const BOX: Record<FieldSize, string> = { sm: "w-16", md: "w-20", lg: "w-24" };
 const CELL: Record<FieldSize, string> = {
-	sm: "rounded-[10px] [font-size:min(var(--text-display-lg),75cqi)]",
+	sm: "rounded-[12px] [font-size:min(var(--text-display-lg),75cqi)]",
 	md: "rounded-xl [font-size:min(var(--text-display-lg),60cqi)]",
 	lg: "rounded-xl [font-size:min(var(--text-display-xl),62.5cqi)]",
 };

@@ -6,8 +6,6 @@ interactive: true
 astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `label`, `defaultValue` (HTML), `onChange(html)` (`""` si no queda nada), `placeholder`, `maxLength` (muestra los caracteres restantes o los que sobran) o `hint`, `minHeight`, `disabled`, `toolbar`, `size` y `onGenerate`.
-
 **Barras (`toolbar`).** Sin la prop, la barra de siempre (negrita, cursiva, subrayado, lista, enlace y las tres alineaciones). Con ella, la del Figma:
 - `simple`: negrita, cursiva, subrayado, color del texto, alinear a la izquierda, centrar y lista.
 - `advanced`: lo anterior más los selectores de tipo y tamaño de letra, enlace, imagen y, si pasas `onGenerate`, el botón de generar (sin la función no se pinta: un botón sin acción no sirve).

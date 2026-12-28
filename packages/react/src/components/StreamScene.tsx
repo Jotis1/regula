@@ -16,7 +16,10 @@ export interface StreamSceneFact {
 }
 
 export interface StreamSceneProps {
-	/** @default "starting" */
+	/**
+	 * Which scene it is: it gives the title, the texts and the background.
+	 * @default "starting"
+	 */
 	variant?: StreamSceneVariant;
 	/** Titular en Bricolage a 152px; no más de 24 caracteres. */
 	title?: ReactNode;
@@ -40,11 +43,17 @@ export interface StreamSceneProps {
 	paused?: boolean;
 	/** Text shown under the countdown. */
 	countdownLabel?: ReactNode;
-	/** @default "Tu canal" */
+	/**
+	 * Name of the channel, at the bottom.
+	 * @default "Tu canal"
+	 */
 	channel?: ReactNode;
 	/** Línea central del pie, como la próxima fecha. Una sola información de horario. */
 	next?: ReactNode;
-	/** @default "twitch.tv/tucanal" */
+	/**
+	 * Address of the channel, at the bottom.
+	 * @default "twitch.tv/tucanal"
+	 */
 	handle?: ReactNode;
 	/**
 	 * Goes on the right, 640 px wide and as high as it fits, with the title and the countdown on the left. A chat:

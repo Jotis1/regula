@@ -8,6 +8,17 @@ import { expectAccessibleInThemes } from "./helpers.js";
 const boxOf = (input: HTMLElement) => input.nextElementSibling as HTMLElement;
 
 describe("Checkbox", () => {
+	it("stays square: 4 and 6 px, whatever the scale of radii", () => {
+		render(
+			<>
+				<Checkbox size="sm" label="Pequeña" />
+				<Checkbox size="md" label="Mediana" />
+			</>,
+		);
+		expect(boxOf(screen.getByRole("checkbox", { name: "Pequeña" })).className).toContain("rounded-sm");
+		expect(boxOf(screen.getByRole("checkbox", { name: "Mediana" })).className).toContain("rounded-[6px]");
+	});
+
 	it("se marca y desmarca con espacio y con clic en la etiqueta, y avisa con el evento", async () => {
 		const onChange = vi.fn();
 		render(<Checkbox label="Recordarme" hint="Mantener la sesión 30 días." onChange={onChange} />);

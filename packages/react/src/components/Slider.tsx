@@ -6,9 +6,15 @@ import { cx } from "../internal/cx.js";
 import { useMessages } from "./RegulaMessages.js";
 
 interface SliderBaseProps {
-	/** @default 0 */
+	/**
+	 * Lowest value.
+	 * @default 0
+	 */
 	min?: number;
-	/** @default 100 */
+	/**
+	 * Highest value.
+	 * @default 100
+	 */
 	max?: number;
 	/**
 	 * Salto de las flechas.
@@ -42,7 +48,10 @@ export interface SingleSliderProps extends SliderBaseProps {
 	range?: false;
 	/** Current value (controlled). */
 	value?: number;
-	/** @default 50 */
+	/**
+	 * Value at the start (uncontrolled).
+	 * @default 50
+	 */
 	defaultValue?: number;
 	/** Called with the new value as it moves. */
 	onChange?: (value: number) => void;
@@ -53,7 +62,10 @@ export interface RangeSliderProps extends SliderBaseProps {
 	range: true;
 	/** `[mínimo, máximo]` (controlado). */
 	value?: [number, number];
-	/** @default [25, 75] */
+	/**
+	 * Values at the start (uncontrolled).
+	 * @default [25, 75]
+	 */
 	defaultValue?: [number, number];
 	/** Called with the new `[start, end]` as either handle moves. */
 	onChange?: (value: [number, number]) => void;

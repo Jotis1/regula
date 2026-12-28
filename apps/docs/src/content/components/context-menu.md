@@ -8,8 +8,6 @@ astroNote: "Abrir el menú necesita JavaScript: úsalo en una isla con `client:l
 
 **Cuándo usarlo.** Acciones secundarias de un elemento sobre el que el usuario ya está: una fila, una tarjeta, un archivo, un lienzo. Nunca como único camino a una acción: el botón derecho no existe en móvil, así que cada acción tiene que estar también a la vista (un `Dropdown` con «Más opciones» es el complemento habitual).
 
-**Props.** `items`, `children` (la zona sobre la que se abre), `aria-label` (nombre del menú), `defaultOpen` y `previewAt` (para vistas previas abiertas). Cada opción de `items` es una acción `{ label, icon?, shortcut?, danger?, disabled?, onSelect?, textValue? }`, un submenú (la misma forma con `items`), un grupo con elección `{ section, selection, selected, onSelectionChange, items }` o un separador `{ divider: true }`.
-
 **Apertura.** Con el botón derecho se abre en el punto del puntero y se cancela el menú del navegador; con teclado, Mayús+F10 o la tecla de menú, bajo el elemento enfocado de la zona (o en su esquina). Si no cabe junto al borde de la ventana, se voltea; y si es más alto que ella, se desplaza por dentro.
 
 **Grupos con elección.** Dos grupos pueden usar los mismos valores (`si` y `no`, por ejemplo): elegir en uno solo avisa a ese grupo.

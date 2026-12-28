@@ -6,8 +6,6 @@ interactive: true
 astroNote: "El enlace y la tarjeta van juntos en un `.tsx`, con `client:load`."
 ---
 
-**Props.** `children` (el enlace o el botón), `content` (lo que enseña), `placement` (`bottom start` por defecto - `top`, `bottom`, con `start` o `end` - `left` - `right`), `width` (320 px por defecto), `open` (forzarla visible) y `className`.
-
 **Cuándo.** Para adelantar lo que hay detrás de un enlace: la ficha de una persona, el resumen de un gasto. Una frase que explica un control va en `Tooltip`, y lo que se abre al pulsar, en `Popover`.
 
 **No.** Nada que solo esté ahí: en el móvil, un toque sigue el enlace y la tarjeta no sale (se abre al mantener pulsado).

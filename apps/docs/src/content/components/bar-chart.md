@@ -5,8 +5,6 @@ description: "Gráfica de barras, apiladas por defecto, para comparar cantidades
 interactive: true
 ---
 
-**Props.** `labels`, `series` [{`name`, `data`, `color`?}], `stacked` (`true` por defecto; `false` para agrupadas), `orientation` (`"vertical"` por defecto, o `"horizontal"`), `format`, `legend` (`true`/`"top"` encima, `"right"` en columna a la derecha, `false` ninguna), `axisLabels` {`x`, `y`}, `selected`/`defaultSelected`/`onSelect`, `marker`, `empty`, `interactive`, `width`/`height` y `aria-label`.
-
 **Uso.** Gasto por categoría y mes. Para comparar categorías, sobre todo con nombres largos, `orientation="horizontal"`: cada nombre tiene su línea y la barra se toca bien con el dedo. Para meses o días, en vertical. Cinco series como mucho: agrupa el resto en "Otros". Mismos colores de serie que `LineChart`.
 
 **Interacción.** Al pasar por una columna, una burbuja enseña todas las series y el total. Al pulsar una o varias, debajo aparece la suma, la media y la diferencia con la anterior. Agrupadas (`stacked={false}`), cada serie va por separado, porque sumar ingresos y gastos no dice nada. `onSelect` recibe las posiciones seleccionadas, para filtrar otra parte de la página con ellas: mira la composición de abajo. Los nombres de la leyenda muestran y ocultan su serie, y la escala se ajusta a lo que queda.

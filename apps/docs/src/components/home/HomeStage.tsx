@@ -19,18 +19,18 @@ type TileId = StepId | ResultId | "icons" | "keys";
 // Where each card sits, in rem from the centre of the stage: the places of a composition, not spacing between
 // elements. Nothing goes past 40rem to the sides, so it fits from `xl`. Without `w`, the card is as wide as its content.
 const PLACES: Record<TileId, { x: number; y: number; w?: number }> = {
-	toggle: { x: -39.5, y: -21.5, w: 17.5 },
-	tabs: { x: -19, y: -23.5, w: 23 },
-	alert: { x: 6.5, y: -23, w: 16 },
-	check: { x: 25.5, y: -21, w: 14 },
+	toggle: { x: -39.5, y: -20, w: 17.5 },
+	tabs: { x: -19, y: -21.5, w: 23 },
+	alert: { x: 6.5, y: -21, w: 16 },
+	check: { x: 25.5, y: -19.5, w: 14 },
 	input: { x: -39.5, y: -4, w: 15 },
-	badge: { x: -38.5, y: 3.5, w: 13 },
+	badge: { x: -38.5, y: 4.5, w: 13 },
 	button: { x: 23.25, y: -3.5 },
-	keys: { x: 26, y: 3.5, w: 12.5 },
-	slider: { x: -39, y: 11.5, w: 18 },
-	chart: { x: -18.5, y: 11.5, w: 17.5 },
-	icons: { x: 3, y: 15.5, w: 17 },
-	number: { x: 23, y: 12, w: 14 },
+	keys: { x: 26, y: 4.5, w: 12.5 },
+	slider: { x: -39, y: 14.5, w: 18 },
+	chart: { x: -18.5, y: 15, w: 17.5 },
+	icons: { x: 3, y: 17, w: 17 },
+	number: { x: 23, y: 15, w: 14 },
 };
 
 const ICONS = [HomeLine, Calendar, Bell01, Heart, Settings01];

@@ -6,7 +6,7 @@ interactive: true
 astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélvela en un `.tsx` y úsala con `client:load`."
 ---
 
-**Props.** `total` (páginas), `page` / `defaultPage`, `onChange(n)`, `type`, `shape`, `align`, `pageSizes` / `pageSize` / `defaultPageSize` / `onPageSizeChange`. Con más de 7 páginas recorta con "…". Separada de la tabla por una línea `border-secondary`.
+**Visual.** Separada de la tabla por una línea `border-secondary`.
 
 **Tipos.** Los diez del Figma (`Pagination`, `1115:68622`) son seis `type` y la alineación:
 - `page-minimal` (por defecto, el de siempre): Anterior y Siguiente como botones, números en medio.

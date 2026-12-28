@@ -6,7 +6,7 @@ interactive: false
 astroNote: "Con `onMenu` necesita una función: envuélvelo en un `.tsx` y úsalo como isla `client:load`."
 ---
 
-**Props.** `title`, `badge` (+ `badgeColor`), `description`, `actions`, `menu` (+ `onMenu`), `avatar` (props de `Avatar`, para fichas de persona), `headingLevel` (de 1 a 6, 3 por defecto). Título `text-lg-semibold`; padding 20/24; separador `border-secondary`.
+**Visual.** Título `text-lg-semibold`; padding 20/24; separador `border-secondary`.
 
 **Uso.** Encabeza tablas y paneles dentro de una tarjeta. No pinta fondo: lo pone la tarjeta (`bg-primary`), así que no tapa su borde ni su radio, y no hace falta `overflow-hidden`. Para el título de toda la página, `PageHeader`; para un bloque sin tarjeta, `SectionHeader`.
 

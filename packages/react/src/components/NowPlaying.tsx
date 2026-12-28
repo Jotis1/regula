@@ -26,7 +26,10 @@ export interface NowPlayingProps {
 	progress?: number;
 	/** Shows the track as paused. */
 	paused?: boolean;
-	/** @default 360 */
+	/**
+	 * Width, in px or as in CSS.
+	 * @default 360
+	 */
 	width?: number | string;
 	/** Sustituye los textos (ampliación sobre la guía). */
 	labels?: Partial<NowPlayingLabels>;

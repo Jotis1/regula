@@ -5,8 +5,6 @@ interactive: true
 astroNote: "Sin directiva se ve la sesión entera; escribirse sola, copiar y desplegar necesitan `client:visible`."
 ---
 
-**Props.** `lines` (un texto, o una lista de líneas, piezas y partes), `title`, `cwd` y `branch` (la carpeta y la rama, delante de cada comando), `maxLines` (salida que se ve antes de plegarse), `typing`, `paused`, `step`, `agentIcon` (quién es el agente: su logo en lugar del punto), `toolbar` y `footer` (algo tuyo bajo la barra o al final) y `labels`.
-
 **Cuándo.** Para enseñar lo que pasa en una consola: una instalación, una sesión con un agente, un fallo. Para código que se copia entero, `CodeSnippet`. No es para teclear.
 
 **Cómo se escribe.** Una lista de líneas, y cada una dice con una palabra qué es. Un texto con saltos de línea ocupa varias.
