@@ -149,9 +149,10 @@ function rowOf(name: string, node: TypeNode, pkg: Package): TypeRow {
 	if (ts.isInterfaceDeclaration(node)) return { ...row, accepts: [OBJECT], fields: fieldsOf([type], pkg) };
 
 	const objects: ts.Type[] = [];
+	const onlyObjects = alternatives(node.type).every(ts.isTypeLiteralNode);
 	const accepts = alternatives(node.type).map((n) => {
 		const text = oneLine(n.getText());
-		const written = ts.isTypeLiteralNode(n) && (n.members.length > 1 || node.type === n);
+		const written = ts.isTypeLiteralNode(n) && (n.members.length > 1 || onlyObjects);
 		// `Messages["terminal"]`, `Base & (A | B)`, `Pick<Messages, ...>`: only the fields say what it is
 		const derived =
 			ts.isIndexedAccessTypeNode(n) || ts.isIntersectionTypeNode(n) || /^Pick<Messages/.test(text);

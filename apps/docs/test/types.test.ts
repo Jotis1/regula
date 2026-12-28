@@ -26,6 +26,9 @@ describe("typesOf", () => {
 		expect(of("Terminal").map((t) => t.name)).toEqual(
 			expect.arrayContaining([
 				"TerminalItem",
+				"TerminalLine",
+				"TerminalQuestion",
+				"TerminalContent",
 				"TerminalOutput",
 				"TerminalTask",
 				"TerminalDiff",
@@ -33,6 +36,9 @@ describe("typesOf", () => {
 			]),
 		);
 		expect(typeOf("Terminal", "TerminalItem")?.accepts).toContain("TerminalTask");
+		const line = typeOf("Terminal", "TerminalLine")?.fields ?? [];
+		expect(line.map((f) => f.name)).toContain("command");
+		expect(line.every((f) => !f.required && f.description)).toBe(true);
 		const task = typeOf("Terminal", "TerminalTask");
 		expect(task?.accepts).toEqual([OBJECT]);
 		expect(task?.fields.map((f) => [f.name, f.type, f.required])).toEqual([
