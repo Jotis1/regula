@@ -58,6 +58,10 @@ Con sitio para 40 px o más por barra salen todos, en dos líneas y cortados si 
 
 Se mide y se reduce hasta caber dentro del anillo, sin bajar de 12 px. Si es un texto, el tamaño se calcula ya en el servidor para que no cambie al cargar.
 
+## Las filas de la lista
+
+Hoy miden 36 px, y 44 en pantallas táctiles: con seis porciones, la lista ocupa el doble que el dibujo. Pasan a 28 px en todas partes. Cumple el mínimo de 24 px de la norma, y la porción también se puede tocar en el dibujo. Siguen siendo botones, sin borde ni fondo hasta pasar por encima.
+
 ## Sin datos
 
 No hay datos si no hay etiquetas o porciones, si faltan todos los valores o, en la circular, si suman cero. Entonces no se pinta la escala, que sería inventada, y el alto no cambia. Todo a cero en barras y líneas sí son datos y se pinta.

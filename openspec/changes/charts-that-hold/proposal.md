@@ -17,7 +17,7 @@ En el repaso del grupo Gráficas han salido fallos con datos reales. Un mes sin 
 - `LineChart` y `BarChart`: la última etiqueta no se sale por la derecha.
 - `RadarChart`: los nombres largos caben, y el dibujo no deja hueco de más en un móvil.
 - `PieChart` y `ActivityGauge`: encogen si su hueco es más estrecho, y el texto del centro no pisa el anillo.
-- `PieChart` y `ActivityGauge`: un nombre largo de la lista pasa de línea.
+- `PieChart` y `ActivityGauge`: las filas de la lista bajan a 28 px, también en el móvil, y un nombre largo pasa de línea.
 - Todas menos `ActivityGauge`: sin datos se lee «Sin datos», o lo que se pase en `empty`. En `PieChart` queda además un anillo gris.
 
 ## Capabilities

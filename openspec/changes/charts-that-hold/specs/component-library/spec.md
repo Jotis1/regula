@@ -106,6 +106,13 @@ A 320 px, ninguna gráfica SHALL salirse de su caja ni cortar un nombre que no s
 - **WHEN** el centro de un `PieChart` es «1.234.567 €»
 - **THEN** cabe dentro del hueco
 
+### Requirement: Lista compacta en las gráficas circulares
+Cada fila de la lista de `PieChart` y `ActivityGauge` SHALL medir 28 px con un nombre de una línea, también en pantallas táctiles.
+
+#### Scenario: Seis porciones en un móvil
+- **WHEN** se ve un `PieChart` con seis porciones a 360 px
+- **THEN** la lista mide 168 px de alto
+
 ### Requirement: Gráfica sin datos
 Sin datos, `LineChart`, `BarChart`, `PieChart` y `RadarChart` SHALL enseñar «Sin datos» o el contenido de `empty`, sin una escala inventada y con el mismo alto.
 
