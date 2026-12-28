@@ -169,7 +169,7 @@ export function McpDemo({ answers }: { answers: HomeAnswers }) {
 				typing={typing}
 				paused={stopped}
 				lines={parts.map((lines, i) => ({ note: STEPS[i], lines }))}
-				className="min-h-208 sm:min-h-165 xl:min-h-150"
+				className="min-h-224 min-[360px]:min-h-212 sm:min-h-165 xl:min-h-153"
 				toolbar={
 					<div className="border-b border-secondary px-3 pt-3 sm:px-5">
 						<Tabs
