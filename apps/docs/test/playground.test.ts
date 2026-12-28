@@ -9,6 +9,7 @@ import {
 	codeOf,
 	controlsOf,
 	disabledProps,
+	importsOf,
 	initialState,
 	jsxOf,
 	type Playground,
@@ -308,6 +309,26 @@ describe("playground", () => {
 		};
 		expect(jsxOf(pg, { revealable: true })).toBe("<Input />");
 		expect(jsxOf(pg, { revealable: false })).toBe("<Input revealable={false} />");
+	});
+
+	it("una regla mira la opción elegida por su nombre, y lo que quita no se importa", () => {
+		const pg = {
+			name: "Message",
+			start: {
+				rules: [{ when: { link: ["Sin archivo"] }, disable: ["file"], reason: "No lleva." }],
+			},
+			controls: [
+				{ kind: "content", prop: "link", options: [{ label: "Sin archivo", value: { href: "#" } }] },
+				{
+					kind: "content",
+					prop: "file",
+					options: [{ label: "Uno", value: "a", code: "<Avatar />", imports: ["Avatar"] }],
+				},
+			],
+		} as unknown as Playground;
+		expect(importsOf(pg, { file: "Uno" })["@jotis-me/react"]).toEqual(["Message", "Avatar"]);
+		expect(propsFor(pg, { file: "Uno", link: "Sin archivo" })).toEqual({ link: { href: "#" } });
+		expect(importsOf(pg, { file: "Uno", link: "Sin archivo" })["@jotis-me/react"]).toEqual(["Message"]);
 	});
 
 	it("los iconos dentro de objetos y listas se escriben como identificador y se importan", () => {
