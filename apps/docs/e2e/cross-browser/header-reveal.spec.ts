@@ -125,11 +125,13 @@ test("a link to a section above leaves its title in sight", async ({ page }) => 
 	await expect.poll(() => bottom(page)).toBeLessThanOrEqual(0);
 	const title = await page.locator(id).evaluate((e) => e.getBoundingClientRect().top);
 	expect(title).toBeGreaterThanOrEqual(0);
-	// And from there it works as always
+	// And from there it works as always, once the jump has ended: until then, the wheel is still part of it
 	await page.mouse.move(700, 400);
-	await move(page, 200);
-	await move(page, -40);
-	await expect.poll(() => top(page)).toBe(0);
+	await expect(async () => {
+		await move(page, 200);
+		await move(page, -40);
+		await expect.poll(() => top(page), { timeout: 1000 }).toBe(0);
+	}).toPass();
 });
 
 test("going back with the keyboard, what has the focus is never under it", async ({ page, browserName }) => {
