@@ -463,7 +463,7 @@ test("BackgroundPattern: el patrón llena su marco y cambia con los controles", 
 	// Sin dibujo de fondo del playground: el único patrón es el del componente
 	await expect(preview.locator("svg")).toHaveCount(1);
 	const frame = await preview.locator("> div").first().boundingBox();
-	expect(frame?.height).toBe(200);
+	expect(frame?.height).toBe(320);
 	const before = await preview.locator("svg").innerHTML();
 	await choose(pg, "pattern", "circles");
 	await expect.poll(() => preview.locator("svg").innerHTML()).not.toBe(before);
