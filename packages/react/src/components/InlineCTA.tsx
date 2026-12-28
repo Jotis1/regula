@@ -11,6 +11,7 @@ import { FeaturedIcon } from "./FeaturedIcon.js";
 export type InlineCTAType =
 	"image" | "actions" | "email" | "change-plan" | "upgrade-plan" | "payment-method" | "receipt";
 
+/** A plan, with its price. */
 export interface InlineCTAPlan {
 	/** The plan name. */
 	name: ReactNode;
@@ -24,6 +25,7 @@ export interface InlineCTAPlan {
 	description?: ReactNode;
 }
 
+/** Something that the offer includes. */
 export interface InlineCTAFeature {
 	/** The feature name. */
 	title: ReactNode;
@@ -31,6 +33,7 @@ export interface InlineCTAFeature {
 	description?: ReactNode;
 }
 
+/** The card that will be charged. */
 export interface InlineCTAPayment {
 	/** Logo de la tarjeta, como `<PaymentVisaMd />` de `@jotis-me/assets/payments`. */
 	logo?: ReactNode;
@@ -42,6 +45,7 @@ export interface InlineCTAPayment {
 	email?: ReactNode;
 }
 
+/** The file that is offered. */
 export interface InlineCTAFile {
 	/** The file name. */
 	name: ReactNode;

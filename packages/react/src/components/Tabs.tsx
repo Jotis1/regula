@@ -15,6 +15,7 @@ export type TabsType =
 export type TabsOrientation = "horizontal" | "vertical";
 export type TabsSize = "sm" | "md";
 
+/** A tab, or a link with `href`. */
 export interface TabItem {
 	/** Identifies the tab in `value` and in `onChange`. */
 	id: string;

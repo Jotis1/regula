@@ -55,6 +55,7 @@ import { useFormReset } from "../internal/use-form-reset.js";
 import { Button } from "./Button.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** The dates that were chosen. */
 export interface DateRange {
 	/** First day of the range, or `null` if none is chosen. */
 	start: Date | null;
@@ -64,6 +65,7 @@ export interface DateRange {
 	time?: string;
 }
 
+/** A shortcut to a range of dates. */
 export interface DatePickerPreset {
 	/** The text of the shortcut, such as `Last 7 days`. */
 	label: string;
@@ -73,6 +75,7 @@ export interface DatePickerPreset {
 	end?: Date;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface DatePickerLabels {
 	/** Name of the button that opens the calendar, and of the field when it has no `label`. */
 	pickDate: string;

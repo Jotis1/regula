@@ -15,6 +15,7 @@ import { useControllable } from "../internal/use-controllable.js";
 import { useTween } from "../internal/use-tween.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** A slice of the pie. */
 export interface PieChartSlice {
 	/** The name of the slice, shown in the legend. */
 	name: string;

@@ -20,6 +20,7 @@ import { useMessages } from "./RegulaMessages.js";
 
 const TreeDrag = lazy(() => import("../internal/tree-drag.js").then((m) => ({ default: m.TreeDrag })));
 
+/** An item of the tree, with the ones inside it. */
 export interface TreeItem {
 	/** Identifies the item in the selection and in the expanded list. */
 	id: string;
@@ -35,6 +36,7 @@ export interface TreeItem {
 	textValue?: string;
 }
 
+/** A change of place: what moves and where it was dropped. */
 export interface TreeMove {
 	/** The item that moves, with everything inside it. */
 	item: TreeItem;

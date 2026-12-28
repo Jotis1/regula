@@ -9,33 +9,51 @@ import { cx } from "./cx.js";
 import { OptionSelect } from "./option-select.js";
 import { removeAndFocus } from "./removable.js";
 
+/** Something to filter by. */
 export interface FilterField {
+	/** Identifies the field: it is the `field` of a rule. */
 	value: string;
+	/** What is read in the list. */
 	label: string;
 	/** Con opciones, el valor se elige en una lista con casillas, búsqueda, «Restablecer» y «Seleccionar todo». */
 	options?: MultiSelectOption[];
 }
 
+/** A condition: a field, an operator and a value. */
 export interface FilterRule {
 	/** El `value` del campo; vacío mientras no se elige. */
 	field: string;
+	/** The `value` of the operator. */
 	operator: string;
 	/** Texto, o la lista de opciones elegidas si el campo tiene `options`. */
 	value: string | string[];
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface FilterLabels {
+	/** The button that opens the panel, and its title. */
 	filters: string;
+	/** The button that adds a condition. */
 	addFilter: string;
+	/** The button that removes them all. */
 	clearAll: string;
+	/** The button that applies them. */
 	apply: string;
+	/** The title without conditions. */
 	emptyTitle: string;
+	/** The text without conditions. */
 	emptyDescription: string;
+	/** What a field reads until one is chosen. */
 	selectField: string;
+	/** What the empty value reads. */
 	enterValue: string;
+	/** Name of the field of each condition, by its number. */
 	field: (n: number) => string;
+	/** Name of the operator of each condition, by its number. */
 	operator: (n: number) => string;
+	/** Name of the value of each condition, by its number. */
 	value: (n: number) => string;
+	/** Name of the button that removes each condition, by its number. */
 	remove: (n: number) => string;
 	/** «2 elegidos» en el valor de lista. */
 	selected: (n: number) => string;

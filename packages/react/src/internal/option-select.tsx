@@ -23,7 +23,9 @@ import { useFormReset } from "./use-form-reset.js";
 export type SelectOption =
 	| string
 	| {
+			/** Identifies the option: it is what `onChange` gives. */
 			value: string;
+			/** What is read in the list. */
 			label: ReactNode;
 			/** Texto de apoyo tras la etiqueta, en `text-tertiary` (p. ej. "@olivia"). */
 			supporting?: ReactNode;
@@ -33,6 +35,7 @@ export type SelectOption =
 			avatar?: Pick<AvatarProps, "src" | "alt" | "initials">;
 			/** Punto de estado delante, del color indicado. */
 			dot?: BadgeColor;
+			/** The option is dimmed and cannot be chosen. */
 			disabled?: boolean;
 			/** Texto para buscar por letra y para lectores si `label` no es texto. */
 			textValue?: string;

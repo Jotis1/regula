@@ -34,6 +34,7 @@ import { DynIcon, type IconComponent } from "../internal/icon.js";
 import { STREAM_ROOT } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
+/** The badges that a person can wear in the chat. */
 export type ChatBadgeType =
 	| "broadcaster"
 	| "verified"

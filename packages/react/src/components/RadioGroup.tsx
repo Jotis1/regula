@@ -17,6 +17,7 @@ import { type IconProp, iconSlot } from "../internal/icon.js";
 import { useFieldError } from "../internal/use-field-error.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 
+/** An option of the group. */
 export interface RadioGroupOption {
 	/** Identifies the option in `value`. */
 	value: string;

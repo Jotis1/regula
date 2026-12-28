@@ -9,6 +9,7 @@ import { es } from "../messages/es.js";
 export type { ChatMessage, ChatMessageType, ChatTone } from "../internal/chat-line.js";
 export type { ChatEmote, ChatEmotes } from "../internal/emotes.js";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface ChatBoxLabels extends ChatRowLabels {
 	/** La acción de elegir un mensaje: va en su marca y al principio de su nombre accesible. @default "Destacar" */
 	select: string;

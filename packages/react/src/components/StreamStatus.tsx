@@ -8,12 +8,13 @@ import { es } from "../messages/es.js";
 
 export type StreamStatusValue = "live" | "offline" | "rerun";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface StreamStatusLabels {
-	/** @default "En directo" */
+	/** The channel is live. @default "En directo" */
 	live: string;
-	/** @default "Reemisión" */
+	/** What is on was recorded. @default "Reemisión" */
 	rerun: string;
-	/** @default "Sin directo" */
+	/** The channel is not live. @default "Sin directo" */
 	offline: string;
 	/** Tras la cifra, solo para lectores de pantalla. @default "espectadores" */
 	viewers: string;

@@ -8,6 +8,7 @@ import { DynIcon } from "../internal/icon.js";
 import { readDiff } from "../internal/terminal-lines.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** A version of the code, in its own tab. */
 export interface CodeSnippetTab {
 	/** The text of the tab. */
 	label: string;
@@ -19,6 +20,7 @@ export interface CodeSnippetTab {
 	diff?: boolean;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface CodeSnippetLabels {
 	/** Accessible name of the copy button. */
 	copy: string;

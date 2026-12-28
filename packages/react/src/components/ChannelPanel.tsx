@@ -4,6 +4,7 @@ import { type IconProp, iconSlot } from "../internal/icon.js";
 import { keyText, STREAM_ROOT, stableKeys, TABULAR } from "../internal/stream.js";
 import { Button, type ButtonHierarchy } from "./Button.js";
 
+/** A row of the panel: a name and its value. */
 export interface ChannelPanelRow {
 	/** What the row measures, such as `Followers`. */
 	label: ReactNode;
@@ -11,6 +12,7 @@ export interface ChannelPanelRow {
 	value: ReactNode;
 }
 
+/** The link or button at the end of the panel. */
 export interface ChannelPanelAction {
 	/** The text of the action. */
 	label: ReactNode;
@@ -18,7 +20,7 @@ export interface ChannelPanelAction {
 	href?: string;
 	/** Icono tras el texto. */
 	icon?: IconProp;
-	/** @default "secondary" */
+	/** How much the button stands out, as in `Button`. @default "secondary" */
 	hierarchy?: ButtonHierarchy;
 	/** Sin `href`, lo que hace el botón (ampliación sobre la guía). */
 	onClick?: () => void;

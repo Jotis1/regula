@@ -17,6 +17,7 @@ import { FeaturedIcon } from "./FeaturedIcon.js";
 import { Kbd } from "./Kbd.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** A command of the menu. */
 export interface CommandItem {
 	/** Icon shown before the label. */
 	icon?: IconProp;
@@ -32,6 +33,7 @@ export interface CommandItem {
 	onSelect?: () => void;
 }
 
+/** Commands under a title. */
 export interface CommandGroup {
 	/** Heading of the group. */
 	label: string;
@@ -39,6 +41,7 @@ export interface CommandGroup {
 	items: CommandItem[];
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface CommandMenuLabels {
 	/** Nombre del diálogo. @default "Menú de comandos" */
 	dialog: string;

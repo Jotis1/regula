@@ -82,7 +82,7 @@ export interface ChartMarkerAt {
 	index: number;
 	/** En `LineChart`, la serie del punto marcado. @default 0 */
 	series?: number;
-	/** @default "line" */
+	/** What is drawn at that point, as the `type` of `ChartMarker`. @default "line" */
 	type?: ChartMarkerType;
 	/** Valor de la burbuja; por defecto, el del punto (o el total de la barra) con `format`. */
 	value?: ReactNode;

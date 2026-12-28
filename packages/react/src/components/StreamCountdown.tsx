@@ -4,6 +4,7 @@ import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { STREAM_ROOT, type StreamTime, secondsLeft, streamClock, TABULAR } from "../internal/stream.js";
 
+/** The size of the digits. */
 export type StreamCountdownSize = "md" | "lg" | "xl";
 
 export interface StreamCountdownProps {

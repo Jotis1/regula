@@ -11,6 +11,7 @@ import { useMessages } from "./RegulaMessages.js";
 import { Spinner } from "./Spinner.js";
 import { ToggleButton } from "./ToggleButton.js";
 
+/** An image of the viewer. */
 export interface ImageViewerImage {
 	/** Address of the image, in its biggest size. */
 	src: string;
@@ -20,6 +21,7 @@ export interface ImageViewerImage {
 	caption?: string;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface ImageViewerLabels {
 	/** Name of the viewer. */
 	viewer: string;

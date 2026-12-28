@@ -17,6 +17,7 @@ import { useMessages } from "./RegulaMessages.js";
 
 export type ActivityGaugeSize = "xs" | "sm" | "md" | "lg";
 
+/** A ring of the gauge. */
 export interface ActivityGaugeRing {
 	/** Nombre en la leyenda, en el centro al mirar el anillo y en la tabla para lectores. */
 	name: string;

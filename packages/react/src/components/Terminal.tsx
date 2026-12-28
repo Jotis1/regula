@@ -55,6 +55,7 @@ export interface TerminalPart {
 	note?: ReactNode;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export type TerminalLabels = Messages["terminal"];
 
 export interface TerminalProps {

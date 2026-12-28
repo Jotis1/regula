@@ -9,12 +9,14 @@ import { Tag } from "./Tag.js";
 /** Lo que va bajo el texto de un elemento: etiquetas, un archivo o un texto citado. */
 export type ActivitySupporting =
 	| {
+			/** What it is: some tags, a file or a quoted text. */
 			type: "tags";
 			/** Una etiqueta por texto. */
 			tags: string[];
 	  }
 	| {
 			type: "file";
+			/** The name of the file. */
 			name: ReactNode;
 			/** «720 KB». */
 			size?: ReactNode;
@@ -27,6 +29,7 @@ export type ActivitySupporting =
 			text: ReactNode;
 	  };
 
+/** Something that happened: who, when and what. */
 export interface ActivityItem {
 	/** Who did it. Shown in bold before the action. */
 	author: ReactNode;

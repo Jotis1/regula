@@ -2,6 +2,7 @@
 import { cx } from "./cx.js";
 import { splitLinks } from "./links.js";
 
+/** The image of an emote. */
 export interface ChatEmote {
 	/** Image of the emote. */
 	url: string;
@@ -9,6 +10,7 @@ export interface ChatEmote {
 	still?: string;
 	/** With `height`, keeps the emote's place while its image loads. */
 	width?: number;
+	/** Its height in px, next to `width`. */
 	height?: number;
 	/** Goes on top of the emote before it, in the same place. */
 	overlay?: boolean;

@@ -16,10 +16,11 @@ import { useControllable } from "../internal/use-controllable.js";
 import { Button } from "./Button.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface PaginationLabels {
-	/** @default "Anterior" */
+	/** The button to the page before. @default "Anterior" */
 	previous: string;
-	/** @default "Siguiente" */
+	/** The button to the page after. @default "Siguiente" */
 	next: string;
 	/** Nombre de la navegación. @default "Paginación" */
 	nav: string;
@@ -39,9 +40,9 @@ export interface PaginationLabels {
 	ofTotal: (total: number) => string;
 	/** Nombre del cuadro de página. @default "Ir a la página" */
 	goToPage: string;
-	/** @default "Primera página" */
+	/** The button to the first page. @default "Primera página" */
 	first: string;
-	/** @default "Última página" */
+	/** The button to the last page. @default "Última página" */
 	last: string;
 }
 

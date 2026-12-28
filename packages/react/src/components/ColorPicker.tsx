@@ -55,6 +55,7 @@ export type ColorPickerType =
 /** Modelos de color de los campos (`_Color inputs`, `12304:616891`). */
 export type ColorModel = "hex" | "rgb" | "css" | "hsl" | "hsb";
 
+/** A color of the gradient and where it goes. */
 export interface GradientStop {
 	/** Posición en la barra, de 0 a 100. */
 	offset: number;
@@ -64,6 +65,7 @@ export interface GradientStop {
 	alpha?: number;
 }
 
+/** The adjustments of the image, as the panel leaves them. */
 export interface ColorImageAdjustments {
 	/** Exposure, from -100 to 100. */
 	exposure: number;
@@ -81,10 +83,13 @@ export interface ColorImageAdjustments {
 	shadows: number;
 }
 
+/** How the image fills its box. */
 export type ColorImageFill = "fill" | "fit" | "crop" | "tile";
 
+/** The shape of the gradient. */
 export type ColorGradientKind = "linear" | "radial";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface ColorPickerLabels {
 	/** Name of the solid color tab. */
 	solid: string;
@@ -172,6 +177,7 @@ export interface ColorPickerLabels {
 	close: string;
 }
 
+/** The tabs of the panel. */
 export type ColorPickerTab = "solid" | "gradient" | "image";
 const TABS: ColorPickerTab[] = ["solid", "gradient", "image"];
 

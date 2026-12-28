@@ -5,10 +5,11 @@ import { PHOTO } from "../internal/photo.js";
 import { STREAM_ROOT } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface NowPlayingLabels {
-	/** @default "Suena ahora" */
+	/** Above the title, while it plays. @default "Suena ahora" */
 	playing: string;
-	/** @default "En pausa" */
+	/** Above the title, while it is paused. @default "En pausa" */
 	paused: string;
 	/** Nombre de la barra. @default "Progreso de la canción" */
 	progress: string;

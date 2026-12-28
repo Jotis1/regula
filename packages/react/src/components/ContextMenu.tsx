@@ -54,9 +54,13 @@ export type ContextMenuSection =
 	| {
 			/** Nombre del grupo para lectores de pantalla. */
 			section: string;
+			/** Whether several can be chosen at once, or only one. */
 			selection: "multiple";
+			/** The `value` of what is chosen. */
 			selected: string[];
+			/** Called with what is chosen after each change. */
 			onSelectionChange: (selected: string[]) => void;
+			/** The choices of the group. */
 			items: ContextMenuChoice[];
 	  }
 	| {
@@ -67,6 +71,7 @@ export type ContextMenuSection =
 			items: ContextMenuChoice[];
 	  };
 
+/** What goes in the menu: an action, a group of choices or a line between them. */
 export type ContextMenuItem = ContextMenuAction | ContextMenuSection | { divider: true };
 
 export interface ContextMenuProps {

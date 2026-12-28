@@ -6,6 +6,7 @@ import { cx } from "../internal/cx.js";
 import { FOLD, FOLD_INNER, FOLD_INNER_OPEN, FOLD_OPEN, folded } from "../internal/motion.js";
 import { useControllable } from "../internal/use-controllable.js";
 
+/** A section of the accordion: its title and what it hides. */
 export interface AccordionItem {
 	/** Identificador estable; por defecto, la posición. */
 	id?: string;

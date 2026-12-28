@@ -7,6 +7,7 @@ import { CountdownView } from "./StreamCountdown.js";
 
 export type StreamSceneVariant = "starting" | "brb" | "ending" | "offline";
 
+/** A fact of the scene: a name and its value. */
 export interface StreamSceneFact {
 	/** What it is, such as "Próximo directo". */
 	label: ReactNode;

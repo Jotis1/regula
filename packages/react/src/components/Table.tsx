@@ -119,8 +119,11 @@ export type TableCellActionIcons = { icon: IconProp; label: string; onClick?: ()
 /** `menu`: el botón de tres puntos; con `node`, lo que pases (un `Dropdown`). */
 export type TableCellMenu = { label?: string; onClick?: () => void; node?: ReactNode };
 
+/** A column: its title, and how its cells are painted, aligned and sorted. */
 export interface TableColumn<R = Record<string, unknown>> {
+	/** Which value of the row it shows: `row[key]`. */
 	key: string;
+	/** The title of the column. */
 	label: ReactNode;
 	/** Columna principal (la primera): `text-primary` medium. Solo una. */
 	primary?: boolean;
@@ -139,6 +142,7 @@ export interface TableColumn<R = Record<string, unknown>> {
 }
 
 export type TableSortDirection = "ascending" | "descending";
+/** The column that is sorted, and which way. */
 export interface TableSort {
 	/** The `key` of the column that is sorted. */
 	key: string;
@@ -146,6 +150,7 @@ export interface TableSort {
 	direction: TableSortDirection;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface TableLabels {
 	/** Nombre de la casilla de cabecera. */
 	selectAll: string;

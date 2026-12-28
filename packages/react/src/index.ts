@@ -99,6 +99,7 @@ export {
 	type CalendarEvent,
 	CalendarView,
 	type CalendarViewLabels,
+	type CalendarViewMode,
 	type CalendarViewProps,
 } from "./components/CalendarView.js";
 export { CamFrame, type CamFrameProps, type CamFrameRatio } from "./components/CamFrame.js";
@@ -556,7 +557,8 @@ export {
 	type VideoPlayerSize,
 } from "./components/VideoPlayer.js";
 export { useCopy } from "./hooks/use-copy.js";
-export type { ChartFormat, ChartSeries } from "./internal/chart.js";
+export type { BubbleAlign } from "./internal/bubble.js";
+export type { AxisTitles, ChartFormat, ChartLegendPosition, ChartSeries } from "./internal/chart.js";
 export type { ChoiceSize } from "./internal/choice.js";
 export type { FieldProps, FieldSize } from "./internal/field.js";
 export {

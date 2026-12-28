@@ -12,6 +12,7 @@ import { Avatar, type AvatarProps } from "./Avatar.js";
 export type MessageType =
 	"message" | "reply" | "file" | "audio" | "image" | "video" | "link-preview" | "link" | "typing";
 
+/** A reaction, and how many people left it. */
 export interface MessageReaction {
 	/** El emoji, como «❤️». */
 	emoji: string;
@@ -23,6 +24,7 @@ export interface MessageReaction {
 	reacted?: boolean;
 }
 
+/** A button under the message. */
 export interface MessageAction {
 	/** Icon of the action. */
 	icon: IconProp;
@@ -32,6 +34,7 @@ export interface MessageAction {
 	onClick?: () => void;
 }
 
+/** The preview of a link. */
 export interface MessageLink {
 	/** Where the link preview goes. */
 	url: string;
@@ -43,6 +46,7 @@ export interface MessageLink {
 	image?: string | ReactNode;
 }
 
+/** An image or a video sent in the message. */
 export interface MessageMedia {
 	/** URL de la imagen o del vídeo. */
 	src?: string;
@@ -58,6 +62,7 @@ export interface MessageMedia {
 	size?: ReactNode;
 }
 
+/** A file sent in the message. */
 export interface MessageFile {
 	/** The file name. */
 	name: ReactNode;
@@ -69,6 +74,7 @@ export interface MessageFile {
 	href?: string;
 }
 
+/** An audio sent in the message. */
 export interface MessageAudio {
 	/** URL of the audio file. */
 	src?: string;
@@ -78,6 +84,7 @@ export interface MessageAudio {
 
 export type MessageStatus = "unread" | "read" | "failed";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface MessageLabels {
 	/** Text for assistive technology: the message has not been read. */
 	unread: string;

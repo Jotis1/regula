@@ -14,6 +14,7 @@ import {
 } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
+/** Something that happened in the channel. */
 export interface StreamEventItem {
 	/** The kind of event: it decides the icon and the text. */
 	type: StreamEventType;

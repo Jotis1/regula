@@ -8,6 +8,7 @@ import { FeaturedIcon } from "./FeaturedIcon.js";
 import { ProgressBar } from "./ProgressBar.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** A file of the list, with how its upload is going. */
 export interface UploadFile {
 	/** The file name. */
 	name: string;
@@ -26,6 +27,7 @@ export interface UploadFile {
 	icon?: ReactNode;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface FileUploadLabels {
 	/** Text of the upload link. */
 	upload: string;

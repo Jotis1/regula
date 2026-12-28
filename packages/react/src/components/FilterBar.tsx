@@ -9,14 +9,15 @@ import { ButtonGroup, type ButtonGroupItem } from "./ButtonGroup.js";
 import { Input } from "./Input.js";
 import { Tag } from "./Tag.js";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface FilterBarLabels {
 	/** Nombre del grupo de vistas rápidas. @default "Vista" */
 	segments: string;
 	/** Nombre del buscador (el placeholder es `searchPlaceholder`). @default "Buscar" */
 	search: string;
-	/** @default "Filtros" */
+	/** The button that opens the filters. @default "Filtros" */
 	filters: string;
-	/** @default "Limpiar todo" */
+	/** The button that removes all the filters. @default "Limpiar todo" */
 	clear: string;
 }
 
@@ -80,6 +81,7 @@ export interface FilterBarProps {
 export type FilterBarType =
 	"simple" | "tabs-search" | "tabs-date" | "date" | "dropdowns" | "dropdowns-date" | "advanced";
 
+/** A filter that is on, as a tag of the bar. */
 export interface FilterCondition {
 	/** What is filtered, such as `Status`. */
 	field: string;

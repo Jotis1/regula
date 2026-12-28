@@ -14,6 +14,7 @@ export type ChatTone = "brand" | "sky" | "emerald" | "pink" | "purple" | "orange
 /** `highlight` is paid with channel points; `superChat` carries `amount`; `event` carries `event`. */
 export type ChatMessageType = "message" | "highlight" | "announcement" | "superChat" | "event" | "deleted";
 
+/** A message of the chat. */
 export interface ChatMessage {
 	/**
 	 * What kind of message it is. A deleted one says so, and its text is not in the page.
@@ -38,6 +39,7 @@ export interface ChatMessage {
 	 * @default "follow"
 	 */
 	event?: StreamEventType;
+	/** Who writes it. */
 	user: ReactNode;
 	/**
 	 * Lo que escribe el espectador. Siempre texto plano: llega del público y se pinta tal cual, nunca como HTML
@@ -72,14 +74,15 @@ const TONE: Record<ChatTone, string> = {
 	neutral: "text-utility-neutral-700",
 };
 
+/** The texts that the component brings, to replace or translate them. */
 export interface ChatRowLabels {
-	/** @default "Destacado con puntos" */
+	/** Above a message that somebody highlighted with points. @default "Destacado con puntos" */
 	highlight: string;
-	/** @default "Anuncio" */
+	/** Above an announcement. @default "Anuncio" */
 	announcement: string;
-	/** @default "Mensaje eliminado" */
+	/** In place of a message that was deleted. @default "Mensaje eliminado" */
 	deleted: string;
-	/** @default "Primer mensaje en el canal" */
+	/** Above the first message of a person in the channel. @default "Primer mensaje en el canal" */
 	first: string;
 	/** Read before the person a message answers. @default "Responde a" */
 	replyTo: string;
