@@ -6,4 +6,4 @@
 - [x] 4. Imagen de Next.js y de Astro en los componentes que reciben una, probada en los dos ejemplos
 - [x] 5. Guía de Next.js y de Astro, README, fichas y ejemplos
 - [x] 6. Tamaño del paquete, `check:package` y changeset
-- [ ] 7. Comprobaciones del repo en verde
+- [x] 7. Comprobaciones del repo en verde
