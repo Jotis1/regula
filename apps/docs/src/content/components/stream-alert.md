@@ -21,6 +21,8 @@ interactive: false
 
 **Diferencias con la guía.** `message` es texto (`string`) y no un nodo: llega del público y el tipo ya impide pasarle marcado.
 
-**Ampliaciones sobre la guía.** Los tres tamaños, la plataforma, la moneda y los tipos que no son los siete de la guía. `reward`, la recompensa de un canje, es texto plano.
+**En otro idioma.** `labels` cambia, por tipo, el nombre, lo que cuenta la cifra y la frase: `labels={{ raid: { name: "Raid", unit: (n) => (n === 1 ? "viewer" : "viewers") } }}`. Lo que no pongas sigue en español. `label` y `detail`, los de una alerta concreta, mandan sobre `labels`.
+
+**Ampliaciones sobre la guía.** `labels`, los tres tamaños, la plataforma, la moneda y los tipos que no son los siete de la guía. `reward`, la recompensa de un canje, es texto plano.
 
 **Accesibilidad.** Es una región de estado (`role="status"`, `aria-live="polite"`): un lector de pantalla anuncia cada alerta nueva, con la cifra final desde el principio.
