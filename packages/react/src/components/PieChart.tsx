@@ -76,7 +76,9 @@ const MOST = 6;
 
 /** What is seen each time that «Otros» is opened: the slices with a colour, and the ones that go together. */
 interface Level {
+	/** The slices with their own place in the ring, by their position in `data`. */
 	kept: number[];
+	/** The ones that go together in «Otros»; empty when all fit. */
 	rest: number[];
 }
 

@@ -66,10 +66,13 @@ const LETTER = 7.3;
 const SMALLEST = 44;
 
 interface AxisName {
+	/** The name, in lines. */
 	lines: string[];
+	/** Where the name goes across, by its `anchor`. */
 	x: number;
 	/** The first line; the others go below. */
 	y: number;
+	/** The side of the text that stays at `x`. */
 	anchor: "start" | "middle" | "end";
 }
 
