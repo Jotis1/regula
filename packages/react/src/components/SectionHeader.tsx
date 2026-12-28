@@ -3,11 +3,16 @@ import { cx } from "../internal/cx.js";
 import { Line } from "../internal/line.js";
 
 export interface SectionHeaderProps {
-	/** Título de la sección (`<h2>`): `text-lg` semibold, `text-md` en `sm`. */
+	/** Título de la sección: `text-lg` semibold, `text-md` en `sm`. */
 	title: ReactNode;
+	/**
+	 * Nivel del encabezado del título. Solo cambia la etiqueta, no el aspecto.
+	 * @default 2
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Una frase en `text-tertiary` bajo el título. */
 	description?: ReactNode;
-	/** Botones a la derecha: la acción principal, la última. */
+	/** Botones a la derecha, o debajo si no caben: la acción principal, la última. */
 	actions?: ReactNode;
 	/**
 	 * Tamaño del título.
@@ -46,7 +51,6 @@ export function SectionHeader(props: SectionHeaderProps) {
 	);
 }
 
-/** La de siempre: su HTML no cambia. */
 function ClassicSectionHeader({
 	title,
 	description,
@@ -54,20 +58,23 @@ function ClassicSectionHeader({
 	size = "md",
 	divider = true,
 	children,
+	headingLevel = 2,
 	className,
 }: SectionHeaderProps) {
+	const Heading = `h${headingLevel}` as "h1";
 	return (
 		<div className={cx("flex flex-col gap-5 font-body", className)}>
 			<div className="flex flex-wrap items-start gap-4">
-				<div className="min-w-0 flex-1">
-					<h2
+				{/* The title asks for 192px: if the buttons leave it less, they go to their own row */}
+				<div className="min-w-0 flex-1 basis-48 wrap-anywhere">
+					<Heading
 						className={cx(
 							"m-0 font-semibold text-primary text-balance",
 							size === "sm" ? "text-md" : "text-lg",
 						)}
 					>
 						{title}
-					</h2>
+					</Heading>
 					{description ? (
 						<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
 					) : null}
@@ -91,33 +98,39 @@ function TypedSectionHeader({
 	search,
 	buttonGroup,
 	menu,
+	headingLevel = 2,
 	className,
 }: SectionHeaderProps) {
+	const Heading = `h${headingLevel}` as "h1";
 	return (
 		<div className={cx("@container flex flex-col gap-4 font-body", className)}>
 			{/* Rejilla: en ancho, título, controles y menú en una fila; en estrecho, el menú junto al título y los controles debajo */}
 			<div
 				className={cx(
 					"grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-4",
-					menu && "@md:grid-cols-[minmax(0,1fr)_auto_auto]",
+					menu
+						? "@md:grid-cols-[minmax(--spacing(32),1fr)_auto_auto]"
+						: "@md:grid-cols-[minmax(--spacing(32),1fr)_auto]",
 				)}
 			>
-				<div className="col-start-1 row-start-1 min-w-0">
-					<h2
+				<div className="col-start-1 row-start-1 min-w-0 wrap-anywhere">
+					<Heading
 						className={cx(
 							"m-0 font-semibold text-primary text-balance",
 							size === "sm" ? "text-md" : "text-lg",
 						)}
 					>
 						{title}
-					</h2>
+					</Heading>
 					{description ? (
 						<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
 					) : null}
 				</div>
 				{search || buttonGroup || actions ? (
 					<div className="col-span-2 row-start-2 flex flex-wrap items-center gap-3 @md:col-span-1 @md:col-start-2 @md:row-start-1">
-						{search ? <div className="w-80 max-w-full @max-md:w-full">{search}</div> : null}
+						{search ? (
+							<div className="w-60 max-w-full @max-md:w-full @xl:w-80">{search}</div>
+						) : null}
 						{buttonGroup}
 						{actions}
 					</div>

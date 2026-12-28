@@ -8,8 +8,13 @@ import { Badge, type BadgeColor } from "./Badge.js";
 import { Button } from "./Button.js";
 
 export interface CardHeaderProps {
-	/** Título de la tarjeta (`<h3>`, `text-lg` semibold). */
+	/** Título de la tarjeta (`text-lg` semibold). */
 	title: ReactNode;
+	/**
+	 * Nivel del encabezado del título. Solo cambia la etiqueta, no el aspecto.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Insignia junto al título, como "12 activas". */
 	badge?: ReactNode;
 	/**
@@ -19,7 +24,7 @@ export interface CardHeaderProps {
 	badgeColor?: BadgeColor;
 	/** Una frase en `text-tertiary` bajo el título. */
 	description?: ReactNode;
-	/** Botones a la derecha: la acción principal, la última. */
+	/** Botones a la derecha, o debajo si no caben: la acción principal, la última. */
 	actions?: ReactNode;
 	/**
 	 * Menú de la tarjeta: `true` pinta el botón de tres puntos (con `onMenu`); también admite un nodo, como un
@@ -51,25 +56,30 @@ export function CardHeader({
 	menuLabel,
 	avatar,
 	className,
+	headingLevel = 3,
 }: CardHeaderProps) {
+	const Heading = `h${headingLevel}` as "h1";
 	return (
 		<div className={cx("flex flex-col gap-5 font-body", className)}>
 			<div className="flex items-start gap-4 px-6 pt-5">
 				{avatar ? <Avatar size="lg" {...avatar} /> : null}
-				<div className="flex min-w-0 flex-1 flex-col gap-0.5">
-					<h3 className="m-0 flex items-center gap-2 text-lg font-semibold text-primary text-balance">
-						{title}
-						{badge != null ? (
-							<Badge size="sm" color={badgeColor}>
-								{badge}
-							</Badge>
+				{/* The title asks for 192px: if the buttons leave it less, they go to their own row */}
+				<div className="flex min-w-0 flex-1 flex-wrap items-start gap-4">
+					<div className="flex min-w-0 flex-1 basis-48 flex-col gap-0.5 wrap-anywhere">
+						<Heading className="m-0 flex flex-wrap items-center gap-x-2 text-lg font-semibold text-primary text-balance">
+							{title}
+							{badge != null ? (
+								<Badge size="sm" color={badgeColor}>
+									{badge}
+								</Badge>
+							) : null}
+						</Heading>
+						{description ? (
+							<p className="m-0 text-sm text-tertiary text-pretty">{description}</p>
 						) : null}
-					</h3>
-					{description ? (
-						<p className="m-0 text-sm text-tertiary text-pretty">{description}</p>
-					) : null}
+					</div>
+					{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
 				</div>
-				{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
 				{menu === true ? (
 					<Button
 						hierarchy="tertiary"
