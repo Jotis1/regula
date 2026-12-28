@@ -2,7 +2,7 @@ import { ArrowUpRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { initialsOf } from "../internal/initials.js";
-import { PHOTO } from "../internal/photo.js";
+import { PHOTO_FILL } from "../internal/photo.js";
 import { Avatar } from "./Avatar.js";
 
 export type TeamMemberCardType =
@@ -17,6 +17,11 @@ export type TeamMemberCardType =
 export interface TeamMemberCardProps {
 	/** The person's name. */
 	name: string;
+	/**
+	 * Heading level of the name. It only changes the tag, not the look.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Cargo: «Fundadora y directora». */
 	role: ReactNode;
 	/** A short biography. */
@@ -41,6 +46,7 @@ export interface TeamMemberCardProps {
  */
 export function TeamMemberCard({
 	name,
+	headingLevel = 3,
 	role,
 	bio,
 	avatar,
@@ -50,10 +56,18 @@ export function TeamMemberCard({
 	type = "simple-left",
 	className,
 }: TeamMemberCardProps) {
+	const Heading = `h${headingLevel}` as "h3";
 	const glass = type === "image-glass-floating" || type === "image-glass-full-width";
 	const center = type === "simple-center";
 	const nameNode = (
-		<h3 className={cx("m-0 font-semibold", glass ? "text-lg text-white" : "text-md text-primary")}>
+		<Heading
+			className={cx(
+				"m-0 font-semibold",
+				glass ? "text-lg text-white" : "text-md text-primary",
+				// The arrow is over the corner of the panel
+				glass && href && "pr-8",
+			)}
+		>
 			{href ? (
 				<a href={href} className="text-inherit no-underline hover:underline">
 					{name}
@@ -61,7 +75,7 @@ export function TeamMemberCard({
 			) : (
 				name
 			)}
-		</h3>
+		</Heading>
 	);
 	const text = (
 		<div className={cx("flex min-w-0 flex-col gap-4", center && "items-center text-center")}>
@@ -92,7 +106,7 @@ export function TeamMemberCard({
 		return (
 			<article
 				className={cx(
-					"flex font-body",
+					"flex font-body wrap-break-word",
 					type === "simple-left" ? "flex-row gap-5" : "flex-col gap-5",
 					center && "items-center",
 					className,
@@ -106,21 +120,20 @@ export function TeamMemberCard({
 
 	if (glass)
 		return (
-			<article className={cx("relative aspect-[3/4] w-full overflow-hidden font-body", className)}>
+			<article
+				className={cx(
+					// `clip` and not `hidden`: with `hidden` the ratio is a fixed height, and a long text could not make it grow
+					"relative flex aspect-[3/4] w-full flex-col justify-end overflow-clip font-body wrap-break-word",
+					className,
+				)}
+			>
+				<div className={cx("absolute inset-0 bg-tertiary", PHOTO_FILL)}>{image}</div>
 				<div
 					className={cx(
-						"absolute inset-0 bg-tertiary [&>img]:size-full [&>img]:object-cover",
-						PHOTO,
-					)}
-				>
-					{image}
-				</div>
-				<div
-					className={cx(
-						"absolute flex flex-col gap-3 bg-overlay/60 p-5 backdrop-blur-md",
+						"relative flex flex-col gap-3 bg-overlay/60 p-5 backdrop-blur-md",
 						type === "image-glass-floating"
-							? "inset-x-4 bottom-4 rounded-2xl shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fg-white)_30%,transparent)]"
-							: "inset-x-0 bottom-0 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--fg-white)_30%,transparent)]",
+							? "m-4 rounded-2xl shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fg-white)_30%,transparent)]"
+							: "shadow-[inset_0_1px_0_color-mix(in_srgb,var(--fg-white)_30%,transparent)]",
 					)}
 				>
 					{href ? (
@@ -134,23 +147,20 @@ export function TeamMemberCard({
 		);
 
 	return (
-		<article
-			className={cx(
-				"@container flex flex-col gap-5 font-body",
-				type === "image-left" && "@lg:flex-row @lg:gap-6",
-				className,
-			)}
-		>
-			<div
-				className={cx(
-					"aspect-square w-full shrink-0 overflow-hidden bg-tertiary [&>img]:size-full [&>img]:object-cover",
-					PHOTO,
-					type === "image-left" && "@lg:w-[46%]",
-				)}
-			>
-				{image}
+		<article className={cx("@container font-body wrap-break-word", className)}>
+			{/* Inside the container: an element cannot ask for its own width */}
+			<div className={cx("flex flex-col gap-5", type === "image-left" && "@lg:flex-row @lg:gap-6")}>
+				<div
+					className={cx(
+						"aspect-square w-full shrink-0 overflow-hidden bg-tertiary",
+						PHOTO_FILL,
+						type === "image-left" && "@lg:w-[46%]",
+					)}
+				>
+					{image}
+				</div>
+				{text}
 			</div>
-			{text}
 		</article>
 	);
 }

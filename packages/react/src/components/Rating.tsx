@@ -38,6 +38,12 @@ const FILL: Record<RatingColor, string> = {
 	gray: "var(--fg-primary)",
 	white: "var(--fg-white)",
 };
+const EMPTY: Record<RatingColor, string> = {
+	yellow: "var(--bg-tertiary)",
+	gray: "var(--bg-tertiary)",
+	// Over a photo the gray of the page is almost white in the light theme, as the full ones
+	white: "color-mix(in srgb, var(--fg-white) 30%, transparent)",
+};
 
 /** «4,5 de 5»: el número con coma decimal, como se lee en castellano. */
 export function ratingLabel(value: number, max = 5): string {
@@ -75,7 +81,7 @@ export function Rating({ value, max = 5, color = "yellow", size = "md", label, c
 						data-fill={fill}
 						className="flex-none"
 					>
-						<path d={STAR} fill="var(--bg-tertiary)" />
+						<path d={STAR} fill={EMPTY[color]} />
 						{fill > 0 ? <path d={STAR} fill={FILL[color]} style={clip} /> : null}
 					</svg>
 				);

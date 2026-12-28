@@ -2,7 +2,7 @@ import { ArrowUpRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { initialsOf } from "../internal/initials.js";
-import { PHOTO } from "../internal/photo.js";
+import { PHOTO_FILL } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { Avatar } from "./Avatar.js";
 import { Badge, type BadgeColor } from "./Badge.js";
@@ -16,6 +16,11 @@ export interface BlogPostCardProps {
 	href: string;
 	/** The post title. */
 	title: ReactNode;
+	/**
+	 * Heading level of the title. It only changes the tag, not the look.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** A short summary of the post. */
 	description?: ReactNode;
 	/** La imagen de portada (el paquete no trae fotos). */
@@ -58,6 +63,7 @@ export interface BlogPostCardProps {
 export function BlogPostCard({
 	href,
 	title,
+	headingLevel = 3,
 	description,
 	image,
 	category,
@@ -69,6 +75,7 @@ export function BlogPostCard({
 	orientation = "vertical",
 	className,
 }: BlogPostCardProps) {
+	const Heading = `h${headingLevel}` as "h3";
 	const card = type.startsWith("card");
 	const variant = type.slice(-2);
 	const horizontal = orientation === "horizontal";
@@ -83,12 +90,14 @@ export function BlogPostCard({
 	) : null;
 
 	const over =
-		variant === "04" && author ? (
+		variant === "04" && (author || category) ? (
 			<div className="absolute inset-x-0 bottom-0 flex items-start justify-between gap-4 bg-overlay/60 px-5 pt-6 pb-5 text-sm font-semibold text-white backdrop-blur-[6px]">
-				<div className="flex flex-col">
-					<span>{author.name}</span>
-					<span className="font-normal">{author.date}</span>
-				</div>
+				{author ? (
+					<div className="flex min-w-0 flex-col">
+						<span>{author.name}</span>
+						<span className="font-normal">{author.date}</span>
+					</div>
+				) : null}
 				{category ? <span>{category}</span> : null}
 			</div>
 		) : null;
@@ -96,8 +105,8 @@ export function BlogPostCard({
 	const media = image ? (
 		<div
 			className={cx(
-				"relative shrink-0 overflow-hidden bg-tertiary [&>img]:size-full [&>img]:object-cover",
-				PHOTO,
+				"relative shrink-0 overflow-hidden bg-tertiary",
+				PHOTO_FILL,
 				card
 					? cx("rounded-t-2xl", horizontal && "@xl:rounded-tr-none @xl:rounded-bl-2xl")
 					: "rounded-2xl",
@@ -109,8 +118,10 @@ export function BlogPostCard({
 		</div>
 	) : null;
 
+	// Without a photo, what `04` says over it goes with the text
+	const bare = variant === "04" && !image;
 	const eyebrow =
-		variant === "01" && category ? (
+		(variant === "01" || bare) && category ? (
 			<p className="m-0 text-sm font-semibold text-brand-secondary">{category}</p>
 		) : variant === "02" && (category || readTime) ? (
 			<BadgeGroup badge={category} color="brand" size="md" className="self-start">
@@ -125,9 +136,8 @@ export function BlogPostCard({
 	return (
 		<article
 			className={cx(
-				"@container relative flex font-body",
-				card &&
-					"overflow-hidden rounded-2xl bg-primary shadow-[inset_0_0_0_1px_var(--border-secondary)]",
+				"@container relative flex font-body wrap-break-word",
+				card && "rounded-2xl bg-primary shadow-[inset_0_0_0_1px_var(--border-secondary)]",
 				className,
 			)}
 		>
@@ -144,10 +154,10 @@ export function BlogPostCard({
 					<div className="flex flex-col gap-2">
 						{eyebrow}
 						<div className="flex flex-col gap-1">
-							<h3 className="m-0 flex items-start justify-between gap-4 text-lg font-semibold text-primary text-balance">
+							<Heading className="m-0 flex items-start justify-between gap-4 text-lg font-semibold text-primary text-balance">
 								<a
 									href={href}
-									className="text-inherit no-underline after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:shadow-focus-ring"
+									className="min-w-0 text-inherit no-underline after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:shadow-focus-ring"
 								>
 									{title}
 								</a>
@@ -159,7 +169,7 @@ export function BlogPostCard({
 										<ArrowUpRight size={20} />
 									</span>
 								)}
-							</h3>
+							</Heading>
 							{description ? (
 								<p
 									className={cx(
@@ -172,7 +182,7 @@ export function BlogPostCard({
 							) : null}
 						</div>
 					</div>
-					{variant === "01" || variant === "02" ? authorRow : null}
+					{variant === "01" || variant === "02" || bare ? authorRow : null}
 					{variant === "03" && tags?.length ? (
 						<ul className="m-0 flex list-none flex-wrap gap-2 p-0">
 							{tags.map((t, i) => (

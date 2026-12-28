@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { PHOTO } from "../internal/photo.js";
+import { PHOTO_FILL } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { Rating } from "./Rating.js";
 
@@ -22,9 +22,9 @@ export interface TestimonialProps {
 	type?: "floating" | "full-width";
 	/** \`sm\` texto y estrellas pequeños - \`md\` la cita grande. @default "md" */
 	size?: "sm" | "md";
-	/** Con ellas, las flechas para pasar de testimonio (en un carrusel propio). */
+	/** Se llama al pulsar la flecha de anterior, para un carrusel propio. Sin ella, esa flecha no sale. */
 	onPrevious?: () => void;
-	/** Called when the next arrow is pressed. */
+	/** Called when the next arrow is pressed. Without it, that arrow does not show. */
 	onNext?: () => void;
 	/** Accessible names of the arrows, to translate. */
 	labels?: { previous?: string; next?: string };
@@ -73,35 +73,37 @@ export function Testimonial({
 	const arrows =
 		onPrevious || onNext ? (
 			<div className="flex gap-4">
-				<button
-					type="button"
-					aria-label={labels?.previous ?? es.previousTestimonial}
-					onClick={onPrevious}
-					className={cx(ARROW, md ? "size-12" : "size-10")}
-				>
-					<ArrowLeft size={md ? 24 : 20} />
-				</button>
-				<button
-					type="button"
-					aria-label={labels?.next ?? es.nextTestimonial}
-					onClick={onNext}
-					className={cx(ARROW, md ? "size-12" : "size-10")}
-				>
-					<ArrowRight size={md ? 24 : 20} />
-				</button>
+				{onPrevious ? (
+					<button
+						type="button"
+						aria-label={labels?.previous ?? es.previousTestimonial}
+						onClick={onPrevious}
+						className={cx(ARROW, md ? "size-12" : "size-10")}
+					>
+						<ArrowLeft size={md ? 24 : 20} />
+					</button>
+				) : null}
+				{onNext ? (
+					<button
+						type="button"
+						aria-label={labels?.next ?? es.nextTestimonial}
+						onClick={onNext}
+						className={cx(ARROW, md ? "size-12" : "size-10")}
+					>
+						<ArrowRight size={md ? 24 : 20} />
+					</button>
+				) : null}
 			</div>
 		) : null;
 	return (
 		<figure
 			className={cx(
-				"@container relative m-0 flex min-h-[420px] flex-col justify-end overflow-hidden font-body",
+				"@container relative m-0 flex min-h-[420px] flex-col justify-end overflow-hidden font-body wrap-break-word",
 				type === "floating" ? "p-4 @md:p-6" : "",
 				className,
 			)}
 		>
-			<div className={cx("absolute inset-0 bg-tertiary [&>img]:size-full [&>img]:object-cover", PHOTO)}>
-				{image}
-			</div>
+			<div className={cx("absolute inset-0 bg-tertiary", PHOTO_FILL)}>{image}</div>
 			<div
 				className={cx(
 					"relative flex flex-col gap-6 bg-overlay/60 p-5 backdrop-blur-md @md:p-6",

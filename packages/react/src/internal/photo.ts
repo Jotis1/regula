@@ -4,3 +4,6 @@
  */
 export const PHOTO =
 	"[&>img]:rounded-[inherit] [&>img]:outline-1 [&>img]:-outline-offset-1 [&>img]:outline-[var(--alpha-black-10)]";
+
+/** A photo that fills its frame, on its own or inside a `<picture>`, as Astro paints it. */
+export const PHOTO_FILL = `${PHOTO} [&>img]:size-full [&>img]:object-cover [&>picture]:contents [&>picture]:rounded-[inherit] [&>picture>img]:size-full [&>picture>img]:rounded-[inherit] [&>picture>img]:object-cover [&>picture>img]:outline-1 [&>picture>img]:-outline-offset-1 [&>picture>img]:outline-[var(--alpha-black-10)]`;

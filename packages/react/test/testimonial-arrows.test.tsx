@@ -43,6 +43,12 @@ describe("Testimonial", () => {
 		expect(onNext).toHaveBeenCalled();
 		expect(container.querySelector(".rounded-2xl")).toBeNull();
 	});
+
+	it("each arrow only with its function", () => {
+		render(<Testimonial name="Lucía Ramos" onNext={() => {}} />);
+		expect(screen.getAllByRole("button")).toHaveLength(1);
+		expect(screen.getByRole("button", { name: /siguiente/i })).toBeTruthy();
+	});
 });
 
 describe("Carousel arrowStyle", () => {
