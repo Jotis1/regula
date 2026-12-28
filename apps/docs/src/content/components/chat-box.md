@@ -5,8 +5,6 @@ description: "Chat del directo para overlay, de Twitch y YouTube a la vez: insig
 interactive: false
 ---
 
-**Props.** `messages` (`{ user, text, tone?, badges?, id?, selectable?, type?, platform?, replyTo?, first?, amount?, currency?, event? }`), `width` (420 por defecto), `height` (520), `translucent`, `fade` (por defecto activo), `animate`, `size` (`sm` 16 px, `md` 20 px, `lg` 28 px), `emotes`, `onSelect`, `selectedId`, `labels` (los rótulos de cada tipo de mensaje y, para elegir, `select`, «Destacar» por defecto, `selected`, «Destacado», y `selectName`, el nombre accesible de cada mensaje), `aria-label`.
-
 **Cuándo usarlo.** En OBS, como fuente de navegador. Los mensajes van a 20/30px, pensados para leerse sobre vídeo a 1080p; `size="lg"` es para una escena de 1920 px y `sm`, para un panel. El nombre usa la escala `utility-<tono>-700` (`tone`: `brand`, `sky`, `emerald`, `pink`, `purple`, `orange`, `indigo`, `neutral`), siempre en semibold y seguido de dos puntos, así que el color no es lo único que lo distingue del texto.
 
 **Translúcido.** `translucent` mezcla el fondo con transparencia y le aplica `backdrop-blur-lg`. Si el navegador no soporta `color-mix`, se queda en sólido. En OBS antiguo, usa el sólido.

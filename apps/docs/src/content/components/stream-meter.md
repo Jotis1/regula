@@ -5,8 +5,6 @@ description: "Barra de 0 a 100 sin cifras para lo que el chat hace subir y bajar
 interactive: false
 ---
 
-**Props.** `label`, `value` (de 0 a 100), `full`, `width` (420 por defecto), `state` (`enter` o `exit`).
-
 **Cuándo usarla.** Para algo que el chat empuja entre todos, como un nivel de miedo que sube cuando escriben «AAAH». La barra mide 14px, como la de `StreamGoal`, y sigue a `value` con una transición de 260 ms. No lleva cifras: importa cuánto falta para llenarla, no el número.
 
 **Lleno.** Con `full`, un anillo índigo rodea la tarjeta con un fundido de 250 ms y se va igual. Es la única marca: sin pulsos ni repeticiones. Con `prefers-reduced-motion` sigue siendo un fundido, porque solo cambia la opacidad.

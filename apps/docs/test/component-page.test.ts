@@ -15,7 +15,6 @@ const card = splitCard(
 		"**Cuándo usarlo.** Úsalo para probar la plantilla.",
 		"**Evita.** Usarlo en producción.",
 		"**Foco.** Anillo de 4 px.",
-		"**Props.** Acepta además los atributos de `<button>`.",
 	].join("\n\n"),
 );
 
@@ -92,17 +91,15 @@ describe("plantilla de página de componente", () => {
 		expect(button).not.toContain("Isla en Astro.");
 	});
 
-	it("genera la tabla de props desde los tipos y pone el párrafo «Props.» de la ficha tras ella", () => {
+	it("genera la tabla de props desde los tipos", () => {
 		expect(html).toMatch(/<code[^>]*>hierarchy<\/code>/);
 		expect(html).toContain("&quot;primary&quot; - &quot;secondary&quot;");
 		expect(html).toContain("Jerarquía visual del ejemplo.");
 		expect(html).toMatch(/<code[^>]*>label<\/code>\s*<span[^>]*>obligatoria<\/span>/);
 		expect(html).toMatch(/<code[^>]*>40<\/code>/);
-		const [table = -1, props = -1] = order(html, "</table>", "Acepta además");
-		expect(props).toBeGreaterThan(table);
 	});
 
-	it("dice a qué elementos reenvía sus atributos, bajo la tabla y antes del párrafo «Props.»", async () => {
+	it("dice a qué elementos reenvía sus atributos, bajo la tabla", async () => {
 		const withNative = await render("Ejemplo", {
 			native: [
 				{ element: "button", attributes: ["disabled", "type"] },
@@ -117,9 +114,8 @@ describe("plantilla de página de componente", () => {
 		);
 		expect(lines[0]?.[2]).toContain("<code>aria-*</code>");
 		expect(lines[1]?.[2]).toContain("<code>target</code>");
-		const [table, native, props] = order(withNative, "</table>", "data-native-props", "Acepta además");
+		const [table, native] = order(withNative, "</table>", "data-native-props");
 		expect(native).toBeGreaterThan(table as number);
-		expect(props).toBeGreaterThan(native as number);
 	});
 
 	it("con solo los globales lo dice sin listar atributos, y sin atributos no pinta la línea", async () => {

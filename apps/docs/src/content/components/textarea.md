@@ -8,7 +8,7 @@ astroNote: "Sin directiva funciona como campo nativo dentro de un `<form>`. Si n
 
 **Cuándo usarlo.** Texto libre de más de una línea: notas, descripciones, mensajes. Para un dato corto, `Input`; para texto con formato, `TextEditor`.
 
-**Props.** `label`, `labelAside` (nodo a la derecha de la etiqueta, fuera del `<label>`, como en `Input`), `hint`, `error`, `rows` (4 por defecto), `size` (`md` por defecto - `sm`: texto de 14 px, pista de 12 y caja más baja, como el Figma) y los atributos de `<textarea>`. Altura mínima 104px (86 en `sm`), redimensionable en vertical. `ref` llega al campo, para llevarle el foco.
+**Visual.** Altura mínima 104px (86 en `sm`), redimensionable en vertical.
 
 **Teclado.** Intro escribe una línea nueva y Tab sale del campo.
 

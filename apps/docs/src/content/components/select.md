@@ -8,7 +8,7 @@ astroNote: "Abrir la lista y elegir necesitan JavaScript: úsalo en una isla con
 
 **Cuándo usarlo.** Elegir una opción de una lista corta y conocida (hasta ~12): categoría, responsable, estado. Para varias opciones o con búsqueda, `MultiSelect`.
 
-**Props.** `label`, `required`, `hint`, `error` (como `Input`), `labelAside` (nodo a la derecha de la etiqueta; sus botones no abren la lista), `options`, `placeholder`, `value` / `defaultValue` (`string`), `onChange(value)`, `size` (`sm` 36px - `md` 40 - `lg` 44), `icon`, `disabled`, `name` (el valor viaja en el formulario), `defaultOpen` (abierto de inicio, para vistas previas), `searchable` y `type="tags"`. Cada opción es un `string` o `{ value, label, supporting?, icon?, avatar?, dot?, disabled? }`: `supporting` es el texto de apoyo («@arthur»), `icon` un icono de 20px, `avatar` (`src`, o sin nada para el icono de usuario) un avatar `xs`; con `initials` los lectores de pantalla leen las iniciales antes del nombre, así que mejor una foto y `dot` un punto de color (`gray`, `brand`, `error`, `warning`, `success`).
+**Avatar con iniciales.** Los lectores de pantalla leen las iniciales antes del nombre de la opción: mejor una foto.
 
 **Llevar el foco.** `ref` llega al botón del campo o, con `searchable`, al cuadro de texto: `ref.current.focus()` sirve para ir al primer campo con error.
 

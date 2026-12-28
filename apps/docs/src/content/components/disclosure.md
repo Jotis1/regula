@@ -5,8 +5,6 @@ description: "Bloque plegable con título y contenido libre, que se abre y se ci
 interactive: false
 ---
 
-**Props.** `title`, `aside` (un contador, un `Badge`), `defaultOpen`, `size` (`sm` - `md`), `divider`, `className`, contenido en `children`.
-
 **Disclosure o Accordion.** `Accordion` es una lista de preguntas con respuestas de texto. `Disclosure` es un bloque suelto con contenido libre y denso: controles, listas, propiedades. Si lo que quieres es una columna de preguntas frecuentes, usa `Accordion`.
 
 **Cuándo.** Para agrupar lo que no hace falta ver siempre: un grupo de propiedades en un panel lateral, los ajustes avanzados de un formulario, el detalle de una fila. `aside` dice qué hay dentro sin abrirlo («3 props», un `Badge`).

@@ -5,8 +5,6 @@ description: "Gráfica circular o de dónut para el reparto de un total. Cada po
 interactive: true
 ---
 
-**Props.** `data` [{`name`, `value`, `color`?}], `size` (200), `hole` (0-0,9; 0,6 por defecto), `center` (texto en el hueco, como el total), `empty`, `format`, `legend`, `selected`/`defaultSelected`/`onSelect`, `interactive` y `aria-label`.
-
 **Reglas.** Se ven seis porciones como mucho, cada una con su color. Con más, quedan las cinco mayores y el resto se junta solo en «Otros», en gris. Si las que sobran traen todas su `color`, no se junta nada. La lista de la derecha lleva el nombre, el valor y el porcentaje de cada una: el color solo no basta. Quítala (`legend={false}`) solo si esos datos están al lado.
 
 **Otros.** Al pulsar «Otros» se abre: sus porciones llenan el anillo y la lista, con su porcentaje del total. Se vuelve con «Volver» o con Escape. Abrir no llama a `onSelect`. Fijar una de dentro da su posición en `data`, y si `selected` señala una de dentro, la gráfica sale ya abierta. Con `legend={false}` se vuelve tocando el centro o fuera.

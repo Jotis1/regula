@@ -6,8 +6,6 @@ interactive: true
 astroNote: "Usa `format` como objeto y ponle `client:load` o `client:visible`: sin directiva se ve la cifra, pero no se mueve al cambiar."
 ---
 
-**Props.** `value` (el número) y `format`: opciones de `Intl.NumberFormat`, como `{ style: "currency", currency: "EUR" }`, o una función que recibe el número y devuelve el texto. Sin `format`, el número lleva los separadores del idioma del catálogo.
-
 **Cuándo.** Para una cifra que cambia a la vista: al elegir otro periodo, al filtrar o al llegar un dato nuevo. Va en el `value` de `MetricCard` o dentro de cualquier texto, y toma su tamaño y su color.
 
 **Evita.** Animar una cifra que cambia varias veces por segundo, o contar desde cero al cargar para llamar la atención: el movimiento responde a un cambio ([STA-003](/standards/states/#sta-003)).

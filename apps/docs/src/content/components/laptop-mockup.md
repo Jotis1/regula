@@ -5,8 +5,6 @@ description: "Portátil con una captura o una interfaz en su pantalla."
 interactive: false
 ---
 
-**Props.** `src` + `alt` o `children`, y `shadow` (`true`).
-
 **Visual.** La del Figma (`Macbook Pro mockup`, `1316:213`), 1024 × 598 de ancho máximo y se encoge: tapa negra con la cámara y el rótulo, base de aluminio y sombra. La pantalla ocupa la caja del Figma (101,9/18,5 de 828,6 × 517,1). El Figma lo da como mapa de bits (casi 1 MB); aquí va dibujado en SVG con sus medidas, con los colores del dispositivo, que no cambian con el tema.
 
 **Uso.** En la portada o en una sección de producto, con una captura de escritorio (proporción 1,6) o componentes dentro.

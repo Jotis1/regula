@@ -5,8 +5,6 @@ description: "Código QR de un texto o un enlace, en SVG y con un icono opcional
 interactive: true
 ---
 
-**Props.** `value` (el texto o el enlace), `label` (para qué es: su nombre accesible), `size` (160 px por defecto, con su margen), `icon`, `labels` ({`tooLong`}) y `className`.
-
 **Cuándo.** Para pasar algo de una pantalla al móvil: activar la verificación en dos pasos, abrir un enlace del directo.
 
 **Nunca solo.** Quien ya está en el móvil no puede escanear su propia pantalla. Pon al lado el enlace, o la clave con `CopyValue`.

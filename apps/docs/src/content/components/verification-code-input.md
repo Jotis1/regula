@@ -8,8 +8,6 @@ astroNote: "Pasar de casilla en casilla, pegar y autocompletar necesitan JavaScr
 
 **Cuándo usarlo.** Códigos de un solo uso que llegan por correo o SMS, y PIN cortos. Para contraseñas, `Input` con `type="password"`.
 
-**Props.** `label`, `required`, `hint`, `error` (como `Input`), `digits` (`4` o `6`, por defecto 6), `size` (casillas de 64, 80 o 96px: `sm`, `md`, `lg`), `value` / `defaultValue` (el código, sin huecos), `onChange(code)`, `onComplete(code)` (cada vez que se rellena o se reescribe entero; al corregir una sola cifra, no), `disabled`, `name`, `digitLabel(n, total)` («Dígito 1 de 6»), `autoFocus`.
-
 **Llevar el foco.** `ref` llega a la primera casilla: `ref.current.focus()` sirve para ir al primer campo con error.
 
 **Comportamiento.** Escribir una cifra pasa a la casilla siguiente; Retroceso borra la cifra y, en una casilla vacía, borra la anterior y vuelve a ella; las flechas se mueven entre casillas. Pegar el código entero, o que el sistema lo autocomplete desde el SMS (`autocomplete="one-time-code"` en la primera casilla), rellena todas a la vez. Solo entran cifras. Al borrar una, las demás se quedan en su casilla. Con `required`, un código incompleto no deja enviar el formulario.

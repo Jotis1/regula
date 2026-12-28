@@ -5,8 +5,6 @@ description: "Pinta una pieza a su ancho real y la encoge para que quepa en una 
 interactive: false
 ---
 
-**Props.** `width` (el ancho real del contenido), `box` (`[ancho, alto]` de la caja), `scale`, `contentHeight` y `className`.
-
 **Cuándo.** Para enseñar en pequeño algo que solo existe a un tamaño grande: una escena de Stream de 1920×1080, un lienzo, una pantalla entera. El contenido se pinta de verdad a su ancho y se encoge; no es una imagen. Para piezas que ya traen su escala (`StreamScene` y `ChannelBanner` con `scale`), no hace falta.
 
 **Visual.** Una caja del tamaño de `box`, con `overflow-hidden`, y dentro el contenido a `width` con `transform: scale()` desde la esquina superior izquierda. Sin `scale`, usa la mayor con la que cabe en el ancho de la caja, sin pasar de 1: encoge, no amplía. Con `contentHeight`, también cuida que no sobre alto. Lo que se salga de la caja queda recortado.

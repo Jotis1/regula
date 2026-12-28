@@ -5,8 +5,6 @@ description: "Gráfica de líneas para la evolución de una o varias series en e
 interactive: true
 ---
 
-**Props.** `labels`, `series` [{`name`, `data`, `color`?}], `area` (relleno suave bajo la primera serie), `format`, `legend` (`true`/`"top"` encima, `"right"` en columna a la derecha, `false` ninguna), `axisLabels` {`x`, `y`}, `selected`/`defaultSelected`/`onSelect`, `marker`, `empty`, `interactive`, `width`/`height` y `aria-label`.
-
 **Uso.** Cuatro series como mucho: con más, las líneas se tapan. Si hay que comparar valores exactos, una `Table`.
 
 **Interacción.** Al pasar, una guía y una burbuja enseñan el valor de todas las series en ese punto. Al arrastrar se mide un tramo: debajo sale cuánto cambia cada serie, y se puede ampliar para verlo de cerca. `onSelect` recibe el principio y el final del tramo, o `null`. Los nombres de la leyenda muestran y ocultan su serie, y la escala se ajusta a lo que queda.

@@ -6,7 +6,7 @@ interactive: true
 astroNote: "`onClose` es una función y el cierre automático necesita JavaScript: úsalo dentro de una isla `.tsx` con `client:load`."
 ---
 
-**Props.** Las de `Alert`. Sombra `shadow-lg` y borde `border-secondary_alt`. Se coloca abajo a la derecha, apilado, y se cierra solo a los ~6 s salvo que tenga acciones.
+**Visual.** Las props son las de `Alert`. Sombra `shadow-lg` y borde `border-secondary_alt`.
 
 **Cierre automático.** Si tiene `onClose` y no tiene `actions`, llama a `onClose` a los 6 s. El tiempo se para mientras el ratón está encima o el foco dentro, para que dé tiempo a leerla. `autoClose` cambia los milisegundos o, con `false`, lo quita (ampliación sobre la guía).
 

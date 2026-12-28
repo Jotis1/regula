@@ -5,8 +5,6 @@ description: "Gráfica de radar: una serie por polígono sobre ejes que salen de
 interactive: true
 ---
 
-**Props.** `axes` (los ejes, desde arriba en el sentido de las agujas del reloj), `series` [{`name`, `data` (un valor por eje), `color`?}], `max` (por defecto, un techo redondo), `levels` (por defecto, los que dan números redondos), `legend` (`"bottom"`, por defecto con dos series o más - `"right"` - `false`), `empty`, `format`, `interactive`, `labels` (`axis` y `series(n)`, las cabeceras de la tabla para lectores) y `aria-label`.
-
 **Uso.** Para comparar pocas series en varios ejes de la misma escala: actividad por día, puntuaciones por área. Con muchos ejes o valores exactos, una `Table` o una `BarChart`.
 
 **Interacción.** Al pasar cerca de un eje, una burbuja compara todas las series en él. Los nombres de la leyenda muestran y ocultan su serie, y la escala se ajusta a lo que queda.

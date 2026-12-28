@@ -1,7 +1,7 @@
 // La ficha de la guía de cada componente, repartida por etiqueta sin tocar su texto (design §3). Cada párrafo de la
 // ficha empieza por **Etiqueta.**: un diccionario decide su sección y lo que no encaja va a «Detalles», con la
-// etiqueta como título. El párrafo «Props.» va aparte, junto a la tabla de props. Un test comprueba que, en todas
-// las fichas, cada párrafo acaba en una sola sección y sin cambios.
+// etiqueta como título. Las props las explica su tabla: no hay párrafo que las repita. Un test
+// comprueba que, en todas las fichas, cada párrafo acaba en una sola sección y sin cambios.
 
 import type { ExamplePair, ExampleSide } from "./playground";
 
@@ -26,8 +26,6 @@ export interface CardSection {
 
 export interface SplitCard {
 	sections: CardSection[];
-	/** El párrafo «Props.», que va junto a la tabla de props. */
-	props?: CardParagraph;
 }
 
 export const SECTION_TITLES: Record<CardSectionId, string> = {
@@ -39,10 +37,9 @@ export const SECTION_TITLES: Record<CardSectionId, string> = {
 };
 
 /** La sección de una etiqueta. El orden importa: «Panel (ampliación sobre la guía)» es ampliación, no detalle. */
-export function sectionOf(label: string): CardSectionId | "props" {
+export function sectionOf(label: string): CardSectionId {
 	const l = label.toLowerCase();
 	if (/ampliaci|diferencia/.test(l)) return "amplia";
-	if (l === "props") return "props";
 	if (/^(evita|no|límites)$/.test(l)) return "evita";
 	if (/^(accesibilidad|teclado|foco)$/.test(l)) return "accesibilidad";
 	// «Cuándo…», «Uso», «Regla(s)», «Reglas del archivo», «Cuál», «Destructivas», «Una acción principal…» y las
@@ -58,7 +55,6 @@ const LABEL = /^\*\*(.+?)\.\*\*\s+([\s\S]*)$/;
 /** Reparte el cuerpo de una ficha (Markdown, un párrafo por etiqueta) en sus secciones, en el orden del diseño. */
 export function splitCard(body: string): SplitCard {
 	const groups = new Map<CardSectionId, CardParagraph[]>();
-	let props: CardParagraph | undefined;
 	for (const raw of body
 		.split(/\n\s*\n/)
 		.map((p) => p.trim())
@@ -69,15 +65,13 @@ export function splitCard(body: string): SplitCard {
 			? { label: m[1] as string, text: m[2] as string, raw }
 			: { label: "", text: raw, raw };
 		const section = sectionOf(paragraph.label);
-		if (section === "props") props = paragraph;
-		else groups.set(section, [...(groups.get(section) ?? []), paragraph]);
+		groups.set(section, [...(groups.get(section) ?? []), paragraph]);
 	}
 	const order: CardSectionId[] = ["uso", "evita", "accesibilidad", "amplia", "detalles"];
 	return {
 		sections: order
 			.filter((id) => groups.has(id))
 			.map((id) => ({ id, title: SECTION_TITLES[id], paragraphs: groups.get(id) as CardParagraph[] })),
-		props,
 	};
 }
 

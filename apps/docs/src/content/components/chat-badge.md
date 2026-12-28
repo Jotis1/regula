@@ -5,8 +5,6 @@ description: "Insignia cuadrada de chat: 29 de Twitch y YouTube, o la imagen que
 interactive: false
 ---
 
-**Props.** `type` (una de las 29, en «Detalles»; `sub` por defecto), `src` (la imagen del canal, en vez de `type`), `size` (px, 20 por defecto; 18 como mínimo en chat), `title` (sustituye al texto accesible; con `src`, ponlo siempre).
-
 **Cuándo usarla.** Delante del nombre en `ChatBox` y en cualquier lista de usuarios. Cada una tiene su icono y su nombre, así que no depende solo del color: el tono dice la familia y el icono, cuál es. Los tonos son las escalas `utility-*` en oscuro (fondo `-50`, borde `-200`, icono `-700`), la misma receta que `Badge`.
 
 **Canal.** `broadcaster`, `verified`, `mod`, `leadMod`, `vip` y `artist`.

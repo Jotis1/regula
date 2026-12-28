@@ -5,8 +5,6 @@ description: "Card cuyo enlace cubre toda su superficie, con una vista previa op
 interactive: false
 ---
 
-**Props.** `href`, `title`, `description`, `preview`, `as` (`div` - `li`) y `className`.
-
 **Cuándo.** Para listas de destinos que se eligen mirando: los componentes, las plantillas, los proyectos. Una sola acción, la de abrir el destino, y una muestra que ayuda a reconocerlo. Si la card tiene varias acciones, no es una `LinkCard`.
 
 **Visual.** Tarjeta de `radius-xl` con borde `border-secondary` y `overflow-hidden`. La muestra va arriba, a todo el ancho. Debajo, 16px de relleno con el título en `text-md` semibold y la descripción en `text-sm` `text-tertiary`. Con el ratón encima, el borde pasa a `border-primary` con `shadow-sm` y el título se subraya; con foco de teclado, la card entera lleva el anillo de foco.

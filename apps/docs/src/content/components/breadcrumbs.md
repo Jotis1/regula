@@ -5,7 +5,7 @@ description: "Ruta de navegación encima del título de página, con divisor che
 interactive: false
 ---
 
-**Props.** `items` [{`label`, `href`?, `icon`?, `avatar`?, `menu`?}], `divider`, `type`. El primero puede ser solo un icono (`home-line`). El último es la página actual, en `text-brand-secondary`, sin enlace.
+**Niveles.** El primero puede ser solo un icono (`home-line`). El último es la página actual, en `text-brand-secondary`, sin enlace.
 
 **Divisor.** `chevron` (por defecto) o `slash`. Los separadores quedan fuera del árbol accesible.
 

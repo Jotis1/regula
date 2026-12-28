@@ -5,7 +5,7 @@ description: "Leyenda de series con un punto de color y el nombre, que también 
 interactive: false
 ---
 
-**Props.** `series` [{`name`, `color`?}], `vertical`, `onToggle(index)`, `hidden` (posiciones ocultas), `onHighlight(index)` y `aria-label`. Las gráficas la incluyen solas cuando hay más de una serie.
+**En las gráficas.** Las gráficas la incluyen solas cuando hay más de una serie.
 
 **Cuándo usarla sola.** Cuando una leyenda sirve a varias gráficas o va en otro sitio de la tarjeta. Pasa las series en el mismo orden que la gráfica para que los colores coincidan.
 

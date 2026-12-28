@@ -111,9 +111,6 @@ test("la ficha se reparte por etiqueta sin cambiar su texto: «Evita» va en la 
 	const section = page.locator("[data-card-section=evita]");
 	await expect(section.getByRole("heading", { name: "Evita" })).toBeVisible();
 	await expect(section.locator("p")).toHaveText([plain(evita)]);
-	// Y la de props va junto a su tabla
-	const props = (md.match(/^\*\*Props\.\*\*.*$/m) as RegExpMatchArray)[0];
-	await expect(page.locator("section[aria-labelledby=props] > p").first()).toHaveText(plain(props));
 });
 
 test("TransparencyGrid: los cuadros usan los colores del tema, en claro y en oscuro", async ({ page }) => {

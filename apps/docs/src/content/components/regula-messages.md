@@ -5,8 +5,6 @@ interactive: true
 astroNote: "El contexto no pasa de una isla a otra: envuelve con él lo que hay dentro de cada isla."
 ---
 
-**Props.** `messages` (los textos que cambian: un catálogo entero o solo algunas claves) y `children`.
-
 **Cuándo.** Cuando la app está en otro idioma, o cuando quieres otra palabra en todas partes («Descartar» en lugar de «Cerrar»). Si toda la app está en español, no hace falta: los componentes ya traen sus textos. Para cambiar un texto en un solo sitio, `labels` o la prop de ese texto en el componente.
 
 **Cómo se usa.** Una vez, en la raíz de la app: `<RegulaMessages messages={{ close: "Close", next: "Next" }}>`. Las claves son las del catálogo `es`, que exporta el paquete con su tipo `Messages`: TypeScript avisa si una no existe. Algunas van en grupos, como `colorPicker` o `table`, y ahí también basta con las que cambian. Los textos con datos son funciones que devuelven la frase entera, con su plural.

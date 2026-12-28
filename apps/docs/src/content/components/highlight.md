@@ -5,8 +5,6 @@ interactive: true
 astroNote: "Sin directiva sale marcado; para marcarlo en directo con `active` hace falta `client:visible`."
 ---
 
-**Props.** `children` (el texto), `active` (marcado; por defecto sí) y `className`.
-
 **Cuándo.** Para unas palabras que se tienen que quedar en la cabeza: el final de un titular o la frase clave de un párrafo. Una vez por pantalla. Para dar énfasis dentro de un texto largo, la negrita.
 
 **No es Spotlight.** `Spotlight` rodea una zona de la interfaz y la explica con una nota. `Highlight` va dentro de una frase.

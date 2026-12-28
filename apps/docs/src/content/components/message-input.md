@@ -6,8 +6,6 @@ interactive: true
 astroNote: "`onSend` es una función y no cruza de Astro a una isla: envuélvelo en un `.tsx` y úsalo con `client:load`."
 ---
 
-**Props.** `placeholder`, `value` / `defaultValue` / `onChange(texto)`, `attachments`, `onSend(texto)`, `onAttach`, `sendLabel`, `disabled`, `variant`, `onVoice`, `onEmoji`, `onShortcuts`, `toolbar`, `labels`.
-
 **Variantes.** Las del Figma (`Message action`, `9206:602532`): `minimal` (una línea con el botón de enviar al lado), `textarea` (micrófono arriba; adjuntar, emoji y «Enviar» abajo) y `advanced` (micrófono y una barra con `toolbar` a la izquierda, como el selector de persona, y «Atajos» y «Adjuntar» a la derecha). Cada botón sale solo si pasas su función. Enter envía y Mayús+Enter salta de línea; en una pantalla táctil, Enter salta de línea y se envía con el botón. El botón Enviar se desactiva con el campo vacío y sin adjuntos.
 
 **El texto desde la app.** Con `value` y `onChange` el texto lo guarda la app, y así `onEmoji` y `onVoice` pueden añadirle algo. Al enviar, `onChange` recibe un texto vacío. Para empezar con un borrador basta `defaultValue`.

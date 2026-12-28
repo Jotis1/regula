@@ -5,8 +5,6 @@ description: "Uno o dos contadores del directo en una fila, como las muertes y l
 interactive: false
 ---
 
-**Props.** `items` (`{ label, value }`, uno o dos), `width` (sin él, lo que mida el contenido), `state` (`enter` o `exit`).
-
 **Cuándo usarla.** En un rincón del overlay de juego, siempre a la vista. El texto va en `text-tertiary` y la cifra en `text-display-xs`, tabular y en formato español (`1.284`). Con dos, una raya `border-secondary` los separa.
 
 **Movimiento.** Al cambiar una cifra, solo esa cifra va hasta la nueva en 260 ms. Al sumar uno cambia de golpe, porque no hay nada en medio. Con `prefers-reduced-motion` salta siempre.

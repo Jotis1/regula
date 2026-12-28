@@ -6,7 +6,7 @@ interactive: true
 astroNote: "Necesita JavaScript: envuelve la parte interactiva de la página en una isla con `client:load`, y lanza los avisos desde componentes de esa misma isla."
 ---
 
-**Props.** `children`, `labels` ({`region`}, «Avisos») y `className` (clases de la región). El hook `useToast()` devuelve `show(props)`, que recibe las props de `Notification`, añade el aviso y devuelve su id, `update(id, props)`, que cambia solo lo que recibe de un aviso en pantalla, y `dismiss(id)`, que lo quita.
+**El hook.** `useToast()` devuelve `show(props)`, que recibe las props de `Notification`, añade el aviso y devuelve su id, `update(id, props)`, que cambia solo lo que recibe de un aviso en pantalla, y `dismiss(id)`, que lo quita.
 
 **Cuándo.** Para avisar del resultado de una acción del usuario: «Guardado», «No se pudo enviar», «Exportación lista». Para lo que el usuario tiene que leer antes de seguir, una `Alert` en la página. Para avisar de que se ha copiado algo, `CopyTooltip`.
 
