@@ -15,7 +15,11 @@ const ALERT_MS = 5000;
 /** A little longer than the 200 ms that `StreamAlert` takes to leave. */
 const LEAVE_MS = 220;
 
-export function LiveDemo() {
+/** The width at which the scene is drawn. It is only scaled, so it is the same picture at any width. */
+const BASE = 1280;
+
+/** `large`: the scene keeps a width at which the chat is read, and on a phone it scrolls sideways. */
+export function LiveDemo({ large = false }: { large?: boolean }) {
 	const box = useRef<HTMLDivElement>(null);
 	const count = useRef(TALK.length);
 	const [width, setWidth] = useState(0);
@@ -68,32 +72,33 @@ export function LiveDemo() {
 		if (id === "follow") setFollowers((n) => Math.min(n + 1, GOAL));
 	};
 
-	// On a phone the scene is drawn at 640 and without the chat, so its texts can still be read
-	const small = width < 700;
-	const base = small ? 640 : 1280;
-
 	return (
 		<div className="overflow-hidden rounded-2xl border border-secondary bg-secondary" data-live>
-			<div ref={box} className="dark-mode relative aspect-video overflow-hidden bg-primary">
-				<GameBackdrop />
-				{/* It waits for the first measure, so it is never seen at another size */}
-				{width > 0 && (
-					<div
-						className="absolute top-0 left-0 aspect-video origin-top-left"
-						style={{ width: base, transform: `scale(${width / base})` }}
-					>
-						<div className="absolute top-6 left-6">
-							<StreamStatus status="live" viewers={1358} uptime="2:14:07" />
-						</div>
-						<div className="absolute bottom-6 left-6">
-							<StreamGoal
-								label="Seguidores"
-								current={followers}
-								goal={GOAL}
-								width={small ? 300 : 380}
-							/>
-						</div>
-						{!small && (
+			<div
+				className={
+					large
+						? "overflow-x-auto focus-visible:shadow-focus-ring focus-visible:outline-none"
+						: undefined
+				}
+				{...(large && { role: "region", "aria-label": "Directo de muestra", tabIndex: 0 })}
+			>
+				<div
+					ref={box}
+					className={`dark-mode relative aspect-video overflow-hidden bg-primary ${large ? "portrait:min-w-225" : ""}`}
+				>
+					<GameBackdrop />
+					{/* It waits for the first measure, so it is never seen at another size */}
+					{width > 0 && (
+						<div
+							className="absolute top-0 left-0 aspect-video origin-top-left"
+							style={{ width: BASE, transform: `scale(${width / BASE})` }}
+						>
+							<div className="absolute top-6 left-6">
+								<StreamStatus status="live" viewers={1358} uptime="2:14:07" />
+							</div>
+							<div className="absolute bottom-6 left-6">
+								<StreamGoal label="Seguidores" current={followers} goal={GOAL} width={380} />
+							</div>
 							<div className="absolute top-6 right-6 bottom-6 w-90">
 								<ChatBox
 									messages={chat}
@@ -104,39 +109,30 @@ export function LiveDemo() {
 									animate
 								/>
 							</div>
-						)}
-						<div
-							className={
-								small
-									? "absolute inset-x-0 top-17.5 flex justify-center"
-									: "absolute top-32.5 right-102 left-6 flex justify-center"
-							}
-						>
-							{alert && (
-								<StreamAlert
-									key={alert.key}
-									{...EVENTS[alert.id].alert}
-									{...(small && { size: alert.id === "follow" ? "sm" : "md" })}
-									state={alert.leaving ? "exit" : "enter"}
-								/>
-							)}
+							<div className="absolute top-32.5 right-102 left-6 flex justify-center">
+								{alert && (
+									<StreamAlert
+										key={alert.key}
+										{...EVENTS[alert.id].alert}
+										state={alert.leaving ? "exit" : "enter"}
+									/>
+								)}
+							</div>
 						</div>
-					</div>
-				)}
+					)}
+				</div>
 			</div>
 			<div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
 				<div className="flex items-center justify-between gap-3">
 					<span className="text-sm font-semibold text-secondary">Lanza un evento</span>
-					{!small && (
-						<Button
-							hierarchy="tertiary"
-							size="sm"
-							iconLeading={playing ? PauseCircle : PlayCircle}
-							onClick={() => setPlaying(!playing)}
-						>
-							{playing ? "Pausar el chat" : "Seguir el chat"}
-						</Button>
-					)}
+					<Button
+						hierarchy="tertiary"
+						size="sm"
+						iconLeading={playing ? PauseCircle : PlayCircle}
+						onClick={() => setPlaying(!playing)}
+					>
+						{playing ? "Pausar el chat" : "Seguir el chat"}
+					</Button>
 				</div>
 				<div className="grid grid-cols-3 gap-2 sm:flex sm:gap-3">
 					{IDS.map((id) => (
