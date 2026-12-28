@@ -52,7 +52,6 @@ export function PageHeader(props: PageHeaderProps) {
 	);
 }
 
-/** La de siempre: su HTML no cambia. */
 function ClassicPageHeader({
 	title,
 	description,
@@ -68,7 +67,7 @@ function ClassicPageHeader({
 		<header className={cx("flex flex-col gap-5 font-body", className)}>
 			{breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
 			<div className="flex flex-wrap items-start justify-between gap-4">
-				<div>
+				<div className="min-w-0 wrap-anywhere">
 					<Heading className="m-0 font-display text-display-sm font-semibold text-primary text-balance">
 						{title}
 					</Heading>
@@ -129,7 +128,7 @@ function TypedPageHeader({
 		</div>
 	) : null;
 	const text = (
-		<div className={cx("min-w-0", centered && "text-center")}>
+		<div className={cx("min-w-0 wrap-anywhere", centered && "text-center")}>
 			<Heading className="m-0 font-display text-display-sm font-semibold text-primary @max-md:text-display-xs text-balance">
 				{title}
 			</Heading>

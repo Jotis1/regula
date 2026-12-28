@@ -13,6 +13,7 @@ import {
 	PageHeader,
 	SectionFooter,
 	SectionHeader,
+	SectionLabel,
 } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
@@ -56,6 +57,24 @@ describe("frontera servidor", () => {
 		expect(html).toContain("Conecta tu banco");
 		expect(error).not.toHaveBeenCalled();
 		error.mockRestore();
+	});
+});
+
+describe("headingLevel", () => {
+	it.each([
+		["SectionHeader", SectionHeader, 2, {}],
+		["SectionHeader con menú", SectionHeader, 2, { menu: <button type="button">Menú</button> }],
+		["CardHeader", CardHeader, 3, {}],
+		["InlineCTA", InlineCTA, 3, {}],
+		["InlineCTA con type", InlineCTA, 3, { type: "actions" as const }],
+		["SectionLabel", SectionLabel, 3, {}],
+	])("%s: cambia la etiqueta del título y no su aspecto", (_, Component, byDefault, extra) => {
+		const first = render(<Component title="Gastos" {...extra} />);
+		const usual = first.getByRole("heading", { level: byDefault, name: "Gastos" }).className;
+		first.unmount();
+		render(<Component title="Gastos" headingLevel={5} {...extra} />);
+		expect(screen.getByRole("heading").tagName).toBe("H5");
+		expect(screen.getByRole("heading").className).toBe(usual);
 	});
 });
 
