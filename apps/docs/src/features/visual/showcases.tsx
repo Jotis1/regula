@@ -113,6 +113,7 @@ import {
 	RadioGroup,
 	Rating,
 	RatingBadge,
+	RegulaLinks,
 	RegulaMessages,
 	ScaledPreview,
 	ScreenMockup,
@@ -1583,6 +1584,18 @@ export const SHOWCASES: Record<string, Showcase> = {
 				<Disclosure title="Tamaño" aside="2 props" />
 				<Disclosure title="Estados" aside="4 props" divider={false} />
 			</div>
+		),
+	},
+	RegulaLinks: {
+		render: () => (
+			<RegulaLinks link={(props) => <a {...props} />}>
+				<div style={box(320)}>
+					<Pager
+						prev={{ href: "#gastos", label: "Gastos" }}
+						next={{ href: "#recibos", label: "Recibos" }}
+					/>
+				</div>
+			</RegulaLinks>
 		),
 	},
 	RegulaMessages: {

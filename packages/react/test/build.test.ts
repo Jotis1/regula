@@ -32,7 +32,7 @@ describe("build de @jotis-me/react", () => {
 	});
 
 	it("declara React, React DOM y Tailwind v4 como peers y no los incluye", () => {
-		expect(Object.keys(pkg.peerDependencies)).toEqual(["react", "react-dom", "tailwindcss"]);
+		expect(Object.keys(pkg.peerDependencies)).toEqual(["next", "react", "react-dom", "tailwindcss"]);
 		expect(pkg.dependencies.react).toBeUndefined();
 		expect(pkg.sideEffects).toEqual(["**/*.css"]);
 		for (const src of files) expect(readFileSync(src, "utf8")).not.toMatch(/from "tailwindcss"/);

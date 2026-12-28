@@ -120,3 +120,32 @@ test("con el oscuro guardado, el primer pintado ya es oscuro", async ({ page }) 
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
 	expect(problems).toEqual([]);
 });
+
+test("the image of the framework fills its place in each component, and it is the small one", async ({
+	page,
+}) => {
+	await page.goto("/imagenes/");
+	const images = page.getByRole("main").locator("img");
+	await expect(images).toHaveCount(6);
+	for (const image of await images.all()) {
+		await image.scrollIntoViewIfNeeded();
+		await expect.poll(() => image.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
+	}
+	const wrong = await images.evaluateAll((all) =>
+		all.flatMap((e, i) => {
+			// The frame is the first box around it: a `<picture>` or a slot has none
+			let frame = e.parentElement;
+			while (frame && getComputedStyle(frame).display === "contents") frame = frame.parentElement;
+			const [a, b] = [e.getBoundingClientRect(), (frame as Element).getBoundingClientRect()];
+			const fits = Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1;
+			return fits && a.height > 60 && getComputedStyle(e).objectFit === "cover"
+				? []
+				: [`${i}: ${a.width}x${a.height} in ${b.width}x${b.height}`];
+		}),
+	);
+	expect(wrong).toEqual([]);
+	// The original is 1600 px wide
+	expect(await images.first().evaluate((e: HTMLImageElement) => e.currentSrc)).toMatch(
+		/_astro\/mesa.*webp/,
+	);
+});

@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx.js";
 import { type IconProp, iconSlot } from "./icon.js";
-import { PHOTO } from "./photo.js";
+import { Link } from "./link.js";
+import { PHOTO_FILL } from "./photo.js";
 
 // Inside the mobile menu (`data-nav-rows`, in `HeaderNav`) the items look like any other row of it (`nav-rows.tsx`): one menu,
 // one style. It is CSS and not a context because these templates also work in a server component.
@@ -14,6 +15,8 @@ const ROW_ICON =
 
 export interface NavMenuItemProps {
 	href: string;
+	/** `_blank` opens the link in another tab, and a screen reader says so. */
+	target?: string;
 	title: ReactNode;
 	/** Una o dos líneas bajo el título. En el menú móvil no salen. */
 	description?: ReactNode;
@@ -35,6 +38,7 @@ export interface NavMenuItemProps {
  */
 export function NavMenuItem({
 	href,
+	target,
 	title,
 	description,
 	icon,
@@ -44,8 +48,9 @@ export function NavMenuItem({
 }: NavMenuItemProps) {
 	const short = !description && !icon;
 	return (
-		<a
+		<Link
 			href={href}
+			target={target}
 			className={cx(
 				"flex gap-3 rounded-lg font-body no-underline transition-colors duration-100 hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
 				short
@@ -84,7 +89,7 @@ export function NavMenuItem({
 					) : null}
 				</span>
 			)}
-		</a>
+		</Link>
 	);
 }
 
@@ -120,6 +125,8 @@ export function NavMenuSection({ title, action, children, className }: NavMenuSe
 
 export interface NavMenuCardProps {
 	href?: string;
+	/** `_blank` opens the link in another tab, and a screen reader says so. */
+	target?: string;
 	/** La imagen o el dibujo de la tarjeta (el paquete no trae fotos). */
 	media?: ReactNode;
 	title: ReactNode;
@@ -140,6 +147,7 @@ export interface NavMenuCardProps {
  */
 export function NavMenuCard({
 	href,
+	target,
 	media,
 	title,
 	description,
@@ -159,8 +167,8 @@ export function NavMenuCard({
 			{media ? (
 				<div
 					className={cx(
-						"shrink-0 overflow-hidden rounded-md bg-tertiary [&>img]:size-full [&>img]:object-cover",
-						PHOTO,
+						"relative shrink-0 overflow-hidden rounded-md bg-tertiary",
+						PHOTO_FILL,
 						horizontal ? "h-20 w-34" : "aspect-[3/2] w-full",
 					)}
 				>
@@ -170,12 +178,13 @@ export function NavMenuCard({
 			<div className="flex min-w-0 flex-col gap-1">
 				<p className="m-0 line-clamp-2 text-sm font-semibold text-primary">
 					{href ? (
-						<a
+						<Link
 							href={href}
+							target={target}
 							className="text-inherit no-underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:shadow-focus-ring"
 						>
 							{title}
-						</a>
+						</Link>
 					) : (
 						title
 					)}

@@ -384,6 +384,7 @@ export {
 	ratingLabel,
 } from "./components/Rating.js";
 export { RatingBadge, type RatingBadgeProps } from "./components/RatingBadge.js";
+export { RegulaLinks, type RegulaLinksProps } from "./components/RegulaLinks.js";
 export { RegulaMessages, type RegulaMessagesProps } from "./components/RegulaMessages.js";
 export { ScaledPreview, type ScaledPreviewProps } from "./components/ScaledPreview.js";
 export { ScreenMockup, type ScreenMockupProps, type ScreenMockupSize } from "./components/ScreenMockup.js";
@@ -575,6 +576,7 @@ export {
 } from "./internal/format.js";
 // Las props de icono aceptan un componente (`Plus` de `@untitledui/icons`) o un nodo
 export type { IconComponent, IconComponentProps, IconProp } from "./internal/icon.js";
+export type { LinkComponent } from "./internal/link.js";
 export {
 	NavMenu,
 	type NavMenuCardProps,

@@ -60,6 +60,13 @@ export const estructuraDePagina: Record<string, Start> = {
 			preview: "Muestra",
 		},
 	},
+	RegulaLinks: {
+		props: {
+			link: "MiEnlace",
+		},
+		children:
+			'<Pager prev={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />',
+	},
 	RegulaMessages: {
 		props: { messages: { previous: "Previous", next: "Next" }, children: "Pagination" },
 		tweaks: {

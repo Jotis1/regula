@@ -29,6 +29,7 @@ import {
 } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { fullHex, typedHex } from "../internal/hex.js";
+import { Link } from "../internal/link.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { CloseButton } from "./CloseButton.js";
 import { Input } from "./Input.js";
@@ -1505,9 +1506,9 @@ function FullColorPicker({
 				{docsHref || onReset ? (
 					<div className="flex items-center justify-between">
 						{docsHref ? (
-							<a href={docsHref} className={cx(TEXT_BUTTON, "no-underline")}>
+							<Link href={docsHref} className={cx(TEXT_BUTTON, "no-underline")}>
 								{t.docs}
-							</a>
+							</Link>
 						) : (
 							<span />
 						)}

@@ -1,9 +1,8 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useMemo } from "react";
+import { type ReactNode, useContext, useMemo } from "react";
+import { MessagesContext } from "../internal/messages-context.js";
 import { es, type Messages, type MessagesOverride } from "../messages/es.js";
-
-const MessagesContext = createContext<Messages>(es);
 
 /** `over` on top of `base`, and inside each group (`colorPicker`, `table`…) key by key. */
 function merge(base: Messages, over: MessagesOverride): Messages {
@@ -32,10 +31,10 @@ export interface RegulaMessagesProps {
  * cambiar un texto en toda ella. Los Server Components no lo ven: a esos se les pasa `labels` o su prop.
  */
 export function RegulaMessages({ messages, children }: RegulaMessagesProps) {
-	const parent = useContext(MessagesContext);
+	const parent = useMessages();
 	const value = useMemo(() => merge(parent, messages), [parent, messages]);
 	return <MessagesContext.Provider value={value}>{children}</MessagesContext.Provider>;
 }
 
 /** The catalog of the nearest `RegulaMessages`, or `es` without one. Client components only. */
-export const useMessages = (): Messages => useContext(MessagesContext);
+export const useMessages = (): Messages => useContext(MessagesContext) ?? es;

@@ -1,4 +1,5 @@
 import { SkipLink } from "@jotis-me/react";
+import { RegulaNext } from "@jotis-me/react/next";
 import { ThemeScript } from "@jotis-me/react/theme";
 import type { ReactNode } from "react";
 import "./globals.css";
@@ -13,8 +14,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 				<ThemeScript storageKey="ejemplo-theme" />
 			</head>
 			<body className="p-8">
-				<SkipLink />
-				{children}
+				<RegulaNext>
+					<SkipLink />
+					{children}
+				</RegulaNext>
 			</body>
 		</html>
 	);

@@ -1,5 +1,5 @@
 // Página de servidor con componentes sin estado: no envía JavaScript de ellos.
-import { Button, CloseButton } from "@jotis-me/react";
+import { Button, CloseButton, Footer } from "@jotis-me/react";
 import { CheckCircle, Plus } from "@untitledui/icons";
 
 export default function Page() {
@@ -17,6 +17,11 @@ export default function Page() {
 					<CheckCircle size={24} role="img" aria-label="Correcto" aria-hidden={undefined} />
 				</span>
 			</div>
+			<Footer
+				type="small-01"
+				links={[{ label: "Interactivos", href: "/interactivo" }]}
+				copyright="Ejemplo de Regula"
+			/>
 		</main>
 	);
 }

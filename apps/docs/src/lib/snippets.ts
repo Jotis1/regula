@@ -451,6 +451,9 @@ const usage: Record<string, string> = {
 	RegulaMessages: `<RegulaMessages messages={{ previous: "Previous", next: "Next" }}>
 	<Pagination type="page-default" total={10} />
 </RegulaMessages>`,
+	RegulaLinks: `<RegulaLinks link={MiEnlace}>
+	<Pager prev={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />
+</RegulaLinks>`,
 	Container: `<Container as="main" className="py-8">
 	<PageHeader title="Gastos" />
 </Container>`,
@@ -824,6 +827,10 @@ const PIECES: Record<string, string> = {
 	Pantalla: `function Pantalla({ tema }: { tema: "claro" | "oscuro" }) {
 	return <img src={\`/capturas/\${tema}.png\`} alt={\`La app en \${tema}\`} />;
 }`,
+	// The one of the router of the app: here, an <a> that also loads its page ahead
+	MiEnlace: `const MiEnlace: LinkComponent = ({ href, ...rest }) => (
+	<a href={href} data-prefetch {...rest} />
+);`,
 	Pagar: `function Pagar() {
 	const { show } = useToast();
 	return <Button onClick={() => show({ color: "success", title: "Pago registrado" })}>Pagar</Button>;
@@ -882,6 +889,7 @@ export function snippetsOf(
 	const logos = tags.filter((t) => LOGO.test(t));
 	const others = tags.filter((t) => t !== name && REACT_EXPORTS.has(t));
 	if (code.includes("useToast(")) others.push("useToast");
+	if (code.includes(": LinkComponent")) others.push("type LinkComponent");
 	const types = [...new Set(constants.flatMap((c) => c.types))].sort().map((t) => `type ${t}`);
 	const line = (names: string[], module: string) =>
 		names.length ? [`import { ${names.join(", ")} } from "${module}";`] : [];

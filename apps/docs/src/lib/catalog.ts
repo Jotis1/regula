@@ -143,7 +143,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Estructura de página",
 		description: "Cabeceras, secciones y pies.",
 		components: names(
-			"Container PageHeader SectionHeader SectionLabel SectionFooter CardHeader ContentDivider Accordion Disclosure LinkCard InlineCTA RegulaMessages",
+			"Container PageHeader SectionHeader SectionLabel SectionFooter CardHeader ContentDivider Accordion Disclosure LinkCard InlineCTA RegulaMessages RegulaLinks",
 		),
 	},
 	{

@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
+import { Link } from "../internal/link.js";
 import { es } from "../messages/es.js";
 
 /** The page on one side. */
@@ -51,22 +52,22 @@ export function Pager({ prev, next, labels, className, ...rest }: PagerProps) {
 			className={cx("flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-4", className)}
 		>
 			{prev ? (
-				<a href={prev.href} rel="prev" className={LINK}>
+				<Link href={prev.href} rel="prev" className={LINK}>
 					<span className={DIRECTION}>
 						<ArrowLeft size={16} className="text-fg-quaternary" />
 						{t.previous}
 					</span>
 					<span className="text-md font-semibold wrap-anywhere">{prev.label}</span>
-				</a>
+				</Link>
 			) : null}
 			{next ? (
-				<a href={next.href} rel="next" className={cx(LINK, "items-end text-right")}>
+				<Link href={next.href} rel="next" className={cx(LINK, "items-end text-right")}>
 					<span className={DIRECTION}>
 						{t.next}
 						<ArrowRight size={16} className="text-fg-quaternary" />
 					</span>
 					<span className="text-md font-semibold wrap-anywhere">{next.label}</span>
-				</a>
+				</Link>
 			) : null}
 		</nav>
 	);

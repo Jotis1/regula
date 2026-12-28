@@ -4,6 +4,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactElement } from "r
 import type { BubbleSide } from "../internal/bubble.js";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { Link } from "../internal/link.js";
 import { PRESS } from "../internal/motion.js";
 import { Tooltip } from "./Tooltip.js";
 
@@ -84,7 +85,7 @@ export function ButtonUtility({
 		const { disabled, ...anchor } = rest as AsLink;
 		inactive = !!disabled;
 		control = (
-			<a
+			<Link
 				{...anchor}
 				aria-label={label}
 				aria-disabled={inactive || undefined}
@@ -93,7 +94,7 @@ export function ButtonUtility({
 				className={classes}
 			>
 				{glyph}
-			</a>
+			</Link>
 		);
 	} else {
 		const button = rest as AsButton;

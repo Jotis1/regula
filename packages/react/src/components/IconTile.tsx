@@ -1,5 +1,6 @@
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { Link } from "../internal/link.js";
 
 export type IconTileSize = 16 | 20 | 24;
 
@@ -49,9 +50,9 @@ export function IconTile({ icon, label, selected, onSelect, href, size = 24, cla
 	);
 	if (href !== undefined) {
 		return (
-			<a href={href} title={label} aria-current={selected ? "true" : undefined} className={classes}>
+			<Link href={href} title={label} aria-current={selected ? "true" : undefined} className={classes}>
 				{content}
-			</a>
+			</Link>
 		);
 	}
 	return (

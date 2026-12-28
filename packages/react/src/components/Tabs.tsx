@@ -4,6 +4,7 @@ import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { Tabs as AriaTabs, Tab, TabList, TabPanel } from "react-aria-components";
 import { cx } from "../internal/cx.js";
 import { Indicator, type LastIndicator } from "../internal/indicator.js";
+import { Link } from "../internal/link.js";
 import { OptionSelect } from "../internal/option-select.js";
 import { useControllable } from "../internal/use-controllable.js";
 
@@ -179,7 +180,7 @@ export function Tabs({
 			>
 				{items.map((item) => (
 					<li key={item.id} className={cx(stretch && "flex flex-1")}>
-						<a
+						<Link
 							href={item.href}
 							aria-current={
 								item.id === current
@@ -211,7 +212,7 @@ export function Tabs({
 									{item.count}
 								</span>
 							) : null}
-						</a>
+						</Link>
 					</li>
 				))}
 			</ul>

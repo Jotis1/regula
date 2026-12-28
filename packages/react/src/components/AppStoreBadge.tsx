@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { Link } from "../internal/link.js";
 
 export type AppStore = "google-play" | "app-store" | "mac-app-store" | "galaxy-store" | "app-gallery";
 export type AppStoreBadgeSize = "md" | "lg";
@@ -45,7 +46,7 @@ export function AppStoreBadge({
 	...rest
 }: AppStoreBadgeProps) {
 	return (
-		<a
+		<Link
 			{...rest}
 			href={href}
 			aria-label={label ?? STORE_NAMES[store]}
@@ -56,6 +57,6 @@ export function AppStoreBadge({
 			)}
 		>
 			{logo}
-		</a>
+		</Link>
 	);
 }

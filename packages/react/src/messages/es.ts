@@ -2,13 +2,14 @@
 // its own through `labels`, and `RegulaMessages` swaps them for a whole app.
 import { formatNumber } from "../internal/format.js";
 import { plural } from "../internal/plural.js";
+import { opensInNewTab } from "./new-tab.js";
 
 const LOCALE = "es-ES";
 
 /** Counts that used to arrive already formatted as text ("1.284") still work: only the digits are read. */
 const toCount = (n: number | string) => (typeof n === "number" ? n : Number(n.replace(/\D/g, "")));
 
-interface CreditCardSummary {
+export interface CreditCardSummary {
 	/** Name on the card, if it is text. */
 	company?: string;
 	/** Last four digits. */
@@ -58,6 +59,7 @@ export const es = {
 	toasts: "Avisos",
 	yourEmail: "Tu correo",
 	subscribe: "Suscribirme",
+	opensInNewTab,
 	subscribed: "Gracias por suscribirte.",
 	subscribeFailed: "No se ha podido enviar. Prueba otra vez.",
 	moreOptions: "Más opciones",

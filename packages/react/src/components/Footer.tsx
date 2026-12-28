@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { Link } from "../internal/link.js";
 
 export type FooterType =
 	| "large-01"
@@ -33,12 +34,15 @@ export type FooterLink = {
 	| {
 			/** Where the link goes. */
 			href: string;
+			/** `_blank` opens the link in another tab, and a screen reader says so. */
+			target?: string;
 			onClick?: never;
 	  }
 	| {
 			/** In place of `href`, for what opens here, such as the cookie settings: it is a button that looks like a link. */
 			onClick: () => void;
 			href?: never;
+			target?: never;
 	  }
 );
 
@@ -149,7 +153,13 @@ const LAYOUT: Record<Exclude<FooterType, `small-${string}`>, Layout> = {
 };
 
 /** A link, or the button that looks like it. */
-function Action({ link: { label, href, onClick }, className }: { link: FooterLink; className: string }) {
+function Action({
+	link: { label, href, target, onClick },
+	className,
+}: {
+	link: FooterLink;
+	className: string;
+}) {
 	return href === undefined ? (
 		<button
 			type="button"
@@ -159,9 +169,9 @@ function Action({ link: { label, href, onClick }, className }: { link: FooterLin
 			{label}
 		</button>
 	) : (
-		<a href={href} className={cx("no-underline", className)}>
+		<Link href={href} target={target} className={cx("no-underline", className)}>
 			{label}
-		</a>
+		</Link>
 	);
 }
 

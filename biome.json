@@ -139,6 +139,16 @@
 					}
 				}
 			}
+		},
+		{
+			"includes": ["packages/react/**"],
+			"linter": {
+				"rules": {
+					"performance": {
+						"noImgElement": "off"
+					}
+				}
+			}
 		}
 	]
 }
