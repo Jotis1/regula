@@ -14,13 +14,43 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Iconos", props: ["iconLeading", "iconTrailing", "iconOnly"] },
 		{ name: "Estado", props: ["destructive", "loading", "disabled"] },
 	],
-	Input: [
-		{ name: "Lo esencial", props: ["label", "type", "size"] },
+	Textarea: [
+		{ name: "Lo esencial", props: ["label", "placeholder", "size", "rows"] },
 		AYUDA_Y_VALIDACION,
-		{ name: "Iconos y añadidos", props: ["icon", "prefix", "trailingButton"] },
+		{ name: "Etiquetas y estado", props: ["defaultTags", "tagPlacement", "disabled"] },
+	],
+	TagInput: [
+		{ name: "Lo esencial", props: ["label", "placeholder", "placement", "size", "multiline"] },
+		AYUDA_Y_VALIDACION,
+		{ name: "Estado", props: ["disabled"] },
+	],
+	RadioGroup: [
+		{ name: "Lo esencial", props: ["label", "options", "appearance", "indicator", "size"] },
+		{ name: "Ayuda y estado", props: ["hint", "error", "required", "disabled"] },
+	],
+	VerificationCodeInput: [
+		{ name: "Lo esencial", props: ["label", "digits", "size"] },
+		{ name: "Ayuda y estado", props: ["hint", "error", "required", "disabled"] },
+	],
+	DatePicker: [
+		{ name: "Lo esencial", props: ["label", "placeholder", "size", "range", "inline", "presentation"] },
+		{ name: "Fechas y horas", props: ["time", "times", "presets", "min"] },
+		{ name: "Ayuda y estado", props: ["hint", "error", "required", "disabled"] },
+	],
+	ColorPicker: [
+		{ name: "Lo esencial", props: ["type", "swatches", "swatchesLabel"] },
+		{ name: "Según el tipo", props: ["tabs", "defaultModel", "defaultAlpha", "defaultGradientKind"] },
+	],
+	Input: [
+		{ name: "Lo esencial", props: ["label", "type", "size", "placeholder", "disabled"] },
+		AYUDA_Y_VALIDACION,
+		{
+			name: "Iconos y añadidos",
+			props: ["icon", "trailing", "prefix", "leadingSelect", "trailingSelect", "trailingButton"],
+		},
 		{
 			name: "Solo con algunos tipos",
-			props: ["revealable", "chooseFileLabel", "noFileLabel", "pickerLabel"],
+			props: ["revealable", "chooseFileLabel", "noFileLabel", "cardLogos"],
 		},
 	],
 	Table: [
@@ -29,39 +59,29 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Selección y filas", props: ["selection", "striped"] },
 	],
 	NumberInput: [
-		{ name: "Lo esencial", props: ["label", "placeholder", "size", "orientation"] },
-		{ name: "Rango", props: ["min", "max", "step"] },
+		{ name: "Lo esencial", props: ["label", "size", "orientation"] },
+		{ name: "Valor", props: ["min", "max", "step", "formatOptions"] },
 		AYUDA_Y_VALIDACION,
 		{ name: "Estado", props: ["disabled"] },
-		{ name: "Textos de los botones", props: ["decrementLabel", "incrementLabel"] },
 	],
 	Select: [
-		{ name: "Lo esencial", props: ["label", "placeholder", "options", "size", "type"] },
-		{ name: "Búsqueda", props: ["searchable", "emptyLabel"] },
+		{ name: "Lo esencial", props: ["label", "placeholder", "options", "size", "type", "searchable"] },
 		AYUDA_Y_VALIDACION,
 		{ name: "Icono y estado", props: ["icon", "disabled"] },
 	],
 	Autocomplete: [
 		{ name: "Lo esencial", props: ["label", "type", "placeholder", "size"] },
 		AYUDA_Y_VALIDACION,
-		{ name: "Sugerencias", props: ["filter", "loading"] },
+		{ name: "Sugerencias", props: ["options", "filter", "loading"] },
 		{ name: "Icono y estado", props: ["icon", "disabled"] },
 	],
 	MultiSelect: [
-		{ name: "Lo esencial", props: ["label", "placeholder", "display", "size"] },
+		{
+			name: "Lo esencial",
+			props: ["label", "options", "defaultValue", "placeholder", "display", "size"],
+		},
 		AYUDA_Y_VALIDACION,
 		{ name: "Estado", props: ["disabled"] },
-		{
-			name: "Textos de la lista",
-			props: [
-				"searchLabel",
-				"emptyTitle",
-				"emptyDescription",
-				"clearSearchLabel",
-				"resetLabel",
-				"selectAllLabel",
-			],
-		},
 	],
 	InlineCTA: [
 		{ name: "Lo esencial", props: ["type", "title", "description", "actions"] },

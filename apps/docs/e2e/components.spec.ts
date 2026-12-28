@@ -63,7 +63,7 @@ test("los ejemplos vivos no heredan los estilos del texto largo (tablas, listas,
 	await shortcuts.scrollIntoViewIfNeeded();
 	await islandReady(islandOf(shortcuts));
 	await shortcuts.click();
-	await page.getByRole("option", { name: "Rango", exact: true }).click();
+	await page.getByRole("option", { name: "Rango con accesos rápidos", exact: true }).click();
 	const grid = page.locator("[data-playground-preview] table").first();
 	await grid.scrollIntoViewIfNeeded();
 	const css = await grid.evaluate((t) => {

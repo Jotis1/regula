@@ -61,7 +61,7 @@ test("the ends of the line are min and max, and a click near it moves the handle
 	await hydrated(page.locator("astro-island", { has: page.locator("[data-playground]") }).first());
 	const line = async () => {
 		const b = await canvas
-			.getByRole("group", { name: "Volumen" })
+			.getByRole("group", { name: /Volumen|Precio/ })
 			.locator(".bg-quaternary")
 			.boundingBox();
 		if (!b) throw new Error("not visible");
