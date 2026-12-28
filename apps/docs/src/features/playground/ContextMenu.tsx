@@ -4,7 +4,11 @@ import { ContextMenu, type ContextMenuProps } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";
 
 export function Component(props: ContextMenuProps) {
-	return <ContextMenu defaultOpen {...props} />;
+	return (
+		<div className="mx-auto h-full max-w-80">
+			<ContextMenu defaultOpen {...props} />
+		</div>
+	);
 }
 
 export const tweaks: Record<string, Tweak> = {
