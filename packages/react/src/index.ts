@@ -582,6 +582,7 @@ export {
 	type NavMenuSectionProps,
 } from "./internal/nav-menu.js";
 export type { StreamPlatform } from "./internal/platform.js";
+export { revealOnScrollUp } from "./internal/reveal-on-scroll-up.js";
 export { sevenTvEmotes } from "./internal/seven-tv.js";
 export type {
 	StreamAlertSize,

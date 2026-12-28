@@ -8,6 +8,7 @@ import { Floating } from "../internal/floating.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
 import { MobileMenu } from "../internal/mobile-menu.js";
 import { activeAt, type NavRow, Rows } from "../internal/nav-rows.js";
+import { revealOnScrollUp as startReveal } from "../internal/reveal-on-scroll-up.js";
 import { Badge } from "./Badge.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -133,6 +134,12 @@ export interface HeaderNavProps {
 	fullWidth?: boolean;
 	/** La cabecera flota en una caja con borde y sombra, separada de los bordes de la página. */
 	floating?: boolean;
+	/**
+	 * Al bajar por la página se esconde y, al subir un poco, vuelve. Mientras está a la vista, su alto va en la variable de
+	 * CSS `--header-nav-height` de `<html>`, para que lo que se pega arriba le haga sitio. Es para la cabecera de la página:
+	 * una sola, y que ningún contenedor suyo se desplace.
+	 */
+	revealOnScrollUp?: boolean;
 	/**
 	 * Dónde se abren los elementos con `panel`: `dropdown` bajo su botón - `full-width` a todo el ancho de la cabecera.
 	 * @default "dropdown"
@@ -426,6 +433,7 @@ export function HeaderNav({
 	mobileBar,
 	fullWidth,
 	floating,
+	revealOnScrollUp,
 	menu = "dropdown",
 	previewItem,
 	labels,
@@ -435,6 +443,10 @@ export function HeaderNav({
 	const wrap = floating ? WRAP_FLOATING : fullWidth ? WRAP_FULL : WRAP;
 	const headerRef = useRef<HTMLElement>(null);
 	const place = { menu, headerRef, previewItem };
+	useEffect(
+		() => (revealOnScrollUp && headerRef.current ? startReveal(headerRef.current) : undefined),
+		[revealOnScrollUp],
+	);
 	const l: HeaderNavLabels = {
 		nav: labels?.nav ?? m.mainNav,
 		subnav: labels?.subnav ?? m.subsections,
