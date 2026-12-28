@@ -1,6 +1,7 @@
 import { ArrowRight } from "@untitledui/icons";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { Link } from "../internal/link.js";
 import { isText } from "../internal/removable.js";
 
 export type BadgeGroupColor = "gray" | "brand" | "error" | "warning" | "success";
@@ -179,9 +180,9 @@ export function BadgeGroup({
 
 	if (rest.href !== undefined)
 		return (
-			<a {...(rest as AsLink)} className={classes}>
+			<Link {...(rest as AsLink)} className={classes}>
 				{content}
-			</a>
+			</Link>
 		);
 	if (rest.onClick !== undefined)
 		return (

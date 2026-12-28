@@ -2,6 +2,7 @@ import { ArrowUpRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { initialsOf } from "../internal/initials.js";
+import { Link } from "../internal/link.js";
 import { PHOTO_FILL } from "../internal/photo.js";
 import { Avatar } from "./Avatar.js";
 
@@ -34,6 +35,8 @@ export interface TeamMemberCardProps {
 	socials?: ReactNode;
 	/** Con él, el nombre es un enlace (y la flecha del panel de cristal). */
 	href?: string;
+	/** `_blank` opens the link in another tab, and a screen reader says so. */
+	target?: string;
 	/** Los siete tipos del Figma. @default "simple-left" */
 	type?: TeamMemberCardType;
 	/** Extra classes, merged with the component's own. */
@@ -53,6 +56,7 @@ export function TeamMemberCard({
 	image,
 	socials,
 	href,
+	target,
 	type = "simple-left",
 	className,
 }: TeamMemberCardProps) {
@@ -69,9 +73,9 @@ export function TeamMemberCard({
 			)}
 		>
 			{href ? (
-				<a href={href} className="text-inherit no-underline hover:underline">
+				<Link href={href} target={target} className="text-inherit no-underline hover:underline">
 					{name}
-				</a>
+				</Link>
 			) : (
 				name
 			)}

@@ -1,12 +1,15 @@
 import { ArrowUpRight, Clock, CurrencyDollarCircle, MarkerPin01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { Link } from "../internal/link.js";
 import { es } from "../messages/es.js";
 import { Badge, type BadgeColor } from "./Badge.js";
 
 export interface JobPostCardProps {
 	/** La oferta. El título es el enlace y toda la tarjeta responde al clic. */
 	href: string;
+	/** `_blank` opens the link in another tab, and a screen reader says so. */
+	target?: string;
 	/** The job title. */
 	title: ReactNode;
 	/**
@@ -44,6 +47,7 @@ export interface JobPostCardProps {
  */
 export function JobPostCard({
 	href,
+	target,
 	title,
 	headingLevel = 3,
 	description,
@@ -104,12 +108,13 @@ export function JobPostCard({
 					) : null}
 					<div className="flex flex-wrap items-center gap-2 @max-md:flex-col @max-md:items-start">
 						<Heading className="m-0 max-w-full text-md font-semibold text-primary text-balance">
-							<a
+							<Link
 								href={href}
+								target={target}
 								className="text-inherit no-underline after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:shadow-focus-ring"
 							>
 								{title}
-							</a>
+							</Link>
 						</Heading>
 						<span className="flex flex-wrap gap-2">
 							{type === "card-02" ? <span className="@md:hidden">{place}</span> : null}

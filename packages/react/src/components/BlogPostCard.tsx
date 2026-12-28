@@ -2,6 +2,7 @@ import { ArrowUpRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { initialsOf } from "../internal/initials.js";
+import { Link } from "../internal/link.js";
 import { PHOTO_FILL } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { Avatar } from "./Avatar.js";
@@ -14,6 +15,8 @@ export type BlogPostCardType =
 export interface BlogPostCardProps {
 	/** La entrada. El título es el enlace y toda la tarjeta responde al clic. */
 	href: string;
+	/** `_blank` opens the link in another tab, and a screen reader says so. */
+	target?: string;
 	/** The post title. */
 	title: ReactNode;
 	/**
@@ -62,6 +65,7 @@ export interface BlogPostCardProps {
  */
 export function BlogPostCard({
 	href,
+	target,
 	title,
 	headingLevel = 3,
 	description,
@@ -155,12 +159,13 @@ export function BlogPostCard({
 						{eyebrow}
 						<div className="flex flex-col gap-1">
 							<Heading className="m-0 flex items-start justify-between gap-4 text-lg font-semibold text-primary text-balance">
-								<a
+								<Link
 									href={href}
+									target={target}
 									className="min-w-0 text-inherit no-underline after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:shadow-focus-ring"
 								>
 									{title}
-								</a>
+								</Link>
 								{variant === "04" ? null : (
 									<span
 										aria-hidden="true"

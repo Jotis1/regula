@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { Link } from "../internal/link.js";
 
 export interface LinkCardProps {
 	/** A dónde lleva la card entera. */
 	href: string;
+	/** `_blank` opens the link in another tab, and a screen reader says so. */
+	target?: string;
 	/** El nombre, en la primera línea del enlace. */
 	title: ReactNode;
 	/** Una línea de apoyo bajo el título, en `text-tertiary`. Forma parte del nombre accesible del enlace. */
@@ -32,7 +35,15 @@ const LINK =
  * Card cuyo enlace cubre toda su superficie. La muestra de arriba no es interactiva y queda fuera del enlace (HTML
  * válido, sin nada interactivo dentro de un enlace); el foco y el ratón marcan la card entera.
  */
-export function LinkCard({ href, title, description, preview, as: Root = "div", className }: LinkCardProps) {
+export function LinkCard({
+	href,
+	target,
+	title,
+	description,
+	preview,
+	as: Root = "div",
+	className,
+}: LinkCardProps) {
 	return (
 		<Root className={cx(CARD, className)}>
 			{preview ? (
@@ -40,10 +51,10 @@ export function LinkCard({ href, title, description, preview, as: Root = "div", 
 					{preview}
 				</div>
 			) : null}
-			<a href={href} className={LINK}>
+			<Link href={href} target={target} className={LINK}>
 				<span className="text-md font-semibold group-hover:underline">{title}</span>
 				{description ? <span className="text-sm text-tertiary">{description}</span> : null}
-			</a>
+			</Link>
 		</Root>
 	);
 }

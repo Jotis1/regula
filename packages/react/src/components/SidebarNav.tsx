@@ -40,6 +40,8 @@ export interface SidebarNavItem {
 	label: ReactNode;
 	/** Where the item goes. Without it, the item only groups its children. */
 	href?: string;
+	/** `_blank` opens the link in another tab, and a screen reader says so. */
+	target?: string;
 	/** Página actual: fondo `bg-secondary_hover` y `aria-current="page"`. */
 	active?: boolean;
 	/** Contador o aviso a la derecha, en un `Badge` gris. */

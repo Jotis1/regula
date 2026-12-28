@@ -38,6 +38,8 @@ export interface DropdownAction {
 	disabled?: boolean;
 	/** Where the action goes: it becomes a link. `onSelect` is called too. Not used in a menu with `selectedValue`. */
 	href?: string;
+	/** `_blank` opens the link in another tab, and a screen reader says so. */
+	target?: string;
 	/** Called when the action is chosen. */
 	onSelect?: () => void;
 	/**
@@ -261,6 +263,7 @@ export function Dropdown({
 			textValue={item.textValue ?? (typeof item.label === "string" ? item.label : undefined)}
 			isDisabled={item.disabled}
 			href={choosing ? undefined : item.href}
+			target={item.target}
 			onAction={() => item.onSelect?.()}
 			className={cx(
 				menuItemClasses(item.danger),
@@ -280,7 +283,16 @@ export function Dropdown({
 							item.icon
 						)
 					}
-					label={item.label}
+					label={
+						item.href && item.target === "_blank" && !choosing ? (
+							<>
+								{item.label}
+								<span className="sr-only"> {m.opensInNewTab}</span>
+							</>
+						) : (
+							item.label
+						)
+					}
 					shortcut={item.shortcut}
 					checked={choosing && isSelected}
 				/>

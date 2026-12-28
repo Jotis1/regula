@@ -6,6 +6,7 @@ import { Button as AriaButton, Dialog, DialogTrigger } from "react-aria-componen
 import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
+import { Link } from "../internal/link.js";
 import { MobileMenu } from "../internal/mobile-menu.js";
 import { activeAt, type NavRow, Rows } from "../internal/nav-rows.js";
 import { revealOnScrollUp as startReveal } from "../internal/reveal-on-scroll-up.js";
@@ -55,6 +56,8 @@ export type HeaderNavItem = HeaderNavItemBase &
 		| {
 				/** Where the link goes. A section with `children` can do without it: on a wide screen it goes to its first page. */
 				href?: string;
+				/** `_blank` opens the link in another tab, and a screen reader says so. */
+				target?: string;
 				/**
 				 * Subsecciones. En `dual-tier`, `tabs` y `centered`, las de la sección actual van en una segunda fila; en el menú
 				 * móvil, la sección se despliega. Ahí una subsección puede llevar las suyas: hasta tres niveles.
@@ -66,6 +69,7 @@ export type HeaderNavItem = HeaderNavItemBase &
 				/** Un menú grande: el elemento es un botón que lo abre, en vez de un enlace. */
 				panel: HeaderNavPanel;
 				href?: undefined;
+				target?: undefined;
 				children?: undefined;
 		  }
 	);
@@ -346,13 +350,14 @@ function NavLinks({
 						{item.panel ? (
 							<PanelItem item={item} panel={item.panel} linkClass={linkClass} {...place} />
 						) : (
-							<a
+							<Link
 								href={hrefOf(item)}
+								target={item.target}
 								aria-current={item.current ? "page" : undefined}
 								className={linkClass}
 							>
 								<ItemContent item={item} />
-							</a>
+							</Link>
 						)}
 					</li>
 				))}
@@ -393,7 +398,7 @@ function MobilePanel({ panel, label }: { panel: HeaderNavPanel; label: ReactNode
  * inside goes to it, it is added the first.
  */
 function rowOf(item: HeaderNavItem, goTo: (name: string) => string, level = 1): NavRow {
-	const { label, icon, badge, href, current } = item;
+	const { label, icon, badge, href, target, current } = item;
 	if (item.panel)
 		return {
 			label,
@@ -402,7 +407,7 @@ function rowOf(item: HeaderNavItem, goTo: (name: string) => string, level = 1): 
 			defaultOpen: false,
 			content: <MobilePanel panel={item.panel} label={label} />,
 		};
-	if (!item.children?.length) return { label, icon, badge, href, active: current };
+	if (!item.children?.length) return { label, icon, badge, href, target, active: current };
 	if (level > 2 && typeof process !== "undefined" && process.env.NODE_ENV !== "production")
 		console.warn("[regula] HeaderNav: the mobile menu has three levels at most.");
 	const children = item.children.map((child) => rowOf(child, goTo, level + 1));
@@ -411,7 +416,12 @@ function rowOf(item: HeaderNavItem, goTo: (name: string) => string, level = 1): 
 	const own = href ? children.find((child) => child.href === href) : undefined;
 	if (own) own.active ||= here;
 	else if (href)
-		children.unshift({ label: typeof label === "string" ? goTo(label) : label, href, active: here });
+		children.unshift({
+			label: typeof label === "string" ? goTo(label) : label,
+			href,
+			target,
+			active: here,
+		});
 	return { label, icon, badge, children, defaultOpen: current || undefined };
 }
 

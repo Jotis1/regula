@@ -58,6 +58,7 @@ export const es = {
 	toasts: "Avisos",
 	yourEmail: "Tu correo",
 	subscribe: "Suscribirme",
+	opensInNewTab: "(se abre en otra pestaña)",
 	subscribed: "Gracias por suscribirte.",
 	subscribeFailed: "No se ha podido enviar. Prueba otra vez.",
 	moreOptions: "Más opciones",

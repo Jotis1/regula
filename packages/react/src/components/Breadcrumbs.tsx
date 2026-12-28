@@ -2,6 +2,7 @@ import { ChevronRight, SlashDivider } from "@untitledui/icons";
 import { Fragment, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
+import { Link } from "../internal/link.js";
 import { es } from "../messages/es.js";
 
 /** A step of the path, from the first to the page you are on. */
@@ -103,14 +104,14 @@ export function Breadcrumbs({
 						);
 					} else if (item.href) {
 						node = (
-							<a
+							<Link
 								href={item.href}
 								aria-current={last ? "page" : undefined}
 								className={cx(sameText, LINK)}
 							>
 								{item.avatar}
 								{content}
-							</a>
+							</Link>
 						);
 					} else {
 						node = (

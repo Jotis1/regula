@@ -9,6 +9,7 @@ import type { SidebarNavItem } from "../components/SidebarNav.js";
 import { Tooltip } from "../components/Tooltip.js";
 import { cx } from "./cx.js";
 import { DynIcon, iconSlot } from "./icon.js";
+import { Link } from "./link.js";
 import { FOLD, FOLD_INNER, FOLD_INNER_OPEN, FOLD_OPEN, folded } from "./motion.js";
 
 export const ITEM =
@@ -106,13 +107,14 @@ export function RowContent({
 export function Row({ item, slim }: { item: Leaf; slim?: boolean }) {
 	const content = <RowContent item={item} slim={slim} />;
 	const row = item.href ? (
-		<a
+		<Link
 			href={item.href}
+			target={item.target}
 			aria-current={item.active ? "page" : undefined}
 			className={cx(ITEM, LINK, slim && SLIM_ITEM)}
 		>
 			{content}
-		</a>
+		</Link>
 	) : (
 		<span
 			aria-current={item.active ? "page" : undefined}

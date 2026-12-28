@@ -576,6 +576,7 @@ export {
 } from "./internal/format.js";
 // Las props de icono aceptan un componente (`Plus` de `@untitledui/icons`) o un nodo
 export type { IconComponent, IconComponentProps, IconProp } from "./internal/icon.js";
+export type { LinkComponent } from "./internal/link.js";
 export {
 	NavMenu,
 	type NavMenuCardProps,

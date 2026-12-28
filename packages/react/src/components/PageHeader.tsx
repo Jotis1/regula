@@ -2,6 +2,7 @@ import { ArrowLeft } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { Line } from "../internal/line.js";
+import { Link } from "../internal/link.js";
 import { es } from "../messages/es.js";
 import { type BreadcrumbItem, Breadcrumbs } from "./Breadcrumbs.js";
 
@@ -105,7 +106,7 @@ function TypedPageHeader({
 		</div>
 	) : null;
 	const backLink = back ? (
-		<a
+		<Link
 			href={back.href}
 			className={cx(
 				"inline-flex w-fit items-center gap-1 rounded-sm text-sm font-semibold text-tertiary no-underline hover:text-tertiary_hover focus-visible:shadow-focus-ring focus-visible:outline-none @md:hidden [&_svg]:text-fg-quaternary",
@@ -114,7 +115,7 @@ function TypedPageHeader({
 		>
 			<ArrowLeft size={16} />
 			{back.label ?? es.back}
-		</a>
+		</Link>
 	) : null;
 	const avatarNode = avatar ? (
 		<div
