@@ -4,7 +4,7 @@
 El área de tipografía SHALL fijar, con nivel DEBERÍA y para todos los proyectos, una norma `TYP-008` con un orden:
 - el texto pasa a otra línea, entre palabras;
 - una palabra que no cabe sola se parte con guion;
-- si tampoco cabe, o el diseño deja una sola línea, se corta con «…» y se puede leer entero en otro sitio, también con teclado y en un móvil.
+- si tampoco cabe, o solo hay sitio para una línea, se corta con «…», nunca en seco, y se puede leer entero en otro sitio, también con teclado y en un móvil.
 
 Cifras, correos, enlaces y código SHALL NOT llevar guion.
 

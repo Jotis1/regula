@@ -8,7 +8,7 @@
 | 2 | La palabra que no cabe se parte con guion | `hyphens-auto`, con el idioma en `lang` (`LOC-001`), y `wrap-break-word` por si el navegador no sabe partirla |
 | 3 | Se corta con «…» | `line-clamp-2` o `truncate`, y el texto entero en otro sitio |
 
-**D2. Donde el diseño deja una sola línea, se empieza por el paso 3.** Una celda de tabla o una pestaña no pueden crecer. Lo que no cambia es que el texto entero se pueda leer.
+**D2. Un texto nunca se corta en seco.** Donde solo cabe una línea, como en una celda de tabla, se corta con «…», y entero se puede leer en otro sitio. La norma no baja el listón por lo que ya hay: el componente que no la cumpla se arregla.
 
 **D3. El texto entero se lee sin ratón.** Vale el detalle que se abre al pulsar, una burbuja que también sale con el teclado y con el dedo, o el título de la página a la que lleva. No vale solo el atributo `title`: no sale en un móvil.
 
