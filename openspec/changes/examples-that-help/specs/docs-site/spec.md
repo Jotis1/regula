@@ -74,6 +74,21 @@ El ejemplo interactivo SHALL poder ocupar toda la ventana, con sus controles y l
 - **WHEN** se cambia una prop, se pulsa «Ampliar» y después Escape
 - **THEN** el ejemplo ocupa la ventana y vuelve a su sitio sin perder el cambio
 
+#### Scenario: Con animación
+- **WHEN** se pulsa «Ampliar»
+- **THEN** el ejemplo crece desde su sitio en 300 ms como mucho, y con movimiento reducido cambia al momento
+
 #### Scenario: Menú abierto
 - **WHEN** en el ejemplo de `HeaderNav` se abre un menú grande
 - **THEN** se ve entero, sin que el borde del lienzo lo corte
+
+### Requirement: Aviso de que el ejemplo se ve encogido
+Cuando un componente se pinta por debajo de su tamaño real, el ejemplo interactivo SHALL avisarlo junto al lienzo, con el porcentaje al que se ve y una acción para ampliarlo. Sin encoger MUST NOT haber aviso.
+
+#### Scenario: Cabecera encogida
+- **WHEN** se abre el ejemplo de `HeaderNav` en escritorio y su lienzo mide menos que su ancho real
+- **THEN** un aviso dice a qué porcentaje se ve y ofrece ampliarlo
+
+#### Scenario: A su tamaño
+- **WHEN** se abre el ejemplo de `Badge`, o se elige la versión de móvil de `HeaderNav` y cabe entera
+- **THEN** no hay aviso

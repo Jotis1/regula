@@ -22,6 +22,10 @@ Se marca a mano qué componentes son anchos, en su punto de partida. En los dem�
 
 «Ampliar» no usa la pantalla completa del navegador: los menús y los avisos se pintan fuera del ejemplo y ahí no se verían. El ejemplo ocupa la ventana, Escape lo cierra y el foco vuelve al botón.
 
+La animación lleva el ejemplo desde su sitio hasta la ventana, y al cerrar, de vuelta. Sigue `STA-003`: como mucho 300 ms, se puede interrumpir y, con movimiento reducido, no hay.
+
+El aviso sale solo si el componente se pinta por debajo de su tamaño real, también dentro de la vista ampliada si la ventana es más estrecha que él. Va junto al lienzo, no encima, para no tapar el componente.
+
 ## Reparto
 
 Primero el lienzo, las reglas y los tests. Después, los 145 componentes por grupos, cada uno en su propio archivo de datos, para poder hacerlos a la vez.

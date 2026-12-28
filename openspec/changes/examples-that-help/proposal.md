@@ -24,7 +24,8 @@ Los controles de cada ejemplo salen solos de las props del componente, y los ata
 **Lienzo**
 - Los componentes de página, como `HeaderNav`, `Footer`, `Table` o `CalendarView`, tienen el lienzo a todo el ancho, con los controles debajo.
 - Ahí se elige entre escritorio y móvil. El de escritorio se pinta a su ancho real y se encoge para caber.
-- «Ampliar» abre cualquier ejemplo a pantalla completa, con sus controles.
+- «Ampliar» abre cualquier ejemplo a toda la ventana, con sus controles y una animación corta.
+- Cuando el componente se ve encogido, un aviso dice a qué porcentaje está y ofrece ampliarlo, para que nadie crea que es así de pequeño.
 - Lo que se abre, como un menú, se ve entero.
 
 ## Capabilities
