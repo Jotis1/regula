@@ -313,6 +313,7 @@ export function SubscribeCardExample() {
 	return (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-8">
 			<SubscribeCard
+				onSubscribe={() => new Promise((sent) => setTimeout(sent, 1000))}
 				description="Sin spam. Solo novedades, consejos y entrevistas, una vez a la semana."
 				privacy={privacidad}
 			/>
@@ -381,6 +382,26 @@ export function PricingCardExample() {
 					</figure>
 				))}
 			</div>
+			<figure className="m-0 flex flex-col gap-3">
+				<figcaption className="text-sm font-medium text-tertiary">
+					En fila, con los botones a la misma altura
+				</figcaption>
+				<div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-8">
+					{[
+						{ name: "Gratis", price: "0 €", features: PLAN.features.slice(0, 1) },
+						{ name: "Básico", price: "10 €", features: PLAN.features },
+						{ name: "Equipo", price: "25 €", features: PLAN.features.slice(0, 3) },
+					].map((plan) => (
+						<PricingCard
+							key={plan.name}
+							type="primary-simple"
+							period="al mes"
+							{...plan}
+							actions={botones(false)}
+						/>
+					))}
+				</div>
+			</figure>
 			<figure className="m-0 flex flex-col gap-3">
 				<figcaption className="text-sm font-medium text-tertiary">dual-check-items</figcaption>
 				<PricingCard
