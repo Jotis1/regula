@@ -70,8 +70,8 @@ export const GRUPOS: Record<string, Group[]> = {
 	],
 	Table: [
 		{ name: "Lo esencial", props: ["title", "count", "description", "size"] },
-		{ name: "Columnas y orden", props: ["columns", "defaultSort"] },
-		{ name: "Selección y filas", props: ["selection", "striped"] },
+		{ name: "Columnas y filas", props: ["columns", "defaultSort", "rows", "selection", "striped"] },
+		{ name: "Acciones, pie y vacío", props: ["actions", "footer", "empty"] },
 	],
 	NumberInput: [
 		{ name: "Lo esencial", props: ["label", "size", "orientation"] },

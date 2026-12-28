@@ -409,13 +409,80 @@ export const navegacion: Record<string, Start> = {
 	},
 	FilterBar: {
 		wide: 1120,
+		// Each type takes some of these, and the rules leave out the rest
 		props: {
-			type: "simple",
-			segments: [
-				{ value: "todo", label: "Todo" },
-				{ value: "gastos", label: "Gastos" },
-			],
+			segments: "Todo, gastos e ingresos",
 			defaultSegment: "todo",
+			search: true,
+			activeFilters: "Dos filtros",
+			dates: "Un periodo",
+			fields: "Categoría y estado",
+			conditions: "Dos condiciones",
+			conditionFields: [
+				{ value: "concepto", label: "Concepto" },
+				{ value: "categoria", label: "Categoría" },
+			],
+			conditionOperators: [
+				{ value: "es", label: "Es" },
+				{ value: "contiene", label: "Contiene" },
+			],
 		},
+		shortcuts: [
+			{ label: "Por fechas", props: { type: "date", extra: "Atajos de fecha", activeFilters: null } },
+		],
+		groups: [
+			{
+				name: "Lo esencial",
+				props: ["type", "activeFilters", "segments", "search", "searchPlaceholder"],
+			},
+			{ name: "Piezas de cada tipo", props: ["dates", "extra", "fields", "conditions"] },
+		],
+		rules: [
+			{ when: { type: true }, disable: ["search"], reason: "Cada tipo ya dice si lleva buscador." },
+			{
+				when: { type: ["simple", "date", "dropdowns", "dropdowns-date", "advanced"] },
+				disable: ["segments", "defaultSegment"],
+				reason: "Este tipo no lleva vistas.",
+			},
+			{
+				when: { type: ["tabs-date", "dropdowns", "dropdowns-date", "advanced"] },
+				disable: ["searchPlaceholder"],
+				reason: "Este tipo no lleva buscador.",
+			},
+			{
+				when: { type: null, search: null },
+				disable: ["searchPlaceholder"],
+				reason: "Es el texto del buscador.",
+			},
+			{
+				when: { type: ["dropdowns", "dropdowns-date", "advanced"] },
+				disable: ["activeFilters"],
+				reason: "Aquí los filtros se ven en sus campos.",
+			},
+			...[null, ["tabs-search", "dropdowns", "advanced"]].map((type) => ({
+				when: { type },
+				disable: ["dates"],
+				reason: "Solo en los tipos con fechas.",
+			})),
+			{
+				when: {
+					type: ["simple", "tabs-search", "tabs-date", "dropdowns", "dropdowns-date", "advanced"],
+				},
+				disable: ["extra"],
+				reason: "Solo sin tipo o con «date».",
+			},
+			...[null, ["simple", "tabs-search", "tabs-date", "date", "advanced"]].map((type) => ({
+				when: { type },
+				disable: ["fields"],
+				reason: "Solo en «dropdowns» y «dropdowns-date».",
+			})),
+			...[null, ["simple", "tabs-search", "tabs-date", "date", "dropdowns", "dropdowns-date"]].map(
+				(type) => ({
+					when: { type },
+					disable: ["conditions", "conditionFields", "conditionOperators"],
+					reason: "Solo en «advanced».",
+				}),
+			),
+		],
 	},
 };

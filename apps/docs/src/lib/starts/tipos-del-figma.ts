@@ -155,15 +155,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 			},
 		],
 	},
-	MetricCard: {
-		chart: [
-			{
-				label: "Con gráfica",
-				value: [820, 910, 880, 1100, 960, 1284],
-				code: "[820, 910, 880, 1100, 960, 1284]",
-			},
-		],
-	},
 	Notification: {
 		autoClose: [{ label: "Sin cierre automático", value: false, code: "false" }],
 		avatar: [{ label: "Con avatar", value: { initials: "AD" }, code: '{ initials: "AD" }' }],
@@ -218,27 +209,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 		],
 	},
 	Table: {
-		columns: [
-			{
-				label: "Con orden",
-				value: [
-					{
-						key: "concepto",
-						label: "Concepto",
-						primary: true,
-						sortable: true,
-					},
-					{ key: "fecha", label: "Fecha", sortable: true },
-					{
-						key: "importe",
-						label: "Importe",
-						align: "right",
-						sortable: true,
-					},
-				],
-				code: '[\n\t{\n\t\tkey: "concepto",\n\t\tlabel: "Concepto",\n\t\tprimary: true,\n\t\tsortable: true,\n\t},\n\t{ key: "fecha", label: "Fecha", sortable: true },\n\t{\n\t\tkey: "importe",\n\t\tlabel: "Importe",\n\t\talign: "right",\n\t\tsortable: true,\n\t},\n]',
-			},
-		],
 		defaultSort: [
 			{
 				label: "Con orden",
