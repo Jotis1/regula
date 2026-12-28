@@ -38,6 +38,8 @@ const {
 	noindex = false,
 	sidebar,
 } = Astro.props;
+// Vercel Web Analytics counts the visits, without cookies. Only in production: previews and tests are not visits
+const analytics = process.env.VERCEL_ENV === "production" && !bare;
 // Pagefind indexa solo las páginas con `data-pagefind-body`; sin él, la página queda fuera
 const indexed = noindex ? {} : { "data-pagefind-body": true };
 const current = Astro.url.pathname;
@@ -87,6 +89,7 @@ const ogImageUrl = new URL(ogImage, origin).href;
 				</>
 			)
 		}
+		{analytics && <script is:inline defer src="/_vercel/insights/script.js" />}
 		<slot name="head" />
 	</head>
 	<body class="min-h-screen text-md">

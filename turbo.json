@@ -6,7 +6,7 @@
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
-			"env": ["VERCEL"],
+			"env": ["VERCEL", "VERCEL_ENV"],
 			"outputs": ["dist/**", ".vercel/output/**", ".next/**", "!.next/cache/**"]
 		},
 		"typecheck": {
