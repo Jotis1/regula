@@ -190,8 +190,8 @@ test("los grupos: el primero abierto y el resto plegado, cada uno con cuántas p
 	]);
 	await expect(groups.locator("> summary")).toHaveText([
 		/^Lo esencial.*3 props$/,
-		/^Iconos.*4 props$/,
-		/^Estado.*2 props$/,
+		/^Iconos.*3 props$/,
+		/^Estado.*3 props$/,
 	]);
 	// Con doce controles o menos no hay filtro
 	await expect(pg.getByRole("searchbox", { name: "Filtrar propiedades" })).toHaveCount(0);

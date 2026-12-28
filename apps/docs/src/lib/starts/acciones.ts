@@ -1,5 +1,6 @@
 // Puntos de partida del ejemplo interactivo del grupo «acciones» del catálogo (design D3).
 import type { Start } from "../playground";
+import { TIPOS_DEL_FIGMA } from "./tipos-del-figma";
 
 const DIA_SEMANA_MES = [
 	{ value: "dia", label: "Día" },
@@ -7,21 +8,22 @@ const DIA_SEMANA_MES = [
 	{ value: "mes", label: "Mes" },
 ];
 
+const FORMATO = [
+	{ value: "bold", iconOnly: "Bold01", label: "Negrita" },
+	{ value: "italic", iconOnly: "Italic01", label: "Cursiva" },
+	{ value: "underline", iconOnly: "Underline01", label: "Subrayado" },
+];
+
 export const acciones: Record<string, Start> = {
 	ToggleButton: {
-		props: { iconLeading: "Star01" },
+		// It starts on: `fill` and the background are only seen then
+		props: { iconLeading: "Star01", defaultSelected: true },
 		children: "Favorito",
-		// It is not in the Figma file, so its shortcuts are not in the generated ones
+		tweaks: { label: { kind: "hidden" }, disabled: { kind: "toggle" } },
 		shortcuts: [
-			{ label: "Con texto", props: { iconLeading: "Star01", defaultSelected: true } },
-			{ label: "Solo icono", props: { iconOnly: "Star01", label: "Favorito", defaultSelected: true } },
 			{
-				label: "Barra de herramientas",
-				props: { hierarchy: "tertiary", iconOnly: "Bold01", label: "Negrita", defaultSelected: true },
-			},
-			{
-				label: "Me gusta",
-				props: { fill: "red", iconOnly: "Heart", label: "Me gusta", defaultSelected: true },
+				label: "Negrita en una barra",
+				props: { hierarchy: "tertiary", iconOnly: "Bold01", label: "Negrita" },
 			},
 			{
 				label: "Me gusta con contador",
@@ -31,16 +33,11 @@ export const acciones: Record<string, Start> = {
 					iconLeading: "Heart",
 					label: "Me gusta, 128",
 					children: "128",
-					defaultSelected: true,
 				},
 			},
 			{
-				label: "Favorito",
-				props: { fill: "amber", iconOnly: "Star01", label: "Favorito", defaultSelected: true },
-			},
-			{
-				label: "Guardado",
-				props: { fill: "brand", iconOnly: "Bookmark", label: "Guardar", defaultSelected: true },
+				label: "Guardar para luego",
+				props: { fill: "brand", iconOnly: "Bookmark", label: "Guardar" },
 			},
 		],
 		rules: [
@@ -53,8 +50,19 @@ export const acciones: Record<string, Start> = {
 		],
 	},
 	Button: {
-		shortcuts: [{ label: "Destructivo", props: { hierarchy: "primary", destructive: true } }],
+		shortcuts: [
+			{
+				label: "Confirmar un borrado",
+				props: { children: "Eliminar gasto", destructive: true, iconLeading: "Trash01" },
+			},
+			{ label: "Guardando", props: { children: "Guardando", loading: true } },
+			{
+				label: "Volver atrás",
+				props: { children: "Volver a gastos", hierarchy: "link-gray", iconLeading: "ArrowLeft" },
+			},
+		],
 		children: "Nuevo gasto",
+		tweaks: { label: { kind: "hidden" }, disabled: { kind: "toggle" } },
 		// Los pies son frases de la ficha (content/components/button.md), letra a letra
 		examples: [
 			{
@@ -101,10 +109,48 @@ export const acciones: Record<string, Start> = {
 	},
 	ButtonGroup: {
 		props: { "aria-label": "Vista", defaultValue: "semana", items: DIA_SEMANA_MES },
+		tweaks: {
+			items: {
+				kind: "content",
+				options: [
+					...(TIPOS_DEL_FIGMA.ButtonGroup?.items ?? []),
+					{
+						label: "Formato de texto",
+						value: FORMATO,
+						code: '[\n\t{ value: "bold", iconOnly: Bold01, label: "Negrita" },\n\t{ value: "italic", iconOnly: Italic01, label: "Cursiva" },\n\t{ value: "underline", iconOnly: Underline01, label: "Subrayado" },\n]',
+					},
+				],
+			},
+		},
+		shortcuts: [
+			{
+				label: "Formato de texto",
+				props: {
+					selection: "multiple",
+					items: "Formato de texto",
+					defaultValue: ["bold", "italic"],
+					"aria-label": "Formato",
+				},
+			},
+		],
+		rules: [
+			{
+				when: { selection: "multiple", defaultValue: "semana" },
+				disable: ["defaultValue"],
+				set: { defaultValue: ["semana"] },
+				reason: "Con varias, el valor es una lista.",
+			},
+		],
 	},
 	ButtonUtility: {
 		props: { icon: "Copy01", label: "Copiar" },
+		tweaks: { disabled: { kind: "toggle" } },
 		rules: [
+			{
+				when: { disabled: true },
+				disable: ["tooltip", "tooltipPlacement", "tooltipOpen"],
+				reason: "Deshabilitado no enseña tooltip.",
+			},
 			{
 				when: { tooltip: false },
 				disable: ["tooltipPlacement", "tooltipOpen"],
@@ -113,7 +159,7 @@ export const acciones: Record<string, Start> = {
 		],
 	},
 	CloseButton: {
-		props: {},
+		tweaks: { label: { kind: "hidden" }, disabled: { kind: "toggle" } },
 	},
 	CopyValue: {
 		props: { value: "ES91 2100 0418 4502 0005 1332" },
@@ -128,15 +174,12 @@ export const acciones: Record<string, Start> = {
 	SocialButton: {
 		shortcuts: [
 			{ label: "Google", props: { provider: "google", theme: "color", logo: "Google" } },
-			{ label: "Facebook", props: { provider: "facebook", theme: "color", logo: "Facebook" } },
-			{ label: "Apple", props: { provider: "apple", theme: "color", logo: "Apple" } },
-			{ label: "X", props: { provider: "x", theme: "color", logo: "X" } },
-			{ label: "Figma", props: { provider: "figma", theme: "color", logo: "Figma" } },
-			{ label: "Dribbble", props: { provider: "dribbble", theme: "color", logo: "Dribbble" } },
-			{ label: "De marca", props: { theme: "brand", logo: "Google (gris)" } },
-			{ label: "Gris", props: { theme: "gray", logo: "Google (gris)" } },
+			{ label: "Facebook", props: { provider: "facebook", logo: "Facebook (gris)" } },
+			{ label: "X", props: { provider: "x", logo: "X (gris)" } },
 		],
-		props: { provider: "google", theme: "color", logo: "Google" },
+		// The logo of Apple works in the three themes: it takes the color of the text
+		props: { provider: "apple", logo: "Apple (gris)" },
+		tweaks: { disabled: { kind: "toggle" } },
 		rules: [
 			{
 				when: { iconOnly: true },
@@ -147,15 +190,19 @@ export const acciones: Record<string, Start> = {
 	},
 	SocialButtonGroup: {
 		props: { label: "Entrar con", children: "Google, Facebook y Apple" },
+		tweaks: { label: { kind: "hidden" } },
+		shortcuts: [
+			{ label: "Solo los logos, en fila", props: { layout: "row", children: "Solo los logos" } },
+		],
 	},
 	AppStoreBadge: {
 		shortcuts: [
-			{ label: "App Store", props: { store: "app-store", logo: "App Store" } },
 			{ label: "Google Play", props: { store: "google-play", logo: "Google Play" } },
 			{ label: "Mac App Store", props: { store: "mac-app-store", logo: "Mac App Store" } },
 			{ label: "Galaxy Store", props: { store: "galaxy-store", logo: "Galaxy Store" } },
 			{ label: "AppGallery", props: { store: "app-gallery", logo: "AppGallery" } },
 		],
+		tweaks: { label: { kind: "hidden" } },
 		props: { store: "app-store", href: "https://jotis.me", logo: "App Store" },
 	},
 };

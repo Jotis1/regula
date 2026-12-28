@@ -3,8 +3,10 @@
 import {
 	StoreAppGalleryLogo,
 	StoreAppStoreLogo,
+	StoreAppStoreOutlineLogo,
 	StoreGalaxyStoreLogo,
 	StoreGooglePlayLogo,
+	StoreGooglePlayOutlineLogo,
 	StoreMacAppStoreLogo,
 } from "@jotis-me/assets/logos";
 import type { ReactNode } from "react";
@@ -14,7 +16,9 @@ export { AppStoreBadge as Component } from "@jotis-me/react";
 
 const LOGOS: [string, ReactNode, string][] = [
 	["App Store", <StoreAppStoreLogo key="a" />, "StoreAppStoreLogo"],
+	["App Store (contorno)", <StoreAppStoreOutlineLogo key="ao" />, "StoreAppStoreOutlineLogo"],
 	["Google Play", <StoreGooglePlayLogo key="g" />, "StoreGooglePlayLogo"],
+	["Google Play (contorno)", <StoreGooglePlayOutlineLogo key="go" />, "StoreGooglePlayOutlineLogo"],
 	["Mac App Store", <StoreMacAppStoreLogo key="m" />, "StoreMacAppStoreLogo"],
 	["Galaxy Store", <StoreGalaxyStoreLogo key="x" />, "StoreGalaxyStoreLogo"],
 	["AppGallery", <StoreAppGalleryLogo key="h" />, "StoreAppGalleryLogo"],

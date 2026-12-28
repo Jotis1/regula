@@ -54,17 +54,17 @@ const button = () => playgroundOf("Button", rowsOf("Button"), { interactive: fal
 describe("playground", () => {
 	it("Button: selectores de hierarchy y size, interruptores de destructive y loading, y selectores de icono", () => {
 		const pg = button();
-		// El texto entre las etiquetas y `label` (el nombre del botón de solo icono) son campos de texto
+		// El texto entre las etiquetas es un campo de texto, y `disabled`, un atributo nativo con interruptor
 		expect(pg?.controls.map((c) => `${c.kind}:${c.prop}`)).toEqual([
 			"text:children",
 			"icon:iconLeading",
 			"icon:iconTrailing",
 			"icon:iconOnly",
-			"text:label",
 			"choice:hierarchy",
 			"choice:size",
 			"toggle:destructive",
 			"toggle:loading",
+			"toggle:disabled",
 		]);
 		expect(pg?.controls.find((c) => c.prop === "hierarchy")).toMatchObject({
 			values: ["primary", "secondary", "tertiary", "link-color", "link-gray"],

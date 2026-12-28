@@ -85,8 +85,8 @@ describe("grupos del inspector", () => {
 		}
 		expect(groupsOf(await playgroundFor("Button")).map((g) => g.controls.map((c) => c.prop))).toEqual([
 			["children", "hierarchy", "size"],
-			["iconLeading", "iconTrailing", "iconOnly", "label"],
-			["destructive", "loading"],
+			["iconLeading", "iconTrailing", "iconOnly"],
+			["destructive", "loading", "disabled"],
 		]);
 	});
 

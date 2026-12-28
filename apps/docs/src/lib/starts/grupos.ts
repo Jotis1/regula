@@ -11,8 +11,8 @@ const AYUDA_Y_VALIDACION: Group = {
 export const GRUPOS: Record<string, Group[]> = {
 	Button: [
 		{ name: "Lo esencial", props: ["children", "hierarchy", "size"] },
-		{ name: "Iconos", props: ["iconLeading", "iconTrailing", "iconOnly", "label"] },
-		{ name: "Estado", props: ["destructive", "loading"] },
+		{ name: "Iconos", props: ["iconLeading", "iconTrailing", "iconOnly"] },
+		{ name: "Estado", props: ["destructive", "loading", "disabled"] },
 	],
 	Input: [
 		{ name: "Lo esencial", props: ["label", "type", "size"] },
