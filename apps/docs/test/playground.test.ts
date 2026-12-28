@@ -12,12 +12,11 @@ import {
 	initialState,
 	jsxOf,
 	type Playground,
-	playgroundOf,
 	propsFor,
-	STARTS,
 	type State,
 } from "../src/lib/playground";
 import { resolveIcons } from "../src/lib/playground-icons";
+import { playgroundOf, STARTS } from "../src/lib/playground-of";
 import type { PropRow } from "../src/lib/props";
 import { propsOf } from "../src/lib/props";
 

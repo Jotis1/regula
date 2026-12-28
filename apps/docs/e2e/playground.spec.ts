@@ -4,7 +4,7 @@
 // de cada control sin errores.
 import type { Locator, Page } from "@playwright/test";
 import { slugOf } from "../src/lib/catalog";
-import { STARTS } from "../src/lib/playground";
+import { STARTS } from "../src/lib/playground-of";
 import { clipboard, expect, hydrated, RUNNER_CONNECTION_ERRORS, settled, test } from "./fixtures";
 
 /** La sección del ejemplo, con su isla ya hidratada. */

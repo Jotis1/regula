@@ -4,7 +4,6 @@
 // número, contenido preparado, props ocultas) y su punto de partida se escriben en su `Start`.
 import { type Constant, constantOf } from "./constants";
 import type { PropRow } from "./props";
-import { STARTS } from "./starts/index";
 
 /** Un valor de prop que cruza de Astro a la isla. */
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
@@ -687,25 +686,3 @@ export function codeOf(
 		lines: { next: shift(next.lines, head + 1, 0), astro: shift(astro.lines, head + 3, 1) },
 	};
 }
-
-/** El playground de un componente, o `undefined` si no tiene punto de partida o no hay nada que mover. */
-export function playgroundOf(
-	name: string,
-	rows: PropRow[],
-	opts: { interactive: boolean; dark: boolean; types?: Record<string, string> },
-): Playground | undefined {
-	// Los pares de ejemplo se pintan en el servidor: no viajan en las props de la isla
-	const { examples: _examples, ...start } = STARTS[name] ?? {};
-	if (!STARTS[name]) return undefined;
-	const controls = controlsOf(rows, start.tweaks, start.props, start.children);
-	// Sin controles de las props (los controles de contenido llegan con el módulo del componente) no hay ejemplo
-	if (!controls.length && !hasContentTweaks(start)) return undefined;
-	return { name, start, controls, ...opts };
-}
-
-/** Un componente cuyos controles son solo de contenido preparado (los pone su módulo de cliente). */
-const hasContentTweaks = (start: Start) =>
-	Object.values(start.tweaks ?? {}).some((x) => x.kind === "content");
-
-/** Puntos de partida de cada componente, repartidos por grupos en `./starts/`. */
-export { STARTS };

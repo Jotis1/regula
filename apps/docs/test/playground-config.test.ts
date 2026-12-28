@@ -15,13 +15,13 @@ import {
 	initialState,
 	type Playground,
 	propsFor,
-	STARTS,
 	type Start,
 	type State,
 	type Tweak,
 } from "../src/lib/playground";
 import { PLAYGROUND_ICON_NAMES, resolveIcons } from "../src/lib/playground-icons";
 import { shortcutState } from "../src/lib/playground-inspector";
+import { STARTS } from "../src/lib/playground-of";
 import { type PropRow, propsOf } from "../src/lib/props";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));

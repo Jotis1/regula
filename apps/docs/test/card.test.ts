@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { sectionOf, splitCard, usageOf, usageToc } from "../src/lib/card";
 import { catalogComponents, slugOf } from "../src/lib/catalog";
-import { STARTS } from "../src/lib/playground";
+import { STARTS } from "../src/lib/playground-of";
 
 const dir = fileURLToPath(new URL("../src/content/components/", import.meta.url));
 /** Cuerpo de cada ficha: lo que va tras el frontmatter. */

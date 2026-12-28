@@ -10,7 +10,6 @@ import {
 	initialState,
 	type Playground,
 	propsFor,
-	STARTS,
 	type Start,
 	type State,
 	type Tweak,
@@ -29,6 +28,7 @@ import {
 	shortcutHolds,
 	shortcutState,
 } from "../src/lib/playground-inspector";
+import { STARTS } from "../src/lib/playground-of";
 import { propsOf } from "../src/lib/props";
 import { GRUPOS } from "../src/lib/starts/grupos";
 
