@@ -60,9 +60,17 @@ describe("theme.css con Tailwind v4", () => {
 		expect(rule(css, "font-display")).toContain("Bricolage Grotesque");
 	});
 
+	it("keeps the corners of nested pieces parallel: the outer radius is the inner one plus the padding", () => {
+		const px = (name: string) =>
+			Number.parseInt(tokens.radius.tokens.find((t) => t.name === `radius-${name}`)?.value ?? "", 10);
+		expect(px("lg") + 4, "a button in a card").toBe(px("xl"));
+		expect(px("md") + 6, "an item in a menu").toBe(px("xl"));
+		expect(px("2xl") + 8, "the code in its box").toBe(px("3xl"));
+	});
+
 	it("tiene radios, espaciado, anchos y desenfoques de la guía", () => {
 		const css = build(["rounded-lg", "p-6", "max-w-container", "max-w-paragraph", "backdrop-blur-lg"]);
-		expect(rule(css, "rounded-lg")).toContain("border-radius: 8px");
+		expect(rule(css, "rounded-lg")).toContain("border-radius: 10px");
 		expect(rule(css, "p-6")).toContain("calc(var(--spacing) * 6)");
 		expect(css).toContain("--spacing: 0.25rem");
 		expect(rule(css, "max-w-container")).toContain("1280px");

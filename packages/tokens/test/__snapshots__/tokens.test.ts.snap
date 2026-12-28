@@ -277,11 +277,11 @@ exports[`tokens.css > coincide con el snapshot 1`] = `
 	--radius-none: 0px;
 	--radius-xs: 2px;
 	--radius-sm: 4px;
-	--radius-md: 6px;
-	--radius-lg: 8px;
-	--radius-xl: 12px;
-	--radius-2xl: 16px;
-	--radius-3xl: 24px;
+	--radius-md: 8px;
+	--radius-lg: 10px;
+	--radius-xl: 14px;
+	--radius-2xl: 18px;
+	--radius-3xl: 26px;
 	--radius-full: 9999px;
 	--width-xxs: 320px;
 	--width-xs: 384px;
