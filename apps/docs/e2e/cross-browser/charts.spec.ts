@@ -81,7 +81,7 @@ test("ocultar una serie se anima; con movimiento reducido es inmediato", async (
 	const steps = async () => {
 		const plot = await chart(page, "line-chart", "Gastos y presupuesto, leyenda arriba");
 		const figure = page.locator("figure").filter({ has: plot });
-		const line = await plot.locator('path[fill="none"]').first().elementHandle();
+		const line = await plot.locator('g[opacity]:has(path[fill="none"])').first().elementHandle();
 		await figure.getByRole("button", { name: "Gastos" }).waitFor();
 		return figure.getByRole("button", { name: "Gastos" }).evaluate(async (button, path) => {
 			const seen = new Set<string | null>();
@@ -89,7 +89,7 @@ test("ocultar una serie se anima; con movimiento reducido es inmediato", async (
 			(button as HTMLButtonElement).click();
 			while (performance.now() < end) {
 				await new Promise(requestAnimationFrame);
-				seen.add((path as Element).parentElement?.parentElement?.innerHTML ?? null);
+				seen.add((path as Element).parentElement?.innerHTML ?? null);
 			}
 			return seen.size;
 		}, line);

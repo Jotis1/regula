@@ -10,6 +10,12 @@ export interface BarChartProps extends XYChartBaseProps {
 	 * @default true
 	 */
 	stacked?: boolean;
+	/**
+	 * `"horizontal"` puts the names on the left and the bars to the right: for categories, above all with long names. Its
+	 * height comes from the number of bars, unless `height` says so.
+	 * @default "vertical"
+	 */
+	orientation?: "vertical" | "horizontal";
 	/** Posiciones de las barras seleccionadas, si las lleva el padre. */
 	selected?: number[];
 	/** Posiciones seleccionadas al empezar. */

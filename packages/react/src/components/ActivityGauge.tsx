@@ -1,9 +1,16 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { type ChartFormat, chartFormatter, chartPercent, numberAt, seriesColor } from "../internal/chart.js";
+import {
+	type ChartFormat,
+	chartFormatter,
+	chartPercent,
+	numberAt,
+	seriesColor,
+	warnExtra,
+} from "../internal/chart.js";
 import { cx } from "../internal/cx.js";
-import { RoundChart } from "../internal/round-chart.js";
+import { FitText, RoundChart } from "../internal/round-chart.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { useTween } from "../internal/use-tween.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -25,7 +32,7 @@ export interface ActivityGaugeProps {
 	/** Hasta tres anillos, de fuera adentro. */
 	data: ActivityGaugeRing[];
 	/**
-	 * Lado: `xs` 160 - `sm` 200 - `md` 240 - `lg` 280.
+	 * Lado: `xs` 160 - `sm` 200 - `md` 240 - `lg` 280. In a narrower place it shrinks.
 	 * @default "md"
 	 */
 	size?: ActivityGaugeSize;
@@ -75,11 +82,11 @@ const LABEL: Record<ActivityGaugeSize, string> = {
 	md: "text-sm",
 	lg: "text-sm",
 };
-const VALUE: Record<ActivityGaugeSize, string> = {
-	xs: "text-xl",
-	sm: "font-display text-display-xs",
-	md: "font-display text-display-sm",
-	lg: "font-display text-display-md tracking-[-0.02em]",
+const VALUE: Record<ActivityGaugeSize, { className: string; px: number }> = {
+	xs: { className: "text-xl", px: 20 },
+	sm: { className: "font-display text-display-xs", px: 24 },
+	md: { className: "font-display text-display-sm", px: 30 },
+	lg: { className: "font-display text-display-md tracking-[-0.02em]", px: 36 },
 };
 
 /**
@@ -106,6 +113,7 @@ export function ActivityGauge({
 	const { box, r: radii, w } = GEO[size];
 	const c = box / 2;
 	const rings = data.slice(0, 3);
+	warnExtra("ActivityGauge", data.length > 3, "it draws three rings: the others are not seen.");
 	const ratio = (ring: ActivityGaugeRing) => numberAt([ring.value], 0) / (ring.max || 100);
 	const { fill } = useTween({ fill: rings.map((ring) => Math.max(0, Math.min(1, ratio(ring)))) });
 	const write =
@@ -120,10 +128,27 @@ export function ActivityGauge({
 		value: write?.(numberAt([ring.value], 0), ring.max ?? 100),
 		percent: chartPercent(ratio(ring), m.locale),
 	}));
+	// How wide the hole inside the last ring is, as a fraction of the side
+	const room = (0.85 * (2 * (radii[Math.max(0, rings.length - 1)] ?? c) - w)) / box;
 	const text = (small: ReactNode, big: ReactNode) => (
 		<>
-			{small ? <span className={cx("font-medium text-tertiary", LABEL[size])}>{small}</span> : null}
-			{big ? <span className={cx("font-semibold text-primary", VALUE[size])}>{big}</span> : null}
+			{small ? (
+				<span
+					className={cx("line-clamp-2 font-medium text-tertiary wrap-anywhere", LABEL[size])}
+					style={{ maxWidth: `${room * 100}cqw` }}
+				>
+					{small}
+				</span>
+			) : null}
+			{big ? (
+				<FitText
+					base={VALUE[size].px / box}
+					room={room}
+					className={cx("font-semibold text-primary", VALUE[size].className)}
+				>
+					{big}
+				</FitText>
+			) : null}
 		</>
 	);
 	return (
@@ -132,7 +157,7 @@ export function ActivityGauge({
 			size={box}
 			parts={parts}
 			columns={[labels?.series ?? m.chart.series, labels?.value ?? m.chart.value]}
-			cells={parts.map((p) => p.value ?? p.percent)}
+			rows={parts.map((p) => ({ label: p.name, value: p.value ?? p.percent }))}
 			legend={legend}
 			interactive={interactive}
 			selected={chosen}
@@ -156,6 +181,7 @@ export function ActivityGauge({
 							// biome-ignore lint/suspicious/noArrayIndexKey: un anillo por posición, de fuera adentro
 							key={i}
 							data-ring={i}
+							className="transition-[opacity,stroke-width] duration-260 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"
 							fill="none"
 							stroke={color}
 							strokeWidth={active === i ? w + 2 : w}

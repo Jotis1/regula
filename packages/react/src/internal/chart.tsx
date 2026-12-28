@@ -6,7 +6,8 @@ declare const process: { env: { NODE_ENV?: string } } | undefined;
 export interface ChartSeries {
 	/** Nombre en la leyenda, en la burbuja y en la tabla para lectores. */
 	name?: string;
-	data: number[];
+	/** One value per label. `null`, or a value that is not a number, is a gap: «Sin datos». */
+	data: (number | null)[];
 	/** Color propio (cualquier color CSS). Por defecto, el de su posición en la paleta de series. */
 	color?: string;
 }
@@ -20,15 +21,43 @@ export const SERIES = [
 	"var(--utility-purple-400)",
 ] as const;
 
-/** El de la serie o, si falta o trae algo más que un color (otro estilo, una imagen), el de su posición. */
+/** The colour that the app gave, unless it brings more than a colour (another style, an image). */
+export const ownColor = (color?: string): string | undefined =>
+	color && /[;{}]|url\(/i.test(color) ? undefined : color;
+
+/** El de la serie o, si falta o no vale, el de su posición. */
 export const seriesColor = (i: number, color?: string): string =>
-	(color && /[;{}]|url\(/i.test(color) ? undefined : color) ?? SERIES[i % SERIES.length] ?? SERIES[0];
+	ownColor(color) ?? SERIES[i % SERIES.length] ?? SERIES[0];
+
+/** The value at a position, or `null` when it is missing or is not a number. */
+export const valueAt = (data: (number | null)[], i: number): number | null => {
+	const v = data[i];
+	return typeof v === "number" && Number.isFinite(v) ? v : null;
+};
 
 /** Un dato que falta o que no es un número cuenta como cero. */
-export const numberAt = (data: number[], i: number): number => {
-	const v = data[i];
-	return typeof v === "number" && Number.isFinite(v) ? v : 0;
-};
+export const numberAt = (data: (number | null)[], i: number): number => valueAt(data, i) ?? 0;
+
+/** What fades when something is selected or highlighted: the same time as the data (STA-003). */
+export const FADE =
+	"transition-opacity duration-260 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none";
+
+/** Warns while developing, once per component, that the chart gets more than it can show. */
+const warned = new Set<string>();
+export function warnExtra(component: string, extra: boolean, message: string) {
+	if (!extra || warned.has(component)) return;
+	if (typeof process === "undefined" || process.env.NODE_ENV === "production") return;
+	warned.add(component);
+	console.warn(`[regula] ${component}: ${message}`);
+}
+
+/** Series that would repeat a colour of the palette. */
+export const warnSeries = (component: string, series: ChartSeries[]) =>
+	warnExtra(
+		component,
+		series.slice(SERIES.length).some((s) => !ownColor(s.color)),
+		"more than five series repeat colours. Join the smallest ones or give them a `color`.",
+	);
 
 /** Cuántos decimales trae un número. */
 export const decimals = (v: number): number => String(v).split(".")[1]?.length ?? 0;
@@ -108,6 +137,25 @@ export const legendSide = (
 
 /** Ancho aproximado de un texto de 12 px. */
 export const textWidth = (text: string) => text.length * 7;
+
+const cut = (text: string, chars: number) =>
+	text.length > chars ? `${text.slice(0, Math.max(1, chars - 1)).trimEnd()}…` : text;
+
+/**
+ * Splits a text by its words in lines of `chars` letters; a longer word goes on in the next line. What does not fit in
+ * `max` lines is cut.
+ */
+export function wrapText(text: string, chars: number, max = Number.POSITIVE_INFINITY): string[] {
+	const lines: string[] = [];
+	const part = new RegExp(`\\S{${Math.max(1, chars - 1)}}(?=\\S{2})`, "g");
+	for (const word of (max > 1 ? text.replace(part, "$&- ") : text).split(/\s+/)) {
+		const last = lines[lines.length - 1];
+		if (last !== undefined && (lines.length === max || last.length + 1 + word.length <= chars))
+			lines[lines.length - 1] = `${last} ${word}`;
+		else lines.push(word);
+	}
+	return lines.map((l) => cut(l, chars));
+}
 
 /**
  * Los datos de una gráfica en una tabla solo para lectores de pantalla: la gráfica es una imagen con nombre y aquí van
