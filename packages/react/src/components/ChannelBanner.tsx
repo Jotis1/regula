@@ -13,11 +13,17 @@ export interface ChannelBannerSlot {
 }
 
 export interface ChannelBannerProps {
-	/** @default "Tu canal" */
+	/**
+	 * Name of the channel, the biggest text.
+	 * @default "Tu canal"
+	 */
 	name?: ReactNode;
 	/** A short line under the channel name. */
 	tagline?: ReactNode;
-	/** @default "Directos en Twitch" */
+	/**
+	 * Small text over the name.
+	 * @default "Directos en Twitch"
+	 */
 	eyebrow?: ReactNode;
 	/** Horario a la derecha, dentro de la zona segura; no más de cuatro filas. */
 	schedule?: ChannelBannerSlot[];

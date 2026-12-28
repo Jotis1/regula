@@ -23,7 +23,10 @@ export interface StreamStatusLabels {
 }
 
 export interface StreamStatusProps {
-	/** @default "live" */
+	/**
+	 * State of the stream.
+	 * @default "live"
+	 */
 	status?: StreamStatusValue;
 	/**
 	 * Espectadores; solo en `live`. Quítalo si no quieres exponer la cifra. By platform, `{ twitch: 842, youtube: 516 }`,

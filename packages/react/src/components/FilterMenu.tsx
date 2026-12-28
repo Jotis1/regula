@@ -27,7 +27,10 @@ export interface FilterMenuProps {
 	operators: { value: string; label: string }[];
 	/** Los filtros aplicados (controlado): su número sale en el disparador. */
 	value?: FilterRule[];
-	/** @default [] */
+	/**
+	 * Filters applied at the start (uncontrolled).
+	 * @default []
+	 */
 	defaultValue?: FilterRule[];
 	/** Recibe los filtros al pulsar «Aplicar filtros» (sin las filas a medias) o `[]` al limpiar y aplicar. */
 	onApply?: (rules: FilterRule[]) => void;

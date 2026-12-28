@@ -8,6 +8,7 @@ export interface ScreenContent {
 	alt?: string;
 	/** Contenido de la pantalla en lugar de una imagen: componentes, un iframe… */
 	children?: ReactNode;
+	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 

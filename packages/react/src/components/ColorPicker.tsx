@@ -206,13 +206,19 @@ export interface ColorPickerProps {
 	onChange?: (hex: string, alpha?: number) => void;
 	/** Modelo de los campos (controlado), con `type`. */
 	model?: ColorModel;
-	/** @default "hex" */
+	/**
+	 * Model at the start: how the color is written (uncontrolled).
+	 * @default "hex"
+	 */
 	defaultModel?: ColorModel;
 	/** Called with the new model when the user switches between hex, RGB, CSS, HSL and HSB. */
 	onModelChange?: (model: ColorModel) => void;
 	/** Colores guardados, en hex. En `brand` y `gray`, por defecto los de la paleta de Tailwind. */
 	swatches?: string[];
-	/** @default "Colores guardados" */
+	/**
+	 * Title of the saved colors.
+	 * @default "Colores guardados"
+	 */
 	swatchesLabel?: string;
 	/** Con ella sale «Añadir», que guarda el color actual. */
 	onAddSwatch?: (hex: string) => void;

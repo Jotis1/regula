@@ -46,7 +46,10 @@ export interface StreamPollLabels {
 }
 
 export interface StreamPollProps {
-	/** @default "poll" */
+	/**
+	 * What is voted: a poll, or a prediction with its result.
+	 * @default "poll"
+	 */
 	variant?: StreamPollVariant;
 	/** The question. */
 	title: ReactNode;
@@ -65,7 +68,10 @@ export interface StreamPollProps {
 	winnerId?: string | number;
 	/** Texts of the poll, to translate. */
 	labels?: Partial<StreamPollLabels>;
-	/** @default 420 */
+	/**
+	 * Width, in px or as in CSS.
+	 * @default 420
+	 */
 	width?: number | string;
 	/**
 	 * Entrada y salida (`enter` / `exit`), como `state` en el resto de la familia: aquí `state` es el de la votación.

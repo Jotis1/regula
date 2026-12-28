@@ -6,9 +6,15 @@ import { es } from "../messages/es.js";
 export type CamFrameRatio = "16:9" | "4:3" | "1:1";
 
 export interface CamFrameProps {
-	/** @default "16:9" */
+	/**
+	 * Shape of the camera.
+	 * @default "16:9"
+	 */
 	ratio?: CamFrameRatio;
-	/** @default 480 */
+	/**
+	 * Width, in px or as in CSS. The height follows `ratio`.
+	 * @default 480
+	 */
 	width?: number | string;
 	/** Añade el punto verde y la palabra "En directo": nunca solo el color. */
 	live?: boolean;

@@ -47,11 +47,17 @@ export interface MetricCardProps {
 	menuLabel?: string;
 	/** Icono de la métrica, con el estilo de `iconStyle`. */
 	icon?: IconProp;
-	/** @default "featured" */
+	/**
+	 * Look of the box of `icon`.
+	 * @default "featured"
+	 */
 	iconStyle?: MetricCardIconStyle;
 	/** Valores de la mini gráfica, sin ejes. Va en el color del `trend`. */
 	chart?: number[];
-	/** @default "sparkline" */
+	/**
+	 * How `chart` is drawn.
+	 * @default "sparkline"
+	 */
 	chartStyle?: MetricCardChartStyle;
 	/** El cambio como insignia (`↗ 100%` con borde), como en las tarjetas simples del Figma. */
 	changeBadge?: boolean;

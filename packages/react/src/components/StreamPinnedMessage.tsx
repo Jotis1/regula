@@ -20,7 +20,10 @@ export interface StreamPinnedMessageProps {
 	emotes?: ChatEmotes;
 	/** Texts of the card, to translate. */
 	labels?: Partial<StreamPinnedMessageLabels>;
-	/** @default 420 */
+	/**
+	 * Width, in px or as in CSS.
+	 * @default 420
+	 */
 	width?: number | string;
 	/** `enter` entra en 250 ms; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
 	state?: StreamMotion;

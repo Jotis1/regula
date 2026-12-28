@@ -29,7 +29,10 @@ export interface StreamGoalProps {
 	level?: number;
 	/** Se añade a las cifras ("subs", "€"). */
 	unit?: string;
-	/** @default 420 */
+	/**
+	 * Width, in px or as in CSS.
+	 * @default 420
+	 */
 	width?: number | string;
 	/** Sustituye los textos del pie (ampliación sobre la guía). */
 	labels?: Partial<StreamGoalLabels>;

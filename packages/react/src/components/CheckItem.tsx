@@ -9,7 +9,10 @@ export interface CheckItemProps {
 	children: ReactNode;
 	/** Estilo del check (ver `CheckIcon`). @default "default" */
 	type?: CheckIconType;
-	/** @default "brand" */
+	/**
+	 * Color of the check, as in `CheckIcon`.
+	 * @default "brand"
+	 */
 	color?: CheckIconColor;
 	/**
 	 * `sm` check de 20 y `text-sm` - `md` 24 y `text-md` - `lg` 28 y `text-lg` (Figma `Check item text`, `1345:1610`).

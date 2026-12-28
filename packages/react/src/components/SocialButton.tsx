@@ -37,9 +37,13 @@ interface SocialButtonBase {
 }
 
 type AsButton = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className"> & {
+	/** Where it goes: with it, it is a link. */
 	href?: undefined;
 };
-type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> & { href: string };
+type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> & {
+	/** Where it goes: with it, it is a link. */
+	href: string;
+};
 
 export type SocialButtonProps = SocialButtonBase & (AsButton | AsLink);
 

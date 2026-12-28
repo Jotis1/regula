@@ -8,7 +8,10 @@ import { FeaturedIcon } from "./FeaturedIcon.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface SubscribeCardProps {
-	/** @default "Boletín semanal" */
+	/**
+	 * Title of the card.
+	 * @default "Boletín semanal"
+	 */
 	title?: ReactNode;
 	/** Supporting text under the title. */
 	description?: ReactNode;
@@ -19,9 +22,15 @@ export interface SubscribeCardProps {
 	type?: "default" | "line";
 	/** Recibe el correo al enviar el formulario. */
 	onSubscribe?: (email: string) => void;
-	/** @default "Tu correo" */
+	/**
+	 * Example inside the email field.
+	 * @default "Tu correo"
+	 */
 	placeholder?: string;
-	/** @default "Suscribirme" */
+	/**
+	 * Text of the button.
+	 * @default "Suscribirme"
+	 */
 	buttonLabel?: string;
 	/** Bajo el campo: «Lee nuestra política de privacidad», con su enlace. */
 	privacy?: ReactNode;

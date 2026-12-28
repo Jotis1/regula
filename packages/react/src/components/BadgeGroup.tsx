@@ -36,12 +36,22 @@ interface Base {
 	className?: string;
 }
 
-type AsStatic = { href?: undefined; onClick?: undefined };
-type AsButton = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className"> & {
+type AsStatic = {
+	/** Where it goes: with it, it is a link that ends in an arrow. */
 	href?: undefined;
+	/** With it, it is a button that ends in an arrow. */
+	onClick?: undefined;
+};
+type AsButton = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className"> & {
+	/** Where it goes: with it, it is a link that ends in an arrow. */
+	href?: undefined;
+	/** With it, it is a button that ends in an arrow. */
 	onClick: ButtonHTMLAttributes<HTMLButtonElement>["onClick"];
 };
-type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> & { href: string };
+type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> & {
+	/** Where it goes: with it, it is a link that ends in an arrow. */
+	href: string;
+};
 
 export type BadgeGroupProps = Base & (AsStatic | AsButton | AsLink);
 

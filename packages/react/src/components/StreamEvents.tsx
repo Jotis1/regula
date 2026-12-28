@@ -53,7 +53,10 @@ export interface StreamEventsProps {
 	 * @default 5
 	 */
 	max?: number;
-	/** @default "Últimos eventos" */
+	/**
+	 * Title of the list.
+	 * @default "Últimos eventos"
+	 */
 	title?: ReactNode;
 	/**
 	 * Ancho de la lista.

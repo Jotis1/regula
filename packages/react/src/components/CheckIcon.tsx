@@ -12,7 +12,10 @@ export interface CheckIconProps {
 	 * @default "default"
 	 */
 	type?: CheckIconType;
-	/** @default "brand" */
+	/**
+	 * Color of the circle.
+	 * @default "brand"
+	 */
 	color?: CheckIconColor;
 	/**
 	 * Lado: `sm` 20 - `md` 24 - `lg` 28 - `xl` 32.

@@ -30,7 +30,10 @@ export interface MessageInputProps {
 	onSend?: (text: string) => void;
 	/** Con esta prop aparece el botón de adjuntar. */
 	onAttach?: () => void;
-	/** @default "Enviar" */
+	/**
+	 * Text of the send button.
+	 * @default "Enviar"
+	 */
 	sendLabel?: string;
 	/** Nombre accesible del botón de adjuntar. */
 	attachLabel?: string;

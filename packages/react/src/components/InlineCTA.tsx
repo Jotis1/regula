@@ -82,7 +82,10 @@ export interface InlineCTAProps {
 	type?: InlineCTAType;
 	/** Etiqueta del campo de `email`. @default "Suscríbete a las novedades" */
 	emailLabel?: string;
-	/** @default "tu@correo.com" */
+	/**
+	 * Example inside the email field.
+	 * @default "tu@correo.com"
+	 */
 	emailPlaceholder?: string;
 	/** Texto del botón de `email`. @default "Suscribirse" */
 	submitLabel?: string;

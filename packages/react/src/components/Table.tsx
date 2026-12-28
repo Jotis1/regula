@@ -169,6 +169,7 @@ export interface TableLabels {
 }
 
 export interface TableProps<R = Record<string, unknown>> {
+	/** The columns, from left to right. */
 	columns: TableColumn<R>[];
 	/** Filas. Si tienen `id`, se usa como clave. */
 	rows: R[];
@@ -176,6 +177,7 @@ export interface TableProps<R = Record<string, unknown>> {
 	title?: ReactNode;
 	/** Total junto al título, en un `Badge` de marca. */
 	count?: ReactNode;
+	/** Text under the title. */
 	description?: ReactNode;
 	/** Accessible name of a table without `title`. */
 	"aria-label"?: string;
@@ -200,11 +202,15 @@ export interface TableProps<R = Record<string, unknown>> {
 	selection?: "checkbox" | "radio" | "toggle";
 	/** Claves elegidas (controlado): el `id` de cada fila o su índice como texto. */
 	selectedKeys?: string[];
+	/** Rows chosen at the start (uncontrolled). */
 	defaultSelectedKeys?: string[];
+	/** Gets the keys of all the chosen rows. */
 	onSelectionChange?: (keys: string[]) => void;
 	/** Filas alternas en `bg-secondary`. */
 	striped?: boolean;
+	/** Texts of the table, to translate. */
 	labels?: Partial<TableLabels>;
+	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
