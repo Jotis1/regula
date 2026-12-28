@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Terminal } from "../src/index.js";
 import { readDiff } from "../src/internal/terminal-lines.js";
@@ -24,8 +25,29 @@ describe("Terminal", () => {
 			"ok: Bien: ✓Listo",
 			"error: Error: ✗Mal",
 			"warning: Aviso: !Ojo",
-			"ask: >Hola",
+			"ask: Tú: >Hola",
 		]);
+	});
+
+	it("says who speaks: a band for what is asked for, and the icon of the agent in place of its dot", () => {
+		const at = (icon?: ReactElement) => (
+			<Terminal agentIcon={icon} lines={["> Pon", "> un campo", "● Miro", "└ 1"]} />
+		);
+		const { container, rerender } = render(at());
+		expect(kinds(container)).toEqual([
+			"ask: Tú: >Pon",
+			"ask: Tú: >un campo",
+			"output: Agente: ●Miro",
+			"output: └1",
+		]);
+		const [first, second, , tool] = [...container.querySelectorAll<HTMLElement>("[data-kind]")];
+		expect(first?.className).toContain("rounded-t-lg");
+		expect(first?.className).not.toContain("rounded-b-lg");
+		expect(second?.className).toContain("rounded-b-lg");
+		expect(tool?.className).not.toContain("bg-tertiary");
+		rerender(at(<svg data-testid="logo" />));
+		expect(screen.getAllByTestId("logo")).toHaveLength(1);
+		expect(container.textContent).not.toContain("●");
 	});
 
 	it("paints everything as text, and an output that looks like a command stays an output", () => {

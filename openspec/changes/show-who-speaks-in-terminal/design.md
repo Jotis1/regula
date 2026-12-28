@@ -4,7 +4,7 @@ La persona dueña del repo eligió la versión C de una maqueta con tres, el 202
 
 ## La banda
 
-Va de borde a borde del texto y sobresale 12 px a cada lado, para que lo escrito siga alineado con las demás líneas. Varias líneas `> ` seguidas forman una sola banda. Dentro de un `Spotlight` (`step`), la banda no se sale del marco.
+Va de borde a borde del texto y sobresale 8 px a cada lado, lo mismo que el marco de `Spotlight`, para que lo escrito siga alineado con las demás líneas. Varias líneas `> ` seguidas forman una sola banda. Con `step`, la banda no se sale del marco.
 
 ## El icono
 

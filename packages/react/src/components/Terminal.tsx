@@ -4,6 +4,7 @@ import { Check, Copy01, Loading02, XClose } from "@untitledui/icons";
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { reportCopyFailure } from "../internal/copy.js";
 import { cx } from "../internal/cx.js";
+import { type IconProp, iconSlot } from "../internal/icon.js";
 import { type Line, type LineKind, readDiff, readLines } from "../internal/terminal-lines.js";
 import { TrafficLights } from "../internal/traffic-lights.js";
 import { useTyping } from "../internal/use-typing.js";
@@ -41,7 +42,8 @@ export interface TerminalDiff {
 
 /**
  * A line, or several with their line breaks. In a text, `$ ` starts a command, `> ` what somebody asks an agent for,
- * and `✓ `, `✗ ` and `! ` something that went well, wrong or needs a look. The rest is output.
+ * `● ` what the agent says, `└ ` what a tool answers, and `✓ `, `✗ ` and `! ` something that went well, wrong or needs a
+ * look. The rest is output.
  */
 export type TerminalItem = string | TerminalOutput | TerminalTask | TerminalDiff;
 
@@ -72,6 +74,8 @@ export interface TerminalProps {
 	paused?: boolean;
 	/** The part it is at, from 0. The next ones keep their place, unseen, and the current one is framed with its note. */
 	step?: number;
+	/** Who the agent is, in place of the dot of its lines (`● `): the logo of Claude, for example. */
+	agentIcon?: IconProp;
 	/** Under the bar: some tabs, for example. */
 	toolbar?: ReactNode;
 	/** Under the session: some buttons, for example. */
@@ -153,11 +157,11 @@ function Diff({ diff, file, l }: { diff: string; file?: string; l: TerminalLabel
 	);
 }
 
-type SessionProps = Pick<TerminalProps, "cwd" | "branch" | "maxLines" | "step"> &
+type SessionProps = Pick<TerminalProps, "cwd" | "branch" | "maxLines" | "step" | "agentIcon"> &
 	ReturnType<typeof readLines> & { l: TerminalLabels; typing: boolean; paused: boolean };
 
 /** The lines of the console, and how far they have been written. */
-function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }: SessionProps) {
+function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, agentIcon }: SessionProps) {
 	const screen = useRef<HTMLDivElement>(null);
 	/** Where each long output starts, for the ones that are open. */
 	const [open, setOpen] = useState<number[]>([]);
@@ -198,6 +202,7 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 				</div>
 			);
 		}
+		const agent = mark === "●";
 		// The spaces it starts with are kept as a margin, so that a long line does not go back to the edge
 		const indent = line.text.length - line.text.trimStart().length;
 		const text = <Typed text={line.text.slice(indent)} letter={letter(i)} />;
@@ -219,16 +224,24 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 					mark && "flex",
 					line.highlight && "font-medium text-brand-secondary",
 					// What an agent says reads as text, not as the noise of a program
-					mark === "●" && "text-secondary",
+					agent && "text-primary",
 				)}
 			>
 				{kind === "ok" || kind === "error" || kind === "warning" ? <Said>{l[kind]}</Said> : null}
+				{kind === "ask" ? <Said>{l.asked}</Said> : null}
+				{agent ? <Said>{l.agent}</Said> : null}
 				{mark ? (
 					<span
 						aria-hidden="true"
 						className={cx("w-[2ch] flex-none", kind === "ask" && "text-brand-secondary")}
 					>
-						{mark}
+						{agent && agentIcon ? (
+							<span className="flex h-lh items-center [&>svg]:size-3.5">
+								{iconSlot(agentIcon, 14)}
+							</span>
+						) : (
+							mark
+						)}
 					</span>
 				) : null}
 				{/* An empty line is as tall as the others */}
@@ -237,6 +250,7 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 		);
 	};
 
+	const asks = (i: number, part: number) => all[i]?.kind === "ask" && all[i]?.part === part;
 	const parts = notes.map((note, part) => {
 		const body = all.map((line, i) => {
 			if (line.part !== part || folded(i)) return null;
@@ -247,7 +261,17 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 			return (
 				// biome-ignore lint/suspicious/noArrayIndexKey: a session only grows at its end
 				<Fragment key={i}>
-					<div data-kind={line.kind} className={cx(COLOR[line.kind], unseen && "opacity-0")}>
+					<div
+						data-kind={line.kind}
+						className={cx(
+							COLOR[line.kind],
+							line.kind === "ask" && "-mx-2 bg-tertiary px-2",
+							// Several lines in a row are one band
+							line.kind === "ask" && !asks(i - 1, part) && "rounded-t-lg pt-2",
+							line.kind === "ask" && !asks(i + 1, part) && "rounded-b-lg pb-2",
+							unseen && "opacity-0",
+						)}
+					>
 						{content(line, i)}
 					</div>
 					{run && last ? (
@@ -293,6 +317,8 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 			ref={screen}
 			className={cx(
 				"flex flex-1 flex-col gap-6 px-5 py-6 font-mono text-sm/6 wrap-anywhere whitespace-pre-wrap sm:px-8 sm:py-7",
+				// The band of what is asked for goes from side to side, also inside a frame
+				"[&>:has([data-kind=ask])]:w-full",
 				// The text starts at the left, and so does its note: centered on a short line, the console would cut it off.
 				// shortcut: the width follows the screen, measure the console if one is ever narrower than its notes
 				"**:data-spotlight-note:-left-2 **:data-spotlight-note:max-w-[min(20rem,calc(100vw-5rem))] **:data-spotlight-note:translate-x-0",
@@ -316,6 +342,7 @@ export function Terminal({
 	typing = false,
 	paused = false,
 	step,
+	agentIcon,
 	toolbar,
 	footer,
 	labels,
@@ -378,7 +405,7 @@ export function Terminal({
 			<Session
 				// With another first line it is another session: it is written from the start
 				key={all[0]?.text}
-				{...{ all, notes, l, cwd, branch, maxLines, typing, paused, step }}
+				{...{ all, notes, l, cwd, branch, maxLines, typing, paused, step, agentIcon }}
 			/>
 			{footer}
 		</div>
