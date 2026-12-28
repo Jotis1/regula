@@ -367,6 +367,12 @@ describe("playground", () => {
 		);
 	});
 
+	it("an optional function starts without a value, not with its first option", () => {
+		const options = [{ label: "Con flechas", value: () => {}, code: "() => {}" }];
+		const controls = [{ kind: "content" as const, prop: "onNext", options }];
+		expect(initialState({ start: {}, controls })).toEqual({ onNext: undefined });
+	});
+
 	it("cada punto de partida es de un componente que existe", () => {
 		const names = new Set(pages.map((p) => p.name));
 		expect(Object.keys(STARTS).filter((n) => !names.has(n))).toEqual([]);
