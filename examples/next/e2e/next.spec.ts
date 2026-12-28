@@ -141,3 +141,22 @@ test("con el oscuro guardado, el primer pintado ya es oscuro", async ({ page }) 
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
 	expect(problems).toEqual([]);
 });
+
+test("RegulaNext: the links of a server page and the options of a menu change of page without loading it again", async ({
+	page,
+}) => {
+	const problems = watchConsole(page);
+	let loads = 0;
+	page.on("load", () => loads++);
+	const title = (text: string) => page.getByRole("heading", { level: 1, name: text });
+	await page.goto("/");
+	await page.locator("footer").getByRole("link", { name: "Interactivos" }).click();
+	await expect(title("Componentes interactivos")).toBeVisible();
+	await page.getByRole("button", { name: "Ir a" }).click();
+	await page.getByRole("menuitem", { name: "Estáticos" }).click();
+	await expect(title("Componentes estáticos")).toBeVisible();
+	await page.getByRole("link", { name: "Ver los interactivos" }).click();
+	await expect(title("Componentes interactivos")).toBeVisible();
+	expect(loads).toBe(1);
+	expect(problems).toEqual([]);
+});
