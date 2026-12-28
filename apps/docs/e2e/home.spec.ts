@@ -267,8 +267,7 @@ test.describe("first screen", () => {
 		await install.scrollIntoViewIfNeeded();
 		await hydrated(islandOf(install.getByRole("tab", { name: "Astro" })));
 		await install.getByRole("tab", { name: "Astro" }).click();
-		await expect(install).toContainText("bunx astro add react");
-		await expect(install).toContainText("bun add @jotis-me/react tailwindcss @tailwindcss/vite");
+		await expect(install).toContainText("bunx astro add react tailwind");
 	});
 
 	test("every section starts with its title, and the figures are those of the catalogue", async ({

@@ -38,21 +38,13 @@ Los componentes sin estado funcionan como Server Components. Los interactivos ya
 ## Astro
 
 ```sh
-bunx astro add react
-bun add @jotis-me/react tailwindcss @tailwindcss/vite
+bunx astro add react tailwind
+bun add @jotis-me/react
 ```
 
-`astro.config.mjs`:
+Con Astro 5.2 o posterior, el primer comando instala React y Tailwind, los añade a `astro.config` y crea la hoja.
 
-```js
-import react from "@astrojs/react";
-import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
-
-export default defineConfig({ integrations: [react()], vite: { plugins: [tailwindcss()] } });
-```
-
-`src/styles/global.css`, importado desde tu layout:
+`src/styles/global.css`, importado desde tu layout, con la segunda línea añadida:
 
 ```css
 @import "tailwindcss";
