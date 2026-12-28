@@ -14,7 +14,7 @@ Se usa el mismo corte que ya tiene `type="image"`: por debajo de 448 px de tarje
 
 ## Una palabra que no cabe
 
-Se parte solo cuando ella sola no cabe. El guion de `TYP-008` lo pone el navegador si conoce el idioma de la página, y solo donde se pueda pedir que no parta también palabras que sí caben en la línea siguiente: un título con guiones de más se lee peor. Donde no se pueda, se parte sin guion. Se comprueba en los tres navegadores al programarlo.
+Se parte solo cuando ella sola no cabe. El guion de `TYP-008` lo pone el navegador si conoce el idioma de la página, y solo donde se pueda pedir que no parta también palabras que sí caben en la línea siguiente: un título con guiones de más se lee peor. Donde no se pueda, se parte sin guion. Mirado al programarlo: ningún navegador puede pedirlo así. `hyphenate-limit-chars` solo cuenta letras, no sabe si la palabra cabe. Por eso se parte sin guion en los tres.
 
 ## El texto del separador
 
@@ -22,4 +22,4 @@ Pasa de línea y se centra. Las rayas guardan siempre un tramo visible a cada la
 
 ## El nivel del encabezado
 
-Se llama `headingLevel` y va de 1 a 6, como en `PageHeader`. Solo cambia la etiqueta, no el aspecto. Los valores por defecto son los de hoy: 2 en `SectionHeader`, y 3 en `CardHeader` e `InlineCTA`.
+Se llama `headingLevel` y va de 1 a 6, como en `PageHeader`. Solo cambia la etiqueta, no el aspecto. Los valores por defecto son los de hoy: 2 en `SectionHeader`, y 3 en `CardHeader`, `InlineCTA` y `SectionLabel`, que deja de admitir `as`.

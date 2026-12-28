@@ -38,3 +38,16 @@ En `PageHeader`, `SectionHeader` y `CardHeader`, una palabra del título más la
 #### Scenario: Tarjeta dentro de una sección de nivel 3
 - **WHEN** se pinta un `CardHeader` con `headingLevel={4}`
 - **THEN** su título es un `h4` y se ve igual que sin la prop
+
+## MODIFIED Requirements
+
+### Requirement: Etiqueta de sección
+`SectionLabel` SHALL pintar el título de una sección con texto de apoyo opcional, en `sm` y `md`. Con `required` SHALL añadir una marca de obligatorio que los lectores de pantalla anuncien como texto; con `help` SHALL añadir un `HelpIcon` con ese texto; y con `actions` SHALL pintar debajo sus acciones. Con `headingLevel`, de 1 a 6, SHALL cambiar el nivel del título.
+
+#### Scenario: Obligatorio con ayuda
+- **WHEN** se pinta `SectionLabel` con `title="Equipo"`, `required` y `help="Quién puede ver el proyecto"`
+- **THEN** el título lleva un asterisco de color de marca con un texto para lectores que dice que es obligatorio, y un botón de ayuda que abre ese texto en un tooltip
+
+#### Scenario: Nivel de encabezado
+- **WHEN** se pinta `SectionLabel` con `headingLevel={2}`
+- **THEN** el título es un `h2`; sin `headingLevel`, es un `h3`
