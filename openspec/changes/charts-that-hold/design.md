@@ -44,7 +44,7 @@ En las líneas, las barras y el radar no se agrupa: sumar series puede no tener 
 
 Lo que cambia por un clic, un toque o una tecla se anima con el mismo tiempo que los datos: 260 ms, frenando al final. Al seleccionar una barra, las demás se atenúan poco a poco; al soltarla, vuelven. Lo mismo hacen las porciones, los anillos y las series que se resaltan. Al abrir «Otros» se mueven los números, así que es la misma tarta la que se transforma.
 
-Un clic nuevo parte de lo que se ve en ese momento. Con movimiento reducido el cambio es inmediato, y al cargar no se anima nada. La burbuja y la guía siguen al puntero sin retraso, como hasta ahora.
+Un clic nuevo parte de lo que se ve en ese momento. Con movimiento reducido el cambio es inmediato, y al cargar no se anima nada. La burbuja y el fondo de lo que se mira aparecen y se van con un fundido, y se deslizan de un sitio a otro en 160 ms (pedido el 2026-12-28, al probarlo). Qué se elige y qué valor se lee sigue siendo inmediato.
 
 ## La leyenda a la derecha
 
