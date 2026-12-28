@@ -10,10 +10,11 @@ import { FeaturedIcon } from "./FeaturedIcon.js";
 import { Input } from "./Input.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** The email field of a banner. */
 export interface BannerEmail {
-	/** @default "Tu correo" */
+	/** What the empty field reads. @default "Tu correo" */
 	placeholder?: string;
-	/** @default "Suscribirme" */
+	/** The text of the button. @default "Suscribirme" */
 	buttonLabel?: string;
 	/** Texto bajo el campo, como "Puedes darte de baja cuando quieras." */
 	hint?: ReactNode;
@@ -21,6 +22,7 @@ export interface BannerEmail {
 	onSubmit?: (value: string) => void;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface BannerLabels {
 	/** Las unidades de la cuenta atrás, bajo cada cifra. */
 	countdownUnits: { days: string; hours: string; minutes: string; seconds: string };

@@ -23,6 +23,7 @@ export type FooterType =
 	| "small-03"
 	| "small-04";
 
+/** A link of the footer. */
 export interface FooterLink {
 	/** The text of the link. */
 	label: ReactNode;
@@ -32,6 +33,7 @@ export interface FooterLink {
 	badge?: ReactNode;
 }
 
+/** Links under a title. */
 export interface FooterColumn {
 	/** Heading of the column. */
 	title: ReactNode;

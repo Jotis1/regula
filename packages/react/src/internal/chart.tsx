@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 // El paquete no depende de los tipos de Node: el empaquetador de la app sustituye `process.env.NODE_ENV`
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 
+/** A line, or a color of the bars: its name and a value for each label. */
 export interface ChartSeries {
 	/** Nombre en la leyenda, en la burbuja y en la tabla para lectores. */
 	name?: string;
@@ -118,7 +119,9 @@ export function ticks(min: number, max: number): number[] {
 
 /** Títulos de los ejes (`axisLabels`): el del eje vertical va girado a la izquierda y el del horizontal bajo las etiquetas. */
 export interface AxisTitles {
+	/** The one of the horizontal axis. */
 	x?: string;
+	/** The one of the vertical axis. */
 	y?: string;
 }
 

@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
 import { cx } from "../internal/cx.js";
 
+/** The size of the squares. */
 export type TransparencyGridSize = "sm" | "md";
 
 export interface TransparencyGridProps extends HTMLAttributes<HTMLDivElement> {

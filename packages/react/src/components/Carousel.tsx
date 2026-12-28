@@ -17,6 +17,7 @@ import { useMessages } from "./RegulaMessages.js";
 
 export type CarouselSize = "md" | "lg";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface CarouselLabels {
 	/** Descripción del rol de la región («carrusel»). */
 	carousel: string;

@@ -5,7 +5,9 @@ import { type IconProp, iconSlot } from "../internal/icon.js";
 import { isText, removeAndFocus, TOUCH } from "../internal/removable.js";
 import { es } from "../messages/es.js";
 
+/** The colors that mean something. */
 export type StatusColor = "gray" | "brand" | "error" | "warning" | "success";
+/** The color of a badge: the ones with a meaning, and the ones that only tell things apart. */
 export type BadgeColor = StatusColor | "slate" | "sky" | "blue" | "indigo" | "purple" | "pink" | "orange";
 export type BadgeType = "pill" | "badge" | "modern";
 export type BadgeSize = "sm" | "md" | "lg";

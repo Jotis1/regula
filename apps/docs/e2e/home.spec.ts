@@ -498,6 +498,20 @@ test.describe("the MCP server", () => {
 		await expect(mcp(page).getByRole("tab", { name: "Una versión" })).toBeFocused();
 	});
 
+	for (const width of [320, 390, 768])
+		test(`the cases are as tall as each other at ${width} px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 900 });
+			await open(page, mcp);
+			const heights: (number | undefined)[] = [];
+			for (const name of ["Un componente", "Una norma", "Una versión"]) {
+				const tab = mcp(page).getByRole("tab", { name });
+				await tab.click();
+				await expect(tab).toHaveAttribute("aria-selected", "true");
+				heights.push((await mcp(page).boundingBox())?.height);
+			}
+			expect(new Set(heights).size).toBe(1);
+		});
+
 	test("it goes through the session once on its own, with nothing else moving", async ({ page }) => {
 		test.slow();
 		await open(page, mcp);

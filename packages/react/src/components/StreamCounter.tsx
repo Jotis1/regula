@@ -3,6 +3,7 @@ import { cx } from "../internal/cx.js";
 import { STREAM_ROOT, type StreamMotion, streamMotion, TABULAR } from "../internal/stream.js";
 import { AnimatedNumber } from "./AnimatedNumber.js";
 
+/** Something that is counted. */
 export interface StreamCounterItem {
 	/** What the counter measures. */
 	label: ReactNode;

@@ -4,6 +4,7 @@ import { Check, Copy01, Loading02, XClose } from "@untitledui/icons";
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { reportCopyFailure } from "../internal/copy.js";
 import { cx } from "../internal/cx.js";
+import { type IconProp, iconSlot } from "../internal/icon.js";
 import { type Line, type LineKind, readDiff, readLines } from "../internal/terminal-lines.js";
 import { TrafficLights } from "../internal/traffic-lights.js";
 import { useTyping } from "../internal/use-typing.js";
@@ -19,6 +20,59 @@ export interface TerminalOutput {
 	output: string;
 	/** In the brand colour: the name or the call that matters. */
 	highlight?: boolean;
+}
+
+/** A line that says in words what it is, with one of these. A text with line breaks takes several lines. */
+export type TerminalLine =
+	| {
+			/** What somebody types in the console, without the `$`. */
+			command: string;
+	  }
+	| {
+			/** Something went well. */
+			success: string;
+	  }
+	| {
+			/** Something went wrong. */
+			error: string;
+	  }
+	| {
+			/** Something needs a look. */
+			warning: string;
+	  }
+	| {
+			/** Something worth knowing. */
+			info: string;
+	  }
+	| {
+			/** What somebody asks an agent for. */
+			ask: string;
+	  }
+	| {
+			/** What the agent says. */
+			agent: string;
+	  }
+	| {
+			/** What the agent runs: a tool and what it asks it. */
+			tool: string;
+	  }
+	| {
+			/** What the tool answers. */
+			result: string;
+	  };
+
+/** Something that a program asks before it goes on. */
+export interface TerminalQuestion {
+	/** What it asks: «¿Seguir? (s/n)». */
+	question: string;
+	/** What somebody types. Without it, it is still waiting. */
+	answer?: string;
+}
+
+/** Something of yours in the place of a line, for what the console does not know how to paint. */
+export interface TerminalContent {
+	/** What is painted: text, a component or several. */
+	content: ReactNode;
 }
 
 /** Something that takes a while. */
@@ -40,10 +94,12 @@ export interface TerminalDiff {
 }
 
 /**
- * A line, or several with their line breaks. In a text, `$ ` starts a command, `> ` what somebody asks an agent for,
- * and `✓ `, `✗ ` and `! ` something that went well, wrong or needs a look. The rest is output.
+ * What goes in the console. The objects say in words what they are. A text is for a session copied from a console: `$ `
+ * starts a command, `> ` what somebody asks an agent for, `● ` what it says, `└ ` what a tool answers, and `✓ `, `✗ ` and
+ * `! ` something that went well, wrong or needs a look. The rest is output.
  */
-export type TerminalItem = string | TerminalOutput | TerminalTask | TerminalDiff;
+export type TerminalItem =
+	string | TerminalLine | TerminalOutput | TerminalQuestion | TerminalTask | TerminalDiff | TerminalContent;
 
 /** Lines that are told together, one part at a time (`step`). */
 export interface TerminalPart {
@@ -53,6 +109,7 @@ export interface TerminalPart {
 	note?: ReactNode;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export type TerminalLabels = Messages["terminal"];
 
 export interface TerminalProps {
@@ -72,6 +129,8 @@ export interface TerminalProps {
 	paused?: boolean;
 	/** The part it is at, from 0. The next ones keep their place, unseen, and the current one is framed with its note. */
 	step?: number;
+	/** Who the agent is, in place of the dot of its lines: the logo of Claude, for example. */
+	agentIcon?: IconProp;
 	/** Under the bar: some tabs, for example. */
 	toolbar?: ReactNode;
 	/** Under the session: some buttons, for example. */
@@ -89,9 +148,24 @@ const COLOR: Record<LineKind, string> = {
 	ok: "text-utility-green-700",
 	error: "text-utility-red-700",
 	warning: "text-utility-yellow-700",
+	info: "text-utility-blue-700",
 	output: "text-tertiary",
+	question: "text-primary",
+	// What an agent says reads as text, not as the noise of a program
+	agent: "text-primary",
+	tool: "font-medium text-brand-secondary",
 	task: "text-secondary",
 	diff: "text-secondary",
+	content: "text-secondary",
+};
+/** What a screen reader hears before a line, where the others see a color or a sign. */
+const SAID: Partial<Record<LineKind, "ok" | "error" | "warning" | "info" | "asked" | "agent">> = {
+	ok: "ok",
+	error: "error",
+	warning: "warning",
+	info: "info",
+	ask: "asked",
+	agent: "agent",
 };
 const TASK = {
 	running: { icon: Loading02, color: "text-fg-brand-primary motion-safe:animate-spin" },
@@ -153,11 +227,11 @@ function Diff({ diff, file, l }: { diff: string; file?: string; l: TerminalLabel
 	);
 }
 
-type SessionProps = Pick<TerminalProps, "cwd" | "branch" | "maxLines" | "step"> &
+type SessionProps = Pick<TerminalProps, "cwd" | "branch" | "maxLines" | "step" | "agentIcon"> &
 	ReturnType<typeof readLines> & { l: TerminalLabels; typing: boolean; paused: boolean };
 
 /** The lines of the console, and how far they have been written. */
-function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }: SessionProps) {
+function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, agentIcon }: SessionProps) {
 	const screen = useRef<HTMLDivElement>(null);
 	/** Where each long output starts, for the ones that are open. */
 	const [open, setOpen] = useState<number[]>([]);
@@ -183,6 +257,7 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 	const content = (line: Line, i: number) => {
 		const { item, kind, mark } = line;
 		if (item && "diff" in item) return <Diff diff={item.diff} file={item.file} l={l} />;
+		if (item && "content" in item) return item.content;
 		if (item && "task" in item) {
 			const { icon: Icon, color } = TASK[item.state];
 			return (
@@ -198,6 +273,7 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 				</div>
 			);
 		}
+		const said = mark === " " ? undefined : SAID[kind];
 		// The spaces it starts with are kept as a margin, so that a long line does not go back to the edge
 		const indent = line.text.length - line.text.trimStart().length;
 		const text = <Typed text={line.text.slice(indent)} letter={letter(i)} />;
@@ -215,28 +291,36 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 		return (
 			<div
 				style={indent ? { paddingInlineStart: `${indent}ch` } : undefined}
-				className={cx(
-					mark && "flex",
-					line.highlight && "font-medium text-brand-secondary",
-					// What an agent says reads as text, not as the noise of a program
-					mark === "●" && "text-secondary",
-				)}
+				className={cx(mark && "flex", line.highlight && "font-medium text-brand-secondary")}
 			>
-				{kind === "ok" || kind === "error" || kind === "warning" ? <Said>{l[kind]}</Said> : null}
+				{said ? <Said>{l[said]}</Said> : null}
 				{mark ? (
 					<span
 						aria-hidden="true"
-						className={cx("w-[2ch] flex-none", kind === "ask" && "text-brand-secondary")}
+						className={cx(
+							"w-[2ch] flex-none",
+							(kind === "ask" || kind === "question") && "text-brand-secondary",
+						)}
 					>
-						{mark}
+						{mark === "●" && agentIcon ? (
+							<span className="flex h-lh items-center [&>*]:size-3.5">
+								{iconSlot(agentIcon, 14)}
+							</span>
+						) : (
+							mark
+						)}
 					</span>
 				) : null}
 				{/* An empty line is as tall as the others */}
-				<span className="min-w-0">{line.text === "" ? " " : text}</span>
+				<span className="min-w-0">
+					{line.text === "" ? " " : text}
+					{item && "answer" in item ? <span className="font-medium"> {item.answer}</span> : null}
+				</span>
 			</div>
 		);
 	};
 
+	const asks = (i: number, part: number) => all[i]?.kind === "ask" && all[i]?.part === part;
 	const parts = notes.map((note, part) => {
 		const body = all.map((line, i) => {
 			if (line.part !== part || folded(i)) return null;
@@ -247,7 +331,17 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 			return (
 				// biome-ignore lint/suspicious/noArrayIndexKey: a session only grows at its end
 				<Fragment key={i}>
-					<div data-kind={line.kind} className={cx(COLOR[line.kind], unseen && "opacity-0")}>
+					<div
+						data-kind={line.kind}
+						className={cx(
+							COLOR[line.kind],
+							line.kind === "ask" && "-mx-2 bg-tertiary px-2",
+							// Several lines in a row are one band
+							line.kind === "ask" && !asks(i - 1, part) && "rounded-t-lg pt-2",
+							line.kind === "ask" && !asks(i + 1, part) && "rounded-b-lg pb-2",
+							unseen && "opacity-0",
+						)}
+					>
 						{content(line, i)}
 					</div>
 					{run && last ? (
@@ -293,6 +387,8 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step }:
 			ref={screen}
 			className={cx(
 				"flex flex-1 flex-col gap-6 px-5 py-6 font-mono text-sm/6 wrap-anywhere whitespace-pre-wrap sm:px-8 sm:py-7",
+				// The band of what is asked for goes from side to side, also inside a frame
+				"[&>:has([data-kind=ask])]:w-full",
 				// The text starts at the left, and so does its note: centered on a short line, the console would cut it off.
 				// shortcut: the width follows the screen, measure the console if one is ever narrower than its notes
 				"**:data-spotlight-note:-left-2 **:data-spotlight-note:max-w-[min(20rem,calc(100vw-5rem))] **:data-spotlight-note:translate-x-0",
@@ -316,6 +412,7 @@ export function Terminal({
 	typing = false,
 	paused = false,
 	step,
+	agentIcon,
 	toolbar,
 	footer,
 	labels,
@@ -378,7 +475,7 @@ export function Terminal({
 			<Session
 				// With another first line it is another session: it is written from the start
 				key={all[0]?.text}
-				{...{ all, notes, l, cwd, branch, maxLines, typing, paused, step }}
+				{...{ all, notes, l, cwd, branch, maxLines, typing, paused, step, agentIcon }}
 			/>
 			{footer}
 		</div>

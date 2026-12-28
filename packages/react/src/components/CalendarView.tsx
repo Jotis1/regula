@@ -13,6 +13,7 @@ import { Dropdown } from "./Dropdown.js";
 import { Popover } from "./Popover.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** Something in the calendar: its day, its time and its title. */
 export interface CalendarEvent {
 	/** El día del evento. En las vistas de semana y día, también su hora de inicio. */
 	date: Date;
@@ -29,6 +30,7 @@ export interface CalendarEvent {
 	duration?: number;
 }
 
+/** What the calendar shows. */
 export type CalendarViewMode = "month" | "week" | "day";
 
 /** Los textos del calendario: claves del catálogo `es`. */

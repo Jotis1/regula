@@ -12,6 +12,7 @@ export type ProgressStepsMarker = "check" | "number" | "featured";
 export type ProgressStepsSize = "sm" | "md";
 export type ProgressStepsOrientation = "horizontal" | "vertical";
 
+/** A step of the process. */
 export interface ProgressStep {
 	/** The name of the step. */
 	title: ReactNode;
@@ -21,6 +22,7 @@ export interface ProgressStep {
 	icon?: IconProp;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface ProgressStepsLabels {
 	/** Text for a step that is done. */
 	complete: string;

@@ -48,6 +48,7 @@ interface HeaderNavItemBase {
 	icon?: IconProp;
 }
 
+/** An item of the bar: a link, a section with its pages, or a button that opens a panel. */
 export type HeaderNavItem = HeaderNavItemBase &
 	(
 		| {
@@ -68,6 +69,7 @@ export type HeaderNavItem = HeaderNavItemBase &
 		  }
 	);
 
+/** The texts that the component brings, to replace or translate them. */
 export interface HeaderNavLabels {
 	/** Nombre de la navegación principal. @default "Principal" */
 	nav: string;
@@ -79,6 +81,7 @@ export interface HeaderNavLabels {
 	closeMenu: string;
 }
 
+/** What the menu of a narrow screen adds. */
 export interface HeaderNavMobile {
 	/**
 	 * Una sección que no está en la cabecera, como los ajustes de la cuenta: en el menú móvil sale debajo de las demás, separada

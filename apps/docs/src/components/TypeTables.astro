@@ -1,0 +1,53 @@
+---
+import { slugOf } from "../lib/catalog";
+import { OBJECT, typeId } from "../lib/type-names";
+// The types of the package that the props use, under the props (`explain-prop-types`): each one with what it is, what it
+// can be and its fields, in the same table as the props. The name of a type in a table takes to its heading here.
+import type { TypeRow } from "../lib/types";
+import InlineCode from "./InlineCode.astro";
+import PropsTable from "./PropsTable.astro";
+import { TypeText } from "./TypeText";
+
+interface Props {
+	types: TypeRow[];
+}
+const { types } = Astro.props;
+const names = types.map((t) => t.name);
+---
+
+{
+	types.map((t) => {
+		// An object and nothing else: its table already says it
+		const accepts = t.accepts.length === 1 && t.accepts[0] === OBJECT ? [] : t.accepts;
+		return (
+			<div data-type={t.name} class="flex flex-col gap-3">
+				<h3 id={typeId(t.name)} class="m-0 scroll-mt-6 font-mono text-md font-semibold wrap-anywhere text-primary">
+					{t.name}
+				</h3>
+				{t.description && (
+					<p class="m-0 text-sm text-tertiary">
+						<InlineCode text={t.description} />
+					</p>
+				)}
+				{t.component && (
+					<p class="m-0 text-sm text-tertiary">
+						Las mismas props que <a href={`/components/${slugOf(t.component)}/#props`}>{t.component}</a>.
+					</p>
+				)}
+				{accepts.length > 0 && (
+					<p class="m-0 text-sm text-tertiary">
+						Admite{" "}
+						{accepts.map((a, i) => (
+							<>
+								{i > 0 && (i === accepts.length - 1 ? " o " : ", ")}
+								{a === OBJECT ? "un objeto con estos campos" : <TypeText text={a} types={names} />}
+							</>
+						))}
+						.
+					</p>
+				)}
+				{t.fields.length > 0 && <PropsTable rows={t.fields} label={t.name} types={names} kind="Campo" />}
+			</div>
+		);
+	})
+}

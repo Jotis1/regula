@@ -6,6 +6,7 @@ import { STREAM_BAR, STREAM_ROOT, TABULAR } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 import { AnimatedNumber } from "./AnimatedNumber.js";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface StreamGoalLabels {
 	/** Pie al llegar a la meta. @default "Meta conseguida. Toca poner otra." */
 	done: string;

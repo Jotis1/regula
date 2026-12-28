@@ -1,28 +1,50 @@
 // Terminal en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
-import type { Tweak } from "../../lib/playground";
+import { IntegrationClaudeLogo } from "@jotis-me/assets/logos";
+import type { TerminalItem } from "@jotis-me/react";
+import { codeOfValue, type Tweak } from "../../lib/playground";
 
 export { Terminal as Component } from "@jotis-me/react";
 
-const SESSION = [
-	"$ bun add @jotis-me/react",
-	"✓ 3 paquetes instalados",
-	{
-		file: "src/Form.tsx",
-		diff: '- <Button>Guardar</Button>\n+ <Button hierarchy="secondary">Guardar</Button>\n+ <Button>Publicar</Button>',
-	},
-	"$ bun run build",
-	{ task: "Compilar", state: "done", time: "4,2 s" },
-	{ task: "Pasar los tests", state: "running" },
-	"dist/index.html  4,1 kB\ndist/app.js  82,4 kB\ndist/app.css  12,0 kB\ndist/icons.js  6,3 kB",
+const INSTALL: TerminalItem[] = [
+	{ command: "bun add @jotis-me/react" },
+	{ question: "¿Instalar también los estilos? (s/n)", answer: "s" },
+	{ success: "3 paquetes instalados" },
+	{ command: "bun run build" },
+	{ task: "Comprobar los tipos", state: "done", time: "1,8 s" },
+	{ task: "Compilar", state: "running" },
+	{ output: "dist/index.html  4,1 kB\ndist/app.js  82,4 kB\ndist/app.css  12,0 kB\ndist/icons.js  6,3 kB" },
+	{ info: "Hay una versión nueva de Bun" },
+	{ warning: "Falta el archivo de licencia" },
+	{ error: "No se ha podido publicar" },
 ];
-const PLAIN = "$ bun add @jotis-me/react\nInstalando\n✓ 3 paquetes instalados\n! Falta importar los estilos";
+const AGENT: TerminalItem[] = [
+	{ ask: "Pon un campo para la fecha de entrega." },
+	{ agent: "Miro si ya hay uno." },
+	{ tool: 'regula search("fecha")' },
+	{ result: "2 componentes: DatePicker y CalendarView" },
+	{ agent: "Ya hay un DatePicker. Lo uso en vez de hacer otro." },
+	{ file: "Pedido.tsx", diff: '+ <DatePicker label="Fecha de entrega" />' },
+];
+const PASTED = "$ bun add @jotis-me/react\nInstalando\n✓ 3 paquetes instalados\n! Falta importar los estilos";
 
 export const tweaks: Record<string, Tweak> = {
 	lines: {
 		kind: "content",
 		options: [
-			{ label: "Instalar y compilar", value: SESSION, code: JSON.stringify(SESSION, null, "\t") },
-			{ label: "Texto plano", value: PLAIN, code: JSON.stringify(PLAIN) },
+			{ label: "Una instalación", value: INSTALL, code: codeOfValue(INSTALL) },
+			{ label: "Una sesión con un agente", value: AGENT, code: codeOfValue(AGENT) },
+			{ label: "Un texto pegado", value: PASTED, code: JSON.stringify(PASTED) },
+		],
+	},
+	agentIcon: {
+		kind: "content",
+		options: [
+			{
+				label: "Claude",
+				value: <IntegrationClaudeLogo />,
+				code: "<IntegrationClaudeLogo />",
+				imports: { "@jotis-me/assets/logos": ["IntegrationClaudeLogo"] },
+			},
 		],
 	},
 };

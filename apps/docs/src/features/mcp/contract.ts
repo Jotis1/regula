@@ -5,7 +5,7 @@
 // (VER-012 and VER-013). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "0.8.0";
+export const API_VERSION = "0.9.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -33,6 +33,13 @@ export const CONTRACT_FILES = [
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.9.0",
+		date: "2026-12-28",
+		changes: [
+			"`get_component` y `/components.json` traen `types`: los tipos que usan las props, con sus campos y lo que es cada uno.",
+		],
+	},
 	{
 		version: "0.8.0",
 		date: "2026-12-27",

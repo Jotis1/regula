@@ -24,6 +24,7 @@ import { Avatar, type AvatarStatus } from "./Avatar.js";
 import { Button } from "./Button.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** An action of the menu, or a submenu. */
 export interface DropdownAction {
 	/** Icon shown before the label. */
 	icon?: IconProp;

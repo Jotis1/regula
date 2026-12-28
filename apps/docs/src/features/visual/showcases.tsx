@@ -1658,10 +1658,10 @@ export const SHOWCASES: Record<string, Showcase> = {
 					cwd="~/regula"
 					branch="main"
 					lines={[
-						"$ bun run build",
+						{ command: "bun run build" },
 						{ task: "Comprobar los tipos", state: "done", time: "1,8 s" },
 						{ task: "Compilar", state: "done", time: "4,2 s" },
-						"✓ Listo",
+						{ success: "Listo" },
 					]}
 				/>
 			</div>

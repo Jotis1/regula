@@ -337,9 +337,13 @@ export const es = {
 		name: "Terminal",
 		copy: "Copiar los comandos",
 		copied: "Copiado",
+		/** Who a line is from, before what somebody asks an agent for and before what it says. */
+		asked: "Tú",
+		agent: "Agente",
 		ok: "Bien",
 		error: "Error",
 		warning: "Aviso",
+		info: "Información",
 		running: "En marcha",
 		done: "Hecho",
 		failed: "Ha fallado",

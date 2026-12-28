@@ -4,6 +4,7 @@ import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
 import { es } from "../messages/es.js";
 
+/** A step of the path, from the first to the page you are on. */
 export interface BreadcrumbItem {
 	/** The text of the step. */
 	label: string;

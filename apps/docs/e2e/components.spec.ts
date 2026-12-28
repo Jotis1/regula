@@ -48,8 +48,8 @@ for (const { slug, name, label } of pages) {
 		expect(await page.locator("section[aria-labelledby=props] tbody tr").count()).toBeGreaterThan(0);
 		const code = page.locator("[data-code-tabs]");
 		await expect(code.getByRole("tabpanel")).toContainText(
-			// The snippet also imports the other components it uses
-			new RegExp(`import \\{ ${name}(, \\w+)* \\} from "@jotis-me/react";`),
+			// The snippet also imports the other components it uses, and the types of its lists
+			new RegExp(`import \\{ ${name}(, (type )?\\w+)* \\} from "@jotis-me/react";`),
 		);
 	});
 }
@@ -193,7 +193,7 @@ test("CommandMenu: con el foco en el buscador, la opción activa lleva el anillo
 test("pestañas de código: flechas para cambiar, Astro con client:load en un interactivo", async ({
 	page,
 }) => {
-	await page.goto("/components/button-group/");
+	await page.goto("/components/regula-messages/");
 	await hydrated(page, "[data-code-tabs]");
 	const tabs = page.locator("[data-code-tabs]").getByRole("tab");
 	const next = tabs.nth(0);
@@ -205,7 +205,7 @@ test("pestañas de código: flechas para cambiar, Astro con client:load en un in
 	await expect(next).toHaveAttribute("tabindex", "-1");
 	const panel = page.locator("[data-code-tabs]").getByRole("tabpanel");
 	await expect(panel).toHaveCount(1);
-	await expect(panel).toContainText("<ButtonGroup client:load");
+	await expect(panel).toContainText("<RegulaMessages client:load");
 	await page.keyboard.press("ArrowRight");
 	await expect(next).toBeFocused();
 	await expect(panel).toContainText("export default function Page()");
@@ -239,11 +239,12 @@ test("Button: migas con su grupo, importación, índice, relacionados y anterior
 	await expect(importLine).toHaveAttribute("readonly", "");
 	await expect(page.locator("main header").first().getByRole("button", { name: "Copiar" })).toBeVisible();
 	const headings = await page.locator("article h2").allTextContents();
-	expect(headings.slice(0, 7)).toEqual([
+	expect(headings.slice(0, 8)).toEqual([
 		"Ejemplo interactivo",
 		"Cuándo usarlo",
 		"Evita",
 		"Props",
+		"Tipos",
 		"Código",
 		"Detalles y accesibilidad",
 		"Relacionados",

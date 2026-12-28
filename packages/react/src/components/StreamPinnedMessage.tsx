@@ -5,8 +5,9 @@ import type { ChatEmotes } from "../internal/emotes.js";
 import { STREAM_ROOT, type StreamMotion, streamMotion } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface StreamPinnedMessageLabels {
-	/** @default "Mensaje destacado" */
+	/** Above the message. @default "Mensaje destacado" */
 	pinned: string;
 	/** Lo que dice si el mensaje se elimina. @default "Mensaje eliminado" */
 	deleted: string;

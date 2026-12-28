@@ -5,6 +5,7 @@ import { es } from "../messages/es.js";
 import { Badge } from "./Badge.js";
 import { TransparencyGrid, type TransparencyGridSize } from "./TransparencyGrid.js";
 
+/** What the example says: do it, avoid it, or one of the pair «instead of» and «better». */
 export type ExampleCardVerdict = "do" | "dont" | "instead" | "better";
 
 export interface ExampleCardProps {

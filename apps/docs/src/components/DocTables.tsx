@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { CONTRAST_EXCEPTIONS, type ContrastException, exceptionRatio } from "../lib/contrast-exceptions";
 import { CODE, inline } from "../lib/inline";
 import type { PropRow } from "../lib/props";
+import { TypeText } from "./TypeText";
 
 /** Text of the repo with its `code` and **bold**. */
 const Rich = ({ html }: { html: string }) => (
@@ -64,21 +65,24 @@ export function ContrastExceptions() {
 	);
 }
 
-const PROP_COLUMNS: TableColumn<PropRow>[] = [
+export type PropKind = "Prop" | "Campo";
+
+/** `types`: the ones that the page explains, to link them. */
+const propColumns = (kind: PropKind, types: string[]): TableColumn<PropRow>[] => [
 	{
 		key: "name",
-		label: "Prop",
+		label: kind,
 		primary: true,
 		render: (p) => (
 			<>
 				<code className={CODE}>{p.name}</code>
 				{p.required ? (
-					<span className="ml-1 text-xs font-medium text-brand-tertiary">obligatoria</span>
+					<span className="ml-1 text-xs font-medium text-brand-tertiary">{requiredIn(kind)}</span>
 				) : null}
 			</>
 		),
 	},
-	{ key: "type", label: "Tipo", render: (p) => <code className={CODE}>{p.type}</code> },
+	{ key: "type", label: "Tipo", render: (p) => <TypeText text={p.type} types={types} /> },
 	{
 		key: "defaultValue",
 		label: "Por defecto",
@@ -92,8 +96,22 @@ const PROP_COLUMNS: TableColumn<PropRow>[] = [
 	{ key: "description", label: "Descripción", render: (p) => <Rich html={inline(p.description)} /> },
 ];
 
-export const PropsDataTable = ({ rows, label }: { rows: PropRow[]; label: string }) => (
-	<Table<PropRow> size="sm" aria-label={`Props de ${label}`} columns={PROP_COLUMNS} rows={rows} />
+export const requiredIn = (kind: PropKind) => (kind === "Prop" ? "obligatoria" : "obligatorio");
+
+interface PropsDataTableProps {
+	rows: PropRow[];
+	label: string;
+	kind?: PropKind;
+	types?: string[];
+}
+
+export const PropsDataTable = ({ rows, label, kind = "Prop", types = [] }: PropsDataTableProps) => (
+	<Table<PropRow>
+		size="sm"
+		aria-label={`${kind}s de ${label}`}
+		columns={propColumns(kind, types)}
+		rows={rows}
+	/>
 );
 
 export interface TokenRow {

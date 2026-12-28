@@ -6,6 +6,7 @@ import { es } from "../messages/es.js";
 export type PaginationDotsVariant = "dot" | "line";
 export type PaginationDotsSize = "md" | "lg";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface PaginationDotsLabels {
 	/** Texto solo para lectores del indicador sin botones: «2 de 5». */
 	pageOf: (n: number, total: number) => string;

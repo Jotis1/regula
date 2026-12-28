@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
 import { es } from "../messages/es.js";
 
+/** The page on one side. */
 export interface PagerLink {
 	/** Where the link goes. */
 	href: string;
@@ -9,10 +10,11 @@ export interface PagerLink {
 	label: string;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface PagerLabels {
-	/** @default "Anterior" */
+	/** Above the title of the page before. @default "Anterior" */
 	previous: string;
-	/** @default "Siguiente" */
+	/** Above the title of the page after. @default "Siguiente" */
 	next: string;
 }
 

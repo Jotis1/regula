@@ -17,6 +17,7 @@ import { Playground } from "../components/Playground";
 import PropsTable from "../components/PropsTable.astro";
 import SectionTitle from "../components/SectionTitle.astro";
 import StreamNote from "../components/StreamNote.astro";
+import TypeTables from "../components/TypeTables.astro";
 import WideScene from "../components/WideScene.astro";
 import { COMPOSITION_FILES, compositionsOf, INLINE_COMPOSITIONS } from "../features/visual/compositions";
 import { VisualExample } from "../features/visual/VisualExample";
@@ -27,6 +28,7 @@ import { inline } from "../lib/inline";
 import { PAGE_SECTIONS } from "../lib/layout";
 import { type Playground as PlaygroundData, STARTS } from "../lib/playground";
 import type { NativeTarget, PropRow } from "../lib/props";
+import type { TypeRow } from "../lib/types";
 import Base from "./Base.astro";
 
 interface Props {
@@ -37,6 +39,8 @@ interface Props {
 	props: PropRow[];
 	/** Atributos nativos que reenvía, uno por elemento; sin ellos, la página no dice nada. */
 	native?: NativeTarget[];
+	/** Los tipos del paquete que usan sus props; sin ellos, no hay apartado. */
+	types?: TypeRow[];
 	/** Uso en Next.js: el componente tal cual. */
 	next: string;
 	/** Uso en Astro: con la directiva `client:*` si es interactivo. */
@@ -57,6 +61,7 @@ const {
 	card,
 	props,
 	native = [],
+	types = [],
 	next,
 	astro,
 	interactive = false,
@@ -117,6 +122,7 @@ const toc = [
 	...usageToc(usage),
 	compositions.length > 0 && { slug: "composiciones", text: "Composiciones" },
 	{ slug: "props", text: "Props" },
+	types.length > 0 && { slug: "tipos", text: "Tipos" },
 	{ slug: "codigo", text: "Código" },
 	has("detalles", "accesibilidad", "amplia") && { slug: "detalles", text: "Detalles y accesibilidad" },
 	relatedCards.length > 0 && { slug: "relacionados", text: "Relacionados" },
@@ -208,10 +214,19 @@ const toc = [
 			<section aria-labelledby="props" class="flex flex-col gap-5">
 				<SectionTitle id="props" title="Props" />
 				<!-- Desde `lg`, la tabla en su caja; por debajo, una lista plegable, una prop por fila -->
-				<PropsTable rows={props} label={label} />
+				<PropsTable rows={props} label={label} types={types.map((t) => t.name)} />
 				<NativeProps native={native} />
 				{card.props && <p class="m-0 text-sm text-tertiary" set:html={inline(card.props.raw)} />}
 			</section>
+
+			{
+				types.length > 0 && (
+					<section aria-labelledby="tipos" class="flex flex-col gap-8">
+						<SectionTitle id="tipos" title="Tipos" description="Lo que va dentro de las props. Se importan de @jotis-me/react." />
+						<TypeTables types={types} />
+					</section>
+				)
+			}
 
 			<section aria-labelledby="codigo" class="flex flex-col gap-5">
 				<SectionTitle id="codigo" title="Código" />

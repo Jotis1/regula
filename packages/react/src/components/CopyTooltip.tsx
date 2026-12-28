@@ -6,10 +6,11 @@ import { copyText, onCopy } from "../internal/copy.js";
 import { cx } from "../internal/cx.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface CopyTooltipLabels {
-	/** @default "Copiado" */
+	/** It was copied. @default "Copiado" */
 	copied: string;
-	/** @default "No se pudo copiar: selecciónalo a mano" */
+	/** It could not be copied. @default "No se pudo copiar: selecciónalo a mano" */
 	failed: string;
 }
 

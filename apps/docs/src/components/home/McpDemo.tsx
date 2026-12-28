@@ -1,5 +1,7 @@
 // Three questions to the MCP server, for the home: a session with an agent that whoever visits walks through, part by part.
 // The answers are the server's own, taken at build time (`lib/home-mcp.ts`); what the agent does with them is the example.
+// Only this logo: the module with all of them weighs 19 kB
+import claude from "@jotis-me/assets/logos/integration/claude.svg?url";
 import { Button, PaginationDots, Tabs, Terminal, type TerminalItem } from "@jotis-me/react";
 import { PauseCircle, PlayCircle } from "@untitledui/icons";
 import { useEffect, useRef, useState } from "react";
@@ -71,7 +73,7 @@ function casesOf({ component, standard, version }: HomeAnswers): Case[] {
 			first: "Miro si ya hay uno.",
 			asked: component,
 			reads: [
-				`└ ${found.components.length} componentes`,
+				{ result: `${found.components.length} componentes` },
 				...found.components.flatMap((c) => [name(c.name), said(plain(c.description))]),
 			],
 			does: "Ya hay un DatePicker. Lo uso en vez de hacer otro.",
@@ -84,7 +86,7 @@ function casesOf({ component, standard, version }: HomeAnswers): Case[] {
 			wish: "Añade un botón para publicar al lado de guardar.",
 			first: "Miro qué dice la norma de los botones.",
 			asked: standard,
-			reads: [`└ ${rule.id}`, name(rule.title), said(plain(rule.statement))],
+			reads: [{ result: rule.id }, name(rule.title), said(plain(rule.statement))],
 			does: "Publicar es la acción principal, así que Guardar pasa a secundario.",
 			file: "Editor.tsx",
 			diff: '- <Button>Guardar</Button>\n+ <Button hierarchy="secondary">Guardar</Button>\n+ <Button>Publicar</Button>',
@@ -96,8 +98,10 @@ function casesOf({ component, standard, version }: HomeAnswers): Case[] {
 			first: "Miro qué ha cambiado desde entonces.",
 			asked: version,
 			reads: [
-				`└ De la ${changes.from} a la ${changes.latest}`,
-				breaks ? `! Rompe algo: ${changes.breaking.join(", ")}` : "✓ Nada que rompa",
+				{ result: `De la ${changes.from} a la ${changes.latest}` },
+				breaks
+					? { warning: `Rompe algo: ${changes.breaking.join(", ")}` }
+					: { success: "Nada que rompa" },
 				...changes.versions
 					.flatMap((v) => v.changes)
 					.sort((a, b) => Number(b.breaking) - Number(a.breaking))
@@ -150,21 +154,22 @@ export function McpDemo({ answers }: { answers: HomeAnswers }) {
 		setPlaying(!playing);
 	};
 	const parts: TerminalItem[][] = [
-		[`> ${shown.wish}`],
-		[`● ${shown.first}`, { output: `  regula ${shown.asked.call}`, highlight: true }],
+		[{ ask: shown.wish }],
+		[{ agent: shown.first }, { tool: `regula ${shown.asked.call}` }],
 		shown.reads,
-		[`● ${shown.does}`, { file: shown.file, diff: shown.diff }],
+		[{ agent: shown.does }, { file: shown.file, diff: shown.diff }],
 	];
 
 	return (
 		<div ref={root} data-mcp>
 			<Terminal
 				title="tu agente"
+				agentIcon={<img src={claude} alt="" />}
 				step={step}
 				typing={typing}
 				paused={stopped}
 				lines={parts.map((lines, i) => ({ note: STEPS[i], lines }))}
-				className="min-h-208 sm:min-h-165 xl:min-h-150"
+				className="min-h-224 min-[360px]:min-h-212 sm:min-h-165 xl:min-h-153"
 				toolbar={
 					<div className="border-b border-secondary px-3 pt-3 sm:px-5">
 						<Tabs

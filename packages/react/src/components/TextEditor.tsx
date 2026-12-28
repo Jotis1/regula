@@ -35,6 +35,7 @@ import { useMessages } from "./RegulaMessages.js";
 import { ToggleButton } from "./ToggleButton.js";
 import { Tooltip } from "./Tooltip.js";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface TextEditorLabels {
 	/** Accessible name of the toolbar. */
 	toolbar: string;

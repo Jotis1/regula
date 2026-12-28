@@ -7,6 +7,7 @@ import { splitCard } from "../../lib/card";
 import { playgroundOf } from "../../lib/playground";
 import { nativeOf, propsOf } from "../../lib/props";
 import { snippetsOf } from "../../lib/snippets";
+import { constantTypes, typesOf } from "../../lib/types";
 
 export async function getStaticPaths() {
 	const pages = await getCollection("components");
@@ -15,16 +16,16 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const { name, description, interactive, astroNote, source: own } = page.data;
-const { next, astro } = snippetsOf(name, interactive);
 // La ficha de la guía, repartida por etiqueta sin cambiar su texto (design §3)
 const card = splitCard(page.body ?? "");
 // El build corre en apps/docs: las props salen del fuente del componente
 const source = join(process.cwd(), "../..", own ?? `packages/react/src/components/${name}.tsx`);
 const rows = propsOf(source, name);
+const { next, astro } = snippetsOf(name, interactive, rows);
 const native = nativeOf(source, name);
 // Sobre fondo oscuro, como sus vistas previas de la guía (los de Stream)
 const dark = DARK_PREVIEWS.has(name);
-const playground = playgroundOf(name, rows, { interactive, dark });
+const playground = playgroundOf(name, rows, { interactive, dark, types: constantTypes(rows) });
 // La descripción de cada componente, para las tarjetas de relacionados
 const descriptions = Object.fromEntries(
 	(await getCollection("components")).map((p) => [p.data.name, p.data.description]),
@@ -37,6 +38,7 @@ const descriptions = Object.fromEntries(
 	card={card}
 	props={rows}
 	native={native}
+	types={typesOf(rows)}
 	next={next}
 	astro={astro}
 	interactive={interactive}

@@ -31,8 +31,9 @@ export interface ToastApi {
 	dismiss: (id: string) => void;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface ToastProviderLabels {
-	/** @default "Avisos" */
+	/** Name of the region where the notices appear. @default "Avisos" */
 	region: string;
 }
 

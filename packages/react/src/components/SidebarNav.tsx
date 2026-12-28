@@ -32,6 +32,7 @@ import { ProgressCircle } from "./ProgressCircle.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Tooltip } from "./Tooltip.js";
 
+/** An item of the menu, or a section with its pages. */
 export interface SidebarNavItem {
 	/** Icon shown before the label. */
 	icon?: IconProp;
@@ -64,6 +65,7 @@ export interface SidebarNavSection {
 	items: SidebarNavItem[];
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface SidebarNavLabels {
 	/** Nombre de la navegación. @default "Principal" */
 	nav: string;

@@ -15,10 +15,13 @@ interface ButtonGroupItemBase {
 	disabled?: boolean;
 }
 
+/** An option of the group: with text, or only with an icon. */
 export type ButtonGroupItem = ButtonGroupItemBase &
 	(
 		| {
+				/** The text of the option. */
 				label?: ReactNode;
+				/** An icon before the text. */
 				icon?: IconProp;
 				iconOnly?: undefined;
 		  }

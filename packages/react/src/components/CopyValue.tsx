@@ -8,6 +8,7 @@ import { cx } from "../internal/cx.js";
 import { ButtonUtility } from "./ButtonUtility.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** The texts that the component brings, to replace or translate them. */
 export interface CopyValueLabels {
 	/** Nombre del botón. @default "Copiar" */
 	copy: string;

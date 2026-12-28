@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { es } from "../messages/es.js";
 
+/** A name and its value. */
 export interface DataListItem {
 	/** Name of the piece of data: «Plan». */
 	label: ReactNode;

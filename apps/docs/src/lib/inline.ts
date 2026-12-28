@@ -6,7 +6,7 @@ const escapeHtml = (s: string) =>
 	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export const CODE =
-	"rounded-sm bg-secondary px-1 py-px font-mono text-[0.875em] text-secondary shadow-[inset_0_0_0_1px_var(--border-secondary)]";
+	"box-decoration-clone rounded-sm bg-secondary px-1 py-px font-mono text-[0.875em] text-secondary shadow-[inset_0_0_0_1px_var(--border-secondary)]";
 
 // **negrita** y _cursiva_ (esta, solo entre espacios o signos, para no tocar nombres_con_guion_bajo)
 const strong = (s: string) =>

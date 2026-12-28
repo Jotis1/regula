@@ -30,15 +30,19 @@ import { Button } from "./Button.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Tag } from "./Tag.js";
 
-export type MultiSelectOption = string | { value: string; label: string; supporting?: ReactNode };
-interface Option {
-	/** Identifies the option in `value`. */
-	value: string;
-	/** The text of the option. */
-	label: string;
-	/** Secondary text shown next to the label. */
-	supporting?: ReactNode;
-}
+/** An option of the list: a text, or an object if its value is not what it says. */
+export type MultiSelectOption =
+	| string
+	| {
+			/** Identifies the option: it is what `onChange` gives. */
+			value: string;
+			/** What is read in the list. */
+			label: string;
+			/** A second text next to it, more discreet. */
+			supporting?: ReactNode;
+	  };
+
+type Option = Exclude<MultiSelectOption, string>;
 
 export interface MultiSelectProps extends FieldProps {
 	/** The options to choose from. */
@@ -59,9 +63,9 @@ export interface MultiSelectProps extends FieldProps {
 	 */
 	display?: "summary" | "tags";
 	/** Resumen de lo elegido. Por defecto, "1 elegido" o "n elegidos". */
-	summary?: (selected: Option[]) => ReactNode;
+	summary?: (selected: Exclude<MultiSelectOption, string>[]) => ReactNode;
 	/** Apoyo tras el resumen, en `text-tertiary` (p. ej. "16 usuarios"). */
-	summarySupporting?: (selected: Option[]) => ReactNode;
+	summarySupporting?: (selected: Exclude<MultiSelectOption, string>[]) => ReactNode;
 	/**
 	 * Alto del campo: `sm` 36 - `md` 40 - `lg` 44.
 	 * @default "md"

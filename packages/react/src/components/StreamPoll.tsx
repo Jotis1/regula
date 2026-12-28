@@ -9,6 +9,7 @@ import { CheckIcon } from "./CheckIcon.js";
 export type StreamPollVariant = "poll" | "prediction";
 export type StreamPollState = "active" | "locked" | "ended";
 
+/** An answer, and its votes. */
 export interface StreamPollOption {
 	/** Identifies the option. */
 	id: string | number;
@@ -20,14 +21,15 @@ export interface StreamPollOption {
 	users?: number;
 }
 
+/** The texts that the component brings, to replace or translate them. */
 export interface StreamPollLabels {
-	/** @default "Encuesta" */
+	/** Above the question of a poll. @default "Encuesta" */
 	poll: string;
-	/** @default "Predicción" */
+	/** Above the question of a prediction. @default "Predicción" */
 	prediction: string;
 	/** Recibe el tiempo en m:ss. @default "Quedan 0:42" */
 	remaining: (clock: string) => string;
-	/** @default "Votación cerrada" */
+	/** When nobody can vote any more. @default "Votación cerrada" */
 	locked: string;
 	/** Recibe el texto de la ganadora. @default "Ha ganado Ni loco" */
 	winner: (option: string) => string;

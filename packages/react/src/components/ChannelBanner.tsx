@@ -4,6 +4,7 @@ import { keyText, stableKeys, streamGrid, TABULAR } from "../internal/stream.js"
 import { StreamStage } from "../internal/stream-stage.js";
 import { es } from "../messages/es.js";
 
+/** A day of the schedule. */
 export interface ChannelBannerSlot {
 	/** The day of the week. */
 	day: ReactNode;
