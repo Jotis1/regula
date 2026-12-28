@@ -1,53 +1,135 @@
 // Puntos de partida del ejemplo interactivo de los grupos de Stream del catálogo (design D3).
 import type { Start } from "../playground";
 
+const MONEY = ["donation", "charity", "superChat", "superSticker"];
+const COUNTED = ["bits", "raid", "gift", "memberGift", "streak", "jewels"];
+const PLAIN = ["follow", "sub", "resub", "redemption", "hype", "subscriber", "member", "milestone"];
+/** Every event but these: where a piece of data of theirs is off. */
+const except = (...types: string[]) => [...MONEY, ...COUNTED, ...PLAIN].filter((t) => !types.includes(t));
+const CURRENCIES = ["EUR", "USD", "GBP"];
+
 export const stream: Record<string, Start> = {
 	StreamAlert: {
-		shortcuts: [
-			{ label: "Suscripción", props: { type: "sub", tier: 1 } },
-			{ label: "Resuscripción", props: { type: "resub", months: 6, tier: 1 } },
-			{ label: "Regalo", props: { type: "gift", amount: 5 } },
-			{ label: "Incursión", props: { type: "raid", amount: 1284 } },
-			{ label: "Bits", props: { type: "bits", amount: 500 } },
+		props: { type: "raid", user: "TioBigotes", amount: 1284 },
+		tweaks: {
+			size: { kind: "choice", values: ["sm", "md", "lg"] },
+			currency: { kind: "choice", values: CURRENCIES },
+		},
+		rules: [
+			{ when: { type: PLAIN }, disable: ["amount"], reason: "Este evento no lleva cifra." },
 			{
-				label: "Donación",
-				props: { type: "donation", amount: 10, message: "¡Gracias por el directo!" },
+				when: { type: [...PLAIN, ...COUNTED] },
+				disable: ["currency"],
+				reason: "Este evento no lleva dinero.",
+			},
+			{
+				when: { type: except("redemption") },
+				disable: ["reward"],
+				reason: "Solo es para los canjes (redemption).",
+			},
+			{
+				when: { type: except("resub", "milestone") },
+				disable: ["months"],
+				reason: "Solo es para las renovaciones (resub y milestone).",
+			},
+			{
+				when: { type: except("sub", "member") },
+				disable: ["tier"],
+				reason: "Solo es para las altas (sub y member).",
+			},
+			{ when: { size: "sm" }, disable: ["message"], reason: "La alerta pequeña no enseña el mensaje." },
+		],
+		groups: [
+			{ name: "Lo esencial", props: ["type", "user", "message", "size", "platform"] },
+			{ name: "Datos del evento", props: ["amount", "currency", "months", "tier", "reward"] },
+			{ name: "Cambiar lo que dice", props: ["label", "icon"] },
+		],
+		shortcuts: [
+			{ label: "Suscripción nueva", props: { type: "sub", user: "fordXL", tier: 1 } },
+			{
+				label: "Renovación con mensaje",
+				props: {
+					type: "resub",
+					user: "fordXL",
+					months: 14,
+					message: "Catorce meses y sigo sin entender el juego.",
+				},
+			},
+			{ label: "Suscripciones de regalo", props: { type: "gift", user: "ElSilencioso", amount: 5 } },
+			{
+				label: "Donación con mensaje",
+				props: {
+					type: "donation",
+					user: "Zaphod_en_Directo",
+					amount: 10,
+					message: "¡Gracias por el directo!",
+				},
+			},
+			{
+				label: "Canje de puntos",
+				props: { type: "redemption", user: "lucia_pixel", reward: "Hidratarse" },
 			},
 		],
-		props: { type: "raid", user: "TioBigotes", amount: 1284 },
-		tweaks: { size: { kind: "choice", values: ["sm", "md", "lg"] } },
 	},
 	StreamEvents: {
-		props: {
-			items: [
-				{ id: 2, type: "donation", user: "Zaphod_en_Directo", amount: 5, time: "2 min" },
-				{ id: 1, type: "raid", user: "TioBigotes", amount: 1284, time: "9 min" },
-			],
-		},
+		props: { items: "Una noche movida" },
+		tweaks: { max: { kind: "number", min: 1, max: 7 } },
 	},
 	StreamStatus: {
-		props: { viewers: 1284, uptime: "2:14:05", category: "Just Chatting" },
-		tweaks: { viewers: { kind: "number", min: 0 } },
+		props: { viewers: "1284", uptime: "2:14:05", category: "Just Chatting" },
+		rules: [
+			{
+				when: { status: ["offline", "rerun"] },
+				disable: ["viewers", "uptime"],
+				reason: "Solo salen en directo.",
+			},
+		],
 	},
 	StreamGoal: {
 		props: { label: "Meta de seguidores", current: 840, goal: 1000, unit: "seguidores" },
+		tweaks: { currency: { kind: "choice", values: CURRENCIES } },
+		rules: [
+			{ when: { currency: true }, disable: ["unit"], reason: "Con dinero, la unidad es la moneda." },
+		],
+		shortcuts: [
+			{
+				label: "Meta de donaciones",
+				props: { label: "Micrófono nuevo", current: 86, goal: 120, currency: "EUR" },
+			},
+			{
+				label: "Tren del hype",
+				props: {
+					label: "Tren del hype",
+					icon: "Zap",
+					level: 3,
+					current: 4200,
+					goal: 5000,
+					unit: "puntos",
+				},
+			},
+		],
 	},
 	ChatBadge: {
-		props: {},
+		props: { size: 40 },
+		tweaks: { size: { kind: "number", min: 18, max: 112 }, title: { kind: "hidden" } },
+		rules: [
+			{
+				when: { src: true },
+				disable: ["type"],
+				set: { title: "Suscriptor de 12 meses" },
+				reason: "La imagen del canal sustituye a las de la lista.",
+			},
+		],
 	},
 	StreamPoll: {
 		props: {
 			title: "¿Abro la puerta?",
 			seconds: 42,
-			options: [
-				{ id: "si", label: "Sí", votes: 12 },
-				{ id: "no", label: "Ni loco", votes: 30 },
-			],
+			options: "Dos respuestas",
 			winnerId: "no",
 		},
 		tweaks: {
 			seconds: { kind: "number", min: 0, max: 600, step: 1 },
-			options: { kind: "hidden" },
 			// `string | number` saldría como número: aquí son los ids de las opciones del ejemplo
 			winnerId: { kind: "choice", values: ["si", "no"] },
 			// `state` es el de la votación (no la entrada y la salida, que aquí van en `motion` y no se mueven)
@@ -55,106 +137,145 @@ export const stream: Record<string, Start> = {
 			motion: { kind: "hidden" },
 			labels: { kind: "hidden" },
 		},
+		rules: [
+			{
+				when: { state: ["locked", "ended"] },
+				disable: ["seconds"],
+				reason: "El tiempo solo sale con la votación abierta.",
+			},
+			{
+				when: { state: ["active", "locked"] },
+				disable: ["winnerId"],
+				reason: "Solo hay ganadora cuando termina (state en ended).",
+			},
+		],
+		shortcuts: [
+			{
+				label: "Predicción terminada",
+				props: { variant: "prediction", state: "ended", winnerId: "no" },
+			},
+		],
 	},
 	StreamCounter: {
-		props: {
-			items: [
-				{ label: "Muertes", value: 37 },
-				{ label: "Sustos", value: 12 },
-			],
-		},
+		props: { items: "Dos contadores" },
 	},
 	StreamMeter: {
 		props: { label: "Nivel de miedo", value: 64 },
 		tweaks: { value: { kind: "number", min: 0, max: 100, step: 1 } },
+		shortcuts: [{ label: "Lleno", props: { value: 100, full: true } }],
 	},
 	StreamPinnedMessage: {
-		props: {
-			message: {
-				user: "lucia_88",
-				tone: "pink",
-				badges: ["sub"],
-				text: "¿Has mirado detrás del cuadro?",
-			},
-		},
+		props: { message: "Un mensaje", emotes: "Los de ejemplo" },
 	},
 	ChatBox: {
 		tall: true,
-		props: {
-			messages: [
-				{ id: 1, user: "TioBigotes", tone: "sky", badges: ["mod"], text: "Bienvenidos todos." },
-				{
-					id: 2,
-					user: "lucia_pixel",
-					tone: "pink",
-					badges: ["sub"],
-					text: "Esa jugada la he visto yo.",
-				},
-				{
-					id: 3,
-					platform: "youtube",
-					type: "superChat",
-					user: "Zaphod en Directo",
-					amount: 20,
-					text: "Para el café.",
-				},
-				{
-					id: 4,
-					platform: "twitch",
-					user: "fordXL",
-					tone: "emerald",
-					text: "La mejor jugada del año gatoHype",
-					replyTo: { user: "lucia_pixel", text: "Esa jugada la he visto yo." },
-				},
-			],
-		},
+		props: { messages: "Cuatro mensajes", emotes: "Los de ejemplo" },
+		// It only changes what a screen reader says
+		tweaks: { announce: { kind: "hidden" } },
+		groups: [
+			{ name: "Lo esencial", props: ["messages", "emotes", "size", "width", "height"] },
+			{ name: "Aspecto y uso", props: ["translucent", "fade", "animate", "onSelect"] },
+		],
+		shortcuts: [
+			{
+				label: "Encima del juego",
+				props: { messages: "Un chat lleno", translucent: true, animate: true },
+			},
+			{
+				label: "Panel para moderar",
+				props: { messages: "Un chat lleno", onSelect: "Seleccionable", size: "sm", fade: false },
+			},
+		],
 	},
 	CamFrame: {
-		props: { width: 360, name: "Tu canal", role: "ella/él" },
+		props: { width: 360, live: true, name: "Tu canal", role: "ella/él", liveLabel: "En directo" },
+		rules: [{ when: { live: false }, disable: ["liveLabel"], reason: "Solo sale con live." }],
 	},
 	NowPlaying: {
-		props: { title: "Cuatro paredes y un techo", artist: "Los Vecinos del Quinto", progress: 0.42 },
+		props: {
+			title: "Cuatro paredes y un techo",
+			artist: "Los Vecinos del Quinto",
+			cover: "Carátula",
+			progress: 0.42,
+		},
 		tweaks: { progress: { kind: "number", min: 0, max: 1, step: 0.01 } },
 	},
 	StreamCountdown: {
 		props: { seconds: 600, label: "Empezamos en" },
+		tweaks: { seconds: { kind: "number", min: 0 } },
 	},
 	StreamScene: {
+		wide: 1920,
+		props: {
+			variant: "brb",
+			seconds: 480,
+			countdownLabel: "Vuelvo en",
+			channel: "Tu canal",
+			next: "Próximo directo: jueves a las 22:00",
+			handle: "twitch.tv/tucanal",
+		},
+		tweaks: {
+			// The example always paints an `<h2>` (its page has the `<h1>`): the control would not change anything
+			headingLevel: { kind: "hidden" },
+			// The canvas already paints it at its size and shrinks it
+			scale: { kind: "hidden" },
+			seconds: { kind: "number", min: 0 },
+			// 16:9 and 21:9
+			width: { kind: "choice", values: ["1920", "2580"], coerce: true },
+		},
+		rules: [
+			{
+				when: { variant: ["ending", "offline"] },
+				disable: ["seconds", "paused", "countdownLabel"],
+				reason: "Solo hay cuenta atrás al empezar y en la pausa.",
+			},
+			{
+				when: { facts: true },
+				disable: ["channel", "next", "handle"],
+				reason: "Los datos de facts ocupan su sitio.",
+			},
+		],
+		groups: [
+			{ name: "Lo esencial", props: ["variant", "title", "subtitle", "aside", "width"] },
+			{ name: "Cuenta atrás", props: ["seconds", "countdownLabel", "paused"] },
+			{ name: "Línea de abajo", props: ["channel", "next", "handle", "facts"] },
+		],
 		shortcuts: [
 			{
 				label: "Empezando",
 				props: { variant: "starting", seconds: 300, countdownLabel: "Para empezar" },
 			},
-			{
-				label: "Vuelvo enseguida",
-				props: { variant: "brb", seconds: 480, countdownLabel: "Vuelvo en" },
-			},
+			{ label: "Pausa con el chat al lado", props: { aside: "El chat", facts: "Tres datos" } },
+			{ label: "Canal desconectado", props: { variant: "offline", facts: "Un dato" } },
 		],
-		props: { variant: "brb", seconds: 480, countdownLabel: "Vuelvo en" },
-		// The example always paints an `<h2>` (its page has the `<h1>`): the control would not change anything
-		tweaks: { headingLevel: { kind: "hidden" } },
 	},
 	ChannelPanel: {
-		props: {
-			title: "Horario",
-			rows: [
-				{ label: "Lunes", value: "20:00" },
-				{ label: "Miércoles", value: "20:00" },
-				{ label: "Sábado", value: "17:00" },
-			],
-		},
+		props: { title: "Horario", rows: "Horario" },
+		shortcuts: [
+			{
+				label: "Quién soy",
+				props: { title: "Quién soy", icon: "User01", children: "Una presentación", rows: "" },
+			},
+			{
+				label: "Suscríbete",
+				props: {
+					title: "Apoya el canal",
+					icon: "Star01",
+					children: "Una presentación",
+					rows: "",
+					action: "Botón destacado",
+				},
+			},
+		],
 	},
 	ChannelBanner: {
 		wide: 1200,
 		props: {
 			name: "Tu canal",
 			tagline: "Cuentas claras, directos tranquilos.",
-			schedule: [
-				{ day: "Lun", time: "20:00" },
-				{ day: "Mié", time: "20:00" },
-				{ day: "Sáb", time: "17:00" },
-			],
-			scale: 0.4,
+			schedule: "Tres días",
 		},
+		// Without `scale` it fits its container, which here is already as wide as the banner
+		tweaks: { scale: { kind: "hidden" }, scheduleLabel: { kind: "hidden" } },
 	},
 };

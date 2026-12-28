@@ -2,7 +2,7 @@
 
 name: ChannelBanner
 description: "Banner de perfil de 1200×480 con el nombre del canal, una frase y el horario de directos."
-interactive: false
+interactive: true
 astroNote: "Con `scale` no necesita JavaScript. Sin `scale` mide su contenedor: úsalo con `client:load`."
 ---
 

@@ -44,15 +44,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 			},
 		],
 	},
-	ChannelPanel: {
-		action: [
-			{
-				label: "Con botón",
-				value: { label: "Suscribirme", href: "#" },
-				code: '{ label: "Suscribirme", href: "#" }',
-			},
-		],
-	},
 	CodeSnippet: {
 		tabs: [
 			{
@@ -94,15 +85,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 					{ field: "concepto", operator: "contiene", value: "alq" },
 				],
 				code: '[\n\t{ field: "estado", operator: "es", value: ["pendiente"] },\n\t{ field: "concepto", operator: "contiene", value: "alq" },\n]',
-			},
-		],
-	},
-	Footer: {
-		cta: [
-			{
-				label: "Con llamada",
-				value: { title: "Empieza hoy", description: "30 días gratis." },
-				code: '{ title: "Empieza hoy", description: "30 días gratis." }',
 			},
 		],
 	},
