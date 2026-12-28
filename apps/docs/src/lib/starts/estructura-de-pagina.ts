@@ -1,64 +1,258 @@
 // Puntos de partida del ejemplo interactivo del grupo «estructura-de-pagina» del catálogo (design D3).
 import type { Start } from "../playground";
 
-/** The level changes only the tag: its control would seem to do nothing, and a second `<h1>` breaks SEO-004. */
-const LEVEL: Start["tweaks"] = { headingLevel: { kind: "hidden" } };
-
 export const estructuraDePagina: Record<string, Start> = {
 	Container: {
-		props: { as: "main" },
+		// Wider than its column, or it would seem to take the whole page
+		wide: 1360,
+		props: { as: "main", className: "border border-secondary bg-secondary py-12 text-lg" },
 		children: "El contenido de la página, alineado a la misma columna.",
+		tweaks: { as: { kind: "hidden" } },
 	},
 	PageHeader: {
+		wide: 1024,
 		props: {
 			title: "Gastos",
 			description: "Controla lo que entra y lo que sale.",
 			actions: "Exportar y nuevo gasto",
 		},
-		tweaks: LEVEL,
+		rules: [
+			{
+				when: { breadcrumbs: null },
+				disable: ["back"],
+				reason: "En el móvil sustituye a las migas: elige unas en breadcrumbs.",
+			},
+		],
+		groups: [
+			{ name: "Lo esencial", props: ["title", "description", "actions", "breadcrumbs"] },
+			{ name: "Aspecto", props: ["centered", "divider"] },
+			{ name: "Más contenido", props: ["children", "avatar", "banner"] },
+			{ name: "Solo en el móvil", props: ["back"] },
+		],
+		shortcuts: [
+			{
+				label: "Perfil de una persona",
+				props: {
+					title: "Arthur Dent",
+					description: "arthur@example.com",
+					avatar: "Avatar",
+					banner: "Degradado de marca",
+					actions: "",
+				},
+			},
+			{
+				label: "Página dentro de otra",
+				props: {
+					title: "Octubre",
+					description: "Lo que has gastado este mes.",
+					breadcrumbs: "Con migas",
+					back: "Con botón de volver",
+					children: "Pestañas",
+					divider: false,
+				},
+			},
+		],
 	},
 	CardHeader: {
 		props: { title: "Suscripciones", badge: "12 activas", description: "Pagos recurrentes de este mes." },
-		tweaks: LEVEL,
+		tweaks: { menuLabel: { kind: "hidden" } },
+		rules: [
+			// The button is painted by `menu`; `onMenu` alone does nothing
+			{ when: { onMenu: true }, disable: [], set: { menu: true }, reason: "El botón lo pinta menu." },
+			{ when: { badge: null }, disable: ["badgeColor"], reason: "No hay insignia." },
+		],
+		shortcuts: [
+			{
+				label: "Ficha de una persona",
+				props: {
+					title: "Arthur Dent",
+					badge: "En línea",
+					badgeColor: "success",
+					description: "arthur@example.com",
+					avatar: "Con avatar",
+				},
+			},
+		],
 	},
 	SectionHeader: {
-		props: { title: "Contactos", description: "Personas y empresas con las que tratas." },
-		tweaks: LEVEL,
+		wide: 1024,
+		props: {
+			title: "Contactos",
+			description: "Personas y empresas con las que tratas.",
+			actions: "Importar y añadir",
+		},
+		groups: [
+			{ name: "Lo esencial", props: ["title", "description", "actions", "size", "divider"] },
+			{ name: "Más contenido", props: ["search", "tabs", "buttonGroup", "menu"] },
+		],
+		shortcuts: [
+			{ label: "Lista con buscador", props: { search: "Buscador", tabs: "Pestañas" } },
+			{
+				label: "Gráfica con periodos",
+				props: {
+					title: "Gasto por mes",
+					description: "Todas tus cuentas juntas.",
+					actions: "",
+					buttonGroup: "Periodos",
+					menu: "Botón de tres puntos",
+				},
+			},
+		],
 	},
 	SectionLabel: {
 		props: {
 			title: "Equipo",
-			help: "Quién puede ver y editar el proyecto.",
+			help: "Con ayuda",
 			description: "Gestiona quién entra y con qué permisos.",
 		},
-		tweaks: LEVEL,
 	},
 	ContentDivider: {
+		shortcuts: [
+			{ label: "Título de un apartado", props: { heading: true, label: "Detalles", variant: "fill" } },
+		],
 		props: { label: "o continúa con" },
+		rules: [
+			{ when: { actions: true }, disable: ["label"], reason: "En el centro van las acciones." },
+			{ when: { actions: true }, disable: ["heading"], reason: "Solo cambia el texto de label." },
+			{ when: { label: null }, disable: ["heading"], reason: "Solo cambia el texto de label." },
+		],
 	},
 	Disclosure: {
-		props: { title: "Iconos", defaultOpen: true },
-		children: "icon, iconLeading e iconTrailing.",
+		props: { title: "¿Qué incluye el plan?", defaultOpen: true },
+		children: "Hasta 10 usuarios, 20 GB por persona y soporte por correo.",
 	},
 	SectionFooter: {
 		props: { actions: "Cancelar y guardar" },
 	},
 	InlineCTA: {
+		shortcuts: [
+			{
+				label: "Alta en un boletín",
+				props: {
+					type: "email",
+					title: "Entérate de lo nuevo",
+					description: "Un correo al mes, sin publicidad.",
+				},
+			},
+			{
+				label: "Cambio de plan",
+				props: {
+					type: "change-plan",
+					actions: "Mejorar plan",
+					title: "Cambia de plan",
+					description: "Precios flexibles que crecen contigo.",
+				},
+			},
+			{
+				label: "Mejora de plan",
+				props: {
+					type: "upgrade-plan",
+					actions: "Mejorar plan",
+					title: "Mejora tu plan",
+					description: "¿Necesitas más espacio? Mejora tu plan hoy.",
+				},
+			},
+			{
+				label: "Método de pago",
+				props: {
+					type: "payment-method",
+					actions: "Cambiar tarjeta",
+					title: "Método de pago",
+					description: "Cambia cómo pagas tu plan.",
+				},
+			},
+			{
+				label: "Recibo",
+				props: {
+					type: "receipt",
+					actions: "Descargar",
+					title: "Tu último recibo ya está disponible",
+					description: "Descarga el recibo de enero de 2027.",
+				},
+			},
+		],
 		props: {
 			type: "actions",
 			title: "Novedades de noviembre",
 			description: "Hemos publicado los estados vacíos y las gráficas.",
 			actions: "Ahora no y novedades",
+			// What each `type` paints: the rules leave out of the code what the others do not use
+			image: "Portada",
+			plan: {
+				name: "Plan básico",
+				icon: "Zap",
+				price: "10 €",
+				period: "al mes",
+				description: "Hasta 10 usuarios, 20 GB por persona y todas las funciones.",
+			},
+			features: [
+				{ title: "10 usuarios", description: "Hasta 10 personas en el equipo." },
+				{ title: "20 GB", description: "20 GB por persona." },
+			],
+			payment: {
+				label: "Visa terminada en 1234",
+				expiry: "Caduca el 06/2028",
+				email: "pagos@jotis.me",
+			},
+			file: "Recibo",
 		},
-		tweaks: LEVEL,
+		rules: [
+			{
+				when: { type: ["email", "change-plan", "upgrade-plan", "payment-method", "receipt"] },
+				disable: ["icon"],
+				reason: "Solo con type image o actions.",
+			},
+			{
+				when: {
+					type: ["actions", "email", "change-plan", "upgrade-plan", "payment-method", "receipt"],
+				},
+				disable: ["image"],
+				reason: "Solo con type image.",
+			},
+			{
+				when: { type: "email" },
+				disable: ["actions"],
+				reason: "Con type email, el botón es submitLabel.",
+			},
+			{
+				when: {
+					type: ["image", "actions", "change-plan", "upgrade-plan", "payment-method", "receipt"],
+				},
+				disable: ["emailLabel", "emailPlaceholder", "submitLabel"],
+				reason: "Solo con type email.",
+			},
+			{
+				when: { type: ["image", "actions", "email", "upgrade-plan", "payment-method", "receipt"] },
+				disable: ["plan"],
+				reason: "Solo con type change-plan.",
+			},
+			{
+				when: { type: ["image", "actions", "email", "change-plan", "payment-method", "receipt"] },
+				disable: ["features"],
+				reason: "Solo con type upgrade-plan.",
+			},
+			{
+				when: { type: ["image", "actions", "email", "change-plan", "upgrade-plan", "receipt"] },
+				disable: ["payment"],
+				reason: "Solo con type payment-method.",
+			},
+			{
+				when: {
+					type: ["image", "actions", "email", "change-plan", "upgrade-plan", "payment-method"],
+				},
+				disable: ["file"],
+				reason: "Solo con type receipt.",
+			},
+		],
 	},
 	LinkCard: {
 		props: {
 			href: "#",
 			title: "Regula",
-			description: "Gastos e ingresos de un vistazo.",
+			description: "Las piezas con las que se hacen las apps.",
 			preview: "Muestra",
 		},
+		tweaks: { as: { kind: "hidden" } },
 	},
 	RegulaLinks: {
 		props: {
@@ -68,7 +262,10 @@ export const estructuraDePagina: Record<string, Start> = {
 			'<Pager prev={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />',
 	},
 	RegulaMessages: {
-		props: { messages: { previous: "Previous", next: "Next" }, children: "Pagination" },
+		// The texts of the buttons of a Pagination are only seen from 576 px
+		wide: 700,
+		props: { messages: { previous: "Previous", next: "Next" } },
+		children: '<Pagination type="page-default" total={3} />',
 		tweaks: {
 			messages: {
 				kind: "content",
@@ -77,31 +274,24 @@ export const estructuraDePagina: Record<string, Start> = {
 						label: "Inglés",
 						value: { previous: "Previous", next: "Next" },
 						code: '{ previous: "Previous", next: "Next" }',
+						imports: ["Pagination"],
 					},
 					{
 						label: "Portugués",
 						value: { previous: "Anterior", next: "Seguinte" },
 						code: '{ previous: "Anterior", next: "Seguinte" }',
+						imports: ["Pagination"],
 					},
 					{
 						label: "Solo una palabra",
 						value: { next: "Continuar" },
 						code: '{ next: "Continuar" }',
-					},
-				],
-			},
-			// The module of the example paints the component by its name (src/features/playground)
-			children: {
-				kind: "content",
-				options: [
-					{
-						label: "Pagination",
-						value: "Pagination",
-						code: '<Pagination type="page-default" total={3} />',
 						imports: ["Pagination"],
 					},
 				],
 			},
+			// The module of the example paints it (src/features/playground)
+			children: { kind: "hidden" },
 		},
 	},
 };

@@ -5,8 +5,10 @@
 // `onSelect` es una función y no cruza de Astro: se elige como «Seleccionable», y el envoltorio guarda el elegido.
 import { ChatBox, type ChatBoxProps, type ChatMessage } from "@jotis-me/react";
 import { useEffect, useState } from "react";
-import { DEMO_CHAT, DEMO_EMOTES } from "../../lib/chat-demo";
+import { DEMO_CHAT } from "../../lib/chat-demo";
 import type { Tweak } from "../../lib/playground";
+import { EMOTES } from "./lib/chat";
+import { data } from "./lib/options";
 
 const FEED_MS = 2500;
 const WINDOW = 8;
@@ -44,10 +46,42 @@ function ChatBoxPlayground({
 }
 
 export const tweaks: Record<string, Tweak> = {
-	emotes: {
+	messages: {
 		kind: "content",
-		options: [{ label: "Los de ejemplo", value: DEMO_EMOTES, code: "emotes" }],
+		options: [
+			data("Cuatro mensajes", [
+				{ id: 1, user: "TioBigotes", tone: "sky", badges: ["mod"], text: "Bienvenidos todos." },
+				{
+					id: 2,
+					user: "lucia_pixel",
+					tone: "pink",
+					badges: ["sub"],
+					text: "Esa jugada la he visto yo.",
+				},
+				{
+					id: 3,
+					platform: "youtube",
+					type: "superChat",
+					user: "Zaphod en Directo",
+					amount: 20,
+					text: "Para el café.",
+				},
+				{
+					id: 4,
+					platform: "twitch",
+					user: "fordXL",
+					tone: "emerald",
+					text: "La mejor jugada del año gatoHype",
+					replyTo: { user: "lucia_pixel", text: "Esa jugada la he visto yo." },
+				},
+			]),
+			data(
+				"Un chat lleno",
+				DEMO_CHAT.map((message, i) => ({ id: i + 1, ...message })),
+			),
+		],
 	},
+	emotes: { kind: "content", options: [EMOTES] },
 	onSelect: {
 		kind: "content",
 		options: [{ label: "Seleccionable", value: true, code: "(message) => setSelected(message.id)" }],

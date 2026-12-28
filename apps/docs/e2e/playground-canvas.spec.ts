@@ -3,10 +3,6 @@ import { readdirSync } from "node:fs";
 import { expect, test } from "./fixtures";
 
 const SLUGS = readdirSync("src/content/components").map((f) => f.replace(/\.mdx?$/, ""));
-/** They scroll inside the canvas on purpose. */
-const SCROLLS: Record<string, string> = {
-	"channel-banner": "it is drawn at the fixed size of the image that Twitch asks for",
-};
 const PARTS = 6;
 
 test.describe.configure({ mode: "parallel" });
@@ -36,7 +32,7 @@ for (let part = 0; part < PARTS; part++)
 					? `it is ${e.scrollWidth - e.clientWidth} px too wide`
 					: "";
 			});
-			if (problem && !(slug in SCROLLS)) bad.push(`${slug}: ${problem}`);
+			if (problem) bad.push(`${slug}: ${problem}`);
 		}
 		expect(bad).toEqual([]);
 	});

@@ -1,28 +1,102 @@
 // Puntos de partida del ejemplo interactivo del grupo «avisos-y-carga» del catálogo (design D3).
 import type { Start } from "../playground";
 
-const PASOS = [
-	{ title: "Cuenta", description: "Tus datos" },
-	{ title: "Empresa", description: "Dónde trabajas" },
-	{ title: "Equipo", description: "A quién invitas" },
-];
-
 export const avisosYCarga: Record<string, Start> = {
 	Spinner: {
 		props: { label: "Importando extracto…" },
 	},
 	Skeleton: {
+		shortcuts: [{ label: "Un avatar", props: { circle: true, width: 48, height: 48 } }],
 		props: { width: 160, height: 40 },
+		tweaks: {
+			width: { kind: "number", min: 8 },
+			height: { kind: "number", min: 8 },
+			radius: { kind: "number", min: 0, max: 32, step: 2 },
+			lines: { kind: "number", min: 1, max: 8 },
+		},
+		rules: [
+			{
+				when: { lines: true },
+				disable: ["width", "height", "radius", "circle"],
+				reason: "Las líneas ocupan su hueco y tienen su propio alto.",
+			},
+			{ when: { circle: true }, disable: ["radius"], reason: "Un círculo ya es redondo." },
+		],
 	},
 	Alert: {
+		shortcuts: [
+			{
+				label: "Algo ha salido bien",
+				props: {
+					color: "success",
+					title: "Extracto importado",
+					description: "Se han añadido 24 movimientos.",
+					actions: null,
+				},
+			},
+			{
+				label: "Aviso para toda la página",
+				props: {
+					color: "warning",
+					variant: "full",
+					title: "Mantenimiento esta noche",
+					description: "De 2:00 a 3:00 no podrás entrar.",
+					actions: null,
+				},
+			},
+		],
 		props: {
+			color: "error",
 			title: "No se pudo sincronizar",
 			description: "Revisa la conexión con el banco.",
-			actions: "Reintentar y ver más",
+			actions: "Descartar y reintentar",
 		},
+		tweaks: { closeLabel: { kind: "hidden" } },
 	},
 	Notification: {
-		props: { title: "Pago registrado", description: "Has añadido 42,50 € a Suscripciones." },
+		shortcuts: [
+			{
+				label: "Mensaje de una persona",
+				props: {
+					avatar: "Con avatar",
+					time: "Hace 2 min",
+					title: "Arthur Dent",
+					description: "¿Has visto la factura de la luz?",
+				},
+			},
+			{
+				label: "Un archivo que se sube",
+				props: { title: "Subiendo recibo.pdf", description: "Queda poco.", progress: 60 },
+			},
+			{
+				label: "Un fallo que se puede reintentar",
+				props: {
+					color: "error",
+					title: "No se pudo enviar el recibo",
+					description: "Revisa la conexión y vuelve a probar.",
+					actions: "Reintentar",
+				},
+			},
+		],
+		props: {
+			color: "success",
+			title: "Pago registrado",
+			description: "Has añadido 42,50 € a Suscripciones.",
+		},
+		tweaks: {
+			closeLabel: { kind: "hidden" },
+			progressLabel: { kind: "hidden" },
+			progress: { kind: "number", min: 0, max: 100, step: 10 },
+		},
+		groups: [
+			{ name: "Lo esencial", props: ["title", "description", "color", "icon", "actions"] },
+			{ name: "Más contenido", props: ["avatar", "time", "image", "progress"] },
+			{ name: "Cuándo se cierra", props: ["autoClose"] },
+		],
+		rules: [
+			{ when: { avatar: true }, disable: ["icon", "color"], reason: "El avatar va en su sitio." },
+			{ when: { actions: true }, disable: ["autoClose"], reason: "Con acciones no se cierra sola." },
+		],
 	},
 	ToastProvider: {
 		// Starts with a button that launches the first notice, so the frame is not empty
@@ -102,19 +176,101 @@ export const avisosYCarga: Record<string, Start> = {
 		},
 	},
 	Banner: {
+		wide: 1120,
 		props: {
 			icon: "Zap",
 			title: "Nueva versión de Regula.",
 			description: "Ahora con presupuestos compartidos.",
 			actions: "Ver novedades",
 		},
+		tweaks: { closeLabel: { kind: "hidden" } },
+		shortcuts: [
+			{
+				label: "Una línea sobre la página",
+				props: { layout: "full", slim: true, theme: "brand", actions: null },
+			},
+			{
+				label: "Apuntarse a un boletín",
+				props: {
+					icon: "Mail01",
+					title: "Las novedades, en tu correo.",
+					description: "Un mensaje al mes.",
+					email: "Campo de correo",
+					actions: null,
+				},
+			},
+			{
+				label: "Una oferta que se acaba",
+				props: {
+					icon: "Clock",
+					title: "Un año al precio de diez meses.",
+					description: "Solo unos días más.",
+					countdown: "Quedan tres días",
+				},
+			},
+		],
+		groups: [
+			{
+				name: "Propiedades",
+				props: [
+					"title",
+					"description",
+					"theme",
+					"layout",
+					"slim",
+					"icon",
+					"actions",
+					"email",
+					"countdown",
+				],
+			},
+		],
+		rules: [{ when: { slim: true }, disable: ["icon"], reason: "En una línea no hay sitio." }],
 	},
 	EmptyState: {
+		shortcuts: [
+			{
+				label: "Todavía no hay nada",
+				props: {
+					media: "illustration",
+					illustration: "box",
+					title: "Aún no hay gastos",
+					description: "Añade el primero y verás aquí el resumen del mes.",
+					actions: "Añadir gasto",
+				},
+			},
+			{
+				label: "Invitar a alguien",
+				props: {
+					media: "users-row",
+					icon: "UserPlus01",
+					title: "Invita a tu equipo",
+					description: "Añade a las personas con las que compartes gastos.",
+					actions: "Invitar",
+				},
+			},
+			{
+				label: "Página que no existe",
+				props: {
+					size: "lg",
+					title: "Esta página no existe",
+					description: "Puede que el enlace sea antiguo.",
+					actions: "Volver al inicio",
+				},
+			},
+		],
 		props: {
 			title: "Sin resultados",
 			description: "Ningún movimiento coincide con «León».",
 			actions: "Limpiar filtros",
+			items: "Cinco personas",
 		},
+		groups: [
+			{
+				name: "Propiedades",
+				props: ["title", "description", "actions", "media", "icon", "illustration", "items", "size"],
+			},
+		],
 		// Los pies son frases de la ficha (content/components/empty-state.md), letra a letra
 		examples: [
 			{
@@ -160,29 +316,51 @@ export const avisosYCarga: Record<string, Start> = {
 				reason: "La ilustración solo se usa con media «illustration».",
 			},
 			{
-				when: {
-					media: [
-						"folder",
-						"file",
-						"folder-glass",
-						"users-radius",
-						"users-row",
-						"integrations",
-						"illustration",
-					],
-				},
+				when: { media: ["folder", "file", "folder-glass", "illustration"] },
 				disable: ["icon"],
-				reason: "El icono solo se usa con media «icon».",
+				reason: "Esta cabecera ya trae su dibujo.",
+			},
+			{
+				when: { media: ["icon", "folder", "file", "folder-glass", "illustration"] },
+				disable: ["items"],
+				reason: "Solo con personas o integraciones.",
 			},
 		],
 	},
 	ProgressBar: {
 		props: { value: 62, "aria-label": "Importación" },
+		tweaks: { value: { kind: "number", min: 0, max: 100 } },
 	},
 	ProgressCircle: {
 		props: { value: 62, label: "Usado", "aria-label": "Almacenamiento usado" },
+		tweaks: { value: { kind: "number", min: 0, max: 100 } },
+		shortcuts: [
+			{
+				label: "Espacio usado",
+				props: { shape: "half", valueText: "6,2 GB" },
+			},
+		],
 	},
 	ProgressSteps: {
-		props: { steps: PASOS, current: 1, "aria-label": "Alta" },
+		props: { steps: "Alta de una empresa", current: 1, "aria-label": "Alta" },
+		tweaks: { current: { kind: "number", min: 0, max: 4 } },
+		rules: [
+			{
+				when: { type: ["minimal", "minimal-connected"] },
+				disable: ["orientation"],
+				reason: "Los tipos mínimos van siempre en fila.",
+			},
+			{
+				when: { type: "icons-text" },
+				disable: ["orientation"],
+				reason: "Este tipo va siempre en columna.",
+			},
+		],
+		shortcuts: [
+			{
+				label: "Asistente que se recorre",
+				props: { orientation: "vertical", onChange: "Navegable", children: "Contenido del paso" },
+			},
+		],
 	},
 };

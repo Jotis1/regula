@@ -36,6 +36,11 @@ export const tweaks: Record<string, Tweak> = {
 				code: '<Button hierarchy="link-color">Ayuda</Button>',
 				imports: ["Button"],
 			},
+			{
+				label: "Texto",
+				value: <span className="text-sm text-tertiary">Guardado hace 2 minutos</span>,
+				code: '<span className="text-sm text-tertiary">Guardado hace 2 minutos</span>',
+			},
 		],
 	},
 };

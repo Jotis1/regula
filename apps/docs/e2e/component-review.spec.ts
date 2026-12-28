@@ -36,6 +36,10 @@ test("ColorPickerDropdown: a click opens it and Escape closes it", async ({ page
 test("FilterBar: narrow, its icon is centered; and the button opens the filters", async ({ page }) => {
 	await page.setViewportSize(MOBILE);
 	const el = await preview(page, "filter-bar");
+	// Only the icon is left in a type of the design and without filters to count
+	await page.locator('[data-prop="type"] button').first().click();
+	await page.getByRole("option", { name: "simple", exact: true }).click();
+	await el.getByRole("button", { name: "Limpiar todo" }).click();
 	const button = el.getByRole("button", { name: "Filtros" });
 	const [b, icon] = [await box(button), await box(button.locator("svg"))];
 	expect(Math.abs(icon.x - b.x - (b.x + b.width - icon.x - icon.width))).toBeLessThan(1);
@@ -88,7 +92,7 @@ test("Table and MessageInput: a background does not cover their border", async (
 
 	const input = await preview(page, "message-input");
 	await page.locator("[data-playground-shortcuts] button").first().click();
-	await page.getByRole("option", { name: /avanzad/i }).click();
+	await page.getByRole("option", { name: "Hablar con un asistente" }).click();
 	const field = input.getByRole("textbox");
 	await field.click();
 	const frame = field.locator("xpath=../../..");
@@ -104,6 +108,7 @@ test("LaptopMockup: the same frame at both sides", async ({ page }) => {
 });
 
 test("Banner: with little room, its buttons go under the text", async ({ page }) => {
+	await page.setViewportSize(MOBILE);
 	const el = await preview(page, "banner");
 	const text = await box(el.getByText("Ahora con presupuestos compartidos."));
 	const button = await box(el.getByRole("button", { name: "Ver novedades" }));

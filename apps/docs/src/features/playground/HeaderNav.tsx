@@ -1,31 +1,21 @@
-// HeaderNav en el ejemplo interactivo (un fichero por componente: design D4), con la marca de Regula y sus acciones:
-// `brand`, `actions` y `account` son nodos y el punto de partida solo lleva JSON. Los elementos con panel también son
-// nodos: se eligen entre opciones preparadas.
-import { AppIcon, Button, Dropdown, HeaderNav, type HeaderNavPanel, Input, NavMenu } from "@jotis-me/react";
-import { BarChart01, Bell01, CurrencyEuro, SearchLg } from "@untitledui/icons";
-import type { ComponentProps } from "react";
-import type { ContentOption, Tweak } from "../../lib/playground";
+// HeaderNav en el ejemplo interactivo (un fichero por componente: design D4). La marca, el buscador, las acciones, la cuenta
+// y los elementos con panel son nodos y el punto de partida solo lleva JSON: se eligen entre opciones preparadas.
+import {
+	AppIcon,
+	Button,
+	Dropdown,
+	type HeaderNavItem,
+	type HeaderNavPanel,
+	Input,
+	NavMenu,
+} from "@jotis-me/react";
+import { BarChart01, Bell01, CurrencyEuro, File04, HelpCircle, SearchLg } from "@untitledui/icons";
+import { type ContentOption, codeOfValue, type Tweak } from "../../lib/playground";
 
-function HeaderNavWithBrand(
-	props: Omit<ComponentProps<typeof HeaderNav>, "brand" | "search" | "actions" | "account">,
-) {
-	return (
-		<HeaderNav
-			brand={
-				<span className="flex items-center gap-2 font-display text-lg font-bold">
-					<AppIcon app="regula" size={32} />
-					Regula
-				</span>
-			}
-			search={<Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} size="sm" />}
-			actions={<Button hierarchy="tertiary" iconOnly={Bell01} label="Avisos" />}
-			account={<Dropdown label="Cuenta" items={[{ label: "Perfil" }, { label: "Salir" }]} />}
-			{...props}
-		/>
-	);
-}
+export { HeaderNav as Component } from "@jotis-me/react";
 
-export { HeaderNavWithBrand as Component };
+const REACT = "@jotis-me/react";
+const ICONS = "@untitledui/icons";
 
 const MENU = (
 	<NavMenu.Section title="Producto">
@@ -45,32 +35,200 @@ const MENU = (
 		/>
 	</NavMenu.Section>
 );
-const MENU_CODE = `<NavMenu.Section title="Producto">
-				<NavMenu.Item href="#" icon={BarChart01} iconStyle="boxed" title="Informes" description="Lo que pasa con tu dinero." />
-				<NavMenu.Item href="#" icon={CurrencyEuro} iconStyle="boxed" title="Presupuestos" description="Gasta con un plan." />
-			</NavMenu.Section>`;
+const MENU_CODE = [
+	'<NavMenu.Section title="Producto">',
+	'\t<NavMenu.Item href="#" icon={BarChart01} iconStyle="boxed" title="Informes" description="Lo que pasa con tu dinero." />',
+	'\t<NavMenu.Item href="#" icon={CurrencyEuro} iconStyle="boxed" title="Presupuestos" description="Gasta con un plan." />',
+	"</NavMenu.Section>",
+];
+const HELP = (
+	<NavMenu.Section title="Recursos">
+		<NavMenu.Item
+			href="#"
+			icon={File04}
+			iconStyle="boxed"
+			title="Guías"
+			description="Aprende paso a paso."
+		/>
+		<NavMenu.Item
+			href="#"
+			icon={HelpCircle}
+			iconStyle="boxed"
+			title="Ayuda"
+			description="Pregunta lo que quieras."
+		/>
+	</NavMenu.Section>
+);
+const HELP_CODE = [
+	'<NavMenu.Section title="Recursos">',
+	'\t<NavMenu.Item href="#" icon={File04} iconStyle="boxed" title="Guías" description="Aprende paso a paso." />',
+	'\t<NavMenu.Item href="#" icon={HelpCircle} iconStyle="boxed" title="Ayuda" description="Pregunta lo que quieras." />',
+	"</NavMenu.Section>",
+];
 
-/** Two items with the panel and two links, and the same as code. */
-const withPanel = (label: string, panel: HeaderNavPanel, code: string): ContentOption => ({
+const LINKS = [
+	{ label: "Producto", href: "#", current: true },
+	{ label: "Precios", href: "#" },
+	{ label: "Blog", href: "#" },
+	{ label: "Contacto", href: "#" },
+];
+
+/** The sections of an app, with a panel in «Producto», and the same as code. */
+const withPanel = (
+	label: string,
+	panel: HeaderNavPanel,
+	panelCode: string[],
+	icons: string[] = [],
+): ContentOption => ({
 	label,
 	value: [
+		{ label: "Inicio", href: "#" },
+		{
+			label: "Panel",
+			href: "#",
+			current: true,
+			children: [
+				{ label: "Resumen", href: "#", current: true },
+				{ label: "Avisos", href: "#", badge: 2 },
+				{ label: "Analítica", href: "#" },
+			],
+		},
 		{ label: "Producto", panel },
-		{ label: "Precios", href: "#" },
-		{ label: "Recursos", panel },
-		{ label: "Quiénes somos", href: "#" },
-	],
-	code: `[\n\t{\n\t\tlabel: "Producto",\n\t\tpanel: {\n${code}\t\t},\n\t},\n\t{ label: "Precios", href: "#" },\n]`,
-	imports: ["NavMenu"],
+		{ label: "Tareas", href: "#", badge: 8 },
+	] satisfies HeaderNavItem[],
+	code: [
+		"[",
+		'\t{ label: "Inicio", href: "#" },',
+		"\t{",
+		'\t\tlabel: "Panel",',
+		'\t\thref: "#",',
+		"\t\tcurrent: true,",
+		"\t\tchildren: [",
+		'\t\t\t{ label: "Resumen", href: "#", current: true },',
+		'\t\t\t{ label: "Avisos", href: "#", badge: 2 },',
+		'\t\t\t{ label: "Analítica", href: "#" },',
+		"\t\t],",
+		"\t},",
+		"\t{",
+		'\t\tlabel: "Producto",',
+		"\t\tpanel: {",
+		...panelCode.map((line) => `\t\t\t${line}`),
+		"\t\t},",
+		"\t},",
+		'\t{ label: "Tareas", href: "#", badge: 8 },',
+		"]",
+	].join("\n"),
+	imports: { [REACT]: ["NavMenu"], [ICONS]: ["BarChart01", "CurrencyEuro", ...icons] },
 });
-const columns = (n: number) => `\t\t\tcolumns: [${Array(n).fill(MENU_CODE).join(", ")}],\n`;
+const columns = (...sections: string[][]) => [
+	"columns: [",
+	...sections.flatMap((lines) => [...lines.slice(0, -1), `${lines.at(-1)},`]).map((line) => `\t${line}`),
+	"],",
+];
 
 export const tweaks: Record<string, Tweak> = {
 	// It follows the scroll of the whole page, not that of the example: the header of this site shows it
 	revealOnScrollUp: { kind: "hidden" },
+	brand: {
+		kind: "content",
+		options: [
+			{
+				label: "Icono y nombre",
+				value: (
+					<span className="flex items-center gap-2 font-display text-lg font-bold">
+						<AppIcon app="regula" size={32} />
+						Regula
+					</span>
+				),
+				code: [
+					'<span className="flex items-center gap-2 font-display text-lg font-bold">',
+					'\t<AppIcon app="regula" size={32} />',
+					"\tRegula",
+					"</span>",
+				].join("\n"),
+				imports: ["AppIcon"],
+			},
+			{
+				label: "Solo el icono",
+				value: <AppIcon app="regula" size={32} />,
+				code: '<AppIcon app="regula" size={32} />',
+				imports: ["AppIcon"],
+			},
+		],
+	},
+	search: {
+		kind: "content",
+		options: [
+			{
+				label: "Buscador",
+				value: <Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} size="sm" />,
+				code: '<Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} size="sm" />',
+				imports: { [REACT]: ["Input"], [ICONS]: ["SearchLg"] },
+			},
+		],
+	},
+	actions: {
+		kind: "content",
+		options: [
+			{
+				label: "Avisos",
+				value: <Button hierarchy="tertiary" iconOnly={Bell01} label="Avisos" />,
+				code: '<Button hierarchy="tertiary" iconOnly={Bell01} label="Avisos" />',
+				imports: { [REACT]: ["Button"], [ICONS]: ["Bell01"] },
+			},
+			{
+				label: "Entrar y empezar",
+				value: (
+					<>
+						<Button hierarchy="secondary">Entrar</Button>
+						<Button>Empezar</Button>
+					</>
+				),
+				code: [
+					"<>",
+					'\t<Button hierarchy="secondary">Entrar</Button>',
+					"\t<Button>Empezar</Button>",
+					"</>",
+				].join("\n"),
+				imports: ["Button"],
+			},
+		],
+	},
+	account: {
+		kind: "content",
+		options: [
+			{
+				label: "Menú de cuenta",
+				value: <Dropdown label="Cuenta" items={[{ label: "Perfil" }, { label: "Salir" }]} />,
+				code: '<Dropdown label="Cuenta" items={[{ label: "Perfil" }, { label: "Salir" }]} />',
+				imports: ["Dropdown"],
+			},
+			{
+				label: "Avatar con menú",
+				value: (
+					<Dropdown
+						variant="account-avatar"
+						label="Cuenta"
+						accounts={[{ value: "arthur", name: "Arthur Dent", initials: "AD" }]}
+						items={[{ label: "Perfil" }, { label: "Salir" }]}
+					/>
+				),
+				code: [
+					"<Dropdown",
+					'\tvariant="account-avatar"',
+					'\tlabel="Cuenta"',
+					'\taccounts={[{ value: "arthur", name: "Arthur Dent", initials: "AD" }]}',
+					'\titems={[{ label: "Perfil" }, { label: "Salir" }]}',
+					"/>",
+				].join("\n"),
+				imports: ["Dropdown"],
+			},
+		],
+	},
 	items: {
 		kind: "content",
 		options: [
-			withPanel("Con menús", { columns: [MENU] }, columns(1)),
+			withPanel("Con menús", { columns: [MENU] }, columns(MENU_CODE)),
 			withPanel(
 				"Con tarjeta",
 				{
@@ -83,7 +241,11 @@ export const tweaks: Record<string, Tweak> = {
 						/>
 					),
 				},
-				`\t\t\twidth: "md",\n${columns(1)}\t\t\taside: <NavMenu.Card title="Ya está aquí el nuevo panel" description="Más claro y más rápido." />,\n`,
+				[
+					'width: "md",',
+					...columns(MENU_CODE),
+					'aside: <NavMenu.Card title="Ya está aquí el nuevo panel" description="Más claro y más rápido." />,',
+				],
 			),
 			withPanel(
 				"Con pie",
@@ -95,13 +257,20 @@ export const tweaks: Record<string, Tweak> = {
 						</a>
 					),
 				},
-				`${columns(1)}\t\t\tfooter: <a href="/producto/">Ver todo</a>,\n`,
+				[
+					...columns(MENU_CODE),
+					"footer: (",
+					'\t<a href="#" className="text-sm font-semibold text-brand-secondary no-underline">Ver todo</a>',
+					"),",
+				],
 			),
 			withPanel(
 				"Dos columnas",
-				{ width: "md", columns: [MENU, MENU] },
-				`\t\t\twidth: "md",\n${columns(2)}`,
+				{ width: "md", columns: [MENU, HELP] },
+				['width: "md",', ...columns(MENU_CODE, HELP_CODE)],
+				["File04", "HelpCircle"],
 			),
+			{ label: "Solo enlaces", value: LINKS, code: codeOfValue(LINKS) },
 		],
 	},
 };

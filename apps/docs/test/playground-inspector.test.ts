@@ -10,7 +10,6 @@ import {
 	initialState,
 	type Playground,
 	propsFor,
-	STARTS,
 	type Start,
 	type State,
 	type Tweak,
@@ -29,8 +28,8 @@ import {
 	shortcutHolds,
 	shortcutState,
 } from "../src/lib/playground-inspector";
+import { STARTS } from "../src/lib/playground-of";
 import { propsOf } from "../src/lib/props";
-import { ATAJOS } from "../src/lib/starts/atajos";
 import { GRUPOS } from "../src/lib/starts/grupos";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
@@ -86,8 +85,8 @@ describe("grupos del inspector", () => {
 		}
 		expect(groupsOf(await playgroundFor("Button")).map((g) => g.controls.map((c) => c.prop))).toEqual([
 			["children", "hierarchy", "size"],
-			["iconLeading", "iconTrailing", "iconOnly", "label"],
-			["destructive", "loading"],
+			["iconLeading", "iconTrailing", "iconOnly"],
+			["destructive", "loading", "disabled"],
 		]);
 	});
 
@@ -238,20 +237,13 @@ describe("cambios a la vista", () => {
 });
 
 describe("atajos", () => {
-	it("el fichero generado está al día con test/fixtures/figma-types.json", () => {
-		const types: Record<string, unknown[]> = JSON.parse(
-			readFileSync(join(import.meta.dirname, "fixtures/figma-types.json"), "utf8"),
+	it("a shortcut changes two props or more: one is already a control", () => {
+		const single = Object.entries(STARTS).flatMap(([name, start]) =>
+			(start.shortcuts ?? [])
+				.filter((s) => Object.keys(s.props).length < 2)
+				.map((s) => `${name}: ${s.label}`),
 		);
-		const expected = Object.fromEntries(Object.entries(types).filter(([, list]) => list.length > 1));
-		// Si falla: bun run scripts/generate-shortcuts.ts && bunx biome format --write src/lib/starts/atajos.ts
-		expect(ATAJOS).toEqual(expected);
-	});
-
-	it("cada componente con más de un tipo del Figma lleva sus atajos en el arranque", () => {
-		for (const [name, shortcuts] of Object.entries(ATAJOS)) {
-			expect(shortcuts.length, name).toBeGreaterThan(1);
-			expect(STARTS[name]?.shortcuts, name).toEqual(expect.arrayContaining(shortcuts));
-		}
+		expect(single).toEqual([]);
 	});
 
 	it("Input → «Tarjeta de pago» pone `type` en `card` sobre los valores de partida y queda elegido", async () => {

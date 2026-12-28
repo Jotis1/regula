@@ -1,10 +1,17 @@
 // Popover en el ejemplo interactivo (un fichero por componente: design D4): el contenido es un nodo, que se elige entre
-// opciones preparadas.
-import { Button, Input } from "@jotis-me/react";
+// opciones preparadas. It is painted open: closed, nothing of its panel is seen.
+import { Button, Input, Popover, type PopoverProps } from "@jotis-me/react";
 import { Settings01 } from "@untitledui/icons";
 import type { Tweak } from "../../lib/playground";
+import { Anchored } from "./lib/anchored";
 
-export { Popover as Component } from "@jotis-me/react";
+export function Component(props: PopoverProps) {
+	return (
+		<Anchored placement={props.placement} height={300}>
+			<Popover contained {...props} />
+		</Anchored>
+	);
+}
 
 export const tweaks: Record<string, Tweak> = {
 	trigger: {
@@ -20,7 +27,7 @@ export const tweaks: Record<string, Tweak> = {
 				label: "Botón de icono",
 				value: <Button hierarchy="tertiary" iconOnly={Settings01} label="Ajustes" />,
 				code: '<Button hierarchy="tertiary" iconOnly={Settings01} label="Ajustes" />',
-				imports: ["Button"],
+				imports: { "@jotis-me/react": ["Button"], "@untitledui/icons": ["Settings01"] },
 			},
 		],
 	},

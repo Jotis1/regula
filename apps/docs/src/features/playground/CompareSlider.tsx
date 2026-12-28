@@ -13,12 +13,12 @@ export const tweaks: Record<string, Tweak> = {
 			{
 				label: "Pantalla oscura",
 				value: <ExpensesScreen mode="dark" />,
-				code: '<Pantalla tema="oscuro" />',
+				code: '<img src="/capturas/oscuro.png" alt="Los gastos en oscuro" className="size-full object-cover" />',
 			},
 			{
 				label: "Pantalla clara",
 				value: <ExpensesScreen mode="light" />,
-				code: '<Pantalla tema="claro" />',
+				code: '<img src="/capturas/claro.png" alt="Los gastos en claro" className="size-full object-cover" />',
 			},
 		],
 	},
@@ -28,12 +28,12 @@ export const tweaks: Record<string, Tweak> = {
 			{
 				label: "Pantalla clara",
 				value: <ExpensesScreen mode="light" />,
-				code: '<Pantalla tema="claro" />',
+				code: '<img src="/capturas/claro.png" alt="Los gastos en claro" className="size-full object-cover" />',
 			},
 			{
 				label: "Pantalla oscura",
 				value: <ExpensesScreen mode="dark" />,
-				code: '<Pantalla tema="oscuro" />',
+				code: '<img src="/capturas/oscuro.png" alt="Los gastos en oscuro" className="size-full object-cover" />',
 			},
 		],
 	},

@@ -41,8 +41,8 @@ function ToastProviderInPlace({
 	...props
 }: Omit<ComponentProps<typeof ToastProvider>, "children"> & { children?: Choice }) {
 	return (
-		<div className="flex min-h-72 w-full flex-col items-start gap-4">
-			<ToastProvider {...props} className="static items-start overflow-visible p-0">
+		<div className="flex min-h-72 w-full flex-col items-center gap-4">
+			<ToastProvider {...props} className="static items-center overflow-visible p-0">
 				{children ? <Launch {...children} /> : null}
 			</ToastProvider>
 		</div>

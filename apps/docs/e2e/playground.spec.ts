@@ -4,7 +4,7 @@
 // de cada control sin errores.
 import type { Locator, Page } from "@playwright/test";
 import { slugOf } from "../src/lib/catalog";
-import { STARTS } from "../src/lib/playground";
+import { STARTS } from "../src/lib/playground-of";
 import { clipboard, expect, hydrated, RUNNER_CONNECTION_ERRORS, settled, test } from "./fixtures";
 
 /** La sección del ejemplo, con su isla ya hidratada. */
@@ -190,8 +190,8 @@ test("los grupos: el primero abierto y el resto plegado, cada uno con cuántas p
 	]);
 	await expect(groups.locator("> summary")).toHaveText([
 		/^Lo esencial.*3 props$/,
-		/^Iconos.*4 props$/,
-		/^Estado.*2 props$/,
+		/^Iconos.*3 props$/,
+		/^Estado.*3 props$/,
 	]);
 	// Con doce controles o menos no hay filtro
 	await expect(pg.getByRole("searchbox", { name: "Filtrar propiedades" })).toHaveCount(0);
@@ -367,7 +367,7 @@ test("En móvil: a 390 px el lienzo sigue a la vista, los grupos van en una colu
 	// Al recorrer los controles, el componente sigue a la vista, pegado arriba
 	await choose(pg, "size", "lg");
 	await openAll(pg);
-	await still(pg.locator('[data-prop="pickerLabel"]'));
+	await still(pg.locator('[data-prop="noFileLabel"]'));
 	await expect(preview).toBeInViewport();
 	// It goes up with the header of the site, that takes a moment to hide
 	await expect.poll(async () => Math.round((await preview.boundingBox())?.y ?? -1)).toBe(0);
@@ -463,7 +463,7 @@ test("BackgroundPattern: el patrón llena su marco y cambia con los controles", 
 	// Sin dibujo de fondo del playground: el único patrón es el del componente
 	await expect(preview.locator("svg")).toHaveCount(1);
 	const frame = await preview.locator("> div").first().boundingBox();
-	expect(frame?.height).toBe(200);
+	expect(frame?.height).toBe(320);
 	const before = await preview.locator("svg").innerHTML();
 	await choose(pg, "pattern", "circles");
 	await expect.poll(() => preview.locator("svg").innerHTML()).not.toBe(before);

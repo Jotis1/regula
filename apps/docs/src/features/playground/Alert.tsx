@@ -10,7 +10,7 @@ export const tweaks: Record<string, Tweak> = {
 		kind: "content",
 		options: [
 			{
-				label: "Reintentar y ver más",
+				label: "Descartar y reintentar",
 				value: (
 					<>
 						<Button hierarchy="secondary" size="sm">

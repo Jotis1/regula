@@ -29,6 +29,11 @@ export const tweaks: Record<string, Tweak> = {
 				].join("\n"),
 				imports: ["Badge", "Button"],
 			},
+			{
+				label: "Color de marca",
+				value: <div className="h-32 bg-brand-solid" />,
+				code: '<div className="h-32 bg-brand-solid" />',
+			},
 		],
 	},
 };

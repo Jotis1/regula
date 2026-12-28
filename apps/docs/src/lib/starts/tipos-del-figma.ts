@@ -44,35 +44,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 			},
 		],
 	},
-	ChannelPanel: {
-		action: [
-			{
-				label: "Con botón",
-				value: { label: "Suscribirme", href: "#" },
-				code: '{ label: "Suscribirme", href: "#" }',
-			},
-		],
-	},
-	CodeSnippet: {
-		tabs: [
-			{
-				label: "Con pestañas",
-				value: [
-					{
-						label: "bun",
-						code: "bun add @jotis-me/react",
-						language: "bash",
-					},
-					{
-						label: "npm",
-						code: "npm install @jotis-me/react",
-						language: "bash",
-					},
-				],
-				code: '[\n\t{\n\t\tlabel: "bun",\n\t\tcode: "bun add @jotis-me/react",\n\t\tlanguage: "bash",\n\t},\n\t{\n\t\tlabel: "npm",\n\t\tcode: "npm install @jotis-me/react",\n\t\tlanguage: "bash",\n\t},\n]',
-			},
-		],
-	},
 	CommandMenu: {
 		groups: [{ label: "Sin resultados", value: [], code: "[]" }],
 	},
@@ -94,15 +65,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 					{ field: "concepto", operator: "contiene", value: "alq" },
 				],
 				code: '[\n\t{ field: "estado", operator: "es", value: ["pendiente"] },\n\t{ field: "concepto", operator: "contiene", value: "alq" },\n]',
-			},
-		],
-	},
-	Footer: {
-		cta: [
-			{
-				label: "Con llamada",
-				value: { title: "Empieza hoy", description: "30 días gratis." },
-				code: '{ title: "Empieza hoy", description: "30 días gratis." }',
 			},
 		],
 	},
@@ -173,15 +135,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 			},
 		],
 	},
-	MetricCard: {
-		chart: [
-			{
-				label: "Con gráfica",
-				value: [820, 910, 880, 1100, 960, 1284],
-				code: "[820, 910, 880, 1100, 960, 1284]",
-			},
-		],
-	},
 	Notification: {
 		autoClose: [{ label: "Sin cierre automático", value: false, code: "false" }],
 		avatar: [{ label: "Con avatar", value: { initials: "AD" }, code: '{ initials: "AD" }' }],
@@ -236,27 +189,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 		],
 	},
 	Table: {
-		columns: [
-			{
-				label: "Con orden",
-				value: [
-					{
-						key: "concepto",
-						label: "Concepto",
-						primary: true,
-						sortable: true,
-					},
-					{ key: "fecha", label: "Fecha", sortable: true },
-					{
-						key: "importe",
-						label: "Importe",
-						align: "right",
-						sortable: true,
-					},
-				],
-				code: '[\n\t{\n\t\tkey: "concepto",\n\t\tlabel: "Concepto",\n\t\tprimary: true,\n\t\tsortable: true,\n\t},\n\t{ key: "fecha", label: "Fecha", sortable: true },\n\t{\n\t\tkey: "importe",\n\t\tlabel: "Importe",\n\t\talign: "right",\n\t\tsortable: true,\n\t},\n]',
-			},
-		],
 		defaultSort: [
 			{
 				label: "Con orden",
@@ -274,8 +206,8 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 
 /** Selectores para props cuyo tipo es un alias que la tabla de props no despliega (`ChartLegendPosition`…). */
 export const SELECTORES: Record<string, Record<string, { values: string[]; coerce?: boolean }>> = {
-	BarChart: { legend: { values: ["false", "true", "top", "right"], coerce: true } },
-	LineChart: { legend: { values: ["false", "true", "top", "right"], coerce: true } },
+	BarChart: { legend: { values: ["false", "top", "right"], coerce: true } },
+	LineChart: { legend: { values: ["false", "top", "right"], coerce: true } },
 	Tooltip: { arrow: { values: ["false", "center", "start", "end"], coerce: true } },
 	StreamCountdown: { size: { values: ["md", "lg", "xl"] } },
 	Input: {

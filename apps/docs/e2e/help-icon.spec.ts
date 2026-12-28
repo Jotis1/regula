@@ -1,5 +1,5 @@
-// HelpIcon con el ratón y el teclado reales (el del playground de su página, que no está forzado a `open`): el tooltip
-// sale en el lado pedido, apuntando al icono, y se va al quitar el ratón o con Escape.
+// HelpIcon con el ratón y el teclado reales (el de SectionLabel: el ejemplo de su propia página está siempre abierto): el
+// tooltip sale apuntando al icono, y se va al quitar el ratón o con Escape.
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -32,10 +32,10 @@ const approach = async (page: Page, el: Locator) => {
 };
 
 test("al pasar el ratón o llegar con el teclado sale el tooltip, y se cierra", async ({ page }) => {
-	await page.goto("/components/help-icon/");
+	await page.goto("/components/section-label/");
 	const pg = page.locator("section[aria-labelledby=ejemplo]");
 	await hydrated(page);
-	const icon = pg.getByRole("button", { name: "Ayuda: Qué incluye" });
+	const icon = pg.getByRole("button", { name: /^Ayuda/ });
 	// Sin los de las vistas previas forzadas (`open`), que ya están en la página
 	const tip = page.locator("[role=tooltip]:not(.pointer-events-none)");
 	// El lienzo monta el componente en diferido: si el ratón llega antes de que esté listo, se vuelve a acercar
@@ -70,9 +70,12 @@ test("placement=right: el tooltip sale a la derecha del icono", async ({ page })
 	await pg.getByRole("button", { name: /placement/ }).click();
 	await page.getByRole("listbox").last().getByRole("option", { name: "right", exact: true }).click();
 	const icon = pg.getByRole("button", { name: "Ayuda: Qué incluye" });
-	await icon.hover();
-	// Sin los de las vistas previas forzadas (`open`), que ya están en la página
-	const tip = page.locator("[role=tooltip]:not(.pointer-events-none)");
-	const [i, t] = await Promise.all([icon.boundingBox(), tip.boundingBox()]);
-	expect(t && i && t.x >= i.x + i.width).toBe(true);
+	// This example is painted open
+	const tip = pg.getByRole("tooltip");
+	await expect
+		.poll(async () => {
+			const [i, t] = await Promise.all([icon.boundingBox(), tip.boundingBox()]);
+			return !!t && !!i && t.x >= i.x + i.width;
+		})
+		.toBe(true);
 });

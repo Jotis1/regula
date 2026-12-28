@@ -4,7 +4,6 @@
 // número, contenido preparado, props ocultas) y su punto de partida se escriben en su `Start`.
 import { type Constant, constantOf } from "./constants";
 import type { PropRow } from "./props";
-import { STARTS } from "./starts/index";
 
 /** Un valor de prop que cruza de Astro a la isla. */
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
@@ -37,6 +36,9 @@ export type Control =
 /** Ajuste de una prop de un componente sobre el control que saldría de su tipo. */
 export type Tweak =
 	| { kind: "hidden" }
+	/** A native attribute that the table does not have (`disabled` in Button), or a prop that would not have this control. */
+	| { kind: "toggle" }
+	| { kind: "text" }
 	| { kind: "number"; min?: number; max?: number; step?: number }
 	/** Un selector con estos valores, para una prop cuyo tipo es un alias que la tabla no despliega (`ChartLegendPosition`). */
 	| { kind: "choice"; values: string[]; coerce?: boolean }
@@ -52,6 +54,7 @@ export type State = Record<string, unknown>;
 /**
  * Una regla de incompatibilidad: cuando las props actuales cumplen `when`, las de `disable` no aplican. En `when`,
  * `true` es «tiene algún valor», `null` «no tiene valor», una lista es «es uno de estos» y cualquier otro valor, «es igual a».
+ * A value of a content control goes by the label of its option.
  */
 export interface Rule {
 	when: Record<string, unknown>;
@@ -68,7 +71,7 @@ export interface Group {
 	props: string[];
 }
 
-/** Un atajo: un tipo del Figma del componente, con las props que lo definen. Se elige en el desplegable de atajos. */
+/** Un atajo: un uso real del componente, con las props que lo definen. Se elige en el desplegable de atajos. */
 export interface Shortcut {
 	label: string;
 	props: Record<string, unknown>;
@@ -84,6 +87,15 @@ export interface Start {
 	 * sin él, su padre no mide nada y no se ven. Con marco, el playground no pone su rejilla de fondo.
 	 */
 	fill?: number;
+	/**
+	 * The real width on a desktop, in px, of a component that takes the whole page (HeaderNav, Footer): its canvas has the
+	 * width of the example, with the controls below, and shows it at that width or at the width of a phone.
+	 */
+	wide?: number;
+	/** Over the whole window it stays at the top, as in a page, and not in the middle: its menus open below. */
+	atTop?: true;
+	/** Taller than half of a phone: there, its canvas shows it whole and goes away with the scroll. */
+	tall?: true;
 	/** Ajustes por prop: rango de un número, contenido preparado, props que no se mueven. */
 	tweaks?: Record<string, Tweak>;
 	/** Props incompatibles entre sí. */
@@ -93,7 +105,7 @@ export interface Start {
 	 * `groups`, un solo grupo «Propiedades» con todos los controles (`groupsOf`, en `./playground-inspector`).
 	 */
 	groups?: Group[];
-	/** Los atajos del desplegable: los tipos del Figma del componente (`./starts/atajos.ts`, generado). */
+	/** The shortcuts of the list: real uses that take two or more props. One prop is already a control. */
 	shortcuts?: Shortcut[];
 	/**
 	 * Pares «Esto sí, esto no» de «Cuándo usarlo» y «Evita» (design D3 de redesign-docs-site-v2): el arranque pone los
@@ -162,6 +174,12 @@ export const EXCLUDED = new Set([
 ]);
 
 /**
+ * Props that change nothing of what is seen: names for screen readers, the text of an image, the level of a heading and
+ * when an image loads. They stay in the table of props, and in the code when the start gives them.
+ */
+const UNSEEN = /^(aria-.+|alt|imageAlt|headingLevel)$/;
+
+/**
  * Props de texto que no se escriben a mano en el ejemplo: clases, identificadores, nombres de formulario, direcciones y
  * valores. Ni ellas ni las que empiezan por `default` o `selected` tienen campo de texto.
  */
@@ -172,6 +190,7 @@ const NOT_TEXT = new Set([
 	"form",
 	"autoComplete",
 	"href",
+	"target",
 	"src",
 	"poster",
 	"cover",
@@ -223,7 +242,9 @@ const unquote = (v: string) => v.replace(/^"|"$/g, "");
 
 /** La opción que lleva el valor del punto de partida de una prop de contenido. */
 export const DEFAULT_OPTION = "Por defecto";
-const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
+// A function has no JSON: without the check, any of them would be the same as no value
+const same = (a: unknown, b: unknown) =>
+	a === b || (JSON.stringify(a) !== undefined && JSON.stringify(a) === JSON.stringify(b));
 
 /** Un valor como JS para el código copiable: claves sin comillas y los iconos como identificador. */
 export function codeOfValue(value: unknown, key = "", indent = 0): string {
@@ -246,6 +267,13 @@ export function codeOfValue(value: unknown, key = "", indent = 0): string {
 		.join("\n")}\n${end}}`;
 }
 
+/** A prepared value that is only data: its code is written from it. */
+export const prepared = (label: string, value: unknown): ContentOption => ({
+	label,
+	value,
+	code: codeOfValue(value),
+});
+
 /**
  * Los controles de un componente desde su tabla de props y sus ajustes. Una unión solo da selector si todos sus
  * valores son cadenas; un `number`, un campo numérico; una prop de icono, un selector de icono; el resto de tipos
@@ -265,6 +293,10 @@ export function controlsOf(
 	const controlled = rows.some((r) => r.name === "onChange");
 	for (const row of rows) {
 		const tweak = tweaks[row.name];
+		if (tweak?.kind === "text") {
+			controls.push({ kind: "text", prop: row.name });
+			continue;
+		}
 		const required = row.required ? { required: true as const } : {};
 		const optional =
 			!row.required && row.defaultValue === undefined && startProps[row.name] === undefined
@@ -275,7 +307,10 @@ export function controlsOf(
 		const declared = tweak?.kind === "content" || tweak?.kind === "choice";
 		if (
 			!declared &&
-			(EXCLUDED.has(row.name) || (controlled && (row.name === "value" || row.name === "selected")))
+			(EXCLUDED.has(row.name) ||
+				UNSEEN.test(row.name) ||
+				(row.name === "loading" && /lazy/.test(row.type)) ||
+				(controlled && (row.name === "value" || row.name === "selected")))
 		)
 			continue;
 		if (tweak?.kind === "hidden") continue;
@@ -341,15 +376,25 @@ export function controlsOf(
 			if (!controls.some((c) => c.prop === row.name)) controls.push({ kind: "text", prop: row.name });
 			continue;
 		}
-		if (parts.length > 1 && parts.every(literal))
+		if (parts.length > 1 && parts.every(literal)) {
+			const values = parts.map(unquote);
+			// A default worked out from other props is an expression, not a value to choose
+			const computed = def !== undefined && !values.includes(def);
 			controls.push({
 				kind: "choice",
 				prop: row.name,
-				values: parts.map(unquote),
-				default: def,
-				...optional,
+				values,
+				default: computed ? undefined : def,
+				...(computed ? { optional: true as const } : optional),
 				...(parts.some((p) => !p.startsWith('"')) ? { coerce: true } : {}),
 			});
+		}
+	}
+	// The native attributes, after the props of the component
+	for (const [prop, tweak] of Object.entries(tweaks)) {
+		if (rows.some((r) => r.name === prop)) continue;
+		if (tweak.kind === "toggle") controls.push({ kind: "toggle", prop, default: false });
+		else if (tweak.kind === "text" || tweak.kind === "number") controls.push({ ...tweak, prop });
 	}
 	return controls;
 }
@@ -375,7 +420,10 @@ export function initialState(pg: Pick<Playground, "start" | "controls">): State 
 				break;
 			case "content":
 				// Empieza en la opción cuyo valor es el del punto de partida, si la hay
-				state[c.prop] = c.options.find((o) => same(o.value, given) || o.label === given)?.label;
+				state[c.prop] =
+					given === undefined
+						? undefined
+						: c.options.find((o) => same(o.value, given) || o.label === given)?.label;
 				break;
 			case "text":
 				state[c.prop] = isChildrenText(pg, c)
@@ -420,8 +468,12 @@ function activeRules(pg: Pick<Playground, "start" | "controls">, state: State): 
 	const rules = pg.start.rules;
 	if (!rules?.length) return [];
 	const current = rawProps(pg, state);
+	const content = new Set(pg.controls.filter((c) => c.kind === "content").map((c) => c.prop));
 	return rules.filter((rule) =>
-		Object.entries(rule.when).every(([prop, when]) => matches(when, current[prop])),
+		Object.entries(rule.when).every(
+			([prop, when]) =>
+				matches(when, current[prop]) || (content.has(prop) && matches(when, state[prop])),
+		),
 	);
 }
 
@@ -479,7 +531,7 @@ export function childrenOf(pg: Pick<Playground, "start" | "controls">, state: St
 
 /** Cómo se escribe una prop: `prop`, `prop="texto"` o `prop={expresión}`. Si hay código preparado, es el suyo. */
 const attr = (prop: string, value: unknown, code?: string) => {
-	if (code !== undefined) return `${prop}={${code}}`;
+	if (code !== undefined) return `${prop}={${code.replaceAll("\n", "\n\t")}}`;
 	if (value === true) return prop;
 	if (typeof value === "string" && ICON_KEY.test(prop) && /^[A-Z]/.test(value)) return `${prop}={${value}}`;
 	if (typeof value === "string" && !/["\n{}]/.test(value)) return `${prop}="${value}"`;
@@ -506,8 +558,9 @@ export function importsOf(
 			out[module] = set;
 			set.add(name);
 		}
+	const off = disabledProps(pg, state);
 	for (const c of pg.controls) {
-		if (c.kind !== "content") continue;
+		if (c.kind !== "content" || c.prop in off) continue;
 		const imports = c.options.find((o) => o.label === state[c.prop])?.imports;
 		const byModule = Array.isArray(imports) ? { [REACT]: imports } : (imports ?? {});
 		for (const [module, names] of Object.entries(byModule)) {
@@ -557,7 +610,7 @@ export function jsxLines(
 	for (const [prop, value] of Object.entries(propsFor(pg, state))) {
 		const c = byProp.get(prop);
 		if (prop === "children" && c?.kind === "content") continue;
-		if (c?.kind === "toggle" && value === c.default) continue;
+		if ((c?.kind === "toggle" || c?.kind === "number") && value === c.default) continue;
 		if (
 			c?.kind === "choice" &&
 			(c.coerce ? String(value) === c.default : value === (c.default ?? undefined))
@@ -600,7 +653,7 @@ export function jsxLines(
 	const open = attrs.length ? `<${name}\n${attrs.map((a) => `\t${a}`).join("\n")}\n` : `<${name}`;
 	if (children === undefined) return { code: `${open}/>`, lines, constants };
 	lines.children = Array.from({ length: children.split("\n").length }, (_, k) => at + 1 + k);
-	return { code: `${open}>\n\t${children}\n</${name}>`, lines, constants };
+	return { code: `${open}>\n\t${children.replaceAll("\n", "\n\t")}\n</${name}>`, lines, constants };
 }
 
 /**
@@ -648,25 +701,3 @@ export function codeOf(
 		lines: { next: shift(next.lines, head + 1, 0), astro: shift(astro.lines, head + 3, 1) },
 	};
 }
-
-/** El playground de un componente, o `undefined` si no tiene punto de partida o no hay nada que mover. */
-export function playgroundOf(
-	name: string,
-	rows: PropRow[],
-	opts: { interactive: boolean; dark: boolean; types?: Record<string, string> },
-): Playground | undefined {
-	// Los pares de ejemplo se pintan en el servidor: no viajan en las props de la isla
-	const { examples: _examples, ...start } = STARTS[name] ?? {};
-	if (!STARTS[name]) return undefined;
-	const controls = controlsOf(rows, start.tweaks, start.props, start.children);
-	// Sin controles de las props (los controles de contenido llegan con el módulo del componente) no hay ejemplo
-	if (!controls.length && !hasContentTweaks(start)) return undefined;
-	return { name, start, controls, ...opts };
-}
-
-/** Un componente cuyos controles son solo de contenido preparado (los pone su módulo de cliente). */
-const hasContentTweaks = (start: Start) =>
-	Object.values(start.tweaks ?? {}).some((x) => x.kind === "content");
-
-/** Puntos de partida de cada componente, repartidos por grupos en `./starts/`. */
-export { STARTS };

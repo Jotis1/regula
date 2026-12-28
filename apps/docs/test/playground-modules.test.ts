@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { STARTS } from "../src/lib/playground";
+import { STARTS } from "../src/lib/playground-of";
 
 const dir = join(import.meta.dirname, "../src/features/playground");
 const files = readdirSync(dir)

@@ -9,15 +9,15 @@ import {
 	codeOf,
 	controlsOf,
 	disabledProps,
+	importsOf,
 	initialState,
 	jsxOf,
 	type Playground,
-	playgroundOf,
 	propsFor,
-	STARTS,
 	type State,
 } from "../src/lib/playground";
 import { resolveIcons } from "../src/lib/playground-icons";
+import { playgroundOf, STARTS } from "../src/lib/playground-of";
 import type { PropRow } from "../src/lib/props";
 import { propsOf } from "../src/lib/props";
 
@@ -54,17 +54,17 @@ const button = () => playgroundOf("Button", rowsOf("Button"), { interactive: fal
 describe("playground", () => {
 	it("Button: selectores de hierarchy y size, interruptores de destructive y loading, y selectores de icono", () => {
 		const pg = button();
-		// El texto entre las etiquetas y `label` (el nombre del botón de solo icono) son campos de texto
+		// El texto entre las etiquetas es un campo de texto, y `disabled`, un atributo nativo con interruptor
 		expect(pg?.controls.map((c) => `${c.kind}:${c.prop}`)).toEqual([
 			"text:children",
 			"icon:iconLeading",
 			"icon:iconTrailing",
 			"icon:iconOnly",
-			"text:label",
 			"choice:hierarchy",
 			"choice:size",
 			"toggle:destructive",
 			"toggle:loading",
+			"toggle:disabled",
 		]);
 		expect(pg?.controls.find((c) => c.prop === "hierarchy")).toMatchObject({
 			values: ["primary", "secondary", "tertiary", "link-color", "link-gray"],
@@ -261,11 +261,42 @@ describe("playground", () => {
 		expect(childrenOf(pg, back)).toBe("Nuevo gasto");
 	});
 
-	it("los atajos son datos del arranque (`shortcuts`), no la fila de botones `presets` que se quitó", () => {
-		const pg = button();
-		if (!pg) throw new Error("Button debería tener playground");
-		expect(pg.start.shortcuts?.map((s) => s.label)).toContain("Solo icono");
-		for (const [name, start] of Object.entries(STARTS)) expect(start, name).not.toHaveProperty("presets");
+	it("a native attribute gets its control, a computed default is no value and a callback starts without one", () => {
+		const rows = [
+			{
+				name: "hierarchy",
+				type: '"a" - "b"',
+				required: false,
+				defaultValue: 'x ? "a" : "b"',
+				description: "",
+			},
+			{ name: "size", type: "number", required: false, defaultValue: "4", description: "" },
+			{
+				name: "onAdd",
+				type: "(() => void)",
+				required: false,
+				defaultValue: undefined,
+				description: "",
+			},
+		];
+		const pg: Playground = {
+			name: "Button",
+			start: {},
+			controls: controlsOf(rows, {
+				disabled: { kind: "toggle" },
+				onAdd: {
+					kind: "content",
+					options: [{ label: "Con botón", value: () => {}, code: "() => {}" }],
+				},
+			}),
+			interactive: false,
+			dark: false,
+		};
+		const state = initialState(pg);
+		expect(state).toEqual({ hierarchy: undefined, size: 4, onAdd: undefined, disabled: false });
+		// A number in its default is not written either
+		expect(jsxOf(pg, state)).toBe("<Button />");
+		expect(jsxOf(pg, { ...state, size: 5, disabled: true })).toBe("<Button size={5} disabled />");
 	});
 
 	it("un interruptor que por defecto va encendido se escribe al apagarlo", () => {
@@ -278,6 +309,26 @@ describe("playground", () => {
 		};
 		expect(jsxOf(pg, { revealable: true })).toBe("<Input />");
 		expect(jsxOf(pg, { revealable: false })).toBe("<Input revealable={false} />");
+	});
+
+	it("una regla mira la opción elegida por su nombre, y lo que quita no se importa", () => {
+		const pg = {
+			name: "Message",
+			start: {
+				rules: [{ when: { link: ["Sin archivo"] }, disable: ["file"], reason: "No lleva." }],
+			},
+			controls: [
+				{ kind: "content", prop: "link", options: [{ label: "Sin archivo", value: { href: "#" } }] },
+				{
+					kind: "content",
+					prop: "file",
+					options: [{ label: "Uno", value: "a", code: "<Avatar />", imports: ["Avatar"] }],
+				},
+			],
+		} as unknown as Playground;
+		expect(importsOf(pg, { file: "Uno" })["@jotis-me/react"]).toEqual(["Message", "Avatar"]);
+		expect(propsFor(pg, { file: "Uno", link: "Sin archivo" })).toEqual({ link: { href: "#" } });
+		expect(importsOf(pg, { file: "Uno", link: "Sin archivo" })["@jotis-me/react"]).toEqual(["Message"]);
 	});
 
 	it("los iconos dentro de objetos y listas se escriben como identificador y se importan", () => {
@@ -334,6 +385,12 @@ describe("playground", () => {
 		expect(codeOf(pg, { digits: "4", legend: "right" }).next).toContain(
 			'<X digits={4} legend="right" />',
 		);
+	});
+
+	it("an optional function starts without a value, not with its first option", () => {
+		const options = [{ label: "Con flechas", value: () => {}, code: "() => {}" }];
+		const controls = [{ kind: "content" as const, prop: "onNext", options }];
+		expect(initialState({ start: {}, controls })).toEqual({ onNext: undefined });
 	});
 
 	it("cada punto de partida es de un componente que existe", () => {

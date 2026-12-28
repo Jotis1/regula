@@ -7,6 +7,17 @@ import type { Tweak } from "../../lib/playground";
 export { SectionLabel as Component } from "@jotis-me/react";
 
 export const tweaks: Record<string, Tweak> = {
+	// The text is in the tooltip of its icon: what is seen is the icon
+	help: {
+		kind: "content",
+		options: [
+			{
+				label: "Con ayuda",
+				value: "Quién puede ver y editar el proyecto.",
+				code: '"Quién puede ver y editar el proyecto."',
+			},
+		],
+	},
 	actions: {
 		kind: "content",
 		options: [
@@ -18,7 +29,7 @@ export const tweaks: Record<string, Tweak> = {
 					</Button>
 				),
 				code: '<Button hierarchy="secondary" size="sm" iconLeading={UserPlus01}>Invitar</Button>',
-				imports: ["Button"],
+				imports: { "@jotis-me/react": ["Button"], "@untitledui/icons": ["UserPlus01"] },
 			},
 		],
 	},

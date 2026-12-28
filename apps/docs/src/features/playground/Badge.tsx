@@ -29,4 +29,8 @@ export const tweaks: Record<string, Tweak> = {
 			},
 		],
 	},
+	onRemove: {
+		kind: "content",
+		options: [{ label: "Con cierre", value: () => {}, code: "() => {}" }],
+	},
 };

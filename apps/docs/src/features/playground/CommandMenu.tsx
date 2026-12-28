@@ -1,2 +1,7 @@
-// CommandMenu en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
-export { CommandMenu as Component } from "@jotis-me/react";
+// CommandMenu en el ejemplo interactivo (un fichero por componente: design D4). It is painted open inside the canvas: its code
+// does not say so, because in an app it covers the page.
+import { CommandMenu, type CommandMenuProps } from "@jotis-me/react";
+
+export function Component(props: CommandMenuProps) {
+	return <CommandMenu contained autoFocus={false} {...props} />;
+}
