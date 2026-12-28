@@ -25,6 +25,5 @@ La tabla de props de `Terminal` dice que `lines` es `(TerminalItem | TerminalPar
 
 ## Fuera de este cambio
 
-- Los textos de `labels`: la tabla ya enseña sus claves.
 - Los tipos de React y de otros paquetes.
 - Pasar las descripciones al español: es una decisión aparte, para todas las props a la vez.

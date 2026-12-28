@@ -8,14 +8,15 @@ Entran los tipos que el paquete exporta y que aparecen en las props, y los que a
 
 - Un objeto: una tabla con sus campos, como la de las props.
 - Una unión de varios, como `TerminalItem`: una línea con lo que admite, y cada parte con su enlace.
-- Una lista de valores, como `BadgeColor`: no sale, porque la tabla ya los enseña.
+- Una lista de valores, como `BadgeColor`: sale cuando la tabla solo dice su nombre. Si la tabla ya enseña los valores, no.
+- Los textos de `labels`: salen como los demás, porque la tabla solo dice el nombre de su tipo.
 - Uno que ya es las props de otro componente, como `AvatarProps`: un enlace a la página de ese componente.
 
 Un campo sin descripción hace fallar la comprobación, como ya pasa con las props.
 
 ## Cómo se ve
 
-Reutiliza la tabla de props y, en estrecho, su lista plegable. Cada tipo tiene su encabezado con ancla y entra en el índice de la página. Si un componente tiene muchos, el apartado sigue siendo uno, sin pestañas.
+Reutiliza la tabla de props y, en estrecho, su lista plegable. Cada tipo tiene su encabezado con ancla. En el índice de la página entra el apartado, no cada tipo. Si un componente tiene muchos, el apartado sigue siendo uno, sin pestañas.
 
 ## El MCP
 
@@ -23,4 +24,6 @@ Reutiliza la tabla de props y, en estrecho, su lista plegable. Cada tipo tiene s
 
 ## Los fragmentos
 
-Va en una constante lo que ocupa más de una línea y tiene un tipo del paquete. Un objeto corto se queda dentro. La constante va encima del componente, con `import { Table, type TableColumn }`. Un test compila todos los fragmentos, para que ninguno enseñe un campo que no existe.
+Va en una constante lo que ocupa más de una línea y tiene un tipo del paquete. Un objeto corto se queda dentro. La constante va encima del componente, con `import { Table, type TableColumn }`. Un test compila todos los fragmentos, para que ninguno enseñe un campo que no existe. Para eso no pueden nombrar nada que no esté escrito en ellos: el estado va con su `useState`, y las funciones, con un `console.log`.
+
+En Astro, los iconos, las funciones y los componentes dentro de una prop no pasan de un `.astro` a React. En esos casos, el fragmento de Astro monta el de Next.js como un componente propio.
