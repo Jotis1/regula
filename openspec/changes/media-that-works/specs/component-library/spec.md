@@ -72,6 +72,17 @@ Las pestañas de `CodeSnippet` que no caben SHALL desplazarse, y todas SHALL pod
 - **WHEN** se pinta con seis pestañas a 320 px y se lleva el foco a la última
 - **THEN** se ve entera y la página no se desplaza de lado
 
+### Requirement: Colores de cada lenguaje
+`CodeSnippet` SHALL colorear el código con las reglas de su `language`, también en cada pestaña. Un lenguaje que no conoce SHALL salir sin colorear.
+
+#### Scenario: Un color en CSS
+- **WHEN** `language` es `css` y el código lleva `#fff`
+- **THEN** no se colorea como un comentario
+
+#### Scenario: Un comentario de SQL
+- **WHEN** `language` es `sql` y una línea acaba en `-- nota`
+- **THEN** `-- nota` se colorea como un comentario, y `SELECT` como una palabra clave
+
 ### Requirement: Proporción de CompareSlider
 Con `ratio`, la caja de `CompareSlider` SHALL guardar esa proporción a cualquier ancho.
 

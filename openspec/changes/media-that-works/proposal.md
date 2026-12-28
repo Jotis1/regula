@@ -29,8 +29,8 @@ En el repaso del grupo Contenido y medios, medido en Chromium y Firefox a 320 y 
 **`CodeSnippet`**
 - Las pestañas que no caben se desplazan.
 - `title`: el nombre del archivo, encima del código.
-- **Cambio que rompe:** desaparece `language`, que no se veía en ningún sitio ni cambiaba los colores.
-- Una dirección como `https://...` ya no se colorea como un comentario.
+- `language` decide los colores, en el bloque y en cada pestaña. Hoy todos los lenguajes se colorean igual: en CSS, un color como `#fff` sale como comentario, y en HTML un apóstrofo pinta de cadena todo lo que sigue.
+- Lenguajes: TypeScript y JavaScript con JSX, Bash, JSON, CSS, HTML, Python, SQL y YAML. Uno que no conoce sale sin colorear.
 
 **`CompareSlider`**
 - `ratio`: la proporción de la caja, en lugar del alto fijo.
@@ -47,12 +47,13 @@ En el repaso del grupo Contenido y medios, medido en Chromium y Firefox a 320 y 
 
 ## Impact
 
-- `@jotis-me/react`: changeset `minor`, que avisa de que `language` desaparece de `CodeSnippet`.
+- `@jotis-me/react`: changeset `minor`. Los bloques con `language` cambian de colores.
 - `apps/docs`: fichas, ejemplos, capturas, README, guía de instalación y tests.
 
 ## Fuera de este cambio
 
 - `Message`, `ImageViewer` y `QRCode`: no se ha visto nada que cambiar. `Terminal` se rehízo en `show-who-speaks-in-terminal`.
 - Que `Carousel` avance solo.
+- Más lenguajes en `CodeSnippet`, o conectar una librería que los coloree.
 - Elegir la calidad del vídeo, y emisiones en directo.
 - Un botón para parar la respuesta de un agente en `MessageInput`.

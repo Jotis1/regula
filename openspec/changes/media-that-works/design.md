@@ -30,7 +30,10 @@ Un arrastre anula la pulsación que el navegador lanza al soltar. Una pulsación
 
 ## CodeSnippet
 
-`title` va en una cabecera con el mismo fondo que las pestañas. Con varias pestañas no sale: cada una ya lleva su nombre. Los sitios de la web que usan `language` pasan a `title` donde el nombre aporta algo, y lo quitan donde no.
+`title` va en una cabecera con el mismo fondo que las pestañas. Con varias pestañas no sale: cada una ya lleva su nombre. 
+Cada lenguaje dice cómo son sus comentarios, sus cadenas y sus palabras clave, y el mismo recorrido de hoy los aplica. Los colores no cambian: comentarios, cadenas, palabras clave y nombres. No se añade una librería: las que hay pesan más que el componente entero. A cambio, el coloreado sigue siendo sencillo y no analiza el código.
+
+Sin `language`, se colorea como hoy, para no cambiar los bloques que ya hay. Una dirección `https://...` deja de contar como comentario en todos.
 
 Una pestaña que recibe el foco y está fuera de la vista se desplaza hasta verse.
 
