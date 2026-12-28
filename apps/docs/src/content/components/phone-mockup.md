@@ -9,4 +9,6 @@ interactive: false
 
 **Uso.** Para enseñar la app móvil, sola o junto a un `LaptopMockup`. Capturas de 375 de ancho.
 
-**Accesibilidad.** El teléfono es decorativo: con `src`, la imagen y su `alt` es lo único que anuncian los lectores.
+**Capturas.** Una para cada tema, `src` y `srcDark`, con al menos el doble de píxeles que su hueco ([BKG-003](/standards/backgrounds/#bkg-003)). Con `loading="lazy"` solo se descarga la que se ve.
+
+**Accesibilidad.** El teléfono es decorativo: con `src`, la imagen y su `alt` es lo único que anuncian los lectores. Un contenido que es solo una muestra va con `inert`: la pantalla no se desplaza, y un botón que no cabe recibiría el foco sin verse. Para una interfaz que se usa, `BrowserFrame`.

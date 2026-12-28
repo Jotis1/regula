@@ -9,4 +9,6 @@ interactive: false
 
 **Uso.** En portadas y páginas de producto, con una captura (`src` y `alt`) o con componentes dentro (como el ejemplo, encogidos con `ScaledPreview`). Para un navegador con su barra, `BrowserFrame`.
 
-**Accesibilidad.** El marco es decorativo: con `src`, la imagen y su `alt` es lo único que anuncian los lectores. Con `children`, se lee lo que pongas.
+**Capturas.** Una para cada tema, `src` y `srcDark`, con al menos el doble de píxeles que su hueco ([BKG-003](/standards/backgrounds/#bkg-003)). El navegador descarga las dos salvo con `loading="lazy"`, que solo descarga la que se ve y cuando está cerca.
+
+**Accesibilidad.** El marco es decorativo: con `src`, la imagen y su `alt` es lo único que anuncian los lectores. Con `children`, se lee lo que pongas. Un contenido que es solo una muestra va con `inert`: la pantalla no se desplaza, y un botón que no cabe recibiría el foco sin verse. Para una interfaz que se usa, `BrowserFrame`.
