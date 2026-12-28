@@ -9,6 +9,7 @@ const MOBILE_WIDTH = 390;
 export function WideStage({
 	width,
 	view,
+	expanded,
 	onScale,
 	children,
 }: {
@@ -16,6 +17,8 @@ export function WideStage({
 	width: number;
 	/** Without one, the desktop from `lg` up and the phone below. */
 	view: View | undefined;
+	/** Over the whole window: its canvas has another size, and it is measured at once. */
+	expanded: boolean;
 	/** The scale at which it is seen, each time that it changes. */
 	onScale: (scale: number) => void;
 	children: ReactNode;
@@ -47,7 +50,7 @@ export function WideStage({
 			sizes.disconnect();
 			changes.disconnect();
 		};
-	}, [width, view, onScale]);
+	}, [width, view, expanded, onScale]);
 
 	const real =
 		view === "desktop"

@@ -307,7 +307,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 		</Component>
 	);
 	const stage = start.wide ? (
-		<WideStage width={start.wide} view={view} onScale={setScale}>
+		<WideStage width={start.wide} view={view} expanded={expanded} onScale={setScale}>
 			{example}
 		</WideStage>
 	) : (
@@ -327,7 +327,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 				<span className="hidden flex-none lg:block">
 					<Button
 						hierarchy="secondary"
-						size="xs"
+						size="sm"
 						iconLeading={panel ? EyeOff : Eye}
 						onClick={() => setPanel(!panel)}
 					>
@@ -337,7 +337,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 			)}
 			<Button
 				hierarchy="secondary"
-				size="xs"
+				size="sm"
 				className="flex-none"
 				data-playground-expand
 				iconLeading={expanded ? Minimize01 : Maximize01}
@@ -396,14 +396,15 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 							/>
 						</div>
 					)}
-					<span className={`grow ${wide ? "hidden lg:block" : ""}`} />
-					<span className="hidden flex-none text-sm text-tertiary lg:block" data-playground-count>
+					<span className="hidden grow lg:block" />
+					{/* Between `lg` and `xl` there is no room, and the strip of the changes says it too */}
+					<span className="hidden flex-none text-sm text-tertiary xl:block" data-playground-count>
 						{changesText(changed.length)}
 					</span>
 					<span className="hidden flex-none lg:block">
 						<Button
 							hierarchy="secondary"
-							size="xs"
+							size="sm"
 							iconLeading={RefreshCcw01}
 							disabled={changed.length === 0}
 							onClick={resetAll}
@@ -496,7 +497,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 				<div
 					className={`relative border-secondary ${
 						expanded
-							? `lg:col-start-2 lg:overflow-clip ${wide ? "lg:row-start-3" : "lg:row-start-2"} ${panel ? "lg:border-l" : "lg:invisible"}`
+							? `lg:col-start-2 lg:overflow-clip ${wide ? "lg:row-start-3" : "lg:row-start-2"} motion-safe:lg:transition-[visibility,opacity] motion-safe:lg:duration-200 ${panel ? "lg:border-l" : "lg:invisible lg:opacity-0"}`
 							: wide
 								? "lg:border-t"
 								: "lg:col-start-2 lg:row-span-3 lg:row-start-2 lg:min-h-160 lg:border-l"

@@ -93,6 +93,30 @@ test("over the window, a field does not stretch and is in the middle", async ({ 
 	await expect(pg.locator("[data-playground-controls]")).toBeVisible();
 });
 
+for (const slug of ["input", "header-nav", "kbd"])
+	test(`the controls of a row have one height, and none is cut (${slug})`, async ({ page }) => {
+		const pg = await open(page, slug);
+		for (const width of [390, 1024, 1440])
+			for (const name of ["Ampliar", "Reducir"]) {
+				await page.setViewportSize({ width, height: 900 });
+				const heights = await pg.evaluate((root) =>
+					[...root.querySelectorAll(":scope > div:first-child, [data-playground-view]")].flatMap(
+						(row) =>
+							[...row.querySelectorAll("button")]
+								.filter((b) => b.checkVisibility())
+								.map((b) => {
+									const right =
+										row.getBoundingClientRect().right - b.getBoundingClientRect().right;
+									return right < 8 ? `${b.textContent} is cut` : b.offsetHeight;
+								}),
+					),
+				);
+				expect([...new Set(heights)], `${width} px, ${name}`).toEqual([36]);
+				await pg.getByRole("button", { name }).click();
+				await expect(page.getByRole("dialog")).toHaveCount(name === "Ampliar" ? 1 : 0);
+			}
+	});
+
 test("a list of the controls opens over the example that takes the window", async ({ page }) => {
 	const pg = await open(page, "button");
 	await pg.getByRole("button", { name: "Ampliar" }).click();
@@ -101,6 +125,67 @@ test("a list of the controls opens over the example that takes the window", asyn
 	await page.getByRole("option", { name: "secondary" }).click();
 	await expect(pg.locator('[data-prop="hierarchy"]')).toContainText("Cambiado");
 });
+
+for (const slug of ["input", "header-nav"])
+	test(`the component goes from its place to the window and back without a jump (${slug})`, async ({
+		page,
+	}) => {
+		const pg = await open(page, slug);
+		const press = (name: string) =>
+			pg.evaluate((root, text) => {
+				const seen = () => {
+					const box = (
+						root.querySelector("[data-playground-stage]") ??
+						root.querySelector("[data-playground-preview] > *")
+					)?.getBoundingClientRect();
+					return box ? [box.x + box.width / 2, box.y + box.height / 2, box.width] : [];
+				};
+				const controls = () =>
+					Number(
+						getComputedStyle(
+							root.querySelector("[data-playground-controls]")?.parentElement as Element,
+						).opacity,
+					);
+				const before = seen();
+				[...root.querySelectorAll("button")].find((b) => b.textContent === text)?.click();
+				const own = root
+					.getAnimations({ subtree: true })
+					.filter(
+						(a) =>
+							!(a instanceof CSSTransition) &&
+							a.effect?.getComputedTiming().endTime !== Infinity,
+					);
+				for (const a of own) a.pause();
+				const start = { seen: seen(), controls: controls() };
+				// Just before it ends
+				for (const a of own) a.currentTime = Number(a.effect?.getComputedTiming().endTime) - 0.01;
+				const end = { seen: seen(), controls: controls() };
+				for (const a of own) a.finish();
+				return { before, start, end };
+			}, name);
+		const near = (a: number[], b: number[]) => {
+			expect(a).toHaveLength(3);
+			for (const [i, value] of a.entries()) expect(Math.abs(value - (b[i] ?? 0))).toBeLessThan(2);
+		};
+		const place = () =>
+			pg.evaluate((root) => {
+				const box = (
+					root.querySelector("[data-playground-stage]") ??
+					root.querySelector("[data-playground-preview] > *")
+				)?.getBoundingClientRect();
+				return box ? [box.x + box.width / 2, box.y + box.height / 2, box.width] : [];
+			});
+		const opened = await press("Ampliar");
+		near(opened.start.seen, opened.before);
+		expect(opened.start.controls).toBeLessThan(0.1);
+		near(opened.end.seen, await place());
+		const closed = await press("Reducir");
+		near(closed.start.seen, closed.before);
+		expect(closed.start.controls).toBeGreaterThan(0.9);
+		expect(closed.end.controls).toBeLessThan(0.1);
+		await expect(page.getByRole("dialog")).toHaveCount(0);
+		near(closed.end.seen, await place());
+	});
 
 test("it grows from its place in 300 ms at most, and at once with reduced motion", async ({ page }) => {
 	const pg = await open(page, "button");

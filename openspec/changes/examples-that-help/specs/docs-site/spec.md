@@ -84,7 +84,8 @@ El ejemplo interactivo SHALL poder ocupar toda la ventana, con sus controles y l
 
 #### Scenario: Con animación
 - **WHEN** se pulsa «Ampliar»
-- **THEN** el ejemplo crece desde su sitio en 300 ms como mucho, y con movimiento reducido cambia al momento
+- **THEN** el ejemplo crece desde su sitio en 300 ms como mucho, el componente va de un sitio a otro sin saltos y los controles aparecen poco a poco
+- **THEN** con movimiento reducido cambia al momento
 
 #### Scenario: Menú abierto
 - **WHEN** en el ejemplo de `HeaderNav` se abre un menú grande
