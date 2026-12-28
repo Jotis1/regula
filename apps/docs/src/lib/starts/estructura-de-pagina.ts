@@ -1,6 +1,9 @@
 // Puntos de partida del ejemplo interactivo del grupo «estructura-de-pagina» del catálogo (design D3).
 import type { Start } from "../playground";
 
+/** The level changes only the tag: its control would seem to do nothing, and a second `<h1>` breaks SEO-004. */
+const LEVEL: Start["tweaks"] = { headingLevel: { kind: "hidden" } };
+
 export const estructuraDePagina: Record<string, Start> = {
 	Container: {
 		props: { as: "main" },
@@ -12,14 +15,15 @@ export const estructuraDePagina: Record<string, Start> = {
 			description: "Controla lo que entra y lo que sale.",
 			actions: "Exportar y nuevo gasto",
 		},
-		// The example always paints an `<h2>` (its page has the `<h1>`): the control would not change anything
-		tweaks: { headingLevel: { kind: "hidden" } },
+		tweaks: LEVEL,
 	},
 	CardHeader: {
 		props: { title: "Suscripciones", badge: "12 activas", description: "Pagos recurrentes de este mes." },
+		tweaks: LEVEL,
 	},
 	SectionHeader: {
 		props: { title: "Contactos", description: "Personas y empresas con las que tratas." },
+		tweaks: LEVEL,
 	},
 	SectionLabel: {
 		props: {
@@ -27,6 +31,7 @@ export const estructuraDePagina: Record<string, Start> = {
 			help: "Quién puede ver y editar el proyecto.",
 			description: "Gestiona quién entra y con qué permisos.",
 		},
+		tweaks: LEVEL,
 	},
 	ContentDivider: {
 		props: { label: "o continúa con" },
@@ -45,6 +50,7 @@ export const estructuraDePagina: Record<string, Start> = {
 			description: "Hemos publicado los estados vacíos y las gráficas.",
 			actions: "Ahora no y novedades",
 		},
+		tweaks: LEVEL,
 	},
 	LinkCard: {
 		props: {
