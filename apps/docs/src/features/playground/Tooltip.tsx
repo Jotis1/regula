@@ -5,7 +5,12 @@ import { InfoCircle } from "@untitledui/icons";
 import type { Tweak } from "../../lib/playground";
 
 export function Component(props: TooltipProps) {
-	return <Tooltip open {...props} />;
+	// Room for the bubble over and under its trigger, also on a phone
+	return (
+		<div className="flex min-h-52 items-center">
+			<Tooltip open {...props} />
+		</div>
+	);
 }
 
 export const tweaks: Record<string, Tweak> = {

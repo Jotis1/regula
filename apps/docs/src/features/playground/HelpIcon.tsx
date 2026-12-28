@@ -3,5 +3,10 @@
 import { HelpIcon, type HelpIconProps } from "@jotis-me/react";
 
 export function Component(props: HelpIconProps) {
-	return <HelpIcon open {...props} />;
+	// Room for the bubble over and under the icon, also on a phone
+	return (
+		<div className="flex min-h-52 items-center">
+			<HelpIcon open {...props} />
+		</div>
+	);
 }
