@@ -390,7 +390,6 @@ export function PricingCardExample() {
 					{[
 						{ name: "Gratis", price: "0 €", features: PLAN.features.slice(0, 1) },
 						{ name: "Básico", price: "10 €", features: PLAN.features },
-						{ name: "Equipo", price: "25 €", features: PLAN.features.slice(0, 3) },
 					].map((plan) => (
 						<PricingCard
 							key={plan.name}

@@ -72,7 +72,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	Footer: 3200,
 	BlogPostCard: 2520,
 	SubscribeCard: 470,
-	PricingCard: 4000,
+	PricingCard: 4440,
 	JobPostCard: 1160,
 	Accordion: 420,
 	TeamMemberCard: 1980,
