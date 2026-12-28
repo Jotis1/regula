@@ -11,6 +11,7 @@ Las tablas, los filtros, el calendario y las métricas aguantan datos reales y s
 - `CalendarView`: en semana y día, un evento que pasa de medianoche sigue al día siguiente.
 - `FilterMenu`: en un móvil, el valor de cada filtro tiene su propia línea.
 - `FilterBar`: «Filtros», «Limpiar todo» y la lupa solo salen con `onOpenFilters`, `onClear` y `onOpenSearch`. Si los pintabas sin función, ya no se ven.
+- `FilterBar`: en `advanced`, la X de cada condición va siempre al lado de su valor.
 - `MetricCard`: `trend="flat"` para lo que sigue igual. Un cambio de cero lo usa solo. Un valor de `chart` que no es un número se salta.
 - `Table`, `ActivityFeed` y `Message`: las iniciales son las del nombre y el apellido.
 - `Table`, `ActivityFeed`, `CalendarView` y `MetricCard`: los textos largos caben a 320 px.

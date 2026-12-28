@@ -361,7 +361,7 @@ function TypedFilterBar({
 			]);
 		left = (
 			<div data-filters="" className="flex flex-col gap-3">
-				<div className={cx("flex flex-col gap-3", onOpenFilters && "@max-md:hidden")}>
+				<div className={cx("flex flex-col gap-3 @max-xl:gap-5", onOpenFilters && "@max-md:hidden")}>
 					{(conditions.length ? conditions : [null]).map((c, i) => (
 						<div
 							// biome-ignore lint/suspicious/noArrayIndexKey: las condiciones se editan por posición
@@ -382,7 +382,7 @@ function TypedFilterBar({
 							)}
 							{c ? (
 								<>
-									<div className="w-40 @max-md:w-28 @max-md:flex-1">
+									<div className="w-40 @max-xl:w-28 @max-xl:flex-1">
 										<OptionSelect
 											variant="field"
 											size="sm"
@@ -392,7 +392,7 @@ function TypedFilterBar({
 											onChange={(v) => set(i, { field: v })}
 										/>
 									</div>
-									<div className="w-40 @max-md:w-28 @max-md:flex-1">
+									<div className="w-40 @max-xl:w-28 @max-xl:flex-1">
 										<OptionSelect
 											variant="field"
 											size="sm"
@@ -402,31 +402,37 @@ function TypedFilterBar({
 											onChange={(v) => set(i, { operator: v })}
 										/>
 									</div>
-									<input
-										aria-label={t.value(i + 1)}
-										value={c.value}
-										placeholder={t.enterValue}
-										onChange={(e) => set(i, { value: e.target.value })}
-										className={cx(NATIVE_INPUT, "w-44 @max-md:min-w-40 @max-md:flex-1")}
-									/>
-									<Button
-										hierarchy="tertiary"
-										size="sm"
-										iconOnly={<XClose size={20} />}
-										label={t.remove(i + 1)}
-										data-remove=""
-										onClick={(e) => {
-											const all = e.currentTarget.closest("[data-filters]");
-											removeAndFocus(
-												e.currentTarget,
-												() =>
-													onConditionsChange?.(
-														conditions.filter((_, k) => k !== i),
-													),
-												() => all?.querySelector("[data-add-filter]"),
-											);
-										}}
-									/>
+									{/* The X never goes down alone: when they do not fit, the value and its X go under the field */}
+									<div className="flex items-center gap-2 @max-xl:basis-full @max-xl:pl-11">
+										<input
+											aria-label={t.value(i + 1)}
+											value={c.value}
+											placeholder={t.enterValue}
+											onChange={(e) => set(i, { value: e.target.value })}
+											className={cx(
+												NATIVE_INPUT,
+												"w-44 @max-xl:min-w-0 @max-xl:flex-1",
+											)}
+										/>
+										<Button
+											hierarchy="tertiary"
+											size="sm"
+											iconOnly={<XClose size={20} />}
+											label={t.remove(i + 1)}
+											data-remove=""
+											onClick={(e) => {
+												const all = e.currentTarget.closest("[data-filters]");
+												removeAndFocus(
+													e.currentTarget,
+													() =>
+														onConditionsChange?.(
+															conditions.filter((_, k) => k !== i),
+														),
+													() => all?.querySelector("[data-add-filter]"),
+												);
+											}}
+										/>
+									</div>
 								</>
 							) : null}
 						</div>
