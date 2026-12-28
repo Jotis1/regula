@@ -10,6 +10,7 @@ En una sesión con un agente, lo que pide la persona va en negro y lo que contes
 - Lo que dice el agente (`● `) va en el color normal del texto. El gris queda para la salida de los programas.
 - Prop `agentIcon`: un icono en lugar del punto. Sin ella, sale el punto de siempre.
 - Un lector de pantalla dice quién habla en esas dos líneas.
+- Cada línea dice con una palabra qué es: `{ command }`, `{ success }`, `{ error }`, `{ warning }`, `{ info }`, `{ question, answer }`, `{ ask }`, `{ agent }`, `{ tool }` y `{ result }`. `{ content }` pinta algo propio. Los signos del principio siguen valiendo, para pegar una sesión copiada.
 - En la portada, el icono es el logo de Claude.
 - La ficha lleva dos ejemplos enteros, con las líneas en una constante con su tipo: una instalación y una sesión con un agente.
 
@@ -28,5 +29,4 @@ En una sesión con un agente, lo que pide la persona va en negro y lo que contes
 ## Fuera de este cambio
 
 - Un icono distinto por línea, o varios agentes en la misma terminal.
-- Otra forma de escribir las líneas: los signos del principio siguen siendo los mismos.
 - Explicar los tipos en todas las fichas: va en `explain-prop-types`.

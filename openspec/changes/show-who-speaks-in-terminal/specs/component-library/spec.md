@@ -11,6 +11,21 @@ En `Terminal`, lo que alguien le pide a un agente SHALL ir en una banda con fond
 - **WHEN** las líneas son comandos y su salida
 - **THEN** se ve igual que antes
 
+### Requirement: Líneas de Terminal con palabras
+`Terminal` SHALL admitir líneas que dicen con una palabra qué son: un comando, su salida, algo que va bien, un error, un aviso, un dato, una pregunta con su respuesta, lo que se pide a un agente, lo que dice, la herramienta que usa y lo que le contesta. SHALL admitir también contenido propio en el lugar de una línea, y un texto copiado de una consola.
+
+#### Scenario: Un error de varias líneas
+- **WHEN** una línea es `{ error: "Sin permiso\nPide una clave" }`
+- **THEN** salen dos líneas de error, y solo la primera lleva el signo y se anuncia como «Error»
+
+#### Scenario: Una pregunta sin contestar
+- **WHEN** una línea es `{ question: "¿Seguir? (s/n)" }`
+- **THEN** sale la pregunta sin respuesta
+
+#### Scenario: Copiar los comandos
+- **WHEN** hay líneas `{ command }` y se pulsa el botón de copiar
+- **THEN** se copian esos comandos, sin el `$`
+
 ### Requirement: Icono del agente en Terminal
 Con `agentIcon`, `Terminal` SHALL pintar ese icono en lugar del punto en cada línea del agente, sin mover el texto. Sin ella SHALL pintar el punto.
 
