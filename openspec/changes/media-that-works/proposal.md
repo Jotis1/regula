@@ -30,7 +30,7 @@ En el repaso del grupo Contenido y medios, medido en Chromium y Firefox a 320 y 
 - Las pestañas que no caben se desplazan.
 - `title`: el nombre del archivo, encima del código.
 - `language` decide los colores, en el bloque y en cada pestaña. Hoy todos los lenguajes se colorean igual: en CSS, un color como `#fff` sale como comentario, y en HTML un apóstrofo pinta de cadena todo lo que sigue.
-- Lenguajes: TypeScript y JavaScript con JSX, Bash, JSON, CSS, HTML, Python, SQL y YAML. Uno que no conoce sale sin colorear.
+- Lenguajes: TypeScript y JavaScript con JSX, Bash, JSON, CSS, HTML, Python, Rust, Go, SQL y YAML. Uno que no conoce sale sin colorear.
 
 **`CompareSlider`**
 - `ratio`: la proporción de la caja, en lugar del alto fijo.
