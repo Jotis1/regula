@@ -24,14 +24,23 @@ export type FooterType =
 	| "small-04";
 
 /** A link of the footer. */
-export interface FooterLink {
+export type FooterLink = {
 	/** The text of the link. */
 	label: ReactNode;
-	/** Where the link goes. */
-	href: string;
-	/** Tras el enlace, como «Nuevo». */
+	/** Tras el enlace, como «Nuevo». Solo en las columnas. */
 	badge?: ReactNode;
-}
+} & (
+	| {
+			/** Where the link goes. */
+			href: string;
+			onClick?: never;
+	  }
+	| {
+			/** In place of `href`, for what opens here, such as the cookie settings: it is a button that looks like a link. */
+			onClick: () => void;
+			href?: never;
+	  }
+);
 
 /** Links under a title. */
 export interface FooterColumn {
@@ -48,23 +57,23 @@ export interface FooterProps {
 	theme?: "default" | "brand";
 	/** La marca (normalmente un enlace a la portada). */
 	brand?: ReactNode;
-	/** Una o dos líneas bajo la marca. */
+	/** Una o dos líneas bajo la marca, en los tipos con ella al lado: `large-02`, `04`, `06`, `07`, `08`, `10`, `11`, `12` y `14`. */
 	description?: ReactNode;
-	/** Bajo la descripción: una valoración, los avatares de clientes… */
+	/** Bajo la descripción: una valoración, los avatares de clientes… En los tipos con la marca al lado y en `large-05`. */
 	extra?: ReactNode;
-	/** Columnas de enlaces con su título. */
+	/** Columnas de enlaces con su título, en `large-01` a `06`, `09`, `10`, `12` y `14`. */
 	columns?: FooterColumn[];
-	/** Enlaces en una fila (los tipos sin columnas). */
+	/** Enlaces en una fila, en `large-07`, `08`, `11`, `15`, `16` y `small-01`. */
 	links?: FooterLink[];
-	/** Llamada de arriba (o del pie en `large-14`): título, texto y acciones. */
+	/** Llamada de arriba (o del pie en `large-14`, sin acciones): título, texto y acciones. En `large-05`, `06` y `09` a `14`. */
 	cta?: { title: ReactNode; description?: ReactNode; actions?: ReactNode };
-	/** A la derecha: «Descarga la app» con sus insignias, un formulario de suscripción… */
+	/** A la derecha: «Descarga la app» con sus insignias, un formulario… En `large-03`, `04`, `07`, `08`, `11`, `16` y `small-04`. */
 	aside?: ReactNode;
 	/** «© 2027 Regula. Todos los derechos reservados.» */
 	copyright?: ReactNode;
-	/** Enlaces legales del pie (Términos, Privacidad, Cookies). */
+	/** Enlaces legales del pie (Términos, Privacidad, Cookies), en `large-04`, `08`, `13` y `15`. */
 	legal?: FooterLink[];
-	/** Iconos de redes, como enlaces con nombre. */
+	/** Iconos de redes, como enlaces con nombre, en `large-02`, `06`, `07`, `10`, `11`, `12` y `small-03`. */
 	social?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -139,14 +148,30 @@ const LAYOUT: Record<Exclude<FooterType, `small-${string}`>, Layout> = {
 	"large-16": { brandBlock: "center", rowLinks: true, bottom: "form" },
 };
 
+/** A link, or the button that looks like it. */
+function Action({ link: { label, href, onClick }, className }: { link: FooterLink; className: string }) {
+	return href === undefined ? (
+		<button
+			type="button"
+			onClick={onClick}
+			className={cx("cursor-pointer border-0 bg-transparent p-0 text-start font-body", className)}
+		>
+			{label}
+		</button>
+	) : (
+		<a href={href} className={cx("no-underline", className)}>
+			{label}
+		</a>
+	);
+}
+
 function Links({ links, tone, className }: { links: FooterLink[]; tone: Tone; className?: string }) {
 	return (
 		<ul className={cx("m-0 flex list-none flex-wrap gap-x-8 gap-y-3 p-0", className)}>
-			{links.map((l) => (
-				<li key={l.href + String(l.label)}>
-					<a href={l.href} className={cx("text-md font-semibold no-underline", tone.link)}>
-						{l.label}
-					</a>
+			{links.map((l, i) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: enlaces fijos; pueden ser nodos y repetir dirección
+				<li key={i} className="min-w-0">
+					<Action link={l} className={cx("text-md font-semibold", tone.link)} />
 				</li>
 			))}
 		</ul>
@@ -155,28 +180,25 @@ function Links({ links, tone, className }: { links: FooterLink[]; tone: Tone; cl
 
 function Columns({ columns, tone, strong }: { columns: FooterColumn[]; tone: Tone; strong?: boolean }) {
 	return (
-		<div
-			className="grid min-w-0 flex-1 gap-8 @max-3xl:!grid-cols-2"
-			style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
-		>
+		// Equal columns, each as wide as its longest word at least: the ones that do not fit go down
+		<div className="flex min-w-0 flex-1 flex-wrap gap-8 @max-3xl:grid @max-3xl:grid-cols-2">
 			{columns.map((c, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: columnas fijas; los títulos pueden ser nodos
-				<div key={i} className="flex flex-col gap-4">
+				<div key={i} className="flex max-w-full min-w-min flex-1 flex-col gap-4 @max-3xl:min-w-0">
 					<h2 className={cx("m-0 text-sm font-semibold", strong ? tone.titleStrong : tone.title)}>
 						{c.title}
 					</h2>
 					<ul className="m-0 flex list-none flex-col gap-3 p-0">
-						{c.links.map((l) => (
-							<li key={l.href + String(l.label)} className="flex items-center gap-2">
-								<a
-									href={l.href}
+						{c.links.map((l, j) => (
+							// biome-ignore lint/suspicious/noArrayIndexKey: enlaces fijos; pueden ser nodos y repetir dirección
+							<li key={j} className="flex flex-wrap items-center gap-2">
+								<Action
+									link={l}
 									className={cx(
-										"text-md font-semibold no-underline",
+										"min-w-0 text-md font-semibold",
 										strong ? tone.linkBrand : tone.link,
 									)}
-								>
-									{l.label}
-								</a>
+								/>
 								{l.badge}
 							</li>
 						))}
@@ -190,8 +212,8 @@ function Columns({ columns, tone, strong }: { columns: FooterColumn[]; tone: Ton
 /**
  * Pie de una web de marketing (Figma `Footer`, `1517:334473`): los veinte tipos, con la marca, columnas o una fila de
  * enlaces, una llamada, un bloque a la derecha y el pie con el copyright, en los temas por defecto y de marca. En un
- * contenedor de menos de 768 px, las columnas se apilan de dos en dos y los bloques uno debajo de otro, como el Figma
- * en móvil.
+ * contenedor de menos de 1024 px, los bloques van uno debajo de otro, y en uno de menos de 768, las columnas van de dos
+ * en dos, como el Figma en móvil.
  */
 export function Footer({
 	type = "large-01",
@@ -209,15 +231,14 @@ export function Footer({
 	className,
 }: FooterProps) {
 	const tone = TONE[theme];
-	const root = cx("@container font-body", tone.root, className);
+	const root = cx("@container font-body wrap-break-word", tone.root, className);
 	const copy = copyright ? <p className={cx("m-0 text-md", tone.soft)}>{copyright}</p> : null;
 	const legalLinks = legal.length ? (
-		<ul className="m-0 flex list-none gap-4 p-0">
-			{legal.map((l) => (
-				<li key={l.href + String(l.label)}>
-					<a href={l.href} className={cx("text-md no-underline", tone.soft, "hover:underline")}>
-						{l.label}
-					</a>
+		<ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">
+			{legal.map((l, i) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: enlaces fijos; pueden ser nodos y repetir dirección
+				<li key={i} className="min-w-0">
+					<Action link={l} className={cx("text-md hover:underline", tone.soft)} />
 				</li>
 			))}
 		</ul>
@@ -330,20 +351,33 @@ export function Footer({
 		);
 
 	const middle =
-		L.brandBlock === "center" && !L.cta ? (
+		// `large-13` has the brand in its call: without it, the brand goes here
+		L.brandBlock === "center" && !top ? (
 			<div className="flex flex-col items-center gap-8 text-center">
 				{brand}
-				{links.length ? <Links links={links} tone={tone} className="justify-center" /> : null}
+				{L.rowLinks && links.length ? (
+					<Links links={links} tone={tone} className="justify-center" />
+				) : null}
 			</div>
 		) : L.columns || L.rowLinks || L.aside ? (
-			<div className="flex gap-16 @max-3xl:flex-col @max-3xl:gap-12">
-				{L.brandBlock === "side" ? <div className="flex-none @3xl:w-80">{brandSide}</div> : null}
-				{L.columns ? (
-					<Columns columns={columns} tone={tone} strong={L.strong} />
-				) : (
-					<div className="flex-1" />
+			<div
+				className={cx(
+					"flex gap-16 @max-5xl:flex-col @max-5xl:gap-12",
+					// With something at each side, the columns need more room
+					L.brandBlock === "side" &&
+						L.columns &&
+						L.aside &&
+						aside &&
+						"@max-6xl:flex-col @max-6xl:gap-12",
 				)}
-				{L.aside && aside ? <div className="flex-none">{aside}</div> : null}
+			>
+				{L.brandBlock === "side" ? (
+					<div className="w-80 max-w-full flex-none">{brandSide}</div>
+				) : null}
+				{L.columns ? <Columns columns={columns} tone={tone} strong={L.strong} /> : null}
+				{L.aside && aside ? (
+					<div className={cx("max-w-full flex-none", !L.columns && "@5xl:ml-auto")}>{aside}</div>
+				) : null}
 			</div>
 		) : null;
 
