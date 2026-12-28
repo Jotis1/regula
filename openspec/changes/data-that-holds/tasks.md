@@ -8,4 +8,4 @@
 - [x] 6. Iniciales en una sola función, con tests
 - [x] 7. Textos largos a 320 px, con tests en los tres navegadores
 - [x] 8. Fichas, ejemplos, capturas y changeset
-- [ ] 9. Comprobaciones del repo en verde
+- [x] 9. Comprobaciones del repo en verde
