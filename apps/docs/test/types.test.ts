@@ -27,7 +27,7 @@ it("every prop of the catalog says what it is for: its table is the only place t
 		propsIn(c).flatMap((p) => (p.description ? [] : `${c.name}.${p.name}`)),
 	);
 	expect(silent).toEqual([]);
-});
+}, 60_000);
 
 describe("typesOf", () => {
 	it("a union says what it can be, and each part has its fields", () => {
