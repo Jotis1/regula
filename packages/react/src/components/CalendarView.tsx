@@ -5,10 +5,12 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { borderOnTop } from "../internal/field.js";
 import { formatMonth } from "../internal/format.js";
+import { TOUCH } from "../internal/removable.js";
 import { useControllable } from "../internal/use-controllable.js";
 import type { Messages } from "../messages/es.js";
 import { Badge, type BadgeColor, COLOR } from "./Badge.js";
 import { Dropdown } from "./Dropdown.js";
+import { Popover } from "./Popover.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface CalendarEvent {
@@ -49,6 +51,8 @@ export type CalendarViewLabels = Pick<
 	| "schedule"
 	| "currentTime"
 	| "showMore"
+	| "noEvents"
+	| "eventCount"
 >;
 
 export interface CalendarViewProps {
@@ -59,7 +63,7 @@ export interface CalendarViewProps {
 	/** Mes que se ve al principio. Por defecto, el de `today`. */
 	month?: Date;
 	/**
-	 * Eventos por día; el resto se resume como "N más…".
+	 * Eventos por día; el resto se resume como "N más…", que abre la lista del día.
 	 * @default 3
 	 */
 	maxEvents?: number;
@@ -74,7 +78,7 @@ export interface CalendarViewProps {
 	defaultView?: CalendarViewMode;
 	/** Called with the new view when the user switches between day, week and month. */
 	onViewChange?: (view: CalendarViewMode) => void;
-	/** Al pulsar un evento de las vistas de semana y día: con él, cada evento es un botón. */
+	/** Al pulsar un evento de las vistas de semana y día o de la lista de un día: con él, cada evento es un botón. */
 	onSelectEvent?: (event: CalendarEvent) => void;
 	/**
 	 * Hora a la que empieza el desplazamiento de las vistas de semana y día.
@@ -108,6 +112,9 @@ const weekStart = (d: Date) => addDays(d, -((d.getDay() + 6) % 7));
 const minutesOf = (d: Date) => d.getHours() * 60 + d.getMinutes();
 const clock = (min: number) =>
 	`${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+const DAY = 24 * 60;
+// Rounded: a day is not always 24 hours long
+const daysBetween = (a: Date, b: Date) => Math.round((day0(b).getTime() - day0(a).getTime()) / 86400000);
 const NAV =
 	"inline-flex h-10 cursor-pointer items-center gap-2 border-0 border-l border-primary bg-primary px-3 py-2.5 font-body text-sm font-semibold text-secondary first:border-l-0 hover:bg-primary_hover hover:text-secondary_hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none [&_svg]:text-fg-quaternary";
 const longDate = (d: Date, locale: string) =>
@@ -116,10 +123,9 @@ const shortDate = (d: Date, locale: string) =>
 	new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" })
 		.format(d)
 		.replace(/\./g, "");
-const weekdayShort = (d: Date, locale: string) => {
-	const s = new Intl.DateTimeFormat(locale, { weekday: "short" }).format(d).replace(".", "");
-	return s.charAt(0).toUpperCase() + s.slice(1);
-};
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const weekdayShort = (d: Date, locale: string) =>
+	capital(new Intl.DateTimeFormat(locale, { weekday: "short" }).format(d).replace(".", ""));
 
 /** Número de semana ISO. */
 function isoWeek(d: Date): number {
@@ -132,6 +138,8 @@ function isoWeek(d: Date): number {
 interface Placed {
 	/** The event being placed. */
 	event: CalendarEvent;
+	/** Its whole time, also when it goes past midnight and only a part is seen here. */
+	hours: string;
 	/** Start of the event, as a position along the time axis. */
 	start: number;
 	/** End of the event, as a position along the time axis. */
@@ -142,13 +150,27 @@ interface Placed {
 	lanes: number;
 }
 
-/** Eventos de un día con su hueco: los que se pisan se reparten el ancho de la columna. */
-function layoutDay(events: CalendarEvent[]): Placed[] {
+/**
+ * Eventos de un día con su hueco: los que se pisan se reparten el ancho de la columna. El que pasa de medianoche sigue al
+ * día siguiente.
+ */
+function layoutDay(events: CalendarEvent[], day: Date): Placed[] {
 	const items = events
 		.map((event) => {
-			const start = minutesOf(event.date);
-			return { event, start, end: Math.min(24 * 60, start + Math.max(15, event.duration ?? 60)) };
+			const time = minutesOf(event.date);
+			const length = Math.max(15, event.duration ?? 60);
+			const from = time - daysBetween(event.date, day) * DAY;
+			const start = Math.max(0, from);
+			return {
+				event,
+				hours: `${clock(time)}-${clock(time + length)}`,
+				start,
+				end: Math.min(DAY, from + length),
+			};
 		})
+		.filter(({ start, end }) => start < DAY && end > 0)
+		// So that what is left of it after midnight can be seen
+		.map((it) => ({ ...it, end: Math.min(DAY, Math.max(it.end, it.start + 15)) }))
 		.sort((a, b) => a.start - b.start || b.end - a.end);
 	const out: Placed[] = [];
 	let cluster: Placed[] = [];
@@ -186,8 +208,8 @@ function EventBlock({
 	origin: number;
 	onSelect?: (e: CalendarEvent) => void;
 }) {
-	const { event, start, end, lane, lanes } = placed;
-	const label = `${event.title}, ${clock(start)}-${clock(end)}`;
+	const { event, hours, start, end, lane, lanes } = placed;
+	const label = `${event.title}, ${hours}`;
 	const height = ((end - start) / 60) * HOUR - 4;
 	const body = (
 		<>
@@ -196,7 +218,8 @@ function EventBlock({
 			</span>
 			{end - start >= 45 ? (
 				<span className="font-normal tabular-nums" aria-hidden="true">
-					{event.time ?? clock(start)}
+					{/* What is left of it after midnight says its whole time */}
+					{event.time ?? (hours.startsWith(clock(start)) ? clock(start) : hours)}
 				</span>
 			) : null}
 		</>
@@ -229,6 +252,103 @@ function EventBlock({
 				<div className="flex size-full min-w-0 flex-col items-start gap-0.5 px-2 py-1">{body}</div>
 			)}
 		</li>
+	);
+}
+
+/** The events of one day, one under the other: under the month on a phone and in «N más…». */
+function DayList({
+	events,
+	onSelect,
+	t,
+}: {
+	events: CalendarEvent[];
+	onSelect?: (e: CalendarEvent) => void;
+	t: Messages;
+}) {
+	if (!events.length) return <p className="m-0 text-sm text-tertiary">{t.noEvents}</p>;
+	return (
+		<ul className="m-0 flex list-none flex-col p-0">
+			{events.map((event, k) => {
+				// At 00:00 there is only a day, with no time
+				const time = event.time ?? (minutesOf(event.date) ? clock(minutesOf(event.date)) : undefined);
+				const body = (
+					<>
+						<span
+							aria-hidden="true"
+							className={cx(
+								"mt-1.5 size-2 flex-none rounded-full",
+								COLOR[event.color ?? "gray"].dot,
+							)}
+						/>
+						{time ? <span className="flex-none text-tertiary tabular-nums">{time}</span> : null}{" "}
+						<span className="min-w-0 font-medium text-primary wrap-anywhere">{event.title}</span>
+					</>
+				);
+				return (
+					// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
+					<li key={k} className="text-sm">
+						{onSelect ? (
+							<button
+								type="button"
+								onClick={() => onSelect(event)}
+								className="-mx-2 flex w-[calc(100%+16px)] cursor-pointer gap-2 rounded-md border-0 bg-transparent px-2 py-1.5 text-left font-body text-sm hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"
+							>
+								{body}
+							</button>
+						) : (
+							<div className="flex gap-2 py-1.5">{body}</div>
+						)}
+					</li>
+				);
+			})}
+		</ul>
+	);
+}
+
+/** «N más…»: opens all the events of the day. */
+function MoreEvents({
+	day,
+	hidden,
+	events,
+	onSelect,
+	t,
+}: {
+	day: Date;
+	hidden: number;
+	events: CalendarEvent[];
+	onSelect?: (e: CalendarEvent) => void;
+	t: Messages;
+}) {
+	const [open, setOpen] = useState(false);
+	return (
+		<Popover
+			open={open}
+			onOpenChange={setOpen}
+			title={capital(longDate(day, t.locale))}
+			trigger={
+				<button
+					type="button"
+					className={cx(
+						TOUCH,
+						"w-full cursor-pointer rounded-sm border-0 bg-transparent px-2 py-0 text-left font-body text-xs font-semibold text-quaternary hover:text-tertiary focus-visible:shadow-focus-ring focus-visible:outline-none",
+					)}
+				>
+					{t.showMore(hidden)}
+				</button>
+			}
+		>
+			<DayList
+				t={t}
+				events={events}
+				onSelect={
+					onSelect &&
+					((e) => {
+						setOpen(false);
+						onSelect(e);
+					})
+				}
+			/>
+		</Popover>
 	);
 }
 
@@ -287,7 +407,7 @@ function TimeGrid({
 				</div>
 				<div className="flex min-w-0 flex-1">
 					{days.map((d) => {
-						const placed = layoutDay(events.filter((e) => same(day0(e.date), d)));
+						const placed = layoutDay(events, d);
 						return (
 							<ul
 								key={d.getTime()}
@@ -359,6 +479,11 @@ export function CalendarView({
 	);
 	const y = shown.getFullYear();
 	const mo = shown.getMonth();
+	// The day whose events are listed under the month on a phone: today or, in another month, the first
+	const [picked, setPicked] = useState<Date>();
+	const day = picked ?? (today.getFullYear() === y && today.getMonth() === mo ? today : new Date(y, mo, 1));
+	const eventsOf = (d: Date) =>
+		events.filter((e) => same(day0(e.date), d)).sort((a, b) => a.date.getTime() - b.date.getTime());
 	// La semana empieza en lunes
 	const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
 	const weeks = Math.ceil((lead + new Date(y, mo + 1, 0).getDate()) / 7);
@@ -367,10 +492,12 @@ export function CalendarView({
 		.format(today)
 		.replace(".", "")
 		.toUpperCase();
+	const go = (d: Date) => {
+		setShown(d);
+		setPicked(undefined);
+	};
 	const step = (dir: 1 | -1) =>
-		setShown(
-			view === "month" ? new Date(y, mo + dir, 1) : addDays(shown, (view === "week" ? 7 : 1) * dir),
-		);
+		go(view === "month" ? new Date(y, mo + dir, 1) : addDays(shown, (view === "week" ? 7 : 1) * dir));
 	const prevLabel = view === "week" ? t.previousWeek : view === "day" ? t.previousDay : t.previousMonth;
 	const nextLabel = view === "week" ? t.nextWeek : view === "day" ? t.nextDay : t.nextMonth;
 	const days =
@@ -385,9 +512,7 @@ export function CalendarView({
 		view === "week"
 			? `${shortDate(days[0] as Date, t.locale)} - ${shortDate(days[6] as Date, t.locale)}`
 			: view === "day"
-				? new Intl.DateTimeFormat(t.locale, { weekday: "long" })
-						.format(shown)
-						.replace(/^./, (c) => c.toUpperCase())
+				? capital(new Intl.DateTimeFormat(t.locale, { weekday: "long" }).format(shown))
 				: undefined;
 	const sub = subtitle ?? auto;
 	const viewLabels: Record<CalendarViewMode, string> = {
@@ -399,9 +524,8 @@ export function CalendarView({
 	return (
 		<div
 			className={cx(
-				"overflow-hidden rounded-xl border border-secondary bg-primary font-body shadow-xs",
-				// Las vistas de semana y día se adaptan al ancho del propio calendario, no al de la ventana
-				(hasSelector || view !== "month") && "@container",
+				// Se adapta al ancho del propio calendario, no al de la ventana
+				"@container w-full overflow-hidden rounded-xl border border-secondary bg-primary font-body shadow-xs",
 				className,
 			)}
 		>
@@ -417,15 +541,16 @@ export function CalendarView({
 						{today.getDate()}
 					</strong>
 				</div>
-				<div className="flex-1">
+				{/* On a phone the title takes what is left at the side of the date, and the buttons go below */}
+				<div className="flex-1 @max-md:basis-[calc(100%-5rem)]">
 					{view === "month" ? (
 						<h3 className="m-0 text-lg font-semibold text-primary" aria-live="polite">
 							{title}
 						</h3>
 					) : (
-						<div className="flex items-center gap-2">
+						<div className="flex items-center gap-2 @max-md:flex-wrap">
 							<h3
-								className="m-0 whitespace-nowrap text-lg font-semibold text-primary"
+								className="m-0 whitespace-nowrap @max-md:whitespace-normal text-lg font-semibold text-primary"
 								aria-live="polite"
 							>
 								{title}
@@ -446,7 +571,7 @@ export function CalendarView({
 					<button type="button" aria-label={prevLabel} className={NAV} onClick={() => step(-1)}>
 						<ChevronLeft size={20} />
 					</button>
-					<button type="button" className={NAV} onClick={() => setShown(today)}>
+					<button type="button" className={NAV} onClick={() => go(today)}>
 						{t.today}
 					</button>
 					<button type="button" aria-label={nextLabel} className={NAV} onClick={() => step(1)}>
@@ -468,104 +593,168 @@ export function CalendarView({
 				{actions ?? null}
 			</div>
 			{view === "month" ? (
-				<table className="w-full table-fixed border-collapse">
-					<thead>
-						<tr>
-							{t.weekdaysMin.map((d) => (
-								<th
-									key={d}
-									scope="col"
-									className="bg-secondary p-2 text-center text-xs font-semibold text-tertiary shadow-[inset_0_-1px_0_var(--border-secondary)]"
-								>
-									{d}
-								</th>
-							))}
-						</tr>
-					</thead>
-					<tbody>
-						{Array.from({ length: weeks }, (_, w) => (
-							// biome-ignore lint/suspicious/noArrayIndexKey: las semanas del mes son posiciones fijas
-							<tr key={w}>
-								{cells.slice(w * 7, w * 7 + 7).map((c) => {
-									const list = events.filter((e) => same(day0(e.date), c));
-									const out = c.getMonth() !== mo;
-									const isToday = same(c, today);
-									const label = isToday
-										? t.todayDate(longDate(c, t.locale))
-										: longDate(c, t.locale);
-									const number = cx(
-										"inline-flex size-6 items-center justify-center rounded-full text-xs",
-										isToday
-											? "bg-brand-solid font-semibold text-white"
-											: out
-												? "font-medium text-quaternary"
-												: "font-semibold text-secondary",
-									);
-									return (
-										// biome-ignore lint/a11y/useKeyWithClickEvents: con teclado se elige con el botón del número
-										<td
-											key={c.getTime()}
-											onClick={onSelectDate ? () => onSelectDate(c) : undefined}
-											className={cx(
-												"h-28 min-w-0 p-2 align-top shadow-[inset_-1px_-1px_0_var(--border-secondary)]",
-												out ? "bg-secondary" : "bg-primary",
-												onSelectDate && "cursor-pointer",
-											)}
-										>
-											<div className="flex min-w-0 flex-col gap-1">
-												{onSelectDate ? (
-													<button
-														type="button"
-														aria-label={label}
-														onClick={(e) => {
-															e.stopPropagation();
-															onSelectDate(c);
-														}}
+				<>
+					<table className="w-full table-fixed border-collapse">
+						<thead>
+							<tr>
+								{t.weekdaysMin.map((d) => (
+									<th
+										key={d}
+										scope="col"
+										className="bg-secondary p-2 text-center text-xs font-semibold text-tertiary shadow-[inset_0_-1px_0_var(--border-secondary)]"
+									>
+										{d}
+									</th>
+								))}
+							</tr>
+						</thead>
+						<tbody>
+							{Array.from({ length: weeks }, (_, w) => (
+								// biome-ignore lint/suspicious/noArrayIndexKey: las semanas del mes son posiciones fijas
+								<tr key={w}>
+									{cells.slice(w * 7, w * 7 + 7).map((c) => {
+										const list = eventsOf(c);
+										const out = c.getMonth() !== mo;
+										const isToday = same(c, today);
+										const label = isToday
+											? t.todayDate(longDate(c, t.locale))
+											: longDate(c, t.locale);
+										const number = cx(
+											"inline-flex size-6 items-center justify-center rounded-full text-xs",
+											isToday
+												? "bg-brand-solid font-semibold text-white"
+												: out
+													? "font-medium text-quaternary"
+													: "font-semibold text-secondary",
+										);
+										return (
+											// biome-ignore lint/a11y/useKeyWithClickEvents: con teclado se elige con el botón del número
+											<td
+												key={c.getTime()}
+												onClick={
+													onSelectDate
+														? (e) => {
+																// Not from a button of the cell, nor from the list it opens
+																const at = e.target as Element;
+																if (
+																	e.currentTarget.contains(at) &&
+																	!at.closest("button")
+																)
+																	onSelectDate(c);
+															}
+														: undefined
+												}
+												className={cx(
+													"h-28 min-w-0 p-2 align-top shadow-[inset_-1px_-1px_0_var(--border-secondary)] @max-xl:h-13 @max-xl:p-0 @max-xl:shadow-none",
+													out ? "bg-secondary @max-xl:bg-primary" : "bg-primary",
+													onSelectDate && "cursor-pointer",
+												)}
+											>
+												<button
+													type="button"
+													aria-label={`${label}, ${list.length ? t.eventCount(list.length) : t.noEvents}`}
+													aria-pressed={same(c, day)}
+													onClick={() => {
+														setPicked(c);
+														onSelectDate?.(c);
+													}}
+													className="hidden size-full cursor-pointer flex-col items-center gap-1 rounded-md border-0 bg-transparent px-0 pt-1.5 pb-1 font-body focus-visible:shadow-focus-ring focus-visible:outline-none @max-xl:flex"
+												>
+													<span
 														className={cx(
-															number,
-															"cursor-pointer border-0 p-0 focus-visible:shadow-focus-ring focus-visible:outline-none",
-															!isToday && "bg-transparent",
+															"inline-flex size-7 items-center justify-center rounded-full text-sm transition-colors duration-100",
+															same(c, day)
+																? "bg-brand-solid font-semibold text-white"
+																: isToday
+																	? "font-semibold text-brand-secondary"
+																	: out
+																		? "font-medium text-quaternary"
+																		: "font-medium text-secondary",
 														)}
 													>
 														{c.getDate()}
-													</button>
-												) : (
-													<span className={number}>
-														<span aria-hidden="true">{c.getDate()}</span>
-														<span className="sr-only">{label}</span>
 													</span>
-												)}
-												{list.slice(0, maxEvents).map((e, k) => (
-													<div
-														// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
-														key={k}
-														title={e.title}
-														className={cx(
-															"flex min-w-0 justify-between gap-1 rounded-md px-2 py-1 text-xs font-semibold inset-ring",
-															COLOR[e.color ?? "gray"].badge,
-														)}
-													>
-														<span className="truncate">{e.title}</span>
-														{e.time ? (
-															<span className="flex-none font-normal tabular-nums">
-																{e.time}
-															</span>
-														) : null}
-													</div>
-												))}
-												{list.length > maxEvents ? (
-													<div className="px-2 text-xs font-semibold text-quaternary">
-														{t.showMore(list.length - maxEvents)}
-													</div>
-												) : null}
-											</div>
-										</td>
-									);
-								})}
-							</tr>
-						))}
-					</tbody>
-				</table>
+													<span className="flex h-1.5 gap-0.75">
+														{list.slice(0, 3).map((e, k) => (
+															<span
+																// biome-ignore lint/suspicious/noArrayIndexKey: son puntos, sin nombre propio
+																key={k}
+																className={cx(
+																	"size-1.5 rounded-full",
+																	COLOR[e.color ?? "gray"].dot,
+																)}
+															/>
+														))}
+													</span>
+												</button>
+												<div className="flex min-w-0 flex-col gap-1 @max-xl:hidden">
+													{onSelectDate ? (
+														<button
+															type="button"
+															aria-label={label}
+															onClick={(e) => {
+																e.stopPropagation();
+																onSelectDate(c);
+															}}
+															className={cx(
+																number,
+																"cursor-pointer border-0 p-0 focus-visible:shadow-focus-ring focus-visible:outline-none",
+																!isToday && "bg-transparent",
+															)}
+														>
+															{c.getDate()}
+														</button>
+													) : (
+														<span className={number}>
+															<span aria-hidden="true">{c.getDate()}</span>
+															<span className="sr-only">{label}</span>
+														</span>
+													)}
+													{list.slice(0, maxEvents).map((e, k) => (
+														<div
+															// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
+															key={k}
+															title={e.title}
+															className={cx(
+																"flex min-w-0 justify-between gap-1 rounded-md px-2 py-1 text-xs font-semibold inset-ring",
+																COLOR[e.color ?? "gray"].badge,
+															)}
+														>
+															<span className="truncate">{e.title}</span>
+															{e.time ? (
+																<span className="flex-none font-normal tabular-nums">
+																	{e.time}
+																</span>
+															) : null}
+														</div>
+													))}
+													{list.length > maxEvents ? (
+														<MoreEvents
+															t={t}
+															day={c}
+															hidden={list.length - maxEvents}
+															events={list}
+															onSelect={onSelectEvent}
+														/>
+													) : null}
+												</div>
+											</td>
+										);
+									})}
+								</tr>
+							))}
+						</tbody>
+					</table>
+					<div
+						aria-live="polite"
+						className="hidden border-t border-secondary px-6 pt-4 pb-5 @max-xl:block"
+					>
+						<h4 className="m-0 mb-2 text-sm font-semibold text-primary">
+							{capital(longDate(day, t.locale))}
+						</h4>
+						<DayList t={t} events={eventsOf(day)} onSelect={onSelectEvent} />
+					</div>
+				</>
 			) : (
 				<div className={cx(view === "day" && aside ? "flex flex-col lg:flex-row" : undefined)}>
 					<div className="min-w-0 flex-1">

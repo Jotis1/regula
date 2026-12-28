@@ -102,7 +102,7 @@ it("locale cambia también las fechas del calendario", () => {
 			<CalendarView events={[]} today={new Date(2026, 9, 5)} />
 		</RegulaMessages>,
 	);
-	expect(screen.getByRole("heading").textContent).toBe("October 2026");
+	expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("October 2026");
 	expect(screen.getByRole("button", { name: "Today" })).toBeTruthy();
 });
 
