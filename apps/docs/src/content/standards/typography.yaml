@@ -165,3 +165,39 @@ rules:
       verification:
           kind: review
           review: "Que ningún CSS de la app dé estilo a las etiquetas de un texto largo."
+
+    - id: TYP-008
+      title: Un texto que no cabe nunca se corta en seco
+      level: should
+      appliesTo: all
+      statement: >-
+          Un texto que no cabe sigue este orden: pasa a otra línea, entre palabras; si una palabra sola no cabe, se parte
+          con guion; y si tampoco así, o solo hay sitio para una línea, se corta con «…». Lo que se corta se puede leer
+          entero en otro sitio, también con teclado y en un móvil. Cifras, correos, enlaces y código no llevan guion.
+      rationale: >-
+          Un texto cortado en seco parece un fallo, y no se sabe si falta algo. Los puntos suspensivos lo dicen, pero solo
+          sirven si hay dónde leer el resto. En una cifra o en un enlace, un guion parece parte del dato.
+      examples:
+          good:
+              - caption: Dos líneas, con guion si hace falta. Entero, en la burbuja
+                lang: tsx
+                code: |-
+                    <Tooltip title={categoria.nombre}>
+                      <button className="line-clamp-2 wrap-break-word hyphens-auto">{categoria.nombre}</button>
+                    </Tooltip>
+              - caption: Un código largo se parte sin guion
+                lang: tsx
+                code: |-
+                    <code className="break-all">{reserva.codigo}</code>
+          bad:
+              - caption: Se corta en seco y no se puede leer en ningún sitio
+                lang: tsx
+                code: |-
+                    <span className="overflow-hidden whitespace-nowrap">{categoria.nombre}</span>
+              - caption: El atributo `title` no sale en un móvil ni con el teclado
+                lang: tsx
+                code: |-
+                    <span className="truncate" title={categoria.nombre}>{categoria.nombre}</span>
+      verification:
+          kind: review
+          review: "Probar cada texto con el nombre más largo que pueda llegar, a 320 px, y buscar dónde se lee entero."
