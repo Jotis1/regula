@@ -65,7 +65,8 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 				{groups.map((g) => (
 					<LinkCard as="li" href={`#${g.id}`} title="" description={g.description}>
 						<Fragment slot="title">
-							{g.label}{" "}
+							{/* No break: the badge never goes alone to another line */}
+							{g.label}&nbsp;
 							<Badge size="sm" className="ml-1 align-middle">
 								{g.components.length}
 								<span class="sr-only"> componentes</span>

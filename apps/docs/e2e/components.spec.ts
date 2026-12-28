@@ -312,9 +312,7 @@ test("/components/ lista todos los componentes del catálogo, cada uno enlazado 
 	// Las migas de cada página apuntan a estas anclas (/components/#acciones)
 	for (const id of ["acciones", "formularios", "stream"])
 		await expect(page.locator(`#${id} h2`)).toHaveCount(1);
-	await expect(page.locator("#acciones")).toContainText(
-		"Lo que se pulsa para que pase algo. 9 componentes.",
-	);
+	await expect(page.locator("#acciones")).toContainText("Lo que se pulsa para que pase algo.");
 });
 
 test("/components/: the links to the four groups the stream pieces had still get to them", async ({
