@@ -6,6 +6,16 @@ import type { Tweak } from "../../lib/playground";
 export { CardHeader as Component } from "@jotis-me/react";
 
 export const tweaks: Record<string, Tweak> = {
+	avatar: {
+		kind: "content",
+		options: [
+			{
+				label: "Con avatar",
+				value: { initials: "AD", alt: "Arthur Dent" },
+				code: '{ initials: "AD", alt: "Arthur Dent" }',
+			},
+		],
+	},
 	actions: {
 		kind: "content",
 		options: [

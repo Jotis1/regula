@@ -3,12 +3,6 @@ import type { Start } from "../playground";
 
 const PLAN = ["Hasta 10 usuarios", "20 GB por persona", "Informes y gráficas", "Soporte por correo"];
 
-const PREGUNTAS = [
-	{ id: "a", title: "¿Hay prueba gratis?", content: "Sí, 30 días, sin tarjeta." },
-	{ id: "b", title: "¿Puedo cancelar cuando quiera?", content: "Sí, desde ajustes, sin permanencia." },
-	{ id: "c", title: "¿Hay descuento anual?", content: "Dos meses gratis al pagar el año." },
-];
-
 export const webDeMarketing: Record<string, Start> = {
 	Footer: {
 		shortcuts: [
@@ -104,7 +98,7 @@ export const webDeMarketing: Record<string, Start> = {
 		},
 	},
 	Accordion: {
-		props: { items: PREGUNTAS, defaultExpanded: ["a"] },
+		props: { items: "Precios", defaultExpanded: ["a"] },
 	},
 	TeamMemberCard: {
 		props: {

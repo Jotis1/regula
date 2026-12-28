@@ -57,6 +57,18 @@ export const tweaks: Record<string, Tweak> = {
 				].join("\n"),
 				imports: ["Button"],
 			},
+			{
+				label: "Cambiar tarjeta",
+				value: <Button size="sm">Cambiar tarjeta</Button>,
+				code: '<Button size="sm">Cambiar tarjeta</Button>',
+				imports: ["Button"],
+			},
+			{
+				label: "Descargar",
+				value: <Button size="sm">Descargar</Button>,
+				code: '<Button size="sm">Descargar</Button>',
+				imports: ["Button"],
+			},
 		],
 	},
 	image: {
