@@ -22,7 +22,15 @@ const LAPTOP_SCREEN: CSSProperties = {
  * Portátil (Figma `Macbook Pro mockup`, `1316:213`) con la captura o el contenido en su pantalla. Ancho máximo 1024,
  * se encoge con el contenedor.
  */
-export function LaptopMockup({ shadow = true, src, alt, children, className }: LaptopMockupProps) {
+export function LaptopMockup({
+	shadow = true,
+	src,
+	srcDark,
+	loading,
+	alt,
+	children,
+	className,
+}: LaptopMockupProps) {
 	const id = useId().replace(/:/g, "");
 	const frame = (shadow ? MACBOOK_FRAME : MACBOOK_FRAME.replace(/<ellipse[^>]*\/>/, "")).replaceAll(
 		"mb-",
@@ -37,8 +45,8 @@ export function LaptopMockup({ shadow = true, src, alt, children, className }: L
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: dibujo fijo del propio paquete (device-frames.ts)
 				dangerouslySetInnerHTML={{ __html: frame }}
 			/>
-			<div className="absolute overflow-hidden bg-primary" style={LAPTOP_SCREEN}>
-				<Screen src={src} alt={alt}>
+			<div className="absolute overflow-clip bg-primary" style={LAPTOP_SCREEN}>
+				<Screen src={src} srcDark={srcDark} loading={loading} alt={alt}>
 					{children}
 				</Screen>
 			</div>

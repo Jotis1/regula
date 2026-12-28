@@ -52,6 +52,21 @@ describe("mockups", () => {
 		expect(modern?.querySelector(".aspect-\\[355\\/773\\]")).toBeTruthy();
 	});
 
+	it("with a picture for each theme, each one hides in the other, and both wait if asked to", () => {
+		for (const Mockup of [ScreenMockup, LaptopMockup, PhoneMockup]) {
+			const { container, unmount } = render(
+				<Mockup src="/claro.png" srcDark="/oscuro.png" alt="Panel" loading="lazy" />,
+			);
+			const [light, dark] = [...container.querySelectorAll("img")];
+			expect(light?.className).toContain("dark:hidden");
+			expect(dark?.className).toContain("hidden dark:block");
+			expect(dark?.getAttribute("src")).toBe("/oscuro.png");
+			expect([light?.alt, dark?.alt]).toEqual(["Panel", "Panel"]);
+			expect([light, dark].map((i) => i?.getAttribute("loading"))).toEqual(["lazy", "lazy"]);
+			unmount();
+		}
+	});
+
 	it("dos portátiles no repiten ids", () => {
 		const { container } = render(
 			<>
