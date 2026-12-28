@@ -19,14 +19,13 @@ Los enlaces de Regula son `<a>` normales. En una app de Next.js, cada uno recarg
 - Los enlaces que se pasan como datos admiten `target`, y un lector de pantalla oye que se abren en otra pestaña.
 
 **Imágenes**
-- `InlineCTA` admite un nodo en `image`, como ya hacen `Testimonial` o `BlogPostCard`, para poner la imagen de Next.js o la de Astro.
-- La guía de instalación explica cómo usar la imagen de cada framework en los componentes que admiten una.
+- Los componentes con una imagen grande, como `BlogPostCard`, `Testimonial` o `InlineCTA`, ya admiten la de Next.js o la de Astro, porque reciben un nodo. La guía de instalación explica cómo, y un test en cada ejemplo comprueba que llena su hueco.
 
 ## Capabilities
 
 ### Modified Capabilities
 
-- `component-library`: todos los componentes con enlaces, e `InlineCTA`.
+- `component-library`: todos los componentes con enlaces, y las imágenes de los que reciben una.
 - `package-distribution`: la entrada `@jotis-me/react/next`.
 
 ## Impact

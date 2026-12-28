@@ -22,9 +22,9 @@ Los enlaces que se pasan como datos SHALL admitir `target`. Con `_blank`, su nom
 - **WHEN** un `JobPostCard` lleva `target="_blank"`
 - **THEN** se abre en otra pestaña y un lector de pantalla lo dice
 
-### Requirement: Imagen propia en la llamada
-`InlineCTA` SHALL admitir en `image` una dirección o un nodo. El nodo SHALL llenar el hueco de la imagen.
+### Requirement: Imagen del framework
+Un componente que recibe una imagen como nodo SHALL admitir la de Next.js y la de Astro, que SHALL llenar su hueco igual que un `<img>`.
 
 #### Scenario: Imagen de Next.js
-- **WHEN** se le pasa un `<Image>` de Next.js
+- **WHEN** un `BlogPostCard` recibe un `<Image>` de Next.js
 - **THEN** llena el hueco y conserva su texto alternativo
