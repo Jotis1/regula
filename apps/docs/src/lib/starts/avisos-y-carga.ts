@@ -12,9 +12,19 @@ export const avisosYCarga: Record<string, Start> = {
 		props: { label: "Importando extracto…" },
 	},
 	Skeleton: {
+		shortcuts: [
+			{ label: "Círculo", props: { circle: true, width: 48, height: 48 } },
+			{ label: "Texto", props: { lines: 3, width: 240, height: 12 } },
+		],
 		props: { width: 160, height: 40 },
 	},
 	Alert: {
+		shortcuts: [
+			{ label: "Error", props: { color: "error", icon: "AlertCircle" } },
+			{ label: "Aviso", props: { color: "warning", icon: "AlertTriangle" } },
+			{ label: "Éxito", props: { color: "success", icon: "CheckCircle" } },
+			{ label: "De marca", props: { color: "brand", icon: "InfoCircle" } },
+		],
 		props: {
 			title: "No se pudo sincronizar",
 			description: "Revisa la conexión con el banco.",
@@ -22,6 +32,11 @@ export const avisosYCarga: Record<string, Start> = {
 		},
 	},
 	Notification: {
+		shortcuts: [
+			{ label: "Con icono", props: { icon: "CheckCircle", color: "success" } },
+			{ label: "Con avatar", props: { avatar: { initials: "AD" }, time: "Hace 2 min" } },
+			{ label: "Con progreso", props: { progress: 60, progressLabel: "Importando…" } },
+		],
 		props: { title: "Pago registrado", description: "Has añadido 42,50 € a Suscripciones." },
 	},
 	ToastProvider: {
@@ -111,6 +126,10 @@ export const avisosYCarga: Record<string, Start> = {
 		},
 	},
 	EmptyState: {
+		shortcuts: [
+			{ label: "Con icono", props: { media: "icon", icon: "SearchLg" } },
+			{ label: "Con ilustración", props: { media: "illustration", illustration: "box" } },
+		],
 		props: {
 			title: "Sin resultados",
 			description: "Ningún movimiento coincide con «León».",

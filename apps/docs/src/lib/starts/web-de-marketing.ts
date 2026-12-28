@@ -11,6 +11,12 @@ const PREGUNTAS = [
 
 export const webDeMarketing: Record<string, Start> = {
 	Footer: {
+		shortcuts: [
+			{
+				label: "Con llamada",
+				props: { type: "large-09", cta: { title: "Empieza hoy", description: "30 días gratis." } },
+			},
+		],
 		wide: 1280,
 		tall: true,
 		props: {
@@ -63,6 +69,19 @@ export const webDeMarketing: Record<string, Start> = {
 		props: { description: "Una vez a la semana, sin spam." },
 	},
 	PricingCard: {
+		shortcuts: [
+			{ label: "Destacado", props: { type: "call-out", callout: "¡El más elegido!" } },
+			{
+				label: "Dos listas",
+				props: {
+					type: "dual-check-items",
+					featuresTitle: "Funciones",
+					featuresDescription: "Todo lo del plan gratis, y además:",
+				},
+			},
+			{ label: "Con insignia", props: { type: "badge", badge: "Popular" } },
+			{ label: "Con aviso", props: { type: "banner", banner: "Dos meses gratis" } },
+		],
 		tall: true,
 		props: {
 			name: "Básico",
@@ -96,6 +115,7 @@ export const webDeMarketing: Record<string, Start> = {
 		},
 	},
 	Testimonial: {
+		shortcuts: [{ label: "Con flechas", props: { onPrevious: "Con flechas", onNext: "Con flechas" } }],
 		wide: 1024,
 		tall: true,
 		props: {

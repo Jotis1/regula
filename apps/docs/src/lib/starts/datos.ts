@@ -50,10 +50,32 @@ export const datos: Record<string, Start> = {
 		rules: [{ when: { layout: "stacked" }, disable: ["align"], reason: 'Solo con layout="row".' }],
 	},
 	Table: {
+		shortcuts: [
+			{
+				label: "Con orden",
+				props: {
+					columns: [
+						{ key: "concepto", label: "Concepto", primary: true, sortable: true },
+						{ key: "fecha", label: "Fecha", sortable: true },
+						{ key: "importe", label: "Importe", align: "right", sortable: true },
+					],
+					defaultSort: { key: "importe", direction: "descending" },
+				},
+			},
+		],
 		wide: 1024,
 		props: { title: "Movimientos", count: "240", columns: COLUMNAS, rows: FILAS },
 	},
 	MetricCard: {
+		shortcuts: [
+			{
+				label: "Con gráfica",
+				props: { chart: [820, 910, 880, 1100, 960, 1284], chartStyle: "sparkline" },
+			},
+			{ label: "Con área", props: { chart: [820, 910, 880, 1100, 960, 1284], chartStyle: "area" } },
+			{ label: "Con icono", props: { icon: "CurrencyEuro", iconStyle: "featured" } },
+			{ label: "Con icono moderno", props: { icon: "CurrencyEuro", iconStyle: "modern" } },
+		],
 		props: { label: "Gasto del mes", value: "1.284 €", change: "12%", period: "vs. septiembre" },
 		rules: [
 			{

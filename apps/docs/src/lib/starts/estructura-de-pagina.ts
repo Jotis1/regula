@@ -36,6 +36,7 @@ export const estructuraDePagina: Record<string, Start> = {
 		tweaks: LEVEL,
 	},
 	ContentDivider: {
+		shortcuts: [{ label: "Como título", props: { heading: true, label: "Detalles" } }],
 		props: { label: "o continúa con" },
 	},
 	Disclosure: {
@@ -46,6 +47,58 @@ export const estructuraDePagina: Record<string, Start> = {
 		props: { actions: "Cancelar y guardar" },
 	},
 	InlineCTA: {
+		shortcuts: [
+			{ label: "Con imagen", props: { type: "image", image: "Portada" } },
+			{
+				label: "Cambio de plan",
+				props: {
+					type: "change-plan",
+					title: "Cambia de plan",
+					description: "Precios flexibles que crecen contigo.",
+					plan: {
+						name: "Plan básico",
+						icon: "Zap",
+						price: "10 €",
+						period: "al mes",
+						description: "Hasta 10 usuarios, 20 GB por persona y todas las funciones.",
+					},
+				},
+			},
+			{
+				label: "Mejora de plan",
+				props: {
+					type: "upgrade-plan",
+					title: "Mejora tu plan",
+					description: "¿Necesitas más espacio? Mejora tu plan hoy.",
+					features: [
+						{ title: "10 usuarios", description: "Hasta 10 personas en el equipo." },
+						{ title: "20 GB", description: "20 GB por persona." },
+					],
+				},
+			},
+			{
+				label: "Método de pago",
+				props: {
+					type: "payment-method",
+					title: "Método de pago",
+					description: "Cambia cómo pagas tu plan.",
+					payment: {
+						label: "Visa terminada en 1234",
+						expiry: "Caduca el 06/2028",
+						email: "pagos@jotis.me",
+					},
+				},
+			},
+			{
+				label: "Recibo",
+				props: {
+					type: "receipt",
+					title: "Tu último recibo ya está disponible",
+					description: "Descarga el recibo de enero de 2027.",
+					file: "Recibo",
+				},
+			},
+		],
 		props: {
 			type: "actions",
 			title: "Novedades de noviembre",

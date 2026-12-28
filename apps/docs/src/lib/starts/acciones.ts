@@ -53,6 +53,7 @@ export const acciones: Record<string, Start> = {
 		],
 	},
 	Button: {
+		shortcuts: [{ label: "Destructivo", props: { hierarchy: "primary", destructive: true } }],
 		children: "Nuevo gasto",
 		// Los pies son frases de la ficha (content/components/button.md), letra a letra
 		examples: [
@@ -125,6 +126,16 @@ export const acciones: Record<string, Start> = {
 		},
 	},
 	SocialButton: {
+		shortcuts: [
+			{ label: "Google", props: { provider: "google", theme: "color", logo: "Google" } },
+			{ label: "Facebook", props: { provider: "facebook", theme: "color", logo: "Facebook" } },
+			{ label: "Apple", props: { provider: "apple", theme: "color", logo: "Apple" } },
+			{ label: "X", props: { provider: "x", theme: "color", logo: "X" } },
+			{ label: "Figma", props: { provider: "figma", theme: "color", logo: "Figma" } },
+			{ label: "Dribbble", props: { provider: "dribbble", theme: "color", logo: "Dribbble" } },
+			{ label: "De marca", props: { theme: "brand", logo: "Google (gris)" } },
+			{ label: "Gris", props: { theme: "gray", logo: "Google (gris)" } },
+		],
 		props: { provider: "google", theme: "color", logo: "Google" },
 		rules: [
 			{
@@ -138,6 +149,13 @@ export const acciones: Record<string, Start> = {
 		props: { label: "Entrar con", children: "Google, Facebook y Apple" },
 	},
 	AppStoreBadge: {
+		shortcuts: [
+			{ label: "App Store", props: { store: "app-store", logo: "App Store" } },
+			{ label: "Google Play", props: { store: "google-play", logo: "Google Play" } },
+			{ label: "Mac App Store", props: { store: "mac-app-store", logo: "Mac App Store" } },
+			{ label: "Galaxy Store", props: { store: "galaxy-store", logo: "Galaxy Store" } },
+			{ label: "AppGallery", props: { store: "app-gallery", logo: "AppGallery" } },
+		],
 		props: { store: "app-store", href: "https://jotis.me", logo: "App Store" },
 	},
 };

@@ -7,6 +7,7 @@ export const fondosYMaquetas: Record<string, Start> = {
 	},
 	BackgroundPattern: { props: {}, fill: 200 },
 	BackgroundOverlay: {
+		shortcuts: [{ label: "Con desenfoque", props: { type: "default", blur: true } }],
 		props: {},
 		fill: 200,
 	},

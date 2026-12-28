@@ -68,7 +68,7 @@ export interface Group {
 	props: string[];
 }
 
-/** Un atajo: un tipo del Figma del componente, con las props que lo definen. Se elige en el desplegable de atajos. */
+/** Un atajo: un uso real del componente, con las props que lo definen. Se elige en el desplegable de atajos. */
 export interface Shortcut {
 	label: string;
 	props: Record<string, unknown>;
@@ -100,7 +100,7 @@ export interface Start {
 	 * `groups`, un solo grupo «Propiedades» con todos los controles (`groupsOf`, en `./playground-inspector`).
 	 */
 	groups?: Group[];
-	/** Los atajos del desplegable: los tipos del Figma del componente (`./starts/atajos.ts`, generado). */
+	/** The shortcuts of the list: real uses that take two or more props. One prop is already a control. */
 	shortcuts?: Shortcut[];
 	/**
 	 * Pares «Esto sí, esto no» de «Cuándo usarlo» y «Evita» (design D3 de redesign-docs-site-v2): el arranque pone los
@@ -167,6 +167,12 @@ export const EXCLUDED = new Set([
 	"contained",
 	"state",
 ]);
+
+/**
+ * Props that change nothing of what is seen: names for screen readers, the text of an image, the level of a heading and
+ * when an image loads. They stay in the table of props, and in the code when the start gives them.
+ */
+const UNSEEN = /^(aria-.+|alt|imageAlt|headingLevel)$/;
 
 /**
  * Props de texto que no se escriben a mano en el ejemplo: clases, identificadores, nombres de formulario, direcciones y
@@ -282,7 +288,10 @@ export function controlsOf(
 		const declared = tweak?.kind === "content" || tweak?.kind === "choice";
 		if (
 			!declared &&
-			(EXCLUDED.has(row.name) || (controlled && (row.name === "value" || row.name === "selected")))
+			(EXCLUDED.has(row.name) ||
+				UNSEEN.test(row.name) ||
+				(row.name === "loading" && /lazy/.test(row.type)) ||
+				(controlled && (row.name === "value" || row.name === "selected")))
 		)
 			continue;
 		if (tweak?.kind === "hidden") continue;

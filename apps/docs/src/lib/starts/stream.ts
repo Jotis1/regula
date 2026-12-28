@@ -3,6 +3,17 @@ import type { Start } from "../playground";
 
 export const stream: Record<string, Start> = {
 	StreamAlert: {
+		shortcuts: [
+			{ label: "Suscripción", props: { type: "sub", tier: 1 } },
+			{ label: "Resuscripción", props: { type: "resub", months: 6, tier: 1 } },
+			{ label: "Regalo", props: { type: "gift", amount: 5 } },
+			{ label: "Incursión", props: { type: "raid", amount: 1284 } },
+			{ label: "Bits", props: { type: "bits", amount: 500 } },
+			{
+				label: "Donación",
+				props: { type: "donation", amount: 10, message: "¡Gracias por el directo!" },
+			},
+		],
 		props: { type: "raid", user: "TioBigotes", amount: 1284 },
 		tweaks: { size: { kind: "choice", values: ["sm", "md", "lg"] } },
 	},
@@ -109,6 +120,16 @@ export const stream: Record<string, Start> = {
 		props: { seconds: 600, label: "Empezamos en" },
 	},
 	StreamScene: {
+		shortcuts: [
+			{
+				label: "Empezando",
+				props: { variant: "starting", seconds: 300, countdownLabel: "Para empezar" },
+			},
+			{
+				label: "Vuelvo enseguida",
+				props: { variant: "brb", seconds: 480, countdownLabel: "Vuelvo en" },
+			},
+		],
 		props: { variant: "brb", seconds: 480, countdownLabel: "Vuelvo en" },
 		// The example always paints an `<h2>` (its page has the `<h1>`): the control would not change anything
 		tweaks: { headingLevel: { kind: "hidden" } },

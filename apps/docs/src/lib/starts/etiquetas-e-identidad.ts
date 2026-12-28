@@ -3,6 +3,10 @@ import type { Start } from "../playground";
 
 export const etiquetasEIdentidad: Record<string, Start> = {
 	Badge: {
+		shortcuts: [
+			{ label: "Con punto", props: { dot: true, color: "success" } },
+			{ label: "Solo icono", props: { iconOnly: "Plus", label: "Nuevo" } },
+		],
 		children: "Pagado",
 		// Los pies son frases de la ficha (content/components/badge.md), letra a letra
 		examples: [
@@ -41,6 +45,7 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 		children: "Facturas",
 	},
 	Avatar: {
+		shortcuts: [{ label: "Con contador", props: { badge: "count", count: 3 } }],
 		props: { initials: "AD", alt: "Arthur Dent" },
 	},
 	AvatarGroup: {
@@ -55,10 +60,9 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 	AvatarProfilePhoto: {
 		props: { initials: "AD", alt: "Arthur Dent" },
 	},
-	CheckIcon: {
-		props: {},
-	},
+	CheckIcon: { shortcuts: [{ label: "Sólido", props: { type: "filled", color: "success" } }], props: {} },
 	CheckItem: {
+		shortcuts: [{ label: "Sólido", props: { type: "filled", color: "success" } }],
 		// Fuera de una lista, un `li` no es válido: el ejemplo empieza como `div`
 		props: { as: "div" },
 		children: "Hasta 10 usuarios",
@@ -78,10 +82,6 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 	Highlight: {
 		props: { className: "font-display text-display-md font-bold" },
 		children: "Toda la suite",
-		shortcuts: [
-			{ label: "Sin marcar", props: { active: false } },
-			{ label: "En un párrafo", props: { className: "text-md" } },
-		],
 	},
 	IconTile: {
 		props: { icon: "Mail01", label: "Mail01" },

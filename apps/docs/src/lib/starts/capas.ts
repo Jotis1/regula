@@ -31,6 +31,12 @@ export const capas: Record<string, Start> = {
 		fill: 440,
 	},
 	Modal: {
+		shortcuts: [
+			{ label: "Alerta", props: { icon: "AlertTriangle", color: "warning" } },
+			{ label: "Destructivo", props: { icon: "Trash01", destructive: true } },
+			{ label: "Éxito", props: { icon: "CheckCircle", color: "success" } },
+			{ label: "Con divisores", props: { dividers: true, footerStart: "Ayuda" } },
+		],
 		props: {
 			open: true,
 			contained: true,

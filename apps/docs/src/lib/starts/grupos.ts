@@ -24,7 +24,7 @@ export const GRUPOS: Record<string, Group[]> = {
 		},
 	],
 	Table: [
-		{ name: "Lo esencial", props: ["title", "aria-label", "count", "description", "size"] },
+		{ name: "Lo esencial", props: ["title", "count", "description", "size"] },
 		{ name: "Columnas y orden", props: ["columns", "defaultSort"] },
 		{ name: "Selección y filas", props: ["selection", "striped"] },
 	],
@@ -40,14 +40,12 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Búsqueda", props: ["searchable", "emptyLabel"] },
 		AYUDA_Y_VALIDACION,
 		{ name: "Icono y estado", props: ["icon", "disabled"] },
-		{ name: "Accesibilidad", props: ["aria-label"] },
 	],
 	Autocomplete: [
 		{ name: "Lo esencial", props: ["label", "type", "placeholder", "size"] },
 		AYUDA_Y_VALIDACION,
 		{ name: "Sugerencias", props: ["filter", "loading"] },
 		{ name: "Icono y estado", props: ["icon", "disabled"] },
-		{ name: "Accesibilidad", props: ["aria-label"] },
 	],
 	MultiSelect: [
 		{ name: "Lo esencial", props: ["label", "placeholder", "display", "size"] },
@@ -67,7 +65,7 @@ export const GRUPOS: Record<string, Group[]> = {
 	],
 	InlineCTA: [
 		{ name: "Lo esencial", props: ["type", "title", "description", "actions"] },
-		{ name: "Icono e imagen", props: ["icon", "image", "imageAlt"] },
+		{ name: "Icono e imagen", props: ["icon", "image"] },
 		{ name: "Formulario de correo", props: ["emailLabel", "emailPlaceholder", "submitLabel"] },
 		{ name: "Contenido de cada tipo", props: ["plan", "features", "payment", "file"] },
 	],

@@ -19,6 +19,22 @@ export const formularios: Record<string, Start> = {
 	},
 	FieldGroup: { props: { label: "Avisos", hint: "Puedes elegir varios.", children: "Casillas" } },
 	Input: {
+		shortcuts: [
+			{
+				label: "Con prefijo",
+				props: { type: "text", label: "Web", prefix: "https://", placeholder: "jotis.me" },
+			},
+			{
+				label: "Contraseña",
+				props: { type: "password", label: "Contraseña", placeholder: "", defaultValue: "contraseña" },
+			},
+			{
+				label: "Tarjeta de pago",
+				props: { type: "card", label: "Tarjeta", placeholder: "1234 1234 1234 1234" },
+			},
+			{ label: "Fecha y hora", props: { type: "datetime-local", label: "Cita", placeholder: "" } },
+			{ label: "Archivo", props: { type: "file", label: "Adjunto", placeholder: "" } },
+		],
 		props: { label: "Correo", type: "email", placeholder: "tu@jotis.me" },
 		rules: [
 			{
@@ -64,6 +80,16 @@ export const formularios: Record<string, Start> = {
 		props: { label: "Código de verificación" },
 	},
 	Textarea: {
+		shortcuts: [
+			{
+				label: "Con etiquetas dentro",
+				props: { defaultTags: ["diseño", "código"], tagPlacement: "inside" },
+			},
+			{
+				label: "Con etiquetas fuera",
+				props: { defaultTags: ["diseño", "código"], tagPlacement: "outside" },
+			},
+		],
 		props: { label: "Descripción", hint: "Máximo 300 caracteres." },
 		rules: [
 			{
@@ -90,6 +116,19 @@ export const formularios: Record<string, Start> = {
 		props: { name: "plan", value: "mensual", label: "Mensual" },
 	},
 	RadioGroup: {
+		shortcuts: [
+			{ label: "Tarjetas con casilla", props: { appearance: "card", indicator: "checkbox" } },
+			{
+				label: "Con icono",
+				props: {
+					appearance: "icon-simple",
+					options: [
+						{ value: "mensual", label: "Mensual", icon: "Calendar" },
+						{ value: "anual", label: "Anual", hint: "Dos meses gratis", icon: "Star01" },
+					],
+				},
+			},
+		],
 		props: {
 			"aria-label": "Plan",
 			options: [
@@ -105,6 +144,13 @@ export const formularios: Record<string, Start> = {
 		props: { "aria-label": "Volumen" },
 	},
 	DatePicker: {
+		shortcuts: [
+			{ label: "Una fecha", props: { range: false, inline: false } },
+			{ label: "Fecha y hora", props: { range: false, inline: false, time: true, label: "Empieza" } },
+			{ label: "Rango", props: { range: true, inline: true } },
+			{ label: "Con horas", props: { inline: true, times: ["09:00", "10:30", "12:00", "16:30"] } },
+			{ label: "Modal", props: { inline: false, presentation: "modal" } },
+		],
 		props: { label: "Fecha de nacimiento" },
 	},
 	FileUpload: {

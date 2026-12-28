@@ -261,13 +261,6 @@ describe("playground", () => {
 		expect(childrenOf(pg, back)).toBe("Nuevo gasto");
 	});
 
-	it("los atajos son datos del arranque (`shortcuts`), no la fila de botones `presets` que se quitó", () => {
-		const pg = button();
-		if (!pg) throw new Error("Button debería tener playground");
-		expect(pg.start.shortcuts?.map((s) => s.label)).toContain("Solo icono");
-		for (const [name, start] of Object.entries(STARTS)) expect(start, name).not.toHaveProperty("presets");
-	});
-
 	it("un interruptor que por defecto va encendido se escribe al apagarlo", () => {
 		const pg: Playground = {
 			name: "Input",

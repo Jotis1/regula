@@ -1,7 +1,6 @@
 // Los puntos de partida de todos los grupos, juntos. Cada grupo vive en su fichero (design D3).
 import type { Start, Tweak } from "../playground";
 import { acciones } from "./acciones";
-import { ATAJOS } from "./atajos";
 import { avisosYCarga } from "./avisos-y-carga";
 import { capas } from "./capas";
 import { contenidoYMedios } from "./contenido-y-medios";
@@ -48,13 +47,9 @@ function withFigma(base: Record<string, Start>): Record<string, Start> {
 		const withTweaks = Object.keys(tweaks).length
 			? { ...start, tweaks: { ...tweaks, ...start.tweaks } }
 			: start;
-		// Los grupos del inspector (./grupos) y los atajos del desplegable (./atajos, generado), salvo que el arranque traiga los suyos
+		// The groups of the panel (./grupos), unless the start brings its own
 		const groups = start.groups ?? GRUPOS[name];
-		const shortcuts = start.shortcuts ?? ATAJOS[name];
-		out[name] =
-			groups || shortcuts
-				? { ...withTweaks, ...(groups ? { groups } : {}), ...(shortcuts ? { shortcuts } : {}) }
-				: withTweaks;
+		out[name] = groups ? { ...withTweaks, groups } : withTweaks;
 	}
 	return out;
 }

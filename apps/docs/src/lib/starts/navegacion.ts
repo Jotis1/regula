@@ -58,18 +58,19 @@ export const navegacion: Record<string, Start> = {
 		},
 	},
 	Pagination: {
+		shortcuts: [
+			{
+				label: "Tarjeta avanzada",
+				props: { type: "card-advanced", pageSizes: [10, 20, 50], defaultPageSize: 10 },
+			},
+			{ label: "Redonda", props: { type: "page-default", shape: "circle" } },
+		],
 		props: { total: 12, defaultPage: 3 },
 	},
 	PaginationDots: {
 		props: { total: 5, current: 2, onChange: "Navegable" },
 		// The types of the Figma file, and the one that is only ours
-		shortcuts: [
-			// Written again and not read from `ATAJOS`: reading it here would send every shortcut to the browser
-			{ label: "Puntos", props: { variant: "dot" } },
-			{ label: "Líneas", props: { variant: "line" } },
-			{ label: "Con marco", props: { framed: true } },
-			{ label: "Avanza sola", props: { variant: "line", fillMs: 4000 } },
-		],
+		shortcuts: [{ label: "Avanza sola", props: { variant: "line", fillMs: 4000 } }],
 	},
 	Pager: {
 		props: { prev: "Color", next: "Tipografía" },
@@ -133,6 +134,17 @@ export const navegacion: Record<string, Start> = {
 		},
 	},
 	HeaderNav: {
+		shortcuts: [
+			{ label: "Con menús", props: { items: "Con menús", previewItem: "Producto" } },
+			{ label: "Con tarjeta destacada", props: { items: "Con tarjeta", previewItem: "Producto" } },
+			{ label: "Con pie", props: { items: "Con pie", previewItem: "Producto" } },
+			{ label: "Dos columnas", props: { items: "Dos columnas", previewItem: "Producto" } },
+			{
+				label: "Menús a todo el ancho",
+				props: { items: "Dos columnas", menu: "full-width", previewItem: "Producto" },
+			},
+			{ label: "Flotante", props: { items: "Con menús", floating: true, previewItem: "Producto" } },
+		],
 		wide: 1280,
 		props: {
 			items: [

@@ -8,25 +8,18 @@ export const contenidoYMedios: Record<string, Start> = {
 		props: { placeholder: "Pregunta a Regula…" },
 	},
 	Message: {
+		shortcuts: [
+			{ label: "Enviado", props: { sent: true, status: "read" } },
+			{ label: "Con respuesta", props: { type: "reply", reply: "Respuesta" } },
+			{ label: "Con archivo", props: { type: "file", file: "Con archivo" } },
+			{ label: "Escribiendo", props: { type: "typing", typing: true } },
+		],
 		props: { author: "Regula", avatar: { initials: "Re" }, time: "10:24" },
 		children: "He encontrado tres opciones por debajo de 200 €.",
 	},
 	CodeSnippet: {
 		props: { language: "bash", code: "bun add @jotis-me/react" },
-		// Written again and not read from `ATAJOS`: reading it here would send every shortcut to the browser
 		shortcuts: [
-			{ label: "Horizontal", props: { variant: "horizontal" } },
-			{ label: "Vertical", props: { variant: "vertical" } },
-			{
-				label: "Con pestañas",
-				props: {
-					tabs: [
-						{ label: "bun", code: "bun add @jotis-me/react", language: "bash" },
-						{ label: "npm", code: "npm install @jotis-me/react", language: "bash" },
-					],
-				},
-			},
-			{ label: "Sin números de línea", props: { lineNumbers: false } },
 			{
 				label: "En Rust",
 				props: {
@@ -56,9 +49,6 @@ export const contenidoYMedios: Record<string, Start> = {
 		props: { title: "regula", cwd: "~/regula", branch: "main", lines: "Una instalación" },
 		shortcuts: [
 			{ label: "Con un agente", props: { lines: "Una sesión con un agente", agentIcon: "Claude" } },
-			{ label: "Pegada de una consola", props: { lines: "Un texto pegado" } },
-			{ label: "Salida plegada", props: { maxLines: 2 } },
-			{ label: "Se escribe sola", props: { typing: true } },
 		],
 	},
 	VideoPlayer: {
