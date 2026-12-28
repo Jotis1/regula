@@ -226,8 +226,8 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 
 /** Selectores para props cuyo tipo es un alias que la tabla de props no despliega (`ChartLegendPosition`…). */
 export const SELECTORES: Record<string, Record<string, { values: string[]; coerce?: boolean }>> = {
-	BarChart: { legend: { values: ["false", "true", "top", "right"], coerce: true } },
-	LineChart: { legend: { values: ["false", "true", "top", "right"], coerce: true } },
+	BarChart: { legend: { values: ["false", "top", "right"], coerce: true } },
+	LineChart: { legend: { values: ["false", "top", "right"], coerce: true } },
 	Tooltip: { arrow: { values: ["false", "center", "start", "end"], coerce: true } },
 	StreamCountdown: { size: { values: ["md", "lg", "xl"] } },
 	Input: {
