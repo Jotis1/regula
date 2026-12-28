@@ -1,10 +1,23 @@
 import type { TerminalItem, TerminalPart } from "../components/Terminal.js";
 
-export type LineKind = "command" | "ask" | "ok" | "error" | "warning" | "output" | "task" | "diff";
+export type LineKind =
+	| "command"
+	| "question"
+	| "output"
+	| "ok"
+	| "error"
+	| "warning"
+	| "info"
+	| "ask"
+	| "agent"
+	| "tool"
+	| "task"
+	| "diff"
+	| "content";
 
 export interface Line {
 	kind: LineKind;
-	/** The sign of the line, that goes in a column of its own. */
+	/** The sign of the line, that goes in a column of its own. A space: the line goes on with the one before. */
 	mark?: string;
 	text: string;
 	/** The part it belongs to. */
@@ -18,7 +31,26 @@ export interface DiffRow {
 	text: string;
 }
 
-const KIND: Record<string, LineKind> = { ">": "ask", "✓": "ok", "✗": "error", "!": "warning" };
+const KIND: Record<string, LineKind> = {
+	">": "ask",
+	"●": "agent",
+	"✓": "ok",
+	"✗": "error",
+	"!": "warning",
+};
+/** The lines that say in words what they are, with the sign that they are painted with. */
+const WORDS: Record<string, { kind: LineKind; mark?: string }> = {
+	command: { kind: "command" },
+	output: { kind: "output" },
+	success: { kind: "ok", mark: "✓" },
+	error: { kind: "error", mark: "✗" },
+	warning: { kind: "warning", mark: "!" },
+	info: { kind: "info", mark: "i" },
+	ask: { kind: "ask", mark: ">" },
+	agent: { kind: "agent", mark: "●" },
+	tool: { kind: "tool", mark: " " },
+	result: { kind: "output", mark: "└" },
+};
 
 const read = (text: string, part: number): Line => {
 	if (text.startsWith("$ ")) return { kind: "command", text: text.slice(2), part };
@@ -40,11 +72,25 @@ export function readLines(lines: string | (TerminalItem | TerminalPart)[]): {
 	const add = (item: TerminalItem) => {
 		const part = notes.length - 1;
 		if (typeof item === "string") all.push(...split(item).map((t) => read(t, part)));
-		else if ("output" in item)
-			for (const text of split(item.output))
-				all.push({ kind: "output", text, part, highlight: item.highlight });
 		else if ("task" in item) all.push({ kind: "task", text: item.task, part, item });
-		else all.push({ kind: "diff", text: item.file ?? "", part, item });
+		else if ("diff" in item) all.push({ kind: "diff", text: item.file ?? "", part, item });
+		else if ("question" in item)
+			all.push({ kind: "question", mark: "?", text: item.question, part, item });
+		else if ("content" in item) all.push({ kind: "content", text: "", part, item });
+		else
+			for (const [word, value] of Object.entries(item)) {
+				const said = WORDS[word];
+				if (!said || typeof value !== "string") continue;
+				for (const [i, text] of split(value).entries())
+					all.push({
+						kind: said.kind,
+						// Only the first line has the sign; in a command, each line is another one
+						mark: said.mark && (i ? " " : said.mark),
+						text,
+						part,
+						highlight: "highlight" in item && item.highlight,
+					});
+			}
 	};
 	let loose = false;
 	for (const item of typeof lines === "string" ? [lines] : lines) {

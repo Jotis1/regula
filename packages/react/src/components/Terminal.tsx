@@ -22,6 +22,59 @@ export interface TerminalOutput {
 	highlight?: boolean;
 }
 
+/** A line that says in words what it is, with one of these. A text with line breaks takes several lines. */
+export type TerminalLine =
+	| {
+			/** What somebody types in the console, without the `$`. */
+			command: string;
+	  }
+	| {
+			/** Something went well. */
+			success: string;
+	  }
+	| {
+			/** Something went wrong. */
+			error: string;
+	  }
+	| {
+			/** Something needs a look. */
+			warning: string;
+	  }
+	| {
+			/** Something worth knowing. */
+			info: string;
+	  }
+	| {
+			/** What somebody asks an agent for. */
+			ask: string;
+	  }
+	| {
+			/** What the agent says. */
+			agent: string;
+	  }
+	| {
+			/** What the agent runs: a tool and what it asks it. */
+			tool: string;
+	  }
+	| {
+			/** What the tool answers. */
+			result: string;
+	  };
+
+/** Something that a program asks before it goes on. */
+export interface TerminalQuestion {
+	/** What it asks: «¿Seguir? (s/n)». */
+	question: string;
+	/** What somebody types. Without it, it is still waiting. */
+	answer?: string;
+}
+
+/** Something of yours in the place of a line, for what the console does not know how to paint. */
+export interface TerminalContent {
+	/** What is painted: text, a component or several. */
+	content: ReactNode;
+}
+
 /** Something that takes a while. */
 export interface TerminalTask {
 	/** What is being done. */
@@ -41,11 +94,12 @@ export interface TerminalDiff {
 }
 
 /**
- * A line, or several with their line breaks. In a text, `$ ` starts a command, `> ` what somebody asks an agent for,
- * `● ` what the agent says, `└ ` what a tool answers, and `✓ `, `✗ ` and `! ` something that went well, wrong or needs a
- * look. The rest is output.
+ * What goes in the console. The objects say in words what they are. A text is for a session copied from a console: `$ `
+ * starts a command, `> ` what somebody asks an agent for, `● ` what it says, `└ ` what a tool answers, and `✓ `, `✗ ` and
+ * `! ` something that went well, wrong or needs a look. The rest is output.
  */
-export type TerminalItem = string | TerminalOutput | TerminalTask | TerminalDiff;
+export type TerminalItem =
+	string | TerminalLine | TerminalOutput | TerminalQuestion | TerminalTask | TerminalDiff | TerminalContent;
 
 /** Lines that are told together, one part at a time (`step`). */
 export interface TerminalPart {
@@ -75,7 +129,7 @@ export interface TerminalProps {
 	paused?: boolean;
 	/** The part it is at, from 0. The next ones keep their place, unseen, and the current one is framed with its note. */
 	step?: number;
-	/** Who the agent is, in place of the dot of its lines (`● `): the logo of Claude, for example. */
+	/** Who the agent is, in place of the dot of its lines: the logo of Claude, for example. */
 	agentIcon?: IconProp;
 	/** Under the bar: some tabs, for example. */
 	toolbar?: ReactNode;
@@ -94,9 +148,24 @@ const COLOR: Record<LineKind, string> = {
 	ok: "text-utility-green-700",
 	error: "text-utility-red-700",
 	warning: "text-utility-yellow-700",
+	info: "text-utility-blue-700",
 	output: "text-tertiary",
+	question: "text-primary",
+	// What an agent says reads as text, not as the noise of a program
+	agent: "text-primary",
+	tool: "font-medium text-brand-secondary",
 	task: "text-secondary",
 	diff: "text-secondary",
+	content: "text-secondary",
+};
+/** What a screen reader hears before a line, where the others see a color or a sign. */
+const SAID: Partial<Record<LineKind, "ok" | "error" | "warning" | "info" | "asked" | "agent">> = {
+	ok: "ok",
+	error: "error",
+	warning: "warning",
+	info: "info",
+	ask: "asked",
+	agent: "agent",
 };
 const TASK = {
 	running: { icon: Loading02, color: "text-fg-brand-primary motion-safe:animate-spin" },
@@ -188,6 +257,7 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, a
 	const content = (line: Line, i: number) => {
 		const { item, kind, mark } = line;
 		if (item && "diff" in item) return <Diff diff={item.diff} file={item.file} l={l} />;
+		if (item && "content" in item) return item.content;
 		if (item && "task" in item) {
 			const { icon: Icon, color } = TASK[item.state];
 			return (
@@ -203,7 +273,7 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, a
 				</div>
 			);
 		}
-		const agent = mark === "●";
+		const said = mark === " " ? undefined : SAID[kind];
 		// The spaces it starts with are kept as a margin, so that a long line does not go back to the edge
 		const indent = line.text.length - line.text.trimStart().length;
 		const text = <Typed text={line.text.slice(indent)} letter={letter(i)} />;
@@ -221,22 +291,18 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, a
 		return (
 			<div
 				style={indent ? { paddingInlineStart: `${indent}ch` } : undefined}
-				className={cx(
-					mark && "flex",
-					line.highlight && "font-medium text-brand-secondary",
-					// What an agent says reads as text, not as the noise of a program
-					agent && "text-primary",
-				)}
+				className={cx(mark && "flex", line.highlight && "font-medium text-brand-secondary")}
 			>
-				{kind === "ok" || kind === "error" || kind === "warning" ? <Said>{l[kind]}</Said> : null}
-				{kind === "ask" ? <Said>{l.asked}</Said> : null}
-				{agent ? <Said>{l.agent}</Said> : null}
+				{said ? <Said>{l[said]}</Said> : null}
 				{mark ? (
 					<span
 						aria-hidden="true"
-						className={cx("w-[2ch] flex-none", kind === "ask" && "text-brand-secondary")}
+						className={cx(
+							"w-[2ch] flex-none",
+							(kind === "ask" || kind === "question") && "text-brand-secondary",
+						)}
 					>
-						{agent && agentIcon ? (
+						{mark === "●" && agentIcon ? (
 							<span className="flex h-lh items-center [&>*]:size-3.5">
 								{iconSlot(agentIcon, 14)}
 							</span>
@@ -246,7 +312,10 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, a
 					</span>
 				) : null}
 				{/* An empty line is as tall as the others */}
-				<span className="min-w-0">{line.text === "" ? " " : text}</span>
+				<span className="min-w-0">
+					{line.text === "" ? " " : text}
+					{item && "answer" in item ? <span className="font-medium"> {item.answer}</span> : null}
+				</span>
 			</div>
 		);
 	};

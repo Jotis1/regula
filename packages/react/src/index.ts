@@ -507,12 +507,15 @@ export {
 } from "./components/TeamMemberCard.js";
 export {
 	Terminal,
+	type TerminalContent,
 	type TerminalDiff,
 	type TerminalItem,
 	type TerminalLabels,
+	type TerminalLine,
 	type TerminalOutput,
 	type TerminalPart,
 	type TerminalProps,
+	type TerminalQuestion,
 	type TerminalTask,
 	type TerminalTaskState,
 } from "./components/Terminal.js";

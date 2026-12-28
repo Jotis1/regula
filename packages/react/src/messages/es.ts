@@ -343,6 +343,7 @@ export const es = {
 		ok: "Bien",
 		error: "Error",
 		warning: "Aviso",
+		info: "Información",
 		running: "En marcha",
 		done: "Hecho",
 		failed: "Ha fallado",

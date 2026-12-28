@@ -37,7 +37,7 @@ describe("Terminal", () => {
 		expect(kinds(container)).toEqual([
 			"ask: Tú: >Pon",
 			"ask: Tú: >un campo",
-			"output: Agente: ●Miro",
+			"agent: Agente: ●Miro",
 			"output: └1",
 		]);
 		const [first, second, , tool] = [...container.querySelectorAll<HTMLElement>("[data-kind]")];
@@ -48,6 +48,46 @@ describe("Terminal", () => {
 		rerender(at(<svg data-testid="logo" />));
 		expect(screen.getAllByTestId("logo")).toHaveLength(1);
 		expect(container.textContent).not.toContain("●");
+	});
+
+	it("says in words what each line is", () => {
+		const { container } = render(
+			<Terminal
+				agentIcon={<svg data-testid="logo" />}
+				lines={[
+					{ command: "bun publish" },
+					{ question: "¿Seguir? (s/n)", answer: "s" },
+					{ question: "¿Etiqueta?" },
+					{ success: "Subido" },
+					{ error: "Sin permiso\nPide una clave" },
+					{ warning: "Falta el README" },
+					{ info: "Hay otra versión" },
+					{ ask: "Arréglalo" },
+					{ agent: "Miro\ny te digo" },
+					{ tool: 'search("clave")' },
+					{ result: "2 archivos\nuno.md" },
+					{ content: <b>Lo mío</b> },
+				]}
+			/>,
+		);
+		expect(kinds(container)).toEqual([
+			"command: $ bun publish",
+			"question: ?¿Seguir? (s/n) s",
+			"question: ?¿Etiqueta?",
+			"ok: Bien: ✓Subido",
+			"error: Error: ✗Sin permiso",
+			"error:  Pide una clave",
+			"warning: Aviso: !Falta el README",
+			"info: Información: iHay otra versión",
+			"ask: Tú: >Arréglalo",
+			"agent: Agente: Miro",
+			"agent:  y te digo",
+			'tool:  search("clave")',
+			"output: └2 archivos",
+			"output:  uno.md",
+			"content: Lo mío",
+		]);
+		expect(screen.getAllByTestId("logo")).toHaveLength(1);
 	});
 
 	it("paints everything as text, and an output that looks like a command stays an output", () => {
