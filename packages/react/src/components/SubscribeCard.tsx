@@ -1,7 +1,7 @@
 "use client";
 
 import { Mail01, Send01 } from "@untitledui/icons";
-import { type FormEvent, type ReactNode, useId } from "react";
+import { type FormEvent, type ReactNode, useId, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { Button } from "./Button.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
@@ -13,6 +13,11 @@ export interface SubscribeCardProps {
 	 * @default "Boletín semanal"
 	 */
 	title?: ReactNode;
+	/**
+	 * Heading level of the title. It only changes the tag, not the look.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Supporting text under the title. */
 	description?: ReactNode;
 	/**
@@ -20,8 +25,23 @@ export interface SubscribeCardProps {
 	 * @default "default"
 	 */
 	type?: "default" | "line";
-	/** Recibe el correo al enviar el formulario. */
-	onSubscribe?: (email: string) => void;
+	/**
+	 * Recibe el correo al enviar el formulario. Si devuelve una promesa, el botón carga hasta que termina y la tarjeta dice
+	 * si ha ido bien (`successMessage`) o mal (`errorMessage`).
+	 */
+	onSubscribe?: (email: string) => unknown;
+	/**
+	 * Said when the promise of `onSubscribe` ends well.
+	 * @default "Gracias por suscribirte."
+	 */
+	successMessage?: ReactNode;
+	/**
+	 * Said when the promise of `onSubscribe` fails. The email stays written.
+	 * @default "No se ha podido enviar. Prueba otra vez."
+	 */
+	errorMessage?: ReactNode;
+	/** Campos propios entre el correo y el botón, como la casilla de consentimiento. */
+	children?: ReactNode;
 	/**
 	 * Example inside the email field.
 	 * @default "Tu correo"
@@ -44,29 +64,50 @@ export interface SubscribeCardProps {
  */
 export function SubscribeCard({
 	title: titleProp,
+	headingLevel = 3,
 	description,
 	type = "default",
 	onSubscribe,
+	successMessage,
+	errorMessage,
+	children,
 	placeholder: placeholderProp,
 	buttonLabel: buttonLabelProp,
 	privacy,
 	className,
 }: SubscribeCardProps) {
 	const m = useMessages();
+	const Heading = `h${headingLevel}` as "h3";
+	const [state, setState] = useState<"pending" | "done" | "failed">();
+	// Two presses can come before the button is painted loading
+	const busy = useRef(false);
 	const title = titleProp ?? m.newsletter;
 	const placeholder = placeholderProp ?? m.yourEmail;
 	const buttonLabel = buttonLabelProp ?? m.subscribe;
 	const id = useId();
-	const submit = (e: FormEvent<HTMLFormElement>) => {
+	const submit = async (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		const email = new FormData(e.currentTarget).get("email");
-		if (typeof email === "string" && email) onSubscribe?.(email);
+		const form = e.currentTarget;
+		const email = new FormData(form).get("email");
+		if (busy.current || typeof email !== "string" || !email) return;
+		const sent = onSubscribe?.(email);
+		if (!(sent instanceof Promise)) return;
+		busy.current = true;
+		setState("pending");
+		try {
+			await sent;
+			form.reset();
+			setState("done");
+		} catch {
+			setState("failed");
+		}
+		busy.current = false;
 	};
 	return (
 		<section
 			aria-labelledby={`${id}-title`}
 			className={cx(
-				"flex flex-col gap-8 rounded-2xl bg-secondary p-8 font-body @container",
+				"flex flex-col gap-8 rounded-2xl bg-secondary p-8 font-body wrap-break-word @container",
 				type === "line"
 					? "rounded-t-none shadow-[inset_0_4px_0_var(--fg-brand-primary_alt)]"
 					: "shadow-[inset_0_0_0_1px_var(--border-secondary)]",
@@ -75,16 +116,21 @@ export function SubscribeCard({
 		>
 			<FeaturedIcon icon={type === "line" ? Mail01 : Send01} variant="modern" color="gray" size="xl" />
 			<div className="flex flex-col gap-2">
-				<h3 id={`${id}-title`} className="m-0 text-xl font-semibold text-primary text-balance">
+				<Heading id={`${id}-title`} className="m-0 text-xl font-semibold text-primary text-balance">
 					{title}
-				</h3>
+				</Heading>
 				{description ? <p className="m-0 text-md text-tertiary text-pretty">{description}</p> : null}
 			</div>
 			{/* `post`: si se envía antes de que cargue JavaScript, el correo no acaba en la dirección */}
-			<form method="post" onSubmit={submit} className="flex flex-col gap-4">
+			<form
+				method="post"
+				onSubmit={submit}
+				onInput={state && state !== "pending" ? () => setState(undefined) : undefined}
+				className="flex flex-col gap-4"
+			>
 				<div className="flex flex-col gap-1.5">
 					<label htmlFor={`${id}-email`} className="sr-only">
-						{placeholder}
+						{m.yourEmail}
 					</label>
 					<input
 						id={`${id}-email`}
@@ -102,9 +148,20 @@ export function SubscribeCard({
 						</p>
 					) : null}
 				</div>
-				<Button type="submit" size="lg" className="w-full">
-					{buttonLabel}
-				</Button>
+				{children}
+				<div>
+					<Button type="submit" size="lg" className="w-full" loading={state === "pending"}>
+						{buttonLabel}
+					</Button>
+					{/* Always there, so that a screen reader hears what comes in */}
+					<div role="status" className="text-sm">
+						{state === "done" ? (
+							<p className="m-0 pt-3 text-success-primary">{successMessage ?? m.subscribed}</p>
+						) : state === "failed" ? (
+							<p className="m-0 pt-3 text-error-primary">{errorMessage ?? m.subscribeFailed}</p>
+						) : null}
+					</div>
+				</div>
 			</form>
 		</section>
 	);
