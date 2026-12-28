@@ -259,6 +259,13 @@ describe("CalendarView", () => {
 		expect(names(below())).toHaveLength(5);
 	});
 
+	it("the hour next to the current time gives it its place", () => {
+		render(<CalendarView today={new Date(2026, 11, 28, 12, 5)} view="day" />);
+		const hour = (text: string) => screen.getAllByText(text)[0] as HTMLElement;
+		expect(hour("12:00").className).toContain("invisible");
+		expect(hour("13:00").className).not.toContain("invisible");
+	});
+
 	it("an event past midnight goes on the next day, with its whole time", () => {
 		const { rerender } = render(
 			<CalendarView today={today} view="week" events={[at(28, 23, "Cena", 180)]} />,

@@ -255,6 +255,18 @@ function EventBlock({
 	);
 }
 
+/** Up to three dots with the colors of the events of a day, on a phone. */
+function Dots({ events }: { events: CalendarEvent[] }) {
+	return (
+		<span className="flex h-1.5 gap-0.75 @xl:hidden">
+			{events.slice(0, 3).map((e, k) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: son puntos, sin nombre propio
+				<span key={k} className={cx("size-1.5 rounded-full", COLOR[e.color ?? "gray"].dot)} />
+			))}
+		</span>
+	);
+}
+
 /** The events of one day, one under the other: under the month on a phone and in «N más…». */
 function DayList({
 	events,
@@ -383,7 +395,7 @@ function TimeGrid({
 	}, [startHour, from]);
 	const origin = from * 60;
 	const nowMin = minutesOf(now);
-	const todayShown = days.some((d) => same(d, today));
+	const nowShown = days.some((d) => same(d, today)) && nowMin >= origin && nowMin <= to * 60;
 	return (
 		<section
 			ref={scroller}
@@ -399,7 +411,11 @@ function TimeGrid({
 							// biome-ignore lint/suspicious/noArrayIndexKey: las horas son posiciones fijas
 							key={i}
 							style={{ top: (i + 1) * HOUR }}
-							className="absolute right-2 -translate-y-1/2 text-xs font-medium text-quaternary"
+							className={cx(
+								"absolute right-2 -translate-y-1/2 text-xs font-medium text-quaternary",
+								// The current time is written there: the two do not fit within a line of text
+								nowShown && Math.abs((from + i + 1) * 60 - nowMin) < 12 && "invisible",
+							)}
 						>
 							{clock((from + i + 1) * 60)}
 						</span>
@@ -426,7 +442,7 @@ function TimeGrid({
 						);
 					})}
 				</div>
-				{todayShown && nowMin >= origin && nowMin <= to * 60 ? (
+				{nowShown ? (
 					// biome-ignore lint/a11y/useSemanticElements: la línea lleva dentro la hora y el punto, un <hr> no puede
 					<div
 						role="separator"
@@ -434,7 +450,7 @@ function TimeGrid({
 						aria-label={t.currentTime(clock(nowMin))}
 						data-now-line=""
 						style={{ top: ((nowMin - origin) / 60) * HOUR }}
-						className="pointer-events-none absolute inset-x-0 z-10 flex items-center"
+						className="pointer-events-none absolute inset-x-0 z-10 flex -translate-y-1/2 items-center"
 					>
 						<span className="w-12 flex-none bg-secondary pr-2 text-right text-xs font-medium text-brand-secondary @xl:w-16">
 							{clock(nowMin)}
@@ -674,18 +690,7 @@ export function CalendarView({
 													>
 														{c.getDate()}
 													</span>
-													<span className="flex h-1.5 gap-0.75">
-														{list.slice(0, 3).map((e, k) => (
-															<span
-																// biome-ignore lint/suspicious/noArrayIndexKey: son puntos, sin nombre propio
-																key={k}
-																className={cx(
-																	"size-1.5 rounded-full",
-																	COLOR[e.color ?? "gray"].dot,
-																)}
-															/>
-														))}
-													</span>
+													<Dots events={list} />
 												</button>
 												<div className="flex min-w-0 flex-col gap-1 @max-xl:hidden">
 													{onSelectDate ? (
@@ -767,32 +772,37 @@ export function CalendarView({
 										? t.todayDate(longDate(d, t.locale))
 										: longDate(d, t.locale);
 									const isShown = same(d, day0(shown));
-									const num = cx(
-										"inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold",
-										isToday ? "bg-brand-solid text-white" : "text-secondary",
-									);
+									const list = eventsOf(d);
 									return (
 										<div
 											key={d.getTime()}
-											className="flex flex-col items-center gap-1 border-0 border-l border-solid border-secondary py-2 text-xs font-medium text-tertiary first:border-l-0 @xl:flex-row @xl:justify-center @xl:gap-1.5"
+											className="relative flex flex-col items-center gap-1 border-0 border-l border-solid border-secondary py-2 text-xs font-medium text-tertiary first:border-l-0 @xl:flex-row @xl:justify-center @xl:gap-1.5"
 										>
 											<span aria-hidden="true">{weekdayShort(d, t.locale)}</span>
 											<button
 												type="button"
-												aria-label={label}
+												aria-label={`${label}, ${list.length ? t.eventCount(list.length) : t.noEvents}`}
 												aria-pressed={isShown}
 												onClick={() => {
 													setShown(d);
 													onSelectDate?.(d);
 												}}
 												className={cx(
-													num,
-													"cursor-pointer border-0 bg-transparent p-0 focus-visible:shadow-focus-ring focus-visible:outline-none",
-													isToday && "bg-brand-solid",
+													"inline-flex size-6 cursor-pointer items-center justify-center rounded-full border-0 p-0 text-xs font-semibold focus-visible:shadow-focus-ring focus-visible:outline-none",
+													// On a phone the whole box is touched, and the circle marks the day that is seen
+													"@max-xl:after:absolute @max-xl:after:inset-0",
+													isToday
+														? "bg-brand-solid text-white"
+														: "bg-transparent text-secondary",
+													isShown
+														? "@max-xl:bg-brand-solid @max-xl:text-white"
+														: isToday &&
+																"@max-xl:bg-transparent @max-xl:text-brand-secondary",
 												)}
 											>
 												{d.getDate()}
 											</button>
+											<Dots events={list} />
 										</div>
 									);
 								})}
