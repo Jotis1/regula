@@ -1,7 +1,15 @@
 // ChartLegend en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+import { ChartLegend, type ChartLegendProps } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";
 
-export { ChartLegend as Component } from "@jotis-me/react";
+/** Centered: the legend takes the whole width of its place. */
+export function Component(props: ChartLegendProps) {
+	return (
+		<div className="mx-auto w-fit">
+			<ChartLegend {...props} />
+		</div>
+	);
+}
 
 export const tweaks: Record<string, Tweak> = {
 	series: {
