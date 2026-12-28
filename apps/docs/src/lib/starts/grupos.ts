@@ -14,6 +14,21 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Iconos", props: ["iconLeading", "iconTrailing", "iconOnly"] },
 		{ name: "Estado", props: ["destructive", "loading", "disabled"] },
 	],
+	Badge: [
+		{ name: "Lo esencial", props: ["children", "color", "type", "size"] },
+		{
+			name: "Junto al texto",
+			props: ["dot", "icon", "iconTrailing", "flag", "avatar", "onRemove", "iconOnly"],
+		},
+	],
+	Avatar: [
+		{ name: "Lo esencial", props: ["initials", "src", "size", "ring"] },
+		{ name: "Estado e insignia", props: ["status", "badge", "count", "company"] },
+	],
+	AvatarLabel: [
+		{ name: "Lo esencial", props: ["name", "supporting", "initials", "src", "size", "ring"] },
+		{ name: "Estado e insignia", props: ["status", "badge", "count", "company"] },
+	],
 	Textarea: [
 		{ name: "Lo esencial", props: ["label", "placeholder", "size", "rows"] },
 		AYUDA_Y_VALIDACION,

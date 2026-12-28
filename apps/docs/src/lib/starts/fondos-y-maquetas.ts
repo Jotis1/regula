@@ -4,6 +4,7 @@ import type { Start } from "../playground";
 export const fondosYMaquetas: Record<string, Start> = {
 	AppIcon: {
 		props: { app: "regula", size: 64 },
+		tweaks: { label: { kind: "hidden" }, size: { kind: "number", min: 16, max: 128, step: 8 } },
 	},
 	BackgroundPattern: { props: {}, fill: 200 },
 	BackgroundOverlay: {
