@@ -1,53 +1,48 @@
 // Carousel en el ejemplo interactivo (un fichero por componente: design D4): las diapositivas son nodos, que se eligen
 // entre opciones preparadas.
 import type { Tweak } from "../../lib/playground";
+import { PHOTOS } from "../visual/photos";
 
 export { Carousel as Component } from "@jotis-me/react";
 
-const SLIDES = [
-	<div key="a" className="flex h-48 items-center justify-center bg-brand-solid font-semibold text-white">
-		Uno
-	</div>,
-	<div key="b" className="flex h-48 items-center justify-center bg-secondary font-semibold text-secondary">
-		Dos
-	</div>,
-	<div key="c" className="flex h-48 items-center justify-center bg-tertiary font-semibold text-tertiary">
-		Tres
-	</div>,
-];
-
-const SIX = ["Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis"].map((text, i) => (
-	<div
-		key={text}
-		className={`flex h-48 items-center justify-center font-semibold ${i % 2 ? "bg-secondary text-secondary" : "bg-brand-solid text-white"}`}
-	>
-		{text}
-	</div>
-));
+const PLANS = ["Oporto", "Lisboa", "Sevilla", "Bilbao", "Valencia", "Granada"];
 
 export const tweaks: Record<string, Tweak> = {
 	slides: {
 		kind: "content",
 		options: [
 			{
-				label: "Tres diapositivas",
-				value: SLIDES,
+				label: "Tres fotos",
+				value: PHOTOS.map((p) => (
+					<img key={p.alt} src={p.src} alt={p.alt} className="block h-56 w-full object-cover" />
+				)),
 				code: [
 					"[",
-					'\t<div className="flex h-48 items-center justify-center bg-brand-solid text-white">Uno</div>,',
-					'\t<div className="flex h-48 items-center justify-center bg-secondary">Dos</div>,',
-					'\t<div className="flex h-48 items-center justify-center bg-tertiary">Tres</div>,',
+					'\t<img key="puerto" src="/fotos/puerto.jpg" alt="El puerto al amanecer" className="block h-56 w-full object-cover" />,',
+					'\t<img key="sierra" src="/fotos/sierra.jpg" alt="La sierra por la tarde" className="block h-56 w-full object-cover" />,',
+					'\t<img key="costa" src="/fotos/costa.jpg" alt="La costa de noche" className="block h-56 w-full object-cover" />,',
 					"]",
 				].join("\n"),
 			},
 			{
-				label: "Seis diapositivas",
-				value: SIX,
+				label: "Seis tarjetas",
+				value: PLANS.map((city) => (
+					<div
+						key={city}
+						className="flex h-40 items-center justify-center rounded-xl border border-secondary bg-secondary font-semibold text-secondary"
+					>
+						{city}
+					</div>
+				)),
 				code: [
-					"[",
-					'\t<div className="flex h-48 items-center justify-center bg-brand-solid text-white">Uno</div>,',
-					"\t// … hasta seis",
-					"]",
+					`${JSON.stringify(PLANS).replaceAll(",", ", ")}.map((ciudad) => (`,
+					"\t<div",
+					"\t\tkey={ciudad}",
+					'\t\tclassName="flex h-40 items-center justify-center rounded-xl border border-secondary bg-secondary font-semibold text-secondary"',
+					"\t>",
+					"\t\t{ciudad}",
+					"\t</div>",
+					"))",
 				].join("\n"),
 			},
 		],

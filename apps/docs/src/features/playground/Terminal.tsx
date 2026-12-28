@@ -1,7 +1,7 @@
 // Terminal en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
 import { IntegrationClaudeLogo } from "@jotis-me/assets/logos";
-import type { TerminalItem } from "@jotis-me/react";
-import { codeOfValue, type Tweak } from "../../lib/playground";
+import type { TerminalItem, TerminalPart } from "@jotis-me/react";
+import { prepared, type Tweak } from "../../lib/playground";
 
 export { Terminal as Component } from "@jotis-me/react";
 
@@ -25,15 +25,21 @@ const AGENT: TerminalItem[] = [
 	{ agent: "Ya hay un DatePicker. Lo uso en vez de hacer otro." },
 	{ file: "Pedido.tsx", diff: '+ <DatePicker label="Fecha de entrega" />' },
 ];
+const PARTS: TerminalPart[] = [
+	{ lines: [{ command: "bun add @jotis-me/react" }], note: "Primero se instala el paquete." },
+	{ lines: [{ output: "Instalando" }, { success: "3 paquetes instalados" }], note: "Tarda unos segundos." },
+	{ lines: [{ command: "bun run dev" }], note: "Y ya se puede arrancar." },
+];
 const PASTED = "$ bun add @jotis-me/react\nInstalando\n✓ 3 paquetes instalados\n! Falta importar los estilos";
 
 export const tweaks: Record<string, Tweak> = {
 	lines: {
 		kind: "content",
 		options: [
-			{ label: "Una instalación", value: INSTALL, code: codeOfValue(INSTALL) },
-			{ label: "Una sesión con un agente", value: AGENT, code: codeOfValue(AGENT) },
-			{ label: "Un texto pegado", value: PASTED, code: JSON.stringify(PASTED) },
+			prepared("Una instalación", INSTALL),
+			prepared("Una sesión con un agente", AGENT),
+			prepared("Por partes", PARTS),
+			prepared("Un texto pegado", PASTED),
 		],
 	},
 	agentIcon: {

@@ -44,26 +44,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 			},
 		],
 	},
-	CodeSnippet: {
-		tabs: [
-			{
-				label: "Con pestañas",
-				value: [
-					{
-						label: "bun",
-						code: "bun add @jotis-me/react",
-						language: "bash",
-					},
-					{
-						label: "npm",
-						code: "npm install @jotis-me/react",
-						language: "bash",
-					},
-				],
-				code: '[\n\t{\n\t\tlabel: "bun",\n\t\tcode: "bun add @jotis-me/react",\n\t\tlanguage: "bash",\n\t},\n\t{\n\t\tlabel: "npm",\n\t\tcode: "npm install @jotis-me/react",\n\t\tlanguage: "bash",\n\t},\n]',
-			},
-		],
-	},
 	CommandMenu: {
 		groups: [{ label: "Sin resultados", value: [], code: "[]" }],
 	},
