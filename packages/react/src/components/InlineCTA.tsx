@@ -52,15 +52,20 @@ export interface InlineCTAFile {
 }
 
 export interface InlineCTAProps {
-	/** Qué se propone, como "Conecta tu banco" (`<h3>`). */
+	/** Qué se propone, como "Conecta tu banco". */
 	title: ReactNode;
+	/**
+	 * Nivel del encabezado del título. Solo cambia la etiqueta, no el aspecto.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Qué gana quien lo haga. */
 	description?: ReactNode;
 	/** Los botones: siempre uno para descartar ("Ahora no") y la acción, la última. */
 	actions?: ReactNode;
 	/** Icono destacado (`FeaturedIcon` modern gris de 48px) sobre el título. */
 	icon?: IconProp;
-	/** Imagen a la izquierda (240px de ancho): una URL o un nodo. */
+	/** Imagen a la izquierda (240px de ancho), o arriba si la tarjeta es estrecha: una URL o un nodo. */
 	image?: string | ReactNode;
 	/** Texto alternativo de la imagen cuando es una URL. Sin él, la imagen es decorativa. */
 	imageAlt?: string;
@@ -68,7 +73,7 @@ export interface InlineCTAProps {
 	 * Plantilla del Figma sobre estas mismas props. Sin él, la tarjeta de siempre. `image` y `actions` son la de siempre
 	 * con el diseño adaptable; `email` añade el campo de correo y su botón; `change-plan` la tarjeta de `plan`;
 	 * `upgrade-plan` la lista de `features`; `payment-method` la tarjeta de `payment`; `receipt` el archivo de `file`.
-	 * En un contenedor estrecho, la imagen va arriba y los botones ocupan todo el ancho.
+	 * En un contenedor estrecho, los botones ocupan todo el ancho.
 	 */
 	type?: InlineCTAType;
 	/** Etiqueta del campo de `email`. @default "Suscríbete a las novedades" */
@@ -96,32 +101,57 @@ export function InlineCTA(props: InlineCTAProps) {
 	return props.type === undefined ? <ClassicInlineCTA {...props} /> : <TypedInlineCTA {...props} />;
 }
 
-function ClassicInlineCTA({ title, description, actions, icon, image, imageAlt, className }: InlineCTAProps) {
+/** At the left of the text, and above it where the card is narrow. */
+function CTAImage({ image, imageAlt }: Pick<InlineCTAProps, "image" | "imageAlt">) {
 	return (
 		<div
 			className={cx(
-				"flex overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]",
-				className,
+				"shrink-0 grow-0 basis-60 rounded-l-xl bg-tertiary @max-md:aspect-[16/9] @max-md:basis-auto @max-md:rounded-tr-xl @max-md:rounded-bl-none",
+				PHOTO,
 			)}
 		>
-			{image ? (
-				<div className={cx("shrink-0 grow-0 basis-60 rounded-l-xl bg-tertiary", PHOTO)}>
-					{typeof image === "string" ? (
-						<img src={image} alt={imageAlt ?? ""} className="block size-full object-cover" />
-					) : (
-						image
-					)}
-				</div>
-			) : null}
-			<div className="flex flex-1 flex-col gap-5 p-6">
-				{icon ? <FeaturedIcon icon={icon} variant="modern" size="lg" color="gray" /> : null}
-				<div>
-					<h3 className="m-0 text-lg font-semibold text-primary text-balance">{title}</h3>
-					{description ? (
-						<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
-					) : null}
-				</div>
-				{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
+			{typeof image === "string" ? (
+				<img src={image} alt={imageAlt ?? ""} className="block size-full object-cover" />
+			) : (
+				image
+			)}
+		</div>
+	);
+}
+
+const CARD =
+	"overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]";
+
+function ClassicInlineCTA({
+	title,
+	description,
+	actions,
+	icon,
+	image,
+	imageAlt,
+	headingLevel = 3,
+	className,
+}: InlineCTAProps) {
+	const Heading = `h${headingLevel}` as "h1";
+	const text = (
+		<div className="flex min-w-0 flex-1 flex-col gap-5 p-6">
+			{icon ? <FeaturedIcon icon={icon} variant="modern" size="lg" color="gray" /> : null}
+			<div className="wrap-anywhere">
+				<Heading className="m-0 text-lg font-semibold text-primary text-balance">{title}</Heading>
+				{description ? (
+					<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
+				) : null}
+			</div>
+			{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
+		</div>
+	);
+	// Only with an image: a container has no width of its own inside a flexible row
+	if (!image) return <div className={cx("flex", CARD, className)}>{text}</div>;
+	return (
+		<div className={cx("@container", CARD, className)}>
+			<div className="flex @max-md:flex-col">
+				<CTAImage image={image} imageAlt={imageAlt} />
+				{text}
 			</div>
 		</div>
 	);
@@ -148,11 +178,13 @@ function TypedInlineCTA({
 	features,
 	payment,
 	file,
+	headingLevel = 3,
 	className,
 }: InlineCTAProps) {
+	const Heading = `h${headingLevel}` as "h1";
 	const heading = (
-		<div>
-			<h3 className="m-0 text-md font-semibold text-primary text-balance">{title}</h3>
+		<div className="wrap-anywhere">
+			<Heading className="m-0 text-md font-semibold text-primary text-balance">{title}</Heading>
 			{description ? (
 				<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
 			) : null}
@@ -288,27 +320,9 @@ function TypedInlineCTA({
 	}
 
 	return (
-		<div
-			className={cx(
-				"@container overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]",
-				className,
-			)}
-		>
+		<div className={cx("@container", CARD, className)}>
 			<div className={cx("flex", type === "image" && image ? "@max-md:flex-col" : undefined)}>
-				{type === "image" && image ? (
-					<div
-						className={cx(
-							"shrink-0 grow-0 basis-60 rounded-l-xl bg-tertiary @max-md:aspect-[16/9] @max-md:basis-auto @max-md:rounded-tr-xl @max-md:rounded-bl-none",
-							PHOTO,
-						)}
-					>
-						{typeof image === "string" ? (
-							<img src={image} alt={imageAlt ?? ""} className="block size-full object-cover" />
-						) : (
-							image
-						)}
-					</div>
-				) : null}
+				{type === "image" && image ? <CTAImage image={image} imageAlt={imageAlt} /> : null}
 				<div
 					className={cx(
 						"flex min-w-0 flex-1 flex-col gap-4",
