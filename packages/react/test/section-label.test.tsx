@@ -6,11 +6,11 @@ import { Button, SectionLabel } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 describe("SectionLabel", () => {
-	it("el título es un h3 por defecto y `as` cambia el nivel", () => {
+	it("el título es un h3 por defecto y `headingLevel` cambia el nivel", () => {
 		render(
 			<>
 				<SectionLabel title="Equipo" />
-				<SectionLabel title="Facturación" as="h2" />
+				<SectionLabel title="Facturación" headingLevel={2} />
 			</>,
 		);
 		expect(screen.getByRole("heading", { level: 3, name: "Equipo" })).toBeTruthy();
