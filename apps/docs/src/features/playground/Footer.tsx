@@ -9,7 +9,10 @@ import { SOCIAL } from "./lib/social";
 export { Footer as Component } from "@jotis-me/react";
 
 const links = (...labels: string[]) => labels.map((label) => ({ label, href: "#" }));
-const PRODUCT = { title: "Producto", links: links("Resumen", "Funciones", "Precios") };
+const PRODUCT = {
+	title: "Producto",
+	links: [...links("Resumen", "Funciones"), { label: "Precios", href: "#", badge: "Nuevo" }],
+};
 const COMPANY = { title: "Empresa", links: links("Quiénes somos", "Empleo", "Contacto") };
 const HELP = { title: "Ayuda", links: links("Guías", "Preguntas", "Estado") };
 const LEGAL = { title: "Legal", links: links("Términos", "Privacidad", "Cookies") };
