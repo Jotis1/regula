@@ -7,4 +7,4 @@
 - [x] 5. Líneas con palabras, en el componente y en la portada, con tests
 - [x] 6. Ficha con dos ejemplos enteros, fragmento, capturas y changeset
 - [x] 7. Mirarlo en los tres navegadores a 320 y 1040 px, en claro y en oscuro
-- [ ] 8. Comprobaciones del repo en verde
+- [x] 8. Comprobaciones del repo en verde

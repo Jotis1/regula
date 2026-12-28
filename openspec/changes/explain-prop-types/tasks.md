@@ -6,4 +6,4 @@
 - [x] 4. `types` en `get_component` y `/components.json`, contrato 0.9.0 y tamaño de la respuesta medido
 - [x] 5. Fragmentos con las listas en constantes con su tipo, y test que los compila
 - [x] 6. El código del ejemplo interactivo, igual
-- [ ] 7. Límites de peso, accesibilidad y comprobaciones del repo en verde
+- [x] 7. Límites de peso, accesibilidad y comprobaciones del repo en verde
