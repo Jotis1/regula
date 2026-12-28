@@ -32,7 +32,7 @@ Apiladas, las series son partes de un total y se suman. Agrupadas, son cosas que
 
 La paleta tiene cinco colores, y «Otros» lleva un gris: seis en total, sin repetir. Con más de seis porciones se quedan las cinco mayores, en su orden, y el resto se junta en «Otros», al final. Con seis justas no se junta nada: la menor va en gris con su nombre. Solo pasa si alguna de las que sobran no lleva color propio.
 
-Al pulsar «Otros», en el dibujo o en la lista, se abre: las demás se encogen hasta desaparecer y las suyas ocupan todo el anillo, con los colores de la paleta desde el primero. La lista enseña solo esas, con el porcentaje del total, y encima un botón «Volver». Escape también vuelve. Si dentro hay más de seis, hay otro «Otros».
+Al pulsar «Otros», en el dibujo o en la lista, se abre: las demás se encogen hasta desaparecer y las suyas ocupan todo el anillo, con los colores de la paleta desde el primero. La lista enseña solo esas, con el porcentaje del total, y su primera fila es un botón «Volver». Escape también vuelve. La lista guarda su alto, para que la página no salte. Si dentro hay más de seis, hay otro «Otros».
 
 Abrir no es seleccionar: no llama a `onSelect`. Dentro, cada porción se fija como siempre y da su posición en `data`. Si `selected` señala una que está dentro, la gráfica sale ya abierta. El foco pasa a «Volver» al abrir y a «Otros» al volver.
 
