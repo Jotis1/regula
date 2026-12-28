@@ -1,0 +1,21 @@
+---
+// Test page for the e2e of `stream-that-counts`. Out of the navigation and of the captures.
+import { StreamTest } from "../../features/visual/StreamTest";
+import "../../styles/global.css";
+
+// The page is written now and opened much later
+const soon = Date.now() + 5000;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Directo - prueba</title>
+	</head>
+	<body class="m-0 bg-primary p-4 font-body text-primary antialiased">
+		<StreamTest client:load soon={soon} />
+	</body>
+</html>
