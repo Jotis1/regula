@@ -327,6 +327,7 @@ export {
 	type MetricCardChartStyle,
 	type MetricCardIconStyle,
 	type MetricCardProps,
+	type MetricCardTrend,
 } from "./components/MetricCard.js";
 export { Modal, type ModalProps } from "./components/Modal.js";
 export { MultiSelect, type MultiSelectOption, type MultiSelectProps } from "./components/MultiSelect.js";
