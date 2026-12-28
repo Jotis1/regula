@@ -148,7 +148,7 @@ export function BadgeGroup({
 		"inline-flex max-w-full items-center gap-2 whitespace-nowrap font-body font-medium no-underline inset-ring",
 		size === "md" ? "text-xs" : "text-sm",
 		modern
-			? "rounded-lg bg-primary text-secondary inset-ring-primary shadow-xs"
+			? "rounded-md bg-primary text-secondary inset-ring-primary shadow-xs"
 			: cx("rounded-full", palette.pill),
 		PAD[badgePosition][size],
 		interactive &&

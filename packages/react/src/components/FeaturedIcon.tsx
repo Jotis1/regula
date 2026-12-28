@@ -74,15 +74,15 @@ const DARK_FRAME =
 const DARK_RADIUS: Record<FeaturedIconSize, string> = {
 	sm: "rounded-md",
 	md: "rounded-lg",
-	lg: "rounded-[10px]",
+	lg: "rounded-[12px]",
 	xl: "rounded-xl",
 };
 // Modern neue: marco blanco con filo y, dentro, un cuadrado blanco con sombra
 const NEUE_INNER: Record<FeaturedIconSize, string> = {
 	sm: "size-7 rounded-md",
 	md: "size-9 rounded-lg",
-	lg: "size-10 rounded-[9px]",
-	xl: "size-12 rounded-[10px]",
+	lg: "size-10 rounded-[11px]",
+	xl: "size-12 rounded-[12px]",
 };
 
 const MODERN =
@@ -130,7 +130,7 @@ export function FeaturedIcon({
 				className={cx(
 					"inline-flex shrink-0 items-center justify-center bg-primary_alt shadow-[inset_0_0_0_1px_var(--border-primary)]",
 					SIZE[size],
-					MODERN_RADIUS[size] === "rounded-xl" ? "rounded-[14px]" : "rounded-xl",
+					MODERN_RADIUS[size] === "rounded-xl" ? "rounded-[16px]" : "rounded-xl",
 					className,
 				)}
 			>
