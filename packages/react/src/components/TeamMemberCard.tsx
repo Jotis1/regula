@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { initialsOf } from "../internal/initials.js";
 import { PHOTO } from "../internal/photo.js";
 import { Avatar } from "./Avatar.js";
 
@@ -33,13 +34,6 @@ export interface TeamMemberCardProps {
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
-
-const initialsOf = (name: string) =>
-	name
-		.split(" ")
-		.slice(0, 2)
-		.map((w) => w[0])
-		.join("");
 
 /**
  * Persona del equipo (Figma `_Team member`, `1458:240598`): avatar o foto, nombre, cargo, biografía y redes, en siete

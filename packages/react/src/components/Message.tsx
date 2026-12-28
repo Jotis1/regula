@@ -2,6 +2,7 @@ import { AlertCircle, Check, File04, Link01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { initialsOf } from "../internal/initials.js";
 import { MessageAudioPlayer } from "../internal/message-audio.js";
 import { PHOTO } from "../internal/photo.js";
 import { es } from "../messages/es.js";
@@ -200,7 +201,7 @@ function ClassicMessage({
 				<Avatar
 					size="sm"
 					status={online ? "online" : undefined}
-					{...(avatar ?? { initials: typeof author === "string" ? author.slice(0, 2) : "?" })}
+					{...(avatar ?? { initials: typeof author === "string" ? initialsOf(author) : "?" })}
 				/>
 			)}
 			<div className="flex min-w-0 flex-col gap-1.5">
@@ -523,7 +524,7 @@ function TypedMessage({
 				<Avatar
 					size="sm"
 					status={online ? "online" : undefined}
-					{...(avatar ?? { initials: typeof author === "string" ? author.slice(0, 2) : "?" })}
+					{...(avatar ?? { initials: typeof author === "string" ? initialsOf(author) : "?" })}
 				/>
 			)}
 			<div className="flex min-w-0 flex-1 flex-col gap-1.5">

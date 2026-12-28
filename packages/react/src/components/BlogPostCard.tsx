@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { initialsOf } from "../internal/initials.js";
 import { PHOTO } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { Avatar } from "./Avatar.js";
@@ -49,13 +50,6 @@ export interface BlogPostCardProps {
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
-
-const initialsOf = (name: string) =>
-	name
-		.split(" ")
-		.slice(0, 2)
-		.map((w) => w[0])
-		.join("");
 
 /**
  * Tarjeta de entrada del blog (Figma `Blog post card`, `1390:58`): imagen, categoría, título con su flecha,
