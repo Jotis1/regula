@@ -333,7 +333,7 @@ test.describe("notice of a new version", () => {
 });
 
 test.describe("the stream", () => {
-	const lines = (page: Page) => live(page).locator("[data-chat-text]");
+	const line = (page: Page) => live(page).getByText("Dos caídas y un jefe.").first();
 
 	test("an event shows its alert, which leaves on its own, and stays in the chat", async ({ page }) => {
 		await open(page, live);
@@ -390,16 +390,46 @@ test.describe("the stream", () => {
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 	});
 
-	test("on a phone the scene comes without the chat, and the page does not scroll sideways", async ({
+	test("on a phone the whole scene is scaled: the alert covers nothing, and the page does not scroll sideways", async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await open(page, live);
-		await expect(live(page).getByText("Seguidores", { exact: true })).toBeVisible();
-		await expect(lines(page)).toHaveCount(0);
-		await expect(live(page).getByRole("button", { name: /el chat$/ })).toHaveCount(0);
+		await live(page).getByRole("button", { name: "Pausar el chat" }).click();
+		await expect(line(page)).toBeVisible();
+		await live(page).getByRole("button", { name: "Super Chat" }).click();
+		const alert = await live(page).getByText("20,00 €").last().boundingBox();
+		const thanks = await live(page).getByText("Un año viéndote. Gracias.").last().boundingBox();
+		const goal = await live(page).getByText("Seguidores", { exact: true }).boundingBox();
+		const chat = await line(page).boundingBox();
+		expect(alert && thanks && goal && chat).toBeTruthy();
+		expect((thanks?.y ?? 0) + (thanks?.height ?? 0)).toBeLessThan(goal?.y ?? 0);
+		expect((alert?.x ?? 0) + (alert?.width ?? 0)).toBeLessThan(chat?.x ?? 0);
 		for (const id of SECTIONS) await section(page, id).scrollIntoViewIfNeeded();
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+	});
+
+	test("from a phone, the stream is seen large on its own page, and there is a way back", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto("/");
+		await page.getByRole("link", { name: "Ver el directo en grande" }).click();
+		await expect(page).toHaveURL(/\/directo\/$/);
+		const scene = page.getByRole("region", { name: "Directo de muestra" });
+		await expect(line(page)).toBeAttached();
+		expect(await scene.evaluate((el) => [el.clientWidth < 390, el.scrollWidth])).toEqual([true, 900]);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+		await page.setViewportSize({ width: 844, height: 390 });
+		await expect.poll(() => scene.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+		expect((await scene.boundingBox())?.height).toBeLessThanOrEqual(390);
+		await page.getByRole("link", { name: "Volver a la portada" }).click();
+		await expect(page).toHaveURL(/#directo-t$/);
+	});
+
+	test("on a wide screen the home has no link to see it large", async ({ page }) => {
+		await page.goto("/");
+		await expect(page.getByRole("link", { name: "Ver el directo en grande" })).toBeHidden();
 	});
 });
 
