@@ -373,6 +373,8 @@ export const es = {
 		position: (current: string, total: string) => `${current} de ${total}`,
 		volume: "Volumen",
 		speed: "Velocidad",
+		captions: "Subtítulos",
+		error: "No se ha podido cargar el vídeo",
 	},
 	chatMessage: {
 		unread: "Enviado",
