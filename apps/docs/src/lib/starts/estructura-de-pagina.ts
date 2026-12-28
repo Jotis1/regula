@@ -10,6 +10,7 @@ export const estructuraDePagina: Record<string, Start> = {
 		children: "El contenido de la página, alineado a la misma columna.",
 	},
 	PageHeader: {
+		wide: 1024,
 		props: {
 			title: "Gastos",
 			description: "Controla lo que entra y lo que sale.",
@@ -22,6 +23,7 @@ export const estructuraDePagina: Record<string, Start> = {
 		tweaks: LEVEL,
 	},
 	SectionHeader: {
+		wide: 1024,
 		props: { title: "Contactos", description: "Personas y empresas con las que tratas." },
 		tweaks: LEVEL,
 	},

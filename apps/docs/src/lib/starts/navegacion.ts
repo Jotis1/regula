@@ -133,6 +133,7 @@ export const navegacion: Record<string, Start> = {
 		},
 	},
 	HeaderNav: {
+		wide: 1280,
 		props: {
 			items: [
 				{ label: "Inicio", href: "#" },
@@ -222,6 +223,7 @@ export const navegacion: Record<string, Start> = {
 	// La marca (el icono de Regula) la pone `src/features/playground/SidebarNav.tsx`: los nodos no cruzan a la isla.
 	// Con submenú, secciones, pie y cuenta, cada `type` se ve distinto: `dual-tier` y `slim` abren el panel de Panel.
 	SidebarNav: {
+		tall: true,
 		props: {
 			search: true,
 			items: [
@@ -282,6 +284,7 @@ export const navegacion: Record<string, Start> = {
 		fill: 760,
 	},
 	FilterBar: {
+		wide: 1120,
 		props: {
 			type: "simple",
 			segments: [

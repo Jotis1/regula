@@ -50,6 +50,7 @@ export const datos: Record<string, Start> = {
 		rules: [{ when: { layout: "stacked" }, disable: ["align"], reason: 'Solo con layout="row".' }],
 	},
 	Table: {
+		wide: 1024,
 		props: { title: "Movimientos", count: "240", columns: COLUMNAS, rows: FILAS },
 	},
 	MetricCard: {
@@ -89,6 +90,8 @@ export const datos: Record<string, Start> = {
 		},
 	},
 	CalendarView: {
+		wide: 1120,
+		tall: true,
 		props: {},
 		tweaks: { defaultView: { kind: "hidden" } },
 	},
@@ -96,6 +99,7 @@ export const datos: Record<string, Start> = {
 		props: { fields: CAMPOS, operators: OPERADORES },
 	},
 	FilterPanel: {
+		tall: true,
 		props: { fields: CAMPOS, operators: OPERADORES, defaultValue: "Sin filtros" },
 		tweaks: {
 			defaultValue: {

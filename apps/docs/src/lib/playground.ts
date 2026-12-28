@@ -84,6 +84,13 @@ export interface Start {
 	 * sin él, su padre no mide nada y no se ven. Con marco, el playground no pone su rejilla de fondo.
 	 */
 	fill?: number;
+	/**
+	 * The real width on a desktop, in px, of a component that takes the whole page (HeaderNav, Footer): its canvas has the
+	 * width of the example, with the controls below, and shows it at that width or at the width of a phone.
+	 */
+	wide?: number;
+	/** Taller than half of a phone: there, its canvas shows it whole and goes away with the scroll. */
+	tall?: true;
 	/** Ajustes por prop: rango de un número, contenido preparado, props que no se mueven. */
 	tweaks?: Record<string, Tweak>;
 	/** Props incompatibles entre sí. */

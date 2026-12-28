@@ -11,6 +11,8 @@ const PREGUNTAS = [
 
 export const webDeMarketing: Record<string, Start> = {
 	Footer: {
+		wide: 1280,
+		tall: true,
 		props: {
 			type: "large-04",
 			brand: "Regula",
@@ -42,6 +44,7 @@ export const webDeMarketing: Record<string, Start> = {
 		},
 	},
 	BlogPostCard: {
+		tall: true,
 		props: {
 			href: "#",
 			title: "Cómo ordenar tus gastos en una tarde",
@@ -60,6 +63,7 @@ export const webDeMarketing: Record<string, Start> = {
 		props: { description: "Una vez a la semana, sin spam." },
 	},
 	PricingCard: {
+		tall: true,
 		props: {
 			name: "Básico",
 			price: "10 €",
@@ -92,6 +96,8 @@ export const webDeMarketing: Record<string, Start> = {
 		},
 	},
 	Testimonial: {
+		wide: 1024,
+		tall: true,
 		props: {
 			quote: "Nos ahorra horas cada mes.",
 			name: "Trillian",

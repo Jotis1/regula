@@ -19,6 +19,7 @@ export const capas: Record<string, Start> = {
 	},
 	CopyTooltip: { props: { copyAttribute: "data-copy" } },
 	Slideout: {
+		tall: true,
 		props: {
 			open: true,
 			contained: true,

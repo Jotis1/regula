@@ -26,5 +26,5 @@ export const fondosYMaquetas: Record<string, Start> = {
 		children: "Pantalla de ejemplo",
 	},
 	LaptopMockup: { props: {}, children: "Pantalla de ejemplo" },
-	PhoneMockup: { props: {}, children: "Pantalla de ejemplo" },
+	PhoneMockup: { tall: true, props: {}, children: "Pantalla de ejemplo" },
 };

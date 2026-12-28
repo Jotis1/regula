@@ -68,6 +68,7 @@ export const stream: Record<string, Start> = {
 		},
 	},
 	ChatBox: {
+		tall: true,
 		props: {
 			messages: [
 				{ id: 1, user: "TioBigotes", tone: "sky", badges: ["mod"], text: "Bienvenidos todos." },
@@ -123,6 +124,7 @@ export const stream: Record<string, Start> = {
 		},
 	},
 	ChannelBanner: {
+		wide: 1200,
 		props: {
 			name: "Tu canal",
 			tagline: "Cuentas claras, directos tranquilos.",

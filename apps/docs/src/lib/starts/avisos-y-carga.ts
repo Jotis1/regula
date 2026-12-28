@@ -102,6 +102,7 @@ export const avisosYCarga: Record<string, Start> = {
 		},
 	},
 	Banner: {
+		wide: 1120,
 		props: {
 			icon: "Zap",
 			title: "Nueva versión de Regula.",

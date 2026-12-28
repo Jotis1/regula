@@ -2,7 +2,7 @@
 import type { Start } from "../playground";
 
 export const contenidoYMedios: Record<string, Start> = {
-	ImageViewer: { props: { open: true, contained: true, images: "Tres imágenes" }, fill: 440 },
+	ImageViewer: { tall: true, props: { open: true, contained: true, images: "Tres imágenes" }, fill: 440 },
 	QRCode: { props: { value: "https://regula.jotis.me", label: "QR para abrir Regula" } },
 	MessageInput: {
 		props: { placeholder: "Pregunta a Regula…" },
@@ -52,6 +52,7 @@ export const contenidoYMedios: Record<string, Start> = {
 		},
 	},
 	Terminal: {
+		tall: true,
 		props: { title: "regula", cwd: "~/regula", branch: "main", lines: "Una instalación" },
 		shortcuts: [
 			{ label: "Con un agente", props: { lines: "Una sesión con un agente", agentIcon: "Claude" } },
