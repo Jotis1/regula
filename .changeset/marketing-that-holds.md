@@ -5,7 +5,7 @@
 El pie y las tarjetas de marketing aguantan textos largos y caben a cualquier ancho, y la suscripción dice si ha ido bien.
 
 - `Footer`: las columnas ya no se pisan ni se salen entre 768 y 1280 px. Los bloques van uno debajo de otro hasta que caben al lado, y los enlaces legales saltan de línea.
-- `Footer`: un enlace puede llevar `onClick` en lugar de `href`, para abrir las preferencias de cookies: es un botón con el mismo aspecto. Y `large-13` enseña la marca también sin `cta`.
+- `Footer`: un enlace puede llevar `onClick` en lugar de `href`, para abrir las preferencias de cookies: es un botón con el mismo aspecto. El tipo `FooterLink` deja de ser una `interface`: si lo extiendes, usa `&`. Y `large-13` enseña la marca también sin `cta`.
 - `SubscribeCard`: si `onSubscribe` devuelve una promesa, el botón carga, no se envía dos veces y la tarjeta dice si ha ido bien o mal (`successMessage` y `errorMessage`).
 - `SubscribeCard`: lo que pongas dentro va entre el correo y el botón, como la casilla de consentimiento. El campo se llama siempre «Tu correo» para los lectores de pantalla.
 - `BlogPostCard`: el foco se ve entero en los tipos `card`, y `simple-04` y `card-04` sin imagen conservan el autor y la categoría.
