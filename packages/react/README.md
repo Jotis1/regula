@@ -35,6 +35,30 @@ export default function Page() {
 
 Los componentes sin estado funcionan como Server Components. Los interactivos ya llevan `"use client"`: impórtalos también desde páginas de servidor.
 
+Con `RegulaNext` en el layout, alrededor de la app, los enlaces de todos los componentes pasan a ser `next/link`: cambian de página sin recargarla y adelantan la carga de la siguiente. Vale también para los menús. `prefetch={false}` apaga esa carga por adelantado.
+
+```tsx
+import { RegulaNext } from "@jotis-me/react/next";
+
+<body>
+	<RegulaNext>{children}</RegulaNext>
+</body>
+```
+
+Los componentes con una foto (`BlogPostCard`, `Testimonial`, `TeamMemberCard`, `InlineCTA`…) reciben la de `next/image`, que llena su hueco. En `sizes` va lo que ocupa la tarjeta:
+
+```tsx
+import { BlogPostCard } from "@jotis-me/react";
+import Image from "next/image";
+import mesa from "./mesa.webp";
+
+<BlogPostCard
+	title="La carta de otoño"
+	href="/blog/carta"
+	image={<Image src={mesa} alt="Una mesa junto a la ventana" fill sizes="400px" />}
+/>
+```
+
 ## Astro
 
 ```sh
@@ -60,6 +84,29 @@ import { Button, ButtonGroup } from "@jotis-me/react";
 ```
 
 Las props que son funciones (`onChange`…) no pueden pasar de un `.astro` a una isla: envuelve el componente en un `.tsx` y pásale ahí la función.
+
+Astro usa enlaces `<a>`, los mismos que pinta Regula. Para adelantar la carga de la página al pasar por encima, en `astro.config.mjs`:
+
+```js
+import { defineConfig } from "astro/config";
+
+export default defineConfig({ prefetch: { prefetchAll: true } });
+```
+
+Las imágenes de `astro:assets` van en el `slot` de la prop y llenan su hueco:
+
+```astro
+---
+import { BlogPostCard } from "@jotis-me/react";
+import { Image } from "astro:assets";
+import mesa from "../assets/mesa.webp";
+---
+<BlogPostCard title="La carta de otoño" href="/blog/carta">
+	<Image slot="image" src={mesa} alt="Una mesa junto a la ventana" width={400} />
+</BlogPostCard>
+```
+
+Con otro router, `RegulaLinks` recibe su componente de enlace.
 
 ## Iconos
 

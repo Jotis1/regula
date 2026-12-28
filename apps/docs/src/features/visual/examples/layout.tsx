@@ -16,7 +16,9 @@ import {
 	Input,
 	LinkCard,
 	PageHeader,
+	Pager,
 	Pagination,
+	RegulaLinks,
 	RegulaMessages,
 	SectionFooter,
 	SectionHeader,
@@ -532,6 +534,18 @@ export function RegulaMessagesExample() {
 				<Pagination type="page-default" total={3} />
 			</RegulaMessages>
 		</div>
+	);
+}
+
+export function RegulaLinksExample() {
+	return (
+		<RegulaLinks link={(props) => <a {...props} />}>
+			<Pager
+				className="w-full"
+				prev={{ href: "#gastos", label: "Gastos" }}
+				next={{ href: "#recibos", label: "Recibos" }}
+			/>
+		</RegulaLinks>
 	);
 }
 
