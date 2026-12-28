@@ -169,8 +169,11 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 	const shortcuts = playground.start.shortcuts ?? [];
 	// El atajo sigue elegido mientras las props que puso no cambien
 	const active = shortcuts.find((s) => s.label === shortcut && shortcutHolds(playground, state, s));
-	// Las props que solo pone un atajo (un `defaultValue`) no se aplican a un componente ya montado: se monta de nuevo
-	const loose = Object.keys(state).filter((p) => !playground.controls.some((c) => c.prop === p));
+	// Las props que solo pone un atajo y las de valor inicial (`defaultSelected`) no se aplican a un componente ya montado:
+	// se monta de nuevo
+	const loose = Object.keys(state).filter(
+		(p) => /^default[A-Z]/.test(p) || !playground.controls.some((c) => c.prop === p),
+	);
 	const mountKey = JSON.stringify(loose.map((p) => [p, state[p]]));
 
 	const groups = groupsOf(playground);

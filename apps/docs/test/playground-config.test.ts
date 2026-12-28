@@ -57,6 +57,9 @@ const withType = (pg: Playground, props: Record<string, unknown>): State =>
 
 /** Atributos de HTML que un componente hereda del elemento que pinta y que no salen en su tabla de props. */
 const HTML_ATTRS = new Set([
+	"disabled",
+	"readOnly",
+	"rows",
 	"placeholder",
 	"name",
 	"value",

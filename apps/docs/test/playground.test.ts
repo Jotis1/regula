@@ -261,6 +261,44 @@ describe("playground", () => {
 		expect(childrenOf(pg, back)).toBe("Nuevo gasto");
 	});
 
+	it("a native attribute gets its control, a computed default is no value and a callback starts without one", () => {
+		const rows = [
+			{
+				name: "hierarchy",
+				type: '"a" - "b"',
+				required: false,
+				defaultValue: 'x ? "a" : "b"',
+				description: "",
+			},
+			{ name: "size", type: "number", required: false, defaultValue: "4", description: "" },
+			{
+				name: "onAdd",
+				type: "(() => void)",
+				required: false,
+				defaultValue: undefined,
+				description: "",
+			},
+		];
+		const pg: Playground = {
+			name: "Button",
+			start: {},
+			controls: controlsOf(rows, {
+				disabled: { kind: "toggle" },
+				onAdd: {
+					kind: "content",
+					options: [{ label: "Con botón", value: () => {}, code: "() => {}" }],
+				},
+			}),
+			interactive: false,
+			dark: false,
+		};
+		const state = initialState(pg);
+		expect(state).toEqual({ hierarchy: undefined, size: 4, onAdd: undefined, disabled: false });
+		// A number in its default is not written either
+		expect(jsxOf(pg, state)).toBe("<Button />");
+		expect(jsxOf(pg, { ...state, size: 5, disabled: true })).toBe("<Button size={5} disabled />");
+	});
+
 	it("un interruptor que por defecto va encendido se escribe al apagarlo", () => {
 		const pg: Playground = {
 			name: "Input",

@@ -37,6 +37,9 @@ export type Control =
 /** Ajuste de una prop de un componente sobre el control que saldría de su tipo. */
 export type Tweak =
 	| { kind: "hidden" }
+	/** A native attribute that the table does not have (`disabled` in Button), or a prop that would not have this control. */
+	| { kind: "toggle" }
+	| { kind: "text" }
 	| { kind: "number"; min?: number; max?: number; step?: number }
 	/** Un selector con estos valores, para una prop cuyo tipo es un alias que la tabla no despliega (`ChartLegendPosition`). */
 	| { kind: "choice"; values: string[]; coerce?: boolean }
@@ -278,6 +281,10 @@ export function controlsOf(
 	const controlled = rows.some((r) => r.name === "onChange");
 	for (const row of rows) {
 		const tweak = tweaks[row.name];
+		if (tweak?.kind === "text") {
+			controls.push({ kind: "text", prop: row.name });
+			continue;
+		}
 		const required = row.required ? { required: true as const } : {};
 		const optional =
 			!row.required && row.defaultValue === undefined && startProps[row.name] === undefined
@@ -357,15 +364,25 @@ export function controlsOf(
 			if (!controls.some((c) => c.prop === row.name)) controls.push({ kind: "text", prop: row.name });
 			continue;
 		}
-		if (parts.length > 1 && parts.every(literal))
+		if (parts.length > 1 && parts.every(literal)) {
+			const values = parts.map(unquote);
+			// A default worked out from other props is an expression, not a value to choose
+			const computed = def !== undefined && !values.includes(def);
 			controls.push({
 				kind: "choice",
 				prop: row.name,
-				values: parts.map(unquote),
-				default: def,
-				...optional,
+				values,
+				default: computed ? undefined : def,
+				...(computed ? { optional: true as const } : optional),
 				...(parts.some((p) => !p.startsWith('"')) ? { coerce: true } : {}),
 			});
+		}
+	}
+	// The native attributes, after the props of the component
+	for (const [prop, tweak] of Object.entries(tweaks)) {
+		if (rows.some((r) => r.name === prop)) continue;
+		if (tweak.kind === "toggle") controls.push({ kind: "toggle", prop, default: false });
+		else if (tweak.kind === "text" || tweak.kind === "number") controls.push({ ...tweak, prop });
 	}
 	return controls;
 }
@@ -391,7 +408,10 @@ export function initialState(pg: Pick<Playground, "start" | "controls">): State 
 				break;
 			case "content":
 				// Empieza en la opción cuyo valor es el del punto de partida, si la hay
-				state[c.prop] = c.options.find((o) => same(o.value, given) || o.label === given)?.label;
+				state[c.prop] =
+					given === undefined
+						? undefined
+						: c.options.find((o) => same(o.value, given) || o.label === given)?.label;
 				break;
 			case "text":
 				state[c.prop] = isChildrenText(pg, c)
@@ -522,8 +542,9 @@ export function importsOf(
 			out[module] = set;
 			set.add(name);
 		}
+	const off = disabledProps(pg, state);
 	for (const c of pg.controls) {
-		if (c.kind !== "content") continue;
+		if (c.kind !== "content" || c.prop in off) continue;
 		const imports = c.options.find((o) => o.label === state[c.prop])?.imports;
 		const byModule = Array.isArray(imports) ? { [REACT]: imports } : (imports ?? {});
 		for (const [module, names] of Object.entries(byModule)) {
@@ -573,7 +594,7 @@ export function jsxLines(
 	for (const [prop, value] of Object.entries(propsFor(pg, state))) {
 		const c = byProp.get(prop);
 		if (prop === "children" && c?.kind === "content") continue;
-		if (c?.kind === "toggle" && value === c.default) continue;
+		if ((c?.kind === "toggle" || c?.kind === "number") && value === c.default) continue;
 		if (
 			c?.kind === "choice" &&
 			(c.coerce ? String(value) === c.default : value === (c.default ?? undefined))
