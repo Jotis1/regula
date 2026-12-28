@@ -26,7 +26,7 @@ astroNote: "El menú móvil y los paneles necesitan JavaScript: úsalo en una is
 - `2-col-with-sidebar`, `3-col-with-sidebar` y `2-col-with-links`: a todo el ancho, dos o tres columnas y `aside`.
 - `blog-posts-with-footer` y `blog-posts-with-sidebar`: a todo el ancho, columnas de `NavMenu.Card`; el primero con `footer` y el segundo con `aside` y `asideLeft`.
 
-**Flotante.** Con `floating`, la cabecera va en una caja con borde, sombra y radio 16, separada de los bordes de la página. Vale con cualquier tipo.
+**Flotante.** Con `floating`, la cabecera va en una caja con borde, sombra y radio 18, separada de los bordes de la página. Vale con cualquier tipo.
 
 **Ancho completo.** Con `fullWidth`, las dos filas de escritorio ocupan todo el ancho con los 32px de relleno de siempre, en lugar de centrarse en 1280px; el menú móvil no cambia. Úsalo cuando la marca deba alinearse con una navegación lateral.
 
