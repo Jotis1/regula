@@ -1,6 +1,7 @@
 // Three questions to the MCP server, for the home: a session with an agent that whoever visits walks through, part by part.
 // The answers are the server's own, taken at build time (`lib/home-mcp.ts`); what the agent does with them is the example.
-import { IntegrationClaudeLogo } from "@jotis-me/assets/logos";
+// Only this logo: the module with all of them weighs 19 kB
+import claude from "@jotis-me/assets/logos/integration/claude.svg?url";
 import { Button, PaginationDots, Tabs, Terminal, type TerminalItem } from "@jotis-me/react";
 import { PauseCircle, PlayCircle } from "@untitledui/icons";
 import { useEffect, useRef, useState } from "react";
@@ -161,7 +162,7 @@ export function McpDemo({ answers }: { answers: HomeAnswers }) {
 		<div ref={root} data-mcp>
 			<Terminal
 				title="tu agente"
-				agentIcon={IntegrationClaudeLogo}
+				agentIcon={<img src={claude} alt="" />}
 				step={step}
 				typing={typing}
 				paused={stopped}

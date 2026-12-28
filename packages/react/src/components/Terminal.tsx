@@ -237,7 +237,7 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, a
 						className={cx("w-[2ch] flex-none", kind === "ask" && "text-brand-secondary")}
 					>
 						{agent && agentIcon ? (
-							<span className="flex h-lh items-center [&>svg]:size-3.5">
+							<span className="flex h-lh items-center [&>*]:size-3.5">
 								{iconSlot(agentIcon, 14)}
 							</span>
 						) : (
