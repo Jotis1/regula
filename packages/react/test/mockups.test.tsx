@@ -46,10 +46,26 @@ describe("BackgroundPattern", () => {
 		expect(root.className).toContain("absolute");
 		expect(root.className).toContain("inset-0");
 		expect(root.style.maskImage).toContain("radial-gradient(closest-side");
-		// Rejilla md: celda de 96 → 16×10 celdas sobre 1536×960
+		expect(container.querySelectorAll("path")).toHaveLength(1);
+	});
+
+	it("without sizes it repeats far beyond any screen; with them, it is drawn at that size", () => {
+		const { container, rerender } = render(<BackgroundPattern />);
+		// Cell of 96 in `md`
+		expect(container.querySelector("pattern")?.getAttribute("width")).toBe("96");
+		expect(Number(container.querySelector("rect")?.getAttribute("width"))).toBeGreaterThan(7680);
+		rerender(<BackgroundPattern width={1536} height={960} />);
 		const svg = container.querySelector("svg") as SVGElement;
 		expect([svg.getAttribute("width"), svg.getAttribute("height")]).toEqual(["1536", "960"]);
-		expect(container.querySelectorAll("path")).toHaveLength(1);
+	});
+
+	it("no pattern weighs more than 20 KB", () => {
+		for (const pattern of ["grid", "grid-dot", "grid-check", "tech-grid", "circles", "squares"] as const)
+			for (const size of ["sm", "md"] as const)
+				expect(
+					renderToString(<BackgroundPattern pattern={pattern} size={size} />).length,
+					`${pattern} ${size}`,
+				).toBeLessThan(20_000);
 	});
 
 	it("cada máscara y sin máscara", () => {
@@ -89,10 +105,9 @@ describe("BackgroundPattern", () => {
 			const { container, unmount } = render(
 				<BackgroundPattern pattern="grid-check" size="sm" seed={seed} />,
 			);
-			const out = [...container.querySelectorAll("rect")].map(
+			const out = [...container.querySelectorAll('rect[fill="var(--bg-secondary)"]')].map(
 				(r) => `${r.getAttribute("x")},${r.getAttribute("y")}`,
 			);
-			expect(container.querySelector("rect")?.getAttribute("fill")).toBe("var(--bg-secondary)");
 			unmount();
 			return out;
 		};
@@ -100,6 +115,8 @@ describe("BackgroundPattern", () => {
 		expect(cells()).toHaveLength(22);
 		expect(cells(7)).toEqual(cells());
 		expect(cells(3)).not.toEqual(cells(7));
+		// Any seed spreads them, also the two that left them all in one cell
+		for (const seed of [0, 2147483647, -7]) expect(new Set(cells(seed)).size).toBeGreaterThan(10);
 	});
 });
 

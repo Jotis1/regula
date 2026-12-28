@@ -5,7 +5,7 @@ export const fondosYMaquetas: Record<string, Start> = {
 	AppIcon: {
 		props: { app: "regula", size: 64 },
 	},
-	BackgroundPattern: { props: { width: 480, height: 200 }, fill: 200 },
+	BackgroundPattern: { props: {}, fill: 200 },
 	BackgroundOverlay: {
 		props: {},
 		fill: 200,
