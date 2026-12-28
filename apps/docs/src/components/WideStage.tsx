@@ -32,6 +32,8 @@ export function WideStage({
 			const scale = Math.min(1, box.clientWidth / content.offsetWidth);
 			// `scrollHeight` counts an open menu too, which hangs below the component
 			box.style.height = scale < 1 ? `${content.scrollHeight * scale}px` : "";
+			// Firefox scrolls the canvas to the size before the scale
+			box.style.overflow = scale < 1 ? "clip" : "";
 			onScale(scale);
 		};
 		measure();
@@ -54,11 +56,11 @@ export function WideStage({
 				? "[--real:min(var(--narrow),100cqw)]"
 				: "[--real:100cqw] lg:[--real:var(--wide)]";
 	return (
-		<div ref={outer} className="@container w-full">
+		<div ref={outer} className="@container w-full [overflow-clip-margin:1rem]">
 			<div
 				ref={inner}
 				data-playground-stage
-				className={`relative origin-top-left scale-[min(1,tan(atan2(100cqw,var(--real))))] ${real} ${
+				className={`relative origin-top-left [:where(&>*)]:mx-auto scale-[min(1,tan(atan2(100cqw,var(--real))))] ${real} ${
 					view === "mobile" ? "mx-auto w-(--real)" : "w-[max(var(--real),100cqw)]"
 				}`}
 				style={{ "--wide": `${width}px`, "--narrow": `${MOBILE_WIDTH}px` } as CSSProperties}

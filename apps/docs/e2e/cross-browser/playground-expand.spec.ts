@@ -52,7 +52,15 @@ test("it takes the window at its real size, and Escape brings it back with its c
 	await button.click();
 	const dialog = page.getByRole("dialog", { name: "Ejemplo de HeaderNav ampliado" });
 	await expect.poll(async () => (await dialog.boundingBox())?.width).toBe(1440);
-	await expect(pg.locator("[data-playground-scale]")).toHaveText("");
+	// Its real width needs the place of the controls too
+	const notice = pg.locator("[data-playground-scale]");
+	await expect(notice).toContainText("Oculta los controles");
+	await pg.getByRole("button", { name: "Ocultar controles" }).click();
+	await expect(notice).toHaveText("");
+	await expect(pg.locator("[data-playground-controls]")).toBeHidden();
+	expect(await pg.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
+	await pg.getByRole("button", { name: "Mostrar controles" }).click();
+	await expect(pg.locator("[data-playground-controls]")).toBeVisible();
 	// The rest of the page cannot be reached
 	await expect(page.locator("header[inert], [inert] header").first()).toBeAttached();
 	// A menu of the component closes first, and the example stays
@@ -68,6 +76,21 @@ test("it takes the window at its real size, and Escape brings it back with its c
 	await expect(page.locator("[inert] header, header[inert]")).toHaveCount(0);
 	await expect(pg.locator('[data-prop="type"] button[aria-haspopup=listbox]')).toContainText("underline");
 	expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
+});
+
+test("over the window, a field does not stretch and is in the middle", async ({ page }) => {
+	const pg = await open(page, "input");
+	await pg.getByRole("button", { name: "Ampliar" }).click();
+	const canvas = pg.locator("[data-playground-preview]");
+	const field = canvas.locator(":scope > div");
+	await expect.poll(async () => (await field.boundingBox())?.width).toBe(480);
+	const [out, box] = [await canvas.boundingBox(), await field.boundingBox()];
+	if (!out || !box) throw new Error("no box");
+	expect(Math.abs(box.x + box.width / 2 - out.x - out.width / 2)).toBeLessThan(1);
+	expect(Math.abs(box.y + box.height / 2 - out.y - out.height / 2)).toBeLessThan(1);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(pg.getByRole("button", { name: "Ocultar controles" })).toBeHidden();
+	await expect(pg.locator("[data-playground-controls]")).toBeVisible();
 });
 
 test("a list of the controls opens over the example that takes the window", async ({ page }) => {

@@ -209,6 +209,7 @@ export const navegacion: Record<string, Start> = {
 	HeaderNav: {
 		// Wider than its column of 1280 px: `fullWidth` changes nothing in less
 		wide: 1360,
+		atTop: true,
 		props: {
 			type: "dual-tier",
 			brand: "Icono y nombre",

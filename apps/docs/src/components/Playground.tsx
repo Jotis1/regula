@@ -9,7 +9,9 @@
 // pegada abajo con el recuento, «Restablecer» y «Copiar código».
 //
 // A component of a whole page (`start.wide`) has the canvas across the whole example and the controls below, and a bar to
-// choose between desktop and phone that says when it is seen smaller than it is. Any example can take the whole window.
+// choose between desktop and phone that says when it is seen smaller than it is.
+//
+// Any example can take the whole window. There, from `lg` up, the controls are always at the right and can be hidden.
 import {
 	Badge,
 	Button,
@@ -24,7 +26,7 @@ import {
 	Toggle,
 	TransparencyGrid,
 } from "@jotis-me/react";
-import { Copy01, Maximize01, Minimize01, RefreshCcw01, SearchLg } from "@untitledui/icons";
+import { Copy01, Eye, EyeOff, Maximize01, Minimize01, RefreshCcw01, SearchLg } from "@untitledui/icons";
 import {
 	type ComponentType,
 	type ReactNode,
@@ -147,6 +149,8 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 	const [copied, setCopied] = useState<"" | "ok" | "error">("");
 	const root = useRef<HTMLDivElement>(null);
 	const [expanded, setExpanded] = useExpanded(root);
+	/** The controls beside the example that takes the whole window. */
+	const [panel, setPanel] = useState(true);
 	const defaultView = useDefaultView();
 	const [view, setView] = useState<View>();
 	const [scale, setScale] = useState(1);
@@ -308,7 +312,8 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 		</WideStage>
 	) : (
 		<div
-			className="relative w-full text-center [:where(&>*)]:mx-auto [:where(&>*)]:text-start"
+			// Over the whole window, a field or a card does not take all of it
+			className={`relative w-full text-center [:where(&>*)]:mx-auto [:where(&>*)]:text-start ${expanded && !start.fill ? "lg:max-w-120" : ""}`}
 			style={start.fill ? { height: start.fill } : undefined}
 		>
 			{example}
@@ -317,16 +322,30 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 	const wide = start.wide !== undefined;
 	const percent = Math.floor(scale * 100);
 	const expand = (
-		<Button
-			hierarchy="secondary"
-			size="xs"
-			className="flex-none"
-			data-playground-expand
-			iconLeading={expanded ? Minimize01 : Maximize01}
-			onClick={() => setExpanded(!expanded)}
-		>
-			{expanded ? "Reducir" : "Ampliar"}
-		</Button>
+		<>
+			{expanded && (
+				<span className="hidden flex-none lg:block">
+					<Button
+						hierarchy="secondary"
+						size="xs"
+						iconLeading={panel ? EyeOff : Eye}
+						onClick={() => setPanel(!panel)}
+					>
+						{panel ? "Ocultar controles" : "Mostrar controles"}
+					</Button>
+				</span>
+			)}
+			<Button
+				hierarchy="secondary"
+				size="xs"
+				className="flex-none"
+				data-playground-expand
+				iconLeading={expanded ? Minimize01 : Maximize01}
+				onClick={() => setExpanded(!expanded)}
+			>
+				{expanded ? "Reducir" : "Ampliar"}
+			</Button>
+		</>
 	);
 	// Por debajo de `lg` el lienzo se queda pegado arriba mientras se recorren los controles; si es muy alto, se desplaza dentro
 	const canvas = [
@@ -336,7 +355,9 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 			? "top-0 max-lg:flex-none lg:min-h-0 lg:flex-1"
 			: "top-(--header-nav-height) follows-header lg:min-h-84",
 		// A menu opens below the header: it needs the room under it
-		wide ? "items-start p-4" : "items-center-safe p-5 lg:p-12",
+		wide
+			? `items-start p-4 ${expanded && !start.atTop ? "lg:items-center-safe" : ""}`
+			: "items-center-safe p-5 lg:p-12",
 	].join(" ");
 	// El lienzo se desplaza por dentro si el componente no cabe: tiene que poder enfocarse para moverlo con el teclado
 	const region = { role: "region", "aria-label": "Vista previa", tabIndex: 0 } as const;
@@ -350,9 +371,11 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 					? { role: "dialog", "aria-modal": true, "aria-label": `Ejemplo de ${data.name} ampliado` }
 					: {})}
 				className={`flex flex-col ${expanded ? "fixed inset-0 z-50 overflow-y-auto bg-primary" : FRAME} ${
-					wide
-						? ""
-						: `lg:grid lg:grid-cols-[minmax(0,1fr)_320px] ${expanded ? "lg:grid-rows-[auto_minmax(0,1fr)]" : "lg:grid-rows-[auto_auto_auto_1fr]"}`
+					expanded
+						? `lg:grid motion-safe:lg:transition-[grid-template-columns] motion-safe:lg:duration-200 ${panel ? "lg:grid-cols-[minmax(0,1fr)_320px]" : "lg:grid-cols-[minmax(0,1fr)_0px]"} ${wide ? "lg:grid-rows-[auto_auto_minmax(0,1fr)]" : "lg:grid-rows-[auto_minmax(0,1fr)]"}`
+						: wide
+							? ""
+							: "lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_auto_auto_1fr]"
 				}`}
 			>
 				<div className="flex items-center gap-4 border-b border-secondary bg-secondary p-3 lg:col-span-2 lg:min-h-14 lg:px-4 lg:py-2">
@@ -394,7 +417,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 				{wide && (
 					<div
 						data-playground-view
-						className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-secondary px-3 py-2 lg:px-4"
+						className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-secondary px-3 py-2 lg:col-span-2 lg:px-4"
 					>
 						<ButtonGroup
 							size="sm"
@@ -411,9 +434,11 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 							data-playground-scale
 						>
 							{percent < 100 &&
-								(expanded || defaultView === "mobile"
-									? `Lo ves al ${percent} %: tu pantalla es más estrecha que el componente.`
-									: `Lo ves al ${percent} %. Amplíalo para verlo a su tamaño.`)}
+								(!expanded && defaultView === "desktop"
+									? `Lo ves al ${percent} %. Amplíalo para verlo a su tamaño.`
+									: expanded && panel && defaultView === "desktop"
+										? `Lo ves al ${percent} %. Oculta los controles para verlo más grande.`
+										: `Lo ves al ${percent} %: tu pantalla es más estrecha que el componente.`)}
 						</p>
 						{expand}
 					</div>
@@ -470,17 +495,17 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 
 				<div
 					className={`relative border-secondary ${
-						wide
-							? expanded
-								? "lg:max-h-[38vh] lg:flex-none lg:overflow-y-auto lg:border-t"
-								: "lg:border-t"
-							: `lg:col-start-2 lg:row-start-2 lg:border-l ${expanded ? "" : "lg:row-span-3 lg:min-h-160"}`
+						expanded
+							? `lg:col-start-2 lg:overflow-clip ${wide ? "lg:row-start-3" : "lg:row-start-2"} ${panel ? "lg:border-l" : "lg:invisible"}`
+							: wide
+								? "lg:border-t"
+								: "lg:col-start-2 lg:row-span-3 lg:row-start-2 lg:min-h-160 lg:border-l"
 					}`}
 				>
 					<fieldset
 						aria-label="Propiedades"
 						data-playground-controls
-						className={`m-0 flex min-w-0 flex-col border-0 p-0 ${wide ? "" : "lg:absolute lg:inset-0 lg:overflow-y-auto"}`}
+						className={`m-0 flex min-w-0 flex-col border-0 p-0 ${expanded ? "lg:absolute lg:inset-y-0 lg:left-0 lg:w-80 lg:overflow-y-auto" : wide ? "" : "lg:absolute lg:inset-0 lg:overflow-y-auto"}`}
 					>
 						{filterable && (
 							<div className="border-b border-secondary bg-primary px-4 py-3 lg:sticky lg:top-0 lg:z-1">
@@ -524,7 +549,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 									}
 								>
 									<div
-										className={`-ml-6 flex flex-col gap-4 pt-1 pb-1 ${wide ? `lg:grid lg:items-start lg:gap-x-6 ${expanded ? "lg:grid-cols-3" : "lg:grid-cols-2"}` : ""}`}
+										className={`-ml-6 flex flex-col gap-4 pt-1 pb-1 ${wide && !expanded ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-6" : ""}`}
 									>
 										{group.controls.map(control)}
 									</div>

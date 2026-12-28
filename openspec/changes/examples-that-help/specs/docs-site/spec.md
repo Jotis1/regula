@@ -74,6 +74,14 @@ El ejemplo interactivo SHALL poder ocupar toda la ventana, con sus controles y l
 - **WHEN** se cambia una prop, se pulsa «Ampliar» y después Escape
 - **THEN** el ejemplo ocupa la ventana y vuelve a su sitio sin perder el cambio
 
+#### Scenario: Ocultar los controles
+- **WHEN** en un ordenador se amplía el ejemplo de `HeaderNav` y se pulsa «Ocultar controles»
+- **THEN** el componente ocupa todo el ancho de la ventana, y «Mostrar controles» los devuelve
+
+#### Scenario: Componente pequeño ampliado
+- **WHEN** en un ordenador se amplía el ejemplo de `Input`
+- **THEN** el campo no se estira por toda la ventana y sale centrado en los dos sentidos
+
 #### Scenario: Con animación
 - **WHEN** se pulsa «Ampliar»
 - **THEN** el ejemplo crece desde su sitio en 300 ms como mucho, y con movimiento reducido cambia al momento

@@ -92,6 +92,8 @@ export interface Start {
 	 * width of the example, with the controls below, and shows it at that width or at the width of a phone.
 	 */
 	wide?: number;
+	/** Over the whole window it stays at the top, as in a page, and not in the middle: its menus open below. */
+	atTop?: true;
 	/** Taller than half of a phone: there, its canvas shows it whole and goes away with the scroll. */
 	tall?: true;
 	/** Ajustes por prop: rango de un número, contenido preparado, props que no se mueven. */
