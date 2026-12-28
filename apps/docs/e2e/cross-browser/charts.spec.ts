@@ -100,8 +100,12 @@ test("ocultar una serie se anima; con movimiento reducido es inmediato", async (
 	expect(await steps()).toBeLessThanOrEqual(2);
 });
 
-test("al activarse no cambia de alto, y a 360 px nada se sale", async ({ page, browser }) => {
-	const off = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+test("al activarse no cambia de alto, y a 360 px nada se sale", async ({ page, browser, baseURL }) => {
+	const off = await browser.newContext({
+		baseURL,
+		javaScriptEnabled: false,
+		viewport: { width: 360, height: 800 },
+	});
 	const still = await off.newPage();
 	await page.setViewportSize({ width: 360, height: 800 });
 	const heights = (p: Page) =>
@@ -109,9 +113,7 @@ test("al activarse no cambia de alto, y a 360 px nada se sale", async ({ page, b
 			.locator("figure")
 			.evaluateAll((all) => all.map((f) => Math.round(f.getBoundingClientRect().height)));
 	for (const path of ["bar-chart", "line-chart", "pie-chart", "radar-chart", "activity-gauge"]) {
-		await still.goto(
-			`${new URL(page.url() === "about:blank" ? "http://127.0.0.1:4321" : page.url()).origin}/visual/${path}/`,
-		);
+		await still.goto(`/visual/${path}/`);
 		await page.goto(`/visual/${path}/`);
 		await page.locator('[role="application"], figure button').first().waitFor();
 		await page.evaluate(() => document.fonts.ready);

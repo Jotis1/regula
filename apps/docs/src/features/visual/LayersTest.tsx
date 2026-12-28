@@ -1,5 +1,6 @@
-// Test page of the layers with long content: what only a browser can tell. See e2e/cross-browser/layers.spec.ts.
-import { Button, HelpIcon, HoverCard, Input, Modal, Slideout, Tooltip } from "@jotis-me/react";
+// Test page of the layers with long content: what only a browser can tell. See e2e/cross-browser/layers.spec.ts and
+// e2e/floating-cards.spec.ts.
+import { Button, HelpIcon, HoverCard, Input, Modal, Popover, Slideout, Tooltip } from "@jotis-me/react";
 import { type ReactNode, useState } from "react";
 
 const LONG = "informe-de-ventas-del-tercer-trimestre-con-anexos-definitivo-v12.pdf-copia";
@@ -73,6 +74,12 @@ export function LayersTest() {
 			<span className="flex items-center gap-1">
 				Presupuesto <HelpIcon title="Qué incluye" text="Todos los gastos del mes." />
 			</span>
+			<HoverCard content="Lleva los informes y la app del móvil.">
+				<a href="#arthur">Arthur Dent</a>
+			</HoverCard>
+			<Popover title="Compartir el informe" trigger={<Button hierarchy="secondary">Compartir</Button>}>
+				<Input label="Correo" type="email" />
+			</Popover>
 			{layers[open]}
 		</main>
 	);
