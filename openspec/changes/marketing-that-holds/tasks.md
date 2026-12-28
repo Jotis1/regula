@@ -8,5 +8,5 @@
 - [x] 6. `PricingCard`: botones alineados, título, `badge-group` y `callout`, con tests
 - [x] 7. `JobPostCard`: badge debajo del título en estrecho, con tests
 - [x] 8. `headingLevel`, palabras largas y `<picture>` en todas las tarjetas, con tests
-- [ ] 9. Fichas, descripciones de las props que solo usan algunos tipos, capturas y changeset
+- [x] 9. Fichas, descripciones de las props que solo usan algunos tipos, capturas y changeset
 - [ ] 10. Comprobaciones del repo en verde

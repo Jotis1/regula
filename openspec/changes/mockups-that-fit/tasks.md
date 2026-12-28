@@ -7,5 +7,5 @@
 - [x] 5. `BrowserFrame` en estrecho y leyenda de `ExampleCard`, con tests
 - [x] 6. Norma BKG-003
 - [x] 7. Fichas, ejemplos sin `box` y con `inert`, y changeset
-- [ ] 8. Capturas aprobadas y escaparates, una vez para los tres cambios
+- [x] 8. Capturas aprobadas y escaparates, una vez para los tres cambios
 - [ ] 9. Comprobaciones del repo en verde

@@ -9,5 +9,5 @@
 - [x] 7. `StreamGoal`: `currency` y un solo formato, con tests
 - [x] 8. Palabras largas y `StreamStatus` en el móvil, con tests
 - [x] 9. Avisos de `StreamStatus` y eventos repetidos, con tests
-- [ ] 10. Fichas, capturas y changeset (fichas y changeset hechos; faltan las capturas)
+- [x] 10. Fichas, capturas y changeset (fichas y changeset hechos; faltan las capturas)
 - [ ] 11. Comprobaciones del repo en verde
