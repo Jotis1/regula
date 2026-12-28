@@ -1,26 +1,20 @@
 // Breadcrumbs en el ejemplo interactivo (un fichero por componente: design D4): los avatares y el menú de cuenta son nodos,
 // que se eligen entre opciones preparadas.
 import { Avatar, Dropdown } from "@jotis-me/react";
-import { type ContentOption, codeOfValue, type Tweak } from "../../lib/playground";
+import { prepared, type Tweak } from "../../lib/playground";
 
 export { Breadcrumbs as Component } from "@jotis-me/react";
-
-const option = (label: string, value: object[]): ContentOption => ({
-	label,
-	value,
-	code: codeOfValue(value),
-});
 
 export const tweaks: Record<string, Tweak> = {
 	items: {
 		kind: "content",
 		options: [
-			option("Tres pasos", [
+			prepared("Tres pasos", [
 				{ label: "Inicio", href: "#", icon: "HomeLine" },
 				{ label: "Gastos", href: "#" },
 				{ label: "Octubre" },
 			]),
-			option("Cinco pasos", [
+			prepared("Cinco pasos", [
 				{ label: "Inicio", href: "#" },
 				{ label: "Documentos", href: "#" },
 				{ label: "Casa", href: "#" },

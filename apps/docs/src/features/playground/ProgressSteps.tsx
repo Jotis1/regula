@@ -3,7 +3,7 @@
 // «Contenido del paso») y este envoltorio los convierte en un asistente que guarda el paso actual, como haría una app.
 import { ProgressSteps, type ProgressStepsProps } from "@jotis-me/react";
 import { useState } from "react";
-import { type ContentOption, codeOfValue, type Tweak } from "../../lib/playground";
+import { prepared, type Tweak } from "../../lib/playground";
 
 function ProgressStepsPlayground({
 	onChange,
@@ -28,23 +28,17 @@ function ProgressStepsPlayground({
 	);
 }
 
-const option = (label: string, value: object[]): ContentOption => ({
-	label,
-	value,
-	code: codeOfValue(value),
-});
-
 export const tweaks: Record<string, Tweak> = {
 	steps: {
 		kind: "content",
 		options: [
-			option("Alta de una empresa", [
+			prepared("Alta de una empresa", [
 				{ icon: "User01", title: "Cuenta", description: "Tus datos" },
 				{ icon: "Folder", title: "Empresa", description: "Dónde trabajas" },
 				{ icon: "Users01", title: "Equipo", description: "A quién invitas" },
 			]),
-			option("Solo títulos", [{ title: "Carrito" }, { title: "Envío" }, { title: "Pago" }]),
-			option("Cinco pasos", [
+			prepared("Solo títulos", [{ title: "Carrito" }, { title: "Envío" }, { title: "Pago" }]),
+			prepared("Cinco pasos", [
 				{ title: "Datos" },
 				{ title: "Plan" },
 				{ title: "Pago" },

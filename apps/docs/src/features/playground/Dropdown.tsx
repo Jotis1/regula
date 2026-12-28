@@ -2,7 +2,7 @@
 // button: closed, most of its props are not seen.
 import { IntegrationClaudeLogo, IntegrationFigmaLogo, IntegrationGithubLogo } from "@jotis-me/assets/logos";
 import { AvatarLabel, Dropdown, type DropdownProps } from "@jotis-me/react";
-import { type ContentOption, codeOfValue, type Tweak } from "../../lib/playground";
+import { prepared, type Tweak } from "../../lib/playground";
 
 function OpenDropdown(props: DropdownProps) {
 	return (
@@ -14,23 +14,17 @@ function OpenDropdown(props: DropdownProps) {
 
 export { OpenDropdown as Component };
 
-const option = (label: string, value: object[]): ContentOption => ({
-	label,
-	value,
-	code: codeOfValue(value),
-});
-
 export const tweaks: Record<string, Tweak> = {
 	items: {
 		kind: "content",
 		options: [
-			option("Acciones", [
+			prepared("Acciones", [
 				{ icon: "Edit02", label: "Editar", shortcut: "⌘E" },
 				{ icon: "Copy01", label: "Duplicar", shortcut: "⌘D" },
 				{ divider: true },
 				{ icon: "Trash01", label: "Eliminar", danger: true },
 			]),
-			option("Grupos con título", [
+			prepared("Grupos con título", [
 				{ heading: "Equipos" },
 				{ icon: "Users01", label: "Diseño" },
 				{ icon: "Users01", label: "Desarrollo" },
@@ -39,7 +33,7 @@ export const tweaks: Record<string, Tweak> = {
 				{ icon: "User01", label: "Perfil" },
 				{ icon: "LogOut01", label: "Salir" },
 			]),
-			option("Una opción desactivada", [
+			prepared("Una opción desactivada", [
 				{ icon: "Download01", label: "Descargar" },
 				{ icon: "Send01", label: "Enviar por correo", disabled: true },
 				{ icon: "Link01", label: "Copiar enlace" },

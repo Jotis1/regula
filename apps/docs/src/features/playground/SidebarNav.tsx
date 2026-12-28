@@ -1,14 +1,7 @@
 // SidebarNav en el ejemplo interactivo (un fichero por componente: design D4). La marca y la tarjeta destacada son nodos y el
 // punto de partida solo lleva JSON: se eligen entre opciones preparadas. It is painted next to a page, as in an app.
-import {
-	AppIcon,
-	SidebarCards,
-	SidebarNav,
-	type SidebarNavItem,
-	type SidebarNavProps,
-	type SidebarNavSection,
-} from "@jotis-me/react";
-import { type ContentOption, codeOfValue, type Tweak } from "../../lib/playground";
+import { AppIcon, SidebarCards, SidebarNav, type SidebarNavProps } from "@jotis-me/react";
+import { prepared, type Tweak } from "../../lib/playground";
 
 function SidebarNavInApp(props: SidebarNavProps) {
 	return (
@@ -24,12 +17,6 @@ function SidebarNavInApp(props: SidebarNavProps) {
 }
 
 export { SidebarNavInApp as Component };
-
-const option = (label: string, value: SidebarNavItem[] | SidebarNavSection[] | object): ContentOption => ({
-	label,
-	value,
-	code: codeOfValue(value),
-});
 
 const PANEL = [
 	{ icon: "Eye", label: "Resumen", href: "#", active: true },
@@ -69,18 +56,18 @@ export const tweaks: Record<string, Tweak> = {
 	items: {
 		kind: "content",
 		options: [
-			option("Con submenú", [
+			prepared("Con submenú", [
 				{ icon: "HomeLine", label: "Inicio", href: "#" },
 				{ icon: "BarChart01", label: "Panel", defaultOpen: true, children: PANEL },
 				{ icon: "File04", label: "Documentos", href: "#", badge: 3 },
 				{ icon: "Users01", label: "Equipo", href: "#" },
 			]),
-			option("Lista sencilla", [
+			prepared("Lista sencilla", [
 				{ icon: "HomeLine", label: "Inicio", href: "#", active: true },
 				{ icon: "File04", label: "Documentos", href: "#" },
 				{ icon: "Users01", label: "Equipo", href: "#" },
 			]),
-			option("Con atajos de teclado", [
+			prepared("Con atajos de teclado", [
 				{ icon: "HomeLine", label: "Inicio", href: "#", active: true, shortcut: "⌘1" },
 				{ icon: "File04", label: "Documentos", href: "#", shortcut: "⌘2" },
 				{ icon: "Users01", label: "Equipo", href: "#", shortcut: "⌘3" },
@@ -90,7 +77,7 @@ export const tweaks: Record<string, Tweak> = {
 	sections: {
 		kind: "content",
 		options: [
-			option("General y apps", [
+			prepared("General y apps", [
 				{
 					title: "General",
 					items: [
@@ -114,7 +101,7 @@ export const tweaks: Record<string, Tweak> = {
 					],
 				},
 			]),
-			option("Ajustes de una cuenta", [
+			prepared("Ajustes de una cuenta", [
 				{
 					title: "Tu cuenta",
 					items: [
@@ -136,8 +123,8 @@ export const tweaks: Record<string, Tweak> = {
 	footerItems: {
 		kind: "content",
 		options: [
-			option("Ajustes", [{ icon: "Settings02", label: "Ajustes", href: "#" }]),
-			option("Ayuda y ajustes", [
+			prepared("Ajustes", [{ icon: "Settings02", label: "Ajustes", href: "#" }]),
+			prepared("Ayuda y ajustes", [
 				{ icon: "HelpCircle", label: "Ayuda", href: "#" },
 				{ icon: "Settings02", label: "Ajustes", href: "#" },
 			]),
@@ -176,7 +163,7 @@ export const tweaks: Record<string, Tweak> = {
 	account: {
 		kind: "content",
 		options: [
-			option("Dos cuentas", {
+			prepared("Dos cuentas", {
 				items: [{ icon: "User01", label: "Ver perfil" }],
 				accounts: [
 					{
@@ -194,7 +181,7 @@ export const tweaks: Record<string, Tweak> = {
 	user: {
 		kind: "content",
 		options: [
-			option("Arthur Dent", {
+			prepared("Arthur Dent", {
 				name: "Arthur Dent",
 				supporting: "arthur@example.com",
 				initials: "AD",
