@@ -8,7 +8,7 @@ export function Component(props: BackgroundOverlayProps) {
 		<div className="relative grid size-full place-items-center overflow-hidden">
 			<img src={HARBOUR} alt="" className="absolute inset-0 size-full object-cover" />
 			<BackgroundOverlay {...props} />
-			<p className="relative m-0 font-display text-display-xs font-semibold text-white">
+			<p className="relative m-0 px-4 text-center font-display text-display-xs font-semibold text-white">
 				Un verano en el puerto
 			</p>
 		</div>
