@@ -538,15 +538,33 @@ const usage: Record<string, string> = {
 	language="tsx"
 	code={"- <Button>Guardar</Button>\\n+ <Button>Publicar</Button>"}
 />`,
-	Terminal: `<Terminal
+	Terminal: `// Una instalación
+<Terminal
 	title="regula"
 	cwd="~/regula"
 	branch="main"
 	lines={[
-		"$ bun run build",
+		{ command: "bun add @jotis-me/react" },
+		{ question: "¿Instalar también los estilos? (s/n)", answer: "s" },
+		{ success: "3 paquetes instalados" },
+		{ command: "bun run build" },
 		{ task: "Compilar", state: "done", time: "4,2 s" },
-		{ file: "src/Form.tsx", diff: "- <Button>Guardar</Button>\\n+ <Button>Publicar</Button>" },
-		"✓ Listo",
+		{ output: "dist/index.html  4,1 kB\\ndist/app.js  82,4 kB" },
+		{ warning: "Falta el archivo de licencia" },
+	]}
+/>
+
+// Una sesión con un agente
+<Terminal
+	title="tu agente"
+	agentIcon={<IntegrationClaudeLogo />}
+	lines={[
+		{ ask: "Pon un campo para la fecha de entrega." },
+		{ agent: "Miro si ya hay uno." },
+		{ tool: 'regula search("fecha")' },
+		{ result: "2 componentes: DatePicker y CalendarView" },
+		{ agent: "Ya hay un DatePicker. Lo uso en vez de hacer otro." },
+		{ file: "Pedido.tsx", diff: '+ <DatePicker label="Fecha de entrega" />' },
 	]}
 />`,
 	PageHeader: `<PageHeader
@@ -830,7 +848,11 @@ export function snippetsOf(
 	const icons = iconsOf(code);
 	// What is between quotes is a text, also if it reads like a tag
 	const tags = [
-		...new Set([...code.replace(/"[^"\n]*"/g, '""').matchAll(/<([A-Z]\w*)/g)].map((m) => m[1] as string)),
+		...new Set(
+			[...code.replace(/"[^"\n]*"|'[^'\n]*'/g, '""').matchAll(/<([A-Z]\w*)/g)].map(
+				(m) => m[1] as string,
+			),
+		),
 	].sort();
 	const logos = tags.filter((t) => LOGO.test(t));
 	const others = tags.filter((t) => t !== name && REACT_EXPORTS.has(t));

@@ -44,9 +44,10 @@ export const contenidoYMedios: Record<string, Start> = {
 		},
 	},
 	Terminal: {
-		props: { title: "regula", cwd: "~/regula", branch: "main", lines: "Instalar y compilar" },
+		props: { title: "regula", cwd: "~/regula", branch: "main", lines: "Una instalación" },
 		shortcuts: [
-			{ label: "Una instalación", props: { lines: "Texto plano" } },
+			{ label: "Con un agente", props: { lines: "Una sesión con un agente", agentIcon: "Claude" } },
+			{ label: "Pegada de una consola", props: { lines: "Un texto pegado" } },
 			{ label: "Salida plegada", props: { maxLines: 2 } },
 			{ label: "Se escribe sola", props: { typing: true } },
 		],

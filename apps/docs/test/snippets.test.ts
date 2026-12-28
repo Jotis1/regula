@@ -82,7 +82,7 @@ describe("the snippets", () => {
 	it("what cannot go from .astro to React goes in its own component", () => {
 		expect(snippet("Dropdown").next).toMatch(/^"use client";/);
 		expect(snippet("Dropdown").astro).toContain("<Page client:load />");
-		expect(snippet("Terminal").astro).toContain("<Terminal client:load");
+		expect(snippet("RegulaMessages").astro).toContain("<RegulaMessages client:load");
 	});
 
 	it("the interactive example takes them out too, and knows the lines of each prop", () => {

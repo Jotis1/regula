@@ -41,7 +41,7 @@ describe("componentsJson", () => {
 		for (const c of json.components) {
 			const [imports = "", code = ""] = c.snippets.next.split(/\n(?=export default)/);
 			const tags = new Set(
-				[...c.snippets.next.replace(/"[^"\n]*"/g, '""').matchAll(/<([A-Z]\w*)/g)].map(
+				[...c.snippets.next.replace(/"[^"\n]*"|'[^'\n]*'/g, '""').matchAll(/<([A-Z]\w*)/g)].map(
 					(m) => m[1] as string,
 				),
 			);
