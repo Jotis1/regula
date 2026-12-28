@@ -22,10 +22,10 @@ export interface SectionLabelProps {
 	 */
 	size?: SectionLabelSize;
 	/**
-	 * Nivel del encabezado del título.
-	 * @default "h3"
+	 * Nivel del encabezado del título. Solo cambia la etiqueta, no el aspecto.
+	 * @default 3
 	 */
-	as?: "h2" | "h3" | "h4";
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Textos que trae el componente, para sustituirlos: la marca de obligatorio y el nombre del icono de ayuda. */
 	labels?: { required?: string; help?: (title: string) => string };
 	/** Extra classes, merged with the component's own. */
@@ -43,10 +43,11 @@ export function SectionLabel({
 	help,
 	actions,
 	size = "sm",
-	as: Heading = "h3",
+	headingLevel = 3,
 	labels,
 	className,
 }: SectionLabelProps) {
+	const Heading = `h${headingLevel}` as "h1";
 	const md = size === "md";
 	return (
 		<div className={cx("flex flex-col items-start gap-3 font-body", className)}>

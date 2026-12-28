@@ -44,15 +44,26 @@ export function ContentDivider({
 	) : label ? (
 		<span
 			className={cx(
-				"whitespace-nowrap",
+				"min-w-0 text-center wrap-anywhere",
 				heading ? "text-md font-semibold text-primary" : "text-sm font-medium text-tertiary",
-				variant === "fill" && "inline-flex h-8 items-center bg-secondary px-2",
+				variant === "fill" && "flex min-h-8 items-center bg-secondary px-2 py-1",
 			)}
 		>
 			{label}
 		</span>
 	) : null;
-	const line = <span aria-hidden="true" className={cx("flex-1", LINE[variant])} />;
+	const line = (
+		<span
+			aria-hidden="true"
+			className={cx(
+				"flex-1",
+				LINE[variant],
+				!action && label && "min-w-6",
+				// The band is as high as a text of several lines
+				!action && label && variant === "fill" && "h-auto min-h-8 self-stretch",
+			)}
+		/>
+	);
 	return (
 		<div
 			role={mid ? undefined : "separator"}
