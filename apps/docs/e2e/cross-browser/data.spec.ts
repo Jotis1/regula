@@ -77,9 +77,20 @@ test("on a phone, the week changes day by touching any part of its box", async (
 
 test("without a panel, the conditions are edited in the bar", async ({ page }) => {
 	await open(page, 320);
-	const value = page.locator("[data-case=filter-bar]").getByRole("textbox");
+	const bar = page.locator("[data-case=filter-bar]");
+	const value = bar.getByRole("textbox").first();
 	await value.fill("Pendiente");
 	await expect(value).toHaveValue("Pendiente");
+	// Whatever the width, the X of a condition is at the side of its value
+	for (const width of [320, 360, 390, 412, 480, 560, 640, 768]) {
+		await page.setViewportSize({ width, height: 800 });
+		for (const n of [1, 2]) {
+			const field = await bar.getByRole("textbox", { name: `Valor del filtro ${n}` }).boundingBox();
+			const x = await bar.getByRole("button", { name: `Quitar el filtro ${n}` }).boundingBox();
+			const middle = (b: typeof x) => (b?.y ?? 0) + (b?.height ?? 0) / 2;
+			expect(Math.abs(middle(field) - middle(x)), `${width} px, filter ${n}`).toBeLessThanOrEqual(1);
+		}
+	}
 });
 
 test("wide, «2 más…» opens the whole day and gives the focus back", async ({ page }) => {

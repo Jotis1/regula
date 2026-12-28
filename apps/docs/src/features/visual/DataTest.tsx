@@ -80,6 +80,7 @@ function Case({ name, title, children }: { name: string; title: string; children
 export function DataTest() {
 	const [conditions, setConditions] = useState<FilterCondition[]>([
 		{ field: "estado", operator: "es", value: "Confirmada" },
+		{ field: "cliente", operator: "no", value: "Ada" },
 	]);
 	return (
 		<main className="mx-auto flex max-w-240 flex-col gap-10 bg-primary px-4 py-6 font-body">
