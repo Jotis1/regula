@@ -188,6 +188,7 @@ const NOT_TEXT = new Set([
 	"form",
 	"autoComplete",
 	"href",
+	"target",
 	"src",
 	"poster",
 	"cover",
