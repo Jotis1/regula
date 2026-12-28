@@ -91,7 +91,7 @@ test("Table and MessageInput: a background does not cover their border", async (
 	await page.getByRole("option", { name: /avanzad/i }).click();
 	const field = input.getByRole("textbox");
 	await field.click();
-	const frame = field.locator("xpath=../..");
+	const frame = field.locator("xpath=../../..");
 	await expect.poll(async () => (await border(frame)).shadow).toContain("2px inset");
 });
 

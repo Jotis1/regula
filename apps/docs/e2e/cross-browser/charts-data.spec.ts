@@ -191,7 +191,7 @@ test("«Otros» changes little by little, without a jump at the end", async ({ p
 		const angle = () => {
 			const path = scope.querySelector("figure > div svg path") as SVGPathElement;
 			const [, x = "0", y = "0"] =
-				/A\S+ \S+ 0 \d 1 (\S+?) ([\d.]+)L/.exec(path.getAttribute("d") ?? "") ?? [];
+				/A\S+ \S+ 0 \d 1 (\S+) (\S+?)L/.exec(path.getAttribute("d") ?? "") ?? [];
 			return Math.atan2(Number(x) - 100, 100 - Number(y));
 		};
 		const seen = [angle()];

@@ -28,6 +28,14 @@ export const contenidoYMedios: Record<string, Start> = {
 			},
 			{ label: "Sin números de línea", props: { lineNumbers: false } },
 			{
+				label: "En Rust",
+				props: {
+					language: "rust",
+					title: "main.rs",
+					code: 'fn main() {\n    // El sentido de la vida\n    let respuesta: u8 = 42;\n    println!("Es {respuesta}");\n}',
+				},
+			},
+			{
 				label: "Un cambio",
 				props: {
 					diff: true,

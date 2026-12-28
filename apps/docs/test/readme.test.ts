@@ -16,7 +16,7 @@ describe("instalación de la portada desde el README de @jotis-me/react", () => 
 		expect(next?.code).toContain("/* app/globals.css */");
 		expect(next?.code).toContain('@import "@jotis-me/react/styles.css";');
 		expect(astro?.label).toBe("Astro");
-		expect(astro?.code).toContain("bunx astro add react");
+		expect(astro?.code).toContain("bunx astro add react tailwind\nbun add @jotis-me/react\n");
 		expect(astro?.code).toContain("/* src/styles/global.css */");
 	});
 

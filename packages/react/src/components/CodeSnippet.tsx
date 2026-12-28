@@ -2,6 +2,7 @@
 
 import { Check, Copy01, Maximize01 } from "@untitledui/icons";
 import { Fragment, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { colorCode, type Piece } from "../internal/code-colors.js";
 import { reportCopyFailure } from "../internal/copy.js";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
@@ -14,6 +15,8 @@ export interface CodeSnippetTab {
 	label: string;
 	/** The code shown while the tab is selected. */
 	code: string;
+	/** What the code of this tab is written in. It wins over the `language` of the block. */
+	language?: string;
 	/** Líneas de esta pestaña que se destacan (desde 1). Mandan sobre el `highlight` del bloque. */
 	highlight?: number[];
 	/** The lines of this tab carry their `+` or `-` in front. It wins over the `diff` of the block. */
@@ -26,7 +29,7 @@ export interface CodeSnippetLabels {
 	copy: string;
 	/** Said when the code was copied. */
 	copied: string;
-	/** Accessible name of the tabs, and of the only tab when there is no `language`. */
+	/** Accessible name of the tabs. */
 	code: string;
 	/** Accessible name of the expand button. */
 	expand: string;
@@ -45,8 +48,13 @@ export interface CodeSnippetLabels {
 export interface CodeSnippetProps {
 	/** Código de una sola pestaña. */
 	code?: string;
-	/** Nombre de esa pestaña única (no cambia el resaltado, que es el mismo para todos). */
+	/**
+	 * What the code is written in, which decides its colours: `tsx`, `ts`, `jsx`, `js`, `astro`, `bash`, `json`, `css`,
+	 * `html`, `python`, `rust`, `go`, `sql` or `yaml`. Another one has no colours.
+	 */
 	language?: string;
+	/** Over the code: the name of the file, for example. With several `tabs` it does not show, as each has its name. */
+	title?: ReactNode;
 	/** Varias versiones del mismo código, cada una en su pestaña. */
 	tabs?: CodeSnippetTab[];
 	/**
@@ -87,35 +95,6 @@ export interface CodeSnippetProps {
 	className?: string;
 }
 
-// Resaltado deliberadamente simple (JS, TS, bash, Python básico), el mismo que la guía
-const KEYWORDS =
-	/^(import|from|export|default|const|let|var|function|return|new|if|else|for|while|class|extends|async|await|try|catch|throw|true|false|null|undefined|def|in|of|as|type|interface)$/;
-// Lo que no se cierra llega hasta el final: si no, cada apertura volvería a leer el resto y un texto largo bloquea la página
-const TOKENS =
-	/(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:\\[\s\S]?|[^'\\])*(?:'|$)|"(?:\\[\s\S]?|[^"\\])*(?:"|$)|`(?:\\[\s\S]?|[^`\\])*(?:`|$))|([A-Za-z_$][\w$]*)|([\s\S])/g;
-
-/** Un trozo de código: con `cls` va en un `span` con ese color; sin él, es texto suelto. */
-type Piece = { cls?: string; text: string };
-
-function tokenize(src: string): Piece[] {
-	const out: Piece[] = [];
-	for (const m of src.matchAll(TOKENS)) {
-		const at = m.index ?? 0;
-		if (m[1]) out.push({ cls: "text-utility-green-700", text: m[1] });
-		else if (m[2]) out.push({ cls: "text-primary", text: m[2] });
-		else if (m[3]) {
-			const word = m[3];
-			const next = /^\s*[:(]/.test(src.slice(at + word.length));
-			const prev = src[at - 1];
-			if (KEYWORDS.test(word)) out.push({ cls: "text-utility-pink-600", text: word });
-			else if (/^[A-Z]/.test(word) || prev === "." || next)
-				out.push({ cls: "text-utility-blue-600", text: word });
-			else out.push({ text: word });
-		} else out.push({ text: m[4] as string });
-	}
-	return out;
-}
-
 const pieceNode = (p: Piece, key: number): ReactNode =>
 	p.cls ? (
 		<span key={key} className={p.cls}>
@@ -126,15 +105,15 @@ const pieceNode = (p: Piece, key: number): ReactNode =>
 	);
 
 /** Trocea el código en comentarios, cadenas, palabras clave y nombres con los colores de la guía. */
-export function highlight(src: string): ReactNode[] {
-	return tokenize(src).map(pieceNode);
+export function highlight(src: string, language?: string): ReactNode[] {
+	return colorCode(src, language).map(pieceNode);
 }
 
 /** Lo mismo que `highlight`, repartido por líneas: un comentario o una cadena de varias líneas se parte con ellas. */
-function highlightLines(src: string): ReactNode[][] {
+function highlightLines(src: string, language?: string): ReactNode[][] {
 	const lines: ReactNode[][] = [[]];
 	let k = 0;
-	for (const piece of tokenize(src)) {
+	for (const piece of colorCode(src, language)) {
 		const parts = piece.text.split("\n");
 		parts.forEach((text, i) => {
 			if (i > 0) lines.push([]);
@@ -168,7 +147,8 @@ const Sign = ({ sign }: { sign?: string }) => (
 /** Bloque de código con números de línea, resaltado sencillo, pestañas y botón de copiar. */
 export function CodeSnippet({
 	code,
-	language,
+	language: languageProp,
+	title,
 	tabs,
 	lineNumbers: lineNumbersProp,
 	highlight: highlightProp,
@@ -195,7 +175,7 @@ export function CodeSnippet({
 	};
 	const vertical = variant === "vertical";
 	const lineNumbers = lineNumbersProp ?? !vertical;
-	const list = tabs?.length ? tabs : [{ label: language ?? l.code, code: code ?? "" }];
+	const list = tabs?.length ? tabs : [{ label: l.code, code: code ?? "" }];
 	const [index, setIndex] = useState(0);
 	const [copied, setCopied] = useState(false);
 	const [expanded, setExpanded] = useState(false);
@@ -203,6 +183,7 @@ export function CodeSnippet({
 	const id = useId();
 	const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 	const current = list[Math.min(index, list.length - 1)] as CodeSnippetTab;
+	const language = current.language ?? languageProp;
 	const rows = (current.diff ?? diff) ? readDiff(current.code) : undefined;
 	const lines = rows ? rows.map((r) => r.text) : current.code.replace(/\n$/, "").split("\n");
 	const highlighted = rows ? [] : (current.highlight ?? highlightProp ?? []);
@@ -247,7 +228,7 @@ export function CodeSnippet({
 	// Cada línea mide 20 px y el bloque lleva 20 de relleno arriba y abajo: se sabe sin medir si hace falta el recorte
 	const collapsible = maxHeight !== undefined && lines.length * 20 + 40 > maxHeight;
 	const collapsed = collapsible && !expanded;
-	const headerCopy = vertical && multi;
+	const headerCopy = vertical && (multi || title !== undefined);
 
 	const buttonBase =
 		"inline-flex cursor-pointer rounded-md border-0 bg-primary p-1.5 text-fg-quaternary shadow-[inset_0_0_0_1px_var(--border-secondary)] hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none";
@@ -262,14 +243,14 @@ export function CodeSnippet({
 		</button>
 	);
 
-	const tablist = multi ? (
+	const header = multi ? (
 		<div
 			role="tablist"
 			aria-label={l.code}
 			className={
 				vertical
-					? "flex flex-1 items-start"
-					: "flex gap-1 bg-secondary px-3 py-2 shadow-[inset_0_-1px_0_var(--border-secondary)]"
+					? "-m-1 flex min-w-0 flex-1 items-start overflow-x-auto p-1 [scrollbar-width:none]"
+					: "flex gap-1 overflow-x-auto bg-secondary px-3 py-2 [scrollbar-width:none] shadow-[inset_0_-1px_0_var(--border-secondary)]"
 			}
 		>
 			{list.map((t, i) => (
@@ -289,13 +270,24 @@ export function CodeSnippet({
 					onKeyDown={(e) => onTabKey(e, i)}
 					className={
 						vertical
-							? "cursor-pointer rounded-sm border-0 bg-transparent px-2 py-1 font-body text-sm font-semibold text-quaternary hover:text-primary focus-visible:shadow-focus-ring focus-visible:outline-none aria-selected:text-primary"
-							: "cursor-pointer rounded-md border-0 bg-transparent px-2 py-1 font-body text-sm font-semibold text-quaternary focus-visible:shadow-focus-ring focus-visible:outline-none aria-selected:bg-primary aria-selected:text-primary aria-selected:shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]"
+							? "flex-none cursor-pointer rounded-sm border-0 bg-transparent px-2 py-1 font-body text-sm font-semibold text-quaternary hover:text-primary focus-visible:shadow-focus-ring focus-visible:outline-none aria-selected:text-primary"
+							: "flex-none cursor-pointer rounded-md border-0 bg-transparent px-2 py-1 font-body text-sm font-semibold text-quaternary focus-visible:shadow-focus-ring focus-visible:outline-none aria-selected:bg-primary aria-selected:text-primary aria-selected:shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]"
 					}
 				>
 					{t.label}
 				</button>
 			))}
+		</div>
+	) : title !== undefined ? (
+		<div
+			className={cx(
+				"min-w-0 truncate font-mono text-code-sm text-tertiary",
+				vertical
+					? "flex-1 px-2 py-1"
+					: "bg-secondary px-4 py-2.5 shadow-[inset_0_-1px_0_var(--border-secondary)]",
+			)}
+		>
+			{title}
 		</div>
 	) : null;
 
@@ -349,38 +341,39 @@ export function CodeSnippet({
 					{!byLine
 						? plain
 							? lines.join("\n")
-							: highlight(lines.join("\n"))
-						: (plain ? lines.map((line) => [line]) : highlightLines(lines.join("\n"))).map(
-								(nodes, i) => (
-									// biome-ignore lint/suspicious/noArrayIndexKey: una entrada por línea
-									<Fragment key={i}>
-										{marks[i] ? (
-											<span
-												className={cx(
-													// Cubre el relleno del bloque a los dos lados: 20px a la izquierda y el de los botones a la derecha
-													"-ml-5 inline-block min-h-5 pl-5 align-top",
-													MARK[marks[i]],
-													onExpand
-														? "-mr-20 min-w-[calc(100%+6.25rem)] pr-20"
-														: "-mr-14 min-w-[calc(100%+4.75rem)] pr-14",
-												)}
-											>
-												{marks[i - 1] === marks[i] ? null : (
-													<span className="sr-only">{said[marks[i]]}</span>
-												)}
-												{rows ? <Sign sign={rows[i]?.sign} /> : null}
-												{nodes}
-											</span>
-										) : (
-											<>
-												{rows ? <Sign /> : null}
-												{nodes}
-											</>
-										)}
-										{i < lines.length - 1 ? "\n" : null}
-									</Fragment>
-								),
-							)}
+							: highlight(lines.join("\n"), language)
+						: (plain
+								? lines.map((line) => [line])
+								: highlightLines(lines.join("\n"), language)
+							).map((nodes, i) => (
+								// biome-ignore lint/suspicious/noArrayIndexKey: una entrada por línea
+								<Fragment key={i}>
+									{marks[i] ? (
+										<span
+											className={cx(
+												// Cubre el relleno del bloque a los dos lados: 20px a la izquierda y el de los botones a la derecha
+												"-ml-5 inline-block min-h-5 pl-5 align-top",
+												MARK[marks[i]],
+												onExpand
+													? "-mr-20 min-w-[calc(100%+6.25rem)] pr-20"
+													: "-mr-14 min-w-[calc(100%+4.75rem)] pr-14",
+											)}
+										>
+											{marks[i - 1] === marks[i] ? null : (
+												<span className="sr-only">{said[marks[i]]}</span>
+											)}
+											{rows ? <Sign sign={rows[i]?.sign} /> : null}
+											{nodes}
+										</span>
+									) : (
+										<>
+											{rows ? <Sign /> : null}
+											{nodes}
+										</>
+									)}
+									{i < lines.length - 1 ? "\n" : null}
+								</Fragment>
+							))}
 				</code>
 			</pre>
 			{headerCopy ? null : copyButton(vertical ? "absolute top-2 right-2" : "absolute top-3 right-3")}
@@ -424,13 +417,13 @@ export function CodeSnippet({
 			<div
 				className={cx(
 					"relative border border-secondary bg-secondary_alt font-body shadow-[var(--shadow-xs)]",
-					multi ? "rounded-t-xl rounded-b-3xl" : "rounded-3xl",
+					header ? "rounded-t-xl rounded-b-3xl" : "rounded-3xl",
 					className,
 				)}
 			>
-				{multi ? (
+				{header ? (
 					<div className="flex items-start gap-3 pt-2 pr-2 pl-3">
-						{tablist}
+						{header}
 						{copyButton("")}
 					</div>
 				) : null}
@@ -452,7 +445,7 @@ export function CodeSnippet({
 				className,
 			)}
 		>
-			{tablist}
+			{header}
 			{clipped}
 			{collapsed ? showMore : null}
 			{expanded ? showMore : null}

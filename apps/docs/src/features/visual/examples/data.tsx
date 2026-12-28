@@ -287,11 +287,12 @@ export function CodeSnippetExample() {
 			<CodeSnippet
 				variant="vertical"
 				onExpand={() => {}}
-				code={"// Instalar\nnpm install @jotis-me/react"}
+				code={"# Instalar\nnpm install @jotis-me/react"}
 				language="bash"
 			/>
 			<CodeSnippet
 				diff
+				title="Formulario.tsx"
 				language="tsx"
 				code={
 					'  <Form>\n-   <Button>Guardar</Button>\n+   <Button hierarchy="secondary">Descartar</Button>\n+   <Button>Publicar</Button>\n  </Form>'

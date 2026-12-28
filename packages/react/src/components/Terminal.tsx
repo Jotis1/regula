@@ -298,7 +298,9 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, a
 					<span
 						aria-hidden="true"
 						className={cx(
-							"w-[2ch] flex-none",
+							"flex-none",
+							// An icon is wider than a sign: all the texts move with it, and stay in one column
+							agentIcon ? "w-[3ch]" : "w-[2ch]",
 							(kind === "ask" || kind === "question") && "text-brand-secondary",
 						)}
 					>

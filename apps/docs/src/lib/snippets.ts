@@ -170,7 +170,13 @@ const usage: Record<string, string> = {
 	onImageChange={(archivo) => console.log(archivo)}
 />`,
 	TextEditor: `<TextEditor label="Notas" maxLength={500} onChange={(html) => console.log(html)} />`,
-	MessageInput: `<MessageInput placeholder="Pregunta a Regula…" onSend={(texto) => console.log(texto)} />`,
+	MessageInput: `<MessageInput placeholder="Pregunta a Regula…" onSend={(texto) => console.log(texto)} />
+
+// Con adjuntos: se puede enviar sin texto
+<MessageInput
+	attachments={<Tag>presupuesto.pdf</Tag>}
+	onSend={(texto) => console.log(texto)}
+/>`,
 	Tabs: `<Tabs
 	aria-label="Secciones"
 	items={[
@@ -535,6 +541,7 @@ const usage: Record<string, string> = {
 // Un cambio: cada línea con su signo, como en git
 <CodeSnippet
 	diff
+	title="Formulario.tsx"
 	language="tsx"
 	code={"- <Button>Guardar</Button>\\n+ <Button>Publicar</Button>"}
 />`,
@@ -661,11 +668,16 @@ const usage: Record<string, string> = {
 	after={<Pantalla tema="claro" />}
 	beforeLabel="Oscuro"
 	afterLabel="Claro"
+	ratio="16 / 9"
 />`,
 	Spotlight: `<Spotlight active note="Ahora en gris" notePlacement="bottom">
 	<Button hierarchy="secondary">Exportar</Button>
 </Spotlight>`,
-	VideoPlayer: `<VideoPlayer src="/videos/presentacion.mp4" poster="/videos/presentacion.jpg" />`,
+	VideoPlayer: `<VideoPlayer
+	src="/videos/presentacion.mp4"
+	poster="/videos/presentacion.jpg"
+	tracks={[{ src: "/videos/presentacion.es.vtt", lang: "es", label: "Español" }]}
+/>`,
 	LineChart: `<LineChart
 	aria-label="Gastos de agosto a octubre"
 	labels={["Ago", "Sep", "Oct"]}

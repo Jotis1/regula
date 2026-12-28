@@ -36,6 +36,8 @@ export interface CompareSliderProps {
 	 * @default 320
 	 */
 	height?: number;
+	/** The proportion of the box at any width, as in CSS: `"16 / 9"`. With it, `height` does not count. */
+	ratio?: string;
 	/** Nombre del control para lectores de pantalla: qué se compara. */
 	label: string;
 	/** Extra classes, merged with the component's own. */
@@ -73,6 +75,7 @@ export function CompareSlider({
 	defaultValue = 50,
 	onChange,
 	height = 320,
+	ratio,
 	label,
 	className,
 }: CompareSliderProps) {
@@ -106,7 +109,13 @@ export function CompareSlider({
 				"relative w-full select-none overflow-hidden rounded-xl bg-secondary font-body shadow-[inset_0_0_0_1px_var(--border-secondary)]",
 				className,
 			)}
-			style={{ height, "--compare-at": `${at}%` } as CSSProperties}
+			style={
+				{
+					height: ratio ? undefined : height,
+					aspectRatio: ratio,
+					"--compare-at": `${at}%`,
+				} as CSSProperties
+			}
 		>
 			{/* La de abajo no se lee ni recibe el foco: la que cuenta para los lectores es la de encima */}
 			<div aria-hidden="true" inert className="absolute inset-0">

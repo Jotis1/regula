@@ -558,6 +558,7 @@ export {
 	type VideoPlayerLabels,
 	type VideoPlayerProps,
 	type VideoPlayerSize,
+	type VideoPlayerTrack,
 } from "./components/VideoPlayer.js";
 export { useCopy } from "./hooks/use-copy.js";
 export type { BubbleAlign } from "./internal/bubble.js";

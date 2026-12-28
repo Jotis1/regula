@@ -101,11 +101,11 @@ Los componentes sin estado (`Badge`, `PageHeader`, `Alert`…) funcionan como Se
 ## Astro
 
 <Code
-	code={`bunx astro add react
-bun add @jotis-me/react @tailwindcss/vite tailwindcss`}
+	code={`bunx astro add react tailwind
+bun add @jotis-me/react`}
 />
 
-En la hoja principal, lo mismo que en Next:
+Con Astro 5.2 o posterior, el primer comando instala React y Tailwind, los añade a `astro.config` y crea `src/styles/global.css`. Impórtala en tu layout y añade la segunda línea:
 
 <Code
 	code={`@import "tailwindcss";
