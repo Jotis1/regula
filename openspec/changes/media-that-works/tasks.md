@@ -8,5 +8,5 @@
 - [x] 5b. `CodeSnippet`: colores según `language`, con un test por lenguaje
 - [x] 6. `CompareSlider`: `ratio`, con tests
 - [x] 7. Instalación en Astro en la guía, el README y la portada
-- [ ] 8. Fichas, capturas y changeset
-- [ ] 9. Comprobaciones del repo en verde
+- [x] 8. Fichas, capturas y changeset
+- [x] 9. Comprobaciones del repo en verde
