@@ -242,7 +242,7 @@ export const formularios: Record<string, Start> = {
 		props: { label: "Descripción", placeholder: "Escribe una nota", hint: "Máximo 300 caracteres." },
 		tweaks: {
 			placeholder: { kind: "text" },
-			rows: { kind: "number", min: 2, max: 12 },
+			rows: { kind: "number", min: 4, max: 12 },
 			disabled: { kind: "toggle" },
 		},
 		rules: [
