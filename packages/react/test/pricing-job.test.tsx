@@ -60,6 +60,26 @@ describe("PricingCard", () => {
 	it("es accesible en los dos temas", async () => {
 		await expectAccessibleInThemes(<PricingCard type="icon" {...plan} />);
 	});
+
+	it("the name of the plan is a heading in every type, with its level", () => {
+		for (const type of [
+			"icon",
+			"call-out",
+			"icon-offset",
+			"dual-check-items",
+			"badge",
+			"badge-group",
+		] as const) {
+			const { unmount } = render(<PricingCard type={type} {...plan} headingLevel={2} />);
+			expect(screen.getByRole("heading", { level: 2, name: /^Básico/ }), type).toBeTruthy();
+			unmount();
+		}
+	});
+
+	it("badge-group without badge does not paint an empty group", () => {
+		render(<PricingCard type="badge-group" name="Básico" price="10 €" features={[]} actions={null} />);
+		expect(screen.getByRole("heading").querySelectorAll("span:empty")).toHaveLength(0);
+	});
 });
 
 describe("JobPostCard", () => {
@@ -86,5 +106,11 @@ describe("JobPostCard", () => {
 		rerender(<JobPostCard {...job} type="card-01" />);
 		expect(screen.getByText("Ver la oferta")).toBeTruthy();
 		await expectAccessibleInThemes(<JobPostCard {...job} type="card-01" />);
+	});
+
+	it("card-01 paints the department once, and headingLevel changes the tag", () => {
+		render(<JobPostCard {...job} type="card-01" category={undefined} headingLevel={2} />);
+		expect(screen.getAllByText("Diseño")).toHaveLength(1);
+		expect(screen.getByRole("heading", { level: 2, name: "Diseñador de producto" })).toBeTruthy();
 	});
 });
