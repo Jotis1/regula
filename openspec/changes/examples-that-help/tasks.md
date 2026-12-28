@@ -8,4 +8,4 @@
 - [x] 6. Repaso de navegación, estructura de página y capas
 - [x] 7. Repaso de datos, gráficas, contenido y avisos
 - [x] 8. Repaso de marketing, fondos, maquetas y Stream
-- [ ] 9. Comprobaciones del repo en verde y pesos de las páginas
+- [x] 9. Comprobaciones del repo en verde y pesos de las páginas
