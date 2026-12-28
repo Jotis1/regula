@@ -2,9 +2,10 @@
 
 ### Requirement: Un texto que no cabe
 El área de tipografía SHALL fijar, con nivel DEBERÍA y para todos los proyectos, una norma `TYP-008` con un orden:
-- el texto pasa a otra línea, entre palabras;
+- el texto pasa a otra línea si el diseño lo permite;
 - una palabra que no cabe sola se parte con guion;
-- si tampoco cabe, o solo hay sitio para una línea, se corta con «…», nunca en seco, y se puede leer entero en otro sitio, también con teclado y en un móvil.
+- donde solo hay una línea, se corta con «…», nunca en seco;
+- donde hace falta leerlo entero para decidir algo, no se corta.
 
 Cifras, correos, enlaces y código SHALL NOT llevar guion.
 
@@ -12,8 +13,12 @@ Cifras, correos, enlaces y código SHALL NOT llevar guion.
 - **WHEN** «Suscripciones» no cabe en su columna y hay sitio para dos líneas
 - **THEN** cumple `TYP-008` si se lee «Suscrip-» y debajo «ciones»
 
-#### Scenario: Texto cortado sin salida
-- **WHEN** una celda corta un nombre con «…» y el nombre entero no se puede leer en ningún sitio
+#### Scenario: Celda de una línea
+- **WHEN** un nombre no cabe en una celda de tabla y se corta con «…»
+- **THEN** cumple `TYP-008`
+
+#### Scenario: Confirmar un borrado
+- **WHEN** un diálogo pregunta si borrar algo y corta su nombre con «…»
 - **THEN** incumple `TYP-008`
 
 #### Scenario: Importe partido

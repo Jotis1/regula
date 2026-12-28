@@ -8,7 +8,7 @@
 
 ## What Changes
 
-- Norma nueva `TYP-008`: un texto que no cabe pasa a otra línea; si una palabra sola no cabe, se parte con guion; y solo si tampoco así, se corta con «…», nunca en seco, y se puede leer entero en otro sitio. Cifras, correos, enlaces y código no llevan guion.
+- Norma nueva `TYP-008`: un texto que no cabe pasa a otra línea; si una palabra sola no cabe, se parte con guion; y donde solo hay una línea, se corta con «…», nunca en seco. Si hace falta leerlo entero para decidir algo, ahí no se corta. Cifras, correos, enlaces y código no llevan guion.
 - `STA-006` cambia una frase: lo que sigue al puntero libre no se anima, y lo que salta de un dato a otro puede deslizarse en 160 ms como mucho.
 
 ## Capabilities
@@ -20,4 +20,4 @@
 ## Impact
 
 - `apps/docs`: las normas en `typography.yaml` y `states.yaml`. Llegan solas a la web, a `/standards.json` y al MCP.
-- Los componentes no cambian en esta PR. Los que ya cortan texto lo hacen con «…», pero no todos dejan leerlo entero: se revisan todos, y los que no cumplan se arreglan en su propio cambio, antes de publicar la 0.24.0.
+- Los componentes no cambian: los que cortan texto ya lo hacen con «…».

@@ -6,11 +6,11 @@
 | --- | --- | --- |
 | 1 | Otra línea, entre palabras | El comportamiento de serie, sin `whitespace-nowrap` |
 | 2 | La palabra que no cabe se parte con guion | `hyphens-auto`, con el idioma en `lang` (`LOC-001`), y `wrap-break-word` por si el navegador no sabe partirla |
-| 3 | Se corta con «…» | `line-clamp-2` o `truncate`, y el texto entero en otro sitio |
+| 3 | Se corta con «…» | `line-clamp-2` o `truncate` |
 
-**D2. Un texto nunca se corta en seco.** Donde solo cabe una línea, como en una celda de tabla, se corta con «…», y entero se puede leer en otro sitio. La norma no baja el listón por lo que ya hay: el componente que no la cumpla se arregla.
+**D2. Un texto nunca se corta en seco.** Donde solo cabe una línea, como en una celda de tabla, se corta con «…».
 
-**D3. El texto entero se lee sin ratón.** Vale el detalle que se abre al pulsar, una burbuja que también sale con el teclado y con el dedo, o el título de la página a la que lleva. No vale solo el atributo `title`: no sale en un móvil.
+**D3. Sin tooltip con el texto entero.** Se pensó para lo que solo tiene una línea y la persona dueña del repo lo descartó el 2026-12-28: en un móvil compite con la pulsación. Pasarlo todo a dos líneas tampoco compensa, porque rehace el diseño. Lo que sí se exige es no cortar donde hay que decidir, como al confirmar un borrado.
 
 **D4. Lo que no lleva guion.** En una cifra, un correo, un enlace o un código, un guion parece parte del dato. Una cifra no se parte ni se corta: se reduce o pasa entera a otra línea. Un enlace o un código largo se parte sin guion (`break-all`).
 
