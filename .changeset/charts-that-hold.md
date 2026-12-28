@@ -13,5 +13,5 @@ Las gráficas aguantan datos reales, caben en un móvil y tienen barras horizont
 - `BarChart`, `LineChart` y `RadarChart`: la leyenda de la derecha pasa debajo si no hay sitio.
 - `RadarChart`: los nombres largos de los ejes van en varias líneas y ya no ensanchan la página.
 - `BarChart`, `LineChart`, `PieChart` y `RadarChart`: sin datos se lee «Sin datos», o lo que pases en `empty`.
-- Seleccionar y soltar se anima en todas.
+- Seleccionar y soltar se anima en todas, y el fondo y la burbuja se deslizan de un dato a otro.
 - Al desarrollar, un aviso si `ActivityGauge` recibe más de tres anillos, o las demás más de cinco series.

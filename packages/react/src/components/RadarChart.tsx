@@ -13,7 +13,7 @@ import {
 	warnSeries,
 	wrapText,
 } from "../internal/chart.js";
-import { ChartTip, NoData, useTapOutside } from "../internal/chart-tip.js";
+import { ChartTip, NoData, useLinger, useTapOutside } from "../internal/chart-tip.js";
 import { cx } from "../internal/cx.js";
 import { useHiddenSeries } from "../internal/use-hidden-series.js";
 import { useTween } from "../internal/use-tween.js";
@@ -144,6 +144,7 @@ export function RadarChart({
 	const [highlight, setHighlight] = useState<number | null>(null);
 	const { hidden, visible, toggle } = useHiddenSeries(series);
 	const active = live && hover !== null && hover < n ? hover : null;
+	const tip = useLinger(active);
 	const colors = series.map((s, i) => seriesColor(i, s.color));
 	const names = series.map((s, i) => s.name ?? (labels?.series ?? m.chart.seriesNumber)(i + 1));
 	const write = (v: number | null) => (v === null ? m.chart.noData : fmt(v));
@@ -312,17 +313,19 @@ export function RadarChart({
 					) : null,
 				)}
 			</svg>
-			{active !== null ? (
+			{tip.at !== null ? (
 				<ChartTip
-					title={axes[active] ?? ""}
+					key={tip.turn}
+					shown={tip.on}
+					title={axes[tip.at] ?? ""}
 					rows={visible.map((si) => ({
 						color: colors[si] ?? "",
-						value: write(at(si, active)),
+						value: write(at(si, tip.at ?? 0)),
 						name: series[si]?.name,
 					}))}
-					x={point(active, radius)[0]}
+					x={point(tip.at, radius)[0]}
 					y={Math.min(
-						Math.max(0, point(active, radius)[1] + 16),
+						Math.max(0, point(tip.at, radius)[1] + 16),
 						height - 40 - 22 * visible.length,
 					)}
 					width={width}

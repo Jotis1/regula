@@ -1,10 +1,26 @@
 "use client";
 
 // La burbuja que sigue al puntero en las gráficas, con el valor de cada serie.
-import { type ReactNode, type RefObject, useEffect, useRef } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import { BUBBLE } from "./bubble.js";
 import { cx } from "./cx.js";
 import { useIsoLayoutEffect } from "./use-width.js";
+
+/** The mark and the bubble of what is looked at: they come in and leave with a fade, and slide between two places. */
+export const GLIDE =
+	"motion-safe:transition-[transform,opacity] motion-safe:duration-160 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] motion-safe:starting:opacity-0";
+
+/**
+ * What is looked at, and when nothing is, the last thing that was, so that it can fade. `turn` changes each time that it
+ * comes back: as a `key`, it comes in at its place and does not slide from the last one.
+ */
+export function useLinger(active: number | null) {
+	const [look, setLook] = useState({ at: active, on: active !== null, turn: 0 });
+	const on = active !== null;
+	if (on !== look.on || (on && active !== look.at))
+		setLook({ at: active ?? look.at, on, turn: look.turn + (on && !look.on ? 1 : 0) });
+	return look;
+}
 
 export interface ChartTipRow {
 	color: string;
@@ -22,6 +38,7 @@ export function ChartTip({
 	above,
 	width,
 	height,
+	shown = true,
 }: {
 	title: string;
 	rows: ChartTipRow[];
@@ -33,25 +50,36 @@ export function ChartTip({
 	above?: number;
 	width: number;
 	height?: number;
+	/** Without it, the bubble fades where it is. */
+	shown?: boolean;
 }) {
 	const ref = useRef<HTMLDivElement>(null);
+	const placed = useRef(false);
 	useIsoLayoutEffect(() => {
 		const el = ref.current;
-		if (!el) return;
+		if (!el || !shown) return;
+		// It comes in at its place: from then on, it slides
+		if (!placed.current) el.style.transitionProperty = "opacity";
 		const w = el.offsetWidth;
 		let left = x + 14;
 		if (left + w > width) left = x - 14 - w;
 		if (left < 0) left = Math.max(0, Math.min(width - w, x - w / 2));
 		const over = above !== undefined && height !== undefined && y + el.offsetHeight > height;
 		el.style.transform = `translate(${left}px, ${over ? Math.max(0, above - el.offsetHeight) : y}px)`;
+		if (placed.current) return;
+		placed.current = true;
+		el.getBoundingClientRect();
+		el.style.transitionProperty = "";
 	});
 	return (
 		<div
 			ref={ref}
 			aria-hidden="true"
-			data-chart-tip=""
+			data-chart-tip={shown ? "" : undefined}
 			className={cx(
 				BUBBLE,
+				GLIDE,
+				!shown && "opacity-0",
 				"pointer-events-none absolute top-0 left-0 border border-secondary_alt px-3 py-2",
 			)}
 		>

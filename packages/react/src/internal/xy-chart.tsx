@@ -23,7 +23,7 @@ import {
 	wrapText,
 } from "./chart.js";
 import { type ChartMarkerAt, MarkerLine, MarkerOverlay } from "./chart-marker.js";
-import { ChartTip, NoData, useTapOutside } from "./chart-tip.js";
+import { ChartTip, GLIDE, NoData, useLinger, useTapOutside } from "./chart-tip.js";
 import { cx } from "./cx.js";
 import { useHiddenSeries } from "./use-hidden-series.js";
 import { useTween } from "./use-tween.js";
@@ -142,6 +142,10 @@ export function XYChart({
 	const [from, to] = zoom && zoom[1] <= last ? zoom : [0, Math.max(0, last)];
 	const zoomed = from > 0 || to < last;
 	const active = live && hover !== null && hover >= from && hover <= to ? hover : null;
+	const look = useLinger(active);
+	// While a stretch is measured there is no bubble
+	const tip = useLinger(drag && drag.from !== drag.to ? null : active);
+	const tipAt = tip.at ?? 0;
 	/** The sum of what there is; without any value, `null`. */
 	const add = (values: (number | null)[]) =>
 		values.reduce((sum, v) => (v === null ? sum : (sum ?? 0) + v), null);
@@ -477,14 +481,16 @@ export function XYChart({
 						)}
 					</g>
 				) : null}
-				{active !== null ? (
+				{look.at !== null ? (
 					<line
-						data-guide=""
-						x1={xAt(active)}
-						x2={xAt(active)}
+						key={look.turn}
+						data-guide={look.on ? "" : undefined}
 						y1={TOP}
 						y2={TOP + plotH}
 						stroke="var(--text-tertiary)"
+						opacity={look.on ? 1 : 0}
+						className={GLIDE}
+						style={{ transform: `translateX(${xAt(look.at)}px)` }}
 					/>
 				) : null}
 				<g clipPath={`url(#${id}c)`}>
@@ -568,10 +574,13 @@ export function XYChart({
 	};
 
 	const guide =
-		!line && active !== null ? (
+		!line && look.at !== null ? (
 			<rect
-				data-guide=""
-				x={xAt(active) - slot / 2}
+				key={look.turn}
+				data-guide={look.on ? "" : undefined}
+				opacity={look.on ? 1 : 0}
+				className={GLIDE}
+				style={{ transform: `translateX(${xAt(look.at) - slot / 2}px)` }}
 				y={ceiling}
 				width={slot}
 				height={across}
@@ -687,7 +696,6 @@ export function XYChart({
 	);
 
 	const apart = !line && !stacked && visible.length > 1;
-	const activeTotal = active === null ? null : total(active);
 	const summary = (): ReactNode => {
 		const strong = (text: string) => <strong className="font-semibold text-primary">{text}</strong>;
 		const button = (text: string, onClick: () => void) => (
@@ -797,17 +805,19 @@ export function XYChart({
 	const drawing = (
 		<>
 			{svg}
-			{live && active !== null && !(drag && drag.from !== drag.to) ? (
+			{tip.at !== null ? (
 				<ChartTip
-					title={labels[active] ?? ""}
+					key={tip.turn}
+					shown={tip.on}
+					title={labels[tip.at] ?? ""}
 					rows={visible.map((si) => ({
 						color: colors[si] ?? "",
-						value: write(at(si, active)),
+						value: write(at(si, tipAt)),
 						name: series[si]?.name,
 					}))}
 					total={
-						!line && stacked && visible.length > 1 && activeTotal !== null
-							? { name: m.chart.total, value: fmt(activeTotal) }
+						!line && stacked && visible.length > 1 && total(tipAt) !== null
+							? { name: m.chart.total, value: write(total(tipAt)) }
 							: undefined
 					}
 					width={width}
@@ -815,13 +825,14 @@ export function XYChart({
 						? // Under its row, or above when it does not fit
 							{
 								x: width - zero,
-								y: xAt(active) + slot / 2,
-								above: xAt(active) - slot / 2,
+								y: xAt(tipAt) + slot / 2,
+								above: xAt(tipAt) - slot / 2,
 								height,
 							}
-						: { x: xAt(active) })}
+						: { x: xAt(tipAt) })}
 				/>
-			) : marker && markShown && mark !== null && markValue !== null ? (
+			) : null}
+			{!tip.on && marker && markShown && mark !== null && markValue !== null ? (
 				<MarkerOverlay
 					at={marker}
 					x={horizontal ? width - yAt(markValue) : xAt(mark)}
