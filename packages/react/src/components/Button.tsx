@@ -8,6 +8,7 @@ import {
 } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { Link } from "../internal/link.js";
 import { LoadingButton } from "../internal/loading-button.js";
 import { PRESS } from "../internal/motion.js";
 
@@ -192,7 +193,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 		const { disabled, ...anchor } = rest as AsLink;
 		const inactive = disabled || loading;
 		return (
-			<a
+			<Link
 				aria-label={name}
 				{...anchor}
 				ref={ref as Ref<HTMLAnchorElement>}
@@ -203,7 +204,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 				href={inactive ? undefined : anchor.href}
 			>
 				{content}
-			</a>
+			</Link>
 		);
 	}
 	const button = {

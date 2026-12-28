@@ -384,6 +384,7 @@ export {
 	ratingLabel,
 } from "./components/Rating.js";
 export { RatingBadge, type RatingBadgeProps } from "./components/RatingBadge.js";
+export { RegulaLinks, type RegulaLinksProps } from "./components/RegulaLinks.js";
 export { RegulaMessages, type RegulaMessagesProps } from "./components/RegulaMessages.js";
 export { ScaledPreview, type ScaledPreviewProps } from "./components/ScaledPreview.js";
 export { ScreenMockup, type ScreenMockupProps, type ScreenMockupSize } from "./components/ScreenMockup.js";

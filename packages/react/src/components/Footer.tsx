@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { Link } from "../internal/link.js";
 
 export type FooterType =
 	| "large-01"
@@ -159,9 +160,9 @@ function Action({ link: { label, href, onClick }, className }: { link: FooterLin
 			{label}
 		</button>
 	) : (
-		<a href={href} className={cx("no-underline", className)}>
+		<Link href={href} className={cx("no-underline", className)}>
 			{label}
-		</a>
+		</Link>
 	);
 }
 
