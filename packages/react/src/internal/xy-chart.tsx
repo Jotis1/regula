@@ -13,14 +13,17 @@ import {
 	ChartTable,
 	chartFormatter,
 	chartPercent,
+	FADE,
 	legendSide,
-	numberAt,
 	seriesColor,
 	textWidth,
 	ticks,
+	valueAt,
+	warnSeries,
+	wrapText,
 } from "./chart.js";
 import { type ChartMarkerAt, MarkerLine, MarkerOverlay } from "./chart-marker.js";
-import { ChartTip, useTapOutside } from "./chart-tip.js";
+import { ChartTip, GLIDE, NoData, useLinger, useTapOutside } from "./chart-tip.js";
 import { cx } from "./cx.js";
 import { useHiddenSeries } from "./use-hidden-series.js";
 import { useTween } from "./use-tween.js";
@@ -39,17 +42,19 @@ export interface XYChartBaseProps {
 	format?: ChartFormat;
 	/**
 	 * Leyenda: `true` o `"top"` encima, `"right"` en columna a la derecha, `false` ninguna. Por defecto, encima con dos
-	 * series o más.
+	 * series o más. On the right it goes below when the drawing would have less than 320 px.
 	 */
 	legend?: ChartLegendPosition;
 	/** Títulos de los ejes: `y` va girado a la izquierda y `x` bajo las etiquetas. */
 	axisLabels?: AxisTitles;
 	/** Ancho del dibujo en px hasta que se mide el contenedor. Después siempre lo ocupa entero. @default 640 */
 	width?: number;
-	/** Alto del dibujo en px. @default 240 */
+	/** Height of the drawing in px. By default 240, or 44 for each bar in horizontal ones. */
 	height?: number;
 	/** Marcador fijo: línea vertical en una posición, con su punto y la burbuja del valor. */
 	marker?: ChartMarkerAt;
+	/** What is shown without data, instead of «Sin datos». */
+	empty?: ReactNode;
 	/**
 	 * Con `false` es solo un dibujo: no se recorre, no se selecciona y nada recibe el foco. Para maquetas y papel.
 	 * @default true
@@ -64,6 +69,7 @@ export interface XYChartBaseProps {
 interface XYChartProps extends XYChartBaseProps {
 	kind: "bar" | "line";
 	stacked?: boolean;
+	orientation?: "vertical" | "horizontal";
 	area?: boolean;
 	name: string;
 	/** Posiciones seleccionadas: varias en barras; el principio y el final del tramo en líneas. */
@@ -75,6 +81,9 @@ const TICK = { fontSize: 12, fill: "var(--text-tertiary)" } as const;
 const TITLE = { ...TICK, fontWeight: 500 } as const;
 const TOP = 12;
 const RIGHT = 8;
+/** Height of a horizontal bar with its space: enough for a finger. */
+const ROW = 44;
+const LINE = 14;
 const ascending = (a: number, b: number) => a - b;
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
@@ -87,13 +96,15 @@ export function XYChart({
 	labels,
 	series,
 	stacked = false,
+	orientation,
 	area = false,
 	format,
 	legend,
 	axisLabels,
 	width: initialWidth = 640,
-	height = 240,
+	height: givenHeight,
 	marker,
+	empty,
 	interactive = true,
 	name,
 	selection,
@@ -103,11 +114,15 @@ export function XYChart({
 	const m = useMessages();
 	const id = useId();
 	const line = kind === "line";
+	const horizontal = !line && orientation === "horizontal";
+	warnSeries(line ? "LineChart" : "BarChart", series);
 	const last = labels.length - 1;
 	const plotRef = useRef<HTMLDivElement>(null);
 	const { width, ready } = useWidth(plotRef, initialWidth);
+	const at = (si: number, i: number) => valueAt(series[si]?.data ?? [], i);
+	const isEmpty = !labels.some((_, i) => series.some((_s, si) => at(si, i) !== null));
 	// Sin JavaScript no hay controles: serían botones que no responden
-	const live = interactive && ready && last >= 0;
+	const live = interactive && ready && !isEmpty;
 
 	const [hover, setHover] = useState<number | null>(null);
 	const [highlight, setHighlight] = useState<number | null>(null);
@@ -119,7 +134,7 @@ export function XYChart({
 	const anchor = useRef<number | null>(null);
 
 	const fmt = chartFormatter(format, m.locale);
-	const at = (si: number, i: number) => numberAt(series[si]?.data ?? [], i);
+	const write = (v: number | null) => (v === null ? m.chart.noData : fmt(v));
 	const names = series.map((s, i) => s.name ?? m.chart.seriesNumber(i + 1));
 	const colors = series.map((s, i) => seriesColor(i, s.color));
 	// Si llegan menos etiquetas, lo que apuntaba a las que ya no están deja de contar
@@ -127,7 +142,14 @@ export function XYChart({
 	const [from, to] = zoom && zoom[1] <= last ? zoom : [0, Math.max(0, last)];
 	const zoomed = from > 0 || to < last;
 	const active = live && hover !== null && hover >= from && hover <= to ? hover : null;
-	const total = (i: number) => visible.reduce((sum, si) => sum + at(si, i), 0);
+	const look = useLinger(active);
+	// While a stretch is measured there is no bubble
+	const tip = useLinger(drag && drag.from !== drag.to ? null : active);
+	const tipAt = tip.at ?? 0;
+	/** The sum of what there is; without any value, `null`. */
+	const add = (values: (number | null)[]) =>
+		values.reduce((sum, v) => (v === null ? sum : (sum ?? 0) + v), null);
+	const total = (i: number) => add(visible.map((si) => at(si, i)));
 
 	const chosen = (drag && line ? [drag.from, drag.to] : [...selected]).sort(ascending);
 	const [rangeFrom, rangeTo] = chosen;
@@ -135,6 +157,9 @@ export function XYChart({
 		line && rangeFrom !== undefined && rangeTo !== undefined && rangeFrom !== rangeTo
 			? ([rangeFrom, rangeTo] as const)
 			: null;
+	/** The last stretch measured, for it to fade when it is taken away. */
+	const [held, setHeld] = useState<readonly [number, number]>([0, 0]);
+	if (range && (range[0] !== held[0] || range[1] !== held[1])) setHeld(range);
 
 	// Escala: lo que se ve, y nada más
 	let min = 0;
@@ -143,7 +168,7 @@ export function XYChart({
 		let up = 0;
 		let down = 0;
 		for (const si of visible) {
-			const v = at(si, i);
+			const v = at(si, i) ?? 0;
 			if (stacked && !line) {
 				if (v > 0) up += v;
 				else down += v;
@@ -155,13 +180,14 @@ export function XYChart({
 		min = Math.min(min, down);
 		max = Math.max(max, up);
 	}
-	const marks = ticks(min, max);
+	// Without data, any scale would be made up
+	const marks = isEmpty ? [] : ticks(min, max);
 	const tween = useTween({
 		shown: series.map((_, i) => (hidden.includes(i) ? 0 : 1)),
 		scale: [marks[0] ?? 0, marks[marks.length - 1] ?? 1],
 		span: [from, to],
 		grouped: [stacked ? 0 : 1],
-		data: series.flatMap((_, si) => labels.map((_l, i) => at(si, i))),
+		data: series.flatMap((_, si) => labels.map((_l, i) => at(si, i) ?? 0)),
 	});
 	const shown = (si: number) => tween.shown[si] ?? 1;
 	const value = (si: number, i: number) => tween.data[si * labels.length + i] ?? 0;
@@ -170,15 +196,46 @@ export function XYChart({
 	const grouped = tween.grouped[0] ?? 0;
 
 	const markTexts = marks.map(fmt);
-	const left = Math.max(...markTexts.map(textWidth)) + 12 + (axisLabels?.y ? 20 : 0);
-	const bottom = 28 + (axisLabels?.x ? 20 : 0);
-	const plotW = Math.max(1, width - left - RIGHT);
-	const plotH = Math.max(1, height - TOP - bottom);
-	const slot = plotW / (b - a + 1);
-	const xAt = (i: number) => left + slot * (i - a + 0.5);
-	const yAt = (v: number) => TOP + (plotH * (hi - v)) / (hi - lo);
+	const markW = Math.max(0, ...markTexts.map(textWidth));
+	const wide = Math.max(0, ...labels.map(textWidth));
+	const count = b - a + 1;
+	// In horizontal, the names go in a column on the left, of 40 % at most
+	const rowH = givenHeight === undefined ? ROW : givenHeight / count;
+	const nameLines = labels.map((l) =>
+		horizontal ? wrapText(l, Math.floor((width * 0.4) / 7), rowH < 32 ? 1 : 2) : [l],
+	);
+	const left =
+		(horizontal ? Math.max(0, ...nameLines.flat().map(textWidth)) : markW) +
+		12 +
+		(axisLabels?.y ? 20 : 0);
+	const right = horizontal
+		? Math.max(RIGHT, textWidth(markTexts[markTexts.length - 1] ?? "") / 2 + 4)
+		: RIGHT;
+	const plotW = Math.max(1, width - left - right);
+	// Under vertical bars, two lines before leaving a name out
+	const column = plotW / count;
+	const split = !line && !horizontal && wide + 8 > column && column >= 40;
+	if (split)
+		for (const [i, l] of labels.entries()) nameLines[i] = wrapText(l, Math.floor((column - 4) / 6.5), 2);
+	const bottom = 28 + (axisLabels?.x ? 20 : 0) + (split && nameLines.some((l) => l[1]) ? LINE : 0);
+	const top = horizontal ? 4 : TOP;
+	const height = givenHeight ?? (horizontal ? top + ROW * Math.max(3, labels.length) + bottom : 240);
+	const plotH = Math.max(1, height - top - bottom);
+	// The drawing is worked out in vertical: `xAt` goes along the labels and `yAt` along the values. The horizontal one is
+	// the same, turned: a point (x, y) is seen in (width - y, x)
+	const [start, along] = horizontal ? [top, plotH] : [left, plotW];
+	const [ceiling, across] = horizontal ? [right, plotW] : [top, plotH];
+	const slot = along / count;
+	const xAt = (i: number) => start + slot * (i - a + 0.5);
+	const yAt = (v: number) => ceiling + (across * (hi - v)) / (hi - lo);
 	const zero = yAt(0);
-	const every = Math.max(1, Math.ceil((Math.max(0, ...labels.map(textWidth)) + 8) / slot));
+	// The last label moves to the left when it does not fit, and needs that space too
+	const push = Math.max(0, textWidth(labels[to] ?? "") / 2 - RIGHT - slot / 2);
+	const every = split ? 1 : Math.max(1, Math.ceil(horizontal ? 16 / slot : (wide + 8 + push) / slot));
+	// The numbers of a horizontal scale are skipped from the zero
+	const markEvery = horizontal
+		? Math.max(1, Math.ceil((markW + 8) / (plotW / Math.max(1, marks.length - 1))))
+		: 1;
 	const fade = (si: number) => (highlight !== null && highlight !== si ? 0.25 : 1);
 
 	const move = (next: number | null) => {
@@ -187,8 +244,10 @@ export function XYChart({
 	const positionOf = (e: PointerEvent) => {
 		const box = e.currentTarget.getBoundingClientRect();
 		// La caja puede estar encogida con `transform`: se mide en px del dibujo
-		const x = (e.clientX - box.left) * (box.width ? width / box.width : 1);
-		return clamp(Math.floor((x - left) / slot + a), from, to);
+		const x = horizontal
+			? (e.clientY - box.top) * (box.height ? height / box.height : 1)
+			: (e.clientX - box.left) * (box.width ? width / box.width : 1);
+		return clamp(Math.floor((x - start) / slot + a), from, to);
 	};
 	const pick = (i: number) =>
 		onSelection(
@@ -238,6 +297,7 @@ export function XYChart({
 		const next = {
 			ArrowLeft: current - 1,
 			ArrowRight: current + 1,
+			...(horizontal ? { ArrowUp: current - 1, ArrowDown: current + 1 } : undefined),
 			Home: from,
 			End: to,
 		}[e.key];
@@ -266,15 +326,20 @@ export function XYChart({
 
 	const mark = marker && last >= 0 ? clamp(marker.index, 0, last) : null;
 	const markSeries = marker ? clamp(marker.series ?? 0, 0, Math.max(0, series.length - 1)) : 0;
-	const markShown = mark !== null && mark >= from && mark <= to && (!line || !hidden.includes(markSeries));
 	const markValue =
 		mark === null
-			? 0
+			? null
 			: line
 				? at(markSeries, mark)
-				: stacked
+				: stacked || total(mark) === null
 					? total(mark)
-					: Math.max(0, ...visible.map((si) => at(si, mark)));
+					: Math.max(0, ...visible.map((si) => at(si, mark) ?? 0));
+	const markShown =
+		mark !== null &&
+		markValue !== null &&
+		mark >= from &&
+		mark <= to &&
+		(!line || !hidden.includes(markSeries));
 
 	const side = legendSide(legend, series.length);
 	const legendNode = side ? (
@@ -286,7 +351,7 @@ export function XYChart({
 			hidden={hidden}
 			onHighlight={setHighlight}
 			className={cx(
-				side === "right" && "flex-none",
+				side === "right" && "max-w-full flex-none",
 				// El mismo alto con y sin botones, para que la página no salte al activarse
 				interactive && "-ml-2 gap-0 [&>li]:min-h-9 [&>li]:px-2 pointer-coarse:[&>li]:min-h-11",
 			)}
@@ -297,7 +362,7 @@ export function XYChart({
 		const bw = Math.min(32, slot * 0.62);
 		const drawn = series.map((_, i) => i).filter((si) => shown(si) > 0.001);
 		return labels.map((_, i) => {
-			if (xAt(i) < left - slot || xAt(i) > width + slot) return null;
+			if (xAt(i) < start - slot || xAt(i) > start + along + slot + RIGHT) return null;
 			const x0 = xAt(i) - bw / 2;
 			const dim = selected.length && !selected.includes(i) ? 0.3 : 1;
 			const v = (si: number) => value(si, i) * shown(si);
@@ -354,6 +419,7 @@ export function XYChart({
 									)}
 									fill={colors[si]}
 									opacity={Math.min(dim, fade(si))}
+									className={FADE}
 								/>
 							);
 						})}
@@ -364,28 +430,46 @@ export function XYChart({
 	};
 
 	const lines = () => {
-		const dots = new Set([to, active, ...(range ?? []), markShown ? mark : null]);
+		const spots = [active, ...(range ?? []), markShown ? mark : null];
+		/** The last value in view, where the line ends. */
+		const endOf = (si: number) => {
+			for (let i = to; i >= from; i--) if (at(si, i) !== null) return i;
+			return null;
+		};
+		/** The positions with data, in stretches: the line stops where there is none. */
+		const stretches = (si: number) => {
+			const out: number[][] = [];
+			for (const i of labels.keys()) {
+				if (at(si, i) === null) continue;
+				const run = out[out.length - 1];
+				if (run && run[run.length - 1] === i - 1) run.push(i);
+				else out.push([i]);
+			}
+			return out;
+		};
+		const measured = range ?? held;
 		return (
 			<>
 				<clipPath id={`${id}c`}>
 					<rect x={left - 6} y={0} width={plotW + 12} height={height} />
 				</clipPath>
-				{range ? (
-					<g data-range="">
+				{live || range ? (
+					// It stays without being seen, to fade when the selection is taken away
+					<g data-range={range ? "" : undefined} className={FADE} opacity={range ? 1 : 0}>
 						<rect
-							x={xAt(range[0])}
+							x={xAt(measured[0])}
 							y={TOP}
-							width={xAt(range[1]) - xAt(range[0])}
+							width={xAt(measured[1]) - xAt(measured[0])}
 							height={plotH}
 							fill="var(--utility-brand-600)"
 							opacity={0.1}
 							clipPath={`url(#${id}c)`}
 						/>
-						{range
-							.filter((i) => i >= from && i <= to)
-							.map((i) => (
+						{measured.map((i, k) =>
+							i >= from && i <= to ? (
 								<line
-									key={i}
+									// biome-ignore lint/suspicious/noArrayIndexKey: the start and the end
+									key={k}
 									x1={xAt(i)}
 									x2={xAt(i)}
 									y1={TOP}
@@ -393,76 +477,144 @@ export function XYChart({
 									stroke="var(--utility-brand-600)"
 									strokeWidth={1.5}
 								/>
-							))}
+							) : null,
+						)}
 					</g>
 				) : null}
-				{active !== null ? (
+				{look.at !== null ? (
 					<line
-						data-guide=""
-						x1={xAt(active)}
-						x2={xAt(active)}
+						key={look.turn}
+						data-guide={look.on ? "" : undefined}
 						y1={TOP}
 						y2={TOP + plotH}
 						stroke="var(--text-tertiary)"
+						opacity={look.on ? 1 : 0}
+						className={GLIDE}
+						style={{ transform: `translateX(${xAt(look.at)}px)` }}
 					/>
 				) : null}
 				<g clipPath={`url(#${id}c)`}>
 					{series
-						.map((s, si) => {
-							const pts = s.data
-								.slice(0, labels.length)
-								.map((_, i) => `${xAt(i).toFixed(1)} ${yAt(value(si, i)).toFixed(1)}`);
-							if (!pts.length) return null;
-							const d = `M${pts.join("L")}`;
+						.map((_, si) => {
+							const runs = stretches(si).map((run) => ({
+								first: run[0] ?? 0,
+								end: run[run.length - 1] ?? 0,
+								d: `M${run.map((i) => `${xAt(i).toFixed(1)} ${yAt(value(si, i)).toFixed(1)}`).join("L")}`,
+							}));
+							if (!runs.length) return null;
 							return (
 								// biome-ignore lint/suspicious/noArrayIndexKey: el orden de las series es fijo
-								<g key={si} opacity={shown(si) * fade(si)}>
-									{si === 0 && area ? (
-										<>
-											<linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1">
-												<stop stopColor={colors[si]} stopOpacity={0.18} />
-												<stop offset="1" stopColor={colors[si]} stopOpacity={0} />
-											</linearGradient>
-											<path
-												data-area=""
-												d={`${d}L${xAt(pts.length - 1)} ${zero}L${xAt(0)} ${zero}Z`}
-												fill={`url(#${id}g)`}
-											/>
-										</>
-									) : null}
-									<path
-										d={d}
-										fill="none"
-										stroke={colors[si]}
-										strokeWidth={2}
-										strokeLinejoin="round"
-										strokeLinecap="round"
-									/>
+								<g key={si} opacity={shown(si)}>
+									<g className={FADE} opacity={fade(si)}>
+										{si === 0 && area ? (
+											<>
+												<linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1">
+													<stop stopColor={colors[si]} stopOpacity={0.18} />
+													<stop offset="1" stopColor={colors[si]} stopOpacity={0} />
+												</linearGradient>
+												<path
+													data-area=""
+													d={runs
+														.map(
+															(r) =>
+																`${r.d}L${xAt(r.end)} ${zero}L${xAt(r.first)} ${zero}Z`,
+														)
+														.join("")}
+													fill={`url(#${id}g)`}
+												/>
+											</>
+										) : null}
+										<path
+											d={runs.map((r) => r.d).join("")}
+											fill="none"
+											stroke={colors[si]}
+											strokeWidth={2}
+											strokeLinejoin="round"
+											strokeLinecap="round"
+										/>
+										{/* A value between two gaps has no line: a point */}
+										{runs.map((r) =>
+											r.first === r.end ? (
+												<circle
+													key={r.first}
+													data-alone=""
+													cx={xAt(r.first)}
+													cy={yAt(value(si, r.first))}
+													r={3}
+													fill={colors[si]}
+												/>
+											) : null,
+										)}
+									</g>
 								</g>
 							);
 						})
 						// La primera serie, encima de las demás
 						.reverse()}
 				</g>
-				{[...dots].map((i) =>
-					i === null || i < from || i > to || last < 0
-						? null
-						: visible.map((si) =>
-								i < (series[si]?.data.length ?? 0) ? (
-									<circle
-										key={`${i}-${si}`}
-										cx={xAt(i)}
-										cy={yAt(value(si, i))}
-										r={4.5}
-										fill={colors[si]}
-										stroke="var(--bg-primary)"
-										strokeWidth={2}
-										opacity={fade(si)}
-									/>
-								) : null,
-							),
+				{visible.map((si) =>
+					[...new Set([endOf(si), ...spots])].map((i) =>
+						i === null || i < from || i > to || at(si, i) === null ? null : (
+							<circle
+								key={`${i}-${si}`}
+								cx={xAt(i)}
+								cy={yAt(value(si, i))}
+								r={4.5}
+								fill={colors[si]}
+								stroke="var(--bg-primary)"
+								strokeWidth={2}
+								opacity={fade(si)}
+								className={FADE}
+							/>
+						),
+					),
 				)}
 			</>
+		);
+	};
+
+	const guide =
+		!line && look.at !== null ? (
+			<rect
+				key={look.turn}
+				data-guide={look.on ? "" : undefined}
+				opacity={look.on ? 1 : 0}
+				className={GLIDE}
+				style={{ transform: `translateX(${xAt(look.at) - slot / 2}px)` }}
+				y={ceiling}
+				width={slot}
+				height={across}
+				rx={4}
+				fill="var(--bg-tertiary)"
+			/>
+		) : null;
+	const turn = horizontal ? `translate(${width} 0) rotate(90)` : undefined;
+	const zeroMark = marks.indexOf(0);
+	const nameText = (i: number, lines: string[]) => {
+		const strong =
+			i === active || chosen.includes(i) ? { fill: "var(--text-primary)", fontWeight: 600 } : undefined;
+		const [text = "", second] = lines;
+		let x = horizontal ? left - 12 : xAt(i);
+		let y = height - bottom + 22;
+		let anchor: "start" | "middle" | "end" = horizontal ? "end" : "middle";
+		if (horizontal) y = xAt(i) + 4 - (second ? LINE / 2 : 0);
+		else if (split) y = height - bottom + 18;
+		// The first and the last do not go out of the drawing
+		else if (x + textWidth(text) / 2 > width) [x, anchor] = [width, "end"];
+		else if (x < textWidth(text) / 2) [x, anchor] = [0, "start"];
+		return (
+			<text key={i} data-label="" x={x} y={y} textAnchor={anchor} {...TICK} {...strong}>
+				{second ? (
+					<>
+						<tspan x={x}>{text}</tspan>
+						<tspan x={x} dy={LINE}>
+							{second}
+						</tspan>
+					</>
+				) : (
+					text
+				)}
+			</text>
 		);
 	};
 
@@ -474,21 +626,30 @@ export function XYChart({
 			aria-label={live ? undefined : name}
 			aria-hidden={live || undefined}
 		>
-			{!line && active !== null ? (
-				<rect
-					data-guide=""
-					x={xAt(active) - slot / 2}
-					y={TOP}
-					width={slot}
-					height={plotH}
-					rx={4}
-					fill="var(--bg-tertiary)"
-				/>
-			) : null}
+			{horizontal ? <g transform={turn}>{guide}</g> : guide}
 			{marks.map((v, i) => {
 				const y = yAt(v);
 				// Mientras cambia la escala, las marcas nuevas pueden caer fuera del dibujo
-				if (y < TOP - 1 || y > TOP + plotH + 1) return null;
+				if (y < ceiling - 1 || y > ceiling + across + 1) return null;
+				if (horizontal)
+					return (
+						<g key={v}>
+							<line
+								x1={width - y}
+								x2={width - y}
+								y1={top}
+								y2={top + plotH}
+								stroke={
+									v === 0 && lo < 0 ? "var(--border-primary)" : "var(--border-secondary)"
+								}
+							/>
+							{(i - zeroMark) % markEvery === 0 ? (
+								<text x={width - y} y={height - bottom + 20} textAnchor="middle" {...TICK}>
+									{markTexts[i]}
+								</text>
+							) : null}
+						</g>
+					);
 				return (
 					<g key={v}>
 						<line
@@ -504,26 +665,12 @@ export function XYChart({
 					</g>
 				);
 			})}
-			{labels.map((l, i) =>
-				i >= from && i <= to && (to - i) % every === 0 ? (
-					<text
-						// biome-ignore lint/suspicious/noArrayIndexKey: las etiquetas del eje pueden repetirse
-						key={i}
-						x={xAt(i)}
-						y={height - bottom + 22}
-						textAnchor="middle"
-						{...TICK}
-						{...(i === active || chosen.includes(i)
-							? { fill: "var(--text-primary)", fontWeight: 600 }
-							: undefined)}
-					>
-						{l}
-					</text>
-				) : null,
+			{nameLines.map((lines, i) =>
+				i >= from && i <= to && (horizontal ? i : to - i) % every === 0 ? nameText(i, lines) : null,
 			)}
 			{axisLabels?.y ? (
 				<text
-					transform={`translate(12 ${TOP + plotH / 2}) rotate(-90)`}
+					transform={`translate(12 ${top + plotH / 2}) rotate(-90)`}
 					textAnchor="middle"
 					{...TITLE}
 				>
@@ -535,11 +682,11 @@ export function XYChart({
 					{axisLabels.x}
 				</text>
 			) : null}
-			{line ? lines() : bars()}
-			{markShown && mark !== null ? (
+			{line ? lines() : horizontal ? <g transform={turn}>{bars()}</g> : bars()}
+			{markShown && mark !== null && !horizontal ? (
 				<MarkerLine
 					x={xAt(mark)}
-					top={yAt(markValue)}
+					top={yAt(markValue ?? 0)}
 					bottom={zero}
 					type={marker?.type ?? "line"}
 					color={colors[markSeries] ?? "currentColor"}
@@ -548,6 +695,7 @@ export function XYChart({
 		</svg>
 	);
 
+	const apart = !line && !stacked && visible.length > 1;
 	const summary = (): ReactNode => {
 		const strong = (text: string) => <strong className="font-semibold text-primary">{text}</strong>;
 		const button = (text: string, onClick: () => void) => (
@@ -562,17 +710,25 @@ export function XYChart({
 				{text}
 			</Button>
 		);
+		const sign = (v: number) => (v > 0 ? "+" : v < 0 ? "-" : "");
 		const zoomOut = zoomed ? button(m.chart.zoomOut, () => setZoom(null)) : null;
 		if (range) {
 			const [start, end] = range;
-			const sign = (v: number) => (v > 0 ? "+" : v < 0 ? "-" : "");
 			return (
 				<>
 					<span>
 						{m.chart.range(labels[start] ?? "", labels[end] ?? "")}:{" "}
 						{visible.map((si, k) => {
 							const first = at(si, start);
-							const diff = at(si, end) - first;
+							const second = at(si, end);
+							if (first === null || second === null)
+								return (
+									<span key={si}>
+										{k ? ", " : ""}
+										{names[si]} {strong(m.chart.noData)}
+									</span>
+								);
+							const diff = second - first;
 							// Desde cero no hay porcentaje que valga
 							const ratio = first
 								? ` (${sign(diff)}${chartPercent(Math.abs(diff / first), m.locale)})`
@@ -598,22 +754,50 @@ export function XYChart({
 		if (line) return zoomOut ?? <span>{m.chart.measureHint}</span>;
 		const [first] = chosen;
 		if (first === undefined) return <span>{m.chart.selectHint}</span>;
-		const sum = chosen.reduce((s, i) => s + total(i), 0);
+		const one = chosen.length === 1;
+		const title = one ? (labels[first] ?? "") : m.chart.selectedBars(chosen.length);
 		const previous = labels[first - 1];
-		const diff = first > 0 ? total(first) - total(first - 1) : 0;
+		const away = button(m.chart.clearSelection, clear);
+		// Side by side, the series are compared: adding income and expenses says nothing
+		if (apart)
+			return (
+				<>
+					<span>
+						{one && previous !== undefined ? m.chart.versus(title, previous) : title}:{" "}
+						{visible.map((si, k) => {
+							const sum = add(chosen.map((i) => at(si, i)));
+							const before = one ? at(si, first - 1) : null;
+							const diff = sum === null || before === null ? null : sum - before;
+							return (
+								<span key={si}>
+									{k ? ", " : ""}
+									{names[si]} {strong(write(sum))}
+									{diff === null ? "" : ` (${sign(diff)}${fmt(Math.abs(diff))})`}
+								</span>
+							);
+						})}
+					</span>
+					{away}
+				</>
+			);
+		const totals = chosen.map(total);
+		const sum = add(totals);
+		const before = one && first > 0 ? total(first - 1) : null;
+		const diff = sum === null || before === null ? null : sum - before;
+		const mean = sum === null ? null : sum / totals.filter((v) => v !== null).length;
 		return (
 			<>
 				<span>
-					{strong(
-						`${chosen.length === 1 ? labels[first] : m.chart.selectedBars(chosen.length)}: ${fmt(sum)}`,
-					)}
-					{chosen.length > 1
-						? `. ${m.chart.mean(fmt(Math.round((sum / chosen.length) * 100) / 100))}`
-						: previous === undefined
+					{strong(`${title}: ${write(sum)}`)}
+					{one
+						? diff === null || previous === undefined
 							? null
-							: `. ${diff === 0 ? m.chart.sameAs(previous) : (diff > 0 ? m.chart.moreThan : m.chart.lessThan)(fmt(Math.abs(diff)), previous)}`}
+							: `. ${diff === 0 ? m.chart.sameAs(previous) : (diff > 0 ? m.chart.moreThan : m.chart.lessThan)(fmt(Math.abs(diff)), previous)}`
+						: mean === null
+							? null
+							: `. ${m.chart.mean(fmt(Math.round(mean * 100) / 100))}`}
 				</span>
-				{button(m.chart.clearSelection, clear)}
+				{away}
 			</>
 		);
 	};
@@ -621,33 +805,45 @@ export function XYChart({
 	const drawing = (
 		<>
 			{svg}
-			{live && active !== null && !(drag && drag.from !== drag.to) ? (
+			{tip.at !== null ? (
 				<ChartTip
-					title={labels[active] ?? ""}
+					key={tip.turn}
+					shown={tip.on}
+					title={labels[tip.at] ?? ""}
 					rows={visible.map((si) => ({
 						color: colors[si] ?? "",
-						value: fmt(at(si, active)),
+						value: write(at(si, tipAt)),
 						name: series[si]?.name,
 					}))}
 					total={
-						!line && stacked && visible.length > 1
-							? { name: m.chart.total, value: fmt(total(active)) }
+						!line && stacked && visible.length > 1 && total(tipAt) !== null
+							? { name: m.chart.total, value: write(total(tipAt)) }
 							: undefined
 					}
-					x={xAt(active)}
 					width={width}
+					{...(horizontal
+						? // Under its row, or above when it does not fit
+							{
+								x: width - zero,
+								y: xAt(tipAt) + slot / 2,
+								above: xAt(tipAt) - slot / 2,
+								height,
+							}
+						: { x: xAt(tipAt) })}
 				/>
-			) : marker && markShown && mark !== null ? (
+			) : null}
+			{!tip.on && marker && markShown && mark !== null && markValue !== null ? (
 				<MarkerOverlay
 					at={marker}
-					x={xAt(mark)}
-					y={yAt(markValue)}
+					x={horizontal ? width - yAt(markValue) : xAt(mark)}
+					y={horizontal ? xAt(mark) : yAt(markValue)}
 					width={width}
 					height={height}
 					value={fmt(markValue)}
 					label={labels[mark]}
 				/>
 			) : null}
+			{isEmpty ? <NoData>{empty ?? m.chart.noData}</NoData> : null}
 		</>
 	);
 
@@ -655,12 +851,13 @@ export function XYChart({
 		<figure
 			className={cx(
 				"m-0 flex font-body",
-				side === "right" ? "flex-row items-start gap-6" : "flex-col gap-3",
+				// On the right, the legend goes below by itself when there are no 320 px left for the drawing
+				side === "right" ? "flex-row flex-wrap items-start gap-x-6 gap-y-3" : "flex-col gap-3",
 				className,
 			)}
 		>
 			{side === "top" ? legendNode : null}
-			<div className={cx("@container min-w-0", side === "right" ? "flex-1" : "w-full")}>
+			<div className={cx("@container min-w-0", side === "right" ? "flex-[1_1_320px]" : "w-full")}>
 				{live ? (
 					<div
 						ref={plotRef}
@@ -701,7 +898,7 @@ export function XYChart({
 							"mt-2 flex flex-wrap content-start items-center gap-x-3 gap-y-2 text-sm text-tertiary",
 							// Lo que ocupa el resumen con dos series: al seleccionar, la página no salta
 							// shortcut: con más series y poco ancho crece una línea, medirlo si molesta
-							line ? "min-h-21 @lg:min-h-16 @3xl:min-h-11" : "min-h-16 @md:min-h-11",
+							line || apart ? "min-h-21 @lg:min-h-16 @3xl:min-h-11" : "min-h-16 @md:min-h-11",
 						)}
 						aria-live="polite"
 					>
@@ -712,15 +909,15 @@ export function XYChart({
 					<span className="sr-only" aria-live="polite">
 						{active === null
 							? ""
-							: `${labels[active]}: ${visible.map((si) => `${names[si]} ${fmt(at(si, active))}`).join(", ")}`}
+							: `${labels[active]}: ${visible.map((si) => `${names[si]} ${write(at(si, active))}`).join(", ")}`}
 					</span>
 				) : null}
 				<ChartTable
 					caption={name}
-					columns={[axisLabels?.x ?? m.chart.axis, ...names]}
+					columns={[(horizontal ? axisLabels?.y : axisLabels?.x) ?? m.chart.axis, ...names]}
 					rows={labels.map((label, i) => ({
 						label,
-						values: series.map((_, si) => fmt(at(si, i))),
+						values: series.map((_, si) => write(at(si, i))),
 					}))}
 				/>
 			</div>

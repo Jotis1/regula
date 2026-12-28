@@ -22,6 +22,11 @@ const BARRAS = [
 	{ name: "Ocio", data: [120, 240, 180, 90, 140, 110, 220, 260, 150, 190, 170, 210] },
 	{ name: "Transporte", data: [60, 80, 70, 90, 75, 60, 120, 140, 90, 85, 70, 95] },
 ];
+const ZONAS = ["Terraza en fin de semana", "Sala interior", "Barra", "Reservado para grupos", "Para llevar"];
+const RESERVAS = [
+	{ name: "Confirmadas", data: [320, 410, 90, 145, 230] },
+	{ name: "Canceladas", data: [40, 32, 12, 8, 26] },
+];
 const EJES = { x: "Mes", y: "Gasto (€)" };
 const EUR = { style: "currency", currency: "EUR" } as const;
 
@@ -98,25 +103,48 @@ export function BarChartExample() {
 				axisLabels={EJES}
 				aria-label="Gastos por tipo, leyenda y títulos"
 			/>
+			<BarChart
+				orientation="horizontal"
+				labels={ZONAS}
+				series={RESERVAS}
+				aria-label="Reservas por zona, en horizontal"
+			/>
 		</div>
 	);
 }
 
 export function PieChartExample() {
 	return (
-		<PieChart
-			size={200}
-			center="1.284 €"
-			format={EUR}
-			aria-label="Gasto de octubre por categoría"
-			data={[
-				{ name: "Hogar", value: 700 },
-				{ name: "Ocio", value: 210 },
-				{ name: "Transporte", value: 95 },
-				{ name: "Suscripciones", value: 62 },
-				{ name: "Otros", value: 217 },
-			]}
-		/>
+		<div className="flex flex-col gap-8">
+			<PieChart
+				size={200}
+				center="1.284 €"
+				format={EUR}
+				aria-label="Gasto de octubre por categoría"
+				data={[
+					{ name: "Hogar", value: 700 },
+					{ name: "Ocio", value: 210 },
+					{ name: "Transporte", value: 95 },
+					{ name: "Suscripciones", value: 62 },
+					{ name: "Otros", value: 217 },
+				]}
+			/>
+			<PieChart
+				center="196"
+				aria-label="Reservas por zona, con «Otros»"
+				data={[
+					{ name: "Terraza", value: 40 },
+					{ name: "Sala interior", value: 36 },
+					{ name: "Barra", value: 32 },
+					{ name: "Reservado", value: 28 },
+					{ name: "Eventos", value: 24 },
+					{ name: "Para llevar", value: 14 },
+					{ name: "A domicilio", value: 10 },
+					{ name: "Cumpleaños", value: 7 },
+					{ name: "Empresas", value: 5 },
+				]}
+			/>
+		</div>
 	);
 }
 

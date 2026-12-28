@@ -1,15 +1,16 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import {
 	type ChartFormat,
 	chartFormatter,
 	chartPercent,
 	decimals,
 	numberAt,
+	ownColor,
 	seriesColor,
 } from "../internal/chart.js";
-import { RoundChart } from "../internal/round-chart.js";
+import { FitText, RoundChart, type RoundPart } from "../internal/round-chart.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { useTween } from "../internal/use-tween.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -24,9 +25,12 @@ export interface PieChartSlice {
 }
 
 export interface PieChartProps {
-	/** Cinco porciones como mucho: agrupa el resto en "Otros". */
+	/**
+	 * The slices, in order. With more than six, the five largest are shown and the rest go together in «Otros», which
+	 * opens when pressed. It does not happen when all the rest have their own `color`.
+	 */
 	data: PieChartSlice[];
-	/** Lado en px. @default 200 */
+	/** Side in px. In a narrower place it shrinks. @default 200 */
 	size?: number;
 	/**
 	 * Hueco del dónut, de 0 (tarta) a 0,9. Desde 0,5 cabe en él el dato de la porción que se mira; con menos, sale en una
@@ -36,6 +40,8 @@ export interface PieChartProps {
 	hole?: number;
 	/** Texto en el hueco cuando no se mira ninguna porción, como el total. */
 	center?: ReactNode;
+	/** What is shown without data, instead of «Sin datos». */
+	empty?: ReactNode;
 	/** Cómo se escriben los valores: opciones de `Intl.NumberFormat` (desde el servidor o en una isla) o una función. */
 	format?: ChartFormat;
 	/**
@@ -61,6 +67,50 @@ export interface PieChartProps {
 }
 
 const TURN = 2 * Math.PI;
+/** Space on each side of a slice, in radians. */
+const GAP = 0.01;
+/** The sixth colour, for «Otros» or for the smallest of six. */
+const GREY = "var(--utility-neutral-500)";
+/** The five colours of the palette and the grey. */
+const MOST = 6;
+
+/** What is seen each time that «Otros» is opened: the slices with a colour, and the ones that go together. */
+interface Level {
+	/** The slices with their own place in the ring, by their position in `data`. */
+	kept: number[];
+	/** The ones that go together in «Otros»; empty when all fit. */
+	rest: number[];
+}
+
+function levelsOf(data: PieChartSlice[], sizes: number[]): Level[] {
+	const levels: Level[] = [];
+	let pool = data.map((_, i) => i);
+	for (;;) {
+		const largest = [...pool]
+			.sort((a, b) => (sizes[b] ?? 0) - (sizes[a] ?? 0) || a - b)
+			.slice(0, pool.length > MOST ? MOST - 1 : MOST);
+		const rest = pool.filter((i) => !largest.includes(i));
+		if (rest.every((i) => ownColor(data[i]?.color))) {
+			levels.push({ kept: pool, rest: [] });
+			return levels;
+		}
+		levels.push({ kept: pool.filter((i) => largest.includes(i)), rest });
+		pool = rest;
+	}
+}
+
+/** The colour of each slice of a level: its own, or one of the palette that no other has. */
+function colorsOf(data: PieChartSlice[], sizes: number[], kept: number[]): string[] {
+	const color = (i: number) => data[i]?.color;
+	if (kept.length < MOST) return kept.map((i, k) => seriesColor(k, color(i)));
+	const plain = kept.filter((i) => !ownColor(color(i)));
+	const grey =
+		plain.length < MOST
+			? undefined
+			: plain.reduce((a, b) => ((sizes[b] ?? 0) <= (sizes[a] ?? 0) ? b : a));
+	const palette = plain.filter((i) => i !== grey);
+	return kept.map((i) => (i === grey ? GREY : seriesColor(palette.indexOf(i), color(i))));
+}
 
 /** Gráfica circular o de dónut para el reparto de un total. Cada porción se mira al pasar y se fija al pulsar. */
 export function PieChart({
@@ -68,6 +118,7 @@ export function PieChart({
 	size = 200,
 	hole = 0.6,
 	center,
+	empty,
 	format,
 	legend = true,
 	selected,
@@ -81,19 +132,81 @@ export function PieChart({
 	const [chosen, setChosen] = useControllable(selected, defaultSelected, onSelect);
 	const fmt = chartFormatter(format, m.locale);
 	const goal = data.map((d) => Math.max(0, numberAt([d.value], 0)));
-	const { values } = useTween({ values: goal });
+	const isEmpty = !goal.some((v) => v > 0);
+
+	const levels = levelsOf(data, goal);
+	const levelAt: number[] = [];
+	const colorAt: string[] = [];
+	levels.forEach(({ kept }, l) => {
+		const colors = colorsOf(data, goal, kept);
+		kept.forEach((i, k) => {
+			levelAt[i] = l;
+			colorAt[i] = colors[k] ?? GREY;
+		});
+	});
+	// What the app selects is always in view: inside «Otros», the chart comes open
+	const home = chosen === null ? undefined : levelAt[chosen];
+	const [opened, setOpened] = useState(home ?? 0);
+	const [seen, setSeen] = useState(chosen);
+	if (chosen !== seen) {
+		setSeen(chosen);
+		if (home !== undefined) setOpened(home);
+	}
+	const depth = interactive ? Math.min(opened, levels.length - 1) : 0;
+	const { kept, rest: grouped } = levels[depth] as Level;
+
+	const { values, on, apart } = useTween({
+		values: goal,
+		// Opening moves these two: how much of each slice is in view, and how much it is on its own
+		on: goal.map((_, i) => ((levelAt[i] ?? 0) >= depth ? 1 : 0)),
+		apart: goal.map((_, i) => ((levelAt[i] ?? 0) <= depth ? 1 : 0)),
+	});
 	const total = values.reduce((sum, v) => sum + v, 0);
 	const r = size / 2;
 	const inner = r * hole;
+	/** How wide the centre is, as a fraction of the side. Without a hole, the text goes on the slices. */
+	const room = hole ? hole * 0.85 : 1;
 	// Mientras se anima, los números no enseñan más decimales que los datos
 	const precision = Math.min(6, Math.max(0, ...goal.map(decimals)));
 	const share = (v: number) => (total ? v / total : 0);
 
-	const starts: number[] = [];
-	values.reduce((sum, v) => {
-		starts.push(sum);
-		return sum + TURN * share(v);
-	}, 0);
+	/** The part of the list where a slice is, or -1 if it is not in view. */
+	const partOf = (i: number) => ((levelAt[i] ?? 0) > depth ? kept.length : kept.indexOf(i));
+	// The arcs to draw, one after another. The slices of a closed «Otros» are a single one
+	const arcs: { i: number; start: number; step: number; apart: number }[] = [];
+	const order = levels.flatMap((l) => l.kept);
+	const weight = (i: number) => (values[i] ?? 0) * (on[i] ?? 1);
+	const all = order.reduce((sum, i) => sum + weight(i), 0) || 1;
+	let turned = 0;
+	for (const i of order) {
+		const step = (TURN * weight(i)) / all;
+		const own = apart[i] ?? 1;
+		const last = arcs[arcs.length - 1];
+		if (last && own < 0.001 && last.apart < 0.001) last.step += step;
+		else arcs.push({ i, start: turned, step, apart: own });
+		turned += step;
+	}
+	const written = (v: number) => fmt(Number(v.toFixed(precision)));
+	const parts: RoundPart[] = kept.map((i) => ({
+		name: data[i]?.name ?? "",
+		color: colorAt[i] ?? GREY,
+		value: written(values[i] ?? 0),
+		percent: chartPercent(share(values[i] ?? 0), m.locale),
+	}));
+	if (grouped.length) {
+		const sum = levels
+			.slice(depth + 1)
+			.flatMap((l) => l.kept)
+			.reduce((s, i) => s + (values[i] ?? 0), 0);
+		parts.push({
+			name: m.chart.others,
+			color: GREY,
+			value: written(sum),
+			percent: chartPercent(share(sum), m.locale),
+			opens: true,
+		});
+	}
+
 	const point = (radius: number, angle: number) =>
 		`${r + radius * Math.sin(angle)} ${r - radius * Math.cos(angle)}`;
 	const slice = (a: number, b: number, outer: number) => {
@@ -108,94 +221,125 @@ export function PieChart({
 		<RoundChart
 			name={rest["aria-label"] ?? m.chart.pie}
 			size={size}
-			parts={data.map((d, i) => ({
-				name: d.name,
-				color: seriesColor(i, d.color),
-				value: fmt(Number((values[i] ?? 0).toFixed(precision))),
-				percent: chartPercent(share(values[i] ?? 0), m.locale),
-			}))}
+			parts={parts}
 			columns={[]}
-			cells={goal.map(fmt)}
+			rows={data.map((d, i) => ({ label: d.name, value: fmt(goal[i] ?? 0) }))}
+			listRows={
+				levels.length > 1
+					? Math.max(...levels.map((l, k) => l.kept.length + (l.rest.length ? 1 : 0) + (k ? 1 : 0)))
+					: undefined
+			}
 			legend={legend ? "right" : false}
 			interactive={interactive}
-			selected={chosen}
-			onSelect={setChosen}
+			selected={chosen === null || levelAt[chosen] === undefined ? null : partOf(chosen)}
+			onSelect={(part) => setChosen(part === null ? null : (kept[part] ?? null))}
+			onOpen={() => setOpened(depth + 1)}
+			onBack={depth ? () => setOpened(depth - 1) : undefined}
+			empty={isEmpty ? (empty ?? m.chart.noData) : undefined}
 			partAt={(x, y) => {
 				const distance = Math.hypot(x, y);
 				if (distance < inner || distance > r * 1.04) return -1;
 				const angle = (Math.atan2(x, -y) + TURN) % TURN;
-				return values.findIndex((v, i) => {
-					const start = starts[i] ?? 0;
-					return v > 0 && angle >= start && angle < start + TURN * share(v);
-				});
+				const arc = arcs.find((a) => angle >= a.start && angle < a.start + a.step);
+				return arc ? partOf(arc.i) : -1;
 			}}
 			tipAt={
 				hole >= 0.5
 					? undefined
-					: (i) => {
-							const angle = (starts[i] ?? 0) + Math.PI * share(values[i] ?? 0);
+					: (part) => {
+							const own = arcs.filter((a) => partOf(a.i) === part);
+							const step = own.reduce((sum, a) => sum + a.step, 0);
+							const angle = (own[0]?.start ?? 0) + step / 2;
 							return { x: r + r * 0.6 * Math.sin(angle), y: r - r * 0.6 * Math.cos(angle) };
 						}
 			}
 			center={
 				center ? (
-					<span
-						className="font-display font-semibold text-primary"
-						style={{ fontSize: size * 0.12 }}
-					>
+					<FitText base={0.12} room={room} className="font-display font-semibold text-primary">
 						{center}
-					</span>
+					</FitText>
 				) : null
 			}
 			detail={(p) => (
-				<span className="flex flex-col text-tertiary" style={{ maxWidth: inner * 1.7 }}>
-					<span className="truncate text-xs">{p.name}</span>
-					<span
-						className="truncate font-display font-semibold text-primary tabular-nums"
-						style={{ fontSize: size * 0.12, lineHeight: 1.2 }}
+				<span
+					className="flex flex-col items-center text-tertiary"
+					style={{ maxWidth: `${room * 100}cqw` }}
+				>
+					<span className="line-clamp-2 text-xs wrap-anywhere">{p.name}</span>
+					<FitText
+						base={0.12}
+						room={room}
+						className="font-display leading-[1.2] font-semibold text-primary tabular-nums"
 					>
-						{p.value}
-					</span>
+						{p.value ?? p.percent}
+					</FitText>
 					<span className="text-xs tabular-nums">{p.percent}</span>
 				</span>
 			)}
 			className={className}
 		>
 			{(active) =>
-				data.map((d, i) => {
-					const v = values[i] ?? 0;
-					if (!v) return null;
-					const step = TURN * share(v);
-					const color = seriesColor(i, d.color);
-					const opacity = active === null || active === i ? 1 : 0.3;
-					// Un arco no puede dar la vuelta entera: una sola porción es un anillo
-					if (step >= TURN - 1e-6)
+				isEmpty ? (
+					<circle
+						data-empty=""
+						cx={r}
+						cy={r}
+						r={(r + inner) / 2}
+						fill="none"
+						stroke="var(--border-secondary)"
+						strokeWidth={r - inner}
+					/>
+				) : (
+					arcs.map((arc, k) => {
+						if (!arc.step) return null;
+						const color =
+							arc.apart > 0.999
+								? colorAt[arc.i]
+								: arc.apart < 0.001
+									? GREY
+									: `color-mix(in srgb, ${colorAt[arc.i]} ${Math.round(arc.apart * 100)}%, ${GREY})`;
+						const looked = active !== null && partOf(arc.i) === active;
+						const shared = {
+							className:
+								"transition-[opacity,transform] duration-260 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none",
+							opacity: active === null || looked ? 1 : 0.3,
+							style: {
+								transform: looked ? "scale(1.04)" : undefined,
+								transformOrigin: `${r}px ${r}px`,
+							},
+						};
+						// Un arco no puede dar la vuelta entera: una sola porción es un anillo
+						if (arc.step >= TURN - 1e-6)
+							return (
+								<circle
+									key={arc.i}
+									cx={r}
+									cy={r}
+									r={(r + inner) / 2}
+									fill="none"
+									stroke={color}
+									strokeWidth={r - inner}
+									{...shared}
+								/>
+							);
+						// Between two slices that are coming apart, the space grows with them
+						const between = (other?: (typeof arcs)[number]) =>
+							other && other.apart < 1 && arc.apart < 1
+								? GAP * Math.max(other.apart, arc.apart)
+								: GAP;
+						// En las diminutas, el hueco se queda en la mitad de su ancho
+						const before = Math.min(between(arcs[k - 1]), arc.step / 4);
+						const after = Math.min(between(arcs[k + 1]), arc.step / 4);
 						return (
-							<circle
-								// biome-ignore lint/suspicious/noArrayIndexKey: los nombres pueden repetirse; el orden es fijo
-								key={i}
-								cx={r}
-								cy={r}
-								r={(r + inner) / 2}
-								fill="none"
-								stroke={color}
-								strokeWidth={r - inner}
-								opacity={opacity}
+							<path
+								key={arc.i}
+								d={slice(arc.start + before, arc.start + arc.step - after, r)}
+								fill={color}
+								{...shared}
 							/>
 						);
-					// Un hueco de 0,02 rad entre porciones, que en las diminutas se queda en la mitad de su ancho
-					const gap = Math.min(0.01, step / 4);
-					const start = starts[i] ?? 0;
-					return (
-						<path
-							// biome-ignore lint/suspicious/noArrayIndexKey: los nombres pueden repetirse; el orden es fijo
-							key={i}
-							d={slice(start + gap, start + step - gap, active === i ? r * 1.04 : r)}
-							fill={color}
-							opacity={opacity}
-						/>
-					);
-				})
+					})
+				)
 			}
 		</RoundChart>
 	);

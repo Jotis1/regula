@@ -27,7 +27,8 @@ function isCode(node: ts.Node): boolean {
 	for (let n: ts.Node | undefined = node; n; n = n.parent) {
 		if (ts.isImportDeclaration(n) || ts.isExportDeclaration(n) || ts.isTypeNode(n)) return true;
 		if (ts.isJsxAttribute(n) && MARKUP.test(n.name.getText())) return true;
-		if (ts.isCallExpression(n) && /^(cx|console\.\w+)$/.test(n.expression.getText())) return true;
+		if (ts.isCallExpression(n) && /^(cx|console\.\w+|warn(Extra|Series))$/.test(n.expression.getText()))
+			return true;
 		if (ts.isNewExpression(n) && n.expression.getText() === "Error") return true;
 	}
 	return false;
