@@ -231,7 +231,14 @@ export const contenidoYMedios: Record<string, Start> = {
 		],
 	},
 	VideoPlayer: {
-		props: { duration: 125, poster: "Una foto" },
+		props: { src: "Un vídeo", poster: "Una foto", duration: 125 },
+		rules: [
+			{
+				when: { src: "Un vídeo" },
+				disable: ["duration"],
+				reason: "La dice el propio vídeo. Solo cuenta sin src.",
+			},
+		],
 		tweaks: { duration: { kind: "number", min: 5, step: 5 } },
 	},
 	Carousel: {

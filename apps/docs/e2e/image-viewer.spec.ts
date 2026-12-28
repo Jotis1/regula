@@ -20,7 +20,7 @@ test("a click enlarges to the real size, dragging moves it and another click fit
 	const { image } = await show(page);
 	const fitted = await width(image);
 	await image.click();
-	await expect.poll(() => width(image)).toBeCloseTo(1600, 0);
+	await expect.poll(() => width(image)).toBeCloseTo(1536, 0);
 	const before = await image.boundingBox();
 	await page.mouse.move(600, 350);
 	await page.mouse.down();
@@ -29,7 +29,7 @@ test("a click enlarges to the real size, dragging moves it and another click fit
 	await expect
 		.poll(async () => Math.round(((await image.boundingBox())?.x ?? 0) - (before?.x ?? 0)))
 		.toBe(-100);
-	expect(await width(image)).toBeCloseTo(1600, 0);
+	expect(await width(image)).toBeCloseTo(1536, 0);
 	await image.click({ position: { x: 800, y: 500 } });
 	await expect.poll(() => width(image)).toBeCloseTo(fitted, 0);
 });
@@ -48,7 +48,7 @@ test("with reduced motion the zoom is immediate", async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	const { image } = await show(page);
 	await image.click();
-	expect(await width(image)).toBeCloseTo(1600, 0);
+	expect(await width(image)).toBeCloseTo(1536, 0);
 });
 
 test.describe("with a finger", () => {

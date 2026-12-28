@@ -20,7 +20,7 @@ export const tweaks: Record<string, Tweak> = {
 					"[",
 					'\t<img key="puerto" src="/fotos/puerto.jpg" alt="El puerto al amanecer" className="block h-56 w-full object-cover" />,',
 					'\t<img key="sierra" src="/fotos/sierra.jpg" alt="La sierra por la tarde" className="block h-56 w-full object-cover" />,',
-					'\t<img key="costa" src="/fotos/costa.jpg" alt="La costa de noche" className="block h-56 w-full object-cover" />,',
+					'\t<img key="cuaderno" src="/fotos/cuaderno.jpg" alt="Un cuaderno y un café junto a la ventana" className="block h-56 w-full object-cover" />,',
 					"]",
 				].join("\n"),
 			},
