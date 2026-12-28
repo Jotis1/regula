@@ -1,6 +1,7 @@
 // Emotes in a chat text (design D6 of redesign-stream): the app brings the list, and nothing here asks a server for it.
 import { cx } from "./cx.js";
 import { splitLinks } from "./links.js";
+import { StreamImage } from "./stream-image.js";
 
 /** The image of an emote. */
 export interface ChatEmote {
@@ -54,24 +55,23 @@ function Emote({ stack, big }: { stack: Placed[]; big: boolean }) {
 			)}
 		>
 			{stack.map(({ name, emote: e }, i) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: the stack does not change its order
-				<picture key={i}>
-					{e.still ? <source media="(prefers-reduced-motion: reduce)" srcSet={e.still} /> : null}
-					<img
-						src={e.url}
-						alt={name}
-						title={name}
-						width={e.width}
-						height={e.height}
-						className={cx(
-							"object-contain",
-							i === 0 ? "h-full w-auto max-w-full" : "absolute inset-0 size-full max-w-none",
-						)}
-						style={
-							i === 0 && e.width && e.height ? { aspectRatio: e.width / e.height } : undefined
-						}
-					/>
-				</picture>
+				<StreamImage
+					// biome-ignore lint/suspicious/noArrayIndexKey: the stack does not change its order
+					key={i}
+					src={e.url}
+					still={e.still}
+					// One that goes on top has no place of its own for its name
+					fallback={i === 0 ? name : <span className="sr-only">{name}</span>}
+					alt={name}
+					title={name}
+					width={e.width}
+					height={e.height}
+					className={cx(
+						"object-contain",
+						i === 0 ? "h-full w-auto max-w-full" : "absolute inset-0 size-full max-w-none",
+					)}
+					style={i === 0 && e.width && e.height ? { aspectRatio: e.width / e.height } : undefined}
+				/>
 			))}
 		</span>
 	);
@@ -84,14 +84,17 @@ export const onlyEmotes = (text: string, emotes: ChatEmotes = {}) =>
 		.split(/\s+/)
 		.every((word) => Object.hasOwn(emotes, word));
 
-/** The text of a message: links underlined, emotes as images. Always from plain text, never from HTML. */
+/**
+ * The text of a message: links underlined, emotes as images. Always from plain text, never from HTML. In a `bdi`, so that
+ * what somebody writes does not turn around what is next to it.
+ */
 export function ChatText({ text, emotes }: { text: string; emotes?: ChatEmotes }) {
 	const parts = splitLinks(text).map((p) => ({
 		link: p.link,
 		pieces: p.link || !emotes ? [p.text] : splitEmotes(p.text, emotes),
 	}));
 	const big = onlyEmotes(text, emotes);
-	return parts.map((p, i) =>
+	const shown = parts.map((p, i) =>
 		p.link ? (
 			// biome-ignore lint/suspicious/noArrayIndexKey: los trozos no cambian de orden.
 			<span key={i} className="text-brand-secondary underline underline-offset-2">
@@ -104,4 +107,5 @@ export function ChatText({ text, emotes }: { text: string; emotes?: ChatEmotes }
 			)
 		),
 	);
+	return <bdi>{shown}</bdi>;
 }

@@ -1,5 +1,6 @@
 import { VolumeMax } from "@untitledui/icons";
 import type { ReactNode } from "react";
+import { AvatarPhoto } from "../internal/avatar-photo.js";
 import { cx } from "../internal/cx.js";
 import { PHOTO } from "../internal/photo.js";
 import { STREAM_ROOT } from "../internal/stream.js";
@@ -54,7 +55,8 @@ export function NowPlaying({
 		progress: es.songProgress,
 		...labels,
 	};
-	const pct = progress == null ? null : Math.min(100, Math.max(0, progress * 100));
+	// `0 / 0`, before the length of the song is known, is not a number
+	const pct = Number.isFinite(progress) ? Math.min(100, Math.max(0, (progress as number) * 100)) : null;
 	return (
 		<div
 			className={cx(
@@ -72,7 +74,11 @@ export function NowPlaying({
 				)}
 			>
 				{cover ? (
-					<img src={cover} alt="" className="size-full object-cover" />
+					<AvatarPhoto
+						src={cover}
+						className="size-full object-cover"
+						fallback={<VolumeMax size={24} />}
+					/>
 				) : (
 					<VolumeMax size={24} />
 				)}

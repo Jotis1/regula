@@ -69,13 +69,15 @@ export function ChannelPanel({ title, icon, children, rows, action, width, class
 				) : null}
 				<h3
 					id={titleId}
-					className="m-0 font-display text-display-xs font-semibold text-primary text-balance"
+					className="m-0 min-w-0 font-display text-display-xs font-semibold wrap-anywhere text-primary text-balance"
 				>
 					{title}
 				</h3>
 			</header>
 			{children ? (
-				<div className="mt-3 text-md text-secondary [&_p]:mb-2 [&_p]:last:mb-0">{children}</div>
+				<div className="mt-3 text-md wrap-anywhere text-secondary [&_p]:mb-2 [&_p]:last:mb-0">
+					{children}
+				</div>
 			) : null}
 			{rows?.length ? (
 				<dl className="mt-3 mb-0">
@@ -85,7 +87,12 @@ export function ChannelPanel({ title, icon, children, rows, action, width, class
 							className="flex justify-between gap-4 border-t border-secondary py-3 text-md"
 						>
 							<dt className="text-tertiary">{r.label}</dt>
-							<dd className={cx(TABULAR, "m-0 text-right font-medium text-primary")}>
+							<dd
+								className={cx(
+									TABULAR,
+									"m-0 text-right font-medium wrap-anywhere text-primary",
+								)}
+							>
 								{r.value}
 							</dd>
 						</div>

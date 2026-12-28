@@ -90,10 +90,10 @@ describe("ChatBox", () => {
 		const log = screen.getByRole("log");
 		expect(log.style.width).toBe("400px");
 		const out = await css(classes(log));
-		const rule = out.slice(out.indexOf(".bg-primary_alt\\/72"));
-		expect(rule).toMatch(/^\.bg-primary_alt\\\/72\s*\{\s*background-color: var\(--bg-primary_alt\);/);
+		const rule = out.slice(out.indexOf(".bg-primary_alt\\/90"));
+		expect(rule).toMatch(/^\.bg-primary_alt\\\/90\s*\{\s*background-color: var\(--bg-primary_alt\);/);
 		expect(rule).toMatch(
-			/@supports \(color: color-mix\(in lab, red, red\)\)\s*\{\s*background-color: color-mix\(in oklab, var\(--bg-primary_alt\) 72%, transparent\)/,
+			/@supports \(color: color-mix\(in lab, red, red\)\)\s*\{\s*background-color: color-mix\(in oklab, var\(--bg-primary_alt\) 90%, transparent\)/,
 		);
 		expect(out).toContain("--tw-backdrop-blur: blur(16px)");
 	});

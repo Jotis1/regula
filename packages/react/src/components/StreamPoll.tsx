@@ -139,10 +139,10 @@ export function StreamPoll({
 				<span className="font-medium text-tertiary">{prediction ? t.prediction : t.poll}</span>
 				{state === "locked" ? (
 					<span className="font-medium text-secondary">{t.locked}</span>
-				) : state === "active" && seconds != null ? (
+				) : state === "active" && Number.isFinite(seconds) ? (
 					// `aria-live="off"`, como StreamCountdown: no se lee cada segundo.
 					<span role="timer" aria-live="off" className={cx(TABULAR, "text-tertiary")}>
-						{t.remaining(clock(seconds))}
+						{t.remaining(clock(seconds as number))}
 					</span>
 				) : null}
 			</div>
@@ -193,7 +193,7 @@ export function StreamPoll({
 				})}
 			</ul>
 			{ended ? (
-				<p className="mt-4 text-sm font-medium text-secondary">
+				<p className="mt-4 text-sm font-medium wrap-anywhere text-secondary">
 					{winner ? t.winner(winner.label) : t.ended}
 				</p>
 			) : null}

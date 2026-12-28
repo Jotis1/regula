@@ -2,7 +2,7 @@ import { Pin01 } from "@untitledui/icons";
 import { ChatLine, type ChatMessage } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
 import type { ChatEmotes } from "../internal/emotes.js";
-import { STREAM_ROOT, type StreamMotion, streamMotion } from "../internal/stream.js";
+import { finite, STREAM_ROOT, type StreamMotion, streamMoney, streamMotion } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
 /** The texts that the component brings, to replace or translate them. */
@@ -55,6 +55,11 @@ export function StreamPinnedMessage({
 			<div className="flex items-center gap-1.5 text-sm font-medium text-tertiary">
 				<Pin01 size={16} aria-hidden="true" className="flex-none text-fg-brand-primary" />
 				{pinned}
+				{message.type === "superChat" && finite(message.amount) != null ? (
+					<span className="ml-auto flex-none text-md font-semibold text-primary tabular-nums">
+						{streamMoney(message.amount as number, message.currency)}
+					</span>
+				) : null}
 			</div>
 			{/* 500 caracteres no caben: como mucho cuatro líneas. */}
 			<p className="m-0 mt-2 line-clamp-4 text-xl wrap-anywhere text-primary">

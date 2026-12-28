@@ -39,6 +39,8 @@ export interface StreamSceneProps {
 	target?: StreamTime;
 	/** Hora fija para la cuenta atrás (pruebas). */
 	now?: StreamTime;
+	/** Called once when the countdown gets to 0, to change the scene. See `StreamCountdown`. */
+	onEnd?: () => void;
 	/** Shows the scene as paused. */
 	paused?: boolean;
 	/** Text shown under the countdown. */
@@ -95,6 +97,7 @@ export function StreamScene({
 	target,
 	now,
 	paused,
+	onEnd,
 	countdownLabel,
 	channel,
 	next,
@@ -142,7 +145,7 @@ export function StreamScene({
 				</span>
 				<Heading
 					className={cx(
-						"m-0 font-display font-semibold tracking-[-0.02em] text-primary text-balance",
+						"m-0 max-w-full font-display font-semibold tracking-[-0.02em] wrap-anywhere text-primary text-balance",
 						// The line height goes with the size: on its own before it, `cx` drops it
 						beside ? "text-[104px]/[1.04]" : "text-[152px]/[1.04]",
 					)}
@@ -150,7 +153,7 @@ export function StreamScene({
 					{title ?? d.title}
 				</Heading>
 				{subtitle !== false ? (
-					<p className="m-0 max-w-[1040px] text-[40px] leading-14 text-tertiary">
+					<p className="m-0 max-w-[1040px] text-[40px] leading-14 wrap-anywhere text-tertiary">
 						{subtitle ?? d.sub}
 					</p>
 				) : null}
@@ -160,6 +163,7 @@ export function StreamScene({
 						target={target}
 						now={now}
 						paused={paused}
+						onEnd={onEnd}
 						size={176}
 						label={countdownLabel}
 						className={cx("mt-4 gap-2", beside && "items-start")}

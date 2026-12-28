@@ -32,6 +32,7 @@ import {
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconComponent } from "../internal/icon.js";
 import { STREAM_ROOT } from "../internal/stream.js";
+import { StreamImage } from "../internal/stream-image.js";
 import { es } from "../messages/es.js";
 
 /** The badges that a person can wear in the chat. */
@@ -143,11 +144,28 @@ const BADGES: Record<ChatBadgeType, { icon: IconComponent; tone: keyof typeof TO
 
 /** Insignia cuadrada de chat, siempre en oscuro: una de las 29 de la lista o la imagen del canal. */
 export function ChatBadge({ type = "sub", src, size = 20, title, className }: ChatBadgeProps) {
+	const drawn = (icon: IconComponent, tone: keyof typeof TONES, name: string) => (
+		<span
+			role="img"
+			aria-label={name}
+			title={name}
+			className={cx(
+				STREAM_ROOT,
+				"inline-flex flex-none items-center justify-center rounded-sm inset-ring",
+				TONES[tone],
+				className,
+			)}
+			style={{ width: size, height: size }}
+		>
+			<DynIcon icon={icon} size={Math.round(size * 0.65)} strokeWidth={2.25} />
+		</span>
+	);
 	if (src)
 		return (
-			<img
+			<StreamImage
 				src={src}
-				alt={title ?? ""}
+				fallback={title ? drawn(Award03, "neutral", title) : null}
+				alt={title}
 				title={title}
 				width={size}
 				height={size}
@@ -157,21 +175,5 @@ export function ChatBadge({ type = "sub", src, size = 20, title, className }: Ch
 	// Own keys only: the type can come from a chat API, and "constructor" is not a badge
 	if (!Object.hasOwn(BADGES, type)) return null;
 	const b = BADGES[type];
-	const name = title ?? es.chatBadge[type];
-	return (
-		<span
-			role="img"
-			aria-label={name}
-			title={name}
-			className={cx(
-				STREAM_ROOT,
-				"inline-flex flex-none items-center justify-center rounded-sm inset-ring",
-				TONES[b.tone],
-				className,
-			)}
-			style={{ width: size, height: size }}
-		>
-			<DynIcon icon={b.icon} size={Math.round(size * 0.65)} strokeWidth={2.25} />
-		</span>
-	);
+	return drawn(b.icon, b.tone, title ?? es.chatBadge[type]);
 }

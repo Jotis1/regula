@@ -3,6 +3,7 @@
 import { cx } from "./cx.js";
 import { formatNumber } from "./format.js";
 import { streamMoney } from "./stream.js";
+import { TweenText } from "./tween-text.js";
 import { useTween } from "./use-tween.js";
 
 export interface StreamFigureProps {
@@ -39,4 +40,10 @@ export function StreamFigure({ value, money, currency, enter, className }: Strea
 			<span className="sr-only">{final}</span>
 		</span>
 	);
+}
+
+/** A figure in the middle of a text, written as the ones that do not move: in `currency` or on its own. */
+export function StreamNumber({ value, currency }: { value: number; currency?: string }) {
+	const write = (v: number) => (currency ? streamMoney(v, currency) : formatNumber(v));
+	return <TweenText value={value} text={(v, moving) => write(moving ? Math.round(v) : v)} />;
 }
