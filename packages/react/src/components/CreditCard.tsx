@@ -118,7 +118,7 @@ const THEME: Record<
 	},
 	"gradient-strip": {
 		card: "bg-[linear-gradient(180deg,#a5c0ee,#cfc3ef)] shadow-lg",
-		fg: "text-[#ffffff]",
+		fg: "text-[#404040]",
 		sub: "text-[#ffffffcc]",
 		edge: false,
 		darkChip: false,
@@ -190,7 +190,7 @@ function Contactless({ className }: { className: string }) {
 	);
 }
 
-/** Maqueta de tarjeta de pago (316×190) para métodos de pago, onboarding o capturas. Es una imagen con nombre. */
+/** Maqueta de tarjeta de pago (316×190, o menos ancha si no cabe) para métodos de pago, onboarding o capturas. Es una imagen con nombre. */
 export function CreditCard({
 	theme = "brand-dark",
 	company = "jotis.me",
@@ -217,7 +217,7 @@ export function CreditCard({
 			role="img"
 			aria-label={label}
 			className={cx(
-				"relative isolate flex h-[190px] w-[316px] shrink-0 flex-col overflow-hidden rounded-2xl py-4 pr-4 pl-5 font-body",
+				"relative isolate flex h-[190px] w-[316px] max-w-full shrink-0 flex-col overflow-hidden rounded-2xl py-4 pr-4 pl-5 font-body [print-color-adjust:exact]",
 				t.card,
 				t.fg,
 				className,
@@ -243,7 +243,15 @@ export function CreditCard({
 				/>
 			) : null}
 			<div className="flex items-start justify-between">
-				<span className="font-display text-md font-semibold tracking-[-0.01em]">{company}</span>
+				<span
+					className={cx(
+						"font-display text-md font-semibold tracking-[-0.01em]",
+						// Up to 8px before the band of colour
+						t.strip === "left" && "max-w-[calc(100%-80px)] truncate",
+					)}
+				>
+					{company}
+				</span>
 				<Contactless className={t.sub} />
 			</div>
 			<div
@@ -271,8 +279,9 @@ export function CreditCard({
 						<span className="truncate uppercase">{holder}</span>
 						{expiry ? <span>{expiry}</span> : null}
 					</div>
-					<span className="text-md font-medium tracking-[0.06em] tabular-nums">
-						•••• •••• •••• {last}
+					<span className="text-md font-medium tracking-[0.06em] whitespace-nowrap tabular-nums">
+						{/* Beside the vertical band there is no room for the sixteen figures and the network */}
+						{t.strip === "left" ? "••" : "•••• •••• ••••"} {last}
 					</span>
 				</div>
 				{network ? (

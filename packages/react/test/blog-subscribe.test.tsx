@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { BlogPostCard, type BlogPostCardType, SubscribeCard } from "../src/index.js";
@@ -50,6 +50,20 @@ describe("BlogPostCard", () => {
 		expect(container.querySelector(".\\@xl\\:flex-row")).toBeTruthy();
 		await expectAccessibleInThemes(ui);
 	});
+
+	it("*-04 without a photo keeps the author and the category", () => {
+		for (const type of ["simple-04", "card-04"] as const) {
+			const { unmount } = render(<BlogPostCard {...post} type={type} image={undefined} />);
+			expect(screen.getByText("Ana Martín"), type).toBeTruthy();
+			expect(screen.getByText("Ahorro"), type).toBeTruthy();
+			unmount();
+		}
+	});
+
+	it("headingLevel changes the tag of the title", () => {
+		render(<BlogPostCard {...post} headingLevel={2} />);
+		expect(screen.getByRole("heading", { level: 2, name: post.title })).toBeTruthy();
+	});
 });
 
 describe("SubscribeCard", () => {
@@ -73,5 +87,54 @@ describe("SubscribeCard", () => {
 		const { container } = render(ui);
 		expect((container.firstChild as HTMLElement).className).toContain("inset_0_4px_0");
 		await expectAccessibleInThemes(ui);
+	});
+
+	it("a promise loads the button, does not send twice and says how it went", async () => {
+		let end = { ok: () => {}, fail: () => {} };
+		const onSubscribe = vi.fn(
+			() =>
+				new Promise<void>((ok, fail) => {
+					end = { ok, fail: () => fail(new Error("500")) };
+				}),
+		);
+		render(<SubscribeCard onSubscribe={onSubscribe} />);
+		const field = screen.getByRole<HTMLInputElement>("textbox", { name: "Tu correo" });
+		const button = screen.getByRole("button", { name: "Suscribirme" });
+		await userEvent.type(field, "ana@regula.app{Enter}{Enter}");
+		await userEvent.click(button);
+		expect(button.getAttribute("aria-busy")).toBe("true");
+		expect(onSubscribe).toHaveBeenCalledTimes(1);
+
+		await act(async () => end.fail());
+		expect(screen.getByRole("status").textContent).toBe("No se ha podido enviar. Prueba otra vez.");
+		expect(field.value).toBe("ana@regula.app");
+
+		await userEvent.type(field, "s");
+		expect(screen.getByRole("status").textContent).toBe("");
+
+		await userEvent.click(button);
+		await act(async () => end.ok());
+		expect(screen.getByRole("status").textContent).toBe("Gracias por suscribirte.");
+		expect(field.value).toBe("");
+		expect(button.getAttribute("aria-busy")).toBeNull();
+	});
+
+	it("own messages and fields; the name of the field is not its placeholder", async () => {
+		render(
+			<SubscribeCard placeholder="ana@regula.app" successMessage="Hecho" onSubscribe={async () => {}}>
+				<label>
+					<input type="checkbox" required /> Acepto
+				</label>
+			</SubscribeCard>,
+		);
+		await userEvent.type(screen.getByRole("textbox", { name: "Tu correo" }), "ana@regula.app");
+		await userEvent.click(screen.getByRole("checkbox", { name: "Acepto" }));
+		await userEvent.click(screen.getByRole("button", { name: "Suscribirme" }));
+		expect(await screen.findByText("Hecho")).toBeTruthy();
+	});
+
+	it("headingLevel changes the tag of the title", () => {
+		render(<SubscribeCard headingLevel={2} />);
+		expect(screen.getByRole("heading", { level: 2, name: "Boletín semanal" })).toBeTruthy();
 	});
 });

@@ -9,6 +9,11 @@ export interface JobPostCardProps {
 	href: string;
 	/** The job title. */
 	title: ReactNode;
+	/**
+	 * Heading level of the title. It only changes the tag, not the look.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** A short summary of the job. */
 	description?: ReactNode;
 	/** Departamento, en una etiqueta con punto: «Diseño». */
@@ -40,6 +45,7 @@ export interface JobPostCardProps {
 export function JobPostCard({
 	href,
 	title,
+	headingLevel = 3,
 	description,
 	department,
 	departmentColor = "blue",
@@ -52,6 +58,7 @@ export function JobPostCard({
 	type = "simple",
 	className,
 }: JobPostCardProps) {
+	const Heading = `h${headingLevel}` as "h3";
 	const card = type !== "simple";
 	const meta = [
 		type === "card-02"
@@ -83,7 +90,7 @@ export function JobPostCard({
 	return (
 		<article
 			className={cx(
-				"@container relative flex flex-col gap-2 font-body",
+				"@container relative flex flex-col gap-2 font-body wrap-break-word",
 				card
 					? "rounded-2xl bg-primary p-6 shadow-[inset_0_0_0_1px_var(--border-secondary)] hover:shadow-[var(--shadow-md),inset_0_0_0_1px_var(--border-secondary)]"
 					: "border-t border-secondary pt-6",
@@ -91,36 +98,33 @@ export function JobPostCard({
 			)}
 		>
 			<div className="flex items-start justify-between gap-4">
-				<div className="flex flex-col gap-1">
+				<div className="flex min-w-0 flex-col gap-1">
 					{type === "card-01" && category ? (
 						<p className="m-0 text-sm font-semibold text-brand-secondary">{category}</p>
 					) : null}
 					<div className="flex flex-wrap items-center gap-2 @max-md:flex-col @max-md:items-start">
-						<h3 className="m-0 text-md font-semibold text-primary text-balance">
+						<Heading className="m-0 max-w-full text-md font-semibold text-primary text-balance">
 							<a
 								href={href}
 								className="text-inherit no-underline after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:shadow-focus-ring"
 							>
 								{title}
 							</a>
-						</h3>
+						</Heading>
 						<span className="flex flex-wrap gap-2">
 							{type === "card-02" ? <span className="@md:hidden">{place}</span> : null}
-							{type === "card-01" ? <span className="@max-md:hidden">{dept}</span> : dept}
+							{dept}
 						</span>
 					</div>
 				</div>
 				{type === "card-01" ? (
-					<>
-						<span
-							aria-hidden="true"
-							className="flex items-center gap-1.5 text-sm font-semibold text-brand-secondary @max-md:hidden"
-						>
-							{viewLabel}
-							<ArrowUpRight size={20} />
-						</span>
-						<span className="@md:hidden">{dept}</span>
-					</>
+					<span
+						aria-hidden="true"
+						className="flex flex-none items-center gap-1.5 text-sm font-semibold text-brand-secondary @max-md:hidden"
+					>
+						{viewLabel}
+						<ArrowUpRight size={20} />
+					</span>
 				) : null}
 				{type === "card-02" ? <span className="@max-md:hidden">{place}</span> : null}
 			</div>

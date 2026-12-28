@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { STREAM_ROOT, type StreamTime, secondsLeft, streamClock, TABULAR } from "../internal/stream.js";
 
@@ -16,6 +16,11 @@ export interface StreamCountdownProps {
 	now?: StreamTime;
 	/** Detiene la cuenta. */
 	paused?: boolean;
+	/**
+	 * Called once when it gets to 0, to change the scene. Also if `target` had already passed when the page opened. Never
+	 * with `now`.
+	 */
+	onEnd?: () => void;
 	/**
 	 * `md` 36px - `lg` 60px - `xl` 96px, o un número en px.
 	 * @default "lg"
@@ -36,24 +41,38 @@ interface CountdownSlots {
 }
 
 /**
- * Lógica de la cuenta: un tic por segundo hasta 0, donde se queda. Se reinicia si cambian `seconds`, `target` o
- * `now`; con `now` o `paused` no corre.
+ * Lógica de la cuenta: cada segundo mira lo que falta en el reloj, hasta 0, donde se queda. Se reinicia si cambian
+ * `seconds`, `target` o `now`; con `now` o `paused` no corre.
  */
-function useCountdown({ seconds, target, now, paused }: StreamCountdownProps): number {
-	const key = `${target != null ? new Date(target).getTime() : "s"}|${seconds ?? 0}|${now != null ? new Date(now).getTime() : "n"}`;
+function useCountdown({ seconds, target, now, paused, onEnd }: StreamCountdownProps): number {
+	// In milliseconds: a `Date` written in place is another object each time the page is painted
+	const end = target != null ? new Date(target).getTime() : undefined;
+	const fixed = now != null;
+	const key = `${end ?? "s"}|${seconds ?? 0}|${fixed ? new Date(now).getTime() : "n"}`;
 	const [state, setState] = useState(() => ({ key, left: secondsLeft({ seconds, target, now }) }));
 	if (state.key !== key) setState({ key, left: secondsLeft({ seconds, target, now }) });
-	const frozen = paused || now != null || state.left === 0;
+	const done = state.left === 0;
+	const left = useRef(state.left);
 	useEffect(() => {
-		if (frozen) return;
-		const id = setInterval(() => {
-			setState((s) => ({
-				key: s.key,
-				left: target != null ? secondsLeft({ target }) : Math.max(0, s.left - 1),
-			}));
-		}, 1000);
+		left.current = state.left;
+	});
+	useEffect(() => {
+		if (paused || fixed || done) return;
+		const until = end ?? Date.now() + left.current * 1000;
+		const id = setInterval(() => setState({ key, left: secondsLeft({ target: until }) }), 1000);
 		return () => clearInterval(id);
-	}, [frozen, target]);
+	}, [key, end, paused, fixed, done]);
+
+	/** The count that has already said that it ended. */
+	const ended = useRef<string>(undefined);
+	const counts = Number.isFinite(end ?? seconds);
+	useEffect(() => {
+		if (!done) ended.current = undefined;
+		else if (!paused && !fixed && counts && ended.current !== key) {
+			ended.current = key;
+			onEnd?.();
+		}
+	}, [key, done, paused, fixed, counts, onEnd]);
 	return state.left;
 }
 
@@ -71,6 +90,9 @@ export function CountdownView({
 	...time
 }: StreamCountdownProps & CountdownSlots) {
 	const left = useCountdown(time);
+	// React keeps the text of the server even if it is old: painted again as another element, it is the one of now
+	const [here, setHere] = useState(false);
+	useEffect(() => setHere(true), []);
 	const custom = typeof size === "number";
 	const style: CSSProperties | undefined = custom ? { fontSize: size } : undefined;
 	return (
@@ -81,6 +103,7 @@ export function CountdownView({
 			className={cx(STREAM_ROOT, "inline-flex flex-col items-center gap-1", className)}
 		>
 			<span
+				key={here ? "here" : "server"}
 				// Con `target` y sin `now`, el servidor y el navegador pueden ir un segundo distintos.
 				suppressHydrationWarning
 				className={cx(

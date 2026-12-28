@@ -32,6 +32,11 @@ describe("Rating", () => {
 		expect(fills(img)).toEqual([0, 0, 0, 0, 0]);
 		expect(img.querySelectorAll("path")).toHaveLength(5);
 	});
+
+	it("in white, the empty star is not the gray of the page", () => {
+		render(<Rating value={0} color="white" />);
+		expect(screen.getByRole("img").querySelector("path")?.getAttribute("fill")).toContain("--fg-white");
+	});
 });
 
 describe("RatingBadge", () => {

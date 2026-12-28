@@ -7,7 +7,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PlatformMark } from "../src/internal/platform.js";
 import {
-	STREAM_EVENTS,
+	STREAM_ICONS,
 	STREAM_ROOT,
 	type StreamEventType,
 	streamDetail,
@@ -16,6 +16,7 @@ import {
 	TABULAR,
 } from "../src/internal/stream.js";
 import { StreamStage } from "../src/internal/stream-stage.js";
+import { streamEvents } from "../src/messages/stream-events.js";
 
 const root = join(import.meta.dirname, "..");
 const isClient = (file: string) =>
@@ -95,14 +96,14 @@ describe("movimiento", () => {
 });
 
 describe("tipos de evento", () => {
-	const types = Object.keys(STREAM_EVENTS) as StreamEventType[];
+	const types = Object.keys(STREAM_ICONS) as StreamEventType[];
 
 	it("18 types, each with an icon and its own label", () => {
 		expect(types).toHaveLength(18);
-		expect(new Set(types.map((t) => STREAM_EVENTS[t].label)).size).toBe(18);
-		expect(STREAM_EVENTS.redemption.label).toBe("Canje de puntos");
-		for (const t of types) expect(typeof STREAM_EVENTS[t].icon).toBe("function");
-		expect(STREAM_EVENTS.raid.label).toBe("Raid entrante");
+		expect(new Set(types.map((t) => streamEvents[t].name)).size).toBe(18);
+		expect(streamEvents.redemption.name).toBe("Canje de puntos");
+		for (const t of types) expect(typeof STREAM_ICONS[t]).toBe("function");
+		expect(streamEvents.raid.name).toBe("Raid entrante");
 	});
 
 	it("textos por defecto de las alertas, con cifras en es-ES", () => {
@@ -112,7 +113,9 @@ describe("tipos de evento", () => {
 		expect(streamDetail("gift", { amount: 1 })).toBe("1 suscripción regalada al chat.");
 		expect(streamDetail("gift", { amount: 5 })).toBe("5 suscripciones regaladas al chat.");
 		expect(streamDetail("raid", { amount: 1284 })).toBe("1.284 espectadores acaban de aterrizar.");
+		expect(streamDetail("raid", { amount: 1 })).toBe("1 espectador acaba de aterrizar.");
 		expect(streamDetail("bits", { amount: 500 })).toBe("500 bits.");
+		expect(streamDetail("bits", { amount: 1 })).toBe("1 bit.");
 		// Espacio duro antes de €, como el resto del paquete (formatCurrency); el bundle usa uno normal.
 		expect(streamDetail("donation", { amount: 5 })).toBe("5,00 €");
 	});

@@ -85,4 +85,9 @@ describe("TeamMemberCard", () => {
 		}
 		await expectAccessibleInThemes(<TeamMemberCard type="simple-center" {...person} />);
 	});
+
+	it("headingLevel changes the tag of the name", () => {
+		render(<TeamMemberCard type="simple-center" {...person} headingLevel={2} />);
+		expect(screen.getByRole("heading", { level: 2, name: "Ana Martín" })).toBeTruthy();
+	});
 });

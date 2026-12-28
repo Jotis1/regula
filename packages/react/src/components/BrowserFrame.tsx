@@ -53,7 +53,7 @@ export function BrowserFrame({
 			<span className="truncate">{url}</span>
 		</div>
 	);
-	const nav = "flex shrink-0 items-center gap-3 max-[560px]:hidden";
+	const nav = "flex shrink-0 items-center gap-3 @max-[560px]:hidden";
 	return (
 		<div
 			className={cx(
@@ -65,7 +65,7 @@ export function BrowserFrame({
 		>
 			<div
 				className={cx(
-					"flex items-center gap-4 px-4 text-fg-quaternary shadow-[inset_0_-1px_0_var(--border-secondary)]",
+					"@container flex items-center gap-4 px-4 text-fg-quaternary shadow-[inset_0_-1px_0_var(--border-secondary)]",
 					minimal ? "h-9 bg-secondary" : "h-11 bg-primary",
 				)}
 			>

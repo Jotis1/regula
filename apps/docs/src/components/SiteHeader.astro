@@ -32,3 +32,11 @@ const items = SECTIONS.map((s) => ({ label: s.label, href: s.href, current: curr
 	</div>
 </HeaderNav>
 <SiteHeaderMobile client:media="(max-width: 1023.98px)" current={Astro.url.pathname} />
+
+<script>
+	import { revealOnScrollUp } from "@jotis-me/react";
+
+	// The wide one does not hydrate; the narrow one is inside its island and does it on its own
+	const header = document.querySelector<HTMLElement>("body > header");
+	if (header) revealOnScrollUp(header);
+</script>

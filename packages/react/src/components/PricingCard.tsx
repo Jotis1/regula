@@ -25,13 +25,18 @@ export interface PricingCardProps {
 	type?: PricingCardType;
 	/** El plan: «Básico». */
 	name: ReactNode;
+	/**
+	 * Heading level of the plan name. It only changes the tag, not the look.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** «10 €/mes», o la cifra sola con `period`. */
 	price: ReactNode;
 	/** Tras la cifra, pequeño: «al mes». */
 	period?: ReactNode;
 	/** A short line under the plan name. */
 	description?: ReactNode;
-	/** Etiqueta junto al plan: «Popular». */
+	/** Etiqueta junto al plan: «Popular». Solo se ve en `dual-check-items`, `badge-group` y `dual-action`. */
 	badge?: ReactNode;
 	/** Icono del plan en `icon`, `icon-offset` y `primary-icon`. @default "zap" */
 	icon?: IconProp;
@@ -72,6 +77,7 @@ const CHECKS: Record<PricingCardType, { type: CheckIconType; color: CheckIconCol
 export function PricingCard({
 	type = "icon",
 	name,
+	headingLevel = 3,
 	price,
 	period,
 	description,
@@ -85,6 +91,7 @@ export function PricingCard({
 	callout,
 	className,
 }: PricingCardProps) {
+	const Heading = `h${headingLevel}` as "h3";
 	const checks = CHECKS[type];
 	const primary = type === "primary-simple" || type === "primary-icon";
 	const left = type === "dual-check-items" || type === "dual-action";
@@ -105,7 +112,8 @@ export function PricingCard({
 	);
 	const desc = description ? <p className="m-0 text-md text-tertiary text-pretty">{description}</p> : null;
 	const list = (
-		<div className="flex flex-col gap-6">
+		// It takes the height that is left, so that the buttons of a row of cards are level
+		<div className="flex flex-1 flex-col gap-6">
 			{featuresTitle || featuresDescription ? (
 				<div className="flex flex-col gap-1">
 					{featuresTitle ? (
@@ -118,7 +126,7 @@ export function PricingCard({
 			) : null}
 			<ul
 				className={cx(
-					"m-0 grid list-none gap-4 p-0",
+					"m-0 grid list-none grid-cols-1 gap-4 p-0",
 					type === "dual-check-items" && "@lg:grid-cols-2 @lg:gap-x-8",
 				)}
 			>
@@ -138,7 +146,7 @@ export function PricingCard({
 		header = (
 			<div className="flex flex-col items-center gap-2 text-center">
 				<FeaturedIcon icon={icon} variant="light" color="brand" size="lg" className="mb-2" />
-				<p className="m-0 text-xl font-semibold text-brand-secondary">{name}</p>
+				<Heading className="m-0 text-xl font-semibold text-brand-secondary">{name}</Heading>
 				{priceNode("lg")}
 				{desc}
 			</div>
@@ -148,14 +156,14 @@ export function PricingCard({
 			<div className="flex flex-col items-center gap-2 text-center">
 				<FeaturedIcon icon={icon} variant="light" color="brand" size="lg" className="mb-2" />
 				{priceNode("lg")}
-				<p className="m-0 text-xl font-semibold text-primary">{name}</p>
+				<Heading className="m-0 text-xl font-semibold text-primary">{name}</Heading>
 				{desc}
 			</div>
 		);
 	else if (type === "icon-offset")
 		header = (
 			<div className="flex flex-col items-center gap-2 text-center">
-				<p className="m-0 text-xl font-semibold text-primary">{name}</p>
+				<Heading className="m-0 text-xl font-semibold text-primary">{name}</Heading>
 				{priceNode("lg")}
 				{desc}
 			</div>
@@ -163,15 +171,17 @@ export function PricingCard({
 	else if (type === "badge" || type === "badge-group")
 		header = (
 			<div className="flex flex-col items-center gap-4 text-center">
-				{type === "badge" ? (
-					<Badge size="md" color="brand">
-						{name}
-					</Badge>
-				) : (
-					<BadgeGroup badge={name} color="brand" size="md">
-						{badge}
-					</BadgeGroup>
-				)}
+				<Heading className="m-0 flex max-w-full">
+					{type === "badge-group" && badge ? (
+						<BadgeGroup badge={name} color="brand" size="md">
+							{badge}
+						</BadgeGroup>
+					) : (
+						<Badge size="md" color="brand">
+							{name}
+						</Badge>
+					)}
+				</Heading>
 				{priceNode("lg")}
 				{desc}
 			</div>
@@ -185,14 +195,14 @@ export function PricingCard({
 				)}
 			>
 				<div className="flex flex-col gap-1">
-					<p className="m-0 flex flex-wrap items-center gap-2 text-xl font-semibold text-primary">
-						{name}
+					<div className="flex flex-wrap items-center gap-2">
+						<Heading className="m-0 text-xl font-semibold text-primary">{name}</Heading>
 						{badge ? (
 							<Badge size="md" color="brand">
 								{badge}
 							</Badge>
 						) : null}
-					</p>
+					</div>
 					{type === "dual-check-items" ? desc : null}
 				</div>
 				{priceNode("md")}
@@ -203,7 +213,7 @@ export function PricingCard({
 		header = (
 			<div className="flex flex-col items-center gap-2 text-center">
 				{priceNode("lg")}
-				<p className="m-0 text-xl font-semibold text-primary">{name}</p>
+				<Heading className="m-0 text-xl font-semibold text-primary">{name}</Heading>
 				{desc}
 			</div>
 		);
@@ -211,8 +221,10 @@ export function PricingCard({
 	return (
 		<article
 			className={cx(
-				"@container relative flex w-full flex-col font-body",
+				"@container relative flex w-full flex-col font-body wrap-break-word",
 				type === "icon-offset" && "mt-6",
+				// The room of the note, also without it: the cards of a row start level
+				type === "call-out" && "mt-7",
 				primary
 					? "rounded-2xl bg-brand-primary_alt"
 					: "rounded-2xl bg-primary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
@@ -235,7 +247,12 @@ export function PricingCard({
 					{banner}
 				</p>
 			) : null}
-			<div className={cx("flex flex-col gap-8 p-8 @max-sm:p-6", type === "icon-offset" && "pt-12")}>
+			<div
+				className={cx(
+					"flex flex-1 flex-col gap-8 p-8 @max-sm:p-6",
+					type === "icon-offset" && "pt-12",
+				)}
+			>
 				{header}
 				{type === "badge" || type === "dual-action" ? actionsNode : null}
 				{list}

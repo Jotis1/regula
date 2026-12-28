@@ -154,6 +154,13 @@ describe("Terminal", () => {
 		);
 	});
 
+	it("lines up what is under an answer with it, also with the icon of the agent", () => {
+		const { container } = render(<Terminal agentIcon={<svg />} lines={"└ CMP-001\n  Una acción"} />);
+		const [answer, under] = [...container.querySelectorAll<HTMLElement>("[data-kind] > div")];
+		expect(answer?.querySelector("span")?.className).toContain("w-[3ch]");
+		expect(under?.style.paddingInlineStart).toBe("3ch");
+	});
+
 	it("folds each long output on its own", () => {
 		const { container } = render(<Terminal maxLines={2} lines={"$ a\n1\n2\n3\n4\n$ b\n5\n6\n7"} />);
 		expect(kinds(container)).toHaveLength(6);

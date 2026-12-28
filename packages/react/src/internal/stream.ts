@@ -19,9 +19,9 @@ import {
 	UsersRight,
 } from "@untitledui/icons";
 import type { CSSProperties } from "react";
+import { streamEvents } from "../messages/stream-events.js";
 import { formatCurrency, formatNumber } from "./format.js";
 import type { IconComponent } from "./icon.js";
-import { plural } from "./plural.js";
 
 /**
  * Raíz de cada componente de Stream: siempre en oscuro. `dark-mode` redefine los tokens en su subárbol (el
@@ -74,43 +74,69 @@ export type StreamEventType =
 	| "superSticker"
 	| "jewels";
 
-/** Icono y etiqueta de cada tipo de evento, compartidos por StreamAlert y StreamEvents. */
-export const STREAM_EVENTS: Record<StreamEventType, { icon: IconComponent; label: string }> = {
-	follow: { icon: Heart, label: "Nuevo seguidor" },
-	sub: { icon: Star01, label: "Nueva suscripción" },
-	resub: { icon: CalendarHeart01, label: "Suscripción renovada" },
-	gift: { icon: Gift01, label: "Suscripciones regaladas" },
-	raid: { icon: UsersRight, label: "Raid entrante" },
-	bits: { icon: Diamond01, label: "Bits" },
-	donation: { icon: CoinsHand, label: "Donación" },
-	redemption: { icon: CoinsStacked02, label: "Canje de puntos" },
-	streak: { icon: Lightning02, label: "Racha de directos" },
-	charity: { icon: HeartHand, label: "Donación benéfica" },
-	hype: { icon: Train, label: "Tren del hype" },
-	subscriber: { icon: BellRinging01, label: "Nuevo suscriptor" },
-	member: { icon: UserCheck01, label: "Nuevo miembro" },
-	milestone: { icon: CalendarHeart01, label: "Aniversario de miembro" },
-	memberGift: { icon: Gift01, label: "Membresías regaladas" },
-	superChat: { icon: MessageHeartCircle, label: "Super Chat" },
-	superSticker: { icon: StickerSquare, label: "Super Sticker" },
-	jewels: { icon: Diamond02, label: "Regalo con joyas" },
+/** Icono de cada tipo de evento, compartido por StreamAlert y StreamEvents. Sus textos, en `messages/stream-events`. */
+export const STREAM_ICONS: Record<StreamEventType, IconComponent> = {
+	follow: Heart,
+	sub: Star01,
+	resub: CalendarHeart01,
+	gift: Gift01,
+	raid: UsersRight,
+	bits: Diamond01,
+	donation: CoinsHand,
+	redemption: CoinsStacked02,
+	streak: Lightning02,
+	charity: HeartHand,
+	hype: Train,
+	subscriber: BellRinging01,
+	member: UserCheck01,
+	milestone: CalendarHeart01,
+	memberGift: Gift01,
+	superChat: MessageHeartCircle,
+	superSticker: StickerSquare,
+	jewels: Diamond02,
 };
 
 /** Un tipo que no está en la lista (los pone Twitch) cuenta como `follow`. */
 export const streamType = (type: StreamEventType): StreamEventType =>
-	Object.hasOwn(STREAM_EVENTS, type) ? type : "follow";
+	Object.hasOwn(STREAM_ICONS, type) ? type : "follow";
 
-export const streamEvent = (type: StreamEventType) => STREAM_EVENTS[streamType(type)];
+export const streamIcon = (type: StreamEventType) => STREAM_ICONS[streamType(type)];
 
+/** What an event brings, to write its sentence. */
 export interface StreamEventData {
+	/** The event's figure: money, bits, raid viewers, gifted subs or streams in a row. */
 	amount?: number;
+	/** Months of a renewal. */
 	months?: number;
+	/** Level of a subscription. */
 	tier?: number | string;
 	/** Nombre de la recompensa de un canje. Texto plano: lo escribe el canal en Twitch. */
 	reward?: string;
 	/** ISO code of the money in `amount`, such as `USD`. */
 	currency?: string;
 }
+
+/** What is said of a type of event. */
+export interface StreamEventText {
+	/** Its name: "Raid entrante". */
+	name: string;
+	/** What its figure counts, without the figure: "espectadores". Gets the figure, for the singular. */
+	unit?: (n: number) => string;
+	/** Its sentence: "Ya no hay vuelta atrás.". Money does not use it: its figure says it. */
+	detail?: (event: StreamEventData) => string;
+}
+
+/** Texts of the events, by type, to replace or translate them. What is missing stays as it is. */
+export type StreamEventLabels = Partial<Record<StreamEventType, Partial<StreamEventText>>>;
+
+/** The texts of a type of event, with the ones that replace them. */
+export const streamText = (type: StreamEventType, labels?: StreamEventLabels): StreamEventText => ({
+	...streamEvents[streamType(type)],
+	...labels?.[streamType(type)],
+});
+
+/** A figure that is one. The data may not be there yet: `0 / 0` is not a number. */
+export const finite = (n: number | undefined) => (Number.isFinite(n) ? n : undefined);
 
 /** Money in its currency. The code comes from the platform: one that does not exist leaves the bare figure. */
 export function streamMoney(amount: number, currency = "EUR"): string {
@@ -124,25 +150,13 @@ export function streamMoney(amount: number, currency = "EUR"): string {
 const MONEY = new Set<StreamEventType>(["donation", "charity", "superChat", "superSticker"]);
 const COUNTED = new Set<StreamEventType>(["bits", "raid", "gift", "memberGift", "streak", "jewels"]);
 
-const MONTHS = { one: "# mes", other: "# meses" };
-const STREAMS = { one: "# directo seguido", other: "# directos seguidos" };
-const MEMBERSHIPS = { one: "# membresía regalada", other: "# membresías regaladas" };
-const JEWELS = { one: "# joya", other: "# joyas" };
-
-// What an event counts, to go next to its figure. Money needs no word: the currency is in the figure.
-const UNITS: Partial<Record<StreamEventType, [one: string, other: string]>> = {
-	raid: ["espectador", "espectadores"],
-	bits: ["bit", "bits"],
-	gift: ["suscripción regalada", "suscripciones regaladas"],
-	memberGift: ["membresía regalada", "membresías regaladas"],
-	jewels: ["joya", "joyas"],
-};
+const FIGURED = new Set<StreamEventType>(["raid", "bits", "gift", "memberGift", "jewels"]);
 
 /** The figure of an event that has one: whether it is money and, if not, what it counts. */
-export function streamFigure(type: StreamEventType, amount?: number) {
-	const unit = UNITS[type];
-	if (amount == null || !(unit || MONEY.has(type))) return undefined;
-	return { money: MONEY.has(type), unit: unit?.[amount === 1 ? 0 : 1] };
+export function streamFigure(type: StreamEventType, amount?: number, labels?: StreamEventLabels) {
+	if (amount == null || !(FIGURED.has(type) || MONEY.has(type))) return undefined;
+	const money = MONEY.has(type);
+	return { money, unit: money ? undefined : streamText(type, labels).unit?.(amount) };
 }
 
 export type StreamAlertSize = "sm" | "md" | "lg";
@@ -166,55 +180,21 @@ export function streamSize(
 }
 
 /** Texto por defecto de una alerta, con la voz de la suite (`stDetail` del bundle). */
-export function streamDetail(type: StreamEventType, e: StreamEventData): string {
-	switch (type) {
-		case "follow":
-			return "Ya no hay vuelta atrás.";
-		case "sub":
-			return e.tier ? `Suscripción de nivel ${e.tier}.` : "Gracias por el apoyo.";
-		case "resub":
-			return e.months ? `Lleva ${plural("es-ES", e.months, MONTHS)} por aquí.` : "Sigue por aquí.";
-		case "gift": {
-			const n = e.amount ?? 1;
-			return `${formatNumber(n)} ${n === 1 ? "suscripción regalada" : "suscripciones regaladas"} al chat.`;
-		}
-		case "raid":
-			return `${formatNumber(e.amount ?? 0)} espectadores acaban de aterrizar.`;
-		case "bits":
-			return `${formatNumber(e.amount ?? 0)} bits.`;
-		case "donation":
-		case "charity":
-		case "superChat":
-		case "superSticker":
-			return typeof e.amount === "number" ? streamMoney(e.amount, e.currency) : "";
-		case "streak":
-			return e.amount ? `Lleva ${plural("es-ES", e.amount, STREAMS)}.` : "No se pierde ni uno.";
-		case "hype":
-			return "El chat se ha venido arriba.";
-		case "subscriber":
-			return "Se queda por el canal.";
-		case "member":
-			return e.tier ? `Miembro de nivel ${e.tier}.` : "Gracias por el apoyo.";
-		case "milestone":
-			return e.months ? `Miembro desde hace ${plural("es-ES", e.months, MONTHS)}.` : "Sigue por aquí.";
-		case "memberGift":
-			return `${plural("es-ES", e.amount ?? 1, MEMBERSHIPS)} al chat.`;
-		case "jewels":
-			return `${plural("es-ES", e.amount ?? 0, JEWELS)}.`;
-		case "redemption":
-			return e.reward ? `Ha canjeado ${e.reward}.` : "Ha canjeado una recompensa.";
-	}
+export function streamDetail(type: StreamEventType, e: StreamEventData, labels?: StreamEventLabels): string {
+	if (MONEY.has(type)) return e.amount == null ? "" : streamMoney(e.amount, e.currency);
+	return streamText(type, labels).detail?.(e) ?? "";
 }
 
 /** Línea corta de un evento en una lista: "Donación - 5,00 €", "Raid entrante - 1.284" (`stShort`). */
-export function streamShort(type: StreamEventType, e: StreamEventData): string {
+export function streamShort(type: StreamEventType, e: StreamEventData, labels?: StreamEventLabels): string {
+	const { name, unit } = streamText(type, labels);
 	let extra = "";
-	if (MONEY.has(type) && typeof e.amount === "number") extra = streamMoney(e.amount, e.currency);
+	if (MONEY.has(type) && e.amount != null) extra = streamMoney(e.amount, e.currency);
 	else if ((type === "resub" || type === "milestone") && e.months)
-		extra = plural("es-ES", e.months, MONTHS);
+		extra = `${formatNumber(e.months)} ${unit?.(e.months) ?? ""}`;
 	else if (COUNTED.has(type) && e.amount != null) extra = formatNumber(e.amount);
 	else if (type === "redemption" && e.reward) extra = e.reward;
-	return streamEvent(type).label + (extra ? ` - ${extra}` : "");
+	return name + (extra ? ` - ${extra}` : "");
 }
 
 /**
@@ -245,13 +225,16 @@ const ms = (t: StreamTime) => new Date(t).getTime();
 /** Segundos que quedan (nunca negativos): hasta `target` desde `now` (o la hora actual), o `seconds`. */
 export function secondsLeft(p: { seconds?: number; target?: StreamTime; now?: StreamTime }): number {
 	if (p.target != null)
-		return Math.max(0, Math.round((ms(p.target) - (p.now != null ? ms(p.now) : Date.now())) / 1000));
-	return Math.max(0, Math.floor(p.seconds ?? 0));
+		return Math.max(
+			0,
+			finite(Math.round((ms(p.target) - (p.now != null ? ms(p.now) : Date.now())) / 1000)) ?? 0,
+		);
+	return Math.max(0, Math.floor(finite(p.seconds) ?? 0));
 }
 
 /** `90` → `01:30`; `3725` → `1:02:05` (h:mm:ss si pasa de una hora). */
 export function streamClock(total: number): string {
-	const t = Math.max(0, Math.floor(total));
+	const t = Math.max(0, Math.floor(finite(total) ?? 0));
 	const h = Math.floor(t / 3600);
 	const m = Math.floor((t % 3600) / 60);
 	const s = t % 60;

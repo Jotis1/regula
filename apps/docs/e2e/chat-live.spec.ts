@@ -212,6 +212,8 @@ test.describe("Qué hace el clic", () => {
 		await expect(mark).toHaveText("Destacar");
 		await expect(mark).toHaveCSS("opacity", "0");
 		const text = row.locator("[data-chat-text]");
+		// `hover` scrolls the list to the row, and that is not what is measured
+		await row.scrollIntoViewIfNeeded();
 		const before = await text.boundingBox();
 		await row.hover();
 		await expect(mark).toHaveCSS("opacity", "1");
@@ -289,7 +291,10 @@ test.describe("Chat seleccionable lleno", () => {
 			.click();
 		const toggle = (await control(pg, "animate")).getByRole("switch");
 		await toggle.locator("xpath=ancestor::label[1]").click();
-		await expect.poll(() => rows(pg).count(), { timeout: 25_000, intervals: [2500] }).toBe(8);
+		// Selectable, the list is inside the box that scrolls
+		await expect
+			.poll(() => rows(pg).locator("> *").count(), { timeout: 25_000, intervals: [2500] })
+			.toBe(8);
 		const cut = await pg.locator("[data-playground-preview] [role=log] button").evaluateAll((buttons) =>
 			buttons
 				.filter((b) => {

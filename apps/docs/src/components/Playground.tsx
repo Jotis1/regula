@@ -274,7 +274,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 	);
 	// Por debajo de `lg` el lienzo se queda pegado arriba mientras se recorren los controles; si es muy alto, se desplaza dentro
 	const canvas =
-		"order-first sticky top-0 z-2 flex min-h-44 max-h-[50vh] items-center-safe justify-center-safe overflow-auto border-b border-secondary p-5 lg:static lg:order-none lg:col-start-1 lg:min-h-84 lg:max-h-none lg:border-b-0 lg:p-12 focus-visible:shadow-[inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
+		"order-first sticky top-(--header-nav-height) z-2 follows-header flex min-h-44 max-h-[50vh] items-center-safe justify-center-safe overflow-auto border-b border-secondary p-5 lg:static lg:order-none lg:col-start-1 lg:min-h-84 lg:max-h-none lg:border-b-0 lg:p-12 focus-visible:shadow-[inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
 	// El lienzo se desplaza por dentro si el componente no cabe: tiene que poder enfocarse para moverlo con el teclado
 	const region = { role: "region", "aria-label": "Vista previa", tabIndex: 0 } as const;
 

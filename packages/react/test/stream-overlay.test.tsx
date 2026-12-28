@@ -319,9 +319,12 @@ const heard = (el: Element) => {
 };
 
 describe("StreamStatus", () => {
+	// Only the word is announced: the card is what holds it
+	const card = () => screen.getByRole("status").parentElement as HTMLElement;
+
 	it("en directo: punto fg-success-secondary junto a la palabra, espectadores y tiempo", () => {
 		render(<StreamStatus status="live" viewers={1284} uptime="2:14:05" category="Just Chatting" />);
-		const status = screen.getByRole("status");
+		const status = card();
 		expect(classes(status)).toContain("dark-mode");
 		const state = status.firstElementChild as HTMLElement;
 		expect(state.textContent).toBe("En directo");
@@ -338,7 +341,7 @@ describe("StreamStatus", () => {
 				<StreamStatus status="offline" viewers={10} />
 			</>,
 		);
-		const [rerun, offline] = screen.getAllByRole("status");
+		const [rerun, offline] = container.children;
 		expect(rerun?.textContent).toBe("ReemisiónReemisión del jueves");
 		expect(classes(rerun?.querySelector("[aria-hidden=true]") ?? null)).toContain(
 			"bg-fg-warning-secondary",
@@ -350,7 +353,7 @@ describe("StreamStatus", () => {
 
 	it("espectadores de dos plataformas: la suma y cada una con su logo", () => {
 		render(<StreamStatus viewers={{ twitch: 842, youtube: 516 }} />);
-		const status = screen.getByRole("status");
+		const status = card();
 		expect(heard(status)).toBe("En directo1.358 espectadoresTwitch842YouTube516");
 		expect(screen.getByRole("img", { name: "Twitch" })).toBeTruthy();
 		expect(screen.getByRole("img", { name: "YouTube" })).toBeTruthy();
@@ -358,7 +361,7 @@ describe("StreamStatus", () => {
 
 	it("con una sola plataforma no hay desglose", () => {
 		render(<StreamStatus viewers={{ twitch: 842 }} />);
-		expect(heard(screen.getByRole("status"))).toBe("En directo842 espectadores");
+		expect(heard(card())).toBe("En directo842 espectadores");
 	});
 
 	it("las cifras son tabulares y los textos se pueden sustituir", () => {
@@ -369,7 +372,7 @@ describe("StreamStatus", () => {
 				labels={{ live: "Live", viewers: "viewers", uptime: "on air" }}
 			/>,
 		);
-		const status = screen.getByRole("status");
+		const status = card();
 		expect(heard(status)).toBe("Live5 viewers0:05 on air");
 		expect(classes(status.children[1] ?? null)).toContain("tabular-nums");
 	});

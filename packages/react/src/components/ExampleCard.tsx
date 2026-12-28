@@ -77,7 +77,7 @@ export function ExampleCard({
 				<Badge color={good ? "success" : "error"} icon={good ? Check : XClose} className="shrink-0">
 					{words[verdict]}
 				</Badge>
-				<span className="min-w-0">{caption}</span>
+				<span className="min-w-0 wrap-anywhere">{caption}</span>
 			</figcaption>
 		</figure>
 	);

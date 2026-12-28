@@ -7,7 +7,7 @@ import { cx } from "./cx.js";
 import { type ChatEmotes, ChatText, onlyEmotes } from "./emotes.js";
 import { DynIcon } from "./icon.js";
 import { PlatformMark, type StreamPlatform } from "./platform.js";
-import { type StreamEventType, streamEvent, streamMoney } from "./stream.js";
+import { finite, type StreamEventType, streamIcon, streamMoney } from "./stream.js";
 
 export type ChatTone = "brand" | "sky" | "emerald" | "pink" | "purple" | "orange" | "indigo" | "neutral";
 
@@ -53,7 +53,10 @@ export interface ChatMessage {
 	tone?: ChatTone;
 	/** Insignias delante del nombre, no más de tres: de la lista de `ChatBadge` o imágenes del canal con su título. */
 	badges?: (ChatBadgeType | ChatBadgeImage)[];
-	/** Clave estable. Sin ella se deriva del usuario y el texto. Con `onSelect` en ChatBox, hace falta para elegirlo. */
+	/**
+	 * Clave estable. Sin ella se deriva del usuario y el texto: con `animate`, dos mensajes iguales de la misma persona la
+	 * necesitan para que entre el que toca. Con `onSelect` en ChatBox, hace falta para elegirlo.
+	 */
 	id?: string | number;
 	/**
 	 * Con `onSelect` en ChatBox, `false` lo deja fuera de la selección (un bot, por ejemplo).
@@ -101,7 +104,7 @@ interface ChatLineProps {
 function Marks({ message: m, mark }: { message: ChatMessage; mark: number }) {
 	if (!m.badges?.length && !m.platform) return null;
 	return (
-		<span className="mr-2 inline-flex h-[1lh] items-center gap-1 align-top">
+		<span className="mr-2 inline-flex h-[1lh] flex-none items-center gap-1 align-top">
 			<PlatformMark platform={m.platform} size={mark} />
 			{m.badges?.map((b) =>
 				typeof b === "string" ? (
@@ -136,14 +139,20 @@ export function ChatLine({ message: m, emotes, mark = 20, deleted = es.chatDelet
 			{/* Next to big emotes the line is taller: the name goes in the middle, with its badges */}
 			<span
 				className={cx(
-					"whitespace-nowrap",
-					onlyEmotes(m.text, emotes) && "inline-flex items-center align-middle",
+					"inline-flex max-w-full items-center whitespace-nowrap",
+					onlyEmotes(m.text, emotes) ? "align-middle" : "align-top",
 				)}
 			>
 				<Marks message={m} mark={mark} />
-				<span className={cx("font-semibold", TONE[m.tone ?? "neutral"] ?? TONE.neutral)}>
-					{m.user}
-					<span className="mr-2">:</span>
+				<span
+					className={cx(
+						"mr-2 inline-flex min-w-0 font-semibold",
+						TONE[m.tone ?? "neutral"] ?? TONE.neutral,
+					)}
+				>
+					<bdi className="truncate">{m.user}</bdi>
+					{/* A Super Chat can come without a text */}
+					{m.text ? <span>:</span> : null}
 				</span>
 			</span>
 			{/* Sin espacio entre el nombre y el texto no habría dónde partir la línea, y `wrap-anywhere` cortaría la
@@ -170,7 +179,7 @@ export function ChatRow({ labels, ...line }: ChatLineProps & { labels?: Partial<
 	const note = "mb-0.5 flex items-center gap-1.5 text-[max(0.875rem,0.7em)] leading-normal font-medium";
 	if (m.type === "deleted") return <ChatLine {...line} deleted={labels?.deleted} />;
 	if (m.type === "event") {
-		const Icon = streamEvent(m.event ?? "follow").icon;
+		const Icon = streamIcon(m.event ?? "follow");
 		return (
 			<span className="flex gap-2.5 rounded-lg bg-brand-primary/15 px-3 py-2">
 				<span className="flex h-[1lh] flex-none items-center gap-1.5">
@@ -178,7 +187,7 @@ export function ChatRow({ labels, ...line }: ChatLineProps & { labels?: Partial<
 					<DynIcon icon={Icon} size={mark} className="text-fg-brand-primary" />
 				</span>
 				<span className="min-w-0">
-					<span className="font-semibold">{m.user}</span>{" "}
+					<bdi className="font-semibold">{m.user}</bdi>{" "}
 					<span className="text-secondary">
 						<ChatText text={m.text} emotes={emotes} />
 					</span>
@@ -193,9 +202,9 @@ export function ChatRow({ labels, ...line }: ChatLineProps & { labels?: Partial<
 					<span className="flex flex-wrap items-center gap-x-2">
 						<PlatformMark platform={m.platform} size={mark} />
 						<span className="min-w-0 flex-[1_1_8ch] truncate font-semibold">{m.user}</span>
-						{typeof m.amount === "number" ? (
+						{finite(m.amount) != null ? (
 							<span className="flex-none font-semibold tabular-nums">
-								{streamMoney(m.amount, m.currency)}
+								{streamMoney(m.amount as number, m.currency)}
 							</span>
 						) : null}
 					</span>
@@ -228,7 +237,7 @@ export function ChatRow({ labels, ...line }: ChatLineProps & { labels?: Partial<
 					<CornerUpLeft aria-hidden="true" className="size-[1.15em] flex-none" />
 					<span className="sr-only">{labels?.replyTo ?? es.chatReplyTo}</span>
 					<span className="min-w-0 truncate">
-						{m.replyTo.user}: {m.replyTo.text}
+						<bdi>{m.replyTo.user}</bdi>: <bdi>{m.replyTo.text}</bdi>
 					</span>
 				</span>
 			) : null}

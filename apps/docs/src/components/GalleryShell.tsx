@@ -187,7 +187,7 @@ export function GalleryShell({
 				<div className="min-w-0">{children}</div>
 				<aside
 					aria-label={asideLabel}
-					className="sticky top-6 hidden max-h-[calc(100dvh-3rem)] flex-col gap-4 overflow-y-auto rounded-xl border border-secondary p-4 lg:flex"
+					className="sticky top-[calc(1.5rem+var(--header-nav-height))] hidden max-h-[calc(100dvh-3rem-var(--header-nav-height))] follows-header flex-col gap-4 overflow-y-auto rounded-xl border border-secondary p-4 lg:flex"
 				>
 					{chosen ? (
 						<>

@@ -60,7 +60,7 @@ export function CamFrame({
 			{name || live ? (
 				<div className="absolute bottom-4 left-4 z-1 inline-flex max-w-[calc(100%-32px)] items-center gap-3 rounded-lg border border-secondary bg-primary_alt px-3 py-1.5 text-sm font-medium text-secondary">
 					{live ? (
-						<span className="inline-flex items-center gap-2 font-semibold text-primary">
+						<span className="inline-flex flex-none items-center gap-2 font-semibold text-primary">
 							<span
 								aria-hidden="true"
 								className="inline-block size-2 flex-none rounded-full bg-fg-success-secondary"
@@ -69,7 +69,7 @@ export function CamFrame({
 						</span>
 					) : null}
 					{name ? <span className="truncate font-semibold text-primary">{name}</span> : null}
-					{role ? <span className="whitespace-nowrap text-tertiary">{role}</span> : null}
+					{role ? <span className="truncate text-tertiary">{role}</span> : null}
 				</div>
 			) : null}
 		</div>

@@ -65,6 +65,8 @@ const withPanel = (label: string, panel: HeaderNavPanel, code: string): ContentO
 const columns = (n: number) => `\t\t\tcolumns: [${Array(n).fill(MENU_CODE).join(", ")}],\n`;
 
 export const tweaks: Record<string, Tweak> = {
+	// It follows the scroll of the whole page, not that of the example: the header of this site shows it
+	revealOnScrollUp: { kind: "hidden" },
 	items: {
 		kind: "content",
 		options: [

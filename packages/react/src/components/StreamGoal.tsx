@@ -2,7 +2,8 @@ import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import { formatNumber } from "../internal/format.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
-import { STREAM_BAR, STREAM_ROOT, TABULAR } from "../internal/stream.js";
+import { finite, STREAM_BAR, STREAM_ROOT, streamMoney, TABULAR } from "../internal/stream.js";
+import { StreamNumber } from "../internal/stream-figure.js";
 import { es } from "../messages/es.js";
 import { AnimatedNumber } from "./AnimatedNumber.js";
 
@@ -21,14 +22,16 @@ export interface StreamGoalProps {
 	label: ReactNode;
 	/** How much has been reached. */
 	current: number;
-	/** The target to reach. */
+	/** The target to reach. With 0, while it is not known, only `current` is shown. */
 	goal: number;
 	/** Icon before the name. */
 	icon?: IconProp;
 	/** Level reached, next to the name, for goals that go up by levels such as a hype train. */
 	level?: number;
-	/** Se añade a las cifras ("subs", "€"). */
+	/** Se añade a las cifras ("subs"). Para dinero, `currency`. */
 	unit?: string;
+	/** ISO code of the money that the figures are, such as `EUR`: «50,30 €». Without `unit`. */
+	currency?: string;
 	/**
 	 * Width, in px or as in CSS.
 	 * @default 420
@@ -48,16 +51,17 @@ export function StreamGoal({
 	icon,
 	level,
 	unit,
+	currency,
 	width,
 	labels,
 	className,
 }: StreamGoalProps) {
 	const labelId = useId();
-	const cur = current || 0;
-	const max = goal > 0 ? goal : 1;
-	const pct = Math.min(100, Math.max(0, (cur / max) * 100));
-	const done = cur >= max;
-	const u = unit ? ` ${unit}` : "";
+	const cur = finite(current) ?? 0;
+	const max = Math.max(0, finite(goal) ?? 0);
+	const pct = max ? Math.min(100, Math.max(0, (cur / max) * 100)) : 0;
+	const write = (n: number) =>
+		currency ? streamMoney(n, currency) : `${formatNumber(n)}${unit ? ` ${unit}` : ""}`;
 	const t: StreamGoalLabels = {
 		done: es.goalDone,
 		remaining: es.goalRemaining,
@@ -77,25 +81,27 @@ export function StreamGoal({
 			<div className="flex items-baseline justify-between gap-4">
 				<span className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-md font-semibold text-primary">
 					{iconSlot(icon, 20, "flex-none self-center text-fg-brand-primary")}
-					<span id={labelId}>{label}</span>
-					{level != null ? (
+					<span id={labelId} className="min-w-0 wrap-anywhere">
+						{label}
+					</span>
+					{finite(level) != null ? (
 						<span className="rounded-md bg-brand-solid px-1.5 text-sm text-white">
-							{t.level(formatNumber(level))}
+							{t.level(formatNumber(level as number))}
 						</span>
 					) : null}
 				</span>
 				<span className={cx(TABULAR, "flex-none text-sm text-tertiary")}>
 					<b className="font-semibold text-primary">
-						<AnimatedNumber value={cur} />
+						<StreamNumber value={cur} currency={currency} />
 					</b>
-					{` / ${formatNumber(max)}${u}`}
+					{max ? ` / ${write(max)}` : null}
 				</span>
 			</div>
 			<div
 				role="progressbar"
 				aria-labelledby={labelId}
 				aria-valuemin={0}
-				aria-valuemax={max}
+				aria-valuemax={max || 100}
 				aria-valuenow={Math.min(Math.max(cur, 0), max)}
 				className="mt-3 mb-2 h-3.5 overflow-hidden rounded-full bg-quaternary"
 			>
@@ -106,11 +112,13 @@ export function StreamGoal({
 				/>
 			</div>
 			<div className={cx(TABULAR, "flex justify-between gap-4 text-sm text-tertiary")}>
-				<span>{done ? t.done : t.remaining(`${formatNumber(max - cur)}${u}`)}</span>
-				<span>
-					<AnimatedNumber value={Math.floor(pct)} />
-					{"\u00a0%"}
-				</span>
+				<span>{!max ? null : cur >= max ? t.done : t.remaining(write(max - cur))}</span>
+				{max ? (
+					<span>
+						<AnimatedNumber value={Math.floor(pct)} />
+						{"\u00a0%"}
+					</span>
+				) : null}
 			</div>
 		</div>
 	);

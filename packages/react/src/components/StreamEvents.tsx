@@ -3,11 +3,13 @@ import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
 import { PlatformMark, type StreamPlatform } from "../internal/platform.js";
 import {
+	finite,
 	keyText,
 	STREAM_ROOT,
+	type StreamEventLabels,
 	type StreamEventType,
 	stableKeys,
-	streamEvent,
+	streamIcon,
 	streamMotion,
 	streamShort,
 	streamSize,
@@ -65,6 +67,8 @@ export interface StreamEventsProps {
 	width?: number | string;
 	/** La primera fila entra con fundido y 8px de subida al llegar. */
 	animate?: boolean;
+	/** Texts of each type of event, for a stream in another language. `detail` of an item wins over them. */
+	labels?: StreamEventLabels;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -80,12 +84,14 @@ export function StreamEvents({
 	title,
 	width,
 	animate = false,
+	labels,
 	className,
 }: StreamEventsProps) {
 	const titleId = useId();
 	const visible = items.slice(0, max);
 	// Clave por contenido (y no por posición): al entrar un evento arriba, las demás filas se conservan.
-	const keys = stableKeys(visible, contentKey);
+	// Repeated ones are counted from the oldest, so the new one is the one with a new key
+	const keys = stableKeys([...items].reverse(), contentKey).reverse();
 	return (
 		<div
 			className={cx(
@@ -104,9 +110,9 @@ export function StreamEvents({
 			</div>
 			<ul aria-labelledby={titleId} className="m-0 flex list-none flex-col gap-1 p-2">
 				{visible.map((it, i) => {
-					const ev = streamEvent(it.type);
+					const data = { ...it, amount: finite(it.amount), months: finite(it.months) };
 					// The ones that would be a big alert stand out, each in its own box
-					const big = streamSize(it.type, it) === "lg";
+					const big = streamSize(it.type, data) === "lg";
 					return (
 						<li
 							key={keys[i]}
@@ -122,12 +128,12 @@ export function StreamEvents({
 									big ? "bg-brand-solid text-white" : "bg-tertiary text-fg-secondary",
 								)}
 							>
-								<DynIcon icon={ev.icon} size={16} />
+								<DynIcon icon={streamIcon(it.type)} size={16} />
 							</span>
 							<span className="flex min-w-0 flex-1 flex-col">
 								<span className="truncate text-md font-semibold text-primary">{it.user}</span>
 								<span className="truncate text-sm text-tertiary">
-									{it.detail ?? streamShort(it.type, it)}
+									{it.detail ?? streamShort(it.type, data, labels)}
 								</span>
 							</span>
 							<PlatformMark platform={it.platform} />

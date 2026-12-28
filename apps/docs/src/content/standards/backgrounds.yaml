@@ -47,14 +47,17 @@ rules:
           review: Contar los trazos de cada vista y que no haya ninguno en las pantallas de trabajo.
 
     - id: BKG-003
-      title: Dentro de una maqueta van componentes reales
+      title: En un marco de navegador, componentes reales; en un dispositivo, también una captura
       level: must
       appliesTo: all
       statement: >-
-          Las maquetas (`BrowserFrame`, `CreditCard`) son para bienvenidas, documentación y presentaciones. Dentro del
-          marco van componentes reales, no una captura.
+          Las maquetas son para bienvenidas, documentación y presentaciones. Dentro de `BrowserFrame` van componentes
+          reales, no una captura. `ScreenMockup`, `LaptopMockup` y `PhoneMockup` admiten una captura si sigue el tema de
+          la página (`src` y `srcDark`) y tiene al menos el doble de píxeles que su hueco.
       rationale: >-
-          Una captura se queda vieja con el siguiente cambio, no sigue el tema y se ve borrosa en pantallas densas.
+          Una captura se queda vieja con el siguiente cambio, no sigue el tema y se ve borrosa en pantallas densas. En un
+          navegador cabe la interfaz de verdad. Un portátil o un teléfono presenta la app, a veces una que no es web, y ahí
+          la captura es lo normal: basta con que siga el tema y no se vea borrosa.
       examples:
           good:
               - caption: La pantalla dentro del marco es la de verdad
@@ -63,6 +66,10 @@ rules:
                     <BrowserFrame url="regula.jotis.me">
                       <ExpensesTable rows={sample} />
                     </BrowserFrame>
+              - caption: Un teléfono con una captura para cada tema
+                lang: tsx
+                code: |-
+                    <PhoneMockup src="/movil.png" srcDark="/movil-oscuro.png" alt="Pantalla de gastos" />
           bad:
               - caption: Una captura, que se queda vieja y no sigue el tema
                 lang: tsx
@@ -72,4 +79,4 @@ rules:
                     </BrowserFrame>
       verification:
           kind: review
-          review: Que ninguna maqueta lleve dentro una imagen de la interfaz.
+          review: Que ningún `BrowserFrame` lleve dentro una imagen de la interfaz, y que la captura de un dispositivo siga el tema y no se vea borrosa.

@@ -9,4 +9,4 @@ interactive: false
 
 **Uso.** En la página de empleo, una debajo de otra, agrupadas por departamento.
 
-**Accesibilidad.** Un `article` con el puesto en `h3`; el puesto es el enlace y su área cubre la tarjeta. Los iconos del lugar, la jornada y el sueldo son decorativos.
+**Accesibilidad.** Un `article` con el puesto en `h3` (cámbialo con `headingLevel`); el puesto es el enlace y su área cubre la tarjeta. Los iconos del lugar, la jornada y el sueldo son decorativos.

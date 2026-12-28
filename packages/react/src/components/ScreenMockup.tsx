@@ -41,6 +41,8 @@ export function ScreenMockup({
 	breakpoint = "desktop",
 	shadow = true,
 	src,
+	srcDark,
+	loading,
 	alt,
 	children,
 	className,
@@ -58,11 +60,11 @@ export function ScreenMockup({
 				<div className="rounded-[28px] bg-primary p-1 shadow-[inset_0_0_6px_2px_var(--border-secondary_alt)]">
 					<div
 						className={cx(
-							"relative overflow-hidden rounded-[24px] bg-utility-neutral-50 shadow-[inset_0_0_0_2px_var(--utility-neutral-200)]",
+							"relative overflow-clip rounded-[24px] bg-utility-neutral-50 shadow-[inset_0_0_0_2px_var(--utility-neutral-200)]",
 							mobile ? "aspect-[355/773]" : "aspect-[3/2]",
 						)}
 					>
-						<Screen src={src} alt={alt}>
+						<Screen src={src} srcDark={srcDark} loading={loading} alt={alt}>
 							{children}
 						</Screen>
 					</div>
@@ -78,8 +80,8 @@ export function ScreenMockup({
 					className="absolute inset-x-6 inset-y-0 bg-primary shadow-[var(--shadow-2xl)]"
 				/>
 			) : null}
-			<div className="relative aspect-[3/2] overflow-hidden rounded-[8px] bg-primary">
-				<Screen src={src} alt={alt}>
+			<div className="relative aspect-[3/2] overflow-clip rounded-[8px] bg-primary">
+				<Screen src={src} srcDark={srcDark} loading={loading} alt={alt}>
 					{children}
 				</Screen>
 				{/* El filo de 4 px, encima de la pantalla */}

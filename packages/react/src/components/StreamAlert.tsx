@@ -3,15 +3,18 @@ import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { PlatformMark, type StreamPlatform } from "../internal/platform.js";
 import {
+	finite,
 	STREAM_ROOT,
 	type StreamAlertSize,
+	type StreamEventLabels,
 	type StreamEventType,
 	type StreamMotion,
 	streamDetail,
-	streamEvent,
 	streamFigure,
+	streamIcon,
 	streamMotion,
 	streamSize,
+	streamText,
 	streamType,
 } from "../internal/stream.js";
 import { StreamFigure } from "../internal/stream-figure.js";
@@ -55,6 +58,8 @@ export interface StreamAlertProps {
 	detail?: ReactNode;
 	/** Sustituye a la etiqueta del tipo ("Nuevo seguidor"…). */
 	label?: ReactNode;
+	/** Texts of each type of event, for a stream in another language. `label` and `detail` win over them. */
+	labels?: StreamEventLabels;
 	/** Sustituye al icono del tipo. */
 	icon?: IconProp;
 	/** `enter` entra con fundido y 8px de subida en 250 ms, y su cifra cuenta desde cero; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
@@ -69,7 +74,7 @@ export function StreamAlert({
 	size,
 	platform,
 	user,
-	amount,
+	amount: givenAmount,
 	currency,
 	months,
 	tier,
@@ -77,13 +82,16 @@ export function StreamAlert({
 	message,
 	detail,
 	label,
+	labels,
 	icon,
 	state,
 	className,
 }: StreamAlertProps) {
 	const type = streamType(given);
-	const ev = streamEvent(type);
-	const data = { amount, currency, months, tier, reward };
+	const { name } = streamText(type, labels);
+	const shownIcon = icon ?? streamIcon(type);
+	const amount = finite(givenAmount);
+	const data = { amount, currency, months: finite(months), tier, reward };
 	const shown = size ?? streamSize(type, data, message);
 	const live = { role: "status", "aria-live": "polite" } as const;
 	const root = cx(STREAM_ROOT, "max-w-full", streamMotion(state));
@@ -95,8 +103,8 @@ export function StreamAlert({
 			months ||
 			tier ||
 			(amount != null && type !== "follow" && type !== "subscriber")
-				? streamDetail(type, data)
-				: ev.label;
+				? streamDetail(type, data, labels)
+				: name;
 		// It goes on after the name: no capital and no full stop
 		const says = what.charAt(0).toLowerCase() + what.slice(1).replace(/\.$/, "");
 		return (
@@ -109,10 +117,11 @@ export function StreamAlert({
 				)}
 			>
 				<span className="inline-flex size-10 flex-none items-center justify-center rounded-full bg-tertiary text-fg-brand-primary">
-					{iconSlot(icon ?? ev.icon, 20)}
+					{iconSlot(shownIcon, 20)}
 				</span>
 				<span className="min-w-0 truncate text-md">
-					<span className="font-semibold text-primary">{user}</span>{" "}
+					{/* A name can turn around what goes after it */}
+					<bdi className="font-semibold text-primary">{user}</bdi>{" "}
 					<span className="text-tertiary">{detail ?? label ?? says}</span>
 				</span>
 				<PlatformMark platform={platform} />
@@ -120,8 +129,8 @@ export function StreamAlert({
 		);
 	}
 
-	const figure = streamFigure(type, amount);
-	const text = detail ?? (figure ? null : streamDetail(type, data));
+	const figure = streamFigure(type, amount, labels);
+	const text = detail ?? (figure ? null : streamDetail(type, data, labels));
 	const count = figure ? (
 		<StreamFigure
 			value={amount as number}
@@ -146,12 +155,12 @@ export function StreamAlert({
 					aria-hidden="true"
 					className="absolute -right-8 -bottom-14 -z-10 opacity-20 [&_svg]:stroke-1"
 				>
-					{iconSlot(icon ?? ev.icon, 220)}
+					{iconSlot(shownIcon, 220)}
 				</span>
 				<div className="flex flex-col p-6 @md:p-8">
 					<span className="flex items-center gap-2 text-lg font-medium">
 						<PlatformMark platform={platform} size={20} />
-						{label ?? ev.label}
+						{label ?? name}
 					</span>
 					<span className="mt-1 font-display text-display-xs font-semibold wrap-anywhere @md:text-display-md">
 						{user}
@@ -164,7 +173,7 @@ export function StreamAlert({
 							{figure.unit ? <span className="text-xl">{figure.unit}</span> : null}
 						</span>
 					) : null}
-					{text ? <span className="mt-3 text-lg">{text}</span> : null}
+					{text ? <span className="mt-3 text-lg wrap-anywhere">{text}</span> : null}
 					{message ? <span className="mt-3 text-lg wrap-anywhere">{message}</span> : null}
 				</div>
 			</div>
@@ -181,19 +190,19 @@ export function StreamAlert({
 		>
 			<div className="flex items-start gap-4">
 				<span className="inline-flex size-12 flex-none items-center justify-center rounded-xl bg-brand-solid text-white">
-					{iconSlot(icon ?? ev.icon, 24)}
+					{iconSlot(shownIcon, 24)}
 				</span>
 				{/* The figure goes to the right, and under the name in a narrow card */}
 				<div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 @sm:flex-nowrap">
 					<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 						<span className="flex items-center gap-1.5 text-sm font-medium text-primary">
 							<PlatformMark platform={platform} />
-							<span className="text-tertiary">{label ?? ev.label}</span>
+							<span className="text-tertiary">{label ?? name}</span>
 						</span>
 						<span className="font-display text-display-xs font-semibold wrap-anywhere text-primary">
 							{user}
 						</span>
-						{text ? <span className="text-md text-secondary">{text}</span> : null}
+						{text ? <span className="text-md wrap-anywhere text-secondary">{text}</span> : null}
 					</div>
 					{figure ? (
 						<span className="flex w-full flex-wrap items-baseline gap-x-2 @sm:w-auto @sm:flex-col @sm:items-end">

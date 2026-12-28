@@ -15,7 +15,15 @@ const PHONE_SCREEN: CSSProperties = { left: "5.02%", top: "2.23%", width: "89.71
  * Teléfono (Figma `iPhone mockup`, `1869:445841`) con la captura o el contenido en su pantalla, bajo la barra de estado.
  * Ancho máximo 418, se encoge con el contenedor.
  */
-export function PhoneMockup({ shadow = true, src, alt, children, className }: PhoneMockupProps) {
+export function PhoneMockup({
+	shadow = true,
+	src,
+	srcDark,
+	loading,
+	alt,
+	children,
+	className,
+}: PhoneMockupProps) {
 	return (
 		<div className={cx("relative aspect-[418/852] w-full max-w-[418px]", className)}>
 			{shadow ? (
@@ -24,9 +32,9 @@ export function PhoneMockup({ shadow = true, src, alt, children, className }: Ph
 					className="absolute inset-[0.12%_0.96%_0.35%_0.96%] rounded-[68px] bg-primary shadow-[var(--shadow-3xl)]"
 				/>
 			) : null}
-			<div className="absolute overflow-hidden bg-primary" style={PHONE_SCREEN}>
-				<div className="absolute inset-x-0 top-[3.94%] bottom-0 overflow-hidden">
-					<Screen src={src} alt={alt}>
+			<div className="absolute overflow-clip bg-primary" style={PHONE_SCREEN}>
+				<div className="absolute inset-x-0 top-[3.94%] bottom-0 overflow-clip">
+					<Screen src={src} srcDark={srcDark} loading={loading} alt={alt}>
 						{children}
 					</Screen>
 				</div>

@@ -1,0 +1,67 @@
+---
+// Test page of the mockups, for e2e/cross-browser/mockups.spec.ts.
+// Out of the navigation and of the captures.
+import {
+	BackgroundPattern,
+	BrowserFrame,
+	CreditCard,
+	ExampleCard,
+	LaptopMockup,
+	PhoneMockup,
+	ScaledPreview,
+	ScreenMockup,
+} from "@jotis-me/react";
+import "../../styles/global.css";
+
+const picture = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Maquetas - prueba</title>
+	</head>
+	<body class="m-0 bg-primary p-4 font-body text-primary antialiased">
+		<main class="flex flex-col gap-4">
+			<div data-fits>
+				<ScreenMockup>
+					<ScaledPreview width={1200}><div data-content style="width:1200px">Panel</div></ScaledPreview>
+				</ScreenMockup>
+			</div>
+			<div data-fits>
+				<LaptopMockup>
+					<ScaledPreview width={1200}><div data-content style="width:1200px">Panel</div></ScaledPreview>
+				</LaptopMockup>
+			</div>
+			<div data-ratio>
+				<ScaledPreview width={1200} contentHeight={800}>Panel</ScaledPreview>
+			</div>
+			<div data-focus="Final de la pantalla">
+				<ScreenMockup><div style="height:3000px"><a href="#fin" style="position:absolute;top:2500px">Final de la pantalla</a></div></ScreenMockup>
+			</div>
+			<div data-focus="Final del portátil">
+				<LaptopMockup><div style="height:3000px"><a href="#fin" style="position:absolute;top:2500px">Final del portátil</a></div></LaptopMockup>
+			</div>
+			<div data-focus="Final del teléfono">
+				<PhoneMockup className="max-w-[200px]"><div style="height:3000px"><a href="#fin" style="position:absolute;top:2500px">Final del teléfono</a></div></PhoneMockup>
+			</div>
+			<ScreenMockup src={picture} srcDark={picture} alt="Panel de cuentas" />
+			<CreditCard
+				theme="gray-strip-vertical"
+				company="Asociación de Vecinos del Barrio"
+				network="Mastercard"
+				last4="1234"
+			/>
+			<div style="width:292px;max-width:100%"><BrowserFrame url="jotis.me" height={60}>Hola</BrowserFrame></div>
+			<div style="width:280px">
+				<ExampleCard verdict="dont" caption="contabilidad.departamento@empresa-larguisima.example">Hola</ExampleCard>
+			</div>
+			<section data-pattern class="relative overflow-hidden" style="height:1400px">
+				<BackgroundPattern mask="none" />
+			</section>
+		</main>
+	</body>
+</html>

@@ -3,7 +3,7 @@
 name: HeaderNav
 description: "Cabecera de una app o de una web pública: marca, secciones, menús grandes, acciones y cuenta, en cinco tipos y con su menú móvil."
 interactive: true
-astroNote: "El menú móvil y los paneles necesitan JavaScript: úsalo en una isla con `client:load`. La marca, las acciones y la cuenta son nodos React, así que va en un `.tsx`."
+astroNote: "El menú móvil, los paneles y `revealOnScrollUp` necesitan JavaScript: úsalo en una isla con `client:load`. Si la cabecera es solo HTML, llama a `revealOnScrollUp(cabecera)`, que exporta el paquete, en un `<script>` de la página. La marca, las acciones y la cuenta son nodos React, así que va en un `.tsx`."
 ---
 
 **Cuándo usarlo.** La cabecera superior de una app, de una web con varias secciones o de una web pública con menús grandes. Para una navegación lateral de una app densa, `SidebarNav`; las dos juntas también valen.
@@ -30,6 +30,10 @@ astroNote: "El menú móvil y los paneles necesitan JavaScript: úsalo en una is
 
 **Acciones en móvil.** Por debajo de 1024px la fila móvil solo lleva la marca y el botón de menú, así que `actions` desaparece. Con `mobileActions`, las acciones se pintan también ahí, entre la marca y el botón de menú (o lo que dé `mobileBar`): para lo que no debe perderse en móvil, como el botón del tema. Van dos veces en el HTML (la CSS enseña una), así que no les pongas `id` fijos, y deja en `actions` solo botones de icono si el ancho es justo. Con `mobileActions="menu"` van al pie del menú y a todo el ancho: para botones con texto, como «Entrar» y «Empezar».
 
+**Al subir.** Con `revealOnScrollUp`, la cabecera se va al bajar por la página y vuelve al subir unos 8 px, para no tener que ir hasta arriba. Úsalo en páginas largas, solo en la cabecera de la página y sin ningún contenedor suyo que se desplace por dentro. Se queda a la vista mientras el teclado está en ella o tiene un menú abierto, y al saltar a un apartado se esconde para no tapar el título. La cabecera de esta web lo lleva: baja y sube un poco.
+
+**Lo que se pega arriba.** Mientras la cabecera está a la vista, `--header-nav-height` vale su alto, y escondida no existe. Súmala al `top` de lo que se quede pegado, como un menú lateral o un índice: `top-[var(--header-nav-height,0px)]`.
+
 **Escritorio y móvil.** Las dos versiones van en el HTML y la CSS elige por el ancho de la propia cabecera, con una consulta de contenedor de 1024px: a pantalla completa es el `lg` de la página y, dentro de una caja más estrecha, la cabecera ya se pinta en móvil. Por debajo de 1024px hay una barra de 56px con la marca y un botón de menú. Sin nada que enseñar en el menú, no hay botón.
 
 **El menú móvil.** Es el mismo de `SidebarNav`: cubre la pantalla bajo la barra, y la marca y el botón, que pasa a ser una X, no se mueven. Arriba va el buscador, después las secciones y, abajo, `mobile.footerItems` y la cuenta (o lo que dé `mobile.footer`). Una fila con flecha se despliega la toques donde la toques; sin flecha, navega. Admite tres niveles. Un `panel` se ve como una sección más: sus elementos son filas iguales a las otras, con el icono pequeño y sin descripción. Después van la tarjeta y el pie. El primer título no sale si repite el nombre de la fila. Si ninguna subsección lleva a la página de su sección, la primera fila es «Ir a» y su nombre. Al abrirse, solo está desplegado lo que lleva a la página actual, que queda a la vista.
@@ -42,4 +46,4 @@ astroNote: "El menú móvil y los paneles necesitan JavaScript: úsalo en una is
 
 **Accesibilidad.** Es la cabecera de la página (`banner`); la navegación principal y la segunda fila son `<nav>` con nombre y la página actual lleva `aria-current="page"`. Un elemento con `panel` es un botón que abre un diálogo: el foco entra en él, y Escape lo cierra y lo devuelve al botón. El menú móvil es un diálogo que atrapa el foco; se cierra con la X, con Escape o al elegir un enlace.
 
-**Movimiento.** El menú móvil se despliega desde la barra en 260 ms y se recoge en 160.
+**Movimiento.** El menú móvil se despliega desde la barra en 260 ms y se recoge en 160. Con `revealOnScrollUp`, la cabecera entra y sale en 200 ms sin mover el contenido; con movimiento reducido, al momento.

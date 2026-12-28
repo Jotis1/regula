@@ -58,6 +58,8 @@ export const es = {
 	toasts: "Avisos",
 	yourEmail: "Tu correo",
 	subscribe: "Suscribirme",
+	subscribed: "Gracias por suscribirte.",
+	subscribeFailed: "No se ha podido enviar. Prueba otra vez.",
 	moreOptions: "Más opciones",
 	rising: "Sube",
 	falling: "Baja",

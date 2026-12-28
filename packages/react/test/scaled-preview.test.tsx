@@ -20,7 +20,7 @@ describe("ScaledPreview", () => {
 		const { outer, inner } = parts(container);
 		expect(outer.style.width).toBe("360px");
 		expect(outer.style.height).toBe("202px");
-		expect(outer.className).toContain("overflow-hidden");
+		expect(outer.className).toContain("overflow-clip");
 		expect(inner.style.width).toBe("1920px");
 		expect(inner.style.transform).toBe("scale(0.1875)");
 		expect(inner.className).toContain("origin-top-left");
@@ -37,7 +37,7 @@ describe("ScaledPreview", () => {
 		expect(inner.style.transform).toBe("scale(0.5)");
 		expect(outer.style.width).toBe("300px");
 		expect(outer.style.height).toBe("120px");
-		expect(outer.className).toContain("overflow-hidden");
+		expect(outer.className).toContain("overflow-clip");
 	});
 
 	it("con contentHeight cuida también el alto: gana la escala menor", () => {
@@ -87,6 +87,26 @@ describe("ScaledPreview", () => {
 		);
 		expect(html).toContain("transform:scale(0.1875)");
 		expect(html).toContain("<i>escena</i>");
+	});
+
+	it("without a box it fills its container and follows its width, from the server", () => {
+		const html = renderToString(<ScaledPreview width={1200}>x</ScaledPreview>);
+		expect(html).toContain("transform:scale(min(1, tan(atan2(100cqw, 1200px))))");
+		expect(html).toContain("@container size-full");
+		expect(
+			renderToString(
+				<ScaledPreview width={1200} contentHeight={800}>
+					x
+				</ScaledPreview>,
+			),
+		).toContain("aspect-ratio:1200 / 800");
+		expect(
+			renderToString(
+				<ScaledPreview width={1200} scale={0.5}>
+					x
+				</ScaledPreview>,
+			),
+		).toContain("scale(0.5)");
 	});
 
 	it("axe en claro y oscuro", async () => {

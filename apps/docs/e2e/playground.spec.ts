@@ -369,7 +369,8 @@ test("En móvil: a 390 px el lienzo sigue a la vista, los grupos van en una colu
 	await openAll(pg);
 	await still(pg.locator('[data-prop="pickerLabel"]'));
 	await expect(preview).toBeInViewport();
-	expect(Math.round((await preview.boundingBox())?.y ?? -1)).toBe(0);
+	// It goes up with the header of the site, that takes a moment to hide
+	await expect.poll(async () => Math.round((await preview.boundingBox())?.y ?? -1)).toBe(0);
 	await expect(preview.getByRole("textbox")).toBeInViewport();
 	// La barra, pegada abajo: el recuento, «Restablecer» y «Copiar código»
 	const bar = pg.locator("[data-playground-bar]");

@@ -23,9 +23,9 @@ export interface BackgroundPatternProps {
 	 * @default "radial"
 	 */
 	mask?: BackgroundPatternMask;
-	/** Ancho del área de la rejilla en px. @default 1536 */
+	/** Ancho del área de la rejilla en px. Sin `width` ni `height`, la rejilla llena su contenedor. */
 	width?: number;
-	/** Alto del área de la rejilla en px. @default 960 */
+	/** Alto del área de la rejilla en px. */
 	height?: number;
 	/** Reparto de las casillas en `grid-check` y de los puntos en `tech-grid`. @default 7 */
 	seed?: number;
@@ -47,6 +47,13 @@ const MASK: Record<Exclude<BackgroundPatternMask, "none">, string> = {
 	"linear-up": "linear-gradient(transparent, black)",
 };
 
+// tech-grid: from as dense as it is at the top to less than half at the bottom
+const THIN = "linear-gradient(black, transparent 167%)";
+/** Dots at each side of the piece of tech-grid that repeats. */
+const TILE = 24;
+/** Px from the center to each side, when it fills its container. shortcut: raise it if a section is ever over 20000 px */
+const FAR = 10000;
+
 const LINE = {
 	stroke: "var(--border-secondary)",
 	strokeWidth: 1,
@@ -63,8 +70,8 @@ export function BackgroundPattern({
 	pattern = "grid",
 	size = "md",
 	mask = "radial",
-	width = 1536,
-	height = 960,
+	width,
+	height,
 	seed = 7,
 	className,
 	style,
@@ -73,8 +80,32 @@ export function BackgroundPattern({
 	let w: number;
 	let h: number;
 	const kids: ReactElement[] = [];
+	const concentric = pattern === "circles" || pattern === "squares";
+	// Without sizes the drawing repeats all around its center, that is the one of the container, whatever this measures
+	const fill = !concentric && width === undefined && height === undefined;
+	const areaWidth = width ?? 1536;
+	const areaHeight = height ?? 960;
+	// A seed of 0 gives always 0
+	let s = Math.abs(seed) % 2147483647 || 1;
+	const rnd = () => {
+		s = (s * 16807) % 2147483647;
+		return s / 2147483647;
+	};
+	const tile = (size: number, drawing: ReactElement | ReactElement[]) =>
+		kids.push(
+			<defs key="defs">
+				<pattern id={pid} width={size} height={size} patternUnits="userSpaceOnUse">
+					{drawing}
+				</pattern>
+			</defs>,
+			fill ? (
+				<rect key="fill" x={-FAR} y={-FAR} width={FAR * 2} height={FAR * 2} fill={`url(#${pid})`} />
+			) : (
+				<rect key="dots" width={w} height={h} fill={`url(#${pid})`} />
+			),
+		);
 
-	if (pattern === "circles" || pattern === "squares") {
+	if (concentric) {
 		w = h = CONCENTRIC[size];
 		const scale = w / 480;
 		const c = w / 2;
@@ -89,68 +120,43 @@ export function BackgroundPattern({
 			);
 		}
 	} else if (pattern === "tech-grid") {
-		// Matriz de puntos con huecos y opacidades al azar (reparto determinista), más densa hacia arriba como el Figma
+		// Un trozo de 24 × 24 puntos con huecos y opacidades al azar (reparto determinista), que se repite
 		const pitch = size === "sm" ? 8 : 12;
-		const r = size === "sm" ? 1.5 : 2;
-		const cols = Math.ceil(width / pitch);
-		const rows = Math.ceil(height / pitch);
-		w = cols * pitch;
-		h = rows * pitch;
-		let s = seed;
-		const rnd = () => {
-			s = (s * 16807) % 2147483647;
-			return s / 2147483647;
-		};
-		// Un solo trazo por nivel de opacidad: miles de puntos en tres <path> en vez de miles de nodos
+		w = Math.ceil(areaWidth / pitch) * pitch;
+		h = Math.ceil(areaHeight / pitch) * pitch;
+		// Un solo trazo por nivel de opacidad; cada punto es una línea sin largo, con los extremos redondos
 		const levels = ["", "", ""];
-		for (let y = 0; y < rows; y++) {
-			const density = 0.75 - (0.45 * y) / rows;
-			for (let x = 0; x < cols; x++) {
-				if (rnd() > density) continue;
-				const cx = x * pitch + pitch / 2;
-				const cy = y * pitch + pitch / 2;
-				const level = Math.floor(rnd() * 3);
-				levels[level] += `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0`;
+		for (let y = 0; y < TILE; y++)
+			for (let x = 0; x < TILE; x++) {
+				if (rnd() > 0.75) continue;
+				levels[Math.floor(rnd() * 3)] += `M${x * pitch + pitch / 2} ${y * pitch + pitch / 2}h0`;
 			}
-		}
-		const tones = [
-			{ name: "suave", opacity: 0.35, d: levels[0] },
-			{ name: "medio", opacity: 0.6, d: levels[1] },
-			{ name: "fuerte", opacity: 1, d: levels[2] },
-		];
-		for (const tone of tones)
-			if (tone.d)
-				kids.push(
-					<path
-						key={tone.name}
-						d={tone.d}
-						fill="var(--utility-neutral-200)"
-						opacity={tone.opacity}
-					/>,
-				);
+		tile(
+			TILE * pitch,
+			[0.35, 0.6, 1].map((opacity, i) => (
+				<path
+					key={opacity}
+					d={levels[i]}
+					stroke="var(--utility-neutral-200)"
+					strokeWidth={size === "sm" ? 3 : 4}
+					strokeLinecap="round"
+					opacity={opacity}
+				/>
+			)),
+		);
 	} else {
 		const cell = pattern === "grid-dot" ? 32 : GRID_CELL[size];
-		const cols = Math.ceil(width / cell);
-		const rows = Math.ceil(height / cell);
+		const cols = Math.ceil(areaWidth / cell);
+		const rows = Math.ceil(areaHeight / cell);
 		w = cols * cell;
 		h = rows * cell;
 		if (pattern === "grid-dot") {
-			kids.push(
-				<defs key="defs">
-					<pattern id={pid} width={cell} height={cell} patternUnits="userSpaceOnUse">
-						<circle cx={cell / 2} cy={cell / 2} r={1.5} fill="var(--utility-neutral-300)" />
-					</pattern>
-				</defs>,
-				<rect key="dots" width={w} height={h} fill={`url(#${pid})`} />,
-			);
+			tile(cell, <circle cx={cell / 2} cy={cell / 2} r={1.5} fill="var(--utility-neutral-300)" />);
 		} else {
 			if (pattern === "grid-check") {
 				// Reparto determinista, cargado hacia el centro para que la máscara no lo esconda
-				let s = seed;
-				const rnd = () => {
-					s = (s * 16807) % 2147483647;
-					return s / 2147483647;
-				};
+				const left = fill ? -Math.round(cols / 2) : 0;
+				const top = fill ? -Math.round(rows / 2) : 0;
 				const n = Math.round(cols * rows * 0.09);
 				for (let i = 0; i < n; i++) {
 					const x = Math.floor(cols / 2 + ((rnd() + rnd() - 1) * cols) / 2);
@@ -158,8 +164,8 @@ export function BackgroundPattern({
 					kids.push(
 						<rect
 							key={`c${i}`}
-							x={x * cell}
-							y={y * cell}
+							x={(x + left) * cell}
+							y={(y + top) * cell}
 							width={cell}
 							height={cell}
 							fill="var(--bg-secondary)"
@@ -167,26 +173,35 @@ export function BackgroundPattern({
 					);
 				}
 			}
-			let d = "";
-			for (let gx = 0; gx <= cols; gx++) d += `M${gx * cell + 0.5} 0V${h}`;
-			for (let gy = 0; gy <= rows; gy++) d += `M0 ${gy * cell + 0.5}H${w}`;
-			kids.push(<path key="grid" d={d} {...LINE} />);
+			if (fill) tile(cell, <path d={`M.5 0V${cell}M0 .5H${cell}`} {...LINE} />);
+			else {
+				let d = "";
+				for (let gx = 0; gx <= cols; gx++) d += `M${gx * cell + 0.5} 0V${h}`;
+				for (let gy = 0; gy <= rows; gy++) d += `M0 ${gy * cell + 0.5}H${w}`;
+				kids.push(<path key="grid" d={d} {...LINE} />);
+			}
 		}
 	}
 
-	const maskImage = mask !== "none" ? MASK[mask] : undefined;
+	// `tech-grid` thins out towards the bottom, as in the Figma: a piece that repeats cannot do it by itself
+	const masks = [mask !== "none" && MASK[mask], pattern === "tech-grid" && THIN].filter(Boolean);
+	const maskImage = masks.join(", ") || undefined;
+	const both = masks.length > 1 && { maskComposite: "intersect", WebkitMaskComposite: "source-in" };
 	return (
 		<div
 			aria-hidden="true"
 			className={cx("pointer-events-none absolute inset-0 z-0 overflow-hidden", className)}
-			style={maskImage ? { maskImage, WebkitMaskImage: maskImage, ...style } : style}
+			style={maskImage ? { maskImage, WebkitMaskImage: maskImage, ...both, ...style } : style}
 		>
 			<svg
 				aria-hidden="true"
-				width={w}
-				height={h}
-				viewBox={`0 0 ${w} ${h}`}
-				className="absolute top-1/2 left-1/2 block max-w-none -translate-1/2"
+				width={fill ? 1 : w}
+				height={fill ? 1 : h}
+				viewBox={fill ? undefined : `0 0 ${w} ${h}`}
+				className={cx(
+					"absolute top-1/2 left-1/2 block max-w-none",
+					fill ? "overflow-visible" : "-translate-1/2",
+				)}
 			>
 				{kids}
 			</svg>

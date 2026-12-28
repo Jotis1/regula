@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { userEvent } from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
 import { Footer, type FooterColumn, type FooterType } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
@@ -74,8 +75,30 @@ describe("Footer", () => {
 		const { container } = render(ui);
 		expect(container.querySelector("footer")?.className).toContain("bg-brand-section");
 		expect(screen.getByRole("link", { name: "Informes" }).className).toContain("text-secondary_on-brand");
-		const grid = screen.getByRole("heading", { name: "Producto" }).closest(".grid") as HTMLElement;
-		expect(grid.className).toContain("@max-3xl:!grid-cols-2");
+		const grid = screen.getByRole("heading", { name: "Producto" }).closest("div")
+			?.parentElement as HTMLElement;
+		expect(grid.className).toContain("@max-3xl:grid-cols-2");
 		await expectAccessibleInThemes(ui);
+	});
+
+	it("a link with onClick is a button", async () => {
+		const onClick = vi.fn();
+		const cookies = { label: "Cookies", onClick };
+		render(
+			<Footer
+				type="large-04"
+				{...base}
+				columns={[{ title: "Legal", links: [cookies] }]}
+				legal={[cookies]}
+			/>,
+		);
+		for (const button of screen.getAllByRole("button", { name: "Cookies" }))
+			await userEvent.click(button);
+		expect(onClick).toHaveBeenCalledTimes(2);
+	});
+
+	it("large-13 shows the brand also without its call", () => {
+		render(<Footer type="large-13" {...base} cta={undefined} />);
+		expect(screen.getAllByText("Regula")).toHaveLength(1);
 	});
 });

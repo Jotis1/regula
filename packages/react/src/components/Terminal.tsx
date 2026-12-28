@@ -276,6 +276,8 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, a
 		const said = mark === " " ? undefined : SAID[kind];
 		// The spaces it starts with are kept as a margin, so that a long line does not go back to the edge
 		const indent = line.text.length - line.text.trimStart().length;
+		// Two spaces are how a console lines up with the text after a sign: with an icon, that text is one further
+		const margin = agentIcon && !mark && indent > 1 ? indent + 1 : indent;
 		const text = <Typed text={line.text.slice(indent)} letter={letter(i)} />;
 		if (kind === "command")
 			return (
@@ -290,7 +292,7 @@ function Session({ all, notes, l, cwd, branch, maxLines, typing, paused, step, a
 			);
 		return (
 			<div
-				style={indent ? { paddingInlineStart: `${indent}ch` } : undefined}
+				style={margin ? { paddingInlineStart: `${margin}ch` } : undefined}
 				className={cx(mark && "flex", line.highlight && "font-medium text-brand-secondary")}
 			>
 				{said ? <Said>{l[said]}</Said> : null}

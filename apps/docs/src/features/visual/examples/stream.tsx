@@ -379,7 +379,7 @@ export function StreamGoalExample() {
 			/>
 			<StreamGoal label="Meta de seguidores" current={1284} goal={2000} />
 			<StreamGoal label="Suscripciones del mes" current={50} goal={50} unit="subs" />
-			<StreamGoal label="Café para el directo" current={0} goal={40} unit="€" />
+			<StreamGoal label="Café para el directo" current={0} goal={40} currency="EUR" />
 			<Button size="sm" hierarchy="secondary" onClick={() => setBits(bits + 650)}>
 				Echar 650 bits
 			</Button>

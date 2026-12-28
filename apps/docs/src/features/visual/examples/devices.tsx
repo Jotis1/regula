@@ -16,10 +16,14 @@ import {
 const MESES = ["Nov", "Dic", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct"];
 const GASTOS = [820, 910, 1100, 880, 940, 870, 1020, 990, 1150, 1240, 1060, 1284];
 
-/** El panel de ejemplo, a 1200 de ancho (escritorio) o 375 (móvil). */
+/** El panel de ejemplo, a 1200 de ancho (escritorio) o 375 (móvil). Es una muestra: `inert` lo saca del orden de Tab. */
 function Panel({ mobile }: { mobile?: boolean }) {
 	return (
-		<div className="flex flex-col gap-6 bg-primary p-8 font-body" style={{ width: mobile ? 375 : 1200 }}>
+		<div
+			inert
+			className="flex flex-col gap-6 bg-primary p-8 font-body"
+			style={{ width: mobile ? 375 : 1200 }}
+		>
 			<div className="flex items-center justify-between">
 				<p className="m-0 font-display text-display-xs font-semibold text-primary">Tus cuentas</p>
 				{mobile ? null : <Button hierarchy="secondary">Exportar</Button>}
@@ -68,18 +72,18 @@ export function ScreenMockupExample() {
 	return (
 		<div className="flex flex-col gap-10">
 			<ScreenMockup size="md">
-				<ScaledPreview width={1200} box={[640, 427]}>
+				<ScaledPreview width={1200}>
 					<Panel />
 				</ScaledPreview>
 			</ScreenMockup>
 			<div className="flex flex-wrap items-start gap-8">
 				<ScreenMockup variant="modern" className="max-w-[480px]">
-					<ScaledPreview width={1200} box={[462, 308]}>
+					<ScaledPreview width={1200}>
 						<Panel />
 					</ScaledPreview>
 				</ScreenMockup>
 				<ScreenMockup variant="modern" breakpoint="mobile" className="max-w-[220px]">
-					<ScaledPreview width={375} box={[202, 440]}>
+					<ScaledPreview width={375}>
 						<Panel mobile />
 					</ScaledPreview>
 				</ScreenMockup>
@@ -92,7 +96,7 @@ export function ScreenMockupExample() {
 export function LaptopMockupExample() {
 	return (
 		<LaptopMockup className="max-w-[720px]">
-			<ScaledPreview width={1200} box={[583, 389]}>
+			<ScaledPreview width={1200}>
 				<Panel />
 			</ScaledPreview>
 		</LaptopMockup>
@@ -104,12 +108,12 @@ export function PhoneMockupExample() {
 	return (
 		<div className="flex flex-wrap items-start gap-10">
 			<PhoneMockup className="max-w-[300px]">
-				<ScaledPreview width={375} box={[269, 600]}>
+				<ScaledPreview width={375}>
 					<Panel mobile />
 				</ScaledPreview>
 			</PhoneMockup>
 			<PhoneMockup shadow={false} className="max-w-[300px]">
-				<ScaledPreview width={375} box={[269, 600]}>
+				<ScaledPreview width={375}>
 					<Panel mobile />
 				</ScaledPreview>
 			</PhoneMockup>
