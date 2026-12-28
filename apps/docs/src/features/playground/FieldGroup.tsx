@@ -22,7 +22,7 @@ export const tweaks: Record<string, Tweak> = {
 					'<Checkbox label="Correo" defaultChecked />',
 					'<Checkbox label="Móvil" />',
 					'<Checkbox label="Resumen semanal" />',
-				].join("\n\t"),
+				].join("\n"),
 				imports: ["Checkbox"],
 			},
 			{
@@ -38,7 +38,7 @@ export const tweaks: Record<string, Tweak> = {
 					'<Input label="Calle y número" />',
 					'<Input label="Código postal" />',
 					'<Input label="Ciudad" />',
-				].join("\n\t"),
+				].join("\n"),
 				imports: ["Input"],
 			},
 		],

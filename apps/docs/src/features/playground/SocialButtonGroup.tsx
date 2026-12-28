@@ -25,7 +25,7 @@ export const tweaks: Record<string, Tweak> = {
 					'<SocialButton provider="google" theme="color" logo={<SocialGoogleLogo />} />',
 					'<SocialButton provider="facebook" theme="color" logo={<SocialFacebookLogo />} />',
 					'<SocialButton provider="apple" theme="color" logo={<SocialAppleLogoGray />} />',
-				].join("\n\t"),
+				].join("\n"),
 				imports: { "@jotis-me/react": ["SocialButton"], ...LOGOS },
 			},
 			{
@@ -51,7 +51,7 @@ export const tweaks: Record<string, Tweak> = {
 					'<SocialButton iconOnly provider="google" theme="color" logo={<SocialGoogleLogo />} />',
 					'<SocialButton iconOnly provider="facebook" theme="color" logo={<SocialFacebookLogo />} />',
 					'<SocialButton iconOnly provider="apple" theme="color" logo={<SocialAppleLogoGray />} />',
-				].join("\n\t"),
+				].join("\n"),
 				imports: { "@jotis-me/react": ["SocialButton"], ...LOGOS },
 			},
 		],

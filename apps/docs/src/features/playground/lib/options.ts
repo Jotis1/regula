@@ -8,10 +8,10 @@ export const data = (label: string, value: unknown): ContentOption => ({
 	code: codeOfValue(value),
 });
 
-/** Elements, with their JSX. It goes inside a prop: the lines after the first take one more tab. */
+/** Elements, with their JSX, written from the edge: the example adds the indent of its place. */
 export const node = (
 	label: string,
 	value: unknown,
 	code: string,
 	imports?: ContentOption["imports"],
-): ContentOption => ({ label, value, code: code.replaceAll("\n", "\n\t"), ...(imports ? { imports } : {}) });
+): ContentOption => ({ label, value, code, ...(imports ? { imports } : {}) });
