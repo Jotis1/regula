@@ -10,4 +10,4 @@
 - [x] 8. `empty` y avisos al desarrollar, con tests
 - [x] 9. Cambio de estado animado al seleccionar, soltar y resaltar, con tests
 - [x] 10. Fichas, ejemplos, ejemplo interactivo, capturas y changeset
-- [ ] 11. Comprobaciones del repo en verde
+- [x] 11. Comprobaciones del repo en verde
