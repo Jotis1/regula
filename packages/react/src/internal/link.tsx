@@ -1,7 +1,8 @@
 "use client";
 
 import { type ComponentProps, type ComponentType, createContext, useContext } from "react";
-import { useMessages } from "../components/RegulaMessages.js";
+import { opensInNewTab as inSpanish } from "../messages/new-tab.js";
+import { MessagesContext } from "./messages-context.js";
 
 /** The link of the app: it gets the props of an `<a>`, `href` always as a text. */
 export type LinkComponent = ComponentType<ComponentProps<"a"> & { href: string }>;
@@ -15,7 +16,7 @@ export const LinksContext = createContext<LinkComponent | undefined>(undefined);
  */
 export function Link({ href, ...rest }: ComponentProps<"a">) {
 	const Own = useContext(LinksContext);
-	const { opensInNewTab } = useMessages();
+	const opensInNewTab = useContext(MessagesContext)?.opensInNewTab ?? inSpanish;
 	const label = rest["aria-label"];
 	const props =
 		rest.target !== "_blank" || href === undefined
