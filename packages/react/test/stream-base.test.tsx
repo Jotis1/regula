@@ -16,7 +16,7 @@ import {
 	TABULAR,
 } from "../src/internal/stream.js";
 import { StreamStage } from "../src/internal/stream-stage.js";
-import { es } from "../src/messages/es.js";
+import { streamEvents } from "../src/messages/stream-events.js";
 
 const root = join(import.meta.dirname, "..");
 const isClient = (file: string) =>
@@ -100,10 +100,10 @@ describe("tipos de evento", () => {
 
 	it("18 types, each with an icon and its own label", () => {
 		expect(types).toHaveLength(18);
-		expect(new Set(types.map((t) => es.streamEvents[t].name)).size).toBe(18);
-		expect(es.streamEvents.redemption.name).toBe("Canje de puntos");
+		expect(new Set(types.map((t) => streamEvents[t].name)).size).toBe(18);
+		expect(streamEvents.redemption.name).toBe("Canje de puntos");
 		for (const t of types) expect(typeof STREAM_ICONS[t]).toBe("function");
-		expect(es.streamEvents.raid.name).toBe("Raid entrante");
+		expect(streamEvents.raid.name).toBe("Raid entrante");
 	});
 
 	it("textos por defecto de las alertas, con cifras en es-ES", () => {

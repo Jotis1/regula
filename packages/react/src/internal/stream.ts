@@ -19,7 +19,7 @@ import {
 	UsersRight,
 } from "@untitledui/icons";
 import type { CSSProperties } from "react";
-import { es } from "../messages/es.js";
+import { streamEvents } from "../messages/stream-events.js";
 import { formatCurrency, formatNumber } from "./format.js";
 import type { IconComponent } from "./icon.js";
 
@@ -74,7 +74,7 @@ export type StreamEventType =
 	| "superSticker"
 	| "jewels";
 
-/** Icono de cada tipo de evento, compartido por StreamAlert y StreamEvents. Sus textos, en `es.streamEvents`. */
+/** Icono de cada tipo de evento, compartido por StreamAlert y StreamEvents. Sus textos, en `messages/stream-events`. */
 export const STREAM_ICONS: Record<StreamEventType, IconComponent> = {
 	follow: Heart,
 	sub: Star01,
@@ -131,7 +131,7 @@ export type StreamEventLabels = Partial<Record<StreamEventType, Partial<StreamEv
 
 /** The texts of a type of event, with the ones that replace them. */
 export const streamText = (type: StreamEventType, labels?: StreamEventLabels): StreamEventText => ({
-	...es.streamEvents[streamType(type)],
+	...streamEvents[streamType(type)],
 	...labels?.[streamType(type)],
 });
 
