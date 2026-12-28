@@ -14,6 +14,7 @@ import { nativeOf, propsOf } from "../src/lib/props";
 import { snippetsOf } from "../src/lib/snippets";
 import { standardsJson } from "../src/lib/standards";
 import { type TokensSource, tokensJson } from "../src/lib/tokens-json";
+import { typesOf } from "../src/lib/types";
 import { references } from "./reference-fixture";
 
 const root = join(import.meta.dirname, "../../..");
@@ -52,6 +53,7 @@ export const data: RegulaData = {
 					join(root, e.data.source ?? `packages/react/src/components/${e.data.name}.tsx`),
 					e.data.name,
 				),
+			typesOf,
 			nativeOf: (e) =>
 				nativeOf(
 					join(root, e.data.source ?? `packages/react/src/components/${e.data.name}.tsx`),

@@ -5,23 +5,30 @@
 // `<details>` del servidor.
 import { Disclosure } from "@jotis-me/react";
 import type { PropRow } from "../lib/props";
-import { PropsDataTable } from "./DocTables";
+import { namesIn } from "../lib/type-names";
+import { type PropKind, PropsDataTable, requiredIn } from "./DocTables";
 import InlineCode from "./InlineCode.astro";
+import { TypeText } from "./TypeText";
 
 interface Props {
 	rows: PropRow[];
 	/** Nombre del componente, para el nombre accesible de la tabla y de la lista. */
 	label: string;
+	/** What a row is: a prop, or a field of a type. */
+	kind?: PropKind;
+	/** The types that the page explains: their names are links. */
+	types?: string[];
 }
-const { rows, label } = Astro.props;
+const { rows, label, kind = "Prop", types = [] } = Astro.props;
+const explained = (type: string) => namesIn(type).some((name) => types.includes(name));
 ---
 
 <div data-props-table class="not-prose hidden lg:block">
-	<PropsDataTable rows={rows} label={label} />
+	<PropsDataTable rows={rows} label={label} kind={kind} types={types} />
 </div>
 
 <ul
-	aria-label={`Props de ${label}`}
+	aria-label={`${kind}s de ${label}`}
 	data-props-list
 	class="not-prose m-0 flex list-none flex-col border-t border-secondary p-0 lg:hidden"
 >
@@ -33,7 +40,7 @@ const { rows, label } = Astro.props;
 					<span slot="title" class="flex min-w-0 flex-col gap-0.5 py-2.5">
 						<span class="flex flex-wrap items-center gap-x-2">
 							<span class="font-mono text-sm font-medium text-primary">{p.name}</span>
-							{p.required && <span class="text-xs font-medium text-brand-tertiary">obligatoria</span>}
+							{p.required && <span class="text-xs font-medium text-brand-tertiary">{requiredIn(kind)}</span>}
 						</span>
 						<span class="font-mono text-xs font-normal break-words text-tertiary">{p.type}</span>
 					</span>
@@ -43,11 +50,17 @@ const { rows, label } = Astro.props;
 								<InlineCode text={p.description} />
 							</p>
 						)}
+					{/* The type of the title cannot have links: pressing it opens the row */}
+						{explained(p.type) && (
+							<p class="m-0 text-sm text-tertiary">
+								<span class="font-medium text-secondary">Tipo:</span> <TypeText text={p.type} types={types} />
+							</p>
+						)}
 						<p class="m-0 text-sm text-tertiary">
 							<span class="font-medium text-secondary">Por defecto:</span>{" "}
-							{p.defaultValue === undefined ? "sin valor" : <code class="font-mono text-sm text-secondary">{p.defaultValue}</code>}
-						</p>
-					</div>
+								{p.defaultValue === undefined ? "sin valor" : <code class="font-mono text-sm text-secondary">{p.defaultValue}</code>}
+							</p>
+						</div>
 				</Disclosure>
 			</li>
 		))

@@ -7,6 +7,7 @@ import { splitCard } from "../../lib/card";
 import { playgroundOf } from "../../lib/playground";
 import { nativeOf, propsOf } from "../../lib/props";
 import { snippetsOf } from "../../lib/snippets";
+import { typesOf } from "../../lib/types";
 
 export async function getStaticPaths() {
 	const pages = await getCollection("components");
@@ -37,6 +38,7 @@ const descriptions = Object.fromEntries(
 	card={card}
 	props={rows}
 	native={native}
+	types={typesOf(rows)}
 	next={next}
 	astro={astro}
 	interactive={interactive}

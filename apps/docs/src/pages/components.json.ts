@@ -7,6 +7,7 @@ import { published } from "../features/mcp/contract";
 import { type ComponentEntry, componentsJson } from "../lib/components-json";
 import { nativeOf, propsOf } from "../lib/props";
 import { snippetsOf } from "../lib/snippets";
+import { typesOf } from "../lib/types";
 
 export const GET: APIRoute = async ({ site }) => {
 	const pages = await getCollection("components");
@@ -20,6 +21,7 @@ export const GET: APIRoute = async ({ site }) => {
 				entries,
 				{
 					propsOf: (e) => propsOf(sourceOf(e), e.data.name),
+					typesOf,
 					nativeOf: (e) => nativeOf(sourceOf(e), e.data.name),
 					snippetsOf,
 				},

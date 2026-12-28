@@ -1,9 +1,10 @@
 // The public JSON `/components.json` (spec mcp-server, «Datos públicos en JSON»): every component with its group,
-// its card, its props, the native attributes it forwards and its Next and Astro snippets. It receives `propsOf`,
-// `nativeOf` and `snippetsOf` so a test can run it
+// its card, its props, the types those props use, the native attributes it forwards and its Next and Astro snippets. It
+// receives `propsOf`, `typesOf`, `nativeOf` and `snippetsOf` so a test can run it
 // without reading the source files; the endpoint passes the real ones.
 import { COMPONENT_GROUPS } from "./catalog";
 import type { NativeTarget, PropRow } from "./props";
+import type { TypeRow } from "./types";
 
 export interface ComponentEntry {
 	/** File name without extension: the last segment of `/components/<slug>/`. */
@@ -21,6 +22,7 @@ export interface ComponentEntry {
 
 export interface ComponentDeps {
 	propsOf: (entry: ComponentEntry) => PropRow[];
+	typesOf: (props: PropRow[]) => TypeRow[];
 	nativeOf: (entry: ComponentEntry) => NativeTarget[];
 	snippetsOf: (name: string, interactive: boolean) => { next: string; astro: string };
 }
@@ -40,6 +42,7 @@ export function componentsJson(
 		.map((entry) => {
 			const { name, description, interactive, astroNote } = entry.data;
 			const group = groupOfName(name);
+			const props = deps.propsOf(entry);
 			const { next, astro } = deps.snippetsOf(name, interactive);
 			return {
 				name,
@@ -51,7 +54,8 @@ export function componentsJson(
 				guide: (entry.body ?? "").trim(),
 				interactive,
 				astroNote: astroNote ?? null,
-				props: deps.propsOf(entry),
+				props,
+				types: deps.typesOf(props),
 				native: deps.nativeOf(entry),
 				snippets: { next, astro },
 				url: new URL(`/components/${entry.id}/`, site).href,

@@ -35,12 +35,15 @@ host.getSourceFile = (name, ...rest) => {
 	return sources.get(name);
 };
 
+/** A program with these files, on the parsed files that all of them share. */
+export const programOf = (files: string[]) => ts.createProgram(files, options, host);
+
 // La ficha y el JSON piden props y atributos del mismo componente
 const parsed = new Map<string, ComponentDoc[]>();
 function docsOf(file: string): ComponentDoc[] {
 	let docs = parsed.get(file);
 	if (!docs) {
-		docs = parser.parseWithProgramProvider(file, () => ts.createProgram([file], options, host));
+		docs = parser.parseWithProgramProvider(file, () => programOf([file]));
 		parsed.set(file, docs);
 	}
 	return docs;

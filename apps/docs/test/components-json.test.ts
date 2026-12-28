@@ -10,6 +10,7 @@ import { parse } from "yaml";
 import { type ComponentEntry, componentsJson } from "../src/lib/components-json";
 import { nativeOf, propsOf } from "../src/lib/props";
 import { snippetsOf } from "../src/lib/snippets";
+import { typesOf } from "../src/lib/types";
 
 const dir = join(import.meta.dirname, "../src/content/components");
 const root = join(import.meta.dirname, "../../..");
@@ -25,6 +26,7 @@ const entries: ComponentEntry[] = readdirSync(dir)
 const deps = {
 	propsOf: (e: ComponentEntry) =>
 		propsOf(join(root, e.data.source ?? `packages/react/src/components/${e.data.name}.tsx`), e.data.name),
+	typesOf,
 	nativeOf: (e: ComponentEntry) =>
 		nativeOf(
 			join(root, e.data.source ?? `packages/react/src/components/${e.data.name}.tsx`),
