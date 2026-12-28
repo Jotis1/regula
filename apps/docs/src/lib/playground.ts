@@ -239,7 +239,9 @@ const unquote = (v: string) => v.replace(/^"|"$/g, "");
 
 /** La opción que lleva el valor del punto de partida de una prop de contenido. */
 export const DEFAULT_OPTION = "Por defecto";
-const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
+// A function has no JSON: without the check, any of them would be the same as no value
+const same = (a: unknown, b: unknown) =>
+	a === b || (JSON.stringify(a) !== undefined && JSON.stringify(a) === JSON.stringify(b));
 
 /** Un valor como JS para el código copiable: claves sin comillas y los iconos como identificador. */
 export function codeOfValue(value: unknown, key = "", indent = 0): string {
@@ -515,7 +517,7 @@ export function childrenOf(pg: Pick<Playground, "start" | "controls">, state: St
 
 /** Cómo se escribe una prop: `prop`, `prop="texto"` o `prop={expresión}`. Si hay código preparado, es el suyo. */
 const attr = (prop: string, value: unknown, code?: string) => {
-	if (code !== undefined) return `${prop}={${code}}`;
+	if (code !== undefined) return `${prop}={${code.replaceAll("\n", "\n\t")}}`;
 	if (value === true) return prop;
 	if (typeof value === "string" && ICON_KEY.test(prop) && /^[A-Z]/.test(value)) return `${prop}={${value}}`;
 	if (typeof value === "string" && !/["\n{}]/.test(value)) return `${prop}="${value}"`;
@@ -637,7 +639,7 @@ export function jsxLines(
 	const open = attrs.length ? `<${name}\n${attrs.map((a) => `\t${a}`).join("\n")}\n` : `<${name}`;
 	if (children === undefined) return { code: `${open}/>`, lines, constants };
 	lines.children = Array.from({ length: children.split("\n").length }, (_, k) => at + 1 + k);
-	return { code: `${open}>\n\t${children}\n</${name}>`, lines, constants };
+	return { code: `${open}>\n\t${children.replaceAll("\n", "\n\t")}\n</${name}>`, lines, constants };
 }
 
 /**
