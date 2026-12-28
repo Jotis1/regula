@@ -4,7 +4,7 @@ import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { initialsOf } from "../internal/initials.js";
 import { MessageAudioPlayer } from "../internal/message-audio.js";
-import { PHOTO } from "../internal/photo.js";
+import { PHOTO, PHOTO_FILL } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 
@@ -373,12 +373,13 @@ function LinkCard({ link, preview }: { link: MessageLink; preview: boolean }) {
 	return (
 		<div className="flex flex-col gap-2">
 			{preview && link.image ? (
-				<div className={cx("aspect-[16/9] overflow-hidden rounded-md bg-tertiary", PHOTO)}>
-					{typeof link.image === "string" ? (
-						<img src={link.image} alt="" className="block size-full object-cover" />
-					) : (
-						link.image
+				<div
+					className={cx(
+						"relative aspect-[16/9] overflow-hidden rounded-md bg-tertiary",
+						PHOTO_FILL,
 					)}
+				>
+					{typeof link.image === "string" ? <img src={link.image} alt="" /> : link.image}
 				</div>
 			) : null}
 			{!preview && (link.title || link.description) ? (

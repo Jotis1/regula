@@ -5,5 +5,9 @@
 export const PHOTO =
 	"[&>img]:rounded-[inherit] [&>img]:outline-1 [&>img]:-outline-offset-1 [&>img]:outline-[var(--alpha-black-10)]";
 
-/** A photo that fills its frame, on its own or inside a `<picture>`, as Astro paints it. */
-export const PHOTO_FILL = `${PHOTO} [&>img]:size-full [&>img]:object-cover [&>picture]:contents [&>picture]:rounded-[inherit] [&>picture>img]:size-full [&>picture>img]:rounded-[inherit] [&>picture>img]:object-cover [&>picture>img]:outline-1 [&>picture>img]:-outline-offset-1 [&>picture>img]:outline-[var(--alpha-black-10)]`;
+/**
+ * A photo that fills its frame: an `<img>`, the image of Next.js, or the one of Astro, which comes inside a `<picture>`
+ * and, as it is passed in a slot, inside an element of Astro too.
+ */
+export const PHOTO_FILL =
+	"[&_img]:size-full [&_img]:rounded-[inherit] [&_img]:object-cover [&_img]:outline-1 [&_img]:-outline-offset-1 [&_img]:outline-[var(--alpha-black-10)] [&_:is(picture,astro-slot,astro-static-slot)]:contents [&_:is(picture,astro-slot,astro-static-slot)]:rounded-[inherit]";

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { InlineCTAEmail } from "../internal/inline-cta-email.js";
-import { PHOTO } from "../internal/photo.js";
+import { PHOTO_FILL } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
@@ -113,15 +113,11 @@ function CTAImage({ image, imageAlt }: Pick<InlineCTAProps, "image" | "imageAlt"
 	return (
 		<div
 			className={cx(
-				"shrink-0 grow-0 basis-60 rounded-l-xl bg-tertiary @max-md:aspect-[16/9] @max-md:basis-auto @max-md:rounded-tr-xl @max-md:rounded-bl-none",
-				PHOTO,
+				"relative shrink-0 grow-0 basis-60 rounded-l-xl bg-tertiary @max-md:aspect-[16/9] @max-md:basis-auto @max-md:rounded-tr-xl @max-md:rounded-bl-none",
+				PHOTO_FILL,
 			)}
 		>
-			{typeof image === "string" ? (
-				<img src={image} alt={imageAlt ?? ""} className="block size-full object-cover" />
-			) : (
-				image
-			)}
+			{typeof image === "string" ? <img src={image} alt={imageAlt ?? ""} /> : image}
 		</div>
 	);
 }

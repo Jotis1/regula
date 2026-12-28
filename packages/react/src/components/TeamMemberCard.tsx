@@ -156,7 +156,7 @@ export function TeamMemberCard({
 			<div className={cx("flex flex-col gap-5", type === "image-left" && "@lg:flex-row @lg:gap-6")}>
 				<div
 					className={cx(
-						"aspect-square w-full shrink-0 overflow-hidden bg-tertiary",
+						"relative aspect-square w-full shrink-0 overflow-hidden bg-tertiary",
 						PHOTO_FILL,
 						type === "image-left" && "@lg:w-[46%]",
 					)}

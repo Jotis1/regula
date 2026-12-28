@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { cx } from "./cx.js";
 import { type IconProp, iconSlot } from "./icon.js";
 import { Link } from "./link.js";
-import { PHOTO } from "./photo.js";
+import { PHOTO_FILL } from "./photo.js";
 
 // Inside the mobile menu (`data-nav-rows`, in `HeaderNav`) the items look like any other row of it (`nav-rows.tsx`): one menu,
 // one style. It is CSS and not a context because these templates also work in a server component.
@@ -167,8 +167,8 @@ export function NavMenuCard({
 			{media ? (
 				<div
 					className={cx(
-						"shrink-0 overflow-hidden rounded-md bg-tertiary [&>img]:size-full [&>img]:object-cover",
-						PHOTO,
+						"relative shrink-0 overflow-hidden rounded-md bg-tertiary",
+						PHOTO_FILL,
 						horizontal ? "h-20 w-34" : "aspect-[3/2] w-full",
 					)}
 				>
