@@ -1,7 +1,7 @@
 // The image of Next.js in the components that take one: it fills its place, with `fill` or with its own size.
 import { BlogPostCard, InlineCTA, Message, Notification, TeamMemberCard, Testimonial } from "@jotis-me/react";
 import Image from "next/image";
-import mesa from "../../assets/mesa.webp";
+import mesa from "./mesa.webp";
 
 const filled = <Image src={mesa} alt="Una mesa junto a la ventana" fill sizes="400px" />;
 const sized = <Image src={mesa} alt="Una mesa junto a la ventana" sizes="400px" />;
