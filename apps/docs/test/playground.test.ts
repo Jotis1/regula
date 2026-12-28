@@ -290,7 +290,7 @@ describe("playground", () => {
 		};
 		const { next } = codeOf(pg, {});
 		expect(next).toContain('import { Clock } from "@untitledui/icons";');
-		expect(next).toContain('"icon":Clock');
+		expect(next).toContain("icon: Clock");
 		expect(syntaxErrors(next)).toEqual([]);
 	});
 

@@ -1,5 +1,5 @@
 // Terminal en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
-import type { Tweak } from "../../lib/playground";
+import { codeOfValue, type Tweak } from "../../lib/playground";
 
 export { Terminal as Component } from "@jotis-me/react";
 
@@ -21,7 +21,7 @@ export const tweaks: Record<string, Tweak> = {
 	lines: {
 		kind: "content",
 		options: [
-			{ label: "Instalar y compilar", value: SESSION, code: JSON.stringify(SESSION, null, "\t") },
+			{ label: "Instalar y compilar", value: SESSION, code: codeOfValue(SESSION) },
 			{ label: "Texto plano", value: PLAIN, code: JSON.stringify(PLAIN) },
 		],
 	},

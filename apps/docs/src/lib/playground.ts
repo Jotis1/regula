@@ -2,6 +2,7 @@
 // props (`propsOf`) salen los controles: un selector por prop con valores cerrados, un interruptor por booleano, un
 // campo numérico por número y un selector de icono por prop de icono. Los ajustes de cada componente (rango de un
 // número, contenido preparado, props ocultas) y su punto de partida se escriben en su `Start`.
+import { type Constant, constantOf } from "./constants";
 import type { PropRow } from "./props";
 import { STARTS } from "./starts/index";
 
@@ -140,6 +141,8 @@ export interface Playground {
 	interactive: boolean;
 	/** Sobre fondo oscuro, como sus ejemplos (Stream). */
 	dark: boolean;
+	/** How a constant with the value of each prop is typed (`constantTypes`): the long ones go out of the component. */
+	types?: Record<string, string> | undefined;
 }
 
 /**
@@ -201,9 +204,6 @@ const ICON_PROP = /^icon(Leading|Trailing|Only)?$/;
 /** Las claves que llevan un icono, también dentro de objetos y listas (`{ icon: "Plus" }`). */
 export const ICON_KEY = /^(icon|iconLeading|iconTrailing|iconOnly|trailing)$/;
 const ICON_IN_JSON = /"(icon|iconLeading|iconTrailing|iconOnly|trailing)":"([A-Z][A-Za-z0-9]*)"/g;
-
-/** El valor sin las comillas de los iconos: `{"icon":"Plus"}` → `{"icon":Plus}`, que es JSX válido. */
-const iconsUnquoted = (json: string) => json.replace(ICON_IN_JSON, '"$1":$2');
 
 /** Los componentes de icono que nombra un valor (en una prop de icono, o dentro de un objeto o lista). */
 export function iconNamesIn(prop: string, value: unknown): string[] {
@@ -483,7 +483,7 @@ const attr = (prop: string, value: unknown, code?: string) => {
 	if (value === true) return prop;
 	if (typeof value === "string" && ICON_KEY.test(prop) && /^[A-Z]/.test(value)) return `${prop}={${value}}`;
 	if (typeof value === "string" && !/["\n{}]/.test(value)) return `${prop}="${value}"`;
-	return `${prop}={${iconsUnquoted(JSON.stringify(value))}}`;
+	return `${prop}={${codeOfValue(value, prop).replaceAll("\n", "\n\t")}}`;
 };
 
 const REACT = "@jotis-me/react";
@@ -540,10 +540,11 @@ export function jsxOf(pg: Pick<Playground, "name" | "start" | "controls">, state
  * las etiquetas va como `children`.
  */
 export function jsxLines(
-	pg: Pick<Playground, "name" | "start" | "controls">,
+	pg: Pick<Playground, "name" | "start" | "controls" | "types">,
 	state: State,
 	extra = "",
-): { code: string; lines: Record<string, number[]> } {
+): { code: string; lines: Record<string, number[]>; constants: Constant[] } {
+	const constants: Constant[] = [];
 	const byProp = new Map(pg.controls.map((c) => [c.prop, c]));
 	const attrs: string[] = extra ? [extra] : [];
 	const owners: (string | undefined)[] = extra ? [undefined] : [];
@@ -566,7 +567,11 @@ export function jsxLines(
 		// Un `false` solo se escribe si quita un valor por defecto `true` o si se ha elegido en un selector
 		if (value === false && c?.kind !== "choice" && !(c?.kind === "toggle" && c.default)) continue;
 		const code = c?.kind === "content" ? c.options.find((o) => o.label === state[prop])?.code : undefined;
-		attrs.push(attr(prop, value, code));
+		// A long list with a type of the package goes over the component, in a constant
+		const text = code ?? (value !== null && typeof value === "object" ? codeOfValue(value, prop) : "");
+		const constant = constantOf(prop, text, pg.types ?? {});
+		if (constant) constants.push(constant);
+		attrs.push(attr(prop, value, constant?.name ?? code));
 		owners.push(prop);
 	}
 	const { name } = pg;
@@ -577,7 +582,11 @@ export function jsxLines(
 		// En una línea: todas las props van en la primera
 		for (const prop of owners) if (prop) lines[prop] = [1];
 		if (children !== undefined) lines.children = [1];
-		return { code: children === undefined ? `${oneLine} />` : `${oneLine}>${children}</${name}>`, lines };
+		return {
+			code: children === undefined ? `${oneLine} />` : `${oneLine}>${children}</${name}>`,
+			lines,
+			constants,
+		};
 	}
 	// Una prop por línea (o por varias, si su valor ocupa más de una)
 	let at = 2;
@@ -589,9 +598,9 @@ export function jsxLines(
 	});
 	// Sin props, la etiqueta se cierra en su línea: `<ToastProvider>` y no `<ToastProvider` con una línea vacía
 	const open = attrs.length ? `<${name}\n${attrs.map((a) => `\t${a}`).join("\n")}\n` : `<${name}`;
-	if (children === undefined) return { code: `${open}/>`, lines };
+	if (children === undefined) return { code: `${open}/>`, lines, constants };
 	lines.children = Array.from({ length: children.split("\n").length }, (_, k) => at + 1 + k);
-	return { code: `${open}>\n\t${children}\n</${name}>`, lines };
+	return { code: `${open}>\n\t${children}\n</${name}>`, lines, constants };
 }
 
 /**
@@ -606,19 +615,37 @@ export function codeOf(
 	astro: string;
 	lines: { next: Record<string, number[]>; astro: Record<string, number[]> };
 } {
-	const imp = Object.entries(importsOf(pg, state))
-		.map(([module, names]) => `import { ${names.join(", ")} } from "${module}";`)
-		.join("\n");
 	const next = jsxLines(pg, state);
+	const types = [...new Set(next.constants.flatMap((c) => c.types))].sort().map((t) => `type ${t}`);
+	const imp = Object.entries(importsOf(pg, state))
+		.map(
+			([module, names]) =>
+				`import { ${[...names, ...(module === REACT ? types : [])].join(", ")} } from "${module}";`,
+		)
+		.join("\n");
 	const astro = jsxLines(pg, state, pg.interactive ? "client:load" : "");
-	const shift = (lines: Record<string, number[]>, by: number) =>
-		Object.fromEntries(Object.entries(lines).map(([prop, ns]) => [prop, ns.map((n) => n + by)]));
-	const head = imp.split("\n").length;
+	const top = [imp, ...next.constants.map((c) => c.code)].join("\n\n");
+	// The lines of each constant, which are of its prop too, from the first of the imports
+	const own: Record<string, number[]> = {};
+	let at = imp.split("\n").length + 1;
+	for (const c of next.constants) {
+		const count = c.code.split("\n").length;
+		own[c.name] = Array.from({ length: count }, (_, k) => at + k + 1);
+		at += count + 1;
+	}
+	const head = top.split("\n").length;
+	const shift = (lines: Record<string, number[]>, by: number, above: number) =>
+		Object.fromEntries(
+			Object.entries(lines).map(([prop, ns]) => [
+				prop,
+				[...(own[prop] ?? []).map((n) => n + above), ...ns.map((n) => n + by)],
+			]),
+		);
 	return {
-		next: `${imp}\n\n${next.code}`,
-		astro: `---\n${imp}\n---\n\n${astro.code}`,
+		next: `${top}\n\n${next.code}`,
+		astro: `---\n${top}\n---\n\n${astro.code}`,
 		// Antes del JSX van las importaciones y una línea en blanco; en Astro, además, las dos rayas del frontmatter
-		lines: { next: shift(next.lines, head + 1), astro: shift(astro.lines, head + 3) },
+		lines: { next: shift(next.lines, head + 1, 0), astro: shift(astro.lines, head + 3, 1) },
 	};
 }
 
@@ -626,7 +653,7 @@ export function codeOf(
 export function playgroundOf(
 	name: string,
 	rows: PropRow[],
-	opts: { interactive: boolean; dark: boolean },
+	opts: { interactive: boolean; dark: boolean; types?: Record<string, string> },
 ): Playground | undefined {
 	// Los pares de ejemplo se pintan en el servidor: no viajan en las props de la isla
 	const { examples: _examples, ...start } = STARTS[name] ?? {};

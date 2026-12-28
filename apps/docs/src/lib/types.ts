@@ -190,3 +190,24 @@ export function typesOf(rows: readonly PropRow[]): TypeRow[] {
 	for (const row of rows) visit(row.type);
 	return [...out.values()];
 }
+
+/**
+ * How a constant with the value of each prop is typed, to take it out of the component: `TabItem[]`. Only the props with
+ * a type of the package; `(row: Row) => ...` and the like stay where they are.
+ */
+export function constantTypes(rows: readonly PropRow[]): Record<string, string> {
+	const out: Record<string, string> = {};
+	for (const row of rows) {
+		const known = new Set(typesOf([row]).map((t) => t.name));
+		const written = namesIn(row.type).filter((name) => known.has(name));
+		if (!written.length || row.type.includes("=>")) continue;
+		// `string | (A | B)[]`: what an object or a list can be, without what they cannot
+		const type = row.type
+			.replace(/^(string|boolean|ReactNode) \| /, "")
+			.replace(/<(R|T|Record<string, unknown>)>/g, "");
+		out[row.name] = CONSTANTS[type] ?? type;
+	}
+	return out;
+}
+/** A shorter type for the examples, when they only have one of the things that a list admits. */
+const CONSTANTS: Record<string, string> = { "(TerminalItem | TerminalPart)[]": "TerminalItem[]" };

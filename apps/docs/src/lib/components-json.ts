@@ -24,7 +24,7 @@ export interface ComponentDeps {
 	propsOf: (entry: ComponentEntry) => PropRow[];
 	typesOf: (props: PropRow[]) => TypeRow[];
 	nativeOf: (entry: ComponentEntry) => NativeTarget[];
-	snippetsOf: (name: string, interactive: boolean) => { next: string; astro: string };
+	snippetsOf: (name: string, interactive: boolean, props: PropRow[]) => { next: string; astro: string };
 }
 
 /** Group of each component name; a test checks every component is in exactly one group. */
@@ -43,7 +43,7 @@ export function componentsJson(
 			const { name, description, interactive, astroNote } = entry.data;
 			const group = groupOfName(name);
 			const props = deps.propsOf(entry);
-			const { next, astro } = deps.snippetsOf(name, interactive);
+			const { next, astro } = deps.snippetsOf(name, interactive, props);
 			return {
 				name,
 				slug: entry.id,

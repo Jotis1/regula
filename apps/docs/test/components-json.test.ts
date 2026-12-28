@@ -39,8 +39,12 @@ const json = componentsJson(entries, deps, "1.2.3", "https://regula.jotis.me/");
 describe("componentsJson", () => {
 	it("cada fragmento importa todo lo que pinta de @jotis-me/react y de @jotis-me/assets/logos", () => {
 		for (const c of json.components) {
-			const [imports = "", code = ""] = c.snippets.next.split("\n\n", 2);
-			const tags = new Set([...c.snippets.next.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1] as string));
+			const [imports = "", code = ""] = c.snippets.next.split(/\n(?=export default)/);
+			const tags = new Set(
+				[...c.snippets.next.replace(/"[^"\n]*"/g, '""').matchAll(/<([A-Z]\w*)/g)].map(
+					(m) => m[1] as string,
+				),
+			);
 			expect(code).not.toBe("");
 			for (const tag of tags) {
 				if (tag in react)
@@ -91,6 +95,16 @@ describe("componentsJson", () => {
 		expect(button?.native.map((t) => t.element)).toEqual(["button", "a"]);
 		expect(button?.native[0]?.attributes).toContain("disabled");
 		expect(json.components.find((c) => c.name === "Avatar")?.native).toEqual([]);
+	});
+
+	it("trae los tipos que usan las props, y una lista vacía si no hay ninguno", () => {
+		const types = json.components.find((c) => c.name === "Terminal")?.types;
+		expect(types?.find((t) => t.name === "TerminalTask")?.fields.map((f) => f.name)).toEqual([
+			"task",
+			"state",
+			"time",
+		]);
+		expect(json.components.find((c) => c.name === "Kbd")?.types).toEqual([]);
 	});
 
 	it("los grupos van en el orden de la web y nombran componentes que existen", () => {

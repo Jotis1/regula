@@ -1,6 +1,9 @@
 // Fragmentos de código de cada página de componente. Se escriben una vez (el JSX de uso) y se envuelven
 // para Next.js (página de servidor) y para Astro (con `client:load` si el componente es interactivo).
 import { catalogComponents } from "./catalog";
+import { takeOut } from "./constants";
+import type { PropRow } from "./props";
+import { constantTypes } from "./types";
 
 const usage: Record<string, string> = {
 	Button: `<Button iconLeading={Plus}>Nuevo gasto</Button>
@@ -22,7 +25,7 @@ const usage: Record<string, string> = {
 	<a href="/equipo/arthur/">Arthur Dent</a>
 </HoverCard>`,
 	Autocomplete: `<Autocomplete type="email" label="Correo" name="email" />`,
-	FieldGroup: `<FieldGroup label="Avisos" error={error}>
+	FieldGroup: `<FieldGroup label="Avisos" error="Elige al menos uno.">
 	<Checkbox name="avisos" value="correo" label="Correo" />
 	<Checkbox name="avisos" value="movil" label="Móvil" />
 </FieldGroup>`,
@@ -50,7 +53,7 @@ const usage: Record<string, string> = {
 	<SocialButton provider="apple" theme="color" logo={<SocialAppleLogoGray />} />
 </SocialButtonGroup>`,
 	CloseButton: `<CloseButton label="Cerrar aviso" />`,
-	ButtonUtility: `<ButtonUtility icon={Copy01} label="Copiar enlace" onClick={copiar} />`,
+	ButtonUtility: `<ButtonUtility icon={Copy01} label="Copiar enlace" onClick={() => console.log("Copiar")} />`,
 	Badge: `<Badge color="success">Pagado</Badge>
 <Badge type="modern" color="success" dot>En línea</Badge>`,
 	BadgeGroup: `<BadgeGroup badge="Nuevo" href="/novedades/">
@@ -58,14 +61,14 @@ const usage: Record<string, string> = {
 </BadgeGroup>`,
 	Tag: `<Tag size="md" count={5}>Facturas</Tag>`,
 	Kbd: `<Kbd variant="field">Ctrl K</Kbd>`,
-	IconTile: `<IconTile icon={Mail01} label="Mail01" selected onSelect={() => elegir("Mail01")} />`,
+	IconTile: `<IconTile icon={Mail01} label="Mail01" selected onSelect={() => console.log("Mail01")} />`,
 	TokenSwatch: `<TokenSwatch
 	name="text-primary"
 	light="#171717"
 	dark="#fafafa"
 	utility="text-primary"
 />
-<CopyTooltip />`,
+<CopyTooltip copyAttribute="data-copy" />`,
 	Avatar: `<Avatar initials="AD" alt="Arthur Dent" status="online" />`,
 	AvatarGroup: `<AvatarGroup max={3} items={[{ initials: "AB" }, { initials: "CD" }, { initials: "EF" }, { initials: "GH" }]} />`,
 	Rating: `<Rating value={4.5} />`,
@@ -109,8 +112,8 @@ const usage: Record<string, string> = {
 	AppIcon: `<AppIcon app="regula" size={48} />`,
 	Input: `<Input label="Correo" type="email" icon={Mail01} placeholder="tu@jotis.me" required />`,
 	NumberInput: `<NumberInput label="Invitados" defaultValue={2} min={1} max={12} />`,
-	TagInput: `<TagInput label="Etiquetas" defaultValue={["diseño", "código"]} onChange={guardar} />`,
-	VerificationCodeInput: `<VerificationCodeInput label="Código de verificación" onComplete={(code) => verificar(code)} />`,
+	TagInput: `<TagInput label="Etiquetas" defaultValue={["diseño", "código"]} onChange={(valor) => console.log(valor)} />`,
+	VerificationCodeInput: `<VerificationCodeInput label="Código de verificación" onComplete={(code) => console.log(code)} />`,
 	Textarea: `<Textarea label="Descripción" hint="Máximo 300 caracteres." />`,
 	Select: `<Select label="Categoría" placeholder="Elige una" options={["Casa", "Coche", "Ocio"]} />`,
 	MultiSelect: `<MultiSelect
@@ -120,7 +123,7 @@ const usage: Record<string, string> = {
 		{ value: "ing", label: "Ingeniería", supporting: "12 usuarios" },
 		{ value: "dis", label: "Diseño", supporting: "10 usuarios" },
 	]}
-	onChange={guardar}
+	onChange={(valor) => console.log(valor)}
 />`,
 	Checkbox: `<Checkbox label="Recordarme" hint="Mantén la sesión 30 días." />`,
 	Radio: `<Radio name="plan" value="mensual" label="Mensual" defaultChecked />
@@ -135,7 +138,7 @@ const usage: Record<string, string> = {
 />`,
 	Toggle: `<Toggle label="Avisos por correo" defaultChecked />`,
 	Slider: `<Slider aria-label="Presupuesto" defaultValue={40} />`,
-	FileUpload: `<FileUpload accept=".csv" hint="CSV (máx. 10 MB)" onFiles={(files) => subir(files)} />`,
+	FileUpload: `<FileUpload accept=".csv" hint="CSV (máx. 10 MB)" onFiles={(files) => console.log(files)} />`,
 	DatePicker: `// En un formulario: se escribe o se elige, y envía nacimiento=1989-03-14
 <DatePicker label="Fecha de nacimiento" name="nacimiento" max={new Date()} required />
 
@@ -146,35 +149,35 @@ const usage: Record<string, string> = {
 <DatePicker
 	range
 	presets={[{ label: "Este mes", start: new Date(2026, 9, 1), end: new Date(2026, 9, 31) }]}
-	onApply={({ start, end }) => filtrar(start, end)}
+	onApply={({ start, end }) => console.log(start, end)}
 />
 
 // Horas disponibles y modal: onApply recibe start con la hora puesta y time ("10:30")
 <DatePicker
 	presentation="modal"
 	times={["09:00", "09:30", "10:00", "10:30"]}
-	onApply={({ start, time }) => reservar(start, time)}
+	onApply={({ start, time }) => console.log(start, time)}
 />`,
-	ColorPickerDropdown: `<ColorPickerDropdown trigger="swatch-button" defaultValue="#7f56d9" onChange={guardar} />`,
-	ColorPicker: `<ColorPicker defaultValue="#4f39f6" swatches={["#4f39f6", "#00a63e"]} onChange={guardar} />
+	ColorPickerDropdown: `<ColorPickerDropdown trigger="swatch-button" defaultValue="#7f56d9" onChange={(hex) => console.log(hex)} />`,
+	ColorPicker: `<ColorPicker defaultValue="#4f39f6" swatches={["#4f39f6", "#00a63e"]} onChange={(hex) => console.log(hex)} />
 
 // Tipos del Figma: el panel de pestañas, con modelo de color, opacidad y degradado
 <ColorPicker
 	type="solid"
 	defaultModel="hsl"
-	onChange={(hex, opacidad) => guardar(hex, opacidad)}
-	onGradientChange={(paradas) => guardarDegradado(paradas)}
-	onImageChange={(archivo) => subir(archivo)}
+	onChange={(hex, opacidad) => console.log(hex, opacidad)}
+	onGradientChange={(paradas) => console.log(paradas)}
+	onImageChange={(archivo) => console.log(archivo)}
 />`,
-	TextEditor: `<TextEditor label="Notas" maxLength={500} onChange={guardar} />`,
-	MessageInput: `<MessageInput placeholder="Pregunta a Regula…" onSend={enviar} />`,
+	TextEditor: `<TextEditor label="Notas" maxLength={500} onChange={(html) => console.log(html)} />`,
+	MessageInput: `<MessageInput placeholder="Pregunta a Regula…" onSend={(texto) => console.log(texto)} />`,
 	Tabs: `<Tabs
 	aria-label="Secciones"
 	items={[
 		{ id: "resumen", label: "Resumen" },
 		{ id: "movimientos", label: "Movimientos", count: 12 },
 	]}
-	onChange={cambiarVista}
+	onChange={(id) => console.log(id)}
 />
 
 // Con href en todos los elementos, enlaces en lugar de pestañas (índice de la página)
@@ -208,8 +211,8 @@ const usage: Record<string, string> = {
 				<Dropdown
 					variant="account-breadcrumb"
 					items={[{ accounts: true }]}
-					accounts={cuentas}
-					onAccountChange={cambiarCuenta}
+					accounts={[{ value: "casa", name: "Casa" }, { value: "trabajo", name: "Trabajo" }]}
+					onAccountChange={(cuenta) => console.log(cuenta)}
 					aria-label="Cuenta"
 				/>
 			),
@@ -221,7 +224,7 @@ const usage: Record<string, string> = {
 	Pagination: `<Pagination total={10} page={pagina} onChange={setPagina} />
 
 // Variantes del Figma: type, shape, align y tamaño de página
-<Pagination type="card-minimal" align="right" total={10} pageSizes={[10, 20, 50]} onPageSizeChange={cambiarTamano} />
+<Pagination type="card-minimal" align="right" total={10} pageSizes={[10, 20, 50]} onPageSizeChange={(filas) => console.log(filas)} />
 <Pagination type="card-advanced" total={24} />
 <Pagination type="card-button-group" shape="circle" total={10} />`,
 	Pager: `<Pager
@@ -299,22 +302,22 @@ const usage: Record<string, string> = {
 	ContextMenu: `<ContextMenu
 	aria-label="Acciones de la fila"
 	items={[
-		{ icon: Copy01, label: "Copiar", shortcut: "⌘C", onSelect: copiar },
-		{ icon: Edit02, label: "Editar", onSelect: editar },
+		{ icon: Copy01, label: "Copiar", shortcut: "⌘C", onSelect: () => console.log("Copiar") },
+		{ icon: Edit02, label: "Editar", onSelect: () => console.log("Editar") },
 		{ divider: true },
 		{ label: "Más herramientas", items: [{ label: "Exportar a CSV" }, { label: "Imprimir" }] },
 		{ divider: true },
-		{ icon: Trash01, label: "Eliminar", danger: true, onSelect: eliminar },
+		{ icon: Trash01, label: "Eliminar", danger: true, onSelect: () => console.log("Eliminar") },
 	]}
 >
-	<Fila />
+	<p>Alquiler, 650 €</p>
 </ContextMenu>`,
 	Dropdown: `<Dropdown
 	label="Acciones"
 	items={[
-		{ icon: Copy01, label: "Duplicar", onSelect: duplicar },
+		{ icon: Copy01, label: "Duplicar", onSelect: () => console.log("Duplicar") },
 		{ divider: true },
-		{ icon: Trash01, label: "Eliminar", danger: true, onSelect: eliminar },
+		{ icon: Trash01, label: "Eliminar", danger: true, onSelect: () => console.log("Eliminar") },
 	]}
 />`,
 	FilterMenu: `<FilterMenu
@@ -323,10 +326,19 @@ const usage: Record<string, string> = {
 		{ value: "equipo", label: "Equipo", options: [{ value: "diseno", label: "Diseño", supporting: "10 usuarios" }] },
 	]}
 	operators={[{ value: "es", label: "Es" }, { value: "contiene", label: "Contiene" }]}
-	onApply={guardar}
+	onApply={(filtros) => console.log(filtros)}
 />`,
-	FilterPanel: `<Slideout title="Filtros" description="Añade filtros para acotar los resultados." onClose={cerrar}>
-	<FilterPanel fields={campos} operators={operadores} defaultValue={filtros} onApply={aplicar} />
+	FilterPanel: `<Slideout
+	open={abierto}
+	title="Filtros"
+	description="Añade filtros para acotar los resultados."
+	onClose={() => setAbierto(false)}
+>
+	<FilterPanel
+		fields={[{ value: "estado", label: "Estado" }]}
+		operators={[{ value: "es", label: "Es" }]}
+		onApply={(filtros) => console.log(filtros)}
+	/>
 </Slideout>`,
 	BlogPostCard: `<BlogPostCard
 	href="/blog/50-30-20"
@@ -336,7 +348,7 @@ const usage: Record<string, string> = {
 	description="Reparte tu sueldo en tres partes sin hojas de cálculo."
 	author={{ name: "Arthur Dent", date: "20 ene 2027" }}
 />`,
-	SubscribeCard: `<SubscribeCard description="Una vez a la semana, sin spam." onSubscribe={suscribir} />`,
+	SubscribeCard: `<SubscribeCard description="Una vez a la semana, sin spam." onSubscribe={(correo) => console.log(correo)} />`,
 	Accordion: `<Accordion
 	single
 	items={[
@@ -389,33 +401,31 @@ const usage: Record<string, string> = {
 		{ value: "gastos", label: "Gastos" },
 	]}
 	defaultSegment="todo"
-	onSearch={buscar}
-	activeFilters={filtros}
-	onRemoveFilter={quitarFiltro}
-	onClear={limpiarFiltros}
-	onOpenFilters={abrirFiltros}
+	onSearch={(texto) => console.log(texto)}
+	activeFilters={["Pagado", "Este mes"]}
+	onRemoveFilter={(filtro) => console.log(filtro)}
+	onClear={() => console.log("Limpiar")}
+	onOpenFilters={() => console.log("Abrir los filtros")}
 />`,
 	CommandMenu: `<CommandMenu
 	open={abierto}
 	onClose={() => setAbierto(false)}
 	groups={[
-		{ label: "Apps", items: [{ icon: Palette, label: "Regula", onSelect: irARegula }] },
-		{ label: "Acciones", items: [{ icon: Plus, label: "Nuevo gasto", shortcut: "⌘N", onSelect: nuevoGasto }] },
+		{ label: "Apps", items: [{ icon: Palette, label: "Regula", onSelect: () => console.log("Regula") }] },
+		{ label: "Acciones", items: [{ icon: Plus, label: "Nuevo gasto", shortcut: "⌘N", onSelect: () => console.log("Nuevo gasto") }] },
 	]}
-/>
-
-<CommandMenu open={abierto} defaultQuery="gasto" onClose={() => setAbierto(false)} groups={grupos} />`,
+/>`,
 	Modal: `<Modal
 	open={abierto}
 	icon={Trash01}
 	destructive
 	title="¿Eliminar este gasto?"
 	description="Se borrará también de los informes. No se puede deshacer."
-	onClose={cerrar}
+	onClose={() => setAbierto(false)}
 	actions={
 		<>
-			<Button hierarchy="secondary" onClick={cerrar}>Cancelar</Button>
-			<Button destructive onClick={eliminar}>Eliminar</Button>
+			<Button hierarchy="secondary" onClick={() => setAbierto(false)}>Cancelar</Button>
+			<Button destructive onClick={() => console.log("Eliminar")}>Eliminar</Button>
 		</>
 	}
 />`,
@@ -423,27 +433,23 @@ const usage: Record<string, string> = {
 	open={abierto}
 	title="Alquiler"
 	description="Movimiento del 1 de octubre"
-	onClose={cerrar}
-	actions={<Button onClick={guardar}>Guardar</Button>}
+	onClose={() => setAbierto(false)}
+	actions={<Button onClick={() => console.log("Guardar")}>Guardar</Button>}
 >
 	<Input label="Concepto" defaultValue="Alquiler" />
 </Slideout>`,
 	CopyValue: `<CopyValue value="ES91 2100 0418 4502 0005 1332" />`,
 	ToastProvider: `<ToastProvider>
-	<App />
-</ToastProvider>
-
-// En cualquier componente de dentro
-const { show } = useToast();
-show({ color: "success", title: "Pago registrado" });`,
+	<Pagar />
+</ToastProvider>`,
 	RegulaMessages: `<RegulaMessages messages={{ previous: "Previous", next: "Next" }}>
 	<Pagination type="page-default" total={10} />
 </RegulaMessages>`,
 	Container: `<Container as="main" className="py-8">
 	<PageHeader title="Gastos" />
 </Container>`,
-	CopyTooltip: `<Button onClick={(e) => copiar("bg-brand-solid", e.currentTarget)}>Copiar utilidad</Button>
-<CopyTooltip />`,
+	CopyTooltip: `<Button data-copy="bg-brand-solid">Copiar utilidad</Button>
+<CopyTooltip copyAttribute="data-copy" />`,
 	Tooltip: `<Tooltip title="Exportar a CSV" text="Incluye los movimientos filtrados.">
 	<Button hierarchy="secondary" iconOnly={Download01} label="Exportar" />
 </Tooltip>`,
@@ -454,14 +460,14 @@ show({ color: "success", title: "Pago registrado" });`,
 	color="success"
 	title="Pago registrado"
 	description="Has añadido 42,50 € a Suscripciones."
-	onClose={quitarAviso}
+	onClose={() => console.log("Cerrar")}
 />`,
 	Banner: `<Banner
 	icon={Zap}
 	title="Nueva versión de Regula."
 	description="Ahora con presupuestos compartidos."
 	actions={<Button size="sm">Ver novedades</Button>}
-	onClose={ocultar}
+	onClose={() => console.log("Cerrar")}
 />`,
 	EmptyState: `<EmptyState
 	title="Sin resultados"
@@ -472,7 +478,7 @@ show({ color: "success", title: "Pago registrado" });`,
 	aria-label="Documentos"
 	items={[{ id: "notas", label: "Notas", children: [{ id: "leeme", label: "LEEME.md" }] }]}
 	defaultOpen={["notas"]}
-	onSelect={(item) => abrir(item.id)}
+	onSelect={(item) => console.log(item.id)}
 />`,
 	Table: `<Table
 	title="Movimientos"
@@ -494,7 +500,7 @@ show({ color: "success", title: "Pago registrado" });`,
 />`,
 	AnimatedNumber: `<MetricCard
 	label="Gasto del mes"
-	value={<AnimatedNumber value={gasto} format={{ style: "currency", currency: "EUR" }} />}
+	value={<AnimatedNumber value={1284} format={{ style: "currency", currency: "EUR" }} />}
 />`,
 	ActivityFeed: `<ActivityFeed
 	connector
@@ -512,19 +518,19 @@ show({ color: "success", title: "Pago registrado" });`,
 </Message>`,
 	CalendarView: `<CalendarView
 	events={[{ date: new Date(2026, 9, 29), title: "Pago del alquiler", color: "brand" }]}
-	onSelectDate={(fecha) => abrirDia(fecha)}
+	onSelectDate={(fecha) => console.log(fecha)}
 />
 
 // Semana y día: la hora sale de date y la duración, de duration (minutos)
 <CalendarView
 	defaultView="week"
 	events={[{ date: new Date(2027, 0, 8, 10, 0), title: "Arthur x Ford", color: "indigo", duration: 90 }]}
-	onSelectEvent={(evento) => abrirEvento(evento)}
+	onSelectEvent={(evento) => console.log(evento)}
 />`,
 	CodeSnippet: `<CodeSnippet language="bash" code="bun add @jotis-me/react" />
 
 // Líneas destacadas: números desde 1
-<CodeSnippet language="ts" code={cambio} highlight={[4, 5]} />
+<CodeSnippet language="ts" code={"const iva = 0.21;\\nconst total = base * (1 + iva);"} highlight={[2]} />
 
 // Un cambio: cada línea con su signo, como en git
 <CodeSnippet
@@ -587,7 +593,7 @@ show({ color: "success", title: "Pago registrado" });`,
 	description="Importa los movimientos cada día sin subir extractos a mano."
 	actions={
 		<>
-			<Button hierarchy="secondary" size="sm" onClick={descartar}>
+			<Button hierarchy="secondary" size="sm" onClick={() => console.log("Ahora no")}>
 				Ahora no
 			</Button>
 			<Button size="sm" href="/ajustes/bancos">Conectar</Button>
@@ -638,7 +644,7 @@ show({ color: "success", title: "Pago registrado" });`,
 	beforeLabel="Oscuro"
 	afterLabel="Claro"
 />`,
-	Spotlight: `<Spotlight active={cambiado} note="Ahora en gris" notePlacement="bottom">
+	Spotlight: `<Spotlight active note="Ahora en gris" notePlacement="bottom">
 	<Button hierarchy="secondary">Exportar</Button>
 </Spotlight>`,
 	VideoPlayer: `<VideoPlayer src="/videos/presentacion.mp4" poster="/videos/presentacion.jpg" />`,
@@ -698,7 +704,7 @@ show({ color: "success", title: "Pago registrado" });`,
 	marker={{ index: 2, label: "Octubre de 2026" }}
 />`,
 	ChartLegend: `<ChartLegend series={[{ name: "Gastos" }, { name: "Presupuesto" }]} />`,
-	StreamAlert: `<StreamAlert key={alerta.id} type="raid" user="TioBigotes" amount={1284} state="enter" />`,
+	StreamAlert: `<StreamAlert key="alerta-12" type="raid" user="TioBigotes" amount={1284} state="enter" />`,
 	StreamEvents: `<StreamEvents
 	animate
 	items={[
@@ -761,7 +767,26 @@ show({ color: "success", title: "Pago registrado" });`,
 />`,
 };
 
-/** Fragmentos de Next.js y Astro del componente `name`. */
+// What a snippet needs besides its JSX, so that it works as it is pasted: the state it names and the components it paints
+const STATE: Record<string, string> = {
+	abierto: "const [abierto, setAbierto] = useState(true);",
+	pagina: "const [pagina, setPagina] = useState(1);",
+	paso: "const [paso, setPaso] = useState(0);",
+	fijada: "const [fijada, setFijada] = useState(false);",
+};
+const PIECES: Record<string, string> = {
+	Tarjeta: `function Tarjeta({ titulo }: { titulo: string }) {
+	return <p className="rounded-xl bg-secondary p-8 text-primary">{titulo}</p>;
+}`,
+	Pantalla: `function Pantalla({ tema }: { tema: "claro" | "oscuro" }) {
+	return <img src={\`/capturas/\${tema}.png\`} alt={\`La app en \${tema}\`} />;
+}`,
+	Pagar: `function Pagar() {
+	const { show } = useToast();
+	return <Button onClick={() => show({ color: "success", title: "Pago registrado" })}>Pagar</Button>;
+}`,
+};
+
 /** Los iconos que usa un fragmento: `icon={Plus}`, `icon: Clock`… (nombres de `@untitledui/icons`). */
 export function iconsOf(code: string): string[] {
 	const names = new Set<string>();
@@ -785,23 +810,55 @@ const REACT_EXPORTS = new Set([...catalogComponents(), "NavMenu", "SidebarCards"
 const LOGO = /Logo(Gray)?$/;
 
 /** Fragmentos de Next.js y Astro del componente `name`. */
-export function snippetsOf(name: string, interactive: boolean): { next: string; astro: string } {
-	const code = usage[name];
-	if (!code) throw new Error(`Falta el fragmento de uso de ${name} en src/lib/snippets.ts`);
+export function snippetsOf(
+	name: string,
+	interactive: boolean,
+	rows: readonly PropRow[] = [],
+): { next: string; astro: string } {
+	const written = usage[name];
+	if (!written) throw new Error(`Falta el fragmento de uso de ${name} en src/lib/snippets.ts`);
+	// A comment in the JSX, not a text that is painted
+	const { jsx, constants } = takeOut(written.replace(/^\/\/ (.*)$/gm, "{/* $1 */}"), constantTypes(rows));
+	const uses = (names: Record<string, string>) =>
+		Object.entries(names)
+			.filter(([key]) => new RegExp(`\\b${key}\\b(?!["/])`).test(jsx.replace(/"[^"]*"/g, '""')))
+			.map(([, code]) => code);
+	const state = uses(STATE);
+	const top = [...constants.map((c) => c.code), ...uses(PIECES)];
+	const code = [...top, jsx].join("\n");
+
 	const icons = iconsOf(code);
-	const tags = [...new Set([...code.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1] as string))].sort();
+	// What is between quotes is a text, also if it reads like a tag
+	const tags = [
+		...new Set([...code.replace(/"[^"\n]*"/g, '""').matchAll(/<([A-Z]\w*)/g)].map((m) => m[1] as string)),
+	].sort();
 	const logos = tags.filter((t) => LOGO.test(t));
 	const others = tags.filter((t) => t !== name && REACT_EXPORTS.has(t));
-	const from = (names: string[], module: string) =>
-		names.length ? `\nimport { ${names.join(", ")} } from "${module}";` : "";
-	const imp = `import { ${[name, ...others].join(", ")} } from "@jotis-me/react";${from(logos, "@jotis-me/assets/logos")}${from(icons, "@untitledui/icons")}`;
-	// Un icono como componente es una función: no cruza de un `.astro` a una isla (`client:*`)
-	const islandNote =
-		interactive && icons.length
-			? "// Los iconos son funciones y no pasan a una isla: monta el componente en un .tsx y úsalo con client:load\n"
-			: "";
-	return {
-		next: `${imp}\n\nexport default function Page() {\n\treturn (\n\t\t<>\n${indent(code, 3)}\n\t\t</>\n\t);\n}`,
-		astro: `---\n${imp}\n${islandNote}---\n\n${interactive ? code.replace(`<${name}`, `<${name} client:load`) : code}`,
-	};
+	if (code.includes("useToast(")) others.push("useToast");
+	const types = [...new Set(constants.flatMap((c) => c.types))].sort().map((t) => `type ${t}`);
+	const line = (names: string[], module: string) =>
+		names.length ? [`import { ${names.join(", ")} } from "${module}";`] : [];
+	const imports = [
+		...line([name, ...others, ...types], "@jotis-me/react"),
+		...line(logos, "@jotis-me/assets/logos"),
+		...line(icons, "@untitledui/icons"),
+	];
+	// A function, and an icon is one, cannot go from a server component to one of the client, nor from .astro to React
+	const live = state.length > 0 || /\) =>|useToast\(/.test(code) || (interactive && icons.length > 0);
+	const head = [
+		...(live ? ['"use client";', ""] : []),
+		...imports,
+		...line(state.length ? ["useState"] : [], "react"),
+	].join("\n");
+	const blocks = top.map((block) => `${block}\n\n`).join("");
+	const body = state.map((l) => `\t${l}\n`).join("");
+	const next = `${head}\n\n${blocks}export default function Page() {\n${body}\treturn (\n\t\t<>\n${indent(jsx, 3)}\n\t\t</>\n\t);\n}`;
+
+	// From an .astro file, a piece of JSX inside a prop does not reach React either
+	const crosses = !(live || /[{[:]\s*\(?\s*<[A-Za-z>]/.test(code.replace(/\{\/\*.*\*\/\}/g, "")));
+	const directive = interactive || live ? " client:load" : "";
+	const astro = crosses
+		? `---\n${imports.join("\n")}\n${top.map((block) => `\n${block}\n`).join("")}---\n\n${jsx.replace(new RegExp(`<${name}\\b`, "g"), `<${name}${directive}`)}`
+		: `---\n// Lleva iconos, funciones o componentes en las props, y no pasan de un .astro a React:\n// guarda el código de Next.js en src/components/Page.tsx\nimport Page from "../components/Page";\n---\n\n<Page${directive} />`;
+	return { next, astro };
 }
