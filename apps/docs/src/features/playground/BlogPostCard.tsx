@@ -3,7 +3,7 @@
 import { BlogPostCard, type BlogPostCardProps } from "@jotis-me/react";
 import arthur from "../../assets/photos/arthur-avatar.webp?url";
 import type { Tweak } from "../../lib/playground";
-import { DESK, HILLS } from "../visual/photos";
+import { DESK, HILLS } from "./lib/landscapes";
 import { data } from "./lib/options";
 import { photo } from "./lib/photos";
 

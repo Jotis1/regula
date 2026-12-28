@@ -1,7 +1,7 @@
 // BackgroundOverlay en el ejemplo interactivo: un fichero por componente para que cada pagina cargue solo el suyo (design D4).
 // It covers its container: here, a photo with a title over the veil. The code shows only the overlay.
 import { BackgroundOverlay, type BackgroundOverlayProps } from "@jotis-me/react";
-import { HARBOUR } from "../visual/photos";
+import { HARBOUR } from "./lib/landscapes";
 
 export function Component(props: BackgroundOverlayProps) {
 	return (

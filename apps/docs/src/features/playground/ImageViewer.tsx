@@ -2,7 +2,7 @@
 // opciones preparadas.
 
 import type { Tweak } from "../../lib/playground";
-import { PHOTOS } from "../visual/photos";
+import { PHOTOS } from "./lib/landscapes";
 
 export { ImageViewer as Component } from "@jotis-me/react";
 

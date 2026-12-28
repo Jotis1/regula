@@ -2,7 +2,7 @@
 // opciones preparadas.
 import { FileIcon } from "@untitledui/file-icons";
 import { prepared, type Tweak } from "../../lib/playground";
-import { PHOTOS } from "../visual/photos";
+import { PHOTOS } from "./lib/landscapes";
 
 export { Message as Component } from "@jotis-me/react";
 

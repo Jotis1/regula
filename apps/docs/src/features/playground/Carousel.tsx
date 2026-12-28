@@ -1,7 +1,7 @@
 // Carousel en el ejemplo interactivo (un fichero por componente: design D4): las diapositivas son nodos, que se eligen
 // entre opciones preparadas.
 import type { Tweak } from "../../lib/playground";
-import { PHOTOS } from "../visual/photos";
+import { PHOTOS } from "./lib/landscapes";
 
 export { Carousel as Component } from "@jotis-me/react";
 
