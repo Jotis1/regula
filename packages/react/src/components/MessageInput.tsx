@@ -1,8 +1,9 @@
 "use client";
 
 import { Command, FaceSmile, Microphone02, Paperclip, Send01 } from "@untitledui/icons";
-import { type KeyboardEvent, type ReactNode, useState } from "react";
+import { Children, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { useControllable } from "../internal/use-controllable.js";
 import { Button } from "./Button.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -11,7 +12,21 @@ export type MessageInputVariant = "minimal" | "textarea" | "advanced";
 export interface MessageInputProps {
 	/** También es el nombre accesible del campo si no pasas `aria-label`. */
 	placeholder?: string;
-	/** Recibe el texto sin espacios a los lados. Enter envía y Mayús+Enter salta de línea. */
+	/** The text of the field. With it, the app holds it: it also has to empty it when `onChange` says so. */
+	value?: string;
+	/** The text it starts with, such as a draft. */
+	defaultValue?: string;
+	/** Called with the text at each change, and with an empty one after sending. */
+	onChange?: (text: string) => void;
+	/**
+	 * What goes with the message, over the text: files, images... With it, it can be sent without writing anything. The
+	 * app draws it, takes it out and empties it after sending.
+	 */
+	attachments?: ReactNode;
+	/**
+	 * Recibe el texto sin espacios a los lados, vacío si solo hay `attachments`. Enter envía y Mayús+Enter salta de
+	 * línea; en una pantalla táctil, Enter salta de línea y se envía con el botón.
+	 */
 	onSend?: (text: string) => void;
 	/** Con esta prop aparece el botón de adjuntar. */
 	onAttach?: () => void;
@@ -53,6 +68,10 @@ const TEXT_ACTION =
 /** Caja para escribir y enviar un mensaje, con botón de adjuntar opcional. */
 export function MessageInput({
 	placeholder: placeholderProp,
+	value,
+	defaultValue = "",
+	onChange,
+	attachments,
 	onSend,
 	onAttach,
 	sendLabel: sendLabelProp,
@@ -71,8 +90,9 @@ export function MessageInput({
 	const placeholder = placeholderProp ?? m.writeMessage;
 	const sendLabel = sendLabelProp ?? m.send;
 	const attachLabel = attachLabelProp ?? m.attach;
-	const [text, setText] = useState("");
-	const empty = !text.trim();
+	const [text, setText] = useControllable(value, defaultValue, onChange);
+	const files = Children.toArray(attachments).length > 0;
+	const empty = !text.trim() && !files;
 	const t = { ...m.messageInput, ...labels };
 	const send = () => {
 		if (disabled || empty) return;
@@ -82,22 +102,31 @@ export function MessageInput({
 	const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
 		// Con un método de entrada (IME) a medias, Enter confirma la palabra, no envía
 		if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+			// On a touch screen there is no Shift at hand, and Enter is the only way to break the line
+			if (window.matchMedia?.("(any-pointer: fine)").matches === false) return;
 			e.preventDefault();
 			send();
 		}
 	};
+	// An invisible copy of the text in the same cell gives the height, up to eight lines: it grows without measuring
 	const field = (rows: number, extra?: string) => (
-		<textarea
-			rows={rows}
-			value={text}
-			placeholder={placeholder}
-			aria-label={ariaLabel ?? placeholder ?? m.message}
-			disabled={disabled}
-			onChange={(e) => setText(e.target.value)}
-			onKeyDown={onKeyDown}
-			className={cx(FIELD, extra)}
-		/>
+		<div
+			data-text={`${text} `}
+			className="grid min-w-0 flex-1 after:invisible after:max-h-48 after:overflow-hidden after:text-md after:break-words after:whitespace-pre-wrap after:content-[attr(data-text)] after:[grid-area:1/1]"
+		>
+			<textarea
+				rows={rows}
+				value={text}
+				placeholder={placeholder}
+				aria-label={ariaLabel ?? placeholder ?? m.message}
+				disabled={disabled}
+				onChange={(e) => setText(e.target.value)}
+				onKeyDown={onKeyDown}
+				className={cx(FIELD, "min-w-0 [grid-area:1/1]", extra)}
+			/>
+		</div>
 	);
+	const attached = files ? <div className="flex min-w-0 flex-wrap gap-2">{attachments}</div> : null;
 	const voice = onVoice ? (
 		<Button
 			hierarchy="tertiary"
@@ -111,9 +140,10 @@ export function MessageInput({
 
 	if (variant === "minimal")
 		return (
-			<div className={cx("flex items-center gap-3", disabled && "opacity-50", className)}>
-				<div className={cx(FRAME, "flex min-w-0 flex-1 items-center px-3.5 py-2.5")}>
-					{field(1, "flex-1 leading-6")}
+			<div className={cx("flex items-end gap-3", disabled && "opacity-50", className)}>
+				<div className={cx(FRAME, "flex min-w-0 flex-1 flex-col gap-2 px-3.5 py-2.5")}>
+					{attached}
+					{field(1, "leading-6")}
 				</div>
 				<Button
 					hierarchy="secondary"
@@ -136,8 +166,9 @@ export function MessageInput({
 					className,
 				)}
 			>
+				{attached}
 				<div className="flex items-start gap-2">
-					{field(3, "min-w-0 flex-1")}
+					{field(3)}
 					{voice}
 				</div>
 				<div className="flex items-center justify-end gap-1">
@@ -185,8 +216,9 @@ export function MessageInput({
 					className,
 				)}
 			>
+				{attached ? <div className="px-3.5 pt-3">{attached}</div> : null}
 				<div className="flex items-start gap-2 px-3.5 pt-3 pb-2">
-					{field(4, "min-w-0 flex-1")}
+					{field(4)}
 					{voice}
 				</div>
 				<div className="flex items-center justify-between gap-2 bg-secondary px-3 py-1.5 shadow-[inset_0_1px_0_var(--border-secondary)]">
@@ -234,16 +266,8 @@ export function MessageInput({
 				className,
 			)}
 		>
-			<textarea
-				rows={2}
-				value={text}
-				placeholder={placeholder}
-				aria-label={ariaLabel ?? placeholder ?? m.message}
-				disabled={disabled}
-				onChange={(e) => setText(e.target.value)}
-				onKeyDown={onKeyDown}
-				className="resize-none border-0 bg-transparent p-0.5 font-body text-md text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
-			/>
+			{attached}
+			<div className="flex p-0.5">{field(2)}</div>
 			<div className="flex items-center justify-end gap-1">
 				{onAttach ? (
 					<Button
