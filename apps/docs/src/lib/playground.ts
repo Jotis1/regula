@@ -54,6 +54,7 @@ export type State = Record<string, unknown>;
 /**
  * Una regla de incompatibilidad: cuando las props actuales cumplen `when`, las de `disable` no aplican. En `when`,
  * `true` es «tiene algún valor», `null` «no tiene valor», una lista es «es uno de estos» y cualquier otro valor, «es igual a».
+ * A value of a content control goes by the label of its option.
  */
 export interface Rule {
 	when: Record<string, unknown>;
@@ -263,6 +264,13 @@ export function codeOfValue(value: unknown, key = "", indent = 0): string {
 		.join("\n")}\n${end}}`;
 }
 
+/** A prepared value that is only data: its code is written from it. */
+export const prepared = (label: string, value: unknown): ContentOption => ({
+	label,
+	value,
+	code: codeOfValue(value),
+});
+
 /**
  * Los controles de un componente desde su tabla de props y sus ajustes. Una unión solo da selector si todos sus
  * valores son cadenas; un `number`, un campo numérico; una prop de icono, un selector de icono; el resto de tipos
@@ -457,8 +465,12 @@ function activeRules(pg: Pick<Playground, "start" | "controls">, state: State): 
 	const rules = pg.start.rules;
 	if (!rules?.length) return [];
 	const current = rawProps(pg, state);
+	const content = new Set(pg.controls.filter((c) => c.kind === "content").map((c) => c.prop));
 	return rules.filter((rule) =>
-		Object.entries(rule.when).every(([prop, when]) => matches(when, current[prop])),
+		Object.entries(rule.when).every(
+			([prop, when]) =>
+				matches(when, current[prop]) || (content.has(prop) && matches(when, state[prop])),
+		),
 	);
 }
 
