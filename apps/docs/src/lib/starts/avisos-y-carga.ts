@@ -1,12 +1,6 @@
 // Puntos de partida del ejemplo interactivo del grupo «avisos-y-carga» del catálogo (design D3).
 import type { Start } from "../playground";
 
-const PASOS = [
-	{ title: "Cuenta", description: "Tus datos" },
-	{ title: "Empresa", description: "Dónde trabajas" },
-	{ title: "Equipo", description: "A quién invitas" },
-];
-
 export const avisosYCarga: Record<string, Start> = {
 	Spinner: {
 		props: { label: "Importando extracto…" },
@@ -203,6 +197,25 @@ export const avisosYCarga: Record<string, Start> = {
 		props: { value: 62, label: "Usado", "aria-label": "Almacenamiento usado" },
 	},
 	ProgressSteps: {
-		props: { steps: PASOS, current: 1, "aria-label": "Alta" },
+		props: { steps: "Alta de una empresa", current: 1, "aria-label": "Alta" },
+		tweaks: { current: { kind: "number", min: 0, max: 4 } },
+		rules: [
+			{
+				when: { type: ["minimal", "minimal-connected"] },
+				disable: ["orientation"],
+				reason: "Los tipos mínimos van siempre en fila.",
+			},
+			{
+				when: { type: "icons-text" },
+				disable: ["orientation"],
+				reason: "Este tipo va siempre en columna.",
+			},
+		],
+		shortcuts: [
+			{
+				label: "Asistente que se recorre",
+				props: { orientation: "vertical", onChange: "Navegable", children: "Contenido del paso" },
+			},
+		],
 	},
 };

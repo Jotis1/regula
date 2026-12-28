@@ -16,11 +16,11 @@ const open = async (page: Page, slug: string, width = 1440) => {
 test("HeaderNav is seen as on a desktop, and says that it is smaller than it is", async ({ page }) => {
 	const pg = await open(page, "header-nav");
 	const canvas = pg.locator("[data-playground-preview]");
-	await expect(canvas.getByRole("link", { name: "Proyectos" })).toBeVisible();
+	await expect(canvas.getByRole("link", { name: "Tareas" })).toBeVisible();
 	await expect(pg.locator("[data-playground-scale]")).toHaveText(/^Lo ves al \d\d %\. Amplíalo/);
 	// The phone fits: it is seen at its size and there is no notice
 	await pg.getByRole("button", { name: "Móvil" }).click();
-	await expect(canvas.getByRole("link", { name: "Proyectos" })).toBeHidden();
+	await expect(canvas.getByRole("link", { name: "Tareas" })).toBeHidden();
 	await expect(pg.locator("[data-playground-scale]")).toHaveText("");
 	expect((await canvas.locator("[data-playground-stage]").boundingBox())?.width).toBe(390);
 });

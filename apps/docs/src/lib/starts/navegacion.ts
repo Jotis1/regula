@@ -7,19 +7,9 @@ const CUENTAS = [
 	{ value: "ford", name: "Ford Prefect", email: "ford@example.com", initials: "FP" },
 ];
 
-const NAVEGADOR = [
-	{ icon: "ArrowLeft", label: "Atrás" },
-	{ icon: "RefreshCw01", label: "Recargar", shortcut: "⌘R" },
-	{ divider: true },
-	{ icon: "Edit02", label: "Editar página" },
-	{ icon: "Star01", label: "Añadir a favoritos" },
-];
-const EDICION = [
-	{ label: "Cortar", shortcut: "⌘X" },
-	{ label: "Copiar", shortcut: "⌘C" },
-	{ label: "Pegar", shortcut: "⌘V" },
-	{ divider: true },
-	{ icon: "Trash01", label: "Eliminar", danger: true },
+const ACCIONES = [
+	{ icon: "Plus", label: "Nuevo gasto" },
+	{ icon: "Settings02", label: "Ajustes" },
 ];
 
 export const navegacion: Record<string, Start> = {
@@ -29,47 +19,94 @@ export const navegacion: Record<string, Start> = {
 			items: [
 				{ id: "resumen", label: "Resumen" },
 				{ id: "movimientos", label: "Movimientos", count: 12 },
+				{ id: "ajustes", label: "Ajustes" },
 			],
 		},
-		tweaks: {
-			// Con `href` en todos, las pestañas pasan a ser una navegación de enlaces
-			items: {
-				kind: "content",
-				options: [
-					{
-						label: "Enlaces a anclas",
-						value: [
-							{ id: "resumen", label: "Resumen", href: "#resumen" },
-							{ id: "movimientos", label: "Movimientos", count: 12, href: "#movimientos" },
-						],
-						code: '[{ id: "resumen", label: "Resumen", href: "#resumen" }, { id: "movimientos", label: "Movimientos", count: 12, href: "#movimientos" }]',
-					},
-				],
+		rules: [
+			{
+				when: { orientation: "vertical" },
+				disable: ["fullWidth"],
+				reason: "En vertical, la lista ya ocupa su columna.",
 			},
-		},
+		],
 	},
 	Breadcrumbs: {
-		props: {
-			items: [
-				{ label: "Inicio", href: "#", icon: "HomeLine" },
-				{ label: "Gastos", href: "#" },
-				{ label: "Octubre" },
-			],
-		},
-	},
-	Pagination: {
+		props: { items: "Tres pasos" },
 		shortcuts: [
 			{
-				label: "Tarjeta avanzada",
-				props: { type: "card-advanced", pageSizes: [10, 20, 50], defaultPageSize: 10 },
+				label: "Cambiar de cuenta",
+				props: { type: "account", items: "Cuenta y proyecto", divider: "slash" },
 			},
-			{ label: "Redonda", props: { type: "page-default", shape: "circle" } },
+		],
+	},
+	Pagination: {
+		// Its numbers are only seen from 576 px, and `card-advanced` takes two rows in less than this
+		wide: 860,
+		shortcuts: [
+			{
+				label: "Tabla con filas por página",
+				props: { type: "card-advanced", pageSizes: [10, 20, 50], defaultPageSize: 20 },
+			},
 		],
 		props: { total: 12, defaultPage: 3 },
+		tweaks: {
+			total: { kind: "number", min: 1 },
+			defaultPage: { kind: "number", min: 1 },
+			page: { kind: "hidden" },
+			pageSize: { kind: "hidden" },
+			pageSizes: {
+				kind: "content",
+				options: [{ label: "10, 20 y 50", value: [10, 20, 50], code: "[10, 20, 50]" }],
+			},
+			defaultPageSize: { kind: "choice", values: ["10", "20", "50"], coerce: true },
+		},
+		rules: [
+			{
+				when: { type: ["page-default", "page-minimal", "card-default"] },
+				disable: ["align"],
+				reason: "Solo con card-minimal, card-advanced y card-button-group.",
+			},
+			{
+				when: { type: ["card-minimal", "card-button-group"] },
+				disable: ["shape"],
+				reason: "Este tipo no lleva números sueltos.",
+			},
+			{
+				when: { type: ["page-default", "page-minimal", "card-default", "card-button-group"] },
+				disable: ["pageSizes", "defaultPageSize"],
+				reason: "Solo con card-minimal y card-advanced.",
+			},
+			{
+				when: { type: ["card-minimal", "card-advanced"], pageSizes: null },
+				disable: ["defaultPageSize"],
+				reason: "Elige antes unos tamaños en pageSizes.",
+			},
+		],
+		groups: [
+			{ name: "Lo esencial", props: ["type", "total", "defaultPage", "shape", "align"] },
+			{ name: "Filas por página", props: ["pageSizes", "defaultPageSize"] },
+		],
 	},
 	PaginationDots: {
 		props: { total: 5, current: 2, onChange: "Navegable" },
-		// The types of the Figma file, and the one that is only ours
+		tweaks: {
+			total: { kind: "number", min: 1, max: 12 },
+			current: { kind: "number", min: 1 },
+			fillMs: { kind: "number", min: 1000, step: 500 },
+		},
+		rules: [
+			{ when: { variant: "dot" }, disable: ["fillMs", "paused"], reason: "Solo con variant line." },
+			{
+				when: { variant: "line", onChange: null },
+				disable: ["fillMs", "paused"],
+				reason: "Solo si se puede navegar, con onChange.",
+			},
+			{
+				when: { variant: "line", onChange: true, fillMs: null },
+				disable: ["paused"],
+				reason: "Solo si avanza sola, con fillMs.",
+			},
+		],
 		shortcuts: [{ label: "Avanza sola", props: { variant: "line", fillMs: 4000 } }],
 	},
 	Pager: {
@@ -108,67 +145,136 @@ export const navegacion: Record<string, Start> = {
 		},
 	},
 	Dropdown: {
-		props: {
-			label: "Opciones",
-			accounts: CUENTAS,
-			items: [
-				{ icon: "Edit02", label: "Editar", shortcut: "⌘E" },
-				{ icon: "Copy01", label: "Duplicar", shortcut: "⌘D" },
-				{ divider: true },
-				{ icon: "Trash01", label: "Eliminar", danger: true },
-			],
-		},
-	},
-	ContextMenu: {
-		props: { defaultOpen: true, items: "Navegador" },
-		children: "Pulsa con el botón derecho",
-		fill: 260,
+		tall: true,
+		props: { label: "Opciones", items: "Acciones" },
 		tweaks: {
-			items: {
-				kind: "content",
-				options: [
-					{ label: "Navegador", value: NAVEGADOR, code: JSON.stringify(NAVEGADOR) },
-					{ label: "Edición", value: EDICION, code: JSON.stringify(EDICION) },
-				],
-			},
+			// Names for screen readers, and texts that are only seen while searching or with `onAddAccount`
+			triggerLabel: { kind: "hidden" },
+			searchPlaceholder: { kind: "hidden" },
+			emptyLabel: { kind: "hidden" },
+			accountsLabel: { kind: "hidden" },
+			addAccountLabel: { kind: "hidden" },
 		},
-	},
-	HeaderNav: {
-		shortcuts: [
-			{ label: "Con menús", props: { items: "Con menús", previewItem: "Producto" } },
-			{ label: "Con tarjeta destacada", props: { items: "Con tarjeta", previewItem: "Producto" } },
-			{ label: "Con pie", props: { items: "Con pie", previewItem: "Producto" } },
-			{ label: "Dos columnas", props: { items: "Dos columnas", previewItem: "Producto" } },
+		rules: [
 			{
-				label: "Menús a todo el ancho",
-				props: { items: "Dos columnas", menu: "full-width", previewItem: "Producto" },
-			},
-			{ label: "Flotante", props: { items: "Con menús", floating: true, previewItem: "Producto" } },
-		],
-		wide: 1280,
-		props: {
-			items: [
-				{ label: "Inicio", href: "#" },
-				{
-					label: "Panel",
-					href: "#",
-					current: true,
-					children: [
-						{ label: "Resumen", href: "#", current: true },
-						{ label: "Avisos", href: "#", badge: 2 },
-						{ label: "Analítica", href: "#" },
+				when: {
+					variant: [
+						"account-avatar",
+						"account-card-xs",
+						"account-card-sm",
+						"account-card-md",
+						"account-breadcrumb",
 					],
 				},
-				{ label: "Proyectos", href: "#" },
-				{ label: "Tareas", href: "#", badge: 8 },
-			],
+				disable: ["label", "triggerVariant"],
+				set: { accounts: CUENTAS, "aria-label": "Cuenta" },
+				reason: "El botón es la cuenta elegida.",
+			},
+			{
+				when: { variant: "account-button" },
+				disable: [],
+				set: { accounts: CUENTAS },
+				reason: "Necesita sus cuentas.",
+			},
+		],
+		groups: [
+			{ name: "Lo esencial", props: ["label", "items", "variant", "triggerVariant"] },
+			{ name: "Más contenido", props: ["searchable", "header", "footer"] },
+		],
+		shortcuts: [
+			{
+				label: "Conectar una app",
+				props: {
+					label: "Conectar",
+					variant: "integrations",
+					items: "Integraciones",
+					searchable: true,
+				},
+			},
+			{
+				label: "Cuenta de la persona",
+				props: {
+					variant: "account-avatar",
+					items: "Grupos con título",
+					header: "Persona",
+				},
+			},
+		],
+	},
+	ContextMenu: {
+		props: { items: "Navegador" },
+		children: "Pulsa con el botón derecho",
+		fill: 260,
+	},
+	HeaderNav: {
+		// Wider than its column of 1280 px: `fullWidth` changes nothing in less
+		wide: 1360,
+		props: {
+			type: "dual-tier",
+			brand: "Icono y nombre",
+			items: "Con menús",
+			search: "Buscador",
+			actions: "Avisos",
+			account: "Menú de cuenta",
 		},
+		tweaks: {
+			mobileActions: { kind: "choice", values: ["false", "true", "menu"], coerce: true },
+			previewItem: { kind: "choice", values: ["Producto"] },
+		},
+		rules: [
+			{
+				when: { type: ["simple", "tabs", "centered", "underline"] },
+				disable: ["search"],
+				reason: "En escritorio, el buscador solo sale con type dual-tier.",
+			},
+			{
+				when: { previewItem: null },
+				disable: ["menu"],
+				reason: "Se nota con un menú abierto: elige «Producto» en previewItem.",
+			},
+			{ when: { floating: true }, disable: ["fullWidth"], reason: "Flotante, va en su caja." },
+			{
+				when: { actions: null },
+				disable: ["mobileActions"],
+				reason: "No hay acciones que llevar al móvil.",
+			},
+		],
+		groups: [
+			{ name: "Lo esencial", props: ["type", "items", "previewItem", "menu"] },
+			{ name: "Contenido", props: ["brand", "search", "actions", "account"] },
+			{ name: "Aspecto", props: ["floating", "fullWidth"] },
+			{ name: "Solo en el móvil", props: ["mobileActions"] },
+		],
+		shortcuts: [
+			{
+				label: "Menú con tarjeta destacada",
+				props: { items: "Con tarjeta", previewItem: "Producto" },
+			},
+			{
+				label: "Web pública con menú a todo el ancho",
+				props: {
+					type: "simple",
+					items: "Dos columnas",
+					menu: "full-width",
+					previewItem: "Producto",
+					actions: "Entrar y empezar",
+					account: "",
+				},
+			},
+			{
+				label: "Web pública flotante",
+				props: {
+					type: "simple",
+					floating: true,
+					actions: "Entrar y empezar",
+					account: "",
+				},
+			},
+		],
 	},
 	CommandMenu: {
 		props: {
 			open: true,
-			contained: true,
-			autoFocus: false,
 			groups: [
 				{
 					label: "Apps",
@@ -180,7 +286,7 @@ export const navegacion: Record<string, Start> = {
 							shortcut: "⌘1",
 						},
 						{
-							icon: "BookOpen01",
+							icon: "File04",
 							label: "Iter",
 							description: "Cursos y lecciones",
 							shortcut: "⌘2",
@@ -189,20 +295,33 @@ export const navegacion: Record<string, Start> = {
 				},
 				{
 					label: "Acciones",
-					items: [
-						{ icon: "Plus", label: "Nuevo gasto" },
-						{ icon: "Settings02", label: "Ajustes" },
-					],
+					items: ACCIONES,
 				},
 			],
 		},
+		tweaks: {
+			// Only noticed while writing
+			filter: { kind: "hidden" },
+			groups: {
+				kind: "content",
+				options: [
+					{
+						label: "Solo acciones",
+						value: [{ label: "Acciones", items: ACCIONES }],
+						code: '[\n\t{\n\t\tlabel: "Acciones",\n\t\titems: [\n\t\t\t{ icon: Plus, label: "Nuevo gasto" },\n\t\t\t{ icon: Settings02, label: "Ajustes" },\n\t\t],\n\t},\n]',
+					},
+					{ label: "Sin resultados", value: [], code: "[]" },
+				],
+			},
+		},
+		tall: true,
 		fill: 400,
 	},
 	SkipLink: {
-		props: { className: "static" },
 		children: "Saltar al contenido",
 	},
 	TreeView: {
+		tweaks: { selected: { kind: "hidden" } },
 		props: {
 			defaultOpen: ["notas", "trabajo"],
 			defaultSelected: "roadmap",
@@ -232,68 +351,61 @@ export const navegacion: Record<string, Start> = {
 			],
 		},
 	},
-	// La marca (el icono de Regula) la pone `src/features/playground/SidebarNav.tsx`: los nodos no cruzan a la isla.
 	// Con submenú, secciones, pie y cuenta, cada `type` se ve distinto: `dual-tier` y `slim` abren el panel de Panel.
 	SidebarNav: {
+		wide: 700,
 		tall: true,
 		props: {
+			brand: "Icono y nombre",
+			mark: "Icono de la app",
 			search: true,
-			items: [
-				{ icon: "HomeLine", label: "Inicio", href: "#" },
-				{
-					icon: "BarChart01",
-					label: "Panel",
-					defaultOpen: true,
-					children: [
-						{ icon: "Eye", label: "Resumen", href: "#", active: true },
-						{ icon: "Bell01", label: "Avisos", href: "#", badge: 10 },
-						{ icon: "Star01", label: "Guardados", href: "#" },
-						{ icon: "Clock", label: "Programados", href: "#" },
-					],
-				},
-				{ icon: "File04", label: "Ornatus", href: "#", badge: 3 },
-				{ icon: "Users01", label: "Equipo", href: "#" },
-			],
-			sections: [
-				{
-					title: "General",
-					items: [
-						{ icon: "HomeLine", label: "Inicio", href: "#" },
-						{ icon: "BarChart01", label: "Panel", href: "#", active: true },
-					],
-				},
-				{
-					title: "Apps",
-					items: [
-						{ icon: "File04", label: "Ornatus", href: "#", badge: 3 },
-						{
-							icon: "Folder",
-							label: "Carpetas",
-							defaultOpen: true,
-							children: [
-								{ label: "Recientes", href: "#", badge: 8 },
-								{ label: "Compartidas", href: "#", badge: 4 },
-							],
-						},
-					],
-				},
-			],
-			footerItems: [{ icon: "Settings02", label: "Ajustes", href: "#" }],
-			account: {
-				items: [{ icon: "User01", label: "Ver perfil" }],
-				accounts: [
-					{
-						value: "arthur",
-						name: "Arthur Dent",
-						email: "arthur@example.com",
-						initials: "AD",
-						status: "online",
-					},
-					{ value: "ford", name: "Ford Prefect", email: "ford@example.com", initials: "FP" },
-				],
-			},
+			items: "Con submenú",
+			sections: "General y apps",
+			footerItems: "Ajustes",
+			account: "Dos cuentas",
+			user: "Arthur Dent",
 		},
-		fill: 760,
+		tweaks: {
+			// They follow the width of the window, not that of the example
+			responsive: { kind: "hidden" },
+			defaultMenuOpen: { kind: "hidden" },
+			// It looks the same: it changes whether it needs JavaScript
+			disclosure: { kind: "hidden" },
+		},
+		rules: [
+			{
+				when: { type: ["simple", "dual-tier", "slim"] },
+				disable: ["sections"],
+				reason: "Solo con sections-dividers y sections-subheadings.",
+			},
+			{
+				when: { type: ["sections-dividers", "sections-subheadings"] },
+				disable: ["items"],
+				reason: "Con este tipo, los apartados van en sections.",
+			},
+			{
+				when: { type: ["simple", "dual-tier", "sections-dividers", "sections-subheadings"] },
+				disable: ["mark"],
+				reason: "Solo con type slim, donde no cabe el nombre.",
+			},
+			{ when: { type: "slim" }, disable: ["search", "featured"], reason: "No cabe con type slim." },
+			{
+				when: { account: true },
+				disable: ["user"],
+				reason: "Si hay account, se ve esa: quítala para usar user.",
+			},
+		],
+		groups: [
+			{ name: "Lo esencial", props: ["type", "items", "sections"] },
+			{ name: "Arriba", props: ["brand", "mark", "search"] },
+			{ name: "Abajo", props: ["featured", "footerItems", "account", "user"] },
+		],
+		shortcuts: [
+			{
+				label: "Ajustes por secciones",
+				props: { type: "sections-subheadings", sections: "Ajustes de una cuenta", footerItems: "" },
+			},
+		],
 	},
 	FilterBar: {
 		wide: 1120,
