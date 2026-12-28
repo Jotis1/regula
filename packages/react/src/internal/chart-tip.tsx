@@ -1,7 +1,7 @@
 "use client";
 
 // La burbuja que sigue al puntero en las gráficas, con el valor de cada serie.
-import { type RefObject, useEffect, useRef } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { BUBBLE } from "./bubble.js";
 import { cx } from "./cx.js";
 import { useIsoLayoutEffect } from "./use-width.js";
@@ -19,7 +19,9 @@ export function ChartTip({
 	total,
 	x,
 	y = 0,
+	above,
 	width,
+	height,
 }: {
 	title: string;
 	rows: ChartTipRow[];
@@ -27,7 +29,10 @@ export function ChartTip({
 	total?: { name: string; value: string };
 	x: number;
 	y?: number;
+	/** With `height`: where the bubble ends when it does not fit under `y`. */
+	above?: number;
 	width: number;
+	height?: number;
 }) {
 	const ref = useRef<HTMLDivElement>(null);
 	useIsoLayoutEffect(() => {
@@ -37,7 +42,8 @@ export function ChartTip({
 		let left = x + 14;
 		if (left + w > width) left = x - 14 - w;
 		if (left < 0) left = Math.max(0, Math.min(width - w, x - w / 2));
-		el.style.transform = `translate(${left}px, ${y}px)`;
+		const over = above !== undefined && height !== undefined && y + el.offsetHeight > height;
+		el.style.transform = `translate(${left}px, ${over ? Math.max(0, above - el.offsetHeight) : y}px)`;
 	});
 	return (
 		<div
@@ -66,6 +72,15 @@ export function ChartTip({
 					<span className="font-medium text-tooltip-supporting-text">{total.name}</span>
 				</span>
 			) : null}
+		</div>
+	);
+}
+
+/** What a chart without data says, over its place. */
+export function NoData({ children }: { children: ReactNode }) {
+	return (
+		<div className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-tertiary">
+			{children}
 		</div>
 	);
 }

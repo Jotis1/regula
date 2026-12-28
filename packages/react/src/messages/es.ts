@@ -315,6 +315,11 @@ export const es = {
 		lessThan: (difference: string, label: string) => `${difference} menos que en ${label}`,
 		sameAs: (label: string) => `Igual que en ${label}`,
 		range: (from: string, to: string) => `De ${from} a ${to}`,
+		versus: (label: string, previous: string) => `${label} frente a ${previous}`,
+		noData: "Sin datos",
+		/** The slices that do not get a colour of their own in `PieChart`, and the button to leave them. */
+		others: "Otros",
+		back: "Volver",
 	},
 	paginationLabels: {
 		page: (n: number) => `Página ${n}`,
