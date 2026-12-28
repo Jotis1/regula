@@ -22,17 +22,22 @@ function neighbour(button: HTMLElement): HTMLElement | undefined {
 }
 
 /**
- * Calls `remove` and, when the label is gone, now or when the server answers, takes the focus to the one at its side. If
- * the app or the person have taken it to another place, it stays there.
+ * Calls `remove` and, when the label is gone, now or when the server answers, takes the focus to the one at its side or,
+ * with none left, to what `last` finds then. If the app or the person have taken it to another place, it stays there.
  */
-export function removeAndFocus(button: HTMLElement, remove: () => void) {
-	const next = document.activeElement === button ? neighbour(button) : undefined;
-	if (next) {
+export function removeAndFocus(
+	button: HTMLElement,
+	remove: () => void,
+	last?: () => HTMLElement | null | undefined,
+) {
+	const focused = document.activeElement === button;
+	const next = focused ? neighbour(button) : undefined;
+	if (focused && (next || last)) {
 		const observer = new MutationObserver(() => {
 			const focused = document.activeElement;
 			if (button.isConnected && focused === button) return;
 			observer.disconnect();
-			if (!button.isConnected && (!focused || focused === document.body)) next.focus();
+			if (!button.isConnected && (!focused || focused === document.body)) (next ?? last?.())?.focus();
 		});
 		observer.observe(document.body, { childList: true, subtree: true });
 	}

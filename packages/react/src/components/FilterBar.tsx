@@ -2,6 +2,7 @@ import { FilterLines, SearchLg, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { OptionSelect } from "../internal/option-select.js";
+import { removeAndFocus } from "../internal/removable.js";
 import { es } from "../messages/es.js";
 import { Button } from "./Button.js";
 import { ButtonGroup, type ButtonGroupItem } from "./ButtonGroup.js";
@@ -37,13 +38,13 @@ export interface FilterBarProps {
 	 * @default "Buscar"
 	 */
 	searchPlaceholder?: string;
-	/** Abre los filtros avanzados, en un `Slideout` (no en un modal). */
+	/** Abre los filtros avanzados, en un `Slideout` (no en un modal). Sin él no hay botón Filtros. */
 	onOpenFilters?: () => void;
 	/** Filtros aplicados: se ven siempre, como `Tag` con su X. El botón Filtros muestra cuántos hay. */
 	activeFilters?: ({ label: string } | string)[];
 	/** Called with the index of the filter the user removed. */
 	onRemoveFilter?: (index: number) => void;
-	/** "Limpiar todo", junto a los filtros aplicados. */
+	/** "Limpiar todo", junto a los filtros aplicados. Sin él no hay botón. */
 	onClear?: () => void;
 	/** Controles extra antes del botón Filtros, como un `DatePicker`. */
 	extra?: ReactNode;
@@ -70,7 +71,7 @@ export interface FilterBarProps {
 	conditionOperators?: { value: string; label: string }[];
 	/** Called with the new conditions when they change. */
 	onConditionsChange?: (conditions: FilterCondition[]) => void;
-	/** En `dropdowns-date`, la lupa que abre la búsqueda. */
+	/** En `dropdowns-date`, la lupa que abre la búsqueda. Sin él no hay lupa. */
 	onOpenSearch?: () => void;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -143,15 +144,22 @@ function ClassicFilterBar({
 						</div>
 					) : null}
 					{extra}
-					<Button hierarchy="secondary" size="sm" iconLeading={FilterLines} onClick={onOpenFilters}>
-						{t.filters}
-						{count ? " " : null}
-						{count ? (
-							<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 tabular-nums inset-ring inset-ring-utility-brand-200">
-								{count}
-							</span>
-						) : null}
-					</Button>
+					{onOpenFilters ? (
+						<Button
+							hierarchy="secondary"
+							size="sm"
+							iconLeading={FilterLines}
+							onClick={onOpenFilters}
+						>
+							{t.filters}
+							{count ? " " : null}
+							{count ? (
+								<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 tabular-nums inset-ring inset-ring-utility-brand-200">
+									{count}
+								</span>
+							) : null}
+						</Button>
+					) : null}
 				</div>
 			</div>
 			{count ? (
@@ -169,9 +177,11 @@ function ClassicFilterBar({
 							</Tag>
 						);
 					})}
-					<Button hierarchy="link-gray" size="sm" onClick={onClear}>
-						{t.clear}
-					</Button>
+					{onClear ? (
+						<Button hierarchy="link-gray" size="sm" onClick={onClear}>
+							{t.clear}
+						</Button>
+					) : null}
 				</div>
 			) : null}
 		</div>
@@ -239,24 +249,25 @@ function TypedFilterBar({
 			/>
 		</div>
 	);
-	const filtersButton = (label: string) => (
-		<Button
-			hierarchy="secondary"
-			size="sm"
-			iconLeading={FilterLines}
-			onClick={onOpenFilters}
-			// Narrow and without a count, only the icon is left: no gap or padding for the hidden text
-			className={cx("@max-md:px-2!", !count && "@max-md:gap-0! @max-md:[&>span]:p-0!")}
-		>
-			<span className="@max-md:sr-only">{label}</span>
-			{count ? " " : null}
-			{count ? (
-				<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 tabular-nums inset-ring inset-ring-utility-brand-200">
-					{count}
-				</span>
-			) : null}
-		</Button>
-	);
+	const filtersButton = (label: string) =>
+		onOpenFilters ? (
+			<Button
+				hierarchy="secondary"
+				size="sm"
+				iconLeading={FilterLines}
+				onClick={onOpenFilters}
+				// Narrow and without a count, only the icon is left: no gap or padding for the hidden text
+				className={cx("@max-md:px-2!", !count && "@max-md:gap-0! @max-md:[&>span]:p-0!")}
+			>
+				<span className="@max-md:sr-only">{label}</span>
+				{count ? " " : null}
+				{count ? (
+					<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 tabular-nums inset-ring inset-ring-utility-brand-200">
+						{count}
+					</span>
+				) : null}
+			</Button>
+		) : null;
 	const clearButton = onClear ? (
 		<Button hierarchy="secondary" size="sm" onClick={onClear}>
 			{t.clear}
@@ -326,13 +337,15 @@ function TypedFilterBar({
 			<>
 				{dates}
 				{filtersButton(t.moreFilters)}
-				<Button
-					hierarchy="secondary"
-					size="sm"
-					iconOnly={<SearchLg size={20} />}
-					label={t.search}
-					onClick={onOpenSearch}
-				/>
+				{onOpenSearch ? (
+					<Button
+						hierarchy="secondary"
+						size="sm"
+						iconOnly={<SearchLg size={20} />}
+						label={t.search}
+						onClick={onOpenSearch}
+					/>
+				) : null}
 			</>
 		);
 	} else {
@@ -347,8 +360,8 @@ function TypedFilterBar({
 				},
 			]);
 		left = (
-			<div className="flex flex-col gap-3">
-				<div className="flex flex-col gap-3 @max-md:hidden">
+			<div data-filters="" className="flex flex-col gap-3">
+				<div className={cx("flex flex-col gap-3", onOpenFilters && "@max-md:hidden")}>
 					{(conditions.length ? conditions : [null]).map((c, i) => (
 						<div
 							// biome-ignore lint/suspicious/noArrayIndexKey: las condiciones se editan por posición
@@ -361,6 +374,7 @@ function TypedFilterBar({
 									size="sm"
 									iconOnly={FilterLines}
 									label={t.addFilter}
+									data-add-filter=""
 									onClick={add}
 								/>
 							) : (
@@ -368,7 +382,7 @@ function TypedFilterBar({
 							)}
 							{c ? (
 								<>
-									<div className="w-40">
+									<div className="w-40 @max-md:w-28 @max-md:flex-1">
 										<OptionSelect
 											variant="field"
 											size="sm"
@@ -378,7 +392,7 @@ function TypedFilterBar({
 											onChange={(v) => set(i, { field: v })}
 										/>
 									</div>
-									<div className="w-40">
+									<div className="w-40 @max-md:w-28 @max-md:flex-1">
 										<OptionSelect
 											variant="field"
 											size="sm"
@@ -393,36 +407,49 @@ function TypedFilterBar({
 										value={c.value}
 										placeholder={t.enterValue}
 										onChange={(e) => set(i, { value: e.target.value })}
-										className={cx(NATIVE_INPUT, "w-44")}
+										className={cx(NATIVE_INPUT, "w-44 @max-md:min-w-40 @max-md:flex-1")}
 									/>
 									<Button
 										hierarchy="tertiary"
 										size="sm"
 										iconOnly={<XClose size={20} />}
 										label={t.remove(i + 1)}
-										onClick={() =>
-											onConditionsChange?.(conditions.filter((_, k) => k !== i))
-										}
+										data-remove=""
+										onClick={(e) => {
+											const all = e.currentTarget.closest("[data-filters]");
+											removeAndFocus(
+												e.currentTarget,
+												() =>
+													onConditionsChange?.(
+														conditions.filter((_, k) => k !== i),
+													),
+												() => all?.querySelector("[data-add-filter]"),
+											);
+										}}
 									/>
 								</>
 							) : null}
 						</div>
 					))}
 				</div>
-				<div className="hidden @max-md:flex">
-					<Button
-						hierarchy="secondary"
-						size="sm"
-						iconLeading={FilterLines}
-						onClick={onOpenFilters}
-						className="w-full"
-					>
-						{conditions.length ? `${t.filters} (${conditions.length})` : t.filters}
-					</Button>
-				</div>
+				{onOpenFilters ? (
+					<div className="hidden @max-md:flex">
+						<Button
+							hierarchy="secondary"
+							size="sm"
+							iconLeading={FilterLines}
+							onClick={onOpenFilters}
+							className="w-full"
+						>
+							{conditions.length ? `${t.filters} (${conditions.length})` : t.filters}
+						</Button>
+					</div>
+				) : null}
 			</div>
 		);
-		right = conditions.length ? <div className="@max-md:hidden">{clearButton}</div> : null;
+		right = conditions.length ? (
+			<div className={cx(onOpenFilters && "@max-md:hidden")}>{clearButton}</div>
+		) : null;
 	}
 
 	return (

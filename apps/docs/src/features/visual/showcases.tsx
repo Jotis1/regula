@@ -829,6 +829,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 					defaultSegment="t"
 					search
 					searchPlaceholder="Buscar movimientos"
+					onOpenFilters={() => {}}
 				/>
 			</div>
 		),
