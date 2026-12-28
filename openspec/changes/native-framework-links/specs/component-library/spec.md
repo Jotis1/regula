@@ -1,3 +1,16 @@
+## MODIFIED Requirements
+
+### Requirement: Compatibilidad con Next.js
+La librería SHALL funcionar en Next.js con App Router: los componentes sin estado SHALL poder renderizarse como Server Components y los interactivos SHALL declararse como componentes de cliente, sin errores de hidratación. Un enlace de un componente de servidor SHALL ser lo único de él que llega al navegador como JavaScript.
+
+#### Scenario: Server Component
+- **WHEN** una página de servidor de Next.js importa y pinta `Badge` y `PageHeader`
+- **THEN** la página compila y se renderiza sin marcarla como cliente ni enviar JavaScript de esos componentes, salvo el de sus enlaces
+
+#### Scenario: Componente interactivo en página de servidor
+- **WHEN** una página de servidor pinta un `Modal` desde el paquete
+- **THEN** compila sin error de "use client" y el modal funciona tras la hidratación sin avisos en consola
+
 ## ADDED Requirements
 
 ### Requirement: Enlaces del framework de la app
