@@ -41,6 +41,7 @@ describe("normas", () => {
 			"documentation",
 			"versioning",
 			"security",
+			"composition",
 			"content",
 			"color",
 			"typography",
@@ -66,7 +67,7 @@ describe("normas", () => {
 	it("la descripción de list_standards nombra todas las áreas de la guía, en orden", () => {
 		const description = TOOLS.find((t) => t.name === "list_standards")?.description ?? "";
 		const ids = STANDARD_AREAS.map((a) => a.slug);
-		expect(ids).toHaveLength(27);
+		expect(ids).toHaveLength(28);
 		expect(description).toContain(`(${ids.join(", ")})`);
 		expect(listStandardsDescription([...areaIds(), "inventada"])).toContain("agents, inventada)");
 	});
@@ -133,12 +134,12 @@ describe("normas", () => {
 		expect(json.verification.kind).toBe("review");
 	});
 
-	it("el área de agentes trae quince normas, y la guía 225", () => {
+	it("el área de agentes trae quince normas, y la guía 235", () => {
 		const { json } = call("list_standards");
 		const agents = json.areas.find((a: { id: string }) => a.id === "agents");
 		expect(agents.rules.map((r: { id: string }) => r.id).at(-1)).toBe("AGT-015");
 		expect(agents.rules).toHaveLength(15);
-		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(225);
+		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(235);
 	});
 
 	it("get_standard lee VER-002: el changeset de toda PR que cambia lo publicado", () => {

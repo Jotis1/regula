@@ -39,6 +39,7 @@ export const STANDARD_AREAS: readonly StandardAreaEntry[] = [
 	{ slug: "documentation", label: "Documentación" },
 	{ slug: "versioning", label: "Versiones y dependencias" },
 	{ slug: "security", label: "Seguridad" },
+	{ slug: "composition", label: "Composición" },
 	{ slug: "content", label: "Contenido" },
 	{ slug: "color", label: "Color" },
 	{ slug: "typography", label: "Tipografía" },

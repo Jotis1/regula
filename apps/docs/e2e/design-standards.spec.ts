@@ -3,6 +3,7 @@
 import { expect, test } from "./fixtures";
 
 const AREAS = [
+	"composition",
 	"content",
 	"color",
 	"typography",

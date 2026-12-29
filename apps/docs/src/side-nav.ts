@@ -82,6 +82,7 @@ const AREA_ICONS: Record<string, IconProp> = {
 	documentation: File02,
 	versioning: Package,
 	security: Lock01,
+	composition: LayoutAlt01,
 	content: Edit05,
 	color: Palette,
 	typography: Type01,

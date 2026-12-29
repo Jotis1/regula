@@ -6,6 +6,7 @@ import { backgrounds } from "./backgrounds";
 import { brand } from "./brand";
 import { color } from "./color";
 import { components } from "./components";
+import { composition } from "./composition";
 import { content } from "./content";
 import { iconography } from "./iconography";
 import { layout } from "./layout";
@@ -21,6 +22,7 @@ export const VISUALS: Record<string, () => ReactNode> = {
 	...brand,
 	...color,
 	...components,
+	...composition,
 	...content,
 	...iconography,
 	...layout,
