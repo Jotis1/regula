@@ -6,7 +6,12 @@ import { prepared, type Tweak } from "../../lib/playground";
 function SidebarNavInApp(props: SidebarNavProps) {
 	return (
 		<div className="flex h-190 overflow-hidden rounded-xl border border-secondary bg-primary">
-			<SidebarNav {...props} />
+			{/* These types are a box with its own border: against the frame, both lines would touch */}
+			<div
+				className={props.type === "slim" || props.type?.startsWith("sections") ? "flex p-2" : "flex"}
+			>
+				<SidebarNav {...props} />
+			</div>
 			<div aria-hidden="true" className="flex min-w-0 flex-1 flex-col gap-4 p-6">
 				<div className="h-8 w-1/2 rounded-md bg-secondary" />
 				<div className="h-40 rounded-xl bg-secondary" />
