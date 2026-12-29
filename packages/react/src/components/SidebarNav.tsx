@@ -1,7 +1,7 @@
 "use client";
 
 import { LogOut01, SearchLg, Star01 } from "@untitledui/icons";
-import { type ReactNode, useId, useRef, useState } from "react";
+import { type ReactNode, useContext, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cx } from "../internal/cx.js";
 import { controlClasses } from "../internal/field.js";
@@ -29,8 +29,8 @@ import { CloseButton } from "./CloseButton.js";
 import { Dropdown, type DropdownProps } from "./Dropdown.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { Input } from "./Input.js";
-import { ProgressBar } from "./ProgressBar.js";
 import { Kbd } from "./Kbd.js";
+import { ProgressBar } from "./ProgressBar.js";
 import { ProgressCircle } from "./ProgressCircle.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Tooltip } from "./Tooltip.js";
@@ -108,7 +108,6 @@ export interface SidebarNavProps {
 	search?: boolean;
 	/** Called with the text of the search field when it changes. The app decides which items it passes. */
 	onSearch?: (text: string) => void;
-	/** The items of the navigation, when it has a single list. */
 	/**
 	 * With it, the search field is a button that looks like a field and opens the search of the app, usually a
 	 * `CommandMenu`. It wins over `search`. In `slim` it is a magnifying glass. In the mobile menu, the menu closes first.
@@ -116,6 +115,7 @@ export interface SidebarNavProps {
 	onOpenSearch?: () => void;
 	/** The keys that open the search, shown in its button: «Ctrl K». Only text: the app registers the shortcut. */
 	searchShortcut?: string;
+	/** The items of the navigation, when it has a single list. */
 	items?: SidebarNavItem[];
 	/** Grupos con título para `sections-dividers` y `sections-subheadings`. Sustituye a `items`. */
 	sections?: SidebarNavSection[];
@@ -252,7 +252,6 @@ function SlimUser({ user }: { user: AvatarLabelProps }) {
 	);
 }
 
-/** Navegación lateral de 296px de las apps de la suite: marca, búsqueda, secciones, ajustes y ficha del usuario. */
 /** The search of the menu, when it is the one of the app that opens. */
 function SearchButton({
 	label,
@@ -303,15 +302,16 @@ function SearchButton({
 	);
 }
 
+/** Navegación lateral de 296px de las apps de la suite: marca, búsqueda, secciones, ajustes y ficha del usuario. */
 export function SidebarNav({
 	type = "simple",
 	brand,
 	mark,
 	search: searchProp,
 	onSearch,
-	items = [],
 	onOpenSearch,
 	searchShortcut,
+	items = [],
 	sections,
 	footerItems,
 	featured,
@@ -334,8 +334,8 @@ export function SidebarNav({
 		menu: m.openMenu,
 		...labels,
 	};
-	const slim = type === "slim";
 	const search = searchProp && !onOpenSearch;
+	const slim = type === "slim";
 	const tiered = slim || type === "dual-tier";
 	const sectioned = type === "sections-dividers" || type === "sections-subheadings";
 	const native = disclosure === "native" && !tiered;
@@ -480,15 +480,15 @@ export function SidebarNav({
 			className="flex-none"
 		/>
 	);
-	const tierOne = (
 	const searchButton = (narrow?: boolean) =>
 		onOpenSearch ? (
 			<SearchButton label={t.search} shortcut={searchShortcut} slim={narrow} onOpen={onOpenSearch} />
 		) : null;
+	const tierOne = (
 		<>
 			{brandBlock}
-			{search && !slim && (!behindButton || searching) ? searchField() : null}
 			{searchButton(slim)}
+			{search && !slim && (!behindButton || searching) ? searchField() : null}
 			{/* What does not fit scrolls here; the margin leaves room for the focus ring */}
 			<div className="-m-1 min-h-24 overflow-y-auto p-1">{listOf()}</div>
 			<div className={cx("mt-auto flex flex-none flex-col gap-6", slim && "items-center gap-4")}>
@@ -562,8 +562,8 @@ export function SidebarNav({
 					className="lg:hidden"
 					barClassName="bg-primary shadow-[inset_0_-1px_0_var(--border-secondary)]"
 				>
-					{search && !slim ? searchField(true) : null}
 					{searchButton()}
+					{search && !slim ? searchField(true) : null}
 					<div>{listOf(true)}</div>
 					{footerItems || (featured && !slim) || account || user ? (
 						<div className="mt-auto flex flex-col gap-6">
@@ -620,6 +620,7 @@ function Card({ onClose, closeLabel, outline, className, children }: CardBase & 
 }
 
 function CardText({ title, description }: { title?: ReactNode; description?: ReactNode }) {
+	if (!title && !description) return null;
 	return (
 		<div className="flex flex-col gap-1 text-sm">
 			{title ? <div className="pr-6 font-semibold text-primary">{title}</div> : null}
