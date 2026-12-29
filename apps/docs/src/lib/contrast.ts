@@ -22,7 +22,8 @@ export function contrast(a: string, b: string): number | undefined {
 }
 
 /** `17.9` → `17,9:1`, como escribe la guía. */
-export const ratio = (n: number) => `${String(n).replace(".", ",")}:1`;
+const DECIMAL = new Intl.NumberFormat("es-ES");
+export const ratio = (n: number) => `${DECIMAL.format(n)}:1`;
 
 /** Mínimos de WCAG AA: 4,5:1 para texto y 3:1 para iconos y elementos gráficos. */
 export const MIN = { text: 4.5, icon: 3 } as const;
