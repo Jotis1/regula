@@ -16,6 +16,7 @@ import {
 import { Floating } from "../internal/floating.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { type Option, OptionBody, type SelectOption, toOption } from "../internal/option-select.js";
+import { RAISED } from "../internal/raised.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { useFieldError } from "../internal/use-field-error.js";
 import { useLeave } from "../internal/use-leave.js";
@@ -190,7 +191,10 @@ export function Autocomplete({
 					placement="bottom start"
 					offset={4}
 					maxHeight={288}
-					className="z-30 flex w-[var(--trigger-width)] min-w-28 flex-col overflow-hidden rounded-xl bg-primary_alt font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none"
+					className={cx(
+						RAISED,
+						"z-30 flex w-[var(--trigger-width)] min-w-28 flex-col overflow-hidden rounded-xl font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none",
+					)}
 				>
 					<ListBox<Option> className="min-h-0 flex-1 overflow-y-auto py-1 outline-none">
 						{(o) => (

@@ -51,6 +51,7 @@ import { formatDate } from "../internal/format.js";
 import { Layer } from "../internal/layer.js";
 import { OptionCombobox } from "../internal/option-combobox.js";
 import { OptionSelect } from "../internal/option-select.js";
+import { RAISED } from "../internal/raised.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { useFormReset } from "../internal/use-form-reset.js";
 import { Button } from "./Button.js";
@@ -706,7 +707,8 @@ export function DatePicker({
 		<div
 			className={cx(
 				// In a short window it scrolls inside, and its buttons stay in view
-				"max-h-[inherit] scroll-pb-20 overflow-x-hidden overflow-y-auto rounded-2xl bg-primary_alt font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)] max-sm:flex-col",
+				RAISED,
+				"max-h-[inherit] scroll-pb-20 overflow-x-hidden overflow-y-auto rounded-2xl font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)] max-sm:flex-col",
 				// In a phone, 12px free on each side, and the presets and the times in rows that scroll
 				inline
 					? "inline-flex max-sm:w-full max-sm:max-w-82"

@@ -15,6 +15,7 @@ import {
 	type FilterRule,
 } from "../internal/filter-rules.js";
 import { Floating } from "../internal/floating.js";
+import { RAISED } from "../internal/raised.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -118,7 +119,10 @@ export function FilterMenu({
 				<Dialog
 					aria-label={t.filters}
 					data-filters=""
-					className="flex flex-col rounded-lg bg-primary_alt font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none"
+					className={cx(
+						RAISED,
+						"flex flex-col rounded-lg font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none",
+					)}
 				>
 					{draft.length ? (
 						<>

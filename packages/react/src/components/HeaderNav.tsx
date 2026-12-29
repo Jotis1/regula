@@ -9,6 +9,7 @@ import { DynIcon, type IconProp } from "../internal/icon.js";
 import { Link } from "../internal/link.js";
 import { MobileMenu } from "../internal/mobile-menu.js";
 import { activeAt, type NavRow, Rows } from "../internal/nav-rows.js";
+import { RAISED } from "../internal/raised.js";
 import { revealOnScrollUp as startReveal } from "../internal/reveal-on-scroll-up.js";
 import { Badge } from "./Badge.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -26,11 +27,11 @@ export interface HeaderNavPanel {
 	columns: ReactNode[];
 	/** Cabecera del panel (título y descripción), encima de las columnas. No sale en el menú móvil. */
 	header?: ReactNode;
-	/** Columna aparte con fondo `bg-secondary`: la tarjeta destacada, entradas, vídeos o enlaces. */
+	/** Columna aparte con fondo `bg-secondary_alt`: la tarjeta destacada, entradas, vídeos o enlaces. */
 	aside?: ReactNode;
 	/** La columna aparte va a la izquierda, sin fondo a todo el ancho: las categorías de un blog. */
 	asideLeft?: boolean;
-	/** Pie con fondo `bg-secondary`: enlaces o botones. */
+	/** Pie con fondo `bg-secondary_alt`: enlaces o botones. */
 	footer?: ReactNode;
 	/**
 	 * Ancho del panel bajo su botón: `sm` (336 px) - `md` (640) - `lg` (768) - `xl` (800). A todo el ancho no se usa.
@@ -187,7 +188,7 @@ function PanelBody({ panel, menu }: { panel: HeaderNavPanel; menu: HeaderNavMenu
 	const aside = panel.aside ? (
 		<div
 			className={cx(
-				"min-w-0 shrink-0 bg-secondary p-5",
+				"min-w-0 shrink-0 bg-secondary_alt p-5",
 				full ? "w-98 rounded-2xl" : "w-76",
 				full && panel.asideLeft && "w-60 bg-transparent p-0",
 			)}
@@ -219,7 +220,7 @@ function PanelBody({ panel, menu }: { panel: HeaderNavPanel; menu: HeaderNavMenu
 				<div className={full ? cx(WRAP, "pb-8") : undefined}>
 					<div
 						className={cx(
-							"flex flex-wrap items-center justify-between gap-4 bg-secondary",
+							"flex flex-wrap items-center justify-between gap-4 bg-secondary_alt",
 							full ? "rounded-2xl px-8 py-5" : "border-t border-secondary px-5 py-4",
 						)}
 					>
@@ -252,7 +253,8 @@ function PanelItem({
 	const [open, setOpen] = useState(false);
 	const full = menu === "full-width";
 	const panelClass = cx(
-		"overflow-hidden whitespace-normal bg-primary_alt font-body outline-none",
+		RAISED,
+		"overflow-hidden whitespace-normal font-body outline-none",
 		full
 			? "shadow-[var(--shadow-lg),inset_0_1px_0_var(--border-secondary)]"
 			: cx(

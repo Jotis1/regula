@@ -24,6 +24,7 @@ import {
 	nativeClasses,
 } from "../internal/field.js";
 import { Floating } from "../internal/floating.js";
+import { RAISED } from "../internal/raised.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { useFormReset } from "../internal/use-form-reset.js";
 import { Button } from "./Button.js";
@@ -97,8 +98,7 @@ export interface MultiSelectProps extends FieldProps {
 	ref?: Ref<HTMLButtonElement>;
 }
 
-const PANEL =
-	"flex max-h-[408px] min-w-60 flex-col overflow-hidden rounded-xl bg-primary_alt font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none";
+const PANEL = `${RAISED} flex max-h-[408px] min-w-60 flex-col overflow-hidden rounded-xl font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none`;
 
 // El buscador no tiene descripción ni error. Sin un valor propio, en el HTML de servidor React Aria apuntaría
 // aria-describedby a los suyos, que no existen; vacío, no apunta a nada.

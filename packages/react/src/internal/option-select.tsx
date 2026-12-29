@@ -17,6 +17,7 @@ import { cx } from "./cx.js";
 import { addonClasses, controlClasses, type FieldSize } from "./field.js";
 import { Floating } from "./floating.js";
 import { type IconProp, iconSlot } from "./icon.js";
+import { RAISED } from "./raised.js";
 import { useFormReset } from "./use-form-reset.js";
 
 /** Opción de una lista corta: texto, o con apoyo y un icono, avatar o punto delante. */
@@ -237,7 +238,8 @@ export function OptionSelect({
 				// React Aria writes its own max-height inline, over any class
 				maxHeight={288}
 				className={cx(
-					"z-30 flex flex-col overflow-hidden rounded-xl bg-primary_alt font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none",
+					RAISED,
+					"z-30 flex flex-col overflow-hidden rounded-xl font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none",
 					field ? "w-[var(--trigger-width)]" : "min-w-[max(var(--trigger-width),10rem)]",
 				)}
 			>

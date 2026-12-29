@@ -31,6 +31,7 @@ import { cx } from "../internal/cx.js";
 import { Floating } from "../internal/floating.js";
 import { DynIcon, type IconComponent } from "../internal/icon.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
+import { RAISED } from "../internal/raised.js";
 import { useMessages } from "./RegulaMessages.js";
 import { ToggleButton } from "./ToggleButton.js";
 import { Tooltip } from "./Tooltip.js";
@@ -563,7 +564,7 @@ export function TextEditor({
 			<Floating
 				placement="bottom start"
 				offset={8}
-				className={cx("z-30 w-52 rounded-xl bg-primary_alt p-3 shadow-[var(--shadow-xl)]")}
+				className={cx(RAISED, "z-30 w-52 rounded-xl p-3 shadow-[var(--shadow-xl)]")}
 			>
 				<Dialog aria-label={t.textColor} className="flex flex-col gap-3 outline-none">
 					{({ close }) => (
@@ -727,7 +728,8 @@ export function TextEditor({
 				}}
 				style={{ left: float.x, top: float.y - 8 }}
 				className={cx(
-					"absolute z-20 flex -translate-x-1/2 -translate-y-full items-center gap-0.5 bg-primary_alt shadow-[inset_0_0_0_1px_var(--border-secondary_alt),var(--shadow-lg)]",
+					RAISED,
+					"absolute z-20 flex -translate-x-1/2 -translate-y-full items-center gap-0.5 shadow-[inset_0_0_0_1px_var(--border-secondary_alt),var(--shadow-lg)]",
 					small ? "rounded-lg p-1" : "rounded-xl p-2",
 				)}
 			>
@@ -822,7 +824,10 @@ export function TextEditor({
 					}}
 					placement="bottom start"
 					offset={8}
-					className="z-30 w-72 max-w-[calc(100vw-24px)] rounded-xl bg-primary_alt p-3 shadow-[var(--shadow-xl)]"
+					className={cx(
+						RAISED,
+						"z-30 w-72 max-w-[calc(100vw-24px)] rounded-xl p-3 shadow-[var(--shadow-xl)]",
+					)}
 				>
 					<AddressPanel
 						name={ask?.image ? t.image : t.link}

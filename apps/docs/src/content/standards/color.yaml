@@ -61,10 +61,10 @@ rules:
       statement: >-
           La página y las tarjetas van en `bg-primary`. Las zonas secundarias, como la cabecera de una tabla o el marco
           de la app, en `bg-secondary`. Las superficies elevadas (modales, menús y alertas), en `bg-primary_alt`. Al
-          pasar el ratón por una fila o un ítem, `bg-primary_hover`.
+          pasar el ratón por una fila o un ítem, `bg-primary_hover`; dentro de una superficie elevada, `bg-active`.
       rationale: >-
           El fondo dice qué está encima de qué. En oscuro las sombras casi no se ven, y `bg-primary_alt` es lo que separa
-          un menú de la página.
+          un menú de la página. Ahí `bg-primary_hover` es su mismo gris y no se vería.
       examples:
           good:
               - caption: Tarjeta en `bg-primary`, cabecera en `bg-secondary` y menú en `bg-primary_alt`.
