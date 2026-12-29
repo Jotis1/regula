@@ -69,8 +69,9 @@ export function FilterPanel({
 			) : (
 				<FilterEmpty onAdd={() => setDraft([blankRule(operators)])} t={t} />
 			)}
-			{/* El pie se queda abajo en el Slideout: empuja con mt-auto y se pega al borde al desplazar */}
-			<div className="sticky bottom-0 -mx-6 -mb-6 mt-auto flex justify-end bg-primary_alt px-6 py-4 shadow-[inset_0_1px_0_var(--border-secondary)]">
+			{/* El pie se queda abajo en el Slideout: empuja con mt-auto y se pega al borde al desplazar. Baja los 24px de su
+			    margen, que si no se verían debajo, y deja libre 1px a cada lado: el borde del panel. */}
+			<div className="sticky -bottom-6 -mx-[23px] -mb-6 mt-auto flex justify-end bg-primary_alt px-[23px] py-4 shadow-[inset_0_1px_0_var(--border-secondary)]">
 				<FilterActions onClear={() => apply([])} onApply={() => apply(draft)} t={t} />
 			</div>
 		</div>
