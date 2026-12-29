@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { API_VERSION } from "../src/features/mcp/contract";
 import { TOOLS } from "../src/features/mcp/tools";
 import { guidesJson } from "../src/lib/guides-json";
+import { recipes } from "../src/nav";
 import { data, VERSION } from "./mcp-fixture";
 
 const SITE = "https://regula.jotis.me/";
@@ -20,9 +21,17 @@ const only = (body: string) =>
 describe("get_guide", () => {
 	it("without a name, lists the guides with their title, description and URL, and not their text", () => {
 		const { guides } = JSON.parse(run("get_guide", {}).text);
-		expect(guides.map((g: { name: string }) => g.name)).toEqual(["install", "mcp", "typography"]);
-		expect(guides[0]).toEqual({
+		const names = (kind: string) =>
+			guides.filter((g: { kind: string }) => g.kind === kind).map((g: { name: string }) => g.name);
+		expect(names("guide")).toEqual(["install", "mcp", "typography"]);
+		expect(
+			names("recipe")
+				.map((n: string) => `/recipes/${n}/`)
+				.sort(),
+		).toEqual(recipes.items.map((r) => r.href).sort());
+		expect(guides.find((g: { name: string }) => g.name === "install")).toEqual({
 			name: "install",
+			kind: "guide",
 			title: "Instalación con Tailwind v4",
 			description: "Cómo usar los paquetes en una app de Next.js o de Astro.",
 			url: `${SITE}start/install/`,
@@ -54,9 +63,20 @@ describe("get_guide", () => {
 		}
 	});
 
+	it("a recipe brings the composition standards, from their data, and a guide does not", () => {
+		const area = data.standards.areas.find((a) => a.id === "composition");
+		expect(area?.rules.length).toBeGreaterThan(0);
+		for (const { name, kind } of data.guides.guides)
+			for (const rule of area?.rules ?? [])
+				expect(guide(name).includes(`**${rule.id}. ${rule.title}.** ${rule.statement}`), name).toBe(
+					kind === "recipe",
+				);
+	});
+
 	it("a name that does not exist is an error with the ones there are", () => {
 		const result = run("get_guide", { name: "nada" });
-		expect(result).toEqual({ text: 'No guide "nada". Guides: install, mcp, typography.', isError: true });
+		expect(result).toMatchObject({ isError: true });
+		expect(result.text).toMatch(/^No guide "nada"\. Guides: .*product-home.*install, mcp, typography\.$/);
 	});
 });
 
@@ -64,6 +84,14 @@ it("search finds the guides and says where their detail is", () => {
 	const { guides } = JSON.parse(run("search", { query: "instalar Next.js" }).text);
 	expect(guides[0]).toMatchObject({ name: "install", detail: "get_guide", url: `${SITE}start/install/` });
 	expect(guides[0]).not.toHaveProperty("text");
+});
+
+it.each([
+	["portada", "product-home"],
+	["restaurante", "local-business"],
+])("search finds the recipe for «%s»", (query, name) => {
+	const { guides } = JSON.parse(run("search", { query }).text);
+	expect(guides).toContainEqual(expect.objectContaining({ name, kind: "recipe", detail: "get_guide" }));
 });
 
 describe("a new guide", () => {

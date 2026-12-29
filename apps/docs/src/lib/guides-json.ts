@@ -1,5 +1,5 @@
-// The public JSON `/guides.json` (spec mcp-server, «Herramienta de guías»): the guides of `src/pages/start/`, each one as
-// Markdown. The text comes from the same `.mdx` that the site paints. Its Markdown stays as written; what is not Markdown
+// The public JSON `/guides.json` (spec mcp-server, «Herramienta de guías» and «Recetas en el MCP»): the guides of
+// `src/pages/start/` and the recipes of `src/pages/recipes/`, each one as Markdown. The text comes from the same `.mdx` that the site paints. Its Markdown stays as written; what is not Markdown
 // becomes text here, and what nobody has classified stops the build instead of getting lost.
 import { mdxToMdast } from "satteri";
 import ts from "typescript";
@@ -122,15 +122,16 @@ function markdown(source: string, url: string): string {
 		.join("\n\n");
 }
 
-/** `files`: the source of each guide by its path. A new `.mdx` in the folder is a new guide, with nothing to add here. */
+/** `files`: the source of each guide by its path. A new `.mdx` in its folder is a new guide, with nothing to add here. */
 export function guidesJson(files: Record<string, string>, version: string, site: string) {
 	const guides = Object.entries(files).map(([path, file]) => {
-		const name = path.replace(/^.*\/|\.mdx$/g, "");
+		const [, folder = "", name = ""] = /([^/]+)\/([^/]+)\.mdx$/.exec(path) ?? [];
+		const kind: "recipe" | "guide" = folder === "recipes" ? "recipe" : "guide";
 		const [, front = "", body = ""] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(file) ?? [];
 		const { title, description } = parse(front) as { title: string; description: string };
-		const url = new URL(`/start/${name}/`, site).href;
+		const url = new URL(`/${folder}/${name}/`, site).href;
 		try {
-			return { name, title, description, url, text: markdown(body, url) };
+			return { name, kind, title, description, url, text: markdown(body, url) };
 		} catch (error) {
 			throw new Error(`${path}: ${(error as Error).message} (src/lib/guides-json.ts)`);
 		}

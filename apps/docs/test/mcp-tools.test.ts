@@ -61,7 +61,24 @@ describe("normas", () => {
 			"process",
 			"agents",
 		]);
-		expect(json.areas[0].rules[0]).toMatchObject({ id: "NAM-001", level: "must" });
+	});
+
+	// An agent reads this index whole before it chooses an area
+	it("without an area, the index has every rule in one line and stays under 25,000 characters", () => {
+		const { text, json } = call("list_standards");
+		expect(text.length).toBeLessThan(25_000);
+		expect(text).not.toContain("\n");
+		expect(json.areas).toEqual(
+			data.standards.areas.map((a) => ({
+				id: a.id,
+				title: a.title,
+				url: a.url,
+				rules: a.rules.map(
+					(r) => `${r.id}${{ must: "", should: " (should)", may: " (may)" }[r.level]} ${r.title}`,
+				),
+			})),
+		);
+		expect(json.note).toContain("must unless (should) or (may)");
 	});
 
 	it("la descripción de list_standards nombra todas las áreas de la guía, en orden", () => {
@@ -137,7 +154,7 @@ describe("normas", () => {
 	it("el área de agentes trae quince normas, y la guía 235", () => {
 		const { json } = call("list_standards");
 		const agents = json.areas.find((a: { id: string }) => a.id === "agents");
-		expect(agents.rules.map((r: { id: string }) => r.id).at(-1)).toBe("AGT-015");
+		expect(agents.rules.at(-1)).toMatch(/^AGT-015 /);
 		expect(agents.rules).toHaveLength(15);
 		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(235);
 	});
