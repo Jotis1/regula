@@ -37,6 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
 				label: item.label,
 				description: description(item.href) ?? section.title,
 				href: item.href,
+				keywords: item.keywords,
 			})),
 		),
 		...components

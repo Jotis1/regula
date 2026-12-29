@@ -31,7 +31,7 @@ describe("sidebarTree, en el lateral", () => {
 		expect(items.find((i) => i.label === "Stream")?.children?.some((c) => c.active)).toBe(true);
 	});
 
-	it("Normas y Empezar: solo páginas, sin grupos", () => {
+	it("Normas: solo páginas; Empezar: sus páginas y las recetas en un grupo", () => {
 		const found = sidebarTree("/standards/color/").items;
 		expect(found).toHaveLength(STANDARD_AREAS.length + 1);
 		expect(found.every((i) => i.href && !i.children)).toBe(true);
@@ -42,7 +42,17 @@ describe("sidebarTree, en el lateral", () => {
 			"/start/typography/",
 			"/start/mcp/",
 			"/changelog/",
+			undefined,
 		]);
+		const group = sidebarTree("/recipes/pricing/").items.at(-1);
+		expect(group?.children?.map((c) => c.href)).toEqual([
+			"/recipes/product-home/",
+			"/recipes/local-business/",
+			"/recipes/catalogue/",
+			"/recipes/pricing/",
+			"/recipes/dashboard/",
+		]);
+		expect(group?.children?.filter((c) => c.active).map((c) => c.label)).toEqual(["Precios"]);
 	});
 
 	it("la portada, el historial y la 404 están en Empezar", () => {

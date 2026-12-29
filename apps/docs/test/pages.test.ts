@@ -106,6 +106,16 @@ describe("páginas construidas", () => {
 		).toEqual([]);
 	});
 
+	it("every link of the site leads to a page that is built", () => {
+		const paths = new Set(built.map(([path]) => path));
+		const broken = indexable.flatMap(([path, html]) =>
+			[...html.matchAll(/<a [^>]*?href="(\/[^"#?]*\/)(?:[#?][^"]*)?"/g)]
+				.filter(([, href]) => !paths.has(href as string))
+				.map(([, href]) => `${path}: ${href}`),
+		);
+		expect([...new Set(broken)]).toEqual([]);
+	});
+
 	it("LOC-001: todas las páginas llevan lang en html", () => {
 		expect(failing(pages, (html) => /<html[^>]*\slang="[a-z]{2}(-[A-Z]{2})?"/.test(html))).toEqual([]);
 	});

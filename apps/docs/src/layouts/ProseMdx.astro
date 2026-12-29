@@ -1,5 +1,5 @@
 ---
-// Layout of the .mdx pages of src/pages (`/start/install/`, `/start/typography/` and `/start/mcp/`): PageHeader with breadcrumbs, the content in
+// Layout of the .mdx pages of src/pages (the guides of `/start/` and the recipes of `/recipes/`): PageHeader with breadcrumbs, the content in
 // the reading column, the "En esta página" index on the right (desktop only) and previous/next. Astro passes it the
 // frontmatter, the headings and the path of the file. Without JavaScript the index is a list of links; with it, the
 // section being read carries `aria-current="location"`.
@@ -7,10 +7,11 @@ import { Button, PageHeader, Pager } from "@jotis-me/react";
 import { Edit02 } from "@untitledui/icons";
 import PageToc from "../components/PageToc.astro";
 import { PAGE_BODY } from "../lib/layout";
+import { recipes } from "../nav";
 import Base from "./Base.astro";
 
 interface Props {
-	frontmatter: { title: string; description?: string; slug: "install" | "typography" | "mcp" };
+	frontmatter: { title: string; description?: string; slug: string };
 	headings: { depth: number; slug: string; text: string }[];
 	file: string;
 }
@@ -21,12 +22,19 @@ const source = normalized.slice(normalized.indexOf("apps/docs/"));
 const edit = `https://github.com/Jotis1/regula/edit/main/${source}`;
 const toc = headings.filter((h) => h.depth === 2);
 // The guide of long texts and the MCP are parts of Empezar and not steps of the reading path: they go back to the
-// installation and have no next
-const { prev, next } = {
+// installation and have no next. The recipes follow each other
+const install = { label: "Instalación", href: "/start/install/" };
+const recipe = recipes.items.findIndex((r) => r.href === `/recipes/${slug}/`);
+const pages: Record<string, { prev: typeof install; next?: typeof install }> = {
 	install: { prev: { label: "Qué es Regula", href: "/" }, next: { label: "Normas", href: "/standards/" } },
-	typography: { prev: { label: "Instalación", href: "/start/install/" }, next: undefined },
-	mcp: { prev: { label: "Instalación", href: "/start/install/" }, next: undefined },
-}[slug];
+	typography: { prev: install },
+	mcp: { prev: install },
+};
+const links =
+	recipe < 0
+		? pages[slug]
+		: { prev: recipes.items[recipe - 1] ?? install, next: recipes.items[recipe + 1] };
+if (!links) throw new Error(`${normalized}: add it to its place in the navigation (src/nav.ts)`);
 ---
 
 <Base title={title} description={description}>
@@ -35,7 +43,7 @@ const { prev, next } = {
 		<div class="flex items-start gap-16">
 			<article class={PAGE_BODY}>
 				<slot />
-				<Pager className="not-prose mt-14" prev={prev} next={next} />
+				<Pager className="not-prose mt-14" prev={links.prev} next={links.next} />
 			</article>
 			<PageToc items={toc}>
 				<div class="mt-4">
