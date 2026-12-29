@@ -148,3 +148,24 @@ En una columna flexible, `StreamStatus` y `ButtonGroup` SHALL medir lo que su co
 #### Scenario: Junto al chat del panel
 - **WHEN** se pinta con `size="sm"` sobre un `ChatBox` con `size="sm"`
 - **THEN** los dos textos miden lo mismo
+
+### Requirement: Menú del móvil que la app puede cerrar
+Con `responsive`, `SidebarNav` SHALL admitir `menuOpen` y `onMenuOpenChange`. Un `CommandMenu` abierto desde ese menú SHALL enfocar su buscador, también con ratón o dedo.
+
+#### Scenario: Buscar desde el menú
+- **WHEN** a 390 px se abre el menú, se pulsa un botón de `featured` que abre un `CommandMenu`, se escribe y se elige una opción que pone `menuOpen` a falso
+- **THEN** lo escrito llega al buscador y se cierran las dos capas
+
+### Requirement: El valor de una celda select lo lleva la app
+Una celda `select` de `Table` con `onChange` SHALL enseñar siempre el valor que recibe. Sin `onChange`, SHALL guardar el suyo.
+
+#### Scenario: La app no acepta el cambio
+- **WHEN** se elige otra opción y la app no cambia la fila
+- **THEN** la celda sigue enseñando la de antes
+
+### Requirement: TreeView en el idioma de Regula
+Los nombres que `TreeView` da a sus controles SHALL ir en el idioma de `RegulaMessages`, sea cual sea el del navegador.
+
+#### Scenario: Navegador en inglés
+- **WHEN** el navegador está en inglés y Regula en español
+- **THEN** el botón de una carpeta abierta se llama «Contraer»

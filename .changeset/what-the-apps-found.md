@@ -11,9 +11,13 @@ Arreglos y opciones que salieron al hacer tres apps de prueba con Regula.
 - `Table`: `narrow` dice qué hace cada columna si no hay sitio, esconderse o bajar bajo la primera, y `wrap` deja partir el texto. Las casillas se llaman como la primera columna: si un test buscaba «Seleccionar la fila 1», cámbialo.
 - `Table` y `CalendarView`: `headingLevel` pone el nivel de su título.
 - `CalendarView`: con `onSelectEvent`, los eventos del mes son botones, y cada evento admite `id`. En estrecho, tocar un día del mes ya no llama a `onSelectDate`: solo enseña su lista.
-- `FilterBar`: cada campo de `fields` se anuncia con su etiqueta, «Limpiar todo» sale una sola vez, y las vistas miden lo mismo que el buscador.
+- `FilterBar`: cada campo de `fields` se anuncia con su etiqueta, «Limpiar todo» sale una sola vez, y las vistas miden lo mismo que el buscador. En `simple`, la búsqueda y los filtros comparten fila en un móvil.
 - `ProgressBar`: `color` pinta la barra en verde, amarillo o rojo. Ya no desaparece en el pie de `MetricCard`.
 - `ChatBox`: `selectIcon` cambia la chincheta de los mensajes que se eligen, y un nombre muy largo ya no deja un hueco encima.
 - `StreamPinnedMessage`: `size="sm"`, para un panel.
+- `Table`: si pasas `onChange` a una celda `select`, el valor lo llevas tú: hasta que no cambias la fila, se ve el de antes. Una columna `action-icons` con `align: "right"` pone sus botones a la derecha.
+- `SidebarNav`: `menuOpen` y `onMenuOpenChange` abren y cierran desde la app el menú del móvil. Un `CommandMenu` abierto desde ese menú enfoca su buscador.
+- `DatePicker`: en un rango, los dos campos enseñan entero cómo se escribe la fecha.
+- `TreeView`: los nombres de sus controles van en el idioma de Regula, no en el del navegador.
 - `TreeView`: ocupa el ancho de su caja. Si contabas con sus 280 a 360 px, ponle `max-w-[320px]`.
-- `ButtonGroup` y `StreamStatus`: miden lo que su contenido también en una columna.
+- `ButtonGroup` y `StreamStatus`: miden lo que su contenido también en una columna. Con más ancho, las opciones de `ButtonGroup` se lo reparten.

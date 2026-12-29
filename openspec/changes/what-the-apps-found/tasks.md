@@ -25,6 +25,6 @@
 
 ## 5. Cierre
 
-- [ ] 5.0 Repetir las tres apps desde cero, leyendo las guías, con esta versión sin publicar
-- [ ] 5.1 Capturas nuevas vistas una a una, changeset y archivo de `calmer-ci`
-- [ ] 5.2 Volver a las tres apps con la versión nueva y quitar sus apaños
+- [x] 5.0 Repetir las tres apps desde cero, leyendo las guías, con esta versión sin publicar
+- [x] 5.1 Capturas nuevas vistas una a una, changeset y archivo de `calmer-ci`
+- [x] 5.2 Corregir lo que encontró la segunda vuelta: `Table`, `SidebarNav`, `CommandMenu`, `TreeView`, `DatePicker` y las recetas
