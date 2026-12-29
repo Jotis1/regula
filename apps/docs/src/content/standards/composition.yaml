@@ -51,7 +51,8 @@ rules:
       appliesTo: all
       statement: >-
           Lo que tiene el mismo papel se ve igual, y lo que no, distinto. El papel decide el color (COL-004) y el tamaño
-          (TYP-003). Vale también para un dibujo o un esquema: sus trazos y sus figuras tienen papeles.
+          (TYP-003). Vale también para un dibujo o un esquema: sus trazos y sus figuras tienen papeles. Cuando un dibujo no
+          se entienda sin leer, manda el texto y el dibujo lo apoya.
       rationale: >-
           Si todo tiene el mismo tamaño, el mismo grosor y el mismo color, hay que leerlo entero para saber qué importa. Y
           una diferencia que no significa nada se lee como un error.
