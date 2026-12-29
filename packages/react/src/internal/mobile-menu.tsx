@@ -125,7 +125,9 @@ export function MobileMenu({
 		if ((e.target as Element).closest("a[href]")) setOpen(false);
 	};
 	const content = (
-		<CloseMobileMenu value={() => flushSync(() => setOpen(false))}>{children}</CloseMobileMenu>
+		<CloseMobileMenu.Provider value={() => flushSync(() => setOpen(false))}>
+			{children}
+		</CloseMobileMenu.Provider>
 	);
 	const row = (cross: boolean) => (
 		<>
