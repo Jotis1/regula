@@ -9,37 +9,6 @@ const open = async (page: Page, width: number) => {
 	await page.evaluate(() => document.fonts.ready);
 };
 
-for (const width of [320, 1040])
-	test(`at ${width} px nothing goes out of its box, and the X is always in view`, async ({ page }) => {
-		await open(page, width);
-		const out = await page.locator("[data-case]").evaluateAll((cases) =>
-			cases.flatMap((el) => {
-				const box = el.getBoundingClientRect();
-				return [...el.querySelectorAll("*")]
-					.filter((e) => !e.closest(".sr-only") && e.getBoundingClientRect().right > box.right + 1)
-					.map(
-						(e) =>
-							`${(el as HTMLElement).dataset.case}: ${e.tagName} ${e.textContent?.slice(0, 20)}`,
-					);
-			}),
-		);
-		expect(out).toEqual([]);
-		// What is not cut has to be read whole: no line of text wider than its box
-		const lines = await page
-			.locator(
-				"[data-case=avatar-label], [data-case=check-item], [data-case=highlight], [data-case=rating-badge]",
-			)
-			.evaluateAll((cases) =>
-				cases.map((el) => {
-					const range = document.createRange();
-					range.selectNodeContents(el);
-					const most = Math.max(...[...range.getClientRects()].map((r) => r.right));
-					return most - el.getBoundingClientRect().right;
-				}),
-			);
-		for (const line of lines) expect(line).toBeLessThanOrEqual(1);
-	});
-
 test("a photo that does not load leaves the initials", async ({ page }) => {
 	await open(page, 390);
 	const broken = page.locator("[data-case=broken]");

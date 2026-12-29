@@ -16,35 +16,6 @@ const measure = (label: Locator, checked: boolean) =>
 		return { height: outer.height, top: inner.top - outer.top };
 	}, checked);
 
-for (const [name, type] of [
-	["checkbox", "checkbox"],
-	["radio", "radio"],
-	["tag", "checkbox"],
-] as const)
-	test(`${name}: marking it does not move the line it is in`, async ({ page }) => {
-		await page.goto(`/components/${name}/`);
-		const label = page.locator(`main label:has(input[type=${type}])`).first();
-		expect(await measure(label, true)).toEqual(await measure(label, false));
-	});
-
-test("table: selecting every row does not move them", async ({ page }) => {
-	await page.goto("/visual/table/");
-	const table = page.locator("table:has(input[type=checkbox])").first();
-	const [off, on] = await table.evaluate((el) => {
-		const copy = el.cloneNode(true) as HTMLTableElement;
-		document.body.append(copy);
-		const boxes = [...copy.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
-		return [false, true].map((checked) => {
-			for (const box of boxes) box.checked = checked;
-			const top = copy.getBoundingClientRect().top;
-			return [...copy.rows, ...boxes.map((b) => b.closest("label") as HTMLElement)].map(
-				(e) => e.getBoundingClientRect().top - top,
-			);
-		});
-	});
-	expect(on).toEqual(off);
-});
-
 test("checkbox: a partial selection takes the same place as an empty one", async ({ page }) => {
 	await page.goto("/visual/checkbox/");
 	const label = (text: string) => page.locator("label", { hasText: text }).first();

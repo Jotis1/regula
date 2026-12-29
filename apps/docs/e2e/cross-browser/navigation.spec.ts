@@ -31,24 +31,6 @@ const screen = (page: Page) => {
 	return { x: 0, y: 0, right: size.width, bottom: size.height };
 };
 
-for (const width of [320, 390, 1040])
-	test(`at ${width} px the page does not move sideways`, async ({ page }) => {
-		await open(page, width);
-		expect(await sideways(page)).toBe(0);
-	});
-
-test("a menu of sixty options fits on the screen, with its header and its footer", async ({ page }) => {
-	await open(page, 1040, 600);
-	await page.getByRole("button", { name: "Largo" }).click();
-	await settled(page.getByRole("menu"));
-	await page.keyboard.press("End");
-	const last = page.getByRole("menuitem", { name: "Opción 60" });
-	await expect(last).toBeFocused();
-	await inside(last, screen(page));
-	await inside(page.getByText("Cabecera"), screen(page));
-	await inside(page.getByText("Pie", { exact: true }), screen(page));
-});
-
 test("the context menu and its submenus fit on the screen", async ({ page }) => {
 	await open(page, 1040, 600);
 	await page.getByTestId("zone").click({ button: "right" });

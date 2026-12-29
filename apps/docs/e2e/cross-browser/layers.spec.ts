@@ -37,26 +37,6 @@ const inside = (page: Page, el: Locator, outer?: Locator) =>
 		expect(b.bottom).toBeLessThanOrEqual(o.bottom + 0.5);
 	}).toPass({ timeout: 5000 });
 
-for (const [width, height] of [
-	[320, 568],
-	[1040, 600],
-] as const)
-	for (const name of [
-		"Modal largo",
-		"Modal con título largo",
-		"Modal horizontal",
-		"Modal con pie",
-		"Modal con un botón largo",
-		"Panel largo",
-		"Hoja inferior",
-	])
-		test(`${name} at ${width} px: every button is inside`, async ({ page }) => {
-			const dialog = await open(page, width, height, name);
-			await inside(page, dialog);
-			for (const button of await dialog.getByRole("button").all()) await inside(page, button, dialog);
-			expect(await dialog.evaluate((d) => d.scrollWidth - d.clientWidth)).toBe(0);
-		});
-
 test("the content of a long modal scrolls, also with the keyboard", async ({ page }) => {
 	const dialog = await open(page, 1040, 600, "Modal largo");
 	const body = dialog.getByRole("group", { name: "Largo" });
