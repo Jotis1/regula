@@ -140,3 +140,17 @@ describe("dominios de correo", () => {
 		expect(completeEmail("ana@gmail.com", EMAIL_DOMAINS)).toEqual([]);
 	});
 });
+
+describe("Autocomplete with an error", () => {
+	it("has the alert icon of Input, and the one of loading instead while it loads", () => {
+		const { container, rerender } = render(<Autocomplete label="Correo" error />);
+		const icons = () => container.querySelectorAll("svg");
+		expect(icons()).toHaveLength(1);
+		expect(icons()[0]?.parentElement?.className).toContain("text-fg-error-secondary");
+		rerender(<Autocomplete label="Correo" error loading />);
+		expect(icons()).toHaveLength(1);
+		expect(screen.getByRole("status").querySelector("svg")).toBe(icons()[0]);
+		rerender(<Autocomplete label="Correo" />);
+		expect(icons()).toHaveLength(0);
+	});
+});
