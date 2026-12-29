@@ -494,6 +494,19 @@ describe("DatePicker: days that cannot be chosen", () => {
 		expect(onApply).not.toHaveBeenCalled();
 	});
 
+	it("typed in the panel, is not painted as chosen", async () => {
+		render(<DatePicker inline today={TODAY} unavailable={mondays} />);
+		await userEvent.type(boxes()[0] as HTMLInputElement, "12102026{Tab}");
+		expect(alert()).toBe(CLOSED);
+		expect(cell(12).hasAttribute("data-selected")).toBe(false);
+	});
+
+	it("typed with no time yet, says that the day is closed and not that the time is missing", async () => {
+		render(<DatePicker times={["14:30"]} unavailable={mondays} />);
+		await userEvent.type(field(), "12102026{Tab}");
+		expect(screen.getByText(CLOSED)).toBeTruthy();
+	});
+
 	it("its texts can be replaced", async () => {
 		render(
 			<DatePicker
@@ -636,7 +649,9 @@ describe("DatePicker: times that are taken, and times of each day", () => {
 		expect(pressed()).toBeUndefined();
 		expect(values()).toEqual(["16/10/2026"]);
 		expect(apply().disabled).toBe(true);
+		expect(screen.getByRole("alert").textContent).toBe("Esa hora no está disponible.");
 		await userEvent.click(time("13:30"));
+		expect(screen.queryByRole("alert")).toBeNull();
 		expect(apply().disabled).toBe(false);
 	});
 
