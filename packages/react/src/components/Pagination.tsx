@@ -368,7 +368,8 @@ export function Pagination({
 	} else if (type === "card-button-group") {
 		root = cx(CARD, align === "left" ? "justify-start" : "justify-end");
 		body = (
-			<div className="inline-flex items-center overflow-hidden rounded-lg bg-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)]">
+			// The border goes on top: under the buttons, the background of the current page covers it
+			<div className="relative inline-flex items-center overflow-hidden rounded-lg bg-primary shadow-xs after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']">
 				<Nav ctx={ctx} dir="previous" tone="tertiary" grouped />
 				<Numbers ctx={ctx} size="size-9" grouped />
 				<span className="inline-flex border-0 border-l border-solid border-primary">
