@@ -9,7 +9,7 @@ export default function Page() {
 			<div className="flex flex-wrap items-center gap-3">
 				<Button iconLeading={Plus}>Nuevo gasto</Button>
 				<Button hierarchy="secondary">Cancelar</Button>
-				<Button hierarchy="link-color" href="/interactivo">
+				<Button hierarchy="link-color" href="/interactive">
 					Ver los interactivos
 				</Button>
 				<CloseButton />
@@ -19,7 +19,7 @@ export default function Page() {
 			</div>
 			<Footer
 				type="small-01"
-				links={[{ label: "Interactivos", href: "/interactivo" }]}
+				links={[{ label: "Interactivos", href: "/interactive" }]}
 				copyright="Ejemplo de Regula"
 			/>
 		</main>
