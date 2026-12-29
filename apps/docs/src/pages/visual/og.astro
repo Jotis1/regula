@@ -2,8 +2,21 @@
 // The Open Graph image of the site (SEO-007), as a page: `scripts/capture-og.ts` screenshots it at 1200x630 into
 // `src/assets/og.png`. Built with the site's own components and tokens, so it follows the brand. Out of the
 // navigation, the search and the sitemap.
-import { AppIcon, BackgroundPattern } from "@jotis-me/react";
+import {
+	AppIcon,
+	BackgroundPattern,
+	Badge,
+	BarChart,
+	Button,
+	Checkbox,
+	Highlight,
+	StreamAlert,
+	Toggle,
+} from "@jotis-me/react";
+import { Plus } from "@untitledui/icons";
 import "../../styles/global.css";
+
+const CARD = "rounded-2xl bg-primary p-6 shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary)]";
 ---
 
 <!doctype html>
@@ -15,22 +28,47 @@ import "../../styles/global.css";
 		<title>Imagen de Open Graph - Regula</title>
 	</head>
 	<body class="m-0 bg-primary font-body text-primary antialiased">
-		<main class="dark-mode relative h-[630px] w-300 overflow-hidden bg-primary text-primary">
+		<main class="relative h-[630px] w-300 overflow-hidden bg-primary text-primary">
 			<div aria-hidden="true" class="pointer-events-none absolute inset-0">
 				<BackgroundPattern pattern="grid" size="lg" mask="radial-down" width={1200} height={630} />
 			</div>
-			<div class="relative flex h-full flex-col justify-between p-20">
-				<div class="flex items-center gap-5">
-					<span aria-hidden="true" class="flex"><AppIcon app="regula" size={72} /></span>
-					<p class="m-0 font-display text-display-md font-semibold text-primary">Regula</p>
+			<div class="relative flex h-full w-150 flex-col justify-between py-16 pl-16">
+				<div class="flex items-center gap-4">
+					<span aria-hidden="true" class="flex"><AppIcon app="regula" size={64} /></span>
+					<p class="m-0 font-display text-display-sm font-semibold text-primary">Regula</p>
 				</div>
 				<div class="flex flex-col gap-6">
-					<h1 class="m-0 max-w-225 font-display text-display-2xl font-semibold tracking-[-0.02em] text-balance text-primary">
-						Las reglas de la suite, con el código al lado.
+					<h1 class="m-0 font-display text-display-2xl font-semibold tracking-[-0.02em] text-primary">
+						<Highlight>Busca</Highlight> antes<br />de construir.
 					</h1>
 					<p class="m-0 text-display-xs text-tertiary">El sistema de diseño de la suite jotis.me</p>
 				</div>
 				<p class="m-0 text-xl font-medium text-tertiary">regula.jotis.me</p>
+			</div>
+			{/* A sample of the components, larger than life: a link card is seen very small */}
+			<div aria-hidden="true" class="absolute inset-y-0 right-16 flex w-100 origin-right scale-120 flex-col justify-center gap-4">
+				<div class="flex items-center justify-between">
+					<StreamAlert type="follow" user="Ada" />
+					<Button size="lg" iconLeading={Plus}>Nuevo gasto</Button>
+				</div>
+				<div class={`${CARD} flex flex-col gap-4`}>
+					<div class="flex items-center justify-between">
+						<p class="m-0 text-md font-medium text-secondary">Gasto de la semana</p>
+						<Badge color="success" dot>Al día</Badge>
+					</div>
+					<BarChart
+						aria-label="Gasto de la semana"
+						labels={["Lun", "Mar", "Mié", "Jue", "Vie"]}
+						series={[{ name: "Gasto", data: [18, 32, 24, 41, 29] }]}
+						interactive={false}
+						width={352}
+						height={130}
+					/>
+				</div>
+				<div class="flex gap-4">
+					<div class={`${CARD} grow`}><Toggle label="Avisos por correo" checked /></div>
+					<div class={CARD}><Checkbox label="Recordarme" checked /></div>
+				</div>
 			</div>
 		</main>
 	</body>
