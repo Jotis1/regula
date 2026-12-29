@@ -82,6 +82,10 @@ export const datos: Record<string, Start> = {
 				},
 			},
 			{
+				label: "Un gasto que baja",
+				props: { change: "8%", trend: "down", goodWhen: "down", value: "940 €" },
+			},
+			{
 				label: "Con gráfica e informe",
 				props: { chart: "Seis meses al alza", chartStyle: "header", footer: "Ver informe" },
 			},
@@ -91,7 +95,7 @@ export const datos: Record<string, Start> = {
 		groups: [
 			{
 				name: "Lo esencial",
-				props: ["label", "value", "change", "trend", "period", "changeBadge"],
+				props: ["label", "value", "change", "trend", "goodWhen", "period", "changeBadge"],
 			},
 			{ name: "Gráfica e icono", props: ["chart", "chartStyle", "icon", "iconStyle"] },
 			{ name: "Menú y pie", props: ["menu", "footer"] },
@@ -114,7 +118,7 @@ export const datos: Record<string, Start> = {
 			},
 			{
 				when: { change: null },
-				disable: ["trend", "period", "changeBadge"],
+				disable: ["trend", "goodWhen", "period", "changeBadge"],
 				reason: "Acompaña al cambio.",
 			},
 		],

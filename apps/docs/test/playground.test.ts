@@ -141,9 +141,10 @@ describe("playground", () => {
 			for (const state of [initialState(pg), first, last]) {
 				const { next, astro } = codeOf(pg, state);
 				// El componente va primero; detrás, lo que use su contenido (un `Button` dentro de `ToastProvider`)
+				const imports = next.replace(/^"use client";\n\n/, "");
 				expect(
-					next.startsWith(`import { ${name}`) &&
-						/^import \{[^}]*\} from "@jotis-me\/react";/.test(next),
+					imports.startsWith(`import { ${name}`) &&
+						/^import \{[^}]*\} from "@jotis-me\/react";/.test(imports),
 					name,
 				).toBe(true);
 				expect(syntaxErrors(next), `${name}\n${next}`).toEqual([]);
@@ -165,6 +166,50 @@ describe("playground", () => {
 			{ kind: "number", prop: "max", min: 1, step: 5, default: 100 },
 			{ kind: "icon", prop: "iconTrailing" },
 		]);
+	});
+
+	it("a text of several lines and a component with a hook go over the JSX, each one ready to copy", () => {
+		// biome-ignore lint/suspicious/noTemplateCurlyInString: it is the text that has to be escaped
+		const TEXT = "a\n`${b}\\`";
+		const state = { code: "Dos líneas", children: "Avisar" };
+		const pg = {
+			name: "Demo",
+			start: { props: { code: "Dos líneas" } },
+			interactive: true,
+			controls: [
+				{
+					kind: "content",
+					prop: "code",
+					options: [{ label: "Dos líneas", value: TEXT, code: JSON.stringify(TEXT) }],
+				},
+				{
+					kind: "content",
+					prop: "children",
+					options: [
+						{
+							label: "Avisar",
+							value: {},
+							code: "<Avisar />",
+							setup: "function Avisar() {\n\treturn null;\n}",
+							imports: ["useToast"],
+						},
+					],
+				},
+			],
+		} as unknown as Playground;
+		const { next, lines } = codeOf(pg, state);
+		expect(next.startsWith('"use client";\n\nimport { Demo, useToast }')).toBe(true);
+		// biome-ignore lint/suspicious/noTemplateCurlyInString: it is the text already escaped
+		expect(next).toContain("const code = `a\n\\`\\${b}\\\\\\``;");
+		expect(next).toContain("code={code}");
+		expect(next).toContain("function Avisar() {");
+		expect(syntaxErrors(next)).toEqual([]);
+		// The marked lines are the ones of the prop, in its constant and in the JSX
+		const text = next.split("\n");
+		expect(
+			lines.next.code?.map((n) => text[n - 1]?.trim()).some((l) => l?.startsWith("const code")),
+		).toBe(true);
+		expect(lines.next.children?.map((n) => text[n - 1]).join("\n")).toContain("<Avisar />");
 	});
 
 	it("a choice without default starts empty, unless the component needs it", () => {

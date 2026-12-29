@@ -15,6 +15,8 @@ export interface ContentOption {
 	value: unknown;
 	/** Cómo se escribe en el código copiable: `<Avatar initials="AD" />`, `[{ ... }]`. */
 	code: string;
+	/** What the code needs over the component: a component of its own, when it uses a hook. */
+	setup?: string;
 	/**
 	 * Lo que el código necesita importar además del componente: nombres de @jotis-me/react o, por módulo,
 	 * `{ "@jotis-me/assets/logos": ["SocialGoogleLogo"] }`.
@@ -530,6 +532,9 @@ export function childrenOf(pg: Pick<Playground, "start" | "controls">, state: St
 }
 
 /** Cómo se escribe una prop: `prop`, `prop="texto"` o `prop={expresión}`. Si hay código preparado, es el suyo. */
+/** A text of several lines, as it is written in the code. */
+const template = (text: string) => `\`${text.replace(/[\\`]|\$\{/g, "\\$&")}\``;
+
 const attr = (prop: string, value: unknown, code?: string) => {
 	if (code !== undefined) return `${prop}={${code.replaceAll("\n", "\n\t")}}`;
 	if (value === true) return prop;
@@ -607,6 +612,10 @@ export function jsxLines(
 		childrenControl?.kind === "content"
 			? childrenControl.options.find((o) => o.label === state.children)?.code
 			: undefined;
+	for (const c of pg.controls) {
+		const setup = c.kind === "content" && c.options.find((o) => o.label === state[c.prop])?.setup;
+		if (setup) constants.push({ name: c.prop, code: setup, types: [] });
+	}
 	for (const [prop, value] of Object.entries(propsFor(pg, state))) {
 		const c = byProp.get(prop);
 		if (prop === "children" && c?.kind === "content") continue;
@@ -622,7 +631,10 @@ export function jsxLines(
 		const code = c?.kind === "content" ? c.options.find((o) => o.label === state[prop])?.code : undefined;
 		// A long list with a type of the package goes over the component, in a constant
 		const text = code ?? (value !== null && typeof value === "object" ? codeOfValue(value, prop) : "");
-		const constant = constantOf(prop, text, pg.types ?? {});
+		const constant =
+			typeof value === "string" && value.includes("\n") && (!code || code === JSON.stringify(value))
+				? { name: prop, code: `const ${prop} = ${template(value)};`, types: [] }
+				: constantOf(prop, text, pg.types ?? {});
 		if (constant) constants.push(constant);
 		attrs.push(attr(prop, value, constant?.name ?? code));
 		owners.push(prop);
@@ -677,6 +689,12 @@ export function codeOf(
 		)
 		.join("\n");
 	const astro = jsxLines(pg, state, pg.interactive ? "client:load" : "");
+	// A component with a hook needs it in Next.js
+	const client = pg.controls.some(
+		(c) => c.kind === "content" && c.options.find((o) => o.label === state[c.prop])?.setup,
+	)
+		? '"use client";\n\n'
+		: "";
 	const top = [imp, ...next.constants.map((c) => c.code)].join("\n\n");
 	// The lines of each constant, which are of its prop too, from the first of the imports
 	const own: Record<string, number[]> = {};
@@ -695,9 +713,12 @@ export function codeOf(
 			]),
 		);
 	return {
-		next: `${top}\n\n${next.code}`,
+		next: `${client}${top}\n\n${next.code}`,
 		astro: `---\n${top}\n---\n\n${astro.code}`,
 		// Antes del JSX van las importaciones y una línea en blanco; en Astro, además, las dos rayas del frontmatter
-		lines: { next: shift(next.lines, head + 1, 0), astro: shift(astro.lines, head + 3, 1) },
+		lines: {
+			next: shift(next.lines, head + 1 + (client ? 2 : 0), client ? 2 : 0),
+			astro: shift(astro.lines, head + 3, 1),
+		},
 	};
 }
