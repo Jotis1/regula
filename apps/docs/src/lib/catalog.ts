@@ -130,7 +130,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Datos",
 		description: "Tablas, listas y cifras.",
 		components: names(
-			"Table FilterBar FilterMenu FilterPanel DataList MetricCard AnimatedNumber ActivityFeed CalendarView",
+			"Table FilterBar FilterMenu FilterPanel DataList MetricCard AnimatedNumber ActivityFeed CalendarView EventDetail",
 		),
 	},
 	{

@@ -547,6 +547,24 @@ const usage: Record<string, string> = {
 	defaultView="week"
 	events={[{ date: new Date(2027, 0, 8, 10, 0), title: "Arthur x Ford", color: "indigo", duration: 90 }]}
 	onSelectEvent={(evento) => console.log(evento)}
+/>
+
+// Un evento abierto dentro del calendario
+<CalendarView
+	events={[{ id: 1, date: new Date(2026, 9, 29, 12), title: "Revisar facturas" }]}
+	onSelectEvent={(evento) => console.log(evento.id)}
+	selectedEvent={1}
+	detail={<EventDetail title="Revisar facturas" time="12:00" date="Jueves, 29 de octubre" />}
+	onCloseDetail={() => console.log("cerrar")}
+/>`,
+	EventDetail: `<EventDetail
+	title="Revisión de diseño"
+	time="09:30" 
+	endTime="10:30"
+	date="Jueves, 10 de diciembre"
+	sections={[
+		{ name: "Personas", label: "Van 3 de 4", content: <AvatarLabel size="sm" name="Arthur Dent" initials="AD" /> },
+	]}
 />`,
 	CodeSnippet: `<CodeSnippet language="bash" code="bun add @jotis-me/react" />
 

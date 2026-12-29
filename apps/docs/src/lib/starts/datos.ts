@@ -147,13 +147,20 @@ export const datos: Record<string, Start> = {
 			defaultView: { kind: "hidden" },
 			maxEvents: { kind: "number", min: 1, max: 5 },
 			startHour: { kind: "number", min: 0, max: 23 },
+			// The example gives it, from the event that is pressed
+			selectedEvent: { kind: "hidden" },
 		},
 		shortcuts: [
+			{
+				label: "Un evento abierto y añadir desde un día",
+				props: { detail: "El evento que se pulsa", onAddEvent: "Con añadir" },
+			},
 			{ label: "Semana de trabajo", props: { view: "week", hours: "De 8 a 20" } },
 			{ label: "Un día con el detalle al lado", props: { view: "day", aside: "Detalle de un evento" } },
 		],
 		groups: [
 			{ name: "Lo esencial", props: ["view", "events", "today", "subtitle", "actions"] },
+			{ name: "Al pulsar", props: ["detail", "onAddEvent"] },
 			{ name: "De cada vista", props: ["maxEvents", "startHour", "hours", "aside"] },
 		],
 		rules: [
@@ -172,6 +179,71 @@ export const datos: Record<string, Start> = {
 				disable: ["aside"],
 				reason: "Solo en la vista de día.",
 			})),
+		],
+	},
+	EventDetail: {
+		tall: true,
+		props: {
+			title: "Revisión de diseño",
+			icon: "VideoRecorder",
+			color: "indigo",
+			time: "09:30",
+			endTime: "10:30",
+			date: "Jueves, 10 de diciembre",
+			actions: "Unirse",
+			sections: "Una reunión",
+			onEdit: "Con editar",
+			onDelete: "Con eliminar",
+			onClose: "Con cerrar",
+		},
+		tweaks: { place: { kind: "text" } },
+		shortcuts: [
+			{
+				label: "Un vuelo",
+				props: {
+					title: "Vuelo a Lisboa",
+					icon: "Send01",
+					color: "blue",
+					time: undefined,
+					endTime: undefined,
+					date: "Martes, 15 de diciembre",
+					actions: undefined,
+					sections: "Un vuelo",
+				},
+			},
+			{
+				label: "Un plan con foto",
+				props: {
+					title: "Concierto en el puerto",
+					icon: "Ticket01",
+					color: "pink",
+					time: "21:00",
+					endTime: "23:30",
+					date: "Jueves, 17 de diciembre",
+					place: "Sala del Tajo",
+					media: "Una foto",
+					actions: undefined,
+					sections: "Un plan",
+				},
+			},
+			{
+				label: "Una entrega con tareas",
+				props: {
+					title: "Publicar la web",
+					icon: "CheckCircle",
+					color: "orange",
+					time: "11:00",
+					endTime: undefined,
+					date: "Martes, 29 de diciembre",
+					actions: undefined,
+					sections: "Una entrega",
+				},
+			},
+		],
+		groups: [
+			{ name: "Lo esencial", props: ["title", "time", "endTime", "date", "place", "icon", "color"] },
+			{ name: "Lo demás", props: ["media", "actions", "sections"] },
+			{ name: "Botones", props: ["onEdit", "onDelete", "onClose"] },
 		],
 	},
 	FilterMenu: {
