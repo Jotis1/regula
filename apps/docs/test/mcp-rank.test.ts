@@ -39,6 +39,9 @@ it.each([
 	["importe dinero euros", "NumberInput"],
 	["deshacer borrar", "ToastProvider"],
 	["arrastrar", "TreeView"],
+	["presupuesto", "ProgressBar"],
+	["filtrar por fechas", "DatePicker"],
+	["comparar con el mes anterior", "MetricCard"],
 ])("«%s», as an app looked for it, finds %s", (query, name) => {
 	expect(found(query)).toContain(name);
 });
