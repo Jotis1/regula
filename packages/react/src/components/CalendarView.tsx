@@ -254,12 +254,19 @@ function EventBlock({
 	const { event, hours, start, end, lane, lanes } = placed;
 	const label = `${event.title}, ${hours}`;
 	const height = ((end - start) / 60) * HOUR - 4;
+	const withTime = end - start >= 45;
+	// Lines of 18px, once the padding and the time have their room
+	const lines = Math.max(1, Math.floor((height - 8 - (withTime ? 20 : 0)) / 18));
 	const body = (
 		<>
-			<span className="max-w-full truncate" aria-hidden="true">
+			<span
+				className="line-clamp-1 max-w-full flex-none wrap-anywhere"
+				style={{ WebkitLineClamp: lines }}
+				aria-hidden="true"
+			>
 				{event.title}
 			</span>
-			{end - start >= 45 ? (
+			{withTime ? (
 				<span className="font-normal tabular-nums" aria-hidden="true">
 					{/* What is left of it after midnight says its whole time */}
 					{event.time ?? (hours.startsWith(clock(start)) ? clock(start) : hours)}
