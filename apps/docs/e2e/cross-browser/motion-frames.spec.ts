@@ -11,32 +11,31 @@ const open = async (page: Page) => {
 };
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
-test("press: a click 1 px from any edge counts, in every size and width", async ({ page }) => {
-	await open(page);
-	const all = page.locator("[data-press]");
-	const count = await all.count();
-	let clicks = 0;
-	for (let i = 0; i < count; i++) {
-		const el = all.nth(i);
-		await el.scrollIntoViewIfNeeded();
-		const { x, y, box } = await centre(el);
-		for (const [px, py] of [
-			[box.x + 1, y],
-			[box.x + box.width - 1, y],
-			[x, box.y + 1],
-			[x, box.y + box.height - 1],
-		] as const) {
-			await page.mouse.move(px, py);
+// Every press waits for two transitions, on four edges of each button: one test per edge, or a slow machine runs out of time
+for (const edge of ["left", "right", "top", "bottom"] as const)
+	test(`press: a click 1 px from the ${edge} edge counts, in every size and width`, async ({ page }) => {
+		await open(page);
+		const all = page.locator("[data-press]");
+		const count = await all.count();
+		for (let i = 0; i < count; i++) {
+			const el = all.nth(i);
+			await el.scrollIntoViewIfNeeded();
+			const { x, y, box } = await centre(el);
+			const at = {
+				left: [box.x + 1, y],
+				right: [box.x + box.width - 1, y],
+				top: [x, box.y + 1],
+				bottom: [x, box.y + box.height - 1],
+			}[edge] as [number, number];
+			await page.mouse.move(...at);
 			await page.mouse.down();
 			await still(page);
 			await page.mouse.up();
 			// Back to its size before the next one
 			await still(page);
-			clicks++;
 		}
-	}
-	await expect(page.locator('[data-case="press"] output')).toHaveText(String(clicks));
-});
+		await expect(page.locator('[data-case="press"] output')).toHaveText(String(count));
+	});
 
 test("press: it shrinks 3 %, and a disabled button, a link or one that opens a panel does not", async ({
 	page,
