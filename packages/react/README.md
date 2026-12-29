@@ -1,5 +1,7 @@
 # @jotis-me/react
 
+![Componentes de Regula alrededor del lema «Busca antes de construir»](https://raw.githubusercontent.com/Jotis1/regula/main/.github/readme/regula-light.webp)
+
 Los componentes de la suite jotis.me para Next.js y Astro, con Tailwind CSS v4. Trae consigo `@jotis-me/tokens` (colores, tipografía, fuentes) y `@untitledui/icons` (los iconos).
 
 Documentación con ejemplos de cada componente: [regula.jotis.me](https://regula.jotis.me).
