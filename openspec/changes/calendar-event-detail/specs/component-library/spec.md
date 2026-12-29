@@ -23,7 +23,7 @@ Al abrirse `detail`, el foco SHALL ir a él. Escape SHALL llamar a `onCloseDetai
 - **THEN** se llama a `onSelectEvent` con él, sin cerrar antes el primero
 
 ### Requirement: Añadir desde un día del calendario
-Con `onAddEvent`, pulsar un día en la vista de mes SHALL abrir la lista de ese día en una tarjeta de 272 px, con un botón «Añadir» que llama a `onAddEvent` con la fecha. Las filas SHALL medir 32 px con ratón y 44 px con el dedo. En estrecho, el botón SHALL salir junto a la lista de debajo del mes.
+Con `onAddEvent`, pulsar un día en la vista de mes SHALL abrir la lista de ese día en una tarjeta de 272 px, con un botón «Añadir» que llama a `onAddEvent` con la fecha. Las filas SHALL medir 28 px con ratón y 36 px con el dedo. En estrecho, el botón SHALL salir junto a la lista de debajo del mes.
 
 #### Scenario: Un día con cuatro eventos
 - **WHEN** se pulsa con ratón un día que tiene cuatro eventos
@@ -41,7 +41,7 @@ En las listas de un día de `CalendarView`, la hora SHALL ir delante del título
 - **THEN** «10:00» se sigue viendo dentro del evento
 
 ### Requirement: Detalle de un evento por piezas
-`EventDetail` SHALL pintar un evento con las piezas que reciba: icono, título, hora, día, sitio, imagen, acciones y grupos. La hora SHALL ser el texto más grande y el día SHALL ir debajo. Una pieza que falta SHALL NOT dejar hueco. SHALL NOT tener una lista cerrada de tipos de evento.
+`EventDetail` SHALL pintar un evento con las piezas que reciba: icono, título, hora, día, sitio, imagen, acciones y grupos. La hora SHALL ser el texto más grande y el día SHALL ir debajo; sin hora, el día SHALL ser el más grande. Una pieza que falta SHALL NOT dejar hueco. SHALL NOT tener una lista cerrada de tipos de evento.
 
 #### Scenario: Una reunión
 - **WHEN** se pinta con título, hora de 09:30 a 10:30 y día

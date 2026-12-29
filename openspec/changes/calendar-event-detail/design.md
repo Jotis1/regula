@@ -16,11 +16,11 @@ Al abrir, el foco va al detalle, y al cerrar vuelve al evento pulsado. El detall
 
 ## D4. Pulsar un día
 
-Con `onAddEvent`, el número del día abre su lista en un `Popover` de 272 px, con filas de 32 px y la fecha corta («Jueves 10»). Con el dedo las filas miden 44 px. `onSelectDate` se sigue llamando. Sin `onAddEvent`, todo queda como hoy.
+Con `onAddEvent`, el número del día abre su lista en un `Popover` de 272 px, con filas de 28 px y la fecha corta («Jueves 10»). Con el dedo las filas miden 36 px. El mínimo de las normas es 24. `onSelectDate` se sigue llamando. Sin `onAddEvent`, todo queda como hoy.
 
 ## D5. Piezas de `EventDetail`
 
-`icon` y `color`, `title`, `time`, `date`, `place`, `media`, `actions`, `onEdit`, `onDelete`, `onClose` y `children`. Los grupos son `EventDetailSection`, con un `name` que oye un lector de pantalla y un `label` opcional que se ve. `time` admite cualquier contenido: así un vuelo pone sus dos horas con sus ciudades. Dentro de los grupos van piezas que ya existen, como `AvatarLabel` y `Checkbox`.
+`icon` y `color`, `title`, `time`, `endTime`, `date`, `place`, `media`, `actions`, `onEdit`, `onDelete`, `onClose` y `sections`. `sections` es una lista de grupos, cada uno con un `name` que oye un lector de pantalla, un `label` opcional que se ve y su `content`. Es una lista y no otro componente, como `items` en `DataList`: cada componente del paquete tiene su página, y un grupo suelto no vale para nada. Un vuelo deja `time` vacío y pone sus dos horas con sus ciudades en un grupo: entonces el día pasa a ser lo más grande. Dentro de los grupos van piezas que ya existen, como `AvatarLabel` y `Checkbox`.
 
 ## Riesgos
 
