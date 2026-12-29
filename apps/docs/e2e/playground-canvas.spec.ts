@@ -48,7 +48,8 @@ const PAGES = [
 		.map((f) => f.replace(".astro", ""))
 		.filter((f) => !/^(\[name\]|og|motion)$/.test(f)),
 ];
-const GROUPS = 4;
+/** Small ones, as the CI is slower. With 17, the two heaviest pages, `footer` and `marketing-test`, are apart. */
+const GROUPS = 17;
 const inGroups = (each: (names: string[], label: string) => void) => {
 	for (let g = 0; g < GROUPS; g++)
 		each(
