@@ -70,7 +70,10 @@ for (const [path, sample] of [
 		await page.goto(path);
 		await expect(page.getByRole("button", { name: sample, exact: true })).toBeVisible();
 		await expect(page.locator("[data-token-cards]").first()).toBeVisible();
-		await expect(page.locator("article table:visible")).toHaveCount(0);
+		// Only the tables of tokens turn into cards: a short one written in the guide stays a table
+		await expect(
+			page.locator("article table:visible").filter({ has: page.locator("button[data-copy]") }),
+		).toHaveCount(0);
 		expect(
 			await page.evaluate(
 				() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -234,11 +237,14 @@ test.describe("explorador de tokens de Color", () => {
 	test("la tabla de excepciones sale de la guía con el contraste calculado", async ({ page }) => {
 		await page.goto("/standards/color/");
 		const exceptions = page.getByRole("table", { name: /por debajo del contraste recomendado/ });
-		await expect(exceptions.getByRole("row", { name: /text-warning-primary/ })).toContainText("2,9:1");
+		await expect(exceptions.getByRole("row", { name: /^text-warning-primary 2,9:1/ })).toBeVisible();
+		await expect(
+			exceptions.getByRole("row", { name: /^text-warning-primary sobre bg-warning-primary/ }),
+		).toBeVisible();
 		await expect(exceptions.getByRole("row", { name: /border-primary/ })).toContainText(
 			"todo input lleva etiqueta visible",
 		);
-		await expect(exceptions.getByRole("row", { name: /text-placeholder/ })).toHaveCount(0);
+		await expect(exceptions.getByRole("row", { name: /^text-tertiary/ })).toHaveCount(0);
 	});
 
 	test.describe("En móvil", () => {
