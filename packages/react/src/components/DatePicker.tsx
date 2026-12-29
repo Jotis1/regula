@@ -633,7 +633,7 @@ export function DatePicker({
 			>
 				<CalendarGridHeader>
 					{(d) => (
-						<CalendarHeaderCell className="size-10 p-0 text-sm font-medium text-secondary">
+						<CalendarHeaderCell className="size-10 max-sm:w-auto p-0 text-sm font-medium text-secondary">
 							{weekday(d)}
 						</CalendarHeaderCell>
 					)}
