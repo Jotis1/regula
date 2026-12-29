@@ -207,3 +207,43 @@ it("ChatBox shows another icon, and StreamPinnedMessage the letters of a small c
 		"text-md",
 	);
 });
+
+describe("what the second round found", () => {
+	it("Table puts the buttons of a column at its right when it says so", () => {
+		render(
+			<Table
+				columns={[
+					{ key: "name", label: "Concepto" },
+					{ key: "actions", label: "", type: "action-icons", align: "right" },
+				]}
+				rows={[{ name: "Pizza", actions: [{ icon: () => null, label: "Borrar" }] }]}
+			/>,
+		);
+		const cell = screen.getByRole("button", { name: "Borrar" }).closest("td");
+		expect(cell?.className).toContain("[&>.flex]:justify-end");
+		expect(cell?.firstElementChild?.className).toMatch(/(^| )flex( |$)/);
+	});
+
+	it("asks over a Modal, and Escape only closes the question", () => {
+		const onClose = vi.fn();
+		const onKeep = vi.fn();
+		const layers = (asking: boolean) => (
+			<>
+				<Modal title="Editar gasto" onClose={onClose}>
+					<Input label="Concepto" />
+				</Modal>
+				<Modal
+					open={asking}
+					title="¿Descartar los cambios?"
+					onClose={onKeep}
+					actions={<Button>Seguir</Button>}
+				/>
+			</>
+		);
+		const { rerender } = render(layers(false));
+		rerender(layers(true));
+		fireEvent.keyDown(screen.getByRole("button", { name: "Seguir" }), { key: "Escape" });
+		expect(onKeep).toHaveBeenCalledOnce();
+		expect(onClose).not.toHaveBeenCalled();
+	});
+});

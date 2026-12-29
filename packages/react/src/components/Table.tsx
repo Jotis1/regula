@@ -438,7 +438,8 @@ function ClassicTable<R>({
 										"border-b border-secondary px-6 text-sm",
 										size === "sm" ? "h-14 py-3" : "h-18 py-4",
 										c.primary ? "font-medium text-primary" : "text-tertiary",
-										c.align === "right" && "text-right tabular-nums",
+										c.align === "right" &&
+											"text-right tabular-nums [&>.flex]:justify-end",
 									)}
 								>
 									{c.render ? c.render(row) : (row as Record<string, ReactNode>)[c.key]}
@@ -985,7 +986,8 @@ function TypedTable<R>({
 												c.narrow && "@max-xl:hidden",
 												pad,
 												c.primary ? "font-medium text-primary" : "text-tertiary",
-												c.align === "right" && "text-right tabular-nums",
+												c.align === "right" &&
+													"text-right tabular-nums [&>.flex]:justify-end",
 											)}
 										>
 											{cell(c, row)}
