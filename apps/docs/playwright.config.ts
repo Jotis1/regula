@@ -2,7 +2,15 @@ import { defineConfig } from "@playwright/test";
 
 // Lo que depende del navegador en el teclado o el portapapeles (pegar, autocompletar) va en e2e/cross-browser/ y corre
 // también en Firefox y WebKit. Todo lo demás, solo en Chromium: las capturas aprobadas se hicieron con él.
-const CROSS_BROWSER = /cross-browser[\\/].*\.spec\.ts$/;
+// The battery that goes through every component runs in the three too, except what is marked with `@chromium`.
+const CROSS_BROWSER = /(cross-browser[\\/].*|playground-canvas)\.spec\.ts$/;
+// In a PR that only changes the site (scripts/ci-changes.ts), Firefox and WebKit run its own tests and the battery.
+const SITE_ONLY =
+	/(cross-browser[\\/](header-reveal|mobile-menu|playground-expand|terminal)|playground-canvas)\.spec\.ts$/;
+const OTHERS = {
+	testMatch: process.env.E2E_BROWSERS === "site" ? SITE_ONLY : CROSS_BROWSER,
+	grepInvert: /@chromium/,
+};
 
 // Two copies of the repo at the same time need a port each
 const PORT = process.env.DOCS_PORT ?? "4321";
@@ -14,14 +22,16 @@ export default defineConfig({
 	// queda para que el informe diga que es inestable, y no un fallo sin más.
 	retries: process.env.CI ? 1 : 0,
 	failOnFlakyTests: !!process.env.CI,
+	// The CI keeps how long each test takes: the dots do not say it
+	reporter: process.env.CI ? [["dot"], ["json", { outputFile: "e2e-times.json" }]] : "list",
 	// 127.0.0.1 and not localhost: on Windows localhost is ::1 and 127.0.0.1, `astro preview` listened only on ::1, and a
 	// failed attempt fell back to the address with nobody listening (ERR_CONNECTION_REFUSED). The `preview` script fixes
 	// the host.
 	use: { baseURL: BASE },
 	projects: [
 		{ name: "chromium", use: { browserName: "chromium" } },
-		{ name: "firefox", use: { browserName: "firefox" }, testMatch: CROSS_BROWSER },
-		{ name: "webkit", use: { browserName: "webkit" }, testMatch: CROSS_BROWSER },
+		{ name: "firefox", use: { browserName: "firefox" }, ...OTHERS },
+		{ name: "webkit", use: { browserName: "webkit" }, ...OTHERS },
 	],
 	webServer: {
 		command: `bun run preview --port ${PORT}`,

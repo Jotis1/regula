@@ -1,0 +1,23 @@
+# SEC-001: la auditoría de dependencias, cada día sobre main. Las PR solo la pasan si cambian las dependencias (ci.yml), así
+# que un aviso nuevo se ve aquí: GitHub avisa por correo cuando este flujo falla.
+name: Auditoría diaria
+
+on:
+    schedule:
+        - cron: "17 6 * * *"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    audit:
+        name: Auditoría diaria
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+            - name: Avisos altos o críticos
+              run: bun run check:audit

@@ -21,7 +21,7 @@
 		"check:audit": "bun test scripts/check-audit.test.ts && bun run scripts/check-audit.ts",
 		"check:lockfile": "bun test scripts/check-lockfile.test.ts && bun run scripts/check-lockfile.ts",
 		"check:actions": "bun test scripts/check-action-shas.test.ts && bun run scripts/check-action-shas.ts",
-		"check:ci": "bun test scripts/ci-changes.test.ts scripts/ci-gate.test.ts scripts/check-ci.test.ts scripts/release.test.ts scripts/version-pr.test.ts scripts/date-changelogs.test.ts && bun run scripts/check-ci.ts",
+		"check:ci": "bun test scripts/ci-changes.test.ts scripts/ci-gate.test.ts scripts/repeat-specs.test.ts scripts/check-ci.test.ts scripts/release.test.ts scripts/version-pr.test.ts scripts/date-changelogs.test.ts && bun run scripts/check-ci.ts",
 		"artifact:build": "bun run --cwd scripts/artifact artifact:build",
 		"format": "biome format --write .",
 		"changeset": "changeset",

@@ -31,6 +31,9 @@ jobs:
         runs-on: ubuntu-latest
         outputs:
             code: ${{ steps.detect.outputs.code }}
+            # Qué pasan Firefox y WebKit: «all» o «site». Y si hay tests de navegador nuevos o cambiados que repetir
+            browsers: ${{ steps.detect.outputs.browsers }}
+            specs: ${{ steps.detect.outputs.specs }}
         steps:
             - uses: actions/checkout@v7
               with:
@@ -53,8 +56,11 @@ jobs:
             # SEC-007: el SHA de cada acción es el de la versión de su comentario
             - name: Acciones fijadas
               run: bun run check:actions
-            # SEC-001 y SEC-002: avisos altos o críticos en las dependencias, con sus excepciones (audit-exceptions.json)
+            # SEC-001 y SEC-002: avisos altos o críticos en las dependencias, con sus excepciones (audit-exceptions.json).
+            # En una PR, solo si cambia las dependencias: un aviso nuevo no es culpa suya. En main siempre, y cada día en
+            # audit.yml.
             - name: Auditoría
+              if: steps.detect.outputs.audit == 'true'
               run: bun run check:audit
 
     # Comprobaciones sin navegador: formato y lint, tipos, tests unitarios (con axe en jsdom), build, colores,
@@ -151,10 +157,10 @@ jobs:
 
     # Pruebas con navegador. En Windows porque las capturas aprobadas de la paridad visual se capturaron en Windows: el
     # suavizado del texto cambia entre sistemas y en Linux superaría el umbral del 2 %.
-    # INT-007: los e2e de la web (~21 min de una vez) van repartidos en shards por archivo de test; el resto de pruebas
+    # INT-007: los e2e de la web (~35 min de una vez) van repartidos en shards por archivo de test; el resto de pruebas
     # con navegador, en un job aparte que corre a la vez.
     browser-e2e:
-        name: Navegador (web ${{ matrix.shard }}/3)
+        name: Navegador (web ${{ matrix.shard }}/6)
         needs: changes
         if: github.event_name != 'workflow_dispatch' && needs.changes.outputs.code == 'true'
         runs-on: windows-latest
@@ -162,7 +168,7 @@ jobs:
             # Un shard que falla no cancela los demás: así se ven todos los fallos de una pasada
             fail-fast: false
             matrix:
-                shard: [1, 2, 3]
+                shard: [1, 2, 3, 4, 5, 6]
         steps:
             - uses: actions/checkout@v7
             - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -184,12 +190,68 @@ jobs:
               # Ningún e2e comparte estado entre tests (sin describe.serial ni beforeAll), así que pueden ir por separado.
               run: bunx playwright test --fully-parallel --shard=${{ matrix.shard }}/${{ strategy.job-total }}
               working-directory: apps/docs
+              env:
+                  # «site»: Firefox y WebKit pasan solo los tests de la propia web y la batería (playwright.config.ts)
+                  E2E_BROWSERS: ${{ needs.changes.outputs.browsers }}
+            - name: Cuánto tarda cada test
+              if: always()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: tiempos-e2e-${{ matrix.shard }}
+                  path: apps/docs/e2e-times.json
+                  if-no-files-found: ignore
+                  retention-days: 30
             - name: Resultados si algo falla
               if: failure()
               uses: actions/upload-artifact@v7
               with:
                   name: resultados-e2e-${{ matrix.shard }}
                   path: apps/docs/test-results/
+                  retention-days: 7
+
+    # TST-004: un test inestable casi siempre falla en sus primeros días. Los nuevos y los cambiados se repiten aquí, en la PR
+    # que los trae y sin reintentos, para que se vea entonces.
+    repeat-specs:
+        name: Tests nuevos, diez veces
+        needs: changes
+        if: github.event_name == 'pull_request' && needs.changes.outputs.code == 'true' && needs.changes.outputs.specs == 'true'
+        runs-on: windows-latest
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+            - run: bun install --frozen-lockfile
+            - name: Build
+              run: bunx turbo run build
+              env:
+                  TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
+                  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+                  TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY || '' }}
+            - name: Artefacto "Jotis.me"
+              run: bun run artifact:build
+            - name: Navegadores de Playwright
+              run: bunx playwright install chromium firefox webkit
+              working-directory: apps/docs
+            - name: Repetir los tests nuevos o cambiados
+              env:
+                  BASE: ${{ github.event.pull_request.base.sha }}
+                  HEAD: ${{ github.event.pull_request.head.sha }}
+              run: bun run scripts/repeat-specs.ts "$BASE" "$HEAD"
+              shell: bash
+            - name: Resultados si algo falla
+              if: failure()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: resultados-repetidos
+                  path: |
+                      apps/docs/test-results/
+                      examples/*/test-results/
+                      packages/*/test-results/
+                      scripts/artifact/test-results/
                   retention-days: 7
 
     browser-other:
@@ -259,7 +321,7 @@ jobs:
     # que tienen que correr siempre que hay código.
     gate:
         name: CI
-        needs: [changes, checks, commits, browser-e2e, browser-other]
+        needs: [changes, checks, commits, browser-e2e, repeat-specs, browser-other]
         if: always() && github.event_name != 'workflow_dispatch'
         runs-on: ubuntu-latest
         steps:
