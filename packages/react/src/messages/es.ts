@@ -142,6 +142,10 @@ export const es = {
 	dateTooEarly: (date: string) => `Tiene que ser el ${date} o después.`,
 	dateTooLate: (date: string) => `Tiene que ser el ${date} o antes.`,
 	endBeforeStart: "El fin no puede ser anterior al inicio.",
+	dateNotAvailable: "Ese día no está disponible.",
+	rangeNotAvailable: "Hay días no disponibles entre esas fechas.",
+	/** A day of the calendar that cannot be chosen: «lunes, 5 de octubre de 2026, no disponible». */
+	unavailableDate: (date: string) => `${date}, no disponible`,
 	previousMonth: "Mes anterior",
 	nextMonth: "Mes siguiente",
 	previousWeek: "Semana anterior",
@@ -266,6 +270,7 @@ export const es = {
 	back: "Volver",
 	color: "Color",
 	times: "Horas disponibles",
+	noTimes: "No hay horas ese día.",
 	/** El día de hoy en el calendario: «lunes, 5 de octubre, hoy». */
 	todayDate: (date: string) => `${date}, hoy`,
 	rating: (value: number, max: number) => `${formatNumber(value)} de ${max}`,
