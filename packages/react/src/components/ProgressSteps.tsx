@@ -189,16 +189,16 @@ const FILL = {
 const OVER = `absolute inset-0 flex items-center justify-center rounded-full motion-safe:transition-[opacity,scale] motion-safe:duration-100 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] ${MARK_TURN}`;
 const HIDDEN = "scale-80 opacity-0";
 
-/** Color del texto de un paso: el actual en marca; los pendientes, atenuados salvo con el marcador `check`. */
+/** Color del texto de un paso: el actual en marca (en oscuro la marca es el gris de los hechos: va más claro); los pendientes, atenuados salvo con el marcador `check`. */
 const titleColor = (state: State, marker: ProgressStepsMarker) =>
 	state === "current"
-		? "text-brand-secondary"
+		? "text-brand-secondary dark:text-primary"
 		: state === "pending" && marker !== "check"
 			? "text-quaternary"
 			: "text-secondary";
 const descColor = (state: State, marker: ProgressStepsMarker) =>
 	state === "current"
-		? "text-brand-tertiary"
+		? "text-brand-tertiary dark:text-secondary"
 		: state === "pending" && marker !== "check"
 			? "text-quaternary"
 			: "text-tertiary";
