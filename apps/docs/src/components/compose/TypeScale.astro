@@ -1,0 +1,17 @@
+---
+// The scale of letter sizes, each one in its own size.
+import { typeScale } from "../../lib/type-scale";
+---
+
+<ul class="not-prose my-6 flex flex-col" data-type-scale>
+	{
+		typeScale().map((s) => (
+			<li class="flex min-w-0 flex-col gap-1 border-b border-secondary py-4">
+				<span class={`${s.font} ${s.className} truncate font-semibold text-primary`}>Gastos</span>
+				<span class="text-sm text-tertiary">
+					<code class="font-mono text-code-sm text-secondary">{s.className}</code> {s.size}. {s.usage}
+				</span>
+			</li>
+		))
+	}
+</ul>

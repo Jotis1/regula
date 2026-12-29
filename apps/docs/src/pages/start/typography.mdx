@@ -8,9 +8,9 @@ description: Las tres familias, los tamaños de la escala y la clase que da esti
 import { MDX } from "../../components/mdx";
 import Code from "../../components/compose/Code.astro";
 import Terms from "../../components/compose/Terms.astro";
+import TypeScale from "../../components/compose/TypeScale.astro";
 import * as sample from "../../features/prose/sample.md";
 import { ALERTS } from "../../features/prose/alerts";
-import { typeScale } from "../../lib/type-scale";
 
 export const components = MDX;
 
@@ -49,16 +49,7 @@ Las tres vienen con `@jotis-me/react/styles.css`, sin pedir nada a otro servidor
 
 Cada tamaño trae su altura de línea. Los números son el tamaño de la letra y el de la línea.
 
-<ul class="not-prose my-6 flex flex-col" data-type-scale>
-	{typeScale().map((s) => (
-		<li class="flex min-w-0 flex-col gap-1 border-b border-secondary py-4">
-			<span class={`${s.font} ${s.className} truncate font-semibold text-primary`}>Gastos</span>
-			<span class="text-sm text-tertiary">
-				<code class="font-mono text-code-sm text-secondary">{s.className}</code> {s.size}. {s.usage}
-			</span>
-		</li>
-	))}
-</ul>
+<TypeScale />
 
 ## Un texto largo
 
@@ -66,11 +57,11 @@ El HTML que sale de un Markdown no lleva clases. Pon `prose` en lo que lo envuel
 
 Este Markdown:
 
-<Code code={sample.rawContent().trim()} />
+<Code code={sample.rawContent().trim()} language="md" />
 
 Queda así:
 
-<div class="prose my-6 rounded-2xl border border-secondary p-5 sm:p-8" data-prose-sample>
+<div class="prose my-6 rounded-2xl border border-secondary p-5 sm:p-8" data-prose-sample data-demo>
 	<sample.Content />
 </div>
 
@@ -78,11 +69,11 @@ Queda así:
 
 En Next, con el paquete de Markdown que uses:
 
-<Code code={REACT_PROSE} />
+<Code code={REACT_PROSE} language="tsx" />
 
 En Astro, con una colección o un `.md`:
 
-<Code code={ASTRO_PROSE} />
+<Code code={ASTRO_PROSE} language="astro" />
 
 Si el texto lo escribe otra persona, límpialo antes de pintarlo, como pide [`SEC-015`](/standards/security/#sec-015).
 
@@ -93,11 +84,12 @@ Si el texto lo escribe otra persona, límpialo antes de pintarlo, como pide [`SE
 <Code
 	code={`> [!TIP]
 > Apunta el gasto el mismo día y no lo busques en marzo.`}
+	language="md"
 />
 
 Markdown no los trae de serie: los convierte un plugin, como `rehype-github-alerts` o `remark-github-blockquote-alert`. Lo hace al generar el HTML, así que la página no lleva JavaScript por ellos. Los títulos salen en inglés; en `rehype-github-alerts` se cambian con su opción `alerts`.
 
-<div class="prose my-6" data-prose-alerts>
+<div class="prose my-6" data-prose-alerts data-demo>
 	{ALERTS.map((a) => (
 		<div class={`markdown-alert markdown-alert-${a.kind}`}>
 			<p class="markdown-alert-title">
@@ -115,7 +107,7 @@ Son para textos. En una pantalla, el aviso es [`Alert`](/components/alert/).
 
 `prose` también daría estilo a lo que hay dentro de un componente. Envuélvelo en `not-prose` y se queda como es:
 
-<Code code={NOT_PROSE} />
+<Code code={NOT_PROSE} language="tsx" />
 
 Para copiar el código, ordenar una tabla o elegir filas, usa [`CodeSnippet`](/components/code-snippet/) y [`Table`](/components/table/). Los de `prose` solo se leen.
 
@@ -123,4 +115,4 @@ Para copiar el código, ordenar una tabla o elegir filas, usa [`CodeSnippet`](/c
 
 Una clase puesta en una etiqueta gana siempre a `prose`, sin `!important`:
 
-<Code code={`<h2 className="mt-0">Resumen</h2>`} />
+<Code code={`<h2 className="mt-0">Resumen</h2>`} language="tsx" />

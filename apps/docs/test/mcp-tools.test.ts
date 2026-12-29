@@ -12,7 +12,7 @@ function call(name: string, args: Record<string, unknown> = {}) {
 }
 
 describe("estructura", () => {
-	it("hay ocho herramientas con nombre en inglés y snake_case", () => {
+	it("hay nueve herramientas con nombre en inglés y snake_case", () => {
 		expect(TOOLS.map((t) => t.name)).toEqual([
 			"list_standards",
 			"get_standard",
@@ -22,6 +22,7 @@ describe("estructura", () => {
 			"search_icons",
 			"search",
 			"list_changes",
+			"get_guide",
 		]);
 		for (const t of TOOLS) expect(t.name).toMatch(/^[a-z]+(_[a-z]+)*$/);
 	});
@@ -76,6 +77,14 @@ describe("normas", () => {
 		expect(area.rules[0]).toMatchObject({ id: "COL-001", statement: expect.stringContaining("token") });
 		const contrast = area.reference.find((s: { title: string }) => s.title === "Contraste");
 		expect(contrast.text).toContain("`border-primary`");
+	});
+
+	it("list_standards con detail trae las excepciones: la cabecera de la web de un cliente lleva su nombre", () => {
+		const [area] = call("list_standards", { area: "brand", detail: true }).json.areas;
+		const [exception] = area.rules.find((r: { id: string }) => r.id === "BRA-001").exceptions;
+		expect(exception.where).toContain("`COL-009`");
+		expect(exception.why).toContain("el nombre o el logotipo del cliente");
+		expect(call("get_standard", { id: "BRA-001" }).json.exceptions).toEqual([exception]);
 	});
 
 	it("list_standards sin detail no trae ni enunciados ni referencia", () => {

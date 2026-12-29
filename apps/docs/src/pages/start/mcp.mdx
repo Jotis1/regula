@@ -28,7 +28,7 @@ Regula tiene un servidor MCP remoto en `https://regula.jotis.me/mcp`. Es solo de
 
 ## Conectar desde Claude Code
 
-<Code code={"claude mcp add --transport http regula https://regula.jotis.me/mcp"} />
+<Code code={"claude mcp add --transport http regula https://regula.jotis.me/mcp"} language="sh" />
 
 Después, `/mcp` dentro de Claude Code enseña `regula` entre los servidores conectados.
 
@@ -36,7 +36,7 @@ Después, `/mcp` dentro de Claude Code enseña `regula` entre los servidores con
 
 Cualquier cliente que hable Streamable HTTP se conecta con la URL. Si se configura con un JSON, este es el formato de `.mcp.json` de Claude Code; en otros clientes cambia el nombre de las claves.
 
-<Code code={MCP_CONFIG} />
+<Code code={MCP_CONFIG} language="json" />
 
 ## Herramientas
 
@@ -55,12 +55,13 @@ Los mismos datos que usa el servidor están publicados como ficheros, por si pre
 		{ term: "/tokens.json", text: "Los tokens con su categoría, su uso y su valor por tema." },
 		{ term: "/icons.json", text: "Las galerías de iconos con el `import` de cada uno." },
 		{ term: "/changes.json", text: "Lo que ha cambiado en cada versión de los paquetes y si rompe algo." },
+		{ term: "/guides.json", text: "Las guías de Empezar, como la de instalación, en Markdown y con su código." },
 	]}
 />
 
 ## Versión del contrato
 
-Las herramientas, sus parámetros y la forma de estos JSON son un contrato con versión propia, que no es la de los paquetes: ahora es la <strong>{API_VERSION}</strong>. El servidor la anuncia al conectar y cada JSON la lleva en `apiVersion`.
+Las herramientas, sus parámetros y la forma de estos JSON son un contrato con versión propia, que no es la de los paquetes: ahora es la **{API_VERSION}**. El servidor la anuncia al conectar y cada JSON la lleva en `apiVersion`.
 
 Mientras Regula esté en 0.x, el contrato también: cada cambio sube la menor, aunque quite algo, y el historial lo dice. Desde la `1.0.0`, añadir sube la menor, y quitar, renombrar o cambiar lo que algo significa sube la mayor. Desde la primera beta, lo que se vaya a quitar pasa antes al menos una menor marcado como deprecado, con `Deprecated: use …` en su descripción, y sigue funcionando.
 

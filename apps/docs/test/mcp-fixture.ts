@@ -9,6 +9,7 @@ import { mergeChangelogs } from "../src/lib/changelog";
 import { changesJson } from "../src/lib/changes-json";
 import { type ComponentEntry, componentsJson } from "../src/lib/components-json";
 import { galleryEntries } from "../src/lib/gallery-entries";
+import { guidesJson } from "../src/lib/guides-json";
 import { GALLERIES, iconsJson } from "../src/lib/icons-json";
 import { nativeOf, propsOf } from "../src/lib/props";
 import { snippetsOf } from "../src/lib/snippets";
@@ -43,6 +44,11 @@ const changelogs = ["react", "tokens", "assets"].map((name) =>
 	readFileSync(join(root, "packages", name, "CHANGELOG.md"), "utf8"),
 );
 
+const start = join(import.meta.dirname, "../src/pages/start");
+export const guideFiles = Object.fromEntries(
+	readdirSync(start).map((f) => [`./start/${f}`, readFileSync(join(start, f), "utf8")]),
+);
+
 export const data: RegulaData = {
 	standards: standardsJson(standards, VERSION, SITE, references),
 	components: componentsJson(
@@ -67,4 +73,5 @@ export const data: RegulaData = {
 	tokens: tokensJson(source as unknown as TokensSource, VERSION),
 	icons: iconsJson(galleries, VERSION, SITE),
 	changes: changesJson(mergeChangelogs(changelogs), VERSION, SITE),
+	guides: guidesJson(guideFiles, VERSION, SITE),
 };
