@@ -40,8 +40,8 @@ export function ProgressBar({
 	const percent = Math.round(v);
 	const bottom = label === "bottom";
 	const floating = label === "top-floating" || label === "bottom-floating";
-	// Un mínimo del 3 % para que el 0 siga pareciendo una barra
-	const width = `${Math.max(v, 3)}%`;
+	// What has started always shows: under 3 % it would be too thin to see. A 0 paints nothing
+	const width = `${v && Math.max(v, 3)}%`;
 
 	if (floating) {
 		const top = label === "top-floating";
