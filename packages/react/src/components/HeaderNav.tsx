@@ -252,7 +252,7 @@ function PanelItem({
 	const [open, setOpen] = useState(false);
 	const full = menu === "full-width";
 	const panelClass = cx(
-		"overflow-hidden whitespace-normal bg-primary font-body outline-none",
+		"overflow-hidden whitespace-normal bg-primary_alt font-body outline-none",
 		full
 			? "shadow-[var(--shadow-lg),inset_0_1px_0_var(--border-secondary)]"
 			: cx(

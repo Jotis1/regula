@@ -706,7 +706,7 @@ export function DatePicker({
 		<div
 			className={cx(
 				// In a short window it scrolls inside, and its buttons stay in view
-				"max-h-[inherit] scroll-pb-20 overflow-x-hidden overflow-y-auto rounded-2xl bg-primary font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)] max-sm:flex-col",
+				"max-h-[inherit] scroll-pb-20 overflow-x-hidden overflow-y-auto rounded-2xl bg-primary_alt font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)] max-sm:flex-col",
 				// In a phone, 12px free on each side, and the presets and the times in rows that scroll
 				inline
 					? "inline-flex max-sm:w-full max-sm:max-w-82"
@@ -808,7 +808,7 @@ export function DatePicker({
 						</div>
 					) : null}
 				</div>
-				<div className="flex flex-wrap items-center justify-between gap-3 sticky bottom-0 bg-primary p-4 shadow-[inset_0_1px_0_var(--border-secondary)] max-sm:p-3">
+				<div className="flex flex-wrap items-center justify-between gap-3 sticky bottom-0 bg-primary_alt p-4 shadow-[inset_0_1px_0_var(--border-secondary)] max-sm:p-3">
 					<div className="flex items-center gap-2">
 						{dateBox("start", range ? t.startDate : t.pickDate)}
 						{range ? (
