@@ -319,7 +319,11 @@ export function MultiSelect({
 								.join(" ") || undefined
 						}
 						onKeyDown={(e) => {
-							if (e.key !== "ArrowDown") return;
+							// React Aria keeps every key that is handled here: Escape has to reach the layer around it
+							if (e.key !== "ArrowDown") {
+								e.continuePropagation();
+								return;
+							}
 							setSearch("");
 							setByUser(true);
 							setOpen(true);
