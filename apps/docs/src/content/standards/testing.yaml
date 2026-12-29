@@ -9,12 +9,15 @@ rules:
       appliesTo: all
       statement: >-
           Todo cambio que se nota desde fuera (una prop nueva, un valor por defecto, un caso que antes fallaba) llega
-          con un test que falla sin el cambio y pasa con él. Un arreglo empieza por el test que reproduce el fallo. No
-          hay umbral de cobertura.
+          con un test que falla sin el cambio y pasa con él. Un arreglo empieza por el test que reproduce el fallo. Si
+          el fallo puede pasar en otro componente, el test va en la batería general, la que los recorre todos, y lo que
+          se añade es el caso que lo provoca. Un test propio queda para el comportamiento que solo tiene ese
+          componente. No hay umbral de cobertura.
       rationale: >-
           El test que fallaría sin el cambio es la prueba de que el cambio hace lo que dice, y el aviso si alguien lo
           deshace. Un porcentaje de cobertura no sirve para eso: premia los tests que ejecutan código sin comprobar
-          nada, y castiga borrar un test que sobra.
+          nada, y castiga borrar un test que sobra. Un test que solo mira el componente que falló no ve el mismo fallo
+          en los demás.
       examples:
           good:
               - caption: El arreglo de un fallo, con el test que lo reproduce
@@ -26,6 +29,11 @@ rules:
                         await user.keyboard("{Escape}");
                         expect(screen.queryByRole("menu")).toBeNull();
                     });
+              - caption: Un texto se salía de su caja, y la batería lo mira ahora en todos los anchos
+                lang: tsx
+                code: |-
+                    // En la página de prueba que recorre la batería, y no en un test aparte
+                    "card-word": <CardHeader title="Unapalabralarguisimasinespacios" />,
           bad:
               - caption: Un test que sube la cobertura y no comprueba nada
                 lang: tsx
@@ -37,7 +45,8 @@ rules:
           kind: review
           review: >-
               Que cada cambio de comportamiento trae su test, y que ese test falla al deshacer el cambio. En un
-              arreglo, que el test reproduce el fallo que se arregla.
+              arreglo, que el test reproduce el fallo que se arregla, y que está en la batería general si el fallo puede
+              pasar en otro componente.
 
     - id: TST-002
       title: Vitest, Playwright y bun test, cada uno para lo suyo
