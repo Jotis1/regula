@@ -25,9 +25,10 @@ declare global {
 	}
 }
 
-/** Waits until React answers in `el`. What is out of an island, or in a page without the hook, is ready already. */
+/** Waits until React answers in `el`. The box of an island, what is out of one, or in a page without the hook, is ready already. */
 export async function answers(el: Locator, timeout?: number) {
-	const ready = (e: Element) => !window.islandReady || !e.closest("astro-island") || window.islandReady(e);
+	const ready = (e: Element) =>
+		!window.islandReady || !e.parentElement?.closest("astro-island") || window.islandReady(e);
 	if (await el.evaluate(ready, undefined, { timeout })) return;
 	// Some islands wait to be in view. The others stay where they are: a scroll closes what is open
 	await el.evaluate((e) => {
