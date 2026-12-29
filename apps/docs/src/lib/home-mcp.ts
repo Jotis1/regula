@@ -5,6 +5,7 @@ import { loadData, type RegulaData } from "../features/mcp/data";
 import { TOOLS } from "../features/mcp/tools";
 import { GET as changes } from "../pages/changes.json";
 import { GET as components } from "../pages/components.json";
+import { GET as guides } from "../pages/guides.json";
 import { GET as icons } from "../pages/icons.json";
 import { GET as standards } from "../pages/standards.json";
 import { GET as tokens } from "../pages/tokens.json";
@@ -12,6 +13,7 @@ import { GET as tokens } from "../pages/tokens.json";
 const FILES: Record<string, APIRoute> = {
 	"/changes.json": changes,
 	"/components.json": components,
+	"/guides.json": guides,
 	"/icons.json": icons,
 	"/standards.json": standards,
 	"/tokens.json": tokens,

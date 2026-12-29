@@ -424,7 +424,10 @@ export const formularios: Record<string, Start> = {
 	DatePicker: {
 		shortcuts: [
 			{ label: "Cita con hora", props: { time: true, label: "Empieza" } },
-			{ label: "Reservar una hora", props: { inline: true, times: "Con horas" } },
+			{
+				label: "Reservar mesa",
+				props: { inline: true, unavailable: "Cerrado los lunes", times: "Con una completa" },
+			},
 			{ label: "Rango con accesos rápidos", props: { range: true, inline: true, presets: "Meses" } },
 		],
 		props: { label: "Fecha de nacimiento" },

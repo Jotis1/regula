@@ -4,7 +4,7 @@ import { Checkbox, DataList, EmptyState, FieldGroup, Input } from "../src/index.
 import { expectAccessibleInThemes } from "./helpers.js";
 
 describe("FieldGroup", () => {
-	it("names the group and tells its error in place of the hint", async () => {
+	it("the hint goes under the title, the error under the fields, and both describe the group", async () => {
 		const { light } = await expectAccessibleInThemes(
 			<FieldGroup label="Días" hint="Los que abres" error="Elige al menos uno" required>
 				<Checkbox label="Lunes" />
@@ -12,10 +12,21 @@ describe("FieldGroup", () => {
 			</FieldGroup>,
 		);
 		const group = light.querySelector("fieldset") as HTMLElement;
-		expect(group.querySelector("legend")?.textContent).toContain("Días");
-		const id = group.getAttribute("aria-describedby");
-		expect(light.querySelector(`[id="${id}"]`)?.textContent).toBe("Elige al menos uno");
-		expect(group.textContent).not.toContain("Los que abres");
+		expect(group.textContent).toBe("Días*Los que abresLunesMartesElige al menos uno");
+		const ids = group.getAttribute("aria-describedby")?.split(" ") ?? [];
+		expect(ids.map((id) => light.querySelector(`[id="${id}"]`)?.textContent)).toEqual([
+			"Los que abres",
+			"Elige al menos uno",
+		]);
+	});
+
+	it("without a hint or a text of error, nothing describes it", () => {
+		render(
+			<FieldGroup label="Días" error>
+				<Checkbox label="Lunes" />
+			</FieldGroup>,
+		);
+		expect(screen.getByRole("group").hasAttribute("aria-describedby")).toBe(false);
 	});
 
 	it("disabled, none of its fields is sent", () => {

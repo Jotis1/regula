@@ -157,6 +157,17 @@ const usage: Record<string, string> = {
 	presentation="modal"
 	times={["09:00", "09:30", "10:00", "10:30"]}
 	onApply={({ start, time }) => console.log(start, time)}
+/>
+
+// Reservar mesa: cerrado los lunes, y las horas de cada día con las completas a la vista
+<DatePicker
+	inline
+	unavailable={(day) => day.getDay() === 1}
+	times={(day) => [
+		"13:30",
+		{ time: "14:30", disabled: day?.getDay() === 6, note: day?.getDay() === 6 ? "Completa" : undefined },
+	]}
+	onApply={({ start, time }) => console.log(start, time)}
 />`,
 	ColorPickerDropdown: `<ColorPickerDropdown trigger="swatch-button" defaultValue="#7f56d9" onChange={(hex) => console.log(hex)} />`,
 	ColorPicker: `<ColorPicker defaultValue="#4f39f6" swatches={["#4f39f6", "#00a63e"]} onChange={(hex) => console.log(hex)} />
@@ -407,10 +418,11 @@ const usage: Record<string, string> = {
 		{ value: "gastos", label: "Gastos" },
 	]}
 	defaultSegment="todo"
-	onSearch={(texto) => console.log(texto)}
+	searchValue={busqueda}
+	onSearch={setBusqueda}
 	activeFilters={["Pagado", "Este mes"]}
 	onRemoveFilter={(filtro) => console.log(filtro)}
-	onClear={() => console.log("Limpiar")}
+	onClear={() => setBusqueda("")}
 	onOpenFilters={() => console.log("Abrir los filtros")}
 />`,
 	CommandMenu: `<CommandMenu
@@ -816,6 +828,7 @@ const usage: Record<string, string> = {
 // What a snippet needs besides its JSX, so that it works as it is pasted: the state it names and the components it paints
 const STATE: Record<string, string> = {
 	abierto: "const [abierto, setAbierto] = useState(true);",
+	busqueda: 'const [busqueda, setBusqueda] = useState("");',
 	pagina: "const [pagina, setPagina] = useState(1);",
 	paso: "const [paso, setPaso] = useState(0);",
 	fijada: "const [fijada, setFijada] = useState(false);",

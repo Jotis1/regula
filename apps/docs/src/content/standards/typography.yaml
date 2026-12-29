@@ -13,6 +13,12 @@ rules:
       rationale: >-
           Bricolage tiene carácter en grande y cansa en un párrafo. Si cada familia hace siempre lo mismo, se distingue un
           titular, un texto y un código sin leerlos.
+      exceptions:
+          - where: Una app hecha para un cliente (`COL-009`)
+            why: >-
+                Puede cambiar las tres familias por las suyas con `@theme inline`. Cómo se hace está en
+                `https://regula.jotis.me/start/typography/` y en `get_guide` con `typography`. Cada una sigue con su papel,
+                y donde otra norma dice Geist o Bricolage vale la que ocupa su sitio.
       examples:
           good:
               - caption: Titular en Bricolage Grotesque, texto en Geist y código en Geist Mono.

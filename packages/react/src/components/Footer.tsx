@@ -83,7 +83,8 @@ export interface FooterProps {
 	className?: string;
 }
 
-const WRAP = "mx-auto w-full max-w-[1280px] px-8 @max-3xl:px-4";
+/** The margins of `Container`, which change at 1024px. */
+const WRAP = "mx-auto w-full max-w-[1280px] px-8 @max-5xl:px-4";
 
 /** Colores por tema: título de columna, enlace, texto, texto suave, divisor y la banda. */
 const TONE = {

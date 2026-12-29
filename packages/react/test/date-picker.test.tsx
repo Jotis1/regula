@@ -456,3 +456,245 @@ describe("DatePicker: typing in the panel", () => {
 		expect(apply.disabled).toBe(true);
 	});
 });
+
+describe("DatePicker: days that cannot be chosen", () => {
+	// October 2026: the 5th, 12th, 19th and 26th are Mondays
+	const mondays = (day: Date) => day.getDay() === 1;
+	const CLOSED = "Ese día no está disponible.";
+	const BETWEEN = "Hay días no disponibles entre esas fechas.";
+	const alert = () => screen.queryByRole("alert")?.textContent;
+	const apply = () => screen.getByRole<HTMLButtonElement>("button", { name: "Aplicar" });
+
+	it("is announced, takes the arrows, and is chosen neither with a click nor with Enter", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker inline today={TODAY} unavailable={mondays} onApply={onApply} />);
+		const monday = cell(12);
+		expect(monday.getAttribute("aria-label")).toBe("lunes, 12 de octubre de 2026, no disponible");
+		expect(monday.getAttribute("aria-disabled")).toBe("true");
+		expect(cell(13).getAttribute("aria-label")).not.toContain("no disponible");
+		await userEvent.click(monday);
+		expect(values()).toEqual([""]);
+		await userEvent.click(cell(13));
+		await userEvent.keyboard("{ArrowLeft}");
+		expect(document.activeElement).toBe(monday);
+		await userEvent.keyboard("{Enter}");
+		expect(values()).toEqual(["13/10/2026"]);
+		await userEvent.click(apply());
+		expect(onApply).toHaveBeenCalledExactlyOnceWith({ start: new Date(2026, 9, 13) });
+	});
+
+	it("typed in the field, gives its own error and is not applied", async () => {
+		const onApply = vi.fn();
+		const { container } = render(<DatePicker name="day" unavailable={mondays} onApply={onApply} />);
+		await userEvent.type(field(), "12102026");
+		await userEvent.tab();
+		expect(screen.getByText(CLOSED)).toBeTruthy();
+		expect(field().validity.customError).toBe(true);
+		expect(container.querySelector<HTMLInputElement>("[name=day]")?.value).toBe("");
+		expect(onApply).not.toHaveBeenCalled();
+	});
+
+	it("typed in the panel, is not painted as chosen", async () => {
+		render(<DatePicker inline today={TODAY} unavailable={mondays} />);
+		await userEvent.type(boxes()[0] as HTMLInputElement, "12102026{Tab}");
+		expect(alert()).toBe(CLOSED);
+		expect(cell(12).hasAttribute("data-selected")).toBe(false);
+	});
+
+	it("typed with no time yet, says that the day is closed and not that the time is missing", async () => {
+		render(<DatePicker times={["14:30"]} unavailable={mondays} />);
+		await userEvent.type(field(), "12102026{Tab}");
+		expect(screen.getByText(CLOSED)).toBeTruthy();
+	});
+
+	it("its texts can be replaced", async () => {
+		render(
+			<DatePicker
+				unavailable={mondays}
+				labels={{ dateNotAvailable: "Closed", unavailableDate: (date) => `${date}, closed` }}
+				inline
+				today={TODAY}
+			/>,
+		);
+		expect(cell(12).getAttribute("aria-label")).toContain(", closed");
+		await userEvent.type(boxes()[0] as HTMLElement, "12102026");
+		await userEvent.tab();
+		expect(alert()).toBe("Closed");
+	});
+
+	it("a preset of a closed day says why it waits", async () => {
+		render(
+			<DatePicker
+				inline
+				today={TODAY}
+				unavailable={mondays}
+				presets={[{ label: "Lunes", start: new Date(2026, 9, 12) }]}
+			/>,
+		);
+		await userEvent.click(screen.getByRole("button", { name: "Lunes" }));
+		expect(alert()).toBe(CLOSED);
+		expect(apply().disabled).toBe(true);
+	});
+
+	it("a range has none inside: with the calendar, typed or from a preset", async () => {
+		const onApply = vi.fn();
+		render(
+			<DatePicker
+				range
+				inline
+				today={TODAY}
+				unavailable={mondays}
+				presets={PRESETS}
+				onApply={onApply}
+			/>,
+		);
+		await userEvent.click(screen.getByRole("button", { name: "Mes pasado" }));
+		expect(alert()).toBe(BETWEEN);
+		expect(apply().disabled).toBe(true);
+		const [start, end] = boxes() as [HTMLInputElement, HTMLInputElement];
+		await userEvent.clear(start);
+		await userEvent.type(start, "10102026");
+		await userEvent.clear(end);
+		await userEvent.type(end, "14102026");
+		expect(alert()).toBe(BETWEEN);
+		expect(apply().disabled).toBe(true);
+		// The calendar stops at the closed day
+		await userEvent.click(cell(14));
+		await userEvent.click(cell(20));
+		expect(values()).toEqual(["10/10/2026", "14/10/2026"]);
+		await userEvent.click(cell(16));
+		expect(values()).toEqual(["14/10/2026", "16/10/2026"]);
+		await userEvent.click(apply());
+		expect(onApply).toHaveBeenCalledExactlyOnceWith({
+			start: new Date(2026, 9, 14),
+			end: new Date(2026, 9, 16),
+		});
+	});
+
+	it("a range chosen over more than a month has none inside either", async () => {
+		const only = new Date(2026, 11, 8).getTime();
+		render(<DatePicker range inline today={TODAY} unavailable={(day) => day.getTime() === only} />);
+		await userEvent.click(cell(15));
+		for (let i = 0; i < 2; i++)
+			await userEvent.click(screen.getByRole("button", { name: "Mes siguiente" }));
+		await userEvent.click(cell(20));
+		expect(values()).toEqual(["15/10/2026", "20/12/2026"]);
+		expect(alert()).toBe(BETWEEN);
+		expect(apply().disabled).toBe(true);
+	});
+
+	it("accessible in both themes", async () => {
+		await expectAccessibleInThemes(<DatePicker inline today={TODAY} unavailable={mondays} />);
+	});
+});
+
+describe("DatePicker: times that are taken, and times of each day", () => {
+	const TIMES = [
+		"13:30",
+		{ time: "14:30", disabled: true, note: "Completa" },
+		{ time: "15:00", note: "Última" },
+	];
+	const time = (name: string | RegExp) => screen.getByRole<HTMLButtonElement>("button", { name });
+	const pressed = () =>
+		within(screen.getByRole("group", { name: "Horas disponibles" })).queryByRole("button", {
+			pressed: true,
+		})?.textContent;
+	const apply = () => time("Aplicar");
+	const byDay = (day: Date | null) => {
+		if (!day) return ["13:30", "14:30"];
+		if (day.getDate() === 14) return [];
+		return ["13:30", { time: "14:30", disabled: day.getDate() === 16, note: "Completa" }];
+	};
+
+	it("a taken time is seen with its note and cannot be chosen, nor typed", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker inline today={TODAY} times={TIMES} onApply={onApply} />);
+		await userEvent.click(cell(15));
+		const taken = time("14:30 Completa");
+		expect(taken.disabled).toBe(true);
+		await userEvent.click(taken);
+		expect(apply().disabled).toBe(true);
+		const box = boxes()[0] as HTMLInputElement;
+		await userEvent.clear(box);
+		await userEvent.type(box, "151020261430{Tab}");
+		expect(screen.getByRole("alert").textContent).toBe("Esa hora no está disponible.");
+		expect(apply().disabled).toBe(true);
+		await userEvent.click(time("15:00 Última"));
+		await userEvent.click(apply());
+		expect(onApply).toHaveBeenCalledExactlyOnceWith({
+			start: new Date(2026, 9, 15, 15, 0),
+			time: "15:00",
+		});
+	});
+
+	it("a function gives the times of the day being chosen, or of none", async () => {
+		const times = vi.fn(byDay);
+		render(<DatePicker inline today={TODAY} times={times} />);
+		expect(times).toHaveBeenLastCalledWith(null);
+		expect(time("14:30").disabled).toBe(false);
+		await userEvent.click(cell(16));
+		expect(times).toHaveBeenLastCalledWith(new Date(2026, 9, 16));
+		expect(time("14:30 Completa").disabled).toBe(true);
+		await userEvent.click(cell(14));
+		expect(screen.getByText("No hay horas ese día.")).toBeTruthy();
+	});
+
+	it("the chosen time goes away on a day that does not have it free, and stays on one that does", async () => {
+		render(<DatePicker inline today={TODAY} times={byDay} />);
+		await userEvent.click(cell(15));
+		await userEvent.click(time(/^14:30/));
+		await userEvent.click(cell(17));
+		expect(pressed()).toContain("14:30");
+		await userEvent.click(cell(16));
+		expect(pressed()).toBeUndefined();
+		expect(values()).toEqual(["16/10/2026"]);
+		expect(apply().disabled).toBe(true);
+		expect(screen.getByRole("alert").textContent).toBe("Esa hora no está disponible.");
+		await userEvent.click(time("13:30"));
+		expect(screen.queryByRole("alert")).toBeNull();
+		expect(apply().disabled).toBe(false);
+	});
+
+	it("a preset of a single day takes the time away too", async () => {
+		render(
+			<DatePicker
+				inline
+				today={TODAY}
+				times={byDay}
+				defaultValue={{ start: new Date(2026, 9, 15, 14, 30) }}
+				presets={[{ label: "Viernes", start: new Date(2026, 9, 16) }]}
+			/>,
+		);
+		expect(pressed()).toContain("14:30");
+		await userEvent.click(time("Viernes"));
+		expect(pressed()).toBeUndefined();
+	});
+
+	it("typed in the field, a time that is taken that day gives its error", async () => {
+		const onApply = vi.fn();
+		render(<DatePicker times={byDay} onApply={onApply} />);
+		await userEvent.type(field(), "161020261430{Tab}");
+		expect(screen.getByText("Esa hora no está disponible.")).toBeTruthy();
+		expect(onApply).not.toHaveBeenCalled();
+		await userEvent.clear(field());
+		await userEvent.type(field(), "151020261430{Tab}");
+		expect(onApply).toHaveBeenCalledExactlyOnceWith({
+			start: new Date(2026, 9, 15, 14, 30),
+			time: "14:30",
+		});
+	});
+
+	it("the time of the app stays in the field when it is taken, and the panel says why Apply waits", () => {
+		render(
+			<DatePicker
+				defaultOpen
+				today={TODAY}
+				times={TIMES}
+				value={{ start: new Date(2026, 9, 15, 14, 30) }}
+			/>,
+		);
+		expect(boxes()[0]?.value).toBe("15/10/2026, 14:30");
+		expect(screen.getByRole("alert").textContent).toBe("Esa hora no está disponible.");
+		expect(apply().disabled).toBe(true);
+	});
+});

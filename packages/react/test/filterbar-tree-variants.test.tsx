@@ -270,3 +270,22 @@ describe("TreeView: tamaño y avanzado", () => {
 		);
 	});
 });
+
+describe("FilterBar: the search, from the app", () => {
+	it.each([undefined, "tabs-search"] as const)(
+		"searchValue sets it and empties it (type %s)",
+		async (type) => {
+			const onSearch = vi.fn();
+			const bar = (searchValue: string) => (
+				<FilterBar type={type} searchValue={searchValue} onSearch={onSearch} />
+			);
+			const { rerender } = render(bar("Hogar"));
+			const search = screen.getByRole<HTMLInputElement>("textbox", { name: "Buscar" });
+			expect(search.value).toBe("Hogar");
+			await userEvent.type(search, "x");
+			expect(onSearch).toHaveBeenLastCalledWith("Hogarx");
+			rerender(bar(""));
+			expect(search.value).toBe("");
+		},
+	);
+});

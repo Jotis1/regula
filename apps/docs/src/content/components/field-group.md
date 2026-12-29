@@ -8,8 +8,10 @@ astroNote: "Con campos nativos dentro (`Input`, `Checkbox`) funciona sin directi
 
 **Cuándo.** Cuando varios campos responden a una sola pregunta: los días que abres, los avisos que quieres, una dirección. Para titular una parte de la página usa `SectionHeader`.
 
-**Errores.** El error es del grupo entero («Elige al menos uno»). El de un solo campo va en ese campo. El componente no valida: el error se lo das tú.
+**Pista.** Va entre el título y los campos: se lee antes de rellenarlos.
+
+**Errores.** El error es del grupo entero («Elige al menos uno»). Sale debajo de los campos y no quita la pista. El de un solo campo va en ese campo. El componente no valida: el error se lo das tú.
 
 **Deshabilitado.** `disabled` apaga todos los campos nativos de dentro: no se pueden usar ni se envían.
 
-**Accesibilidad.** Es un `<fieldset>` con su `<legend>`: un lector de pantalla dice el título al entrar en el grupo, y con él la pista o el error.
+**Accesibilidad.** Es un `<fieldset>` con su `<legend>`: un lector de pantalla dice el título al entrar en el grupo, y con él la pista y el error.

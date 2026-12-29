@@ -12,7 +12,11 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Tarjetas.** Con `appearance="card"` cada opción es una tarjeta (`rounded-xl`, relleno de 16px, borde `border-secondary`) con el indicador arriba a la derecha; la elegida pasa a borde de 2px `border-brand` y el indicador se rellena en `bg-brand-solid`. `media` va delante del texto, a 32px: un `FeaturedIcon` (planes), un `Avatar` (personas) o un logo de pago. `supporting` va en línea tras la etiqueta, en `text-tertiary` («20 €/mes»), y `hint` debajo. `indicator="checkbox"` cambia el círculo por la casilla con check, como en algunas tarjetas del Figma; sigue siendo una elección única. `supporting` y `media` solo se ven en tarjetas; `disabled` vale también en la lista.
 
-**Teclado.** Tab entra en el grupo por la opción elegida y las flechas cambian de opción, también en tarjetas.
+**Sin nada elegido.** Con `value=""`, o con un valor que no está en `options`, no hay ninguna elegida. Así se vacía desde la app, y dos grupos pueden repartirse una sola elección, como las horas de comer y las de cenar.
+
+**Errores.** Con `error`, las opciones sin elegir llevan el borde en rojo, también con `error={true}`.
+
+**Teclado.** Tab entra en el grupo por la opción elegida o, si no hay, por la primera que se puede elegir, y las flechas cambian de opción, también en tarjetas.
 
 **Cómo se lee.** Al entrar se dice el título del grupo y su pista o su error, y después la opción. Con `required` y nada elegido, el formulario no se envía y el mensaje del navegador sale bajo el grupo.
 

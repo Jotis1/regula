@@ -210,6 +210,7 @@ export {
 	type DatePickerLabels,
 	type DatePickerPreset,
 	type DatePickerProps,
+	type DatePickerTime,
 	type DateRange,
 } from "./components/DatePicker.js";
 export { Disclosure, type DisclosureProps, type DisclosureSize } from "./components/Disclosure.js";
@@ -478,9 +479,12 @@ export {
 	type TableCellAvatarGroup,
 	type TableCellBadge,
 	type TableCellBadges,
+	type TableCellData,
 	type TableCellFile,
 	type TableCellMenu,
 	type TableCellPayment,
+	type TableCellProgress,
+	type TableCellRating,
 	type TableCellSelect,
 	type TableCellText,
 	type TableCellTrend,

@@ -51,6 +51,21 @@ describe("theme.css con Tailwind v4", () => {
 		expect(rule(css, "bg-white")).toBe("");
 	});
 
+	it("an app can change the three families with its own `@theme inline`", async () => {
+		const own = `@theme inline { --font-body: "Cuerpo"; --font-display: "Titular"; --font-mono: "Codigo"; }`;
+		const { build } = await compile(
+			`@import "tailwindcss";\n${tokensCss(tokens)}\n${themeCss(tokens)}\n${own}`,
+			{ base: import.meta.dirname, onDependency: () => {} },
+		);
+		const css = build(["font-body", "font-display", "font-mono"]);
+		expect(rule(css, "font-body")).toContain('font-family: "Cuerpo"');
+		expect(rule(css, "font-display")).toContain('font-family: "Titular"');
+		expect(rule(css, "font-mono")).toContain('font-family: "Codigo"');
+		// What has no class takes it from `html`, through the variable
+		expect(css).toContain('--font-body: "Cuerpo"');
+		expect(css).not.toMatch(/Geist|Bricolage/);
+	});
+
 	it("tiene la escala tipográfica de la guía", () => {
 		const css = build(["text-display-sm", "text-display-md", "text-sm", "font-display"]);
 		expect(rule(css, "text-display-sm")).toContain("font-size: 1.875rem");

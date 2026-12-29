@@ -10,6 +10,10 @@ astroNote: "Sus avisos (`onSearch`, `onRemoveFilter`, `onClear`…) son funcione
 
 **Botones.** «Filtros», «Limpiar todo» y la lupa solo salen si pasas su función: `onOpenFilters`, `onClear` y `onOpenSearch`. En `advanced`, si la barra es estrecha y no hay `onOpenFilters`, las condiciones se editan en la propia barra: campo y operador arriba, y debajo el valor con su X.
 
+**Buscar desde la app.** `searchValue` es el texto del buscador: guárdalo en `onSearch` y pasa `""` para vaciarlo. Con él, un «Quitar filtros» de la pantalla vacía quita también la búsqueda ([CMP-005](/standards/components/#cmp-005)). Sin `searchValue`, el buscador lleva su propio texto.
+
+**En estrecho.** El buscador ocupa todo el ancho de su fila.
+
 **Reglas.** Los filtros aplicados se ven siempre, como `Tag` con su X, y hay un "Limpiar todo". El botón Filtros muestra cuántos hay activos. Los filtros avanzados se abren en un `Slideout`, no en un modal.
 
 **Accesibilidad.** Con filtros activos el botón se anuncia como "Filtros 2". Cada X se llama "Quitar" seguido del filtro.

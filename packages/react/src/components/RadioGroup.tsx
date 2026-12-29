@@ -45,7 +45,7 @@ export interface RadioGroupOption {
 export interface RadioGroupProps extends FieldProps {
 	/** Hasta cinco opciones; con más, `Select`. */
 	options: RadioGroupOption[];
-	/** Selected option (controlled). */
+	/** Selected option (controlled). With one that is not in `options`, such as `""`, none is chosen. */
 	value?: string;
 	/** Option selected at the start (uncontrolled). */
 	defaultValue?: string;
@@ -108,10 +108,12 @@ export function RadioGroup({
 		form?.addEventListener("formdata", drop);
 		return () => form?.removeEventListener("formdata", drop);
 	}, [name]);
+	// React Aria takes the tab stop from the chosen option: with a value of no option, the group would have none
+	const known = (v?: string) => (v === undefined || options.some((o) => o.value === v) ? v : null);
 	const group = {
 		ref: root,
-		value,
-		defaultValue,
+		value: known(value),
+		defaultValue: known(defaultValue),
 		onChange: (next: string) => {
 			clearError();
 			onChange?.(next);
@@ -130,6 +132,7 @@ export function RadioGroup({
 		<FieldLabel group id={id} label={label} required={required} error={error} labelAside={labelAside} />
 	);
 	const foot = <FieldMessage id={id} hint={hint} error={error} />;
+	const errorBorder = error && "shadow-[inset_0_0_0_1px_var(--border-error_subtle)]";
 	if (appearance !== "default") {
 		const md = size === "md";
 		return (
@@ -140,7 +143,10 @@ export function RadioGroup({
 						key={o.value}
 						value={o.value}
 						isDisabled={o.disabled}
-						className="group flex cursor-pointer items-start gap-1 rounded-xl bg-primary p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] transition-shadow duration-100 data-selected:shadow-[inset_0_0_0_2px_var(--border-brand)] data-disabled:cursor-not-allowed data-disabled:opacity-50"
+						className={cx(
+							"group flex cursor-pointer items-start gap-1 rounded-xl bg-primary p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] transition-shadow duration-100 data-selected:shadow-[inset_0_0_0_2px_var(--border-brand)] data-disabled:cursor-not-allowed data-disabled:opacity-50",
+							errorBorder,
+						)}
 					>
 						<span className="flex min-w-0 flex-1 items-start gap-3">
 							{o.media != null ? <span className="flex flex-none">{o.media}</span> : null}
@@ -235,6 +241,7 @@ export function RadioGroup({
 						aria-hidden="true"
 						className={cx(
 							choiceBox(size, true),
+							errorBorder,
 							"group-data-selected:bg-brand-solid group-data-selected:shadow-none group-data-focus-visible:shadow-focus-ring group-data-disabled:opacity-50",
 						)}
 					>

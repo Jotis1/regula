@@ -1,6 +1,6 @@
 "use client";
 
-import { Loading02 } from "@untitledui/icons";
+import { AlertCircle, Loading02 } from "@untitledui/icons";
 import { type Ref, useId, useImperativeHandle, useRef, useState } from "react";
 import { ComboBox, Input, ListBox, ListBoxItem, Text, useFilter } from "react-aria-components";
 import { cx } from "../internal/cx.js";
@@ -179,6 +179,10 @@ export function Autocomplete({
 								className="animate-spin motion-reduce:animate-[spin_3s_linear_infinite]"
 							/>
 							<span className="sr-only">{m.loading}</span>
+						</span>
+					) : error ? (
+						<span className="inline-flex flex-none text-fg-error-secondary">
+							<AlertCircle size={16} />
 						</span>
 					) : null}
 				</div>

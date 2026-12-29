@@ -29,7 +29,7 @@ export function brief(text: string): string {
 	const sentence = plain(text)
 		.replace(/^Cambio que rompe: /, "")
 		.replace(/([.:])\s.*$/, "$1");
-	return sentence.length > 90 ? `${sentence.slice(0, 90).replace(/[\s,;:]+\S*$/, "")}…` : sentence;
+	return sentence.length > 60 ? `${sentence.slice(0, 60).replace(/[\s,;:]+\S*$/, "")}…` : sentence;
 }
 const name = (output: string): TerminalItem => ({ output: `  ${output}`, highlight: true });
 const said = (output: string): TerminalItem => ({ output: `  ${output}` });
@@ -169,7 +169,7 @@ export function McpDemo({ answers }: { answers: HomeAnswers }) {
 				typing={typing}
 				paused={stopped}
 				lines={parts.map((lines, i) => ({ note: STEPS[i], lines }))}
-				className="min-h-224 min-[360px]:min-h-212 sm:min-h-165 xl:min-h-153"
+				className="min-h-232 min-[360px]:min-h-212 sm:min-h-165 xl:min-h-153"
 				toolbar={
 					<div className="border-b border-secondary px-3 pt-3 sm:px-5">
 						<Tabs

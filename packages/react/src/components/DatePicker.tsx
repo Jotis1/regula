@@ -24,6 +24,7 @@ import {
 	CalendarHeaderCell,
 	CalendarMonthPicker,
 	CalendarYearPicker,
+	type DateValue,
 	Dialog,
 	I18nProvider,
 } from "react-aria-components";
@@ -75,6 +76,16 @@ export interface DatePickerPreset {
 	end?: Date;
 }
 
+/** A time of the list, when it is more than its text. */
+export interface DatePickerTime {
+	/** The time, such as `14:30`. */
+	time: string;
+	/** It is seen, and cannot be chosen: it is taken. */
+	disabled?: boolean;
+	/** A short text under the time, such as `Completa`. */
+	note?: string;
+}
+
 /** The texts that the component brings, to replace or translate them. */
 export interface DatePickerLabels {
 	/** Name of the button that opens the calendar, and of the field when it has no `label`. */
@@ -119,6 +130,14 @@ export interface DatePickerLabels {
 	dateTooLate: (date: string) => string;
 	/** Error of a range that ends before it starts. */
 	endBeforeStart: string;
+	/** Error of a day that `unavailable` leaves out. */
+	dateNotAvailable: string;
+	/** Error of a range with a day inside that `unavailable` leaves out. */
+	rangeNotAvailable: string;
+	/** Name of a day of the calendar that `unavailable` leaves out. Receives the whole date. */
+	unavailableDate: (date: string) => string;
+	/** What the list of times says when `times` gives none for the day. */
+	noTimes: string;
 }
 
 /** `size` and `name` are for the field of a single date. */
@@ -148,6 +167,11 @@ export interface DatePickerProps extends FieldProps {
 	min?: Date;
 	/** Last day allowed. */
 	max?: Date;
+	/**
+	 * Says which days cannot be chosen, such as the ones a restaurant closes: `(day) => day.getDay() === 1`. They are
+	 * crossed out, and a range cannot have one inside. It is called for every day in view, so it must be quick.
+	 */
+	unavailable?: (day: Date) => boolean;
 	/** Asks for a free time (24 h) after the date: `16/04/2028, 10:30`. Not for ranges. */
 	time?: boolean;
 	/** Name in the form. Sends the date in ISO: `1989-03-14`, or `2028-04-16T10:30` with a time. */
@@ -165,9 +189,11 @@ export interface DatePickerProps extends FieldProps {
 	ref?: Ref<HTMLElement>;
 	/**
 	 * Horas disponibles («09:00», «09:30»…): una lista junto al calendario para elegir la hora del día elegido. Con ella,
-	 * Aplicar espera día y hora, y `onApply` recibe `start` con la hora puesta y `time`. No es para rangos.
+	 * Aplicar espera día y hora, y `onApply` recibe `start` con la hora puesta y `time`. No es para rangos. Una hora
+	 * completa va como `{ time: "14:30", disabled: true, note: "Completa" }`. Si dependen del día, pasa una función: recibe
+	 * el día que se está eligiendo, o `null` si aún no hay ninguno, y devuelve su lista.
 	 */
-	times?: string[];
+	times?: (string | DatePickerTime)[] | ((day: Date | null) => (string | DatePickerTime)[]);
 	/**
 	 * Cómo se abre: `dropdown` (ventana flotante junto al botón) o `modal` (centrada sobre la página, con fondo y foco
 	 * atrapado).
@@ -189,7 +215,7 @@ type Draft = { start: Date | null; end: Date | null; time: string | null };
 
 const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const toCalendar = (d: Date) => new CalendarDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
-const toDate = (c: CalendarDate) => new Date(c.year, c.month - 1, c.day);
+const toDate = (c: DateValue) => new Date(c.year, c.month - 1, c.day);
 const timeOf = (d: Date) => dateToIso(d, d.toTimeString().slice(0, 5)).slice(11);
 /** The date, if there is one: `new Date("")` is not. */
 const real = (d?: Date | null) => (d && !Number.isNaN(d.getTime()) ? d : null);
@@ -233,6 +259,7 @@ function cellClass(range: boolean, today: CalendarDate) {
 			start && !end && RANGE_START,
 			end && !start && RANGE_END,
 			"data-disabled:cursor-not-allowed data-disabled:opacity-50",
+			"data-unavailable:cursor-not-allowed data-unavailable:line-through data-unavailable:opacity-50",
 			isOutsideMonth && "hidden",
 		);
 	};
@@ -285,6 +312,7 @@ export function DatePicker({
 	placeholder,
 	min,
 	max,
+	unavailable,
 	name,
 	size = "md",
 	disabled,
@@ -326,11 +354,21 @@ export function DatePicker({
 		dateTooEarly: m.dateTooEarly,
 		dateTooLate: m.dateTooLate,
 		endBeforeStart: m.endBeforeStart,
+		dateNotAvailable: m.dateNotAvailable,
+		rangeNotAvailable: m.rangeNotAvailable,
+		unavailableDate: m.unavailableDate,
+		noTimes: m.noTimes,
 		...labels,
 	};
 	// A range has no time list, so `times` must not make Apply wait for a time
-	const times = range ? undefined : timesProp;
-	const withTime = !range && (time || !!times);
+	const hasTimes = !range && !!timesProp;
+	const timesOf = (date: Date | null) =>
+		((typeof timesProp === "function" ? timesProp(date) : timesProp) ?? []).map((s) =>
+			typeof s === "string" ? { time: s } : s,
+		) as DatePickerTime[];
+	const isFree = (date: Date | null, at: string | null) =>
+		!hasTimes || timesOf(date).some((s) => s.time === at && !s.disabled);
+	const withTime = !range && (time || hasTimes);
 	const order = dateOrder(m.locale);
 	const letters = m.dateLetters;
 	const format =
@@ -339,7 +377,7 @@ export function DatePicker({
 		const start = real(from?.start);
 		const at = start && timeOf(start);
 		// With `times`, the hour of the date counts only if it is one of them
-		const own = at && (!times || times.includes(at)) ? at : null;
+		const own = at && (!hasTimes || timesOf(day(start)).some((s) => s.time === at)) ? at : null;
 		return {
 			start: start && day(start),
 			end: range ? real(from?.end) && day(from?.end as Date) : null,
@@ -353,6 +391,8 @@ export function DatePicker({
 	const [typed, setTyped] = useState<Partial<Record<Box, string>>>({});
 	const [fieldText, setFieldText] = useState<string>();
 	const [touched, setTouched] = useState<Partial<Record<Box | "field", boolean>>>({});
+	// The day that did not have the chosen time free, to say why the time is gone
+	const [timeLostOn, setTimeLostOn] = useState<Date | null>(null);
 	const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
 	const today = toCalendar(todayProp ?? new Date());
 	const [focused, setFocused] = useState(() => (initial.start ? toCalendar(initial.start) : today));
@@ -380,23 +420,38 @@ export function DatePicker({
 	const read = (text: string) => readDate(text, order, withTime);
 	/** What is wrong with a date, or `undefined`. */
 	const wrong = ({ date, time: at, problem }: TypedDate) => {
+		// The day first: with a day that cannot be chosen, asking for its time would mislead
+		if (date && min && date < day(min)) return t.dateTooEarly(dateToText(min, null, order));
+		if (date && max && date > day(max)) return t.dateTooLate(dateToText(max, null, order));
+		if (date && unavailable?.(date)) return t.dateNotAvailable;
 		if (problem === "incomplete") return t.dateIncomplete(format);
 		if (problem === "date") return t.dateNotReal;
 		if (problem === "time") return t.timeNotReal;
-		if (date && min && date < day(min)) return t.dateTooEarly(dateToText(min, null, order));
-		if (date && max && date > day(max)) return t.dateTooLate(dateToText(max, null, order));
-		if (times && at && !times.includes(at)) return t.timeNotAvailable;
+		if (at && !isFree(date, at)) return t.timeNotAvailable;
 		return undefined;
 	};
 	const valid = (date: Date | null, at: string | null) =>
 		!!date && (!withTime || !!at) && !wrong({ date, time: at, problem: null });
 
 	const reversed = range && !!draft.start && !!draft.end && draft.end < draft.start;
+	/** Whether a range, right in all the rest, has a day that cannot be chosen between its two ends. */
+	const interrupted = () => {
+		if (!range || !unavailable || !draft.end || reversed) return false;
+		if (!valid(draft.start, null) || !valid(draft.end, null)) return false;
+		for (
+			let d = draft.start as Date;
+			d < draft.end;
+			d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)
+		)
+			if (unavailable(d)) return true;
+		return false;
+	};
+	const rangeProblem = reversed ? t.endBeforeStart : interrupted() ? t.rangeNotAvailable : undefined;
 	// A range can be taken away: both boxes empty, when there was one
 	const cleared =
 		range && !required && !!applied.start && !draft.start && !draft.end && !typed.start && !typed.end;
 	const complete =
-		cleared || (valid(draft.start, draft.time) && (!range || (valid(draft.end, null) && !reversed)));
+		cleared || (valid(draft.start, draft.time) && (!range || (valid(draft.end, null) && !rangeProblem)));
 	const close = () => setOpen(false);
 	const clearTyped = () => {
 		setTyped({});
@@ -406,6 +461,12 @@ export function DatePicker({
 	const pick = (next: Draft) => {
 		clearTyped();
 		setDraft(next);
+	};
+	/** Another day keeps the time, if it has it free. */
+	const pickDay = (start: Date) => {
+		const free = isFree(start, draft.time);
+		pick({ start, end: null, time: free ? draft.time : null });
+		setTimeLostOn(draft.time && !free ? start : null);
 	};
 	const show = (date: Date) => setFocused(toCalendar(date));
 	const notify = (value: Draft) => {
@@ -443,7 +504,8 @@ export function DatePicker({
 	});
 	const choosePreset = (p: DatePickerPreset) => {
 		const start = day(p.start);
-		pick({ start, end: range ? day(p.end ?? p.start) : null, time: draft.time });
+		if (range) pick({ start, end: day(p.end ?? p.start), time: null });
+		else pickDay(start);
 		show(start);
 	};
 
@@ -495,23 +557,25 @@ export function DatePicker({
 	/** A date that was not typed, such as the one of a preset, can be out of the limits too. */
 	const outOfLimits = (box: Box) =>
 		typed[box] === undefined && draft[box]
-			? wrong({ date: draft[box], time: null, problem: null })
+			? wrong({ date: draft[box], time: draft.time, problem: null })
 			: undefined;
 	const panelProblem =
 		(touched.start && boxProblem("start")) ||
 		(touched.end && boxProblem("end")) ||
 		outOfLimits("start") ||
 		outOfLimits("end") ||
-		(reversed && t.endBeforeStart) ||
+		rangeProblem ||
+		(timeLostOn && !draft.time && sameDay(timeLostOn, draft.start) && t.timeNotAvailable) ||
 		// A day chosen with no time yet: says why Apply waits. With `times`, the list already shows it
 		(withTime &&
-			!times &&
+			!hasTimes &&
 			draft.start &&
 			!draft.time &&
 			typed.start === undefined &&
 			t.dateIncomplete(format)) ||
 		undefined;
 
+	const times = hasTimes ? timesOf(draft.start) : [];
 	const calendarBody = (
 		<>
 			<div className="mb-3 flex items-center justify-between">
@@ -575,7 +639,20 @@ export function DatePicker({
 					)}
 				</CalendarGridHeader>
 				<CalendarGridBody>
-					{(date) => <CalendarCell date={date} className={cellClass(range, today)} />}
+					{(date) => (
+						<CalendarCell
+							date={date}
+							className={cellClass(range, today)}
+							render={(props, { isUnavailable }) => (
+								<div
+									{...props}
+									{...(isUnavailable && {
+										"aria-label": t.unavailableDate(props["aria-label"] ?? ""),
+									})}
+								/>
+							)}
+						/>
+					)}
 				</CalendarGridBody>
 			</CalendarGrid>
 		</>
@@ -588,6 +665,7 @@ export function DatePicker({
 		onFocusChange: setFocused,
 		minValue: min && toCalendar(min),
 		maxValue: max && toCalendar(max),
+		isDateUnavailable: unavailable && ((d: DateValue) => unavailable(toDate(d))),
 		autoFocus: !inline,
 		className: "px-6 py-5 max-sm:px-3",
 	};
@@ -627,7 +705,8 @@ export function DatePicker({
 	const panel = (
 		<div
 			className={cx(
-				"overflow-hidden rounded-2xl bg-primary font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)] max-sm:flex-col",
+				// In a short window it scrolls inside, and its buttons stay in view
+				"max-h-[inherit] scroll-pb-20 overflow-x-hidden overflow-y-auto rounded-2xl bg-primary font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)] max-sm:flex-col",
 				// In a phone, 12px free on each side, and the presets and the times in rows that scroll
 				inline
 					? "inline-flex max-sm:w-full max-sm:max-w-82"
@@ -664,7 +743,7 @@ export function DatePicker({
 							<AriaRangeCalendar
 								{...calendarProps}
 								value={
-									draft.start && draft.end && !reversed
+									draft.start && draft.end && !rangeProblem
 										? { start: toCalendar(draft.start), end: toCalendar(draft.end) }
 										: null
 								}
@@ -677,34 +756,51 @@ export function DatePicker({
 						) : (
 							<AriaCalendar
 								{...calendarProps}
-								value={draft.start ? toCalendar(draft.start) : null}
-								onChange={(v) => pick({ start: toDate(v), end: null, time: draft.time })}
+								// A typed day that cannot be chosen is not painted as chosen
+								value={
+									draft.start && !wrong({ date: draft.start, time: null, problem: null })
+										? toCalendar(draft.start)
+										: null
+								}
+								onChange={(v) => pickDay(toDate(v))}
 							>
 								{calendarBody}
 							</AriaCalendar>
 						)}
 					</I18nProvider>
-					{times?.length ? (
+					{times.length || (hasTimes && typeof timesProp === "function") ? (
 						<div className="relative w-32 flex-none shadow-[inset_1px_0_0_var(--border-secondary)] max-sm:w-full max-sm:shadow-[inset_0_1px_0_var(--border-secondary)]">
 							<fieldset
 								aria-label={t.times}
 								className="absolute inset-0 m-0 flex min-w-0 flex-col gap-0.5 overflow-y-auto border-0 p-3 max-sm:static max-sm:flex-row max-sm:overflow-x-auto"
 							>
-								{times.map((time) => {
+								{times.length ? null : (
+									<p className="m-0 text-center text-sm text-tertiary">
+										{draft.start ? t.noTimes : t.pickDate}
+									</p>
+								)}
+								{times.map(({ time, disabled, note }) => {
 									const on = draft.time === time;
 									return (
 										<button
 											key={time}
 											type="button"
 											aria-pressed={on}
+											disabled={disabled}
 											onClick={() => pick({ ...draft, time })}
 											className={cx(
-												"cursor-pointer rounded-md border-0 bg-transparent px-3 py-2 text-center text-sm max-sm:flex-none font-medium text-secondary transition-colors duration-100 hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
+												"cursor-pointer rounded-md border-0 bg-transparent px-3 py-2 text-center text-sm max-sm:flex-none font-medium text-secondary transition-colors duration-100 not-disabled:hover:bg-primary_hover not-disabled:hover:text-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
 												on &&
-													"bg-brand-solid text-white hover:bg-brand-solid_hover hover:text-white",
+													"bg-brand-solid text-white not-disabled:hover:bg-brand-solid_hover not-disabled:hover:text-white",
 											)}
 										>
 											{time}
+											{note ? (
+												<>
+													{" "}
+													<span className="block text-xs font-normal">{note}</span>
+												</>
+											) : null}
 										</button>
 									);
 								})}
@@ -712,7 +808,7 @@ export function DatePicker({
 						</div>
 					) : null}
 				</div>
-				<div className="flex flex-wrap items-center justify-between gap-3 p-4 shadow-[inset_0_1px_0_var(--border-secondary)] max-sm:p-3">
+				<div className="flex flex-wrap items-center justify-between gap-3 sticky bottom-0 bg-primary p-4 shadow-[inset_0_1px_0_var(--border-secondary)] max-sm:p-3">
 					<div className="flex items-center gap-2">
 						{dateBox("start", range ? t.startDate : t.pickDate)}
 						{range ? (
@@ -772,7 +868,7 @@ export function DatePicker({
 				from="center"
 				label={t.dialog}
 				overlayClassName="items-center justify-center"
-				panelClassName="max-w-full"
+				panelClassName="flex max-h-full max-w-full"
 			>
 				{panel}
 			</Layer>
@@ -784,7 +880,7 @@ export function DatePicker({
 				placement="bottom start"
 				offset={8}
 			>
-				<Dialog aria-label={t.dialog} className="outline-none">
+				<Dialog aria-label={t.dialog} className="max-h-[inherit] outline-none">
 					{panel}
 				</Dialog>
 			</Floating>

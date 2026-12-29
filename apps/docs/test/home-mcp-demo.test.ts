@@ -10,6 +10,6 @@ it("a change is told in one short sentence, whatever its length", () => {
 	);
 	expect(brief("La 0.22.0 pesa menos")).toBe("La 0.22.0 pesa menos");
 	const long = brief(`${"palabra, ".repeat(20)}fin.`);
-	expect(long.length).toBeLessThanOrEqual(91);
+	expect(long.length).toBeLessThanOrEqual(61);
 	expect(long).toMatch(/palabra…$/);
 });

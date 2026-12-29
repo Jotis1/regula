@@ -1,0 +1,18 @@
+# Tareas
+
+- [x] 1. Repetir cada fallo con un test que hoy falle
+- [x] 2. `RadioGroup`: tabulador sin nada elegido, y error a la vista
+- [x] 3. `FilterBar`: `searchValue` y búsqueda a lo ancho
+- [x] 4. `Autocomplete`: icono de alerta
+- [x] 5. `Footer`: márgenes de `Container`
+- [x] 6. `FieldGroup`: pista bajo el título
+- [x] 7. `DatePicker`: `unavailable`, en el calendario, en el campo y en los rangos
+- [x] 8. `DatePicker`: horas desactivadas, con nota y por día
+- [x] 9. MCP: `get_guide`, guías en `search`, instrucciones y contrato 0.10.0
+- [x] 10. Ficha de `Table`: la forma de cada celda
+- [x] 11. Guía de instalación: todos los paquetes
+- [x] 12. Norma `BRA-001`: la excepción
+- [x] 13. Ejemplos, capturas, tests en los tres navegadores y changeset
+- [x] 14. La mini app, con los componentes nuevos y sin lo hecho a mano
+- [x] 15. Comprobaciones del repo en verde
+- [x] 16. La letra de un cliente: excepción en `TYP-001`, guía y test
