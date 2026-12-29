@@ -421,7 +421,7 @@ const BEFORE = {
 	avatar: '<span role="img" aria-label="Administrador, En línea" class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-12 text-lg leading-[normal] shadow-[inset_0_0_0_0.5px_#00000029]"><span aria-hidden="true">AD</span><span aria-hidden="true" class="absolute right-0 bottom-0 size-[30%] min-h-1.5 min-w-1.5 rounded-full shadow-[0_0_0_1.5px_var(--bg-primary)] bg-fg-success-secondary"></span></span>',
 	avatarIcon:
 		'<span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-10 text-md leading-[normal] shadow-[inset_0_0_0_0.5px_#00000029]"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21C20 19.6044 20 18.9067 19.8278 18.3389C19.44 17.0605 18.4395 16.06 17.1611 15.6722C16.5933 15.5 15.8956 15.5 14.5 15.5H9.5C8.10444 15.5 7.40665 15.5 6.83886 15.6722C5.56045 16.06 4.56004 17.0605 4.17224 18.3389C4 18.9067 4 19.6044 4 21M16.5 7.5C16.5 9.98528 14.4853 12 12 12C9.51472 12 7.5 9.98528 7.5 7.5C7.5 5.01472 9.51472 3 12 3C14.4853 3 16.5 5.01472 16.5 7.5Z"></path></svg><span aria-hidden="true" class="absolute right-0 bottom-0 size-[30%] min-h-1.5 min-w-1.5 rounded-full shadow-[0_0_0_1.5px_var(--bg-primary)] bg-fg-quaternary"></span><span class="sr-only">Desconectado</span></span>',
-	group: '<span class="inline-flex [&amp;&gt;*+*]:-ml-2 x"><span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-8 text-sm leading-[normal] shadow-[0_0_0_1.5px_var(--bg-primary),inset_0_0_0_0.5px_#00000029]"><span>AB</span></span><span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-8 text-sm leading-[normal] shadow-[0_0_0_1.5px_var(--bg-primary),inset_0_0_0_0.5px_#00000029]"><span>+3</span></span></span>',
+	group: '<span class="inline-flex [&amp;&gt;*+*]:-ml-0.5 x"><span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-8 text-sm leading-[normal] shadow-[0_0_0_1.5px_var(--bg-primary),inset_0_0_0_0.5px_#00000029]"><span>AB</span></span><span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-8 text-sm leading-[normal] shadow-[0_0_0_1.5px_var(--bg-primary),inset_0_0_0_0.5px_#00000029]"><span>+3</span></span></span>',
 	label: '<span class="inline-flex max-w-full items-center gap-2 font-body"><span class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-10 text-md leading-[normal] shadow-[inset_0_0_0_0.5px_#00000029]"><span>AD</span><span aria-hidden="true" class="absolute right-0 bottom-0 size-[30%] min-h-1.5 min-w-1.5 rounded-full shadow-[0_0_0_1.5px_var(--bg-primary)] bg-fg-success-secondary"></span><span class="sr-only">En línea</span></span><span class="min-w-0 wrap-break-word"><span class="block text-sm font-semibold text-primary">Ana</span><span class="block text-sm text-tertiary">ana@jotis.me</span></span></span>',
 };
 
@@ -575,7 +575,7 @@ describe("AvatarGroup", () => {
 			<AvatarGroup items={[{ initials: "AB" }, { initials: "CD" }, { initials: "+3" }]} />,
 		);
 		const group = container.firstElementChild as HTMLElement;
-		expect(group.className).toContain("[&>*+*]:-ml-2");
+		expect(group.className).toContain("[&>*+*]:-ml-0.5");
 		const avatars = [...group.children];
 		expect(avatars).toHaveLength(3);
 		for (const a of avatars) {
@@ -616,7 +616,7 @@ describe("AvatarGroup", () => {
 		expect(wrapper.className).toContain("gap-2");
 		expect(wrapper.className).toContain("x");
 		// Los avatares siguen solapados en su propio grupo; el botón va aparte, a 8px
-		expect(wrapper.children[0]?.className).toContain("[&>*+*]:-ml-2");
+		expect(wrapper.children[0]?.className).toContain("[&>*+*]:-ml-0.5");
 		const button = screen.getByRole("button", { name: "Invitar" });
 		expect(button.className).toContain("border-dashed");
 		expect(button.className).toContain("size-8");

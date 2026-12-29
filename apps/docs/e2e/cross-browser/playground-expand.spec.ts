@@ -96,7 +96,7 @@ test("over the window, a field does not stretch and is in the middle", async ({ 
 for (const slug of ["input", "header-nav", "kbd"])
 	test(`the controls of a row have one height, and none is cut (${slug})`, async ({ page }) => {
 		const pg = await open(page, slug);
-		for (const width of [390, 1024, 1440])
+		for (const width of [390, 1024, 1280, 1440])
 			for (const name of ["Ampliar", "Reducir"]) {
 				await page.setViewportSize({ width, height: 900 });
 				const heights = await pg.evaluate((root) =>

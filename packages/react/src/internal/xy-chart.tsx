@@ -80,6 +80,8 @@ interface XYChartProps extends XYChartBaseProps {
 const TICK = { fontSize: 12, fill: "var(--text-tertiary)" } as const;
 const TITLE = { ...TICK, fontWeight: 500 } as const;
 const TOP = 12;
+/** From the marked point to the top of its bubble, with its two lines. */
+const MARK_ROOM = 68;
 const RIGHT = 8;
 /** Height of a horizontal bar with its space: enough for a finger. */
 const ROW = 44;
@@ -847,6 +849,12 @@ export function XYChart({
 		</>
 	);
 
+	// The bubble of a high point goes over the drawing: there is room for it below the legend
+	const markRoom =
+		side === "top" && mark !== null && markValue !== null
+			? Math.max(0, MARK_ROOM - (horizontal ? xAt(mark) : yAt(markValue)))
+			: 0;
+
 	return (
 		<figure
 			className={cx(
@@ -857,7 +865,10 @@ export function XYChart({
 			)}
 		>
 			{side === "top" ? legendNode : null}
-			<div className={cx("@container min-w-0", side === "right" ? "flex-[1_1_320px]" : "w-full")}>
+			<div
+				className={cx("@container min-w-0", side === "right" ? "flex-[1_1_320px]" : "w-full")}
+				style={markRoom ? { marginTop: markRoom } : undefined}
+			>
 				{live ? (
 					<div
 						ref={plotRef}

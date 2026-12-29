@@ -6,6 +6,13 @@ import { Link } from "../internal/link.js";
 import { es } from "../messages/es.js";
 import { type BreadcrumbItem, Breadcrumbs } from "./Breadcrumbs.js";
 
+/** The line below. Some `underline` tabs inside already draw one from side to side. */
+const OwnLine = () => (
+	<div className="group-has-[[data-tabs-line]]/header:hidden">
+		<Line />
+	</div>
+);
+
 export interface PageHeaderProps {
 	/** Título de la página, en Bricolage Grotesque 30/38 semibold. */
 	title: ReactNode;
@@ -65,7 +72,7 @@ function ClassicPageHeader({
 }: PageHeaderProps) {
 	const Heading = `h${headingLevel}` as "h1";
 	return (
-		<header className={cx("flex flex-col gap-5 font-body", className)}>
+		<header className={cx("group/header flex flex-col gap-5 font-body", className)}>
 			{breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div className="min-w-0 wrap-anywhere">
@@ -79,7 +86,7 @@ function ClassicPageHeader({
 				{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
 			</div>
 			{children ?? null}
-			{divider ? <Line /> : null}
+			{divider ? <OwnLine /> : null}
 		</header>
 	);
 }
@@ -142,7 +149,7 @@ function TypedPageHeader({
 		<div className={cx("flex flex-wrap items-center gap-3", centered && "justify-center")}>{actions}</div>
 	) : null;
 	return (
-		<header className={cx("@container flex flex-col gap-5 font-body", className)}>
+		<header className={cx("group/header @container flex flex-col gap-5 font-body", className)}>
 			{hasBanner ? (
 				<div
 					aria-hidden={banner === true ? "true" : undefined}
@@ -185,7 +192,7 @@ function TypedPageHeader({
 						{children ?? null}
 					</>
 				)}
-				{divider ? <Line /> : null}
+				{divider ? <OwnLine /> : null}
 			</div>
 		</header>
 	);

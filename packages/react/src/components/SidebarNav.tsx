@@ -343,6 +343,7 @@ export function SidebarNav({
 				{...account}
 				variant={narrow ? "account-avatar" : "account-card-md"}
 				label={account.label ?? t.nav}
+				className={cx(!narrow && "w-full [&>button]:w-full", account.className)}
 			/>
 		) : user ? (
 			narrow ? (

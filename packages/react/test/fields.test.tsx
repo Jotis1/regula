@@ -243,12 +243,12 @@ describe("Input: texto delante, desplegables y contraseña", () => {
 });
 
 describe("Textarea", () => {
-	it("4 filas por defecto, alto mínimo 104px y redimensionable en vertical", () => {
+	it("4 filas por defecto, una línea como mínimo y redimensionable en vertical", () => {
 		render(<Textarea label="Descripción" hint="Máximo 280 caracteres." />);
 		const ta = screen.getByLabelText("Descripción");
 		expect(ta.tagName).toBe("TEXTAREA");
 		expect(ta.getAttribute("rows")).toBe("4");
-		expect(ta.className).toContain("min-h-[104px]");
+		expect(ta.className).toContain("min-h-lh");
 		expect(ta.className).toContain("resize-y");
 		expect(description(ta)).toBe("Máximo 280 caracteres.");
 	});

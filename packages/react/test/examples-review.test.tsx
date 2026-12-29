@@ -1,0 +1,79 @@
+// What the review of the interactive examples found in the components.
+import { render, screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { AvatarGroup, BackgroundPattern, CardHeader, MetricCard } from "../src/index.js";
+import { expectAccessibleInThemes } from "./helpers.js";
+
+describe("MetricCard: goodWhen", () => {
+	const html = (props: Partial<Parameters<typeof MetricCard>[0]>) =>
+		render(<MetricCard label="Gasto" value="940 €" change="8%" {...props} />).container.innerHTML;
+
+	it.each([
+		["down", undefined, "error"],
+		["up", undefined, "success"],
+		["down", "down", "success"],
+		["up", "down", "error"],
+	] as const)("trend %s with goodWhen %s is %s", (trend, goodWhen, color) => {
+		const other = color === "error" ? "success" : "error";
+		for (const props of [{}, { chart: [3, 2, 1] }, { icon: "Zap" as never, changeBadge: true }]) {
+			const out = html({ trend, goodWhen, ...props });
+			expect(out).toContain(color);
+			expect(out).not.toContain(other);
+			expect(out).toContain(trend === "down" ? "Baja" : "Sube");
+		}
+	});
+
+	it("what stays the same is gray in both", () => {
+		expect(html({ trend: "flat", goodWhen: "down" })).not.toMatch(/success|error/);
+	});
+
+	it("is accessible in both themes", async () => {
+		await expectAccessibleInThemes(
+			<MetricCard label="Gasto" value="940 €" change="8%" trend="down" goodWhen="down" />,
+		);
+	});
+});
+
+describe("onMenu paints the button", () => {
+	it.each([
+		["CardHeader", (p: object) => <CardHeader title="Suscripciones" {...p} />],
+		["MetricCard", (p: object) => <MetricCard label="Gasto" value="1 €" {...p} />],
+	])("%s", async (_, card) => {
+		const onMenu = vi.fn();
+		const { rerender } = render(card({ onMenu }));
+		await userEvent.click(screen.getByRole("button", { name: "Más opciones" }));
+		expect(onMenu).toHaveBeenCalledOnce();
+		rerender(card({ onMenu, menu: false }));
+		expect(screen.queryByRole("button")).toBeNull();
+		rerender(card({ onMenu, menu: <button type="button">Mío</button> }));
+		expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Mío"]);
+	});
+});
+
+describe("AvatarGroup", () => {
+	it("overlaps 8px when there are only photos, which have no letters to cover", () => {
+		const group = (item: object) =>
+			render(<AvatarGroup items={[item, item, { initials: "+3" }]} />).container.firstElementChild;
+		expect(group({ src: "/a.webp", alt: "Ada" })?.className).toContain("-ml-2");
+		expect(group({ initials: "AD" })?.className).toContain("-ml-0.5");
+	});
+});
+
+describe("BackgroundPattern", () => {
+	it.each([
+		["grid", [80, 96, 128]],
+		["grid-check", [80, 96, 128]],
+		["grid-dot", [24, 32, 40]],
+		["tech-grid", [8 * 24, 12 * 24, 16 * 24]],
+	] as const)("%s has three sizes", (pattern, sizes) => {
+		const cells = (["sm", "md", "lg"] as const).map((size) =>
+			Number(
+				render(<BackgroundPattern pattern={pattern} size={size} />)
+					.container.querySelector("pattern")
+					?.getAttribute("width"),
+			),
+		);
+		expect(cells).toEqual(sizes);
+	});
+});

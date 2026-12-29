@@ -29,19 +29,25 @@ export interface MetricCardProps {
 	/** Cambio frente al periodo anterior, como "12%". */
 	change?: ReactNode;
 	/**
-	 * Sube (`text-success-primary`, flecha arriba), baja (`text-error-primary`, flecha abajo) o sigue igual (gris, con
-	 * una raya): siempre con dibujo, nunca solo color. Sin él, un cambio de cero (`0%`) es `flat`.
+	 * Sube (flecha arriba, en verde), baja (flecha abajo, en rojo) o sigue igual (gris, con una raya): siempre con dibujo,
+	 * nunca solo color. `goodWhen` cambia de lado los colores. Sin él, un cambio de cero (`0%`) es `flat`.
 	 * @default "up"
 	 */
 	trend?: MetricCardTrend;
+	/**
+	 * Qué sentido es una buena noticia, y va en verde. En un gasto, `"down"`: si baja sale en verde y si sube, en rojo. La
+	 * flecha no cambia.
+	 * @default "up"
+	 */
+	goodWhen?: "up" | "down";
 	/** Periodo de comparación, como "vs. septiembre". */
 	period?: ReactNode;
 	/**
-	 * Menú de la tarjeta: `true` pinta el botón de tres puntos (con `onMenu`); también admite un nodo, como un
-	 * `Dropdown` con `trigger` (ampliación sobre la guía).
+	 * Menú de la tarjeta: un nodo, como un `Dropdown` con `trigger`, en lugar del botón de tres puntos de `onMenu`.
+	 * `false` esconde ese botón (ampliación sobre la guía).
 	 */
 	menu?: boolean | ReactNode;
-	/** Al pulsar el botón de tres puntos (ampliación sobre la guía). */
+	/** Pinta el botón de tres puntos, y se llama al pulsarlo (ampliación sobre la guía). */
 	onMenu?: () => void;
 	/** Nombre del botón de tres puntos. @default "Más opciones" */
 	menuLabel?: string;
@@ -52,7 +58,7 @@ export interface MetricCardProps {
 	 * @default "featured"
 	 */
 	iconStyle?: MetricCardIconStyle;
-	/** Valores de la mini gráfica, sin ejes. Va en el color del `trend`. */
+	/** Valores de la mini gráfica, sin ejes. Va en el color del cambio. */
 	chart?: number[];
 	/**
 	 * How `chart` is drawn.
@@ -99,6 +105,10 @@ const isZero = (change: ReactNode) => typeof change === "string" && /0/.test(cha
 const trendOf = ({ trend, change }: Pick<MetricCardProps, "trend" | "change">): MetricCardTrend =>
 	trend ?? (isZero(change) ? "flat" : "up");
 
+/** The trend whose colours it wears: when going down is good, they change sides. */
+const toneOf = (trend: MetricCardTrend, goodWhen: MetricCardProps["goodWhen"]): MetricCardTrend =>
+	goodWhen !== "down" || trend === "flat" ? trend : trend === "up" ? "down" : "up";
+
 /** Puntos de la mini gráfica en una caja de `w`×`h`, con un margen para el trazo. Lo que no es un número se salta. */
 function sparkPath(data: number[], w: number, h: number) {
 	const numbers = data.filter(Number.isFinite);
@@ -119,11 +129,11 @@ function sparkPath(data: number[], w: number, h: number) {
 	return { line, area: `${line} L${to} ${h} L${from} ${h} Z` };
 }
 
-function MiniChart({ data, trend, wide }: { data: number[]; trend: MetricCardTrend; wide?: boolean }) {
+function MiniChart({ data, tone, wide }: { data: number[]; tone: MetricCardTrend; wide?: boolean }) {
 	const w = wide ? 320 : 112;
 	const h = wide ? 64 : 56;
 	const { line, area } = sparkPath(data, w, h);
-	const color = TREND[trend].line;
+	const color = TREND[tone].line;
 	return (
 		<svg
 			viewBox={`0 0 ${w} ${h}`}
@@ -155,7 +165,7 @@ export function MetricCard(props: MetricCardProps) {
 }
 
 function MenuButton({ menu, onMenu, menuLabel }: Pick<MetricCardProps, "menu" | "onMenu" | "menuLabel">) {
-	return menu === true ? (
+	return menu === true || (menu === undefined && onMenu) ? (
 		<Button
 			hierarchy="tertiary"
 			size="sm"
@@ -181,6 +191,7 @@ function ClassicMetricCard({
 	value,
 	change,
 	trend: given,
+	goodWhen,
 	period,
 	menu,
 	onMenu,
@@ -189,6 +200,7 @@ function ClassicMetricCard({
 	className,
 }: MetricCardProps) {
 	const trend = trendOf({ trend: given, change });
+	const tone = toneOf(trend, goodWhen);
 	return (
 		<div
 			className={cx(
@@ -206,7 +218,7 @@ function ClassicMetricCard({
 				</div>
 				{change ? (
 					<div className="flex items-center gap-2 text-sm font-medium text-tertiary">
-						<span className={cx("inline-flex items-center gap-1 font-medium", TREND[trend].text)}>
+						<span className={cx("inline-flex items-center gap-1 font-medium", TREND[tone].text)}>
 							<DynIcon icon={TREND[trend].icon} size={20} />
 							<span className="sr-only">{trendText(trend, labels)} </span>
 							{change}
@@ -222,12 +234,14 @@ function ClassicMetricCard({
 function Change({
 	change,
 	trend,
+	tone,
 	period,
 	badge,
 	labels,
 }: {
 	change: ReactNode;
 	trend: MetricCardTrend;
+	tone: MetricCardTrend;
 	period?: ReactNode;
 	badge?: boolean;
 	labels: MetricCardProps["labels"];
@@ -237,12 +251,12 @@ function Change({
 			<span
 				className={cx(
 					"inline-flex items-center gap-1 font-medium",
-					TREND[trend].text,
+					TREND[tone].text,
 					badge &&
 						"rounded-md bg-primary px-1.5 py-0.5 text-xs text-secondary shadow-[inset_0_0_0_1px_var(--border-primary)]",
 				)}
 			>
-				<span className={cx("inline-flex", badge && TREND[trend].mark)}>
+				<span className={cx("inline-flex", badge && TREND[tone].mark)}>
 					<DynIcon icon={TREND[trend].icon} size={badge ? 12 : 16} />
 				</span>
 				<span className="sr-only">{trendText(trend, labels)} </span>
@@ -258,6 +272,7 @@ function TypedMetricCard({
 	value,
 	change,
 	trend: given,
+	goodWhen,
 	period,
 	menu,
 	onMenu,
@@ -272,6 +287,7 @@ function TypedMetricCard({
 	className,
 }: MetricCardProps) {
 	const trend = trendOf({ trend: given, change });
+	const tone = toneOf(trend, goodWhen);
 	const hasChart = !!chart?.length && chart.some(Number.isFinite);
 	const inline = iconStyle === "featured-inline";
 	const modernInline = iconStyle === "modern-inline";
@@ -281,11 +297,18 @@ function TypedMetricCard({
 			icon={icon}
 			size="md"
 			variant={iconStyle === "modern" || modernInline ? "modern" : "light"}
-			color={inline ? "brand" : iconStyle === "featured" ? TREND[trend].circle : "gray"}
+			color={inline ? "brand" : iconStyle === "featured" ? TREND[tone].circle : "gray"}
 		/>
 	) : null;
 	const changeNode = change ? (
-		<Change labels={labels} change={change} trend={trend} period={period} badge={changeBadge} />
+		<Change
+			labels={labels}
+			change={change}
+			trend={trend}
+			tone={tone}
+			period={period}
+			badge={changeBadge}
+		/>
 	) : null;
 	const titleStrong = inline || (hasChart && chartStyle !== "line");
 	const labelNode = (
@@ -319,7 +342,7 @@ function TypedMetricCard({
 					{valueNode}
 					{changeNode}
 				</div>
-				<MiniChart data={chart} trend={trend} wide />
+				<MiniChart data={chart} tone={tone} wide />
 			</div>
 		);
 	} else if (hasChart) {
@@ -344,7 +367,7 @@ function TypedMetricCard({
 					{valueNode}
 					{changeNode}
 				</div>
-				<MiniChart data={chart} trend={trend} />
+				<MiniChart data={chart} tone={tone} />
 			</div>
 		);
 	} else if (inline) {

@@ -56,11 +56,7 @@ export const estructuraDePagina: Record<string, Start> = {
 	CardHeader: {
 		props: { title: "Suscripciones", badge: "12 activas", description: "Pagos recurrentes de este mes." },
 		tweaks: { menuLabel: { kind: "hidden" } },
-		rules: [
-			// The button is painted by `menu`; `onMenu` alone does nothing
-			{ when: { onMenu: true }, disable: [], set: { menu: true }, reason: "El botón lo pinta menu." },
-			{ when: { badge: null }, disable: ["badgeColor"], reason: "No hay insignia." },
-		],
+		rules: [{ when: { badge: null }, disable: ["badgeColor"], reason: "No hay insignia." }],
 		shortcuts: [
 			{
 				label: "Ficha de una persona",

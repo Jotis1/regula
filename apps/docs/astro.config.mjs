@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import { themeScript } from "@jotis-me/react/theme";
@@ -40,6 +40,16 @@ const sitemap = {
 	},
 };
 
+// The canvases for tests and captures are not part of the published site. Previews, CI and local builds keep them.
+const withoutCanvases = {
+	name: "regula-without-canvases",
+	hooks: {
+		"astro:build:done": ({ dir }) => {
+			for (const folder of ["visual/", "showcase/"]) rmSync(new URL(folder, dir), { recursive: true });
+		},
+	},
+};
+
 // Astro hashes the scripts it bundles, not the `is:inline` ones: the hash of each comes from the file that holds it,
 // with the line ends the browser hashes. Without it the script only runs while it sits before the CSP <meta>.
 function inlineScriptHash(file) {
@@ -60,7 +70,13 @@ export default defineConfig({
 		"/components/marketing-nav": "/components/header-nav",
 	},
 	adapter: onVercel ? (await import("@astrojs/vercel")).default() : undefined,
-	integrations: [react(), mdx(), sitemap, ...(onVercel ? [mcpRoute] : [])],
+	integrations: [
+		react(),
+		mdx(),
+		sitemap,
+		...(onVercel ? [mcpRoute] : []),
+		...(process.env.VERCEL_ENV === "production" ? [withoutCanvases] : []),
+	],
 	// SEC-012: cada página lleva su CSP en una <meta>, con los hashes de sus scripts y estilos. frame-ancestors no
 	// cabe en una <meta>: va como cabecera en vercel.json, con las demás cabeceras de seguridad.
 	security: {

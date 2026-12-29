@@ -172,6 +172,8 @@ export function Tabs({
 	if (linked) {
 		const list = (
 			<ul
+				// `PageHeader` hides its own line when it finds this one
+				data-tabs-line={type === "underline" || undefined}
 				className={cx(
 					"isolate m-0 flex list-none gap-1 p-0 font-body",
 					vertical ? "flex-col items-stretch" : "min-w-max",
@@ -234,6 +236,8 @@ export function Tabs({
 	}
 	const list = (
 		<TabList
+			// `PageHeader` hides its own line when it finds this one
+			data-tabs-line={type === "underline" || undefined}
 			aria-label={rest["aria-label"]}
 			className={cx(
 				"isolate flex gap-1 font-body",

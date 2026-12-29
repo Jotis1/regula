@@ -33,7 +33,20 @@ const ADD_SIZE: Record<AvatarSize, string> = {
 };
 const ADD_ICON: Record<AvatarSize, number> = { xs: 16, sm: 16, md: 20, lg: 20, xl: 24, "2xl": 24 };
 
-/** Avatares solapados 8px, cada uno con su anillo, para mostrar quién participa. */
+// What the initials leave free at their side with two wide letters («MM»), less the ring of the next one
+const OVERLAP: Record<AvatarSize, string> = {
+	xs: "",
+	sm: "[&>*+*]:-ml-0.5",
+	md: "[&>*+*]:-ml-1",
+	lg: "[&>*+*]:-ml-1.5",
+	xl: "[&>*+*]:-ml-2",
+	"2xl": "[&>*+*]:-ml-2",
+};
+
+/**
+ * Avatares solapados, cada uno con su anillo, para mostrar quién participa. El solape depende del tamaño, para no tapar
+ * las iniciales; si todos llevan foto, es de 8px.
+ */
 export function AvatarGroup({ items, max, size = "sm", onAdd, addLabel, className }: AvatarGroupProps) {
 	const rest = max === undefined ? 0 : Math.max(0, items.length - Math.max(0, max));
 	const seen = rest
@@ -42,8 +55,16 @@ export function AvatarGroup({ items, max, size = "sm", onAdd, addLabel, classNam
 				{ initials: `+${Math.min(rest, 99)}`, alt: es.morePeople(rest) },
 			]
 		: items;
+	// The last one has nobody over it
+	const photos = seen.slice(0, -1).every((item) => item.src);
 	const avatars = (
-		<span className={cx("inline-flex [&>*+*]:-ml-2", onAdd ? undefined : className)}>
+		<span
+			className={cx(
+				"inline-flex",
+				photos ? "[&>*+*]:-ml-2" : OVERLAP[size],
+				onAdd ? undefined : className,
+			)}
+		>
 			{seen.map((item, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: la lista no tiene ids y no se reordena
 				<Avatar key={i} size={size} ring {...item} />
