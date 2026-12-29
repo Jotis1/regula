@@ -36,7 +36,8 @@ export interface NumberInputProps extends FieldProps {
 	/** Largest value allowed. */
 	max?: number;
 	/**
-	 * Lo que suma o resta cada paso (botones y flechas). El valor se redondea a él. Sin `step`, suma de uno en uno, y si
+	 * Lo que suma o resta cada paso (botones y flechas). Lo que se escribe se redondea al paso más cercano, contado
+	 * desde `min`; el `value` que recibe se enseña siempre tal cual. Sin `step`, suma de uno en uno, y si
 	 * `formatOptions` lleva decimales (divisa, porcentaje…), se conservan.
 	 * @default 1
 	 */
@@ -117,6 +118,12 @@ function DecimalDot({ field, locale }: { field: RefObject<HTMLElement | null>; l
 	return null;
 }
 
+/** Whether a value falls on a step that starts at `from`. */
+const onStep = (value: number, from: number, step: number) => {
+	const steps = (value - from) / step;
+	return Math.abs(steps - Math.round(steps)) < 1e-9;
+};
+
 /** Campo numérico con botones para restar y sumar, mínimo, máximo y paso, en formato `es-ES`. */
 export function NumberInput({
 	label,
@@ -150,6 +157,10 @@ export function NumberInput({
 	const { error, clearError, onInvalidCapture } = useFieldError(givenError, value);
 	const message = typeof error === "string" && error ? error : hint;
 	const field = useRef<HTMLDivElement>(null);
+	const given = value ?? defaultValue;
+	const off = step && min != null && given != null && !onStep(given, min, step);
+	// React Aria counts the steps from `min` and would show another number. If it falls on a step from 0, they start there
+	const fromZero = off && onStep(given, 0, step);
 	const vertical = orientation === "vertical";
 	return (
 		<FieldShell
@@ -171,7 +182,8 @@ export function NumberInput({
 						clearError();
 						onChange?.(next);
 					}}
-					minValue={min}
+					minValue={fromZero ? Math.ceil(min / step) * step : min}
+					commitBehavior={off && !fromZero ? "validate" : "snap"}
 					maxValue={max}
 					step={step ?? (hasDecimals(formatOptions) ? undefined : 1)}
 					// It changed the number of whoever was only going down the page
@@ -213,6 +225,8 @@ export function NumberInput({
 							<AriaInput
 								ref={ref}
 								placeholder={placeholder}
+								// The browser gives it 20 letters: with the buttons, it is wider than a phone
+								size={8}
 								aria-invalid={error ? true : undefined}
 								aria-describedby={message ? `${id}-hint` : ""}
 								className={nativeClasses(size)}
