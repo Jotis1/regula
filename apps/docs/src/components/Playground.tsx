@@ -378,7 +378,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 							: "lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_auto_auto_1fr]"
 				}`}
 			>
-				<div className="flex items-center gap-4 border-b border-secondary bg-secondary p-3 lg:col-span-2 lg:min-h-14 lg:px-4 lg:py-2">
+				<div className="@container flex items-center gap-4 border-b border-secondary bg-secondary p-3 lg:col-span-2 lg:min-h-14 lg:px-4 lg:py-2">
 					{shortcuts.length > 0 && (
 						<div className="w-full lg:w-60" data-playground-shortcuts>
 							<Select
@@ -397,8 +397,11 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						</div>
 					)}
 					<span className="hidden grow lg:block" />
-					{/* Between `lg` and `xl` there is no room, and the strip of the changes says it too */}
-					<span className="hidden flex-none text-sm text-tertiary xl:block" data-playground-count>
+					{/* Only with room for it: the index of the page narrows the example, and the strip of the changes says it too */}
+					<span
+						className="hidden flex-none text-sm text-tertiary lg:@2xl:block"
+						data-playground-count
+					>
 						{changesText(changed.length)}
 					</span>
 					<span className="hidden flex-none lg:block">
