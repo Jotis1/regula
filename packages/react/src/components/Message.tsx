@@ -522,7 +522,13 @@ function TypedMessage({
 					{...(avatar ?? { initials: typeof author === "string" ? initialsOf(author) : "?" })}
 				/>
 			)}
-			<div className="flex min-w-0 flex-1 flex-col gap-1.5">
+			{/* A photo, a video or a preview has no width of its own; the rest take what they carry */}
+			<div
+				className={cx(
+					"flex min-w-0 flex-col gap-1.5",
+					(type === "image" || type === "video" || type === "link-preview") && "flex-1",
+				)}
+			>
 				<div className="flex items-baseline justify-between gap-2">
 					<span className="text-sm font-medium text-secondary">
 						{sent ? (author ?? labels?.you ?? es.chatMessage.you) : author}
