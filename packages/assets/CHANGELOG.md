@@ -1,5 +1,11 @@
 # @jotis-me/assets
 
+## 0.24.0
+
+2026-12-29
+
+No changes in this release.
+
 ## 0.23.0
 
 2026-12-27

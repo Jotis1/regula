@@ -1,5 +1,24 @@
 # @jotis-me/tokens
 
+## 0.24.0
+
+2026-12-29
+
+### Minor Changes
+
+- d59b814: Las piezas grandes son más redondas y las casillas se quedan como estaban.
+  
+  - Radios: `radius-md` pasa de 6 a 8 px, `radius-lg` de 8 a 10, `radius-xl` de 12 a 14, `radius-2xl` de 16 a 18 y `radius-3xl` de 24 a 26. También cambian `rounded-md` a `rounded-3xl` en tu app.
+  - `Checkbox`: conserva sus 4 y 6 px.
+  - `BadgeGroup`: el de tipo `modern` conserva su forma.
+
+### Patch Changes
+
+- 8fb87ce: Los estilos de base traen también el suavizado de letra y el color de marca en los controles nativos del navegador.
+  
+  - El suavizado solo se nota en Mac: la letra sale algo más fina. Si tu `<body>` lleva `antialiased`, ya puedes quitarlo.
+  - Una casilla o un control deslizante nativos salen en el color de marca, y no en azul.
+
 ## 0.23.0
 
 2026-12-27

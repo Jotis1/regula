@@ -1,5 +1,275 @@
 # @jotis-me/react
 
+## 0.24.0
+
+2026-12-29
+
+### Minor Changes
+
+- 812a1df: Las gráficas aguantan datos reales, caben en un móvil y tienen barras horizontales.
+  
+  - `BarChart`: `orientation="horizontal"`, para categorías con nombres largos.
+  - `BarChart`, `LineChart` y `RadarChart`: `data` admite `null`. Un dato que falta es un hueco y se lee «Sin datos»; antes se pintaba como un cero.
+  - `BarChart`: con `stacked={false}`, el resumen de lo seleccionado da cada serie por separado en lugar de sumarlas.
+  - `BarChart`: en vertical, los nombres largos ocupan dos líneas en lugar de desaparecer.
+  - `PieChart`: con más de seis porciones, las menores se juntan en «Otros», que se abre al pulsarlo. `onSelect` sigue dando la posición en `data`.
+  - `PieChart` y `ActivityGauge`: encogen si no caben, la cifra del centro no pisa el anillo, y las filas de la lista son más bajas.
+  - `BarChart`, `LineChart` y `RadarChart`: la leyenda de la derecha pasa debajo si no hay sitio.
+  - `RadarChart`: los nombres largos de los ejes van en varias líneas y ya no ensanchan la página.
+  - `BarChart`, `LineChart`, `PieChart` y `RadarChart`: sin datos se lee «Sin datos», o lo que pases en `empty`.
+  - Seleccionar y soltar se anima en todas, y el fondo y la burbuja se deslizan de un dato a otro.
+  - Al desarrollar, un aviso si `ActivityGauge` recibe más de tres anillos, o las demás más de cinco series.
+- e15cbaf: Los campos de formulario tienen lo que les faltaba.
+  
+  - `RadioGroup`: admite `label`, `labelAside`, `hint`, `error`, `required` y `disabled`, como los demás campos.
+  - `Slider`: admite `disabled`, `name` y `valueText`. Los lectores de pantalla dicen el texto de `formatValue` en vez del número: si un test comprobaba `aria-valuetext`, cámbialo.
+  - `Input`, `Textarea`, `Checkbox`, `Radio`, `Select`, `MultiSelect`, `Autocomplete`, `NumberInput`, `TagInput` y `VerificationCodeInput`: admiten `ref`, que llega al elemento que recibe el foco.
+  - `Select`, `Autocomplete` y `NumberInput`: un `error` ya no impide volver a enviar el formulario. Si son obligatorios y están vacíos, dicen debajo por qué no se envía.
+- cd47426: La app puede poner la fecha y el color cuando quiera, y el desplegable de color va en un formulario.
+  
+  - `DatePicker`: `value` pone la fecha o el rango desde la app, y `{ start: null }` lo vacía. `ref` da el campo o el botón, para enfocarlo.
+  - `DatePicker` con `times`: si la fecha inicial trae una hora de la lista, sale elegida sin pasar `time`.
+  - `ColorPicker`: `value` y `alpha` ponen el color y la opacidad desde la app, sin perder el tono al pasar por un gris.
+  - `ColorPickerDropdown`: `name` envía el color en un formulario, `disabled` lo desactiva y el panel abierto sigue a `value`.
+- 460fc87: Las tablas, los filtros, el calendario y las métricas aguantan datos reales y se pueden usar en un móvil.
+  
+  - `Table`: ordena por lo que se lee en cada tipo de celda (el nombre en `avatar`, la etiqueta en `badge`…) y las fechas por fecha. Las filas sin dato van al final. La flecha apunta hacia arriba de menor a mayor.
+  - `Table`: una celda sin dato se queda vacía en lugar de romper la página. Sin filas se lee «Sin datos», o lo que pases en `empty`.
+  - `CalendarView`: en estrecho, el mes enseña puntos de color y la lista del día que se toca. «N más…» abre todos los eventos del día, que salen por hora.
+  - `CalendarView`: en estrecho, cada día de la semana se toca en toda su casilla y enseña con puntos si tiene eventos. La línea de la hora actual está a su altura y ya no tapa a medias la hora de al lado.
+  - `CalendarView`: en semana y día, un evento que pasa de medianoche sigue al día siguiente.
+  - `FilterMenu`: en un móvil, el valor de cada filtro tiene su propia línea.
+  - `FilterBar`: «Filtros», «Limpiar todo» y la lupa solo salen con `onOpenFilters`, `onClear` y `onOpenSearch`. Si los pintabas sin función, ya no se ven.
+  - `FilterBar`: en `advanced`, la X de cada condición va siempre al lado de su valor.
+  - `MetricCard`: `trend="flat"` para lo que sigue igual. Un cambio de cero lo usa solo. Un valor de `chart` que no es un número se salta.
+  - `Table`, `ActivityFeed` y `Message`: las iniciales son las del nombre y el apellido.
+  - `Table`, `ActivityFeed`, `CalendarView` y `MetricCard`: los textos largos caben a 320 px.
+- 8edef3d: Los selectores de fecha y color y el editor de texto caben en un móvil, no pierden lo elegido y solo admiten direcciones seguras.
+  
+  - `TextEditor`: los enlaces y las imágenes solo se ponen con una dirección segura, y a un dominio le añade `https://`. Lo que se pega se queda con el formato que ofrece el editor, sin letra, tamaño ni colores de origen.
+  - `TextEditor`: al borrar todo vuelve el texto de ayuda y `onChange` recibe `""`; al pasarse de `maxLength` dice cuántos caracteres sobran; desactivado, tampoco responden la letra y el tamaño; pulsar la etiqueta lleva al texto; la barra es una sola parada de tabulación y dentro se va con las flechas.
+  - `DatePicker`: el panel cabe en una pantalla de 320 px, con presets o con horas, y dice por qué una fecha no se puede aplicar. Vaciar el formulario devuelve la fecha inicial.
+  - `DatePicker` con `range`: funcionan `label`, `labelAside`, `hint`, `error`, `required` y `disabled`, que antes se ignoraban. Si ya los pasabas, ahora se ven. El rango se puede quitar, y entonces `onApply` recibe `{ start: null, end: null }`.
+  - `ColorPicker`: admite colores de tres cifras (`#fff`), Enter no envía el formulario, «Restablecer» vuelve al color inicial y cambiar de pestaña no pierde la imagen ni el degradado.
+  - `ColorPicker`: `onGradientChange` recibe también la forma, `onImageAdjust` el relleno, y `defaultGradientKind` pone la forma inicial. Solo se admiten imágenes, y la que hay se puede quitar: `onImageChange` recibe `null`.
+  - `ColorPickerDropdown`: el campo `select` y el panel no se salen de una columna o una pantalla estrechas.
+- cd47426: El editor de texto pide los enlaces y las imágenes en su propio panel, y no en la ventana del navegador.
+  
+  - El panel dice si una dirección no vale. Con el cursor dentro de un enlace, sirve para cambiarlo o quitarlo.
+  - Las imágenes llevan su descripción, que se guarda en `alt`.
+  - Ctrl+K (Cmd+K en Mac) abre el panel del enlace desde el texto.
+  - Los textos `linkPrompt` e `imagePrompt` son ahora las etiquetas de los campos del panel.
+- feba1ea: Los tipos de las props se pueden importar y dicen qué es cada campo.
+  
+  - **Tipos:** se exportan `CalendarViewMode`, `BubbleAlign`, `ChartLegendPosition` y `AxisTitles`, que ya salían en las props.
+  - **Editor de código:** cada tipo y cada campo llevan su descripción.
+- ec8f6f3: Los menús llevan enlaces y opciones desactivadas, y la app puede abrir las carpetas del árbol.
+  
+  - `Dropdown`: una opción admite `href`, que la convierte en un enlace, y `disabled`.
+  - `CommandMenu`: encuentra los comandos que contienen todas las palabras, en cualquier orden. `shortcut` cambia el atajo que se ve.
+  - `TreeView`: `open` y `onOpenChange` controlan las carpetas abiertas.
+- 415b133: `DatePicker` cierra días y marca horas como completas, y seis fallos que encontró una app de reservas.
+  
+  - `DatePicker`: prop nueva `unavailable`, una función que dice qué días no se pueden elegir. Salen tachados, no se pueden escribir y un rango no puede tener ninguno dentro.
+  - `DatePicker`: en `times`, una hora puede ser `{ time: "14:30", disabled: true, note: "Completa" }`, y `times` puede ser una función que recibe el día y devuelve sus horas. Al cambiar de día, una hora que ya no está libre se quita.
+  - `DatePicker`: en una ventana baja, el panel se desplaza por dentro y «Aplicar» queda siempre a la vista. Antes podía quedar cortado.
+  - `RadioGroup`: con `value=""`, o con un valor que no es de ninguna opción, se llega con el tabulador.
+  - `RadioGroup`: con `error`, las opciones sin elegir llevan el borde en rojo, también con `error={true}`.
+  - `FilterBar`: prop nueva `searchValue`, para poner o vaciar la búsqueda desde la app. Sin `type`, el buscador ocupa todo el ancho de su fila en una barra estrecha.
+  - `Autocomplete`: con `error` lleva el icono de alerta, como `Input`.
+  - `Footer`: sus márgenes son de 16 px hasta los 1024 px de ancho, como los de `Container`. Antes pasaban a 32 px desde los 768.
+  - `FieldGroup`: la pista va debajo del título y no del último campo. Un `error` con texto ya no la quita: sale debajo de los campos.
+- 3caf013: Varios componentes hacen ya lo que dicen sus props, y `MetricCard` sabe cuándo bajar es bueno.
+  
+  - `MetricCard`: prop nueva `goodWhen`. Con `goodWhen="down"`, un gasto que baja sale en verde y uno que sube, en rojo.
+  - `MetricCard` y `CardHeader`: con `onMenu` sale el botón de tres puntos, sin pasar además `menu`. Con `menu={false}` se esconde.
+  - `AvatarGroup`: un avatar ya no tapa las iniciales del anterior. Se solapan menos cuanto más pequeños son; si todos llevan foto, igual que antes.
+  - `LineChart` y `BarChart`: la burbuja de `marker` no tapa la leyenda de arriba.
+  - `Textarea`: `rows` manda siempre, también con 1, 2 o 3 filas. Con las 4 de siempre mide 8 px menos (6 en `sm`), que era espacio de sobra.
+  - `PageHeader`: con unas `Tabs` de tipo `underline` dentro se ve una sola línea.
+  - `SidebarNav`: la tarjeta de la cuenta ocupa todo el ancho, como el buscador.
+  - `BackgroundPattern`: `sm`, `md` y `lg` se distinguen en todos los dibujos. Cambian `lg` en las rejillas y en `tech-grid`, y `sm` y `lg` en `grid-dot`.
+- 15c3e09: La cabecera puede volver al subir un poco por la página, sin ir hasta arriba.
+  
+  - `HeaderNav`: `revealOnScrollUp` la esconde al bajar y la trae al subir. Sin él, nada cambia.
+  - `revealOnScrollUp(cabecera)`: lo mismo para una cabecera que es solo HTML, sin React en el navegador.
+  - `--header-nav-height`: lo que ocupa la cabecera mientras está a la vista. Súmalo al `top` de lo que se quede pegado arriba.
+- 9c5fdde: Las etiquetas y los avatares aguantan textos largos, fotos que no cargan y el dedo, y en Firefox nada destella al entrar.
+  
+  - `Avatar` y `AvatarProfilePhoto`: si la foto no carga, se ven las iniciales o el icono de usuario.
+  - `AvatarGroup`: `max` enseña los primeros y un «+N» con los que faltan.
+  - `Avatar`: se ven dos iniciales como mucho, «99+» cabe en su insignia, y con `count={0}` ya no sale un «0».
+  - `Badge` y `Tag`: la X se puede tocar en 24 px, y al quitar uno con el teclado el foco pasa al de al lado.
+  - `Badge`, `Tag` y `BadgeGroup`: un texto que no cabe se corta con puntos suspensivos.
+  - `AvatarLabel`, `CheckItem`, `Highlight` y `RatingBadge`: un texto que no cabe pasa de línea.
+  - `Rating`: un valor que no es un número cuenta como 0.
+  - `Spotlight`, `ToastProvider` y `ChatBox`: en Firefox ya no se ven enteros un instante antes de entrar.
+- 6ef34c9: Las capas caben siempre en la pantalla, y `HelpIcon` se abre al tocarlo.
+  
+  - `Modal`: nunca es más alto que la ventana. Se desplaza el contenido, con la X y los botones a la vista. Un título largo ya no se mete debajo de la X.
+  - `Modal` y `Slideout`: los botones que no caben en una fila van uno por línea, con el principal arriba.
+  - `Modal` y `Slideout`: si el contenido se desplaza, el teclado llega a él también en Safari.
+  - `HoverCard`: si es más alta que el hueco que tiene, se desplaza por dentro.
+  - `Tooltip`: nunca es más ancho que la ventana.
+  - `HelpIcon`: en una pantalla táctil, tocarlo abre su ayuda, y tocar otra vez o fuera la cierra. Su zona para tocar mide 24 px.
+- 0423ce7: El pie y las tarjetas de marketing aguantan textos largos y caben a cualquier ancho, y la suscripción dice si ha ido bien.
+  
+  - `Footer`: las columnas ya no se pisan ni se salen entre 768 y 1280 px. Los bloques van uno debajo de otro hasta que caben al lado, y los enlaces legales saltan de línea.
+  - `Footer`: un enlace puede llevar `onClick` en lugar de `href`, para abrir las preferencias de cookies: es un botón con el mismo aspecto. El tipo `FooterLink` deja de ser una `interface`: si lo extiendes, usa `&`. Y `large-13` enseña la marca también sin `cta`.
+  - `SubscribeCard`: si `onSubscribe` devuelve una promesa, el botón carga, no se envía dos veces y la tarjeta dice si ha ido bien o mal (`successMessage` y `errorMessage`).
+  - `SubscribeCard`: lo que pongas dentro va entre el correo y el botón, como la casilla de consentimiento. El campo se llama siempre «Tu correo» para los lectores de pantalla.
+  - `BlogPostCard`: el foco se ve entero en los tipos `card`, y `simple-04` y `card-04` sin imagen conservan el autor y la categoría.
+  - `Testimonial`: cada flecha sale solo si le pasas su función.
+  - `Rating`: con `color="white"`, las estrellas vacías son blancas translúcidas; antes se confundían con las llenas.
+  - `TeamMemberCard`: `image-left` pone la foto al lado cuando cabe, y los tipos de cristal crecen con el texto en lugar de cortar el nombre.
+  - `PricingCard`: en una fila, los botones quedan a la misma altura. El nombre del plan es un encabezado, `badge-group` sin `badge` no pinta una etiqueta vacía y la nota de `call-out` no pisa lo de arriba.
+  - `JobPostCard`: en estrecho, la etiqueta de `card-01` va debajo del título.
+  - `BlogPostCard`, `JobPostCard`, `PricingCard`, `SubscribeCard` y `TeamMemberCard`: `headingLevel` elige el nivel del encabezado.
+  - Una palabra muy larga se parte dentro de su tarjeta, y una imagen dentro de `<picture>` llena su marco.
+- fae21eb: El vídeo se ve entero, el código se colorea según su lenguaje y el carrusel sigue al dedo.
+  
+  - `VideoPlayer`: ya no recorta un vídeo que no es 16:9. Subtítulos con `tracks`. Los controles se esconden mientras se reproduce, funciona la pantalla completa en iPhone, avisa si el vídeo no carga y enseña su duración aunque cargue antes que la página.
+  - `CodeSnippet`: `language` decide los colores, también en cada pestaña: TypeScript, JavaScript, Bash, JSON, CSS, HTML, Python, Rust, Go, SQL y YAML. Uno que no conoce sale sin colorear. `title` pone el nombre del archivo encima, y las pestañas que no caben se desplazan.
+  - `MessageInput`: `value`, `defaultValue` y `onChange` para escribir en él desde la app, y `attachments` para enviar con archivos o solo con ellos. Crece con el texto. En una pantalla táctil, Enter salta de línea.
+  - `Carousel`: la diapositiva sigue al dedo o al ratón, y arrastrar un enlace no lo abre. Con una sola no hay flechas ni puntos. En tira, los puntos llegan al último y no salen si cabe todo.
+  - `CompareSlider`: `ratio`, la proporción de la caja a cualquier ancho.
+  - `Terminal`: más espacio entre el icono del agente y el texto.
+  - La instalación en Astro es más corta: `bunx astro add react tailwind`.
+- 2f2d2b2: Las maquetas encogen lo que llevan dentro en lugar de recortarlo, y los fondos llegan a los bordes de cualquier contenedor.
+  
+  - `ScaledPreview`: `box` es opcional. Sin ella, llena su contenedor y se encoge con él, sin JavaScript.
+  - `ScreenMockup`, `LaptopMockup` y `PhoneMockup`: `srcDark`, la captura del tema oscuro, y `loading`. Tab ya no desplaza el dibujo por dentro.
+  - `BackgroundPattern`: sin `width` ni `height`, las rejillas y los puntos llenan su contenedor. `tech-grid` baja de 200 KB a unos 5 y reparte sus puntos de otra forma. Cualquier `seed` vale, también 0.
+  - `CreditCard`: se imprime con sus colores y se encoge si no cabe. En los temas con banda vertical, el número va en una línea y la empresa no pisa la banda. En `gradient-strip`, la empresa va en oscuro.
+  - `BrowserFrame`: esconde los botones de su barra según su propio ancho, no el de la pantalla.
+  - `ExampleCard`: una palabra larga de la leyenda se parte.
+- 4241f06: Los enlaces de Regula usan el de Next.js con una línea, y pueden abrirse en otra pestaña.
+  
+  - `RegulaNext`, en la entrada nueva `@jotis-me/react/next`: ponlo una vez en `app/layout.tsx`, alrededor de la app, y los enlaces de todos los componentes y de los menús cambian de página sin recargarla. `prefetch={false}` apaga la carga por adelantado.
+  - `RegulaLinks`: lo mismo para cualquier otro router, con su componente de enlace.
+  - `target` en los enlaces de `Footer`, `HeaderNav`, `SidebarNav`, `Dropdown`, `LinkCard`, `BlogPostCard`, `JobPostCard` y `TeamMemberCard`. Con `_blank`, un lector de pantalla oye que se abren en otra pestaña, también en `Button` y los demás enlaces. Si ya lo escribías tú en el texto, quítalo para que no se oiga dos veces.
+  - `BlogPostCard`, `Testimonial`, `TeamMemberCard`, `InlineCTA`, `Notification`, `NavMenu.Card` y la vista previa de un enlace en `Message`: la imagen de `next/image` y las de `astro:assets` llenan su hueco.
+- ec8f6f3: La navegación cabe en cualquier pantalla y sigue a la página actual.
+  
+  - `Dropdown` y `ContextMenu`: un menú más alto que la pantalla se desplaza por dentro. En `ContextMenu`, dos grupos pueden usar los mismos valores.
+  - `SidebarNav`: `onSearch` avisa de lo escrito en el buscador, y la lupa de `sections-subheadings` enseña el campo.
+  - `SidebarNav`: la lista larga se desplaza por dentro, el grupo de la página actual se abre y el menú móvil se cierra al elegir un enlace.
+  - `SidebarNav`: el botón de cerrar sesión solo sale con `onLogout`. Si lo enseñabas sin pasarlo, ahora desaparece.
+  - `HeaderNav`: las secciones que no caben se desplazan en su fila.
+  - `Tabs`: las pestañas que no caben se desplazan por dentro, y la elegida queda a la vista. Si las tenías dentro de una caja con `overflow-x-auto`, quítala: ya no hace falta y puede sacar una barra vertical.
+  - `ProgressSteps`: en horizontal y con poco ancho, solo se ve el texto del paso actual.
+  - `Breadcrumbs` y `Pager`: los nombres largos sin espacios se parten en vez de salirse.
+  - `CommandMenu`: cabe en pantallas bajas, y el ratón quieto ya no cambia la opción elegida.
+  - `Pagination`: Anterior y Siguiente conservan el foco al llegar al final. Ahora llevan `aria-disabled` en vez de `disabled`.
+  - `PaginationDots`: cada marca se puede pulsar en 24 por 24 px. Con `onChange`, los puntos `md` van a 16 px en vez de a 12.
+  - `TreeView`: la flecha de una carpeta es un botón que la abre sin elegirla.
+- f3170e1: Los avisos se ven también sobre un modal, se pueden cambiar en pantalla y caben con textos largos.
+  
+  - `ToastProvider`: los avisos salen por encima de `Modal` y `Slideout`, y cerrarlos no cierra la capa.
+  - `useToast`: `update(id, props)` cambia un aviso que está en pantalla. Uno con `progress` menor que 100 no se cierra solo. Si imitas `ToastApi` en tus tests, añade `update`.
+  - `ToastProvider`: al cerrar un aviso con el teclado, el foco pasa al siguiente o vuelve a donde estaba. Si la pila no cabe en la ventana, se desplaza.
+  - `Alert`, `Notification`, `Banner` y `EmptyState`: los botones que no caben pasan de línea, y una palabra larga se parte sin meterse debajo de la X.
+  - `EmptyState`: las cabeceras de usuarios e integraciones se encogen al hueco que hay, y las rejillas no desplazan la página en el móvil.
+  - `ProgressBar`: enseña y anuncia el porcentaje sin decimales, y su burbuja no se sale por los lados.
+  - `ProgressCircle`: una etiqueta larga pasa de línea dentro del anillo.
+- 8f68b51: Una sola cabecera y un solo menú en el móvil: `MarketingNav` pasa a ser parte de `HeaderNav`.
+  
+  - `HeaderNav`: un elemento con `panel` abre un menú grande, bajo su botón o a todo el ancho con `menu="full-width"`. En el móvil se ve como una sección más, sin las descripciones. También gana `floating` y `previewItem`.
+  - `HeaderNav` y `SidebarNav` con `responsive` abren el mismo menú en el móvil. Cubre la pantalla bajo la barra, admite tres niveles y enseña la página actual.
+  - `HeaderNav`: en el móvil, tocar una sección con subsecciones la despliega. Su página es la primera fila, «Ir a Proyectos», si ninguna subsección lleva a ella.
+  - `HeaderNav`: `mobile.section` añade al menú una sección que no está en la cabecera. `mobileActions="menu"` lleva las acciones al pie del menú.
+  - `HeaderNav`: sin nada que enseñar en el menú, no hay botón de menú.
+  - `SidebarNav`: en el móvil, el menú es un diálogo que atrapa el foco y se cierra con Escape. Si un test buscaba sus enlaces dentro de la barra, ahora están en el diálogo «Principal».
+  - `MarketingNav` se retira. Cambia el nombre por `HeaderNav` y sus props según esta tabla. La barra pasa de 72 a 64 px de alto.
+  
+  | `MarketingNav` | `HeaderNav` |
+  | --- | --- |
+  | `items` con `panel`, `menu`, `floating`, `previewItem` | Igual |
+  | `type="simple"` o `"simple-with-footer"` | Quítalo |
+  | `type="featured-card"`, `"simple-2-col"` o `"simple-2-col-with-footer"` | `width: "md"` en cada `panel` |
+  | `type="featured-posts"` | `width: "lg"` en cada `panel` |
+  | `type="2-col-with-links-and-footer"` | `width: "xl"` en cada `panel` |
+  | `type="blog-posts-with-sidebar"` | `asideLeft: true` en cada `panel` |
+  | Los demás `type` | Quítalos |
+  | `mobileLinks` | `mobile={{ footerItems }}` |
+  | `actions`, al pie del menú en el móvil | `actions` con `mobileActions="menu"` |
+  | Tipos `MarketingNavItem`, `MarketingNavPanel` y `MarketingNavMenu` | `HeaderNavItem`, `HeaderNavPanel` y `HeaderNavMenu` |
+- 83de68b: **Cambio que rompe:** en `SectionLabel`, `as="h2"` pasa a ser `headingLevel={2}`, como en las demás cabeceras. Las cabeceras y las tarjetas de una página caben en un móvil.
+  
+  - `SectionHeader`, `CardHeader` e `InlineCTA`: `headingLevel`, de 1 a 6, para poner el nivel de encabezado que toca en tu página sin cambiar el aspecto.
+  - `SectionHeader` y `CardHeader`: si el título y los botones no caben en una fila, los botones bajan a la suya. El menú se queda junto al título.
+  - `InlineCTA`: con `image` y sin `type`, la imagen va arriba cuando la tarjeta es estrecha.
+  - `ContentDivider`: un texto largo pasa de línea, centrado, en lugar de salirse.
+  - `PageHeader`, `SectionHeader`, `CardHeader` e `InlineCTA`: una palabra del título o de la descripción más larga que la caja se parte.
+- d59b814: Las piezas grandes son más redondas y las casillas se quedan como estaban.
+  
+  - Radios: `radius-md` pasa de 6 a 8 px, `radius-lg` de 8 a 10, `radius-xl` de 12 a 14, `radius-2xl` de 16 a 18 y `radius-3xl` de 24 a 26. También cambian `rounded-md` a `rounded-3xl` en tu app.
+  - `Checkbox`: conserva sus 4 y 6 px.
+  - `BadgeGroup`: el de tipo `modern` conserva su forma.
+- 477ad78: `NumberInput` guarda el número que se escribe.
+  
+  - Un punto que no puede ser de miles cuenta como decimal: `12.50` es 12,5, y no 1250. `1.500` sigue siendo mil quinientos.
+  - Con un `formatOptions` de divisa, de porcentaje o con decimales, y sin `step`, los decimales se conservan. Antes se redondeaba a un número entero. Si contabas con ese redondeo, pon `step={1}`.
+  - La rueda del ratón ya no cambia el valor.
+- feba1ea: `Terminal` dice quién habla en una sesión con un agente.
+  
+  - **Terminal:** lo que se pide va en una banda, lo que dice el agente va en el color del texto, y `agentIcon` pone un icono en lugar del punto. Un lector de pantalla lee «Tú» y «Agente».
+  - **Líneas con palabras:** cada línea puede decir qué es, como `{ command }`, `{ error }`, `{ question, answer }`, `{ ask }` o `{ agent }`. `{ content }` pinta algo tuyo. Los textos con signos siguen valiendo.
+- 7fc80da: La cuenta atrás no se retrasa, el chat del panel se desplaza y las piezas del directo aguantan datos que faltan.
+  
+  - `StreamCountdown` y `StreamScene`: la cuenta sigue el reloj aunque la página se bloquee o se repinte sin parar, y sale bien en una página ya generada. `onEnd` avisa al llegar a cero.
+  - `ChatBox`: con `onSelect`, la lista se desplaza hasta los mensajes que no caben. `announce={false}` calla los mensajes nuevos en un lector de pantalla. `translucent` es más opaco, para leerse también sobre blanco. Un nombre largo acaba en puntos suspensivos y no da la vuelta al texto.
+  - `StreamAlert` y `StreamEvents`: `labels` cambia los textos de cada tipo de evento. «1 espectador» y «1 bit» salen en singular. En `StreamEvents`, un evento igual al anterior entra con su animación.
+  - `StreamGoal`: `currency` escribe las dos cifras como dinero. Con la meta a cero ya no dice que está conseguida.
+  - `StreamStatus`: un lector de pantalla anuncia solo el cambio de estado, y no cada cifra. Una categoría larga se reparte en líneas en vez de salirse.
+  - `StreamPinnedMessage`: enseña el importe de un Super Chat.
+  - `NowPlaying`, `ChatBadge` y los emotes: si la imagen no carga, queda el icono o el nombre. Sin la duración de la canción no hay barra.
+  - `ChannelPanel`, `StreamPoll`, `CamFrame` y las demás piezas del directo: un texto sin espacios ya no se sale de su caja.
+- 9c60ed2: La ficha de `Table` dice qué forma tiene el dato de cada tipo de celda.
+  
+  - **`Table`:** se exporta `TableCellData`, que une cada `type` de columna con la forma de su dato, y también `TableCellProgress` y `TableCellRating`.
+
+### Patch Changes
+
+- b6d1d8e: Todas las props tienen descripción, también al programar en el editor: faltaban 48.
+- 1f4a78e: Los campos de formulario dejan de perder datos al vaciar el formulario, al salir de un campo y al reintentar.
+  
+  - Todos: al vaciar el formulario vuelven a su valor inicial, y se va el mensaje de campo obligatorio.
+  - `Select`: con `searchable`, desactivado ya no se envía, y borrar el texto y salir conserva la opción elegida.
+  - `Select` y `MultiSelect`: los lectores de pantalla dicen que son obligatorios. Si un test buscaba su descripción exacta, ahora empieza por «obligatorio».
+  - `MultiSelect`: la flecha abajo abre la lista, y la búsqueda no se queda puesta.
+  - `MultiSelect`: al enviar sin elegir nada, el aviso propio del navegador ya no se queda encima de la página. En Firefox se comía el siguiente clic.
+  - `Autocomplete`: la pregunta «¿Querías decir…?» ya no hace perder el clic en el botón de debajo.
+  - `TagInput` y `Textarea` con etiquetas: lo escrito se convierte en etiqueta al salir del campo.
+  - `VerificationCodeInput`: si la app vacía el código, el foco vuelve a la primera casilla. Reescribirlo entero vuelve a llamar a `onComplete`.
+  - `RadioGroup`: sin `name` no envía nada.
+  - `Input`, `TagInput` y `Select` con etiquetas: los textos largos se recortan en vez de salirse.
+- aab0676: Las rayas de `MetricCard` y `SidebarNav` ya no chocan con las esquinas redondas.
+  
+  - `MetricCard`: con `chartStyle="header"` y `footer`, el pie no lleva raya encima.
+  - `SidebarNav`: con `type="slim"`, el segundo panel no lleva raya a la izquierda.
+- ac28b1e: En oscuro, los menús y los paneles que se abren ya no tienen el mismo color que la página.
+  
+  - `Select`, `MultiSelect`, `Autocomplete`, `FilterMenu`, `HeaderNav`, `DatePicker` y `TextEditor`: lo que se abre va en `bg-primary_alt`, como en `Dropdown`, y la opción bajo el ratón o el teclado, en `bg-active`. En claro no cambia nada.
+  - `HeaderNav`: la columna aparte y el pie de un panel van en `bg-secondary_alt`, para que se sigan viendo.
+  - `Banner`: las unidades de la cuenta atrás pasan de 11 a 12 px.
+  - `ColorPicker`: el botón de quitar un color del degradado, deshabilitado, va al 50 % de opacidad, como el resto.
+- 7a88336: Los campos se marcan al enfocarlos con un solo borde.
+  
+  - `FileUpload` y el buscador de `Dropdown`: llevaban el borde y además el anillo de los botones. Ahora se ven como los demás campos.
+- d08230d: Arreglos que ha encontrado la nueva batería de tests, que mira todos los componentes a la vez.
+  
+  - Los iconos ya no se aplastan cuando el texto de al lado no cabe.
+  - Los paneles de `ColorPickerDropdown` y `FilterMenu` se desplazan por dentro en una ventana baja. Antes, sus últimos botones quedaban fuera de la pantalla.
+  - El contador de `TextEditor` ya no cambia de número al cargar la página: el servidor cuenta los saltos entre párrafos, como el navegador.
+  - Marcar un `Tag` con casilla ya no mueve la línea en la que está.
+- 179b956: El README de `@jotis-me/react` enseña los componentes en una imagen.
+- 9540471: `DatePicker`: en una pantalla de 320 px, la columna del domingo ya se ve entera. Antes perdía 4 px.
+- 08b40bf: `Terminal`: con `agentIcon`, las líneas de debajo de una respuesta quedan en su misma columna.
+- Updated dependencies [8fb87ce]
+- Updated dependencies [d59b814]
+  - @jotis-me/tokens@0.24.0
+
 ## 0.23.0
 
 2026-12-27
