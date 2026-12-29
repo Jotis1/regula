@@ -4,8 +4,9 @@ import { LogOut01, SearchLg, Star01 } from "@untitledui/icons";
 import { type ReactNode, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cx } from "../internal/cx.js";
-import { type IconProp, iconSlot } from "../internal/icon.js";
-import { MobileMenu } from "../internal/mobile-menu.js";
+import { controlClasses } from "../internal/field.js";
+import type { IconProp } from "../internal/icon.js";
+import { CloseMobileMenu, MobileMenu } from "../internal/mobile-menu.js";
 import { FOLD_DETAILS, FOLD_DETAILS_INNER } from "../internal/motion.js";
 import {
 	activeAt,
@@ -28,6 +29,7 @@ import { CloseButton } from "./CloseButton.js";
 import { Dropdown, type DropdownProps } from "./Dropdown.js";
 import { Input } from "./Input.js";
 import { ProgressBar } from "./ProgressBar.js";
+import { Kbd } from "./Kbd.js";
 import { ProgressCircle } from "./ProgressCircle.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Tooltip } from "./Tooltip.js";
@@ -71,7 +73,7 @@ export interface SidebarNavSection {
 export interface SidebarNavLabels {
 	/** Nombre de la navegación. @default "Principal" */
 	nav: string;
-	/** Placeholder y nombre del buscador. @default "Buscar" */
+	/** Placeholder y nombre del buscador, y texto de su botón con `onOpenSearch`. @default "Buscar" */
 	search: string;
 	/** Nombre del botón de salir. @default "Cerrar sesión" */
 	logout: string;
@@ -106,6 +108,13 @@ export interface SidebarNavProps {
 	/** Called with the text of the search field when it changes. The app decides which items it passes. */
 	onSearch?: (text: string) => void;
 	/** The items of the navigation, when it has a single list. */
+	/**
+	 * With it, the search field is a button that looks like a field and opens the search of the app, usually a
+	 * `CommandMenu`. It wins over `search`. In `slim` it is a magnifying glass. In the mobile menu, the menu closes first.
+	 */
+	onOpenSearch?: () => void;
+	/** The keys that open the search, shown in its button: «Ctrl K». Only text: the app registers the shortcut. */
+	searchShortcut?: string;
 	items?: SidebarNavItem[];
 	/** Grupos con título para `sections-dividers` y `sections-subheadings`. Sustituye a `items`. */
 	sections?: SidebarNavSection[];
@@ -243,13 +252,65 @@ function SlimUser({ user }: { user: AvatarLabelProps }) {
 }
 
 /** Navegación lateral de 296px de las apps de la suite: marca, búsqueda, secciones, ajustes y ficha del usuario. */
+/** The search of the menu, when it is the one of the app that opens. */
+function SearchButton({
+	label,
+	shortcut,
+	slim,
+	onOpen,
+}: {
+	label: string;
+	shortcut?: string;
+	slim?: boolean;
+	onOpen: () => void;
+}) {
+	const closeMenu = useContext(CloseMobileMenu);
+	const open = () => {
+		closeMenu?.();
+		onOpen();
+	};
+	if (slim)
+		return (
+			<Tooltip title={label} placement="right">
+				<button
+					type="button"
+					aria-label={label}
+					onClick={open}
+					className={cx(ITEM, LINK, SLIM_ITEM, "flex-none border-0 bg-transparent")}
+				>
+					<SearchLg size={24} />
+				</button>
+			</Tooltip>
+		);
+	return (
+		<button
+			type="button"
+			onClick={open}
+			className={cx(
+				controlClasses("md", false),
+				"w-full flex-none cursor-pointer border-0 text-left font-body text-md text-placeholder hover:bg-primary_hover focus-visible:outline-none",
+			)}
+		>
+			<SearchLg size={20} className="flex-none text-fg-quaternary" />
+			<span className="min-w-0 flex-1 truncate">{label}</span>
+			{shortcut ? (
+				<span aria-hidden="true" className="flex flex-none">
+					<Kbd variant="field">{shortcut}</Kbd>
+				</span>
+			) : null}
+		</button>
+	);
+}
+
 export function SidebarNav({
 	type = "simple",
 	brand,
 	mark,
-	search,
+	search: searchProp,
 	onSearch,
 	items = [],
+	onOpenSearch,
+	searchShortcut,
 	sections,
 	footerItems,
 	featured,
@@ -273,6 +334,7 @@ export function SidebarNav({
 		...labels,
 	};
 	const slim = type === "slim";
+	const search = searchProp && !onOpenSearch;
 	const tiered = slim || type === "dual-tier";
 	const sectioned = type === "sections-dividers" || type === "sections-subheadings";
 	const native = disclosure === "native" && !tiered;
@@ -418,9 +480,14 @@ export function SidebarNav({
 		/>
 	);
 	const tierOne = (
+	const searchButton = (narrow?: boolean) =>
+		onOpenSearch ? (
+			<SearchButton label={t.search} shortcut={searchShortcut} slim={narrow} onOpen={onOpenSearch} />
+		) : null;
 		<>
 			{brandBlock}
 			{search && !slim && (!behindButton || searching) ? searchField() : null}
+			{searchButton(slim)}
 			{/* What does not fit scrolls here; the margin leaves room for the focus ring */}
 			<div className="-m-1 min-h-24 overflow-y-auto p-1">{listOf()}</div>
 			<div className={cx("mt-auto flex flex-none flex-col gap-6", slim && "items-center gap-4")}>
@@ -495,6 +562,7 @@ export function SidebarNav({
 					barClassName="bg-primary shadow-[inset_0_-1px_0_var(--border-secondary)]"
 				>
 					{search && !slim ? searchField(true) : null}
+					{searchButton()}
 					<div>{listOf(true)}</div>
 					{footerItems || (featured && !slim) || account || user ? (
 						<div className="mt-auto flex flex-col gap-6">

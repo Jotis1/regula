@@ -519,3 +519,53 @@ describe("SidebarNav: disclosure", () => {
 		expect(render("native")).not.toContain("<details");
 	});
 });
+
+describe("SidebarNav: el buscador de la app", () => {
+	it("onOpenSearch: un botón con su atajo, en vez del campo, en todos los tipos", async () => {
+		for (const type of [
+			"simple",
+			"dual-tier",
+			"sections-dividers",
+			"sections-subheadings",
+			"slim",
+		] as const) {
+			const onOpenSearch = vi.fn();
+			const { unmount } = render(
+				<SidebarNav
+					type={type}
+					items={items}
+					search
+					onOpenSearch={onOpenSearch}
+					searchShortcut="Ctrl K"
+				/>,
+			);
+			expect(screen.queryByRole("searchbox"), type).toBeNull();
+			const buttons = screen.getAllByRole("button", { name: "Buscar" });
+			expect(buttons, type).toHaveLength(1);
+			await userEvent.click(buttons[0] as HTMLElement);
+			expect(onOpenSearch, type).toHaveBeenCalledOnce();
+			expect(screen.queryByText("Ctrl K") === null, type).toBe(type === "slim");
+			unmount();
+		}
+	});
+
+	it("en el menú del móvil, el menú se cierra antes de abrir el buscador", async () => {
+		const onOpenSearch = vi.fn(() =>
+			expect(screen.getByRole("button", { name: "Abrir menú" }).getAttribute("aria-expanded")).toBe(
+				"false",
+			),
+		);
+		render(<SidebarNav responsive items={items} onOpenSearch={onOpenSearch} />);
+		await userEvent.click(screen.getByRole("button", { name: "Abrir menú" }));
+		const menu = await screen.findByRole("dialog");
+		await userEvent.click(within(menu).getByRole("button", { name: "Buscar" }));
+		expect(onOpenSearch).toHaveBeenCalledOnce();
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+	});
+
+	it("axe en claro y oscuro", async () => {
+		await expectAccessibleInThemes(
+			<SidebarNav items={items} onOpenSearch={() => {}} searchShortcut="Ctrl K" />,
+		);
+	});
+});

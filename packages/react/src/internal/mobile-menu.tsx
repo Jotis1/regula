@@ -2,12 +2,16 @@
 
 // The menu of `HeaderNav` and `SidebarNav` on a narrow screen: one bar and one menu, so that both look the same.
 import { Menu01, XClose } from "@untitledui/icons";
-import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { createContext, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Button } from "../components/Button.js";
 import { useMessages } from "../components/RegulaMessages.js";
 import { cx } from "./cx.js";
 import { Layer } from "./layer.js";
 import { useControllable } from "./use-controllable.js";
+
+/** Closes the menu that is around, for a button that opens something else: its focus goes back first. */
+export const CloseMobileMenu = createContext<(() => void) | undefined>(undefined);
 
 /** What goes inside the menu: the search field, the rows and, at the bottom, the rest. */
 export const MOBILE_BODY = "flex min-h-full flex-col gap-6 bg-primary px-4 py-6 font-body";
@@ -120,6 +124,9 @@ export function MobileMenu({
 	const closeOnLink = (e: MouseEvent) => {
 		if ((e.target as Element).closest("a[href]")) setOpen(false);
 	};
+	const content = (
+		<CloseMobileMenu value={() => flushSync(() => setOpen(false))}>{children}</CloseMobileMenu>
+	);
 	const row = (cross: boolean) => (
 		<>
 			<div className="flex min-w-0 items-center gap-2 font-display text-lg font-bold text-primary">
@@ -151,7 +158,7 @@ export function MobileMenu({
 				// biome-ignore lint/a11y/noStaticElementInteractions: it only hears the links inside, which the keyboard also presses
 				// biome-ignore lint/a11y/useKeyWithClickEvents: it only hears the links inside, which the keyboard also presses
 				<div onClick={closeOnLink} className={cx("min-h-0 flex-1 overflow-y-auto", className)}>
-					<div className={MOBILE_BODY}>{children}</div>
+					<div className={MOBILE_BODY}>{content}</div>
 				</div>
 			) : null}
 			{inline ? null : (
@@ -173,7 +180,7 @@ export function MobileMenu({
 						</div>
 					</div>
 					<Scroller label={label} onClick={closeOnLink}>
-						{children}
+						{content}
 					</Scroller>
 				</Layer>
 			)}
