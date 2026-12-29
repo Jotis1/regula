@@ -126,6 +126,7 @@ test.describe("first screen", () => {
 	test("the sample stops with its button, and goes on with it", async ({ page }) => {
 		await page.clock.install();
 		await page.goto("/");
+		await expect(page.locator("astro-island:not([ssr])").filter({ has: stage(page) })).toBeAttached();
 		await page.getByRole("button", { name: "Pausar la muestra" }).click();
 		await expect(stage(page).locator("[data-active]")).toHaveCount(0);
 		const before = await stage(page).innerText();
