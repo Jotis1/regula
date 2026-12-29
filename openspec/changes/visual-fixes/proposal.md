@@ -1,4 +1,4 @@
-# Arreglos visuales y una pieza para los archivos
+# Arreglos visuales, una pieza para los archivos y el buscador del menú
 
 ## Why
 
@@ -10,6 +10,12 @@ Una revisión de las capturas de todos los componentes encontró fallos que llev
 
 - Enseña un archivo: su icono, su nombre y un dato como el peso. Con `href`, es un enlace.
 - Lo usan por dentro `Message`, `ActivityFeed`, `InlineCTA`, `Table` y `FileUpload`. Y también los ejemplos de `EventDetail`.
+
+**`SidebarNav` abre el buscador de la app**
+
+- `onOpenSearch`: el buscador del menú pasa a ser un botón con aspecto de campo, con la lupa y el texto a la izquierda y el atajo a la derecha. Abre lo que diga la app, normalmente `CommandMenu`.
+- `searchShortcut`: el atajo que se enseña. Sin él, no sale ninguno.
+- Dos apps de prueba se lo inventaron, cada una a su manera, y una acabó en un botón que parecía un campo con el texto centrado.
 
 **Fallos que se ven (15)**
 
@@ -43,11 +49,12 @@ Una revisión de las capturas de todos los componentes encontró fallos que llev
 
 ## Impact
 
-- `@jotis-me/react` sube a 0.27.0. No cambia ninguna prop. Un archivo sin icono propio se ve distinto: ahora lleva su recuadro.
+- `@jotis-me/react` sube a 0.27.0. No cambia ninguna prop que ya exista. Un archivo sin icono propio se ve distinto: ahora lleva su recuadro.
 - Cambian las capturas de unas 25 fichas. Se miran una a una, antes y después.
 
 ## Out of scope
 
+- Normas nuevas. Cómo enseña cada app la prioridad o dónde pone el tema lo decide quien la hace.
 - El contador de «Filtros», distinto en `FilterBar` y `FilterMenu`: puede venir así del diseño original.
 - El icono de alerta en los campos con error, que unos llevan y otros no, y las casillas en rojo de `FieldGroup`: es una decisión, no un fallo.
 - Otra revisión visual completa. Movimiento, ratón encima y móvil van en las pruebas de una persona antes de la beta.

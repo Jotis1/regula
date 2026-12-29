@@ -1,7 +1,8 @@
-## 1. FileAttachment
+## 1. Lo nuevo
 
-- [ ] 1.1 Componente con tests, ficha, ejemplo interactivo y capturas
-- [ ] 1.2 Usarlo en `Message`, `ActivityFeed`, `InlineCTA`, `Table`, `FileUpload` y los ejemplos de `EventDetail`
+- [ ] 1.1 `FileAttachment`, con tests, ficha, ejemplo interactivo y capturas
+- [ ] 1.2 `SidebarNav`: `onOpenSearch` y `searchShortcut`, en ancho, `slim` y móvil, con tests, ficha y capturas
+- [ ] 1.3 Usar `FileAttachment` en `Message`, `ActivityFeed`, `InlineCTA`, `Table`, `FileUpload` y los ejemplos de `EventDetail`
 
 ## 2. Fallos que se ven
 
@@ -52,5 +53,5 @@
 
 ## 5. Cierre
 
-- [ ] 5.1 Pruebas que miden en los tres navegadores (D6)
+- [ ] 5.1 Pruebas que miden en los tres navegadores (D7)
 - [ ] 5.2 Capturas de antes y después, vistas una a una, y changeset

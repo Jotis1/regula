@@ -38,3 +38,14 @@ En las vistas de semana y de día, el título de un evento SHALL ocupar las lín
 #### Scenario: Una hora y media en una columna estrecha
 - **WHEN** el título no cabe en una línea y el bloque tiene sitio debajo
 - **THEN** sigue en la línea siguiente
+
+### Requirement: El buscador del menú lateral abre el de la app
+`SidebarNav` SHALL admitir `onOpenSearch` y `searchShortcut`. Con `onOpenSearch`, el buscador SHALL ser un botón con aspecto de campo: lupa y texto a la izquierda, y el atajo a la derecha si se da. En `slim` SHALL ser una lupa con nombre. En el menú del móvil, pulsarlo SHALL cerrar el menú antes de abrir el buscador.
+
+#### Scenario: Pulsarlo
+- **WHEN** alguien pulsa el buscador de un menú con `onOpenSearch`
+- **THEN** la app recibe el aviso y puede abrir `CommandMenu`
+
+#### Scenario: Con un lector de pantalla
+- **WHEN** el foco llega al buscador
+- **THEN** oye un botón, y no un campo donde escribir

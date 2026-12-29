@@ -26,6 +26,12 @@ El negro es una decisión escrita y se queda. Se añade el borde gris que ya lle
 
 Ocupa las líneas que dé el alto del bloque, y la hora se queda debajo. El mes no cambia: ahí la celda crecería.
 
-## D6. Cómo se comprueba
+## D6. El buscador del menú, como botón
+
+Con `onOpenSearch` gana a `search`: hay un buscador, no dos. Va donde el de siempre, bajo la marca, también en el menú del móvil, que se cierra al pulsarlo para no quedarse encima. En `slim` es una lupa con su nombre en un `Tooltip`.
+
+Es un `button` y no un campo de solo lectura: un lector de pantalla tiene que oír que abre algo. El atajo lo registra la app, como en `CommandMenu`, y se enseña con `Kbd`.
+
+## D7. Cómo se comprueba
 
 Un arreglo de colocación lleva una prueba que mide en el navegador cuando un test de unidad no lo vería: punto de `ActivityFeed`, pie de `FilterPanel`, botones de `Modal`, avatares de `EmptyState` y fila señalada de los menús. Lo demás lo cubren las capturas aprobadas.
