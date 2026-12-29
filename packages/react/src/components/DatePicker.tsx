@@ -677,7 +677,7 @@ export function DatePicker({
 			<div
 				className={cx(
 					controlClasses("sm", bad),
-					withTime ? "w-38 pointer-coarse:w-42 max-sm:w-46" : "w-26 pointer-coarse:w-30",
+					withTime ? "w-38 pointer-coarse:w-42 max-sm:w-46" : "w-28 pointer-coarse:w-32",
 				)}
 			>
 				<DateInput
