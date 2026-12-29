@@ -1,0 +1,86 @@
+---
+layout: ../../layouts/ProseMdx.astro
+slug: form
+title: Formulario con cambios sin guardar
+description: "Crear o editar algo con varios campos: qué orden llevan, cuándo se avisa de un error y qué pasa al salir sin guardar."
+---
+
+import { MDX } from "../../components/mdx";
+
+export const components = MDX;
+
+Una receta es un punto de partida, no una norma. Cambia el orden si tu caso lo pide. Lo que sí se cumple son las [normas de composición](/standards/composition/).
+
+## A qué viene quien entra
+
+A dejar algo escrito y seguir con lo suyo. Quien edita suele cambiar un solo campo.
+
+## Qué se ve primero
+
+El primer campo que hay que rellenar. Qué se está editando se lee en el título.
+
+## Un orden de partida
+
+1. Lo imprescindible, en el orden en que la persona lo piensa.
+2. Lo opcional, después y dicho como opcional.
+3. Los botones: el principal dice lo que hace («Guardar gasto»), y «Cancelar» a su lado.
+
+Pocos campos caben en un [`Slideout`](/components/slideout/) o un [`Modal`](/components/modal/). Si son muchos, o si alguien puede querer volver con un enlace, usa una página.
+
+## Errores
+
+- **Al enviar, no mientras se escribe.** Después, cada campo se corrige en cuanto deja de estar mal.
+- **Junto al campo, y diciendo cómo se arregla.** Pásalo en `error`.
+- **El foco va al primer campo con error.** Todos los campos aceptan `ref`.
+- **Lo que falla al guardar** no borra lo escrito. Dilo en un [`Alert`](/components/alert/) encima de los botones, con la opción de repetir.
+
+## Salir sin guardar
+
+Pregunta solo si hay cambios. Un formulario tal como estaba se cierra sin más, también con Escape.
+
+1. Guarda los valores del principio y compáralos: eso es `dirty`.
+2. En un `Slideout` o un `Modal`, pasa por la pregunta en su `onClose`. Así vale para la X, para Escape y para «Cancelar».
+3. En una página, avisa también al cerrar la pestaña:
+
+```tsx
+useEffect(() => {
+	if (!dirty) return;
+	const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+	window.addEventListener("beforeunload", warn);
+	return () => window.removeEventListener("beforeunload", warn);
+}, [dirty]);
+```
+
+4. Los enlaces de la propia app no pasan por `beforeunload`: haz la misma pregunta antes de cambiar de página.
+
+La pregunta es un [`Modal`](/components/modal/) con dos salidas claras, «Seguir editando» y «Descartar cambios». Al guardar, los valores nuevos pasan a ser los del principio, y ya no se pregunta.
+
+```tsx
+const close = () => (dirty ? setAsking(true) : onClose());
+
+<Slideout title="Editar gasto" onClose={close} actions={actions}>
+	{fields}
+</Slideout>
+<Modal
+	open={asking}
+	title="¿Descartar los cambios?"
+	description="Lo que has escrito no se ha guardado."
+	onClose={() => setAsking(false)}
+	actions={
+		<>
+			<Button hierarchy="secondary" onClick={() => setAsking(false)}>Seguir editando</Button>
+			<Button destructive onClick={onClose}>Descartar cambios</Button>
+		</>
+	}
+/>
+```
+
+## Qué suele sobrar
+
+- Un campo que se puede calcular o recordar.
+- Una explicación debajo de cada campo.
+- El botón de guardar deshabilitado sin decir qué falta.
+
+## Con qué se hace
+
+[`Input`](/components/input/), [`NumberInput`](/components/number-input/) para importes y cantidades, [`Select`](/components/select/) o [`RadioGroup`](/components/radio-group/) para elegir uno, [`DatePicker`](/components/date-picker/) para fechas y [`FileUpload`](/components/file-upload/) para archivos. [`FieldGroup`](/components/field-group/) para juntar los que van unidos y [`ToastProvider`](/components/toast-provider/) para decir que se ha guardado.

@@ -72,6 +72,22 @@ export const recipes: NavGroup = {
 		},
 		{ label: "Precios", href: "/recipes/pricing/", keywords: "planes tarifas suscripcion" },
 		{ label: "Panel", href: "/recipes/dashboard/", keywords: "dashboard metricas resumen" },
+		{
+			label: "Lista de gestión",
+			href: "/recipes/management-list/",
+			keywords: "tabla crud filtros paginar ordenar",
+		},
+		{
+			label: "Formulario",
+			href: "/recipes/form/",
+			keywords: "cambios sin guardar editar crear errores validar",
+		},
+		{ label: "Tablero", href: "/recipes/board/", keywords: "kanban columnas arrastrar tarjetas" },
+		{
+			label: "Panel del directo",
+			href: "/recipes/live-panel/",
+			keywords: "obs overlay streaming chat moderar",
+		},
 	],
 };
 const countOf = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
