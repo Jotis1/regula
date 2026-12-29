@@ -3,7 +3,7 @@
 // source of the published packages and every text file. What cannot be seen from here is checked in review.
 // Usage: bun run scripts/check-dev.ts   (exits 1 and lists every problem with its file and rule)
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import type { Workflow } from "./check-ci";
 
 type Json = Record<string, unknown>;
@@ -771,18 +771,48 @@ export function exceptionProblems(repo: Repo, today: string): string[] {
 
 /** The examples of a rule done wrong, which break it on purpose. */
 const WRONG_ON_PURPOSE = /^apps\/docs\/src\/components\/standards\/visuals\//;
+/** Tests: they write what the code must not do. */
+const TESTS = /(?:^|\/)(?:test|tests|e2e)\/|\.(?:test|spec)\.[cm]?tsx?$/;
+
+/**
+ * The lines of a file where a rule does not apply, each with its reason next to it: `regula-ignore TYP-003: why` covers
+ * the next line and `regula-ignore-all TYP-003: why`, the whole file. Without a reason it covers nothing.
+ */
+export function ignoredLines(file: SourceFile): {
+	covers: (rule: string, line: number) => boolean;
+	problems: string[];
+} {
+	const problems: string[] = [];
+	const covered = new Set<string>();
+	file.text.split("\n").forEach((line, i) => {
+		const m = /\bregula-ignore(-all)?\s+([A-Z]{3}-\d{3})(.*)$/.exec(line);
+		if (!m) return;
+		const why = /^:\s*(.*)$/.exec((m[3] as string).replace(/\*\/\}?\s*$|-->\s*$/, ""))?.[1]?.trim();
+		if (!why)
+			problems.push(
+				`${file.path}:${i + 1} (${m[2]}): \`regula-ignore\` needs a reason after the colon`,
+			);
+		else covered.add(m[1] ? `${m[2]}` : `${m[2]}:${i + 1}`);
+	});
+	return { covers: (rule, line) => covered.has(rule) || covered.has(`${rule}:${line - 1}`), problems };
+}
+
 const HAND_SIZE = /\btext-\[\d[\d.]*(?:px|rem)\]/;
 const HAND_COLOR =
 	/\b(?:bg|text|border|ring|fill|stroke|from|via|to|outline|decoration)-\[#[0-9a-fA-F]{3,8}\]/;
 const LINE_ICONS = /import\s*\{([^}]*)\}\s*from\s*"@untitledui\/icons"/g;
 
 /**
- * In the web, a text size or a colour written by hand (TYP-003, COL-001); in the web and in the package, a line icon
- * above 24 px (ICN-002). Only what a search can see: the rest of the design rules are checked in review.
+ * In the web and in the package, a text size written by hand (TYP-003) and a line icon above 24 px (ICN-002); in the web,
+ * a colour written by hand (COL-001), which in the package is the job of its own `check:colors`. Only what a search can
+ * see: the rest of the design rules are checked in review.
  */
 export function designProblems(file: SourceFile): string[] {
-	const web = file.path.startsWith("apps/docs/src/");
-	if ((!web && !file.path.startsWith("packages/react/src/")) || WRONG_ON_PURPOSE.test(file.path)) return [];
+	if (!/^(?:apps\/docs|packages\/react)\/src\//.test(file.path) || WRONG_ON_PURPOSE.test(file.path))
+		return [];
+	const web = file.path.startsWith("apps/");
+	const { covers } = ignoredLines(file);
+	const out: string[] = [];
 	const icons = [...file.text.matchAll(LINE_ICONS)].flatMap((m) =>
 		(m[1] ?? "").split(",").map(
 			(n) =>
@@ -795,10 +825,9 @@ export function designProblems(file: SourceFile): string[] {
 	const big = icons.length
 		? new RegExp(`<(${icons.filter(Boolean).join("|")})\\b[^>]*\\bsize=\\{(\\d+)\\}`, "g")
 		: null;
-	const out: string[] = [];
 	file.text.split("\n").forEach((line, i) => {
 		const where = `${file.path}:${i + 1}`;
-		if (web && HAND_SIZE.test(line))
+		if (HAND_SIZE.test(line) && !covers("TYP-003", i + 1))
 			out.push(`${where} (TYP-003): a text size written by hand; use a step of the scale`);
 		if (web && HAND_COLOR.test(line))
 			out.push(`${where} (COL-001): a colour written by hand; use a semantic token`);
@@ -809,6 +838,118 @@ export function designProblems(file: SourceFile): string[] {
 				);
 	});
 	return out;
+}
+
+/** `Math.random` turned into text, or in the line of an id, a key or a secret. */
+const RANDOM_ID =
+	/Math\.random\(\)\s*\.toString\(|\b(?:\w+(?:Id|Key|Token|Secret|Password|Uuid|Nonce)|id|key|token|secret|password|uuid|nonce)\b\s*[:=][^=].*Math\.random/;
+/** A format without its locale. `Intl.DateTimeFormat().resolvedOptions()` only reads the time zone. */
+const NO_LOCALE =
+	/\.toLocale(?:Date|Time)?String\(\s*(?:undefined\b|\))|\bIntl\.(?:\w+Format|PluralRules)\(\s*(?:undefined\b|\)(?!\.resolvedOptions))/;
+/** A number turned into text with its decimal comma put by hand. */
+const HAND_COMMA = /(?:toFixed\([^)]*\)|String\([^()]*\))\.replace\("\."\s*,\s*","\)/;
+const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u;
+/** Dots of a secret, or a text that is only asterisks. */
+const HAND_DOTS = /•{2,}|(["'`>])\*{3,}(?=["'`<])/;
+
+/** Rules of code and text that a search can see in any source: formats, random ids, emojis and secrets by hand. */
+export function sourceProblems(file: SourceFile): string[] {
+	// `reference/` is a frozen copy
+	if (/^reference\//.test(file.path) || TESTS.test(file.path) || WRONG_ON_PURPOSE.test(file.path))
+		return [];
+	const { covers, problems: out } = ignoredLines(file);
+	const rules: [string, RegExp, string][] = [
+		["LOC-002", NO_LOCALE, "a format without its locale; write it (`es-ES`)"],
+		["LOC-002", HAND_COMMA, "a decimal comma put by hand; use `Intl.NumberFormat`"],
+		["SEC-014", RANDOM_ID, "`Math.random` in an identifier or a key; use `crypto.randomUUID`"],
+		["CNT-007", EMOJI, "an emoji; use an icon or a word"],
+		["CMP-017", HAND_DOTS, 'a secret with its dots typed by hand; use `Input` with `type="password"`'],
+	];
+	file.text.split("\n").forEach((line, i) => {
+		for (const [rule, pattern, what] of rules)
+			if (pattern.test(line) && !covers(rule, i + 1))
+				out.push(`${file.path}:${i + 1} (${rule}): ${what}`);
+	});
+	return out;
+}
+
+/** A feature that imports from another one (STR-005), with a relative path or with the `@/` or `~/` alias. */
+export function featureProblems(file: SourceFile): string[] {
+	const own = /^(.*\/src\/)features\/([^/]+)\//.exec(file.path);
+	if (!own) return [];
+	const [, src, feature] = own as unknown as [string, string, string];
+	const out: string[] = [];
+	for (const m of file.text.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g)) {
+		const target = m[1] as string;
+		const path = target.startsWith(".")
+			? posix.join(posix.dirname(file.path), target)
+			: target.replace(/^[@~]\//, src);
+		const other =
+			path.startsWith(`${src}features/`) && path.slice(`${src}features/`.length).split("/")[0];
+		if (other && other !== feature) {
+			const line = file.text.slice(0, m.index).split("\n").length;
+			out.push(
+				`${file.path}:${line} (STR-005): ${feature} imports from ${other}; move what they share out of features/`,
+			);
+		}
+	}
+	return out;
+}
+
+/** Endings that only Spanish has, and the words of a web page that do not carry one. */
+const SPANISH = new RegExp(
+	`^(?:\\p{L}+(?:cion|ciones|idad|idades|miento|mientos)|${[
+		"acceso acerca aplicaciones ajustes archivos aviso avisos ayuda buscar busqueda calendario carrito",
+		"cita citas clientes colores compra compras contacto crear cuenta directo documentos editar ejemplo ejemplos empleo",
+		"empresa entrada entradas entrar equipo estado eventos factura facturas galeria gasto gastos guia guias historial",
+		"iconos imagenes ingresos inicio interactivo interactivos mensajes noticias normas nosotros nueva nuevo pagina",
+		"paginas pago pagos pedido pedidos perfil politica precio precios preguntas privado producto productos proyectos",
+		"prueba pruebas recetas registro reserva reservas salir servicio servicios sobre tarea tareas terminos tienda",
+		"usuario usuarios ventas",
+	]
+		.join(" ")
+		.replaceAll(" ", "|")})$|[áéíóúñü]`,
+	"iu",
+);
+
+/** The routes of the web apps in Spanish (LNG-004): Astro pages and the folders of the Next App Router. */
+export function routeProblems(files: string[]): string[] {
+	return files.flatMap((path) => {
+		const m = /^(?:apps|examples)\/[^/]+\/(?:src\/)?(pages|app)\/(.+)$/.exec(path);
+		if (!m) return [];
+		const parts = (m[2] as string).split("/");
+		const file = parts.pop() as string;
+		if (m[1] === "app" && !/^(?:page|route)\.[jt]sx?$/.test(file)) return [];
+		if (m[1] === "pages") parts.push(file.replace(/\..*$/, ""));
+		return (
+			parts
+				// Not a part of the URL that someone wrote: `[slug]`, `(group)`, `_private`
+				.filter((part) => /^[^[(_@]/.test(part) && part.split("-").some((word) => SPANISH.test(word)))
+				.map((part) => `${path} (LNG-004): the route \`${part}\` is in Spanish; name it in English`)
+		);
+	});
+}
+
+/** A library of icons that is not Untitled UI (ICN-001). */
+export function iconLibraryProblems(repo: Pick<Repo, "workspaces" | "rootPkg">): string[] {
+	const all = [{ dir: "", pkg: repo.rootPkg }, ...repo.workspaces];
+	return all.flatMap(({ dir, pkg }) =>
+		Object.keys({
+			...pkg.dependencies,
+			...pkg.devDependencies,
+			...pkg.peerDependencies,
+			...pkg.optionalDependencies,
+		})
+			.filter(
+				(name) =>
+					/icon|lucide|fortawesome|feather|phosphor/i.test(name) &&
+					!/^@(?:untitledui|jotis-me)\//.test(name),
+			)
+			.map(
+				(name) =>
+					`${dir ? `${dir}/` : ""}package.json (ICN-001): ${name} is another library of icons; use @untitledui/icons`,
+			),
+	);
 }
 
 export function devProblems(repo: Repo, today = new Date().toISOString().slice(0, 10)): string[] {
@@ -825,6 +966,10 @@ export function devProblems(repo: Repo, today = new Date().toISOString().slice(0
 		...typographyProblems(repo),
 		...changesetProblems(repo),
 		...repo.sources.flatMap(designProblems),
+		...repo.sources.flatMap(sourceProblems),
+		...repo.sources.flatMap(featureProblems),
+		...routeProblems(repo.files),
+		...iconLibraryProblems(repo),
 	];
 }
 

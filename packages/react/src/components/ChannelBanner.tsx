@@ -1,3 +1,4 @@
+// regula-ignore-all TYP-003: a canvas of 1200x480 that is scaled whole
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { keyText, stableKeys, streamGrid, TABULAR } from "../internal/stream.js";

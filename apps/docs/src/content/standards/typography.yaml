@@ -63,7 +63,7 @@ rules:
           Cada estilo trae el interlineado que le toca, y los grandes, el interletrado un 2 % más cerrado. Un tamaño a
           mano se salta los dos y deja la pantalla con once tamaños parecidos.
       exceptions:
-          - where: Un dibujo o un lienzo de tamaño fijo, y las iniciales de un avatar
+          - where: Un dibujo o un lienzo de tamaño fijo, como una escena de un directo o el contador de un avatar
             why: Su texto es parte del dibujo y mide lo que mida él. El motivo se escribe junto al código.
       examples:
           good:
@@ -78,7 +78,7 @@ rules:
                     <p className="text-[13px] text-secondary">Se guarda solo.</p>
       verification:
           kind: review
-          review: Que lo nuevo no lleve tamaños de letra escritos a mano.
+          review: Que cada texto use el estilo de su papel. Que no haya tamaños escritos a mano lo comprueba «Normas de desarrollo», en la web y en el paquete.
 
     - id: TYP-004
       title: Un párrafo mide 720 px como mucho

@@ -61,7 +61,7 @@ rules:
                 visual: foreign-formats
       verification:
           kind: review
-          review: Que ninguna cifra, fecha o moneda nueva se formatee a mano o sin configuración regional.
+          review: Que ninguna cifra, fecha o moneda nueva se formatee a mano. Un formato sin configuración regional lo encuentra «Normas de desarrollo».
 
     - id: LOC-003
       title: Los textos de la interfaz viven en catálogos

@@ -122,7 +122,7 @@ rules:
                 code: /visual/button/?tema=oscuro
       verification:
           kind: review
-          review: Que ninguna ruta ni parámetro nuevos de la web estén en español.
+          review: Que ningún parámetro nuevo esté en español. Las palabras más comunes en los nombres de las páginas las comprueba «Normas de desarrollo».
 
     - id: LNG-005
       title: Ni punto medio ni rayas, el guión simple

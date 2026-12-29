@@ -29,7 +29,7 @@ rules:
                 visual: other-stroke
       verification:
           kind: review
-          review: Que los iconos nuevos se importen de los paquetes de Untitled UI, y que uno propio no se distinga al ponerlo junto a tres del set.
+          review: Que un icono propio no se distinga al ponerlo junto a tres del set. Que no haya otra librería de iconos lo comprueba «Normas de desarrollo».
 
     - id: ICN-002
       title: El tamaño del icono sale del texto que acompaña, y no pasa de 24 px

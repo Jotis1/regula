@@ -281,6 +281,7 @@ export function CreditCard({
 					</div>
 					<span className="text-md font-medium tracking-[0.06em] whitespace-nowrap tabular-nums">
 						{/* Beside the vertical band there is no room for the sixteen figures and the network */}
+						{/* regula-ignore CMP-017: the number of a drawn card, not a secret to copy */}
 						{t.strip === "left" ? "••" : "•••• •••• ••••"} {last}
 					</span>
 				</div>

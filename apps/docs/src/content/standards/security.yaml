@@ -389,7 +389,8 @@ rules:
           kind: review
           review: >-
               Que ningún secreto se lee desde el cliente, que los valores aleatorios de seguridad usan la Web Crypto API
-              y que la app no guarda contraseñas propias.
+              y que la app no guarda contraseñas propias. Un `Math.random` en un identificador o en una clave lo encuentra
+              «Normas de desarrollo».
 
     - id: SEC-015
       title: La entrada se valida y no se pinta HTML ajeno (A05)

@@ -339,7 +339,7 @@ rules:
                 visual: secret-typed-dots
       verification:
           kind: review
-          review: Buscar «••» y «***» en el código, y comprobar que cada secreto va en un `Input` con `type="password"`.
+          review: Que cada secreto vaya en un `Input` con `type="password"`. Los puntos o asteriscos escritos a mano los encuentra «Normas de desarrollo».
 
 retired:
     - { id: CMP-011, replacedBy: CMP-010, version: 0.24.0 }
