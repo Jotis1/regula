@@ -41,7 +41,7 @@ export interface FilterBarProps {
 	 * @default "Buscar"
 	 */
 	searchPlaceholder?: string;
-	/** Abre los filtros avanzados, en un `Slideout` (no en un modal). Sin él no hay botón Filtros. */
+	/** Abre los filtros que no caben en un `FilterMenu`, con `FilterPanel` en un `Slideout`. Sin él no hay botón Filtros. */
 	onOpenFilters?: () => void;
 	/** Filtros aplicados: se ven siempre, como `Tag` con su X. El botón Filtros muestra cuántos hay. */
 	activeFilters?: ({ label: string } | string)[];
@@ -49,7 +49,7 @@ export interface FilterBarProps {
 	onRemoveFilter?: (index: number) => void;
 	/** "Limpiar todo", junto a los filtros aplicados. Sin él no hay botón. */
 	onClear?: () => void;
-	/** Controles extra antes del botón Filtros, como un `DatePicker`. */
+	/** Controles extra tras el buscador, como un `FilterMenu` o un `DatePicker`. */
 	extra?: ReactNode;
 	/** Textos que trae el componente, para sustituirlos. */
 	labels?: Partial<FilterBarLabels>;
@@ -306,6 +306,8 @@ function TypedFilterBar({
 	const set = (i: number, patch: Partial<FilterCondition>) =>
 		onConditionsChange?.(conditions.map((c, k) => (k === i ? { ...c, ...patch } : c)));
 
+	// Only the search and the filters: they share the row in a phone too
+	const oneRow = type === "simple" && !dates;
 	let left: ReactNode = null;
 	let right: ReactNode = null;
 	if (type === "simple") {
@@ -484,10 +486,22 @@ function TypedFilterBar({
 		<div className={cx("@container flex flex-col gap-3 font-body", className)}>
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				{left ? (
-					<div className="flex min-w-0 flex-wrap items-end gap-3 @max-md:w-full">{left}</div>
+					<div
+						className={cx(
+							"flex min-w-0 flex-wrap items-end gap-3",
+							oneRow ? "@max-md:flex-1" : "@max-md:w-full",
+						)}
+					>
+						{left}
+					</div>
 				) : null}
 				{right ? (
-					<div className="ml-auto flex flex-wrap items-center gap-3 self-end @max-md:ml-0 @max-md:w-full">
+					<div
+						className={cx(
+							"ml-auto flex flex-wrap items-center gap-3 self-end @max-md:ml-0",
+							!oneRow && "@max-md:w-full",
+						)}
+					>
 						{right}
 					</div>
 				) : null}
