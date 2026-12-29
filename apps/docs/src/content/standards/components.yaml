@@ -171,7 +171,7 @@ rules:
       level: should
       appliesTo: all
       statement: >-
-          `Modal` para una decisión o una tarea corta, con su ancho y su velo, que ya trae puestos. Otro ancho necesita un
+          `Modal` para una decisión o una tarea corta, como añadir o editar algo con pocos campos, con su ancho y su velo, que ya trae puestos. Otro ancho necesita un
           motivo, como una tabla dentro. Para contenido largo sin perder de vista la página, `Slideout`. Para lo demás, una
           página o el propio sitio.
       rationale: >-
