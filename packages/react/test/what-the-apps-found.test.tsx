@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+	AppIcon,
 	Button,
 	CalendarView,
 	ChatBox,
@@ -19,6 +20,7 @@ import {
 	TagInput,
 	TreeView,
 } from "../src/index.js";
+import { MarkerOverlay } from "../src/internal/chart-marker.js";
 
 afterEach(() => vi.useRealTimers());
 
@@ -279,4 +281,69 @@ describe("what the second round found", () => {
 		expect(onKeep).toHaveBeenCalledOnce();
 		expect(onClose).not.toHaveBeenCalled();
 	});
+});
+
+describe("a chat where somebody chooses a message", () => {
+	const messages = (from: number, to: number) =>
+		Array.from({ length: to - from }, (_, i) => ({ id: from + i, user: `u${from + i}`, text: "Hola" }));
+	const names = () => screen.getAllByRole("button").map((b) => b.querySelector("bdi")?.textContent);
+	const chat = (list: ReturnType<typeof messages>) => <ChatBox onSelect={() => {}} messages={list} />;
+
+	it("waits with the mouse over it, says so, and goes on when it leaves", () => {
+		const { rerender } = render(chat(messages(0, 4)));
+		const box = screen.getAllByRole("button")[0]?.parentElement?.parentElement as HTMLElement;
+		fireEvent.pointerEnter(box, { pointerType: "mouse" });
+		expect(screen.queryByText("Chat en pausa")).toBeNull();
+		// Two old ones that the app no longer keeps, and one of the others that was deleted
+		rerender(chat(messages(2, 8).filter((m) => m.id !== 3)));
+		expect(names()).toEqual(["u0", "u1", "u2"]);
+		expect(screen.getByText("Chat en pausa")).toBeTruthy();
+		fireEvent.pointerLeave(box, { pointerType: "mouse" });
+		expect(names()).toEqual(["u2", "u4", "u5", "u6", "u7"]);
+		expect(screen.queryByText("Chat en pausa")).toBeNull();
+	});
+
+	it("does not stop with a finger", () => {
+		const { rerender } = render(chat(messages(0, 2)));
+		const box = screen.getAllByRole("button")[0]?.parentElement?.parentElement as HTMLElement;
+		fireEvent.pointerEnter(box, { pointerType: "touch" });
+		rerender(chat(messages(1, 4)));
+		expect(names()).toEqual(["u1", "u2", "u3"]);
+	});
+});
+
+it("AppIcon without a name is an ornament", () => {
+	const { container } = render(<AppIcon label="" {...{ app: "regula" }} />);
+	const svg = container.querySelector("svg");
+	expect(svg?.getAttribute("aria-hidden")).toBe("true");
+	expect(svg?.hasAttribute("role")).toBe(false);
+});
+
+it("a field with autoFocus has the focus when its Modal opens", () => {
+	render(
+		<Modal open title="Gasto" onClose={() => {}}>
+			<Input label="Concepto" autoFocus />
+		</Modal>,
+	);
+	expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Concepto" }));
+});
+
+it("the bubble of a marker near the top goes under its point", () => {
+	const bubble = (y: number) => {
+		const { container } = render(
+			<MarkerOverlay
+				at={{ index: 0 }}
+				x={50}
+				y={y}
+				width={100}
+				height={200}
+				value="395"
+				label="Pico"
+			/>,
+		);
+		return (container.firstElementChild as HTMLElement).style;
+	};
+	expect(bubble(10).top).toContain("+ 14px");
+	expect(bubble(10).transform).not.toContain("-100%)");
+	expect(bubble(120).top).toContain("- 14px");
 });
