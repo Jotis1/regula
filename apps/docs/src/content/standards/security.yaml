@@ -261,7 +261,7 @@ rules:
           check: Normas de desarrollo
 
     - id: SEC-011
-      title: A01 Control de acceso
+      title: El servidor comprueba los permisos en cada petición (A01)
       level: must
       appliesTo: app
       statement: >-
@@ -298,7 +298,7 @@ rules:
               la cuenta y que ninguna URL del usuario llega a un `fetch` del servidor sin lista de destinos.
 
     - id: SEC-012
-      title: A02 Configuración insegura
+      title: Cada respuesta lleva CSP y cabeceras de seguridad (A02)
       level: must
       appliesTo: app
       statement: >-
@@ -336,7 +336,7 @@ rules:
           check: apps/docs/test/security-headers.test.ts
 
     - id: SEC-013
-      title: A03 Cadena de suministro
+      title: Las dependencias salen solo del registro de npm (A03)
       level: must
       appliesTo: all
       statement: >-
@@ -363,7 +363,7 @@ rules:
           check: Procedencia de las dependencias
 
     - id: SEC-014
-      title: A04 Criptografía
+      title: Ningún secreto llega al navegador (A04)
       level: must
       appliesTo: app
       statement: >-
@@ -392,7 +392,7 @@ rules:
               y que la app no guarda contraseñas propias.
 
     - id: SEC-015
-      title: A05 Inyección
+      title: La entrada se valida y no se pinta HTML ajeno (A05)
       level: must
       appliesTo: all
       statement: >-
@@ -419,7 +419,7 @@ rules:
           check: noDangerouslySetInnerHtml
 
     - id: SEC-016
-      title: A06 Diseño inseguro
+      title: Antes de abrir datos o endpoints se piensa en el abuso (A06)
       level: must
       appliesTo: all
       statement: >-
@@ -449,7 +449,7 @@ rules:
               «Seguridad», y que cada endpoint público tiene límite de peticiones.
 
     - id: SEC-017
-      title: A07 Autenticación
+      title: La sesión la lleva un proveedor probado (A07)
       level: must
       appliesTo: app
       statement: >-
@@ -476,7 +476,7 @@ rules:
               que el inicio de sesión limita los intentos.
 
     - id: SEC-018
-      title: A08 Integridad
+      title: Un webhook verifica su firma (A08)
       level: must
       appliesTo: all
       statement: >-
@@ -500,7 +500,7 @@ rules:
           review: Que cada webhook verifica su firma antes de leer lo que trae.
 
     - id: SEC-019
-      title: A09 Registro y alertas
+      title: Los errores se registran sin datos personales y avisan (A09)
       level: must
       appliesTo: app
       statement: >-
@@ -527,7 +527,7 @@ rules:
               Vercel o del proveedor) ante un pico.
 
     - id: SEC-020
-      title: A10 Condiciones excepcionales
+      title: Ante un error, el servidor deniega (A10)
       level: must
       appliesTo: app
       statement: >-

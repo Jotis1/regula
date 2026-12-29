@@ -121,7 +121,7 @@ rules:
           review: Que `border-brand` solo salga en el foco, en lo elegido o donde se suelta algo, y que las tarjetas no lleven el borde de un control.
 
     - id: COL-006
-      title: Un estado usa sus tres capas
+      title: Un estado usa un tono para el fondo, otro para el relleno y otro para el texto
       level: must
       appliesTo: all
       statement: >-

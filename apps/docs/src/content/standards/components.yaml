@@ -102,7 +102,7 @@ rules:
           review: "Ver cada lista sin datos, con una búsqueda sin resultados y con la petición fallida."
 
     - id: CMP-006
-      title: "La carga se elige por lo que se sabe de ella"
+      title: "Al cargar, Skeleton si se conoce la forma, Spinner si es corto y ProgressBar si se mide"
       level: must
       appliesTo: all
       statement: >-
@@ -121,7 +121,7 @@ rules:
           review: "Por cada espera nueva, preguntar si se conoce su forma y si se puede medir."
 
     - id: CMP-007
-      title: "Cada aviso, en su sitio"
+      title: "El resultado de una acción va en Notification, lo que hay que leer en Alert y lo de toda la app en Banner"
       level: must
       appliesTo: all
       statement: >-
@@ -148,7 +148,7 @@ rules:
           review: "Que los resultados salgan en `Notification` abajo a la derecha y que nada imprescindible se cierre solo."
 
     - id: CMP-008
-      title: "Cada elección, con su control"
+      title: "Una opción se elige con RadioGroup o Select, varias con Checkbox y un ajuste inmediato con Toggle"
       level: should
       appliesTo: all
       statement: >-

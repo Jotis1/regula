@@ -1215,7 +1215,7 @@ El área de agentes SHALL fijar, con nivel DEBE, una norma `AGT-014`: en un camb
 - **THEN** el agente puede hacerlo sin propuesta
 
 ### Requirement: Movimiento dentro de los componentes
-`STA-003` SHALL permitir que un componente se anime al usarlo o cuando cambian sus datos, con tres condiciones: no retrasa la acción ni aparta del puntero lo que se pulsa; responde a una acción o a un dato nuevo, sin bucles salvo los que indican una carga; y dura 300 ms como mucho y se puede interrumpir. Con movimiento reducido manda `ACC-006`: el cambio es inmediato o un fundido corto, sin desplazar ni escalar nada. Los cambios de color, entre 100 y 150 ms, SHALL estar en la referencia del área.
+`STA-003` SHALL permitir que un componente se anime al usarlo o cuando cambian sus datos, con tres condiciones: no retrasa la acción ni aparta del puntero lo que se pulsa; responde a una acción o a un dato nuevo, sin bucles salvo los que indican una carga; y dura 300 ms como mucho y se puede interrumpir. Con movimiento reducido manda `ACC-006`: un cambio inmediato o un fundido corto, sin mover ni escalar nada. Los cambios de color, entre 100 y 150 ms, SHALL estar en la referencia del área.
 
 #### Scenario: Ocultar una serie de una gráfica
 - **WHEN** al ocultar una serie las demás barras crecen hasta la escala nueva en 260 ms
