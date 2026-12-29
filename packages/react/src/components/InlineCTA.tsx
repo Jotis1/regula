@@ -1,4 +1,4 @@
-import { CheckCircle, File04, Mail01 } from "@untitledui/icons";
+import { CheckCircle, Mail01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
@@ -6,6 +6,7 @@ import { InlineCTAEmail } from "../internal/inline-cta-email.js";
 import { PHOTO_FILL } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
+import { FileAttachment } from "./FileAttachment.js";
 
 /** Los siete tipos del Figma (`Inline CTA`, `1255:131915`). */
 export type InlineCTAType =
@@ -307,15 +308,7 @@ function TypedInlineCTA({
 						"flex items-center gap-3 @max-md:flex-col @max-md:items-stretch",
 					)}
 				>
-					<div className="flex min-w-0 flex-1 items-center gap-3">
-						<span className="flex size-10 flex-none items-center justify-center [&_svg]:size-10">
-							{file.icon ?? <File04 size={24} />}
-						</span>
-						<span className="flex min-w-0 flex-col text-sm">
-							<span className="truncate font-medium text-secondary">{file.name}</span>
-							{file.size ? <span className="text-tertiary">{file.size}</span> : null}
-						</span>
-					</div>
+					<FileAttachment name={file.name} detail={file.size} icon={file.icon} className="flex-1" />
 					{buttons}
 				</div>
 			</>

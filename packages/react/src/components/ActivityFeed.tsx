@@ -1,9 +1,9 @@
-import { File04 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { initialsOf } from "../internal/initials.js";
 import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
+import { FileAttachment } from "./FileAttachment.js";
 import { Tag } from "./Tag.js";
 
 /** Lo que va bajo el texto de un elemento: etiquetas, un archivo o un texto citado. */
@@ -95,17 +95,7 @@ function Supporting({ item }: { item: ActivitySupporting }) {
 		);
 	}
 	if (item.type === "file") {
-		return (
-			<div className="flex items-start gap-3">
-				<span className="flex size-10 shrink-0 items-center justify-center text-fg-quaternary">
-					{item.icon ?? <File04 size={24} />}
-				</span>
-				<div className="flex min-w-0 flex-col text-sm">
-					<span className="font-medium text-secondary">{item.name}</span>
-					{item.size ? <span className="text-tertiary">{item.size}</span> : null}
-				</div>
-			</div>
-		);
+		return <FileAttachment name={item.name} detail={item.size} icon={item.icon} />;
 	}
 	return (
 		<div className="rounded-lg border border-secondary bg-primary_alt p-3 text-sm text-secondary">

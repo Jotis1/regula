@@ -1,6 +1,6 @@
 {
 	"Accordion": 12288,
-	"ActivityFeed": 21504,
+	"ActivityFeed": 24064,
 	"ActivityGauge": 20480,
 	"Alert": 18944,
 	"AnimatedNumber": 7168,
@@ -57,6 +57,7 @@
 	"EventDetail": 36864,
 	"FeaturedIcon": 11776,
 	"FieldGroup": 11264,
+	"FileAttachment": 12800,
 	"FileUpload": 22016,
 	"FilterBar": 94720,
 	"FilterMenu": 99840,

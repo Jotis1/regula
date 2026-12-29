@@ -246,6 +246,7 @@ export {
 	type FeaturedIconVariant,
 } from "./components/FeaturedIcon.js";
 export { FieldGroup, type FieldGroupProps } from "./components/FieldGroup.js";
+export { FileAttachment, type FileAttachmentProps } from "./components/FileAttachment.js";
 export {
 	FileUpload,
 	type FileUploadLabels,
