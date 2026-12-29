@@ -6,9 +6,9 @@ export interface FieldGroupProps {
 	label: ReactNode;
 	/** The fields or the checkboxes. The group puts the space between them. */
 	children: ReactNode;
-	/** Hint of the group. An `error` with text takes its place. */
+	/** Hint of the group, between its title and its fields. */
 	hint?: ReactNode;
-	/** Error of the group as a whole, or `true` to mark it without a text. */
+	/** Error of the group as a whole, under its fields, or `true` to mark it without a text. */
 	error?: string | boolean;
 	/** Adds the asterisk after the title. */
 	required?: boolean;
@@ -35,11 +35,12 @@ export function FieldGroup({
 	className,
 }: FieldGroupProps) {
 	const id = useId();
-	const message = typeof error === "string" && error ? error : hint;
+	const message = typeof error === "string" ? error : "";
+	const described = [hint && `${id}-hint`, message && `${id}-error`].filter(Boolean).join(" ");
 	return (
 		<fieldset
 			disabled={disabled}
-			aria-describedby={message ? id : undefined}
+			aria-describedby={described || undefined}
 			className={cx(
 				"m-0 min-w-0 border-0 p-0 font-body",
 				appearance === "card" &&
@@ -49,7 +50,12 @@ export function FieldGroup({
 			)}
 		>
 			{/* Floated, the legend takes its place inside the padding instead of on the border */}
-			<legend className="float-left mb-3 w-full p-0 text-sm font-semibold text-secondary">
+			<legend
+				className={cx(
+					"float-left w-full p-0 text-sm font-semibold text-secondary",
+					hint ? "mb-1" : "mb-3",
+				)}
+			>
 				{label}
 				{required ? (
 					<span
@@ -60,6 +66,17 @@ export function FieldGroup({
 					</span>
 				) : null}
 			</legend>
+			{hint ? (
+				<p
+					id={`${id}-hint`}
+					className={cx(
+						"clear-both m-0 mb-3 text-sm",
+						error === true ? "text-error-primary" : "text-tertiary",
+					)}
+				>
+					{hint}
+				</p>
+			) : null}
 			<div
 				className={cx(
 					"clear-both flex min-w-0 flex-col gap-3",
@@ -70,7 +87,7 @@ export function FieldGroup({
 				{children}
 			</div>
 			{message ? (
-				<p id={id} className={cx("m-0 mt-3 text-sm", error ? "text-error-primary" : "text-tertiary")}>
+				<p id={`${id}-error`} className="m-0 mt-3 text-sm text-error-primary">
 					{message}
 				</p>
 			) : null}
