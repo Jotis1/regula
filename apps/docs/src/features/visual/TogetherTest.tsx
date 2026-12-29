@@ -4,12 +4,14 @@ import {
 	Button,
 	ButtonGroup,
 	ChatBox,
+	CommandMenu,
 	FilterBar,
 	MetricCard,
 	Modal,
 	MultiSelect,
 	NumberInput,
 	ProgressBar,
+	SidebarNav,
 	StreamStatus,
 	Table,
 	TreeView,
@@ -23,6 +25,29 @@ const VIEWS = [
 const LONG = "Suscripción anual al programa de facturación de la oficina de Barcelona";
 const noop = () => {};
 
+/** A button in the menu of the phone that opens the search over it. */
+function MenuWithSearch() {
+	const [menu, setMenu] = useState(false);
+	const [search, setSearch] = useState(false);
+	return (
+		<>
+			<SidebarNav
+				responsive
+				brand="Regula"
+				items={[{ label: "Proyectos", href: "#projects" }]}
+				featured={<Button onClick={() => setSearch(true)}>Buscar tareas</Button>}
+				menuOpen={menu}
+				onMenuOpenChange={setMenu}
+			/>
+			<CommandMenu
+				open={search}
+				onClose={() => setSearch(false)}
+				groups={[{ label: "Tareas", items: [{ label: "Pintar", onSelect: () => setMenu(false) }] }]}
+			/>
+		</>
+	);
+}
+
 const CASES: Record<string, ReactNode> = {
 	number: (
 		<div className="flex w-70">
@@ -31,6 +56,7 @@ const CASES: Record<string, ReactNode> = {
 			</div>
 		</div>
 	),
+	menu: <MenuWithSearch />,
 	metric: <MetricCard label="Ocio" value="90 €" footer={<ProgressBar value={60} aria-label="Ocio" />} />,
 	filters: <FilterBar segments={VIEWS} searchValue="" onSearch={noop} onOpenFilters={noop} />,
 	column: (

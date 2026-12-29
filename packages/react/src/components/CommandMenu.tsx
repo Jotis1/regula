@@ -245,6 +245,7 @@ function CommandSearch({
 				<input
 					// biome-ignore lint/a11y/noAutofocus: el buscador es lo único que hay que hacer al abrir el menú
 					autoFocus={autoFocus}
+					data-autofocus={autoFocus ? "" : undefined}
 					value={query}
 					placeholder={placeholder ?? m.commandPlaceholder}
 					aria-label={t.search}

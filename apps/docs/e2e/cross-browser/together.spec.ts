@@ -86,3 +86,17 @@ test("a narrow table says the same in fewer columns, without scrolling", async (
 	await expect(at("table").getByRole("columnheader", { name: "Categoría" })).toBeVisible();
 	await expect(row.getByText("1 dic").first()).toBeHidden();
 });
+
+test("the search opened from the menu of a phone takes the focus, and its choice closes the menu", async ({
+	page,
+}) => {
+	const at = await open(page, 390);
+	await at("menu").getByRole("button", { name: "Abrir menú" }).click();
+	const menu = page.getByRole("dialog").filter({ hasText: "Proyectos" });
+	await settled(menu);
+	await menu.getByRole("button", { name: "Buscar tareas" }).click();
+	await expect(page.getByRole("combobox")).toBeFocused();
+	await page.keyboard.type("pin");
+	await page.keyboard.press("Enter");
+	await expect(page.getByRole("dialog")).toHaveCount(0);
+});

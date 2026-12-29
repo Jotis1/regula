@@ -80,7 +80,11 @@ export function Layer(props: LayerProps) {
 	useEffect(() => {
 		// Abierta otra vez a mitad de la salida: el foco vuelve dentro
 		const el = panel.current;
-		if (open && el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+		if (!open || !el) return;
+		// Over another layer, that one takes the focus back from the field, and React Aria leaves it in the panel
+		const start = el.querySelector<HTMLElement>("[data-autofocus]");
+		if (start && document.activeElement === el) start.focus({ preventScroll: true });
+		else if (!el.contains(document.activeElement)) (start ?? el).focus({ preventScroll: true });
 	}, [open]);
 
 	if (contained) {

@@ -126,6 +126,10 @@ export interface SidebarNavProps {
 	responsive?: boolean;
 	/** Con `responsive`: el menú empieza abierto y en su sitio, sin atrapar el foco (vistas previas y capturas). */
 	defaultMenuOpen?: boolean;
+	/** With `responsive`: whether the menu is open, held by the app. A link inside closes it on its own; a button does not. */
+	menuOpen?: boolean;
+	/** Called when the menu opens or closes. */
+	onMenuOpenChange?: (open: boolean) => void;
 	/**
 	 * Cómo se despliegan los elementos con `children` en `simple`, `sections-dividers` y `sections-subheadings`:
 	 * `script` (un botón con `aria-expanded`, con el estado en React) o `native` (un `<details>` con su `<summary>`, que se
@@ -254,6 +258,8 @@ export function SidebarNav({
 	onLogout,
 	responsive,
 	defaultMenuOpen,
+	menuOpen,
+	onMenuOpenChange,
 	disclosure = "script",
 	labels,
 	className,
@@ -483,6 +489,8 @@ export function SidebarNav({
 					label={t.nav}
 					openLabel={t.menu}
 					inline={defaultMenuOpen}
+					open={menuOpen}
+					onOpenChange={onMenuOpenChange}
 					className="lg:hidden"
 					barClassName="bg-primary shadow-[inset_0_-1px_0_var(--border-secondary)]"
 				>
