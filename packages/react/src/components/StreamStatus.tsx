@@ -80,7 +80,7 @@ export function StreamStatus({
 			className={cx(
 				STREAM_ROOT,
 				// It may need several lines, and a pill of two lines looks wrong
-				"inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-secondary bg-primary_alt px-4 py-2 text-sm font-medium text-secondary",
+				"inline-flex w-fit max-w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-secondary bg-primary_alt px-4 py-2 text-sm font-medium text-secondary",
 				className,
 			)}
 		>

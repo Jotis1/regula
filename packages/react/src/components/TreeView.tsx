@@ -275,7 +275,7 @@ function ClassicTreeView({
 
 	// Un solo elemento raíz: React Aria deja junto al árbol una plantilla y marcadores ocultos
 	return (
-		<div ref={box} className={cx("relative", md ? "max-w-[320px]" : "max-w-[280px]", className)}>
+		<div ref={box} className={cx("relative", className)}>
 			<Movable items={items} onMove={onMove}>
 				{(hooks) => (
 					<Tree
@@ -430,7 +430,7 @@ function AdvancedTreeView({
 		});
 
 	return (
-		<div ref={box} className={cx("relative", md ? "max-w-[360px]" : "max-w-[320px]", className)}>
+		<div ref={box} className={cx("relative", className)}>
 			<Movable items={items} onMove={onMove}>
 				{(hooks) => (
 					<Tree

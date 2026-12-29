@@ -102,7 +102,7 @@ export function ButtonGroup({
 			disabled={disabled}
 			className={cx(
 				// The border goes on top: under the buttons, their background covers it
-				"relative isolate m-0 inline-flex min-w-0 max-w-full border-0 bg-primary p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']",
+				"relative isolate m-0 inline-flex w-fit min-w-0 max-w-full border-0 bg-primary p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']",
 				className,
 			)}
 		>
