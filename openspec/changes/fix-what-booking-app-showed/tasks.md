@@ -13,6 +13,6 @@
 - [x] 11. Guía de instalación: todos los paquetes
 - [x] 12. Norma `BRA-001`: la excepción
 - [x] 13. Ejemplos, capturas, tests en los tres navegadores y changeset
-- [ ] 14. La mini app, con los componentes nuevos y sin lo hecho a mano
+- [x] 14. La mini app, con los componentes nuevos y sin lo hecho a mano
 - [ ] 15. Comprobaciones del repo en verde
 - [x] 16. La letra de un cliente: excepción en `TYP-001`, guía y test
