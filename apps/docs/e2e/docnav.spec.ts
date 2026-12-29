@@ -152,6 +152,7 @@ test("Normas: sus áreas y nada de componentes; Empezar: instalación", async ({
 		"Lista de gestión",
 		"Formulario",
 		"Tablero",
+		"Calendario",
 		"Panel del directo",
 	]);
 	await page.goto("/changelog/");
