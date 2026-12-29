@@ -31,6 +31,55 @@ export const NOT_PROSE = `<article className="prose">
 	</div>
 </article>`;
 
+export const CLIENT_NEXT = `import { Fraunces, JetBrains_Mono, Nunito_Sans } from "next/font/google";
+
+const display = Fraunces({ subsets: ["latin"], variable: "--font-cliente-display" });
+const body = Nunito_Sans({ subsets: ["latin"], variable: "--font-cliente-body" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-cliente-mono", preload: false });
+
+<html
+	lang="es"
+	className={[display.variable, body.variable, mono.variable].join(" ")}
+	suppressHydrationWarning
+>`;
+
+export const CLIENT_ASTRO = `import { defineConfig, fontProviders } from "astro/config";
+
+const provider = fontProviders.google();
+const weights = ["400 700"];
+
+export default defineConfig({
+	fonts: [
+		{ provider, weights, name: "Fraunces", cssVariable: "--font-cliente-display" },
+		{ provider, weights, name: "Nunito Sans", cssVariable: "--font-cliente-body" },
+		{
+			provider,
+			weights,
+			name: "JetBrains Mono",
+			cssVariable: "--font-cliente-mono",
+			fallbacks: ["monospace"],
+		},
+	],
+});`;
+
+export const CLIENT_ASTRO_HEAD = `---
+import { Font } from "astro:assets";
+---
+<head>
+	<Font cssVariable="--font-cliente-display" preload={[{ style: "normal" }]} />
+	<Font cssVariable="--font-cliente-body" preload={[{ style: "normal" }]} />
+	<Font cssVariable="--font-cliente-mono" />
+</head>`;
+
+export const CLIENT_THEME = `@import "tailwindcss";
+@import "@jotis-me/react/styles.css";
+
+@theme inline {
+	--font-display: var(--font-cliente-display), sans-serif;
+	--font-body: var(--font-cliente-body), sans-serif;
+	--font-mono: var(--font-cliente-mono), monospace;
+}`;
+
 En una pantalla, la letra la ponen los componentes. Esta página es para lo demás: un titular suelto, y sobre todo los textos que llegan ya escritos, como un Markdown, una entrada de blog o una lección. Qué hay que cumplir está en las [normas de tipografía](/standards/typography/).
 
 ## Familias
@@ -44,6 +93,30 @@ En una pantalla, la letra la ponen los componentes. Esta página es para lo dem�
 />
 
 Las tres vienen con `@jotis-me/react/styles.css`, sin pedir nada a otro servidor.
+
+## La letra de un cliente
+
+Una app hecha para un cliente puede cambiar las tres familias, o solo una. Las de Regula son las de por defecto. Cada familia sigue con su papel, y cómo se lea con las nuevas es cosa de quien las cambia. Elige unas con pesos del 400 al 700.
+
+En Next.js, en `app/layout.tsx`, `next/font` da una variable CSS por letra. Van en `<html>`:
+
+<Code code={CLIENT_NEXT} language="tsx" />
+
+En Astro, las letras se declaran en `astro.config.mjs`:
+
+<Code code={CLIENT_ASTRO} language="js" />
+
+Y se cargan en el `<head>` del layout:
+
+<Code code={CLIENT_ASTRO_HEAD} language="astro" />
+
+En los dos, la hoja de estilos dice qué familia es cada una, después de los `@import`:
+
+<Code code={CLIENT_THEME} language="css" />
+
+Tiene que ser `@theme inline`: cambiarlas en `:root` no hace nada en `font-body`, `font-display` ni `font-mono`. Las letras se descargan al construir la app y se sirven desde tu sitio, como pide [`PRF-005`](/standards/performance/#prf-005). Si el cliente te da los archivos, usa `next/font/local` o `fontProviders.local()`.
+
+Los estilos siguen declarando las letras de Regula, pero el navegador solo descarga las que usa la página.
 
 ## Escala
 
