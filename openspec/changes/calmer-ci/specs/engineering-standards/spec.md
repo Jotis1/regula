@@ -3,8 +3,8 @@
 ### Requirement: Área de CI: checks obligatorios
 El área de CI SHALL tener el prefijo `INT` y fijar, con nivel DEBE y para todos los proyectos:
 - que un workflow con checks obligatorios no se filtra por rutas ni por ramas: los jobs se saltan por dentro, con `if:`;
-- que solo se saltan jobs cuando todo lo cambiado está en una lista de rutas que ninguna comprobación lee o, en la rama principal, cuando la PR ya probó esos mismos archivos;
-- que el único check obligatorio es un job puerta con `if: always()`, que falla si algún job del que depende falló o se canceló.
+- que solo se saltan jobs si todo lo cambiado está en una lista de rutas que nadie lee o, en la rama principal, si la PR ya probó esos archivos;
+- que el único check obligatorio es un job puerta, que falla si falló o se canceló otro.
 
 #### Scenario: Filtro de rutas en el workflow
 - **WHEN** se mira el ejemplo que no cumple la norma de los filtros
