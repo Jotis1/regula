@@ -16,7 +16,8 @@
 		"test": "vitest run",
 		"test:lighthouse": "lhci autorun",
 		"check:weight": "bun run scripts/page-weight.ts",
-		"capture:showcases": "bun run scripts/capture-showcases.ts"
+		"capture:showcases": "bun run scripts/capture-showcases.ts",
+		"capture:readme": "bun run scripts/capture-readme.ts"
 	},
 	"dependencies": {
 		"@astrojs/mdx": "^8.2.0",

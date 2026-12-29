@@ -351,8 +351,10 @@ export function docProblems(repo: Repo): string[] {
 
 /** The code blocks of a root document show how to install, start, build and test (DOC-005, AGT-001). */
 function commandProblems(file: string, rule: string, text: string): string[] {
-	const blocks = [...text.matchAll(/```(?:sh|bash)?\n([\s\S]*?)```/g)]
-		.map((m) => m[1] as string)
+	// Every block, whatever its language: skipping one would take its end as the start of the next
+	const blocks = [...text.matchAll(/```(\w*)\n([\s\S]*?)```/g)]
+		.filter((m) => /^(?:sh|bash)?$/.test(m[1] as string))
+		.map((m) => m[2] as string)
 		.join("\n");
 	return (
 		[

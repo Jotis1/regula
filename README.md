@@ -1,6 +1,44 @@
+<a href="https://regula.jotis.me">
+	<picture>
+		<source media="(prefers-color-scheme: dark)" srcset=".github/readme/regula-dark.webp">
+		<img alt="Regula, el sistema de diseño de la suite jotis.me: «Busca antes de construir», rodeado de componentes" src=".github/readme/regula-light.webp">
+	</picture>
+</a>
+
 # Regula
 
-El sistema de diseño de la suite jotis.me (Ornatus, Scaena, Iter…): tokens, iconos, componentes React y la web [regula.jotis.me](https://regula.jotis.me).
+El sistema de diseño de la suite jotis.me (Ornatus, Scaena, Iter…): tokens, componentes React, iconos y las normas para usarlos, en claro y en oscuro.
+
+**[Web](https://regula.jotis.me)** | **[Componentes](https://regula.jotis.me/components/)** | **[Normas](https://regula.jotis.me/standards/)** | **[Instalación](https://regula.jotis.me/start/install/)** | **[Historial](https://regula.jotis.me/changelog/)**
+
+## Empezar
+
+Para Next.js o Astro, con Tailwind CSS v4:
+
+```sh
+bun add @jotis-me/react
+```
+
+```css
+@import "tailwindcss";
+@import "@jotis-me/react/styles.css";
+```
+
+```tsx
+import { Button } from "@jotis-me/react";
+
+<Button>Guardar</Button>
+```
+
+El montaje completo de cada framework está en [la instalación](https://regula.jotis.me/start/install/).
+
+## Con tu agente de IA
+
+El servidor MCP de Regula le da los componentes, los tokens y las normas, para que busque antes de escribir. Sin cuenta ni clave:
+
+```sh
+claude mcp add --transport http regula https://regula.jotis.me/mcp
+```
 
 ## Paquetes
 
