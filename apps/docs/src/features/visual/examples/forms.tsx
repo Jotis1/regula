@@ -474,6 +474,10 @@ export function FileUploadExample() {
 }
 
 const HORAS = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30"];
+const HORAS_CON_COMPLETA = HORAS.map((time) =>
+	time === "11:00" ? { time, disabled: true, note: "Completa" } : time,
+);
+const cerradoLosLunes = (day: Date) => day.getDay() === 1;
 
 export function DatePickerExample() {
 	return (
@@ -500,7 +504,8 @@ export function DatePickerExample() {
 			<DatePicker
 				inline
 				today={new Date(2026, 9, 29)}
-				times={HORAS}
+				unavailable={cerradoLosLunes}
+				times={HORAS_CON_COMPLETA}
 				defaultValue={{ start: new Date(2026, 9, 15), time: "10:30" }}
 				labels={{ dialog: "Selector de fecha y hora" }}
 			/>
@@ -756,7 +761,13 @@ export function FieldGroupExample() {
 			<FieldGroup label="Avisos" hint="Puedes elegir varios.">
 				{channels}
 			</FieldGroup>
-			<FieldGroup label="Avisos" appearance="card" required error="Elige al menos uno.">
+			<FieldGroup
+				label="Avisos"
+				hint="Por dónde te avisamos."
+				appearance="card"
+				required
+				error="Elige al menos uno."
+			>
 				{channels}
 			</FieldGroup>
 			<FieldGroup label="Dirección" appearance="card">

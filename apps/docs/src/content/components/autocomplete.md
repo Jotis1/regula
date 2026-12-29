@@ -14,6 +14,8 @@ astroNote: "Úsalo en un `.tsx` con `client:load`: sin JavaScript no hay sugeren
 
 **Nunca cambia lo escrito.** La pregunta no es un error: no va en rojo ni impide enviar, porque ese dominio puede ser de verdad el de alguien ([CMP-016](/standards/components/#cmp-016)). Tampoco comprueba que el correo exista.
 
+**Errores.** Con `error` lleva el icono de alerta al final, como `Input`. Mientras carga se ve el de carga.
+
 **Con un servidor.** Cambia `options` en `onChange`, pon `loading` mientras llegan y `filter={false}` para que se vean todas las que devuelve. El campo no pide nada por su cuenta.
 
 **Teclado.** Las flechas recorren las sugerencias, Intro elige y Escape cierra la lista. La búsqueda no distingue mayúsculas ni tildes.

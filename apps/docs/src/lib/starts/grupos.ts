@@ -49,7 +49,7 @@ export const GRUPOS: Record<string, Group[]> = {
 	],
 	DatePicker: [
 		{ name: "Lo esencial", props: ["label", "placeholder", "size", "range", "inline", "presentation"] },
-		{ name: "Fechas y horas", props: ["time", "times", "presets", "min"] },
+		{ name: "Fechas y horas", props: ["time", "times", "unavailable", "presets", "min"] },
 		{ name: "Ayuda y estado", props: ["hint", "error", "required", "disabled"] },
 	],
 	ColorPicker: [

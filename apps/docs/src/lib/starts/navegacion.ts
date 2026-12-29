@@ -410,6 +410,8 @@ export const navegacion: Record<string, Start> = {
 	},
 	FilterBar: {
 		wide: 1120,
+		// The example has its own: what is written there, which «Limpiar todo» empties
+		tweaks: { searchValue: { kind: "hidden" } },
 		// Each type takes some of these, and the rules leave out the rest
 		props: {
 			segments: "Todo, gastos e ingresos",

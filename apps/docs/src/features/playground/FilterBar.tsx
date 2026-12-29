@@ -21,17 +21,22 @@ function FilterBarWithPanel({
 	const [open, setOpen] = useState(false);
 	const [filters, setFilters] = useState(givenFilters);
 	const [conditions, setConditions] = useState(givenConditions);
+	const [query, setQuery] = useState("");
 	return (
 		<>
 			<FilterBar
 				{...props}
 				activeFilters={filters}
+				searchValue={query}
+				// `onSearch` alone shows the search too
+				onSearch={props.search || props.type ? setQuery : undefined}
 				onRemoveFilter={(i) => setFilters(filters?.filter((_, k) => k !== i))}
 				conditions={conditions}
 				onConditionsChange={setConditions}
 				onClear={() => {
 					setFilters([]);
 					setConditions([]);
+					setQuery("");
 				}}
 				onOpenFilters={() => setOpen(true)}
 				onOpenSearch={() => {}}

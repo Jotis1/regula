@@ -1,6 +1,6 @@
 // DatePicker en Chromium real: el modal se abre centrado con el fondo, atrapa el foco y devuelve el foco al cerrarlo;
 // con horas, elegir día y hora deja el campo con los dos.
-import { expect, test } from "./fixtures";
+import { expect, hydrated, islandOf, test } from "./fixtures";
 
 test.use({ viewport: { width: 800, height: 900 } });
 
@@ -41,4 +41,16 @@ test("Escape cierra el modal sin aplicar", async ({ page }) => {
 	await expect(page.getByRole("dialog", { name: "Selector de fecha" })).toBeHidden();
 	await expect(trigger).toBeFocused();
 	await expect(field).toHaveValue("");
+});
+
+test("the example of a table to book closes Mondays and has a time that is taken", async ({ page }) => {
+	await page.goto("/components/date-picker/");
+	const list = page.getByRole("button", { name: /Empezar desde un atajo/ });
+	await hydrated(islandOf(list));
+	await list.click();
+	await page.getByRole("option", { name: "Reservar mesa" }).click();
+	const panel = page.getByRole("group", { name: "Selector de fecha" });
+	await expect(panel.getByRole("button", { name: /^lunes, .*no disponible$/ }).first()).toBeVisible();
+	await expect(panel.getByRole("button", { name: /^martes, .*no disponible$/ })).toHaveCount(0);
+	await expect(panel.getByRole("button", { name: "14:30 Completa" })).toBeDisabled();
 });
