@@ -123,6 +123,20 @@ test.describe("first screen", () => {
 		await expect(toggle).not.toHaveCSS("filter", "none");
 	});
 
+	test("the sample stops with its button, and goes on with it", async ({ page }) => {
+		await page.clock.install();
+		await page.goto("/");
+		await page.getByRole("button", { name: "Pausar la muestra" }).click();
+		await expect(stage(page).locator("[data-active]")).toHaveCount(0);
+		const before = await stage(page).innerText();
+		await page.clock.runFor(20_000);
+		expect(await stage(page).innerText()).toBe(before);
+		await expect(stage(page).locator("[data-active]")).toHaveCount(0);
+		await page.getByRole("button", { name: "Seguir la muestra" }).click();
+		await page.clock.runFor(700);
+		await expect(stage(page).locator("[data-active]")).not.toHaveCount(0);
+	});
+
 	test("the tip of the pointer is on the control that changes, in every step of a loop", async ({
 		page,
 	}) => {

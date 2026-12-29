@@ -1,12 +1,22 @@
 // The home hero on a wide screen (option A of the canvas «Regula: opciones de portada»): real components around the
 // headline, out of focus, and a sample pointer that goes from one to the next and uses it. The card in use comes
-// into focus, and so do the one that changes because of it and the one under the visitor's mouse. Allowed by STA-003 where the product is presented: the
-// cards do not travel, nothing plays with Reduce Motion, and the whole stage is out of the tab order and of the
-// accessibility tree.
+// into focus, and so do the one that changes because of it and the one under the visitor's mouse. Allowed by STA-007 where the product is presented: the
+// cards do not travel, a button stops it, nothing plays with Reduce Motion, and the whole stage is out of the tab order
+// and of the accessibility tree.
 
 import { CursorMacosDefault } from "@jotis-me/assets/cursors";
-import { Badge, Button, Input, Kbd, StreamAlert, Tabs } from "@jotis-me/react";
-import { Bell01, Calendar, Heart, HomeLine, Save01, SearchLg, Settings01 } from "@untitledui/icons";
+import { Badge, Button, ButtonUtility, Input, Kbd, StreamAlert, Tabs } from "@jotis-me/react";
+import {
+	Bell01,
+	Calendar,
+	Heart,
+	HomeLine,
+	PauseCircle,
+	PlayCircle,
+	Save01,
+	SearchLg,
+	Settings01,
+} from "@untitledui/icons";
 import { type ReactNode, useCallback, useRef, useState } from "react";
 import { type DemoState, FOLLOWERS, nextBar, nextTab, type ResultId, STEPS, type StepId, TABS } from "./demo";
 import { CARD, TILES } from "./tiles";
@@ -123,37 +133,47 @@ export function HomeStage() {
 			dragging,
 		});
 	}, []);
-	const { state, active } = useDemo(STEPS, root, place);
+	const [paused, setPaused] = useState(false);
+	const { state, active } = useDemo(STEPS, root, paused, place);
 
 	return (
-		<div ref={root} aria-hidden="true" className="absolute inset-0" data-home-stage>
-			{ORDER.map((id) => {
-				const { x, y, w } = PLACES[id];
-				return (
-					// The hover lives on this box and `inert` on its child: an inert element is skipped by the mouse too
-					<div
-						key={id}
-						data-tile={id}
-						data-active={active && (active === id || state.result === id) ? "" : undefined}
-						className={`absolute ${id === "alert" ? "" : CARD} opacity-50 blur-[calc(var(--blur-sm)/2)] transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
-						style={{
-							left: `calc(50% + ${x}rem)`,
-							top: `calc(50% + ${y}rem)`,
-							width: w ? `${w}rem` : "max-content",
-						}}
-					>
-						<div inert>{paint(id, state)}</div>
-					</div>
-				);
-			})}
-			<span
-				data-pointer
-				className={`pointer-events-none absolute top-0 left-0 z-10 flex text-primary ease-in-out ${pointer.dragging ? "" : "transition-[translate,opacity] duration-700"} ${active ? "opacity-100" : "opacity-0"}`}
-				style={{ translate: `${pointer.x}px ${pointer.y}px` }}
-			>
-				{/* The drawing has a margin: this puts its tip, and not its corner, on the point */}
-				<CursorMacosDefault size={24} className="-mt-1.75 -ml-2" />
-			</span>
-		</div>
+		<>
+			<div ref={root} aria-hidden="true" className="absolute inset-0" data-home-stage>
+				{ORDER.map((id) => {
+					const { x, y, w } = PLACES[id];
+					return (
+						// The hover lives on this box and `inert` on its child: an inert element is skipped by the mouse too
+						<div
+							key={id}
+							data-tile={id}
+							data-active={active && (active === id || state.result === id) ? "" : undefined}
+							className={`absolute ${id === "alert" ? "" : CARD} opacity-50 blur-[calc(var(--blur-sm)/2)] transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
+							style={{
+								left: `calc(50% + ${x}rem)`,
+								top: `calc(50% + ${y}rem)`,
+								width: w ? `${w}rem` : "max-content",
+							}}
+						>
+							<div inert>{paint(id, state)}</div>
+						</div>
+					);
+				})}
+				<span
+					data-pointer
+					className={`pointer-events-none absolute top-0 left-0 z-10 flex text-primary ease-in-out ${pointer.dragging ? "" : "transition-[translate,opacity] duration-700"} ${active ? "opacity-100" : "opacity-0"}`}
+					style={{ translate: `${pointer.x}px ${pointer.y}px` }}
+				>
+					{/* The drawing has a margin: this puts its tip, and not its corner, on the point */}
+					<CursorMacosDefault size={24} className="-mt-1.75 -ml-2" />
+				</span>
+			</div>
+			<div className="absolute right-6 bottom-6 z-10 motion-reduce:hidden">
+				<ButtonUtility
+					icon={paused ? PlayCircle : PauseCircle}
+					label={paused ? "Seguir la muestra" : "Pausar la muestra"}
+					onClick={() => setPaused(!paused)}
+				/>
+			</div>
+		</>
 	);
 }
