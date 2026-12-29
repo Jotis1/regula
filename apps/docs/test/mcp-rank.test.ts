@@ -40,6 +40,9 @@ it.each([
 	["deshacer borrar", "ToastProvider"],
 	["arrastrar", "TreeView"],
 	["presupuesto", "ProgressBar"],
+	["adjuntar", "FileUpload"],
+	["comentarios actividad", "ActivityFeed"],
+	["buscador rapido teclado", "CommandMenu"],
 	["filtrar por fechas", "DatePicker"],
 	["comparar con el mes anterior", "MetricCard"],
 ])("«%s», as an app looked for it, finds %s", (query, name) => {

@@ -35,6 +35,7 @@ Regula no trae un tablero: se hace con sus piezas. Hacen falta dos formas de mov
 ```tsx
 <li
 	id={`card-${task.id}`}
+	tabIndex={-1}
 	draggable
 	onDragStart={(event) => event.dataTransfer.setData("text/plain", task.id)}
 	className="flex flex-col gap-3 rounded-xl border border-secondary bg-primary p-3 shadow-xs"
@@ -53,7 +54,7 @@ Regula no trae un tablero: se hace con sus piezas. Hacen falta dos formas de mov
 
 Después de mover:
 
-- **El foco vuelve a la tarjeta,** que ahora está en otra columna. Si no, quien usa el teclado empieza de nuevo.
+- **El foco vuelve a la tarjeta,** que ahora está en otra columna. Si no, quien usa el teclado empieza de nuevo. Para eso lleva `tabIndex={-1}`. Si la columna solo enseña las primeras, enseña también la que acaba de llegar.
 - **Se dice en voz alta** dónde ha quedado, con un texto `sr-only` y `role="status"`: «Revisar la portada: ahora en Hecho».
 - **Si falla,** la tarjeta vuelve y un aviso lo cuenta.
 

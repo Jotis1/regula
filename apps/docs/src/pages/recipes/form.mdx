@@ -51,7 +51,23 @@ useEffect(() => {
 }, [dirty]);
 ```
 
-4. Los enlaces de la propia app y el botón Atrás no pasan por `beforeunload`: haz la misma pregunta antes de cambiar de página.
+4. Los enlaces de la propia app y el botón Atrás no pasan por `beforeunload`: haz la misma pregunta antes de cambiar de página. Para los enlaces, óyelos antes que la app:
+
+```tsx
+useEffect(() => {
+	if (!dirty) return;
+	const ask = (event: MouseEvent) => {
+		const link = (event.target as Element).closest("a[href]");
+		const newTab = event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0;
+		if (!link || newTab || link.getAttribute("href")?.startsWith("#")) return;
+		event.preventDefault();
+		event.stopPropagation();
+		setAsking(true);
+	};
+	document.addEventListener("click", ask, true);
+	return () => document.removeEventListener("click", ask, true);
+}, [dirty]);
+```
 
 Para un solo dato, como un número en un `Modal`, la pregunta sobra.
 
