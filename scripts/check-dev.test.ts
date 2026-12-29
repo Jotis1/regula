@@ -580,6 +580,12 @@ describe("check-dev", () => {
 			expect(docProblems(repo)[0]).toContain("packages/lib/src/a.ts:1");
 		});
 
+		it("finds the commands of a root README after a block of another language (DOC-005)", () => {
+			const repo = good();
+			repo.rootReadme = `\`\`\`css\n@import "a";\n\`\`\`\n\n${repo.rootReadme}`;
+			expect(docProblems(repo)).toEqual([]);
+		});
+
 		it("rejects a root README without the commands (DOC-005)", () => {
 			const repo = good();
 			repo.rootReadme = "# Repo\n\n```sh\nbun install\n```\n";
