@@ -16,6 +16,6 @@ astroNote: "Sus avisos (`onSearch`, `onRemoveFilter`, `onClear`…) son funcione
 
 **Reglas.** Los filtros aplicados se ven siempre, como `Tag` con su X, y hay un "Limpiar todo". El botón Filtros muestra cuántos hay activos. Los filtros avanzados se abren en un `Slideout`, no en un modal.
 
-**Accesibilidad.** Con filtros activos el botón se anuncia como "Filtros 2". Cada X se llama "Quitar" seguido del filtro.
+**Accesibilidad.** Cada campo de `fields` es un grupo con su etiqueta, que se lee antes que el control. Con filtros activos el botón se anuncia como "Filtros 2". Cada X se llama "Quitar" seguido del filtro.
 
 **Textos.** `labels` cambia "Vista", "Buscar", "Filtros" y "Limpiar todo"; el placeholder va en `searchPlaceholder`.

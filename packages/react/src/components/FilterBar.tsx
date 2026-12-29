@@ -130,13 +130,14 @@ function ClassicFilterBar({
 				{segments ? (
 					<ButtonGroup
 						items={segments}
+						size="sm"
 						value={segmentValue}
 						defaultValue={defaultSegment}
 						onChange={onSegment}
 						aria-label={t.segments}
 					/>
 				) : null}
-				<div className="flex grow flex-wrap items-center justify-end gap-3">
+				<div className="flex min-w-0 grow flex-wrap items-center justify-end gap-3">
 					{search || onSearch ? (
 						// 296px, or its whole row when the row is under 448px: a container query would leave the bar with no
 						// width of its own, and it would close up inside a flex row
@@ -241,6 +242,7 @@ function TypedFilterBar({
 	const segmentsNode = segments ? (
 		<ButtonGroup
 			items={segments}
+			size="sm"
 			value={segmentValue}
 			defaultValue={defaultSegment}
 			onChange={onSegment}
@@ -283,10 +285,20 @@ function TypedFilterBar({
 			{t.clear}
 		</Button>
 	) : null;
+	const clearAbove = type === "dropdowns" || type === "dropdowns-date";
 	const fieldsNode = fields.length
 		? fields.map((f) => (
-				<div key={f.label} className="flex min-w-36 flex-col gap-1.5 @max-md:flex-1">
-					<span className="text-sm font-medium text-secondary @max-md:sr-only">{f.label}</span>
+				// biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be a flex column in every browser
+				<div
+					key={f.label}
+					role="group"
+					aria-label={f.label}
+					className="flex min-w-36 flex-col gap-1.5 @max-md:flex-1"
+				>
+					{/* The group already says it */}
+					<span aria-hidden="true" className="text-sm font-medium text-secondary @max-md:hidden">
+						{f.label}
+					</span>
 					{f.control}
 				</div>
 			))
@@ -480,6 +492,7 @@ function TypedFilterBar({
 					</div>
 				) : null}
 			</div>
+			{/* The types with `fields` already have their button to clear above */}
 			{count && type !== "advanced" ? (
 				<div className="flex flex-wrap items-center gap-2">
 					{activeFilters.map((f, i) => {
@@ -495,7 +508,7 @@ function TypedFilterBar({
 							</Tag>
 						);
 					})}
-					{onClear ? (
+					{onClear && !clearAbove ? (
 						<Button hierarchy="link-gray" size="sm" onClick={onClear}>
 							{t.clear}
 						</Button>
