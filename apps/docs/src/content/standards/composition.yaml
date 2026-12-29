@@ -177,7 +177,8 @@ rules:
       appliesTo: all
       statement: >-
           Lo que distingue una página es lo que enseña: su producto, su sitio, su manera de resolver el problema. Eso va en
-          la primera pantalla. Si no se sabe qué tiene de propio, se pregunta antes de dibujar.
+          la primera pantalla. Se distingue por el contenido, no por cambiar la marca (BRA-003). Si no se sabe qué tiene de
+          propio, se pregunta antes de dibujar.
       rationale: >-
           Sin nada propio, todas las páginas acaban en el mismo esqueleto: titular, dos botones y tres tarjetas. Un adorno
           distinto no lo arregla.

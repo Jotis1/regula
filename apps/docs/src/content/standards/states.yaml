@@ -111,16 +111,19 @@ rules:
           review: Que lo que se abre sobre la página use `Modal` o `Slideout`, o el mismo velo.
 
     - id: STA-005
-      title: El foco lleva el anillo del sistema
+      title: El foco se ve siempre, con el anillo del sistema o con el borde de marca en un campo
       level: must
       appliesTo: all
       statement: >-
           El foco se ve con `focus-ring-shadow`: un hueco de 2 px en `bg-primary` y un anillo de 4 px en `focus-ring`. En
-          un control con error, `focus-ring-error-shadow`. En Tailwind, `shadow-focus-ring` y `shadow-focus-ring-error`. No
-          se quita el contorno sin poner el anillo.
+          un control con error, `focus-ring-error-shadow`. En Tailwind, `shadow-focus-ring` y `shadow-focus-ring-error`. En
+          un campo, también el buscador de un menú o la zona donde se sueltan archivos, el foco es un solo borde de 2 px por
+          dentro en `border-brand`, o en `border-error` si hay error, sin anillo. No se quita el contorno sin poner uno de los
+          dos.
       rationale: >-
           Quien usa el teclado sabe dónde está por el foco. El hueco lo separa del control, así que se ve también sobre un
-          botón de marca.
+          botón de marca. Un campo ya es una caja con borde: basta con que ese borde cambie, y dos líneas alrededor de lo que
+          se escribe estorban.
       examples:
           good:
               - caption: El contorno del navegador se cambia por el anillo
@@ -134,7 +137,7 @@ rules:
                     <a className="outline-none" href="/">Inicio</a>
       verification:
           kind: review
-          review: Recorrer lo nuevo con el tabulador y comprobar que el anillo se ve en cada parada.
+          review: Recorrer lo nuevo con el tabulador y comprobar que el foco se ve en cada parada, y que un campo no lleva borde y anillo a la vez.
 
     - id: STA-006
       title: Una animación llega a su sitio sin saltos

@@ -4,12 +4,13 @@ description: Geist para leer, Bricolage Grotesque para los titulares y Geist Mon
 order: 12
 rules:
     - id: TYP-001
-      title: Cada familia, para lo suyo
+      title: Geist para la interfaz, Bricolage para titulares y Mono para código
       level: must
       appliesTo: all
       statement: >-
           Geist (`font-body`) en todo lo funcional. Bricolage Grotesque (`font-display`) solo en titulares y cifras
-          destacadas, desde `display-xs`. Geist Mono (`font-mono`) solo en código.
+          destacadas, desde `display-xs`. Geist Mono (`font-mono`) solo en código, teclas,
+          identificadores y secretos.
       rationale: >-
           Bricolage tiene carácter en grande y cansa en un párrafo. Si cada familia hace siempre lo mismo, se distingue un
           titular, un texto y un código sin leerlos.
@@ -28,7 +29,7 @@ rules:
                 visual: families-swapped
       verification:
           kind: review
-          review: Que `font-display` solo salga en titulares y cifras, y `font-mono` solo en código.
+          review: Que `font-display` solo salga en titulares y cifras, y `font-mono` solo en código, teclas, identificadores y secretos.
 
     - id: TYP-002
       title: Los titulares no van en bold
@@ -61,6 +62,9 @@ rules:
       rationale: >-
           Cada estilo trae el interlineado que le toca, y los grandes, el interletrado un 2 % más cerrado. Un tamaño a
           mano se salta los dos y deja la pantalla con once tamaños parecidos.
+      exceptions:
+          - where: Un dibujo o un lienzo de tamaño fijo, y las iniciales de un avatar
+            why: Su texto es parte del dibujo y mide lo que mida él. El motivo se escribe junto al código.
       examples:
           good:
               - caption: Un estilo de la escala

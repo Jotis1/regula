@@ -13,6 +13,9 @@ rules:
       rationale: >-
           Cada token trae su valor claro y su valor oscuro. Un color escrito a mano no cambia con el tema, y si mañana
           cambia el gris de los bordes hay que buscarlo por toda la app.
+      exceptions:
+          - where: "El color de algo que no es del sistema, como la marca de una red social, una tarjeta de banco dibujada o los controles sobre un vídeo"
+            why: Es de otro o tiene que verse igual en los dos temas. El motivo se escribe junto al código.
       examples:
           good:
               - caption: Tokens por función, que cambian solos con el tema
@@ -95,12 +98,12 @@ rules:
           review: Entornar los ojos ante la pantalla y comprobar que lo primero que se ve es lo más importante.
 
     - id: COL-005
-      title: El borde sigue lo que separa
+      title: Borde fuerte en controles, suave en tarjetas y de marca en foco o elegido
       level: must
       appliesTo: all
       statement: >-
           `border-primary` en los controles (campos, casillas y botones secundarios), `border-secondary` en separadores
-          y tarjetas, y `border-brand` solo en el foco.
+          y tarjetas, y `border-brand` en lo que tiene el foco, en lo elegido y donde se va a soltar algo. Nunca en reposo.
       rationale: >-
           El borde más marcado dice «aquí se puede tocar». Una tarjeta con borde de marca parece seleccionada sin
           estarlo.
@@ -113,7 +116,7 @@ rules:
                 visual: brand-border-at-rest
       verification:
           kind: review
-          review: Que `border-brand` solo salga en el foco y que las tarjetas no lleven el borde de un control.
+          review: Que `border-brand` solo salga en el foco, en lo elegido o donde se suelta algo, y que las tarjetas no lleven el borde de un control.
 
     - id: COL-006
       title: Un estado usa sus tres capas
@@ -147,7 +150,7 @@ rules:
       rationale: >-
           Con el mismo orden, dos gráficas se comparan sin releer. Los colores vecinos se distinguen en claro, en oscuro y
           con las formas más comunes de daltonismo. En claro, el cielo, el naranja y el morado no llegan a 3:1 con el fondo:
-          la leyenda y los valores dicen lo que el color no alcanza.
+          la leyenda y los valores dicen lo que el color no alcanza. Sus cifras están en la lista de la referencia de Color.
       examples:
           good:
               - caption: Las tres primeras series en su orden, con su leyenda.

@@ -75,7 +75,8 @@ rules:
       appliesTo: all
       statement: >-
           Un comentario solo se escribe cuando el código no se explica por sí mismo. Dice por qué se hace así, no qué
-          hace la línea de debajo. Si un nombre mejor evita el comentario, se cambia el nombre.
+          hace la línea de debajo. Si un nombre mejor evita el comentario, se cambia el nombre. El JSDoc de lo público es otra
+          cosa: dice para qué sirve (DOC-001).
       rationale: >-
           Un comentario que repite el código se queda viejo en cuanto el código cambia, y esconde los pocos que sí
           hacen falta.
@@ -102,10 +103,14 @@ rules:
       appliesTo: app
       statement: >-
           Los segmentos de ruta de las URLs y los nombres y valores de sus parámetros van en inglés, aunque el texto de
-          la página esté en español. Las anclas que salen del título de una sección siguen el texto del título.
+          la página esté en español. Si la web se traduce, cada idioma lleva su prefijo (`/en/pricing`) y el resto de la ruta
+          no cambia (LOC-005). Las anclas que salen del título de una sección siguen el texto del título.
       rationale: >-
           Una URL es parte de la API de la web: la escriben los programas, los tests y los enlaces externos, y los
           frameworks los hacen en inglés. Cambiar de idioma rompería los enlaces.
+      exceptions:
+          - where: La app de otra persona
+            why: Sus direcciones las lee su público. Ella elige el idioma, y se mantiene el mismo en toda la web.
       examples:
           good:
               - caption: Ruta y parámetro en inglés

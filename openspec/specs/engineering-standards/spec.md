@@ -101,7 +101,7 @@ Las normas de idioma SHALL aplicarse al código nuevo y al que se toque desde su
 - **THEN** el componente pasa a un nombre en inglés en la misma PR
 
 ### Requirement: URLs en inglés
-El área de idioma SHALL fijar, con nivel DEBE, que los segmentos de ruta de las URLs y los nombres y valores de sus parámetros van en inglés, aunque el texto de la página esté en español. Las anclas que salen de los títulos de la página siguen el texto del título.
+El área de idioma SHALL fijar, con nivel DEBE, que los segmentos de ruta de las URLs y los nombres y valores de sus parámetros van en inglés, aunque el texto de la página esté en español. La app de otra persona elige el idioma de las suyas. Las anclas que salen de los títulos de la página siguen el texto del título.
 
 #### Scenario: Parámetro en español
 - **WHEN** se mira el ejemplo que no cumple la norma de las URLs
@@ -758,8 +758,8 @@ El área de accesibilidad SHALL fijar con nivel DEBE:
 ### Requirement: Área de accesibilidad: nombres, contraste y color
 El área de accesibilidad SHALL fijar:
 - con nivel DEBE, que cada control tiene un nombre accesible y cada imagen con contenido un texto alternativo;
-- con nivel DEBE, que el texto y los controles cumplen el contraste AA en el tema claro y en el oscuro, salvo las excepciones que documenta la guía;
-- con nivel DEBERÍA, que ninguna información depende solo del color.
+- con nivel DEBE, que el texto y los controles cumplen el contraste AA en el tema claro y en el oscuro, salvo los colores que lista la guía, que SHALL decir que Regula no cumple AA del todo y dar la cifra de cada uno;
+- con nivel DEBE, que ninguna información depende solo del color.
 
 #### Scenario: Botón de icono
 - **WHEN** un componente pinta un botón que solo tiene un icono y ningún nombre accesible
