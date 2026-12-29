@@ -453,7 +453,7 @@ export function Dropdown({
 						autoFocus={byUser}
 						className="mb-1 flex flex-none items-center gap-2 px-3 pt-2 pb-3 shadow-[inset_0_-1px_0_var(--border-secondary)]"
 					>
-						<span className="flex h-9 w-full items-center gap-2 rounded-lg bg-primary pr-2 pl-3 text-fg-quaternary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-within:shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-brand),var(--focus-ring-shadow)]">
+						<span className="flex h-9 w-full items-center gap-2 rounded-lg bg-primary pr-2 pl-3 text-fg-quaternary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-within:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)]">
 							<SearchLg size={16} />
 							<AriaInput
 								placeholder={searchPlaceholder}
