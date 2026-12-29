@@ -1,7 +1,7 @@
 import { CheckCircle, Mail01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { type IconProp, iconSlot } from "../internal/icon.js";
+import type { IconProp } from "../internal/icon.js";
 import { InlineCTAEmail } from "../internal/inline-cta-email.js";
 import { PHOTO_FILL } from "../internal/photo.js";
 import { es } from "../messages/es.js";
@@ -221,11 +221,7 @@ function TypedInlineCTA({
 				{heading}
 				<div className={cx(INNER_CARD, "flex flex-col gap-4 p-0")}>
 					<div className="flex items-center gap-3 px-4 pt-4">
-						{plan.icon ? (
-							<span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-secondary text-fg-brand-secondary">
-								{iconSlot(plan.icon, 16)}
-							</span>
-						) : null}
+						{plan.icon ? <FeaturedIcon icon={plan.icon} size="sm" /> : null}
 						<span className="text-md font-semibold text-secondary">{plan.name}</span>
 					</div>
 					<div className="flex flex-col gap-1 border-0 border-t border-solid border-secondary px-4 pt-4">

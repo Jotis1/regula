@@ -27,6 +27,7 @@ import { Badge } from "./Badge.js";
 import { Button } from "./Button.js";
 import { CloseButton } from "./CloseButton.js";
 import { Dropdown, type DropdownProps } from "./Dropdown.js";
+import { FeaturedIcon } from "./FeaturedIcon.js";
 import { Input } from "./Input.js";
 import { ProgressBar } from "./ProgressBar.js";
 import { Kbd } from "./Kbd.js";
@@ -720,9 +721,7 @@ function UpgradeCard({
 }: SidebarUpgradeCardProps) {
 	return (
 		<Card {...card} outline>
-			<span className="flex size-10 items-center justify-center rounded-md border border-primary bg-primary text-fg-secondary shadow-[var(--shadow-xs-skeuomorphic)]">
-				{iconSlot(icon, 20)}
-			</span>
+			<FeaturedIcon icon={icon} variant="modern" color="gray" />
 			<div className="flex flex-col gap-1 text-sm">
 				<div className="flex items-center gap-1.5 font-semibold text-primary">
 					{title}
