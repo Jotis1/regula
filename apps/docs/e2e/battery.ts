@@ -1,6 +1,7 @@
 // What `playground-canvas.spec.ts` looks for in every component, and what is allowed on purpose.
 import type { Page } from "@playwright/test";
 import { expect, settled } from "./fixtures";
+import { still } from "./frames";
 
 export type Kind = "out" | "cut" | "over" | "icon" | "panel" | "focus" | "jump";
 
@@ -16,65 +17,49 @@ export interface Exception {
 	kind: Kind;
 	/** Found in the text of the problem. */
 	what: RegExp;
-	/** A width at which it is seen: a test opens it there and fails if the exception is no longer needed. */
-	width: number;
 	why: string;
 }
 
 /** What is cut, covered or moved on purpose. */
-const DATES = {
-	kind: "panel",
-	what: /button «(Elegir fechas?|\d+ \w+ \d+ - \d+ \w+ \d+)»: it goes \d+ px out of the window/,
-	why: "Pending: the DatePicker panel does not scroll in a low window",
-} as const;
 const OVER_THE_SLIDE = "The arrows and the pages of a Carousel float over its slide";
 const TO_THE_TEXT = "On closing a menu of the bar, the editor goes back to the text and its selection";
 
 export const EXCEPTIONS: Exception[] = [
-	{ page: "date-picker", width: 320, ...DATES },
-	{ page: "filter-bar", width: 320, ...DATES },
-	{ page: "date-color-editor-test", width: 320, ...DATES },
-	{
-		page: "date-picker",
-		kind: "cut",
-		what: /«domingo, .* loses 4 px of 40 px/,
-		width: 320,
-		why: "Pending: at 320 px the last column of the calendar in the page loses 4 px of its 40",
-	},
 	{
 		page: "code-snippet",
 		kind: "over",
 		what: /button «Ver más»$/,
-		width: 390,
 		why: "The button is over the last lines, which fade to say that there is more",
+	},
+	{
+		page: "terminal",
+		kind: "over",
+		what: /^div «Pregunta antes de escribir código/,
+		why: "The note of a line is over the ones that come after it",
 	},
 	{
 		page: "testimonial",
 		kind: "over",
 		what: /button «(Diapositiva|Ir a la página)/,
-		width: 390,
 		why: OVER_THE_SLIDE,
 	},
-	{ page: "carousel", kind: "over", what: /button «Ir a la página/, width: 320, why: OVER_THE_SLIDE },
+	{ page: "carousel", kind: "over", what: /button «Ir a la página/, why: OVER_THE_SLIDE },
 	{
 		page: "text-editor",
 		kind: "focus",
 		what: /«(Tipo de letra|Tamaño de letra|Color del texto|Enlace|Insertar imagen)[^»]*»: the focus does not come back/,
-		width: 320,
 		why: TO_THE_TEXT,
 	},
 	{
 		page: "date-color-editor-test",
 		kind: "focus",
 		what: /«(Tipo de letra|Tamaño de letra|Color del texto|Enlace|Insertar imagen)[^»]*»: the focus does not come back/,
-		width: 320,
 		why: TO_THE_TEXT,
 	},
 	{
 		page: "stream-test",
 		kind: "jump",
 		what: /on hydrating/,
-		width: 390,
 		why: "Its pictures do not exist, to see what takes their place when they fail",
 	},
 ];
@@ -276,11 +261,13 @@ function look(scope?: string) {
 						Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top) > 2,
 				),
 			);
-			// In a row that scrolls, what is under the button can be taken out of there
+			// In a row that scrolls, or under a bar that stays, what is covered can be taken out of there
 			const far = [a, b].some((t) =>
 				[t.el, ...up(t.el)].some(
 					(p) =>
-						scrolls(p) && p.scrollWidth > p.clientWidth + 1 && !p.contains((t === a ? b : a).el),
+						((scrolls(p) && p.scrollWidth > p.clientWidth + 1) ||
+							style(p).position === "sticky") &&
+						!p.contains((t === a ? b : a).el),
 				),
 			);
 			if (hit && !far) problems.push({ kind: "over", what: `${name(a.el)} and ${name(b.el)}` });
@@ -343,6 +330,12 @@ export async function ready(page: Page) {
 	});
 }
 
+/** Another width in the page that is open: loading it again for each one costs several times more. */
+export async function resize(page: Page, width: number, height = 900) {
+	await page.setViewportSize({ width, height });
+	await still(page);
+}
+
 export const lookAt = (page: Page): Promise<Problem[]> => page.evaluate(look, undefined);
 
 /** What opens a panel. Without `aria-haspopup` it can also be a section that unfolds in its place. */
@@ -352,6 +345,7 @@ const PANELS = "[role=dialog],[role=alertdialog],[role=menu],[role=listbox]";
 
 /** Numbers the buttons that open something: once open, they no longer look the same. Runs in the page. */
 function number(openers: string) {
+	for (const old of document.querySelectorAll("[data-opener]")) old.removeAttribute("data-opener");
 	return (
 		[...document.querySelectorAll<HTMLElement>(openers)]
 			// Neither what is out of sight nor the drawing of a page at another scale
@@ -460,14 +454,16 @@ export async function openPanels(
 	height: number,
 ): Promise<Problem[]> {
 	const problems: Problem[] = [];
-	const start = async () => {
+	await resize(page, width, height);
+	const buttons = await page.evaluate(number, OPENERS);
+	const again = async () => {
 		await visit(page, name, width, height);
-		return page.evaluate(number, OPENERS);
+		await page.evaluate(number, OPENERS);
 	};
-	const buttons = await start();
 	for (const [i, label] of buttons.entries()) {
 		const wrong = (kind: Kind, what: string) => problems.push({ kind, what: `${label}: ${what}` });
 		const before = await page.evaluate((panels) => {
+			for (const p of document.querySelectorAll("[data-battery]")) p.removeAttribute("data-battery");
 			const all = [...document.querySelectorAll(panels)].filter((p) => p.checkVisibility());
 			for (const p of all) p.setAttribute("data-battery", "before");
 			return all.length;
@@ -498,8 +494,13 @@ export async function openPanels(
 			else if (!(await button.evaluate(hasFocus))) wrong("focus", "the focus does not come back to it");
 			else continue;
 		}
+		if (what === "section") {
+			await page.keyboard.press("Enter");
+			await still(page);
+			if ((await page.locator(`[data-opener="${i}"][aria-expanded=false]`).count()) === 1) continue;
+		}
 		// Something is still open: the next one starts again
-		if (i < buttons.length - 1) await start();
+		await again();
 	}
 	return problems;
 }
@@ -653,8 +654,22 @@ async function choose() {
 	return problems;
 }
 
+const used = new Set<Exception>();
+
 /** The problems of a page that nobody has allowed, ready to be read in the report. */
 export const unexpected = (page: string, width: number, problems: Problem[]) =>
 	problems
-		.filter((p) => !EXCEPTIONS.some((e) => e.page === page && e.kind === p.kind && e.what.test(p.what)))
+		.filter((p) => {
+			const allowed = EXCEPTIONS.find(
+				(e) => e.page === page && e.kind === p.kind && e.what.test(p.what),
+			);
+			if (allowed) used.add(allowed);
+			return !allowed;
+		})
 		.map((p) => `${page} at ${width} px, ${p.kind}: ${p.what}`);
+
+/** The exceptions of a page that no problem has needed, once it has been looked at. */
+export const spare = (page: string, jumps = false) =>
+	EXCEPTIONS.filter((e) => e.page === page && (e.kind === "jump") === jumps && !used.has(e)).map(
+		(e) => `${page}, ${e.kind} ${e.what}: nothing needs it any more, take it out of EXCEPTIONS`,
+	);
