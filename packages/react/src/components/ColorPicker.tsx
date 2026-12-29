@@ -805,7 +805,7 @@ function Swatches({
 	label: string;
 }) {
 	return (
-		<fieldset aria-label={label} className="m-0 flex min-w-0 flex-wrap gap-2 border-0 p-1">
+		<fieldset aria-label={label} className="-m-1 flex min-w-0 flex-wrap gap-2 border-0 p-1">
 			{list.map((c) => (
 				<SwatchButton key={c} hex={c} on={fullHex(c) === current} onPick={() => onPick(c)} />
 			))}
@@ -1401,7 +1401,8 @@ function FullColorPicker({
 						size="sm"
 						label={t.close}
 						onClick={onClose}
-						className="absolute top-0 right-0 z-10"
+						// Next to the tabs, level with their text
+						className={cx("absolute right-0 z-10", shown.length === 1 ? "top-0" : "-top-2")}
 					/>
 				) : null}
 				{shown.length === 1 ? (
@@ -1462,7 +1463,7 @@ function FullColorPicker({
 			</>
 		);
 	} else if (type === "saved-sm") {
-		width = "w-52";
+		width = "w-58";
 		padding = "p-3";
 		body = (
 			<>
