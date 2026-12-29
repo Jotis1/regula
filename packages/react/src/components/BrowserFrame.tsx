@@ -46,7 +46,8 @@ export function BrowserFrame({
 				"mx-auto flex min-w-0 flex-[0_1_516px] items-center justify-center gap-1.5 rounded-lg px-3 font-medium text-tertiary",
 				minimal
 					? "h-6 bg-primary text-xs shadow-[inset_0_0_0_1px_var(--border-secondary)]"
-					: "h-7 bg-secondary text-[13px] leading-[18px]",
+					: // regula-ignore TYP-003: the address of a drawn browser, not text of the interface
+						"h-7 bg-secondary text-[13px] leading-[18px]",
 			)}
 		>
 			<Lock01 size={12} />

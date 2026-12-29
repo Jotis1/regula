@@ -37,7 +37,7 @@ test("icono SVG suelto sin React: toma el color del contenedor", async ({ page }
 
 test("isla con client:load: responde a ratón y teclado", async ({ page }) => {
 	const { problems } = watch(page);
-	await page.goto("/interactivo/");
+	await page.goto("/interactive/");
 	const group = page.getByRole("group", { name: "Vista" });
 	await expect(group.getByRole("button", { name: "Lista" })).toHaveAttribute("aria-pressed", "true");
 	await hydrated(group);
@@ -50,7 +50,7 @@ test("isla con client:load: responde a ratón y teclado", async ({ page }) => {
 });
 
 test("envoltorio .tsx para pasar funciones a la isla", async ({ page }) => {
-	await page.goto("/interactivo/");
+	await page.goto("/interactive/");
 	const group = page.getByRole("group", { name: "Periodo" });
 	await hydrated(group);
 	await group.getByRole("button", { name: "24 horas" }).click();
@@ -58,7 +58,7 @@ test("envoltorio .tsx para pasar funciones a la isla", async ({ page }) => {
 });
 
 test("sin directiva el interactivo pinta su HTML inicial pero no responde", async ({ page }) => {
-	await page.goto("/interactivo/");
+	await page.goto("/interactive/");
 	const group = page.getByRole("group", { name: "Sin directiva" });
 	await expect(group.getByRole("button", { name: "X" })).toHaveAttribute("aria-pressed", "true");
 	await group.getByRole("button", { name: "Y" }).click();
@@ -68,7 +68,7 @@ test("sin directiva el interactivo pinta su HTML inicial pero no responde", asyn
 test("una gráfica con `format` como objeto responde, y al ocultar una serie el eje sigue en euros", async ({
 	page,
 }) => {
-	await page.goto("/interactivo/");
+	await page.goto("/interactive/");
 	const plot = page.getByRole("application", { name: "Gasto por categoría y mes" });
 	await expect(plot).toContainText("2.000 €");
 	await page.getByRole("button", { name: "Hogar" }).click();
@@ -90,7 +90,7 @@ test("la página dice su idioma y empieza por un enlace de salto al contenido (L
 
 test("una cifra que cambia pasa por los intermedios y acaba en su formato", async ({ page }) => {
 	const problems = watch(page).problems;
-	await page.goto("/interactivo/");
+	await page.goto("/interactive/");
 	await expect(page.getByText("184,60 €")).toBeVisible();
 	const group = page.getByRole("group", { name: "Gasto de" });
 	await hydrated(group);
@@ -112,7 +112,7 @@ test("con el oscuro guardado, el primer pintado ya es oscuro", async ({ page }) 
 			watch.disconnect();
 		}).observe(document, { childList: true, subtree: true });
 	});
-	await page.goto("/interactivo");
+	await page.goto("/interactive");
 	await expect(page.locator("html")).toHaveAttribute("data-at-body", /dark-mode/);
 	const theme = page.getByRole("group", { name: "Tema" });
 	await expect(theme.getByRole("button", { name: "Oscuro" })).toHaveAttribute("aria-pressed", "true");
@@ -124,7 +124,7 @@ test("con el oscuro guardado, el primer pintado ya es oscuro", async ({ page }) 
 test("the image of the framework fills its place in each component, and it is the small one", async ({
 	page,
 }) => {
-	await page.goto("/imagenes/");
+	await page.goto("/images/");
 	const images = page.getByRole("main").locator("img");
 	await expect(images).toHaveCount(6);
 	for (const image of await images.all()) {

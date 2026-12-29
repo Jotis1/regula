@@ -9,11 +9,15 @@ import {
 	devProblems,
 	docProblems,
 	exceptionProblems,
+	featureProblems,
+	iconLibraryProblems,
 	inTypographyScope,
 	jsdocProblems,
 	nestedAgentProblems,
 	type Repo,
+	routeProblems,
 	securityProblems,
+	sourceProblems,
 	stackProblems,
 	structureProblems,
 	suppressionProblems,
@@ -294,14 +298,16 @@ describe("check-dev", () => {
 		});
 	});
 
-	describe("design rules a search can see (TYP-003, COL-001, ICN-006)", () => {
+	describe("design rules a search can see (TYP-003, COL-001, ICN-002)", () => {
 		const rulesOf = (path: string, text: string) =>
 			designProblems({ path, text }).map((p) => /\((\w+-\d+)\)/.exec(p)?.[1]);
 
-		it("a text size or a colour by hand fails in the web, and only there", () => {
+		it("a text size by hand fails in the web and in the package; a colour, only in the web", () => {
 			const text = '<p class="text-[13px] bg-[#ff0000]">x</p>';
 			expect(rulesOf("apps/docs/src/components/A.astro", text)).toEqual(["TYP-003", "COL-001"]);
-			expect(rulesOf("packages/react/src/components/Avatar.tsx", text)).toEqual([]);
+			// The package has its own check of colours, `check:colors`
+			expect(rulesOf("packages/react/src/components/Avatar.tsx", text)).toEqual(["TYP-003"]);
+			expect(rulesOf("examples/next/src/app/page.tsx", text)).toEqual([]);
 			expect(
 				rulesOf("apps/docs/src/components/A.astro", '<p class="text-sm text-[0.875em]">x</p>'),
 			).toEqual([]);
@@ -309,12 +315,167 @@ describe("check-dev", () => {
 			expect(rulesOf("apps/docs/src/components/standards/visuals/typography.tsx", text)).toEqual([]);
 		});
 
+		it("a size by hand passes only with its reason next to it", () => {
+			const path = "packages/react/src/components/StreamScene.tsx";
+			const size = 'const A = "text-[13px]";';
+			expect(rulesOf(path, `// regula-ignore TYP-003: a drawing\n${size}`)).toEqual([]);
+			expect(rulesOf(path, `// regula-ignore TYP-003: a drawing\n${size}\n${size}`)).toEqual([
+				"TYP-003",
+			]);
+			expect(rulesOf(path, `// regula-ignore-all TYP-003: a canvas\n\n${size}\n${size}`)).toEqual([]);
+			expect(rulesOf(path, `// regula-ignore CNT-007: another rule\n${size}`)).toEqual(["TYP-003"]);
+			expect(rulesOf(path, `// regula-ignore TYP-003:\n${size}`)).toEqual(["TYP-003"]);
+			expect(sourceProblems({ path, text: "{/* regula-ignore TYP-003 */}" }).join()).toContain(
+				"needs a reason",
+			);
+			expect(sourceProblems({ path, text: "{/* regula-ignore TYP-003: a drawing */}" })).toEqual([]);
+		});
+
 		it("a line icon above 24 px fails; an app icon or an avatar of that size does not", () => {
 			const head = 'import { File04, Play as Go } from "@untitledui/icons";\n';
 			const path = "packages/react/src/components/Table.tsx";
-			expect(rulesOf(path, `${head}<File04 size={32} />`)).toEqual(["ICN-006"]);
-			expect(rulesOf(path, `${head}<Go className="x" size={28} />`)).toEqual(["ICN-006"]);
+			expect(rulesOf(path, `${head}<File04 size={32} />`)).toEqual(["ICN-002"]);
+			expect(rulesOf(path, `${head}<Go className="x" size={28} />`)).toEqual(["ICN-002"]);
 			expect(rulesOf(path, `${head}<File04 size={24} /><AppIcon size={48} />`)).toEqual([]);
+		});
+	});
+
+	describe("rules a search can see in any source", () => {
+		const rulesOf = (text: string, path = "apps/docs/src/lib/a.ts") =>
+			sourceProblems({ path, text }).map((p) => /\((\w+-\d+)\)/.exec(p)?.[1]);
+
+		it("asks every format for its locale (LOC-002)", () => {
+			for (const bad of [
+				"n.toLocaleString()",
+				"d.toLocaleDateString(undefined, { month: 'long' })",
+				"new Intl.NumberFormat()",
+				"new Intl.DateTimeFormat(undefined, o)",
+				'n.toFixed(2).replace(".", ",")',
+				'`${String(n).replace(".", ",")}:1`',
+			])
+				expect(rulesOf(bad), bad).toEqual(["LOC-002"]);
+			for (const good of [
+				'n.toLocaleString("es-ES")',
+				"new Intl.NumberFormat(locale)",
+				"Intl.DateTimeFormat().resolvedOptions().timeZone",
+				// What the user typed, before it is read as a number
+				'text.replace(".", ",")',
+			])
+				expect(rulesOf(good), good).toEqual([]);
+		});
+
+		it("rejects Math.random in an identifier or a key, and not in a drawing (SEC-014)", () => {
+			for (const bad of [
+				"const a = Math.random().toString(36);",
+				"const userId = `u${Math.random()}`;",
+				"{ id: Math.random() }",
+				"token = Math.random() * 1e9;",
+			])
+				expect(rulesOf(bad), bad).toEqual(["SEC-014"]);
+			for (const good of ["const x = Math.random() * width;", "const valid = Math.random() > 0.5;"])
+				expect(rulesOf(good), good).toEqual([]);
+		});
+
+		it("rejects an emoji, and not a sign that is text (CNT-007)", () => {
+			expect(rulesOf('"Guardado \u{1F389}"')).toEqual(["CNT-007"]);
+			expect(rulesOf('"\u2764\uFE0F"')).toEqual(["CNT-007"]);
+			expect(rulesOf('"© 2026, 24×24 → 1.284 € ✓"')).toEqual([]);
+		});
+
+		it("rejects the dots of a secret typed by hand (CMP-017)", () => {
+			for (const bad of ['"••••••"', "<code>sk_••••1234</code>", 'const a = "***";'])
+				expect(rulesOf(bad), bad).toEqual(["CMP-017"]);
+			for (const good of ['"a • b"', "/*** a comment ***/", '"src/**/*.ts"', "a ** b"])
+				expect(rulesOf(good), good).toEqual([]);
+		});
+
+		it("leaves out the tests and the examples of a rule done wrong", () => {
+			for (const path of [
+				"packages/react/test/a.test.tsx",
+				"apps/docs/e2e/a.spec.ts",
+				"apps/docs/src/components/standards/visuals/components.tsx",
+			])
+				expect(rulesOf('"••••••"', path), path).toEqual([]);
+		});
+	});
+
+	describe("features apart (STR-005)", () => {
+		const check = (from: string) =>
+			featureProblems({
+				path: "apps/docs/src/features/mcp/lib/rank.ts",
+				text: `import { a } from "${from}";`,
+			});
+
+		it("rejects an import from another feature, relative or with an alias", () => {
+			for (const from of ["../../search/entries", "@/features/search/entries", "~/features/search"])
+				expect(check(from), from).toHaveLength(1);
+			expect(
+				featureProblems({ path: "src/a/src/features/mcp/a.ts", text: 'await import("../search/a")' }),
+			).toHaveLength(1);
+		});
+
+		it("accepts its own files, what is shared and a package", () => {
+			for (const from of [
+				"./fold",
+				"../tools",
+				"../../../lib/fold",
+				"@/lib/fold",
+				"@/features/mcp/a",
+				"zod",
+			])
+				expect(check(from), from).toEqual([]);
+		});
+	});
+
+	describe("routes in English (LNG-004)", () => {
+		it("rejects a route in Spanish, in Astro and in Next", () => {
+			for (const path of [
+				"apps/docs/src/pages/directo.astro",
+				"apps/docs/src/pages/components/[slug]/composiciones.astro",
+				"apps/web/src/pages/precios/index.astro",
+				"examples/next/src/app/nueva-factura/page.tsx",
+				"apps/web/app/(site)/configuracion/page.tsx",
+			])
+				expect(routeProblems([path]), path).toHaveLength(1);
+		});
+
+		it("accepts English, dynamic parts, groups and what is not a route", () => {
+			expect(
+				routeProblems([
+					"apps/docs/src/pages/index.astro",
+					"apps/docs/src/pages/live.astro",
+					"apps/docs/src/pages/standards.json.ts",
+					"apps/docs/src/pages/icons/svg/[kind]/[name].svg.ts",
+					"examples/next/src/app/(tienda)/images/page.tsx",
+					"examples/next/src/app/interactive/borrar-gasto.tsx",
+					"examples/next/src/app/images/mesa.webp",
+					"apps/docs/src/components/directo.astro",
+				]),
+			).toEqual([]);
+		});
+	});
+
+	describe("one library of icons (ICN-001)", () => {
+		const check = (dependencies: Record<string, string>) =>
+			iconLibraryProblems({
+				rootPkg: {},
+				workspaces: [{ ...(good().workspaces[0] as never), pkg: { dependencies } }],
+			} as never);
+
+		it("rejects any other library", () => {
+			for (const name of [
+				"lucide-react",
+				"react-icons",
+				"@heroicons/react",
+				"@fortawesome/fontawesome-svg-core",
+			])
+				expect(check({ [name]: "1.0.0" }), name).toHaveLength(1);
+		});
+
+		it("accepts Untitled UI and what is not icons", () => {
+			expect(
+				check({ "@untitledui/icons": "1.0.0", "@jotis-me/icons": "1.0.0", react: "19.0.0" }),
+			).toEqual([]);
 		});
 	});
 
@@ -388,7 +549,7 @@ describe("check-dev", () => {
 			expect(gaps(text)).toEqual([]);
 		});
 
-		it("rejects a @deprecated without a replacement (DOC-003)", () => {
+		it("rejects a @deprecated without a replacement (VER-005)", () => {
 			expect(gaps("/** @deprecated */\nexport const a = 1;")).toHaveLength(1);
 			expect(gaps("/**\n * @deprecated\n */\nexport const a = 1;")).toHaveLength(1);
 			expect(gaps("/** @deprecated Use `hierarchy` instead. */\nexport const a = 1;")).toEqual([]);

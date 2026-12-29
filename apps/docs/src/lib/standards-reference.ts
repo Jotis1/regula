@@ -1,7 +1,7 @@
 // The reference of a standards area, as text (spec mcp-server, «Referencia en JSON»): the sections of its MDX and the
 // ones the token tables add, for `/standards.json`, the MCP and the README of the artifact.
 import { mdxToMdast } from "satteri";
-import { CONTRAST_EXCEPTIONS, exceptionRatio } from "./contrast-exceptions";
+import { CONTRAST_EXCEPTIONS, exceptionOver, exceptionRatio } from "./contrast-exceptions";
 
 export interface ReferenceEntry {
 	/** The area it belongs to. */
@@ -43,8 +43,8 @@ interface Node {
 const TEXT: Record<string, () => string> = {
 	ContrastExceptions: () =>
 		CONTRAST_EXCEPTIONS.map((e) => {
-			const on = e.on === "white" ? " con texto blanco" : "";
-			return `- \`${e.name}\`${on} (${exceptionRatio(e, "light")} en claro, ${exceptionRatio(e, "dark")} en oscuro): ${e.how}`;
+			const over = exceptionOver(e);
+			return `- \`${e.name}\`${over ? ` ${over}` : ""} (${exceptionRatio(e, "light")} en claro, ${exceptionRatio(e, "dark")} en oscuro): ${e.how}`;
 		}).join("\n"),
 	TokenExplorer: () => "Los tokens de color están en `search_tokens`, categoría `color`.",
 };

@@ -8,6 +8,18 @@
 - **Overlay.** `CamFrame`, `ChatBox`, `ChatBadge`, `StreamGoal`, `StreamEvents`, `NowPlaying`, `StreamStatus`, `StreamPoll`, `StreamCounter`, `StreamMeter` y `StreamPinnedMessage`.
 - **Canal.** `ChannelPanel` y `ChannelBanner`.
 
+## Cuánto mide cada pieza en Twitch
+
+| Pieza | Medida |
+| --- | --- |
+| Escena y pantalla sin conexión | 1920 × 1080 |
+| Banner de perfil | 1200 × 480 |
+| Panel del canal | 320 de ancho, exportado a 640 |
+| Emote | 28, 56 y 112 |
+| Insignia de suscriptor | 18, 36 y 72 |
+
+En píxeles. Twitch cambia el tamaño de lo que no mide lo que espera, y el texto sale borroso o cortado. `StreamScene` y `ChannelBanner` son lienzos de esa medida, que se escalan al ancho disponible o a `scale`.
+
 ## El directo en OBS
 
 Monta cada pieza con `@jotis-me/react` en una página de Astro o Next con Tailwind y úsala como fuente de navegador con fondo transparente. `ChatBox` con `translucent` usa `color-mix` y `backdrop-filter`; en un OBS con un Chromium antiguo cae al fondo sólido.

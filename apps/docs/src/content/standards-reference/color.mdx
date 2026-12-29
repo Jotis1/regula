@@ -14,7 +14,9 @@ Para badges, etiquetas y gráficas están las escalas `utility-<tono>-50…700`.
 
 ## Contraste
 
-Todos los pares de texto principales superan 4,5:1 en ambos temas (ACC-005). Excepciones heredadas del archivo, que se mantienen tal cual:
+**Regula no cumple WCAG AA del todo.** El texto normal (`text-primary`, `text-secondary`, `text-tertiary` y `text-quaternary`) supera 4,5:1 sobre `bg-primary` y `bg-secondary`, en claro y en oscuro. Los colores de esta tabla no llegan en alguno de los dos temas: AA pide 4,5:1 al texto y 3:1 a los iconos, a los bordes de un control y a las series de una gráfica.
+
+Una app que los usa tampoco puede decir que cumple AA entera. Mientras tanto, cada uno se usa como dice su fila, para que nada dependa solo de él (ACC-005, ACC-008). Las cifras se calculan de los tokens.
 
 <ContrastExceptions />
 

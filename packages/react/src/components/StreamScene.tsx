@@ -1,3 +1,4 @@
+// regula-ignore-all TYP-003: a canvas of 1920x1080 that is scaled whole
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type StreamTime, streamGrid } from "../internal/stream.js";

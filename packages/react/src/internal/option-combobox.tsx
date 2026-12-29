@@ -18,6 +18,7 @@ import { controlClasses, type FieldSize, nativeClasses } from "./field.js";
 import { Floating } from "./floating.js";
 import { type IconProp, iconSlot } from "./icon.js";
 import { type Option, OptionBody, type SelectOption, toOption } from "./option-select.js";
+import { RAISED } from "./raised.js";
 import { useControllable } from "./use-controllable.js";
 
 export interface OptionComboboxProps {
@@ -158,7 +159,10 @@ export function OptionCombobox({
 				offset={4}
 				// React Aria writes its own max-height inline, over any class
 				maxHeight={288}
-				className="z-30 flex w-[var(--trigger-width)] min-w-28 flex-col overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none"
+				className={cx(
+					RAISED,
+					"z-30 flex w-[var(--trigger-width)] min-w-28 flex-col overflow-hidden rounded-xl font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none",
+				)}
 			>
 				<ListBox<Option>
 					renderEmptyState={() => (

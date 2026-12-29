@@ -547,7 +547,7 @@ Regula SHALL cumplir las normas del área de agentes el día que se publican, si
 - **THEN** esta comprobación no dice nada
 
 ### Requirement: Regula cumple las normas de diseño
-La web de Regula SHALL cumplir las normas de diseño de la guía. Las que se pueden comprobar con una búsqueda en el código SHALL comprobarse en el repo: ningún tamaño de texto escrito a mano fuera de la escala (`TYP-003`), ningún color escrito a mano fuera de los tokens (`COL-001`) y ningún icono de línea de más de 24 px (`ICN-006`). Una excepción SHALL llevar su motivo junto al código.
+La web de Regula SHALL cumplir las normas de diseño de la guía. Las que se pueden comprobar con una búsqueda en el código SHALL comprobarse en el repo: ningún tamaño de texto escrito a mano fuera de la escala (`TYP-003`), ningún color escrito a mano fuera de los tokens (`COL-001`) y ningún icono de línea de más de 24 px (`ICN-002`), en la web y en `@jotis-me/react`. Una excepción SHALL llevar su motivo junto al código, y sin motivo SHALL fallar.
 
 #### Scenario: Tamaño de texto a mano
 - **WHEN** una PR añade `text-[13px]` a una página de la web
@@ -555,11 +555,26 @@ La web de Regula SHALL cumplir las normas de diseño de la guía. Las que se pue
 
 #### Scenario: Repo actual
 - **WHEN** corre la comprobación de normas en la rama principal
-- **THEN** pasa, sin tamaños de texto ni colores escritos a mano en la web
+- **THEN** pasa, y cada tamaño o color escrito a mano lleva su motivo al lado
 
 #### Scenario: Icono grande dentro de un componente
 - **WHEN** se busca en `@jotis-me/react` un icono de línea pintado a más de 24 px
 - **THEN** no hay ninguno
+
+### Requirement: Más normas comprobadas con una búsqueda
+`check:dev` SHALL fallar, nombrando el fichero y la norma, con: una ruta de la web en español (`LNG-004`), una funcionalidad que importa de otra (`STR-005`), un formato sin configuración regional o con la coma puesta a mano (`LOC-002`), `Math.random` en un identificador o una clave (`SEC-014`), otra librería de iconos (`ICN-001`), un emoji en el código (`CNT-007`) o los puntos de un secreto escritos a mano (`CMP-017`). Los tests y los ejemplos de lo que está mal SHALL quedar fuera.
+
+#### Scenario: Página en español
+- **WHEN** una PR añade `apps/docs/src/pages/directo.astro`
+- **THEN** la comprobación falla y nombra el fichero y `LNG-004`
+
+#### Scenario: Excepción sin motivo
+- **WHEN** un fichero lleva `regula-ignore TYP-003` sin decir por qué
+- **THEN** la comprobación falla y nombra el fichero
+
+#### Scenario: Las reacciones de un chat
+- **WHEN** un ejemplo de `Message` lleva emojis y el motivo junto al código
+- **THEN** la comprobación pasa
 
 ### Requirement: Procedencia de las dependencias comprobada
 El CI SHALL fallar antes de instalar nada, nombrando el archivo, el paquete y `SEC-013`, si una dependencia no sale del registro de npm. SHALL mirar todas las listas de dependencias de cada `package.json`, incluidas las opcionales y `overrides`, y la dirección y el nombre de cada paquete en `bun.lock`. También SHALL fallar si `bun.lock` repite un bloque o una clave, si un paquete sale de un archivo local o si el repo configura otro registro.

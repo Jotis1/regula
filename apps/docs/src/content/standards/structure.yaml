@@ -151,7 +151,7 @@ rules:
           kind: review
           review: >-
               Que lo nuevo de una sola funcionalidad esté en su carpeta, que lo que pasa a usarse en dos suba a la
-              compartida y que ninguna funcionalidad importe de otra.
+              compartida. Que ninguna funcionalidad importe de otra lo comprueba «Normas de desarrollo».
 
     - id: STR-006
       title: Las entradas de un paquete en la raíz de src, lo privado en internal

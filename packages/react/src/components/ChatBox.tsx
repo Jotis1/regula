@@ -91,6 +91,7 @@ const FADE_SCROLL: CSSProperties = {
 	WebkitMaskImage: "linear-gradient(to bottom, transparent 0, black 3rem)",
 };
 
+// regula-ignore TYP-003: it goes over a video of 1920x1080, which is seen smaller
 const TEXT = { sm: "text-md", md: "text-xl", lg: "text-[1.75rem] leading-10" };
 // Badges and logos, in px
 const MARK = { sm: 18, md: 20, lg: 28 };

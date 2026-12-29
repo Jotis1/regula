@@ -149,7 +149,7 @@ rules:
           review: Que no se añada ninguna fuente de otro dominio y que una precarga nueva sea de algo que se ve al cargar.
 
     - id: PRF-006
-      title: Estático por defecto
+      title: Una página se pinta en el servidor y solo lleva al navegador lo interactivo
       level: should
       appliesTo: app
       statement: >-

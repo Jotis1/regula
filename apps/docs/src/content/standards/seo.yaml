@@ -59,8 +59,8 @@ rules:
                         alternates: { canonical: "/" },
                     };
 
-                    // app/precios/page.tsx
-                    export const metadata: Metadata = { alternates: { canonical: "/precios" } };
+                    // app/pricing/page.tsx
+                    export const metadata: Metadata = { alternates: { canonical: "/pricing" } };
           bad:
               - caption: Una URL relativa, que cada dominio resuelve a su manera
                 lang: html
@@ -100,7 +100,7 @@ rules:
                 lang: ts
                 code: |-
                     // src/lib/routes.ts
-                    export const PUBLIC_ROUTES = ["/", "/precios", "/ayuda"] as const;
+                    export const PUBLIC_ROUTES = ["/", "/pricing", "/help"] as const;
 
                     // app/sitemap.ts
                     export default function sitemap(): MetadataRoute.Sitemap {
@@ -225,7 +225,7 @@ rules:
                 lang: ts
                 code: |-
                     export const metadata: Metadata = {
-                        openGraph: { ...sharedOpenGraph, title: "Precios", url: "/precios" },
+                        openGraph: { ...sharedOpenGraph, title: "Precios", url: "/pricing" },
                     };
           bad:
               - caption: Una imagen con URL relativa, que las redes no resuelven
@@ -236,7 +236,7 @@ rules:
                 lang: ts
                 code: |-
                     // Sustituye entero el openGraph del layout: la tarjeta se queda sin imagen
-                    export const metadata: Metadata = { openGraph: { title: "Precios", url: "/precios" } };
+                    export const metadata: Metadata = { openGraph: { title: "Precios", url: "/pricing" } };
       verification:
           kind: test
           check: apps/docs/test/pages.test.ts

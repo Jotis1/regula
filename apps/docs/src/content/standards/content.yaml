@@ -149,4 +149,4 @@ rules:
                 visual: shouting-notice
       verification:
           kind: review
-          review: Que los textos nuevos no lleven emojis y que cada exclamación esté justificada.
+          review: Que cada exclamación esté justificada. Que el código no lleve emojis lo comprueba «Normas de desarrollo».

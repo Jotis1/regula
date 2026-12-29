@@ -364,7 +364,7 @@ describe("guía", () => {
 				"CMP-009",
 				"ICN-004",
 				"ICN-005",
-				"ICN-006",
+				"ICN-002",
 				"ACC-009",
 			].map((id) => `- **${id}. `),
 			"### Tamaños en puntos",

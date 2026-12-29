@@ -90,6 +90,28 @@ describe("colección de normas", () => {
 		expect(problemsOf(areas, { ...ctx, visuals })).toEqual(["sobra: no rule uses this drawing"]);
 	});
 
+	it("falla con una norma retirada que otra usa, que no dice por cuál se cambia bien o que alguien cita", () => {
+		const problems = (retired: unknown[], change?: (copy: Mutable) => void) => {
+			const copy = clone();
+			Object.assign(copy[0]?.data ?? {}, { retired });
+			change?.(copy);
+			return problemsOf(copy, ctx).join("\n");
+		};
+		const { prefix, rules } = (clone()[0] as Mutable[number]).data as unknown as {
+			prefix: string;
+			rules: { id: string }[];
+		};
+		const [first, second] = rules.map((r) => r.id);
+		const gone = { id: `${prefix}-999`, replacedBy: first, version: "1.2.3" };
+		expect(problems([gone])).toBe("");
+		expect(problems([{ ...gone, id: second }])).toContain("retired, and used by a rule");
+		expect(problems([{ ...gone, replacedBy: "ZZZ-001" }])).toContain("which does not exist");
+		expect(problems([{ ...gone, id: "ZZZ-999" }])).toContain("which has the prefix");
+		expect(problems([gone, gone])).toContain("retired twice");
+		const cite = (copy: Mutable) => Object.assign(ruleOf(copy, 1), { rationale: `Lo pide ${gone.id}.` });
+		expect(problems([gone], cite)).toContain(`cites ${gone.id}`);
+	});
+
 	it("falla sin el ejemplo que no la cumple", () => {
 		const copy = clone();
 		ruleOf(copy, 0).examples.bad = [];

@@ -4,12 +4,13 @@ description: Geist para leer, Bricolage Grotesque para los titulares y Geist Mon
 order: 12
 rules:
     - id: TYP-001
-      title: Cada familia, para lo suyo
+      title: Geist para la interfaz, Bricolage para titulares y Mono para código
       level: must
       appliesTo: all
       statement: >-
           Geist (`font-body`) en todo lo funcional. Bricolage Grotesque (`font-display`) solo en titulares y cifras
-          destacadas, desde `display-xs`. Geist Mono (`font-mono`) solo en código.
+          destacadas, desde `display-xs`. Geist Mono (`font-mono`) solo en código, teclas,
+          identificadores y secretos.
       rationale: >-
           Bricolage tiene carácter en grande y cansa en un párrafo. Si cada familia hace siempre lo mismo, se distingue un
           titular, un texto y un código sin leerlos.
@@ -28,7 +29,7 @@ rules:
                 visual: families-swapped
       verification:
           kind: review
-          review: Que `font-display` solo salga en titulares y cifras, y `font-mono` solo en código.
+          review: Que `font-display` solo salga en titulares y cifras, y `font-mono` solo en código, teclas, identificadores y secretos.
 
     - id: TYP-002
       title: Los titulares no van en bold
@@ -61,6 +62,9 @@ rules:
       rationale: >-
           Cada estilo trae el interlineado que le toca, y los grandes, el interletrado un 2 % más cerrado. Un tamaño a
           mano se salta los dos y deja la pantalla con once tamaños parecidos.
+      exceptions:
+          - where: Un dibujo o un lienzo de tamaño fijo, como una escena de un directo o el contador de un avatar
+            why: Su texto es parte del dibujo y mide lo que mida él. El motivo se escribe junto al código.
       examples:
           good:
               - caption: Un estilo de la escala
@@ -74,7 +78,7 @@ rules:
                     <p className="text-[13px] text-secondary">Se guarda solo.</p>
       verification:
           kind: review
-          review: Que lo nuevo no lleve tamaños de letra escritos a mano.
+          review: Que cada texto use el estilo de su papel. Que no haya tamaños escritos a mano lo comprueba «Normas de desarrollo», en la web y en el paquete.
 
     - id: TYP-004
       title: Un párrafo mide 720 px como mucho
@@ -105,22 +109,26 @@ rules:
       level: should
       appliesTo: all
       statement: >-
-          Las cifras de un dato (importes, porcentajes, contadores y horas) van con `tabular-nums`; las de una frase, no. En
-          una columna llevan además los mismos decimales, y la cabecera se alinea como su columna: a la derecha las
-          cifras y a la izquierda el texto.
+          Una cifra que cambia sola o va en columna, en Geist con `tabular-nums`. Una cifra destacada que está quieta puede ir
+          en Bricolage, y las de una frase no llevan nada. En una columna tienen además los mismos decimales, y la cabecera
+          se alinea como su columna: a la derecha las cifras y a la izquierda el texto.
       rationale: >-
           Con cifras de anchos distintos, las unidades no caen unas debajo de otras y no se ve de un vistazo cuál es
-          mayor. Si además cambian, todo tiembla.
+          mayor. Si además cambian, como en un reloj en directo, todo tiembla: las de Bricolage no miden todas lo mismo.
       examples:
           good:
               - caption: "Las unidades caen en línea, y la cabecera va con ellas."
                 visual: aligned-figures
+              - caption: "En un reloj, cada cifra ocupa lo mismo y no se mueve."
+                visual: tabular-clock
           bad:
               - caption: "A la izquierda y con decimales distintos, hay que leerlas una a una."
                 visual: loose-figures
+              - caption: "En Bricolage, 11:11 es más estrecho que 20:08 y el reloj baila."
+                visual: display-clock
       verification:
           kind: review
-          review: "Que cada columna de cifras vaya a la derecha, con su cabecera, y que las unidades queden en línea."
+          review: "Que cada columna de cifras vaya a la derecha, con su cabecera, y que las unidades queden en línea. Dejar correr un reloj diez segundos: no se mueve de sitio."
 
     - id: TYP-006
       title: Un titular no deja una palabra sola

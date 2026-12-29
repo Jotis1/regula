@@ -15,6 +15,11 @@ rules:
           AA es el nivel que piden las leyes europeas de accesibilidad y el que deja usar la interfaz a quien no ve
           bien, no usa ratón o navega con un lector. Decir el nivel evita discutirlo en cada PR. Una herramienta
           encuentra un contraste bajo, pero no sabe si un nombre accesible dice algo útil.
+      exceptions:
+          - where: El contraste de los colores de la lista de `/standards/color/#contraste`
+            why: >-
+                Regula no cumple AA del todo: esos colores no llegan. Quien los usa no puede decir que cumple AA entera. Lo
+                demás sí se cumple, y la lista dice cómo usar cada uno para que nada dependa de él.
       examples:
           good:
               - caption: Un cambio de interfaz, revisado con el teclado y con el lector
@@ -123,12 +128,13 @@ rules:
       appliesTo: all
       statement: >-
           El texto cumple un contraste de 4,5:1 (3:1 el texto grande y los bordes de los controles) en el tema claro y
-          en el oscuro. Los colores salen de los tokens de `@jotis-me/tokens`, que ya lo cumplen por parejas. Las
-          excepciones son las de la referencia de Color (`/standards/color/#contraste`), con cómo se usa cada una.
+          en el oscuro. Los colores salen de los tokens de `@jotis-me/tokens`. No todos llegan: los que se quedan por debajo
+          están en la referencia de Color (`/standards/color/#contraste`), con su cifra y cómo se usa cada uno. Uno de esos
+          nunca es lo único que dice algo.
       rationale: >-
           Un gris claro sobre blanco es ilegible al sol o con la vista cansada. Los tokens están pensados por parejas
           de fondo y texto: un color escrito a mano se sale de esas parejas y casi siempre falla en uno de los dos
-          temas.
+          temas. Con la lista delante se sabe en qué casos Regula no cumple AA, sin tener que medirlo.
       examples:
           good:
               - caption: Texto secundario con su token
@@ -146,7 +152,7 @@ rules:
                 visual: text-without-contrast
       verification:
           kind: review
-          review: Que los colores de lo nuevo sean tokens y que se haya mirado en claro y en oscuro.
+          review: Que los colores de lo nuevo sean tokens, que los de la lista se usen como dice y que se haya mirado en claro y en oscuro.
 
     - id: ACC-006
       title: Se respeta el movimiento reducido
@@ -201,7 +207,7 @@ rules:
 
     - id: ACC-008
       title: La información no depende solo del color
-      level: should
+      level: must
       appliesTo: all
       statement: >-
           Un estado, un error o una categoría se dicen también con texto, con un icono o con una forma, no solo con el

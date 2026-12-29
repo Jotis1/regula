@@ -126,13 +126,19 @@ const getStandard = defineTool({
 	name: "get_standard",
 	title: "Get a standard",
 	description:
-		"Get one standard by its ID (e.g. `GIT-001`, case-insensitive): level, who it applies to, statement, rationale, good and bad examples and how it is verified.",
+		"Get one standard by its ID (e.g. `GIT-001`, case-insensitive): level, who it applies to, statement, rationale, good and bad examples and how it is verified. With the ID of a retired standard, it returns the one that covers it now, and `retired` says so.",
 	inputSchema: { id: queryParam("Rule ID such as `NAM-001`.") },
 	run: ({ standards }, { id }) => {
 		const wanted = id.toUpperCase();
+		const retired = standards.areas.flatMap((a) => a.retired ?? []).find((r) => r.id === wanted);
+		const current = retired?.replacedBy ?? wanted;
 		for (const area of standards.areas) {
-			const rule = area.rules.find((r) => r.id === wanted);
-			if (rule) return ok({ area: area.id, ...rule });
+			const rule = area.rules.find((r) => r.id === current);
+			if (!rule) continue;
+			const note =
+				retired &&
+				`${retired.id} was retired in Regula ${retired.version}. This is ${current}, which covers it now: cite ${current}.`;
+			return ok({ ...(retired && { retired: { ...retired, note } }), area: area.id, ...rule });
 		}
 		return fail(`No standard "${id}". Use list_standards to see the IDs.`);
 	},

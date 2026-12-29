@@ -162,11 +162,12 @@ rules:
       appliesTo: package
       statement: >-
           Antes de quitar un export, una prop o un token, se marca con `@deprecated` en una versión menor, con lo que se usa
-          en su lugar (DOC-003). Se quita en la siguiente versión mayor. Antes de su primera beta, un paquete en 0.x puede
+          en su lugar. Se quita en la siguiente versión mayor. Antes de su primera beta, un paquete en 0.x puede
           quitarlo sin ese aviso: el cambio sube la menor y el changelog lo dice.
       rationale: >-
           Quitar sin avisar rompe a quien actualiza sin motivo aparente. Con un aviso en una menor, quien usa el paquete
-          tiene tiempo de migrar, y quitarlo en una mayor es lo que SemVer promete.
+          tiene tiempo de migrar, y quitarlo en una mayor es lo que SemVer promete. Un aviso sin salida, en cambio, deja a quien
+          lo lee igual que antes.
       examples:
           good:
               - caption: Primero se avisa, en una versión menor
@@ -179,9 +180,14 @@ rules:
                 lang: text
                 code: |-
                     - variant?: ButtonHierarchy;
+              - caption: Obsoleto, sin decir qué usar
+                lang: ts
+                code: |-
+                    /** @deprecated */
+                    variant?: ButtonHierarchy;
       verification:
           kind: review
-          review: Que lo que se quita llevara `@deprecated` desde una versión menor anterior.
+          review: Que lo que se quita llevara `@deprecated` desde una versión menor anterior. Que cada `@deprecated` diga qué se usa en su lugar lo comprueba «Normas de desarrollo».
 
     - id: VER-006
       title: El lockfile está en el repo y el CI instala con --frozen-lockfile
@@ -351,12 +357,15 @@ rules:
       statement: >-
           Una API pública de una app (un servidor MCP, unos JSON públicos, una API HTTP) tiene su propia versión SemVer,
           distinta de la de los paquetes, y la anuncia en sus respuestas. Añadir una herramienta, un parámetro opcional o un
-          campo sube la menor. Quitar o renombrar algo, o cambiar lo que significa, sube la mayor. Mientras el proyecto está
-          en 0.x, la API también lo está, y un cambio incompatible sube la menor.
+          campo sube la menor. Quitar o renombrar algo, o cambiar lo que significa, sube la mayor. Lo que se va a quitar se
+          marca antes en una menor, con lo que lo sustituye, sigue funcionando y se quita en la siguiente mayor. Mientras el
+          proyecto está en 0.x, la API también lo está, y un cambio incompatible sube la menor: antes de la primera beta basta
+          con decirlo en el historial.
       rationale: >-
           De una API dependen agentes y programas que no leen el changelog de los paquetes. La versión de un paquete dice
           qué se documenta, no qué contrato se ofrece: con una versión propia, quien la consume sabe si un cambio le rompe
-          con solo mirarla. Es lo que VER-001 pide para los paquetes.
+          con solo mirarla. Y quien la consume no despliega a la vez que ella: un campo que cambia de nombre sin aviso rompe a
+          todos sus clientes. Es lo que VER-001 y VER-005 piden para los paquetes.
       examples:
           good:
               - caption: El servidor MCP se anuncia con la versión de su contrato y cada JSON la lleva
@@ -366,36 +375,16 @@ rules:
                     { "serverInfo": { "name": "regula", "version": "1.1.0" } }
                     // /tokens.json
                     { "version": "0.11.0", "apiVersion": "1.1.0", "tokens": [] }
-          bad:
-              - caption: El MCP se anuncia con la versión del paquete de componentes
-                lang: json
-                code: |-
-                    { "serverInfo": { "name": "regula", "version": "0.11.0" } }
-      verification:
-          kind: review
-          review: >-
-              Que la API anuncia una versión propia y que un cambio de sus herramientas, sus parámetros o sus campos la sube
-              como pide SemVer.
-
-    - id: VER-013
-      title: En una API pública se deprecia en una menor y se quita en la siguiente mayor
-      level: must
-      appliesTo: app
-      statement: >-
-          Lo que se va a quitar de una API pública (una herramienta, un parámetro, un campo) se marca antes como deprecado
-          en una versión menor, con lo que lo sustituye, y sigue funcionando. Se quita en la siguiente versión mayor. Antes
-          de su primera beta, una API en 0.x puede quitarlo sin ese aviso: el cambio sube la menor y el historial lo dice.
-      rationale: >-
-          Quien consume una API no despliega a la vez que ella: un campo que cambia de nombre de un despliegue a otro rompe
-          a todos sus clientes sin aviso. Es lo que VER-005 pide para los paquetes.
-      examples:
-          good:
               - caption: Una menor marca la herramienta como deprecada, y sigue respondiendo
                 lang: ts
                 code: |-
                     // 1.2.0
                     description: "Deprecated: use search. Search the icon galleries by name."
           bad:
+              - caption: El MCP se anuncia con la versión del paquete de componentes
+                lang: json
+                code: |-
+                    { "serverInfo": { "name": "regula", "version": "0.11.0" } }
               - caption: Un campo renombrado de un despliegue a otro
                 lang: text
                 code: |-
@@ -403,7 +392,9 @@ rules:
                     + { "version": "0.11.0", "items": [] }
       verification:
           kind: review
-          review: Que lo que se quita llevara `Deprecated` en su descripción desde una versión menor anterior.
+          review: >-
+              Que la API anuncia una versión propia y que un cambio de sus herramientas, sus parámetros o sus campos la sube
+              como pide SemVer. Que lo que se quita llevara `Deprecated` en su descripción desde una menor anterior.
 
     - id: VER-014
       title: Cada dependencia va a la última versión que funciona
@@ -440,3 +431,6 @@ rules:
           review: >-
               Que la PR semanal de Dependabot no se queda parada, y que cada versión retenida lleva su motivo y su
               condición para retirarla.
+
+retired:
+    - { id: VER-013, replacedBy: VER-012, version: 0.24.0 }

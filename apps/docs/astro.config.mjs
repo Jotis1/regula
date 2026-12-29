@@ -68,6 +68,7 @@ export default defineConfig({
 		"/standards/stream": "/standards/components",
 		// `MarketingNav` is part of `HeaderNav`
 		"/components/marketing-nav": "/components/header-nav",
+		"/directo": "/live",
 	},
 	adapter: onVercel ? (await import("@astrojs/vercel")).default() : undefined,
 	integrations: [
