@@ -180,6 +180,13 @@ export interface TableColumn<R = Record<string, unknown>> {
 	sortValue?: (row: R) => string | number | Date | null | undefined;
 	/** Ayuda junto al título de la columna, en un `HelpIcon`. */
 	help?: ReactNode;
+	/**
+	 * Qué hace la columna si la tabla mide menos de 576px: `hide` la quita, y `below` pone su valor bajo el de la primera.
+	 * Sin ella, la tabla se desplaza. En las dos se pierde el botón de ordenar por esa columna.
+	 */
+	narrow?: "hide" | "below";
+	/** Deja partir en líneas el texto de la columna, que por defecto va en una. */
+	wrap?: boolean;
 }
 
 export type TableSortDirection = "ascending" | "descending";
@@ -195,8 +202,8 @@ export interface TableSort {
 export interface TableLabels {
 	/** Nombre de la casilla de cabecera. */
 	selectAll: string;
-	/** Nombre de la casilla de cada fila. */
-	selectRow: (index: number) => string;
+	/** Nombre de la casilla de cada fila. `name` es lo que se lee en su primera columna, si es texto. */
+	selectRow: (index: number, name?: string) => string;
 	/** Nombre del botón de ordenar. */
 	sortBy: (column: string) => string;
 	/** Accessible name of a rating cell: the value out of five. */
@@ -216,6 +223,11 @@ export interface TableProps<R = Record<string, unknown>> {
 	rows: R[];
 	/** Título de la tarjeta; también da nombre a la tabla. */
 	title?: ReactNode;
+	/**
+	 * Level of the heading of the title. It does not change how it looks.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Total junto al título, en un `Badge` de marca. */
 	count?: ReactNode;
 	/** Text under the title. */
@@ -233,7 +245,10 @@ export interface TableProps<R = Record<string, unknown>> {
 	 * @default "md"
 	 */
 	size?: "sm" | "md";
-	/** Orden (controlado). La tabla ordena las filas por esa columna; quien la usa solo guarda el orden. */
+	/**
+	 * Orden (controlado). La tabla ordena por esa columna las filas que recibe, y quien la usa solo guarda el orden. Con
+	 * `Pagination`, ordena todas tú antes de cortar la página: si no, solo se ordena la que se ve.
+	 */
 	sort?: TableSort | null;
 	/** Orden al principio (no controlado). */
 	defaultSort?: TableSort | null;
@@ -267,7 +282,7 @@ export function Table<R = Record<string, unknown>>(props: TableProps<R>) {
 		sort !== undefined ||
 		defaultSort !== undefined ||
 		!!onSortChange ||
-		columns.some((c) => c.type || c.sortable || c.help);
+		columns.some((c) => c.type || c.sortable || c.help || c.narrow || c.wrap);
 	return typed ? <TypedTable {...props} /> : <ClassicTable {...props} />;
 }
 
@@ -278,10 +293,15 @@ function Card({
 	actions,
 	titleId,
 	label,
+	headingLevel = 3,
+	narrows,
 	className,
 	children,
 	footer,
 }: {
+	headingLevel?: TableProps["headingLevel"];
+	/** Some column changes when the table is narrow. */
+	narrows?: boolean;
 	title?: ReactNode;
 	count?: ReactNode;
 	description?: ReactNode;
@@ -292,18 +312,20 @@ function Card({
 	children: ReactNode;
 	footer?: ReactNode;
 }) {
+	const Heading = `h${headingLevel}` as "h3";
 	return (
 		<div
 			className={cx(
 				// The border goes over the content: the background of the header would cover it at the sides
 				"relative overflow-hidden rounded-xl bg-primary font-body shadow-xs after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-secondary)] after:content-['']",
+				narrows && "@container w-full",
 				className,
 			)}
 		>
 			{title ? (
 				<div className="flex flex-wrap items-center gap-4 px-6 py-5">
 					<div className="min-w-0 flex-1 basis-32 wrap-break-word">
-						<h3
+						<Heading
 							id={titleId}
 							className="m-0 flex items-center gap-2 text-lg font-semibold text-primary text-balance"
 						>
@@ -313,7 +335,7 @@ function Card({
 									{count}
 								</Badge>
 							) : null}
-						</h3>
+						</Heading>
 						{description ? (
 							<p className="mt-1 mb-0 text-sm text-tertiary text-pretty">{description}</p>
 						) : null}
@@ -361,6 +383,7 @@ function ClassicTable<R>({
 	actions,
 	empty,
 	footer,
+	headingLevel,
 	size = "md",
 	className,
 	"aria-label": label,
@@ -376,6 +399,7 @@ function ClassicTable<R>({
 			actions={actions}
 			titleId={titleId}
 			label={label}
+			headingLevel={headingLevel}
 			className={className}
 			footer={footer}
 		>
@@ -715,6 +739,7 @@ function TypedTable<R>({
 	actions,
 	empty,
 	footer,
+	headingLevel,
 	size = "md",
 	sort: sortProp,
 	defaultSort = null,
@@ -773,6 +798,21 @@ function TypedTable<R>({
 	const someOn = !allOn && allKeys.some((k) => selected.includes(k));
 	const pad = size === "sm" ? "h-14 py-3" : "h-18 py-4";
 	const groupName = `${id}-seleccion`;
+	const narrows = columns.some((c) => c.narrow);
+	// On a phone the padding of the cells would take half of the width
+	const side = narrows ? "px-6 @max-xl:px-2 @max-xl:first:pl-4 @max-xl:last:pr-4" : "px-6";
+	const below = columns.filter((c) => c.narrow === "below");
+	const labelOf = (c: TableColumn<R>) => (typeof c.label === "string" ? c.label : c.key);
+	const cell = (c: TableColumn<R>, row: R) => {
+		const raw = (row as Record<string, unknown>)[c.key];
+		if (c.render) return c.render(row);
+		return c.type ? renderCell(c.type, raw, t, labelOf(c)) : (raw as ReactNode);
+	};
+	const nameOf = (row: R) => {
+		const [first] = columns;
+		const text = first && readable(first.type, (row as Record<string, unknown>)[first.key]);
+		return typeof text === "string" && text ? text : undefined;
+	};
 
 	return (
 		<Card
@@ -782,6 +822,8 @@ function TypedTable<R>({
 			actions={actions}
 			titleId={titleId}
 			label={label}
+			headingLevel={headingLevel}
+			narrows={narrows}
 			className={className}
 			footer={footer}
 		>
@@ -825,7 +867,9 @@ function TypedTable<R>({
 									scope="col"
 									aria-sort={c.sortable ? (sorted ?? "none") : undefined}
 									className={cx(
-										"h-11 border-y border-secondary bg-secondary px-6 py-3 text-xs font-semibold whitespace-nowrap text-quaternary",
+										"h-11 border-y border-secondary bg-secondary py-3 text-xs font-semibold whitespace-nowrap text-quaternary",
+										side,
+										c.narrow && "@max-xl:hidden",
 										c.align === "right" ? "text-right" : "text-left",
 									)}
 								>
@@ -894,7 +938,7 @@ function TypedTable<R>({
 									>
 										{selection === "checkbox" ? (
 											<Checkbox
-												aria-label={t.selectRow(i)}
+												aria-label={t.selectRow(i, nameOf(row))}
 												checked={on}
 												onChange={() =>
 													setSelected(
@@ -907,13 +951,17 @@ function TypedTable<R>({
 										) : selection === "radio" ? (
 											<Radio
 												name={groupName}
-												aria-label={t.selectRow(i)}
+												aria-label={t.selectRow(i, nameOf(row))}
 												checked={on}
 												onChange={() => setSelected([key])}
 											/>
 										) : (
 											<Toggle
-												label={<span className="sr-only">{t.selectRow(i)}</span>}
+												label={
+													<span className="sr-only">
+														{t.selectRow(i, nameOf(row))}
+													</span>
+												}
 												checked={on}
 												onChange={(v) =>
 													setSelected(
@@ -926,28 +974,32 @@ function TypedTable<R>({
 										)}
 									</td>
 								) : null}
-								{columns.map((c) => {
-									const raw = (row as Record<string, unknown>)[c.key];
+								{columns.map((c, k) => {
 									return (
 										<td
 											key={c.key}
 											className={cx(
-												"border-b border-secondary px-6 text-sm whitespace-nowrap",
+												"border-b border-secondary text-sm",
+												c.wrap ? "min-w-24 wrap-break-word" : "whitespace-nowrap",
+												side,
+												c.narrow && "@max-xl:hidden",
 												pad,
 												c.primary ? "font-medium text-primary" : "text-tertiary",
 												c.align === "right" && "text-right tabular-nums",
 											)}
 										>
-											{c.render
-												? c.render(row)
-												: c.type
-													? renderCell(
-															c.type,
-															raw,
-															t,
-															typeof c.label === "string" ? c.label : c.key,
-														)
-													: (raw as ReactNode)}
+											{cell(c, row)}
+											{k === 0
+												? below.map((b) => (
+														<div
+															key={b.key}
+															className="mt-0.5 hidden font-normal text-tertiary @max-xl:block"
+														>
+															<span className="sr-only">{labelOf(b)}: </span>
+															{cell(b, row)}
+														</div>
+													))
+												: null}
 										</td>
 									);
 								})}

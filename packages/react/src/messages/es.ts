@@ -363,7 +363,8 @@ export const es = {
 	},
 	table: {
 		selectAll: "Seleccionar todas las filas",
-		selectRow: (index: number) => `Seleccionar la fila ${index + 1}`,
+		selectRow: (index: number, name?: string) =>
+			name ? `Seleccionar ${name}` : `Seleccionar la fila ${index + 1}`,
 		sortBy: (column: string) => `Ordenar por ${column}`,
 		rating: (value: number) => `${formatNumber(value)} de 5`,
 		menu: "Más opciones",

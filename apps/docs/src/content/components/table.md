@@ -9,12 +9,18 @@ interactive: true
 
 **Orden, ayuda y selección.** Una columna `sortable` tiene un botón en la cabecera y `aria-sort` (`none`, `ascending`, `descending`); la tabla ordena las filas y avisa con `onSortChange`. La flecha apunta hacia arriba de menor a mayor. `help` pone un `HelpIcon` junto al título. `selection` añade una primera columna: casilla con la de cabecera (marca todas las visibles y se queda a medias si solo hay algunas), radio (una sola fila) o interruptor. `striped` pinta las filas alternas.
 
+**Orden y páginas.** La tabla ordena solo las filas que recibe. Con `Pagination`, guarda el orden con `sort` y `onSortChange`, ordena todas las filas y corta la página después. El código está en la receta de [lista de gestión](/recipes/management-list/#ordenar-y-paginar).
+
 **Qué ordena.** Lo que se lee en cada celda: el texto en castellano, los números como números y las fechas por fecha. En las celdas con `type`, el nombre en `avatar`, la etiqueta en `badge`, la cifra en `trend` y así con cada una. Las filas sin dato van siempre al final. Pasa `sortValue(row)` si el valor ya viene escrito («1.234 €», «28 dic») o es un elemento de React: devuelve el número, la fecha (`Date`) o el texto por el que se ordena.
 
 **Datos que faltan.** Una celda sin dato se queda vacía. Una fecha (`Date`) no se puede pintar tal cual: escríbela con `render`.
 
 **Reglas del archivo.** Mínima: nada que no sea dato ([CMP-002](/standards/components/#cmp-002)). Una columna principal, la primera, en `text-primary` medium; el resto en `text-tertiary`. Las filas se separan con una línea `border-secondary`. La cabecera de columnas va en `bg-secondary`, `text-xs-semibold`, `text-quaternary`. Las acciones (buscar, exportar, seleccionar) deben verse sin buscarlas. Números a la derecha.
 
+**En un móvil.** Di en cada columna qué pasa cuando la tabla mide menos de 576 px: `narrow="hide"` la quita y `narrow="below"` pone su valor bajo el de la primera. Deja a la vista la primera, la que más importa y las acciones. Una columna que se esconde o baja pierde ahí su botón de ordenar. Sin `narrow`, la tabla se desplaza. `wrap` deja partir en líneas un texto largo.
+
 **Muchas columnas.** Si no caben (ocho columnas en 1280px con barra lateral), junta dos datos en una celda `text` con título y subtítulo en lugar de darles columna propia: el nombre con el correo, el importe con la fecha, el concepto con la referencia. La tabla pierde anchura y no se pierde nada. La columna que más importa, como el estado, va antes de las que se pueden juntar. Por ejemplo, la columna `socio` con `type: "text"` y, en cada fila, `socio: { title: "Arthur Dent", subtitle: "ana@club.es" }`; la de `cuota`, `{ title: "45,00 €", subtitle: "1 oct. 2026" }`.
+
+**Título y casillas.** El título es un `h3`: cámbialo con `headingLevel` para que siga al de la página. Cada casilla se llama como la primera columna de su fila («Seleccionar Alquiler»).
 
 **Detalles.** Funciona sin JavaScript (Server Component en Next, sin directiva en Astro). La tabla se llama como su título (`aria-labelledby`); sin título, dale nombre con `aria-label`. Si es más ancha que su tarjeta, se desplaza en horizontal dentro de una caja que recibe el foco, así que también se recorre con el teclado. Cada fila usa `row.id` como clave, o su posición si no tiene.
