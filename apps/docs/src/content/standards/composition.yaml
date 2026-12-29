@@ -1,0 +1,212 @@
+prefix: CPS
+title: Composición
+description: Qué manda en una pantalla, en qué orden se lee y qué sobra. Son recetas para decidir y se comprueban mirando la pantalla.
+# Before the rest of the design areas: it says what to decide before choosing colors, sizes or pieces
+order: 9.5
+rules:
+    - id: CPS-001
+      title: Cuando empieces una pantalla, decide a qué viene quien entra y qué tiene que ver primero
+      level: should
+      appliesTo: all
+      statement: >-
+          Antes de componer se escribe en una línea a qué viene quien entra y qué dato o acción necesita. Eso es lo que más
+          pesa en la pantalla, por tamaño, color, foto o sitio, y se ve sin bajar. Si no se sabe a qué viene, se pregunta.
+      rationale: >-
+          Sin esa decisión cada pieza sale con su aspecto de siempre y todo pesa lo mismo. Si dos cosas compiten por ser la
+          primera, no lo es ninguna.
+      examples:
+          good:
+              - caption: Se viene a saber cuánto se debe, y es lo primero que se ve.
+                visual: one-lead
+          bad:
+              - caption: Tres datos del mismo tamaño. Hay que leerlos todos para encontrar el que importa.
+                visual: no-lead
+      verification:
+          kind: review
+          review: Desenfocar la captura, en ordenador y en móvil. Lo primero que se ve es lo que dice la línea, y es una sola cosa.
+
+    - id: CPS-002
+      title: Cuando haya varias partes, que se lean en un solo recorrido
+      level: should
+      appliesTo: all
+      statement: >-
+          Cada parte empieza donde acaba la anterior, en el orden que tiene el contenido: el antes y luego el después, la
+          pregunta y luego la respuesta. Lo que va seguido comparte borde o eje.
+      rationale: >-
+          Si el ojo tiene que elegir entre dos caminos, pierde el hilo. El orden también es parte del mensaje.
+      examples:
+          good:
+              - caption: Tres pasos, uno detrás de otro.
+                visual: one-path
+          bad:
+              - caption: El segundo paso está arriba a la derecha y el tercero abajo. No se sabe cuál sigue.
+                visual: broken-path
+      verification:
+          kind: review
+          review: Seguir la pantalla con el dedo sin levantarlo. No hay dos bloques que compitan por ser el siguiente.
+
+    - id: CPS-003
+      title: "Cuando un bloque tenga varios datos, reparte papeles: uno manda, otros apoyan y el resto acompaña"
+      level: should
+      appliesTo: all
+      statement: >-
+          Lo que tiene el mismo papel se ve igual, y lo que no, distinto. El papel decide el color (COL-004) y el tamaño
+          (TYP-003). Vale también para un dibujo o un esquema: sus trazos y sus figuras tienen papeles.
+      rationale: >-
+          Si todo tiene el mismo tamaño, el mismo grosor y el mismo color, hay que leerlo entero para saber qué importa. Y
+          una diferencia que no significa nada se lee como un error.
+      examples:
+          good:
+              - caption: El antes, en gris y fino. El después, en el color de marca. La cifra, lo más fuerte.
+                visual: shared-roles
+          bad:
+              - caption: Las mismas líneas y el mismo color para todo. No se ve qué ha mejorado.
+                visual: flat-roles
+      verification:
+          kind: review
+          review: En cada bloque se distinguen, sin leer, lo que manda, lo que apoya y lo que acompaña. De cada diferencia se puede decir qué significa.
+
+    - id: CPS-004
+      title: Cuando pongas un fondo fuerte, mira cuántos niveles necesita lo de dentro
+      level: should
+      appliesTo: all
+      statement: >-
+          Un fondo de color vivo vale para un mensaje y su acción. Si lo de dentro necesita varios niveles, va sobre un
+          fondo neutro, claro u oscuro, que conserva los suyos. Cuánta marca lleva una pantalla lo dice COL-002.
+      rationale: >-
+          Cuanto más fuerte es el fondo, menos tonos se distinguen encima. Sin tonos no hay papeles que repartir, y el color
+          que ya es el suelo deja de servir para señalar.
+      examples:
+          good:
+              - caption: Una frase y un botón. No hace falta más que un nivel.
+                visual: strong-one-level
+          bad:
+              - caption: Una lista entera sobre el color de marca. Nombre, detalle y cifra se ven igual.
+                visual: strong-many-levels
+      verification:
+          kind: review
+          review: Dentro de cada bloque de color se distingue lo que manda de lo que apoya sin leerlo.
+
+    - id: CPS-005
+      title: Cuando presentes algo, enséñalo en uso, con un caso creíble y el mismo en toda la página
+      level: should
+      appliesTo: all
+      statement: >-
+          Se enseña el trozo que cuenta la idea, haciendo lo suyo, antes de describirlo. Los nombres y las cifras son los
+          mismos de una sección a otra. Si una idea cuesta de explicar con palabras, se dibuja. No se inventan clientes,
+          opiniones ni cifras de uso.
+      rationale: >-
+          Ver algo se entiende antes que leerlo. Con un solo caso, quien lee va sumando; si cambia, vuelve a empezar.
+      examples:
+          good:
+              - caption: El gasto y el reparto son del mismo piso, con las mismas personas.
+                visual: same-case
+          bad:
+              - caption: Una promesa y dos adornos. No se ve qué hace.
+                visual: told-not-shown
+      verification:
+          kind: review
+          review: Tapar los textos. Se entiende qué es y qué hace. Los nombres y las cifras de una sección son los de la anterior.
+
+    - id: CPS-006
+      title: Cuando elijas la forma de un contenido, que la decida lo que se va a hacer con él
+      level: should
+      appliesTo: all
+      statement: >-
+          Buscar y comparar piden el mismo dato en el mismo sitio. Elegir pide ver juntas las diferencias. Leer pide una
+          columna. Decir una sola cosa pide una frase. Lo que hace falta para decidir va al lado de la decisión.
+      rationale: >-
+          La forma equivocada da trabajo aunque esté bien dibujada. Se elige por costumbre cuando no se ha pensado para qué
+          sirve.
+      examples:
+          good:
+              - caption: Las opciones, una debajo de otra. Lo que cambia queda en su columna.
+                visual: form-for-choosing
+          bad:
+              - caption: Las mismas opciones en frases. Hay que leerlas y acordarse.
+                visual: form-by-habit
+      verification:
+          kind: review
+          review: En lo que se compara, el mismo dato cae en línea recta. En lo que se elige, la diferencia se ve sin leer lo que las opciones tienen en común.
+
+    - id: CPS-007
+      title: Cuando algo se repita o no ayude a entender, decidir o actuar, quítalo
+      level: should
+      appliesTo: all
+      statement: >-
+          Cada elemento tiene que ganarse el sitio. Un dato se dice una vez. Un título que nombra lo que ya se ve, un
+          adorno que no informa y una opción que ahí no se puede usar sobran.
+      rationale: >-
+          Lo que sobra compite con lo que importa. Añadir es fácil y no pide motivo; por eso lo pide quitar.
+      examples:
+          good:
+              - caption: Quién paga, a quién y cuánto, dicho una vez.
+                visual: said-once
+          bad:
+              - caption: El mismo pago en el título, en la etiqueta y en la frase.
+                visual: said-thrice
+      verification:
+          kind: review
+          review: Tapar cada elemento. Si no se pierde nada, sobra.
+
+    - id: CPS-008
+      title: Cuando el contenido no llene su sitio, cambia el sitio; cuando no quepa, elige qué se queda
+      level: should
+      appliesTo: all
+      statement: >-
+          Lo que es pequeño no se estira para llenar, ni deja al lado un hueco que nadie ha decidido. Cuando falta sitio, lo
+          principal va primero y entero, y lo demás se mueve, se pliega o se quita. Nada se pisa ni se aprieta.
+      rationale: >-
+          Un control estirado o un hueco suelto parecen un fallo. El aire vale cuando separa grupos a propósito (LAY-007).
+          En poco sitio, apretarlo todo da peor resultado que quitar lo secundario.
+      examples:
+          good:
+              - caption: El bloque mide lo que pide su contenido.
+                visual: place-that-fits
+          bad:
+              - caption: Dos campos cortos estirados de lado a lado.
+                visual: stretched-to-fill
+      verification:
+          kind: review
+          review: Mirar la pantalla a 1440 y a 390 px. No hay huecos con algo suelto ni piezas estiradas, y en el móvil se ve qué se ha elegido.
+
+    - id: CPS-009
+      title: Cuando una página valga igual para otro cambiándole el nombre, enseña algo que solo pueda ser suyo
+      level: should
+      appliesTo: all
+      statement: >-
+          Lo que distingue una página es lo que enseña: su producto, su sitio, su manera de resolver el problema. Eso va en
+          la primera pantalla. Si no se sabe qué tiene de propio, se pregunta antes de dibujar.
+      rationale: >-
+          Sin nada propio, todas las páginas acaban en el mismo esqueleto: titular, dos botones y tres tarjetas. Un adorno
+          distinto no lo arregla.
+      examples:
+          good:
+              - caption: Se ve lo que solo hace este producto.
+                visual: only-theirs
+          bad:
+              - caption: Con otro nombre valdría para cualquiera.
+                visual: anyones-page
+      verification:
+          kind: review
+          review: Cambiar el nombre y el logo por los de otro. Si la primera pantalla sigue teniendo sentido, falta algo.
+
+    - id: CPS-010
+      title: Cuando algo cambie, que lo demás no se mueva de sitio
+      level: should
+      appliesTo: all
+      statement: >-
+          Lo que aparece, se carga o cambia de largo tiene su sitio reservado o se pone encima. La excepción es lo que crece
+          porque alguien lo abre, como un acordeón: lo de debajo baja con él, sin salto (STA-006).
+      rationale: >-
+          Quien mira pierde por dónde iba, y quien iba a pulsar pulsa otra cosa.
+      examples:
+          good:
+              - caption: El aviso tiene su sitio desde el principio. El botón no se mueve.
+                visual: kept-place
+          bad:
+              - caption: El aviso entra y empuja el botón hacia abajo.
+                visual: pushed-away
+      verification:
+          kind: review
+          review: Provocar cada cambio (cargar, guardar, fallar) mirando lo de alrededor. Nada que no haya cambiado se mueve.

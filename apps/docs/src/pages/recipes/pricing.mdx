@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/ProseMdx.astro
+slug: pricing
+title: Precios
+description: Una página para saber cuánto cuesta y qué plan elegir.
+---
+
+import { MDX } from "../../components/mdx";
+
+export const components = MDX;
+
+Una receta es un punto de partida, no una norma. Cambia el orden si tu caso lo pide. Lo que sí se cumple son las [normas de composición](/standards/composition/).
+
+## A qué viene quien entra
+
+A saber cuánto cuesta, qué plan es el suyo y qué letra pequeña hay.
+
+## Antes de dibujar
+
+Pide los precios, los impuestos y cómo se cancela. No se inventan. Si el precio varía, un caso típico dice más que «Contacta».
+
+## Qué se ve primero
+
+La cifra y su periodo.
+
+## Un orden de partida
+
+1. Un titular corto y, si existe, el cambio entre mensual y anual.
+2. Los planes: para quién es cada uno, cuánto cuesta, qué cambia respecto al anterior y su botón.
+3. Una tabla, si las diferencias son muchas.
+4. Las dudas de dinero: impuestos, cambiar de plan, cancelar.
+
+Con un solo precio no hay nada que comparar: se dice en una frase, con lo que incluye.
+
+## Qué suele sobrar
+
+- La misma lista de ventajas en todos los planes. Escribe solo lo que cambia.
+- Un plan destacado sin motivo.
+- Un plan de más, puesto para que haya tres.
+
+## Con qué se hace
+
+[`PricingCard`](/components/pricing-card/) para los planes, todas del mismo tipo. [`ButtonGroup`](/components/button-group/) para el periodo, [`Table`](/components/table/) para las diferencias y [`Accordion`](/components/accordion/) para las dudas.
