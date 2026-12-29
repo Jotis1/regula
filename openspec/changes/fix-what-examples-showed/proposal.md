@@ -26,7 +26,7 @@ Al repasar los 145 ejemplos interactivos salieron fallos que no eran del ejemplo
 ## Impact
 
 - `@jotis-me/react`: changeset `minor`, por `goodWhen`. No se quita ninguna prop.
-- Cambia lo que se ve sin tocar la app: el solape de `AvatarGroup`, la línea de `PageHeader`, la tarjeta de `SidebarNav`, los fondos con `size="lg"`, los puntos de `grid-dot` con `sm` y `lg`, y los `Textarea` de menos de 4 filas.
+- Cambia lo que se ve sin tocar la app: el solape de `AvatarGroup`, la línea de `PageHeader`, la tarjeta de `SidebarNav`, los fondos con `size="lg"`, los puntos de `grid-dot` con `sm` y `lg`, y el alto de `Textarea`: 8 px menos con 4 filas, y lo que toque con menos.
 - `apps/docs`: fichas, ejemplos, capturas y tests de navegador.
 
 ## Fuera de este cambio
