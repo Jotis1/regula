@@ -449,7 +449,13 @@ function TypedMetricCard({
 				{middle}
 			</div>
 			{footer ? (
-				<div className="flex items-center justify-between gap-3 px-5 py-3 shadow-[inset_0_1px_0_var(--border-secondary)]">
+				<div
+					className={cx(
+						"flex items-center justify-between gap-3 px-5 py-3",
+						// With `header`, the box above has its own rounded border: a line would touch its corners
+						!header && "shadow-[inset_0_1px_0_var(--border-secondary)]",
+					)}
+				>
 					{footer}
 				</div>
 			) : null}
