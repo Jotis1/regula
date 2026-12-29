@@ -21,6 +21,7 @@ Lo que falta:
 - MCP: herramienta nueva `get_guide`, con las guías de la web. `search` las encuentra, y las instrucciones dicen por dónde se empieza a instalar.
 - Ficha de `Table`, en la web y en el MCP: qué forma tiene el dato de cada `type` de celda.
 - Norma `BRA-001`: en la web de un cliente, la cabecera lleva el nombre del cliente y no «jotis.me».
+- Norma `TYP-001`: una app hecha para un cliente puede cambiar las tres familias de letra. La guía de tipografía dice cómo.
 
 ## Capabilities
 
@@ -29,7 +30,8 @@ Lo que falta:
 - `component-library`: `RadioGroup`, `FilterBar`, `Autocomplete`, `Footer`, `FieldGroup` y `DatePicker`.
 - `mcp-server`: `get_guide` y la búsqueda de guías.
 - `docs-site`: los tipos de celda en la ficha de `Table`, y la guía de instalación completa.
-- `engineering-standards`: la cabecera de la web de un cliente.
+- `engineering-standards`: la cabecera y la letra de la web de un cliente.
+- `design-tokens`: una app puede cambiar las tres familias.
 
 ## Impact
 
