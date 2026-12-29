@@ -28,12 +28,21 @@ export const rule = z.object({
 	exceptions: z.array(z.object({ where: z.string().min(1), why: z.string().min(1) })).optional(),
 });
 
+/** A rule that is gone. Other apps still cite its ID, so it says which rule covers now what it said. */
+const retired = z.strictObject({
+	id: rule.shape.id,
+	replacedBy: rule.shape.id,
+	/** Version of Regula that retired it. */
+	version: z.string().regex(/^\d+\.\d+\.\d+$/),
+});
+
 export const area = z.object({
 	prefix: z.string().regex(/^[A-Z]{3}$/),
 	title: z.string(),
 	description: z.string(),
 	order: z.number(),
 	rules: z.array(rule).min(1),
+	retired: z.array(retired).optional(),
 });
 
 export type StandardRule = z.infer<typeof rule>;
@@ -80,7 +89,7 @@ export interface CheckContext {
 
 /**
  * Everything wrong with a set of areas, as readable messages; empty when they are fine. Covers what one rule cannot
- * see alone (repeated IDs, prefixes, areas), that every automatic check really exists, and that every drawing a rule
+ * see alone (repeated IDs, prefixes, areas, retired rules), that every automatic check really exists, and that every drawing a rule
  * names exists and is used.
  */
 export function problemsOf(areas: { slug: string; data: unknown }[], ctx: CheckContext): string[] {
@@ -88,6 +97,8 @@ export function problemsOf(areas: { slug: string; data: unknown }[], ctx: CheckC
 	const seen = new Map<string, string>();
 	const prefixes = new Map<string, string>();
 	const unused = new Set(ctx.visuals);
+	const gone: (z.infer<typeof retired> & { slug: string })[] = [];
+	const cites: { id: string; text: string }[] = [];
 	for (const { slug, data } of areas) {
 		const parsed = area.safeParse(data);
 		if (!parsed.success) {
@@ -98,7 +109,14 @@ export function problemsOf(areas: { slug: string; data: unknown }[], ctx: CheckC
 		const other = prefixes.get(parsed.data.prefix);
 		if (other) problems.push(`${slug}: prefix ${parsed.data.prefix} is already used by ${other}`);
 		prefixes.set(parsed.data.prefix, slug);
+		for (const r of parsed.data.retired ?? []) {
+			if (!r.id.startsWith(`${parsed.data.prefix}-`))
+				problems.push(`${r.id}: retired in ${slug}, which has the prefix ${parsed.data.prefix}`);
+			if (gone.some((g) => g.id === r.id)) problems.push(`${r.id}: retired twice`);
+			gone.push({ ...r, slug });
+		}
 		for (const r of parsed.data.rules) {
+			cites.push({ id: r.id, text: JSON.stringify(r) });
 			if (!r.id.startsWith(`${parsed.data.prefix}-`))
 				problems.push(`${r.id}: does not start with the prefix ${parsed.data.prefix} of ${slug}`);
 			const first = seen.get(r.id);
@@ -117,6 +135,13 @@ export function problemsOf(areas: { slug: string; data: unknown }[], ctx: CheckC
 			if (v.kind === "test" && !ctx.testExists(v.check))
 				problems.push(`${r.id}: test file ${v.check} does not exist`);
 		}
+	}
+	for (const { id, replacedBy } of gone) {
+		if (seen.has(id)) problems.push(`${id}: retired, and used by a rule of ${seen.get(id)}`);
+		if (!seen.has(replacedBy)) problems.push(`${id}: replaced by ${replacedBy}, which does not exist`);
+		for (const rule of cites)
+			if (rule.id !== id && rule.text.includes(id))
+				problems.push(`${rule.id}: cites ${id}, which is retired; cite ${replacedBy}`);
 	}
 	for (const name of unused) problems.push(`${name}: no rule uses this drawing`);
 	return problems;
@@ -155,6 +180,7 @@ export function standardsJson(
 					},
 					url: new URL(hrefOf(id, r.id), site).href,
 				})),
+				retired: data.retired,
 				reference: references.get(id),
 			})),
 	};

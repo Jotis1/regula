@@ -1136,11 +1136,11 @@ El área de componentes SHALL fijar con nivel DEBERÍA:
 El área de iconografía SHALL fijar:
 - con nivel DEBERÍA, que un icono acompaña al texto y va solo si se reconoce sin pensar o si falta sitio, con su nombre en un tooltip (`ICN-004`);
 - con nivel DEBE, que cada acción lleva el icono que la gente ya conoce, y siempre el mismo (`ICN-005`);
-- con nivel DEBE, que un icono de línea no pasa de 24 px y que, para darle presencia, va en `FeaturedIcon` (`ICN-006`).
+- con nivel DEBE, que un icono de línea no pasa de 24 px y que, para darle presencia, va en `FeaturedIcon` (`ICN-002`).
 
 #### Scenario: Icono grande en una bienvenida
 - **WHEN** una pantalla pinta un icono de línea a 48 px
-- **THEN** incumple `ICN-006`, que ofrece `FeaturedIcon`
+- **THEN** incumple `ICN-002`, que ofrece `FeaturedIcon`
 
 ### Requirement: Área de accesibilidad: tamaño al escribir
 El área de accesibilidad SHALL fijar con nivel DEBE que, en pantallas táctiles, lo que se escribe o se elige en un campo mide al menos 16 px (`ACC-009`). SHALL decir que los campos de `@jotis-me/react` ya lo cumplen.

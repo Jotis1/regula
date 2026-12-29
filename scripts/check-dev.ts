@@ -778,7 +778,7 @@ const LINE_ICONS = /import\s*\{([^}]*)\}\s*from\s*"@untitledui\/icons"/g;
 
 /**
  * In the web, a text size or a colour written by hand (TYP-003, COL-001); in the web and in the package, a line icon
- * above 24 px (ICN-006). Only what a search can see: the rest of the design rules are checked in review.
+ * above 24 px (ICN-002). Only what a search can see: the rest of the design rules are checked in review.
  */
 export function designProblems(file: SourceFile): string[] {
 	const web = file.path.startsWith("apps/docs/src/");
@@ -805,7 +805,7 @@ export function designProblems(file: SourceFile): string[] {
 		for (const m of big ? line.matchAll(big) : [])
 			if (Number(m[2]) > 24)
 				out.push(
-					`${where} (ICN-006): the line icon \`${m[1]}\` is ${m[2]} px; 24 at most, or a FeaturedIcon`,
+					`${where} (ICN-002): the line icon \`${m[1]}\` is ${m[2]} px; 24 at most, or a FeaturedIcon`,
 				);
 	});
 	return out;

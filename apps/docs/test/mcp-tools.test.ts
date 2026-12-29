@@ -151,12 +151,12 @@ describe("normas", () => {
 		expect(json.verification.kind).toBe("review");
 	});
 
-	it("el área de agentes trae quince normas, y la guía 235", () => {
+	it("el área de agentes trae quince normas, y la guía 234", () => {
 		const { json } = call("list_standards");
 		const agents = json.areas.find((a: { id: string }) => a.id === "agents");
 		expect(agents.rules.at(-1)).toMatch(/^AGT-015 /);
 		expect(agents.rules).toHaveLength(15);
-		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(235);
+		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(234);
 	});
 
 	it("get_standard lee VER-002: el changeset de toda PR que cambia lo publicado", () => {
@@ -216,6 +216,14 @@ describe("normas", () => {
 	it("get_standard trae la URL de su página con el ancla", () => {
 		const { json } = call("get_standard", { id: "NAM-001" });
 		expect(json.url).toBe("https://regula.jotis.me/standards/naming/#nam-001");
+	});
+
+	it("get_standard con una norma retirada da la que la sustituye y lo avisa", () => {
+		const { json } = call("get_standard", { id: "icn-006" });
+		expect(json).toMatchObject({ id: "ICN-002", area: "iconography", level: "must" });
+		expect(json.retired).toMatchObject({ id: "ICN-006", replacedBy: "ICN-002" });
+		expect(json.retired.note).toContain("ICN-006 was retired");
+		expect(call("get_standard", { id: "ICN-002" }).json).not.toHaveProperty("retired");
 	});
 
 	it("get_standard con el ID antiguo NOM-001 dice que no existe (sin alias)", () => {

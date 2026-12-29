@@ -46,6 +46,7 @@ describe("contrato del MCP", () => {
 
 	it("la página lista una entrada por versión, con la fecha en español", () => {
 		expect(historyTerms().map((t) => t.term)).toEqual([
+			"0.12.0",
 			"0.11.0",
 			"0.10.0",
 			"0.9.0",

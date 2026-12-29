@@ -547,7 +547,7 @@ Regula SHALL cumplir las normas del área de agentes el día que se publican, si
 - **THEN** esta comprobación no dice nada
 
 ### Requirement: Regula cumple las normas de diseño
-La web de Regula SHALL cumplir las normas de diseño de la guía. Las que se pueden comprobar con una búsqueda en el código SHALL comprobarse en el repo: ningún tamaño de texto escrito a mano fuera de la escala (`TYP-003`), ningún color escrito a mano fuera de los tokens (`COL-001`) y ningún icono de línea de más de 24 px (`ICN-006`). Una excepción SHALL llevar su motivo junto al código.
+La web de Regula SHALL cumplir las normas de diseño de la guía. Las que se pueden comprobar con una búsqueda en el código SHALL comprobarse en el repo: ningún tamaño de texto escrito a mano fuera de la escala (`TYP-003`), ningún color escrito a mano fuera de los tokens (`COL-001`) y ningún icono de línea de más de 24 px (`ICN-002`). Una excepción SHALL llevar su motivo junto al código.
 
 #### Scenario: Tamaño de texto a mano
 - **WHEN** una PR añade `text-[13px]` a una página de la web

@@ -1,6 +1,6 @@
 # Tareas
 
-- [ ] 1. La lista de retiradas, en los datos, el MCP y la web
+- [x] 1. La lista de retiradas, en los datos, el MCP y la web
 - [ ] 2. Las que chocan
 - [ ] 3. Las que se repiten y la partición de `STA-003`
 - [ ] 4. Los títulos

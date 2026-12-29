@@ -294,7 +294,7 @@ describe("check-dev", () => {
 		});
 	});
 
-	describe("design rules a search can see (TYP-003, COL-001, ICN-006)", () => {
+	describe("design rules a search can see (TYP-003, COL-001, ICN-002)", () => {
 		const rulesOf = (path: string, text: string) =>
 			designProblems({ path, text }).map((p) => /\((\w+-\d+)\)/.exec(p)?.[1]);
 
@@ -312,8 +312,8 @@ describe("check-dev", () => {
 		it("a line icon above 24 px fails; an app icon or an avatar of that size does not", () => {
 			const head = 'import { File04, Play as Go } from "@untitledui/icons";\n';
 			const path = "packages/react/src/components/Table.tsx";
-			expect(rulesOf(path, `${head}<File04 size={32} />`)).toEqual(["ICN-006"]);
-			expect(rulesOf(path, `${head}<Go className="x" size={28} />`)).toEqual(["ICN-006"]);
+			expect(rulesOf(path, `${head}<File04 size={32} />`)).toEqual(["ICN-002"]);
+			expect(rulesOf(path, `${head}<Go className="x" size={28} />`)).toEqual(["ICN-002"]);
 			expect(rulesOf(path, `${head}<File04 size={24} /><AppIcon size={48} />`)).toEqual([]);
 		});
 	});
