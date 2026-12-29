@@ -230,6 +230,11 @@ export {
 	type EmptyStateSize,
 } from "./components/EmptyState.js";
 export {
+	EventDetail,
+	type EventDetailProps,
+	type EventDetailSection,
+} from "./components/EventDetail.js";
+export {
 	ExampleCard,
 	type ExampleCardProps,
 	type ExampleCardVerdict,

@@ -1,14 +1,18 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "@untitledui/icons";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Plus } from "@untitledui/icons";
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { borderOnTop } from "../internal/field.js";
 import { formatMonth } from "../internal/format.js";
+import { Layer } from "../internal/layer.js";
 import { TOUCH } from "../internal/removable.js";
 import { useControllable } from "../internal/use-controllable.js";
+import { useIsoLayoutEffect, useWidth } from "../internal/use-width.js";
 import type { Messages } from "../messages/es.js";
 import { Badge, type BadgeColor, COLOR } from "./Badge.js";
+import { Button } from "./Button.js";
+import { CloseButton } from "./CloseButton.js";
 import { Dropdown } from "./Dropdown.js";
 import { Popover } from "./Popover.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -57,6 +61,9 @@ export type CalendarViewLabels = Pick<
 	| "showMore"
 	| "noEvents"
 	| "eventCount"
+	| "addEvent"
+	| "eventDetail"
+	| "close"
 >;
 
 export interface CalendarViewProps {
@@ -88,6 +95,20 @@ export interface CalendarViewProps {
 	/** Al pulsar un evento, en cualquier vista o en la lista de un día: con él, cada evento es un botón. */
 	onSelectEvent?: (event: CalendarEvent) => void;
 	/**
+	 * What opens when an event is pressed, such as an `EventDetail`. The calendar makes room for it at its right, in any
+	 * view and in the place of `aside`. Below 896 px of calendar it opens over the page.
+	 */
+	detail?: ReactNode;
+	/** Called when `detail` asks to close, with Escape or with a press outside: take `detail` away here. */
+	onCloseDetail?: () => void;
+	/** The `id` of the event that `detail` shows, which stays marked. */
+	selectedEvent?: string | number;
+	/**
+	 * Called with a day when the user presses «Añadir» in its list. With it, pressing a day of the month opens a small
+	 * card with its events and that button.
+	 */
+	onAddEvent?: (date: Date) => void;
+	/**
 	 * Hora a la que empieza el desplazamiento de las vistas de semana y día.
 	 * @default 8
 	 */
@@ -115,6 +136,8 @@ export interface CalendarViewProps {
 	className?: string;
 }
 
+// Below this there is no room for seven columns and the detail: the 896px of `@4xl`
+const WIDE = 896;
 const HOUR = 96; // px por hora, como el Figma
 const day0 = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const same = (a: Date, b: Date) => a.getTime() === b.getTime();
@@ -211,14 +234,22 @@ const GRID_LINES = {
 		"repeating-linear-gradient(to bottom, transparent 0, transparent 47px, var(--border-secondary) 47px, var(--border-secondary) 48px)",
 };
 
+/** Called with the event and with what was pressed, where the focus goes back. */
+type SelectEvent = (event: CalendarEvent, pressed: HTMLElement | null) => void;
+
+const isSelected = (event: CalendarEvent, id?: string | number) => id !== undefined && event.id === id;
+const SELECTED = "inset-ring-2 inset-ring-current";
+
 function EventBlock({
 	placed,
 	origin,
 	onSelect,
+	selected,
 }: {
 	placed: Placed;
 	origin: number;
-	onSelect?: (e: CalendarEvent) => void;
+	onSelect?: SelectEvent;
+	selected?: string | number;
 }) {
 	const { event, hours, start, end, lane, lanes } = placed;
 	const label = `${event.title}, ${hours}`;
@@ -249,13 +280,15 @@ function EventBlock({
 			className={cx(
 				"absolute m-0 min-w-0 list-none overflow-hidden rounded-lg font-body text-xs font-semibold inset-ring",
 				COLOR[event.color ?? "gray"].badge,
+				isSelected(event, selected) && SELECTED,
 			)}
 		>
 			{onSelect ? (
 				<button
 					type="button"
 					aria-label={label}
-					onClick={() => onSelect(event)}
+					aria-current={isSelected(event, selected) || undefined}
+					onClick={(e) => onSelect(event, e.currentTarget)}
 					className="flex size-full min-w-0 cursor-pointer flex-col items-start gap-0.5 border-0 bg-transparent px-2 py-1 text-left font-[inherit] text-[inherit] focus-visible:shadow-focus-ring focus-visible:outline-none"
 				>
 					{body}
@@ -279,24 +312,36 @@ function Dots({ events }: { events: CalendarEvent[] }) {
 	);
 }
 
+// 28px a line with a mouse, 36 with a finger
+const ROW = "flex gap-2 py-1 pointer-coarse:py-2";
+
 /** The events of one day, one under the other: under the month on a phone and in «N más…». */
 function DayList({
 	events,
 	onSelect,
+	selected,
 	t,
 }: {
 	events: CalendarEvent[];
-	onSelect?: (e: CalendarEvent) => void;
+	onSelect?: SelectEvent;
+	selected?: string | number;
 	t: Messages;
 }) {
 	if (!events.length) return <p className="m-0 text-sm text-tertiary">{t.noEvents}</p>;
+	// At 00:00 there is only a day, with no time
+	const timeOf = (event: CalendarEvent) =>
+		event.time ?? (minutesOf(event.date) ? clock(minutesOf(event.date)) : undefined);
+	const timed = events.some(timeOf);
 	return (
 		<ul className="m-0 flex list-none flex-col p-0">
 			{events.map((event, k) => {
-				// At 00:00 there is only a day, with no time
-				const time = event.time ?? (minutesOf(event.date) ? clock(minutesOf(event.date)) : undefined);
 				const body = (
 					<>
+						{timed ? (
+							<span className="min-w-10 flex-none font-semibold text-primary tabular-nums">
+								{timeOf(event)}
+							</span>
+						) : null}{" "}
 						<span
 							aria-hidden="true"
 							className={cx(
@@ -304,8 +349,9 @@ function DayList({
 								COLOR[event.color ?? "gray"].dot,
 							)}
 						/>
-						{time ? <span className="flex-none text-tertiary tabular-nums">{time}</span> : null}{" "}
-						<span className="min-w-0 font-medium text-primary wrap-anywhere">{event.title}</span>
+						<span className="min-w-0 font-medium text-secondary wrap-anywhere">
+							{event.title}
+						</span>
 					</>
 				);
 				return (
@@ -314,13 +360,17 @@ function DayList({
 						{onSelect ? (
 							<button
 								type="button"
-								onClick={() => onSelect(event)}
-								className="-mx-2 flex w-[calc(100%+16px)] cursor-pointer gap-2 rounded-md border-0 bg-transparent px-2 py-1.5 text-left font-body text-sm hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"
+								aria-current={isSelected(event, selected) || undefined}
+								onClick={(e) => onSelect(event, e.currentTarget)}
+								className={cx(
+									ROW,
+									"-mx-2 w-[calc(100%+16px)] cursor-pointer rounded-md border-0 bg-transparent px-2 text-left font-body text-sm hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none aria-current:bg-active",
+								)}
 							>
 								{body}
 							</button>
 						) : (
-							<div className="flex gap-2 py-1.5">{body}</div>
+							<div className={ROW}>{body}</div>
 						)}
 					</li>
 				);
@@ -330,27 +380,107 @@ function DayList({
 }
 
 /** «N más…»: opens all the events of the day. */
-function MoreEvents({
+interface DayCardProps {
+	/** The day. */
+	day: Date;
+	/** All its events. */
+	events: CalendarEvent[];
+	/** Called with the event that is pressed. */
+	onSelect?: SelectEvent;
+	/** The `id` of the event that is open. */
+	selected?: string | number;
+	/** With it, the card is small and has a button to add. */
+	onAdd?: (date: Date) => void;
+	/** The texts. */
+	t: Messages;
+}
+
+/** The events of a day in a panel next to what opens it: its number or «N más…». */
+function DayCard({
 	day,
-	hidden,
 	events,
 	onSelect,
+	selected,
+	onAdd,
 	t,
-}: {
-	day: Date;
-	hidden: number;
-	events: CalendarEvent[];
-	onSelect?: (e: CalendarEvent) => void;
-	t: Messages;
+	trigger,
+	button,
+	open,
+	onOpenChange,
+}: DayCardProps & {
+	trigger: ReactNode;
+	/** The button that opens it, for the focus to go back. */
+	button: RefObject<HTMLElement | null>;
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
 }) {
-	const [open, setOpen] = useState(false);
+	const list = (
+		<DayList
+			t={t}
+			events={events}
+			selected={selected}
+			onSelect={
+				onSelect &&
+				((e) => {
+					onOpenChange(false);
+					onSelect(e, button.current);
+				})
+			}
+		/>
+	);
+	const name = capital(longDate(day, t.locale));
+	if (!onAdd)
+		return (
+			<Popover open={open} onOpenChange={onOpenChange} title={name} trigger={trigger}>
+				{list}
+			</Popover>
+		);
 	return (
 		<Popover
 			open={open}
+			onOpenChange={onOpenChange}
+			aria-label={name}
+			trigger={trigger}
+			width={272}
+			className="pt-2 pb-3"
+		>
+			<div className="-mr-2 mb-1 flex items-center">
+				<p className="m-0 flex-1 font-semibold text-primary">
+					{capital(new Intl.DateTimeFormat(t.locale, { weekday: "long" }).format(day))}{" "}
+					{day.getDate()}
+				</p>
+				<Button
+					size="sm"
+					hierarchy="tertiary"
+					iconLeading={Plus}
+					onClick={() => {
+						onOpenChange(false);
+						onAdd(day);
+					}}
+				>
+					{t.addEvent}
+				</Button>
+				<CloseButton label={t.close} onClick={() => onOpenChange(false)} />
+			</div>
+			{list}
+		</Popover>
+	);
+}
+
+/** «N más…», with the whole list of the day. */
+function MoreEvents({ hidden, ...rest }: DayCardProps & { hidden: number }) {
+	const [open, setOpen] = useState(false);
+	const button = useRef<HTMLButtonElement>(null);
+	const { t } = rest;
+	return (
+		<DayCard
+			{...rest}
+			button={button}
+			open={open}
 			onOpenChange={setOpen}
-			title={capital(longDate(day, t.locale))}
 			trigger={
 				<button
+					ref={button}
 					type="button"
 					className={cx(
 						TOUCH,
@@ -360,19 +490,40 @@ function MoreEvents({
 					{t.showMore(hidden)}
 				</button>
 			}
-		>
-			<DayList
-				t={t}
-				events={events}
-				onSelect={
-					onSelect &&
-					((e) => {
-						setOpen(false);
-						onSelect(e);
-					})
-				}
-			/>
-		</Popover>
+		/>
+	);
+}
+
+/** The number of a day, which opens its card. */
+function DayNumber({
+	label,
+	className,
+	...rest
+}: DayCardProps & {
+	label: string;
+	className: string;
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+}) {
+	const button = useRef<HTMLButtonElement>(null);
+	return (
+		<DayCard
+			{...rest}
+			button={button}
+			trigger={
+				<button
+					ref={button}
+					type="button"
+					aria-label={label}
+					className={cx(
+						className,
+						"cursor-pointer border-0 p-0 focus-visible:shadow-focus-ring focus-visible:outline-none",
+					)}
+				>
+					{rest.day.getDate()}
+				</button>
+			}
+		/>
 	);
 }
 
@@ -384,6 +535,7 @@ function TimeGrid({
 	startHour,
 	hours,
 	onSelectEvent,
+	selectedEvent,
 	selected,
 	hideOthersOnMobile,
 	t,
@@ -394,7 +546,8 @@ function TimeGrid({
 	today: Date;
 	startHour: number;
 	hours: [number, number];
-	onSelectEvent?: (e: CalendarEvent) => void;
+	onSelectEvent?: SelectEvent;
+	selectedEvent?: string | number;
 	selected: Date;
 	hideOthersOnMobile: boolean;
 	t: Messages;
@@ -447,8 +600,14 @@ function TimeGrid({
 								)}
 							>
 								{placed.map((p, k) => (
-									// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
-									<EventBlock key={k} placed={p} origin={origin} onSelect={onSelectEvent} />
+									<EventBlock
+										// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
+										key={k}
+										placed={p}
+										origin={origin}
+										onSelect={onSelectEvent}
+										selected={selectedEvent}
+									/>
 								))}
 							</ul>
 						);
@@ -487,6 +646,10 @@ export function CalendarView({
 	defaultView = "month",
 	onViewChange,
 	onSelectEvent,
+	detail,
+	onCloseDetail,
+	selectedEvent,
+	onAddEvent,
 	startHour = 8,
 	hours = [0, 24],
 	aside,
@@ -505,6 +668,35 @@ export function CalendarView({
 	const startMonth = month ?? today;
 	const [view, setView] = useControllable(viewProp, defaultView, onViewChange);
 	const hasSelector = viewProp !== undefined || onViewChange !== undefined || defaultView !== "month";
+	const root = useRef<HTMLDivElement>(null);
+	const side = useRef<HTMLElement>(null);
+	const opener = useRef<HTMLElement | null>(null);
+	const hasDetail = detail !== undefined && detail !== null && detail !== false;
+	const narrow = useWidth(root, WIDE).width < WIDE;
+	const beside = hasDetail && !narrow;
+	const select: SelectEvent | undefined =
+		onSelectEvent &&
+		((event, pressed) => {
+			opener.current = pressed;
+			onSelectEvent(event);
+		});
+	// The focus goes to the detail when it opens or changes, not when the page loads with it open
+	const seen = useRef({ beside, selectedEvent });
+	useEffect(() => {
+		const before = seen.current;
+		seen.current = { beside, selectedEvent };
+		if (beside && (!before.beside || before.selectedEvent !== selectedEvent))
+			side.current?.focus({ preventScroll: true });
+	}, [beside, selectedEvent]);
+	// And back when it closes, if it was in it: by then the browser has left it on the page
+	const wasBeside = useRef(beside);
+	useIsoLayoutEffect(() => {
+		if (wasBeside.current && !hasDetail && document.activeElement === document.body)
+			opener.current?.focus({ preventScroll: true });
+		wasBeside.current = beside;
+	}, [beside, hasDetail]);
+	const detailName =
+		(selectedEvent !== undefined && events.find((e) => e.id === selectedEvent)?.title) || t.eventDetail;
 	const [shown, setShown] = useState(() =>
 		month ? new Date(startMonth.getFullYear(), startMonth.getMonth(), 1) : today,
 	);
@@ -513,6 +705,9 @@ export function CalendarView({
 	// The day whose events are listed under the month on a phone: today or, in another month, the first
 	const [picked, setPicked] = useState<Date>();
 	const day = picked ?? (today.getFullYear() === y && today.getMonth() === mo ? today : new Date(y, mo, 1));
+	// The day whose card is open, with `onAddEvent`
+	const [card, setCard] = useState<Date>();
+	const pressable = onSelectDate || onAddEvent;
 	const eventsOf = (d: Date) =>
 		events.filter((e) => same(day0(e.date), d)).sort((a, b) => a.date.getTime() - b.date.getTime());
 	// La semana empieza en lunes
@@ -546,6 +741,13 @@ export function CalendarView({
 				? capital(new Intl.DateTimeFormat(t.locale, { weekday: "long" }).format(shown))
 				: undefined;
 	const sub = subtitle ?? auto;
+	// The detail takes the place of the fixed panel: there is no room for both
+	const panel = view === "day" && aside && !hasDetail;
+	const dayHeading = (
+		<DayHeading className={cx("m-0 mb-2 text-sm font-semibold text-primary", onAddEvent && "mb-0")}>
+			{capital(longDate(day, t.locale))}
+		</DayHeading>
+	);
 	const viewLabels: Record<CalendarViewMode, string> = {
 		month: t.viewMonth,
 		week: t.viewWeek,
@@ -553,14 +755,35 @@ export function CalendarView({
 	};
 
 	return (
+		// biome-ignore lint/a11y/noStaticElementInteractions: Escape closes the detail from any control of the calendar
 		<div
+			ref={root}
+			onKeyDown={
+				beside && onCloseDetail
+					? (e) => {
+							// Not the Escape that closes a menu or a day card, which are in their own layer
+							if (
+								e.key === "Escape" &&
+								!e.defaultPrevented &&
+								e.currentTarget.contains(e.target as Element)
+							)
+								onCloseDetail();
+						}
+					: undefined
+			}
 			className={cx(
 				// Se adapta al ancho del propio calendario, no al de la ventana
 				"@container w-full overflow-hidden rounded-xl border border-secondary bg-primary font-body shadow-xs",
+				beside && "flex flex-wrap",
 				className,
 			)}
 		>
-			<div className="flex flex-wrap items-center gap-4 px-6 py-5 shadow-[inset_0_-1px_0_var(--border-secondary)]">
+			<div
+				className={cx(
+					"flex flex-wrap items-center gap-4 px-6 py-5 shadow-[inset_0_-1px_0_var(--border-secondary)]",
+					beside && "w-full",
+				)}
+			>
 				<div
 					aria-hidden="true"
 					className="flex w-16 flex-col overflow-hidden rounded-lg border border-secondary text-center"
@@ -623,232 +846,317 @@ export function CalendarView({
 				) : null}
 				{actions ?? null}
 			</div>
-			{view === "month" ? (
-				<>
-					<table className="w-full table-fixed border-collapse">
-						<thead>
-							<tr>
-								{t.weekdaysMin.map((d) => (
-									<th
-										key={d}
-										scope="col"
-										className="bg-secondary p-2 text-center text-xs font-semibold text-tertiary shadow-[inset_0_-1px_0_var(--border-secondary)]"
-									>
-										{d}
-									</th>
-								))}
-							</tr>
-						</thead>
-						<tbody>
-							{Array.from({ length: weeks }, (_, w) => (
-								// biome-ignore lint/suspicious/noArrayIndexKey: las semanas del mes son posiciones fijas
-								<tr key={w}>
-									{cells.slice(w * 7, w * 7 + 7).map((c) => {
-										const list = eventsOf(c);
-										const out = c.getMonth() !== mo;
-										const isToday = same(c, today);
-										const label = isToday
-											? t.todayDate(longDate(c, t.locale))
-											: longDate(c, t.locale);
-										const number = cx(
-											"inline-flex size-6 items-center justify-center rounded-full text-xs",
-											isToday
-												? "bg-brand-solid font-semibold text-white"
-												: out
-													? "font-medium text-quaternary"
-													: "font-semibold text-secondary",
-										);
-										return (
-											// biome-ignore lint/a11y/useKeyWithClickEvents: con teclado se elige con el botón del número
-											<td
-												key={c.getTime()}
-												onClick={
-													onSelectDate
-														? (e) => {
-																// Not from a button of the cell, nor from the list it opens
-																const at = e.target as Element;
-																if (
-																	e.currentTarget.contains(at) &&
-																	!at.closest("button")
-																)
-																	onSelectDate(c);
-															}
-														: undefined
-												}
-												className={cx(
-													"h-28 min-w-0 p-2 align-top shadow-[inset_-1px_-1px_0_var(--border-secondary)] @max-xl:h-13 @max-xl:p-0 @max-xl:shadow-none",
-													out ? "bg-secondary @max-xl:bg-primary" : "bg-primary",
-													onSelectDate && "cursor-pointer",
-												)}
-											>
-												<button
-													type="button"
-													aria-label={`${label}, ${list.length ? t.eventCount(list.length) : t.noEvents}`}
-													aria-pressed={same(c, day)}
-													onClick={() => setPicked(c)}
-													className="hidden size-full cursor-pointer flex-col items-center gap-1 rounded-md border-0 bg-transparent px-0 pt-1.5 pb-1 font-body focus-visible:shadow-focus-ring focus-visible:outline-none @max-xl:flex"
+			{/* From half the width: from zero it would fit next to the header, in no room at all */}
+			<div className={beside ? "min-w-0 grow basis-1/2" : undefined}>
+				{view === "month" ? (
+					<>
+						<table className="w-full table-fixed border-collapse">
+							<thead>
+								<tr>
+									{t.weekdaysMin.map((d) => (
+										<th
+											key={d}
+											scope="col"
+											className="bg-secondary p-2 text-center text-xs font-semibold text-tertiary shadow-[inset_0_-1px_0_var(--border-secondary)]"
+										>
+											{d}
+										</th>
+									))}
+								</tr>
+							</thead>
+							<tbody>
+								{Array.from({ length: weeks }, (_, w) => (
+									// biome-ignore lint/suspicious/noArrayIndexKey: las semanas del mes son posiciones fijas
+									<tr key={w}>
+										{cells.slice(w * 7, w * 7 + 7).map((c) => {
+											const list = eventsOf(c);
+											const out = c.getMonth() !== mo;
+											const isToday = same(c, today);
+											const label = isToday
+												? t.todayDate(longDate(c, t.locale))
+												: longDate(c, t.locale);
+											const number = cx(
+												"inline-flex size-6 items-center justify-center rounded-full text-xs",
+												isToday
+													? "bg-brand-solid font-semibold text-white"
+													: out
+														? "font-medium text-quaternary"
+														: "font-semibold text-secondary",
+											);
+											return (
+												// biome-ignore lint/a11y/useKeyWithClickEvents: con teclado se elige con el botón del número
+												<td
+													key={c.getTime()}
+													onClick={
+														pressable
+															? (e) => {
+																	// Not from a button of the cell, nor from the list it opens
+																	const at = e.target as Element;
+																	if (
+																		e.currentTarget.contains(at) &&
+																		!at.closest("button")
+																	) {
+																		onSelectDate?.(c);
+																		if (onAddEvent) setCard(c);
+																	}
+																}
+															: undefined
+													}
+													className={cx(
+														"h-28 min-w-0 p-2 align-top shadow-[inset_-1px_-1px_0_var(--border-secondary)] @max-xl:h-13 @max-xl:p-0 @max-xl:shadow-none",
+														out
+															? "bg-secondary @max-xl:bg-primary"
+															: "bg-primary",
+														pressable && "cursor-pointer",
+													)}
 												>
-													<span
-														className={cx(
-															"inline-flex size-7 items-center justify-center rounded-full text-sm transition-colors duration-100",
-															same(c, day)
-																? "bg-brand-solid font-semibold text-white"
-																: isToday
-																	? "font-semibold text-brand-secondary"
-																	: out
-																		? "font-medium text-quaternary"
-																		: "font-medium text-secondary",
-														)}
+													<button
+														type="button"
+														aria-label={`${label}, ${list.length ? t.eventCount(list.length) : t.noEvents}`}
+														aria-pressed={same(c, day)}
+														onClick={() => setPicked(c)}
+														className="hidden size-full cursor-pointer flex-col items-center gap-1 rounded-md border-0 bg-transparent px-0 pt-1.5 pb-1 font-body focus-visible:shadow-focus-ring focus-visible:outline-none @max-xl:flex"
 													>
-														{c.getDate()}
-													</span>
-													<Dots events={list} />
-												</button>
-												<div className="flex min-w-0 flex-col gap-1 @max-xl:hidden">
-													{onSelectDate ? (
-														<button
-															type="button"
-															aria-label={label}
-															onClick={(e) => {
-																e.stopPropagation();
-																onSelectDate(c);
-															}}
+														<span
 															className={cx(
-																number,
-																"cursor-pointer border-0 p-0 focus-visible:shadow-focus-ring focus-visible:outline-none",
-																!isToday && "bg-transparent",
+																"inline-flex size-7 items-center justify-center rounded-full text-sm transition-colors duration-100",
+																same(c, day)
+																	? "bg-brand-solid font-semibold text-white"
+																	: isToday
+																		? "font-semibold text-brand-secondary"
+																		: out
+																			? "font-medium text-quaternary"
+																			: "font-medium text-secondary",
 															)}
 														>
 															{c.getDate()}
-														</button>
-													) : (
-														<span className={number}>
-															<span aria-hidden="true">{c.getDate()}</span>
-															<span className="sr-only">{label}</span>
 														</span>
-													)}
-													{list.slice(0, maxEvents).map((e, k) => {
-														const Chip = onSelectEvent ? "button" : "div";
-														return (
-															<Chip
-																// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
-																key={k}
-																type={onSelectEvent && "button"}
-																onClick={
-																	onSelectEvent && (() => onSelectEvent(e))
-																}
-																title={e.title}
+														<Dots events={list} />
+													</button>
+													<div className="flex min-w-0 flex-col gap-1 @max-xl:hidden">
+														{onAddEvent ? (
+															<DayNumber
+																day={c}
+																events={list}
+																selected={selectedEvent}
+																onSelect={select}
+																onAdd={onAddEvent}
+																t={t}
+																label={label}
 																className={cx(
-																	"flex min-w-0 justify-between gap-1 rounded-md px-2 py-1 text-xs font-semibold inset-ring",
-																	COLOR[e.color ?? "gray"].badge,
-																	onSelectEvent &&
-																		"cursor-pointer border-0 text-left font-body hover:brightness-95 focus-visible:shadow-focus-ring focus-visible:outline-none dark:hover:brightness-125",
+																	number,
+																	!isToday && "bg-transparent",
+																)}
+																open={card !== undefined && same(card, c)}
+																onOpenChange={(open) => {
+																	if (open) onSelectDate?.(c);
+																	setCard(open ? c : undefined);
+																}}
+															/>
+														) : onSelectDate ? (
+															<button
+																type="button"
+																aria-label={label}
+																onClick={(e) => {
+																	e.stopPropagation();
+																	onSelectDate(c);
+																}}
+																className={cx(
+																	number,
+																	"cursor-pointer border-0 p-0 focus-visible:shadow-focus-ring focus-visible:outline-none",
+																	!isToday && "bg-transparent",
 																)}
 															>
-																<span className="truncate">{e.title}</span>
-																{e.time ? (
-																	<span className="flex-none font-normal tabular-nums">
-																		{e.time}
+																{c.getDate()}
+															</button>
+														) : (
+															<span className={number}>
+																<span aria-hidden="true">{c.getDate()}</span>
+																<span className="sr-only">{label}</span>
+															</span>
+														)}
+														{list.slice(0, maxEvents).map((e, k) => {
+															const Chip = onSelectEvent ? "button" : "div";
+															return (
+																<Chip
+																	// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
+																	key={k}
+																	type={onSelectEvent && "button"}
+																	aria-current={
+																		isSelected(e, selectedEvent) ||
+																		undefined
+																	}
+																	onClick={
+																		select &&
+																		((press: {
+																			currentTarget: HTMLElement;
+																		}) => select(e, press.currentTarget))
+																	}
+																	title={e.title}
+																	className={cx(
+																		"flex min-w-0 justify-between gap-1 rounded-md px-2 py-1 text-xs font-semibold inset-ring",
+																		COLOR[e.color ?? "gray"].badge,
+																		isSelected(e, selectedEvent) &&
+																			SELECTED,
+																		// Too narrow for both in a line: the time goes under
+																		beside && "@4xl:flex-col @4xl:gap-0",
+																		onSelectEvent &&
+																			"cursor-pointer border-0 text-left font-body hover:brightness-95 focus-visible:shadow-focus-ring focus-visible:outline-none dark:hover:brightness-125",
+																	)}
+																>
+																	<span
+																		className={cx(
+																			"truncate",
+																			beside && "@4xl:max-w-full",
+																		)}
+																	>
+																		{e.title}
 																	</span>
-																) : null}
-															</Chip>
-														);
-													})}
-													{list.length > maxEvents ? (
-														<MoreEvents
-															t={t}
-															day={c}
-															hidden={list.length - maxEvents}
-															events={list}
-															onSelect={onSelectEvent}
-														/>
-													) : null}
-												</div>
-											</td>
+																	{e.time ? (
+																		<span className="flex-none font-normal tabular-nums">
+																			{e.time}
+																		</span>
+																	) : null}
+																</Chip>
+															);
+														})}
+														{list.length > maxEvents ? (
+															<MoreEvents
+																t={t}
+																day={c}
+																hidden={list.length - maxEvents}
+																events={list}
+																onSelect={select}
+																selected={selectedEvent}
+																onAdd={onAddEvent}
+															/>
+														) : null}
+													</div>
+												</td>
+											);
+										})}
+									</tr>
+								))}
+							</tbody>
+						</table>
+						<div
+							aria-live="polite"
+							className="hidden border-t border-secondary px-6 pt-4 pb-5 @max-xl:block"
+						>
+							{onAddEvent ? (
+								<div className="mb-1 flex items-center justify-between gap-2">
+									{dayHeading}
+									<Button
+										size="sm"
+										hierarchy="tertiary"
+										iconLeading={Plus}
+										className="-mr-3"
+										onClick={() => onAddEvent(day)}
+									>
+										{t.addEvent}
+									</Button>
+								</div>
+							) : (
+								dayHeading
+							)}
+							<DayList
+								t={t}
+								events={eventsOf(day)}
+								onSelect={select}
+								selected={selectedEvent}
+							/>
+						</div>
+					</>
+				) : (
+					<div className={cx(panel ? "flex flex-col lg:flex-row" : undefined)}>
+						<div className="min-w-0 flex-1">
+							{view === "week" ? (
+								<div className="grid grid-cols-7 shadow-[inset_0_-1px_0_var(--border-secondary)] @xl:grid-cols-[4rem_repeat(7,minmax(0,1fr))]">
+									<div className="@max-xl:hidden" />
+									{days.map((d) => {
+										const isToday = same(d, today);
+										const label = isToday
+											? t.todayDate(longDate(d, t.locale))
+											: longDate(d, t.locale);
+										const isShown = same(d, day0(shown));
+										const list = eventsOf(d);
+										return (
+											<div
+												key={d.getTime()}
+												className="relative flex flex-col items-center gap-1 border-0 border-l border-solid border-secondary py-2 text-xs font-medium text-tertiary first:border-l-0 @xl:flex-row @xl:justify-center @xl:gap-1.5"
+											>
+												<span aria-hidden="true">{weekdayShort(d, t.locale)}</span>
+												<button
+													type="button"
+													aria-label={`${label}, ${list.length ? t.eventCount(list.length) : t.noEvents}`}
+													aria-pressed={isShown}
+													onClick={() => {
+														setShown(d);
+														onSelectDate?.(d);
+													}}
+													className={cx(
+														"inline-flex size-6 cursor-pointer items-center justify-center rounded-full border-0 p-0 text-xs font-semibold focus-visible:shadow-focus-ring focus-visible:outline-none",
+														// On a phone the whole box is touched, and the circle marks the day that is seen
+														"@max-xl:after:absolute @max-xl:after:inset-0",
+														isToday
+															? "bg-brand-solid text-white"
+															: "bg-transparent text-secondary",
+														isShown
+															? "@max-xl:bg-brand-solid @max-xl:text-white"
+															: isToday &&
+																	"@max-xl:bg-transparent @max-xl:text-brand-secondary",
+													)}
+												>
+													{d.getDate()}
+												</button>
+												<Dots events={list} />
+											</div>
 										);
 									})}
-								</tr>
-							))}
-						</tbody>
-					</table>
-					<div
-						aria-live="polite"
-						className="hidden border-t border-secondary px-6 pt-4 pb-5 @max-xl:block"
-					>
-						<DayHeading className="m-0 mb-2 text-sm font-semibold text-primary">
-							{capital(longDate(day, t.locale))}
-						</DayHeading>
-						<DayList t={t} events={eventsOf(day)} onSelect={onSelectEvent} />
-					</div>
-				</>
-			) : (
-				<div className={cx(view === "day" && aside ? "flex flex-col lg:flex-row" : undefined)}>
-					<div className="min-w-0 flex-1">
-						{view === "week" ? (
-							<div className="grid grid-cols-7 shadow-[inset_0_-1px_0_var(--border-secondary)] @xl:grid-cols-[4rem_repeat(7,minmax(0,1fr))]">
-								<div className="@max-xl:hidden" />
-								{days.map((d) => {
-									const isToday = same(d, today);
-									const label = isToday
-										? t.todayDate(longDate(d, t.locale))
-										: longDate(d, t.locale);
-									const isShown = same(d, day0(shown));
-									const list = eventsOf(d);
-									return (
-										<div
-											key={d.getTime()}
-											className="relative flex flex-col items-center gap-1 border-0 border-l border-solid border-secondary py-2 text-xs font-medium text-tertiary first:border-l-0 @xl:flex-row @xl:justify-center @xl:gap-1.5"
-										>
-											<span aria-hidden="true">{weekdayShort(d, t.locale)}</span>
-											<button
-												type="button"
-												aria-label={`${label}, ${list.length ? t.eventCount(list.length) : t.noEvents}`}
-												aria-pressed={isShown}
-												onClick={() => {
-													setShown(d);
-													onSelectDate?.(d);
-												}}
-												className={cx(
-													"inline-flex size-6 cursor-pointer items-center justify-center rounded-full border-0 p-0 text-xs font-semibold focus-visible:shadow-focus-ring focus-visible:outline-none",
-													// On a phone the whole box is touched, and the circle marks the day that is seen
-													"@max-xl:after:absolute @max-xl:after:inset-0",
-													isToday
-														? "bg-brand-solid text-white"
-														: "bg-transparent text-secondary",
-													isShown
-														? "@max-xl:bg-brand-solid @max-xl:text-white"
-														: isToday &&
-																"@max-xl:bg-transparent @max-xl:text-brand-secondary",
-												)}
-											>
-												{d.getDate()}
-											</button>
-											<Dots events={list} />
-										</div>
-									);
-								})}
-							</div>
+								</div>
+							) : null}
+							<TimeGrid
+								t={t}
+								days={days}
+								events={events}
+								now={now}
+								today={today}
+								startHour={startHour}
+								hours={hours}
+								onSelectEvent={select}
+								selectedEvent={selectedEvent}
+								selected={day0(shown)}
+								hideOthersOnMobile={view === "week"}
+							/>
+						</div>
+						{panel ? (
+							<aside className="w-full flex-none border-0 border-t border-solid border-secondary lg:w-80 lg:border-t-0 lg:border-l">
+								{aside}
+							</aside>
 						) : null}
-						<TimeGrid
-							t={t}
-							days={days}
-							events={events}
-							now={now}
-							today={today}
-							startHour={startHour}
-							hours={hours}
-							onSelectEvent={onSelectEvent}
-							selected={day0(shown)}
-							hideOthersOnMobile={view === "week"}
-						/>
 					</div>
-					{view === "day" && aside ? (
-						<aside className="w-full flex-none border-0 border-t border-solid border-secondary lg:w-80 lg:border-t-0 lg:border-l">
-							{aside}
-						</aside>
-					) : null}
-				</div>
-			)}
+				)}
+			</div>
+			{beside ? (
+				<aside
+					ref={side}
+					tabIndex={-1}
+					aria-label={detailName}
+					className="w-90 flex-none border-0 border-l border-solid border-secondary outline-none @max-4xl:hidden"
+				>
+					{detail}
+				</aside>
+			) : null}
+			<Layer
+				open={hasDetail && narrow}
+				from="center"
+				label={detailName}
+				onClose={onCloseDetail}
+				overlayClassName="items-center justify-center"
+				panelClassName="max-h-full w-full max-w-100 overflow-y-auto rounded-2xl bg-primary_alt shadow-xl"
+			>
+				{detail}
+			</Layer>
 		</div>
 	);
 }
