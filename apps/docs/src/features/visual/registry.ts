@@ -12,7 +12,7 @@ import {
 	ToggleButtonExample,
 } from "./examples/actions";
 import { AppIconExample } from "./examples/brand";
-import { CalendarViewExample } from "./examples/calendar";
+import { CalendarViewExample, EventDetailExample } from "./examples/calendar";
 // biome-ignore lint/performance/noNamespaceImport: looks exports up by name, so it needs the whole module
 import * as chartCompositions from "./examples/chart-compositions";
 import {
@@ -280,6 +280,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	ActivityFeed: ActivityFeedExample,
 	Message: MessageExample,
 	CalendarView: CalendarViewExample,
+	EventDetail: EventDetailExample,
 	CodeSnippet: CodeSnippetExample,
 	Terminal: TerminalExample,
 	Container: ContainerExample,

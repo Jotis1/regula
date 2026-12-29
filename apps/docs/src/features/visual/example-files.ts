@@ -97,6 +97,7 @@ export const EXAMPLE_FILES: Record<string, string> = {
 	ActivityFeed: "data",
 	Message: "message",
 	CalendarView: "calendar",
+	EventDetail: "calendar",
 	CodeSnippet: "data",
 	Terminal: "terminal",
 	Container: "layout",

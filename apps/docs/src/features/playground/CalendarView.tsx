@@ -1,15 +1,46 @@
 // CalendarView en el ejemplo interactivo (un fichero por componente: design D4): las fechas son objetos `Date`, que no
 // viajan como JSON, así que se eligen entre opciones preparadas.
-import { Button, CalendarView, DataList } from "@jotis-me/react";
-import type { ComponentProps } from "react";
+import { Button, type CalendarEvent, CalendarView, DataList, EventDetail } from "@jotis-me/react";
+import { type ComponentProps, useState } from "react";
 import { prepared, type Tweak } from "../../lib/playground";
 
-/** The arrows and the list of views work from the chosen view, and the first hour only counts when it is mounted. */
-export function Component({ view, ...props }: ComponentProps<typeof CalendarView>) {
+/** The code of the copy: what `Component` does here. */
+const DETAIL = `<EventDetail
+	title="Revisar facturas"
+	time="12:00"
+	date="Jueves, 29 de octubre"
+	onClose={() => setOpen(undefined)}
+/>`;
+
+/**
+ * The arrows and the list of views work from the chosen view, and the first hour only counts when it is mounted. With
+ * `detail`, pressing an event opens it.
+ */
+export function Component({ view, detail, ...props }: ComponentProps<typeof CalendarView>) {
+	const events = props.events?.map((event, id) => ({ ...event, id }));
+	const [open, setOpen] = useState<CalendarEvent | undefined>(events?.[5]);
+	const close = () => setOpen(undefined);
+	const live = detail
+		? {
+				events,
+				onSelectEvent: setOpen,
+				selectedEvent: open?.id,
+				onCloseDetail: close,
+				detail: open ? (
+					<EventDetail
+						title={open.title}
+						time={open.date.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })}
+						date={open.date.toLocaleDateString("es", { day: "numeric", month: "long" })}
+						onClose={close}
+					/>
+				) : undefined,
+			}
+		: {};
 	return (
 		<CalendarView
 			key={`${view} ${props.today} ${props.startHour} ${props.hours}`}
 			{...props}
+			{...live}
 			{...(view ? { defaultView: view, onViewChange: () => {} } : {})}
 		/>
 	);
@@ -71,6 +102,14 @@ export const tweaks: Record<string, Tweak> = {
 				imports: ["Button"],
 			},
 		],
+	},
+	detail: {
+		kind: "content",
+		options: [{ label: "El evento que se pulsa", value: true, code: DETAIL, imports: ["EventDetail"] }],
+	},
+	onAddEvent: {
+		kind: "content",
+		options: [{ label: "Con añadir", value: () => {}, code: "(date) => create(date)" }],
 	},
 	aside: {
 		kind: "content",

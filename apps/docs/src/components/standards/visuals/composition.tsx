@@ -473,6 +473,35 @@ export const composition = {
 			</div>
 		</BrowserFrame>
 	),
+	"plain-data": () => (
+		<Screen className="h-68 justify-between">
+			<div>
+				<p className="text-md font-semibold text-secondary">Marea alta</p>
+				<p className="font-display text-display-md font-semibold text-primary">21:15</p>
+				<p className="text-md font-semibold text-primary">Viernes, 8 de enero</p>
+			</div>
+			<div className="flex justify-between text-md font-semibold text-primary">
+				<span>Sala 7</span>
+				<span>Fila 4, butaca 12</span>
+			</div>
+			<p className="text-sm text-tertiary">9,50 €</p>
+		</Screen>
+	),
+	"labelled-data": () => (
+		<Screen className="h-68 justify-center">
+			<DataList
+				items={[
+					{ label: "Película", value: "Marea alta" },
+					{ label: "Día", value: "Viernes, 8 de enero" },
+					{ label: "Hora", value: "21:15" },
+					{ label: "Sala", value: "7" },
+					{ label: "Asiento", value: "Fila 4, butaca 12" },
+					{ label: "Precio", value: "9,50 €" },
+				]}
+				align="end"
+			/>
+		</Screen>
+	),
 	"kept-place": () => (
 		<Course>
 			<Moment

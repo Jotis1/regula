@@ -67,6 +67,7 @@ import {
 	Disclosure,
 	Dropdown,
 	EmptyState,
+	EventDetail,
 	ExampleCard,
 	FeaturedIcon,
 	FieldGroup,
@@ -180,6 +181,7 @@ import {
 	Trash01,
 	User01,
 	Users01,
+	VideoRecorder,
 	Zap,
 } from "@untitledui/icons";
 import type { CSSProperties, ReactNode } from "react";
@@ -1369,6 +1371,22 @@ export const SHOWCASES: Record<string, Showcase> = {
 							color: "blue",
 						},
 					]}
+				/>
+			</div>
+		),
+	},
+	EventDetail: {
+		render: () => (
+			<div style={box(300)}>
+				<EventDetail
+					className="rounded-xl bg-primary shadow-xs ring-1 ring-secondary ring-inset"
+					icon={VideoRecorder}
+					color="indigo"
+					title="Revisión de diseño"
+					time="09:30"
+					endTime="10:30"
+					date="Jueves, 10 de diciembre"
+					place="Sala 42"
 				/>
 			</div>
 		),

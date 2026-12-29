@@ -84,6 +84,11 @@ export const recipes: NavGroup = {
 		},
 		{ label: "Tablero", href: "/recipes/board/", keywords: "kanban columnas arrastrar tarjetas" },
 		{
+			label: "Calendario",
+			href: "/recipes/calendar/",
+			keywords: "agenda eventos citas crear evento detalle dia",
+		},
+		{
 			label: "Panel del directo",
 			href: "/recipes/live-panel/",
 			keywords: "obs overlay streaming chat moderar",

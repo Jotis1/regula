@@ -1550,3 +1550,10 @@ El CI SHALL repetir diez veces los tests de navegador nuevos o cambiados en la P
 #### Scenario: Un test que falla a veces
 - **WHEN** una PR trae un test que falla una de cada cinco veces
 - **THEN** lo más probable es que se vea en esa PR y no semanas después
+
+### Requirement: Cuánto dura un aviso con botón
+`CMP-007` SHALL decir que un aviso con botón también se va solo, más tarde que uno normal, y que se queda si pide algo que no se puede perder. SHALL decir que «Deshacer» en un aviso no puede ser la única forma de recuperar algo importante.
+
+#### Scenario: Borrar algo importante
+- **WHEN** alguien lee `CMP-007` para decidir cómo borrar un proyecto entero
+- **THEN** sabe que tiene que preguntar antes o guardarlo en una papelera, además del aviso

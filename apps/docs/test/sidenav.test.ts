@@ -54,6 +54,7 @@ describe("sidebarTree, en el lateral", () => {
 			"/recipes/management-list/",
 			"/recipes/form/",
 			"/recipes/board/",
+			"/recipes/calendar/",
 			"/recipes/live-panel/",
 		]);
 		expect(group?.children?.filter((c) => c.active).map((c) => c.label)).toEqual(["Precios"]);

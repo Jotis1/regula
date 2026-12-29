@@ -212,3 +212,25 @@ rules:
       verification:
           kind: review
           review: Provocar cada cambio (cargar, guardar, fallar) mirando lo de alrededor. Nada que no haya cambiado se mueve.
+
+    - id: CPS-011
+      title: Cuando un dato se entienda solo, enséñalo sin etiqueta
+      level: should
+      appliesTo: all
+      statement: >-
+          Una hora, un precio, un sitio o una persona se reconocen por su forma. Si hace falta una palabra, va junto al
+          dato: «Puerta J42». La etiqueta aparte queda para lo que se confunde, para comparar y para los campos de un
+          formulario. Sin etiquetas, los grupos se siguen separando con espacio (LAY-007) y el dato principal sigue siendo
+          el que más pesa (CPS-003). Un lector de pantalla sigue oyendo qué es cada grupo.
+      rationale: >-
+          Con una etiqueta en todo, cada cosa se lee dos veces y nada destaca.
+      examples:
+          good:
+              - caption: Se sabe qué es cada dato, y manda la hora.
+                visual: plain-data
+          bad:
+              - caption: Los mismos datos como una ficha. Todo pesa igual.
+                visual: labelled-data
+      verification:
+          kind: review
+          review: Tapar las etiquetas. Las que no se echan de menos sobran.

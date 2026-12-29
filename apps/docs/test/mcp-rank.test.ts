@@ -54,6 +54,8 @@ it.each([
 	["OBS", "live-panel"],
 	["tablero kanban", "board"],
 	["arrastrar", "board"],
+	["agenda con citas", "calendar"],
+	["crear un evento", "calendar"],
 	["conexión perdida reconectar", "live-panel"],
 ])("«%s» finds the recipe %s", (query, name) => {
 	const files: Record<string, string> = {};
