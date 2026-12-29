@@ -10,7 +10,9 @@ astroNote: "Necesita JavaScript: envuelve la parte interactiva de la página en 
 
 **Cuándo.** Para avisar del resultado de una acción del usuario: «Guardado», «No se pudo enviar», «Exportación lista». Para lo que el usuario tiene que leer antes de seguir, una `Alert` en la página. Para avisar de que se ha copiado algo, `CopyTooltip`.
 
-**Cómo se usa.** Un solo `ToastProvider`, en la raíz de la app (en Next, en el layout, dentro de un componente cliente). Desde cualquier componente de dentro: `const { show } = useToast()` y `show({ title: "Guardado", color: "success" })`. Cada aviso es una `Notification`: se cierra solo a los 6 s salvo que tenga `actions`, el tiempo se para con el ratón encima o el foco dentro, y su botón de cerrar lo quita de la cola y llama también a su `onClose`.
+**Cómo se usa.** Un solo `ToastProvider`, en la raíz de la app (en Next, en el layout, dentro de un componente cliente). Desde cualquier componente de dentro: `const { show } = useToast()` y `show({ title: "Guardado", color: "success" })`. Cada aviso es una `Notification`: se cierra solo a los 6 s, o a los 10 s si tiene `actions`, el tiempo se para con el ratón encima o el foco dentro, y su botón de cerrar lo quita de la cola y llama también a su `onClose`.
+
+**Deshacer.** Pon el botón en `actions` y quita el aviso con `dismiss(id)` al pulsarlo. «Deshacer» se va con el aviso, así que no puede ser la única forma de recuperar algo importante ([CMP-007](/standards/components/#cmp-007)). Si el aviso no se puede perder, `autoClose: false`.
 
 **Con progreso.** Lanza el aviso con `progress`, avanza con `update(id, { progress: 60 })` y termina con `update(id, { title: "Subido", progress: 100 })`. Mientras no llega a 100 no se cierra solo, y cada cambio empieza su tiempo de nuevo. Si la persona ya lo ha cerrado, `update` no hace nada.
 
@@ -18,7 +20,7 @@ astroNote: "Necesita JavaScript: envuelve la parte interactiva de la página en 
 
 **Accesibilidad.** La región es un `section` con nombre («Avisos»), que los lectores de pantalla ofrecen como punto de referencia. Cada aviso es una `Notification`, que se anuncia sola sin mover el foco. Lo que no deja pasar la región son los clics: la página de debajo sigue respondiendo. Al cerrar un aviso con el teclado, el foco pasa al siguiente o vuelve a donde estaba.
 
-**Sobre un modal.** Los avisos salen por encima de `Modal` y `Slideout`, y cerrarlos no cierra la capa. Con el tabulador no se sale del modal, así que con el teclado se llega a ellos al cerrarlo.
+**Sobre un modal.** Los avisos salen por encima de `Modal` y `Slideout`, y cerrarlos no cierra la capa. Si van a tapar sus botones, suben hasta quedar justo encima. Con el tabulador no se sale del modal, así que con el teclado se llega a ellos al cerrarlo.
 
 **Detalles.** `useToast` fuera del proveedor lanza un error que lo dice. Con dos proveedores anidados, cada uno tiene su región y `useToast` usa el más cercano: no hace falta, basta uno.
 

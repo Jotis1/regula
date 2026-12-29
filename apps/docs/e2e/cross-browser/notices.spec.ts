@@ -48,6 +48,39 @@ test("a notice over a modal: it can be seen, read and closed, and the modal stay
 	await expect(modal).toHaveCount(0);
 });
 
+for (const width of [320, 390, 1280])
+	test(`at ${width} px a notice leaves the buttons and the X of an open panel in sight`, async ({
+		page,
+	}) => {
+		const region = await open(page, width);
+		// One from before the panel, and one with it open
+		await page.getByRole("button", { name: "Lanzar", exact: true }).click();
+		await page.getByRole("button", { name: "Abrir panel" }).focus();
+		await page.keyboard.press("Enter");
+		const panel = page.getByRole("dialog", { name: "Un panel" });
+		await settled(panel);
+		const save = panel.getByRole("button", { name: "Guardar cambios" });
+		// `click` fails if something covers it
+		await save.click();
+		await expect(region.getByRole("status")).toHaveCount(2);
+		await settled(region);
+		const top = async (what: typeof save) => (await what.boundingBox())?.y ?? 0;
+		const cancel = panel.getByRole("button", { name: "Cancelar" });
+		const over = async () => {
+			const last = await region.getByRole("status").last().boundingBox();
+			const buttons = Math.min(await top(save), await top(cancel));
+			return (last?.y ?? 0) + (last?.height ?? 0) - buttons;
+		};
+		// It goes up with a transition
+		await expect.poll(over).toBeLessThanOrEqual(0);
+		await cancel.click();
+		await expect(panel).toHaveCount(0);
+		// And back to the corner
+		await expect
+			.poll(() => region.evaluate((r) => window.innerHeight - r.getBoundingClientRect().bottom))
+			.toBe(0);
+	});
+
 test("closing with the keyboard: the focus goes to the next notice, and then back", async ({ page }) => {
 	const region = await open(page, 1040);
 	const launch = page.getByRole("button", { name: "Lanzar", exact: true });

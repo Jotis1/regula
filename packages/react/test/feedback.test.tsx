@@ -179,7 +179,7 @@ describe("ProgressBar", () => {
 		expect(screen.getByRole("progressbar", { name: "Sin texto" }).parentElement?.textContent).toBe("");
 	});
 
-	it("limita el valor a 0-100 y deja ver un mínimo del 3 %", () => {
+	it("limita el valor a 0-100 y un 0 no pinta nada", () => {
 		render(
 			<>
 				<ProgressBar value={140} aria-label="Alto" />
@@ -189,7 +189,7 @@ describe("ProgressBar", () => {
 		expect(screen.getByRole("progressbar", { name: "Alto" }).getAttribute("aria-valuenow")).toBe("100");
 		const low = screen.getByRole("progressbar", { name: "Bajo" });
 		expect(low.getAttribute("aria-valuenow")).toBe("0");
-		expect((low.firstElementChild as HTMLElement).style.width).toBe("3%");
+		expect((low.firstElementChild as HTMLElement).style.width).toBe("0%");
 	});
 
 	it("sin infracciones de axe", async () => {

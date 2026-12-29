@@ -8,11 +8,11 @@ astroNote: "`onClose` es una función y el cierre automático necesita JavaScrip
 
 **Visual.** Las props son las de `Alert`. Sombra `shadow-lg` y borde `border-secondary_alt`.
 
-**Cierre automático.** Si tiene `onClose` y no tiene `actions`, llama a `onClose` a los 6 s. El tiempo se para mientras el ratón está encima o el foco dentro, para que dé tiempo a leerla. `autoClose` cambia los milisegundos o, con `false`, lo quita (ampliación sobre la guía).
+**Cierre automático.** Si tiene `onClose`, lo llama a los 6 s, o a los 10 s si lleva `actions`. El tiempo se para mientras el ratón está encima o el foco dentro, para que dé tiempo a leerla. `autoClose` cambia los milisegundos o, con `false`, lo quita (ampliación sobre la guía).
 
 **Colocación.** El componente es el aviso; colocarlo abajo a la derecha y apilar varios lo hace la app, por ejemplo con un contenedor `fixed bottom-4 right-4 flex flex-col gap-3`.
 
-**Accesibilidad.** Como `Alert`: `status`, o `alert` si es un error. Con acciones no se cierra sola, porque el usuario necesita tiempo para elegir.
+**Accesibilidad.** Como `Alert`: `status`, o `alert` si es un error. Con acciones tarda más en cerrarse, para dar tiempo a elegir. Lo que se ofrece en ella tiene que poder hacerse también en otro sitio.
 
 **Imagen, avatar y progreso.** Los tipos del Figma además de los de icono:
 - `image`: URL o nodo, decorativa. A la izquierda y de 160px de ancho cuando el aviso mide 448px o más; arriba, de 160px de alto, en uno más estrecho (container query).

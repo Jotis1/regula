@@ -370,6 +370,7 @@ export const navegacion: Record<string, Start> = {
 			// They follow the width of the window, not that of the example
 			responsive: { kind: "hidden" },
 			defaultMenuOpen: { kind: "hidden" },
+			menuOpen: { kind: "hidden" },
 			// It looks the same: it changes whether it needs JavaScript
 			disclosure: { kind: "hidden" },
 		},

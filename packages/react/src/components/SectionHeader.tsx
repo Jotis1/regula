@@ -64,7 +64,7 @@ function ClassicSectionHeader({
 	const Heading = `h${headingLevel}` as "h1";
 	return (
 		<div className={cx("flex flex-col gap-5 font-body", className)}>
-			<div className="flex flex-wrap items-start gap-4">
+			<div className={cx("flex flex-wrap gap-4", description ? "items-start" : "items-center")}>
 				{/* The title asks for 192px: if the buttons leave it less, they go to their own row */}
 				<div className="min-w-0 flex-1 basis-48 wrap-anywhere">
 					<Heading
@@ -107,7 +107,8 @@ function TypedSectionHeader({
 			{/* Rejilla: en ancho, título, controles y menú en una fila; en estrecho, el menú junto al título y los controles debajo */}
 			<div
 				className={cx(
-					"grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-4",
+					"grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-4",
+					description ? "items-start" : "items-center",
 					menu
 						? "@md:grid-cols-[minmax(--spacing(32),1fr)_auto_auto]"
 						: "@md:grid-cols-[minmax(--spacing(32),1fr)_auto]",

@@ -130,10 +130,9 @@ describe("Table: selección", () => {
 		await userEvent.click(all);
 		expect(onSelectionChange).toHaveBeenLastCalledWith(["p1", "p2", "p3"]);
 		expect(all.checked).toBe(true);
-		for (const i of [0, 1, 2])
+		for (const { name } of people)
 			expect(
-				(screen.getByRole("checkbox", { name: `Seleccionar la fila ${i + 1}` }) as HTMLInputElement)
-					.checked,
+				(screen.getByRole("checkbox", { name: `Seleccionar ${name}` }) as HTMLInputElement).checked,
 			).toBe(true);
 		await userEvent.click(all);
 		expect(onSelectionChange).toHaveBeenLastCalledWith([]);
@@ -141,7 +140,7 @@ describe("Table: selección", () => {
 
 	it("una fila suelta deja la cabecera a medias y se marca con Espacio", async () => {
 		render(<Table<Person> columns={cols} rows={people} selection="checkbox" />);
-		const row = screen.getByRole("checkbox", { name: "Seleccionar la fila 2" }) as HTMLInputElement;
+		const row = screen.getByRole("checkbox", { name: "Seleccionar Ana" }) as HTMLInputElement;
 		row.focus();
 		await userEvent.keyboard(" ");
 		expect(row.checked).toBe(true);
@@ -155,15 +154,15 @@ describe("Table: selección", () => {
 		const { unmount } = render(
 			<Table<Person> columns={cols} rows={people} selection="radio" onSelectionChange={onRadio} />,
 		);
-		await userEvent.click(screen.getByRole("radio", { name: "Seleccionar la fila 1" }));
-		await userEvent.click(screen.getByRole("radio", { name: "Seleccionar la fila 3" }));
+		await userEvent.click(screen.getByRole("radio", { name: "Seleccionar Olivia" }));
+		await userEvent.click(screen.getByRole("radio", { name: "Seleccionar Bruno" }));
 		expect(onRadio).toHaveBeenLastCalledWith(["p3"]);
 		unmount();
 		const onToggle = vi.fn();
 		render(
 			<Table<Person> columns={cols} rows={people} selection="toggle" onSelectionChange={onToggle} />,
 		);
-		await userEvent.click(screen.getByRole("switch", { name: "Seleccionar la fila 2" }));
+		await userEvent.click(screen.getByRole("switch", { name: "Seleccionar Ana" }));
 		expect(onToggle).toHaveBeenLastCalledWith(["p2"]);
 	});
 

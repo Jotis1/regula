@@ -3,6 +3,7 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { cx } from "./cx.js";
+import { LAYER_PANEL } from "./layer-footer.js";
 import { OVERLAY, OVERLAY_POSITION } from "./overlay.js";
 import { useReturnFocus } from "./return-focus.js";
 
@@ -79,7 +80,11 @@ export function Layer(props: LayerProps) {
 	useEffect(() => {
 		// Abierta otra vez a mitad de la salida: el foco vuelve dentro
 		const el = panel.current;
-		if (open && el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+		if (!open || !el) return;
+		// Over another layer, that one takes the focus back from the field, and React Aria leaves it in the panel
+		const start = el.querySelector<HTMLElement>("[data-autofocus]");
+		if (start && document.activeElement === el) start.focus({ preventScroll: true });
+		else if (!el.contains(document.activeElement)) (start ?? el).focus({ preventScroll: true });
 	}, [open]);
 
 	if (contained) {
@@ -137,6 +142,7 @@ export function Layer(props: LayerProps) {
 			<Modal className="contents">
 				<Dialog
 					ref={panel}
+					{...{ [LAYER_PANEL]: "" }}
 					aria-label={label}
 					aria-labelledby={labelledBy}
 					aria-describedby={describedBy}

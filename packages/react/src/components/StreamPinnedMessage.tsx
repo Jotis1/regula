@@ -25,6 +25,11 @@ export interface StreamPinnedMessageProps {
 	 * @default 420
 	 */
 	width?: number | string;
+	/**
+	 * Text size, as in ChatBox: `md` (20 px) over the video, `sm` (16 px) in a panel.
+	 * @default "md"
+	 */
+	size?: "sm" | "md";
 	/** `enter` entra en 250 ms; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
 	state?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
@@ -37,6 +42,7 @@ export function StreamPinnedMessage({
 	emotes,
 	labels,
 	width,
+	size = "md",
 	state,
 	className,
 }: StreamPinnedMessageProps) {
@@ -45,7 +51,8 @@ export function StreamPinnedMessage({
 		<div
 			className={cx(
 				STREAM_ROOT,
-				"max-w-full rounded-2xl border border-secondary bg-primary_alt px-5 py-4 shadow-xl",
+				"max-w-full rounded-2xl border border-secondary bg-primary_alt shadow-xl",
+				size === "sm" ? "px-4 py-3" : "px-5 py-4",
 				width == null && "w-[420px]",
 				streamMotion(state),
 				className,
@@ -62,8 +69,18 @@ export function StreamPinnedMessage({
 				) : null}
 			</div>
 			{/* 500 caracteres no caben: como mucho cuatro líneas. */}
-			<p className="m-0 mt-2 line-clamp-4 text-xl wrap-anywhere text-primary">
-				<ChatLine message={message} emotes={emotes} deleted={labels?.deleted} />
+			<p
+				className={cx(
+					"m-0 line-clamp-4 wrap-anywhere text-primary",
+					size === "sm" ? "mt-1 text-md" : "mt-2 text-xl",
+				)}
+			>
+				<ChatLine
+					message={message}
+					mark={size === "sm" ? 18 : 20}
+					emotes={emotes}
+					deleted={labels?.deleted}
+				/>
 			</p>
 		</div>
 	);

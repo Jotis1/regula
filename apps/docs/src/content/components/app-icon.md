@@ -9,4 +9,6 @@ interactive: false
 
 **Construcción.** Esquina inferior izquierda casi recta, las otras tres con radio del 22,5 % del lado. Bricolage Grotesque 600 (tamaño óptico 14) al 47 % del lado, tracking −3 %, centrada por su caja de avance. Virgulilla simétrica de tamaño fijo (40/128 de largo), igual en todas las apps. El componente dibuja las letras en curvas, así que no depende de que la fuente esté cargada.
 
+**Con el nombre al lado.** Pasa `label=""`: el icono queda como adorno y un lector de pantalla no lee el nombre dos veces.
+
 **No.** Nada de degradados, sombras, contornos en las letras, tres letras ni pictogramas dentro. Ni cambiar la forma de la virgulilla. El tono de la app no sale del icono: la interfaz sigue en `brand`.

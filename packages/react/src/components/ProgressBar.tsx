@@ -10,16 +10,29 @@ export interface ProgressBarProps {
 	 * burbuja que sigue el final de la barra, encima o debajo.
 	 */
 	label?: "right" | "bottom" | "top-floating" | "bottom-floating" | false;
+	/**
+	 * Color de la barra. `warning` y `error` avisan de un límite: di también con texto qué pasa.
+	 * @default "brand"
+	 */
+	color?: "brand" | "success" | "warning" | "error";
 	/** Qué progresa: "Presupuesto usado", "Subida". */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
+const FILL = {
+	brand: "bg-fg-brand-primary",
+	success: "bg-fg-success-primary",
+	warning: "bg-fg-warning-primary",
+	error: "bg-fg-error-primary",
+};
+
 /** Barra de progreso de 8px con el porcentaje a la derecha, debajo o en una burbuja flotante. */
 export function ProgressBar({
 	value,
 	label = "right",
+	color = "brand",
 	"aria-label": ariaLabel,
 	className,
 }: ProgressBarProps) {
@@ -27,8 +40,8 @@ export function ProgressBar({
 	const percent = Math.round(v);
 	const bottom = label === "bottom";
 	const floating = label === "top-floating" || label === "bottom-floating";
-	// Un mínimo del 3 % para que el 0 siga pareciendo una barra
-	const width = `${Math.max(v, 3)}%`;
+	// What has started always shows: under 3 % it would be too thin to see. A 0 paints nothing
+	const width = `${v && Math.max(v, 3)}%`;
 
 	if (floating) {
 		const top = label === "top-floating";
@@ -43,10 +56,7 @@ export function ProgressBar({
 					aria-label={ariaLabel}
 					className="relative h-2 w-full rounded-full bg-quaternary"
 				>
-					<div
-						className={cx("h-full rounded-full bg-fg-brand-primary", ADVANCE)}
-						style={{ width }}
-					/>
+					<div className={cx("h-full rounded-full", FILL[color], ADVANCE)} style={{ width }} />
 					{/* Decorativa: el valor ya lo dice `aria-valuenow` */}
 					<span
 						aria-hidden="true"
@@ -68,7 +78,7 @@ export function ProgressBar({
 	return (
 		<div
 			className={cx(
-				"flex items-center gap-3 font-body text-sm font-medium text-secondary",
+				"flex w-full min-w-0 items-center gap-3 font-body text-sm font-medium text-secondary",
 				bottom && "flex-col items-end gap-2",
 				className,
 			)}
@@ -84,7 +94,7 @@ export function ProgressBar({
 					bottom ? "flex-none" : "flex-1",
 				)}
 			>
-				<div className={cx("h-full rounded-full bg-fg-brand-primary", ADVANCE)} style={{ width }} />
+				<div className={cx("h-full rounded-full", FILL[color], ADVANCE)} style={{ width }} />
 			</div>
 			{label ? (
 				<span className="tabular-nums">

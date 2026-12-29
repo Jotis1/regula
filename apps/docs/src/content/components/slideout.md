@@ -12,7 +12,7 @@ astroNote: "`onClose` es una función y abrirlo necesita estado: envuélvelo en 
 
 **Hoja inferior.** Con `side="bottom"` sube desde abajo, a todo el ancho y con el alto de su contenido hasta el 85 % de la pantalla: pensada para el detalle en móvil. Esquinas superiores `radius-2xl`, asa decorativa de 36×4 px en `bg-quaternary` arriba y el cuerpo con su propio desplazamiento. Entra con un fundido y una subida desde abajo; con movimiento reducido, solo el fundido. El asa no se arrastra: se cierra como los otros lados.
 
-**Slideout o Modal.** Si hay que leer o rellenar más de tres campos, o el usuario quiere comparar con la lista, slideout. Para confirmar una decisión, `Modal`.
+**Slideout o Modal.** Primero, `Modal`: para confirmar y también para añadir o editar algo con pocos campos. El slideout es para contenido largo, o para cuando hay que mirar la página mientras se usa. Abrir una fila, un filtro o un día no lo pide por sí solo.
 
 **Accesibilidad.** Igual que `Modal`: el foco no sale del panel, Escape, la X o un clic fuera lo cierran, el foco vuelve a quien lo abrió y la página no se desplaza debajo. Sin `onClose` no hay X ni se puede descartar.
 

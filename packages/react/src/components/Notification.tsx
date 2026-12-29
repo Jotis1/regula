@@ -13,8 +13,8 @@ import { useMessages } from "./RegulaMessages.js";
 export interface NotificationProps extends Omit<AlertProps, "variant"> {
 	/**
 	 * Milisegundos hasta cerrarse sola (llama a `onClose`), o `false` para que no se cierre. Solo cuenta si hay
-	 * `onClose` y no hay `actions`; el tiempo se para mientras el ratón está encima o el foco dentro.
-	 * Ampliación sobre la guía.
+	 * `onClose`; el tiempo se para mientras el ratón está encima o el foco dentro. Con `actions` son 10000, para que dé
+	 * tiempo a decidir. Usa `false` si lo que pide no se puede perder, como «Reintentar».
 	 * @default 6000
 	 */
 	autoClose?: number | false;
@@ -53,7 +53,7 @@ export function Notification(props: NotificationProps) {
 /** The notice as `ToastProvider` paints it. */
 export function QueuedNotification({
 	restart,
-	autoClose = 6000,
+	autoClose: givenAutoClose,
 	className,
 	image,
 	avatar,
@@ -64,7 +64,8 @@ export function QueuedNotification({
 }: NotificationProps & QueuedProps) {
 	const m = useMessages();
 	const { color = "gray", onClose, actions } = props;
-	const enabled = autoClose !== false && !!onClose && !actions;
+	const autoClose = givenAutoClose ?? (actions ? 10000 : 6000);
+	const enabled = autoClose !== false && !!onClose;
 	const [hovered, setHovered] = useState(false);
 	const [focused, setFocused] = useState(false);
 	const paused = hovered || focused;

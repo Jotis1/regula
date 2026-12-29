@@ -7,6 +7,7 @@ import {
 	Checkbox as AriaCheckbox,
 	TreeItem as AriaTreeItem,
 	type DragAndDropHooks,
+	I18nProvider,
 	type Key,
 	Tree,
 	TreeItemContent,
@@ -121,25 +122,32 @@ function useExpanded(
 	return [expanded, setExpanded] as const;
 }
 
-/** Draws the tree, with dragging once its code arrives. Until then, and without `onMove`, it is the plain tree. */
+/**
+ * Draws the tree, with dragging once its code arrives. Until then, and without `onMove`, it is the plain tree. The names
+ * that React Aria gives its controls go in the language of Regula, not in that of the browser.
+ */
 function Movable({
 	items,
 	onMove,
 	children,
 }: Pick<TreeViewProps, "items" | "onMove"> & { children: (hooks?: DragAndDropHooks) => ReactElement }) {
-	if (!onMove) return children();
+	const { locale } = useMessages();
+	const plain = <I18nProvider locale={locale}>{children()}</I18nProvider>;
+	if (!onMove) return plain;
 	return (
-		<Suspense fallback={children()}>
-			<TreeDrag
-				isFolder={(id) => !!find(items, id)?.children}
-				onMove={(id, targetId, position) => {
-					const item = find(items, id);
-					const target = find(items, targetId);
-					if (item && target) onMove({ item, target, position });
-				}}
-			>
-				{children}
-			</TreeDrag>
+		<Suspense fallback={plain}>
+			<I18nProvider locale={locale}>
+				<TreeDrag
+					isFolder={(id) => !!find(items, id)?.children}
+					onMove={(id, targetId, position) => {
+						const item = find(items, id);
+						const target = find(items, targetId);
+						if (item && target) onMove({ item, target, position });
+					}}
+				>
+					{children}
+				</TreeDrag>
+			</I18nProvider>
 		</Suspense>
 	);
 }
@@ -275,7 +283,7 @@ function ClassicTreeView({
 
 	// Un solo elemento raíz: React Aria deja junto al árbol una plantilla y marcadores ocultos
 	return (
-		<div ref={box} className={cx("relative", md ? "max-w-[320px]" : "max-w-[280px]", className)}>
+		<div ref={box} className={cx("relative", className)}>
 			<Movable items={items} onMove={onMove}>
 				{(hooks) => (
 					<Tree
@@ -430,7 +438,7 @@ function AdvancedTreeView({
 		});
 
 	return (
-		<div ref={box} className={cx("relative", md ? "max-w-[360px]" : "max-w-[320px]", className)}>
+		<div ref={box} className={cx("relative", className)}>
 			<Movable items={items} onMove={onMove}>
 				{(hooks) => (
 					<Tree

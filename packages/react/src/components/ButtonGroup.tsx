@@ -102,12 +102,12 @@ export function ButtonGroup({
 			disabled={disabled}
 			className={cx(
 				// The border goes on top: under the buttons, their background covers it
-				"relative isolate m-0 inline-flex min-w-0 max-w-full border-0 bg-primary p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']",
+				"relative isolate m-0 inline-flex w-fit min-w-0 max-w-full border-0 bg-primary p-0 rounded-lg shadow-(--shadow-xs-skeuomorphic) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--border-primary)] after:content-['']",
 				className,
 			)}
 		>
 			{/* When it does not fit, the options scroll in here and the border stays still */}
-			<div className="flex min-w-0 overflow-x-auto rounded-[inherit] [scrollbar-width:none]">
+			<div className="flex min-w-0 grow overflow-x-auto rounded-[inherit] [scrollbar-width:none]">
 				{items.map((item) => {
 					const only = item.iconOnly !== undefined;
 					const withIcon = !only && item.icon !== undefined;
@@ -131,6 +131,8 @@ export function ButtonGroup({
 								"inline-flex",
 								size === "md" ? "h-10" : "h-9",
 								"shrink-0 cursor-pointer items-center whitespace-nowrap",
+								// Wider than its options, as in the menu of a phone, they share the width
+								"grow justify-center",
 								// En `md` con `icon` se queda el hueco de siempre; `sm` y los elementos nuevos siguen las medidas del Figma.
 								size === "sm" && withIcon ? "gap-1.5" : "gap-2",
 								"relative border-l border-primary",

@@ -226,18 +226,10 @@ describe("Notification", () => {
 		expect(onClose).toHaveBeenCalledOnce();
 	});
 
-	it("no se cierra sola con acciones ni con autoClose={false}; 320px de ancho", () => {
+	it("no se cierra sola con autoClose={false}; 320px de ancho", () => {
 		vi.useFakeTimers();
 		const onClose = vi.fn();
-		const { rerender } = render(
-			<Notification
-				title="Pago registrado"
-				onClose={onClose}
-				actions={<Button hierarchy="link-gray">Deshacer</Button>}
-			/>,
-		);
-		act(() => vi.advanceTimersByTime(20000));
-		rerender(<Notification title="Pago registrado" onClose={onClose} autoClose={false} />);
+		render(<Notification title="Pago registrado" onClose={onClose} autoClose={false} />);
 		act(() => vi.advanceTimersByTime(20000));
 		expect(onClose).not.toHaveBeenCalled();
 		const toast = screen.getByRole("status");

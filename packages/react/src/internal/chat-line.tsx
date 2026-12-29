@@ -139,20 +139,20 @@ export function ChatLine({ message: m, emotes, mark = 20, deleted = es.chatDelet
 			{/* Next to big emotes the line is taller: the name goes in the middle, with its badges */}
 			<span
 				className={cx(
-					"inline-flex max-w-full items-center whitespace-nowrap",
+					"inline-flex max-w-[calc(100%-var(--chat-mark,0px))] items-center whitespace-nowrap",
 					onlyEmotes(m.text, emotes) ? "align-middle" : "align-top",
 				)}
 			>
 				<Marks message={m} mark={mark} />
 				<span
 					className={cx(
-						"mr-2 inline-flex min-w-0 font-semibold",
+						"mr-2 min-w-0 truncate font-semibold",
 						TONE[m.tone ?? "neutral"] ?? TONE.neutral,
 					)}
 				>
-					<bdi className="truncate">{m.user}</bdi>
+					<bdi>{m.user}</bdi>
 					{/* A Super Chat can come without a text */}
-					{m.text ? <span>:</span> : null}
+					{m.text ? ":" : null}
 				</span>
 			</span>
 			{/* Sin espacio entre el nombre y el texto no habría dónde partir la línea, y `wrap-anywhere` cortaría la

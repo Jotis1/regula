@@ -7,6 +7,7 @@ import { Button } from "../components/Button.js";
 import { useMessages } from "../components/RegulaMessages.js";
 import { cx } from "./cx.js";
 import { Layer } from "./layer.js";
+import { useControllable } from "./use-controllable.js";
 
 /** What goes inside the menu: the search field, the rows and, at the bottom, the rest. */
 export const MOBILE_BODY = "flex min-h-full flex-col gap-6 bg-primary px-4 py-6 font-body";
@@ -24,6 +25,9 @@ export interface MobileMenuProps {
 	children?: ReactNode;
 	/** The menu starts open, in its place and without trapping the focus: for previews. */
 	inline?: boolean;
+	/** Whether it is open, held by the app. */
+	open?: boolean;
+	onOpenChange?: (open: boolean) => void;
 	/** When the bar hides, and with it the menu that `inline` leaves open. */
 	className?: string;
 	barClassName?: string;
@@ -86,12 +90,14 @@ export function MobileMenu({
 	actions,
 	children,
 	inline,
+	open: openProp,
+	onOpenChange,
 	className,
 	barClassName,
 }: MobileMenuProps) {
 	const m = useMessages();
 	const bar = useRef<HTMLDivElement>(null);
-	const [open, setOpen] = useState(Boolean(inline));
+	const [open, setOpen] = useControllable(openProp, Boolean(inline), onOpenChange);
 	const [place, setPlace] = useState<Place>();
 
 	useEffect(() => {
@@ -103,7 +109,7 @@ export function MobileMenu({
 		};
 		window.addEventListener("resize", check);
 		return () => window.removeEventListener("resize", check);
-	}, [open, inline]);
+	}, [open, inline, setOpen]);
 
 	const toggle = (e: MouseEvent<HTMLElement>) => {
 		// Safari does not focus a button when it is pressed, and the focus comes back to who had it

@@ -149,6 +149,10 @@ test("Normas: sus áreas y nada de componentes; Empezar: instalación", async ({
 		"Carta o catálogo",
 		"Precios",
 		"Panel",
+		"Lista de gestión",
+		"Formulario",
+		"Tablero",
+		"Panel del directo",
 	]);
 	await page.goto("/changelog/");
 	await expect(link(page, "Historial de cambios")).toHaveAttribute("aria-current", "page");

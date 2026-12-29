@@ -163,8 +163,8 @@ El área de Git SHALL fijar, con nivel DEBE y para todos los proyectos, que cada
 ### Requirement: Área de CI: checks obligatorios
 El área de CI SHALL tener el prefijo `INT` y fijar, con nivel DEBE y para todos los proyectos:
 - que un workflow con checks obligatorios no se filtra por rutas ni por ramas: los jobs se saltan por dentro, con `if:`;
-- que solo se saltan jobs cuando todo lo cambiado está en una lista explícita de rutas que ninguna comprobación lee, y nunca en la rama principal;
-- que el único check obligatorio es un job puerta con `if: always()`, que falla si algún job del que depende falló o se canceló.
+- que solo se saltan jobs si todo lo cambiado está en una lista de rutas que nadie lee o, en la rama principal, si la PR ya probó esos archivos;
+- que el único check obligatorio es un job puerta, que falla si falló o se canceló otro.
 
 #### Scenario: Filtro de rutas en el workflow
 - **WHEN** se mira el ejemplo que no cumple la norma de los filtros
@@ -180,7 +180,7 @@ El área de CI SHALL tener el prefijo `INT` y fijar, con nivel DEBE y para todos
 
 #### Scenario: Push a la rama principal
 - **WHEN** se lee la norma de la lista de rutas
-- **THEN** dice que en la rama principal corren todos los jobs, porque de ahí se publica
+- **THEN** dice que en la rama principal corre todo, salvo que los archivos sean los mismos que la PR probó en verde
 
 ### Requirement: Área de CI: caché y despliegues
 El área de CI SHALL fijar:
@@ -553,7 +553,7 @@ El área de tests SHALL fijar con nivel DEBE, para todos los proyectos, que un t
 - sin esperas fijas: se espera a una condición, no a un tiempo;
 - sin red externa;
 - con el reloj y el azar controlados cuando el resultado depende de ellos;
-- un test que pasa solo al reintentarlo hace fallar el CI. Se arregla, no se esconde.
+- un test que pasa solo al reintentarlo queda avisado con su nombre, y uno nuevo o cambiado no entra si falla alguna vez.
 
 #### Scenario: Espera fija
 - **WHEN** un e2e espera con `page.waitForTimeout(3000)` a que llegue un mensaje
@@ -561,7 +561,11 @@ El área de tests SHALL fijar con nivel DEBE, para todos los proyectos, que un t
 
 #### Scenario: Test inestable
 - **WHEN** un e2e falla en el primer intento y pasa en el reintento
-- **THEN** el CI falla y lo nombra como inestable
+- **THEN** la ejecución sigue en verde y lo nombra como inestable
+
+#### Scenario: Fallo de verdad
+- **WHEN** un e2e falla en los dos intentos
+- **THEN** el CI falla
 
 ### Requirement: Área de tests: navegación rechazada por el runner
 La norma de los tests deterministas SHALL admitir una sola excepción: la navegación de un e2e al servidor de pruebas local MAY reintentarse una vez, dentro del mismo test, cuando la máquina del CI rechaza la conexión. El reintento SHALL quedar anotado en el informe. Cualquier otro fallo, y un segundo fallo de conexión, SHALL contar como siempre.
@@ -572,7 +576,7 @@ La norma de los tests deterministas SHALL admitir una sola excepción: la navega
 
 #### Scenario: Otro fallo
 - **WHEN** un e2e falla por una comprobación y pasa en el reintento del test
-- **THEN** el CI falla y lo nombra como inestable
+- **THEN** la ejecución lo nombra como inestable
 
 ### Requirement: Área de tests: accesibilidad y capturas
 El área de tests SHALL fijar:

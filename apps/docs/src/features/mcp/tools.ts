@@ -2,7 +2,7 @@
 // the tests run them without a server. Names, parameters and descriptions are in English; the texts they return are
 // the guide's, in Spanish, and every result carries the URL of its page.
 import { z } from "zod";
-import { STANDARD_AREAS } from "../../lib/catalog";
+import { COMPONENT_KEYWORDS, STANDARD_AREAS } from "../../lib/catalog";
 import { newestFirst } from "../../lib/changelog";
 import { kebab } from "../../lib/gallery";
 import { GALLERIES } from "../../lib/icons-json";
@@ -300,7 +300,7 @@ const getGuide = defineTool({
 	name: "get_guide",
 	title: "Get a guide",
 	description:
-		"Get a guide of the site in Markdown, with its code: how to install Regula in a new Next.js or Astro app (`install`), how to style long texts and how to connect this server. Also the recipe of a type of page, such as a product home, a local business, a catalogue, pricing or a dashboard: read it before you compose that page. A recipe comes with the composition standards. Without `name`, list them with their title, description and URL; `kind` says which ones are recipes.",
+		"Get a guide of the site in Markdown, with its code: how to install Regula in a new Next.js or Astro app (`install`), how to style long texts and how to connect this server. Also the recipe of a type of page, such as a product home, a local business, a catalogue, pricing, a dashboard, a management list, a form with unsaved changes, a board or a live stream panel with its overlay: read it before you compose that page. A recipe comes with the composition standards. Without `name`, list them with their title, description and URL; `kind` says which ones are recipes.",
 	inputSchema: {
 		name: z
 			.string()
@@ -367,7 +367,7 @@ const search = defineTool({
 				components.components.map((c) => ({
 					item: c,
 					names: [c.name, c.slug],
-					text: `${c.description} ${c.group?.label ?? ""}`,
+					text: `${c.description} ${c.group?.label ?? ""} ${COMPONENT_KEYWORDS[c.slug] ?? ""}`,
 				})),
 				query,
 			)

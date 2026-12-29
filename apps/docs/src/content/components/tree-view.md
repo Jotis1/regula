@@ -16,6 +16,8 @@ astroNote: "`onSelect` es una función y no cruza de Astro a una isla: envuélve
 
 **Visual.** Filas de 32px, `text-sm-semibold` en `text-tertiary`, iconos de 16px; seleccionada `bg-secondary_hover`. Sangría de 24px por nivel con línea `border-secondary`.
 
+**Ancho.** Ocupa el de su caja. Limítalo con `className` si hace falta.
+
 **Uso.** Navegación de documentos (Ornatus) o jerarquías de categorías. Más de cuatro niveles es mala señal.
 
 **Movimiento.** Al abrir una carpeta, sus filas se despliegan en 260 ms y la flecha gira. Al cerrarla, al revés. El teclado y los lectores de pantalla no esperan: el árbol cambia al instante y solo se mueve el dibujo. Con movimiento reducido no se anima.
