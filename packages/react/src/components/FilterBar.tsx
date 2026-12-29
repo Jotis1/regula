@@ -32,6 +32,8 @@ export interface FilterBarProps {
 	onSegment?: (value: string) => void;
 	/** Muestra el buscador (también aparece si pasas `onSearch`). */
 	search?: boolean;
+	/** Texto del buscador (controlado). Cámbialo en `onSearch`, y pasa `""` para vaciarlo. */
+	searchValue?: string;
 	/** Recibe el texto del buscador en cada cambio. */
 	onSearch?: (query: string) => void;
 	/**
@@ -103,6 +105,7 @@ function ClassicFilterBar({
 	defaultSegment,
 	onSegment,
 	search,
+	searchValue,
 	onSearch,
 	searchPlaceholder,
 	onOpenFilters,
@@ -133,14 +136,17 @@ function ClassicFilterBar({
 						aria-label={t.segments}
 					/>
 				) : null}
-				<div className="ml-auto flex flex-wrap items-center gap-3">
+				<div className="flex grow flex-wrap items-center justify-end gap-3">
 					{search || onSearch ? (
-						<div className="w-[296px] max-w-full">
+						// 296px, or its whole row when the row is under 448px: a container query would leave the bar with no
+						// width of its own, and it would close up inside a flex row
+						<div className="w-[296px] max-w-[max(296px,(448px-100%)*999)] grow">
 							<Input
 								size="sm"
 								icon={SearchLg}
 								placeholder={searchPlaceholder ?? t.search}
 								aria-label={t.search}
+								value={searchValue}
 								onChange={onSearch ? (e) => onSearch(e.target.value) : undefined}
 							/>
 						</div>
@@ -199,6 +205,7 @@ function TypedFilterBar({
 	segmentValue,
 	defaultSegment,
 	onSegment,
+	searchValue,
 	onSearch,
 	searchPlaceholder,
 	onOpenFilters,
@@ -247,6 +254,7 @@ function TypedFilterBar({
 				icon={SearchLg}
 				placeholder={searchPlaceholder ?? t.search}
 				aria-label={t.search}
+				value={searchValue}
 				onChange={onSearch ? (e) => onSearch(e.target.value) : undefined}
 			/>
 		</div>
