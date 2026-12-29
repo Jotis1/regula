@@ -104,14 +104,14 @@ Al elegir un icono o recurso, su galería SHALL mostrar un panel que lo enseña 
 - **THEN** el panel se abre como hoja inferior con el foco dentro, y al cerrarse el foco vuelve al icono
 
 ### Requirement: Tema claro y oscuro
-La web SHALL ofrecer en la cabecera, en todos los anchos, un selector de tema con tres opciones: Sistema, Claro y Oscuro. Claro y Oscuro aplican o quitan `dark-mode` en toda la página y se recuerdan entre visitas; Sistema borra la elección guardada y sigue la preferencia del sistema, también si cambia con la página abierta. La primera vez la web SHALL usar la del sistema, sin parpadeo del tema equivocado al cargar. El menú móvil SHALL ofrecer las mismas tres opciones.
+La web SHALL ofrecer en la cabecera, en todos los anchos, un selector de tema con tres opciones: Sistema, Claro y Oscuro. Claro y Oscuro aplican o quitan `dark-mode` en toda la página y se recuerdan entre visitas; Sistema borra la elección guardada y sigue la preferencia del sistema, también si cambia con la página abierta. La primera vez la web SHALL usar la del sistema, sin parpadeo del tema equivocado al cargar.
 
 #### Scenario: Recordar tema
 - **WHEN** el usuario elige oscuro y recarga la página
 - **THEN** la página carga directamente en oscuro
 
 #### Scenario: Volver al sistema
-- **WHEN** el usuario elige "Sistema" en el menú móvil con el sistema en oscuro
+- **WHEN** el usuario elige "Sistema" en la cabecera a 390 px, con el sistema en oscuro
 - **THEN** la página pasa a oscuro y deja de recordar una elección propia
 
 #### Scenario: Volver al sistema en escritorio
@@ -123,8 +123,8 @@ La web SHALL ofrecer en la cabecera, en todos los anchos, un selector de tema co
 - **THEN** ve Sistema, Claro y Oscuro con la opción actual marcada, y el botón que lo abre muestra el icono y el nombre de esa opción (pantalla y «Sistema», sol y «Claro», luna y «Oscuro») desde la primera pintura, y tiene un nombre accesible que dice el tema elegido
 
 #### Scenario: Mismo estado en los dos selectores
-- **WHEN** el usuario elige "Claro" en la cabecera y después, a 390px, abre el menú móvil
-- **THEN** el selector del menú móvil tiene "Claro" elegido
+- **WHEN** el usuario elige "Claro" en la cabecera de escritorio y después estrecha la ventana a 390px
+- **THEN** el selector de la barra móvil tiene "Claro" elegido
 
 ### Requirement: La web sigue el propio sistema
 La web SHALL construirse con los paquetes del propio monorepo y cumplir las reglas de la guía: textos en castellano de España con tuteo, sin emojis y una acción principal por vista.
@@ -223,7 +223,7 @@ Las páginas de la web SHALL pasar axe sin violaciones serias o críticas, SHALL
 - **THEN** el CI falla y nombra la página
 
 ### Requirement: Portada
-La portada SHALL abrir con un titular centrado, sin antetítulo, una frase con las cifras reales de componentes, iconos y normas, calculadas en el build, y un campo de búsqueda como acción principal, que abre la búsqueda global. Debajo SHALL llevar a la instalación con el comando de Next.js y de Astro a la vista, y enlazar a Normas, Componentes e Iconos con sus cifras. Ninguna sección de la portada SHALL llevar antetítulo.
+La portada SHALL abrir con un titular centrado, una frase con las cifras reales de componentes, iconos y normas, calculadas en el build, y un campo de búsqueda como acción principal, que abre la búsqueda global. Encima del titular SHALL NOT haber nada más que el aviso de versión. Debajo SHALL llevar la instalación, las secciones que se pueden probar y enlaces a Normas, Componentes, Iconos e Historial. Ninguna sección SHALL llevar antetítulo.
 
 #### Scenario: Cifras reales
 - **WHEN** se abre la portada
@@ -231,7 +231,7 @@ La portada SHALL abrir con un titular centrado, sin antetítulo, una frase con l
 
 #### Scenario: Primera pantalla
 - **WHEN** se abre la portada a 1440 por 900 px
-- **THEN** el titular, la frase y el campo de búsqueda están centrados y a la vista sin desplazar, y encima del titular no hay ningún texto
+- **THEN** el titular, la frase y el campo de búsqueda están centrados y a la vista sin desplazar
 
 #### Scenario: Sin antetítulos
 - **WHEN** se recorre la portada entera
@@ -245,20 +245,9 @@ La portada SHALL abrir con un titular centrado, sin antetítulo, una frase con l
 - **WHEN** se cuentan los botones primarios de la primera pantalla de la portada
 - **THEN** no hay más de uno
 
-### Requirement: Reglas y temas en la portada
-La portada SHALL contar las cinco reglas como una historia por pasos sobre una pantalla de ejemplo hecha con componentes reales, que en móvil se recorre deslizando, y SHALL enseñar una pantalla de ejemplo en claro y en oscuro a la vez, con una línea que el usuario mueve entre los dos temas.
-
-#### Scenario: Historia de las reglas
-- **WHEN** en la portada el usuario pulsa «Siguiente regla» dos veces desde el principio
-- **THEN** la pantalla de ejemplo tiene aplicadas las dos primeras reglas, lo que cambió con la segunda está señalado y su paso se anuncia como actual
-
-#### Scenario: Reglas en móvil
-- **WHEN** se abre la portada a 390 px
-- **THEN** las reglas son una tira que se desliza con el dedo, con un fotograma por paso, también con el JavaScript desactivado
-
-#### Scenario: Claro y oscuro a la vez
-- **WHEN** se abre la portada con la web en oscuro y el usuario mueve la línea de «Así se ve» al 30 % con el teclado
-- **THEN** el 30 % izquierdo de la pantalla de ejemplo se ve en claro y el resto en oscuro
+#### Scenario: Lo que es de muestra
+- **WHEN** se llega al final de la portada
+- **THEN** una línea dice que los nombres y las cifras del directo y de los gastos son inventados
 
 ### Requirement: Playground de componente
 La página de cada componente del catálogo SHALL ofrecer un ejemplo interactivo que pinta el componente real y su código para Next.js y Astro, actualizados al momento con cada cambio. En escritorio, el lienzo y el código SHALL ir a la izquierda y los controles a la derecha, con desplazamiento propio, de modo que el lienzo no salga de la vista al recorrer los controles.
@@ -284,7 +273,7 @@ La página de cada componente del catálogo SHALL ofrecer un ejemplo interactivo
 - **THEN** todos los controles activos reciben el foco, los desactivados se anuncian con su motivo y el ejemplo se actualiza
 
 ### Requirement: Controles del playground
-El ejemplo interactivo SHALL tener un control para cada prop configurable, estados incluidos (`disabled`, `error`, `loading`): un selector si sus valores son cerrados, un interruptor si es un booleano, un campo numérico (con mínimo, máximo y paso cuando tengan sentido), un selector de icono y, si recibe contenido (nodos, listas u objetos), un selector de valores preparados. Las props controladas, de callback o internas no tienen control.
+El ejemplo interactivo SHALL tener un control para cada prop que cambia lo que se ve, estados incluidos (`disabled`, `error`, `loading`): un selector, un interruptor, un campo numérico con sus límites, un selector de icono o, si recibe contenido (nodos, listas u objetos), un selector de valores preparados. Una prop que no cambia nada a la vista, como un nombre para lectores de pantalla, MUST NOT tener control, y tampoco las controladas, de callback o internas.
 
 #### Scenario: Prop numérica
 - **WHEN** en el ejemplo de `ProgressBar` se escribe 75 en `value`
@@ -302,6 +291,14 @@ El ejemplo interactivo SHALL tener un control para cada prop configurable, estad
 - **WHEN** en el ejemplo de `Input` se activa `disabled`
 - **THEN** el campo se pinta deshabilitado y el código muestra `disabled`
 
+#### Scenario: Prop que no se ve
+- **WHEN** se abre el ejemplo de `ActivityGauge`
+- **THEN** no hay control de `aria-label`, y la tabla de props sí lo tiene
+
+#### Scenario: Pieza opcional
+- **WHEN** en el ejemplo de `HeaderNav` se elige un buscador en `search`
+- **THEN** la cabecera lo enseña y el código lo incluye
+
 ### Requirement: Grupos de controles del playground
 Los controles SHALL ir en grupos plegables, con el primero abierto, y SHALL haber un filtro por nombre de prop cuando hay más de doce controles.
 
@@ -310,11 +307,23 @@ Los controles SHALL ir en grupos plegables, con el primero abierto, y SHALL habe
 - **THEN** solo quedan los controles cuyo nombre contiene «label», con sus grupos abiertos
 
 ### Requirement: Atajos del playground
-El ejemplo interactivo SHALL tener atajos con los tipos del Figma del componente, cuando tiene más de uno, en un único desplegable, nunca como fila de botones. Un atajo pone de una vez, sobre los valores por defecto, las props que definen ese tipo, y queda elegido mientras esas props no cambien. Todo lo que pone un atajo SHALL poder alcanzarse también con los controles.
+El ejemplo interactivo SHALL ofrecer atajos solo para casos reales que juntan dos o más props, en un único desplegable, nunca como fila de botones. Sin ninguno, MUST NOT haber desplegable. Un atajo pone esas props de una vez, sobre los valores por defecto, y queda elegido mientras no cambien. Todo lo que pone SHALL poder alcanzarse también con los controles, igual que cada tipo del Figma.
 
 #### Scenario: Atajo de un tipo del Figma
-- **WHEN** en el ejemplo de `Input` se elige el atajo «Tarjeta de pago» en el desplegable de atajos
-- **THEN** el campo pasa a ese tipo, los controles reflejan las props que puso el atajo (`type` vale `card`) y el desplegable lo muestra elegido; no hay ninguna fila de botones de atajos
+- **WHEN** un tipo del Figma de `Input` cambia una sola prop
+- **THEN** no tiene atajo y se alcanza con el control de esa prop
+
+#### Scenario: Atajo de un caso real
+- **WHEN** en el ejemplo de `HeaderNav` se elige el atajo de una cabecera con menús y tarjeta destacada
+- **THEN** se ve ese menú abierto, los controles reflejan las props que puso y el desplegable lo muestra elegido
+
+#### Scenario: Atajo que repite un control
+- **WHEN** alguien añade un atajo que cambia una sola prop
+- **THEN** un test falla y dice cuál
+
+#### Scenario: Componente sin atajos
+- **WHEN** se abre el ejemplo de un componente sin ningún caso que junte varias props
+- **THEN** no hay desplegable de atajos
 
 ### Requirement: Cambios a la vista en el playground
 Cada control con un valor distinto del de por defecto SHALL marcarse con texto, no solo con color, y SHALL poder restablecerse solo; cada grupo SHALL decir cuántos cambios tiene; y SHALL haber una lista de las props cambiadas y una acción que restablece todas.
@@ -350,7 +359,7 @@ Las páginas de normas y de componente SHALL mostrar migas de pan, un índice "E
 - **THEN** el índice «En esta página» es una navegación con enlaces de ancla, sin pestañas, y «Props» lleva `aria-current="location"`
 
 ### Requirement: Índice de componentes
-La web SHALL tener en `/components/` un índice de todos los componentes del catálogo agrupados por tipo, con su descripción, incluidos los de Stream. Arriba SHALL tener un mapa de los grupos, cada uno con una frase de para qué sirve y cuántos componentes tiene, un buscador que encuentra un componente por su nombre, su descripción o lo que hace, y un desplegable que lleva a un grupo.
+La web SHALL tener en `/components/` un índice de todos los componentes del catálogo agrupados por tipo, con su descripción, incluidos los de Stream. Arriba SHALL tener un buscador que encuentra un componente por su nombre, su descripción o lo que hace, y un mapa de los grupos, cada uno con una frase de para qué sirve y un badge con cuántos componentes tiene. El mapa SHALL ser la única forma de ir a un grupo desde el contenido de la página.
 
 #### Scenario: Todos en el índice
 - **WHEN** se abre `/components/`
@@ -399,11 +408,19 @@ Los componentes de tamaño fijo (`StreamScene` y `ChannelBanner`) SHALL tener un
 - **THEN** la escena mide 1920×1080 px
 
 ### Requirement: Menú móvil
-En pantallas estrechas la web SHALL sustituir la navegación lateral y las secciones de la cabecera por un menú a pantalla completa, con la búsqueda, la misma navegación con filtro y el selector de tema, que atrapa el foco y se cierra con Escape.
+En pantallas estrechas la web SHALL sustituir la navegación lateral y las secciones de la cabecera por el menú móvil de `HeaderNav`, con las cuatro secciones y lo que cada una lleva en su lateral. El menú SHALL atrapar el foco y cerrarse con Escape. La búsqueda y el tema SHALL estar solo en la barra. En el escritorio, la cabecera no SHALL cargar más JavaScript por ello.
 
 #### Scenario: Abrir y cerrar
 - **WHEN** a 390px de ancho se abre el menú y se pulsa Escape
 - **THEN** el menú se cierra y el foco vuelve al botón que lo abrió
+
+#### Scenario: Llegar al historial de cambios
+- **WHEN** a 390 px, en la página de `Button`, se abre el menú, se pulsa «Empezar» y después «Historial de cambios»
+- **THEN** se abre `/changelog/`
+
+#### Scenario: Llegar a un componente
+- **WHEN** a 390 px, en la portada, se abre el menú y se despliegan «Componentes» y «Acciones»
+- **THEN** `Button` es un enlace a su página
 
 ### Requirement: Vista previa decorativa
 La vista previa de una card SHALL ser decorativa: no SHALL recibir foco ni clics, no SHALL aparecer en el árbol de accesibilidad y no SHALL cambiar el nombre accesible de la card.
@@ -676,11 +693,11 @@ Alrededor del titular de la portada SHALL haber al menos diez tarjetas con compo
 - **THEN** el titular, el campo de búsqueda y las tarjetas se ven, quietas, y los enlaces a las secciones funcionan
 
 ### Requirement: Portada en pantallas estrechas
-Por debajo del ancho en el que las tarjetas caben alrededor del titular, la portada SHALL ponerlas debajo del campo de búsqueda, nítidas, en una columna que se desvanece al final, sin puntero de muestra. Los componentes SHALL seguir cambiando solos, salvo con movimiento reducido. El código de las tarjetas que no se ven SHALL NOT descargarse.
+Por debajo del ancho en el que las tarjetas caben alrededor del titular, la primera pantalla de la portada SHALL llevar solo el titular, la frase, el campo de búsqueda y las búsquedas frecuentes, sin tarjetas ni puntero de muestra. El código de las tarjetas SHALL NOT descargarse.
 
 #### Scenario: Portada a 390 px
 - **WHEN** se abre la portada a 390 px de ancho
-- **THEN** el titular y el campo de búsqueda van arriba, las tarjetas debajo en una columna, no hay puntero y la página no se desplaza en horizontal
+- **THEN** no hay tarjetas ni puntero, la instalación asoma en la primera pantalla y la página no se desplaza en horizontal
 
 #### Scenario: Campo de búsqueda en un móvil
 - **WHEN** se toca el campo de búsqueda de la portada en un móvil
@@ -702,7 +719,7 @@ El ejemplo interactivo de cada componente SHALL verse entero y responder como el
 - **THEN** se ven la barra, su parte rellena y el tirador
 
 ### Requirement: Ancho del ejemplo interactivo
-El ejemplo interactivo SHALL dar al componente todo el ancho del lienzo, sin marcar cada componente a mano. El que se ajusta a su contenido SHALL quedar centrado.
+El ejemplo interactivo SHALL dar al componente todo el ancho del lienzo, y el que se ajusta a su contenido SHALL quedar centrado. Un componente de página, como `HeaderNav` o `Footer`, SHALL tener el lienzo a todo el ancho del ejemplo y verse en su versión de escritorio o en la de móvil, a elegir. La de escritorio SHALL pintarse a su ancho real y encogerse para caber.
 
 #### Scenario: Componente que ocupa su contenedor
 - **WHEN** se abre la página de `ProgressBar`, `VideoPlayer` o `PhoneMockup`
@@ -715,6 +732,10 @@ El ejemplo interactivo SHALL dar al componente todo el ancho del lienzo, sin mar
 #### Scenario: Componente nuevo
 - **WHEN** se añade al catálogo un componente que se queda sin ancho o se sale del lienzo en su ejemplo
 - **THEN** un test falla y dice cuál
+
+#### Scenario: Cabecera en escritorio
+- **WHEN** se abre el ejemplo de `HeaderNav` en una pantalla de 1440 px
+- **THEN** se ven sus secciones y sus acciones, no el botón del menú móvil
 
 ### Requirement: Quitar el contenido de una prop en el ejemplo interactivo
 El control de un icono o de un contenido SHALL ofrecer «Ninguno» solo si su prop es opcional. Una prop obligatoria SHALL tener siempre un valor, y así ninguna elección deja el ejemplo vacío ni roto.
@@ -828,3 +849,309 @@ La ficha de `ChatBadge` SHALL enseñar todas las insignias por familias, y la de
 #### Scenario: Chat con emotes
 - **WHEN** se abre `/components/chat-box/`
 - **THEN** el ejemplo enseña emotes y los logos de Twitch y YouTube, y la página no pide nada a 7TV
+
+### Requirement: Página de tipografía
+La web SHALL tener en Empezar una página `/start/typography/` con las familias, la escala generada desde los tokens con la clase de cada tamaño, un Markdown de ejemplo con su resultado, y cómo se usa `prose` en Next y en Astro. SHALL enlazar a las normas de tipografía sin repetirlas.
+
+#### Scenario: Ver un texto largo
+- **WHEN** alguien abre la página
+- **THEN** ve el Markdown de ejemplo y cómo queda con `prose`, en el tema que tenga puesto
+
+#### Scenario: Encontrarla
+- **WHEN** alguien busca «markdown» o «prose» en el buscador
+- **THEN** la página sale entre los resultados
+
+### Requirement: Iconos del ejemplo interactivo
+El selector de icono del ejemplo interactivo SHALL ofrecer todos los iconos de Untitled UI y los logos de `@jotis-me/assets`. Los que la página no usa SHALL cargarse solo al abrir el selector.
+
+#### Scenario: Buscar un icono cualquiera
+- **WHEN** alguien abre el selector de icono de `Button` y escribe «rocket»
+- **THEN** salen los iconos con ese nombre, y al elegir uno el botón lo enseña
+
+#### Scenario: Un logo de red social
+- **WHEN** alguien escribe «youtube» y elige el logo
+- **THEN** el componente lo enseña y el código importa el logo de `@jotis-me/assets`
+
+#### Scenario: Página sin abrir el selector
+- **WHEN** alguien abre la página de un componente y no toca el selector
+- **THEN** no se descarga la lista completa
+
+### Requirement: Historial por versión mayor
+`/changelog/` SHALL enseñar solo las versiones de la mayor más reciente, y cada mayor anterior SHALL tener su página en `/changelog/<mayor>.x/`. Con más de una, la página SHALL llevar un desplegable para ir a cada una. Cada página SHALL llevar un índice de sus versiones. Una versión previa SHALL ir con su mayor.
+
+#### Scenario: Dos versiones mayores
+- **WHEN** se han publicado la 0.30.0 y la 1.0.0-beta.1
+- **THEN** `/changelog/` enseña la 1.0.0-beta.1, y `/changelog/0.x/`, la 0.30.0 y las anteriores
+
+#### Scenario: Una sola
+- **WHEN** todas las versiones son 0.x
+- **THEN** `/changelog/` las enseña todas y no hay desplegable
+
+#### Scenario: Enlace antiguo
+- **WHEN** alguien abre `/changelog/#v0.21.0` y la mayor actual es la 1.x
+- **THEN** llega a esa versión en `/changelog/0.x/`
+
+### Requirement: La sesión del agente en la portada
+La sección del servidor MCP de la portada SHALL contar cada caso con una `Terminal`, con las respuestas reales del servidor, un `Spotlight` en la parte actual y las rayas que avanzan solas una vez.
+
+#### Scenario: Elegir otro caso
+- **WHEN** se elige «Una norma»
+- **THEN** la terminal empieza a escribir ese caso desde su primera parte
+
+### Requirement: Aviso de versión en la portada
+Encima del titular, la portada SHALL enseñar un aviso con enlace a la última versión que trae novedades, durante los 10 días siguientes a su fecha. Una versión solo con arreglos SHALL NOT tener aviso ni quitar el de la anterior. Al aparecer o al faltar, el aviso SHALL NOT mover lo que ya se ha pintado.
+
+#### Scenario: Versión reciente
+- **WHEN** alguien abre la portada 3 días después de la 0.22.0, que trae novedades
+- **THEN** ve el aviso de la 0.22.0 encima del titular, y al pulsarlo llega a esa versión en el historial
+
+#### Scenario: Pasa el plazo
+- **WHEN** han pasado 11 días y la web no se ha vuelto a compilar
+- **THEN** no hay aviso
+
+#### Scenario: Un arreglo después
+- **WHEN** dos días después de la 0.22.0 se publica la 0.22.1, solo con arreglos
+- **THEN** el aviso sigue siendo el de la 0.22.0, hasta cumplir sus 10 días
+
+#### Scenario: Versión sin fecha
+- **WHEN** la última versión con novedades no tiene fecha en el historial
+- **THEN** no hay aviso
+
+### Requirement: Fecha de cada versión
+Al preparar una versión, su fecha SHALL quedar escrita en el historial de los paquetes, sin cambiar el texto de las novedades. Las versiones anteriores SHALL poder no tenerla.
+
+#### Scenario: Versión nueva
+- **WHEN** se prepara la 0.23.0
+- **THEN** su apartado del historial lleva la fecha de ese día, y las páginas y los datos del historial siguen enseñando las mismas novedades
+
+### Requirement: Directo de muestra en la portada
+La portada SHALL enseñar una escena de directo hecha con los componentes de Stream, con botones para lanzar un evento. Cada evento SHALL enseñar su alerta y llegar al chat. El chat SHALL poder pausarse, y SHALL estar quieto con movimiento reducido o fuera de la vista.
+
+#### Scenario: Lanzar un evento
+- **WHEN** el usuario pulsa «Super Chat»
+- **THEN** sale su alerta, se va sola, y el mensaje queda en el chat
+
+#### Scenario: Pausar
+- **WHEN** el usuario pulsa «Pausar el chat»
+- **THEN** no llegan más mensajes hasta que lo reanuda
+
+#### Scenario: Movimiento reducido
+- **WHEN** se abre la portada con `prefers-reduced-motion: reduce`
+- **THEN** el chat empieza quieto y nada cambia solo
+
+#### Scenario: Móvil
+- **WHEN** se abre la portada a 390 px
+- **THEN** la escena se pinta sin chat y los textos de la alerta y de la meta se leen
+
+### Requirement: Marca de muestra en la portada
+La portada SHALL dejar elegir un color y SHALL pintar con su escala una pantalla de ejemplo, en claro y en oscuro a la vez. SHALL enseñar el contraste del texto sobre el color elegido y sobre el que usan los botones. El resto de la página SHALL NOT cambiar de color.
+
+#### Scenario: Un color que no se lee
+- **WHEN** el usuario elige un amarillo
+- **THEN** la muestra usa un tono más oscuro en los botones, y la página dice que el texto blanco no se leía y enseña los dos contrastes
+
+#### Scenario: Con el teclado
+- **WHEN** el usuario elige otro color solo con el teclado
+- **THEN** la muestra cambia y el resultado se anuncia
+
+### Requirement: Servidor MCP en la portada
+La portada SHALL contar, como una conversación, al menos tres casos de un agente que consulta Regula: buscar un componente, leer una norma y preparar una subida de versión. Cada parte SHALL señalarse con su explicación, y la conversación SHALL avanzar sola una vez, con un botón para pausarla. Las respuestas SHALL salir de las herramientas del servidor al compilar la web, y SHALL poder verse tal cual. SHALL enseñar el comando para conectarlo.
+
+#### Scenario: Respuesta al día
+- **WHEN** cambia el texto de la norma que usa el ejemplo y se compila la web
+- **THEN** la portada enseña el texto nuevo
+
+#### Scenario: Avanza sola
+- **WHEN** la conversación está a la vista
+- **THEN** se señala una parte tras otra hasta la última, y ni la página ni la altura de la sección se mueven
+
+#### Scenario: Movimiento reducido en la conversación
+- **WHEN** se abre la portada con `prefers-reduced-motion: reduce`
+- **THEN** la conversación no avanza hasta que alguien pulsa «Seguir»
+
+#### Scenario: Ver la respuesta
+- **WHEN** el usuario activa «Ver la respuesta tal cual»
+- **THEN** ve el JSON que devuelve el servidor para esa consulta
+
+### Requirement: Nombres de los ejemplos
+Los ejemplos, las fichas y las normas de la web SHALL usar a Arthur Dent como persona de ejemplo y, si hacen falta varias, a otros personajes de la *Guía del autoestopista galáctico*. La app de ejemplo SHALL ser Regula. SHALL NOT nombrar apps de la suite sin construir, salvo donde se explican sus iconos.
+
+#### Scenario: Una persona
+- **WHEN** se abre un ejemplo con una sola persona
+- **THEN** se llama Arthur Dent
+
+#### Scenario: Varias personas
+- **WHEN** se abre un ejemplo con una lista de personas
+- **THEN** la primera es Arthur Dent y las demás son personajes distintos de la misma obra
+
+#### Scenario: App sin construir
+- **WHEN** alguien escribe Pecunia en un ejemplo de la web
+- **THEN** los tests fallan y dicen en qué fichero está
+
+### Requirement: Apps en el pie de la web
+El pie de la web SHALL enlazar solo a las apps de la suite que ya funcionan: Ornatus, Scaena e Iter.
+
+#### Scenario: Pie
+- **WHEN** se mira el pie de cualquier página
+- **THEN** en «La suite» salen Ornatus, Scaena e Iter, y ninguna más
+
+### Requirement: Orden de los componentes en cada grupo
+Dentro de cada grupo, el catálogo SHALL poner primero los componentes más usados, cada variante detrás de su componente principal y al final los de casos raros. El menú lateral, el índice de componentes y los enlaces a la anterior y la siguiente SHALL seguir ese orden.
+
+#### Scenario: Formularios
+- **WHEN** se abre el grupo Formularios en el menú lateral
+- **THEN** empieza por `Input`, `Textarea` y `Select`, con `MultiSelect` justo detrás de `Select`
+
+#### Scenario: Anterior y siguiente
+- **WHEN** se abre la ficha de `Tooltip`
+- **THEN** la anterior es `HoverCard` y la siguiente, `HelpIcon`
+
+### Requirement: Componentes en el grupo donde se buscan
+`FilterBar` SHALL estar en Datos, con los demás filtros; `Accordion`, en Estructura de página, con `Disclosure`; `AppIcon`, en Etiquetas e identidad; y `ProgressSteps`, en Navegación.
+
+#### Scenario: Filtros juntos
+- **WHEN** se abre el grupo Datos en el menú lateral
+- **THEN** `FilterBar`, `FilterMenu` y `FilterPanel` salen seguidos
+
+#### Scenario: Dirección de siempre
+- **WHEN** se abre `/components/accordion/`
+- **THEN** la ficha carga y el menú lateral tiene abierto el grupo Estructura de página
+
+### Requirement: La instalación dice lo que pone la app
+La guía de instalación SHALL tener un apartado con lo que pone cada app, con un layout completo para Next.js y otro para Astro, y un enlace a `STK-008`.
+
+#### Scenario: Copiar el layout
+- **WHEN** alguien sigue la guía en un proyecto nuevo de Next.js o de Astro
+- **THEN** con el CSS y el layout que copia, la app cumple `STK-008`
+
+### Requirement: Tipos de las props explicados
+La página de un componente SHALL explicar cada tipo del paquete que usan sus props, y los que usan esos tipos: sus campos, con su tipo, si son obligatorios y qué son. SHALL salir del código, y el nombre del tipo en la tabla de props SHALL enlazar a su explicación. Si no usa ninguno, el apartado no SHALL salir.
+
+#### Scenario: Las líneas de Terminal
+- **WHEN** se abre la página de `Terminal`
+- **THEN** `TerminalItem` enlaza a lo que admite, y `TerminalTask` enseña `task`, `state` y `time` con su descripción
+
+#### Scenario: Un tipo que se contiene
+- **WHEN** se abre la página de `TreeView`
+- **THEN** `TreeItem` sale una sola vez
+
+#### Scenario: Sin tipos propios
+- **WHEN** ninguna prop de un componente usa un tipo del paquete con campos
+- **THEN** la página no tiene el apartado «Tipos»
+
+### Requirement: Datos fuera del componente en los fragmentos
+En los fragmentos de código y en el del ejemplo interactivo, una lista o un objeto que ocupa varias líneas y tiene un tipo del paquete SHALL ir en una constante con ese tipo, fuera del componente. Los fragmentos SHALL compilar.
+
+#### Scenario: Las columnas de una tabla
+- **WHEN** se mira el fragmento de Next.js de `Table`
+- **THEN** importa `type TableColumn`, declara las columnas en una constante y se las pasa al componente
+
+### Requirement: Ejemplos enteros en la ficha de Terminal
+La ficha de `Terminal` SHALL enseñar una instalación y una sesión con un agente con su código entero, con las líneas en una constante con su tipo. Cada pieza SHALL tener al lado qué es.
+
+#### Scenario: Copiar la sesión con un agente
+- **WHEN** se copia el código de la sesión con un agente en un proyecto con Regula
+- **THEN** compila y se ve como en la página
+
+### Requirement: Logo del agente en la portada
+La terminal de la portada SHALL llevar el logo de Claude en las líneas del agente.
+
+#### Scenario: Abrir la portada
+- **WHEN** la sesión llega a lo que dice el agente
+- **THEN** su línea empieza con el logo de Claude
+
+### Requirement: Instalación en Astro con sus propios comandos
+La guía, el README y la portada SHALL instalar React y Tailwind en Astro con `astro add`, sin pedir los paquetes de Tailwind a mano.
+
+#### Scenario: Seguir la guía en un proyecto nuevo
+- **WHEN** se siguen los pasos de Astro en un proyecto recién creado
+- **THEN** queda configurado sin editar `astro.config`, y un `Button` se ve con los estilos de Regula
+
+### Requirement: Props solo en su tabla
+La ficha de un componente SHALL explicar sus props solo en la tabla, sin un párrafo que las repita. Cada prop de la tabla SHALL tener descripción.
+
+#### Scenario: Ficha de Button
+- **WHEN** se abre la página de `Button`
+- **THEN** debajo de la tabla no hay una lista de props, y la descripción de `size` dice cuánto mide cada tamaño
+
+#### Scenario: Prop sin descripción
+- **WHEN** un componente gana una prop sin descripción
+- **THEN** un test falla y dice cuál es
+
+### Requirement: Cabecera de la web al subir
+La cabecera de la web SHALL volver al subir por la página, en el ordenador y en el móvil. A la vista, MUST NOT tapar el menú lateral, el índice de la página, la vista previa del ejemplo interactivo ni el título al que lleva un enlace.
+
+#### Scenario: Ficha larga en el móvil
+- **WHEN** se baja hasta el final de una ficha a 390 px y se sube un poco
+- **THEN** la cabecera vuelve, con la búsqueda y el menú
+
+#### Scenario: Enlace a un apartado de más arriba
+- **WHEN** se pulsa en el índice un apartado que está más arriba
+- **THEN** su título se ve entero
+
+### Requirement: Ampliar el ejemplo interactivo
+El ejemplo interactivo SHALL poder ocupar toda la ventana, con sus controles y los cambios ya hechos. Escape o su botón de cerrar SHALL devolverlo a su sitio, con el foco en el botón que lo amplió. Lo que se abre desde el componente, como un menú, SHALL verse entero en los dos tamaños.
+
+#### Scenario: Ampliar y volver
+- **WHEN** se cambia una prop, se pulsa «Ampliar» y después Escape
+- **THEN** el ejemplo ocupa la ventana y vuelve a su sitio sin perder el cambio
+
+#### Scenario: Ocultar los controles
+- **WHEN** en un ordenador se amplía el ejemplo de `HeaderNav` y se pulsa «Ocultar controles»
+- **THEN** el componente ocupa todo el ancho de la ventana, y «Mostrar controles» los devuelve
+
+#### Scenario: Componente pequeño ampliado
+- **WHEN** en un ordenador se amplía el ejemplo de `Input`
+- **THEN** el campo no se estira por toda la ventana y sale centrado en los dos sentidos
+
+#### Scenario: Con animación
+- **WHEN** se pulsa «Ampliar»
+- **THEN** el ejemplo crece desde su sitio en 300 ms como mucho, el componente va de un sitio a otro sin saltos y los controles aparecen poco a poco
+- **THEN** con movimiento reducido cambia al momento
+
+#### Scenario: Menú abierto
+- **WHEN** en el ejemplo de `HeaderNav` se abre un menú grande
+- **THEN** se ve entero, sin que el borde del lienzo lo corte
+
+### Requirement: Aviso de que el ejemplo se ve encogido
+Cuando un componente se pinta por debajo de su tamaño real, el ejemplo interactivo SHALL avisarlo junto al lienzo, con el porcentaje al que se ve y una acción para ampliarlo. Sin encoger MUST NOT haber aviso.
+
+#### Scenario: Cabecera encogida
+- **WHEN** se abre el ejemplo de `HeaderNav` en escritorio y su lienzo mide menos que su ancho real
+- **THEN** un aviso dice a qué porcentaje se ve y ofrece ampliarlo
+
+#### Scenario: A su tamaño
+- **WHEN** se abre el ejemplo de `Badge`, o se elige la versión de móvil de `HeaderNav` y cabe entera
+- **THEN** no hay aviso
+
+### Requirement: El código de los avisos y de los bloques de código se puede copiar
+El código del ejemplo interactivo de `ToastProvider` SHALL incluir el componente que llama a `useToast()`. El de `CodeSnippet` SHALL escribir en varias líneas un código de varias líneas.
+
+#### Scenario: Copiar el de los avisos
+- **WHEN** se copia el código del ejemplo de `ToastProvider` en una app y se pulsa el botón
+- **THEN** sale el aviso, sin añadir nada
+
+#### Scenario: Un código de varias líneas
+- **WHEN** en el ejemplo de `CodeSnippet` se elige «Un componente»
+- **THEN** el código para copiar no contiene `\n` escrito
+
+### Requirement: La forma de cada celda
+La ficha de `Table`, en la web, en `/components.json` y en `get_component`, SHALL decir qué forma tiene el dato de cada `type` de celda, con sus campos.
+
+#### Scenario: Una celda de insignia
+- **WHEN** se abre la ficha de `Table`
+- **THEN** se lee que con `type: "badge"` el dato es un texto o un objeto con `label`, `color`, `dot` e `icon`
+
+### Requirement: Todo lo que hay que instalar
+La guía de instalación SHALL nombrar todos los paquetes que hacen falta en una app nueva de Next.js y de Astro.
+
+#### Scenario: Una app nueva de Next.js
+- **WHEN** alguien sigue la guía en un proyecto sin Tailwind
+- **THEN** encuentra la orden que instala también `tailwindcss` y `@tailwindcss/postcss`
+
+### Requirement: Recetas por tipo de página
+La web SHALL tener una receta para la portada de un producto, un negocio local, una carta o catálogo, los precios y un panel. Cada una SHALL decir a qué viene quien entra, qué se ve primero, un orden de partida, qué suele sobrar y con qué componentes se hace. SHALL presentarse como punto de partida y no como norma.
+
+#### Scenario: Preparar una portada
+- **WHEN** alguien abre la receta de portada de producto
+- **THEN** encuentra las preguntas que hay que contestar antes de dibujar y enlaces a los componentes
