@@ -80,11 +80,11 @@ export function ChannelPanel({ title, icon, children, rows, action, width, class
 				</div>
 			) : null}
 			{rows?.length ? (
-				<dl className="mt-3 mb-0">
+				<dl className="mt-1 mb-0">
 					{rows.map((r, i) => (
 						<div
 							key={keys[i]}
-							className="flex justify-between gap-4 border-t border-secondary py-3 text-md"
+							className="flex justify-between gap-4 border-t border-secondary py-3 text-md first:border-t-0 last:pb-0"
 						>
 							<dt className="text-tertiary">{r.label}</dt>
 							<dd
