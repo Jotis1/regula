@@ -354,3 +354,42 @@ describe("Toggle slim", () => {
 		);
 	});
 });
+
+describe.each(["default", "card"] as const)("RadioGroup with nothing chosen, or wrong (%s)", (appearance) => {
+	const TIMES = [
+		{ value: "13:30", label: "13:30", disabled: true },
+		{ value: "14:00", label: "14:00" },
+		{ value: "14:30", label: "14:30" },
+	];
+
+	it.each([{ value: "" }, { value: "21:00" }, { defaultValue: "" }])(
+		"%o is reached with Tab",
+		async (given) => {
+			const onChange = vi.fn();
+			render(
+				<RadioGroup
+					label="Comida"
+					appearance={appearance}
+					options={TIMES}
+					onChange={onChange}
+					{...given}
+				/>,
+			);
+			await userEvent.tab();
+			expect(document.activeElement).toBe(screen.getByRole("radio", { name: "14:00" }));
+			expect(screen.queryByRole("radio", { checked: true })).toBeNull();
+			await userEvent.keyboard(" ");
+			expect(onChange).toHaveBeenCalledWith("14:00");
+		},
+	);
+
+	it("an error without a text marks the options", () => {
+		const { container, rerender } = render(
+			<RadioGroup label="Comida" appearance={appearance} options={TIMES} />,
+		);
+		const marked = () => container.innerHTML.match(/border-error_subtle/g)?.length ?? 0;
+		expect(marked()).toBe(0);
+		rerender(<RadioGroup label="Comida" appearance={appearance} options={TIMES} error />);
+		expect(marked()).toBe(TIMES.length);
+	});
+});
