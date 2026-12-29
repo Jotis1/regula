@@ -363,7 +363,7 @@ export function MultiSelect({
 								<span className="truncate text-placeholder">{placeholder}</span>
 							)}
 						</span>
-						<ChevronDown size={16} />
+						<ChevronDown size={20} />
 					</AriaButton>
 					{open && !byUser ? null : (
 						<Floating
