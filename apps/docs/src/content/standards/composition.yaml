@@ -16,7 +16,7 @@ rules:
           primera, no lo es ninguna.
       examples:
           good:
-              - caption: Se viene a saber cuánto se debe, y es lo primero que se ve.
+              - caption: Se viene a saber a qué hora es la cita, y es lo primero que se ve.
                 visual: one-lead
           bad:
               - caption: Tres datos del mismo tamaño. Hay que leerlos todos para encontrar el que importa.
@@ -99,7 +99,7 @@ rules:
           Ver algo se entiende antes que leerlo. Con un solo caso, quien lee va sumando; si cambia, vuelve a empezar.
       examples:
           good:
-              - caption: El gasto y el reparto son del mismo piso, con las mismas personas.
+              - caption: El pedido y los platos son de la misma cena, y los precios suman.
                 visual: same-case
           bad:
               - caption: Una promesa y dos adornos. No se ve qué hace.
@@ -140,10 +140,10 @@ rules:
           Lo que sobra compite con lo que importa. Añadir es fácil y no pide motivo; por eso lo pide quitar.
       examples:
           good:
-              - caption: Quién paga, a quién y cuánto, dicho una vez.
+              - caption: De dónde, a dónde y a qué hora, dicho una vez.
                 visual: said-once
           bad:
-              - caption: El mismo pago en el título, en la etiqueta y en la frase.
+              - caption: El mismo viaje en el título, en la etiqueta y en la frase.
                 visual: said-thrice
       verification:
           kind: review

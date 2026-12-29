@@ -1,9 +1,7 @@
-// One story for all of them: the October of a flat that Arthur, Ford and Trillian share. Arthur paid the rent (900 €), Ford
-// the shopping (90 €) and Trillian the internet (45 €), so each one's share is 345 €. Paying back every expense takes
-// six payments. Settled, two: Ford owes Arthur 255 € and Trillian owes him 300 €.
+// Each pair has a case of its own, from a different trade, so that the rules do not read as made for one kind of app. Inside a
+// pair the case and its data are the same: only what the rule says changes.
 import {
 	Avatar,
-	type AvatarProps,
 	Badge,
 	BrowserFrame,
 	Button,
@@ -12,16 +10,8 @@ import {
 	Input,
 	RadioGroup,
 } from "@jotis-me/react";
-import { ArrowRight, ChevronRight, Lock01, Stars02, Zap } from "@untitledui/icons";
+import { BookClosed, Bookmark, Lock01, SearchMd, ShoppingBag01, Stars02, Zap } from "@untitledui/icons";
 import type { ReactNode } from "react";
-
-const INITIALS = { Arthur: "AD", Ford: "FP", Trillian: "TA" };
-type Person = keyof typeof INITIALS;
-const PEOPLE = Object.keys(INITIALS) as Person[];
-
-const Face = ({ who, size = "sm" }: { who: Person; size?: AvatarProps["size"] }) => (
-	<Avatar initials={INITIALS[who]} size={size} />
-);
 
 /** The surface of a drawing. Both of a pair get the same height. */
 const Screen = ({
@@ -40,109 +30,152 @@ const Screen = ({
 	</div>
 );
 
-// ── Who pays whom ──────────────────────────────────────────────────────────────────────────────────────────────────
+// ── A medical appointment ──────────────────────────────────────────────────────────────────────────────────────────
 
-const PLACE: Record<Person, { x: number; y: number }> = {
-	Arthur: { x: 50, y: 14 },
-	Ford: { x: 14, y: 76 },
-	Trillian: { x: 86, y: 76 },
-};
-/** How far from the center of a person an arrow starts and ends, in units of the drawing. */
-const GAP = 20;
+const visit = [
+	{ label: "Médica", value: "Trillian Astra" },
+	{ label: "Consulta", value: "12" },
+];
 
-/** An arrow between two people. Two that cross the same way in opposite directions go side by side. */
-function arrow(from: Person, to: Person, apart: number) {
-	const [a, b] = [PLACE[from], PLACE[to]];
-	const long = Math.hypot(b.x - a.x, b.y - a.y);
-	const [x, y] = [(b.x - a.x) / long, (b.y - a.y) / long];
-	const at = (along: number, across: number) =>
-		`${(a.x + x * along - y * across).toFixed(1)} ${(a.y + y * along + x * across).toFixed(1)}`;
-	const end = long - GAP;
-	return `M${at(GAP, apart)}L${at(end, apart)}M${at(end - 5, apart - 4)}L${at(end, apart)}L${at(end - 5, apart + 4)}`;
-}
+// ── A book from the library ────────────────────────────────────────────────────────────────────────────────────────
 
-const SETTLED = (["Ford", "Trillian"] as const).map((who) => arrow(who, "Arthur", 0)).join("");
-const EVERY_ONE = PEOPLE.flatMap((from) =>
-	PEOPLE.filter((to) => to !== from).map((to) => arrow(from, to, 4)),
-).join("");
-
-/** The three of the flat and the payments between them. `className` gives its width and the color of the arrows. */
-const Payments = ({
-	paths,
-	stroke,
-	face,
+const steps = [
+	{ icon: SearchMd, title: "Buscas un libro", detail: "Desde casa" },
+	{ icon: Bookmark, title: "Lo reservas", detail: "Se guarda 3 días" },
+	{ icon: BookClosed, title: "Lo recoges", detail: "En tu biblioteca" },
+];
+const Step = ({
+	step: { icon: Icon, title, detail },
 	className,
+	children,
 }: {
-	paths: string;
-	stroke: number;
-	face: AvatarProps["size"];
+	step: (typeof steps)[number];
 	className: string;
+	children?: ReactNode;
 }) => (
-	<div className={`relative aspect-10/9 flex-none ${className}`}>
+	<div className={`relative flex ${className}`}>
+		{children}
+		<span className="relative flex size-9 flex-none items-center justify-center rounded-full bg-brand-primary_alt text-fg-brand-primary ring-1 ring-brand_alt ring-inset">
+			<Icon className="size-4.5" />
+		</span>
+		<div className="flex min-w-0 flex-col">
+			<span className="text-sm font-semibold text-primary">{title}</span>
+			<span className="text-sm text-tertiary">{detail}</span>
+		</div>
+	</div>
+);
+
+// ── The route of a delivery van ────────────────────────────────────────────────────────────────────────────────────
+
+/** The warehouse and five stops. The two routes go through all of them and back: 54 km and 35 km at the same scale. */
+const STOPS = [
+	[12, 76],
+	[22, 30],
+	[52, 12],
+	[86, 26],
+	[80, 66],
+	[46, 58],
+] as const;
+const TANGLED = [0, 2, 4, 1, 3, 5];
+const SORTED = [0, 1, 2, 3, 4, 5];
+
+/** `className` gives its width and its color. */
+const Route = ({ order, stroke, className }: { order: number[]; stroke: number; className: string }) => (
+	<svg
+		viewBox="0 0 100 90"
+		className={`flex-none ${className}`}
+		stroke="currentColor"
+		strokeWidth={stroke}
+		strokeLinejoin="round"
+		aria-hidden="true"
+	>
+		<polygon
+			points={order.map((i) => STOPS[i]?.join()).join(" ")}
+			fill="none"
+			vectorEffect="non-scaling-stroke"
+		/>
+		{STOPS.map(([x, y], i) => (
+			<circle
+				key={x}
+				cx={x}
+				cy={y}
+				r={i ? 4 : 6}
+				fill={i ? "var(--bg-primary)" : "currentColor"}
+				vectorEffect="non-scaling-stroke"
+			/>
+		))}
+	</svg>
+);
+
+// ── The rest of the cases ──────────────────────────────────────────────────────────────────────────────────────────
+
+const songs = [
+	{ name: "Marea alta", who: "Trillian", time: "3:42" },
+	{ name: "Casi en casa", who: "Ford", time: "4:05" },
+	{ name: "Última parada", who: "Arthur", time: "2:58" },
+];
+
+const dishes = [
+	["Ramen", "14 €"],
+	["Gyozas", "8 €"],
+	["Té frío", "3 €"],
+] as const;
+
+/** A question and its answers: only the way of saying them changes. */
+const Meeting = ({ options, className }: { options: ReactNode[]; className?: string }) => (
+	<Screen className="h-64 gap-4">
+		<p className="text-md font-semibold text-balance text-primary">¿Cuándo se reúne el equipo?</p>
+		<RadioGroup
+			aria-label="Día de la reunión"
+			defaultValue="2"
+			className={className}
+			options={options.map((label, i) => ({ value: String(i), label }))}
+		/>
+	</Screen>
+);
+
+/** The trip, from left to right: an hour and fifty minutes. */
+const Trip = ({ size }: { size: string }) => (
+	<div className="flex w-full items-center gap-3">
+		<span className={`font-display font-semibold text-primary ${size}`}>9:05</span>
+		<span className="flex flex-1 items-center text-fg-brand-primary">
+			<span className="size-2 rounded-full border-2 border-current" />
+			<span className="flex-1 border-t-2 border-current" />
+			<span className="size-2 rounded-full bg-current" />
+		</span>
+		<span className={`font-display font-semibold text-primary ${size}`}>10:55</span>
+	</div>
+);
+
+const seat = [
+	{ label: "Coche", value: "4" },
+	{ label: "Asiento", value: "12A" },
+];
+
+/** Three flatmates who settle a month with two payments. */
+const PEOPLE = [
+	{ initials: "AD", place: "left-1/2 top-[16%]" },
+	{ initials: "FP", place: "left-[14%] top-[84%]" },
+	{ initials: "TA", place: "left-[86%] top-[84%]" },
+];
+const Payments = () => (
+	<div className="relative aspect-10/9 w-28 flex-none text-fg-brand-primary">
 		<svg viewBox="0 0 100 90" className="absolute inset-0 size-full" fill="none" aria-hidden="true">
 			<path
-				d={paths}
+				d="M24 58.7L40 31.3M34.1 33.6L40 31.3L41 37.6M76 58.7L60 31.3M59 37.6L60 31.3L65.9 33.6"
 				stroke="currentColor"
-				strokeWidth={stroke}
+				strokeWidth={2.5}
 				strokeLinecap="round"
 				strokeLinejoin="round"
 				vectorEffect="non-scaling-stroke"
 			/>
 		</svg>
-		{PEOPLE.map((who) => (
-			<span
-				key={who}
-				className="absolute flex -translate-1/2"
-				style={{ left: `${PLACE[who].x}%`, top: `${PLACE[who].y / 0.9}%` }}
-			>
-				<Face who={who} size={face} />
+		{PEOPLE.map(({ initials, place }) => (
+			<span key={initials} className={`absolute flex -translate-1/2 ${place}`}>
+				<Avatar initials={initials} size="sm" />
 			</span>
 		))}
 	</div>
-);
-
-// ── The pieces of each pair ────────────────────────────────────────────────────────────────────────────────────────
-
-const debt = [
-	{ label: "Tu parte", value: "345 €" },
-	{ label: "Ya has pagado", value: "90 €" },
-];
-
-const steps = [
-	{ title: "Apuntas un gasto", detail: "Alquiler, 900\u00a0€" },
-	{ title: "Se reparte", detail: "300 € cada uno" },
-	{ title: "Lo devolvéis", detail: "En 2 pagos" },
-];
-const Step = ({ index, className, children }: { index: number; className: string; children?: ReactNode }) => (
-	<div className={`relative flex ${className}`}>
-		{children}
-		<span className="relative flex size-7 flex-none items-center justify-center rounded-full bg-brand-primary_alt text-sm font-semibold text-brand-secondary ring-1 ring-brand_alt ring-inset">
-			{index + 1}
-		</span>
-		<div className="flex min-w-0 flex-col pt-1">
-			<span className="text-sm font-semibold text-primary">{steps[index]?.title}</span>
-			<span className="text-sm text-tertiary">{steps[index]?.detail}</span>
-		</div>
-	</div>
-);
-
-const expenses = [
-	{ name: "Alquiler", who: "Arthur", amount: "900 €" },
-	{ name: "Compra", who: "Ford", amount: "90 €" },
-	{ name: "Internet", who: "Trillian", amount: "45 €" },
-] as const;
-
-/** A question and its answers: only the way of saying them changes. */
-const Split = ({ options, className }: { options: ReactNode[]; className?: string }) => (
-	<Screen className="h-64 gap-4">
-		<p className="text-md font-semibold text-balance text-primary">¿Cómo repartís el alquiler?</p>
-		<RadioGroup
-			aria-label="Reparto del alquiler"
-			defaultValue="0"
-			className={className}
-			options={options.map((label, i) => ({ value: String(i), label }))}
-		/>
-	</Screen>
 );
 
 const front = "flex h-72 flex-col items-center justify-between p-5";
@@ -150,110 +183,121 @@ const front = "flex h-72 flex-col items-center justify-between p-5";
 /** The same form before and after a mistake, side by side. The dashed line shows where the button was. */
 const Moment = ({
 	when,
-	amount,
+	seats,
 	notice,
 	line,
 }: {
 	when: string;
-	amount: string;
+	seats: string;
 	notice?: ReactNode;
 	line?: boolean;
 }) => (
 	<div className="flex min-w-0 flex-1 flex-col gap-3">
 		<span className="text-xs font-semibold text-quaternary">{when}</span>
-		<Input aria-label="Importe" defaultValue={amount} readOnly />
+		<Input aria-label="Plazas" defaultValue={seats} readOnly />
 		{notice}
 		<div className="relative">
 			{line && <span className="absolute top-1/2 -left-5 w-75 border-t border-dashed border-brand" />}
-			<Button className="relative w-full">Pagar</Button>
+			<Button className="relative w-full">Reservar</Button>
 		</div>
 	</div>
 );
 const notice = "relative rounded-md px-2 py-2 text-center text-xs font-medium";
-const missing = <p className={`${notice} bg-error-primary text-error-primary`}>Faltan 55 €</p>;
+const full = <p className={`${notice} bg-error-primary text-error-primary`}>Solo hay 3</p>;
+const Course = ({ children }: { children: ReactNode }) => (
+	<Screen className="h-60 justify-between overflow-hidden">
+		<p className="text-sm font-semibold text-primary">Plazas para cerámica</p>
+		<div className="flex gap-4">{children}</div>
+	</Screen>
+);
 
 export const composition = {
 	"one-lead": () => (
 		<Screen className="h-72 justify-between">
 			<div className="flex flex-col gap-1">
-				<span className="text-sm font-medium text-secondary">Debes a Arthur</span>
-				<span className="font-display text-display-md font-semibold text-primary">255 €</span>
+				<span className="text-sm font-medium text-secondary">Tu cita del jueves</span>
+				<span className="font-display text-display-md font-semibold text-primary">10:30</span>
 			</div>
-			<DataList align="end" items={debt} />
-			<Button className="w-full">Pagar</Button>
+			<DataList align="end" items={visit} />
+			<Button className="w-full">Cómo llegar</Button>
 		</Screen>
 	),
 	"no-lead": () => (
 		<Screen className="h-72 justify-between">
-			{[...debt, { label: "Debes a Arthur", value: "255 €" }].map(({ label, value }) => (
+			{[...visit, { label: "Tu cita del jueves", value: "10:30" }].map(({ label, value }) => (
 				<div key={label} className="flex flex-col">
 					<span className="text-sm font-medium text-secondary">{label}</span>
 					<span className="font-display text-xl font-semibold text-primary">{value}</span>
 				</div>
 			))}
-			<Button className="w-full">Pagar</Button>
+			<Button className="w-full">Cómo llegar</Button>
 		</Screen>
 	),
 	"one-path": () => (
 		<Screen className="h-72 justify-center gap-11">
 			{steps.map((step, i) => (
-				<Step key={step.title} index={i} className="gap-3">
-					{i > 0 && <span className="absolute bottom-full left-3.5 h-15 border-l border-primary" />}
+				<Step key={step.title} step={step} className="gap-3">
+					{i > 0 && <span className="absolute bottom-full left-4.5 h-12 border-l border-primary" />}
 				</Step>
 			))}
 		</Screen>
 	),
-	"broken-path": () => (
-		<Screen className="h-72 flex-row justify-between gap-4">
-			<Step index={0} className="flex-1 flex-col self-center" />
-			<div className="flex flex-1 flex-col justify-between">
-				<Step index={1} className="flex-col" />
-				<Step index={2} className="flex-col" />
-			</div>
-		</Screen>
-	),
+	"broken-path": () => {
+		const [search, reserve, collect] = steps.map((step) => (
+			<Step key={step.title} step={step} className="flex-col gap-2" />
+		));
+		return (
+			<Screen className="h-72 flex-row justify-between gap-4">
+				<div className="flex-1 self-center">{search}</div>
+				<div className="flex flex-1 flex-col justify-between">
+					{reserve}
+					{collect}
+				</div>
+			</Screen>
+		);
+	},
 	"shared-roles": () => (
 		<Screen className="h-64 justify-between">
 			<div className="flex flex-col">
-				<span className="font-display text-display-md font-semibold text-primary">2 pagos</span>
-				<span className="text-sm text-tertiary">Antes eran 6</span>
+				<span className="font-display text-display-md font-semibold text-primary">35 km</span>
+				<span className="text-sm text-tertiary">de reparto, antes 54</span>
 			</div>
 			<div className="flex items-end justify-between">
-				<Payments paths={EVERY_ONE} stroke={1} face="xs" className="w-20 text-fg-quaternary" />
-				<Payments paths={SETTLED} stroke={2.5} face="sm" className="w-26 text-fg-brand-primary" />
+				<Route order={TANGLED} stroke={1} className="w-20 text-fg-quaternary" />
+				<Route order={SORTED} stroke={2.5} className="w-26 text-fg-brand-primary" />
 			</div>
 		</Screen>
 	),
 	"flat-roles": () => (
 		<Screen className="h-64 justify-between">
 			<div className="flex flex-col gap-1 text-md font-semibold text-fg-brand-primary">
-				<span>2 pagos</span>
-				<span>Antes eran 6</span>
+				<span>35 km</span>
+				<span>de reparto, antes 54</span>
 			</div>
 			<div className="flex items-end justify-between">
-				<Payments paths={EVERY_ONE} stroke={1.5} face="xs" className="w-24 text-fg-brand-primary" />
-				<Payments paths={SETTLED} stroke={1.5} face="xs" className="w-24 text-fg-brand-primary" />
+				<Route order={TANGLED} stroke={1.5} className="w-24 text-fg-brand-primary" />
+				<Route order={SORTED} stroke={1.5} className="w-24 text-fg-brand-primary" />
 			</div>
 		</Screen>
 	),
 	"strong-one-level": () => (
 		<div className="flex h-64 w-full max-w-75 flex-col items-start justify-between rounded-xl bg-brand-solid p-6">
 			<p className="font-display text-display-xs font-semibold text-balance text-primary_on-brand">
-				Octubre se cierra con dos pagos
+				El disco nuevo sale este viernes
 			</p>
-			<Button hierarchy="secondary">Ver quién paga</Button>
+			<Button hierarchy="secondary">Escuchar un avance</Button>
 		</div>
 	),
 	"strong-many-levels": () => (
 		<div className="flex h-64 w-full max-w-75 flex-col justify-between rounded-xl bg-brand-solid p-6 text-sm font-medium text-primary_on-brand">
-			<p className="text-md font-semibold">Gastos de octubre</p>
-			{expenses.map(({ name, who, amount }) => (
+			<p className="text-md font-semibold">Canciones del disco</p>
+			{songs.map(({ name, who, time }) => (
 				<div key={name} className="flex items-center justify-between">
 					<span className="flex flex-col">
 						<span>{name}</span>
-						<span>Pagó {who}</span>
+						<span>Con {who}</span>
 					</span>
-					<span className="tabular-nums">{amount}</span>
+					<span className="tabular-nums">{time}</span>
 				</div>
 			))}
 		</div>
@@ -261,20 +305,19 @@ export const composition = {
 	"same-case": () => (
 		<Screen className="h-68 justify-between">
 			<div className="flex items-center gap-3">
-				<Face who="Arthur" size="md" />
+				<FeaturedIcon variant="modern" color="gray" icon={ShoppingBag01} />
 				<div className="flex min-w-0 flex-1 flex-col">
-					<span className="text-sm font-semibold text-primary">Alquiler</span>
-					<span className="text-sm text-tertiary">Pagó Arthur</span>
+					<span className="text-sm font-semibold text-primary">Tu cena</span>
+					<span className="text-sm text-tertiary">Llega 21:10</span>
 				</div>
-				<span className="text-lg font-semibold text-primary tabular-nums">900 €</span>
+				<span className="text-lg font-semibold text-primary tabular-nums">25 €</span>
 			</div>
 			<div className="flex flex-col gap-3 rounded-lg bg-secondary p-4">
-				<span className="text-sm font-medium text-secondary">Entre los tres</span>
-				{PEOPLE.map((who) => (
-					<div key={who} className="flex items-center gap-2 text-sm">
-						<Face who={who} size="xs" />
-						<span className="flex-1 text-tertiary">{who}</span>
-						<span className="font-medium text-primary tabular-nums">300 €</span>
+				<span className="text-sm font-medium text-secondary">En la bolsa</span>
+				{dishes.map(([dish, price]) => (
+					<div key={dish} className="flex justify-between text-sm">
+						<span className="text-tertiary">{dish}</span>
+						<span className="font-medium text-primary tabular-nums">{price}</span>
 					</div>
 				))}
 			</div>
@@ -288,76 +331,78 @@ export const composition = {
 			</div>
 			<div className="flex flex-col gap-2">
 				<p className="font-display text-display-xs font-semibold text-balance text-primary">
-					Las cuentas de casa, por fin fáciles
+					Cenar bien nunca fue tan fácil
 				</p>
 				<p className="text-sm text-balance text-tertiary">Todo lo que necesitas, en un solo sitio.</p>
 			</div>
 		</Screen>
 	),
 	"form-for-choosing": () => (
-		<Split
+		<Meeting
 			className="gap-0 divide-y divide-secondary [&_label]:flex [&_label]:py-3.5 [&_label>span:last-child]:flex-1"
 			options={(
 				[
-					["Partes iguales", "300 €"],
-					["Por habitación", "340 €"],
-					["Por ingresos", "260 €"],
+					["Martes, 10:00", "5 de 6"],
+					["Miércoles, 16:00", "3 de 6"],
+					["Jueves, 9:30", "6 de 6"],
 				] as const
-			).map(([name, amount]) => (
-				<span key={name} className="flex justify-between gap-2">
-					{name}
-					<span className="font-semibold text-primary tabular-nums">{amount}</span>
+			).map(([day, people]) => (
+				<span key={day} className="flex justify-between gap-2">
+					{day}
+					<span className="font-semibold text-primary tabular-nums">{people}</span>
 				</span>
 			))}
 		/>
 	),
 	"form-by-habit": () => (
-		<Split
+		<Meeting
 			options={[
-				"A partes iguales pagas 300 € al mes.",
-				"Con 340 € pagas lo que toca por tu habitación.",
-				"Si es por ingresos, tu parte se queda en 260 €.",
+				"El martes a las 10:00 pueden 5\u00a0de\u00a06.",
+				"Pueden 3 de 6 si es el miércoles a las 16:00.",
+				"Para 6 de 6, el jueves a las\u00a09:30.",
 			]}
 		/>
 	),
 	"said-once": () => (
-		<Screen className="h-52 justify-center">
-			<div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 text-center text-sm font-medium text-secondary">
-				<Face who="Ford" size="lg" />
-				<div className="flex flex-col items-center">
-					<span className="font-display text-xl font-semibold text-primary">255 €</span>
-					<span className="flex w-full items-center text-fg-brand-primary">
-						<span className="-mr-3.5 flex-1 border-t-2 border-current" />
-						<ChevronRight className="size-5" />
-					</span>
+		<Screen className="h-64 justify-between">
+			<div className="flex flex-col gap-1">
+				<Trip size="text-display-xs" />
+				<div className="flex justify-between text-sm text-tertiary">
+					<span>Madrid</span>
+					<span>Valencia</span>
 				</div>
-				<Face who="Arthur" size="lg" />
-				<span>Ford</span>
-				<span className="col-start-3">Arthur</span>
 			</div>
+			<div className="-mx-5 border-t border-dashed border-primary" />
+			<div className="flex justify-between">
+				{seat.map(({ label, value }) => (
+					<div key={label} className="flex flex-col last:text-right">
+						<span className="text-sm text-tertiary">{label}</span>
+						<span className="text-lg font-semibold text-primary">{value}</span>
+					</div>
+				))}
+			</div>
+			<Button hierarchy="secondary">Ver el billete</Button>
 		</Screen>
 	),
 	"said-thrice": () => (
-		<Screen className="h-52 items-start justify-between">
-			<div className="flex flex-col items-start gap-2">
-				<p className="text-md font-semibold text-primary">Pago de Ford a Arthur</p>
-				<Badge color="brand">Ford paga a Arthur</Badge>
+		<Screen className="h-64 justify-between">
+			<div className="flex flex-col items-start gap-1.5">
+				<p className="text-md font-semibold text-primary">De Madrid a Valencia</p>
+				<Badge color="brand">Madrid a Valencia</Badge>
 			</div>
-			<div className="flex items-center gap-3">
-				<Face who="Ford" />
-				<span className="font-display text-lg font-semibold text-primary">255 €</span>
-				<ArrowRight className="size-5 text-fg-quaternary" />
-				<Face who="Arthur" />
-			</div>
-			<p className="text-sm text-tertiary">Ford tiene que pagar 255 € a Arthur.</p>
+			<Trip size="text-lg" />
+			<p className="text-sm text-tertiary">
+				Sales de Madrid a las 9:05 y llegas a Valencia a las 10:55. Coche 4, asiento&nbsp;12A.
+			</p>
+			<Button hierarchy="secondary">Ver el billete</Button>
 		</Screen>
 	),
 	"place-that-fits": () => (
 		<div className="flex h-68 w-full max-w-75 items-center justify-center">
 			<Screen width="w-fit" className="gap-4">
 				{[
-					["Día de cierre", "31"],
-					["Personas", "3"],
+					["Talla", "42"],
+					["Cantidad", "1"],
 				].map(([label, value]) => (
 					<div key={label} className="flex items-center justify-between gap-3">
 						<span className="text-sm font-medium text-secondary">{label}</span>
@@ -366,16 +411,16 @@ export const composition = {
 						</div>
 					</div>
 				))}
-				<Button>Guardar</Button>
+				<Button>Añadir a la cesta</Button>
 			</Screen>
 		</div>
 	),
 	"stretched-to-fill": () => (
 		<div className="flex h-68 w-full max-w-75 items-center justify-center">
 			<Screen className="gap-4">
-				<Input label="Día de cierre" defaultValue="31" readOnly />
-				<Input label="Personas" defaultValue="3" readOnly />
-				<Button>Guardar</Button>
+				<Input label="Talla" defaultValue="42" readOnly />
+				<Input label="Cantidad" defaultValue="1" readOnly />
+				<Button>Añadir a la cesta</Button>
 			</Screen>
 		</div>
 	),
@@ -389,7 +434,7 @@ export const composition = {
 				</p>
 				<div className="flex items-center justify-center text-sm font-semibold text-primary">
 					<span>255 €</span>
-					<Payments paths={SETTLED} stroke={2.5} face="sm" className="w-28 text-fg-brand-primary" />
+					<Payments />
 					<span>300 €</span>
 				</div>
 				<Button size="sm">Hacer las cuentas</Button>
@@ -429,20 +474,20 @@ export const composition = {
 		</BrowserFrame>
 	),
 	"kept-place": () => (
-		<Screen className="h-52 flex-row gap-4 overflow-hidden">
+		<Course>
 			<Moment
 				when="Antes"
-				amount="255"
+				seats="2"
 				line
-				notice={<p className={`${notice} bg-secondary text-tertiary`}>Debes 255 €</p>}
+				notice={<p className={`${notice} bg-secondary text-tertiary`}>Quedan 3</p>}
 			/>
-			<Moment when="Después" amount="200" notice={missing} />
-		</Screen>
+			<Moment when="Después" seats="5" notice={full} />
+		</Course>
 	),
 	"pushed-away": () => (
-		<Screen className="h-52 flex-row gap-4 overflow-hidden">
-			<Moment when="Antes" amount="255" line />
-			<Moment when="Después" amount="200" notice={missing} />
-		</Screen>
+		<Course>
+			<Moment when="Antes" seats="2" line />
+			<Moment when="Después" seats="5" notice={full} />
+		</Course>
 	),
 };
