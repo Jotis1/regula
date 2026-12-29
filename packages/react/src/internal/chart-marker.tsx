@@ -112,6 +112,8 @@ export function MarkerOverlay({
 	label?: ReactNode;
 }) {
 	const type = at.type ?? "line";
+	// Near the top it would go out over what is above the chart: it goes under the point
+	const under = y < (type === "minimal" ? 48 : 68);
 	return (
 		<MarkerBubble
 			value={at.value ?? value}
@@ -120,9 +122,9 @@ export function MarkerOverlay({
 			className="absolute"
 			style={{
 				left: `${(x / width) * 100}%`,
-				top: `calc(${(y / height) * 100}% - 14px)`,
+				top: `calc(${(y / height) * 100}% ${under ? "+" : "-"} 14px)`,
 				// Centrada en el punto, sin salirse por los lados
-				transform: `translate(max(${-x}px, min(-50%, ${width - x}px - 100%)), -100%)`,
+				transform: `translate(max(${-x}px, min(-50%, ${width - x}px - 100%)), ${under ? "0" : "-100%"})`,
 			}}
 		/>
 	);
