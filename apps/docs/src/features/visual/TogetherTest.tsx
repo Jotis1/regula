@@ -1,6 +1,7 @@
 // Test page of pieces put together as the three trial apps did: what only shows in a browser and side by side. See
 // e2e/cross-browser/together.spec.ts.
 import {
+	Button,
 	ButtonGroup,
 	ChatBox,
 	FilterBar,
@@ -74,9 +75,7 @@ export function TogetherTest() {
 	const [open, setOpen] = useState(false);
 	return (
 		<main className="flex flex-col gap-6 bg-primary p-4 font-body text-primary">
-			<button type="button" onClick={() => setOpen(true)}>
-				Abrir
-			</button>
+			<Button onClick={() => setOpen(true)}>Abrir</Button>
 			<Modal open={open} title="Filtros" onClose={() => setOpen(false)}>
 				<MultiSelect label="Categorías" options={VIEWS} />
 			</Modal>

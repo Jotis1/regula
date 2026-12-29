@@ -3,7 +3,7 @@ import type { CSSProperties, ReactElement } from "react";
 import { type ChatMessage, ChatRow, type ChatRowLabels, hasNote, isBoxed } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
 import type { ChatEmotes } from "../internal/emotes.js";
-import { DynIcon, type IconComponent } from "../internal/icon.js";
+import { type IconProp, iconSlot } from "../internal/icon.js";
 import { keyText, STREAM_ROOT, stableKeys } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
@@ -55,7 +55,7 @@ export interface ChatBoxProps {
 	 * Icon of that mark, for another action than highlighting, such as moderating. Only with `onSelect`.
 	 * @default Pin01
 	 */
-	selectIcon?: IconComponent;
+	selectIcon?: IconProp;
 	/**
 	 * `id` del mensaje elegido: lleva `aria-pressed`, el fondo y la raya de las líneas destacadas de CodeSnippet y la
 	 * marca «Destacado». Solo con `onSelect`.
@@ -217,15 +217,15 @@ export function ChatBox({
 							m.type !== "superChat" && (selected ? "text-brand-secondary" : "text-tertiary"),
 						)}
 					>
-						<DynIcon
-							icon={selectIcon}
-							size={16}
-							className={cx(
+						{iconSlot(
+							selectIcon,
+							16,
+							cx(
 								"flex-none",
 								m.type !== "superChat" &&
 									(selected ? "text-fg-brand-primary" : "text-fg-quaternary"),
-							)}
-						/>
+							),
+						)}
 						<span className={cx(!selected && "@max-sm:hidden [@media(hover:none)]:hidden")}>
 							{selected ? selectedLabel : selectLabel}
 						</span>
