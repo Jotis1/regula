@@ -10,4 +10,4 @@
 - [x] 8. `BackgroundPattern`: tres tamaños en cada dibujo, con tests
 - [x] 9. Web: código de `ToastProvider` y `CodeSnippet`, con tests
 - [x] 10. Fichas, ejemplos, capturas y changeset
-- [ ] 11. Comprobaciones del repo en verde
+- [x] 11. Comprobaciones del repo en verde
