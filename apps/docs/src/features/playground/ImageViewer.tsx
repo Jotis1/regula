@@ -2,7 +2,7 @@
 // opciones preparadas.
 
 import type { Tweak } from "../../lib/playground";
-import { PHOTOS } from "../visual/photos";
+import { PHOTOS } from "./lib/landscapes";
 
 export { ImageViewer as Component } from "@jotis-me/react";
 
@@ -17,7 +17,7 @@ export const tweaks: Record<string, Tweak> = {
 					"[",
 					'\t{ src: "/fotos/puerto.jpg", alt: "El puerto al amanecer", caption: "Lunes, 7:40" },',
 					'\t{ src: "/fotos/sierra.jpg", alt: "La sierra por la tarde" },',
-					'\t{ src: "/fotos/costa.jpg", alt: "La costa de noche" },',
+					'\t{ src: "/fotos/cuaderno.jpg", alt: "Un cuaderno y un café junto a la ventana" },',
 					"]",
 				].join("\n"),
 			},

@@ -1,8 +1,17 @@
 // A stream to try on the home: whoever visits sends an event and sees its alert, its line in the chat and the goal.
-import { Button, ChatBox, type ChatMessage, StreamAlert, StreamGoal, StreamStatus } from "@jotis-me/react";
+import {
+	Button,
+	CamFrame,
+	ChatBox,
+	type ChatMessage,
+	StreamAlert,
+	StreamGoal,
+	StreamStatus,
+} from "@jotis-me/react";
 import { Heart, MessageHeartCircle, PauseCircle, PlayCircle, UsersRight } from "@untitledui/icons";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GameBackdrop } from "./GameBackdrop";
+import camera from "../../assets/photos/camara.webp?url";
+import game from "../../assets/photos/juego.webp?url";
 import { EVENTS, type EventId, TALK } from "./live";
 
 const ICONS = { follow: Heart, raid: UsersRight, superChat: MessageHeartCircle };
@@ -86,7 +95,12 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 					ref={box}
 					className={`dark-mode relative aspect-video overflow-hidden bg-primary ${large ? "portrait:min-w-225" : ""}`}
 				>
-					<GameBackdrop />
+					<img
+						src={game}
+						alt=""
+						loading="lazy"
+						className="absolute inset-0 size-full object-cover opacity-80"
+					/>
 					{/* It waits for the first measure, so it is never seen at another size */}
 					{width > 0 && (
 						<div
@@ -98,6 +112,16 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 							</div>
 							<div className="absolute bottom-6 left-6">
 								<StreamGoal label="Seguidores" current={followers} goal={GOAL} width={380} />
+							</div>
+							<div className="absolute right-102 bottom-6">
+								<CamFrame width={320} name="Tu canal">
+									<img
+										src={camera}
+										alt=""
+										loading="lazy"
+										className="absolute inset-0 size-full object-cover"
+									/>
+								</CamFrame>
 							</div>
 							<div className="absolute top-6 right-6 bottom-6 w-90">
 								<ChatBox

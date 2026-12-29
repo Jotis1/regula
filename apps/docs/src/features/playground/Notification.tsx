@@ -2,7 +2,7 @@
 // opciones preparadas.
 import { Button } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";
-import { PHOTOS } from "../visual/photos";
+import { PHOTOS } from "./lib/landscapes";
 
 export { Notification as Component } from "@jotis-me/react";
 
