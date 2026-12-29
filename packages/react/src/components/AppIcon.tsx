@@ -28,7 +28,7 @@ export interface AppIconProps {
 	shape?: AppIconShape;
 	/** Fuerza o quita la virgulilla. */
 	tilde?: boolean;
-	/** Nombre accesible. Por defecto, el de la app. */
+	/** Nombre accesible. Por defecto, el de la app. Vacío si su nombre ya está escrito al lado: el icono queda como adorno. */
 	label?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -40,12 +40,12 @@ export interface AppIconProps {
 export function AppIcon({ size = 48, className, style, ...options }: AppIconProps) {
 	const { label, parts } = appIcon({ ...options, size });
 	return (
+		// biome-ignore lint/a11y/noSvgWithoutTitle: it has its name in `aria-label`, or none when it is an ornament
 		<svg
 			width={size}
 			height={size}
 			viewBox="0 0 128 128"
-			role="img"
-			aria-label={label}
+			{...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
 			className={className}
 			style={style}
 		>
