@@ -20,7 +20,6 @@ Tres agentes que no conocían Regula han hecho tres apps con la 0.24.0: gastos, 
 - `ChatBox` deja un hueco encima de un nombre muy largo.
 - `StreamStatus` y `ButtonGroup` se estiran en una columna. `TreeView` se queda en 320 px y corta nombres con sitio libre.
 - `CalendarView` en estrecho llama a `onSelectDate` al tocar un día que ya abre su lista.
-- `BarChart` deja un hueco vacío debajo.
 
 **Opciones nuevas**
 
@@ -54,4 +53,5 @@ Tres agentes que no conocían Regula han hecho tres apps con la 0.24.0: gastos, 
 - Un componente de tablero: con una sola app no se sabe aún qué forma pide. Va como receta.
 - Varias acciones por mensaje dentro de `ChatBox`: serían botones dentro de un botón. La receta enseña la barra debajo del chat.
 - Reintentar una subida en `FileUpload`, un hueco para `CommandMenu` en `SidebarNav`, una tarjeta genérica y el 3 % mínimo de `ProgressBar`, que viene del diseño.
-- `get_guide` no faltaba: está publicada, y los agentes tenían una lista de herramientas anterior.
+- `get_guide` no faltaba: está publicada, y los agentes tenían una lista de herramientas anterior. Por eso las tres apps se repiten desde cero, leyendo las guías, antes de publicar.
+- El hueco bajo `BarChart`: es el sitio del resumen, que la spec pide reservar para que la página no salte al elegir una barra.

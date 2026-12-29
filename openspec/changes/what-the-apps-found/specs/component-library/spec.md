@@ -132,7 +132,7 @@ Cada campo de `FilterBar` SHALL anunciarse con su etiqueta, también cuando ya t
 - **THEN** hay un solo «Limpiar todo»
 
 ### Requirement: El ancho justo en una columna
-En una columna flexible, `StreamStatus` y `ButtonGroup` SHALL medir lo que su contenido. `TreeView` SHALL ocupar el ancho de su caja. `BarChart` no SHALL dejar sitio vacío bajo su último texto.
+En una columna flexible, `StreamStatus` y `ButtonGroup` SHALL medir lo que su contenido. `TreeView` SHALL ocupar el ancho de su caja.
 
 #### Scenario: Grupo de botones en una columna
 - **WHEN** un `ButtonGroup` de dos botones va en una columna flexible de 800 px
