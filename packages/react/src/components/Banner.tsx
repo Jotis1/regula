@@ -131,7 +131,7 @@ function Countdown({
 					</span>
 					<span
 						className={cx(
-							"text-[11px] leading-4 font-medium",
+							"text-xs font-medium",
 							// En brand, blanco y no tertiary_on-brand: sobre la celda este daba 4,4:1 (decisión del usuario)
 							brand ? "text-primary_on-brand" : "text-tertiary",
 						)}
