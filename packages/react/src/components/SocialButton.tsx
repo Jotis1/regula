@@ -48,8 +48,9 @@ type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "classN
 export type SocialButtonProps = SocialButtonBase & (AsButton | AsLink);
 
 // Fondos de marca del Figma (`Theme=Brand`), con su hover. Google va como `color`: su marca es el logo sobre blanco.
-// color-fijo: negro de Apple, X y Figma (Figma `Social button`, `base/black`), también en oscuro, y su hover más claro
-const BLACK = "bg-[#000000] not-disabled:not-aria-disabled:hover:bg-[#262626]";
+const BLACK =
+	// color-fijo: negro de Apple, X y Figma (Figma `Social button`, `base/black`), también en oscuro, donde lleva un borde para no perderse en el fondo, y su hover más claro
+	"bg-[#000000] dark:inset-ring dark:inset-ring-(color:--border-primary) not-disabled:not-aria-disabled:hover:bg-[#262626]";
 const BRAND: Record<SocialProvider, string | undefined> = {
 	google: undefined,
 	// color-fijo: azul de Facebook y su hover (Figma `Social button`), el mismo en los dos temas
