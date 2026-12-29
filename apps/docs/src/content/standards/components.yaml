@@ -125,7 +125,7 @@ rules:
       level: must
       appliesTo: all
       statement: >-
-          El resultado de una acción va en una `Notification`, abajo a la derecha. Lo que hay que leer antes de seguir, en un `Alert` dentro de la página. Lo que afecta a toda la app, en un `Banner`.
+          El resultado de una acción va en una `Notification`, abajo a la derecha. Lo que hay que leer antes de seguir, en un `Alert` dentro de la página. Lo que afecta a toda la app, en un `Banner`. Una `Notification` se va sola, a los 10 segundos si lleva un botón, así que «Deshacer» no puede ser la única forma de recuperar algo importante.
       rationale: >-
           Si cada app avisa en un sitio, hay que buscar el aviso. Y uno que se va solo no sirve para algo que impide continuar.
       examples:
