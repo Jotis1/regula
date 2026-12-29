@@ -2,7 +2,7 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AvatarGroup, BackgroundPattern, CardHeader, MetricCard } from "../src/index.js";
+import { AvatarGroup, BackgroundPattern, CardHeader, MetricCard, SidebarNav } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 describe("MetricCard: goodWhen", () => {
@@ -75,5 +75,35 @@ describe("BackgroundPattern", () => {
 			),
 		);
 		expect(cells).toEqual(sizes);
+	});
+});
+
+describe("a line does not touch the rounded corners of the box at its side", () => {
+	const LINE = /shadow-\[inset_(0_1px|1px_0)_0/;
+
+	it("the footer of MetricCard has a line, except under the box of `header`", () => {
+		const footerOf = (chartStyle: "line" | "header") =>
+			render(
+				<MetricCard
+					label="Gasto"
+					value="10 €"
+					chart={[1, 2]}
+					chartStyle={chartStyle}
+					footer={<p>{chartStyle}</p>}
+				/>,
+			).getByText(chartStyle).parentElement?.className;
+		expect(footerOf("line")).toMatch(LINE);
+		expect(footerOf("header")).not.toMatch(LINE);
+	});
+
+	it("the second panel of SidebarNav has a line, except next to `slim`", () => {
+		const panelOf = (type: "dual-tier" | "slim") => {
+			const label = `Panel ${type}`;
+			const items = [{ label, defaultOpen: true, children: [{ label: "Resumen", href: "#" }] }];
+			return render(<SidebarNav type={type} items={items} />).getByRole("group", { name: label })
+				.className;
+		};
+		expect(panelOf("dual-tier")).toMatch(LINE);
+		expect(panelOf("slim")).not.toMatch(LINE);
 	});
 });

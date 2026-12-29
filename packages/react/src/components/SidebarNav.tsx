@@ -89,7 +89,8 @@ export interface SidebarNavProps {
 	/**
 	 * `simple` (por defecto) - `dual-tier` (segundo panel con el submenú del elemento elegido) - `slim` (solo iconos con
 	 * tooltip y el submenú en un segundo panel) - `sections-dividers` (grupos separados por rayas) -
-	 * `sections-subheadings` (grupos con subtítulo).
+	 * `sections-subheadings` (grupos con subtítulo). `slim` y los de secciones son una caja con borde y esquinas
+	 * redondas: deja un margen a su alrededor.
 	 * @default "simple"
 	 */
 	type?: SidebarNavType;
@@ -431,7 +432,11 @@ export function SidebarNav({
 			role="group"
 			aria-label={typeof parent?.label === "string" ? parent.label : undefined}
 			hidden={!parent}
-			className="flex w-64 flex-col gap-1 overflow-y-auto bg-primary px-4 py-6 shadow-[inset_1px_0_0_var(--border-secondary)]"
+			className={cx(
+				"flex w-64 flex-col gap-1 overflow-y-auto bg-primary px-4 py-6",
+				// `slim` already has its own rounded border: a line would touch its corners
+				!slim && "shadow-[inset_1px_0_0_var(--border-secondary)]",
+			)}
 		>
 			{slim && parent ? (
 				<h2 className="m-0 px-3 pb-1 text-md font-semibold text-brand-secondary">{parent.label}</h2>
