@@ -51,6 +51,7 @@ const pageTitle = title === "Regula" ? "Regula - jotis.me" : `${title} - Regula`
 const origin = Astro.site ?? Astro.url;
 const canonical = new URL(current, origin).href;
 const ogImageUrl = new URL(ogImage, origin).href;
+const OG_ALT = "Regula: «Busca antes de construir», junto a varios componentes.";
 ---
 
 <!doctype html>
@@ -84,8 +85,10 @@ const ogImageUrl = new URL(ogImage, origin).href;
 					<meta property="og:image" content={ogImageUrl} />
 					<meta property="og:image:width" content="1200" />
 					<meta property="og:image:height" content="630" />
-					<meta property="og:image:alt" content="Regula: las reglas de la suite, con el código al lado." />
+					<meta property="og:image:alt" content={OG_ALT} />
 					<meta name="twitter:card" content="summary_large_image" />
+					{/* X takes the title, the text and the picture from Open Graph, but not this one */}
+					<meta name="twitter:image:alt" content={OG_ALT} />
 				</>
 			)
 		}
