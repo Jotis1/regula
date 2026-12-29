@@ -1,9 +1,9 @@
 // The groups of four events, painted and written: the interactive example of EventDetail and its preview share them.
-import { AvatarLabel, Checkbox } from "@jotis-me/react";
-import { File04, Link01, Send01 } from "@untitledui/icons";
+import { AvatarLabel, Checkbox, FileAttachment } from "@jotis-me/react";
+import { Link01, Send01 } from "@untitledui/icons";
 import type { ContentOption } from "./playground";
 
-const file =
+const link =
 	"flex items-center gap-2 rounded-sm py-1 font-semibold text-secondary no-underline hover:underline";
 const icon = "-ml-0.5 flex-none text-fg-quaternary";
 const row = "flex items-center justify-between gap-3";
@@ -38,12 +38,7 @@ export const PARTS: ContentOption[] = [
 			},
 			{
 				name: "Archivos",
-				content: (
-					<a href="#portada" className={file}>
-						<File04 size={20} aria-hidden="true" className={icon} />
-						Propuesta de portada
-					</a>
-				),
+				content: <FileAttachment name="Propuesta de portada.pdf" detail="1,2 MB" href="#portada" />,
 			},
 		],
 		code: `[
@@ -70,15 +65,10 @@ export const PARTS: ContentOption[] = [
 	},
 	{
 		name: "Archivos",
-		content: (
-			<a href="#portada" className="${file}">
-				<File04 size={20} aria-hidden="true" className="${icon}" />
-				Propuesta de portada
-			</a>
-		),
+		content: <FileAttachment name="Propuesta de portada.pdf" detail="1,2 MB" href="#portada" />,
 	},
 ]`,
-		imports: { "@jotis-me/react": ["AvatarLabel"], "@untitledui/icons": ["File04"] },
+		imports: ["AvatarLabel", "FileAttachment"],
 	},
 	{
 		label: "Un vuelo",
@@ -181,7 +171,7 @@ export const PARTS: ContentOption[] = [
 			{
 				name: "Enlaces",
 				content: (
-					<a href="#entradas" className={file}>
+					<a href="#entradas" className={link}>
 						<Link01 size={20} aria-hidden="true" className={icon} />
 						Entradas
 					</a>
@@ -201,7 +191,7 @@ export const PARTS: ContentOption[] = [
 	{
 		name: "Enlaces",
 		content: (
-			<a href="#entradas" className="${file}">
+			<a href="#entradas" className="${link}">
 				<Link01 size={20} aria-hidden="true" className="${icon}" />
 				Entradas
 			</a>

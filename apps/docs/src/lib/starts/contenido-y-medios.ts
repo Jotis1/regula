@@ -13,6 +13,9 @@ export const contenidoYMedios: Record<string, Start> = {
 		},
 		rules: [{ when: { images: "Una imagen" }, disable: ["defaultIndex"], reason: "Solo hay una." }],
 	},
+	FileAttachment: {
+		props: { name: "Recibo de enero.pdf", detail: "200 KB", href: "#" },
+	},
 	QRCode: {
 		props: { value: "Una web", label: "QR para abrir Regula" },
 		tweaks: {

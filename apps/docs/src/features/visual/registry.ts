@@ -33,6 +33,7 @@ import {
 	AnimatedNumberExample,
 	CodeSnippetExample,
 	DataListExample,
+	FileAttachmentExample,
 	MetricCardExample,
 } from "./examples/data";
 import {
@@ -309,6 +310,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	Carousel: CarouselExample,
 	ImageViewer: ImageViewerExample,
 	QRCode: QRCodeExample,
+	FileAttachment: FileAttachmentExample,
 	CompareSlider: CompareSliderExample,
 	LineChart: LineChartExample,
 	BarChart: BarChartExample,

@@ -126,6 +126,7 @@ export const EXAMPLE_FILES: Record<string, string> = {
 	Carousel: "mockups",
 	ImageViewer: "media",
 	QRCode: "media",
+	FileAttachment: "data",
 	CompareSlider: "compare-slider",
 	LineChart: "charts",
 	BarChart: "charts",

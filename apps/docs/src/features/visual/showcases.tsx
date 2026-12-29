@@ -71,6 +71,7 @@ import {
 	ExampleCard,
 	FeaturedIcon,
 	FieldGroup,
+	FileAttachment,
 	FileUpload,
 	FilterBar,
 	FilterMenu,
@@ -951,6 +952,13 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={stage(320, 240)}>
 				<ImageViewer contained open onClose={() => {}} images={PHOTOS} />
+			</div>
+		),
+	},
+	FileAttachment: {
+		render: () => (
+			<div style={box(260)}>
+				<FileAttachment name="Recibo de enero.pdf" detail="200 KB" />
 			</div>
 		),
 	},

@@ -152,7 +152,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Contenido y medios",
 		description: "Texto largo, código, imágenes y vídeo.",
 		components: names(
-			"Message MessageInput CodeSnippet Terminal ImageViewer Carousel CompareSlider VideoPlayer QRCode",
+			"Message MessageInput CodeSnippet Terminal ImageViewer Carousel CompareSlider VideoPlayer QRCode FileAttachment",
 		),
 	},
 	{
@@ -207,6 +207,7 @@ export const COMPONENT_KEYWORDS: Readonly<Record<string, string>> = {
 	"progress-bar": "progreso presupuesto límite gastado",
 	"metric-card": "cifra comparar mes anterior",
 	"command-menu": "búsqueda comandos buscador rápido teclado atajo",
+	"file-attachment": "archivo adjunto documento descargar pdf",
 	"file-upload": "archivos adjuntos adjuntar subir",
 	"activity-feed": "actividad comentarios historial",
 	"stream-scene": "escena empezando pausa offline",

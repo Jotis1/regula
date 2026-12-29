@@ -8,11 +8,32 @@ import {
 	ButtonGroup,
 	CodeSnippet,
 	DataList,
+	FileAttachment,
 	MetricCard,
 } from "@jotis-me/react";
 import { FileIcon } from "@untitledui/file-icons";
 import { Eye, Settings02, TrendUp01, Zap } from "@untitledui/icons";
 import { useState } from "react";
+
+/** Sin icono, con el del tipo, como enlace y con un nombre que no cabe. */
+export function FileAttachmentExample() {
+	return (
+		<div className="flex max-w-80 flex-col gap-4">
+			<FileAttachment name="Recibo de enero.pdf" detail="200 KB" />
+			<FileAttachment
+				name="Requisitos técnicos.pdf"
+				detail="PDF, 3 páginas"
+				icon={<FileIcon type="pdf" />}
+				href="#requisitos"
+			/>
+			<FileAttachment
+				name="Captura del panel nuevo con los cambios de octubre.jpg"
+				detail="720 KB"
+				icon={<FileIcon type="jpg" />}
+			/>
+		</div>
+	);
+}
 
 const GASTO = { mes: 1284.5, trimestre: 3920.15, año: 14306.8 };
 
