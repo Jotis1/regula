@@ -885,9 +885,10 @@ export function SlideoutOrderSummaryExample() {
 
 /* --- Calendario y ajustes --- */
 
-const fecha = (
+/** El día del evento, en el sitio del icono. */
+const eventDate = (
 	<span className="flex flex-col items-center rounded-lg bg-primary px-3 py-1 text-xs font-semibold text-tertiary shadow-[inset_0_0_0_1px_var(--border-secondary)]">
-		ENE<span className="text-lg text-brand-secondary">10</span>
+		ENE<span className="text-lg text-brand-secondary">8</span>
 	</span>
 );
 
@@ -896,7 +897,7 @@ export function SlideoutCalendarEventExample() {
 		<Lienzo alto={800}>
 			<Slideout
 				contained
-				icon={fecha}
+				icon={eventDate}
 				title="Revisión de cuentas"
 				onClose={cerrar}
 				width={440}
@@ -915,7 +916,7 @@ export function SlideoutCalendarEventExample() {
 				<Seccion titulo="Detalles">
 					<ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm text-tertiary">
 						<li className="flex items-center gap-2">
-							<Calendar size={16} /> Viernes, 10 de enero de 2027
+							<Calendar size={16} /> Viernes, 8 de enero de 2027
 						</li>
 						<li className="flex items-center gap-2">
 							<Clock size={16} /> 13:30-15:30
@@ -1040,9 +1041,9 @@ export function SlideoutAIAssistantIntroExample() {
 							"Escribe una nota",
 							"Más",
 						].map((t) => (
-							<Badge key={t} size="md" color="gray" type="modern">
+							<Button key={t} hierarchy="secondary" size="sm">
 								{t}
-							</Badge>
+							</Button>
 						))}
 					</div>
 				</div>

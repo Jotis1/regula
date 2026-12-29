@@ -10,6 +10,7 @@ import {
 	FeaturedIcon,
 	Input,
 	ProgressBar,
+	QRCode,
 	SidebarCards,
 	SidebarNav,
 	type SidebarNavItem,
@@ -61,8 +62,8 @@ const mainItems: SidebarNavItem[] = [
 ];
 
 const footer = [
-	{ icon: <LifeBuoy01 />, label: "Soporte", href: "#" },
-	{ icon: <Settings01 />, label: "Ajustes", href: "#" },
+	{ icon: LifeBuoy01, label: "Soporte", href: "#" },
+	{ icon: Settings01, label: "Ajustes", href: "#" },
 ];
 
 const person = { initials: "AD", name: "Arthur Dent", supporting: "arthur@example.com" } as const;
@@ -313,18 +314,12 @@ function FeaturedCards() {
 				title="Verifica este dispositivo"
 				description="Abre la app y escanea el código QR de abajo."
 			>
-				<svg
-					viewBox="0 0 96 96"
-					role="img"
-					aria-label="Código QR de ejemplo"
-					className="mx-auto size-24 text-fg-primary"
-				>
-					<path
-						fill="currentColor"
-						d="M0 0h32v32H0zM8 8v16h16V8zM64 0h32v32H64zM72 8v16h16V8zM0 64h32v32H0zM8 72v16h16V72zM12 12h8v8h-8zM76 12h8v8h-8zM12 76h8v8h-8zM40 0h8v8h-8zM52 8h8v8h-8zM40 16h8v8h-8zM40 40h16v8H40zM60 40h8v16h-8zM72 44h24v8H72zM40 56h8v16h-8zM56 64h16v8H56zM80 60h8v12h-8zM44 80h12v8H44zM64 80h8v16h-8zM84 80h12v8H84zM0 40h8v16H0zM16 44h16v8H16z"
-						fillRule="evenodd"
-					/>
-				</svg>
+				<QRCode
+					value="https://regula.jotis.me/verificar"
+					label="QR para verificar este dispositivo"
+					size={128}
+					className="mx-auto"
+				/>
 				<Button hierarchy="secondary" size="md" className="w-full">
 					Verificar de otra forma
 				</Button>
@@ -356,6 +351,7 @@ export function SidebarNavExample() {
 						type="slim"
 						brand={brand}
 						mark={mark}
+						onOpenSearch={() => {}}
 						items={mainItems.map((item) =>
 							item.children ? { ...item, defaultOpen: true } : item,
 						)}
@@ -383,7 +379,8 @@ export function SidebarNavExample() {
 					<SidebarNav
 						type="sections-dividers"
 						brand={brand}
-						search
+						onOpenSearch={() => {}}
+						searchShortcut="Ctrl K"
 						sections={[
 							{
 								items: [
@@ -408,10 +405,10 @@ export function SidebarNavExample() {
 							},
 							{
 								items: [
-									{ icon: <PieChart03 />, label: "Informes", href: "#" },
-									{ icon: <Settings01 />, label: "Ajustes", href: "#" },
+									{ icon: PieChart03, label: "Informes", href: "#" },
+									{ icon: Settings01, label: "Ajustes", href: "#" },
 									{
-										icon: <LifeBuoy01 />,
+										icon: LifeBuoy01,
 										label: "Soporte",
 										href: "#",
 										trailing: (
@@ -421,7 +418,7 @@ export function SidebarNavExample() {
 										),
 									},
 									{
-										icon: <LayoutAlt01 />,
+										icon: LayoutAlt01,
 										label: "Abrir en el navegador",
 										href: "#",
 										trailing: <ArrowUpRight size={20} />,
@@ -450,7 +447,7 @@ export function SidebarNavExample() {
 							{
 								title: "Tu suite",
 								items: [
-									{ icon: <PieChart03 />, label: "Informes", href: "#" },
+									{ icon: PieChart03, label: "Informes", href: "#" },
 									{ icon: Users01, label: "Equipo", href: "#", badge: 8 },
 								],
 							},
