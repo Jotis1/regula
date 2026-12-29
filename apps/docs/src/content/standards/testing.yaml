@@ -114,12 +114,13 @@ rules:
           Un test da el mismo resultado cada vez que se ejecuta. No espera un tiempo fijo, sino a una condición, o
           adelanta el reloj de la prueba (`page.clock`, `vi.useFakeTimers`). En el navegador no pulsa ni escribe hasta que esa
           parte de la página responde, es decir, hasta que ha hidratado: que se vea no basta. No usa red externa. Controla el reloj y
-          el azar cuando el resultado depende de ellos. En el CI, un test que solo pasa al reintentarlo hace fallar la
-          ejecución (`failOnFlakyTests`).
+          el azar cuando el resultado depende de ellos. En el CI, un test que solo pasa al reintentarlo no bloquea, pero la
+          ejecución lo nombra; uno nuevo o cambiado se repite diez veces sin reintentos y no entra si falla alguna.
       rationale: >-
           Un test que falla a ratos enseña a relanzar el CI sin mirar, y entonces tampoco se mira cuando falla de
-          verdad. Una espera fija es lenta cuando sobra y falla cuando el runner va cargado. Reintentar en silencio
-          esconde el problema; marcarlo como inestable y fallar obliga a arreglarlo.
+          verdad. Una espera fija es lenta cuando sobra y falla cuando el runner va cargado. Un fallo de verdad falla también en
+          el reintento. Con miles de tests, bloquear por uno que falla una vez entre diez mil deja en rojo una de cada
+          siete ejecuciones sin que nada esté roto. Reintentar en silencio, en cambio, esconde el problema: por eso se nombra.
       examples:
           good:
               - caption: Se adelanta el reloj en lugar de esperarlo
@@ -129,12 +130,12 @@ rules:
                     await page.goto("/components/chat-box/");
                     await page.clock.runFor(3500);
                     expect(await rows.allTextContents()).toEqual(before);
-              - caption: Un inestable hace fallar el CI
+              - caption: Un inestable queda anotado en la ejecución
                 lang: ts
                 code: |-
                     export default defineConfig({
                         retries: process.env.CI ? 1 : 0,
-                        failOnFlakyTests: !!process.env.CI,
+                        reporter: process.env.CI ? [["dot"], ["github"]] : "list",
                     });
           bad:
               - caption: Una espera fija
