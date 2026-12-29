@@ -37,19 +37,21 @@ rules:
           check: Normas de CI
 
     - id: INT-002
-      title: Solo se saltan jobs si todo lo cambiado está en la lista de rutas seguras
+      title: Solo se saltan jobs con rutas seguras o con lo que la PR ya probó
       level: must
       appliesTo: all
       statement: >-
           Un job de detección compara lo cambiado con una lista explícita de rutas que ninguna comprobación lee, como
           `openspec/changes/archive/**`. Los jobs de código solo se saltan si todos los archivos cambiados están en la
           lista. Basta uno fuera para que corra todo. El CI, la config de Turbo y de Biome, el lockfile y los scripts de
-          la raíz nunca están en la lista. En la rama principal no se salta ninguno.
+          la raíz nunca están en la lista. En la rama principal corre todo, salvo que el commit de fusión tenga los mismos
+          archivos que la PR y el check obligatorio de esa PR esté en verde.
       rationale: >-
           Equivocarse al saltar deja pasar código sin comprobar; equivocarse al correr solo cuesta unos minutos. Por
           eso se declara lo inofensivo y no lo afectado: `turbo query affected` no ve los archivos que el CI ejecuta
-          fuera de Turbo, y con un cambio en `ci.yml` diría que no hay nada que comprobar. En la rama principal corre
-          todo porque de ahí se publica: comparar con el push anterior daría por bueno uno que falló.
+          fuera de Turbo, y con un cambio en `ci.yml` diría que no hay nada que comprobar. De la
+          rama principal se publica: compararla con el push anterior daría por bueno uno que falló. Con los mismos archivos
+          que la PR, en cambio, repetir la prueba solo cuesta tiempo y otra ocasión de fallar sin motivo.
       examples:
           good:
               - caption: La lista de rutas seguras, con lo justo

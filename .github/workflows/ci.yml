@@ -24,11 +24,16 @@ permissions:
 
 jobs:
     # INT-002: ¿hay que comprobar código? `code=false` solo si todo lo cambiado está en las rutas que ninguna
-    # comprobación lee (scripts/ci-changes.ts). Los jobs de código se saltan entonces y el job «CI» lo da por bueno.
+    # comprobación lee o si, en main, la PR ya probó en verde estos mismos archivos (scripts/ci-changes.ts). Los jobs de
+    # código se saltan entonces y el job «CI» lo da por bueno.
     changes:
         name: Cambios
         if: github.event_name != 'workflow_dispatch'
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            # Para leer si la PR que se acaba de fusionar tiene el check «CI» en verde
+            checks: read
         outputs:
             code: ${{ steps.detect.outputs.code }}
             # Qué pasan Firefox y WebKit: «all» o «site». Y si hay tests de navegador nuevos o cambiados que repetir
@@ -45,9 +50,10 @@ jobs:
               id: detect
               run: bun run scripts/ci-changes.ts "$BASE" "$HEAD"
               env:
-                  # Vacía en un push a main: sin base se comprueba todo, porque de ahí se publica
+                  # Vacía en un push a main: ahí se comprueba todo, salvo lo que la PR ya probó tal cual
                   BASE: ${{ github.event.pull_request.base.sha }}
                   HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+                  GH_TOKEN: ${{ github.token }}
             # Aquí no se instala nada, así que ninguna dependencia puede cambiar el resultado de estos tres pasos. Los
             # demás jobs dependen de este: si algo no cuadra, no llegan a instalar.
             # SEC-013: de dónde sale cada paquete, en los package.json y en bun.lock
