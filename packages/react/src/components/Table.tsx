@@ -96,7 +96,7 @@ export interface TableCellAvatarGroup {
 }
 /** `select`: un desplegable nativo, con el punto de color de la opción elegida. */
 export interface TableCellSelect {
-	/** Selected option. */
+	/** Selected option. With `onChange` it is the app who changes it; without it, the cell does. */
 	value: string;
 	/** The options to choose from, each with its value, its text and, optionally, a colored dot. */
 	options: { value: string; label: string; dot?: BadgeColor }[];
@@ -499,11 +499,12 @@ function CellSelect({ cell }: { cell: TableCellSelect }) {
 	}
 	return (
 		<div className="w-full max-w-60">
+			{/* With `onChange` the app holds the value, as in any field: if it does not take the new one, the old one stays */}
 			<OptionSelect
 				variant="field"
 				size="sm"
 				aria-label={cell.label}
-				value={value}
+				value={cell.onChange ? cell.value : value}
 				options={cell.options}
 				onChange={(v) => {
 					setValue(v);
@@ -981,7 +982,9 @@ function TypedTable<R>({
 											key={c.key}
 											className={cx(
 												"border-b border-secondary text-sm",
-												c.wrap ? "min-w-24 wrap-break-word" : "whitespace-nowrap",
+												c.wrap
+													? "w-full min-w-24 wrap-break-word @xl:min-w-48"
+													: "whitespace-nowrap",
 												side,
 												c.narrow && "@max-xl:hidden",
 												pad,

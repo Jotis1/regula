@@ -17,6 +17,7 @@ import {
 	StreamPinnedMessage,
 	Table,
 	TagInput,
+	TreeView,
 } from "../src/index.js";
 
 afterEach(() => vi.useRealTimers());
@@ -222,6 +223,38 @@ describe("what the second round found", () => {
 		const cell = screen.getByRole("button", { name: "Borrar" }).closest("td");
 		expect(cell?.className).toContain("[&>.flex]:justify-end");
 		expect(cell?.firstElementChild?.className).toMatch(/(^| )flex( |$)/);
+	});
+
+	it("the select of a cell shows the value of the app, also when the app does not take the new one", () => {
+		const onChange = vi.fn();
+		const role = {
+			value: "admin",
+			options: [
+				{ value: "admin", label: "Administra" },
+				{ value: "edit", label: "Edita" },
+			],
+			label: "Permiso",
+			onChange,
+		};
+		render(<Table columns={[{ key: "role", label: "Permiso", type: "select" }]} rows={[{ role }]} />);
+		const field = screen.getByRole("button", { name: /Permiso/ });
+		fireEvent.click(field);
+		fireEvent.click(screen.getByRole("option", { name: "Edita" }));
+		expect(onChange).toHaveBeenCalledWith("edit");
+		expect(field.textContent).toContain("Administra");
+	});
+
+	it("TreeView names its controls in the language of Regula, not in that of the browser", () => {
+		render(
+			<TreeView
+				aria-label="Páginas"
+				defaultOpen={["a"]}
+				items={[{ id: "a", label: "Web", children: [{ id: "b", label: "Inicio" }] }]}
+			/>,
+		);
+		expect(navigator.language).toMatch(/^en/);
+		expect(screen.queryByRole("button", { name: /Collapse/ })).toBeNull();
+		expect(screen.getByRole("button", { name: /Contraer|Colapsar/ })).toBeTruthy();
 	});
 
 	it("asks over a Modal, and Escape only closes the question", () => {
