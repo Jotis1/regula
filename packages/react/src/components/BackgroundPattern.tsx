@@ -7,14 +7,15 @@ export type BackgroundPatternMask =
 
 export interface BackgroundPatternProps {
 	/**
-	 * `grid` rejilla - `grid-dot` puntos cada 32px - `grid-check` rejilla con casillas - `tech-grid` matriz de puntos
-	 * de 12px (8px en `sm`) que aparecen y se apagan al azar, como una pantalla de datos - `circles` y `squares`
+	 * `grid` rejilla - `grid-dot` puntos - `grid-check` rejilla con casillas - `tech-grid` matriz de puntos pequeños
+	 * que aparecen y se apagan al azar, como una pantalla de datos - `circles` y `squares`
 	 * concéntricos.
 	 * @default "grid"
 	 */
 	pattern?: BackgroundPatternName;
 	/**
-	 * Celda de 80/96/96px en las rejillas; lado de 336/480/768px en los concéntricos.
+	 * Celda de 80/96/128px en las rejillas, 24/32/40px en `grid-dot` y 8/12/16px en `tech-grid`; lado de 336/480/768px
+	 * en los concéntricos.
 	 * @default "md"
 	 */
 	size?: "sm" | "md" | "lg";
@@ -36,7 +37,9 @@ export interface BackgroundPatternProps {
 }
 
 const CONCENTRIC = { sm: 336, md: 480, lg: 768 } as const;
-const GRID_CELL = { sm: 80, md: 96, lg: 96 } as const;
+const GRID_CELL = { sm: 80, md: 96, lg: 128 } as const;
+const DOT_CELL = { sm: 24, md: 32, lg: 40 } as const;
+const TECH_CELL = { sm: 8, md: 12, lg: 16 } as const;
 
 // Máscaras con negro y transparente: solo cuenta el alfa, no es un color de la interfaz.
 const MASK: Record<Exclude<BackgroundPatternMask, "none">, string> = {
@@ -121,7 +124,7 @@ export function BackgroundPattern({
 		}
 	} else if (pattern === "tech-grid") {
 		// Un trozo de 24 × 24 puntos con huecos y opacidades al azar (reparto determinista), que se repite
-		const pitch = size === "sm" ? 8 : 12;
+		const pitch = TECH_CELL[size];
 		w = Math.ceil(areaWidth / pitch) * pitch;
 		h = Math.ceil(areaHeight / pitch) * pitch;
 		// Un solo trazo por nivel de opacidad; cada punto es una línea sin largo, con los extremos redondos
@@ -138,14 +141,14 @@ export function BackgroundPattern({
 					key={opacity}
 					d={levels[i]}
 					stroke="var(--utility-neutral-200)"
-					strokeWidth={size === "sm" ? 3 : 4}
+					strokeWidth={{ sm: 3, md: 4, lg: 5 }[size]}
 					strokeLinecap="round"
 					opacity={opacity}
 				/>
 			)),
 		);
 	} else {
-		const cell = pattern === "grid-dot" ? 32 : GRID_CELL[size];
+		const cell = (pattern === "grid-dot" ? DOT_CELL : GRID_CELL)[size];
 		const cols = Math.ceil(areaWidth / cell);
 		const rows = Math.ceil(areaHeight / cell);
 		w = cols * cell;
