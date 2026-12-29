@@ -294,8 +294,8 @@ const isLight = (color: Color) => {
 const THUMB =
 	// color-fijo: mando blanco con filo negro al 10 % sobre cualquier color (ficha de ColorPicker)
 	"size-5 rounded-full border-2 border-[#ffffff] shadow-[var(--shadow-md),0_0_0_1px_#0000001a] data-focus-visible:shadow-[var(--shadow-md),0_0_0_1px_#0000001a,var(--focus-ring-shadow)]";
-// color-fijo: filo negro al 10 % de las muestras, que pueden ser de cualquier color (ficha de ColorPicker)
-const HAIRLINE = "shadow-[inset_0_0_0_1px_#0000001a]";
+// color-fijo: filo de las muestras, que pueden ser de cualquier color: negro al 10 % y, en oscuro, blanco al 20 %
+const HAIRLINE = "shadow-[inset_0_0_0_1px_#0000001a] dark:shadow-[inset_0_0_0_1px_#ffffff33]";
 const PANEL =
 	"flex flex-col gap-4 rounded-2xl bg-primary_alt font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)]";
 const FIELD_GROUP =
@@ -473,10 +473,13 @@ function Dot({ hex, alpha = 1, size = "size-4" }: { hex: string; alpha?: number;
 	return (
 		<span
 			aria-hidden="true"
-			className={cx("relative flex-none overflow-hidden rounded-full", size, HAIRLINE)}
+			className={cx("relative flex-none overflow-hidden rounded-full", size)}
 			style={CHECKER}
 		>
-			<span className="absolute inset-0" style={{ background: cssColor(hex, alpha) }} />
+			<span
+				className={cx("absolute inset-0 rounded-[inherit]", HAIRLINE)}
+				style={{ background: cssColor(hex, alpha) }}
+			/>
 		</span>
 	);
 }
