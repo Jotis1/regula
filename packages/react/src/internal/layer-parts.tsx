@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "./cx.js";
+import { useLayerFooter } from "./layer-footer.js";
 import { useIsoLayoutEffect } from "./use-width.js";
 
 /**
@@ -10,6 +11,7 @@ import { useIsoLayoutEffect } from "./use-width.js";
  */
 export function LayerActions({ className, children }: { className?: string; children: ReactNode }) {
 	const ref = useRef<HTMLDivElement>(null);
+	useLayerFooter(ref);
 	useIsoLayoutEffect(() => {
 		const el = ref.current;
 		if (!el) return;

@@ -3,6 +3,7 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { cx } from "./cx.js";
+import { LAYER_PANEL } from "./layer-footer.js";
 import { OVERLAY, OVERLAY_POSITION } from "./overlay.js";
 import { useReturnFocus } from "./return-focus.js";
 
@@ -137,6 +138,7 @@ export function Layer(props: LayerProps) {
 			<Modal className="contents">
 				<Dialog
 					ref={panel}
+					{...{ [LAYER_PANEL]: "" }}
 					aria-label={label}
 					aria-labelledby={labelledBy}
 					aria-describedby={describedBy}

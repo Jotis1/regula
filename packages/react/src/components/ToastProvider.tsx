@@ -11,6 +11,7 @@ import {
 	useState,
 } from "react";
 import { cx } from "../internal/cx.js";
+import { useAboveLayerFooter } from "../internal/layer-footer.js";
 import { FOLD, FOLD_INNER, FOLD_INNER_OPEN, FOLD_OPEN } from "../internal/motion.js";
 import { useIsoLayoutEffect } from "../internal/use-width.js";
 import { type NotificationProps, QueuedNotification } from "./Notification.js";
@@ -123,13 +124,14 @@ const ToastContext = createContext<ToastApi | null>(null);
 
 /**
  * Cola de avisos de la app: pinta las `Notification` que se lanzan con `useToast` en una región fija abajo a la
- * derecha, apiladas, con un máximo de cinco. Cada aviso se cierra solo o con su botón, como `Notification`.
+ * derecha, apiladas, con un máximo de cinco. Con un `Modal` o un `Slideout` abierto, suben para no tapar sus botones. Cada aviso se cierra solo o con su botón, como `Notification`.
  */
 export function ToastProvider({ children, labels, className }: ToastProviderProps) {
 	const m = useMessages();
 	const [toasts, setToasts] = useState<Toast[]>([]);
 	const next = useRef(0);
 	const region = useRef<HTMLElement>(null);
+	useAboveLayerFooter(region);
 	// Who had the focus before it went into the region
 	const before = useRef<HTMLElement | null>(null);
 	const giveFocus = useCallback((from: HTMLElement) => {
@@ -192,7 +194,7 @@ export function ToastProvider({ children, labels, className }: ToastProviderProp
 				}}
 				className={cx(
 					// Reversed, it starts at its end, with the newest in view. The padding leaves room for the shadows it clips
-					"pointer-events-none fixed right-0 bottom-0 left-0 z-60 flex max-h-dvh flex-col-reverse overflow-x-hidden overflow-y-auto px-4 pb-4 sm:left-auto sm:w-[min(calc(var(--width-md)+32px),100vw)]",
+					"pointer-events-none fixed right-0 bottom-0 left-0 z-60 flex max-h-dvh flex-col-reverse overflow-x-hidden overflow-y-auto px-4 pb-4 motion-safe:transition-[bottom] motion-safe:duration-160 sm:left-auto sm:w-[min(calc(var(--width-md)+32px),100vw)]",
 					className,
 				)}
 			>

@@ -9,6 +9,7 @@ import {
 	Notification,
 	ProgressBar,
 	ProgressCircle,
+	Slideout,
 	ToastProvider,
 	useToast,
 } from "@jotis-me/react";
@@ -84,6 +85,7 @@ const CASES: Record<string, ReactNode> = {
 function Queue() {
 	const { show, update } = useToast();
 	const [modal, setModal] = useState(false);
+	const [panel, setPanel] = useState(false);
 	const n = useRef(0);
 	const upload = useRef("");
 	return (
@@ -123,6 +125,24 @@ function Queue() {
 			<Button aria-haspopup="dialog" onClick={() => setModal(true)}>
 				Abrir modal
 			</Button>
+			<Button aria-haspopup="dialog" onClick={() => setPanel(true)}>
+				Abrir panel
+			</Button>
+			<Slideout
+				open={panel}
+				title="Un panel"
+				onClose={() => setPanel(false)}
+				actions={
+					<>
+						<Button hierarchy="secondary" onClick={() => setPanel(false)}>
+							Cancelar
+						</Button>
+						<Button onClick={() => show({ title: "Borrado", autoClose: false, actions: LINKS })}>
+							Guardar cambios
+						</Button>
+					</>
+				}
+			/>
 			<Modal
 				open={modal}
 				title="Un modal"
