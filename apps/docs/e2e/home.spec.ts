@@ -428,7 +428,7 @@ test.describe("the stream", () => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.goto("/");
 		await page.getByRole("link", { name: "Ver el directo en grande" }).click();
-		await expect(page).toHaveURL(/\/directo\/$/);
+		await expect(page).toHaveURL(/\/live\/$/);
 		const scene = page.getByRole("region", { name: "Directo de muestra" });
 		await expect(line(page)).toBeAttached();
 		expect(await scene.evaluate((el) => [el.clientWidth < 390, el.scrollWidth])).toEqual([true, 900]);
