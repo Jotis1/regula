@@ -6,7 +6,7 @@ import { areaIds, TOOLS } from "./tools";
 const OR = new Intl.ListFormat("es", { type: "disjunction" });
 
 export const listStandardsGuide = (ids = areaIds()) =>
-	`Las áreas de normas con el ID, el título y el nivel de cada una. Se puede filtrar por área (${OR.format(ids.map((id) => `\`${id}\``))}). Con un área, \`detail: true\` añade el enunciado y las excepciones de cada norma, y la referencia: tablas, tokens y código.`;
+	`Las áreas de normas con el ID, el título y el nivel de cada una. Sin área es un índice corto. Se puede filtrar por área (${OR.format(ids.map((id) => `\`${id}\``))}). Con un área, \`detail: true\` añade el enunciado y las excepciones de cada norma, y la referencia: tablas, tokens y código.`;
 
 export const TOOL_GUIDE: Record<string, string> = {
 	list_standards: listStandardsGuide(),
@@ -24,7 +24,7 @@ export const TOOL_GUIDE: Record<string, string> = {
 	list_changes:
 		'Lo que ha cambiado desde la versión que usa una app (`from: "0.16.2"`), de la más nueva a la más antigua, y qué versiones rompen algo. Con `component`, solo las entradas que lo nombran, y dice cuántas deja fuera.',
 	get_guide:
-		"Una guía de Empezar en Markdown, con su código. `install` dice cómo se instala Regula en una app nueva de Next.js o de Astro. Sin nombre, la lista de guías.",
+		"Una guía de Empezar en Markdown, con su código. `install` dice cómo se instala Regula en una app nueva de Next.js o de Astro. También las recetas por tipo de página, como `product-home`, cada una con las normas de composición. Sin nombre, la lista de guías y recetas.",
 };
 
 /** The list the page shows: one entry per tool, in the order of `tools/list`. */

@@ -1,0 +1,44 @@
+---
+layout: ../../layouts/ProseMdx.astro
+slug: dashboard
+title: Panel
+description: La pantalla que dice si todo va bien y qué hay que atender.
+---
+
+import { MDX } from "../../components/mdx";
+
+export const components = MDX;
+
+Una receta es un punto de partida, no una norma. Cambia el orden si tu caso lo pide. Lo que sí se cumple son las [normas de composición](/standards/composition/).
+
+## A qué viene quien entra
+
+A saber si va bien o mal y qué necesita atención. Vuelve muchas veces, así que lo que mira está siempre en el mismo sitio.
+
+## Qué se ve primero
+
+Una respuesta, solo una: el saldo, lo gastado frente a lo previsto, lo siguiente que toca.
+
+## Un orden de partida
+
+1. La cifra que responde, la más grande y arriba.
+2. Lo que pide hacer algo.
+3. La evolución que explica la cifra.
+4. El detalle, con el enlace a la lista entera.
+
+Si hay varios grupos, como lo de hoy, lo parado y lo de otro día, se distinguen de un vistazo, sin leer los títulos.
+
+## Qué suele sobrar
+
+- Cuatro cifras iguales por costumbre. Una manda y las demás la explican.
+- Una gráfica por cada dato.
+- Un saludo que ocupa media pantalla.
+
+## Piensa también en
+
+- **Cuando no hay datos todavía.** El panel vacío dice qué hacer para llenarlo.
+- **Cuando se están cargando.** Cada parte tiene su sitio reservado.
+
+## Con qué se hace
+
+[`MetricCard`](/components/metric-card/) para las cifras, [`LineChart`](/components/line-chart/) o [`BarChart`](/components/bar-chart/) para la evolución y [`ActivityFeed`](/components/activity-feed/) o [`Table`](/components/table/) para el detalle. [`Alert`](/components/alert/) para lo que hay que atender, [`Skeleton`](/components/skeleton/) mientras carga y [`EmptyState`](/components/empty-state/) sin datos.

@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/ProseMdx.astro
+slug: local-business
+title: Portada de un negocio local
+description: La web de un restaurante, una peluquería o un taller, con lo práctico a la vista.
+---
+
+import { MDX } from "../../components/mdx";
+
+export const components = MDX;
+
+Una receta es un punto de partida, no una norma. Cambia el orden si tu caso lo pide. Lo que sí se cumple son las [normas de composición](/standards/composition/).
+
+## A qué viene quien entra
+
+A algo práctico: si está abierto, dónde está, cuánto cuesta, qué tiene, o a reservar y llamar.
+
+## Antes de dibujar
+
+Pide el horario, la dirección, el teléfono, los precios y las fotos propias. Un dato inventado o viejo hace perder un cliente. Pregunta también qué tiene ese sitio que no tenga otro.
+
+## Qué se ve primero
+
+El sitio o lo que hace, en una foto suya. Al lado, lo práctico: si está abierto ahora, la dirección y la acción.
+
+## Un orden de partida
+
+1. Nombre, qué es, foto propia y acción.
+2. Horario de hoy, dirección y teléfono.
+3. Cuatro o cinco cosas de verdad de las que ofrece, con su precio, y el enlace a todo.
+4. Cómo es por dentro o quién lo lleva.
+5. El horario entero, cómo llegar y la accesibilidad.
+
+## Qué suele sobrar
+
+- El eslogan, como «una experiencia única».
+- La carta en un PDF.
+- La historia antes que el horario.
+- Las tarjetas de «por qué elegirnos» y las fotos de banco de imágenes. Sin fotos buenas, mejor solo letra.
+
+## Con qué se hace
+
+[`HeaderNav`](/components/header-nav/) con `mobileActions`, para que la acción no se pierda en el móvil. [`DataList`](/components/data-list/) para el horario, [`Badge`](/components/badge/) para «Abierto», [`Carousel`](/components/carousel/) para las fotos y [`DatePicker`](/components/date-picker/) para la reserva. Su color y su letra se cambian como dice la guía de [tipografía](/start/typography/).

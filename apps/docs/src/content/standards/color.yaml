@@ -79,7 +79,8 @@ rules:
           `text-primary` en títulos y valores; `text-secondary` en etiquetas y texto de botones; `text-tertiary` en
           apoyo y pistas; `text-quaternary` en metadatos; `text-placeholder` solo en placeholders. Los enlaces,
           `text-brand-secondary`. Los iconos usan la familia `fg-*`: `fg-quaternary` dentro de un control, `fg-tertiary`
-          en navegación y `fg-brand-primary` en lo activo.
+          en navegación y `fg-brand-primary` en lo activo. Con varios valores en un bloque, `text-primary` es del que manda
+          y del nombre: los demás bajan al nivel de su papel (CPS-003).
       rationale: >-
           El ojo va primero a lo más oscuro. Si la cifra es más clara que su etiqueta, se lee antes la etiqueta.
       examples:

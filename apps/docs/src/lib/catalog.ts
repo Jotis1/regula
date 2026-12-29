@@ -39,6 +39,7 @@ export const STANDARD_AREAS: readonly StandardAreaEntry[] = [
 	{ slug: "documentation", label: "Documentación" },
 	{ slug: "versioning", label: "Versiones y dependencias" },
 	{ slug: "security", label: "Seguridad" },
+	{ slug: "composition", label: "Composición" },
 	{ slug: "content", label: "Contenido" },
 	{ slug: "color", label: "Color" },
 	{ slug: "typography", label: "Tipografía" },
@@ -231,7 +232,7 @@ export function catalogComponents(): string[] {
  */
 export function sectionOf(pathname: string): SectionId | undefined {
 	const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
-	if (path.startsWith("/start/") || path.startsWith("/changelog/")) return "start";
+	if (["/start/", "/recipes/", "/changelog/"].some((p) => path.startsWith(p))) return "start";
 	if (path.startsWith("/icons/")) return "icons";
 	if (path.startsWith("/standards/")) return "standards";
 	if (path.startsWith("/components/")) return "components";

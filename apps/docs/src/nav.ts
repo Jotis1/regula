@@ -50,6 +50,30 @@ const components: NavGroup[] = COMPONENT_GROUPS.map((g) => ({
 		keywords: [name, COMPONENT_KEYWORDS[slugOf(name)]].filter(Boolean).join(" "),
 	})),
 }));
+/** The recipes, one for each type of page, in the order they are read. */
+export const recipes: NavGroup = {
+	id: "recetas",
+	label: "Recetas",
+	items: [
+		{
+			label: "Portada de un producto",
+			href: "/recipes/product-home/",
+			keywords: "landing inicio app servicio",
+		},
+		{
+			label: "Portada de un negocio local",
+			href: "/recipes/local-business/",
+			keywords: "restaurante peluqueria taller tienda",
+		},
+		{
+			label: "Carta o catálogo",
+			href: "/recipes/catalogue/",
+			keywords: "menu platos productos lista",
+		},
+		{ label: "Precios", href: "/recipes/pricing/", keywords: "planes tarifas suscripcion" },
+		{ label: "Panel", href: "/recipes/dashboard/", keywords: "dashboard metricas resumen" },
+	],
+};
 const countOf = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
 
 /** La navegación lateral, con las secciones de la cabecera: Empezar, Iconos, Componentes y Normas. */
@@ -80,7 +104,7 @@ export const docNav: NavSection[] = [
 				keywords: "changelog versiones novedades",
 			},
 		],
-		groups: [],
+		groups: [recipes],
 	},
 	{
 		id: "icons",
@@ -122,8 +146,10 @@ export const docNav: NavSection[] = [
 	},
 ];
 
-/** Las páginas que no son de componente (portada, instalación, iconos y normas), por sección. */
-export const nav = docNav.filter((s) => s.items.length > 0).map((s) => ({ title: s.title, items: s.items }));
+/** Las páginas que no son de componente (portada, instalación, recetas, iconos y normas), por sección. */
+export const nav = docNav
+	.filter((s) => s.items.length > 0)
+	.map((s) => ({ title: s.title, items: [...s.items, ...s.groups.flatMap((g) => g.items)] }));
 
 /** El bloque de la navegación que contiene la ruta; lo que no es de ninguno (portada, 404) cuenta como Empezar. */
 export const navSectionOf = (pathname: string): SectionId => sectionOf(pathname) ?? "start";

@@ -5,7 +5,7 @@
 // (VER-012 and VER-013). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "0.10.0";
+export const API_VERSION = "0.11.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -35,6 +35,16 @@ export const CONTRACT_FILES = [
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.11.0",
+		date: "2026-12-29",
+		changes: [
+			"`get_guide` y `/guides.json` traen también las recetas por tipo de página, y `kind` dice cuáles lo son. Con cada receta, `get_guide` da las normas de composición.",
+			"`search` encuentra las recetas, en el grupo `guides`.",
+			"`list_standards` sin `area` es un índice corto: cada norma es una línea, con su ID y su título, y el nivel solo si no es «debe». Dejan de salir ahí la descripción de cada área y la dirección de cada norma, que se saca de la de su área y del ID. Con `area` no cambia.",
+			"Las instrucciones del servidor dicen que antes de componer una página se lea su receta o, si no la hay, las normas de composición.",
+		],
+	},
 	{
 		version: "0.10.0",
 		date: "2026-12-29",

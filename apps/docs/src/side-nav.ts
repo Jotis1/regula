@@ -4,6 +4,7 @@ import {
 	Announcement01,
 	BarChart01,
 	Bell01,
+	BookClosed,
 	Brush01,
 	CheckDone01,
 	ClockRewind,
@@ -56,8 +57,9 @@ import { STANDARD_AREAS } from "./lib/catalog";
 import { fold } from "./lib/fold";
 import { byId, type NavGroup, type NavItem, navSectionOf, pageOf, pagesOf } from "./nav";
 
-/** The icon of each component group and each standards area, by its id. A test checks none is missing or repeated. */
+/** The icon of each group of pages or components and each standards area, by its id. A test checks none is missing or repeated. */
 const GROUP_ICONS: Record<string, IconProp> = {
+	recetas: BookClosed,
 	acciones: CursorClick01,
 	formularios: TextInput,
 	navegacion: Compass03,
@@ -82,6 +84,7 @@ const AREA_ICONS: Record<string, IconProp> = {
 	documentation: File02,
 	versioning: Package,
 	security: Lock01,
+	composition: LayoutAlt01,
 	content: Edit05,
 	color: Palette,
 	typography: Type01,

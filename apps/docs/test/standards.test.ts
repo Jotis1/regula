@@ -137,6 +137,7 @@ describe("/standards.json", () => {
 			"documentation",
 			"versioning",
 			"security",
+			"composition",
 			"content",
 			"color",
 			"typography",

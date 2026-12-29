@@ -62,7 +62,7 @@ export const areaIds = (areas: readonly { slug: string }[] = STANDARD_AREAS): st
 	areas.map((a) => a.slug);
 
 export const listStandardsDescription = (ids = areaIds()) =>
-	`List the standards of the jotis.me suite, for code and for design, grouped by area, with each rule's ID, title and level (must, should, may). Filter by area id to keep it short (${ids.join(", ")}). With an area, \`detail\` adds the statement and the exceptions of each rule, and the area's reference: read it before composing a screen (\`color\`, \`layout\`, \`components\`…).`;
+	`List the standards of the jotis.me suite, for code and for design, grouped by area, with each rule's ID, title and level (must, should, may). Without \`area\`, a short index of all of them. Filter by area id (${ids.join(", ")}) for the URL of each rule. With an area, \`detail\` adds the statement and the exceptions of each rule, and the area's reference: read it before composing a screen (\`composition\`, \`color\`, \`layout\`, \`components\`…).`;
 
 const listStandards = defineTool({
 	name: "list_standards",
@@ -80,8 +80,24 @@ const listStandards = defineTool({
 			return fail(
 				`\`detail\` needs an \`area\`. Areas: ${standards.areas.map((a) => a.id).join(", ")}.`,
 			);
-		const wanted = area ? fold(area) : undefined;
-		const areas = standards.areas.filter((a) => !wanted || a.id === wanted || fold(a.prefix) === wanted);
+		// With every rule, only what is needed to choose one, and without indentation: an agent pays for each character
+		if (!area)
+			return {
+				text: JSON.stringify({
+					version: standards.version,
+					note: "Each rule is its ID and its title. It is a must unless (should) or (may) follows the ID. Its page is the url of its area plus # and the ID in lowercase.",
+					areas: standards.areas.map((a) => ({
+						id: a.id,
+						title: a.title,
+						url: a.url,
+						rules: a.rules.map(
+							(r) => `${r.id}${r.level === "must" ? "" : ` (${r.level})`} ${r.title}`,
+						),
+					})),
+				}),
+			};
+		const wanted = fold(area);
+		const areas = standards.areas.filter((a) => a.id === wanted || fold(a.prefix) === wanted);
 		if (!areas.length)
 			return fail(
 				`No standards area "${area}". Areas: ${standards.areas.map((a) => a.id).join(", ")}.`,
@@ -278,18 +294,29 @@ const getGuide = defineTool({
 	name: "get_guide",
 	title: "Get a guide",
 	description:
-		"Get a guide of the site in Markdown, with its code: how to install Regula in a new Next.js or Astro app (`install`), how to style long texts and how to connect this server. Without `name`, list the guides with their title, description and URL.",
+		"Get a guide of the site in Markdown, with its code: how to install Regula in a new Next.js or Astro app (`install`), how to style long texts and how to connect this server. Also the recipe of a type of page, such as a product home, a local business, a catalogue, pricing or a dashboard: read it before you compose that page. A recipe comes with the composition standards. Without `name`, list them with their title, description and URL; `kind` says which ones are recipes.",
 	inputSchema: {
-		name: z.string().trim().min(1).max(MAX_TEXT).optional().describe("Guide name such as `install`."),
+		name: z
+			.string()
+			.trim()
+			.min(1)
+			.max(MAX_TEXT)
+			.optional()
+			.describe("Guide or recipe name such as `install` or `product-home`."),
 	},
-	run: ({ guides }, { name }) => {
+	run: ({ guides, standards }, { name }) => {
 		if (!name)
 			return ok({ version: guides.version, guides: guides.guides.map(({ text, ...guide }) => guide) });
 		const guide = guides.guides.find((g) => g.name === fold(name));
 		if (!guide)
 			return fail(`No guide "${name}". Guides: ${guides.guides.map((g) => g.name).join(", ")}.`);
 		// As Markdown and not inside JSON: the code reads as it is written, without escaped line breaks
-		return { text: `# ${guide.title}\n\n${guide.description}\n\n${guide.url}\n\n${guide.text}` };
+		const text = `# ${guide.title}\n\n${guide.description}\n\n${guide.url}\n\n${guide.text}`;
+		const composition = standards.areas.find((a) => a.id === "composition");
+		if (guide.kind !== "recipe" || !composition) return { text };
+		// With the recipe go the standards it has to follow, so one call is enough
+		const rules = composition.rules.map((r) => `- **${r.id}. ${r.title}.** ${r.statement}`).join("\n");
+		return { text: `${text}\n\n## Normas de ${composition.title}\n\n${composition.url}\n\n${rules}` };
 	},
 });
 
