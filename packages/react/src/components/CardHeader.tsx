@@ -27,11 +27,11 @@ export interface CardHeaderProps {
 	/** Botones a la derecha, o debajo si no caben: la acción principal, la última. */
 	actions?: ReactNode;
 	/**
-	 * Menú de la tarjeta: `true` pinta el botón de tres puntos (con `onMenu`); también admite un nodo, como un
-	 * `Dropdown` con `trigger` (ampliación sobre la guía, como en `MetricCard`).
+	 * Menú de la tarjeta: un nodo, como un `Dropdown` con `trigger`, en lugar del botón de tres puntos de `onMenu`.
+	 * `false` esconde ese botón (ampliación sobre la guía, como en `MetricCard`).
 	 */
 	menu?: boolean | ReactNode;
-	/** Al pulsar el botón de tres puntos. */
+	/** Pinta el botón de tres puntos, y se llama al pulsarlo. */
 	onMenu?: () => void;
 	/** Nombre del botón de tres puntos. @default "Más opciones" */
 	menuLabel?: string;
@@ -80,7 +80,7 @@ export function CardHeader({
 					</div>
 					{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
 				</div>
-				{menu === true ? (
+				{menu === true || (menu === undefined && onMenu) ? (
 					<Button
 						hierarchy="tertiary"
 						size="sm"
