@@ -49,10 +49,10 @@ En las listas de un día de `CalendarView`, la hora SHALL ir delante del título
 
 #### Scenario: Un cumpleaños
 - **WHEN** se pinta solo con icono, título y día
-- **THEN** no queda ningún hueco ni línea de más
+- **THEN** no queda ningún hueco de más
 
 ### Requirement: Grupos del detalle de un evento
-Los grupos de `EventDetail` SHALL separarse con una línea. Cada uno SHALL tener un nombre para el lector de pantalla y SHALL admitir una etiqueta visible, que es opcional.
+Los grupos de `EventDetail` SHALL separarse con espacio, mayor que el que hay dentro de cada grupo, y SHALL NOT llevar líneas. Cada uno SHALL tener un nombre para el lector de pantalla y SHALL admitir una etiqueta visible, que es opcional.
 
 #### Scenario: Grupo sin etiqueta
 - **WHEN** el grupo de archivos no lleva etiqueta

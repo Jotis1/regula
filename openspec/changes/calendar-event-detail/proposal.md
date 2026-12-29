@@ -17,7 +17,7 @@
 **`EventDetail`, un componente nuevo**
 
 - Piezas sueltas y no una lista cerrada de tipos: icono, título, hora, día, sitio, imagen, acciones y los grupos que hagan falta.
-- La hora es lo más grande y el día va debajo. Los grupos se separan con una línea, y su etiqueta es opcional.
+- La hora es lo más grande y el día va debajo. Los grupos se separan con espacio, sin líneas, y su etiqueta es opcional.
 
 **Norma y ejemplos**
 
