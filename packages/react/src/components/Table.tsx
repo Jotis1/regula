@@ -16,6 +16,7 @@ import { FileAttachment } from "./FileAttachment.js";
 import { HelpIcon } from "./HelpIcon.js";
 import { ProgressBar } from "./ProgressBar.js";
 import { Radio } from "./Radio.js";
+import { Rating } from "./Rating.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Toggle } from "./Toggle.js";
 
@@ -456,40 +457,6 @@ function ClassicTable<R>({
 
 /* --- Celdas --- */
 
-function Stars({ value, label }: { value: number; label: string }) {
-	return (
-		<span role="img" aria-label={label} className="inline-flex gap-0.5">
-			{[0, 1, 2, 3, 4].map((i) => {
-				const fill = Math.max(0, Math.min(1, value - i));
-				return (
-					<svg
-						key={i}
-						width="20"
-						height="20"
-						viewBox="0 0 24 24"
-						aria-hidden="true"
-						className="flex-none"
-					>
-						<path
-							d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.5l-5.87 3.07 1.12-6.53L2.5 9.41l6.56-.95L12 2.5z"
-							fill="var(--bg-quaternary)"
-						/>
-						{fill > 0 ? (
-							<path
-								d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.5l-5.87 3.07 1.12-6.53L2.5 9.41l6.56-.95L12 2.5z"
-								fill="var(--fg-warning-secondary)"
-								style={
-									fill < 1 ? { clipPath: `inset(0 ${100 - fill * 100}% 0 0)` } : undefined
-								}
-							/>
-						) : null}
-					</svg>
-				);
-			})}
-		</span>
-	);
-}
-
 function CellSelect({ cell }: { cell: TableCellSelect }) {
 	const [value, setValue] = useState(cell.value);
 	// New rows bring a new value: reset during render, without an effect
@@ -638,7 +605,7 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 		}
 		case "rating": {
 			const v = Number(value);
-			return <Stars value={v} label={t.rating(v)} />;
+			return <Rating size="sm" value={v} label={t.rating(v)} className="align-middle" />;
 		}
 		case "actions": {
 			const v = value as TableCellActions;
@@ -932,7 +899,7 @@ function TypedTable<R>({
 								{selection ? (
 									<td
 										className={cx(
-											"relative w-12 border-b border-secondary py-0 pr-0 pl-6",
+											"relative w-12 border-b border-secondary py-0 pr-0 pl-6 [&>*]:align-middle",
 											pad,
 										)}
 									>
