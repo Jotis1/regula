@@ -112,7 +112,8 @@ for (const slug of ["input", "header-nav", "kbd"])
 					),
 				);
 				expect([...new Set(heights)], `${width} px, ${name}`).toEqual([36]);
-				await pg.getByRole("button", { name }).click();
+				// The width has just changed: with the pointer, the button could move halfway through the press
+				await pg.getByRole("button", { name }).press("Enter");
 				await expect(page.getByRole("dialog")).toHaveCount(name === "Ampliar" ? 1 : 0);
 			}
 	});
