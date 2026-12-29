@@ -62,7 +62,7 @@ export const areaIds = (areas: readonly { slug: string }[] = STANDARD_AREAS): st
 	areas.map((a) => a.slug);
 
 export const listStandardsDescription = (ids = areaIds()) =>
-	`List the standards of the jotis.me suite, for code and for design, grouped by area, with each rule's ID, title and level (must, should, may). Filter by area id to keep it short (${ids.join(", ")}). With an area, \`detail\` adds the statement of each rule and the area's reference: read it before composing a screen (\`color\`, \`layout\`, \`components\`…).`;
+	`List the standards of the jotis.me suite, for code and for design, grouped by area, with each rule's ID, title and level (must, should, may). Filter by area id to keep it short (${ids.join(", ")}). With an area, \`detail\` adds the statement and the exceptions of each rule, and the area's reference: read it before composing a screen (\`color\`, \`layout\`, \`components\`…).`;
 
 const listStandards = defineTool({
 	name: "list_standards",
@@ -73,7 +73,7 @@ const listStandards = defineTool({
 		detail: z
 			.boolean()
 			.default(false)
-			.describe("Adds each rule's statement and the area's reference. Needs `area`."),
+			.describe("Adds each rule's statement and exceptions, and the area's reference. Needs `area`."),
 	},
 	run: ({ standards }, { area, detail }) => {
 		if (detail && !area)
@@ -97,7 +97,7 @@ const listStandards = defineTool({
 					id: r.id,
 					title: r.title,
 					level: r.level,
-					...(detail && { statement: r.statement }),
+					...(detail && { statement: r.statement, exceptions: r.exceptions }),
 					url: r.url,
 				})),
 				...(detail && { reference: a.reference }),
@@ -272,13 +272,34 @@ const listChanges = defineTool({
 	},
 });
 
+// ── guides ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const getGuide = defineTool({
+	name: "get_guide",
+	title: "Get a guide",
+	description:
+		"Get a guide of the site in Markdown, with its code: how to install Regula in a new Next.js or Astro app (`install`), how to style long texts and how to connect this server. Without `name`, list the guides with their title, description and URL.",
+	inputSchema: {
+		name: z.string().trim().min(1).max(MAX_TEXT).optional().describe("Guide name such as `install`."),
+	},
+	run: ({ guides }, { name }) => {
+		if (!name)
+			return ok({ version: guides.version, guides: guides.guides.map(({ text, ...guide }) => guide) });
+		const guide = guides.guides.find((g) => g.name === fold(name));
+		if (!guide)
+			return fail(`No guide "${name}". Guides: ${guides.guides.map((g) => g.name).join(", ")}.`);
+		// As Markdown and not inside JSON: the code reads as it is written, without escaped line breaks
+		return { text: `# ${guide.title}\n\n${guide.description}\n\n${guide.url}\n\n${guide.text}` };
+	},
+});
+
 // ── everything ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const search = defineTool({
 	name: "search",
 	title: "Search everything",
 	description:
-		"Search standards, components, tokens and icons at once. Results are grouped by kind, and each one names the tool that gives its detail.",
+		"Search standards, components, tokens, icons and guides at once. Results are grouped by kind, and each one names the tool that gives its detail.",
 	inputSchema: {
 		query: queryParam("Text to look for."),
 		limit: z
@@ -289,7 +310,7 @@ const search = defineTool({
 			.default(5)
 			.describe("Maximum results per kind (default 5)."),
 	},
-	run: ({ standards, components, tokens, icons }, { query, limit }) => {
+	run: ({ standards, components, tokens, icons, guides }, { query, limit }) => {
 		const rules = standards.areas.flatMap((a) => a.rules.map((r) => ({ area: a.id, rule: r })));
 		return ok({
 			query,
@@ -347,6 +368,16 @@ const search = defineTool({
 					url: e.url,
 					detail: "search_icons",
 				})),
+			guides: rank(
+				guides.guides.map((g) => ({
+					item: g,
+					names: [g.name],
+					text: `${g.title} ${g.description} ${g.text}`,
+				})),
+				query,
+			)
+				.slice(0, limit)
+				.map(({ text, ...guide }) => ({ ...guide, detail: "get_guide" })),
 		});
 	},
 });
@@ -361,4 +392,5 @@ export const TOOLS: readonly Tool[] = [
 	searchIcons,
 	search,
 	listChanges,
+	getGuide,
 ];

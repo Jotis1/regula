@@ -6,11 +6,13 @@ import { CodeSnippetIsland as CodeSnippet } from "../CodeSnippetIsland";
 
 interface Props {
 	code?: string;
+	/** What `code` is written in. The guides always say it: `get_guide` gives it to the agent. */
+	language?: string;
 	tabs?: CodeSnippetTab[];
 }
-const { code, tabs } = Astro.props;
+const { code, language, tabs } = Astro.props;
 ---
 
 <div class="not-prose my-4" data-code>
-	<CodeSnippet client:visible code={code} tabs={tabs} />
+	<CodeSnippet client:visible code={code} language={language} tabs={tabs} />
 </div>

@@ -1,7 +1,8 @@
-// What the MCP answers with: the five public JSON files of the same deployment (spec mcp-server, «Datos públicos en
+// What the MCP answers with: the six public JSON files of the same deployment (spec mcp-server, «Datos públicos en
 // JSON»). The server has no other source, so a tool returns byte for byte what the site publishes.
 import type { changesJson } from "../../lib/changes-json";
 import type { componentsJson } from "../../lib/components-json";
+import type { guidesJson } from "../../lib/guides-json";
 import type { iconsJson } from "../../lib/icons-json";
 import type { standardsJson } from "../../lib/standards";
 import type { tokensJson } from "../../lib/tokens-json";
@@ -11,6 +12,7 @@ export type ComponentsData = ReturnType<typeof componentsJson>;
 export type TokensData = ReturnType<typeof tokensJson>;
 export type IconsData = ReturnType<typeof iconsJson>;
 export type ChangesData = ReturnType<typeof changesJson>;
+export type GuidesData = ReturnType<typeof guidesJson>;
 
 export interface RegulaData {
 	standards: StandardsData;
@@ -18,6 +20,7 @@ export interface RegulaData {
 	tokens: TokensData;
 	icons: IconsData;
 	changes: ChangesData;
+	guides: GuidesData;
 }
 
 const SITE = "https://regula.jotis.me";
@@ -43,7 +46,7 @@ async function json<T>(origin: string, path: string, get: Fetcher): Promise<T> {
 }
 
 /**
- * Downloads the five JSON files from the origin that serves `/mcp`. They are kept in memory while the instance lives;
+ * Downloads the six JSON files from the origin that serves `/mcp`. They are kept in memory while the instance lives;
  * a failure is not kept, so the next request tries again.
  */
 export function loadData(origin: string, get: Fetcher = (url) => fetch(url)): Promise<RegulaData> {
@@ -55,12 +58,14 @@ export function loadData(origin: string, get: Fetcher = (url) => fetch(url)): Pr
 		json<TokensData>(origin, "/tokens.json", get),
 		json<IconsData>(origin, "/icons.json", get),
 		json<ChangesData>(origin, "/changes.json", get),
-	]).then(([standards, components, tokens, icons, changes]) => ({
+		json<GuidesData>(origin, "/guides.json", get),
+	]).then(([standards, components, tokens, icons, changes, guides]) => ({
 		standards,
 		components,
 		tokens,
 		icons,
 		changes,
+		guides,
 	}));
 	cache.set(origin, loading);
 	loading.catch(() => cache.delete(origin));

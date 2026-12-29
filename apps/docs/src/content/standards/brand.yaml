@@ -12,6 +12,9 @@ rules:
           hay logotipo aparte. El logo de Yoruverse es solo para las apps que forman parte de Yoruverse.
       rationale: >-
           Es lo que une las apps de la suite. Escrito siempre igual se reconoce sin necesidad de un logotipo.
+      exceptions:
+          - where: Una app hecha para un cliente (`COL-009`)
+            why: Su cabecera lleva el nombre o el logotipo del cliente, y no «jotis.me». Quien entra busca a ese cliente.
       examples:
           good:
               - caption: "«jotis.me» en Bricolage Grotesque bold y `text-primary`."

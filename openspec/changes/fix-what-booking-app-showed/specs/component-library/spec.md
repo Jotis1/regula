@@ -37,7 +37,7 @@ A `RadioGroup` SHALL llegarse con el tabulador cuando su `value` no es el de nin
 - **THEN** los dos llevan el icono de alerta
 
 ### Requirement: Footer se alinea con la página
-Los márgenes laterales de `Footer` SHALL ser los de `Container` a cualquier ancho.
+Los márgenes laterales de `Footer` SHALL ser los de `Container`: 16 px, y 32 px desde 1024 px. `Footer` mide su propio ancho, sin la barra de desplazamiento.
 
 #### Scenario: Una tablet
 - **WHEN** la página mide 768 px

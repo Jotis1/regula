@@ -5,7 +5,7 @@
 // (VER-012 and VER-013). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "0.9.0";
+export const API_VERSION = "0.10.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -20,6 +20,7 @@ export const CONTRACT_TOOLS = [
 	"search_icons",
 	"search",
 	"list_changes",
+	"get_guide",
 ] as const;
 
 /** The public JSON files of this version. */
@@ -29,10 +30,22 @@ export const CONTRACT_FILES = [
 	"/tokens.json",
 	"/icons.json",
 	"/changes.json",
+	"/guides.json",
 ] as const;
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.10.0",
+		date: "2026-12-29",
+		changes: [
+			"Añade `get_guide`: las guías de Empezar, como la de instalación, en Markdown y con su código.",
+			"Añade `/guides.json`, con esas mismas guías.",
+			"`search` busca también en las guías, en un grupo nuevo, `guides`.",
+			"`list_standards` con `detail` trae las excepciones de cada norma, en `exceptions`.",
+			"Las instrucciones del servidor dicen que una app nueva empieza por `get_guide` con `install`.",
+		],
+	},
 	{
 		version: "0.9.0",
 		date: "2026-12-28",

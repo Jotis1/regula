@@ -66,6 +66,15 @@ describe("typesOf", () => {
 		expect(fields.find((f) => f.name === "iconOnly")?.required).toBe(false);
 	});
 
+	it("the card of Table says the data of each type of cell", () => {
+		const cells = typeOf("Table", "TableCellData")?.fields ?? [];
+		expect(cells).toHaveLength(14);
+		for (const { type } of cells) expect(typeOf("Table", type), type).toBeDefined();
+		const badge = typeOf("Table", cells.find((c) => c.name === "badge")?.type ?? "");
+		expect(badge?.accepts).toEqual(["string", OBJECT]);
+		expect(badge?.fields.map((f) => f.name)).toEqual(["label", "color", "dot", "icon"]);
+	});
+
 	it("the props of another component are in its own card", () => {
 		expect(typeOf("AvatarGroup", "AvatarProps")).toMatchObject({ component: "Avatar", fields: [] });
 	});

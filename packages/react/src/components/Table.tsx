@@ -18,28 +18,15 @@ import { Radio } from "./Radio.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Toggle } from "./Toggle.js";
 
-/**
- * Tipos de celda del Figma (`Table cell`, `1222:107305`). El valor de la columna (`row[key]`) cambia de forma según el
- * tipo; ver cada `TableCell*`. La tendencia positiva y la negativa son un tipo con `direction`.
- */
-export type TableCellType =
-	| "text"
-	| "avatar"
-	| "file"
-	| "payment"
-	| "badge"
-	| "badges"
-	| "trend"
-	| "avatar-group"
-	| "select"
-	| "progress"
-	| "rating"
-	| "actions"
-	| "action-icons"
-	| "menu";
-
 /** `text`: un texto o título y subtítulo. */
-export type TableCellText = ReactNode | { title: ReactNode; subtitle?: ReactNode };
+export type TableCellText =
+	| ReactNode
+	| {
+			/** The main text of the cell. */
+			title: ReactNode;
+			/** Text under the title. */
+			subtitle?: ReactNode;
+	  };
 /** `avatar`: avatar, nombre y subtítulo (correo, usuario). */
 export interface TableCellAvatar {
 	/** The person's name. */
@@ -69,14 +56,24 @@ export interface TableCellPayment {
 }
 /** `badge`: una insignia. */
 export type TableCellBadge =
-	string | { label: ReactNode; color?: BadgeColor; dot?: boolean; icon?: IconProp };
+	| string
+	| {
+			/** The text of the badge. */
+			label: ReactNode;
+			/** Color of the badge. */
+			color?: BadgeColor;
+			/** A dot before the text. */
+			dot?: boolean;
+			/** Icon before the text. */
+			icon?: IconProp;
+	  };
 /** `badges`: varias insignias; con más de `max`, «+N». */
 export interface TableCellBadges {
 	/** The text of each badge. */
 	labels: string[];
 	/** Color of the badges. */
 	color?: BadgeColor;
-	/** @default 3 */
+	/** How many show before «+N». @default 3 */
 	max?: number;
 }
 /** `trend`: el valor y su cambio, en verde con flecha arriba o en rojo con flecha abajo. */
@@ -94,7 +91,7 @@ export interface TableCellAvatarGroup {
 	label?: ReactNode;
 	/** Props of each avatar in the group. */
 	avatars: AvatarProps[];
-	/** @default 5 */
+	/** How many show before «+N». @default 5 */
 	max?: number;
 }
 /** `select`: un desplegable nativo, con el punto de color de la opción elegida. */
@@ -117,7 +114,51 @@ export type TableCellActions = { label: string; onClick?: () => void }[];
 /** `action-icons`: botones de icono con nombre (copiar, descargar, borrar, editar). */
 export type TableCellActionIcons = { icon: IconProp; label: string; onClick?: () => void }[];
 /** `menu`: el botón de tres puntos; con `node`, lo que pases (un `Dropdown`). */
-export type TableCellMenu = { label?: string; onClick?: () => void; node?: ReactNode };
+export type TableCellMenu = {
+	/** Accessible name of the button. */
+	label?: string;
+	/** Called when the button is pressed. */
+	onClick?: () => void;
+	/** What to show in place of the button. */
+	node?: ReactNode;
+};
+
+/** What `row[key]` has to be for each `type` of a column. A row may leave it out. */
+export interface TableCellData {
+	/** A text, or a title with a subtitle. */
+	text?: TableCellText;
+	/** A person: avatar, name and a text under it. */
+	avatar?: TableCellAvatar;
+	/** A file: icon, name and size. */
+	file?: TableCellFile;
+	/** A payment method: logo, name and detail. */
+	payment?: TableCellPayment;
+	/** One badge. */
+	badge?: TableCellBadge;
+	/** Several badges. */
+	badges?: TableCellBadges;
+	/** A value and how much it changed, up or down. */
+	trend?: TableCellTrend;
+	/** Several people, with a text. */
+	"avatar-group"?: TableCellAvatarGroup;
+	/** A list to choose from. */
+	select?: TableCellSelect;
+	/** A bar, from 0 to 100. */
+	progress?: TableCellProgress;
+	/** Stars, from 0 to 5. */
+	rating?: TableCellRating;
+	/** Text buttons. */
+	actions?: TableCellActions;
+	/** Icon buttons. */
+	"action-icons"?: TableCellActionIcons;
+	/** The button of three dots. */
+	menu?: TableCellMenu;
+}
+/**
+ * Tipos de celda del Figma (`Table cell`, `1222:107305`). El valor de la columna (`row[key]`) toma la forma que dice
+ * `TableCellData`. La tendencia positiva y la negativa son un tipo con `direction`.
+ */
+export type TableCellType = keyof TableCellData;
 
 /** A column: its title, and how its cells are painted, aligned and sorted. */
 export interface TableColumn<R = Record<string, unknown>> {

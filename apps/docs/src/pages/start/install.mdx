@@ -109,17 +109,24 @@ export function ThemePicker() {
 	);
 }`;
 
-Tres paquetes, todos en npm: `@jotis-me/tokens` (colores, tipografía, espaciado y fuentes), `@jotis-me/react` (los componentes y el icono de app) y `@jotis-me/assets` (logos, iconos de pago, cursores, trazos a mano y los ficheros de favicon y PWA de cada app, que solo instalas si los usas). Con instalar `@jotis-me/react` llega `@jotis-me/tokens`, y con él los iconos de línea de `@untitledui/icons`.
+Tres paquetes, todos en npm: `@jotis-me/tokens` (colores, tipografía, espaciado y fuentes), `@jotis-me/react` (los componentes y el icono de app) y `@jotis-me/assets` (logos, iconos de pago, cursores, trazos a mano y los ficheros de favicon y PWA de cada app, que solo instalas si los usas). Con instalar `@jotis-me/react` llega `@jotis-me/tokens`, y con él los iconos de línea de `@untitledui/icons`. Si los importas en tu código, añade también ese paquete.
 
 ## Next.js (App Router)
 
-<Code code={"bun add @jotis-me/react"} />
+<Code code={"bun add @jotis-me/react tailwindcss @tailwindcss/postcss"} language="sh" />
+
+Crea `postcss.config.mjs`:
+
+<Code code={`export default { plugins: { "@tailwindcss/postcss": {} } };`} language="js" />
+
+Si tu app ya tiene Tailwind v4, como las que crea `create-next-app` con él, eso ya está: solo falta `bun add @jotis-me/react`.
 
 En `app/globals.css`:
 
 <Code
 	code={`@import "tailwindcss";
 @import "@jotis-me/react/styles.css";`}
+	language="css"
 />
 
 Los componentes sin estado (`Badge`, `PageHeader`, `Alert`…) funcionan como Server Components. Los interactivos (`Modal`, `Tabs`, `DatePicker`…) ya llevan `"use client"`: impórtalos desde una página de servidor sin envolverlos.
@@ -128,31 +135,33 @@ Los componentes sin estado (`Badge`, `PageHeader`, `Alert`…) funcionan como Se
 
 **Las imágenes.** Los componentes con una foto (`BlogPostCard`, `Testimonial`, `TeamMemberCard`, `InlineCTA`…) reciben la de `next/image`, que llena su hueco. En `sizes` va lo que ocupa la tarjeta:
 
-<Code code={NEXT_IMAGE} />
+<Code code={NEXT_IMAGE} language="tsx" />
 
 ## Astro
 
 <Code
 	code={`bunx astro add react tailwind
 bun add @jotis-me/react`}
+	language="sh"
 />
 
-Con Astro 5.2 o posterior, el primer comando instala React y Tailwind, los añade a `astro.config` y crea `src/styles/global.css`. Impórtala en tu layout y añade la segunda línea:
+Con Astro 5.2 o posterior, el primer comando instala React (`@astrojs/react`, `react` y `react-dom`) y Tailwind (`tailwindcss` y `@tailwindcss/vite`), los añade a `astro.config` y crea `src/styles/global.css`. Impórtala en tu layout y añade la segunda línea:
 
 <Code
 	code={`@import "tailwindcss";
 @import "@jotis-me/react/styles.css";`}
+	language="css"
 />
 
 Sin directiva, un componente se pinta en el servidor y no envía JavaScript. Los interactivos necesitan una directiva `client:*` (`client:load`, `client:visible`…). Las props que son funciones (`onChange`, `render`) no pueden cruzar de una página `.astro` a una isla: envuelve el componente en un fichero `.tsx` y pásale ahí la función.
 
 **Los enlaces.** Astro usa enlaces `<a>`, los mismos que pinta Regula. Para adelantar la carga de la página al pasar por encima, en `astro.config.mjs`:
 
-<Code code={ASTRO_PREFETCH} />
+<Code code={ASTRO_PREFETCH} language="js" />
 
 **Las imágenes.** Las imágenes de `astro:assets` van en el `slot` de la prop y llenan su hueco:
 
-<Code code={ASTRO_IMAGE} />
+<Code code={ASTRO_IMAGE} language="astro" />
 
 ## Lo que pone tu app
 
@@ -162,23 +171,23 @@ Lo que depende de tu app va en su layout: el idioma, `ThemeScript` para el modo 
 
 En Next.js, `app/layout.tsx`:
 
-<Code code={NEXT_LAYOUT} />
+<Code code={NEXT_LAYOUT} language="tsx" />
 
 En Astro, `src/layouts/Layout.astro`:
 
-<Code code={ASTRO_LAYOUT} />
+<Code code={ASTRO_LAYOUT} language="astro" />
 
 ## Modo oscuro
 
 El tema lo pone la clase `dark-mode` en `<html>`. `@jotis-me/react/theme` la pone por ti: `ThemeScript` va en el `<head>` y aplica lo elegido antes de pintar, así que no hay parpadeo. Sin nada elegido, sigue al sistema.
 
-<Code code={THEME_HEAD} />
+<Code code={THEME_HEAD} language="tsx" />
 
 `suppressHydrationWarning` es de Next: avisa a React de que la clase de `<html>` cambia antes de que llegue. En Astro no hace falta.
 
 Para elegir, `useTheme` da lo elegido y cómo cambiarlo, y lo recuerda en ese navegador:
 
-<Code code={THEME_PICKER} />
+<Code code={THEME_PICKER} language="tsx" />
 
 Con una política de seguridad de contenido, pasa su `nonce` a `ThemeScript`. Si permites los scripts por su hash, `themeScript("mi-app-theme")` da el texto exacto.
 

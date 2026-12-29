@@ -41,6 +41,12 @@ Hoy la ficha sigue los tipos que aparecen escritos en las props, y a los de las 
 
 Se le añade una excepción, sin cambiar su identificador ni su nivel: «En una app hecha para un cliente (`COL-009`), la cabecera lleva el nombre o el logotipo del cliente».
 
+## La letra de un cliente
+
+Ya se puede sin tocar los paquetes: un `@theme inline` de la app, después de los `@import`, cambia `--font-body`, `--font-display` y `--font-mono`. En `:root` no funciona, porque el tema de Regula también es `inline` y las utilidades llevan el valor escrito. Falta decirlo y un test que lo sujete.
+
+Las familias de Regula son las de por defecto. `TYP-001` lleva la excepción, como `BRA-001`, y vale para las normas que nombran Geist o Bricolage. Cómo quede con otras letras es responsabilidad de quien las cambia.
+
 ## Riesgos
 
 - El calendario y las horas son lo más delicado: se prueban con teclado, a 320 px y en los tres navegadores.
