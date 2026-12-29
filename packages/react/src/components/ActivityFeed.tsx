@@ -131,7 +131,7 @@ export function ActivityFeed({
 		>
 			{items.map((it, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: lista cronológica fija; los autores se repiten
-				<li key={i} className="relative flex gap-3">
+				<li key={i} className="flex gap-3">
 					<div className="flex flex-col items-center gap-1">
 						<Avatar
 							size={size}
@@ -149,7 +149,7 @@ export function ActivityFeed({
 					</div>
 					<div
 						className={cx(
-							"flex min-w-0 flex-1 flex-col wrap-anywhere",
+							"relative flex min-w-0 flex-1 flex-col wrap-anywhere",
 							messages ? "gap-3" : "gap-0.5",
 							"pr-4",
 							joined && "pb-8",
@@ -199,12 +199,12 @@ export function ActivityFeed({
 							</>
 						)}
 						{it.content ? <div className="mt-2">{it.content}</div> : null}
+						{it.unread ? (
+							<span className="absolute top-1.5 right-0 size-2 rounded-full bg-fg-success-secondary">
+								<span className="sr-only">{labels?.unread ?? es.unread}</span>
+							</span>
+						) : null}
 					</div>
-					{it.unread ? (
-						<span className="absolute top-1 right-0 size-2 rounded-full bg-fg-success-secondary">
-							<span className="sr-only">{labels?.unread ?? es.unread}</span>
-						</span>
-					) : null}
 				</li>
 			))}
 		</ol>
