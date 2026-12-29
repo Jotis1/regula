@@ -17,6 +17,8 @@ import { useMessages } from "./RegulaMessages.js";
 export interface CalendarEvent {
 	/** El día del evento. En las vistas de semana y día, también su hora de inicio. */
 	date: Date;
+	/** Yours, to know which one was pressed in `onSelectEvent`. */
+	id?: string | number;
 	/** The text shown on the event. */
 	title: string;
 	/** Hora o importe a la derecha del título (vista de mes) o bajo él (semana y día). Por defecto, la hora de inicio. */
@@ -69,7 +71,10 @@ export interface CalendarViewProps {
 	 * @default 3
 	 */
 	maxEvents?: number;
-	/** Al pulsar un día (con ratón, o con teclado sobre su número). */
+	/**
+	 * Al pulsar un día (con ratón, o con teclado sobre su número). En el mes en estrecho no se llama: tocar un día enseña
+	 * debajo su lista de eventos.
+	 */
 	onSelectDate?: (date: Date) => void;
 	/** Vista (controlada). Con ella, `defaultView` o `onViewChange` aparece el selector de vista. */
 	view?: CalendarViewMode;
@@ -80,7 +85,7 @@ export interface CalendarViewProps {
 	defaultView?: CalendarViewMode;
 	/** Called with the new view when the user switches between day, week and month. */
 	onViewChange?: (view: CalendarViewMode) => void;
-	/** Al pulsar un evento de las vistas de semana y día o de la lista de un día: con él, cada evento es un botón. */
+	/** Al pulsar un evento, en cualquier vista o en la lista de un día: con él, cada evento es un botón. */
 	onSelectEvent?: (event: CalendarEvent) => void;
 	/**
 	 * Hora a la que empieza el desplazamiento de las vistas de semana y día.
@@ -95,6 +100,11 @@ export interface CalendarViewProps {
 	hours?: [number, number];
 	/** Panel a la derecha de la vista de día (el mini calendario o el detalle del evento del Figma). */
 	aside?: ReactNode;
+	/**
+	 * Level of the heading of the title. It does not change how it looks.
+	 * @default 3
+	 */
+	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Text under the heading, such as the number of events. */
 	subtitle?: ReactNode;
 	/** Acciones a la derecha de la cabecera, como "Nuevo evento". */
@@ -480,12 +490,15 @@ export function CalendarView({
 	startHour = 8,
 	hours = [0, 24],
 	aside,
+	headingLevel = 3,
 	subtitle,
 	actions,
 	labels,
 	className,
 }: CalendarViewProps) {
 	const m = useMessages();
+	const Heading = `h${headingLevel}` as "h3";
+	const DayHeading = `h${Math.min(headingLevel + 1, 6)}` as "h4";
 	const t = { ...m, ...labels };
 	const now = todayProp ?? new Date();
 	const today = day0(now);
@@ -562,17 +575,17 @@ export function CalendarView({
 				{/* On a phone the title takes what is left at the side of the date, and the buttons go below */}
 				<div className="flex-1 @max-md:basis-[calc(100%-5rem)]">
 					{view === "month" ? (
-						<h3 className="m-0 text-lg font-semibold text-primary" aria-live="polite">
+						<Heading className="m-0 text-lg font-semibold text-primary" aria-live="polite">
 							{title}
-						</h3>
+						</Heading>
 					) : (
 						<div className="flex items-center gap-2 @max-md:flex-wrap">
-							<h3
+							<Heading
 								className="m-0 whitespace-nowrap @max-md:whitespace-normal text-lg font-semibold text-primary"
 								aria-live="polite"
 							>
 								{title}
-							</h3>
+							</Heading>
 							<Badge size="sm" type="badge" color="gray">
 								{t.weekNumber(isoWeek(shown))}
 							</Badge>
@@ -672,10 +685,7 @@ export function CalendarView({
 													type="button"
 													aria-label={`${label}, ${list.length ? t.eventCount(list.length) : t.noEvents}`}
 													aria-pressed={same(c, day)}
-													onClick={() => {
-														setPicked(c);
-														onSelectDate?.(c);
-													}}
+													onClick={() => setPicked(c)}
 													className="hidden size-full cursor-pointer flex-col items-center gap-1 rounded-md border-0 bg-transparent px-0 pt-1.5 pb-1 font-body focus-visible:shadow-focus-ring focus-visible:outline-none @max-xl:flex"
 												>
 													<span
@@ -717,24 +727,33 @@ export function CalendarView({
 															<span className="sr-only">{label}</span>
 														</span>
 													)}
-													{list.slice(0, maxEvents).map((e, k) => (
-														<div
-															// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
-															key={k}
-															title={e.title}
-															className={cx(
-																"flex min-w-0 justify-between gap-1 rounded-md px-2 py-1 text-xs font-semibold inset-ring",
-																COLOR[e.color ?? "gray"].badge,
-															)}
-														>
-															<span className="truncate">{e.title}</span>
-															{e.time ? (
-																<span className="flex-none font-normal tabular-nums">
-																	{e.time}
-																</span>
-															) : null}
-														</div>
-													))}
+													{list.slice(0, maxEvents).map((e, k) => {
+														const Chip = onSelectEvent ? "button" : "div";
+														return (
+															<Chip
+																// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
+																key={k}
+																type={onSelectEvent && "button"}
+																onClick={
+																	onSelectEvent && (() => onSelectEvent(e))
+																}
+																title={e.title}
+																className={cx(
+																	"flex min-w-0 justify-between gap-1 rounded-md px-2 py-1 text-xs font-semibold inset-ring",
+																	COLOR[e.color ?? "gray"].badge,
+																	onSelectEvent &&
+																		"cursor-pointer border-0 text-left font-body hover:brightness-95 focus-visible:shadow-focus-ring focus-visible:outline-none dark:hover:brightness-125",
+																)}
+															>
+																<span className="truncate">{e.title}</span>
+																{e.time ? (
+																	<span className="flex-none font-normal tabular-nums">
+																		{e.time}
+																	</span>
+																) : null}
+															</Chip>
+														);
+													})}
 													{list.length > maxEvents ? (
 														<MoreEvents
 															t={t}
@@ -756,9 +775,9 @@ export function CalendarView({
 						aria-live="polite"
 						className="hidden border-t border-secondary px-6 pt-4 pb-5 @max-xl:block"
 					>
-						<h4 className="m-0 mb-2 text-sm font-semibold text-primary">
+						<DayHeading className="m-0 mb-2 text-sm font-semibold text-primary">
 							{capital(longDate(day, t.locale))}
-						</h4>
+						</DayHeading>
 						<DayList t={t} events={eventsOf(day)} onSelect={onSelectEvent} />
 					</div>
 				</>

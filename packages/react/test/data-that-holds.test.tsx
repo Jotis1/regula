@@ -250,7 +250,7 @@ describe("CalendarView", () => {
 		expect(day.getAttribute("aria-pressed")).toBe("true");
 		// With no time of its own, it shows none
 		expect(names(below())).toEqual([" Festivo"]);
-		expect(onSelectDate).toHaveBeenCalledTimes(1);
+		expect(onSelectDate).not.toHaveBeenCalled();
 		await userEvent.click(screen.getByRole("button", { name: "viernes, 25 de diciembre, Sin eventos" }));
 		expect(within(below()).getByText("Sin eventos")).toBeTruthy();
 		await userEvent.click(screen.getByRole("button", { name: "Mes siguiente" }));
