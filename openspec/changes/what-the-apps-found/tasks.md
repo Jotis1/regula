@@ -28,3 +28,4 @@
 - [x] 5.0 Repetir las tres apps desde cero, leyendo las guías, con esta versión sin publicar
 - [x] 5.1 Capturas nuevas vistas una a una, changeset y archivo de `calmer-ci`
 - [x] 5.2 Corregir lo que encontró la segunda vuelta: `Table`, `SidebarNav`, `CommandMenu`, `TreeView`, `DatePicker` y las recetas
+- [x] 5.3 Lo que quedaba suelto en los informes: `ChatBox` en pausa, `ProgressBar` a cero, burbuja de `marker`, `SectionHeader`, `AppIcon`

@@ -169,3 +169,24 @@ Los nombres que `TreeView` da a sus controles SHALL ir en el idioma de `RegulaMe
 #### Scenario: Navegador en inglés
 - **WHEN** el navegador está en inglés y Regula en español
 - **THEN** el botón de una carpeta abierta se llama «Contraer»
+
+### Requirement: El chat se para mientras se elige
+Con `onSelect`, `ChatBox` SHALL dejar de mover sus mensajes con el ratón encima o con el foco del teclado dentro, y SHALL decir que está en pausa si hay otros nuevos. Un mensaje borrado SHALL irse al momento. Sin `onSelect`, SHALL seguir sin necesitar JavaScript.
+
+#### Scenario: Llega un mensaje antes del clic
+- **WHEN** el ratón está sobre un mensaje y llegan tres
+- **THEN** el mensaje sigue en su sitio, se lee «Chat en pausa», y al salir el ratón aparecen los tres
+
+### Requirement: Barra vacía con cero
+`ProgressBar` SHALL no pintar relleno con `value={0}`. Por encima de 0, SHALL pintar al menos un 3 %.
+
+#### Scenario: Nada gastado
+- **WHEN** `value` es 0
+- **THEN** la barra está vacía
+
+### Requirement: El marcador no se sale de la gráfica
+La burbuja de `marker` SHALL ir bajo su punto cuando no quepa por encima dentro de la gráfica.
+
+#### Scenario: Marcador en el pico
+- **WHEN** `marker` señala el valor más alto de un `LineChart`
+- **THEN** su burbuja no tapa lo que hay sobre la gráfica
