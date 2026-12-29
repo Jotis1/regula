@@ -118,7 +118,7 @@ export function FilterMenu({
 				<Dialog
 					aria-label={t.filters}
 					data-filters=""
-					className="flex flex-col rounded-lg bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none"
+					className="flex max-h-[inherit] flex-col overflow-y-auto rounded-lg bg-primary font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none"
 				>
 					{draft.length ? (
 						<>
