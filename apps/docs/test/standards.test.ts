@@ -97,7 +97,10 @@ describe("colección de normas", () => {
 			change?.(copy);
 			return problemsOf(copy, ctx).join("\n");
 		};
-		const { prefix, rules } = clone()[0]?.data as unknown as { prefix: string; rules: { id: string }[] };
+		const { prefix, rules } = (clone()[0] as Mutable[number]).data as unknown as {
+			prefix: string;
+			rules: { id: string }[];
+		};
 		const [first, second] = rules.map((r) => r.id);
 		const gone = { id: `${prefix}-999`, replacedBy: first, version: "1.2.3" };
 		expect(problems([gone])).toBe("");
