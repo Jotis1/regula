@@ -72,7 +72,8 @@ test.describe("ChatBox", () => {
 			});
 			expect(first).toBeLessThan(last as number);
 		}
-		const name = log.locator("bdi", { hasText: "unapalabralarguisima" });
+		// The cut is on the box that holds the name and its colon
+		const name = log.locator("bdi", { hasText: "unapalabralarguisima" }).locator("..");
 		expect(await name.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
 		const badge = await log.getByRole("img", { name: "Moderador" }).boundingBox();
 		const box = await name.boundingBox();
