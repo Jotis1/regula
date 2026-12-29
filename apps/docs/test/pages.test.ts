@@ -101,7 +101,8 @@ describe("páginas construidas", () => {
 					metaOf(html, "og:description") === metaOf(html, "description") &&
 					metaOf(html, "og:url") === `${SITE}${path}` &&
 					!!metaOf(html, "og:image")?.startsWith(`${SITE}/`) &&
-					!!metaOf(html, "twitter:card"),
+					!!metaOf(html, "twitter:card") &&
+					!!metaOf(html, "twitter:image:alt"),
 			),
 		).toEqual([]);
 	});

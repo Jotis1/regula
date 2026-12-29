@@ -1,6 +1,7 @@
 // Decides whether a CI run has to check code (INT-002): the heavy jobs are skipped only when every changed file is
 // in SKIP_PATHS, paths no check reads. Anything else, an empty diff or a failing `git diff` means "check everything":
 // the safe side is to run, and a path joins the list only through a PR with its test.
+// On main it also skips them when the merged PR was tested in green with these same files.
 // It also says whether the dependencies change (the audit), whether Firefox and WebKit run whole, and whether there are
 // browser tests to repeat. The same rule for the three: in doubt, everything.
 // Usage: bun run scripts/ci-changes.ts <base> <head>   (writes the outputs to $GITHUB_OUTPUT, or prints them)
@@ -91,13 +92,40 @@ export function changedFiles(base: string, head: string, cwd?: string): string[]
 		.filter(Boolean);
 }
 
+/**
+ * The head of the PR that `commit` merges, if the merge left exactly the files of that head; `null` if main had moved on,
+ * if it is not a merge or if git fails.
+ */
+export function mergedAsTested(commit: string, cwd?: string): string | null {
+	const git = Bun.spawnSync(["git", "rev-parse", `${commit}^2`, `${commit}^{tree}`, `${commit}^2^{tree}`], {
+		cwd,
+	});
+	const [head, merged, tested] = git.stdout.toString().trim().split("\n");
+	return git.exitCode === 0 && head && merged && merged === tested ? head : null;
+}
+
+/** Whether the required check of a commit passed: every run of it, and at least one. */
+export const passed = (conclusions: readonly (string | null)[]) =>
+	conclusions.length > 0 && conclusions.every((c) => c === "success");
+
+/** The results of the check «CI» of a commit, as GitHub gives them; none if it cannot be asked. */
+function gateOf(commit: string): (string | null)[] {
+	const path = `repos/{owner}/{repo}/commits/${commit}/check-runs?check_name=CI&filter=latest`;
+	const jq = '[.check_runs[] | select(.app.slug == "github-actions") | .conclusion]';
+	const gh = Bun.spawnSync(["gh", "api", path, "--jq", jq]);
+	return gh.exitCode === 0 ? (JSON.parse(gh.stdout.toString()) as (string | null)[]) : [];
+}
+
 if (import.meta.main) {
 	const [base = "", head = "HEAD"] = process.argv.slice(2);
 	const files = changedFiles(base, head);
-	const code = needsCode(files);
+	const tested = base ? null : mergedAsTested(head);
+	const repeated = tested !== null && passed(gateOf(tested));
+	const code = needsCode(files) && !repeated;
+	if (repeated) console.log(`The PR already passed the CI with these same files (${tested}).`);
 	console.log(
 		files === null
-			? "Could not compare the commits: checking everything."
+			? "No comparison with a base: everything counts as changed."
 			: `${files.length} changed file(s); ${code ? "some" : "none"} outside ${SKIP_PATHS.join(", ")}.`,
 	);
 	const line = `code=${code}\naudit=${needsAudit(files)}\nbrowsers=${needsAllBrowsers(files) ? "all" : "site"}\nspecs=${changedSpecs(files).length > 0}\n`;

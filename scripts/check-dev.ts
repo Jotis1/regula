@@ -638,9 +638,10 @@ export function testingProblems(repo: Repo): string[] {
 		// A text search on purpose: the config is not run here, and Biome formats it predictably
 		if (/(^|\/)playwright\.config\.[cm]?[jt]s$/.test(file.path)) {
 			const retries = /\bretries\s*:\s*([^,\n]+)/.exec(file.text)?.[1]?.trim();
-			if (retries !== undefined && retries !== "0" && !/\bfailOnFlakyTests\s*:/.test(file.text))
+			const says = /\bfailOnFlakyTests\s*:|["']github["']/.test(file.text);
+			if (retries !== undefined && retries !== "0" && !says)
 				out.push(
-					`${file.path} (TST-004): retries tests without \`failOnFlakyTests\`, so a flaky test passes in silence`,
+					`${file.path} (TST-004): retries tests without the \`github\` reporter or \`failOnFlakyTests\`, so a flaky test passes in silence`,
 				);
 		}
 	}

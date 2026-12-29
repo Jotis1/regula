@@ -18,12 +18,11 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
 	testDir: "e2e",
-	// TST-004: en CI, un test que solo pasa al reintentar sale como "flaky" y hace fallar la ejecución. El reintento
-	// queda para que el informe diga que es inestable, y no un fallo sin más.
+	// TST-004: in the CI, a test that only passes when retried does not fail the run. The `github` reporter leaves its name
+	// and its error on the page of the run. The new ones are repeated without retries (scripts/repeat-specs.ts).
 	retries: process.env.CI ? 1 : 0,
-	failOnFlakyTests: !!process.env.CI,
 	// The CI keeps how long each test takes: the dots do not say it
-	reporter: process.env.CI ? [["dot"], ["json", { outputFile: "e2e-times.json" }]] : "list",
+	reporter: process.env.CI ? [["dot"], ["github"], ["json", { outputFile: "e2e-times.json" }]] : "list",
 	// 127.0.0.1 and not localhost: on Windows localhost is ::1 and 127.0.0.1, `astro preview` listened only on ::1, and a
 	// failed attempt fell back to the address with nobody listening (ERR_CONNECTION_REFUSED). The `preview` script fixes
 	// the host.

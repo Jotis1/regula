@@ -51,8 +51,8 @@ function compose() {
 				310,
 				card("chart", "height:100%;display:flex;flex-direction:column;justify-content:center"),
 			),
-			column(252, card("icons"), card("button")),
-			column(240, card("number"), card("keys")),
+			column(256, card("icons"), card("button")),
+			column(240, card("number"), card("input")),
 		),
 	);
 	picture.dataset.picture = "";

@@ -840,13 +840,15 @@ describe("check-dev", () => {
 			expect(testingProblems(withSource("apps/site/src/lib/wait.ts", text))).toEqual([]);
 		});
 
-		it("rejects a Playwright config that retries without failOnFlakyTests (TST-004)", () => {
+		it("rejects a Playwright config that retries and does not say which tests are flaky (TST-004)", () => {
 			const retries = "export default defineConfig({\n\tretries: process.env.CI ? 1 : 0,\n});\n";
 			expect(rules(testingProblems(withSource("apps/site/playwright.config.ts", retries)))).toEqual([
 				"TST-004",
 			]);
 			const strict = retries.replace("0,\n", "0,\n\tfailOnFlakyTests: !!process.env.CI,\n");
 			expect(testingProblems(withSource("apps/site/playwright.config.ts", strict))).toEqual([]);
+			const says = retries.replace("0,\n", '0,\n\treporter: [["dot"], ["github"]],\n');
+			expect(testingProblems(withSource("apps/site/playwright.config.ts", says))).toEqual([]);
 			const none = "export default defineConfig({\n\tretries: 0,\n});\n";
 			expect(testingProblems(withSource("apps/site/playwright.config.ts", none))).toEqual([]);
 		});

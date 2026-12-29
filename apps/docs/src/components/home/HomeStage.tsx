@@ -1,5 +1,5 @@
-// The home hero on a wide screen (option A of the canvas «Regula: opciones de portada»): real components around the
-// headline, out of focus, and a sample pointer that goes from one to the next and uses it. The card in use comes
+// The home hero on a wide screen: real components in one row above the headline and two below, like the picture of the
+// README, out of focus, and a sample pointer that goes from one to the next and uses it. The card in use comes
 // into focus, and so do the one that changes because of it and the one under the visitor's mouse. Allowed by STA-007 where the product is presented: the
 // cards do not travel, a button stops it, nothing plays with Reduce Motion, and the whole stage is out of the tab order
 // and of the accessibility tree.
@@ -24,30 +24,38 @@ import { useDemo } from "./use-demo";
 
 const noop = () => {};
 
-type TileId = StepId | ResultId | "icons" | "keys";
+type TileId = StepId | ResultId | "icons";
 
-// Where each card sits, in rem from the centre of the stage: the places of a composition, not spacing between
-// elements. Nothing goes past 40rem to the sides, so it fits from `xl`. Without `w`, the card is as wide as its content.
-const PLACES: Record<TileId, { x: number; y: number; w?: number }> = {
-	toggle: { x: -39.5, y: -20, w: 17.5 },
-	tabs: { x: -19, y: -21.5, w: 23 },
-	alert: { x: 6.5, y: -21, w: 16 },
-	check: { x: 25.5, y: -19.5, w: 14 },
-	input: { x: -39.5, y: -4, w: 15 },
-	badge: { x: -38.5, y: 4.5, w: 13 },
-	button: { x: 23.25, y: -3.5 },
-	keys: { x: 26, y: 4.5, w: 12.5 },
-	slider: { x: -39, y: 14.5, w: 18 },
-	chart: { x: -18.5, y: 15, w: 17.5 },
-	icons: { x: 3, y: 17, w: 17 },
-	number: { x: 23, y: 15, w: 14 },
-};
+// The rows are 79rem wide, so they fit from `xl`. The alert is as wide as its content.
+const ROW = "absolute left-1/2 flex w-316 -translate-x-1/2 justify-between";
+const ABOVE: readonly [id: TileId, width: string][] = [
+	["toggle", "w-70"],
+	["tabs", "w-90"],
+	["alert", ""],
+	["check", "w-55"],
+];
+// Four columns that make the two rows below; the chart takes both.
+const BELOW: readonly { width: string; tiles: readonly TileId[] }[] = [
+	{ width: "w-70", tiles: ["slider", "badge"] },
+	{ width: "w-78", tiles: ["chart"] },
+	// As wide as its buttons, which keep their width while saving
+	{ width: "w-max", tiles: ["icons", "button"] },
+	{ width: "w-60", tiles: ["number", "input"] },
+];
 
 const ICONS = [HomeLine, Calendar, Bell01, Heart, Settings01];
 
 const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 	input: (s) => (
-		<Input size="sm" aria-label="Buscar" icon={SearchLg} value={s.typed} onChange={noop} readOnly />
+		<Input
+			size="sm"
+			aria-label="Buscar"
+			icon={SearchLg}
+			trailing={<Kbd variant="field">Ctrl K</Kbd>}
+			value={s.typed}
+			onChange={noop}
+			readOnly
+		/>
 	),
 	tabs: (s) => <Tabs aria-label="Vista" size="sm" items={TABS} value={s.tab} onChange={noop} />,
 	button: (s) => (
@@ -72,12 +80,6 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 	// A new key mounts the alert again, which is what plays its entrance (CMP-012)
 	// The stream piece brings its own dark box (CMP-010): no card around it.
 	alert: (s) => <StreamAlert key={s.follower} type="follow" user={FOLLOWERS[s.follower] ?? "Ada"} />,
-	keys: () => (
-		<div className="flex items-center justify-between gap-3">
-			<span className="text-sm font-medium text-secondary">Buscar</span>
-			<Kbd variant="field">Ctrl K</Kbd>
-		</div>
-	),
 	icons: () => (
 		<div className="flex items-center justify-between">
 			{ICONS.map((Icon, i) => (
@@ -88,8 +90,6 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 	),
 };
 
-// The cards rest at half the smallest blur of the scale: the whole of it hides what each component is
-const ORDER = Object.keys(PLACES) as TileId[];
 const paint = (id: TileId, s: DemoState) => OWN[id]?.(s) ?? TILES[id as StepId]?.(s);
 
 /** What the pointer aims at inside a card: the control that is about to change. */
@@ -135,29 +135,34 @@ export function HomeStage() {
 	}, []);
 	const [paused, setPaused] = useState(false);
 	const { state, active } = useDemo(STEPS, root, paused, place);
+	// The cards rest at half the smallest blur of the scale: the whole of it hides what each component is.
+	// The hover lives on this box and `inert` on its child: an inert element is skipped by the mouse too.
+	const card = (id: TileId, className: string) => (
+		<div
+			key={id}
+			data-tile={id}
+			data-active={active && (active === id || state.result === id) ? "" : undefined}
+			className={`${id === "alert" ? "" : CARD} ${className} opacity-50 blur-[calc(var(--blur-sm)/2)] transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
+		>
+			<div inert>{paint(id, state)}</div>
+		</div>
+	);
 
 	return (
 		<>
 			<div ref={root} aria-hidden="true" className="absolute inset-0" data-home-stage>
-				{ORDER.map((id) => {
-					const { x, y, w } = PLACES[id];
-					return (
-						// The hover lives on this box and `inert` on its child: an inert element is skipped by the mouse too
-						<div
-							key={id}
-							data-tile={id}
-							data-active={active && (active === id || state.result === id) ? "" : undefined}
-							className={`absolute ${id === "alert" ? "" : CARD} opacity-50 blur-[calc(var(--blur-sm)/2)] transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
-							style={{
-								left: `calc(50% + ${x}rem)`,
-								top: `calc(50% + ${y}rem)`,
-								width: w ? `${w}rem` : "max-content",
-							}}
-						>
-							<div inert>{paint(id, state)}</div>
+				<div className={`${ROW} top-8 items-center`}>
+					{ABOVE.map(([id, width]) => card(id, width))}
+				</div>
+				<div className={`${ROW} bottom-8`}>
+					{BELOW.map(({ width, tiles }) => (
+						<div key={tiles[0]} className={`flex flex-col justify-between gap-5 ${width}`}>
+							{tiles.map((id) =>
+								card(id, tiles.length === 1 ? "flex grow flex-col justify-center" : ""),
+							)}
 						</div>
-					);
-				})}
+					))}
+				</div>
 				<span
 					data-pointer
 					className={`pointer-events-none absolute top-0 left-0 z-10 flex text-primary ease-in-out ${pointer.dragging ? "" : "transition-[translate,opacity] duration-700"} ${active ? "opacity-100" : "opacity-0"}`}
@@ -167,7 +172,8 @@ export function HomeStage() {
 					<CursorMacosDefault size={24} className="-mt-1.75 -ml-2" />
 				</span>
 			</div>
-			<div className="absolute right-6 bottom-6 z-10 motion-reduce:hidden">
+			{/* In the free side of the headline, above the last column: no card is under it at any width */}
+			<div className="absolute right-6 bottom-66 z-10 motion-reduce:hidden">
 				<ButtonUtility
 					icon={paused ? PlayCircle : PauseCircle}
 					label={paused ? "Seguir la muestra" : "Pausar la muestra"}

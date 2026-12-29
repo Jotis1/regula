@@ -1262,8 +1262,8 @@ La guía SHALL fijar, con nivel DEBERÍA:
 - que dos zonas se separan con una sola cosa, y en este orden: espacio, fondo o borde (`LAY-008`).
 
 #### Scenario: Caja con 4 px de padding
-- **WHEN** una caja con 4 px de padding envuelve botones con 8 px de radio
-- **THEN** `LAY-006` pide 12 px de radio en la caja
+- **WHEN** una caja con 4 px de padding envuelve botones con 10 px de radio
+- **THEN** `LAY-006` pide 14 px de radio en la caja
 
 #### Scenario: Tarjeta con mucho padding
 - **WHEN** una tarjeta con 24 px de padding lleva dentro un botón
@@ -1284,8 +1284,8 @@ La guía SHALL fijar, con nivel DEBERÍA:
 Cada norma de acabado SHALL llevar un ejemplo visual bien y otro mal. Si choca con una norma de nivel DEBE, SHALL ganar la de nivel DEBE.
 
 #### Scenario: Caja de pestañas
-- **WHEN** `LAY-006` pide 10 px, que no está en la escala de radios
-- **THEN** se usa 8 px, el menor de los dos más cercanos
+- **WHEN** `LAY-006` pide 12 px, que no está en la escala de radios
+- **THEN** se usa 10 px, el menor de los dos más cercanos
 
 ### Requirement: Norma del tamaño de los controles
 La guía SHALL decir qué tamaño de control va en cada sitio (`CMP-015`): `md` por defecto, `sm` donde hay poco sitio o muchos controles, y `lg` cuando la pantalla pide una sola cosa. Los controles de una misma fila SHALL medir lo mismo.
@@ -1343,11 +1343,11 @@ La guía SHALL incluir `CMP-016`, con nivel DEBERÍA: un campo da a elegir cuand
 
 ### Requirement: Una animación llega a su sitio sin saltos
 El área de estados SHALL fijar, con nivel DEBERÍA y para todos los proyectos, una norma `STA-006` que diga cómo se anima algo:
-- se mueve lo que cambia, con 260 ms y frenada al final como referencia;
+- se mueve lo que cambia, con 260 ms y frenada al final;
 - una acción nueva a medias sigue desde donde está;
-- lo que se va se quita al acabar su transición, no con un temporizador;
+- lo que se va se quita al acabar su transición, sin temporizador;
 - en lo que se pliega, el relleno va dentro;
-- lo que sigue al puntero no se anima.
+- lo que sigue al puntero libre no se anima; lo que salta de un dato a otro puede deslizarse en 160 ms como mucho, si el valor cambia al momento.
 
 #### Scenario: Panel que se quita con un temporizador
 - **WHEN** una app quita un panel con un `setTimeout` de la misma duración que su salida
@@ -1356,6 +1356,14 @@ El área de estados SHALL fijar, con nivel DEBERÍA y para todos los proyectos, 
 #### Scenario: Interrumpir a medias
 - **WHEN** alguien cierra una sección mientras se está abriendo
 - **THEN** cumple `STA-006` si se cierra desde el alto que tenía en ese momento
+
+#### Scenario: Burbuja de una gráfica
+- **WHEN** el puntero pasa de una barra a otra y la burbuja se desliza en 160 ms, con el valor nuevo desde el principio
+- **THEN** cumple `STA-006`
+
+#### Scenario: Algo que se arrastra con retraso
+- **WHEN** una tarjeta que se arrastra llega a su sitio un momento después que el puntero
+- **THEN** incumple `STA-006`
 
 ### Requirement: Una animación se mide fotograma a fotograma
 El área de tests SHALL fijar, con nivel DEBERÍA y para todos los proyectos, una norma `TST-007`: una animación propia se comprueba midiendo cada fotograma, con ratón, con toque e interrumpida a medias. Una captura del final SHALL NOT bastar.
@@ -1395,3 +1403,146 @@ El área de tests SHALL fijar, con nivel DEBERÍA y para todos los proyectos, un
 #### Scenario: Test que lee otro paquete
 - **WHEN** un test lee un archivo de otro paquete que no está en sus `inputs`, y ese archivo cambia
 - **THEN** la caché puede dar por bueno un resultado viejo, y se incumple `INT-004`
+
+### Requirement: El texto largo va en prose
+El área de tipografía SHALL fijar, con nivel DEBERÍA, una norma `TYP-007`: un texto largo que no se monta con componentes, como un Markdown o una entrada de blog, va en `prose`, sin estilos propios para sus etiquetas.
+
+#### Scenario: Copia de los estilos
+- **WHEN** una app escribe su propio CSS para los títulos y las listas de un Markdown
+- **THEN** incumple `TYP-007`
+
+### Requirement: Área de agentes: preguntar ante la duda
+El área de agentes SHALL fijar, con nivel DEBE, una norma `AGT-015`: el agente comprueba lo que puede mirar por su cuenta y, si la duda sigue y cambia el resultado, pregunta y no lo da por hecho. Los detalles pequeños los decide y los cuenta al terminar, en una lista aparte. Se verifica en la revisión.
+
+#### Scenario: Una duda que cambia el resultado
+- **WHEN** un agente no sabe si un botón tiene que borrar o archivar
+- **THEN** la norma le pide preguntar antes de escribir esa parte
+
+#### Scenario: Nadie contesta
+- **WHEN** la persona responde a otra cosa y deja la duda sin contestar
+- **THEN** la duda sigue abierta: no cuenta como un sí
+
+#### Scenario: Un detalle pequeño
+- **WHEN** un agente elige entre dos iconos que sirven igual
+- **THEN** lo decide, y lo cuenta en la lista de lo que ha decidido por su cuenta
+
+### Requirement: Norma sobre la base de una app
+Las normas SHALL incluir `STK-008`, obligatoria para las apps: importar los estilos de Regula en la hoja principal, `ThemeScript` en el `<head>`, `lang` en `<html>` y `SkipLink` al principio del `<body>`. SHALL decir qué viene ya en el paquete y no se repite.
+
+#### Scenario: Un agente monta una app
+- **WHEN** un agente pide `STK-008` al MCP
+- **THEN** recibe la lista de lo que pone la app, con un ejemplo de layout, y lo que no tiene que poner
+
+### Requirement: Un texto que no cabe
+El área de tipografía SHALL fijar, con nivel DEBERÍA y para todos los proyectos, una norma `TYP-008` con un orden:
+- el texto pasa a otra línea si el diseño lo permite;
+- una palabra que no cabe sola se parte con guion;
+- donde solo hay una línea, se corta con «…», nunca en seco;
+- donde hace falta leerlo entero para decidir algo, no se corta.
+
+Cifras, correos, enlaces y código SHALL NOT llevar guion.
+
+#### Scenario: Palabra más ancha que su hueco
+- **WHEN** «Suscripciones» no cabe en su columna y hay sitio para dos líneas
+- **THEN** cumple `TYP-008` si se lee «Suscrip-» y debajo «ciones»
+
+#### Scenario: Celda de una línea
+- **WHEN** un nombre no cabe en una celda de tabla y se corta con «…»
+- **THEN** cumple `TYP-008`
+
+#### Scenario: Confirmar un borrado
+- **WHEN** un diálogo pregunta si borrar algo y corta su nombre con «…»
+- **THEN** incumple `TYP-008`
+
+#### Scenario: Importe partido
+- **WHEN** «1.234.567 €» se parte en dos líneas con un guion
+- **THEN** incumple `TYP-008`
+
+### Requirement: Norma de capturas en las maquetas
+La norma `BKG-003` SHALL pedir componentes reales dentro de `BrowserFrame`. SHALL admitir una captura en `ScreenMockup`, `LaptopMockup` y `PhoneMockup` si sigue el tema de la página y tiene al menos el doble de píxeles que su hueco. Las fichas de las cuatro MUST NOT contradecirla.
+
+#### Scenario: Portada de una app
+- **WHEN** una portada enseña la app en un `PhoneMockup` con una captura para cada tema
+- **THEN** cumple la norma
+
+#### Scenario: Captura en el navegador
+- **WHEN** un `BrowserFrame` lleva dentro una captura de la interfaz
+- **THEN** incumple la norma
+
+### Requirement: La cabecera de la web de un cliente
+`BRA-001` SHALL llevar una excepción para las apps hechas para un cliente: su cabecera lleva el nombre o el logotipo del cliente, y no «jotis.me».
+
+#### Scenario: La web de un restaurante
+- **WHEN** un agente consulta `BRA-001` para la web de un cliente
+- **THEN** la norma le dice que ponga el nombre del cliente
+
+### Requirement: La letra de la web de un cliente
+`TYP-001` SHALL llevar una excepción para las apps hechas para un cliente: pueden cambiar las familias de titulares, cuerpo y código por las suyas, cada una con su papel. La guía de tipografía SHALL explicar cómo, con el código para Next.js y para Astro.
+
+#### Scenario: Un cliente con letra propia
+- **WHEN** un agente consulta `TYP-001` para la web de un cliente
+- **THEN** la norma le dice que puede cambiar las tres familias y dónde está la guía que lo explica
+
+### Requirement: Área de composición
+La guía SHALL tener el área «Composición», con el prefijo `CPS` y diez normas sobre qué manda en una pantalla, en qué orden se lee y qué sobra. Cada norma SHALL decir cuándo se aplica, qué se hace, por qué y cómo se comprueba mirando la pantalla. Su título y su enunciado no SHALL nombrar un componente ni un caso concreto.
+
+#### Scenario: Leer una norma
+- **WHEN** alguien abre una norma de «Composición»
+- **THEN** ve la receta, su porqué y dos dibujos, uno de sí y otro de no
+
+#### Scenario: Aplicarla a un caso nuevo
+- **WHEN** un agente compone una pantalla que no sale en ningún ejemplo
+- **THEN** la norma le dice qué decidir, sin nombrarle un componente
+
+### Requirement: Un valor no manda por ser un valor
+`COL-004` SHALL aclarar que, en un bloque con varios valores, el texto principal es del que manda y del nombre, y que lo demás baja al nivel de su papel.
+
+#### Scenario: Un nombre y su cifra
+- **WHEN** un agente lee `COL-004` para una fila con nombre, cifra y descripción
+- **THEN** la norma le remite a la de repartir papeles de «Composición»
+
+### Requirement: Una norma retirada dice cuál la sustituye
+Cada norma que se retire SHALL quedar en una lista con su identificador, el de la norma que recoge lo que decía y la versión en que se retiró. Un test SHALL comprobar que la norma que sustituye existe y que el identificador retirado no se usa en otra.
+
+#### Scenario: Un enlace antiguo
+- **WHEN** alguien abre en la web el ancla de una norma retirada
+- **THEN** llega a la norma que la sustituye
+
+### Requirement: Las normas no se contradicen con el sistema
+Una norma de diseño SHALL describir lo que hacen los componentes publicados. Si un componente no la cumple, SHALL cambiarse el componente, cambiarse la norma o declararse la excepción con su motivo.
+
+#### Scenario: El borde de lo elegido
+- **WHEN** un agente lee `COL-005` para marcar una opción elegida
+- **THEN** la norma le dice que use el borde de marca, como `RadioGroup`
+
+### Requirement: El título dice qué hacer
+El título de una norma SHALL entenderse sin leer su enunciado. En las de seguridad por categoría, el código de la categoría SHALL ir al final.
+
+#### Scenario: Leer solo el índice
+- **WHEN** un agente recibe el índice de normas del MCP
+- **THEN** sabe por cada título qué pide la norma
+
+### Requirement: Un fallo general se prueba en todos los componentes
+`TST-001` SHALL decir que, cuando un fallo puede pasar en otro componente, su test va en la comprobación que los recorre todos, y que lo que se añade es el caso que lo provoca. Un test propio SHALL quedar para el comportamiento que solo tiene ese componente.
+
+#### Scenario: Un texto se sale en un componente
+- **WHEN** alguien arregla un texto que se sale de su caja
+- **THEN** añade el caso a los datos comunes y la batería lo comprueba en todos
+
+### Requirement: Batería de componentes
+El CI SHALL recorrer todos los componentes con ficha y fallar si algo se sale de su caja, se pisa, se deforma o salta de sitio, si un panel no cabe en una ventana baja o si el foco se pierde al cerrar. Un componente nuevo SHALL entrar sin escribir nada. Cada excepción SHALL llevar su motivo.
+
+#### Scenario: Un componente nuevo
+- **WHEN** se añade un componente con su ficha
+- **THEN** la batería lo recorre sin cambiar ningún test
+
+#### Scenario: Una excepción que ya no hace falta
+- **WHEN** un componente deja de necesitar su excepción
+- **THEN** el CI falla y pide quitarla
+
+### Requirement: Un test nuevo demuestra que es estable
+El CI SHALL repetir diez veces los tests de navegador nuevos o cambiados en la PR que los trae, y SHALL fallar si uno falla alguna vez.
+
+#### Scenario: Un test que falla a veces
+- **WHEN** una PR trae un test que falla una de cada cinco veces
+- **THEN** lo más probable es que se vea en esa PR y no semanas después

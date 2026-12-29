@@ -247,10 +247,10 @@ test.describe("first screen", () => {
 	test("una tarjeta desenfocada se enfoca al pasar el ratón por encima", async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
 		await page.goto("/");
-		const keys = tile(page, "keys");
-		await expect(keys).not.toHaveCSS("filter", "none");
-		await keys.hover();
-		await expect(keys).toHaveCSS("filter", "none");
+		const icons = tile(page, "icons");
+		await expect(icons).not.toHaveCSS("filter", "none");
+		await icons.hover();
+		await expect(icons).toHaveCSS("filter", "none");
 	});
 
 	test("con movimiento reducido no hay puntero y nada cambia solo", async ({ page }) => {

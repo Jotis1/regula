@@ -9,4 +9,4 @@
 - [x] 7. Borrar lo que sustituye, rompiéndolo antes a propósito
 - [x] 8. Firefox y WebKit según lo que cambie
 - [x] 9. `TST-001`
-- [ ] 10. Medir veinte ejecuciones y contar el antes y el después
+- [x] 10. Medir y contar el antes y el después: 16,4 min de mediana con tres partes (35 ejecuciones) y 18,8 con seis (6 ejecuciones). No se llegó a veinte: seis bastaron para ver que repartir por número de tests no ayuda, y lo corrige `calmer-ci`

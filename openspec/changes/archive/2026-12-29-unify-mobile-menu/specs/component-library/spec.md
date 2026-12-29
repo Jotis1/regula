@@ -58,6 +58,10 @@ Por debajo del ancho de escritorio, `HeaderNav` SHALL sustituir las secciones po
 ### Requirement: Secciones completas en el menú móvil
 En el menú móvil de `HeaderNav`, una sección con subsecciones SHALL ser una sola fila que las despliega, y su página SHALL poder alcanzarse desde la lista. Las subsecciones SHALL llevar su contador.
 
-#### Scenario: Llegar a la página de la sección
+#### Scenario: Ir a la sección
 - **WHEN** a 390 px se despliega «Proyectos» y se pulsa su primer enlace
 - **THEN** se abre la página de Proyectos
+
+#### Scenario: Desplegar
+- **WHEN** se pulsa la fila de «Proyectos»
+- **THEN** salen sus subsecciones, y «Activos» lleva su contador
