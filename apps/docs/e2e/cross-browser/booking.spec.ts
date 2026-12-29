@@ -177,6 +177,33 @@ for (const width of [320, 1280])
 		await expect(page.locator("[data-applied]")).toHaveAttribute("data-applied", "17 20:30");
 	});
 
+for (const [name, height] of [
+	["Elegir fecha", 420],
+	["Abrir desplegable", 700],
+] as const)
+	test(`in a short window, the panel of «${name}» fits and its buttons are in view`, async ({ page }) => {
+		await open(page, 390);
+		await page.setViewportSize({ width: 390, height });
+		const opener = page.getByRole("button", { name }).first();
+		// In the middle, neither above nor below has room for the whole panel
+		await opener.evaluate((el) => el.scrollIntoView({ block: "center" }));
+		await opener.click();
+		const panel = page.getByRole("dialog", { name: "Selector de fecha" });
+		await settled(panel);
+		for (const part of [panel, panel.getByRole("button", { name: "Aplicar" })]) {
+			const { y, height: tall } = await boxOf(part);
+			expect(y).toBeGreaterThanOrEqual(0);
+			expect(y + tall).toBeLessThanOrEqual(height);
+		}
+		// The last week is reached, and the buttons do not cover it
+		const last = dayOf(panel, 31);
+		await last.focus();
+		await last.click();
+		await expect(panel.getByRole("button", { name: "Aplicar" })).toBeEnabled({
+			enabled: name !== "Elegir fecha",
+		});
+	});
+
 test("a closed day typed in the field says so, and the app does not get it", async ({ page }) => {
 	await open(page);
 	const field = page.getByLabel("Día de la reserva");

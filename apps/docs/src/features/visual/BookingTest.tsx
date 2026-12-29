@@ -123,6 +123,12 @@ export function BookingTest() {
 						unavailable={mondays}
 						labels={{ dialog: "Vacaciones" }}
 					/>
+					<DatePicker
+						label="Día en desplegable"
+						today={TODAY}
+						unavailable={mondays}
+						labels={{ pickDate: "Abrir desplegable" }}
+					/>
 				</div>
 			</Container>
 			<Footer
