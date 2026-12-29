@@ -41,6 +41,8 @@ Están en `/recipes/`, dentro de «Empezar». Se descartó ponerlas en Normas: s
 
 Se repite la prueba a ciegas con las normas ya escritas, y con una pantalla de app además de una portada. Si el dueño no nota diferencia, no se publican.
 
+Resultado, el 2026-12-29: notó diferencia, pero no siempre a favor. En la portada prefirió la hecha sin las normas, porque el dibujo de la otra le quitaba sitio al texto; de la hecha con ellas eligió el precio y, por poco, la pantalla de app. Con una prueba de cada no se puede concluir más. Decidió publicarlas como recomendaciones, con dos retoques sacados de sus comentarios (`CPS-003` y la receta del panel), y no repetir la prueba.
+
 ## Riesgos
 
 - Que las recetas igualen las webs que quieren distinguir. Por eso van con preguntas y con la norma 9.
