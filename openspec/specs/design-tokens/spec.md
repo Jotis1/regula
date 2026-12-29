@@ -96,3 +96,39 @@ El CSS de tokens SHALL publicar la clase `light-mode`, que dentro de su contened
 #### Scenario: Entrada no válida
 - **WHEN** `brandCss("red; } body { display: none")`
 - **THEN** lanza un error y no devuelve CSS
+
+### Requirement: Contraste del texto de un campo vacío
+`text-placeholder` SHALL tener al menos 4,5:1 sobre `bg-primary` en los dos temas.
+
+#### Scenario: Campo vacío en oscuro
+- **WHEN** se mide `text-placeholder` sobre `bg-primary` en el tema oscuro
+- **THEN** el contraste es de 4,5:1 o más
+
+### Requirement: Estilos de base de una app
+Los estilos del paquete SHALL poner en la página la letra, el color del texto, el fondo, el color de la selección, el suavizado de letra y el color de marca en los controles nativos. La app SHALL poder cambiar cualquiera de ellos con una clase o una regla propia.
+
+#### Scenario: Solo con los estilos importados
+- **WHEN** una app importa los estilos y no pone ninguna clase en `<body>`
+- **THEN** la página lleva el suavizado de letra, y una casilla nativa marcada va en el color de marca
+
+#### Scenario: La app lo cambia
+- **WHEN** la app pone `subpixel-antialiased` en `<body>`
+- **THEN** manda la clase de la app
+
+### Requirement: Escala de radios
+La escala de radios SHALL ser 2, 4, 8, 10, 14, 18 y 26 px, de `radius-xs` a `radius-3xl`. Las casillas SHALL conservar 4 y 6 px.
+
+#### Scenario: Un botón dentro de una tarjeta
+- **WHEN** un `Button` va en una caja `rounded-xl` con 4 px de padding
+- **THEN** el botón mide 10 px de radio, la caja 14, y el hueco es igual en la curva que en los lados
+
+#### Scenario: Casilla
+- **WHEN** se pinta `Checkbox` con `size="md"`
+- **THEN** su caja tiene 6 px de radio
+
+### Requirement: Familias que una app puede cambiar
+Las familias del tema SHALL ser un valor por defecto: una app SHALL poder cambiar `--font-body`, `--font-display` y `--font-mono` con su propio `@theme inline`, sin tocar los paquetes.
+
+#### Scenario: La letra de un cliente
+- **WHEN** una app declara las tres familias en un `@theme inline` después de importar los estilos de Regula
+- **THEN** `font-body`, `font-display`, `font-mono` y el texto sin clase usan las de la app

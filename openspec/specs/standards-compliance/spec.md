@@ -306,15 +306,19 @@ Regula SHALL cumplir el área de estructura:
 - **THEN** no informa de ninguna carpeta ni archivo fuera de su sitio
 
 ### Requirement: Auditoría de dependencias en el CI
-El job «Comprobaciones» SHALL tener un paso «Auditoría» que audita todas las dependencias del lockfile, las de desarrollo incluidas, y que falla con cada aviso alto o crítico sin excepción vigente, nombrando el paquete y el ID del aviso. Los avisos de severidad baja o moderada SHALL NOT hacerlo fallar.
+El job «Comprobaciones» SHALL tener un paso «Auditoría» que audita todas las dependencias del lockfile, las de desarrollo incluidas, y que falla con cada aviso alto o crítico sin excepción vigente, nombrando el paquete y el ID del aviso. En una PR SHALL correr solo si cambian las dependencias o la propia auditoría; en la rama principal, siempre, y además una vez al día. Los avisos de severidad baja o moderada SHALL NOT hacerlo fallar.
 
 #### Scenario: Repo actual
 - **WHEN** corre el CI en la rama principal
 - **THEN** el paso «Auditoría» pasa
 
 #### Scenario: Aviso nuevo
-- **WHEN** se publica un aviso alto de una dependencia del lockfile y una PR corre el CI
-- **THEN** «Auditoría» falla y nombra el paquete y el aviso
+- **WHEN** se publica un aviso alto de una dependencia del lockfile
+- **THEN** «Auditoría» falla ese día en la rama principal y nombra el paquete y el aviso
+
+#### Scenario: Una PR que no toca las dependencias
+- **WHEN** se publica un aviso mientras hay abierta una PR que no cambia las dependencias
+- **THEN** la PR no falla por ese aviso
 
 ### Requirement: Excepciones de la auditoría comprobadas
 Las excepciones de la auditoría SHALL vivir en un archivo del repo, revisable en la PR, y no en una opción del workflow. El paso «Auditoría» SHALL fallar si una excepción:

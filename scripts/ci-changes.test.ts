@@ -6,9 +6,11 @@ import {
 	changedFiles,
 	changedSpecs,
 	isSkippable,
+	mergedAsTested,
 	needsAllBrowsers,
 	needsAudit,
 	needsCode,
+	passed,
 } from "./ci-changes";
 
 describe("ci-changes", () => {
@@ -106,6 +108,13 @@ describe("ci-changes", () => {
 		expect(changedFiles("no-such-ref", "HEAD")).toBeNull();
 	});
 
+	it("only trusts a check that ran and passed every time", () => {
+		expect(passed(["success"])).toBe(true);
+		expect(passed(["success", "failure"])).toBe(false);
+		expect(passed([null])).toBe(false);
+		expect(passed([])).toBe(false);
+	});
+
 	it("lists the files of a commit range", () => {
 		// A throwaway repository: the CI clones Regula with depth 1, so its own history is not there
 		const dir = mkdtempSync(join(tmpdir(), "ci-changes-"));
@@ -133,6 +142,19 @@ describe("ci-changes", () => {
 			expect(changedFiles(start, spec, dir)).toEqual(["openspec/changes/archive/x/spec.md"]);
 			expect(needsCode(changedFiles(start, spec, dir))).toBe(false);
 			expect(needsCode(changedFiles(spec, turbo, dir))).toBe(true);
+
+			// A merge that leaves the files of its PR, one that also brings what main had, and a commit that is no merge
+			git("switch", "-q", "-c", "pr");
+			const head = commit("packages/react/src/b.ts");
+			git("switch", "-q", "-");
+			git("merge", "-q", "--no-ff", "-m", "merge", "pr");
+			expect(mergedAsTested("HEAD", dir)).toBe(head);
+			expect(mergedAsTested(head, dir)).toBeNull();
+			git("switch", "-q", "-c", "late", start);
+			commit("packages/react/src/c.ts");
+			git("switch", "-q", "-");
+			git("merge", "-q", "--no-ff", "-m", "merge", "late");
+			expect(mergedAsTested("HEAD", dir)).toBeNull();
 
 			// Moving code to a skippable path is a code change too
 			const code = commit("packages/react/src/a.ts");

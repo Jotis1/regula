@@ -10,7 +10,7 @@ La librería SHALL exportar cada componente del catálogo del sistema, con su ti
 
 #### Scenario: Exportaciones
 - **WHEN** se lista lo que exporta el punto de entrada del paquete
-- **THEN** aparecen, como mínimo, Accordion, ActivityFeed, ActivityGauge, Alert, AppIcon, AppStoreBadge, Avatar, AvatarGroup, AvatarLabel, AvatarProfilePhoto, BackgroundOverlay, BackgroundPattern, Badge, BadgeGroup, Banner, BarChart, BlogPostCard, Breadcrumbs, BrowserFrame, Button, ButtonGroup, ButtonUtility, CalendarView, CardHeader, Carousel, ChartLegend, ChartMarker, CheckIcon, CheckItem, Checkbox, CloseButton, CodeSnippet, ColorPicker, ColorPickerDropdown, CommandMenu, CompareSlider, ContentDivider, ContextMenu, CopyTooltip, CreditCard, DatePicker, Disclosure, Dropdown, EmptyState, ExampleCard, FeaturedIcon, FileUpload, FilterBar, FilterMenu, FilterPanel, Footer, HeaderNav, HelpIcon, IconTile, InlineCTA, Input, JobPostCard, Kbd, LaptopMockup, LineChart, LinkCard, MarketingNav, Message, MessageInput, MetricCard, Modal, MultiSelect, Notification, NumberInput, PageHeader, Pager, Pagination, PaginationDots, PhoneMockup, PieChart, PricingCard, ProgressBar, ProgressCircle, ProgressSteps, RadarChart, Radio, RadioGroup, Rating, RatingBadge, ScaledPreview, ScreenMockup, SectionFooter, SectionHeader, SectionLabel, Select, SidebarNav, Skeleton, Slideout, Slider, SocialButton, SocialButtonGroup, Spinner, Spotlight, SubscribeCard, Table, Tabs, Tag, TagInput, TeamMemberCard, Testimonial, TextEditor, Textarea, Toggle, TokenSwatch, Tooltip, TransparencyGrid, TreeView, VerificationCodeInput y VideoPlayer, y los de Stream: CamFrame, ChannelBanner, ChannelPanel, ChatBadge, ChatBox, NowPlaying, StreamAlert, StreamCounter, StreamCountdown, StreamEvents, StreamGoal, StreamMeter, StreamPinnedMessage, StreamPoll, StreamScene y StreamStatus, todos con sus tipos de props
+- **THEN** aparecen, como mínimo, Accordion, ActivityFeed, ActivityGauge, Alert, AppIcon, AppStoreBadge, Avatar, AvatarGroup, AvatarLabel, AvatarProfilePhoto, BackgroundOverlay, BackgroundPattern, Badge, BadgeGroup, Banner, BarChart, BlogPostCard, Breadcrumbs, BrowserFrame, Button, ButtonGroup, ButtonUtility, CalendarView, CardHeader, Carousel, ChartLegend, ChartMarker, CheckIcon, CheckItem, Checkbox, CloseButton, CodeSnippet, ColorPicker, ColorPickerDropdown, CommandMenu, CompareSlider, ContentDivider, ContextMenu, CopyTooltip, CreditCard, DatePicker, Disclosure, Dropdown, EmptyState, ExampleCard, FeaturedIcon, FileUpload, FilterBar, FilterMenu, FilterPanel, Footer, HeaderNav, HelpIcon, IconTile, InlineCTA, Input, JobPostCard, Kbd, LaptopMockup, LineChart, LinkCard, Message, MessageInput, MetricCard, Modal, MultiSelect, Notification, NumberInput, PageHeader, Pager, Pagination, PaginationDots, PhoneMockup, PieChart, PricingCard, ProgressBar, ProgressCircle, ProgressSteps, RadarChart, Radio, RadioGroup, Rating, RatingBadge, ScaledPreview, ScreenMockup, SectionFooter, SectionHeader, SectionLabel, Select, SidebarNav, Skeleton, Slideout, Slider, SocialButton, SocialButtonGroup, Spinner, Spotlight, SubscribeCard, Table, Tabs, Tag, TagInput, TeamMemberCard, Testimonial, TextEditor, Textarea, Toggle, TokenSwatch, Tooltip, TransparencyGrid, TreeView, VerificationCodeInput y VideoPlayer, y los de Stream: CamFrame, ChannelBanner, ChannelPanel, ChatBadge, ChatBox, NowPlaying, StreamAlert, StreamCounter, StreamCountdown, StreamEvents, StreamGoal, StreamMeter, StreamPinnedMessage, StreamPoll, StreamScene y StreamStatus, todos con sus tipos de props
 
 #### Scenario: Catálogo coherente
 - **WHEN** se compara lo que exporta el paquete con los componentes que tienen página en la web
@@ -88,11 +88,11 @@ Cada componente interactivo SHALL ser operable solo con teclado y exponer roles,
 - **THEN** no hay violaciones de nivel serio o crítico, salvo las excepciones de contraste documentadas en la guía
 
 ### Requirement: Compatibilidad con Next.js
-La librería SHALL funcionar en Next.js con App Router: los componentes sin estado SHALL poder renderizarse como Server Components y los interactivos SHALL declararse como componentes de cliente, sin errores de hidratación.
+La librería SHALL funcionar en Next.js con App Router: los componentes sin estado SHALL poder renderizarse como Server Components y los interactivos SHALL declararse como componentes de cliente, sin errores de hidratación. Un enlace de un componente de servidor SHALL ser lo único de él que llega al navegador como JavaScript.
 
 #### Scenario: Server Component
 - **WHEN** una página de servidor de Next.js importa y pinta `Badge` y `PageHeader`
-- **THEN** la página compila y se renderiza sin marcarla como cliente ni enviar JavaScript de esos componentes
+- **THEN** la página compila y se renderiza sin marcarla como cliente ni enviar JavaScript de esos componentes, salvo el de sus enlaces
 
 #### Scenario: Componente interactivo en página de servidor
 - **WHEN** una página de servidor pinta un `Modal` desde el paquete
@@ -204,11 +204,11 @@ Los campos de formulario nuevos (`NumberInput`, `TagInput`, `VerificationCodeInp
 - **THEN** el desplegable avisa del cambio con su propio valor, el texto escrito no cambia y un lector de pantalla anuncia el desplegable con su etiqueta, distinta de la del campo
 
 ### Requirement: Contraseña que se puede mostrar
-Un `Input` con `type="password"` SHALL incluir un botón para mostrar u ocultar lo escrito. El botón SHALL tener un nombre accesible que diga qué hace en cada momento y SHALL dejar el foco en el botón.
+Un `Input` con `type="password"` SHALL incluir un botón para mostrar u ocultar lo escrito. El botón SHALL tener un nombre accesible que diga qué hace en cada momento, sin `aria-pressed`, y SHALL dejar el foco en el botón.
 
 #### Scenario: Mostrar la contraseña
 - **WHEN** el usuario escribe en un campo de contraseña y pulsa el botón «Mostrar contraseña»
-- **THEN** el texto se ve en claro, el botón pasa a llamarse «Ocultar contraseña» con `aria-pressed="true"` y el texto escrito no se pierde
+- **THEN** el texto se ve en claro, el botón pasa a llamarse «Ocultar contraseña» y el texto escrito no se pierde
 
 #### Scenario: Sin botón
 - **WHEN** se desactiva el botón en un campo de contraseña
@@ -323,7 +323,7 @@ Un `Input` con `type="password"` SHALL incluir un botón para mostrar u ocultar 
 - **THEN** el damero no añade nada al árbol de accesibilidad y el componente de dentro se anuncia como siempre
 
 ### Requirement: Vista previa encogida
-`ScaledPreview` SHALL pintar su contenido a un ancho real dado y encogerlo para que quepa en una caja de ancho y alto dados, sin desbordarla. Con una escala explícita SHALL usar esa; sin ella, la mayor que cabe sin pasar de 1: encoge, no amplía.
+`ScaledPreview` SHALL pintar su contenido a un ancho real dado y encogerlo para que quepa en una caja de ancho y alto dados, sin desbordarla. Sin caja, SHALL llenar su contenedor y encogerse con él, sin JavaScript. Con una escala explícita SHALL usar esa; sin ella, la mayor que cabe sin pasar de 1: encoge, no amplía.
 
 #### Scenario: Cabe sin escala dada
 - **WHEN** un `ScaledPreview` con ancho real de 1920 y caja de 360×202 pinta una escena
@@ -336,6 +336,10 @@ Un `Input` con `type="password"` SHALL incluir un botón para mostrar u ocultar 
 #### Scenario: Escala dada
 - **WHEN** se le pasa `scale={0.5}` con ancho real de 400 y caja de 300×120
 - **THEN** el contenido se pinta a 400 de ancho encogido a la mitad y lo que no cabe queda recortado por la caja
+
+#### Scenario: Dentro de una maqueta en el móvil
+- **WHEN** un `ScaledPreview` de ancho real 1200 y sin caja va dentro de un `ScreenMockup` a 390 px
+- **THEN** el contenido ocupa el ancho de la pantalla y no se corta por la derecha
 
 ### Requirement: Tecla de atajo
 `Kbd` SHALL pintar una tecla o atajo como elemento `kbd` en dos variantes: `menu`, la de los atajos de los menús, y `field`, la de la pista de un campo como «Ctrl K». Dropdown y CommandMenu SHALL usar la variante `menu`, con el mismo aspecto que hasta ahora.
@@ -495,7 +499,7 @@ El hook `useCopy` SHALL copiar un texto al portapapeles y avisar con `CopyToolti
 - **THEN** las subsecciones van como pestañas `underline` bajo la primera fila
 
 ### Requirement: Menú móvil de la cabecera
-Por debajo del ancho de escritorio, `HeaderNav` SHALL sustituir las secciones por un botón de menú que abre un panel a pantalla completa con buscador opcional, la navegación (las secciones con subsecciones se despliegan), los enlaces de pie y la cuenta. El panel SHALL atrapar el foco y cerrarse con Escape, devolviendo el foco al botón.
+Por debajo del ancho de escritorio, `HeaderNav` SHALL sustituir las secciones por un botón de menú que abre un panel a pantalla completa con buscador opcional, la navegación (las secciones con subsecciones se despliegan), los enlaces de pie y la cuenta. El panel SHALL atrapar el foco y cerrarse con Escape, devolviendo el foco al botón. Las acciones con `mobileActions` SHALL seguir en la barra con el menú abierto.
 
 #### Scenario: Abrir y cerrar
 - **WHEN** a 390px se pulsa el botón de menú y después Escape
@@ -561,15 +565,15 @@ Por debajo del ancho de escritorio, `HeaderNav` SHALL sustituir las secciones po
 - **THEN** no es un control interactivo y no lleva flecha
 
 ### Requirement: Etiqueta de sección
-`SectionLabel` SHALL pintar el título de una sección con texto de apoyo opcional, en `sm` y `md`. Con `required` SHALL añadir una marca de obligatorio que los lectores de pantalla anuncien como texto; con `help` SHALL añadir un `HelpIcon` con ese texto; y con `actions` SHALL pintar debajo sus acciones.
+`SectionLabel` SHALL pintar el título de una sección con texto de apoyo opcional, en `sm` y `md`. Con `required` SHALL añadir una marca de obligatorio que los lectores de pantalla anuncien como texto; con `help` SHALL añadir un `HelpIcon` con ese texto; y con `actions` SHALL pintar debajo sus acciones. Con `headingLevel`, de 1 a 6, SHALL cambiar el nivel del título.
 
 #### Scenario: Obligatorio con ayuda
 - **WHEN** se pinta `SectionLabel` con `title="Equipo"`, `required` y `help="Quién puede ver el proyecto"`
 - **THEN** el título lleva un asterisco de color de marca con un texto para lectores que dice que es obligatorio, y un botón de ayuda que abre ese texto en un tooltip
 
 #### Scenario: Nivel de encabezado
-- **WHEN** se pinta `SectionLabel` con `as="h2"`
-- **THEN** el título es un `h2`; sin `as`, es un `h3`
+- **WHEN** se pinta `SectionLabel` con `headingLevel={2}`
+- **THEN** el título es un `h2`; sin `headingLevel`, es un `h3`
 
 ### Requirement: Botón utilitario
 `ButtonUtility` SHALL ser un botón de solo icono en tamaños `xs` y `sm` y jerarquías `secondary` y `tertiary`, con nombre accesible obligatorio, que SHALL mostrarse en un tooltip al pasar el ratón o enfocarlo con el teclado. Con `href` SHALL ser un enlace con el mismo aspecto.
@@ -867,12 +871,12 @@ Las props de icono de los componentes (`icon`, `iconLeading`, `iconTrailing`, `i
 - **WHEN** se pinta `Rating` con `value={4.5}`
 - **THEN** se ven cuatro estrellas llenas y una a medias, y los lectores anuncian «4,5 de 5»
 
-### Requirement: Navegación y pie de marketing
-`MarketingNav` SHALL pintar la cabecera de una web de marketing con menús desplegables (diez tipos) o a todo el ancho (diez tipos), con menú móvil y submenús. `Footer` SHALL pintar los veinte tipos del Figma en los temas default y marca. Los dos SHALL adaptarse a móvil como sus variantes del Figma.
+### Requirement: Pie de marketing
+`Footer` SHALL pintar los veinte tipos del Figma en los temas default y marca, y SHALL adaptarse a móvil como sus variantes del Figma. `HeaderNav` SHALL cubrir los veinte tipos de cabecera de marketing del Figma.
 
 #### Scenario: Menú a todo el ancho
-- **WHEN** el usuario abre con el teclado un menú de `MarketingNav` con `menu="full-width"`
-- **THEN** el panel ocupa el ancho de la página, el foco entra en él y Escape lo cierra devolviendo el foco al disparador
+- **WHEN** el usuario abre con el teclado un menú de `HeaderNav` con `menu="full-width"`
+- **THEN** el panel ocupa el ancho de la cabecera, el foco entra en él y Escape lo cierra devolviendo el foco al disparador
 
 #### Scenario: Pie en móvil
 - **WHEN** se pinta `Footer` en un contenedor de 375px de ancho
@@ -1710,7 +1714,7 @@ Las gráficas SHALL animar el paso de los valores anteriores a los nuevos al ocu
 - **THEN** la burbuja y la guía cambian al instante, sin transición
 
 ### Requirement: Escala de las gráficas
-`BarChart` y `LineChart` SHALL usar una escala que incluye el cero y baja de él si hay negativos, con marcas redondas que no se repiten. `RadarChart` con `max` a cero o menos SHALL usar la misma escala que sin `max`. Un dato que no es un número SHALL contar y escribirse como cero. `LineChart`, `BarChart` y `RadarChart` SHALL mantener el texto a 12 px o más en cualquier ancho una vez activas y SHALL saltarse etiquetas del eje horizontal antes que solaparlas.
+`BarChart` y `LineChart` SHALL usar una escala que incluye el cero y baja de él si hay negativos, con marcas redondas que no se repiten. `RadarChart` con `max` a cero o menos SHALL usar la misma escala que sin `max`. En `PieChart` y `ActivityGauge`, un dato que no es un número SHALL contar como cero. `LineChart`, `BarChart` y `RadarChart` SHALL mantener el texto a 12 px o más en cualquier ancho una vez activas y SHALL saltarse etiquetas del eje antes que solaparlas.
 
 #### Scenario: Negativos
 - **WHEN** los valores van de -240 a 180
@@ -1811,7 +1815,7 @@ Al pasar `loading` de `false` a `true` en un `Button` sin icono delante, el indi
 
 #### Scenario: Guardar
 - **WHEN** `loading` pasa a `true` en un botón «Guardar cambios»
-- **THEN** el ancho del botón crece de forma continua hasta el definitivo y el botón queda desactivado desde el primer momento
+- **THEN** el ancho del botón crece de forma continua hasta el definitivo y el botón ignora las pulsaciones desde el primer momento
 
 ### Requirement: Indicador que se desliza
 En `Tabs` y `ButtonGroup`, el indicador de la opción elegida SHALL deslizarse desde la anterior y ajustarse a su tamaño, en todos los tipos, tamaños y orientaciones. Elegir otra opción a mitad SHALL cambiar el rumbo desde donde está. Al cargar la página no SHALL moverse.
@@ -2309,3 +2313,1824 @@ La librería SHALL exportar `QRCode`, que pinta un código QR en SVG a partir de
 #### Scenario: Texto demasiado largo
 - **WHEN** `value` no cabe en un QR
 - **THEN** se ve un aviso en su sitio y el resto de la página sigue funcionando
+
+### Requirement: Estilos para textos largos
+`@jotis-me/react/styles.css` SHALL ofrecer la clase `prose`, que da estilo al HTML que sale de un Markdown: títulos, párrafos, listas, tareas, enlaces, citas, código, teclas, tablas, imágenes con pie, separadores y los avisos de GitHub (`> [!NOTE]`) ya convertidos, con los tokens y en los dos temas. Una app que no la usa SHALL NOT cargar su CSS. Lo que va dentro de `not-prose` SHALL quedar como si estuviera fuera.
+
+#### Scenario: Markdown convertido
+- **WHEN** una app pone el HTML de un Markdown dentro de un elemento con `prose`
+- **THEN** cada elemento lleva el estilo de Regula sin añadir clases
+
+#### Scenario: Aviso de GitHub
+- **WHEN** el HTML lleva un aviso con las clases `markdown-alert` y `markdown-alert-warning`
+- **THEN** sale como un aviso, con su título y el color de su tipo, sin JavaScript
+
+#### Scenario: Componente dentro del texto
+- **WHEN** un `Button` va dentro de `not-prose`, en medio de un texto
+- **THEN** se ve igual que fuera
+
+#### Scenario: Clase propia en un elemento
+- **WHEN** un título del texto lleva `mt-0`
+- **THEN** gana `mt-0`
+
+#### Scenario: App que no la usa
+- **WHEN** ningún archivo de la app usa `prose`
+- **THEN** su CSS no trae esos estilos
+
+### Requirement: Elegir el tema
+`@jotis-me/react/theme` SHALL ofrecer `ThemeScript`, que pone el tema antes del primer pintado, y `useTheme`, que dice y cambia la elección entre `system`, `light` y `dark`. La elección SHALL recordarse. Sin elección, el tema SHALL seguir al sistema, también si cambia con la página abierta.
+
+#### Scenario: Volver con el oscuro elegido
+- **WHEN** alguien que eligió el oscuro abre la página con el sistema en claro
+- **THEN** el primer pintado ya es oscuro
+
+#### Scenario: Volver al sistema
+- **WHEN** alguien elige `system`
+- **THEN** se borra lo guardado y el tema es el del sistema
+
+#### Scenario: Almacenamiento bloqueado
+- **WHEN** el navegador no deja guardar datos
+- **THEN** el tema cambia igual en esa página y nada falla
+
+#### Scenario: Política de seguridad
+- **WHEN** una app pasa `nonce` a `ThemeScript`
+- **THEN** el script lo lleva
+
+### Requirement: Pestañas del selector de color a elección
+`ColorPicker` y `ColorPickerDropdown` SHALL aceptar `tabs`, con las pestañas que se ven entre sólido, degradado e imagen, en el orden dado. Con una sola, el panel SHALL NOT enseñar la fila de pestañas. Sin `tabs`, SHALL enseñar las tres.
+
+#### Scenario: Solo un color
+- **WHEN** un `ColorPickerDropdown` lleva `tabs={["solid"]}` y se abre
+- **THEN** el panel enseña el color sólido, sin pestañas, y se puede cerrar
+
+#### Scenario: Solo el degradado
+- **WHEN** un `ColorPickerDropdown` lleva `tabs={["gradient"]}` y se abre
+- **THEN** el panel enseña el degradado
+
+#### Scenario: Dos pestañas
+- **WHEN** un `ColorPicker` lleva `type="solid"` y `tabs={["solid", "gradient"]}`
+- **THEN** salen esas dos y no la de imagen
+
+### Requirement: Enlace para saltar al contenido
+La librería SHALL ofrecer `SkipLink`: un enlace que solo se ve al recibir el foco, lleva al contenido principal y funciona sin JavaScript.
+
+#### Scenario: Primer tabulador
+- **WHEN** alguien pulsa el tabulador al abrir una página que lo lleva
+- **THEN** el enlace aparece, y al activarlo la página va al contenido
+
+### Requirement: Migas sin desplegable incluido
+`Breadcrumbs` SHALL aceptar en un paso `menu`, un desplegable ya montado para cambiar de cuenta, y SHALL NOT cargar `Dropdown` por su cuenta. `PageHeader` SHALL NOT cargarlo tampoco.
+
+#### Scenario: Migas normales
+- **WHEN** una app importa solo `Breadcrumbs`
+- **THEN** su JavaScript no incluye `Dropdown`
+
+#### Scenario: Cambio de cuenta
+- **WHEN** un paso lleva en `menu` un `Dropdown` de cuentas
+- **THEN** se ve y se usa como antes
+
+### Requirement: Icono que se rellena al activarse
+`ToggleButton` SHALL aceptar `fill`, con `red`, `amber` o `brand`. Activo, el icono SHALL salir relleno y de ese color, sin el fondo de activo. El movimiento del icono SHALL salir solo cuando alguien lo activa y SHALL NOT salir con el movimiento reducido.
+
+#### Scenario: Marcar un me gusta
+- **WHEN** se pulsa un `ToggleButton` con un corazón y `fill="red"`
+- **THEN** el corazón queda relleno y rojo, y `aria-pressed` es `true`
+
+#### Scenario: Quitarlo
+- **WHEN** se vuelve a pulsar
+- **THEN** el corazón vuelve al contorno, sin animación
+
+#### Scenario: Ya marcado al cargar
+- **WHEN** la página se abre con el botón activo
+- **THEN** el icono sale relleno y no se mueve
+
+#### Scenario: Sin fill
+- **WHEN** un `ToggleButton` no lleva `fill`
+- **THEN** se ve como hasta ahora
+
+### Requirement: Mover elementos del árbol
+`TreeView` SHALL aceptar `onMove`. Con ella, cada fila SHALL llevar un asa que la mueve antes, después o dentro de otra, con ratón, con el dedo y con el teclado, y el componente SHALL avisar con el elemento, el destino y la posición. Sin `onMove` SHALL NOT haber asa. Usar el asa SHALL NOT marcar ni elegir la fila.
+
+#### Scenario: Mover a otra carpeta
+- **WHEN** alguien arrastra `roadmap.md` por su asa y lo suelta sobre la carpeta «Casa»
+- **THEN** `onMove` recibe ese archivo, esa carpeta e `inside`
+
+#### Scenario: Con el teclado
+- **WHEN** alguien pulsa Intro en el asa, elige un sitio y vuelve a pulsar Intro
+- **THEN** `onMove` recibe lo mismo que con el ratón
+
+#### Scenario: Pulsar el asa en el avanzado
+- **WHEN** alguien hace clic en el asa sin arrastrar
+- **THEN** la casilla de la fila no cambia
+
+#### Scenario: Carpeta dentro de sí misma
+- **WHEN** alguien arrastra una carpeta sobre algo que lleva dentro
+- **THEN** no se puede soltar ahí
+
+#### Scenario: Sin onMove
+- **WHEN** un `TreeView` avanzado no lleva `onMove`
+- **THEN** no enseña el asa
+
+### Requirement: Secretos que se leen como un secreto
+Un `Input` con `type="password"` y algo escrito SHALL ir en la letra mono, con los puntos separados mientras está tapado. El placeholder SHALL verse como en cualquier otro campo.
+
+#### Scenario: Clave tapada
+- **WHEN** se pinta `Input` con `type="password"` y un valor
+- **THEN** los puntos van en Geist Mono y separados
+
+#### Scenario: Clave a la vista
+- **WHEN** se pulsa el ojo
+- **THEN** el valor sigue en Geist Mono, sin la separación
+
+#### Scenario: Copiar sin enseñar
+- **WHEN** el campo lleva `readOnly`, `revealable={false}` y un `trailingButton` que copia
+- **THEN** la clave se copia y no se puede ver ni cambiar
+
+### Requirement: Terminal
+La librería SHALL ofrecer `Terminal`, una ventana de consola para enseñar una sesión, sin entrada de texto. SHALL seguir el tema de la página y SHALL pintar como texto plano todo lo que recibe. Con `cwd` y `branch`, SHALL ponerlos delante de cada comando.
+
+#### Scenario: Una sesión en texto plano
+- **WHEN** `lines` es `"$ bun add x\nInstalando\n✓ Listo"`
+- **THEN** se ve un comando, una salida y una línea de éxito, cada una con su aspecto
+
+#### Scenario: Texto que parece HTML
+- **WHEN** una línea contiene `<img onerror=alert(1)>`
+- **THEN** se lee tal cual
+
+### Requirement: Cambios y tareas en Terminal
+`Terminal` SHALL pintar entre sus líneas un cambio de código, con su archivo, sus líneas añadidas y quitadas y el recuento de ambas, y una tarea, con su estado y lo que ha tardado. Ni el cambio ni el estado SHALL depender solo del color.
+
+#### Scenario: Un cambio de dos líneas
+- **WHEN** un cambio quita una línea y añade dos
+- **THEN** la cabecera dice el archivo y `+2 -1`, y un lector de pantalla distingue las añadidas de las quitadas
+
+#### Scenario: Una tarea que acaba
+- **WHEN** una tarea pasa de en marcha a hecha
+- **THEN** su icono deja de girar y su texto de estado cambia
+
+### Requirement: Copiar y plegar en Terminal
+El botón de copiar de `Terminal` SHALL copiar solo los comandos, sin su marca ni la salida. Con `maxLines`, una salida más larga SHALL quedar plegada, con un botón que dice cuántas líneas faltan.
+
+#### Scenario: Copiar dos comandos con su salida
+- **WHEN** se pulsa copiar
+- **THEN** el portapapeles tiene los dos comandos, uno por línea
+
+### Requirement: Terminal que se escribe sola
+Con `typing`, `Terminal` SHALL escribir su contenido una vez, cuando está a la vista, y `paused` SHALL detenerla. Por partes, `step` SHALL decir hasta cuál se ve. La altura SHALL NOT cambiar mientras se escribe. Con movimiento reducido, todo SHALL verse desde el principio.
+
+#### Scenario: Pausar
+- **WHEN** `paused` se activa a mitad de un comando
+- **THEN** se queda ahí, y sigue desde ese punto al quitarlo
+
+#### Scenario: Lector de pantalla
+- **WHEN** un lector de pantalla recorre la terminal mientras se escribe
+- **THEN** encuentra el texto completo
+
+### Requirement: Límites del movimiento al usar un control
+El movimiento de `Spotlight`, `TreeView`, `ProgressSteps`, `Slider` y `PaginationDots` SHALL acabar en 300 ms como mucho y SHALL NOT retrasar los avisos del componente ni lo que anuncia. Con movimiento reducido, cada cambio SHALL ser inmediato. Nada SHALL animarse al cargar la página.
+
+#### Scenario: Movimiento reducido en los cinco
+- **WHEN** el sistema pide movimiento reducido
+- **THEN** los cinco componentes pasan a su estado final sin animarse
+
+### Requirement: Marco de Spotlight que se dibuja
+Al activarse, el marco de `Spotlight` SHALL dibujarse desde su esquina superior izquierda, y su nota SHALL aparecer después. Lo que hay alrededor SHALL NOT moverse.
+
+#### Scenario: Activar un Spotlight con nota
+- **WHEN** un `Spotlight` con nota pasa a activo
+- **THEN** el marco crece desde la esquina hasta rodear el contenido, y la nota aparece cuando está casi completo
+
+### Requirement: Carpetas de TreeView que se despliegan
+En `TreeView`, abrir y cerrar una carpeta SHALL desplegar y plegar sus hijos y girar su flecha, sin cambiar el manejo con teclado ni el arrastre de filas.
+
+#### Scenario: Cerrar una carpeta
+- **WHEN** se cierra una carpeta con el teclado
+- **THEN** sus hijos se pliegan, el foco sigue en la carpeta y la flecha abajo lleva a la fila visible siguiente
+
+#### Scenario: Abrir y cerrar deprisa
+- **WHEN** se cierra una carpeta que aún se está abriendo
+- **THEN** se pliega desde donde estaba, sin saltar
+
+### Requirement: Línea de ProgressSteps que se llena
+En `ProgressSteps`, al avanzar, la línea SHALL llenarse antes de que cambie la marca del paso. Al volver, SHALL vaciarse. Un salto de varios pasos SHALL ir paso a paso, y SHALL durar lo mismo sean los que sean.
+
+#### Scenario: Avanzar un paso
+- **WHEN** `current` pasa del segundo paso al tercero
+- **THEN** la línea entre ambos se llena y después el tercero se marca como actual
+
+### Requirement: Mando de Slider que se desliza
+En `Slider`, un clic en la pista o una tecla SHALL deslizar el mando hasta su valor. Al arrastrar, el mando SHALL seguir al puntero sin retraso.
+
+#### Scenario: Clic en la pista
+- **WHEN** se hace clic lejos del mando
+- **THEN** `onChange` recibe el valor al instante y el mando se desliza hasta ese punto
+
+#### Scenario: Arrastrar
+- **WHEN** se arrastra el mando
+- **THEN** su centro va siempre bajo el puntero
+
+### Requirement: Marca de PaginationDots que viaja
+En `PaginationDots`, al cambiar de página, la marca SHALL viajar hasta la actual. Con `fillMs`, las rayas anteriores a la actual SHALL quedarse llenas. Al saltar, las del camino SHALL llenarse o vaciarse una detrás de otra desde donde estaba la primera, y el salto entero SHALL durar lo mismo sean las que sean.
+
+#### Scenario: Pulsar una raya más adelante
+- **WHEN** con `fillMs` y la primera raya actual se pulsa la cuarta
+- **THEN** se llena lo que falta de la primera, después la segunda y después la tercera, y entonces empieza la cuarta
+
+### Requirement: Rayas que se llenan
+Con `variant="line"`, `onChange` y `fillMs`, `PaginationDots` SHALL llenar la raya actual en ese tiempo y SHALL avisar con `onFilled` al completarse, sin cambiar de página por su cuenta. `paused` SHALL detener el llenado donde está. Sin `fillMs`, SHALL verse como antes.
+
+#### Scenario: Se completa
+- **WHEN** la raya actual termina de llenarse
+- **THEN** se llama a `onFilled` una vez y la página actual no cambia sola
+
+#### Scenario: En pausa
+- **WHEN** se activa `paused` con la raya a medias
+- **THEN** se queda a medias, y sigue desde ahí al quitarlo
+
+### Requirement: Highlight
+La librería SHALL ofrecer `Highlight`, que destaca un texto dentro de una frase como si estuviera seleccionado, con un tirador arriba al principio y otro abajo al final. SHALL usar `<mark>`, y los tiradores no SHALL llegar a un lector de pantalla ni al texto que se copia. No SHALL cambiar la altura de las líneas ni separar un tirador de su palabra.
+
+#### Scenario: Unas palabras de un titular
+- **WHEN** se envuelven tres palabras de un titular
+- **THEN** se ven marcadas, con un tirador en cada extremo, y el titular mide lo mismo que sin marcar
+
+#### Scenario: Un texto de tres líneas
+- **WHEN** el texto destacado ocupa tres líneas
+- **THEN** las tres van marcadas y solo hay tirador al principio de la primera y al final de la última
+
+### Requirement: Highlight se marca en directo
+Al pasar `active` a verdadero, la selección de `Highlight` SHALL avanzar de principio a fin en 300 ms como mucho, una línea detrás de otra. Al cargar la página no SHALL moverse, y con movimiento reducido SHALL salir de golpe.
+
+#### Scenario: Marcar una frase
+- **WHEN** `active` pasa a verdadero
+- **THEN** el fondo avanza y el tirador del final acaba en la última letra, sin saltos
+
+#### Scenario: Movimiento reducido
+- **WHEN** quien usa la web prefiere menos movimiento
+- **THEN** el texto aparece marcado al momento
+
+### Requirement: Color de la selección
+Los estilos de Regula SHALL dar al texto seleccionado un color de la escala de marca, en los dos temas, y un color de texto que se lea encima. SHALL ser el mismo que el de `Highlight`, y los dos SHALL seguir a la marca de la app.
+
+#### Scenario: Una app con otra marca
+- **WHEN** una app cambia la marca y alguien selecciona un texto
+- **THEN** la selección y `Highlight` llevan el color de esa marca
+
+### Requirement: Pipeta de ColorPicker
+`ColorPicker` SHALL enseñar la pipeta solo si el navegador tiene cuentagotas. Si no lo tiene, SHALL NOT dejar un botón apagado ni su hueco.
+
+#### Scenario: Navegador sin cuentagotas
+- **WHEN** se abre `ColorPicker` en Firefox o en Safari
+- **THEN** no hay pipeta, y los campos ocupan todo el ancho
+
+#### Scenario: Navegador con cuentagotas
+- **WHEN** se abre en Chrome de escritorio y se elige un punto con la pipeta
+- **THEN** el color del panel pasa a ser el de ese punto
+
+### Requirement: Cambios en el código
+`CodeSnippet` SHALL admitir `diff`, en el bloque o en cada pestaña. Con él, las líneas que empiezan por `+` o `-` SHALL pintarse como añadidas o quitadas, con fondo de borde a borde y su signo a la vista, y SHALL anunciarse así a los lectores de pantalla. Los números SHALL ser los del código final. Copiar SHALL dar ese código, sin signos ni líneas quitadas.
+
+#### Scenario: Una línea cambia por otra
+- **WHEN** se pinta con `diff` un código con una línea `-` y otra `+`
+- **THEN** la primera sale en rojo y sin número, la segunda en verde y con el suyo, y un lector oye «quitada» y «añadida»
+
+#### Scenario: Copiar
+- **WHEN** se copia ese código
+- **THEN** el portapapeles lleva la línea añadida sin su signo, y la quitada no está
+
+#### Scenario: Sin diff
+- **WHEN** un código sin `diff` tiene líneas que empiezan por `-`
+- **THEN** se ve y se copia como siempre
+
+### Requirement: Button conserva el foco mientras carga
+Un `Button` con `loading` SHALL conservar el foco, marcarse con `aria-busy` y `aria-disabled`, y no SHALL llamar a `onClick` ni enviar su formulario. SHALL poder pintarse en un Server Component.
+
+#### Scenario: Guardar con el teclado
+- **WHEN** se pulsa «Guardar» con Intro y `loading` pasa a `true` y después a `false`
+- **THEN** el foco sigue en «Guardar» todo el tiempo
+
+#### Scenario: Enviar dos veces
+- **WHEN** se pulsa Intro en un campo de un formulario cuyo botón de enviar está cargando
+- **THEN** el formulario no se envía
+
+### Requirement: Nombre y desactivado en los botones
+`Button` con texto SHALL usar `label` como nombre accesible, si lo recibe. Un `Button` con `href` y un `CloseButton` desactivados SHALL verse atenuados y no SHALL cambiar al pasar el ratón. `Button` con `destructive` SHALL usar el color de error en todas sus jerarquías.
+
+#### Scenario: Nombre más largo que el texto
+- **WHEN** se pinta `<Button label="Borrar el gasto Alquiler">Borrar</Button>`
+- **THEN** se ve «Borrar» y su nombre accesible es «Borrar el gasto Alquiler»
+
+#### Scenario: Enlace desactivado
+- **WHEN** se pasa el ratón por un `Button` con `href` y `disabled`
+- **THEN** su fondo y su texto no cambian
+
+### Requirement: ButtonGroup en una caja estrecha
+Un `ButtonGroup` que no cabe SHALL desplazarse dentro de su caja, sin ensanchar la página ni partir sus textos. El borde y el anillo de foco SHALL verse enteros.
+
+#### Scenario: Cinco opciones en 260 px
+- **WHEN** se pinta un `ButtonGroup` de cinco opciones en una caja de 260 px y se llega a la última con el tabulador
+- **THEN** el grupo mide 260 px, cada texto va en una línea y la última opción se ve entera
+
+### Requirement: Opciones desactivadas en ButtonGroup
+`ButtonGroup` SHALL admitir `disabled` en una opción y en el grupo entero. Una opción desactivada SHALL verse atenuada y no SHALL poder elegirse.
+
+#### Scenario: Una opción
+- **WHEN** se pulsa una opción con `disabled`
+- **THEN** `onChange` no se llama y la elegida sigue siendo la misma
+
+### Requirement: SocialButton cargando y al pasar el ratón
+`SocialButton` SHALL admitir `loading`, con el indicador en el sitio del logo. En el tema `brand`, todos SHALL cambiar de fondo al pasar el ratón.
+
+#### Scenario: Entrar con Google
+- **WHEN** se pinta un `SocialButton` de Google con `loading`
+- **THEN** el indicador ocupa el sitio del logo y el botón no cambia de ancho
+
+### Requirement: CopyValue dice que ha copiado
+`CopyValue` SHALL anunciar a los lectores de pantalla que ha copiado o que no ha podido. Con un `CopyTooltip` en la página, SHALL anunciarse una sola vez.
+
+#### Scenario: Sin CopyTooltip
+- **WHEN** se pulsa «Copiar» en una página sin `CopyTooltip`
+- **THEN** se anuncia «Copiado»
+
+#### Scenario: Con CopyTooltip
+- **WHEN** se pulsa «Copiar» en una página con `CopyTooltip`
+- **THEN** solo un aviso dice «Copiado»
+
+### Requirement: RadioGroup es un campo más
+`RadioGroup` SHALL admitir `label`, `labelAside`, `hint`, `error`, `required` y `disabled`, con el aspecto y el enlace accesible de los demás campos, en la lista y en tarjetas. Con `disabled` no SHALL poder elegirse nada ni enviarse su valor.
+
+#### Scenario: Obligatorio
+- **WHEN** se envía un formulario con un `RadioGroup` con `label="Plan"`, `required` y nada elegido
+- **THEN** el formulario no se envía y el grupo se llama «Plan»
+
+### Requirement: El error no bloquea y lo que falta se dice
+Un `error` puesto por la app en `RadioGroup`, `Select`, `Autocomplete` o `NumberInput` SHALL verse y anunciarse, y no SHALL impedir enviar el formulario. Si están vacíos con `required`, el formulario no se envía y SHALL salir bajo el campo el mensaje del navegador, hasta que se rellenen.
+
+#### Scenario: Corregir y volver a enviar
+- **WHEN** un `Select` con `error="No disponible"` tiene otra opción elegida y se envía el formulario
+- **THEN** el formulario se envía
+
+#### Scenario: Falta por elegir
+- **WHEN** se envía un formulario con un `Select` con `required` y nada elegido
+- **THEN** el foco va al campo y debajo se lee por qué no se envía
+
+### Requirement: Slider en un formulario
+`Slider` SHALL admitir `disabled` y `name`. Con `range` SHALL enviar dos campos con ese nombre, el mínimo y el máximo. Los lectores de pantalla SHALL decir el valor con el texto de `valueText` o, sin él, con el de `formatValue` cuando sea texto.
+
+#### Scenario: Porcentaje
+- **WHEN** se pinta un `Slider` en 40 cuyo `formatValue` escribe «40 %»
+- **THEN** el mando se anuncia como «40 %»
+
+#### Scenario: Desactivado
+- **WHEN** se pulsa la flecha derecha en un `Slider` con `disabled`
+- **THEN** su valor no cambia y no se envía con el formulario
+
+### Requirement: ref en los campos
+`Input`, `Textarea`, `Checkbox`, `Radio`, `Select`, `MultiSelect`, `Autocomplete`, `NumberInput`, `TagInput` y `VerificationCodeInput` SHALL admitir `ref` al elemento que recibe el foco.
+
+#### Scenario: Primer campo con error
+- **WHEN** una app llama a `ref.current.focus()` en un `Select`
+- **THEN** el foco está en el campo y Enter abre su lista
+
+### Requirement: Corregir un código de verificación
+Al borrar un dígito en `VerificationCodeInput`, los demás SHALL quedarse en su casilla, también con `value` controlado. Si el padre pasa otro código, SHALL mandar el del padre. Con `required`, un código incompleto no SHALL dejar enviar el formulario.
+
+#### Scenario: Corregir el segundo dígito
+- **WHEN** el valor controlado es `123456`, se borra el segundo dígito y se escribe un 9
+- **THEN** el código es `193456`
+
+### Requirement: Etiquetas desde el teclado de un móvil
+`TagInput` SHALL separar las etiquetas por la coma escrita en el campo, aunque el teclado no envíe la tecla.
+
+#### Scenario: Coma sin tecla
+- **WHEN** llega al campo el texto «uno,» sin un evento de tecla para la coma
+- **THEN** se crea la etiqueta «uno» y el campo queda vacío
+
+### Requirement: Corregir en medio y vaciar un Input
+Un `Input` con `type="card"` SHALL dejar el cursor donde se escribe o se borra, aunque los grupos se muevan. Con `type="file"` SHALL dejar de enseñar el nombre del archivo al vaciar el formulario.
+
+#### Scenario: Borrar un dígito de la tarjeta
+- **WHEN** se borra el segundo dígito de `4111 1111 1111 1111`
+- **THEN** el cursor queda detrás del primero
+
+#### Scenario: Vaciar el formulario
+- **WHEN** se elige un archivo y se vacía el formulario
+- **THEN** el campo vuelve a decir «Ningún archivo seleccionado»
+
+### Requirement: Opción desactivada en RadioGroup
+Una opción con `disabled` SHALL verse atenuada y no SHALL poder elegirse, en la lista y en tarjetas.
+
+#### Scenario: En la lista
+- **WHEN** se pulsa una opción con `disabled` de un `RadioGroup` normal
+- **THEN** no se elige y `onChange` no se llama
+
+### Requirement: MultiSelect obligatorio y con error
+Un `MultiSelect` con `required` y sin nada elegido no SHALL dejar enviar el formulario, y el foco SHALL ir al campo. Los lectores de pantalla SHALL decir su etiqueta, lo elegido y su error.
+
+#### Scenario: Enviar vacío
+- **WHEN** se envía un formulario con un `MultiSelect` obligatorio sin nada elegido
+- **THEN** el formulario no se envía y el foco está en el campo
+
+#### Scenario: Lo elegido
+- **WHEN** «Equipo» tiene una opción elegida
+- **THEN** el nombre accesible del campo incluye «Equipo» y «1 elegido»
+
+### Requirement: Quitar y rechazar archivos
+Al quitar un archivo de `FileUpload`, el foco SHALL ir al que ocupa su sitio, si no hay, al anterior, y sin archivos, a la zona de subir. Al soltar archivos que `accept` no admite, SHALL decir cuáles son, a la vista y a los lectores de pantalla.
+
+#### Scenario: Quitar con el teclado
+- **WHEN** hay dos archivos y se quita el primero con Intro
+- **THEN** el foco está en el botón de quitar del que queda
+
+#### Scenario: Tipo no admitido
+- **WHEN** se suelta `foto.png` en una zona con `accept=".pdf"`
+- **THEN** se lee que `foto.png` no se admite y `onFiles` no se llama
+
+### Requirement: Vaciar el formulario
+Al vaciar un formulario, todos los campos sin controlar SHALL volver a su valor inicial, y lo que se ve SHALL ser lo que se envía. El mensaje de campo obligatorio SHALL desaparecer.
+
+#### Scenario: Campos con varios valores
+- **WHEN** se añade una etiqueta a un `TagInput` y una opción a un `MultiSelect`, y se vacía el formulario
+- **THEN** los dos vuelven a lo que tenían al principio
+
+#### Scenario: Select pintado en el navegador
+- **WHEN** un `Select` con `defaultValue="Dos"` aparece en un modal y se vacía su formulario
+- **THEN** enseña «Dos» y se envía «Dos»
+
+### Requirement: Select con búsqueda conserva lo elegido
+Un `Select` con `searchable` y `disabled` no SHALL enviarse. Al borrar su texto y salir, SHALL volver el texto de la opción elegida y su valor. Su botón SHALL llamarse en el idioma de los textos de la app.
+
+#### Scenario: Borrar y salir
+- **WHEN** está elegida «Dos», se borra el texto y se pulsa Tab
+- **THEN** el campo dice «Dos» y se envía «Dos»
+
+### Requirement: Salir de un campo no hace perder un clic
+Lo que un campo enseña al perder el foco no SHALL mover el botón que se está pulsando.
+
+#### Scenario: Enviar con el correo mal escrito
+- **WHEN** se escribe «ana@gmai.com» y se pulsa el botón de enviar, que está justo debajo
+- **THEN** el formulario se envía
+
+### Requirement: Reintentar un código
+Cuando la app vacía un `VerificationCodeInput` que tiene el foco, el foco SHALL ir a la primera casilla. Reescribir todas las casillas de un código completo SHALL llamar a `onComplete`; corregir una sola, no.
+
+#### Scenario: Código incorrecto
+- **WHEN** la app vacía el código en `onComplete` y se escribe otro sin tocar nada más
+- **THEN** el código nuevo queda entero y `onComplete` se llama otra vez
+
+### Requirement: Lo escrito en TagInput no se pierde
+Al salir de un `TagInput` o de un `Textarea` con etiquetas, lo escrito SHALL convertirse en etiqueta, con las mismas reglas que con Enter.
+
+#### Scenario: Enviar sin pulsar Enter
+- **WHEN** se escribe «ana@x.es» en un `TagInput` obligatorio y se pulsa el botón de enviar
+- **THEN** el formulario se envía con «ana@x.es»
+
+### Requirement: MultiSelect se abre con la flecha
+La flecha abajo SHALL abrir la lista de `MultiSelect`. Al cerrarla, su búsqueda SHALL vaciarse.
+
+#### Scenario: Abrir y volver a abrir
+- **WHEN** se abre con la flecha abajo, se busca «mar», se cierra y se vuelve a abrir
+- **THEN** salen todas las opciones y el buscador está vacío
+
+### Requirement: Lo obligatorio se dice y lo que no tiene nombre no se envía
+Los lectores de pantalla SHALL decir que un `Select` o un `MultiSelect` con `required` es obligatorio. Un `RadioGroup` sin `name` no SHALL enviar ningún campo.
+
+#### Scenario: Grupo sin nombre
+- **WHEN** se envía un formulario con un `RadioGroup` sin `name` y una opción elegida
+- **THEN** los datos no llevan nada de ese grupo
+
+### Requirement: Textos largos dentro del campo
+Las etiquetas de `TagInput` y de `Select`, y los desplegables de `Input`, SHALL recortarse para no salirse del campo. El cuadro de texto de `Input` SHALL conservar sitio para escribir, y la X de cada etiqueta SHALL verse.
+
+#### Scenario: Pantalla de 320 px
+- **WHEN** un `Input` a 320 px lleva delante un desplegable con «Departamento de Administración y Recursos Humanos»
+- **THEN** el texto del desplegable se recorta y se puede escribir en el campo
+
+### Requirement: NumberInput guarda lo que se escribe
+En `NumberInput`, un punto que no puede ser de miles SHALL contar como decimal. Con un formato que lleva decimales y sin `step`, el valor SHALL conservarlos. La rueda del ratón no SHALL cambiar el valor.
+
+#### Scenario: Punto decimal
+- **WHEN** se escribe `12.50` en un `NumberInput` en euros y se sale del campo
+- **THEN** el valor es 12,5 y el campo enseña `12,50 €`
+
+#### Scenario: Punto de miles
+- **WHEN** se escribe `1.500` y se sale del campo
+- **THEN** el valor es 1500
+
+#### Scenario: Céntimos sin step
+- **WHEN** un `NumberInput` en euros sin `step` parte de 1234,5
+- **THEN** enseña `1234,50 €` y ese es el valor que se envía
+
+#### Scenario: Bajar por la página
+- **WHEN** el campo tiene el foco y se gira la rueda encima
+- **THEN** el valor no cambia
+
+### Requirement: DatePicker controlado
+`DatePicker` SHALL admitir `value`, para una fecha y para un rango. Con él, lo que se ve y lo que se envía SHALL ser lo que dice la app. Un `value` igual al último avisado no SHALL borrar lo que se está escribiendo. `ref` SHALL dar el campo o, en un rango, su botón.
+
+#### Scenario: Quitar filtros
+- **WHEN** hay un rango puesto y la app pasa `value={{ start: null, end: null }}`
+- **THEN** el botón dice «Elegir fechas»
+
+#### Scenario: Fecha equivocada
+- **WHEN** en un campo controlado se escribe `31/02/2026` y se sale
+- **THEN** el texto sigue ahí con su error, aunque la app reciba y devuelva `null`
+
+### Requirement: ColorPicker controlado
+`ColorPicker` SHALL admitir `value` y `alpha`. Pasar por un gris no SHALL cambiar el tono elegido.
+
+#### Scenario: Deshacer
+- **WHEN** la app vuelve a poner el color anterior en `value`
+- **THEN** el área, las barras y los campos enseñan ese color
+
+#### Scenario: Quitar la saturación
+- **WHEN** en un campo controlado se baja la saturación a cero y se vuelve a subir
+- **THEN** el tono es el mismo que antes
+
+### Requirement: ColorPickerDropdown en un formulario
+`ColorPickerDropdown` SHALL admitir `disabled` y `name`. Con `name` SHALL enviar el color en hex, con la opacidad solo si no es completa. Al vaciar el formulario SHALL volver al color inicial. Con el panel abierto, un `value` nuevo SHALL verse dentro.
+
+#### Scenario: Enviar
+- **WHEN** se envía un formulario con `name="color"` y el color `#7F56D9` al 100 %
+- **THEN** los datos llevan `color=#7f56d9`
+
+#### Scenario: Desactivado
+- **WHEN** lleva `disabled` y se envía el formulario
+- **THEN** el botón no abre el panel y los datos no llevan el color
+
+### Requirement: Panel de enlace del editor
+En las barras con enlace, `TextEditor` SHALL pedir la dirección en un panel propio y no en una ventana del navegador. Sin nada seleccionado, SHALL pedir también el texto. Si la dirección no vale, SHALL decirlo y no SHALL cerrarse.
+
+#### Scenario: Poner un enlace
+- **WHEN** se selecciona una palabra, se pulsa Enlace, se escribe `jotis.me` y se pulsa Enter
+- **THEN** la palabra enlaza a `https://jotis.me` y el cursor vuelve al texto
+
+#### Scenario: Dirección que no vale
+- **WHEN** se escribe `javascript:alert(1)` y se aplica
+- **THEN** el panel sigue abierto con un error y el texto no cambia
+
+### Requirement: Cambiar y quitar un enlace
+Con el cursor dentro de un enlace, su botón SHALL salir marcado y el panel SHALL traer su dirección y un botón para quitarlo.
+
+#### Scenario: Quitar
+- **WHEN** el cursor está en medio de un enlace y se pulsa «Quitar enlace»
+- **THEN** el texto entero se queda sin enlace
+
+### Requirement: Panel de imagen del editor
+`TextEditor` SHALL pedir la dirección de una imagen y su descripción en un panel, y SHALL guardar la descripción como `alt`.
+
+#### Scenario: Imagen con descripción
+- **WHEN** se pone una imagen con la descripción «Plano de la sala»
+- **THEN** el HTML lleva `alt="Plano de la sala"`
+
+### Requirement: Teclado de los paneles del editor
+Con el foco en el texto y una barra con enlace, Ctrl+K o Cmd+K SHALL abrir el panel del enlace. Escape SHALL cerrarlo sin cambios y SHALL devolver la selección al texto.
+
+#### Scenario: Arrepentirse
+- **WHEN** hay una palabra seleccionada, se pulsa Ctrl+K y después Escape
+- **THEN** el panel se cierra y la palabra sigue seleccionada
+
+### Requirement: El panel de fechas cabe en el móvil
+El panel de `DatePicker` SHALL caber a lo ancho en una pantalla de 320 px, con una fecha, con un rango, con `presets` y con `times`. Todos sus botones SHALL poder alcanzarse.
+
+#### Scenario: Rango con atajos
+- **WHEN** se abre en una pantalla de 320 px un `DatePicker` con `range` y `presets`
+- **THEN** la página no se desplaza hacia los lados, y se ven las siete columnas de días y el botón Aplicar
+
+### Requirement: Vaciar un formulario con fechas
+Al vaciar el formulario, `DatePicker` SHALL volver a `defaultValue`, en lo que se ve y en lo que se envía, y su error SHALL desaparecer.
+
+#### Scenario: Fecha equivocada
+- **WHEN** el campo muestra `99/99/2026` con su error y se vacía el formulario
+- **THEN** el campo enseña la fecha inicial, sin error
+
+### Requirement: Un rango es un campo más
+Con `range`, `DatePicker` SHALL admitir `label`, `labelAside`, `hint`, `error`, `required` y `disabled`. El nombre de su botón SHALL incluir la etiqueta y las fechas. Con `required` y sin fechas, el formulario no SHALL enviarse y SHALL verse el error.
+
+#### Scenario: Desactivado
+- **WHEN** un `DatePicker` lleva `range` y `disabled`
+- **THEN** su botón no se puede pulsar
+
+### Requirement: Quitar un rango
+El panel de un rango que no es obligatorio SHALL tener un botón para quitar las fechas. Tras pulsar Aplicar, `onApply` SHALL recibir `start` y `end` a `null`.
+
+#### Scenario: Quitar un filtro
+- **WHEN** hay un rango aplicado y se pulsa «Quitar» y después «Aplicar»
+- **THEN** el botón vuelve a decir «Elegir fechas» y `onApply` recibe las dos fechas a `null`
+
+### Requirement: El panel dice por qué no se puede aplicar
+Si una fecha del panel está fuera de `min` y `max`, SHALL verse el motivo, también cuando viene de un atajo.
+
+#### Scenario: Atajo fuera de plazo
+- **WHEN** `min` es el 10 de diciembre y se pulsa un atajo de enero
+- **THEN** «Aplicar» está apagado y se lee desde qué fecha se puede elegir
+
+### Requirement: Colores de tres cifras
+`ColorPicker` y `ColorPickerDropdown` SHALL admitir colores de tres cifras en sus props, en las muestras y al escribir. `onChange` SHALL recibir siempre seis cifras.
+
+#### Scenario: Muestra corta
+- **WHEN** se pulsa una muestra `#f00`
+- **THEN** el color elegido es `#ff0000`, y la muestra queda marcada
+
+#### Scenario: Escribir seis cifras
+- **WHEN** se escribe `0f0abc` cifra a cifra
+- **THEN** `onChange` se llama una vez, con `#0f0abc`
+
+### Requirement: La app conoce el degradado y la imagen
+`ColorPicker` SHALL avisar cuando cambian la forma del degradado o el relleno de la imagen. Cambiar de pestaña no SHALL perder la forma, la imagen ni sus ajustes.
+
+#### Scenario: Degradado radial
+- **WHEN** se elige «Radial»
+- **THEN** `onGradientChange` recibe las paradas y `"radial"`
+
+#### Scenario: Ir y volver
+- **WHEN** se sube una imagen, se pasa a Sólido y se vuelve a Imagen
+- **THEN** la imagen sigue ahí
+
+### Requirement: Solo imágenes, y se pueden quitar
+En la pestaña de imagen, `ColorPicker` SHALL rechazar con un mensaje lo que no sea una imagen, también al soltarlo. SHALL haber un botón para quitar la imagen, que avisa con `null`.
+
+#### Scenario: Soltar un PDF
+- **WHEN** se suelta un PDF
+- **THEN** `onImageChange` no se llama y un mensaje dice que solo valen imágenes
+
+### Requirement: Restablecer el color
+«Restablecer» SHALL devolver `ColorPicker` a su color inicial, además de llamar a `onReset`.
+
+#### Scenario: Volver al de la marca
+- **WHEN** se elige otro color en `type="brand"` y se pulsa «Restablecer»
+- **THEN** queda marcado el color inicial
+
+### Requirement: ColorPicker dentro de un formulario
+Enter en un campo de `ColorPicker` SHALL tomar el valor escrito y no SHALL enviar el formulario.
+
+#### Scenario: Escribir un color
+- **WHEN** se escribe un color en el campo Hex dentro de un formulario y se pulsa Enter
+- **THEN** el color cambia y el formulario no se envía
+
+### Requirement: El color se lee y cabe
+El texto de `type="swatch"` SHALL tener un contraste de al menos 4,5 a 1 sobre su color, en claro y en oscuro. `ColorPickerDropdown` no SHALL salirse de su columna, ni su panel de una pantalla de 320 px.
+
+#### Scenario: Amarillo en oscuro
+- **WHEN** se pinta `#fde047` en modo oscuro
+- **THEN** el texto sale oscuro
+
+### Requirement: Direcciones seguras en el editor
+Los enlaces que se ponen o se pegan en `TextEditor` SHALL ser `http`, `https`, `mailto`, `tel` o rutas de la misma web. Las imágenes, solo `http`, `https` o rutas. A un dominio sin protocolo SHALL añadirle `https://`.
+
+#### Scenario: Enlace que ejecuta código
+- **WHEN** se intenta poner el enlace `javascript:alert(1)`
+- **THEN** el texto no cambia
+
+#### Scenario: Dominio suelto
+- **WHEN** se pone el enlace `jotis.me`
+- **THEN** el enlace lleva a `https://jotis.me`
+
+### Requirement: Pegar en el editor
+Al pegar o soltar, `TextEditor` SHALL conservar párrafos, negrita, cursiva, subrayado, listas y enlaces seguros, y SHALL dejar fuera letras, tamaños, colores y cualquier otro atributo. Deshacer SHALL quitar lo pegado.
+
+#### Scenario: Desde un documento
+- **WHEN** se pega un párrafo en Calibri de 30 px, negro, con una palabra en negrita
+- **THEN** sale con la letra y el color del editor, y la palabra sigue en negrita
+
+### Requirement: Estados del editor
+Con `disabled`, todos los controles de `TextEditor` SHALL estar desactivados. Sin texto, SHALL verse el de ayuda, también después de borrar. Pulsar la etiqueta SHALL llevar el foco al texto. Al pasarse de `maxLength`, SHALL decir cuántos caracteres sobran, también a los lectores de pantalla.
+
+#### Scenario: Borrar todo
+- **WHEN** se escribe algo y se borra entero
+- **THEN** vuelve a verse el texto de ayuda
+
+#### Scenario: Pasarse
+- **WHEN** `maxLength` es 10 y se escriben 16 caracteres
+- **THEN** dice que sobran 6
+
+### Requirement: Teclado en la barra del editor
+La barra de `TextEditor` SHALL ser una sola parada de tabulación. Las flechas SHALL mover el foco entre sus controles.
+
+#### Scenario: Llegar al texto
+- **WHEN** el foco está en un botón de la barra y se pulsa Tab
+- **THEN** el foco pasa al texto
+
+### Requirement: Opciones desactivadas y enlaces en un menú
+Una opción de `Dropdown` SHALL admitir `disabled` y `href`. La desactivada no SHALL poder elegirse. Con `href`, SHALL ser un enlace a esa dirección.
+
+#### Scenario: Desactivada
+- **WHEN** un menú tiene «Archivar» desactivada y se pulsa
+- **THEN** no se llama a su `onSelect`, y se anuncia como desactivada
+
+#### Scenario: Enlace
+- **WHEN** una opción lleva `href="/ajustes"` y se elige con Enter
+- **THEN** el navegador va a `/ajustes`
+
+### Requirement: Buscar comandos por palabras
+`CommandMenu` SHALL enseñar los comandos que contienen todas las palabras escritas, en cualquier orden, sin distinguir acentos ni mayúsculas.
+
+#### Scenario: Otro orden
+- **WHEN** existe «Abrir proyecto» con la descripción «de Iter» y se escribe «iter proyecto»
+- **THEN** sale ese comando
+
+#### Scenario: Una palabra que no está
+- **WHEN** se escribe «iter factura»
+- **THEN** ese comando no sale
+
+### Requirement: El atajo que enseña el menú de comandos
+`CommandMenu` SHALL enseñar junto al buscador el texto de `shortcut`. Sin la prop SHALL enseñar «⌘K», y con un texto vacío, nada.
+
+#### Scenario: Windows
+- **WHEN** se pasa `shortcut="Ctrl K"`
+- **THEN** junto al buscador se lee «Ctrl K»
+
+### Requirement: Carpetas abiertas desde la app
+`TreeView` SHALL admitir `open`, con los ids de las carpetas abiertas, y avisar en `onOpenChange` con la lista nueva. Sin `open`, el árbol SHALL llevar la cuenta por su lado, como hasta ahora.
+
+#### Scenario: Abrir desde fuera
+- **WHEN** la app añade el id de una carpeta cerrada a `open`
+- **THEN** la carpeta se abre
+
+#### Scenario: Avisar
+- **WHEN** la persona cierra una carpeta
+- **THEN** `onOpenChange` recibe la lista sin su id, y la carpeta solo se cierra si la app cambia `open`
+
+### Requirement: Cerrar sesión solo si hace algo
+La ficha del usuario de `SidebarNav` SHALL llevar el botón de cerrar sesión solo cuando se pasa `onLogout`.
+
+#### Scenario: Sin acción
+- **WHEN** se pinta `user` sin `onLogout`
+- **THEN** se ve la ficha, sin botón
+
+### Requirement: Un menú alto cabe en la pantalla
+Los paneles de `Dropdown` y `ContextMenu`, con sus submenús, SHALL caber en el alto de la pantalla y desplazarse por dentro. La cabecera, el buscador y el pie de `Dropdown` SHALL seguir a la vista.
+
+#### Scenario: Sesenta opciones
+- **WHEN** se abre un `Dropdown` de 60 opciones en una pantalla de 600 px de alto y se pulsa Fin
+- **THEN** la última opción se ve entera dentro de la pantalla
+
+### Requirement: Grupos con los mismos valores
+Dos grupos con elección de un `ContextMenu` SHALL poder usar los mismos valores. Elegir en uno SHALL avisar solo a ese grupo, con su valor.
+
+#### Scenario: Sí y no en dos grupos
+- **WHEN** los grupos «Rejilla» y «Guías» tienen las opciones `si` y `no`, y se elige `no` en «Guías»
+- **THEN** solo «Guías» recibe `no`, y «Rejilla» no cambia
+
+### Requirement: El buscador de la navegación lateral avisa
+`SidebarNav` con `search` SHALL llamar a `onSearch` con el texto cada vez que cambia. En `sections-subheadings`, la lupa SHALL enseñar el campo y darle el foco.
+
+#### Scenario: Escribir
+- **WHEN** se escribe «inf» en el buscador
+- **THEN** `onSearch` recibe «inf»
+
+#### Scenario: Lupa
+- **WHEN** se pulsa la lupa de `sections-subheadings`
+- **THEN** sale el campo de búsqueda, con el foco dentro
+
+### Requirement: Navegación lateral más larga que la pantalla
+Cuando sus elementos no caben a lo alto, `SidebarNav` SHALL desplazar la lista por dentro. La marca y la ficha del usuario o de la cuenta SHALL seguir a la vista.
+
+#### Scenario: Dieciocho elementos
+- **WHEN** hay 18 elementos en una pantalla de 700 px de alto
+- **THEN** se ven la marca y la ficha del usuario, y se llega al último elemento desplazando la lista
+
+### Requirement: La navegación lateral sigue a la página
+Con `responsive`, elegir un enlace SHALL cerrar el menú móvil. Cuando la página actual pasa a estar en un grupo cerrado, el grupo SHALL abrirse, y los demás no SHALL cambiar.
+
+#### Scenario: Elegir en móvil
+- **WHEN** a 390 px se abre el menú y se pulsa un enlace
+- **THEN** el menú se cierra
+
+#### Scenario: Página de un grupo cerrado
+- **WHEN** «Proyectos» está cerrado y uno de sus elementos pasa a ser el activo
+- **THEN** «Proyectos» se abre y se ve el elemento marcado
+
+### Requirement: Cabecera con muchas secciones
+En escritorio, las secciones de `HeaderNav` que no caben SHALL desplazarse dentro de su fila, en una sola línea. La marca, las acciones y la cuenta SHALL seguir a la vista.
+
+#### Scenario: Nueve secciones
+- **WHEN** hay nueve secciones en una pantalla de 1040 px
+- **THEN** la página no se desplaza hacia los lados, y se llega a la última sección
+
+### Requirement: Secciones completas en el menú móvil
+En el menú móvil de `HeaderNav`, una sección con subsecciones SHALL ser una sola fila que las despliega, y su página SHALL poder alcanzarse desde la lista. Las subsecciones SHALL llevar su contador.
+
+#### Scenario: Ir a la sección
+- **WHEN** a 390 px se despliega «Proyectos» y se pulsa su primer enlace
+- **THEN** se abre la página de Proyectos
+
+#### Scenario: Desplegar
+- **WHEN** se pulsa la fila de «Proyectos»
+- **THEN** salen sus subsecciones, y «Activos» lleva su contador
+
+### Requirement: Pestañas que no caben
+En horizontal, `Tabs` SHALL caber en su contenedor y desplazar por dentro las pestañas que no caben, con botones o con enlaces. La pestaña elegida SHALL quedar a la vista sin mover la página.
+
+#### Scenario: Seis pestañas en un móvil
+- **WHEN** se pintan seis pestañas a 320 px y se pulsa Fin
+- **THEN** la página no se desplaza hacia los lados, y la última pestaña se ve entera
+
+### Requirement: Pasos en horizontal con poco ancho
+Cuando los textos no caben, `ProgressSteps` en horizontal SHALL enseñar solo el texto del paso actual. Los demás SHALL seguir para lectores de pantalla. Ningún texto SHALL montarse sobre otro.
+
+#### Scenario: Cinco pasos en un móvil
+- **WHEN** se pintan cinco pasos a 320 px con el segundo como actual
+- **THEN** se ven los cinco marcadores y solo el texto del segundo, y la página no se desplaza hacia los lados
+
+### Requirement: Nombres largos sin espacios
+`Breadcrumbs` y `Pager` SHALL partir un nombre que no cabe en su contenedor.
+
+#### Scenario: Nombre de archivo
+- **WHEN** un elemento se llama con 70 letras sin espacios en una pantalla de 320 px
+- **THEN** el nombre ocupa varias líneas, y la página no se desplaza hacia los lados
+
+### Requirement: Menú de comandos en una pantalla baja
+`CommandMenu` SHALL caber entero en la parte visible de la pantalla, descontando el teclado del móvil. Su lista SHALL desplazarse por dentro.
+
+#### Scenario: Pantalla de 400 px de alto
+- **WHEN** se abre con 30 comandos en una pantalla de 390 por 400 px
+- **THEN** el panel se ve entero, con el buscador arriba y el pie abajo
+
+### Requirement: El ratón quieto no elige
+En `CommandMenu`, la opción activa SHALL cambiar con el ratón solo cuando el ratón se mueve.
+
+#### Scenario: Flechas con el ratón encima
+- **WHEN** el ratón está quieto sobre la lista y se pulsa ↓ ocho veces
+- **THEN** la opción activa avanza ocho puestos, sin volver atrás
+
+### Requirement: Paginar con el teclado
+Al llegar a la primera o a la última página, el botón de `Pagination` que se ha pulsado SHALL conservar el foco y anunciarse como desactivado.
+
+#### Scenario: Última página
+- **WHEN** se pulsa Enter sobre «Siguiente» en la penúltima página
+- **THEN** se ve la última, el foco sigue en «Siguiente», y volver a pulsarlo no hace nada
+
+### Requirement: Área de los puntos de paginación
+Con `onChange`, cada marca de `PaginationDots` SHALL poder pulsarse en un área de al menos 24 por 24 px, sin pisar la de sus vecinas.
+
+#### Scenario: Puntos pequeños
+- **WHEN** se pinta en `dot` y `md` con `onChange`
+- **THEN** el área de cada punto mide al menos 24 px de lado, y ninguna se cruza con otra
+
+### Requirement: Botón para abrir una carpeta
+En `TreeView`, cada carpeta con elementos SHALL llevar un botón que la abre y la cierra sin elegirla, al alcance de un lector de pantalla. Pulsar el resto de la fila SHALL hacer lo de siempre.
+
+#### Scenario: Pulsar la flecha
+- **WHEN** se pulsa la flecha de una carpeta cerrada
+- **THEN** la carpeta se abre, y `onSelect` no se llama
+
+### Requirement: Paneles en la cabecera
+Un elemento de `HeaderNav` con `panel` SHALL ser un botón que abre un menú con columnas y, si se pasan, cabecera, columna aparte y pie. Con `menu="dropdown"` SHALL salir bajo su botón y con `menu="full-width"`, a todo el ancho de la cabecera. El foco SHALL entrar en el panel y Escape SHALL cerrarlo y devolverlo al botón.
+
+#### Scenario: Menú a todo el ancho
+- **WHEN** el usuario abre con el teclado un elemento con `panel` y `menu="full-width"`
+- **THEN** el panel ocupa el ancho de la cabecera, el foco entra en él y Escape lo cierra devolviendo el foco al botón
+
+#### Scenario: Panel en el móvil
+- **WHEN** a 390 px se abre el menú y se pulsa un elemento con `panel`
+- **THEN** sus columnas salen debajo de la fila, dentro del mismo menú
+
+### Requirement: Cabecera de una web pública
+`HeaderNav` SHALL poder flotar en una caja con `floating`. Con `mobileActions="menu"`, las acciones SHALL ir al pie del menú del móvil, a todo el ancho. Sin nada que enseñar en el menú, la cabecera no SHALL llevar botón de menú.
+
+#### Scenario: Acciones en el móvil
+- **WHEN** a 390 px se abre el menú de una cabecera con «Entrar» y «Empezar» y `mobileActions="menu"`
+- **THEN** los dos botones salen al pie del menú, a todo el ancho
+
+#### Scenario: Solo la marca
+- **WHEN** a 390 px se pinta una cabecera sin elementos, acciones ni pie
+- **THEN** no hay botón de menú
+
+### Requirement: Una sola cabecera
+Regula SHALL tener un solo componente para la barra de arriba, `HeaderNav`, para apps y para webs públicas. El paquete no SHALL exportar `MarketingNav`, y la dirección de su ficha SHALL llevar a la de `HeaderNav`.
+
+#### Scenario: Enlace antiguo
+- **WHEN** alguien abre `/components/marketing-nav/`
+- **THEN** llega a la ficha de `HeaderNav`
+
+### Requirement: Un modal cabe en la ventana
+`Modal` no SHALL ser más alto que la ventana. Si su contenido no cabe, SHALL desplazarse solo el contenido, con la cabecera, la X y los botones a la vista. La zona que se desplaza SHALL poder usarse con el teclado.
+
+#### Scenario: Contenido largo
+- **WHEN** se abre un `Modal` con más contenido del que cabe
+- **THEN** la X y los botones están dentro de la ventana, y se llega al final del contenido desplazándolo
+
+#### Scenario: Título largo
+- **WHEN** el título ocupa todo el ancho y hay `onClose`
+- **THEN** ninguna línea del título queda debajo de la X
+
+### Requirement: Botones que caben en el pie
+En `Modal` y `Slideout`, los botones que no quepan en una fila SHALL ir uno encima de otro, a todo el ancho y con el último arriba. Ninguno SHALL salirse del panel. Si caben, SHALL verse como hasta ahora.
+
+#### Scenario: Móvil
+- **WHEN** un `Modal` con dos botones de texto largo se abre en una pantalla de 320 px
+- **THEN** los dos se ven enteros, con el principal arriba
+
+#### Scenario: Pie con algo a la izquierda
+- **WHEN** un `Slideout` de 400 px lleva `footerStart` y dos botones que no caben juntos
+- **THEN** todo se ve entero dentro del panel
+
+### Requirement: Paneles flotantes dentro de la ventana
+`HoverCard` SHALL desplazarse por dentro si es más alta que el hueco que tiene, y `Tooltip` no SHALL ser más ancho que la ventana.
+
+#### Scenario: Tarjeta alta
+- **WHEN** el contenido de una `HoverCard` es más alto que la ventana
+- **THEN** la tarjeta queda dentro de la ventana y se llega a su final desplazándola
+
+#### Scenario: Pantalla estrecha
+- **WHEN** sale un `Tooltip` de texto largo en una pantalla de 320 px
+- **THEN** se ve entero
+
+### Requirement: Ayuda al tocar
+Tocar un `HelpIcon` en una pantalla táctil SHALL abrir su ayuda. Tocar otra vez, tocar fuera o pulsar Escape SHALL cerrarla. Su zona para tocar SHALL medir al menos 24 px de lado.
+
+#### Scenario: Tocar
+- **WHEN** se toca el icono en un móvil
+- **THEN** sale la ayuda, y se queda abierta al levantar el dedo
+
+#### Scenario: Tocar fuera
+- **WHEN** la ayuda está abierta y se toca otra parte de la página
+- **THEN** se cierra
+
+### Requirement: Avisos por encima de las capas
+Un aviso de `ToastProvider` SHALL verse por encima de un `Modal` o un `Slideout` abierto, y los lectores de pantalla SHALL poder encontrarlo. Pulsar en el aviso no SHALL cerrar la capa.
+
+#### Scenario: Guardar desde un modal
+- **WHEN** hay un `Modal` abierto y se lanza un aviso
+- **THEN** el aviso se ve delante del fondo, y su X lo cierra sin cerrar el modal
+
+### Requirement: Cambiar un aviso en pantalla
+`useToast` SHALL devolver `update(id, props)`, que cambia solo las props que recibe. Si el aviso ya no está, no SHALL hacer nada. Un aviso con `progress` menor que 100 no SHALL cerrarse solo, y al cambiar un aviso su tiempo SHALL empezar de nuevo.
+
+#### Scenario: Una subida
+- **WHEN** se lanza un aviso con `progress: 0`, se cambia a 60 y después a «Subido» con 100
+- **THEN** es el mismo aviso todo el rato, y se cierra solo a los 6 s de acabar
+
+#### Scenario: Ya cerrado
+- **WHEN** se llama a `update` con el id de un aviso cerrado
+- **THEN** no sale ningún aviso
+
+### Requirement: El foco al cerrar un aviso
+Si el foco está dentro de un aviso de `ToastProvider` y este se cierra, el foco SHALL pasar a otro aviso. Si no queda ninguno, SHALL volver al elemento que lo tenía antes.
+
+#### Scenario: Con teclado
+- **WHEN** se cierra con Enter el único aviso, y antes de entrar en él el foco estaba en «Guardar»
+- **THEN** el foco vuelve a «Guardar»
+
+### Requirement: Una pila de avisos que cabe
+La región de avisos no SHALL ser más alta que la ventana. Si no cabe, SHALL desplazarse, con el aviso más nuevo a la vista.
+
+#### Scenario: Pantalla baja
+- **WHEN** hay cinco avisos largos en una ventana de 640 px de alto
+- **THEN** se ve entero el último, y se llega al primero desplazando
+
+### Requirement: Avisos con textos largos
+En `Alert`, `Notification`, `Banner` y `EmptyState`, ningún texto ni botón SHALL salirse de su caja ni quedar debajo de la X. Los botones que no caben SHALL pasar de línea, y una palabra más larga que la caja SHALL partirse.
+
+#### Scenario: Botones en el móvil
+- **WHEN** un `Alert` con dos botones de texto largo se pinta a 320 px
+- **THEN** los dos se ven enteros
+
+#### Scenario: Nombre de archivo
+- **WHEN** el título es un nombre de archivo de 70 letras sin espacios
+- **THEN** se parte en varias líneas, ninguna debajo de la X
+
+#### Scenario: Cabecera ancha
+- **WHEN** un `EmptyState` con `media="users-row"` se pinta a 320 px
+- **THEN** la página no se desplaza hacia los lados
+
+### Requirement: Progreso que se lee bien
+`ProgressBar` SHALL enseñar y anunciar el porcentaje sin decimales, y su burbuja no SHALL salirse de la barra por los lados. En `ProgressCircle`, una etiqueta larga SHALL quedar dentro del anillo.
+
+#### Scenario: Un tercio
+- **WHEN** `ProgressBar` recibe 33,333
+- **THEN** se lee «33%»
+
+#### Scenario: Al final
+- **WHEN** `ProgressBar` con `label="top-floating"` llega a 100
+- **THEN** la burbuja queda entera dentro del ancho de la barra
+
+### Requirement: Foto de una persona que no carga
+Si la foto de `Avatar` o `AvatarProfilePhoto` no carga, SHALL verse lo mismo que sin foto: las iniciales o, sin ellas, el icono de persona. El nombre accesible no SHALL cambiar.
+
+#### Scenario: Con iniciales
+- **WHEN** un `Avatar` con `src` roto, `alt="Arthur Dent"` e `initials="AD"` termina de cargar
+- **THEN** se ve «AD» y se llama «Arthur Dent»
+
+#### Scenario: Otra foto
+- **WHEN** después de fallar recibe otro `src` que sí carga
+- **THEN** se ve la foto
+
+### Requirement: Quitar una etiqueta
+La X de `Badge` y `Tag` SHALL poder pulsarse en un área de al menos 24 por 24 px. Si al quitar una etiqueta con el teclado el foco se pierde, SHALL pasar a la X de la etiqueta siguiente o, si era la última, de la anterior.
+
+#### Scenario: Tres etiquetas
+- **WHEN** se quita con Enter la segunda de tres
+- **THEN** el foco está en la X de la tercera
+
+#### Scenario: La app ya mueve el foco
+- **WHEN** la app lleva el foco a otro sitio al quitar la etiqueta
+- **THEN** el foco se queda donde lo puso la app
+
+### Requirement: Etiquetas y personas con textos largos
+En `Badge`, `Tag` y `BadgeGroup`, un texto que no cabe SHALL cortarse con puntos suspensivos, con la X a la vista. En `AvatarLabel`, `CheckItem`, `Highlight` y `RatingBadge` SHALL pasar de línea, partiendo las palabras más largas que la caja.
+
+#### Scenario: Etiqueta larga
+- **WHEN** un `Tag` de 80 letras con X se pinta a 320 px
+- **THEN** no se sale de su contenedor y su X se ve entera
+
+#### Scenario: Correo largo
+- **WHEN** un `AvatarLabel` lleva un correo de 70 letras a 320 px
+- **THEN** se lee entero en varias líneas
+
+### Requirement: Un grupo de avatares con límite
+`AvatarGroup` con `max` SHALL enseñar esas personas y, si hay más, un «+N» con las que faltan, que los lectores de pantalla SHALL anunciar como «N más». Sin `max` SHALL enseñarlas todas.
+
+#### Scenario: Catorce personas
+- **WHEN** recibe 14 personas y `max={5}`
+- **THEN** salen cinco avatares y «+9»
+
+#### Scenario: Caben todas
+- **WHEN** recibe 4 personas y `max={5}`
+- **THEN** salen cuatro avatares, sin «+N»
+
+### Requirement: Iniciales y contador de un avatar
+`Avatar` SHALL enseñar como mucho dos letras de `initials`, salvo un «+N», que se escribe entero. Con `badge="count"`, «99+» SHALL verse entero, y con 0 no SHALL haber insignia ni anunciarse.
+
+#### Scenario: Cuatro letras
+- **WHEN** `initials` es «ABCD»
+- **THEN** se ve «AB»
+
+#### Scenario: Sin notificaciones
+- **WHEN** `badge="count"` lleva `count={0}`
+- **THEN** no se pinta la insignia
+
+### Requirement: Entradas sin destello
+Lo que entra cambiando de tamaño o de sitio en `Spotlight`, `ToastProvider` y `ChatBox` no SHALL verse terminado antes de empezar a moverse, en Chromium, Firefox y WebKit.
+
+#### Scenario: Spotlight en Firefox
+- **WHEN** `Spotlight` pasa a `active` en Firefox
+- **THEN** el marco crece desde su esquina desde el primer fotograma
+
+### Requirement: Valoración sin número
+`Rating` SHALL tratar como 0 un `value` que no es un número.
+
+#### Scenario: Todavía sin reseñas
+- **WHEN** `value` es `NaN`
+- **THEN** se ven cinco estrellas vacías y se anuncia «0 de 5»
+
+### Requirement: Ordenar por lo que se lee
+Al ordenar por una columna con `type`, `Table` SHALL comparar lo que se lee en la celda, y las fechas por fecha. Las filas sin dato SHALL ir al final en los dos sentidos. `sortValue` SHALL mandar sobre lo anterior. La flecha SHALL apuntar hacia arriba de menor a mayor.
+
+#### Scenario: Columna de personas
+- **WHEN** se ordena una columna `avatar` con «Zoe» y «Ada»
+- **THEN** sale primero «Ada», y al pulsar otra vez, «Zoe»
+
+#### Scenario: Fechas
+- **WHEN** se ordenan de menor a mayor el 28 de diciembre, el 2 de enero y el 5 de abril de 2026
+- **THEN** salen enero, abril y diciembre
+
+#### Scenario: Una fila sin dato
+- **WHEN** una fila no tiene valor en la columna ordenada
+- **THEN** es la última en los dos sentidos
+
+### Requirement: Tabla con datos incompletos
+Una celda con `type` y sin valor SHALL quedarse vacía sin romper la tabla. Sin filas, `Table` SHALL enseñar «Sin datos» o el contenido de `empty`.
+
+#### Scenario: Falta la persona
+- **WHEN** una fila no tiene valor en una columna `avatar`
+- **THEN** la tabla se pinta y esa celda está vacía
+
+#### Scenario: Sin filas
+- **WHEN** `rows` está vacío
+- **THEN** se lee «Sin datos» bajo la cabecera
+
+### Requirement: Filtros en estrecho
+En un móvil de 320 px, el valor de cada filtro de `FilterMenu` SHALL ocupar su propia línea. `FilterBar` no SHALL enseñar los botones «Filtros», «Limpiar todo» ni la lupa si la app no les da función.
+
+#### Scenario: Menú abierto en el móvil
+- **WHEN** se abre `FilterMenu` con un filtro a 320 px
+- **THEN** el valor mide al menos 150 px de ancho y no se sale de la pantalla
+
+#### Scenario: Barra sin funciones
+- **WHEN** `FilterBar` recibe `activeFilters` sin `onClear` ni `onOpenFilters`
+- **THEN** se ven los filtros, sin esos dos botones
+
+### Requirement: El mes en un móvil
+En estrecho, cada día del mes de `CalendarView` SHALL ser un botón con hasta tres puntos de color, que dice la fecha y cuántos eventos hay. Debajo SHALL salir la lista de eventos del día elegido, por hora.
+
+#### Scenario: Tocar un día
+- **WHEN** a 320 px se toca un día con cuatro eventos
+- **THEN** debajo se leen los cuatro, con su hora y su título
+
+#### Scenario: Día libre
+- **WHEN** se toca un día sin eventos
+- **THEN** la lista dice que no hay ninguno
+
+### Requirement: Todos los eventos de un día
+En el mes, los eventos de un día SHALL salir por hora, y «N más…» SHALL ser un botón que enseña todos los de ese día. En semana y día, un evento que pasa de medianoche SHALL seguir al día siguiente.
+
+#### Scenario: Más de los que caben
+- **WHEN** se pulsa «2 más…» en un día con cinco eventos
+- **THEN** se abre una lista con los cinco
+
+#### Scenario: Una cena larga
+- **WHEN** un evento empieza a las 23:00 y dura tres horas
+- **THEN** en la vista de semana ocupa también las dos primeras horas del día siguiente
+
+### Requirement: Métrica sin cambios
+`MetricCard` con `trend="flat"` SHALL enseñar el cambio sin color de subida ni de bajada y anunciarlo como «Sin cambios». Sin `trend`, un cambio cuyas cifras son todas cero SHALL tratarse igual. Un valor de `chart` que no es un número SHALL saltarse.
+
+#### Scenario: Cero por ciento
+- **WHEN** `change` es «0%» y no hay `trend`
+- **THEN** no sale en verde ni se lee «Sube»
+
+#### Scenario: Un hueco en la gráfica
+- **WHEN** `chart` es `[1, NaN, 2]`
+- **THEN** se dibuja la línea con los otros dos valores
+
+### Requirement: Iniciales de una persona
+Sin avatar propio, `Table`, `ActivityFeed` y `Message` SHALL enseñar en mayúsculas la primera letra de las dos primeras palabras del nombre, sin contar partículas como «de» o «la».
+
+#### Scenario: Nombre y apellido
+- **WHEN** el autor es «ada lovelace»
+- **THEN** se ve «AL»
+
+#### Scenario: Con partícula
+- **WHEN** el autor es «Hipatia de Alejandría»
+- **THEN** se ve «HA»
+
+### Requirement: Datos largos en un móvil
+A 320 px, los nombres, correos, archivos y etiquetas de `ActivityFeed`, la cabecera y las acciones de `Table`, la cabecera de `CalendarView` y las cifras de `MetricCard` no SHALL salirse de su contenedor.
+
+#### Scenario: Correo largo
+- **WHEN** un elemento de `ActivityFeed` lleva un correo de 70 letras a 320 px
+- **THEN** se lee entero y la página no se desplaza a lo ancho
+
+### Requirement: Barras horizontales
+`BarChart` con `orientation="horizontal"` SHALL pintar una fila por etiqueta, con el nombre a la izquierda y la barra desde el cero. SHALL recorrerse, seleccionarse y resumirse igual que en vertical, también con las flechas arriba y abajo. Sin `height`, SHALL reservar 44 px por fila.
+
+#### Scenario: Categorías en un móvil
+- **WHEN** se ven cinco categorías a 320 px
+- **THEN** se leen los cinco nombres y nada se sale de la gráfica
+
+#### Scenario: Con el teclado
+- **WHEN** el foco está en la última fila y se pulsan flecha arriba e Intro
+- **THEN** queda seleccionada la penúltima
+
+#### Scenario: Negativos
+- **WHEN** una categoría vale -40
+- **THEN** su barra sale del cero hacia la izquierda
+
+### Requirement: Datos que faltan en una gráfica
+En `LineChart`, `BarChart` y `RadarChart`, un valor `null`, sin definir o que no es un número SHALL ser un hueco: no se pinta ni cuenta para la escala o la suma. En la burbuja, el resumen y la tabla SHALL leerse «Sin datos».
+
+#### Scenario: Un mes sin datos
+- **WHEN** un `LineChart` recibe 40, `null` y 61
+- **THEN** la línea no baja a cero y al recorrer el segundo mes se lee «Sin datos»
+
+#### Scenario: Un cero de verdad
+- **WHEN** un mes vale 0
+- **THEN** la línea baja a cero y se lee «0»
+
+### Requirement: Resumen de barras agrupadas
+Con `stacked={false}` y dos series o más, el resumen de `BarChart` SHALL dar cada serie por separado, sin sumarlas entre ellas.
+
+#### Scenario: Ingresos y gastos
+- **WHEN** se selecciona marzo, con 2.200 € de ingresos y 1.400 € de gastos
+- **THEN** se leen los dos valores y no se lee «3.600 €»
+
+### Requirement: Más porciones que colores
+`PieChart` SHALL usar para sus porciones sin color propio los cinco colores de la paleta y un gris, sin repetir. Con más de seis porciones SHALL enseñar las cinco mayores y juntar el resto en «Otros». La tabla para lectores SHALL llevar todas.
+
+#### Scenario: Nueve porciones
+- **WHEN** `PieChart` recibe nueve porciones sin color
+- **THEN** se ven seis colores distintos y la sexta es «Otros», con la suma de las cuatro menores
+
+#### Scenario: Seis porciones
+- **WHEN** recibe seis
+- **THEN** se ven las seis con su nombre y no hay «Otros»
+
+### Requirement: Abrir «Otros»
+Al pulsar «Otros», con el puntero o el teclado, `PieChart` SHALL enseñar solo sus porciones, con los colores de la paleta y su porcentaje del total, y un botón para volver. Abrir no SHALL llamar a `onSelect`; fijar una porción de dentro SHALL dar su posición en `data`.
+
+#### Scenario: Abrir y volver
+- **WHEN** se pulsa «Otros» y después «Volver»
+- **THEN** se ven primero sus cuatro porciones y luego las seis de antes, con el foco en «Otros»
+
+#### Scenario: Fijar una de dentro
+- **WHEN** con «Otros» abierto se pulsa la porción que está en la posición 7 de `data`
+- **THEN** `onSelect` recibe 7
+
+### Requirement: Cambio de estado animado en las gráficas
+Seleccionar o soltar una barra, una porción o un anillo, y abrir «Otros», SHALL animarse en 260 ms desde lo que se ve en ese momento. Con movimiento reducido SHALL ser inmediato, y al cargar no SHALL animarse nada.
+
+#### Scenario: Seleccionar una barra
+- **WHEN** se pulsa una barra de `BarChart`
+- **THEN** las demás se atenúan poco a poco y acaban en 260 ms
+
+#### Scenario: Movimiento reducido
+- **WHEN** el sistema pide reducir el movimiento
+- **THEN** el cambio se ve en el acto
+
+### Requirement: Gráficas en un sitio estrecho
+A 320 px, ninguna gráfica SHALL salirse de su caja ni cortar un nombre que no se pueda leer en otra parte. La leyenda a la derecha SHALL pasar debajo si no quedan 320 px para el dibujo. El texto del centro de `PieChart` y `ActivityGauge` no SHALL pisar el anillo.
+
+#### Scenario: Leyenda a la derecha
+- **WHEN** un `LineChart` con `legend="right"` se ve a 320 px
+- **THEN** el dibujo ocupa todo el ancho y la leyenda va debajo
+
+#### Scenario: Radar con nombres largos
+- **WHEN** un eje de `RadarChart` se llama «Relación calidad y precio» a 320 px
+- **THEN** se lee entero y la página no se ensancha
+
+#### Scenario: Cifra larga en el centro
+- **WHEN** el centro de un `PieChart` es «1.234.567 €»
+- **THEN** cabe dentro del hueco
+
+### Requirement: Lista compacta en las gráficas circulares
+Cada fila de la lista de `PieChart` y `ActivityGauge` SHALL medir 28 px con un nombre de una línea, también en pantallas táctiles.
+
+#### Scenario: Seis porciones en un móvil
+- **WHEN** se ve un `PieChart` con seis porciones a 360 px
+- **THEN** la lista mide 168 px de alto
+
+### Requirement: Gráfica sin datos
+Sin datos, `LineChart`, `BarChart`, `PieChart` y `RadarChart` SHALL enseñar «Sin datos» o el contenido de `empty`, sin una escala inventada y con el mismo alto.
+
+#### Scenario: Sin etiquetas
+- **WHEN** `LineChart` recibe `labels` vacío
+- **THEN** se lee «Sin datos» y no hay números en el eje
+
+#### Scenario: Circular a cero
+- **WHEN** todas las porciones de `PieChart` valen 0
+- **THEN** se ve un anillo gris y se lee «Sin datos»
+
+### Requirement: Cabeceras con botones en poco ancho
+En `SectionHeader` y `CardHeader`, si el título y los botones no caben en una fila, los botones SHALL pasar a una fila propia, sin taparse ni salirse. El menú de `CardHeader` SHALL quedarse junto al título. Donde caben, SHALL seguir en una fila.
+
+#### Scenario: Tarjeta con botones y menú en un móvil
+- **WHEN** un `CardHeader` con insignia, dos botones y menú se pinta a 320 px
+- **THEN** los botones están debajo del título, el menú a su lado, y nada se pisa
+
+#### Scenario: Sección con sitio
+- **WHEN** un `SectionHeader` con dos botones se pinta a 1024 px
+- **THEN** el título y los botones están en la misma fila
+
+### Requirement: Imagen de InlineCTA en poco ancho
+`InlineCTA` con `image` y sin `type` SHALL poner la imagen encima del texto cuando la tarjeta es estrecha, y a la izquierda cuando no lo es.
+
+#### Scenario: En un móvil
+- **WHEN** se pinta a 320 px con imagen y dos botones
+- **THEN** la imagen ocupa todo el ancho, arriba, y los botones se ven enteros
+
+### Requirement: Separador con un texto largo
+El texto de `ContentDivider` SHALL pasar de línea si no cabe, sin salirse, y SHALL verse la raya o la banda a los dos lados.
+
+#### Scenario: Fecha larga
+- **WHEN** un `ContentDivider` con un texto de 60 letras se pinta a 320 px, en cualquiera de sus tres variantes
+- **THEN** se lee entero dentro de su caja
+
+### Requirement: Título con una palabra más larga que la caja
+En `PageHeader`, `SectionHeader` y `CardHeader`, una palabra del título más larga que la caja SHALL partirse. Una palabra que cabe entera en una línea no SHALL partirse.
+
+#### Scenario: Palabra larga
+- **WHEN** el título de un `PageHeader` es una sola palabra de 45 letras a 320 px
+- **THEN** ocupa varias líneas y no se sale
+
+### Requirement: Nivel de encabezado de las cabeceras
+`SectionHeader`, `CardHeader` e `InlineCTA` SHALL admitir `headingLevel`, de 1 a 6, que cambia la etiqueta del título y no su aspecto. Sin ella SHALL ser `h2` en `SectionHeader`, y `h3` en `CardHeader` e `InlineCTA`.
+
+#### Scenario: Tarjeta dentro de una sección de nivel 3
+- **WHEN** se pinta un `CardHeader` con `headingLevel={4}`
+- **THEN** su título es un `h4` y se ve igual que sin la prop
+
+### Requirement: Quién habla en Terminal
+En `Terminal`, lo que alguien le pide a un agente SHALL ir en una banda con fondo, y lo que dice el agente, en el color principal del texto, más fuerte que la salida de un programa. Un lector de pantalla SHALL saber de quién es cada una de esas líneas.
+
+#### Scenario: Una petición y su respuesta
+- **WHEN** las líneas son `> Pon un campo` y `● Miro si ya hay uno`
+- **THEN** la primera va en una banda, la segunda se lee con el mismo color que la primera, y un lector dice «Tú» y «Agente»
+
+#### Scenario: Una sesión sin agente
+- **WHEN** las líneas son comandos y su salida
+- **THEN** se ve igual que antes
+
+### Requirement: Líneas de Terminal con palabras
+`Terminal` SHALL admitir líneas que dicen con una palabra qué son: un comando, su salida, algo que va bien, un error, un aviso, un dato, una pregunta con su respuesta, lo que se pide a un agente, lo que dice, la herramienta que usa y lo que le contesta. SHALL admitir también contenido propio en el lugar de una línea, y un texto copiado de una consola.
+
+#### Scenario: Un error de varias líneas
+- **WHEN** una línea es `{ error: "Sin permiso\nPide una clave" }`
+- **THEN** salen dos líneas de error, y solo la primera lleva el signo y se anuncia como «Error»
+
+#### Scenario: Una pregunta sin contestar
+- **WHEN** una línea es `{ question: "¿Seguir? (s/n)" }`
+- **THEN** sale la pregunta sin respuesta
+
+#### Scenario: Copiar los comandos
+- **WHEN** hay líneas `{ command }` y se pulsa el botón de copiar
+- **THEN** se copian esos comandos, sin el `$`
+
+### Requirement: Icono del agente en Terminal
+Con `agentIcon`, `Terminal` SHALL pintar ese icono en lugar del punto en cada línea del agente, sin mover el texto. Sin ella SHALL pintar el punto.
+
+#### Scenario: Con el logo de Claude
+- **WHEN** se pasa `agentIcon` con un logo
+- **THEN** el logo sale delante de cada línea del agente, y el texto empieza en la misma columna que sin él
+
+### Requirement: Vídeo entero y con su duración
+`VideoPlayer` SHALL enseñar el vídeo entero, sin recortarlo, también en pantalla completa. SHALL enseñar su duración aunque el vídeo cargue antes que la página, y SHALL decir que no se ha podido cargar si falla. En un iPhone, el botón de pantalla completa SHALL abrir la del sistema.
+
+#### Scenario: Vídeo vertical
+- **WHEN** se reproduce un vídeo vertical
+- **THEN** se ve entero, con negro a los lados
+
+#### Scenario: Página pintada en el servidor
+- **WHEN** el vídeo carga antes de que React llegue
+- **THEN** el reproductor enseña su duración, no «0:00»
+
+#### Scenario: Dirección rota
+- **WHEN** `src` no existe
+- **THEN** sale un aviso en lugar del botón de reproducir
+
+### Requirement: Subtítulos del vídeo
+`VideoPlayer` SHALL admitir pistas de subtítulos en `tracks`. Con alguna, SHALL haber un botón con nombre para ponerlos y quitarlos.
+
+#### Scenario: Poner los subtítulos
+- **WHEN** hay una pista y se pulsa el botón de subtítulos
+- **THEN** se ven los subtítulos y el botón queda marcado
+
+### Requirement: Controles del vídeo que se esconden
+Mientras se reproduce, los controles de `VideoPlayer` SHALL esconderse tras unos segundos sin usarlos. En pausa o con el foco dentro SHALL quedarse a la vista. SHALL volver al mover el puntero, tocar o llegar con el teclado.
+
+#### Scenario: Llegar con Tab
+- **WHEN** los controles están escondidos y el foco llega a uno de ellos
+- **THEN** se ven todos
+
+### Requirement: Texto de MessageInput desde la app
+`MessageInput` SHALL admitir `value`, `defaultValue` y `onChange`, y SHALL crecer con el texto hasta un tope. En una pantalla táctil, Enter SHALL saltar de línea en vez de enviar.
+
+#### Scenario: Meter un emoji
+- **WHEN** la app añade un emoji a `value`
+- **THEN** sale en el campo y se envía con el resto del texto
+
+#### Scenario: Enter en el móvil
+- **WHEN** se pulsa Enter en una pantalla táctil
+- **THEN** el texto salta de línea y no se envía
+
+### Requirement: Adjuntos en MessageInput
+Con `attachments`, `MessageInput` SHALL enseñarlos encima del texto y SHALL dejar enviar sin escribir nada.
+
+#### Scenario: Solo un archivo
+- **WHEN** hay un adjunto, el campo está vacío y se pulsa enviar
+- **THEN** se llama a `onSend` con un texto vacío
+
+### Requirement: Arrastrar el carrusel
+Al arrastrar, la diapositiva de `Carousel` SHALL seguir al dedo o al ratón y, al soltar, pasar a la siguiente o volver a su sitio. Arrastrar sobre un enlace no SHALL abrirlo. Con una sola diapositiva no SHALL haber flechas ni puntos.
+
+#### Scenario: Soltar antes de tiempo
+- **WHEN** se arrastra 20 px y se suelta
+- **THEN** la diapositiva vuelve a su sitio
+
+#### Scenario: Arrastrar un enlace
+- **WHEN** la diapositiva es un enlace y se arrastra 100 px a la izquierda
+- **THEN** pasa a la siguiente y el enlace no se abre
+
+### Requirement: Puntos de la tira hasta el final
+En `Carousel` con `type="strip"`, los puntos SHALL marcar el último al llegar al final de la fila. Si todas las diapositivas caben a la vez, no SHALL haber puntos.
+
+#### Scenario: Pantalla ancha
+- **WHEN** caben cuatro de cinco diapositivas y la fila se desplaza hasta el final
+- **THEN** se marca el quinto punto
+
+### Requirement: Cabecera de CodeSnippet
+Las pestañas de `CodeSnippet` que no caben SHALL desplazarse, y todas SHALL poder alcanzarse con el dedo y con el teclado. Con `title`, el bloque SHALL llevar encima ese texto, como el nombre del archivo.
+
+#### Scenario: Seis pestañas a 320 px
+- **WHEN** se pinta con seis pestañas a 320 px y se lleva el foco a la última
+- **THEN** se ve entera y la página no se desplaza de lado
+
+### Requirement: Colores de cada lenguaje
+`CodeSnippet` SHALL colorear el código con las reglas de su `language`, también en cada pestaña. Un lenguaje que no conoce SHALL salir sin colorear.
+
+#### Scenario: Un color en CSS
+- **WHEN** `language` es `css` y el código lleva `#fff`
+- **THEN** no se colorea como un comentario
+
+#### Scenario: Un comentario de SQL
+- **WHEN** `language` es `sql` y una línea acaba en `-- nota`
+- **THEN** `-- nota` se colorea como un comentario, y `SELECT` como una palabra clave
+
+### Requirement: Proporción de CompareSlider
+Con `ratio`, la caja de `CompareSlider` SHALL guardar esa proporción a cualquier ancho.
+
+#### Scenario: Foto en el móvil
+- **WHEN** `ratio` es `16 / 9` y la caja mide 320 px de ancho
+- **THEN** mide 180 px de alto
+
+### Requirement: Pie que cabe
+`Footer` SHALL enseñar sus columnas, su marca y su bloque lateral sin que se pisen ni se salgan, desde 320 px y en todos sus tipos. Los enlaces legales SHALL saltar de línea si no caben. Un enlace con `onClick` en lugar de `href` SHALL ser un botón con el mismo aspecto.
+
+#### Scenario: En una tableta
+- **WHEN** se pinta `Footer` `large-04` con cinco columnas a 768 px
+- **THEN** ningún texto se pisa y la página no se desplaza de lado
+
+#### Scenario: Enlaces legales largos
+- **WHEN** los tres enlaces legales no caben en una línea a 320 px
+- **THEN** saltan de línea dentro del pie
+
+#### Scenario: Configurar cookies
+- **WHEN** un enlace legal lleva `onClick`
+- **THEN** es un botón y al pulsarlo se llama a la función
+
+### Requirement: Suscripción que responde
+Mientras la promesa de `onSubscribe` no termina, `SubscribeCard` SHALL enseñar el botón cargando y MUST NOT volver a enviar. Al terminar SHALL decir si ha ido bien o mal, a la vista y a un lector de pantalla. Si falla, SHALL conservar el correo. SHALL admitir campos propios antes del botón, y el nombre de su campo no SHALL depender del ejemplo de dentro.
+
+#### Scenario: Dos pulsaciones
+- **WHEN** se pulsa «Suscribirme» dos veces seguidas
+- **THEN** `onSubscribe` se llama una vez
+
+#### Scenario: Falla el envío
+- **WHEN** la promesa falla
+- **THEN** sale el mensaje de error y el correo sigue escrito
+
+#### Scenario: Sin promesa
+- **WHEN** `onSubscribe` no devuelve nada
+- **THEN** no sale ningún mensaje
+
+### Requirement: Tarjetas de marketing con contenido real
+En las tarjetas de marketing, una palabra larga SHALL partirse dentro de la tarjeta, el foco SHALL verse entero, una imagen dentro de `<picture>` SHALL llenar su marco y el nombre de la persona, del plan o del puesto SHALL leerse completo. El autor y la categoría de `BlogPostCard` SHALL verse aunque no haya imagen.
+
+#### Scenario: Foco en una entrada
+- **WHEN** se llega con Tab a un `BlogPostCard` de tipo `card-01`
+- **THEN** se ve el anillo de foco
+
+#### Scenario: Biografía larga
+- **WHEN** un `TeamMemberCard` `image-glass-floating` de 280 px lleva cinco líneas de texto
+- **THEN** la tarjeta crece y el nombre se ve entero
+
+#### Scenario: Foto al lado
+- **WHEN** se pinta `TeamMemberCard` `image-left` a 1200 px
+- **THEN** la foto va al lado del texto
+
+### Requirement: Planes alineados
+En una fila de `PricingCard` del mismo tipo, los botones SHALL quedar a la misma altura aunque cambie el número de ventajas. La nota de `call-out` no SHALL pisar lo que hay encima de la tarjeta.
+
+#### Scenario: Una, cinco y tres ventajas
+- **WHEN** se pintan en una rejilla tres planes con una, cinco y tres ventajas
+- **THEN** sus botones están a la misma altura
+
+### Requirement: Nivel del título en las tarjetas
+`BlogPostCard`, `JobPostCard`, `PricingCard`, `SubscribeCard` y `TeamMemberCard` SHALL pintar su título o su nombre como `<h3>` por defecto y SHALL admitir `headingLevel` para elegir otro nivel, sin cambiar su aspecto.
+
+#### Scenario: Página de precios
+- **WHEN** se pinta `PricingCard` con `headingLevel={2}`
+- **THEN** el nombre del plan es un `<h2>`
+
+### Requirement: Testimonio que se entiende
+En `Testimonial`, las estrellas vacías SHALL distinguirse de las llenas en claro y en oscuro. Cada flecha SHALL pintarse solo si tiene una función.
+
+#### Scenario: Dos estrellas en claro
+- **WHEN** se pinta un `Testimonial` con `rating={2}` en tema claro
+- **THEN** se distinguen dos estrellas llenas y tres vacías
+
+#### Scenario: Solo siguiente
+- **WHEN** solo se pasa `onNext`
+- **THEN** no sale la flecha de anterior
+
+### Requirement: Maquetas que no se mueven por dentro
+La pantalla de `ScreenMockup`, `LaptopMockup` y `PhoneMockup` no SHALL desplazarse al recorrer su contenido con el teclado. Las tres SHALL admitir una captura para el tema oscuro y elegir cuándo se descarga.
+
+#### Scenario: Tab en un formulario más alto que la pantalla
+- **WHEN** el foco llega a un botón que queda fuera de la pantalla de la maqueta
+- **THEN** el dibujo no se mueve
+
+#### Scenario: Página en oscuro
+- **WHEN** se pinta con `src` y `srcDark` en tema oscuro
+- **THEN** se ve la captura oscura, y un lector de pantalla encuentra una sola imagen
+
+### Requirement: Fondos que llenan su contenedor
+Sin medidas dadas, las cuadrículas y los puntos de `BackgroundPattern` SHALL llegar a los cuatro bordes de su contenedor. Ningún patrón SHALL ocupar más de 20 KB de HTML con sus valores por defecto. Cualquier `seed` SHALL dar un reparto que se vea.
+
+#### Scenario: Pantalla ancha
+- **WHEN** se pinta `grid` con `mask="none"` en una sección de 2560 px
+- **THEN** la cuadrícula llega a los dos lados
+
+#### Scenario: Semilla cero
+- **WHEN** se pinta `grid-check` con `seed={0}`
+- **THEN** las casillas salen repartidas, no todas en la misma
+
+### Requirement: Tarjeta de crédito que cabe y se imprime
+`CreditCard` SHALL encogerse si su contenedor es más estrecho que ella y SHALL imprimirse con sus colores. El número SHALL ir en una línea en todos los temas, y el nombre de la empresa SHALL leerse sobre su fondo sin pisar la banda.
+
+#### Scenario: Móvil estrecho
+- **WHEN** se pinta en una página de 320 px con 16 px de margen
+- **THEN** la página no se desplaza de lado
+
+#### Scenario: Impresa
+- **WHEN** se imprime sin gráficos de fondo
+- **THEN** la tarjeta conserva su fondo
+
+### Requirement: Marco de navegador en una columna estrecha
+`BrowserFrame` SHALL esconder los botones de su barra según su propio ancho, no el de la pantalla, para que la dirección se lea. En `ExampleCard`, una palabra larga de la leyenda SHALL partirse.
+
+#### Scenario: Columna de 292 px
+- **WHEN** un `BrowserFrame` de 292 px con `url="jotis.me"` está en una pantalla de 1280 px
+- **THEN** se lee «jotis.me» entero
+
+### Requirement: Cuenta atrás que no se para
+`StreamCountdown` y la cuenta de `StreamScene` SHALL enseñar lo que falta según el reloj, aunque la página se repinte sin parar, se bloquee o se generara antes. `onEnd` SHALL llamarse una vez por cuenta al llegar a cero, también si la hora ya había pasado al abrir la página. Con `now` MUST NOT llamarse.
+
+#### Scenario: Chat rápido
+- **WHEN** la página se repinta cuatro veces por segundo con un `Date` nuevo cada vez
+- **THEN** la cuenta sigue bajando
+
+#### Scenario: Página bloqueada
+- **WHEN** se pinta con `seconds={60}` y la página se bloquea seis segundos
+- **THEN** al volver marca seis segundos menos
+
+#### Scenario: Página ya generada
+- **WHEN** el servidor pintó 00:05 y la hora ya ha pasado al abrirla
+- **THEN** marca 00:00 y se llama a `onEnd` una vez
+
+### Requirement: Directo sin datos todavía
+En los componentes de Stream, un número que no vale MUST NOT verse como «NaN». Sin una duración válida, `NowPlaying` MUST NOT pintar la barra. Con la meta a cero, `StreamGoal` MUST NOT darla por conseguida. Una portada, una insignia o un emote que no carga SHALL dejar su icono o su texto.
+
+#### Scenario: Canción sin duración
+- **WHEN** `NowPlaying` recibe `progress={NaN}`
+- **THEN** no hay barra
+
+#### Scenario: Meta sin cargar
+- **WHEN** `StreamGoal` recibe `current={5}` y `goal={0}`
+- **THEN** la barra está vacía y no dice «Meta conseguida»
+
+#### Scenario: Emote que no carga
+- **WHEN** falla la imagen de un emote
+- **THEN** se lee su nombre dentro del mensaje
+
+### Requirement: Mensajes del chat a salvo de su contenido
+En los mensajes y las alertas del directo, el nombre y el texto SHALL aislar su dirección de escritura, para que ninguno dé la vuelta al resto. Un nombre que no cabe en una línea SHALL cortarse con puntos suspensivos. `StreamPinnedMessage` SHALL enseñar el importe de un Super Chat.
+
+#### Scenario: Nombre que da la vuelta
+- **WHEN** el nombre lleva el carácter U+202E y el mensaje dice «hola a todos»
+- **THEN** el mensaje se lee «hola a todos»
+
+#### Scenario: Super Chat fijado
+- **WHEN** se fija un Super Chat de 50 € sin texto
+- **THEN** se ven el nombre y los 50 €
+
+### Requirement: Llegar a los mensajes que no caben
+Con `onSelect`, `ChatBox` SHALL poder desplazarse, empezar por el mensaje más nuevo y llevar a la vista el mensaje que recibe el foco. Con `announce={false}`, MUST NOT anunciar los mensajes nuevos a un lector de pantalla. Con `translucent`, sus textos SHALL tener un contraste de al menos 4,5:1 sobre cualquier fondo.
+
+#### Scenario: Foco en uno de arriba
+- **WHEN** hay 30 mensajes en 200 px y el foco llega al más antiguo
+- **THEN** ese mensaje se ve
+
+#### Scenario: Sobre blanco
+- **WHEN** un `ChatBox` `translucent` está sobre un fondo blanco
+- **THEN** una respuesta se lee con 4,5:1 o más
+
+### Requirement: Textos de los eventos en otro idioma
+`StreamAlert` y `StreamEvents` SHALL admitir `labels` con el nombre, la unidad y la frase de cada tipo de evento. Sus textos por defecto SHALL concordar con la cifra. `StreamGoal` SHALL admitir `currency` y SHALL escribir sus dos cifras con el mismo formato.
+
+#### Scenario: Un espectador
+- **WHEN** entra un raid de una persona
+- **THEN** dice «1 espectador», en singular
+
+#### Scenario: Meta en euros
+- **WHEN** se pinta `StreamGoal` con `current={50.3}`, `goal={100}` y `currency="EUR"`
+- **THEN** se leen «50,30 €» y «100,00 €»
+
+### Requirement: Directo que cabe
+En los componentes de Stream, un texto sin espacios SHALL partirse o cortarse dentro de su caja. `StreamStatus` SHALL repartirse en líneas sin salirse de su borde.
+
+#### Scenario: Correo largo en el panel
+- **WHEN** `ChannelPanel` mide 320 px y una fila lleva un correo de 45 caracteres
+- **THEN** el correo se parte dentro del panel
+
+#### Scenario: Estado en el móvil
+- **WHEN** `StreamStatus` lleva espectadores y una categoría larga a 360 px
+- **THEN** todo el texto queda dentro de su borde
+
+### Requirement: Avisos del directo con medida
+`StreamStatus` SHALL anunciar a un lector de pantalla solo el cambio de estado, no el de espectadores ni el de tiempo. En `StreamEvents`, un evento nuevo igual a otro anterior SHALL entrar con su animación.
+
+#### Scenario: Sube la audiencia
+- **WHEN** `viewers` cambia cada segundo
+- **THEN** no se anuncia nada
+
+#### Scenario: Dos donaciones iguales
+- **WHEN** entra una donación igual a la última
+- **THEN** la fila nueva es la que se anima
+
+### Requirement: Cabecera que vuelve al subir
+Con `revealOnScrollUp`, `HeaderNav` SHALL esconderse al bajar por la página y volver al subir, sin mover el contenido. SHALL quedarse a la vista arriba del todo, con el foco dentro o con un menú abierto. Con movimiento reducido SHALL aparecer sin animación. Sin la prop, SHALL seguir la página como hasta ahora.
+
+#### Scenario: Subir un poco
+- **WHEN** se baja 2000 px y se sube 40
+- **THEN** la cabecera está a la vista, arriba
+
+#### Scenario: Seguir bajando
+- **WHEN** se vuelve a bajar 40 px
+- **THEN** la cabecera se esconde
+
+#### Scenario: Con el teclado
+- **WHEN** está escondida y el foco llega a uno de sus enlaces
+- **THEN** la cabecera vuelve y el enlace se ve
+
+### Requirement: Enlaces del framework de la app
+Todo enlace de Regula que navega por la app SHALL pintarse con el componente de enlace elegido en `RegulaLinks`, si hay uno por encima. Sin él, SHALL ser un `<a>`. SHALL conservar su aspecto, su nombre accesible y su foco.
+
+#### Scenario: Pie en Next.js
+- **WHEN** una app con `RegulaNext` pinta `Footer` desde un componente de servidor y se pulsa un enlace
+- **THEN** cambia de página sin recargarla
+
+#### Scenario: Menú
+- **WHEN** se elige una opción con `href` en un `Dropdown` de esa app
+- **THEN** cambia de página sin recargarla
+
+#### Scenario: Sin elegir nada
+- **WHEN** no hay `RegulaLinks` por encima
+- **THEN** los enlaces son `<a>`, como hasta ahora
+
+### Requirement: Enlaces a otra pestaña
+Los enlaces que se pasan como datos SHALL admitir `target`. Con `_blank`, su nombre accesible SHALL decir que se abren en otra pestaña.
+
+#### Scenario: Oferta en otra web
+- **WHEN** un `JobPostCard` lleva `target="_blank"`
+- **THEN** se abre en otra pestaña y un lector de pantalla lo dice
+
+### Requirement: Imagen del framework
+Un componente que recibe una imagen como nodo SHALL admitir la de Next.js y la de Astro, que SHALL llenar su hueco igual que un `<img>`.
+
+#### Scenario: Imagen de Next.js
+- **WHEN** un `BlogPostCard` recibe un `<Image>` de Next.js
+- **THEN** llena el hueco y conserva su texto alternativo
+
+### Requirement: Qué sentido es el bueno en una métrica
+`MetricCard` SHALL aceptar `goodWhen`, `"up"` por defecto o `"down"`. El color del cambio, de su icono y de la mini gráfica SHALL ser el de éxito cuando la cifra va en ese sentido y el de error cuando va en el contrario. La flecha y el texto para el lector de pantalla SHALL decir siempre hacia dónde va la cifra.
+
+#### Scenario: Un gasto que baja
+- **WHEN** `MetricCard` recibe `trend="down"` y `goodWhen="down"`
+- **THEN** el cambio sale en verde, con la flecha hacia abajo y el texto de que baja
+
+#### Scenario: Sin decir nada
+- **WHEN** `MetricCard` recibe `trend="down"` sin `goodWhen`
+- **THEN** el cambio sale en rojo
+
+### Requirement: Iniciales enteras en un grupo de avatares
+En `AvatarGroup`, ningún avatar SHALL tapar las iniciales del anterior, en ningún tamaño.
+
+#### Scenario: Dos letras anchas
+- **WHEN** un grupo tiene avatares con las iniciales «MM» en cualquiera de los seis tamaños
+- **THEN** las dos letras de cada uno se ven enteras
+
+### Requirement: El marcador no tapa la leyenda
+Con la leyenda arriba, la burbuja de `marker` SHALL quedar por debajo de ella en `LineChart` y `BarChart`.
+
+#### Scenario: El marcador en el punto más alto
+- **WHEN** una gráfica tiene `legend="top"` y un `marker` en su valor máximo
+- **THEN** la burbuja y la leyenda no se tocan, a 320 px y a 1280 px
+
+### Requirement: Las filas de un área de texto
+El alto inicial de `Textarea` SHALL ser el de sus `rows`, sin un mínimo mayor.
+
+#### Scenario: Dos filas
+- **WHEN** `Textarea` recibe `rows={2}`
+- **THEN** es más bajo que con `rows={3}`, y este más que con el valor por defecto
+
+### Requirement: Una sola línea bajo la cabecera de página
+Cuando `PageHeader` lleva dentro unas `Tabs` de tipo `underline` en horizontal, SHALL verse una sola línea.
+
+#### Scenario: Cabecera con pestañas
+- **WHEN** `PageHeader` recibe unas `Tabs` y `divider` no se pasa
+- **THEN** se ve la línea de las pestañas y no la de la cabecera
+
+### Requirement: La cuenta del menú lateral, a lo ancho
+La tarjeta de `account` en `SidebarNav` SHALL medir de ancho lo mismo que el buscador.
+
+#### Scenario: Buscador y cuenta
+- **WHEN** `SidebarNav` lleva `search` y `account`, en el menú abierto y en el cajón del móvil
+- **THEN** los dos empiezan y acaban en el mismo sitio
+
+### Requirement: El botón de menú sale con su función
+`CardHeader` y `MetricCard` SHALL pintar el botón de tres puntos cuando reciben `onMenu`. Un nodo en `menu` SHALL sustituirlo, y `menu={false}` SHALL esconderlo.
+
+#### Scenario: Solo la función
+- **WHEN** `CardHeader` recibe `onMenu` sin `menu`
+- **THEN** sale el botón y al pulsarlo se llama a `onMenu`
+
+### Requirement: Tres tamaños distintos en cada fondo
+`BackgroundPattern` SHALL dibujar `sm`, `md` y `lg` con medidas distintas y crecientes en todos sus dibujos.
+
+#### Scenario: Los puntos
+- **WHEN** se compara `grid-dot` en `sm`, `md` y `lg`
+- **THEN** los puntos están cada 24, 32 y 40 px
+
+### Requirement: Un grupo de opciones sin nada elegido
+A `RadioGroup` SHALL llegarse con el tabulador cuando su `value` no es el de ninguna opción.
+
+#### Scenario: Valor vacío
+- **WHEN** `RadioGroup` recibe `value=""` y se pulsa el tabulador desde el control anterior
+- **THEN** el foco entra en la primera opción que se puede elegir, y no hay ninguna elegida
+
+#### Scenario: Dos grupos con un solo valor
+- **WHEN** dos `RadioGroup` comparten el valor y la opción elegida es del segundo
+- **THEN** se llega a los dos con el tabulador
+
+### Requirement: El error de un grupo de opciones se ve
+`RadioGroup` con `error` SHALL marcar en rojo el borde de sus opciones sin elegir, en la lista y en tarjetas, lleve texto el error o no.
+
+#### Scenario: Error sin texto en tarjetas
+- **WHEN** `RadioGroup` recibe `appearance="card"` y `error={true}`
+- **THEN** las tarjetas llevan el borde de error
+
+### Requirement: La búsqueda de FilterBar, desde la app
+`FilterBar` SHALL aceptar `searchValue`, el texto del buscador controlado por la app. En una barra estrecha, el buscador SHALL ocupar todo el ancho de su fila.
+
+#### Scenario: Quitar los filtros
+- **WHEN** la app pasa `searchValue=""` después de una búsqueda
+- **THEN** el buscador se queda vacío
+
+#### Scenario: En un móvil
+- **WHEN** la barra mide 328 px y lleva vistas, buscador y un nodo en `extra`
+- **THEN** el buscador mide lo que su fila, menos lo que ocupen sus vecinos
+
+### Requirement: Autocomplete enseña su error como Input
+`Autocomplete` con `error` SHALL llevar el icono de alerta al final del campo. Mientras carga, SHALL verse el de carga.
+
+#### Scenario: Los dos en un formulario
+- **WHEN** un `Input` y un `Autocomplete` con `error` están juntos
+- **THEN** los dos llevan el icono de alerta
+
+### Requirement: Footer se alinea con la página
+Los márgenes laterales de `Footer` SHALL ser los de `Container`: 16 px, y 32 px desde 1024 px. `Footer` mide su propio ancho, sin la barra de desplazamiento.
+
+#### Scenario: Una tablet
+- **WHEN** la página mide 768 px
+- **THEN** el contenido de `Footer` y el de `Container` empiezan en el mismo sitio
+
+### Requirement: La pista de un grupo de campos
+La pista de `FieldGroup` SHALL ir entre el título y los campos. Su error SHALL ir debajo de los campos, sin quitar la pista, y los dos SHALL describir al grupo.
+
+#### Scenario: Pista y error
+- **WHEN** `FieldGroup` recibe `hint` y un `error` con texto
+- **THEN** la pista está debajo del título, el error debajo del último campo, y el lector de pantalla lee los dos
+
+### Requirement: Días que no se pueden elegir
+`DatePicker` SHALL aceptar `unavailable`, una función que recibe un día y dice si no se puede elegir. Ese día SHALL verse tachado y anunciarse como no disponible. Escrito en el campo, SHALL dar un error propio, que se puede traducir. Un rango no SHALL contener ninguno.
+
+#### Scenario: Cerrado los lunes
+- **WHEN** `unavailable` devuelve `true` los lunes y se pulsa un lunes
+- **THEN** no se elige
+
+#### Scenario: Escribir un día cerrado
+- **WHEN** se escribe la fecha de un lunes y se sale del campo
+- **THEN** el campo dice que ese día no está disponible y `onApply` no recibe esa fecha
+
+### Requirement: Horas completas y horas de cada día
+`times` SHALL admitir, además de textos, objetos con `time`, `disabled` y `note`. SHALL admitir también una función que recibe el día que se está eligiendo y devuelve la lista. Una hora con `disabled` SHALL verse con su nota y no poder elegirse.
+
+#### Scenario: Una hora completa
+- **WHEN** `times` trae `{ time: "14:30", disabled: true, note: "Completa" }`
+- **THEN** se ve «14:30» con «Completa» y no se puede elegir
+
+#### Scenario: Cambiar de día
+- **WHEN** hay una hora elegida y se pulsa un día en el que no está libre
+- **THEN** la hora se quita y Aplicar espera a que se elija otra
+
+### Requirement: Un solo menú móvil
+`HeaderNav` por debajo de su ancho de escritorio y `SidebarNav` con `responsive` SHALL enseñar la misma barra de 56 px y, al abrirla, el mismo menú: mismas filas, márgenes, letra y marca de la página actual. La marca y el botón no SHALL moverse al abrir, y la página de detrás no SHALL desplazarse.
+
+#### Scenario: Mismas medidas
+- **WHEN** a 390 px se abren un `HeaderNav` y un `SidebarNav` con los mismos elementos
+- **THEN** cada fila mide lo mismo y está en el mismo sitio en los dos
+
+#### Scenario: La barra no se mueve
+- **WHEN** se abre el menú
+- **THEN** la marca y el botón siguen en el mismo punto, y el botón pasa a ser una X
+
+#### Scenario: Elegir un enlace
+- **WHEN** se elige un enlace del menú
+- **THEN** la página cambia y el menú se cierra
+
+### Requirement: Filas del menú móvil
+Una fila con contenido dentro SHALL abrirse y cerrarse al pulsarla en cualquier punto. Una fila sin contenido SHALL ser un enlace a su página. Las dos SHALL poder ir en la misma lista, con tres niveles como máximo. Si la página de una sección no está entre las de dentro, el menú SHALL añadirla como primer enlace.
+
+#### Scenario: Enlaces y grupos mezclados
+- **WHEN** se abre «Componentes», que lleva «Todos los componentes» y el grupo «Acciones»
+- **THEN** «Todos los componentes» es un enlace y «Acciones» se despliega con sus páginas
+
+#### Scenario: Página de la sección
+- **WHEN** se abre «Cursos», con `href` propio y sin ningún hijo que lleve a él
+- **THEN** su primer enlace es «Ir a Cursos»
+
+### Requirement: Página actual en el menú móvil
+Al abrir el menú, SHALL estar desplegados la sección y el grupo de la página actual, y los demás cerrados. La fila de la página actual SHALL quedar a la vista.
+
+#### Scenario: Página en el tercer nivel
+- **WHEN** se abre el menú en la página de `Button`
+- **THEN** salen abiertos «Componentes» y «Acciones», con `Button` marcado y a la vista
+
+### Requirement: Sección fuera de la cabecera
+`HeaderNav` SHALL admitir en `mobile.section` una sección que no está en la cabecera. El menú SHALL pintarla debajo de las demás, separada y abierta. En el escritorio no SHALL salir.
+
+#### Scenario: Ajustes de la cuenta
+- **WHEN** a 390 px se abre el menú con `mobile.section` de «Ajustes» y tres páginas
+- **THEN** «Ajustes» sale abajo con sus tres páginas a la vista, y las secciones de la cabecera conservan su orden

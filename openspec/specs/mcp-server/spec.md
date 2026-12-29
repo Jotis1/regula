@@ -263,3 +263,86 @@ Las instrucciones que el servidor manda al conectarse SHALL pedir al agente que,
 #### Scenario: Instrucciones al conectar
 - **WHEN** un cliente MCP envía `initialize`
 - **THEN** las `instructions` nombran `list_changes` y dicen de dónde sacar la versión instalada
+
+### Requirement: Búsqueda con frases
+Cuando ningún resultado contiene todas las palabras, las búsquedas del servidor SHALL devolver los que contienen más, sin contar las palabras de menos de cuatro letras. Entre los que coinciden por su texto, SHALL ir antes el que empieza por lo buscado.
+
+#### Scenario: Frase
+- **WHEN** se llama a `search` con «elegir una fecha»
+- **THEN** `DatePicker` está entre los componentes
+
+#### Scenario: Nombre en español
+- **WHEN** se llama a `search` con «botón»
+- **THEN** `Button` es el primer componente
+
+#### Scenario: Nada parecido
+- **WHEN** ninguna palabra está en el catálogo
+- **THEN** la respuesta sale vacía
+
+### Requirement: Tipos de las props en la ficha
+La ficha de `get_component` y de `/components.json` SHALL traer en `types` los mismos tipos que explica la página del componente: su nombre y, si es un objeto, sus campos con tipo, si son obligatorios y descripción; si es una unión, lo que admite. Sin ninguno, la lista SHALL ir vacía.
+
+#### Scenario: Construir una terminal solo con el MCP
+- **WHEN** se llama a `get_component` con `Terminal`
+- **THEN** `types` trae `TerminalItem`, `TerminalOutput`, `TerminalTask`, `TerminalDiff` y `TerminalPart` con sus campos
+
+#### Scenario: Componente sin tipos propios
+- **WHEN** se llama a `get_component` con `Kbd`
+- **THEN** `types` es una lista vacía
+
+### Requirement: Herramienta de guías
+El servidor SHALL tener `get_guide`. Sin nombre SHALL devolver las guías de la web con su título, su descripción y su enlace. Con nombre, SHALL devolver la guía entera en Markdown, con su código. El texto SHALL salir del mismo archivo que pinta la web.
+
+#### Scenario: Cómo se instala
+- **WHEN** se llama a `get_guide` con `install`
+- **THEN** devuelve los pasos de Next.js y de Astro, con el código del layout y de la hoja de estilos
+
+#### Scenario: Una guía que no existe
+- **WHEN** se llama a `get_guide` con un nombre desconocido
+- **THEN** devuelve un error de herramienta con los nombres que hay
+
+### Requirement: Las guías se encuentran
+`search` SHALL buscar también en las guías y decir que su detalle sale de `get_guide`. Las instrucciones del servidor SHALL decir que una app nueva empieza por `get_guide` con `install`.
+
+#### Scenario: Buscar cómo instalar
+- **WHEN** se llama a `search` con `instalar Next.js`
+- **THEN** el grupo de guías trae la de instalación
+
+### Requirement: Las guías en un JSON público
+La web SHALL publicar `/guides.json`, con el nombre, el título, la descripción, el enlace y el Markdown de cada guía. SHALL llevar la versión del contrato, como los demás JSON.
+
+#### Scenario: Una guía nueva
+- **WHEN** se añade una página a las guías
+- **THEN** sale en `/guides.json` y en `get_guide` sin tocar el servidor
+
+### Requirement: Las excepciones se leen con su área
+`list_standards` con `detail` SHALL traer las excepciones de cada norma que las tenga.
+
+#### Scenario: El área de marca
+- **WHEN** se llama a `list_standards` con `area: "brand"` y `detail: true`
+- **THEN** `BRA-001` trae la excepción de la web de un cliente
+
+### Requirement: Recetas en el MCP
+`get_guide` SHALL dar también las recetas por tipo de página. Con cada receta SHALL ir el enunciado de las normas de «Composición». `search` SHALL encontrarlas, y las instrucciones del servidor SHALL decir que se lea la receta antes de componer una página.
+
+#### Scenario: Una portada de producto
+- **WHEN** se llama a `get_guide` con la receta de portada de producto
+- **THEN** devuelve la receta y las diez normas de composición
+
+#### Scenario: Buscar cómo hacer una portada
+- **WHEN** se llama a `search` con `portada`
+- **THEN** el grupo de guías trae la receta
+
+### Requirement: Un índice de normas ligero
+`list_standards` sin `area` SHALL dar cada área con su identificador, su título y su dirección, y una línea por norma con su identificador y su título. SHALL ocupar menos de 25.000 caracteres con todas las normas.
+
+#### Scenario: Pedir el índice
+- **WHEN** se llama a `list_standards` sin argumentos
+- **THEN** salen todas las normas, y la respuesta no pasa del límite
+
+### Requirement: Norma retirada en el MCP
+`get_standard` con el identificador de una norma retirada SHALL dar la norma que la sustituye y decir que el identificador pedido se retiró.
+
+#### Scenario: Una norma que se juntó con otra
+- **WHEN** se llama a `get_standard` con `ICN-006`
+- **THEN** devuelve `ICN-002` y avisa del cambio
