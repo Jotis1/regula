@@ -1,5 +1,6 @@
 import { Pin01 } from "@untitledui/icons";
-import type { CSSProperties, ReactElement } from "react";
+import type { CSSProperties, HTMLAttributes, ReactElement } from "react";
+import { ChatHold } from "../internal/chat-hold.js";
 import { type ChatMessage, ChatRow, type ChatRowLabels, hasNote, isBoxed } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
 import type { ChatEmotes } from "../internal/emotes.js";
@@ -16,6 +17,8 @@ export interface ChatBoxLabels extends ChatRowLabels {
 	select: string;
 	/** La marca del elegido. @default "Destacado" */
 	selected: string;
+	/** What it says while it waits for the mouse or the focus to leave, if there are new messages. @default "Chat en pausa" */
+	paused: string;
 	/** Nombre accesible de cada mensaje, con la acción delante: `user` llega vacío si no es texto. */
 	selectName: (action: string, user: string, text: string) => string;
 }
@@ -132,142 +135,155 @@ export function ChatBox({
 	const selectName = labels?.selectName ?? es.chatSelectName;
 	// shortcut: the mark is not measured, its room is 0.6em per letter; measure it if a very long name is cut too soon
 	const letters = Math.max(selectLabel.length, selectedLabel.length);
-	const keys = stableKeys(messages, contentKey);
 	const gap = animate ? "py-2.5" : "gap-3 py-4";
 	const box: CSSProperties = {};
 	if (width != null) box.width = width;
 	if (height != null) box.height = height;
-	const rows = messages.map((m, i) => {
-		const key = keys[i] as string;
-		const row = cx(TEXT[size], "min-w-0 wrap-anywhere text-primary");
-		const line = <ChatRow message={m} emotes={emotes} labels={labels} mark={MARK[size]} />;
-		// Half of the gap above and half below: a focus ring needs its room inside what is cut while it opens
-		const enter = (node: ReactElement) =>
-			animate ? (
-				<div key={key} className={cx("shrink-0", OPEN)}>
-					<div className="min-h-0 min-w-0 overflow-y-clip">
-						<div className="py-1.5">{node}</div>
+	const view = (shown: ChatMessage[], waiting = false, handlers?: HTMLAttributes<HTMLDivElement>) => {
+		const keys = stableKeys(shown, contentKey);
+		const rows = shown.map((m, i) => {
+			const key = keys[i] as string;
+			const row = cx(TEXT[size], "min-w-0 wrap-anywhere text-primary");
+			const line = <ChatRow message={m} emotes={emotes} labels={labels} mark={MARK[size]} />;
+			// Half of the gap above and half below: a focus ring needs its room inside what is cut while it opens
+			const enter = (node: ReactElement) =>
+				animate ? (
+					<div key={key} className={cx("shrink-0", OPEN)}>
+						<div className="min-h-0 min-w-0 overflow-y-clip">
+							<div className="py-1.5">{node}</div>
+						</div>
 					</div>
-				</div>
-			) : (
-				node
-			);
-		if (!onSelect)
+				) : (
+					node
+				);
+			if (!onSelect)
+				return enter(
+					<div key={key} className={row}>
+						{line}
+					</div>,
+				);
+			// Con `onSelect`, todas las filas llevan el mismo relleno, para que no bailen entre sí.
+			const pad = "rounded-md px-2 py-1";
+			if (m.id == null || m.selectable === false || m.type === "event" || m.type === "deleted")
+				return enter(
+					<div key={key} className={cx(row, pad)}>
+						{line}
+					</div>,
+				);
+			const selected = m.id === selectedId;
 			return enter(
-				<div key={key} className={row}>
-					{line}
-				</div>,
-			);
-		// Con `onSelect`, todas las filas llevan el mismo relleno, para que no bailen entre sí.
-		const pad = "rounded-md px-2 py-1";
-		if (m.id == null || m.selectable === false || m.type === "event" || m.type === "deleted")
-			return enter(
-				<div key={key} className={cx(row, pad)}>
-					{line}
-				</div>,
-			);
-		const selected = m.id === selectedId;
-		return enter(
-			<button
-				key={key}
-				type="button"
-				aria-pressed={selected}
-				// El nombre empieza por la acción (design D3 de clarify-chat-selection); el estado va en aria-pressed.
-				aria-label={selectName(selectLabel, keyText(m.user), m.text)}
-				onClick={() => onSelect(m)}
-				style={{ "--chat-label": `${letters * 0.6 * 0.875 + 2.25}rem` } as CSSProperties}
-				className={cx(
-					row,
-					pad,
-					// The name leaves the mark its room: when it does not fit beside it, it would go to the next line
-					// Over a message with a note, the mark is at the side of the note
-					!hasNote(m) && "[--chat-mark:var(--chat-label)]",
-					!hasNote(m) &&
-						!selected &&
-						"@max-sm:[--chat-mark:2rem] [@media(hover:none)]:[--chat-mark:2rem]",
-					// `flow-root` contiene el float de la marca.
-					"group relative flow-root w-full cursor-pointer overflow-clip text-left transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
-					// Como las líneas destacadas de CodeSnippet (D2), con el fondo de marca al 15 %: en oscuro bg-brand-primary_alt es
-					// el mismo gris que el chat y no se vería. La raya es un pseudoelemento y no una sombra,
-					// para que el anillo de foco no la tape.
-					selected
-						? "bg-brand-primary/15 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-(--fg-brand-primary)"
-						: "hover:bg-secondary_hover",
-				)}
-			>
-				{/* Marca de la acción (D1): flota a la derecha con una línea de alto, así que solo la primera línea
-							    del mensaje le deja sitio y las demás ocupan todo el ancho. Siempre ocupa su sitio, para que el
-							    texto no se mueva al aparecer. */}
-				<span
-					aria-hidden="true"
-					data-chat-action=""
+				<button
+					key={key}
+					type="button"
+					aria-pressed={selected}
+					// El nombre empieza por la acción (design D3 de clarify-chat-selection); el estado va en aria-pressed.
+					aria-label={selectName(selectLabel, keyText(m.user), m.text)}
+					onClick={() => onSelect(m)}
+					style={{ "--chat-label": `${letters * 0.6 * 0.875 + 2.25}rem` } as CSSProperties}
 					className={cx(
-						"float-right ml-3 flex items-center transition-opacity duration-100",
-						// As high as the first line, so the second one has the whole width
-						hasNote(m) ? "h-5" : "h-[1lh]",
-						isBoxed(m) && "mt-2 mr-3",
-						m.type === "superChat" && "text-white",
-						!selected &&
-							"opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
+						row,
+						pad,
+						// The name leaves the mark its room: when it does not fit beside it, it would go to the next line
+						// Over a message with a note, the mark is at the side of the note
+						!hasNote(m) && "[--chat-mark:var(--chat-label)]",
+						!hasNote(m) &&
+							!selected &&
+							"@max-sm:[--chat-mark:2rem] [@media(hover:none)]:[--chat-mark:2rem]",
+						// `flow-root` contiene el float de la marca.
+						"group relative flow-root w-full cursor-pointer overflow-clip text-left transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
+						// Como las líneas destacadas de CodeSnippet (D2), con el fondo de marca al 15 %: en oscuro bg-brand-primary_alt es
+						// el mismo gris que el chat y no se vería. La raya es un pseudoelemento y no una sombra,
+						// para que el anillo de foco no la tape.
+						selected
+							? "bg-brand-primary/15 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-(--fg-brand-primary)"
+							: "hover:bg-secondary_hover",
 					)}
 				>
+					{/* Marca de la acción (D1): flota a la derecha con una línea de alto, así que solo la primera línea
+							    del mensaje le deja sitio y las demás ocupan todo el ancho. Siempre ocupa su sitio, para que el
+							    texto no se mueva al aparecer. */}
 					<span
+						aria-hidden="true"
+						data-chat-action=""
 						className={cx(
-							"inline-flex items-center gap-1.5 text-sm font-medium",
-							m.type !== "superChat" && (selected ? "text-brand-secondary" : "text-tertiary"),
+							"float-right ml-3 flex items-center transition-opacity duration-100",
+							// As high as the first line, so the second one has the whole width
+							hasNote(m) ? "h-5" : "h-[1lh]",
+							isBoxed(m) && "mt-2 mr-3",
+							m.type === "superChat" && "text-white",
+							!selected &&
+								"opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
 						)}
 					>
-						{iconSlot(
-							selectIcon,
-							16,
-							cx(
-								"flex-none",
+						<span
+							className={cx(
+								"inline-flex items-center gap-1.5 text-sm font-medium",
 								m.type !== "superChat" &&
-									(selected ? "text-fg-brand-primary" : "text-fg-quaternary"),
-							),
-						)}
-						<span className={cx(!selected && "@max-sm:hidden [@media(hover:none)]:hidden")}>
-							{selected ? selectedLabel : selectLabel}
+									(selected ? "text-brand-secondary" : "text-tertiary"),
+							)}
+						>
+							{iconSlot(
+								selectIcon,
+								16,
+								cx(
+									"flex-none",
+									m.type !== "superChat" &&
+										(selected ? "text-fg-brand-primary" : "text-fg-quaternary"),
+								),
+							)}
+							<span className={cx(!selected && "@max-sm:hidden [@media(hover:none)]:hidden")}>
+								{selected ? selectedLabel : selectLabel}
+							</span>
 						</span>
 					</span>
-				</span>
-				<span data-chat-text="">{line}</span>
-			</button>,
+					<span data-chat-text="">{line}</span>
+				</button>,
+			);
+		});
+		return (
+			<div
+				role="log"
+				aria-live={announce ? "polite" : "off"}
+				aria-label={ariaLabel ?? es.streamChat}
+				className={cx(
+					STREAM_ROOT,
+					"relative max-w-full overflow-hidden rounded-2xl border border-secondary",
+					width == null && "w-[420px]",
+					height == null && "h-[520px]",
+					// Tailwind emite el sólido y, con `@supports (color: color-mix(…))`, la mezcla al 90 %: con menos, sobre
+					// blanco una respuesta no llega a 4.5:1.
+					translucent ? "bg-primary_alt/90 backdrop-blur-lg" : "bg-primary_alt",
+					className,
+				)}
+				style={box}
+			>
+				{onSelect ? (
+					// Reversed, a box that scrolls starts at the bottom and stays there when a message arrives
+					<div
+						className="@container flex h-full scroll-pt-12 flex-col-reverse overflow-y-auto [scrollbar-width:thin]"
+						style={fade ? FADE_SCROLL : undefined}
+						{...handlers}
+					>
+						<div className={cx("flex shrink-0 flex-col px-4", gap, fade && "pt-12")}>{rows}</div>
+					</div>
+				) : (
+					<div
+						className={cx("flex h-full flex-col justify-end px-4", gap)}
+						style={fade ? FADE : undefined}
+					>
+						{rows}
+					</div>
+				)}
+				{waiting ? (
+					<span
+						aria-hidden="true"
+						className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-secondary bg-primary px-3 py-1 text-sm font-medium text-secondary shadow-lg"
+					>
+						{labels?.paused ?? es.chatPaused}
+					</span>
+				) : null}
+			</div>
 		);
-	});
-	return (
-		<div
-			role="log"
-			aria-live={announce ? "polite" : "off"}
-			aria-label={ariaLabel ?? es.streamChat}
-			className={cx(
-				STREAM_ROOT,
-				"max-w-full overflow-hidden rounded-2xl border border-secondary",
-				width == null && "w-[420px]",
-				height == null && "h-[520px]",
-				// Tailwind emite el sólido y, con `@supports (color: color-mix(…))`, la mezcla al 90 %: con menos, sobre
-				// blanco una respuesta no llega a 4.5:1.
-				translucent ? "bg-primary_alt/90 backdrop-blur-lg" : "bg-primary_alt",
-				className,
-			)}
-			style={box}
-		>
-			{onSelect ? (
-				// Reversed, a box that scrolls starts at the bottom and stays there when a message arrives
-				<div
-					className="@container flex h-full scroll-pt-12 flex-col-reverse overflow-y-auto [scrollbar-width:thin]"
-					style={fade ? FADE_SCROLL : undefined}
-				>
-					<div className={cx("flex shrink-0 flex-col px-4", gap, fade && "pt-12")}>{rows}</div>
-				</div>
-			) : (
-				<div
-					className={cx("flex h-full flex-col justify-end px-4", gap)}
-					style={fade ? FADE : undefined}
-				>
-					{rows}
-				</div>
-			)}
-		</div>
-	);
+	};
+	return onSelect ? <ChatHold messages={messages}>{view}</ChatHold> : view(messages);
 }

@@ -146,13 +146,13 @@ export function ChatLine({ message: m, emotes, mark = 20, deleted = es.chatDelet
 				<Marks message={m} mark={mark} />
 				<span
 					className={cx(
-						"mr-2 inline-flex min-w-0 font-semibold",
+						"mr-2 min-w-0 truncate font-semibold",
 						TONE[m.tone ?? "neutral"] ?? TONE.neutral,
 					)}
 				>
-					<bdi className="truncate">{m.user}</bdi>
+					<bdi>{m.user}</bdi>
 					{/* A Super Chat can come without a text */}
-					{m.text ? <span>:</span> : null}
+					{m.text ? ":" : null}
 				</span>
 			</span>
 			{/* Sin espacio entre el nombre y el texto no habría dónde partir la línea, y `wrap-anywhere` cortaría la

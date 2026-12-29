@@ -214,6 +214,7 @@ export const es = {
 	streamChat: "Chat del directo",
 	chatSelect: "Destacar",
 	chatSelected: "Destacado",
+	chatPaused: "Chat en pausa",
 	// «Destacar el mensaje de lucia_88: ¿Has mirado detrás del cuadro?»; sin nombre en texto, sin «de …».
 	chatSelectName: (action: string, user: string, text: string) =>
 		user ? `${action} el mensaje de ${user}: ${text}` : `${action} el mensaje: ${text}`,
