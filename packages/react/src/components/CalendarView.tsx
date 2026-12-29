@@ -823,35 +823,38 @@ export function CalendarView({
 					)}
 					{sub ? <p className="m-0 text-sm text-tertiary">{sub}</p> : null}
 				</div>
-				<div
-					className={cx(
-						"inline-flex rounded-lg shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]",
-						borderOnTop,
-					)}
-				>
-					<button type="button" aria-label={prevLabel} className={NAV} onClick={() => step(-1)}>
-						<ChevronLeft size={20} />
-					</button>
-					<button type="button" className={NAV} onClick={() => go(today)}>
-						{t.today}
-					</button>
-					<button type="button" aria-label={nextLabel} className={NAV} onClick={() => step(1)}>
-						<ChevronRight size={20} />
-					</button>
+				{/* Together: without room at the side of the title, all of them go below */}
+				<div className="flex max-w-full flex-wrap items-center gap-4">
+					<div
+						className={cx(
+							"inline-flex rounded-lg shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]",
+							borderOnTop,
+						)}
+					>
+						<button type="button" aria-label={prevLabel} className={NAV} onClick={() => step(-1)}>
+							<ChevronLeft size={20} />
+						</button>
+						<button type="button" className={NAV} onClick={() => go(today)}>
+							{t.today}
+						</button>
+						<button type="button" aria-label={nextLabel} className={NAV} onClick={() => step(1)}>
+							<ChevronRight size={20} />
+						</button>
+					</div>
+					{hasSelector ? (
+						<Dropdown
+							label={viewLabels[view]}
+							aria-label={t.view}
+							items={(["month", "week", "day"] as const).map((v) => ({
+								label: viewLabels[v],
+								value: v,
+							}))}
+							selectedValue={view}
+							onSelectionChange={(v) => setView(v as CalendarViewMode)}
+						/>
+					) : null}
+					{actions ?? null}
 				</div>
-				{hasSelector ? (
-					<Dropdown
-						label={viewLabels[view]}
-						aria-label={t.view}
-						items={(["month", "week", "day"] as const).map((v) => ({
-							label: viewLabels[v],
-							value: v,
-						}))}
-						selectedValue={view}
-						onSelectionChange={(v) => setView(v as CalendarViewMode)}
-					/>
-				) : null}
-				{actions ?? null}
 			</div>
 			{/* From half the width: from zero it would fit next to the header, in no room at all */}
 			<div className={beside ? "min-w-0 grow basis-1/2" : undefined}>
