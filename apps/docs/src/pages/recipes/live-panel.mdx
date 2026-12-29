@@ -30,7 +30,7 @@ El botón de terminar el directo, lejos de los que se pulsan a menudo, y con una
 
 ## Moderar el chat
 
-Cada mensaje de [`ChatBox`](/components/chat-box/) es un botón, y un botón no puede llevar otros dentro. Se elige el mensaje, y las acciones salen en una barra fija debajo del chat, que no se mueve cuando entran mensajes nuevos:
+Cada mensaje de [`ChatBox`](/components/chat-box/) es un botón, y un botón no puede llevar otros dentro. Se elige el mensaje, y las acciones salen en una barra debajo del chat, con su sitio siempre reservado para que el chat no cambie de alto:
 
 ```tsx
 <ChatBox
@@ -39,18 +39,27 @@ Cada mensaje de [`ChatBox`](/components/chat-box/) es un botón, y un botón no 
 	onSelect={setPicked}
 	selectedId={picked?.id}
 	selectIcon={Shield01}
-	labels={{ select: "Moderar", selected: "Elegido", selectName: (m) => `Moderar el mensaje de ${m.user}` }}
+	labels={{ select: "Moderar", selected: "Elegido", selectName: (_, user) => `Moderar el mensaje de ${user}` }}
 />
-{picked ? (
-	<div role="group" aria-label={`Mensaje de ${picked.user}`} className="flex flex-wrap gap-2">
-		<Button size="sm" onClick={pin}>Fijar</Button>
-		<Button size="sm" hierarchy="secondary" onClick={remove}>Borrar</Button>
-		<Button size="sm" hierarchy="secondary" onClick={silence}>Silenciar</Button>
-	</div>
-) : null}
+<div className="flex min-h-9 flex-wrap items-center gap-2">
+	{picked ? (
+		<>
+			<p className="text-sm text-secondary">Mensaje de {picked.user}</p>
+			<Button size="sm" onClick={pin}>Fijar</Button>
+			<Button size="sm" hierarchy="secondary" onClick={remove}>Borrar</Button>
+			<Button size="sm" hierarchy="secondary" onClick={silence}>Silenciar</Button>
+		</>
+	) : (
+		<p className="text-sm text-tertiary">Elige un mensaje para moderarlo.</p>
+	)}
+</div>
 ```
 
-En un chat rápido, pon `announce={false}`: un lector de pantalla no puede leer todos los mensajes.
+En un chat rápido:
+
+- **Páralo mientras alguien elige.** Con el ratón encima o el foco dentro, sigue pasando a `ChatBox` los mensajes que ya se veían, y di que está en pausa. Si no, el mensaje se mueve justo antes del clic y se elige otro.
+- **Guarda los últimos 200,** no todos.
+- **Pon `announce={false}`:** un lector de pantalla no puede leer todos los mensajes.
 
 ## La página del overlay
 
@@ -86,7 +95,7 @@ OBS es otro navegador: no comparte memoria con el panel. Lo que se hace en el pa
 
 ## Cuando se corta la conexión
 
-- **En el panel,** un [`Banner`](/components/banner/) dice que se ha cortado y que se está reintentando, y se va solo al volver. Lo que ya había se queda en pantalla, y las acciones que necesitan conexión se deshabilitan.
+- **En el panel,** un [`Banner`](/components/banner/) dice que se ha cortado y que se está reintentando, y se va solo al volver. Resérvale el sitio o ponlo por encima, para que la página no salte. Lo que ya había se queda en pantalla, y las acciones que necesitan conexión se deshabilitan.
 - **En el overlay, nada.** El público no tiene que ver un error. Se queda lo último, y lo que caduca, como una cuenta atrás o una alerta, se quita.
 - **Al volver,** no lances de golpe las alertas que se acumularon.
 

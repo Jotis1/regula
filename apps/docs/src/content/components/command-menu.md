@@ -10,7 +10,7 @@ astroNote: "`onClose` y los `onSelect` son funciones y abrirlo necesita estado: 
 
 **Reglas.** Mismo contenido en todas las apps de la suite: primero apps, luego acciones de la app actual. Atajo global ⌘K / Ctrl K. No sustituye a la navegación visible: es un atajo.
 
-**El atajo es de la app.** El componente se abre y se cierra con `open` y `onClose`; el atajo ⌘K / Ctrl K lo registra la app. `shortcut` es el texto que se ve junto al buscador: «⌘K» si no lo cambias, «Ctrl K» en Windows, y con un texto vacío no sale nada.
+**El atajo es de la app.** El componente se abre y se cierra con `open` y `onClose`; el atajo ⌘K / Ctrl K lo registra la app. `shortcut` es el texto que se ve junto al buscador: «⌘K» si no lo cambias, «Ctrl K» en Windows, y con un texto vacío no sale nada. En el botón que lo abre, el atajo va en un `Kbd`, no entre paréntesis: `<Button iconLeading={SearchLg}>Buscar <Kbd>Ctrl K</Kbd></Button>`.
 
 **Accesibilidad.** Sobre toda la página es un diálogo modal: el foco no sale de él, Escape o un clic fuera lo cierran y el foco vuelve a quien lo abrió. El buscador es un `combobox` que marca la opción activa con `aria-activedescendant`; el primer resultado está activo desde el principio, así que Enter lo ejecuta sin moverse. Mientras el foco está en el buscador, la opción activa lleva, además del fondo `bg-primary_hover`, el anillo de foco (`focus-ring-shadow`): el foco de verdad sigue en el buscador, y el anillo enseña qué opción va a ejecutar Enter. Sin resultados se anuncia "Sin resultados".
 
