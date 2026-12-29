@@ -37,12 +37,6 @@ export const EXCEPTIONS: Exception[] = [
 		what: /^div «Pregunta antes de escribir código/,
 		why: "The note of a line is over the ones that come after it",
 	},
-	{
-		page: "testimonial",
-		kind: "over",
-		what: /button «(Diapositiva|Ir a la página)/,
-		why: OVER_THE_SLIDE,
-	},
 	{ page: "carousel", kind: "over", what: /button «Ir a la página/, why: OVER_THE_SLIDE },
 	{
 		page: "text-editor",
