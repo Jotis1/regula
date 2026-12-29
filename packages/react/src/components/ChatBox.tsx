@@ -3,6 +3,7 @@ import type { CSSProperties, ReactElement } from "react";
 import { type ChatMessage, ChatRow, type ChatRowLabels, hasNote, isBoxed } from "../internal/chat-line.js";
 import { cx } from "../internal/cx.js";
 import type { ChatEmotes } from "../internal/emotes.js";
+import { DynIcon, type IconComponent } from "../internal/icon.js";
 import { keyText, STREAM_ROOT, stableKeys } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 
@@ -50,6 +51,11 @@ export interface ChatBoxProps {
 	 * La lista se desplaza para llegar a los que no caben. Sin ella, el chat es de solo lectura.
 	 */
 	onSelect?: (message: ChatMessage) => void;
+	/**
+	 * Icon of that mark, for another action than highlighting, such as moderating. Only with `onSelect`.
+	 * @default Pin01
+	 */
+	selectIcon?: IconComponent;
 	/**
 	 * `id` del mensaje elegido: lleva `aria-pressed`, el fondo y la raya de las líneas destacadas de CodeSnippet y la
 	 * marca «Destacado». Solo con `onSelect`.
@@ -112,6 +118,7 @@ export function ChatBox({
 	fade = true,
 	animate = false,
 	onSelect,
+	selectIcon = Pin01,
 	selectedId,
 	labels,
 	emotes,
@@ -123,6 +130,8 @@ export function ChatBox({
 	const selectLabel = labels?.select ?? es.chatSelect;
 	const selectedLabel = labels?.selected ?? es.chatSelected;
 	const selectName = labels?.selectName ?? es.chatSelectName;
+	// shortcut: the mark is not measured, its room is 0.6em per letter; measure it if a very long name is cut too soon
+	const letters = Math.max(selectLabel.length, selectedLabel.length);
 	const keys = stableKeys(messages, contentKey);
 	const gap = animate ? "py-2.5" : "gap-3 py-4";
 	const box: CSSProperties = {};
@@ -166,9 +175,16 @@ export function ChatBox({
 				// El nombre empieza por la acción (design D3 de clarify-chat-selection); el estado va en aria-pressed.
 				aria-label={selectName(selectLabel, keyText(m.user), m.text)}
 				onClick={() => onSelect(m)}
+				style={{ "--chat-label": `${letters * 0.6 * 0.875 + 2.25}rem` } as CSSProperties}
 				className={cx(
 					row,
 					pad,
+					// The name leaves the mark its room: when it does not fit beside it, it would go to the next line
+					// Over a message with a note, the mark is at the side of the note
+					!hasNote(m) && "[--chat-mark:var(--chat-label)]",
+					!hasNote(m) &&
+						!selected &&
+						"@max-sm:[--chat-mark:2rem] [@media(hover:none)]:[--chat-mark:2rem]",
 					// `flow-root` contiene el float de la marca.
 					"group relative flow-root w-full cursor-pointer overflow-clip text-left transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
 					// Como las líneas destacadas de CodeSnippet (D2), con el fondo de marca al 15 %: en oscuro bg-brand-primary_alt es
@@ -201,7 +217,8 @@ export function ChatBox({
 							m.type !== "superChat" && (selected ? "text-brand-secondary" : "text-tertiary"),
 						)}
 					>
-						<Pin01
+						<DynIcon
+							icon={selectIcon}
 							size={16}
 							className={cx(
 								"flex-none",
@@ -209,7 +226,7 @@ export function ChatBox({
 									(selected ? "text-fg-brand-primary" : "text-fg-quaternary"),
 							)}
 						/>
-						<span className={cx(!selected && "[@media(hover:none)]:hidden")}>
+						<span className={cx(!selected && "@max-sm:hidden [@media(hover:none)]:hidden")}>
 							{selected ? selectedLabel : selectLabel}
 						</span>
 					</span>
@@ -238,7 +255,7 @@ export function ChatBox({
 			{onSelect ? (
 				// Reversed, a box that scrolls starts at the bottom and stays there when a message arrives
 				<div
-					className="flex h-full scroll-pt-12 flex-col-reverse overflow-y-auto [scrollbar-width:thin]"
+					className="@container flex h-full scroll-pt-12 flex-col-reverse overflow-y-auto [scrollbar-width:thin]"
 					style={fade ? FADE_SCROLL : undefined}
 				>
 					<div className={cx("flex shrink-0 flex-col px-4", gap, fade && "pt-12")}>{rows}</div>

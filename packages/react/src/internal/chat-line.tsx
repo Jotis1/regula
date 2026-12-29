@@ -139,7 +139,7 @@ export function ChatLine({ message: m, emotes, mark = 20, deleted = es.chatDelet
 			{/* Next to big emotes the line is taller: the name goes in the middle, with its badges */}
 			<span
 				className={cx(
-					"inline-flex max-w-full items-center whitespace-nowrap",
+					"inline-flex max-w-[calc(100%-var(--chat-mark,0px))] items-center whitespace-nowrap",
 					onlyEmotes(m.text, emotes) ? "align-middle" : "align-top",
 				)}
 			>
