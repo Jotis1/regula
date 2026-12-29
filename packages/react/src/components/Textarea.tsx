@@ -101,10 +101,7 @@ export function Textarea({
 					disabled={disabled}
 					{...describedBy(id, { hint, error })}
 					{...rest}
-					className={cx(
-						nativeClasses(sm ? "sm" : undefined),
-						sm ? "min-h-[86px] resize-y" : "min-h-[104px] resize-y",
-					)}
+					className={cx(nativeClasses(sm ? "sm" : undefined), "min-h-lh resize-y")}
 				/>
 			</div>
 		</FieldShell>
