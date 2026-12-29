@@ -2,7 +2,7 @@
 // SemVer, apart from the version of the packages, because agents and programs depend on it. While Regula is in 0.x so is
 // the contract, and every change is a minor, even one that removes something. From 1.0.0, adding is a minor, and removing,
 // renaming or changing a meaning is a major. From the first beta, what goes away is marked as deprecated in a minor before
-// (VER-012 and VER-013). The server announces the version, every JSON carries it in
+// (VER-012). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
 export const API_VERSION = "0.12.0";

@@ -1,0 +1,19 @@
+---
+---
+
+## Cuánto dura cada movimiento
+
+| Qué se mueve | Duración |
+| --- | --- |
+| Un botón que cede al pulsarlo | 100 ms |
+| Un cambio de color | de 100 a 150 ms |
+| Algo que se va | 160 ms |
+| Lo que cambia al elegir | 200 ms |
+| Algo que entra, o un dato que cambia | 260 ms |
+| Todo, como mucho | 300 ms |
+
+Siempre con la misma curva, que frena al llegar: `cubic-bezier(.2,.7,.2,1)`. Los componentes ya lo traen, con `motion-safe`.
+
+## Una muestra que se usa sola
+
+Lo único que viaja por la pantalla es un puntero de muestra, que va de un componente a otro. Los componentes se quedan en su sitio (STA-007). La portada de esta web lo hace así.

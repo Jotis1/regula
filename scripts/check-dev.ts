@@ -294,7 +294,7 @@ function lineAbove(lines: string[], index: number): string {
  * shape of a declaration is predictable, and TypeScript 7 has no stable API to walk it.
  * - an `export function|const|class` needs a JSDoc right above it (DOC-001);
  * - every member of a top-level `interface` or object `type` needs one (DOC-002);
- * - a `@deprecated` needs to say what to use instead (DOC-003).
+ * - a `@deprecated` needs to say what to use instead (VER-005).
  */
 export function jsdocProblems(file: SourceFile): string[] {
 	const out: string[] = [];
@@ -304,7 +304,7 @@ export function jsdocProblems(file: SourceFile): string[] {
 		const where = `${file.path}:${i + 1}`;
 		const dep = /@deprecated\b(.*)$/.exec(line);
 		if (dep && (dep[1] as string).replace(/\*\/\s*$/, "").trim() === "")
-			out.push(`${where} (DOC-003): \`@deprecated\` must say what to use instead`);
+			out.push(`${where} (VER-005): \`@deprecated\` must say what to use instead`);
 		const open =
 			/^(?:export )?(?:interface (\w+)(?:<[^>]*>)?(?: extends [^{]+)? \{|type (\w+)(?:<[^>]*>)? = \{)$/.exec(
 				line,

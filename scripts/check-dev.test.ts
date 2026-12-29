@@ -388,7 +388,7 @@ describe("check-dev", () => {
 			expect(gaps(text)).toEqual([]);
 		});
 
-		it("rejects a @deprecated without a replacement (DOC-003)", () => {
+		it("rejects a @deprecated without a replacement (VER-005)", () => {
 			expect(gaps("/** @deprecated */\nexport const a = 1;")).toHaveLength(1);
 			expect(gaps("/**\n * @deprecated\n */\nexport const a = 1;")).toHaveLength(1);
 			expect(gaps("/** @deprecated Use `hierarchy` instead. */\nexport const a = 1;")).toEqual([]);

@@ -4,27 +4,32 @@ description: Iconos de línea de Untitled UI, al tamaño que pone cada control. 
 order: 15
 rules:
     - id: ICN-001
-      title: Los iconos son los de Untitled UI
+      title: Los iconos son los de Untitled UI, y el que falta se dibuja igual
       level: must
       appliesTo: all
       statement: >-
           Los iconos de línea salen de `@untitledui/icons` (24×24, trazo de 2 px, sin relleno) y se importan como
           componentes. Los de tipo de archivo, de `@untitledui/file-icons`, y las banderas, de
-          `@untitledui/country-flags`. No se mezclan con otra librería ni se usan emojis como iconos. Un icono sin texto
-          lleva su nombre (ACC-004).
+          `@untitledui/country-flags`. No se mezclan con otra librería ni se usan emojis como iconos. Si falta uno, se dibuja
+          igual: 24×24, trazo de 2 px, extremos redondeados y sin relleno, y se pasa como nodo. Un icono sin texto lleva su
+          nombre (ACC-004).
       rationale: >-
           Un set con el mismo trazo se lee como una familia. Un emoji cambia de dibujo en cada sistema y no cambia de
-          color con el tema.
+          color con el tema. Uno relleno entre iconos de línea parece seleccionado, o de otra app.
       examples:
           good:
               - caption: "Un icono del set: `Plus`, de `@untitledui/icons`."
                 visual: line-icon
+              - caption: Una taza que no está en el set, con trazo de 2 px y extremos redondeados.
+                visual: same-stroke
           bad:
               - caption: Un emoji en el sitio del icono.
                 visual: emoji-icon
+              - caption: La misma taza, rellena.
+                visual: other-stroke
       verification:
           kind: review
-          review: Que los iconos nuevos se importen de los paquetes de Untitled UI.
+          review: Que los iconos nuevos se importen de los paquetes de Untitled UI, y que uno propio no se distinga al ponerlo junto a tres del set.
 
     - id: ICN-002
       title: El tamaño del icono sale del texto que acompaña, y no pasa de 24 px
@@ -57,26 +62,6 @@ rules:
       verification:
           kind: review
           review: Que las props de icono reciban el componente y no un nodo con su propio `size`, y que un icono propio siga el tamaño de su texto. Que no pase de 24 px lo comprueba «Normas de desarrollo» cuando su `size` es una cifra.
-
-    - id: ICN-003
-      title: El icono que falta se dibuja con el mismo trazo
-      level: must
-      appliesTo: all
-      statement: >-
-          Si un icono no está en Untitled UI, se dibuja en 24×24, con trazo de 2 px, extremos redondeados y sin relleno, y
-          se pasa como nodo.
-      rationale: >-
-          Un icono relleno entre iconos de línea parece seleccionado, o parece de otra app.
-      examples:
-          good:
-              - caption: Una taza con trazo de 2 px y extremos redondeados.
-                visual: same-stroke
-          bad:
-              - caption: La misma taza, rellena.
-                visual: other-stroke
-      verification:
-          kind: review
-          review: Poner el icono nuevo junto a tres del set y comprobar que no se distingue.
 
     - id: ICN-004
       title: "Un icono acompaña al texto"
@@ -139,3 +124,4 @@ rules:
 
 retired:
     - { id: ICN-006, replacedBy: ICN-002, version: 0.24.0 }
+    - { id: ICN-003, replacedBy: ICN-001, version: 0.24.0 }

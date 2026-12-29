@@ -63,30 +63,6 @@ rules:
           kind: ci
           check: Auditoría
 
-    - id: SEC-003
-      title: Las actualizaciones de seguridad de Dependabot están activadas
-      level: must
-      appliesTo: all
-      statement: >-
-          El repositorio tiene activadas las actualizaciones de seguridad de Dependabot, además de las semanales de
-          STK-007: una dependencia con un aviso recibe su PR en cuanto sale el arreglo.
-      rationale: >-
-          Las actualizaciones semanales agrupan; las de seguridad llegan solas y al momento. Así el arreglo de un aviso
-          de SEC-001 suele estar en una PR antes de que haga falta una excepción.
-      examples:
-          good:
-              - caption: Activarlas en el repositorio
-                lang: bash
-                code: |-
-                    gh api -X PUT repos/<owner>/<repo>/automated-security-fixes
-          bad:
-              - caption: Esperar a la PR semanal para un aviso crítico
-                lang: text
-                code: '"dependabot_security_updates": { "status": "disabled" }'
-      verification:
-          kind: review
-          review: Que «Dependabot security updates» está activado en la configuración de seguridad del repositorio.
-
     - id: SEC-004
       title: Solo los paquetes de confianza ejecutan scripts de instalación
       level: should
@@ -504,8 +480,8 @@ rules:
       level: must
       appliesTo: all
       statement: >-
-          Lo que llega de fuera no se cree sin comprobarlo. Un webhook verifica su firma antes de hacer nada, un dato
-          que se deserializa pasa por un esquema, y un paquete se publica con provenance (SEC-005).
+          Un webhook verifica su firma antes de hacer nada. La entrada se valida como dice SEC-015, y los paquetes se publican
+          como dice SEC-005.
       rationale: >-
           Cualquiera puede llamar a la URL de un webhook. Sin la firma, una petición falsa marca un pago como cobrado.
       examples:
@@ -521,7 +497,7 @@ rules:
                     const event = await request.json();
       verification:
           kind: review
-          review: Que cada webhook verifica su firma y que los datos de fuera pasan por un esquema antes de usarse.
+          review: Que cada webhook verifica su firma antes de leer lo que trae.
 
     - id: SEC-019
       title: A09 Registro y alertas
@@ -609,3 +585,6 @@ rules:
           review: >-
               Que un aviso alto o crítico con versión corregida no espera a otra PR, no está en `audit-exceptions.json`
               y está desplegado. El CI ya falla mientras siga abierto (SEC-001).
+
+retired:
+    - { id: SEC-003, replacedBy: STK-007, version: 0.24.0 }

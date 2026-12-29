@@ -100,30 +100,6 @@ rules:
           kind: review
           review: Que ningún componente cambie de radio con `className` y que lo nuevo use el de su tipo.
 
-    - id: LAY-005
-      title: Modales de 480 y paneles de 320
-      level: should
-      appliesTo: all
-      statement: >-
-          Un modal mide `width-sm` (480), que es lo que trae `Modal`. Un panel estrecho, `width-xxs` (320). Otro ancho
-          necesita un motivo, como una tabla dentro.
-      rationale: >-
-          Un modal es una decisión corta. Si no cabe en 480, suele ser una página.
-      examples:
-          good:
-              - caption: El modal, con su ancho de serie
-                lang: tsx
-                code: |-
-                    <Modal title="¿Eliminar el gasto?" actions={actions} onClose={close} />
-          bad:
-              - caption: Un formulario entero metido en un modal de 1100 px
-                lang: tsx
-                code: |-
-                    <Modal title="Nuevo cliente" width={1100} onClose={close}>{longForm}</Modal>
-      verification:
-          kind: review
-          review: Que un modal o un panel con otro ancho diga por qué en la PR.
-
     - id: LAY-006
       title: El radio de fuera es el de dentro más el padding
       level: should
@@ -185,3 +161,6 @@ rules:
       verification:
           kind: review
           review: "Que quitar un borde o un fondo no deje la pantalla igual de clara: si la deja, sobraba."
+
+retired:
+    - { id: LAY-005, replacedBy: CMP-009, version: 0.24.0 }

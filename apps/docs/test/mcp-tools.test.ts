@@ -151,12 +151,12 @@ describe("normas", () => {
 		expect(json.verification.kind).toBe("review");
 	});
 
-	it("el área de agentes trae quince normas, y la guía 234", () => {
+	it("el área de agentes trae quince normas, y la guía 226", () => {
 		const { json } = call("list_standards");
 		const agents = json.areas.find((a: { id: string }) => a.id === "agents");
 		expect(agents.rules.at(-1)).toMatch(/^AGT-015 /);
 		expect(agents.rules).toHaveLength(15);
-		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(234);
+		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(226);
 	});
 
 	it("get_standard lee VER-002: el changeset de toda PR que cambia lo publicado", () => {
@@ -244,14 +244,12 @@ describe("normas", () => {
 });
 
 describe("normas de las APIs públicas", () => {
-	it("el área de versiones trae catorce normas, con VER-012 y VER-013 para las apps", () => {
+	it("el área de versiones trae trece normas, con VER-012 para las apps", () => {
 		const { json } = call("list_standards", { area: "versioning" });
-		expect(json.areas[0].rules).toHaveLength(14);
-		for (const id of ["VER-012", "VER-013"]) {
-			const rule = call("get_standard", { id }).json;
-			expect(rule, id).toMatchObject({ level: "must", appliesTo: "app" });
-			expect(rule.verification.kind, id).toBe("review");
-		}
+		expect(json.areas[0].rules).toHaveLength(13);
+		const rule = call("get_standard", { id: "VER-012" }).json;
+		expect(rule).toMatchObject({ level: "must", appliesTo: "app" });
+		expect(rule.verification.kind).toBe("review");
 	});
 });
 

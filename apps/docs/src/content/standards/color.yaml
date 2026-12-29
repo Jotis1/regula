@@ -9,7 +9,9 @@ rules:
       appliesTo: all
       statement: >-
           Cada color sale de un token semántico de `@jotis-me/tokens` (`bg-primary`, `text-tertiary`), elegido por lo
-          que hace y no por su tono. No se escriben valores a mano ni se usan las paletas de Tailwind (`gray-200`).
+          que hace y no por su tono. No se escriben valores a mano ni se usan las paletas de Tailwind (`gray-200`). Para
+          enseñar un tema dentro del otro se pone `dark-mode` o `light-mode` en el contenedor, un solo nivel: por qué, en la
+          referencia de esta área.
       rationale: >-
           Cada token trae su valor claro y su valor oscuro. Un color escrito a mano no cambia con el tema, y si mañana
           cambia el gris de los bordes hay que buscarlo por toda la app.
@@ -162,37 +164,6 @@ rules:
           kind: review
           review: Que las series sigan el orden y que haya leyenda desde la segunda.
 
-    - id: COL-008
-      title: Un tema dentro de otro, un solo nivel
-      level: must
-      appliesTo: all
-      statement: >-
-          Para enseñar un tema dentro del otro se pone `dark-mode` o `light-mode` en el contenedor. Se anida una vez: un
-          `dark-mode` dentro de un `light-mode` no está soportado.
-      rationale: >-
-          `light-mode` devuelve los tokens a su valor claro y apaga las clases `dark:` de lo que contiene. Un `dark-mode`
-          más adentro cambia los tokens, pero esas clases no vuelven, y la pieza queda a medias.
-      examples:
-          good:
-              - caption: Una vista previa en claro dentro de una página oscura
-                lang: html
-                code: |-
-                    <html class="dark-mode">
-                      <div class="light-mode">Vista previa</div>
-                    </html>
-          bad:
-              - caption: Un tercer nivel, que se queda a medias
-                lang: html
-                code: |-
-                    <html class="dark-mode">
-                      <div class="light-mode">
-                        <div class="dark-mode">Vista previa</div>
-                      </div>
-                    </html>
-      verification:
-          kind: review
-          review: Que ningún contenedor con `dark-mode` acabe dentro de uno con `light-mode`.
-
     - id: COL-009
       title: El color de un cliente se pone con brandCss
       level: must
@@ -240,3 +211,6 @@ rules:
       verification:
           kind: review
           review: "Que una foto con los bordes claros conserve su forma en el tema claro, y una oscura, en el oscuro."
+
+retired:
+    - { id: COL-008, replacedBy: COL-001, version: 0.24.0 }

@@ -396,18 +396,17 @@ El área de código SHALL fijar, con nivel DEBE, para todos los proyectos y con 
 ### Requirement: Área de documentación: JSDoc
 El área de documentación SHALL tener el prefijo `DOC` y fijar, con nivel DEBE y para los paquetes publicados:
 - que todo export público (componente, función, constante o clase) lleva un JSDoc que dice para qué sirve, salvo el código generado con un generador documentado;
-- que cada prop lleva JSDoc, con `@default` si tiene valor por defecto;
-- que todo `@deprecated` dice qué usar en su lugar.
+- que cada prop lleva JSDoc, con `@default` si tiene valor por defecto.
 
-No SHALL repetir la norma de los comentarios del área de idioma: la enlazan.
+Que todo `@deprecated` dice qué usar en su lugar SHALL estar en `VER-005`. No SHALL repetir la norma de los comentarios del área de idioma: la enlazan.
 
 #### Scenario: Prop con valor por defecto
 - **WHEN** se mira el ejemplo que cumple la norma de las props
 - **THEN** enseña una prop `size` con su JSDoc y `@default "md"`
 
 #### Scenario: Deprecado sin sustituto
-- **WHEN** se mira el ejemplo que no cumple la norma de `@deprecated`
-- **THEN** enseña `@deprecated` solo, y el que la cumple, `@deprecated Use \`hierarchy\` instead.`
+- **WHEN** se mira el ejemplo que no cumple `VER-005`
+- **THEN** enseña `@deprecated` solo, y el que la cumple dice qué usar en su lugar
 
 ### Requirement: Área de documentación: README
 El área de documentación SHALL fijar, con nivel DEBE:
@@ -609,8 +608,7 @@ El área de seguridad, con el prefijo `SEC`, SHALL fijar con nivel DEBE, para to
 - **THEN** la auditoría del CI vuelve a fallar con ese aviso y dice que la excepción caducó
 
 ### Requirement: Área de seguridad: actualizaciones e instalación
-El área de seguridad SHALL fijar, para todos los proyectos:
-- con nivel DEBE, que las actualizaciones de seguridad de Dependabot están activadas;
+`STK-007` SHALL pedir, con nivel DEBE, que las actualizaciones de seguridad de Dependabot estén activadas. El área de seguridad SHALL fijar, para todos los proyectos:
 - con nivel DEBERÍA, que solo los paquetes de `trustedDependencies` ejecutan scripts de instalación, que esa lista se declara aunque esté vacía porque sin ella Bun usa la suya, y que la PR que añade uno dice por qué.
 
 #### Scenario: Paquete de confianza nuevo
@@ -719,7 +717,7 @@ En producción SHALL NOT servirse mapas de código ni páginas de depuración.
 - **THEN** incumple la norma, y el ejemplo que la cumple usa una cookie `HttpOnly`
 
 ### Requirement: OWASP A08: integridad
-`SEC-018` SHALL fijar con nivel DEBE, para todos los proyectos, que lo que llega de fuera no se cree sin comprobarlo: un webhook verifica su firma, un dato que se deserializa pasa por un esquema y un paquete se publica con provenance (`SEC-005`).
+`SEC-018` SHALL fijar con nivel DEBE, para todos los proyectos, que un webhook verifica su firma antes de hacer nada, y SHALL remitir a `SEC-015` para la entrada y a `SEC-005` para los paquetes.
 
 #### Scenario: Webhook sin firma
 - **WHEN** una app acepta un webhook de pagos sin verificar su firma
@@ -956,7 +954,7 @@ El área de versiones SHALL fijar, con nivel DEBE y para las apps, una norma `VE
 - **THEN** enseña un servidor MCP que se anuncia con la versión de su contrato y un JSON con `apiVersion`, y el que no la cumple, un MCP que se anuncia con la versión del paquete de componentes
 
 ### Requirement: Área de versiones: deprecación en las APIs
-El área de versiones SHALL fijar, con nivel DEBE y para las apps, una norma `VER-013`: en una API pública, lo que se va a quitar se deprecia en una menor, sigue funcionando, y se quita en la siguiente mayor, como `VER-005` pide para los paquetes.
+El área de versiones SHALL fijar, con nivel DEBE y para las apps, una norma `VER-012`: en una API pública, lo que se va a quitar se deprecia en una menor, sigue funcionando, y se quita en la siguiente mayor, como `VER-005` pide para los paquetes.
 
 #### Scenario: Campo renombrado
 - **WHEN** se mira el ejemplo que no cumple la norma de la deprecación en las APIs
@@ -1083,11 +1081,11 @@ Un área SHALL poder llevar, después de sus normas, una referencia con lo que a
 - **THEN** tras las normas aparece la tabla de tamaños en puntos
 
 ### Requirement: Proyectos en 0.x
-Las normas `VER-005`, `VER-012`, `VER-013` y `SEO-006` SHALL decir que, antes de su primera beta, un proyecto puede quitar parte de su API sin depreciarla y mover una página sin redirección. En 0.x, un cambio incompatible SHALL subir la menor. Desde la primera beta, SHALL aplicarse la norma entera.
+Las normas `VER-005`, `VER-012` y `SEO-006` SHALL decir que, antes de su primera beta, un proyecto puede quitar parte de su API sin depreciarla y mover una página sin redirección. En 0.x, un cambio incompatible SHALL subir la menor. Desde la primera beta, SHALL aplicarse la norma entera.
 
 #### Scenario: Herramienta quitada en 0.x
 - **WHEN** Regula, en 0.x, quita una herramienta del MCP que no estaba marcada como deprecada
-- **THEN** cumple `VER-013`, y el contrato sube la menor
+- **THEN** cumple `VER-012`, y el contrato sube la menor
 
 #### Scenario: Página movida en 0.x
 - **WHEN** una web que no ha llegado a su primera beta cambia la URL de una página sin redirección
@@ -1157,7 +1155,7 @@ La norma `CNT-006` SHALL decir que la página 404 también cuenta qué ha pasado
 - **THEN** incumple `CNT-006`
 
 ### Requirement: Normas del directo en Componentes
-Las cinco normas de lo que sale en un directo SHALL estar en el área de componentes con los IDs `CMP-010` a `CMP-014`. Los IDs `STM-001` a `STM-005` SHALL NOT volver a usarse. Toda norma o texto de la guía que citaba un ID `STM` SHALL citar el nuevo.
+Las normas de lo que sale en un directo SHALL estar en el área de componentes con los IDs `CMP-010`, `CMP-012` y `CMP-013`; las medidas de Twitch, en la referencia del área, y las cifras de un reloj, en `TYP-005`. Los IDs `STM-001` a `STM-005` SHALL NOT volver a usarse. Toda norma o texto de la guía que citaba un ID `STM` SHALL citar el nuevo.
 
 #### Scenario: Animaciones de un directo
 - **WHEN** se pide la norma `CMP-012`
@@ -1168,23 +1166,23 @@ Las cinco normas de lo que sale en un directo SHALL estar en el área de compone
 - **THEN** no existe, y ninguna norma de la guía la cita
 
 ### Requirement: Movimiento al presentar el producto
-`STA-003` SHALL prohibir el movimiento de adorno fuera de los componentes y SHALL permitir, donde se presenta el producto (una portada, una página de presentación, una demo o un onboarding), componentes reales de muestra que se usan solos, con cuatro condiciones: no se desplazan, con movimiento reducido nada cambia solo, la muestra no recibe el foco ni se anuncia, y no compite con la acción principal. En una pantalla de trabajo SHALL NOT valer.
+`STA-003` SHALL prohibir el movimiento de adorno. `STA-007` SHALL permitir, donde se presenta el producto (una portada, una demo o un onboarding), componentes reales que se usan solos si no se desplazan, no reciben el foco ni se anuncian, no compiten con la acción principal, se pueden parar y, con movimiento reducido, no cambian solos. En una pantalla de trabajo SHALL NOT valer.
 
 #### Scenario: Portada con componentes que se usan solos
-- **WHEN** una portada enseña un interruptor de muestra que un puntero enciende y apaga, y lo deja quieto con movimiento reducido
-- **THEN** cumple `STA-003`
+- **WHEN** una portada enseña un interruptor de muestra que un puntero enciende y apaga, lo deja quieto con movimiento reducido y tiene un botón para pararlo
+- **THEN** cumple `STA-007`
 
 #### Scenario: Demo en un onboarding
-- **WHEN** el primer paso de un onboarding enseña cómo se filtra una tabla con una muestra que se usa sola
-- **THEN** cumple `STA-003`
+- **WHEN** el primer paso de un onboarding enseña cómo se filtra una tabla con una muestra que se usa sola y se puede parar
+- **THEN** cumple `STA-007`
 
 #### Scenario: Pantalla de trabajo
 - **WHEN** la lista de gastos de una app lleva tarjetas que cambian solas
-- **THEN** incumple `STA-003`
+- **THEN** incumple `STA-007`
 
 #### Scenario: Adorno que se desplaza
 - **WHEN** una portada lleva componentes que cruzan la pantalla de un lado a otro
-- **THEN** incumple `STA-003`
+- **THEN** incumple `STA-007`
 
 ### Requirement: Área de proceso: un fallo no es trivial
 La norma de los cinco pasos (`PRO-001`) SHALL decir que arreglar un fallo nunca es trivial, aunque se arregle en una línea: que el código deje de hacer algo mal es un cambio de comportamiento.
@@ -1217,7 +1215,7 @@ El área de agentes SHALL fijar, con nivel DEBE, una norma `AGT-014`: en un camb
 - **THEN** el agente puede hacerlo sin propuesta
 
 ### Requirement: Movimiento dentro de los componentes
-`STA-003` SHALL permitir que un componente se anime al usarlo o cuando cambian sus datos, con cuatro condiciones: no retrasa la acción ni aparta del puntero lo que se pulsa; responde a una acción o a un dato nuevo, sin bucles salvo los que indican una carga; dura 300 ms como mucho y se puede interrumpir; y con movimiento reducido el cambio es inmediato o un fundido corto, sin desplazar ni escalar nada. Los cambios de color SHALL seguir entre 100 y 150 ms.
+`STA-003` SHALL permitir que un componente se anime al usarlo o cuando cambian sus datos, con tres condiciones: no retrasa la acción ni aparta del puntero lo que se pulsa; responde a una acción o a un dato nuevo, sin bucles salvo los que indican una carga; y dura 300 ms como mucho y se puede interrumpir. Con movimiento reducido manda `ACC-006`: el cambio es inmediato o un fundido corto, sin desplazar ni escalar nada. Los cambios de color, entre 100 y 150 ms, SHALL estar en la referencia del área.
 
 #### Scenario: Ocultar una serie de una gráfica
 - **WHEN** al ocultar una serie las demás barras crecen hasta la escala nueva en 260 ms
@@ -1241,7 +1239,7 @@ El área de agentes SHALL fijar, con nivel DEBE, una norma `AGT-014`: en un camb
 
 #### Scenario: Movimiento reducido
 - **WHEN** un panel aparece con un fundido corto y sin desplazarse, con movimiento reducido
-- **THEN** cumple `STA-003`
+- **THEN** cumple `ACC-006`
 
 ### Requirement: Permiso ligado al commit
 `AGT-007` SHALL decir que el permiso para fusionar vale solo para el commit que tenía la PR al darlo, y que el comentario del agente nombra ese commit.
