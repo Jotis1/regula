@@ -26,7 +26,9 @@ La lista. El título, el buscador y los filtros caben encima sin empujarla fuera
 3. La tabla, con lo que distingue cada fila en la primera columna.
 4. Las páginas.
 
-Al elegir varias filas, sus acciones salen encima de la tabla, con cuántas hay elegidas.
+Al elegir varias filas, sus acciones salen encima de la tabla, con cuántas hay elegidas. Al cambiar de página o de filtro, lo elegido se vacía: nadie debe borrar filas que no ve.
+
+Para filtrar, pasa un `FilterMenu` en `extra` de `FilterBar`: se abre junto a su botón y la lista sigue a la vista. Para filtrar por fechas, añade ahí un `DatePicker` con `range`.
 
 ## Ordenar y paginar
 
@@ -43,7 +45,7 @@ const rows = sorted.slice((page - 1) * SIZE, page * SIZE);
 <Table columns={columns} rows={rows} sort={sort} onSortChange={setSort} />
 ```
 
-Al buscar, filtrar u ordenar, vuelve a la primera página.
+`compare` es tuya: compara dos filas por esa columna, con números como números y textos con `localeCompare`. Al buscar, filtrar u ordenar, vuelve a la primera página.
 
 ## En el móvil
 
@@ -63,6 +65,7 @@ const columns = [
 
 - **Si se puede recuperar,** borra al momento y ofrece «Deshacer» en un aviso, que se va a los 10 segundos.
 - **Si no se puede,** o si se va a echar en falta más tarde, pregunta antes en un [`Modal`](/components/modal/), con el nombre de lo que se borra. «Deshacer» no puede ser la única forma de recuperar algo importante.
+- **El foco,** que estaba en la fila, pasa a la siguiente o al título de la lista.
 
 ## Qué suele sobrar
 
@@ -78,4 +81,4 @@ const columns = [
 
 ## Con qué se hace
 
-[`FilterBar`](/components/filter-bar/) encima de [`Table`](/components/table/) y [`Pagination`](/components/pagination/) debajo. [`Slideout`](/components/slideout/) para editar sin perder la lista, [`ToastProvider`](/components/toast-provider/) para los avisos, [`Skeleton`](/components/skeleton/) mientras carga y [`EmptyState`](/components/empty-state/) cuando no hay nada.
+[`FilterBar`](/components/filter-bar/) encima de [`Table`](/components/table/) y [`Pagination`](/components/pagination/) debajo. [`FilterMenu`](/components/filter-menu/) para filtrar, [`Modal`](/components/modal/) para añadir y editar, [`ToastProvider`](/components/toast-provider/) para los avisos, [`Skeleton`](/components/skeleton/) mientras carga y [`EmptyState`](/components/empty-state/) cuando no hay nada.

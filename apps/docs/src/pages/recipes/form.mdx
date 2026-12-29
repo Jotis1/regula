@@ -25,22 +25,22 @@ El primer campo que hay que rellenar. Qué se está editando se lee en el títul
 2. Lo opcional, después y dicho como opcional.
 3. Los botones: el principal dice lo que hace («Guardar gasto»), y «Cancelar» a su lado.
 
-Pocos campos caben en un [`Slideout`](/components/slideout/) o un [`Modal`](/components/modal/). Si son muchos, o si alguien puede querer volver con un enlace, usa una página.
+Pocos campos caben en un [`Modal`](/components/modal/). Si hay que mirar la página mientras se rellena, un [`Slideout`](/components/slideout/). Si son muchos, o si alguien puede querer volver con un enlace, usa una página.
 
 ## Errores
 
 - **Al enviar, no mientras se escribe.** Después, cada campo se corrige en cuanto deja de estar mal.
 - **Junto al campo, y diciendo cómo se arregla.** Pásalo en `error`.
-- **El foco va al primer campo con error.** Todos los campos aceptan `ref`.
-- **Lo que falla al guardar** no borra lo escrito. Dilo en un [`Alert`](/components/alert/) encima de los botones, con la opción de repetir.
+- **El foco va al primer campo con error.** Los campos en los que se escribe o se elige aceptan `ref`.
+- **Lo que falla al guardar** no borra lo escrito. Dilo en un [`Alert`](/components/alert/) al principio del formulario, y lleva la vista hasta él. Abajo lo taparían los avisos. El botón de guardar sirve para repetir.
 
 ## Salir sin guardar
 
 Pregunta solo si hay cambios. Un formulario tal como estaba se cierra sin más, también con Escape.
 
 1. Guarda los valores del principio y compáralos: eso es `dirty`.
-2. En un `Slideout` o un `Modal`, pasa por la pregunta en su `onClose`. Así vale para la X, para Escape y para «Cancelar».
-3. En una página, avisa también al cerrar la pestaña:
+2. En un `Modal` o un `Slideout`, pasa por la pregunta en su `onClose`. Así vale para la X, para Escape y para «Cancelar».
+3. Avisa también al cerrar la pestaña, sea una página o un panel:
 
 ```tsx
 useEffect(() => {
@@ -51,16 +51,18 @@ useEffect(() => {
 }, [dirty]);
 ```
 
-4. Los enlaces de la propia app no pasan por `beforeunload`: haz la misma pregunta antes de cambiar de página.
+4. Los enlaces de la propia app y el botón Atrás no pasan por `beforeunload`: haz la misma pregunta antes de cambiar de página.
+
+Para un solo dato, como un número en un `Modal`, la pregunta sobra.
 
 La pregunta es un [`Modal`](/components/modal/) con dos salidas claras, «Seguir editando» y «Descartar cambios». Al guardar, los valores nuevos pasan a ser los del principio, y ya no se pregunta.
 
 ```tsx
 const close = () => (dirty ? setAsking(true) : onClose());
 
-<Slideout title="Editar gasto" onClose={close} actions={actions}>
+<Modal title="Editar gasto" onClose={close} actions={actions}>
 	{fields}
-</Slideout>
+</Modal>
 <Modal
 	open={asking}
 	title="¿Descartar los cambios?"
