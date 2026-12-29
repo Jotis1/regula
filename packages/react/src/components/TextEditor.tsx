@@ -882,7 +882,13 @@ function visibleLength(el: HTMLElement | null): number {
 /** Longitud del texto visible de un HTML, sin etiquetas ni espacios a los lados. */
 function textLength(html: string): number {
 	return html
-		.replace(/<[^>]*>/g, "")
+		.replace(/(?:<[^>]*>\s*)+/g, (tags) => {
+			// As innerText does: two line breaks around a paragraph, one around any other block
+			if (/<\/?p\b/i.test(tags)) return "\n\n";
+			return /<(?:br|\/?(?:li|ul|ol|div|h[1-6]|blockquote))\b/i.test(tags)
+				? "\n"
+				: tags.replace(/<[^>]*>/g, "");
+		})
 		.replace(/&nbsp;/g, " ")
 		.replace(/&[a-z]+;|&#\d+;/gi, "x")
 		.trim().length;
