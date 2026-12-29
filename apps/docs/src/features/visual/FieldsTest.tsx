@@ -20,7 +20,7 @@ function Booking() {
 	return (
 		<form
 			aria-label="Reserva"
-			className="mt-6 flex w-[360px] flex-col gap-4"
+			className="mt-6 flex w-[360px] max-w-full flex-col gap-4"
 			onSubmit={(event) => {
 				event.preventDefault();
 				setSent(sent + 1);
@@ -87,7 +87,7 @@ export function FieldsTest() {
 	return (
 		<>
 			<form
-				className="flex w-[360px] flex-col gap-4"
+				className="flex w-[360px] max-w-full flex-col gap-4"
 				onSubmit={(event) => {
 					event.preventDefault();
 					setSent(sent + 1);

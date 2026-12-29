@@ -9,7 +9,7 @@ export function ActionsTest() {
 	return (
 		<div className="flex flex-col items-start gap-4">
 			<form
-				className="flex gap-2"
+				className="flex flex-wrap gap-2"
 				onSubmit={(event) => {
 					event.preventDefault();
 					setSent(sent + 1);

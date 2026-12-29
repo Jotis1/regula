@@ -7,7 +7,9 @@ export function SlideoutBottomTest() {
 	const [open, setOpen] = useState(false);
 	return (
 		<>
-			<Button onClick={() => setOpen(true)}>Ver detalle</Button>
+			<Button aria-haspopup="dialog" onClick={() => setOpen(true)}>
+				Ver detalle
+			</Button>
 			<Slideout
 				open={open}
 				side="bottom"

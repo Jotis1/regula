@@ -88,7 +88,7 @@ export function PageHeaderExample() {
 				description="arthur@example.com"
 				actions={accionesPerfil}
 			/>
-			<div style={{ width: 375 }}>
+			<div style={{ width: 375, maxWidth: "100%" }}>
 				<PageHeader
 					banner
 					avatar={fotoGrande}
@@ -155,7 +155,7 @@ export function SectionLabelExample() {
 	const field = (label: string, value: string) => <Input label={label} defaultValue={value} />;
 	return (
 		<div className="flex max-w-[720px] flex-col gap-8">
-			<div className="grid grid-cols-[280px_1fr] gap-8">
+			<div className="grid grid-cols-[280px_1fr] gap-8 max-sm:grid-cols-1">
 				<SectionLabel
 					title="Equipo"
 					required
@@ -177,7 +177,7 @@ export function SectionLabelExample() {
 					{field("Correo del equipo", "equipo@jotis.me")}
 				</div>
 			</div>
-			<div className="grid grid-cols-[280px_1fr] gap-8">
+			<div className="grid grid-cols-[280px_1fr] gap-8 max-sm:grid-cols-1">
 				<SectionLabel size="md" title="Facturación" description="Datos para tus facturas." />
 				<div className="flex flex-col gap-4">{field("Razón social", "Jotis S. L.")}</div>
 			</div>
@@ -235,7 +235,7 @@ export function SectionHeaderExample() {
 				menu={menuSeccion}
 				tabs={<Tabs type="button-border" aria-label="Secciones de ajustes" items={pestañas} />}
 			/>
-			<div style={{ width: 375 }}>
+			<div style={{ width: 375, maxWidth: "100%" }}>
 				<SectionHeader
 					title="Miembros del equipo"
 					description="Gestiona tu equipo y sus permisos."
@@ -468,7 +468,7 @@ export function InlineCTAExample() {
 				}
 			/>
 			<InlineCTATipos />
-			<div className="flex flex-col gap-6" style={{ width: 360 }}>
+			<div className="flex flex-col gap-6" style={{ width: 360, maxWidth: "100%" }}>
 				<InlineCTA
 					type="image"
 					{...novedades}

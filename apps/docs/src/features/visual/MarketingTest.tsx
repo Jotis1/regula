@@ -133,10 +133,12 @@ export function MarketingTest() {
 				</div>
 			))}
 			{PLANS.map((type) => (
-				<div key={type} data-plans={type} className="grid grid-cols-[repeat(3,400px)] gap-4">
-					{plan(type, 1)}
-					{plan(type, 5, "¡El más elegido!")}
-					{plan(type, 3)}
+				<div key={type} className="overflow-x-auto">
+					<div data-plans={type} className="grid grid-cols-[repeat(3,400px)] gap-4">
+						{plan(type, 1)}
+						{plan(type, 5, "¡El más elegido!")}
+						{plan(type, 3)}
+					</div>
 				</div>
 			))}
 			<div data-person="narrow" className="flex w-70 flex-col gap-6">

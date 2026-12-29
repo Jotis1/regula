@@ -91,7 +91,7 @@ const EVENTS: StreamEventItem[] = [
 // Estas tres vistas previas usan 24px de margen; la página de comparación pone 16.
 export function StreamEventsExample() {
 	return (
-		<div className="flex items-start gap-6 p-2">
+		<div className="flex items-start gap-6 p-2 max-sm:flex-wrap">
 			<StreamEvents items={EVENTS} max={7} animate />
 			<StreamEvents title="Hoy" items={EVENTS.slice(0, 3)} width={300} />
 		</div>
@@ -207,7 +207,7 @@ const SELECTABLE: ChatMessage[] = [
 export function ChatBoxExample() {
 	return (
 		<div className="flex flex-col gap-6 p-2">
-			<div className="flex items-start gap-6">
+			<div className="flex items-start gap-6 max-sm:flex-wrap">
 				<ChatBox messages={CHAT} height={440} animate />
 				{/* Fondo de juego de mentira, para ver la transparencia (como la vista previa) */}
 				<div
@@ -265,7 +265,7 @@ export function CamFrameExample() {
 	return (
 		<div className="p-2">
 			<TransparencyGrid size="md" className="rounded-2xl p-6">
-				<div className="flex items-end gap-6">
+				<div className="flex items-end gap-6 max-sm:flex-wrap">
 					<CamFrame ratio="16:9" width={400} live name="Tu canal" role="ella/él" />
 					<CamFrame ratio="4:3" width={280} name="Invitada" />
 					<CamFrame ratio="1:1" width={200} name="Mod" />
@@ -403,7 +403,7 @@ export function NowPlayingExample() {
 
 export function StreamCountdownExample() {
 	return (
-		<div className="flex items-end gap-16 p-2">
+		<div className="flex items-end gap-16 p-2 max-sm:overflow-x-auto">
 			<StreamCountdown size="md" seconds={125} paused label="Pausa" />
 			<StreamCountdown size="lg" seconds={600} paused label="Empezamos en" />
 			<StreamCountdown size="xl" seconds={3725} paused label="Falta una hora y pico" />

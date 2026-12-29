@@ -256,7 +256,7 @@ export function TransparencyGridExample() {
 
 export function ExampleCardExample() {
 	return (
-		<div className="grid max-w-[640px] grid-cols-2 gap-4">
+		<div className="grid max-w-[640px] grid-cols-2 gap-4 max-sm:grid-cols-1">
 			<ExampleCard verdict="do" caption="Un primario por pantalla.">
 				<Button>Guardar</Button>
 			</ExampleCard>

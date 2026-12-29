@@ -120,7 +120,9 @@ function Queue() {
 			>
 				Acabar
 			</Button>
-			<Button onClick={() => setModal(true)}>Abrir modal</Button>
+			<Button aria-haspopup="dialog" onClick={() => setModal(true)}>
+				Abrir modal
+			</Button>
 			<Modal
 				open={modal}
 				title="Un modal"

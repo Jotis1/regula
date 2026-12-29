@@ -468,7 +468,7 @@ const PREGUNTAS = [
 /** Icono a la derecha y a la izquierda, con y sin divisor; el segundo con `single`. */
 export function AccordionExample() {
 	return (
-		<div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-12">
+		<div className="grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-12">
 			<Accordion items={PREGUNTAS} defaultExpanded={["prueba"]} />
 			<Accordion items={PREGUNTAS} iconPosition="left" divider single defaultExpanded={["cambiar"]} />
 		</div>

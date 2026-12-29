@@ -70,10 +70,10 @@ export function CalendarViewExample() {
 				}
 			/>
 			<div className="flex flex-wrap items-start gap-6">
-				<div style={{ width: 375 }}>
+				<div style={{ width: 375, maxWidth: "100%" }}>
 					<CalendarView today={today} defaultView="week" hours={[8, 18]} events={events} />
 				</div>
-				<div style={{ width: 375 }}>
+				<div style={{ width: 375, maxWidth: "100%" }}>
 					<CalendarView today={today} defaultView="day" hours={[8, 18]} events={events} />
 				</div>
 			</div>
