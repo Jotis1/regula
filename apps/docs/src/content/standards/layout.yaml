@@ -13,6 +13,9 @@ rules:
       rationale: >-
           Con pocos valores, lo que está a la misma distancia se ve a la misma distancia. Un 13 junto a un 16 no parece
           una decisión: parece un fallo.
+      exceptions:
+          - where: El ajuste óptico dentro de un componente
+            why: Uno o dos píxeles centran un icono o cuadran un alto con su texto. No separan dos cosas.
       examples:
           good:
               - caption: Una separación de la escala, 16 px
@@ -74,13 +77,15 @@ rules:
           review: Que las páginas nuevas usen `Container` y no un ancho propio.
 
     - id: LAY-004
-      title: El radio lo decide la pieza
+      title: Cada tipo de pieza tiene su radio
       level: must
       appliesTo: all
       statement: >-
           `radius-md` (8) en badges, etiquetas, pestañas e ítems de menú; `radius-lg` (10) en botones, campos y tooltips;
-          `radius-xl` (14) en tarjetas, menús, alertas y tablas; `radius-2xl` (18) en modales; `radius-full` en pills, avatares y
-          toggles. En Tailwind se llaman igual: `rounded-lg`. Las casillas llevan 4 o 6, según su tamaño.
+          `radius-xl` (14) en menús, alertas, tablas y piezas que van en fila, como una cifra o una opción; `radius-2xl` (18) en
+          tarjetas de contenido, como un artículo o un precio, y en modales y paneles que se abren encima; `radius-full` en
+          pills, avatares y toggles. En Tailwind se llaman igual: `rounded-lg`. Las casillas llevan 4 o 6, según su tamaño. Si
+          la caja envuelve a otra con 8 px de relleno o menos, manda LAY-006.
       rationale: >-
           El radio crece con el tamaño de la pieza, y así lo de dentro encaja con lo de fuera. Un botón con forma de pill
           se confunde con una etiqueta.
@@ -94,30 +99,6 @@ rules:
       verification:
           kind: review
           review: Que ningún componente cambie de radio con `className` y que lo nuevo use el de su tipo.
-
-    - id: LAY-005
-      title: Modales de 480 y paneles de 320
-      level: should
-      appliesTo: all
-      statement: >-
-          Un modal mide `width-sm` (480), que es lo que trae `Modal`. Un panel estrecho, `width-xxs` (320). Otro ancho
-          necesita un motivo, como una tabla dentro.
-      rationale: >-
-          Un modal es una decisión corta. Si no cabe en 480, suele ser una página.
-      examples:
-          good:
-              - caption: El modal, con su ancho de serie
-                lang: tsx
-                code: |-
-                    <Modal title="¿Eliminar el gasto?" actions={actions} onClose={close} />
-          bad:
-              - caption: Un formulario entero metido en un modal de 1100 px
-                lang: tsx
-                code: |-
-                    <Modal title="Nuevo cliente" width={1100} onClose={close}>{longForm}</Modal>
-      verification:
-          kind: review
-          review: Que un modal o un panel con otro ancho diga por qué en la PR.
 
     - id: LAY-006
       title: El radio de fuera es el de dentro más el padding
@@ -180,3 +161,6 @@ rules:
       verification:
           kind: review
           review: "Que quitar un borde o un fondo no deje la pantalla igual de clara: si la deja, sobraba."
+
+retired:
+    - { id: LAY-005, replacedBy: CMP-009, version: 0.24.0 }

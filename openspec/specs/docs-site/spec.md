@@ -653,7 +653,7 @@ La página de un área con referencia SHALL enseñarla después de sus normas, y
 - **THEN** tras las normas aparece el explorador de tokens, y el índice lleva a él
 
 ### Requirement: Componentes vivos en la portada
-Alrededor del titular de la portada SHALL haber al menos diez tarjetas con componentes reales de `@jotis-me/react`, desenfocadas, y al menos una SHALL ser del directo. Un puntero de muestra SHALL ir de una a otra usando su componente, y la tarjeta en uso SHALL verse nítida mientras dura. Las tarjetas no SHALL desplazarse. Lo que hace el puntero SHALL NOT anunciarse a un lector de pantalla ni recibir el foco del teclado.
+Alrededor del titular de la portada SHALL haber al menos diez tarjetas con componentes reales de `@jotis-me/react`, desenfocadas, y al menos una SHALL ser del directo. Un puntero de muestra SHALL ir de una a otra usando su componente, y la tarjeta en uso SHALL verse nítida mientras dura. Las tarjetas no SHALL desplazarse. Lo que hace el puntero SHALL NOT anunciarse a un lector de pantalla ni recibir el foco del teclado. Un botón SHALL parar la muestra y seguirla.
 
 #### Scenario: El puntero usa un componente
 - **WHEN** el puntero de muestra llega a la tarjeta del interruptor
@@ -669,7 +669,7 @@ Alrededor del titular de la portada SHALL haber al menos diez tarjetas con compo
 
 #### Scenario: Teclado y lector de pantalla
 - **WHEN** se recorre la portada con el tabulador o con un lector de pantalla
-- **THEN** el foco pasa de la cabecera al campo de búsqueda sin entrar en ninguna tarjeta, y las tarjetas no se leen
+- **THEN** el foco pasa de la cabecera al botón que para la muestra y al campo de búsqueda sin entrar en ninguna tarjeta, y las tarjetas no se leen
 
 #### Scenario: Sin JavaScript
 - **WHEN** se abre la portada con el JavaScript desactivado

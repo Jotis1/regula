@@ -66,6 +66,7 @@ const BADGE_BOX: Record<AvatarSize, string> = {
 	"2xl": "size-5",
 };
 // El número del contador: 10px en la caja de 16, como el Figma, y en proporción en el resto
+// regula-ignore-all TYP-003: the counter is drawn to fit its avatar, below the smallest step of the scale
 const COUNT_TEXT: Record<AvatarSize, string> = {
 	xs: "text-[6px]",
 	sm: "text-[7px]",

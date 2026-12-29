@@ -248,10 +248,12 @@ rules:
       statement: >-
           `.github/dependabot.yml` vigila las dependencias de Bun y las acciones de GitHub cada semana. Las versiones menores
           y los parches van agrupados en una PR por ecosistema, las mayores llegan sueltas y los commits llevan el prefijo
-          `build` con el ámbito `deps`.
+          `build` con el ámbito `deps`. El repositorio tiene activadas además las actualizaciones de seguridad: una dependencia
+          con un aviso recibe su PR en cuanto sale el arreglo.
       rationale: >-
           Las dependencias que nadie actualiza acumulan avisos de seguridad y saltos de versión grandes. Una PR semanal y
-          agrupada se revisa en minutos; las mayores van aparte porque cada una puede romper algo.
+          agrupada se revisa en minutos; las mayores van aparte porque cada una puede romper algo. El arreglo de un aviso
+          (SEC-001) no espera a la semana siguiente.
       examples:
           good:
               - caption: Un ecosistema, semanal y agrupado
@@ -265,6 +267,10 @@ rules:
                         groups:
                           minor-patch: { update-types: [minor, patch] }
                         commit-message: { prefix: build, include: scope }
+              - caption: Las de seguridad, activadas en el repositorio
+                lang: bash
+                code: |-
+                    gh api -X PUT repos/<owner>/<repo>/automated-security-fixes
           bad:
               - caption: Cada día, sin agrupar y con otro prefijo
                 lang: yaml

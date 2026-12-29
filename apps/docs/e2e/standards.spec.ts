@@ -41,6 +41,12 @@ test("/standards/git/#git-001 baja hasta la norma con todos sus datos", async ({
 	await expect(rule).toBeInViewport();
 });
 
+test("el ancla de una norma retirada lleva a la que la sustituye", async ({ page }) => {
+	await page.goto("/standards/iconography/#icn-006");
+	await expect(page).toHaveURL(/\/standards\/iconography\/#icn-002$/);
+	await expect(page.locator("#icn-002")).toBeInViewport();
+});
+
 test("el índice de la página enlaza a cada norma del área", async ({ page }) => {
 	await page.goto("/standards/language/");
 	const toc = page.getByRole("navigation", { name: "En esta página" });

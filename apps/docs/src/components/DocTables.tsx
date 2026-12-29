@@ -3,7 +3,12 @@
 import { Button, Table, type TableColumn } from "@jotis-me/react";
 import { Copy01 } from "@untitledui/icons";
 import type { CSSProperties } from "react";
-import { CONTRAST_EXCEPTIONS, type ContrastException, exceptionRatio } from "../lib/contrast-exceptions";
+import {
+	CONTRAST_EXCEPTIONS,
+	type ContrastException,
+	exceptionOver,
+	exceptionRatio,
+} from "../lib/contrast-exceptions";
 import { CODE, inline } from "../lib/inline";
 import type { PropRow } from "../lib/props";
 import { TypeText } from "./TypeText";
@@ -40,8 +45,8 @@ const EXCEPTION_COLUMNS: TableColumn<ContrastException>[] = [
 		render: (e) => (
 			<>
 				<span className="font-mono text-code-xs whitespace-nowrap">{e.name}</span>
-				{e.on === "white" ? (
-					<span className="block text-xs font-normal text-quaternary">con texto blanco</span>
+				{exceptionOver(e) ? (
+					<span className="block text-xs font-normal text-quaternary">{exceptionOver(e)}</span>
 				) : null}
 			</>
 		),

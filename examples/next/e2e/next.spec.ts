@@ -26,7 +26,7 @@ test("página de servidor con componentes estáticos, sin JavaScript de ellos", 
 	expect(await save.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(79, 57, 246)");
 	await expect(page.getByRole("link", { name: "Ver los interactivos" })).toHaveAttribute(
 		"href",
-		"/interactivo",
+		"/interactive",
 	);
 	await expect(page.getByRole("button", { name: "Cerrar" })).toBeVisible();
 	await expect(page.getByRole("img", { name: "Correcto" })).toBeVisible();
@@ -39,8 +39,8 @@ test("componente interactivo importado desde una página de servidor: hidrata y 
 	page,
 }) => {
 	const problems = watchConsole(page);
-	await page.goto("/interactivo");
-	expect(manifest("interactivo/")).toMatch(/packages\/react\/dist\/components\/ButtonGroup\.js/);
+	await page.goto("/interactive");
+	expect(manifest("interactive/")).toMatch(/packages\/react\/dist\/components\/ButtonGroup\.js/);
 	const day = page.getByRole("button", { name: "24 horas" });
 	await expect(page.getByRole("button", { name: "7 días" })).toHaveAttribute("aria-pressed", "true");
 	await day.click();
@@ -55,7 +55,7 @@ test("Modal en una página de servidor: foco atrapado, Escape, foco de vuelta y 
 	page,
 }) => {
 	const problems = watchConsole(page);
-	await page.goto("/interactivo");
+	await page.goto("/interactive");
 	const opener = page.getByRole("button", { name: "Eliminar gasto" });
 	await opener.click();
 	const dialog = page.getByRole("dialog", { name: "¿Eliminar este gasto?" });
@@ -88,7 +88,7 @@ test("Modal en una página de servidor: foco atrapado, Escape, foco de vuelta y 
 test("una gráfica con `format` como objeto responde, y al ocultar una serie el eje sigue en euros", async ({
 	page,
 }) => {
-	await page.goto("/interactivo");
+	await page.goto("/interactive");
 	const plot = page.getByRole("application", { name: "Gasto por categoría y mes" });
 	await expect(plot).toContainText("2.000 €");
 	await page.getByRole("button", { name: "Hogar" }).click();
@@ -110,7 +110,7 @@ test("la página dice su idioma y empieza por un enlace de salto al contenido (L
 
 test("una cifra que cambia pasa por los intermedios y acaba en su formato", async ({ page }) => {
 	const problems = watchConsole(page);
-	await page.goto("/interactivo");
+	await page.goto("/interactive");
 	await expect(page.getByText("184,60 €")).toBeVisible();
 	// Pintada por la página de servidor
 	await expect(page.getByText("1.284,50 €")).toBeVisible();
@@ -133,7 +133,7 @@ test("con el oscuro guardado, el primer pintado ya es oscuro", async ({ page }) 
 			watch.disconnect();
 		}).observe(document, { childList: true, subtree: true });
 	});
-	await page.goto("/interactivo");
+	await page.goto("/interactive");
 	await expect(page.locator("html")).toHaveAttribute("data-at-body", /dark-mode/);
 	const theme = page.getByRole("group", { name: "Tema" });
 	await expect(theme.getByRole("button", { name: "Oscuro" })).toHaveAttribute("aria-pressed", "true");
@@ -164,7 +164,7 @@ test("RegulaNext: the links of a server page and the options of a menu change of
 test("the image of the framework fills its place in each component, and it is the small one", async ({
 	page,
 }) => {
-	await page.goto("/imagenes/");
+	await page.goto("/images/");
 	const images = page.getByRole("main").locator("img");
 	await expect(images).toHaveCount(8);
 	for (const image of await images.all()) {

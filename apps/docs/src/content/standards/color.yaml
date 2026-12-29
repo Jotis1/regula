@@ -9,10 +9,15 @@ rules:
       appliesTo: all
       statement: >-
           Cada color sale de un token semántico de `@jotis-me/tokens` (`bg-primary`, `text-tertiary`), elegido por lo
-          que hace y no por su tono. No se escriben valores a mano ni se usan las paletas de Tailwind (`gray-200`).
+          que hace y no por su tono. No se escriben valores a mano ni se usan las paletas de Tailwind (`gray-200`). Para
+          enseñar un tema dentro del otro se pone `dark-mode` o `light-mode` en el contenedor, un solo nivel: por qué, en la
+          referencia de esta área.
       rationale: >-
           Cada token trae su valor claro y su valor oscuro. Un color escrito a mano no cambia con el tema, y si mañana
           cambia el gris de los bordes hay que buscarlo por toda la app.
+      exceptions:
+          - where: "El color de algo que no es del sistema, como la marca de una red social, una tarjeta de banco dibujada o los controles sobre un vídeo"
+            why: Es de otro o tiene que verse igual en los dos temas. El motivo se escribe junto al código.
       examples:
           good:
               - caption: Tokens por función, que cambian solos con el tema
@@ -26,7 +31,7 @@ rules:
                     <div className="border border-gray-200 bg-white text-[#171717]">Total</div>
       verification:
           kind: review
-          review: Que lo nuevo no lleve valores de color ni clases de la paleta de Tailwind.
+          review: Que cada token se use para lo que es. Que no haya colores escritos a mano se comprueba solo, en la web y en el paquete.
 
     - id: COL-002
       title: Neutro primero, marca con intención
@@ -56,10 +61,10 @@ rules:
       statement: >-
           La página y las tarjetas van en `bg-primary`. Las zonas secundarias, como la cabecera de una tabla o el marco
           de la app, en `bg-secondary`. Las superficies elevadas (modales, menús y alertas), en `bg-primary_alt`. Al
-          pasar el ratón por una fila o un ítem, `bg-primary_hover`.
+          pasar el ratón por una fila o un ítem, `bg-primary_hover`; dentro de una superficie elevada, `bg-active`.
       rationale: >-
           El fondo dice qué está encima de qué. En oscuro las sombras casi no se ven, y `bg-primary_alt` es lo que separa
-          un menú de la página.
+          un menú de la página. Ahí `bg-primary_hover` es su mismo gris y no se vería.
       examples:
           good:
               - caption: Tarjeta en `bg-primary`, cabecera en `bg-secondary` y menú en `bg-primary_alt`.
@@ -95,12 +100,12 @@ rules:
           review: Entornar los ojos ante la pantalla y comprobar que lo primero que se ve es lo más importante.
 
     - id: COL-005
-      title: El borde sigue lo que separa
+      title: Borde fuerte en controles, suave en tarjetas y de marca en foco o elegido
       level: must
       appliesTo: all
       statement: >-
           `border-primary` en los controles (campos, casillas y botones secundarios), `border-secondary` en separadores
-          y tarjetas, y `border-brand` solo en el foco.
+          y tarjetas, y `border-brand` en lo que tiene el foco, en lo elegido y donde se va a soltar algo. Nunca en reposo.
       rationale: >-
           El borde más marcado dice «aquí se puede tocar». Una tarjeta con borde de marca parece seleccionada sin
           estarlo.
@@ -113,10 +118,10 @@ rules:
                 visual: brand-border-at-rest
       verification:
           kind: review
-          review: Que `border-brand` solo salga en el foco y que las tarjetas no lleven el borde de un control.
+          review: Que `border-brand` solo salga en el foco, en lo elegido o donde se suelta algo, y que las tarjetas no lleven el borde de un control.
 
     - id: COL-006
-      title: Un estado usa sus tres capas
+      title: Un estado usa un tono para el fondo, otro para el relleno y otro para el texto
       level: must
       appliesTo: all
       statement: >-
@@ -147,7 +152,7 @@ rules:
       rationale: >-
           Con el mismo orden, dos gráficas se comparan sin releer. Los colores vecinos se distinguen en claro, en oscuro y
           con las formas más comunes de daltonismo. En claro, el cielo, el naranja y el morado no llegan a 3:1 con el fondo:
-          la leyenda y los valores dicen lo que el color no alcanza.
+          la leyenda y los valores dicen lo que el color no alcanza. Sus cifras están en la lista de la referencia de Color.
       examples:
           good:
               - caption: Las tres primeras series en su orden, con su leyenda.
@@ -158,37 +163,6 @@ rules:
       verification:
           kind: review
           review: Que las series sigan el orden y que haya leyenda desde la segunda.
-
-    - id: COL-008
-      title: Un tema dentro de otro, un solo nivel
-      level: must
-      appliesTo: all
-      statement: >-
-          Para enseñar un tema dentro del otro se pone `dark-mode` o `light-mode` en el contenedor. Se anida una vez: un
-          `dark-mode` dentro de un `light-mode` no está soportado.
-      rationale: >-
-          `light-mode` devuelve los tokens a su valor claro y apaga las clases `dark:` de lo que contiene. Un `dark-mode`
-          más adentro cambia los tokens, pero esas clases no vuelven, y la pieza queda a medias.
-      examples:
-          good:
-              - caption: Una vista previa en claro dentro de una página oscura
-                lang: html
-                code: |-
-                    <html class="dark-mode">
-                      <div class="light-mode">Vista previa</div>
-                    </html>
-          bad:
-              - caption: Un tercer nivel, que se queda a medias
-                lang: html
-                code: |-
-                    <html class="dark-mode">
-                      <div class="light-mode">
-                        <div class="dark-mode">Vista previa</div>
-                      </div>
-                    </html>
-      verification:
-          kind: review
-          review: Que ningún contenedor con `dark-mode` acabe dentro de uno con `light-mode`.
 
     - id: COL-009
       title: El color de un cliente se pone con brandCss
@@ -237,3 +211,6 @@ rules:
       verification:
           kind: review
           review: "Que una foto con los bordes claros conserve su forma en el tema claro, y una oscura, en el oscuro."
+
+retired:
+    - { id: COL-008, replacedBy: COL-001, version: 0.24.0 }

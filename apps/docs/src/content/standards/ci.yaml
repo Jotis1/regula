@@ -61,7 +61,7 @@ rules:
                 code: turbo query affected --tasks build test --exit-code || echo "code=false" >> "$GITHUB_OUTPUT"
       verification:
           kind: review
-          review: Que ninguna ruta de la lista la lea un paso del CI, y que cada ruta nueva llegue con su test.
+          review: Que ninguna ruta de la lista la lea un paso del CI, y que cada ruta nueva llegue con su test. Que un push no se compare con el anterior lo comprueba `check:ci`.
 
     - id: INT-003
       title: Un job puerta es el único check obligatorio

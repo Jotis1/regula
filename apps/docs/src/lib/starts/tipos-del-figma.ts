@@ -124,6 +124,7 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 		],
 	},
 	Message: {
+		// regula-ignore-all CNT-007: the reactions are what people leave in a chat
 		reactions: [
 			{
 				label: "Con reacciones",

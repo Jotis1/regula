@@ -66,6 +66,9 @@ rules:
           Una rama se llama `tipo/descripcion-en-kebab-case`, con el mismo tipo que tendrían sus commits.
       rationale: >-
           El nombre de la rama dice de un vistazo qué trae, y deja que las herramientas agrupen por tipo.
+      exceptions:
+          - where: Las ramas que crea un bot, como `changeset-release/main` o las de `dependabot/`
+            why: El nombre lo pone la herramienta y no se puede elegir.
       examples:
           good:
               - caption: Tipo, barra y descripción
@@ -111,7 +114,8 @@ rules:
       statement: >-
           Cada commit contiene un solo cambio lógico, de un solo tipo (`feat`, `fix`, `test`, `docs`, `ci`…). Se puede
           revertir sin arrastrar otros cambios y deja el repo compilando y con los tests en verde. Un cambio grande se
-          parte en varios commits y la PR los agrupa. El test va en el mismo commit que el código que prueba.
+          parte en varios commits y la PR los agrupa. El test de un cambio va en su mismo commit, y no cuenta como
+          otro tipo.
       rationale: >-
           Si algo falla en producción, `git revert` de un commit deshace justo ese cambio sin tocar los demás de la PR.
           Un commit que mezcla una función, un arreglo y un cambio del CI obliga a deshacerlo todo o a reescribirlo a

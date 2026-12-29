@@ -1051,7 +1051,7 @@ function GradientEditor({
 							aria-label={t.removeStop(i + 1)}
 							disabled={stops.length <= 2}
 							onClick={() => remove(i)}
-							className={cx(TEXT_BUTTON, "p-1 disabled:cursor-not-allowed disabled:opacity-40")}
+							className={cx(TEXT_BUTTON, "p-1 disabled:cursor-not-allowed disabled:opacity-50")}
 						>
 							<Minus size={16} />
 						</button>

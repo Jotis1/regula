@@ -61,7 +61,7 @@ rules:
                 visual: foreign-formats
       verification:
           kind: review
-          review: Que ninguna cifra, fecha o moneda nueva se formatee a mano o sin configuración regional.
+          review: Que ninguna cifra, fecha o moneda nueva se formatee a mano. Un formato sin configuración regional lo encuentra «Normas de desarrollo».
 
     - id: LOC-003
       title: Los textos de la interfaz viven en catálogos
@@ -134,9 +134,9 @@ rules:
               - caption: Las versiones de una página, enlazadas entre sí
                 lang: html
                 code: |-
-                    <link rel="alternate" hreflang="es" href="https://app.jotis.me/precios/">
+                    <link rel="alternate" hreflang="es" href="https://app.jotis.me/pricing/">
                     <link rel="alternate" hreflang="en" href="https://app.jotis.me/en/pricing/">
-                    <link rel="alternate" hreflang="x-default" href="https://app.jotis.me/precios/">
+                    <link rel="alternate" hreflang="x-default" href="https://app.jotis.me/pricing/">
           bad:
               - caption: La misma URL, en el idioma que diga una cookie
                 lang: ts
@@ -151,8 +151,8 @@ rules:
       level: should
       appliesTo: all
       statement: >-
-          Un texto un 40 % más largo no se corta, no se sale de su caja y no rompe el diseño. Los contenedores crecen
-          con el texto: sin anchos fijos para lo que lleva texto, y con salto de línea donde quepa.
+          Un texto un 40 % más largo cabe, o se adapta como dice TYP-008: no se sale de su caja ni rompe el diseño. Los
+          contenedores crecen con el texto: sin anchos fijos para lo que lleva texto, y con salto de línea donde quepa.
       rationale: >-
           El mismo mensaje ocupa bastante más en alemán que en español, y el usuario puede agrandar la letra. Un
           botón con ancho fijo que hoy queda justo, mañana corta su etiqueta.

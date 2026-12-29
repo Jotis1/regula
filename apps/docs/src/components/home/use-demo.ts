@@ -1,5 +1,5 @@
-// Runs the demo of the home hero: one step every two seconds, or a bit more if it leaves a result to look at. Nothing plays by itself with Reduce Motion (STA-003,
-// ACC), with the tab hidden or with the hero out of view.
+// Runs the demo of the home hero: one step every two seconds, or a bit more if it leaves a result to look at. Nothing plays by itself with Reduce Motion, once
+// paused (STA-007), with the tab hidden or with the hero out of view.
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { act, type DemoState, INITIAL, type StepId, saved, WORDS } from "./demo";
 
@@ -21,11 +21,13 @@ export interface Demo {
 /**
  * @param steps - The steps to loop over.
  * @param root - The element that has to be in view for the loop to run.
+ * @param paused - Whether the visitor has stopped it.
  * @param onStep - Called when a step starts, to place the pointer, and while it drags the slider, to keep up with it.
  */
 export function useDemo(
 	steps: readonly StepId[],
 	root: RefObject<HTMLElement | null>,
+	paused: boolean,
 	onStep?: (step: StepId, state: DemoState, dragging: boolean) => void,
 ): Demo {
 	const [state, setState] = useState(INITIAL);
@@ -85,7 +87,7 @@ export function useDemo(
 		};
 		const sync = () => {
 			stop();
-			if (calm.matches || document.hidden || !inView) setActive(null);
+			if (paused || calm.matches || document.hidden || !inView) setActive(null);
 			else later(600, play);
 		};
 		const seen = new IntersectionObserver(([entry]) => {
@@ -101,7 +103,7 @@ export function useDemo(
 			calm.removeEventListener("change", sync);
 			document.removeEventListener("visibilitychange", sync);
 		};
-	}, [steps, root]);
+	}, [steps, root, paused]);
 
 	return { state, active };
 }

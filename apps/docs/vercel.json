@@ -12,7 +12,8 @@
 			"source": "/components/marketing-nav/",
 			"destination": "/components/header-nav/",
 			"permanent": true
-		}
+		},
+		{ "source": "/directo/", "destination": "/live/", "permanent": true }
 	],
 	"headers": [
 		{

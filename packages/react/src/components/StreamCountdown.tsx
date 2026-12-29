@@ -32,6 +32,7 @@ export interface StreamCountdownProps {
 	className?: string;
 }
 
+// regula-ignore TYP-003: it goes over a video of 1920x1080, which is seen smaller
 const SIZE: Record<StreamCountdownSize, string> = { md: "text-[36px]", lg: "text-[60px]", xl: "text-[96px]" };
 
 /** Solo para StreamScene: etiqueta más grande (`.jm-st-scene-main .jm-st-count-label` del bundle). No es pública. */

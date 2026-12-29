@@ -165,7 +165,7 @@ export function FileUpload({
 				onDragLeave={() => setDragging(false)}
 				onDrop={onDrop}
 				className={cx(
-					"flex cursor-pointer flex-col items-center gap-3 rounded-xl bg-primary px-6 py-4 text-center shadow-[inset_0_0_0_1px_var(--border-secondary)] focus-within:shadow-[inset_0_0_0_2px_var(--border-brand),var(--focus-ring-shadow)]",
+					"flex cursor-pointer flex-col items-center gap-3 rounded-xl bg-primary px-6 py-4 text-center shadow-[inset_0_0_0_1px_var(--border-secondary)] focus-within:shadow-[inset_0_0_0_2px_var(--border-brand)]",
 					disabled
 						? "cursor-not-allowed opacity-50"
 						: "hover:shadow-[inset_0_0_0_2px_var(--border-brand)]",

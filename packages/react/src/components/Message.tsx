@@ -14,6 +14,7 @@ export type MessageType =
 
 /** A reaction, and how many people left it. */
 export interface MessageReaction {
+	// regula-ignore CNT-007: a reaction is an emoji that a person picks
 	/** El emoji, como «❤️». */
 	emoji: string;
 	/** Cuántas personas reaccionaron. Sin él, una. */

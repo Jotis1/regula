@@ -1,5 +1,6 @@
 // Vista previa de Message: el de siempre y los nueve tipos del Figma, con reacciones, estado y panel de acciones.
 
+// regula-ignore-all CNT-007: the reactions are what people leave in a chat
 import { Message, type MessageReaction } from "@jotis-me/react";
 import { FileIcon } from "@untitledui/file-icons";
 import { Copy01, Edit02, RefreshCw01, Stars02 } from "@untitledui/icons";
