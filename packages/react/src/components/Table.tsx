@@ -123,36 +123,36 @@ export type TableCellMenu = {
 	node?: ReactNode;
 };
 
-/** What `row[key]` has to be for each `type` of a column. */
+/** What `row[key]` has to be for each `type` of a column. A row may leave it out. */
 export interface TableCellData {
 	/** A text, or a title with a subtitle. */
-	text: TableCellText;
+	text?: TableCellText;
 	/** A person: avatar, name and a text under it. */
-	avatar: TableCellAvatar;
+	avatar?: TableCellAvatar;
 	/** A file: icon, name and size. */
-	file: TableCellFile;
+	file?: TableCellFile;
 	/** A payment method: logo, name and detail. */
-	payment: TableCellPayment;
+	payment?: TableCellPayment;
 	/** One badge. */
-	badge: TableCellBadge;
+	badge?: TableCellBadge;
 	/** Several badges. */
-	badges: TableCellBadges;
+	badges?: TableCellBadges;
 	/** A value and how much it changed, up or down. */
-	trend: TableCellTrend;
+	trend?: TableCellTrend;
 	/** Several people, with a text. */
-	"avatar-group": TableCellAvatarGroup;
+	"avatar-group"?: TableCellAvatarGroup;
 	/** A list to choose from. */
-	select: TableCellSelect;
+	select?: TableCellSelect;
 	/** A bar, from 0 to 100. */
-	progress: TableCellProgress;
+	progress?: TableCellProgress;
 	/** Stars, from 0 to 5. */
-	rating: TableCellRating;
+	rating?: TableCellRating;
 	/** Text buttons. */
-	actions: TableCellActions;
+	actions?: TableCellActions;
 	/** Icon buttons. */
-	"action-icons": TableCellActionIcons;
+	"action-icons"?: TableCellActionIcons;
 	/** The button of three dots. */
-	menu: TableCellMenu;
+	menu?: TableCellMenu;
 }
 /**
  * Tipos de celda del Figma (`Table cell`, `1222:107305`). El valor de la columna (`row[key]`) toma la forma que dice
