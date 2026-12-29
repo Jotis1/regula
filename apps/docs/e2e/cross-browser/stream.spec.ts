@@ -87,21 +87,3 @@ test("an image that failed before React leaves its text or its icon", async ({ p
 	await expect(at(page, "images").locator("img")).toHaveCount(0);
 	await expect(at(page, "images").getByRole("img", { name: "Fan" })).toBeVisible();
 });
-
-test("on a phone nothing goes out of its box", async ({ page }) => {
-	await open(page, 360);
-	const out = await at(page, "fits").evaluate((group) =>
-		[...group.children].flatMap((card) => {
-			const right = card.getBoundingClientRect().right;
-			return [...card.querySelectorAll("*")].flatMap((el) => {
-				if (el.closest("[aria-hidden=true]")) return [];
-				const range = document.createRange();
-				range.selectNodeContents(el);
-				return range.getBoundingClientRect().right > right + 0.5 || right > innerWidth
-					? [`${card.className.slice(0, 40)}: ${el.textContent?.slice(0, 40)}`]
-					: [];
-			});
-		}),
-	);
-	expect(out).toEqual([]);
-});

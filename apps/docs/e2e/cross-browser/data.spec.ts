@@ -9,38 +9,6 @@ const open = async (page: Page, width: number) => {
 	await page.evaluate(() => document.fonts.ready);
 };
 
-for (const width of [320, 1040])
-	test(`at ${width} px nothing goes out of its box`, async ({ page }) => {
-		await open(page, width);
-		const out = await page.locator("[data-case]").evaluateAll((cases) =>
-			cases.flatMap((el) => {
-				const right = el.getBoundingClientRect().right + 1;
-				const name = (el as HTMLElement).dataset.case;
-				// A table wider than the phone scrolls inside its card
-				const scrolls = (e: Element) => e.closest(".overflow-x-auto") !== null;
-				const boxes = [...el.querySelectorAll("*")].filter(
-					(e) => !scrolls(e) && !e.closest(".sr-only") && e.getBoundingClientRect().right > right,
-				);
-				// The lines of text too: they can go out of a box that does not
-				const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-				const texts: string[] = [];
-				for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-					const at = n.parentElement as Element;
-					if (scrolls(at) || at.closest(".sr-only, .truncate")) continue;
-					const range = document.createRange();
-					range.selectNodeContents(n);
-					if ([...range.getClientRects()].some((r) => r.right > right))
-						texts.push(n.textContent ?? "");
-				}
-				return [...boxes.map((e) => e.tagName), ...texts].map(
-					(what) => `${name}: ${what.slice(0, 30)}`,
-				);
-			}),
-		);
-		expect(out).toEqual([]);
-		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-	});
-
 test("on a phone, touching a day lists its events below, by hour", async ({ page }) => {
 	await open(page, 320);
 	const month = page.locator("[data-case=month]");

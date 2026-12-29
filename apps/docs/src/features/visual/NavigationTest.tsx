@@ -59,7 +59,7 @@ export function NavigationTest() {
 						items={options}
 					/>
 					<Dropdown label="Enlaces" items={[{ label: "Ir a ajustes", href: "#ajustes" }]} />
-					<Button hierarchy="secondary" onClick={() => setCommands(true)}>
+					<Button aria-haspopup="dialog" hierarchy="secondary" onClick={() => setCommands(true)}>
 						Comandos
 					</Button>
 				</div>

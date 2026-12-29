@@ -203,7 +203,7 @@ export function FilterBarExample() {
 					{ field: "correo", operator: "contiene", value: "gmail" },
 				]}
 			/>
-			<div className="flex flex-col gap-6" style={{ width: 375 }}>
+			<div className="flex flex-col gap-6" style={{ width: 375, maxWidth: "100%" }}>
 				<FilterBar type="tabs-search" segments={vistas} defaultSegment="todo" onOpenFilters={nada} />
 				<Avanzada inicial={[{ field: "estado", operator: "es", value: "Activo" }]} />
 			</div>

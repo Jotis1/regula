@@ -568,7 +568,7 @@ export function TextEditorExample() {
 	const text =
 		"<p>Revisar el <b>seguro del coche</b> antes del 15.</p><p>Comparar <i>dos ofertas</i> y llamar al banco.</p>";
 	return (
-		<div className="grid max-w-[1040px] grid-cols-[repeat(auto-fit,minmax(360px,1fr))] gap-x-8 gap-y-10">
+		<div className="grid max-w-[1040px] grid-cols-[repeat(auto-fit,minmax(min(360px,100%),1fr))] gap-x-8 gap-y-10">
 			<TextEditor
 				label="Notas"
 				maxLength={500}

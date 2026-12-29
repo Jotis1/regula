@@ -1,10 +1,14 @@
-// The `test` every e2e spec imports. It adds two things to Playwright's.
+// The `test` every e2e spec imports. It adds three things to Playwright's.
 //
 // When an island is ready to use. Astro drops `ssr` as soon as it hands the island to React, but React hydrates later
 // (inside `startTransition`), may commit lazy content later still, and runs `useEffect` after each commit: a click
 // before that is lost or undone. React calls the DevTools hook on every commit and again right after it runs the
 // effects of a root, and the root's container is the island. A test-only hook uses that to know, per element, that
 // React has committed it and that its island has no effects left to run.
+//
+// One way of pressing (TST-004). Every action of a locator (`click`, `focus`, `fill`...) waits first until React answers
+// there, so no test has to remember it. `page.mouse` and `page.keyboard` do not know what they touch: before them, act on
+// a locator (`focus`, `hover`) or wait with `answers`.
 //
 // One more try for a navigation the runner refused (TST-004). On a slow Windows runner, opening a connection to the
 // local preview fails now and then (1 pass in 18, measured 2026-11-18, with ports and memory to spare). That says
@@ -21,8 +25,57 @@ declare global {
 	}
 }
 
+/** Waits until React answers in `el`. The box of an island, what is out of one, or in a page without the hook, is ready already. */
+export async function answers(el: Locator, timeout?: number) {
+	const ready = (e: Element) =>
+		!window.islandReady || !e.parentElement?.closest("astro-island") || window.islandReady(e);
+	if (await el.evaluate(ready, undefined, { timeout })) return;
+	// Some islands wait to be in view. The others stay where they are: a scroll closes what is open
+	await el.evaluate((e) => {
+		if (e.closest("astro-island[ssr]")) e.scrollIntoView({ block: "center" });
+	});
+	await expect
+		.poll(() => el.evaluate(ready), { message: `React answers in ${el}`, timeout: timeout || 15_000 })
+		.toBe(true);
+}
+
+const ACTIONS = [
+	"click",
+	"dblclick",
+	"tap",
+	"hover",
+	"focus",
+	"fill",
+	"press",
+	"pressSequentially",
+	"check",
+	"uncheck",
+	"setChecked",
+	"selectOption",
+	"setInputFiles",
+	"dragTo",
+	// It comes before measuring, and what React does on mounting can move things
+	"scrollIntoViewIfNeeded",
+] as const;
+
+/** Makes every action of a locator wait with `answers`. All the locators of the process share their methods: once is enough. */
+function waitBeforeActing(page: Page) {
+	const locator = Object.getPrototypeOf(page.locator("html"));
+	if (locator.waitsForReact) return;
+	locator.waitsForReact = true;
+	for (const name of ACTIONS) {
+		const act = locator[name];
+		locator[name] = async function (this: Locator, ...args: unknown[]) {
+			const options = args.at(-1) as { timeout?: number } | undefined;
+			await answers(this, options?.timeout);
+			return act.apply(this, args);
+		};
+	}
+}
+
 export const test = base.extend<{ effectsHook: undefined }>({
 	page: async ({ page }, use, testInfo) => {
+		waitBeforeActing(page);
 		const goto = page.goto.bind(page);
 		page.goto = async (url, options) => {
 			try {

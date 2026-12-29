@@ -6,6 +6,13 @@
 /* Que el Tailwind de la app genere también las clases que usan los componentes */
 @source "./dist";
 
+/* An icon keeps its shape when a long text beside it asks for its room. Any `shrink` class wins. */
+@layer base {
+	svg[viewBox="0 0 24 24"] {
+		flex-shrink: 0;
+	}
+}
+
 /* The current line of `PaginationDots` with `fillMs` */
 @keyframes regula-fill {
 	from {

@@ -221,3 +221,11 @@ describe("TextEditor: barras del Figma", () => {
 		);
 	});
 });
+
+it("the server counts the line breaks between blocks, as the browser does", () => {
+	const left = (html: string) =>
+		renderToStaticMarkup(<TextEditor label="Notas" maxLength={100} defaultValue={html} />);
+	expect(left("<p>uno</p><p>dos</p>")).toContain("92 caracteres");
+	expect(left("<p>uno</p><ul><li>dos</li><li>mas</li></ul>")).toContain("88 caracteres");
+	expect(left("<p>uno <b>dos</b> mas</p>")).toContain("89 caracteres");
+});

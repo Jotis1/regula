@@ -1,10 +1,9 @@
 // biome-ignore-all lint/suspicious/noTemplateCurlyInString: the fixtures hold GitHub Actions expressions, not templates
 import { describe, expect, it } from "bun:test";
-import { type CiInput, ciProblems, onMain, readCi, type Workflow } from "./check-ci";
+import { type CiInput, ciProblems, onMain, ROOT_TURBO, readCi, type Workflow } from "./check-ci";
 
 const PATH = ".github/workflows/ci.yml";
-const IGNORE =
-	'npx -y turbo@2.11.10 query affected --packages me.jotis.regula.docs --base "$VERCEL_GIT_PREVIOUS_SHA" --exit-code || exit 1';
+const IGNORE = `npx -y turbo@${ROOT_TURBO} query affected --packages me.jotis.regula.docs --base "$VERCEL_GIT_PREVIOUS_SHA" --exit-code || exit 1`;
 
 const CACHE = {
 	TURBO_TOKEN: onMain("TURBO_TOKEN"),
@@ -35,7 +34,7 @@ const good = (): Workflow => ({
 const input = (
 	workflow: Workflow,
 	vercel: CiInput["vercel"] = [{ path: "apps/docs/vercel.json", config: { ignoreCommand: IGNORE } }],
-): CiInput => ({ workflowPath: PATH, workflow, turboVersion: "2.11.10", vercel });
+): CiInput => ({ workflowPath: PATH, workflow, vercel });
 
 describe("check-ci", () => {
 	it("accepts a workflow that follows the CI standards", () => {
@@ -149,11 +148,11 @@ describe("check-ci", () => {
 				input(good(), [
 					{
 						path: "apps/docs/vercel.json",
-						config: { ignoreCommand: IGNORE.replace("2.11.10", "2.0.0") },
+						config: { ignoreCommand: IGNORE.replace(ROOT_TURBO, "2.0.0") },
 					},
 				]),
 			),
-		).toEqual([expect.stringContaining("pins a turbo other than 2.11.10")]);
+		).toEqual([expect.stringContaining("must read the version of turbo")]);
 		// Without the mapping, turbo's exit 2 (no base on a new branch) fails the deployment
 		expect(
 			ciProblems(
@@ -179,9 +178,8 @@ describe("check-ci", () => {
 			expect([jobs[id]?.needs].flat(), id).toContain("changes");
 	});
 
-	it("reads the root turbo version and the apps of the repository", () => {
+	it("reads the apps of the repository", () => {
 		const ci = readCi(`${import.meta.dir}/..`);
-		expect(ci.turboVersion).toMatch(/^\d+\.\d+\.\d+$/);
 		expect(ci.vercel.map((v) => v.path)).toContain("apps/docs/vercel.json");
 	});
 });

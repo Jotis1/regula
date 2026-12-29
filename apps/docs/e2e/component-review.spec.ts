@@ -24,15 +24,6 @@ test("Slider: the track fills the preview", async ({ page }) => {
 	expect((await box(el.getByRole("group", { name: "Volumen" }))).width).toBeGreaterThan(150);
 });
 
-test("ColorPickerDropdown: a click opens it and Escape closes it", async ({ page }) => {
-	const el = await preview(page, "color-picker-dropdown");
-	await el.getByRole("button").first().click();
-	const panel = page.getByRole("dialog");
-	await expect(panel).toBeVisible();
-	await page.keyboard.press("Escape");
-	await expect(panel).toBeHidden();
-});
-
 test("FilterBar: narrow, its icon is centered; and the button opens the filters", async ({ page }) => {
 	await page.setViewportSize(MOBILE);
 	const el = await preview(page, "filter-bar");

@@ -40,7 +40,7 @@ export function StreamTest({ soon }: { soon: number }) {
 				<StreamCountdown size="md" target={soon} onEnd={() => setEnds((n) => n + 1)} />
 				<output>{ends}</output>
 			</div>
-			<div data-case="countdown-busy">
+			<div data-case="countdown-busy" className="h-9">
 				<Busy />
 			</div>
 			<div data-case="countdown-blocked">
@@ -63,7 +63,7 @@ export function StreamTest({ soon }: { soon: number }) {
 					]}
 				/>
 			</div>
-			<div data-case="images">
+			<div data-case="images" className="max-w-full">
 				<NowPlaying title="Cuatro paredes" artist="Los Vecinos" cover="/stream-test/missing.jpg" />
 				<ChatBadge src="/stream-test/missing.png" title="Fan" />
 			</div>

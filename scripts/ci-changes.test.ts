@@ -2,7 +2,14 @@ import { describe, expect, it } from "bun:test";
 import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { changedFiles, isSkippable, needsCode } from "./ci-changes";
+import {
+	changedFiles,
+	changedSpecs,
+	isSkippable,
+	needsAllBrowsers,
+	needsAudit,
+	needsCode,
+} from "./ci-changes";
 
 describe("ci-changes", () => {
 	it("skips a change that only touches archived OpenSpec changes", () => {
@@ -45,6 +52,52 @@ describe("ci-changes", () => {
 		expect(isSkippable("openspec-notes.md")).toBe(false);
 		expect(isSkippable("apps/docs/openspec/changes/archive/x.md")).toBe(false);
 		expect(isSkippable("openspec/changes/archive/2026-01-01-x/specs/mcp-server/spec.md")).toBe(true);
+	});
+
+	it("audits on main, in doubt and when the dependencies change, and not in another PR", () => {
+		for (const files of [
+			null,
+			[],
+			["bun.lock"],
+			["packages/react/package.json"],
+			["package.json"],
+			["audit-exceptions.json"],
+		])
+			expect(needsAudit(files), String(files)).toBe(true);
+		expect(needsAudit(["packages/react/src/index.ts", "README.md"])).toBe(false);
+	});
+
+	it("runs Firefox and WebKit whole on main, in doubt and unless only the site changes", () => {
+		for (const file of [
+			"packages/react/src/components/Button.tsx",
+			"packages/tokens/src/tokens.json",
+			"apps/docs/e2e/fixtures.ts",
+			"apps/docs/playwright.config.ts",
+			"apps/docs/src/features/visual/LayersTest.tsx",
+			"apps/docs/src/pages/visual/labels-test.astro",
+			"apps/docs/src/styles/global.css",
+			"apps/docs/package.json",
+			"bun.lock",
+			".github/workflows/ci.yml",
+			"something/new.ts",
+		])
+			expect(needsAllBrowsers(["apps/docs/src/pages/index.astro", file]), file).toBe(true);
+		expect(needsAllBrowsers(null)).toBe(true);
+		expect(needsAllBrowsers([])).toBe(true);
+		expect(
+			needsAllBrowsers(["apps/docs/src/pages/index.astro", "openspec/specs/a/spec.md", "README.md"]),
+		).toBe(false);
+	});
+
+	it("names the browser tests that changed", () => {
+		expect(
+			changedSpecs([
+				"apps/docs/e2e/home.spec.ts",
+				"apps/docs/e2e/fixtures.ts",
+				"scripts/ci-gate.test.ts",
+			]),
+		).toEqual(["apps/docs/e2e/home.spec.ts"]);
+		expect(changedSpecs(null)).toEqual([]);
 	});
 
 	it("gives null when there is nothing to compare with or git fails", () => {

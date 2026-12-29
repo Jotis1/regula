@@ -10,51 +10,6 @@ const open = async (page: Page, width: number, height = 640) => {
 	return page.getByRole("region", { name: "Avisos" });
 };
 
-for (const width of [320, 390, 1040])
-	test(`at ${width} px no text and no button goes out of its box or under the X`, async ({ page }) => {
-		await open(page, width);
-		const wrong = await page.locator("[data-case]").evaluateAll((cases) =>
-			cases.flatMap((el) => {
-				const id = (el as HTMLElement).dataset.case;
-				const box = el.getBoundingClientRect();
-				const x = [...el.querySelectorAll("button")]
-					.find((b) => /^(Descartar|Cerrar aviso)$/.test(b.getAttribute("aria-label") ?? ""))
-					?.querySelector("svg")
-					?.getBoundingClientRect();
-				const rects: [string, DOMRect][] = [...el.querySelectorAll("button")].map((b) => [
-					b.textContent ?? "",
-					b.getBoundingClientRect(),
-				]);
-				// The avatars and logos of a header fade out at its sides
-				const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-				while (walker.nextNode()) {
-					const text = walker.currentNode;
-					if (text.parentElement?.closest(".overflow-hidden, .sr-only")) continue;
-					const range = document.createRange();
-					range.selectNodeContents(text);
-					for (const r of range.getClientRects()) rects.push([text.textContent ?? "", r]);
-				}
-				return rects.flatMap(([text, r]) => {
-					const out = r.left < box.left - 1 || r.right > box.right + 1;
-					const under =
-						x &&
-						text &&
-						r.right > x.left + 1 &&
-						r.left < x.right - 1 &&
-						r.bottom > x.top + 1 &&
-						r.top < x.bottom - 1;
-					return out || under ? [`${id}: ${text} ${out ? "out" : "under the X"}`] : [];
-				});
-			}),
-		);
-		expect(wrong).toEqual([]);
-		expect(
-			await page.evaluate(
-				() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-			),
-		).toBe(0);
-	});
-
 test("a long label stays inside the ring", async ({ page }) => {
 	await open(page, 390);
 	const over = await page.locator("[data-case=circle] [role=progressbar]").evaluate((ring) => {

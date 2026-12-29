@@ -25,7 +25,7 @@ export function MessageExample() {
 				</Message>
 				<Message author="Regula" avatar={{ initials: "Re" }} typing />
 			</div>
-			<div className="grid grid-cols-2 items-start gap-x-8 gap-y-6">
+			<div className="grid grid-cols-2 items-start max-sm:grid-cols-1 gap-x-8 gap-y-6">
 				<Message type="message" {...ford} reactions={reacciones} onReact={onReact}>
 					Hola, Arthur, ¿puedes revisar el último diseño?
 				</Message>

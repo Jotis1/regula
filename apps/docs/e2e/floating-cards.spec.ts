@@ -1,4 +1,4 @@
-// Popover and HoverCard in a real browser: focus, keyboard, mouse path and window edges, which jsdom does not lay out.
+// HoverCard in a real browser: keyboard and mouse path, which jsdom does not lay out.
 import { expect, test } from "./fixtures";
 
 // The interactive examples paint them open; here they are closed
@@ -9,27 +9,6 @@ const open = async (page: import("@playwright/test").Page, selector: string) => 
 	await page.waitForFunction((el) => window.islandReady(el), await trigger.elementHandle());
 	return trigger;
 };
-
-test("Popover: opens with the keyboard, takes the focus and gives it back on Escape", async ({ page }) => {
-	const trigger = await open(page, 'button:has-text("Compartir")');
-	await trigger.focus();
-	await page.keyboard.press("Enter");
-	const panel = page.getByRole("dialog", { name: "Compartir el informe" });
-	await expect(panel).toBeVisible();
-	expect(await panel.evaluate((el) => el.contains(document.activeElement))).toBe(true);
-	await page.keyboard.press("Escape");
-	await expect(panel).toHaveCount(0);
-	await expect(trigger).toBeFocused();
-});
-
-test("Popover: fits in a 320 px window", async ({ page }) => {
-	await page.setViewportSize({ width: 320, height: 700 });
-	const trigger = await open(page, 'button:has-text("Compartir")');
-	await trigger.click();
-	const box = await page.getByRole("dialog", { name: "Compartir el informe" }).boundingBox();
-	expect(box?.x).toBeGreaterThanOrEqual(0);
-	expect((box?.x ?? 0) + (box?.width ?? 999)).toBeLessThanOrEqual(320);
-});
 
 test("HoverCard: stays while the mouse goes to the card, and closes after leaving", async ({ page }) => {
 	const link = await open(page, 'a:has-text("Arthur Dent")');

@@ -243,7 +243,7 @@ export function ColorPickerDropdown({
 			<DialogTrigger isOpen={open} onOpenChange={setOpen}>
 				{button}
 				<Floating placement="bottom end" offset={8} className="z-30 outline-none">
-					<Dialog aria-label={label} className="outline-none">
+					<Dialog aria-label={label} className="max-h-[inherit] outline-none">
 						<ColorPicker
 							{...pickerProps}
 							type="solid"
@@ -256,8 +256,8 @@ export function ColorPickerDropdown({
 								onChange?.(h, al ?? a);
 							}}
 							onClose={() => setOpen(false)}
-							// In a phone, 12px free on each side
-							className="max-w-[calc(100vw-24px)]"
+							// In a phone, 12px free on each side; in a low window, it scrolls
+							className="max-h-[inherit] max-w-[calc(100vw-24px)] overflow-y-auto"
 						/>
 					</Dialog>
 				</Floating>

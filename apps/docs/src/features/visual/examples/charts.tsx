@@ -204,7 +204,7 @@ const RADAR = [
 /** Sin leyenda, con la leyenda debajo y a la derecha, como el Figma. */
 export function RadarChartExample() {
 	return (
-		<div className="grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] gap-10">
+		<div className="grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-10">
 			<RadarChart axes={DIAS} series={RADAR} legend={false} aria-label="Visitas por día, sin leyenda" />
 			<RadarChart axes={DIAS} series={RADAR} aria-label="Visitas por día, leyenda debajo" />
 			<RadarChart

@@ -30,8 +30,6 @@ export interface VercelConfig {
 export interface CiInput {
 	workflowPath: string;
 	workflow: Workflow;
-	/** Version of `turbo` in the root package.json, without the range (`2.11.10`). */
-	turboVersion: string;
 	vercel: VercelConfig[];
 }
 
@@ -42,6 +40,8 @@ export const onMain = (secret: string) =>
 	`\${{ github.ref == 'refs/heads/main' && secrets.${secret} || '' }}`;
 /** The token to read and write in the cache, and the key that signs what is written. */
 const CACHE_SECRETS = ["TURBO_TOKEN", "TURBO_REMOTE_CACHE_SIGNATURE_KEY"];
+/** The version of `turbo` in the root package.json: written again, somebody forgets to raise it. */
+export const ROOT_TURBO = `$(node -p "require('../../package.json').devDependencies.turbo.replace('^','')")`;
 const PR_FILTERS = ["paths", "paths-ignore", "branches", "branches-ignore"];
 
 /** Jobs that only run on a manual dispatch are not part of a PR, so the gate does not wait for them. */
@@ -49,7 +49,7 @@ const runsOnPullRequest = (job: Job) => !/github\.event_name\s*==\s*'workflow_di
 const needsOf = (job: Job) => (typeof job.needs === "string" ? [job.needs] : (job.needs ?? []));
 const runsTurbo = (step: Step) => /\bturbo\b/.test(step.run ?? "");
 
-export function ciProblems({ workflowPath, workflow, turboVersion, vercel }: CiInput): string[] {
+export function ciProblems({ workflowPath, workflow, vercel }: CiInput): string[] {
 	const problems: string[] = [];
 	const where = (rule: string, text: string) => problems.push(`${workflowPath} (${rule}): ${text}`);
 
@@ -133,13 +133,13 @@ export function ciProblems({ workflowPath, workflow, turboVersion, vercel }: CiI
 	for (const { path, config } of vercel) {
 		const command = config?.ignoreCommand ?? "";
 		if (!config) problems.push(`${path} (INT-005): the app has no vercel.json with an \`ignoreCommand\``);
-		else if (!/turbo@[\w.-]+ query affected\b.*--packages\b.*--exit-code\b/.test(command))
+		else if (!/turbo@\S.* query affected\b.*--packages\b.*--exit-code\b/.test(command))
 			problems.push(
 				`${path} (INT-005): \`ignoreCommand\` must run \`turbo@<version> query affected --packages <app> --exit-code\``,
 			);
-		else if (!command.includes(`turbo@${turboVersion} `))
+		else if (!command.includes(`turbo@${ROOT_TURBO} `))
 			problems.push(
-				`${path} (INT-005): \`ignoreCommand\` pins a turbo other than ${turboVersion}, the root one`,
+				`${path} (INT-005): \`ignoreCommand\` must read the version of turbo from the root package.json: \`turbo@${ROOT_TURBO}\``,
 			);
 		// Vercel only knows 0 (skip) and 1 (build): turbo's 2 for "could not compare" fails the deployment
 		else if (!/\|\|\s*exit 1\s*$/.test(command))
@@ -150,12 +150,10 @@ export function ciProblems({ workflowPath, workflow, turboVersion, vercel }: CiI
 	return problems;
 }
 
-/** Reads the CI workflow, the root `turbo` version and the vercel.json of every app under `apps/`. */
+/** Reads the CI workflow and the vercel.json of every app under `apps/`. */
 export function readCi(root: string): CiInput {
 	const workflowPath = ".github/workflows/ci.yml";
 	const workflow = Bun.YAML.parse(readFileSync(join(root, workflowPath), "utf8")) as Workflow;
-	const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-	const turboVersion = String(pkg.devDependencies?.turbo ?? "").replace(/^[\^~]/, "");
 	const apps = existsSync(join(root, "apps"))
 		? readdirSync(join(root, "apps"), { withFileTypes: true }).filter((d) => d.isDirectory())
 		: [];
@@ -164,7 +162,7 @@ export function readCi(root: string): CiInput {
 		const file = join(root, path);
 		return { path, config: existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null };
 	});
-	return { workflowPath, workflow, turboVersion, vercel };
+	return { workflowPath, workflow, vercel };
 }
 
 if (import.meta.main) {

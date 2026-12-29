@@ -121,7 +121,7 @@ export function FilterMenu({
 					data-filters=""
 					className={cx(
 						RAISED,
-						"flex flex-col rounded-lg font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none",
+						"flex max-h-[inherit] flex-col overflow-y-auto rounded-lg font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none",
 					)}
 				>
 					{draft.length ? (

@@ -468,7 +468,7 @@ const PREGUNTAS = [
 /** Icono a la derecha y a la izquierda, con y sin divisor; el segundo con `single`. */
 export function AccordionExample() {
 	return (
-		<div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-12">
+		<div className="grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-12">
 			<Accordion items={PREGUNTAS} defaultExpanded={["prueba"]} />
 			<Accordion items={PREGUNTAS} iconPosition="left" divider single defaultExpanded={["cambiar"]} />
 		</div>
@@ -566,7 +566,7 @@ const CITA = {
 	rating: 5,
 };
 
-/** Flotante y a todo el ancho, en `md` y `sm`; abajo, en un carrusel con las flechas en círculo. */
+/** Flotante y a todo el ancho, en `md` y `sm`; abajo, en un carrusel: la foto es alta para que las flechas y los puntos no pisen el panel. */
 export function TestimonialExample() {
 	return (
 		<div className="flex flex-col gap-8">
@@ -594,17 +594,17 @@ export function TestimonialExample() {
 					<Testimonial
 						key="a"
 						{...CITA}
-						type="full-width"
+						quote="Ya no cuadramos las cuentas a mano."
 						image={<Fondo tono="bg-utility-brand-300" />}
-						className="min-h-[360px]"
+						className="min-h-180 pb-14 sm:min-h-140 @md:pb-14"
 					/>,
 					<Testimonial
 						key="b"
 						{...CITA}
+						quote="Ya no cuadramos las cuentas a mano."
 						name="Marvin"
-						type="full-width"
 						image={<Fondo tono="bg-utility-sky-300" />}
-						className="min-h-[360px]"
+						className="min-h-180 pb-14 sm:min-h-140 @md:pb-14"
 					/>,
 				]}
 			/>

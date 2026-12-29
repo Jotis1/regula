@@ -103,7 +103,10 @@ export function SlideoutExample() {
 
 export function TooltipExample() {
 	return (
-		<div style={{ display: "flex", gap: 160, padding: "96px 0 0 120px" }}>
+		<div
+			className="max-sm:overflow-x-auto"
+			style={{ display: "flex", gap: 160, padding: "96px 0 0 120px" }}
+		>
 			<Tooltip title="Esto es un tooltip" open>
 				<Button hierarchy="secondary" iconOnly={HelpCircle} label="Ayuda" />
 			</Tooltip>
@@ -164,7 +167,7 @@ function CopyButton({ value, children }: { value: string; children: string }) {
 
 export function CopyTooltipExample() {
 	return (
-		<div style={{ display: "flex", gap: 16 }}>
+		<div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
 			<CopyButton value="bg-brand-solid">Copiar utilidad</CopyButton>
 			<CopyButton value="var(--bg-brand-solid)">Copiar variable</CopyButton>
 			<CopyTooltip />

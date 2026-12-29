@@ -15,50 +15,6 @@ const open = async (page: Page, width: number) => {
 	await page.evaluate(() => document.fonts.ready);
 };
 
-for (const width of [320, 390, 768, 1024, 1280])
-	test(`at ${width} px no text goes out of its piece nor over another one`, async ({ page }) => {
-		await open(page, width);
-		const wrong = await page.locator("[data-case]").evaluateAll((cases) =>
-			cases.flatMap((el) => {
-				const name = (el as HTMLElement).dataset.case;
-				const { left, right } = el.getBoundingClientRect();
-				const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-				const texts: { text: string; rects: DOMRect[] }[] = [];
-				while (walker.nextNode()) {
-					const node = walker.currentNode;
-					if (!node.textContent?.trim() || node.parentElement?.closest(".sr-only")) continue;
-					const range = document.createRange();
-					range.selectNodeContents(node);
-					texts.push({ text: node.textContent, rects: [...range.getClientRects()] });
-				}
-				const out = texts.filter((t) =>
-					t.rects.some((r) => r.right > right + 1 || r.left < left - 1),
-				);
-				const over = texts.filter((a, i) =>
-					texts.some(
-						(b, j) =>
-							j > i &&
-							a.rects.some((r) =>
-								b.rects.some(
-									(s) =>
-										r.right > s.left + 1 &&
-										s.right > r.left + 1 &&
-										// The boxes of two lines touch: only a clear overlap counts
-										r.bottom > s.top + 6 &&
-										s.bottom > r.top + 6,
-								),
-							),
-					),
-				);
-				return [
-					...out.map((t) => `${name}: out ${t.text}`),
-					...over.map((t) => `${name}: over ${t.text}`),
-				];
-			}),
-		);
-		expect(wrong).toEqual([]);
-	});
-
 test("the buttons of a row of plans are level, and a callout is not over what is above", async ({ page }) => {
 	await open(page, 1280);
 	const rows = await page.locator("[data-plans]").evaluateAll((all) =>

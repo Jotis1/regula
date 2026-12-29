@@ -61,7 +61,7 @@ export function LayersTest() {
 	return (
 		<main className="flex min-h-[200vh] flex-col items-start gap-4 bg-primary p-4 font-body text-secondary">
 			{Object.keys(layers).map((name) => (
-				<Button key={name} hierarchy="secondary" onClick={() => setOpen(name)}>
+				<Button key={name} aria-haspopup="dialog" hierarchy="secondary" onClick={() => setOpen(name)}>
 					{name}
 				</Button>
 			))}

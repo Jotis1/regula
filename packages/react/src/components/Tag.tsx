@@ -133,7 +133,8 @@ export function Tag({
 								className={cx(
 									"inline-flex shrink-0 items-center justify-center rounded-sm bg-primary text-fg-white shadow-[inset_0_0_0_1px_var(--border-primary)] transition-colors duration-100",
 									"peer-checked:bg-brand-solid peer-checked:shadow-none peer-checked:hover:bg-brand-solid_hover peer-focus-visible:shadow-focus-ring",
-									"[&>svg]:hidden peer-checked:[&>svg]:block",
+									// Always there, or marking the tag would move its line
+									"[&>svg]:invisible peer-checked:[&>svg]:visible",
 									BOX[size],
 								)}
 							>

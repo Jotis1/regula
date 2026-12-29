@@ -11,11 +11,12 @@ rules:
       appliesTo: all
       statement: >-
           El CI ejecuta `bun audit` sobre todo el lockfile, dependencias de desarrollo incluidas, y falla con cualquier
-          aviso alto o crítico que no tenga una excepción vigente (SEC-002). Las actualizaciones de seguridad de
+          aviso alto o crítico que no tenga una excepción vigente (SEC-002). Lo hace en cada PR que cambia las
+          dependencias, siempre en `main` y una vez al día. Las actualizaciones de seguridad de
           Dependabot traen el arreglo cuando existe.
       rationale: >-
-          Un aviso nuevo aparece sin que nadie toque el código, así que solo lo ve una comprobación que corre en cada
-          PR. Las dependencias de desarrollo cuentan: corren en el CI, con sus secretos, y en la publicación.
+          Un aviso nuevo aparece sin que nadie toque el código, así que solo lo ve una comprobación que corre cada día.
+          Una PR que no toca las dependencias no lo arregla, y no tiene que pararse por él. Las dependencias de desarrollo cuentan: corren en el CI, con sus secretos, y en la publicación.
       examples:
           good:
               - caption: El paso de auditoría del CI

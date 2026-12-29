@@ -1,7 +1,9 @@
 // Decides whether a CI run has to check code (INT-002): the heavy jobs are skipped only when every changed file is
 // in SKIP_PATHS, paths no check reads. Anything else, an empty diff or a failing `git diff` means "check everything":
 // the safe side is to run, and a path joins the list only through a PR with its test.
-// Usage: bun run scripts/ci-changes.ts <base> <head>   (writes `code=true|false` to $GITHUB_OUTPUT, or prints it)
+// It also says whether the dependencies change (the audit), whether Firefox and WebKit run whole, and whether there are
+// browser tests to repeat. The same rule for the three: in doubt, everything.
+// Usage: bun run scripts/ci-changes.ts <base> <head>   (writes the outputs to $GITHUB_OUTPUT, or prints them)
 import { appendFileSync } from "node:fs";
 import { Glob } from "bun";
 
@@ -16,16 +18,62 @@ export const SKIP_PATHS = [
 	".agents/skills/**",
 ] as const;
 
-const globs = SKIP_PATHS.map((p) => new Glob(p));
+/** What the audit reads: with none of them in a PR, a new advisory has nothing to do with it. */
+const DEPENDENCY_PATHS = [
+	"**/package.json",
+	"bun.lock",
+	"patches/**",
+	"audit-exceptions.json",
+	"scripts/check-audit*",
+];
+
+/**
+ * Paths that change neither a component nor its tests: Firefox and WebKit pass only the tests of the site itself. Any other
+ * path means all of them, also one that nobody has thought of.
+ */
+export const SITE_PATHS = [
+	...SKIP_PATHS,
+	"apps/docs/src/**",
+	"apps/docs/public/**",
+	"apps/docs/test/**",
+	"openspec/**",
+	".changeset/**",
+	"*.md",
+];
+/** Inside them, the pages and examples that the tests of the components open. */
+const TEST_PAGES = [
+	"apps/docs/src/features/visual/**",
+	"apps/docs/src/pages/visual/**",
+	"apps/docs/src/styles/**",
+];
+
+const matcher = (paths: readonly string[]) => {
+	const globs = paths.map((p) => new Glob(p));
+	return (path: string) => globs.some((g) => g.match(path));
+};
+const isDependency = matcher(DEPENDENCY_PATHS);
+const isSite = matcher(SITE_PATHS);
+const isTestPage = matcher(TEST_PAGES);
 
 /** Whether a repository path (with `/`) is one of the paths no check reads. */
-export const isSkippable = (path: string) => globs.some((g) => g.match(path));
+export const isSkippable = matcher(SKIP_PATHS);
 
 /** `true` when the CI has to check code: `files` is `null` if the diff could not be computed. */
 export function needsCode(files: readonly string[] | null): boolean {
 	if (files === null || files.length === 0) return true;
 	return !files.every(isSkippable);
 }
+
+/** `true` when the audit has to run: on main always, and in a PR if it changes what the audit reads. */
+export const needsAudit = (files: readonly string[] | null) => !files?.length || files.some(isDependency);
+
+/** `true` when Firefox and WebKit run every test of theirs, and not only the ones of the site. */
+export const needsAllBrowsers = (files: readonly string[] | null) =>
+	!files?.length || !files.every((f) => isSite(f) && !isTestPage(f));
+
+/** The browser tests that changed, which the CI repeats. A `.spec.ts` is always one of Playwright. */
+export const changedSpecs = (files: readonly string[] | null) =>
+	(files ?? []).filter((f) => f.endsWith(".spec.ts"));
 
 /**
  * Files changed between `base` and `head` (from their merge base, as a PR shows them), in the repository at `cwd`;
@@ -52,9 +100,9 @@ if (import.meta.main) {
 			? "Could not compare the commits: checking everything."
 			: `${files.length} changed file(s); ${code ? "some" : "none"} outside ${SKIP_PATHS.join(", ")}.`,
 	);
-	const line = `code=${code}\n`;
+	const line = `code=${code}\naudit=${needsAudit(files)}\nbrowsers=${needsAllBrowsers(files) ? "all" : "site"}\nspecs=${changedSpecs(files).length > 0}\n`;
+	console.log(line);
 	// biome-ignore lint/suspicious/noUndeclaredEnvVars: set by GitHub Actions; no Turbo task reads it
 	const output = process.env.GITHUB_OUTPUT;
 	if (output) appendFileSync(output, line);
-	else process.stdout.write(line);
 }

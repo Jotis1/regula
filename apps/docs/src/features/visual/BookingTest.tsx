@@ -39,7 +39,7 @@ const times = (day: Date | null) => [
 function Search({ name, width }: { name: string; width?: number }) {
 	const [query, setQuery] = useState("");
 	return (
-		<div data-bar={name} style={{ width }}>
+		<div data-bar={name} className="max-w-full" style={{ width }}>
 			<FilterBar
 				segments={VIEWS}
 				defaultSegment="hoy"

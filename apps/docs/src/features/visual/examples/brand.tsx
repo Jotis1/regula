@@ -15,7 +15,7 @@ const cap = "text-xs text-tertiary";
 
 export function AppIconExample() {
 	return (
-		<div className="text-secondary">
+		<div className="text-secondary max-sm:overflow-x-auto">
 			<h4 className="m-0 mb-3 text-sm leading-[normal] font-semibold text-primary">
 				Familia y variantes
 			</h4>

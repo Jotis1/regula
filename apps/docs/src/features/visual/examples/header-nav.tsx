@@ -379,7 +379,7 @@ export function HeaderNavExample() {
 					}
 				/>
 			</HeaderPreview>
-			<div className="w-[375px] overflow-hidden rounded-xl border border-secondary">
+			<div className="w-[375px] max-w-full overflow-hidden rounded-xl border border-secondary">
 				<HeaderNav
 					brand={headerBrand}
 					items={headerItems}
