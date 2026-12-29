@@ -392,6 +392,16 @@ export const navegacion: Record<string, Start> = {
 			},
 			{ when: { type: "slim" }, disable: ["search", "featured"], reason: "No cabe con type slim." },
 			{
+				when: { type: "slim" },
+				disable: ["searchShortcut"],
+				reason: "Con type slim solo sale la lupa.",
+			},
+			{
+				when: { onOpenSearch: null },
+				disable: ["searchShortcut"],
+				reason: "Va dentro del botón de onOpenSearch.",
+			},
+			{
 				when: { account: true },
 				disable: ["user"],
 				reason: "Si hay account, se ve esa: quítala para usar user.",
@@ -399,10 +409,14 @@ export const navegacion: Record<string, Start> = {
 		],
 		groups: [
 			{ name: "Lo esencial", props: ["type", "items", "sections"] },
-			{ name: "Arriba", props: ["brand", "mark", "search"] },
+			{ name: "Arriba", props: ["brand", "mark", "search", "onOpenSearch", "searchShortcut"] },
 			{ name: "Abajo", props: ["featured", "footerItems", "account", "user"] },
 		],
 		shortcuts: [
+			{
+				label: "Con el buscador de la app",
+				props: { onOpenSearch: "Abre el de la app", searchShortcut: "Ctrl K" },
+			},
 			{
 				label: "Ajustes por secciones",
 				props: { type: "sections-subheadings", sections: "Ajustes de una cuenta", footerItems: "" },
