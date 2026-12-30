@@ -9,8 +9,18 @@ import {
 	FeaturedIcon,
 	Input,
 	RadioGroup,
+	Textarea,
 } from "@jotis-me/react";
-import { BookClosed, Bookmark, Lock01, SearchMd, ShoppingBag01, Stars02, Zap } from "@untitledui/icons";
+import {
+	BookClosed,
+	Bookmark,
+	Image01,
+	Lock01,
+	SearchMd,
+	ShoppingBag01,
+	Stars02,
+	Zap,
+} from "@untitledui/icons";
 import type { ReactNode } from "react";
 
 /** The surface of a drawing. Both of a pair get the same height. */
@@ -208,6 +218,125 @@ const Course = ({ children }: { children: ReactNode }) => (
 	<Screen className="h-60 justify-between overflow-hidden">
 		<p className="text-sm font-semibold text-primary">Plazas para cerámica</p>
 		<div className="flex gap-4">{children}</div>
+	</Screen>
+);
+
+// ── The arrivals of a hotel ────────────────────────────────────────────────────────────────────────────────────────
+
+const arrivals = [
+	["101", "Arthur Dent", "12:00"],
+	["104", "Ford Prefect", "13:30"],
+	["203", "Trillian Astra", "14:00"],
+	["207", "Marvin Android", "15:15"],
+	["302", "Lintilla Allit", "16:00"],
+	["305", "Fenchurch Lane", "18:45"],
+] as const;
+/** The same list in the same height: only the air changes, and with it how many fit. */
+const Arrivals = ({ className, row }: { className: string; row: string }) => (
+	<Screen className={`h-72 overflow-hidden ${className}`}>
+		<p className="text-md font-semibold text-primary">Llegan hoy 6</p>
+		<div className="flex flex-col divide-y divide-secondary">
+			{arrivals.map(([room, guest, time]) => (
+				<div key={room} className={`flex text-sm ${row}`}>
+					<span className="w-9 font-semibold text-primary tabular-nums">{room}</span>
+					<span className="flex-1 text-secondary">{guest}</span>
+					<span className="text-tertiary tabular-nums">{time}</span>
+				</div>
+			))}
+		</div>
+	</Screen>
+);
+
+// ── Flats for rent ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+/** A list of flats at one moment. */
+const Flats = ({
+	when,
+	filter,
+	flats,
+	page,
+}: {
+	when: string;
+	filter?: string;
+	flats: readonly (readonly [string, string])[];
+	page: string;
+}) => (
+	<div className="flex min-w-0 flex-1 flex-col gap-3">
+		<span className="text-xs font-semibold text-quaternary">{when}</span>
+		<span className="flex h-6 items-center">
+			{filter ? (
+				<Badge color="brand">{filter}</Badge>
+			) : (
+				<span className="text-xs text-tertiary">Sin filtros</span>
+			)}
+		</span>
+		{flats.map(([street, price]) => (
+			<span key={street} className="flex flex-col text-sm">
+				<span className="font-semibold text-primary">{street}</span>
+				<span className="text-tertiary">{price}</span>
+			</span>
+		))}
+		<span className="text-xs font-medium text-secondary">{page}</span>
+	</div>
+);
+const Rent = ({ children }: { children: ReactNode }) => (
+	<Screen className="h-80 justify-between">
+		<p className="text-md font-semibold text-primary">Pisos en alquiler</p>
+		<div className="flex gap-4">{children}</div>
+	</Screen>
+);
+const terrace = {
+	filter: "Terraza",
+	flats: [
+		["Calle Luna", "780 €"],
+		["Plaza del Sol", "850 €"],
+		["Calle Mayor", "910 €"],
+	],
+	page: "Página 3 de 5",
+} as const;
+
+// ── The application for a grant ────────────────────────────────────────────────────────────────────────────────────
+
+const Grant = ({ text, error, action }: { text: string; error: string; action: string }) => (
+	<Screen className="h-80 justify-between">
+		<Textarea
+			label="Por qué pides la beca"
+			value={text}
+			placeholder="Escribe aquí tu respuesta"
+			rows={4}
+			readOnly
+		/>
+		<p className="rounded-md bg-error-primary px-3 py-2 text-sm font-medium text-error-primary">
+			{error}
+		</p>
+		<Button>{action}</Button>
+	</Screen>
+);
+
+// ── The albums of a phone ──────────────────────────────────────────────────────────────────────────────────────────
+
+const albums = [
+	["Boda de Trillian", "212 fotos"],
+	["Cumpleaños de Ford", "48 fotos"],
+] as const;
+/** Just after deleting the album of a trip. */
+const Albums = ({ children }: { children: ReactNode }) => (
+	<Screen className="h-64 justify-between">
+		<div className="flex flex-col gap-4">
+			<p className="text-md font-semibold text-primary">Álbumes</p>
+			{albums.map(([name, count]) => (
+				<div key={name} className="flex items-center gap-3">
+					<FeaturedIcon variant="modern" color="gray" icon={Image01} />
+					<span className="flex flex-col text-sm">
+						<span className="font-semibold text-primary">{name}</span>
+						<span className="text-tertiary">{count}</span>
+					</span>
+				</div>
+			))}
+		</div>
+		<div className="flex h-11 items-center justify-between rounded-lg bg-primary_alt px-3 text-sm shadow-lg ring-1 ring-secondary ring-inset">
+			{children}
+		</div>
 	</Screen>
 );
 
@@ -518,5 +647,48 @@ export const composition = {
 			<Moment when="Antes" seats="2" line />
 			<Moment when="Después" seats="5" notice={full} />
 		</Course>
+	),
+	"tight-for-daily": () => <Arrivals className="gap-2" row="py-2" />,
+	"airy-for-daily": () => <Arrivals className="gap-4 pt-8" row="py-5" />,
+	"back-as-it-was": () => (
+		<Rent>
+			<Flats when="Antes" {...terrace} />
+			<Flats when="Al volver" {...terrace} />
+		</Rent>
+	),
+	"back-to-the-start": () => (
+		<Rent>
+			<Flats when="Antes" {...terrace} />
+			<Flats
+				when="Al volver"
+				flats={[
+					["Calle Arco", "620 €"],
+					["Calle Olmo", "640 €"],
+					["Calle Río", "655 €"],
+				]}
+				page="Página 1 de 24"
+			/>
+		</Rent>
+	),
+	"kept-writing": () => (
+		<Grant
+			text="Quiero estudiar restauración de muebles. Llevo dos años en el taller de mi tía y me falta la parte de química."
+			error="No se ha enviado. Tu texto sigue aquí."
+			action="Enviar otra vez"
+		/>
+	),
+	"lost-writing": () => <Grant text="" error="No se ha enviado. Vuelve a escribirlo." action="Enviar" />,
+	"undo-delete": () => (
+		<Albums>
+			<span className="text-secondary">«Lisboa» borrado</span>
+			<Button hierarchy="link-color" size="sm">
+				Deshacer
+			</Button>
+		</Albums>
+	),
+	"gone-for-good": () => (
+		<Albums>
+			<span className="text-secondary">Elemento borrado</span>
+		</Albums>
 	),
 };
