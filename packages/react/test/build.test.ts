@@ -59,9 +59,9 @@ describe("build de @jotis-me/react", () => {
 		const js = out(join(root, "dist"));
 		expect(js.length).toBeGreaterThan(100);
 		const sets =
-			/(?:from\s*|import\(\s*)["']@jotis-me\/icons\/(logos|flags|payments|files|cursors)(?:\/[^"']*)?["']/;
+			/(?:from\s*|import\(\s*)["']@jotis-me\/assets\/(logos|flags|payments|files|cursors)(?:\/[^"']*)?["']/;
 		for (const p of js) expect(readFileSync(p, "utf8"), relative(root, p)).not.toMatch(sets);
-		// Las fuentes tampoco: las banderas, los pagos, los archivos y los logos llegan por props
+		// Nor do the source files: the flags, the payments, the files and the logos arrive through props
 		for (const src of files) expect(readFileSync(src, "utf8"), relative(root, src)).not.toMatch(sets);
 	});
 });
