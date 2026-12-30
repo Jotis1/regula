@@ -28,10 +28,11 @@ const standards = defineCollection({
 
 // What helps to follow the rules of an area and is not a rule: tables, tokens, code. One optional file per area, with
 // the name of its YAML file; the page shows it after the rules.
-const standardsReference = defineCollection({
-	loader: glob({ pattern: "*.mdx", base: "./src/content/standards-reference" }),
-	schema: z.object({}),
-});
+const reference = (folder: string) =>
+	defineCollection({
+		loader: glob({ pattern: "*.mdx", base: `./src/content/${folder}` }),
+		schema: z.object({}),
+	});
 
 // The same content in English (`src/content/en/`), with the same file names. What is not a text (the name of a component,
 // the level of a rule) is only in the Spanish file.
@@ -59,10 +60,12 @@ const prose = (folder: string) =>
 export const collections = {
 	components,
 	standards,
-	standardsReference,
+	standardsReference: reference("standards-reference"),
 	start: prose("start"),
 	recipes: prose("recipes"),
 	componentsEn,
 	standardsEn,
+	standardsReferenceEn: reference("en/standards-reference"),
+	startEn: prose("en/start"),
 	recipesEn: prose("en/recipes"),
 };
