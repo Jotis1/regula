@@ -1,19 +1,22 @@
 ---
 // The screen a recipe talks about, painted on the server. It shows how it looks and does nothing: `inert` keeps its
 // buttons out of the tab order, and the name of the drawing is on the outside, because what is inert is not read.
+import { langOf } from "../../i18n";
+import { textsOf } from "../../i18n/texts";
 import { SCREENS } from "./screens";
 
 interface Props {
 	slug: string;
 }
-const entry = SCREENS[Astro.props.slug];
-if (!entry)
-	throw new Error(`/recipes/${Astro.props.slug}/ has no screen: add it to components/recipes/screens.tsx`);
-const { label, Screen } = entry;
+const slug = Astro.props.slug as keyof typeof SCREENS;
+const Screen = SCREENS[slug];
+if (!Screen) throw new Error(`/recipes/${slug}/ has no screen: add it to components/recipes/screens.tsx`);
+const lang = langOf(Astro.url.pathname);
+const label = textsOf(lang).recipes.labels[slug];
 ---
 
 <div role="img" aria-label={label} data-recipe-screen data-pagefind-ignore>
 	<div inert class="@container overflow-hidden rounded-2xl bg-primary font-body text-primary ring-1 ring-secondary">
-		<Screen />
+		<Screen lang={lang} />
 	</div>
 </div>

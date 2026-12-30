@@ -4,6 +4,9 @@
 import { Button, PageHeader, Pager } from "@jotis-me/react";
 import { Edit02 } from "@untitledui/icons";
 import PageToc from "../components/PageToc.astro";
+import { hrefIn, langOf } from "../i18n";
+import type { NavHref } from "../i18n/es/nav";
+import { textsOf } from "../i18n/texts";
 import { STANDARD_AREAS } from "../lib/catalog";
 import { PAGE_BODY } from "../lib/layout";
 import Base from "./Base.astro";
@@ -19,28 +22,32 @@ interface Props {
 }
 const { slug, title, description, headings, source } = Astro.props;
 const edit = `https://github.com/Jotis1/regula/edit/main/${source}`;
+const lang = langOf(Astro.url.pathname);
+const { nav, shell, standards } = textsOf(lang);
+const areaLabel = (area: string) => nav.pages[`/standards/${area}/` as NavHref];
 const index = STANDARD_AREAS.findIndex((a) => a.slug === slug);
 const link = (i: number) => {
 	const area = STANDARD_AREAS[i];
-	return area && { label: area.label, href: `/standards/${area.slug}/` };
+	return area && { label: areaLabel(area.slug), href: hrefIn(lang, `/standards/${area.slug}/`) };
 };
-const prev = index > 0 ? link(index - 1) : { label: "Todas las normas", href: "/standards/" };
+const prev =
+	index > 0 ? link(index - 1) : { label: nav.pages["/standards/"], href: hrefIn(lang, "/standards/") };
 const next = link(index + 1);
-const crumbs = [{ label: "Normas", href: "/standards/" }, { label: title }];
+const crumbs = [{ label: standards.title, href: hrefIn(lang, "/standards/") }, { label: title }];
 ---
 
-<Base title={`${title} - Normas`} description={description}>
+<Base title={standards.areaTitle(title)} description={description}>
 	<div class="flex flex-col gap-10">
-		<PageHeader title={title} description={description} breadcrumbs={crumbs} divider={false} />
+		<PageHeader title={title} description={description} breadcrumbs={crumbs} labels={{ breadcrumbs: shell.breadcrumbs }} divider={false} />
 		<div class="flex items-start gap-16">
 			<article class={`${PAGE_BODY} flex flex-col gap-14`}>
 				<slot />
-				<Pager className="not-prose" previous={prev} next={next} />
+				<Pager className="not-prose" previous={prev} next={next} aria-label={shell.pager.label} labels={shell.pager} />
 			</article>
 			<PageToc items={headings}>
 				<div class="mt-4">
 					<Button hierarchy="link-gray" size="sm" iconLeading={Edit02} href={edit}>
-						Proponer un cambio
+						{shell.propose}
 					</Button>
 				</div>
 			</PageToc>

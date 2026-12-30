@@ -2,7 +2,7 @@ import type { ShellTexts } from "../es/shell";
 
 export const shell: ShellTexts = {
 	description: "The design rules, tokens and components of the jotis.me suite.",
-	ogAlt: "Regula: “Search before you build”, next to several components.",
+	ogAlt: 'Regula: "Search before you build", next to several components.',
 	skip: "Skip to content",
 	sections: "Sections",
 	breadcrumbs: "Breadcrumbs",

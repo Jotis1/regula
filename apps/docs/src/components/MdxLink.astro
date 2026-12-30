@@ -1,0 +1,11 @@
+---
+// A link of a text in English. The text has the same address as in Spanish, so that both can be compared.
+import { hrefIn } from "../i18n";
+
+interface Props {
+	href: string;
+}
+const { href, ...rest } = Astro.props;
+---
+
+<a href={hrefIn("en", href)} {...rest}><slot /></a>

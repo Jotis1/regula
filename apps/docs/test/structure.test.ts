@@ -88,9 +88,9 @@ describe("estructura de la web con componentes del paquete", () => {
 		const map = src("components/mdx.ts");
 		expect(map).toMatch(/pre: MdxPre/);
 		expect(map).toMatch(/table: MdxTable/);
-		expect(src("pages/[...lang]/standards/[area].astro")).toContain("components={MDX}");
+		expect(src("pages/[...lang]/standards/[area].astro")).toContain("components={mdxIn(lang)}");
 		for (const file of ["start", "recipes"])
-			expect(src(`pages/[...lang]/${file}/[slug].astro`)).toContain("components={MDX}");
+			expect(src(`pages/[...lang]/${file}/[slug].astro`)).toContain("components={mdxIn(lang)}");
 	});
 
 	it("la navegación lateral es SidebarNav con submenús nativos, sin isla", () => {

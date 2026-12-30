@@ -7,8 +7,10 @@ import { Button, PageHeader, Pager } from "@jotis-me/react";
 import { Edit02 } from "@untitledui/icons";
 import PageToc from "../components/PageToc.astro";
 import RecipeScreen from "../components/recipes/RecipeScreen.astro";
+import { hrefIn, langOf } from "../i18n";
+import { textsOf } from "../i18n/texts";
 import { PAGE_BODY } from "../lib/layout";
-import { recipes } from "../nav";
+import { named, recipes } from "../nav";
 import Base from "./Base.astro";
 
 interface Props {
@@ -22,36 +24,41 @@ interface Props {
 }
 const { slug, title, description, headings, file } = Astro.props;
 const edit = `https://github.com/Jotis1/regula/edit/main/apps/docs/${file}`;
+const lang = langOf(Astro.url.pathname);
+const { nav, shell } = textsOf(lang);
 const toc = headings.filter((h) => h.depth === 2);
 // The guide of long texts and the MCP are parts of Empezar and not steps of the reading path: they go back to the
 // installation and have no next. The recipes follow each other
-const install = { label: "Instalación", href: "/start/install/" };
-const recipe = recipes.items.findIndex((r) => r.href === `/recipes/${slug}/`);
+const install = { label: nav.pages["/start/install/"], href: "/start/install/" };
+const steps = recipes.items.map((r) => named(r, nav));
+const recipe = steps.findIndex((r) => r.href === `/recipes/${slug}/`);
 const pages: Record<string, { prev: typeof install; next?: typeof install }> = {
-	install: { prev: { label: "Qué es Regula", href: "/" }, next: { label: "Normas", href: "/standards/" } },
+	install: {
+		prev: { label: nav.pages["/"], href: "/" },
+		next: { label: nav.sections.standards, href: "/standards/" },
+	},
 	typography: { prev: install },
 	mcp: { prev: install },
 };
-const links =
-	recipe < 0
-		? pages[slug]
-		: { prev: recipes.items[recipe - 1] ?? install, next: recipes.items[recipe + 1] };
+const links = recipe < 0 ? pages[slug] : { prev: steps[recipe - 1] ?? install, next: steps[recipe + 1] };
 if (!links) throw new Error(`${file}: add it to its place in the navigation (src/nav.ts)`);
+const link = (page?: typeof install) => page && { ...page, href: hrefIn(lang, page.href) };
+const crumbs = [{ label: nav.sections.start, href: hrefIn(lang, "/") }, { label: title }];
 ---
 
 <Base title={title} description={description}>
 	<div class="flex flex-col gap-10">
-		<PageHeader title={title} description={description} breadcrumbs={[{ label: "Empezar", href: "/" }, { label: title }]} divider={false} />
+		<PageHeader title={title} description={description} breadcrumbs={crumbs} labels={{ breadcrumbs: shell.breadcrumbs }} divider={false} />
 		{recipe >= 0 && <RecipeScreen slug={slug} />}
 		<div class="flex items-start gap-16">
 			<article class={PAGE_BODY}>
 				<slot />
-				<Pager className="not-prose mt-14" previous={links.prev} next={links.next} />
+				<Pager className="not-prose mt-14" previous={link(links.prev)} next={link(links.next)} aria-label={shell.pager.label} labels={shell.pager} />
 			</article>
 			<PageToc items={toc}>
 				<div class="mt-4">
 					<Button hierarchy="link-gray" size="sm" iconLeading={Edit02} href={edit}>
-						Proponer un cambio
+						{shell.propose}
 					</Button>
 				</div>
 			</PageToc>

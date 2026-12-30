@@ -1,16 +1,19 @@
 ---
 // Index of every standard, grouped by area: ID, title and level, each linking to its anchor in the area page.
-import { getCollection } from "astro:content";
 import { Badge, PageHeader } from "@jotis-me/react";
 import SectionTitle from "../../../components/SectionTitle.astro";
-import { inEveryLang } from "../../../i18n";
+import { hrefIn, inEveryLang, langOf } from "../../../i18n";
+import { textsOf } from "../../../i18n/texts";
 import Base from "../../../layouts/Base.astro";
 import { STANDARD_AREAS } from "../../../lib/catalog";
-import { hrefOf, LEVEL_LABEL } from "../../../lib/standards";
+import { contentOf } from "../../../lib/content";
+import { hrefOf } from "../../../lib/standards";
 
 export const getStaticPaths = () => inEveryLang();
 
-const collection = await getCollection("standards");
+const lang = langOf(Astro.url.pathname);
+const { shell, standards: t } = textsOf(lang);
+const collection = await contentOf("standards", lang);
 const areas = STANDARD_AREAS.flatMap((a) => {
 	const entry = collection.find((c) => c.id === a.slug);
 	return entry ? [{ slug: a.slug, ...entry.data }] : [];
@@ -20,14 +23,15 @@ const levelColor = { must: "brand", should: "warning", may: "gray" } as const;
 ---
 
 <Base
-	title="Normas"
-	description="Las normas de la suite jotis.me, de código y de diseño, con su porqué, sus ejemplos y cómo se comprueban."
+	title={t.title}
+	description={t.description}
 >
 	<div class="flex flex-col gap-10">
 		<PageHeader
-			title="Normas"
-			description={`Cómo se diseña y se construye en la suite jotis.me, para personas y para agentes. ${total} normas, cada una con su porqué, un ejemplo que la cumple, otro que no, y cómo se comprueba.`}
-			breadcrumbs={[{ label: "Normas" }]}
+			title={t.title}
+			description={t.intro(total)}
+			breadcrumbs={[{ label: t.title }]}
+			labels={{ breadcrumbs: shell.breadcrumbs }}
 			divider={false}
 		/>
 		<div class="flex flex-col gap-12">
@@ -41,12 +45,12 @@ const levelColor = { must: "brand", should: "warning", may: "gray" } as const;
 							{area.rules.map((rule) => (
 								<li class="flex items-center justify-between gap-4 py-3">
 									<a
-										href={hrefOf(area.slug, rule.id)}
+										href={hrefIn(lang, hrefOf(area.slug, rule.id))}
 										class="min-w-0 rounded-sm text-md text-secondary hover:text-primary focus-visible:shadow-focus-ring focus-visible:outline-none"
 									>
 										<span class="font-mono text-sm font-semibold text-primary">{rule.id}</span> {rule.title}
 									</a>
-									<Badge color={levelColor[rule.level]} variant="badge">{LEVEL_LABEL[rule.level]}</Badge>
+									<Badge color={levelColor[rule.level]} variant="badge">{t.level[rule.level]}</Badge>
 								</li>
 							))}
 						</ul>
