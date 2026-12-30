@@ -75,8 +75,7 @@ export interface InlineCTAProps {
 	/** Texto alternativo de la imagen cuando es una URL. Sin él, la imagen es decorativa. */
 	imageAlt?: string;
 	/**
-	 * Plantilla del Figma sobre estas mismas props. Sin él, la tarjeta de siempre. `image` y `actions` son la de siempre
-	 * con el diseño adaptable; `email` añade el campo de correo y su botón; `change-plan` la tarjeta de `plan`;
+	 * Qué lleva la tarjeta bajo el texto. Sin él, `image` si hay `image`, y si no, `actions`: los botones. `email` añade el campo de correo y su botón; `change-plan` la tarjeta de `plan`;
 	 * `upgrade-plan` la lista de `features`; `payment-method` la tarjeta de `payment`; `receipt` el archivo de `file`.
 	 * En un contenedor estrecho, los botones ocupan todo el ancho.
 	 */
@@ -104,11 +103,6 @@ export interface InlineCTAProps {
 	className?: string;
 }
 
-/** Tarjeta de invitación dentro de una página para animar a una acción secundaria. Una por pantalla como mucho. */
-export function InlineCTA(props: InlineCTAProps) {
-	return props.type === undefined ? <ClassicInlineCTA {...props} /> : <TypedInlineCTA {...props} />;
-}
-
 /** At the left of the text, and above it where the card is narrow. */
 function CTAImage({ image, imageAlt }: Pick<InlineCTAProps, "image" | "imageAlt">) {
 	return (
@@ -126,48 +120,14 @@ function CTAImage({ image, imageAlt }: Pick<InlineCTAProps, "image" | "imageAlt"
 const CARD =
 	"overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]";
 
-function ClassicInlineCTA({
-	title,
-	description,
-	actions,
-	icon,
-	image,
-	imageAlt,
-	headingLevel = 3,
-	className,
-}: InlineCTAProps) {
-	const Heading = `h${headingLevel}` as "h1";
-	const text = (
-		<div className="flex min-w-0 flex-1 flex-col gap-5 p-6">
-			{icon ? <FeaturedIcon icon={icon} variant="modern" size="lg" color="gray" /> : null}
-			<div className="wrap-anywhere">
-				<Heading className="m-0 text-lg font-semibold text-primary text-balance">{title}</Heading>
-				{description ? (
-					<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
-				) : null}
-			</div>
-			{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
-		</div>
-	);
-	// Only with an image: a container has no width of its own inside a flexible row
-	if (!image) return <div className={cx("flex", CARD, className)}>{text}</div>;
-	return (
-		<div className={cx("@container", CARD, className)}>
-			<div className="flex @max-md:flex-col">
-				<CTAImage image={image} imageAlt={imageAlt} />
-				{text}
-			</div>
-		</div>
-	);
-}
-
 // Los botones van a todo el ancho y en columna (la acción arriba) cuando la tarjeta es estrecha, como el Figma en móvil
 const ACTIONS =
 	"flex flex-wrap items-center gap-3 @max-md:flex-col-reverse @max-md:items-stretch @max-md:[&>*]:w-full";
 const INNER_CARD = "rounded-xl bg-primary p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)]";
 
-function TypedInlineCTA({
-	type,
+/** Tarjeta de invitación dentro de una página para animar a una acción secundaria. Una por pantalla como mucho. */
+export function InlineCTA({
+	type: typeProp,
 	title,
 	description,
 	actions,
@@ -185,6 +145,7 @@ function TypedInlineCTA({
 	headingLevel = 3,
 	className,
 }: InlineCTAProps) {
+	const type = typeProp ?? (image ? "image" : "actions");
 	const Heading = `h${headingLevel}` as "h1";
 	const heading = (
 		<div className="wrap-anywhere">
@@ -312,7 +273,7 @@ function TypedInlineCTA({
 	}
 
 	return (
-		<div className={cx("@container", CARD, className)}>
+		<div className={cx("@container w-full", CARD, className)}>
 			<div className={cx("flex", type === "image" && image ? "@max-md:flex-col" : undefined)}>
 				{type === "image" && image ? <CTAImage image={image} imageAlt={imageAlt} /> : null}
 				<div

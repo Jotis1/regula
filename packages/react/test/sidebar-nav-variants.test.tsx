@@ -38,7 +38,7 @@ const items: SidebarNavItem[] = [
 
 describe("SidebarNav: el de siempre", () => {
 	const base = [
-		{ icon: HomeLine, label: "Inicio", href: "/", active: true },
+		{ icon: HomeLine, label: "Inicio", href: "/", current: true },
 		{ icon: BarChart01, label: "Panel", href: "/panel/", badge: 3 },
 		{ icon: CurrencyEuro, label: "Pecunia" },
 	];
@@ -85,7 +85,7 @@ describe("SidebarNav: submenús desplegables", () => {
 			<SidebarNav
 				items={[
 					{ label: "Cerrado", children: [{ label: "Uno", href: "/uno/" }] },
-					{ label: "Actual", children: [{ label: "Dos", href: "/dos/", active: true }] },
+					{ label: "Actual", children: [{ label: "Dos", href: "/dos/", current: true }] },
 					{ label: "Forzado", defaultOpen: true, children: [{ label: "Tres", href: "/tres/" }] },
 				]}
 			/>,
@@ -138,7 +138,7 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 			items[0],
 			{
 				...items[1],
-				children: [{ ...dashboardChildren[0], active: true }, ...dashboardChildren.slice(1)],
+				children: [{ ...dashboardChildren[0], current: true }, ...dashboardChildren.slice(1)],
 			},
 		] as SidebarNavItem[];
 		render(<SidebarNav type="dual-tier" items={withActive} />);
@@ -199,7 +199,7 @@ describe("SidebarNav: secciones", () => {
 	const sections = [
 		{
 			title: "General",
-			items: [{ icon: HomeLine, label: "Panel", href: "/", active: true }],
+			items: [{ icon: HomeLine, label: "Panel", href: "/", current: true }],
 		},
 		{
 			title: "Equipos",
@@ -457,7 +457,7 @@ describe("SidebarNav: disclosure", () => {
 		{
 			icon: Users01,
 			label: "Equipo",
-			children: [{ label: "Miembros", href: "/equipo/miembros/", active: true }],
+			children: [{ label: "Miembros", href: "/equipo/miembros/", current: true }],
 		},
 		{ icon: Star01, label: "Favoritos", defaultOpen: true, children: [{ label: "Uno", href: "/uno/" }] },
 	];

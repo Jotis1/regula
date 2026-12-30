@@ -135,8 +135,6 @@ export const datos: Record<string, Start> = {
 			},
 			{ label: "Conversación", props: { items: "Una conversación", type: "messages" } },
 		],
-		// The old name of `divider="connector"`
-		tweaks: { connector: { kind: "hidden" } },
 		groups: [{ name: "Propiedades", props: ["items", "type", "divider", "size"] }],
 	},
 	CalendarView: {

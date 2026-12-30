@@ -79,7 +79,7 @@ export const estructuraDePagina: Record<string, Start> = {
 		},
 		groups: [
 			{ name: "Lo esencial", props: ["title", "description", "actions", "size", "divider"] },
-			{ name: "Más contenido", props: ["search", "tabs", "buttonGroup", "menu"] },
+			{ name: "Más contenido", props: ["search", "tabs", "menu"] },
 		],
 		shortcuts: [
 			{ label: "Lista con buscador", props: { search: "Buscador", tabs: "Pestañas" } },
@@ -88,8 +88,7 @@ export const estructuraDePagina: Record<string, Start> = {
 				props: {
 					title: "Gasto por mes",
 					description: "Todas tus cuentas juntas.",
-					actions: "",
-					buttonGroup: "Periodos",
+					actions: "Periodos",
 					menu: "Botón de tres puntos",
 				},
 			},
@@ -108,8 +107,8 @@ export const estructuraDePagina: Record<string, Start> = {
 		],
 		props: { label: "o continúa con" },
 		rules: [
-			{ when: { actions: true }, disable: ["label"], reason: "En el centro van las acciones." },
-			{ when: { actions: true }, disable: ["heading"], reason: "Solo cambia el texto de label." },
+			{ when: { children: true }, disable: ["label"], reason: "En el centro van las acciones." },
+			{ when: { children: true }, disable: ["heading"], reason: "Solo cambia el texto de label." },
 			{ when: { label: null }, disable: ["heading"], reason: "Solo cambia el texto de label." },
 		],
 	},

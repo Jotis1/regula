@@ -272,22 +272,6 @@ export interface TableProps<R = Record<string, unknown>> {
 	className?: string;
 }
 
-/**
- * Tabla de datos en tarjeta con cabecera, columnas y pie opcional. Mínima: nada que no sea dato.
- * Si no cabe a lo ancho, se desplaza dentro de la tarjeta (también con teclado).
- */
-export function Table<R = Record<string, unknown>>(props: TableProps<R>) {
-	const { columns, sort, defaultSort, onSortChange, selection, striped } = props;
-	const typed =
-		!!selection ||
-		!!striped ||
-		sort !== undefined ||
-		defaultSort !== undefined ||
-		!!onSortChange ||
-		columns.some((c) => c.type || c.sortable || c.help || c.narrow || c.wrap);
-	return typed ? <TypedTable {...props} /> : <ClassicTable {...props} />;
-}
-
 function Card({
 	title,
 	count,
@@ -372,86 +356,6 @@ function EmptyRow({ span, children }: { span: number; children: ReactNode }) {
 				<span className="sticky inset-x-6 inline-block">{children}</span>
 			</td>
 		</tr>
-	);
-}
-
-/** La de siempre: su HTML no cambia. */
-function ClassicTable<R>({
-	columns,
-	rows,
-	title,
-	count,
-	description,
-	actions,
-	empty,
-	footer,
-	headingLevel,
-	size = "md",
-	className,
-	"aria-label": label,
-}: TableProps<R>) {
-	const m = useMessages();
-	const id = useId();
-	const titleId = title ? `${id}-title` : undefined;
-	return (
-		<Card
-			title={title}
-			count={count}
-			description={description}
-			actions={actions}
-			titleId={titleId}
-			label={label}
-			headingLevel={headingLevel}
-			className={className}
-			footer={footer}
-		>
-			<table
-				aria-labelledby={titleId}
-				aria-label={titleId ? undefined : label}
-				className="w-full border-collapse"
-			>
-				<thead>
-					<tr>
-						{columns.map((c) => (
-							<th
-								key={c.key}
-								scope="col"
-								className={cx(
-									"h-11 border-y border-secondary bg-secondary px-6 py-3 text-xs font-semibold whitespace-nowrap text-quaternary",
-									c.align === "right" ? "text-right" : "text-left",
-								)}
-							>
-								{c.label}
-							</th>
-						))}
-					</tr>
-				</thead>
-				<tbody>
-					{rows.length ? null : <EmptyRow span={columns.length}>{empty ?? m.table.empty}</EmptyRow>}
-					{rows.map((row, i) => (
-						<tr
-							key={String((row as { id?: unknown }).id ?? i)}
-							className="hover:bg-primary_hover [&:last-child>td]:border-b-0"
-						>
-							{columns.map((c) => (
-								<td
-									key={c.key}
-									className={cx(
-										"border-b border-secondary px-6 text-sm",
-										size === "sm" ? "h-14 py-3" : "h-18 py-4",
-										c.primary ? "font-medium text-primary" : "text-tertiary",
-										c.align === "right" &&
-											"text-right tabular-nums [&>.flex]:justify-end",
-									)}
-								>
-									{c.render ? c.render(row) : (row as Record<string, ReactNode>)[c.key]}
-								</td>
-							))}
-						</tr>
-					))}
-				</tbody>
-			</table>
-		</Card>
 	);
 }
 
@@ -695,7 +599,11 @@ const sortable = (value: unknown) => (value instanceof Date ? value.getTime() : 
 const compare = (a: unknown, b: unknown, text: Intl.Collator) =>
 	typeof a === "number" && typeof b === "number" ? a - b : text.compare(String(a), String(b));
 
-function TypedTable<R>({
+/**
+ * Tabla de datos en tarjeta con cabecera, columnas y pie opcional. Mínima: nada que no sea dato.
+ * Si no cabe a lo ancho, se desplaza dentro de la tarjeta (también con teclado).
+ */
+export function Table<R = Record<string, unknown>>({
 	columns,
 	rows,
 	title,
@@ -780,6 +688,8 @@ function TypedTable<R>({
 		return typeof text === "string" && text ? text : undefined;
 	};
 
+	// Only one can take all the width that is left; several share it by what they hold
+	const wrapped = columns.filter((c) => c.wrap).length;
 	return (
 		<Card
 			title={title}
@@ -947,7 +857,10 @@ function TypedTable<R>({
 											className={cx(
 												"border-b border-secondary text-sm",
 												c.wrap
-													? "w-full min-w-24 wrap-break-word @xl:min-w-48"
+													? cx(
+															"min-w-24 wrap-break-word @xl:min-w-48",
+															wrapped === 1 && "w-full",
+														)
 													: "whitespace-nowrap",
 												side,
 												c.narrow && "@max-xl:hidden",

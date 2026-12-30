@@ -21,7 +21,7 @@ function Panel({ mobile }: { mobile?: boolean }) {
 	return (
 		<div
 			inert
-			className="flex flex-col gap-6 bg-primary p-8 font-body"
+			className="flex flex-col gap-6 bg-primary p-8 pb-20 font-body"
 			style={{ width: mobile ? 375 : 1200 }}
 		>
 			<div className="flex items-center justify-between">

@@ -272,44 +272,44 @@ describe("Input type=file", () => {
 	});
 });
 
-describe("Textarea con etiquetas", () => {
-	it("tags pinta las etiquetas y una caja de varias líneas, y Enter o coma crean otra", async () => {
-		const onTagsChange = vi.fn();
-		render(<Textarea label="Etiquetas" defaultTags={["Diseño"]} onTagsChange={onTagsChange} />);
+describe("TagInput multiline", () => {
+	it("pinta las etiquetas y una caja de varias líneas, y Enter o coma crean otra", async () => {
+		const onChange = vi.fn();
+		render(<TagInput multiline label="Etiquetas" defaultValue={["Diseño"]} onChange={onChange} />);
 		expect(screen.getByText("Diseño")).toBeTruthy();
 		const input = screen.getByRole("textbox", { name: "Etiquetas" }) as HTMLInputElement;
 		expect((input.parentElement as HTMLElement).className).toContain("min-h-[104px]");
 		await userEvent.type(input, "Marketing{Enter}Ventas,");
-		expect(onTagsChange).toHaveBeenLastCalledWith(["Diseño", "Marketing", "Ventas"]);
+		expect(onChange).toHaveBeenLastCalledWith(["Diseño", "Marketing", "Ventas"]);
 		expect(screen.getByText("Ventas")).toBeTruthy();
 	});
 
 	it("no admite repetidas ni vacías, y Retroceso quita la última", async () => {
-		const onTagsChange = vi.fn();
-		render(<Textarea label="Etiquetas" defaultTags={["a"]} onTagsChange={onTagsChange} />);
+		const onChange = vi.fn();
+		render(<TagInput multiline label="Etiquetas" defaultValue={["a"]} onChange={onChange} />);
 		const input = screen.getByRole("textbox", { name: "Etiquetas" });
 		await userEvent.type(input, "a{Enter}  {Enter}");
-		expect(onTagsChange).not.toHaveBeenCalled();
+		expect(onChange).not.toHaveBeenCalled();
 		await userEvent.type(input, "{Backspace}");
-		expect(onTagsChange).toHaveBeenLastCalledWith([]);
+		expect(onChange).toHaveBeenLastCalledWith([]);
 	});
 
 	it("la X de una etiqueta la quita, con nombre, y devuelve el foco al campo", async () => {
-		render(<Textarea label="Etiquetas" defaultTags={["Diseño", "Ventas"]} />);
+		render(<TagInput multiline label="Etiquetas" defaultValue={["Diseño", "Ventas"]} />);
 		await userEvent.click(screen.getByRole("button", { name: "Quitar Diseño" }));
 		expect(screen.queryByText("Diseño")).toBeNull();
 		expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Etiquetas" }));
 	});
 
 	it("controlado: manda la lista del padre", async () => {
-		render(<Textarea label="Etiquetas" tags={["a"]} />);
+		render(<TagInput multiline label="Etiquetas" value={["a"]} />);
 		await userEvent.type(screen.getByRole("textbox", { name: "Etiquetas" }), "b{Enter}");
 		expect(screen.queryByText("b")).toBeNull();
 	});
 
-	it("tagPlacement outside pone las etiquetas debajo del campo", () => {
+	it("placement outside pone las etiquetas debajo del campo", () => {
 		const { container } = render(
-			<Textarea label="Etiquetas" defaultTags={["Diseño"]} tagPlacement="outside" />,
+			<TagInput multiline label="Etiquetas" defaultValue={["Diseño"]} placement="outside" />,
 		);
 		const field = screen.getByRole("textbox", { name: "Etiquetas" }).parentElement as HTMLElement;
 		const list = container.querySelector("ul") as HTMLElement;
@@ -318,7 +318,7 @@ describe("Textarea con etiquetas", () => {
 	});
 
 	it("un clic en la caja enfoca el campo", async () => {
-		render(<Textarea label="Etiquetas" defaultTags={["Diseño"]} />);
+		render(<TagInput multiline label="Etiquetas" defaultValue={["Diseño"]} />);
 		const input = screen.getByRole("textbox", { name: "Etiquetas" });
 		await userEvent.click(input.parentElement as HTMLElement);
 		expect(document.activeElement).toBe(input);
@@ -326,7 +326,14 @@ describe("Textarea con etiquetas", () => {
 
 	it("placeholder, name, pista y error pasan al campo de etiquetas", () => {
 		const { container } = render(
-			<Textarea label="Etiquetas" defaultTags={["a", "b"]} placeholder="Añade" name="t" hint="Pista" />,
+			<TagInput
+				multiline
+				label="Etiquetas"
+				defaultValue={["a", "b"]}
+				placeholder="Añade"
+				name="t"
+				hint="Pista"
+			/>,
 		);
 		expect((screen.getByRole("textbox", { name: "Etiquetas" }) as HTMLInputElement).placeholder).toBe(
 			"Añade",
@@ -337,17 +344,12 @@ describe("Textarea con etiquetas", () => {
 		expect(screen.getByText("Pista")).toBeTruthy();
 	});
 
-	it("con defaultTags vacío ya es de etiquetas", () => {
-		render(<Textarea label="Etiquetas" defaultTags={[]} />);
-		expect(document.querySelector("textarea")).toBeNull();
-	});
-
 	it("es accesible en claro y en oscuro", async () => {
 		await expectAccessibleInThemes(
-			<Textarea label="Etiquetas" defaultTags={["Diseño", "Ventas"]} hint="Pista" />,
+			<TagInput multiline label="Etiquetas" defaultValue={["Diseño", "Ventas"]} hint="Pista" />,
 		);
 		await expectAccessibleInThemes(
-			<Textarea label="Etiquetas" defaultTags={["a"]} tagPlacement="outside" error="Mal" />,
+			<TagInput multiline label="Etiquetas" defaultValue={["a"]} placement="outside" error="Mal" />,
 		);
 	});
 });

@@ -21,7 +21,10 @@ describe("Markdown con componentes del paquete", () => {
 			},
 		});
 		const cells = (tag: string) =>
-			[...html.matchAll(new RegExp(`<${tag}\\s[^>]*>(.*?)</${tag}>`, "gs"))].map((m) => m[1]);
+			[...html.matchAll(new RegExp(`<${tag}\\s[^>]*>(.*?)</${tag}>`, "gs"))].map((m) =>
+				// Without the box that the table puts around a header
+				m[1]?.replace(/^<span class="[^"]*">(.*)<\/span>$/s, "$1"),
+			);
 		expect(cells("th")).toEqual(["<span>App</span>", "<span>Tono</span>"]);
 		expect(cells("td")).toEqual(["<span>Regula</span>", "<span><code>fuchsia</code></span>"]);
 	});

@@ -456,7 +456,6 @@ export const navegacion: Record<string, Start> = {
 			{ name: "Piezas de cada tipo", props: ["dates", "extra", "fields", "conditions"] },
 		],
 		rules: [
-			{ when: { type: true }, disable: ["search"], reason: "Cada tipo ya dice si lleva buscador." },
 			{
 				when: { type: ["simple", "date", "dropdowns", "dropdowns-date", "advanced"] },
 				disable: ["segments", "defaultSegment"],
@@ -464,11 +463,11 @@ export const navegacion: Record<string, Start> = {
 			},
 			{
 				when: { type: ["tabs-date", "dropdowns", "dropdowns-date", "advanced"] },
-				disable: ["searchPlaceholder"],
+				disable: ["search", "searchPlaceholder"],
 				reason: "Este tipo no lleva buscador.",
 			},
 			{
-				when: { type: null, search: null },
+				when: { search: null },
 				disable: ["searchPlaceholder"],
 				reason: "Es el texto del buscador.",
 			},
@@ -484,10 +483,10 @@ export const navegacion: Record<string, Start> = {
 			})),
 			{
 				when: {
-					type: ["simple", "tabs-search", "tabs-date", "dropdowns", "dropdowns-date", "advanced"],
+					type: ["simple", "tabs-date", "dropdowns", "dropdowns-date", "advanced"],
 				},
 				disable: ["extra"],
-				reason: "Solo sin tipo o con «date».",
+				reason: "Solo en «tabs-search» y «date».",
 			},
 			...[null, ["simple", "tabs-search", "tabs-date", "date", "advanced"]].map((type) => ({
 				when: { type },

@@ -287,7 +287,7 @@ export function ScaledPreviewExample() {
 			<ScaledPreview
 				width={560}
 				scale={0.6}
-				box={[336, 100]}
+				box={[336, 91]}
 				className="rounded-lg border border-secondary"
 			>
 				<InlineCTA

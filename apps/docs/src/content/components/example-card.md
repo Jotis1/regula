@@ -13,4 +13,4 @@ interactive: false
 
 **Accesibilidad.** Es una `<figure>` con su `<figcaption>`. El veredicto es una palabra con su icono, nunca solo el color. El espécimen es interactivo: si es solo una muestra, ponle `inert` (y `aria-hidden`) para que no entre en el orden de tabulación.
 
-**Detalles.** Se pinta en el servidor, sin JavaScript. Los textos de los veredictos son los de `defaultStrings` y no se cambian por props: el veredicto es parte del idioma del sistema.
+**Detalles.** Se pinta en el servidor, sin JavaScript. Los textos de los veredictos son los de `es` y no se cambian por props: el veredicto es parte del idioma del sistema.

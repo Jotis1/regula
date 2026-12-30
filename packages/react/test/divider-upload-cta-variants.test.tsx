@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { Bank, Plus, Zap } from "@untitledui/icons";
+import { Plus, Zap } from "@untitledui/icons";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -15,7 +15,7 @@ import {
 } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-const BEFORE: { divider: string; upload: string; cta: string } = JSON.parse(
+const BEFORE: { divider: string; upload: string } = JSON.parse(
 	readFileSync(join(import.meta.dirname, "fixtures/divider-upload-cta-before.json"), "utf8"),
 );
 
@@ -26,7 +26,7 @@ const files = [
 ];
 
 describe("los de siempre", () => {
-	it("sin las props nuevas el HTML de ContentDivider, FileUpload e InlineCTA es el de antes", () => {
+	it("sin las props nuevas el HTML de ContentDivider y FileUpload es el de antes", () => {
 		expect(
 			renderToStaticMarkup(
 				<>
@@ -43,50 +43,30 @@ describe("los de siempre", () => {
 				<FileUpload accept=".pdf" hint="PDF (máx. 10 MB)" files={files} id="subida" />,
 			),
 		).toMatchBefore(BEFORE.upload);
-		expect(
-			renderToStaticMarkup(
-				<>
-					<InlineCTA
-						title="Conecta tu banco"
-						description="Importa movimientos"
-						actions={<button type="button">Conectar</button>}
-						icon={Bank}
-					/>
-					<InlineCTA title="Novedades" image="/foto.jpg" imageAlt="Foto" />
-				</>,
-			),
-		).toMatchBefore(BEFORE.cta);
 	});
 });
 
-describe("ContentDivider: actions", () => {
+describe("ContentDivider: con botones", () => {
 	it("pinta el botón, el botón solo icono o el grupo en el centro, entre dos líneas", () => {
 		const { container } = render(
 			<>
-				<ContentDivider
-					actions={
-						<Button hierarchy="secondary" size="sm">
-							Añadir
-						</Button>
-					}
-				/>
-				<ContentDivider
-					actions={
-						<Button hierarchy="secondary" size="sm" iconOnly={Plus} label="Añadir elemento" />
-					}
-				/>
-				<ContentDivider
-					variant="fill"
-					actions={
-						<ButtonGroup
-							aria-label="Filtro"
-							items={[
-								{ value: "todo", label: "Ver todo" },
-								{ value: "activos", label: "Activos" },
-							]}
-						/>
-					}
-				/>
+				<ContentDivider>
+					<Button hierarchy="secondary" size="sm">
+						Añadir
+					</Button>
+				</ContentDivider>
+				<ContentDivider>
+					<Button hierarchy="secondary" size="sm" iconOnly={Plus} label="Añadir elemento" />
+				</ContentDivider>
+				<ContentDivider variant="fill">
+					<ButtonGroup
+						aria-label="Filtro"
+						items={[
+							{ value: "todo", label: "Ver todo" },
+							{ value: "activos", label: "Activos" },
+						]}
+					/>
+				</ContentDivider>
 			</>,
 		);
 		expect(screen.getByRole("button", { name: "Añadir" })).toBeTruthy();
@@ -96,12 +76,6 @@ describe("ContentDivider: actions", () => {
 		const rows = container.children;
 		for (const row of rows) expect(row.querySelectorAll(':scope > [aria-hidden="true"]')).toHaveLength(2);
 		expect(screen.queryByRole("separator")).toBeNull();
-	});
-
-	it("actions gana a children", () => {
-		render(<ContentDivider actions={<span>Acción</span>}>Hijo</ContentDivider>);
-		expect(screen.getByText("Acción")).toBeTruthy();
-		expect(screen.queryByText("Hijo")).toBeNull();
 	});
 });
 

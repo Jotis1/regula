@@ -8,25 +8,12 @@ import { describe, expect, it, vi } from "vitest";
 import { Message, MessageInput, type MessageType } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-const BEFORE: { message: string; input: string } = JSON.parse(
+const BEFORE: { input: string } = JSON.parse(
 	readFileSync(join(import.meta.dirname, "fixtures/message-before.json"), "utf8"),
 );
 
-describe("Message y MessageInput: los de siempre", () => {
+describe("MessageInput: el de siempre", () => {
 	it("sin las props nuevas el HTML es el de antes", () => {
-		expect(
-			renderToStaticMarkup(
-				<>
-					<Message author="Emptor" time="10:24" online>
-						Hola
-					</Message>
-					<Message sent time="10:25" footer={<span>Visto</span>}>
-						Vale
-					</Message>
-					<Message author="Emptor" typing />
-				</>,
-			),
-		).toMatchBefore(BEFORE.message);
 		expect(renderToStaticMarkup(<MessageInput onAttach={() => {}} />)).toMatchBefore(BEFORE.input);
 	});
 });

@@ -31,7 +31,7 @@ export interface NavRow extends Omit<SidebarNavItem, "children"> {
 }
 /** Where the current page is in an item: itself, the position of the child that has it, or nowhere. */
 export const activeAt = (item: NavRow): "self" | number | undefined => {
-	if (item.active) return "self";
+	if (item.current) return "self";
 	const at = item.children?.findIndex((child) => activeAt(child) !== undefined) ?? -1;
 	return at < 0 ? undefined : at;
 };
@@ -110,14 +110,14 @@ export function Row({ item, slim }: { item: Leaf; slim?: boolean }) {
 		<Link
 			href={item.href}
 			target={item.target}
-			aria-current={item.active ? "page" : undefined}
+			aria-current={item.current ? "page" : undefined}
 			className={cx(ITEM, LINK, slim && SLIM_ITEM)}
 		>
 			{content}
 		</Link>
 	) : (
 		<span
-			aria-current={item.active ? "page" : undefined}
+			aria-current={item.current ? "page" : undefined}
 			className={cx(ITEM, CURRENT, slim && SLIM_ITEM)}
 		>
 			{content}

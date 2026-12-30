@@ -469,8 +469,8 @@ const PREGUNTAS = [
 export function AccordionExample() {
 	return (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-12">
-			<Accordion items={PREGUNTAS} defaultExpanded={["prueba"]} />
-			<Accordion items={PREGUNTAS} iconPosition="left" divider single defaultExpanded={["cambiar"]} />
+			<Accordion items={PREGUNTAS} defaultOpen={["prueba"]} />
+			<Accordion items={PREGUNTAS} iconPosition="left" divider single defaultOpen={["cambiar"]} />
 		</div>
 	);
 }

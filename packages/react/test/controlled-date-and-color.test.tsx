@@ -192,10 +192,10 @@ describe("ColorPickerDropdown in a form", () => {
 	});
 
 	it("the open panel follows value", () => {
-		const { rerender } = render(<ColorPickerDropdown isOpen value="#f00" />);
+		const { rerender } = render(<ColorPickerDropdown open value="#f00" />);
 		const hex = () => screen.getByRole<HTMLInputElement>("textbox", { name: "Hex" }).value;
 		expect(hex()).toBe("FF0000");
-		rerender(<ColorPickerDropdown isOpen value="#0f0" />);
+		rerender(<ColorPickerDropdown open value="#0f0" />);
 		expect(hex()).toBe("00FF00");
 	});
 });

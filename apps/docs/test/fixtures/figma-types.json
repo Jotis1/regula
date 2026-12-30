@@ -1287,7 +1287,7 @@
 		{
 			"label": "Con divisores",
 			"props": {
-				"dividers": true,
+				"divider": true,
 				"footerStart": "Ayuda"
 			}
 		}
@@ -1398,20 +1398,6 @@
 	],
 	"Textarea": [
 		{
-			"label": "Con etiquetas dentro",
-			"props": {
-				"defaultTags": ["diseño", "código"],
-				"tagPlacement": "inside"
-			}
-		},
-		{
-			"label": "Con etiquetas fuera",
-			"props": {
-				"defaultTags": ["diseño", "código"],
-				"tagPlacement": "outside"
-			}
-		},
-		{
 			"label": "Pequeño",
 			"props": {
 				"size": "sm"
@@ -1445,12 +1431,6 @@
 			"label": "Con búsqueda",
 			"props": {
 				"searchable": true
-			}
-		},
-		{
-			"label": "Con etiquetas",
-			"props": {
-				"type": "tags"
 			}
 		}
 	],
@@ -1779,8 +1759,7 @@
 		{
 			"label": "Escribiendo",
 			"props": {
-				"type": "typing",
-				"typing": true
+				"type": "typing"
 			}
 		},
 		{
@@ -2229,7 +2208,7 @@
 		{
 			"label": "Con divisor",
 			"props": {
-				"divider": "divider"
+				"divider": "line"
 			}
 		},
 		{

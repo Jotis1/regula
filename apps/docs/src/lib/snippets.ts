@@ -260,7 +260,7 @@ const usage: Record<string, string> = {
 	}
 	search
 	items={[
-		{ icon: HomeLine, label: "Inicio", href: "/", active: true },
+		{ icon: HomeLine, label: "Inicio", href: "/", current: true },
 		{
 			icon: BarChart01,
 			label: "Panel",
@@ -526,7 +526,7 @@ const usage: Record<string, string> = {
 	value={<AnimatedNumber value={1284} format={{ style: "currency", currency: "EUR" }} />}
 />`,
 	ActivityFeed: `<ActivityFeed
-	connector
+	divider="connector"
 	items={[
 		{
 			author: "Arthur Dent",

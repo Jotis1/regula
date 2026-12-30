@@ -108,11 +108,17 @@ export function TextareaExample() {
 				placeholder="Escribe una nota…"
 				hint="Máximo 280 caracteres."
 			/>
-			<Textarea label="Etiquetas" defaultTags={["Diseño", "Marketing"]} hint="Dentro del campo." />
-			<Textarea
+			<TagInput
+				multiline
+				label="Etiquetas"
+				defaultValue={["Diseño", "Marketing"]}
+				hint="Dentro del campo."
+			/>
+			<TagInput
+				multiline
 				label="Etiquetas fuera"
-				defaultTags={["Diseño", "Marketing"]}
-				tagPlacement="outside"
+				defaultValue={["Diseño", "Marketing"]}
+				placement="outside"
 				hint="Debajo del campo."
 			/>
 		</div>
@@ -170,8 +176,8 @@ export function SelectExample() {
 				hint="Escribe para filtrar la lista."
 				options={["Madrid", "Valencia", "Sevilla", "Barcelona", "Bilbao"]}
 			/>
-			<Select
-				type="tags"
+			<MultiSelect
+				display="tags"
 				label="Equipo"
 				defaultValue={["arthur", "ford", "trillian"]}
 				options={MEMBERS}

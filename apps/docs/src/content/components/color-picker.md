@@ -8,7 +8,7 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Visual.** Panel `radius-2xl` con `shadow-xl`; mandos blancos de 20px. Funciona con ratón, táctil y flechas del teclado.
 
-**Tipos.** Los doce del Figma (`Color picker`, `12423:52680`). Sin `type`, el de siempre.
+**Tipos.** Los doce del Figma (`Color picker`, `12423:52680`). Sin `type`, el panel de color sólido, sin pestañas ni opacidad: para una app que solo guarda el hex.
 - `solid`, `gradient` e `image`: el panel con las pestañas Sólido, Degradado e Imagen, abierto en esa. `tabs` dice cuáles salen: `tabs={["solid", "gradient"]}` quita la imagen, y con una sola, como `tabs={["solid"]}`, no hay fila de pestañas. Sólido: área, cuentagotas (solo en los navegadores que lo tienen), tono, opacidad, modelo de color y guardados.
 - `swatch`, `saved-sm`, `saved-md`, `brand` y `gray`: muestras. `brand` y `gray` traen los 600 de Tailwind si no pasas `swatches`, con `source`, `docsHref` y `onReset` en la cabecera y el pie. «Restablecer» vuelve al color inicial y llama a `onReset`.
 - `minimal`, `hue-slider` y `transparency-slider`: barras de tono y opacidad.
@@ -20,7 +20,7 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Degradado.** Vista previa, forma lineal o radial, invertir, barra de paradas y una fila por parada (posición, color, opacidad y quitar). Cada mando es un `slider` «Parada N»: las flechas lo mueven de 1 en 1 (con Mayúsculas, de 10 en 10), Inicio y Fin a los extremos, y Suprimir lo quita; siempre quedan dos. «Añadir» pone una parada entre la elegida y la siguiente y le pasa el foco. `onGradientChange(paradas, forma)` recibe la lista ordenada por posición y la forma, `linear` o `radial`; `defaultGradientKind` pone la inicial.
 
-**Imagen.** Zona para soltar con el botón «Haz clic para subir» (un `input type="file"` de imágenes; un archivo de otro tipo se rechaza con un mensaje), relleno (rellenar, ajustar, recortar, mosaico) y siete ajustes de -100 a 100. La vista previa aplica exposición, contraste, saturación, temperatura y matiz con filtros CSS; luces y sombras solo se avisan en `onImageAdjust(ajustes, relleno)`. «Quitar la imagen» llama a `onImageChange(null)`.
+**Imagen.** Zona para soltar con el botón «Haz clic para subir» (un `input type="file"` de imágenes; un archivo de otro tipo se rechaza con un mensaje), relleno (rellenar, ajustar, recortar, mosaico) y cinco ajustes de -100 a 100: exposición, contraste, saturación, temperatura y matiz. La vista previa los aplica con filtros CSS y `onImageAdjust(ajustes, relleno)` avisa de cada cambio. «Quitar la imagen» llama a `onImageChange(null)`.
 
 **Pestañas.** Cambiar de pestaña no pierde nada: la imagen, sus ajustes, el relleno y el degradado siguen ahí al volver.
 

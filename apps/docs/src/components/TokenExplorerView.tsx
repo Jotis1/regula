@@ -42,6 +42,7 @@ const COLUMNS: TableColumn<Row>[] = [
 	{
 		key: "usage",
 		label: "Cuándo se usa",
+		wrap: true,
 		render: (t) => (
 			<>
 				{t.usage}

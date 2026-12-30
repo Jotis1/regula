@@ -204,7 +204,7 @@ export function ActivityFeedExample() {
 				]}
 			/>
 			<ActivityFeed
-				connector
+				divider="connector"
 				items={[
 					{
 						author: "Arthur Dent",
@@ -251,7 +251,7 @@ export function ActivityFeedExample() {
 			/>
 			<ActivityFeed
 				type="messages"
-				divider="divider"
+				divider="line"
 				items={[
 					{
 						author: "Trillian",

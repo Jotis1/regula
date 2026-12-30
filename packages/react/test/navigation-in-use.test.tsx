@@ -104,13 +104,13 @@ describe("Dropdown", () => {
 });
 
 const PROJECTS = (active?: string): SidebarNavItem[] => [
-	{ label: "Inicio", href: "/", active: active === "Inicio" },
+	{ label: "Inicio", href: "/", current: active === "Inicio" },
 	{
 		label: "Proyectos",
 		children: ["Iter", "Scaena"].map((label) => ({
 			label,
 			href: `/${label}/`,
-			active: active === label,
+			current: active === label,
 		})),
 	},
 	{ label: "Equipo", children: [{ label: "Personas", href: "/personas/" }] },

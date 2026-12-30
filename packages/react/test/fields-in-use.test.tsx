@@ -12,7 +12,6 @@ import {
 	RegulaMessages,
 	Select,
 	TagInput,
-	Textarea,
 	VerificationCodeInput,
 } from "../src/index.js";
 
@@ -25,9 +24,15 @@ it("emptying the form gives every field back its first value", async () => {
 	inForm(
 		<>
 			<MultiSelect label="Equipo" name="m" options={["Ford", "Zaphod"]} defaultValue={["Ford"]} />
-			<Select type="tags" label="Planeta" name="p" options={["Tierra"]} defaultValue={["Tierra"]} />
+			<MultiSelect
+				display="tags"
+				label="Planeta"
+				name="p"
+				options={["Tierra"]}
+				defaultValue={["Tierra"]}
+			/>
 			<TagInput label="Temas" name="t" defaultValue={["uno"]} />
-			<Textarea label="Notas" name="n" defaultTags={["dos"]} />
+			<TagInput multiline label="Notas" name="n" defaultValue={["dos"]} />
 			<VerificationCodeInput label="Código" name="c" digits={4} defaultValue="12" />
 			<Input label="Tarjeta" type="card" name="k" defaultValue="4111" />
 			<Select label="Turno" name="s" options={["Comida", "Cena"]} defaultValue="Cena" />

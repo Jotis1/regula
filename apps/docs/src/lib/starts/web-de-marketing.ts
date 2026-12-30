@@ -226,7 +226,7 @@ export const webDeMarketing: Record<string, Start> = {
 		],
 	},
 	Accordion: {
-		props: { items: "Precios", defaultExpanded: ["a"] },
+		props: { items: "Precios", defaultOpen: ["a"] },
 	},
 	TeamMemberCard: {
 		wide: 640,

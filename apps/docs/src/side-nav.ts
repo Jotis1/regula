@@ -145,7 +145,7 @@ export function sidebarTree(current: string): SidebarTree {
 			label: item.label,
 			href: item.href,
 			icon: PAGE_ICONS[item.href],
-			active: item.href === pageOf(current),
+			current: item.href === pageOf(current),
 		};
 	};
 	const parent = (group: NavGroup): SidebarNavItem => ({

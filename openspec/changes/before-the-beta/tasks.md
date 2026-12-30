@@ -37,17 +37,17 @@
 
 ## 3. Recortes en los componentes (PR 3)
 
-- [ ] 3.0 Comparar con su lámina del Figma los siete componentes que faltan, sin contar lo que ya se cambió a propósito (D2)
-- [ ] 3.1 Una versión de `Message`, `SectionHeader` y `PageHeader`, probadas dentro de una fila
-- [ ] 3.2 Una versión de `MetricCard` e `InlineCTA`
-- [ ] 3.3 Una versión de `Table`, con `wrap` en las tablas de texto de la web y los ejemplos
-- [ ] 3.4 Una versión de `FilterBar`
-- [ ] 3.5 Una versión de `ColorPicker`
-- [ ] 3.6 Salen las props de D4, con sus fichas, ejemplos y tests
-- [ ] 3.7 Nombres de D3, con sus fichas, ejemplos y tests
-- [ ] 3.8 Borrar las muestras `*-before.json` de estos ocho, si su aspecto por defecto tiene captura
-- [ ] 3.9 Hoja de antes y después, en claro y oscuro, aprobada por Jotis
-- [ ] 3.10 Changeset con cada cambio y qué poner en su lugar
+- [x] 3.0 Comparar con su lámina del Figma los siete componentes que faltan, sin contar lo que ya se cambió a propósito (D2)
+- [x] 3.1 Una versión de `Message`, `SectionHeader` y `PageHeader`, probadas dentro de una fila
+- [x] 3.2 Una versión de `MetricCard` e `InlineCTA`
+- [x] 3.3 Una versión de `Table`, con `wrap` en las tablas de texto de la web y los ejemplos
+- [x] 3.4 Una versión de `FilterBar`
+- [x] 3.5 Una versión de `ColorPicker`
+- [x] 3.6 Salen las props de D4, con sus fichas, ejemplos y tests
+- [x] 3.7 Nombres de D3, con sus fichas, ejemplos y tests
+- [x] 3.8 Borrar las muestras `*-before.json` de estos ocho, si su aspecto por defecto tiene captura
+- [x] 3.9 Hoja de antes y después, en claro y oscuro, aprobada por Jotis
+- [x] 3.10 Changeset con cada cambio y qué poner en su lugar
 
 ## 4. Lo que sobra (PR 4)
 

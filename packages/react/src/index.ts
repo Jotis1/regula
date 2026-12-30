@@ -402,8 +402,6 @@ export {
 	Select,
 	type SelectOption,
 	type SelectProps,
-	type SingleSelectProps,
-	type TagsSelectProps,
 } from "./components/Select.js";
 export {
 	SidebarCards,
@@ -605,4 +603,4 @@ export type {
 	StreamMotion,
 	StreamTime,
 } from "./internal/stream.js";
-export { defaultStrings, es, type Messages, type MessagesOverride, type Strings } from "./messages/es.js";
+export { es, type Messages, type MessagesOverride } from "./messages/es.js";

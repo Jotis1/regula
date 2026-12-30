@@ -53,19 +53,17 @@ export interface ActivityItem {
 	online?: boolean;
 }
 
-export type ActivityDivider = "line" | "divider" | "connector" | "none";
+export type ActivityDivider = "line" | "connector" | "none";
 
 export interface ActivityFeedProps {
 	/** The events, newest first. */
 	items: ActivityItem[];
 	/**
-	 * Cómo se separan los elementos: `line` y `divider` con una línea entre ellos, `connector` con una línea
+	 * Cómo se separan los elementos: `line` con una línea entre ellos, `connector` con una línea
 	 * vertical entre avatares (historial de un elemento) y `none` sin nada.
 	 * @default "line"
 	 */
 	divider?: ActivityDivider;
-	/** Alias de `divider="connector"`, de antes de que existiera `divider`. */
-	connector?: boolean;
 	/**
 	 * `notifications`: quién hizo qué. `messages`: el texto va en una burbuja bajo el autor y su usuario.
 	 * @default "notifications"
@@ -107,15 +105,13 @@ function Supporting({ item }: { item: ActivitySupporting }) {
 /** Lista cronológica de lo que ha pasado: quién hizo qué y cuándo. */
 export function ActivityFeed({
 	items,
-	divider,
-	connector,
+	divider = "line",
 	type = "notifications",
 	size = "md",
 	labels,
 	className,
 }: ActivityFeedProps) {
-	const mode: ActivityDivider = divider ?? (connector ? "connector" : "line");
-	const joined = mode === "connector";
+	const joined = divider === "connector";
 	const messages = type === "messages";
 	return (
 		<ol
@@ -123,7 +119,7 @@ export function ActivityFeed({
 				"m-0 flex max-w-[420px] list-none flex-col p-0 font-body",
 				joined
 					? "gap-0"
-					: mode === "none"
+					: divider === "none"
 						? "gap-4"
 						: "gap-4 [&>li+li]:border-t [&>li+li]:border-secondary [&>li+li]:pt-4",
 				className,

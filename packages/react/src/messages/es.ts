@@ -84,7 +84,6 @@ export const es = {
 	send: "Enviar",
 	message: "Mensaje",
 	writeMessage: "Escribe un mensaje",
-	savedColors: "Colores guardados",
 	hex: "Hex",
 	hue: "Tono",
 	formatting: "Formato",
@@ -521,8 +520,6 @@ export const es = {
 			saturation: "Saturación",
 			temperature: "Temperatura",
 			tint: "Matiz",
-			highlights: "Luces",
-			shadows: "Sombras",
 		},
 		brand: "Marca",
 		gray: "Grises",
@@ -547,8 +544,3 @@ export type MessagesOverride = {
 		? Messages[K]
 		: Partial<Messages[K]>;
 };
-
-/** @deprecated Usa `es`. */
-export const defaultStrings = es;
-/** @deprecated Usa `Messages`. */
-export type Strings = Messages;

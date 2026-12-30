@@ -163,19 +163,19 @@ describe("Modal", () => {
 		).toContain("flex-row");
 	});
 
-	it("sin align, media, footerStart ni dividers el HTML es el de siempre", async () => {
+	it("sin align, media, footerStart ni divider el HTML es el de siempre", async () => {
 		const { renderToStaticMarkup } = await import("react-dom/server");
 		const html = (extra: object) =>
 			renderToStaticMarkup(
 				<Modal contained icon={Trash01} title="¿Eliminar?" actions={actions} {...extra} />,
 			);
-		expect(html({ align: undefined, media: undefined, footerStart: undefined, dividers: false })).toBe(
+		expect(html({ align: undefined, media: undefined, footerStart: undefined, divider: false })).toBe(
 			html({}),
 		);
 		expect(html({})).toContain('class="shrink-0 px-6 pt-8 pb-6"');
 	});
 
-	it("align centra la cabecera; media va encima; footerStart a la izquierda del pie; dividers raya cabecera y pie", () => {
+	it("align centra la cabecera; media va encima; footerStart a la izquierda del pie; divider raya cabecera y pie", () => {
 		const { rerender } = render(
 			<Modal
 				contained
@@ -183,7 +183,7 @@ describe("Modal", () => {
 				media={<img alt="Portada" src="data:," />}
 				title="Informe publicado"
 				footerStart={<Button hierarchy="link-gray">Ayuda</Button>}
-				dividers
+				divider
 				actions={actions}
 			>
 				<Input label="Enlace" />
@@ -204,7 +204,7 @@ describe("Modal", () => {
 		expect(foot.firstElementChild?.textContent).toBe("Ayuda");
 		expect(dialog).toBeTruthy();
 		// Sin contenido, una sola raya: la de la cabecera
-		rerender(<Modal contained dividers title="Hecho" actions={actions} />);
+		rerender(<Modal contained divider title="Hecho" actions={actions} />);
 		const foot2 = screen.getByRole("button", { name: "Eliminar" }).parentElement
 			?.parentElement as HTMLElement;
 		expect(foot2.className).not.toContain("inset_0_1px_0");

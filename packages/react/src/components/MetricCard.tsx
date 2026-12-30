@@ -24,7 +24,7 @@ export type MetricCardTrend = "up" | "down" | "flat";
 export interface MetricCardProps {
 	/** What the metric measures. */
 	label: ReactNode;
-	/** La cifra, en Bricolage Grotesque 36/44 semibold. */
+	/** La cifra, en Bricolage Grotesque 30/38 semibold. */
 	value: ReactNode;
 	/** Cambio frente al periodo anterior, como "12%". */
 	change?: ReactNode;
@@ -153,16 +153,6 @@ function MiniChart({ data, tone, wide }: { data: number[]; tone: MetricCardTrend
 	);
 }
 
-/** Tarjeta con una cifra clave, su tendencia y el periodo de comparación. */
-export function MetricCard(props: MetricCardProps) {
-	const { icon, chart, changeBadge, footer } = props;
-	return icon || chart?.length || changeBadge || footer ? (
-		<TypedMetricCard {...props} />
-	) : (
-		<ClassicMetricCard {...props} />
-	);
-}
-
 function MenuButton({ menu, onMenu, menuLabel }: Pick<MetricCardProps, "menu" | "onMenu" | "menuLabel">) {
 	return menu === true || (menu === undefined && onMenu) ? (
 		<Button
@@ -185,52 +175,6 @@ const trendText = (trend: MetricCardTrend, labels: MetricCardProps["labels"]) =>
 		down: labels?.falling ?? es.falling,
 		flat: labels?.unchanged ?? es.unchanged,
 	})[trend];
-
-/** La de siempre: su HTML no cambia. */
-function ClassicMetricCard({
-	label,
-	value,
-	change,
-	trend: given,
-	goodWhen,
-	period,
-	menu,
-	onMenu,
-	menuLabel,
-	labels,
-	className,
-}: MetricCardProps) {
-	const trend = trendOf({ trend: given, change });
-	const tone = toneOf(trend, goodWhen);
-	return (
-		<div
-			className={cx(
-				"flex flex-col gap-5 rounded-xl bg-primary px-6 py-5 font-body shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]",
-				className,
-			)}
-		>
-			<div className="flex items-center justify-between text-md font-semibold text-primary text-balance wrap-anywhere">
-				{label}
-				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
-			</div>
-			<div>
-				<div className="font-display text-display-md font-semibold text-primary tabular-nums wrap-anywhere">
-					{value}
-				</div>
-				{change ? (
-					<div className="flex items-center gap-2 text-sm font-medium text-tertiary">
-						<span className={cx("inline-flex items-center gap-1 font-medium", TREND[tone].text)}>
-							<DynIcon icon={TREND[trend].icon} size={20} />
-							<span className="sr-only">{trendText(trend, labels)} </span>
-							{change}
-						</span>
-						{period ?? null}
-					</div>
-				) : null}
-			</div>
-		</div>
-	);
-}
 
 function Change({
 	change,
@@ -268,7 +212,8 @@ function Change({
 	);
 }
 
-function TypedMetricCard({
+/** Tarjeta con una cifra clave, su tendencia y el periodo de comparación. */
+export function MetricCard({
 	label,
 	value,
 	change,

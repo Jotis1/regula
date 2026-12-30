@@ -46,7 +46,7 @@ export interface SidebarNavItem {
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
 	/** Página actual: fondo `bg-secondary_hover` y `aria-current="page"`. */
-	active?: boolean;
+	current?: boolean;
 	/** Contador o aviso a la derecha, en un `Badge` gris. */
 	badge?: ReactNode;
 	/** Atajo de teclado a la derecha (`⌘1`), solo se muestra. */

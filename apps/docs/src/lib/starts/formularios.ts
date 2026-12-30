@@ -245,23 +245,10 @@ export const formularios: Record<string, Start> = {
 			rows: { kind: "number", min: 1, max: 12 },
 			disabled: { kind: "toggle" },
 		},
-		rules: [
-			{
-				when: { defaultTags: null },
-				disable: ["tagPlacement"],
-				reason: "La posición de las etiquetas solo aplica si el campo lleva etiquetas.",
-			},
-			{
-				when: { defaultTags: true },
-				disable: ["rows", "size"],
-				reason: "Con etiquetas, el campo crece con ellas y no cambia de tamaño.",
-			},
-		],
 	},
 	Select: {
 		props: { label: "Categoría", placeholder: "Elige una", options: ["Casa", "Coche", "Ocio"] },
 		tweaks: {
-			type: { kind: "choice", values: ["tags"] },
 			emptyLabel: { kind: "hidden" },
 			options: {
 				kind: "content",
@@ -306,13 +293,6 @@ export const formularios: Record<string, Start> = {
 					options: "Estados con punto",
 					defaultValue: "pagado",
 				},
-			},
-		],
-		rules: [
-			{
-				when: { type: "tags" },
-				disable: ["searchable"],
-				reason: "Con etiquetas, el buscador va siempre dentro de la lista.",
 			},
 		],
 	},
@@ -527,7 +507,7 @@ export const formularios: Record<string, Start> = {
 		rules: [
 			{
 				when: { type: null },
-				disable: ["tabs", "defaultAlpha", "defaultModel", "defaultGradientKind"],
+				disable: ["defaultAlpha", "defaultGradientKind"],
 				reason: "Hace falta elegir un type.",
 			},
 			{

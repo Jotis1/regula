@@ -30,6 +30,7 @@ export function HtmlTable({ head, rows }: { head: string[]; rows: string[][] }) 
 				key: String(i),
 				label: <Rich html={h} />,
 				primary: i === 0,
+				wrap: true,
 				render: (row) => <Rich html={row[i] ?? ""} />,
 			}))}
 			rows={rows}
@@ -42,6 +43,7 @@ const EXCEPTION_COLUMNS: TableColumn<ContrastException>[] = [
 		key: "name",
 		label: "Token",
 		primary: true,
+		wrap: true,
 		render: (e) => (
 			<>
 				<span className="font-mono text-code-xs whitespace-nowrap">{e.name}</span>
@@ -53,7 +55,7 @@ const EXCEPTION_COLUMNS: TableColumn<ContrastException>[] = [
 	},
 	{ key: "light", label: "Claro", align: "right", render: (e) => exceptionRatio(e, "light") },
 	{ key: "dark", label: "Oscuro", align: "right", render: (e) => exceptionRatio(e, "dark") },
-	{ key: "how", label: "Cómo se usa", render: (e) => <Rich html={inline(e.how)} /> },
+	{ key: "how", label: "Cómo se usa", wrap: true, render: (e) => <Rich html={inline(e.how)} /> },
 ];
 
 /** Excepciones de contraste de la guía: los datos y el cálculo, en lib/contrast-exceptions.ts (también los usa el artefacto). */
@@ -87,7 +89,7 @@ const propColumns = (kind: PropKind, types: string[]): TableColumn<PropRow>[] =>
 			</>
 		),
 	},
-	{ key: "type", label: "Tipo", render: (p) => <TypeText text={p.type} types={types} /> },
+	{ key: "type", label: "Tipo", wrap: true, render: (p) => <TypeText text={p.type} types={types} /> },
 	{
 		key: "defaultValue",
 		label: "Por defecto",
@@ -98,7 +100,12 @@ const propColumns = (kind: PropKind, types: string[]): TableColumn<PropRow>[] =>
 				<code className={CODE}>{p.defaultValue}</code>
 			),
 	},
-	{ key: "description", label: "Descripción", render: (p) => <Rich html={inline(p.description)} /> },
+	{
+		key: "description",
+		label: "Descripción",
+		wrap: true,
+		render: (p) => <Rich html={inline(p.description)} />,
+	},
 ];
 
 export const requiredIn = (kind: PropKind) => (kind === "Prop" ? "obligatoria" : "obligatorio");
@@ -167,6 +174,7 @@ export function TokenTable({
 					key: "name",
 					label: head[0],
 					primary: true,
+					wrap: true,
 					render: (row) => (
 						<>
 							<TokenCopy row={row} />
@@ -193,7 +201,7 @@ export function TokenTable({
 						</>
 					),
 				},
-				{ key: "usage", label: head[2] },
+				{ key: "usage", label: head[2], wrap: true },
 			]}
 			rows={rows}
 		/>

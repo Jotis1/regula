@@ -198,11 +198,6 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 			},
 		],
 	},
-	Textarea: {
-		defaultTags: [
-			{ label: "Con etiquetas dentro", value: ["diseño", "código"], code: '["diseño", "código"]' },
-		],
-	},
 };
 
 /** Selectores para props cuyo tipo es un alias que la tabla de props no despliega (`ChartLegendPosition`…). */

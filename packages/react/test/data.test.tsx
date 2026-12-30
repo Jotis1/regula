@@ -99,7 +99,7 @@ describe("Table", () => {
 });
 
 describe("MetricCard", () => {
-	it("cifra en Bricolage 36/44, tendencia con flecha y texto para lectores de pantalla", () => {
+	it("cifra en Bricolage 30/38, tendencia con flecha y texto para lectores de pantalla", () => {
 		render(
 			<MetricCard
 				label="Gasto del mes"
@@ -110,7 +110,7 @@ describe("MetricCard", () => {
 			/>,
 		);
 		const value = screen.getByText("1.284 €");
-		for (const c of ["font-display", "text-display-md", "font-semibold"])
+		for (const c of ["font-display", "text-display-sm", "font-semibold"])
 			expect(value.className).toContain(c);
 		const trend = screen.getByText("12%").closest("span") as HTMLElement;
 		expect(trend.className).toContain("text-error-primary");
@@ -181,7 +181,7 @@ describe("ActivityFeed", () => {
 	});
 
 	it("connector: línea entre avatares en vez de separadores (no tras el último)", () => {
-		const { container } = render(<ActivityFeed connector items={items} />);
+		const { container } = render(<ActivityFeed divider="connector" items={items} />);
 		expect(screen.getByRole("list").className).toContain("gap-0");
 		expect(container.querySelectorAll('span[aria-hidden="true"].w-0\\.5')).toHaveLength(1);
 	});

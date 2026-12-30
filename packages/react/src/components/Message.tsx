@@ -123,8 +123,6 @@ export interface MessageProps {
 	time?: ReactNode;
 	/** Enviado por el usuario: a la derecha, sin avatar, burbuja `bg-primary` con la esquina superior derecha recta. */
 	sent?: boolean;
-	/** Puntos de "escribiendo" en lugar del contenido. Es lo mismo que `type="typing"`. */
-	typing?: boolean;
 	/** Punto de en línea en el avatar. */
 	online?: boolean;
 	/** Bajo la burbuja: reacciones, adjuntos, "Visto". */
@@ -132,7 +130,7 @@ export interface MessageProps {
 	/** Texto del mensaje. Respuestas cortas, en párrafos. */
 	children?: ReactNode;
 	/**
-	 * Tipo del Figma. Sin él, el mensaje de siempre. Cada tipo usa su prop: `reply` (`reply`), `file` (`file`), `audio`
+	 * Qué lleva el mensaje. `typing` son los puntos de «escribiendo». Los demás usan su prop: `reply` (`reply`), `file` (`file`), `audio`
 	 * (`audio`), `image` y `video` (`media`), `link-preview` y `link` (`link`).
 	 */
 	type?: MessageType;
@@ -162,16 +160,6 @@ export interface MessageProps {
 	className?: string;
 }
 
-/** Mensaje de una conversación, recibido (con avatar, a la izquierda) o enviado (a la derecha). */
-export function Message(props: MessageProps) {
-	const { type, reactions, status, actions } = props;
-	return type === undefined && !reactions?.length && !status && !actions?.length ? (
-		<ClassicMessage {...props} />
-	) : (
-		<TypedMessage {...props} />
-	);
-}
-
 function TypingDots({ text }: { text: string }) {
 	return (
 		<span className="inline-flex gap-1 py-2">
@@ -188,51 +176,6 @@ function TypingDots({ text }: { text: string }) {
 				/>
 			))}
 		</span>
-	);
-}
-
-/** El de siempre: su HTML no cambia. */
-function ClassicMessage({
-	author,
-	avatar,
-	time,
-	sent,
-	typing,
-	online,
-	footer,
-	children,
-	labels,
-	className,
-}: MessageProps) {
-	return (
-		<div className={cx("flex max-w-[480px] gap-3 font-body", sent && "ml-auto justify-end", className)}>
-			{sent ? null : (
-				<Avatar
-					size="sm"
-					status={online ? "online" : undefined}
-					{...(avatar ?? { initials: typeof author === "string" ? initialsOf(author) : "?" })}
-				/>
-			)}
-			<div className="flex min-w-0 flex-col gap-1.5">
-				<div className="flex items-baseline justify-between gap-2">
-					<span className="text-sm font-medium text-secondary">
-						{sent ? (author ?? labels?.you ?? es.chatMessage.you) : author}
-					</span>
-					{time ? <span className="text-xs text-tertiary">{time}</span> : null}
-				</div>
-				<div
-					className={cx(
-						"px-3 py-2 text-md wrap-anywhere whitespace-pre-wrap text-primary shadow-[inset_0_0_0_1px_var(--border-secondary)]",
-						sent
-							? "rounded-lg rounded-tr-none bg-primary"
-							: "rounded-lg rounded-tl-none bg-secondary",
-					)}
-				>
-					{typing ? <TypingDots text={labels?.typing ?? es.chatMessage.typing} /> : children}
-				</div>
-				{footer ?? null}
-			</div>
-		</div>
 	);
 }
 
@@ -409,16 +352,16 @@ function LinkCard({ link, preview }: { link: MessageLink; preview: boolean }) {
 	);
 }
 
-function TypedMessage({
+/** Mensaje de una conversación, recibido (con avatar, a la izquierda) o enviado (a la derecha). */
+export function Message({
 	author,
 	avatar,
 	time,
 	sent,
-	typing,
 	online,
 	footer,
 	children,
-	type: typeProp,
+	type = "message",
 	reply,
 	file,
 	audio,
@@ -433,7 +376,6 @@ function TypedMessage({
 	className,
 }: MessageProps) {
 	const t = { ...es.chatMessage, ...labels };
-	const type = typing ? "typing" : (typeProp ?? "message");
 	let body: ReactNode;
 	if (type === "typing") {
 		body = (

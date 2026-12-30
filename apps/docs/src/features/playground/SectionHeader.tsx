@@ -7,35 +7,6 @@ import type { Tweak } from "../../lib/playground";
 export { SectionHeader as Component } from "@jotis-me/react";
 
 export const tweaks: Record<string, Tweak> = {
-	buttonGroup: {
-		kind: "content",
-		options: [
-			{
-				label: "Periodos",
-				value: (
-					<ButtonGroup
-						aria-label="Periodo"
-						items={[
-							{ value: "semana", label: "Semana" },
-							{ value: "mes", label: "Mes" },
-							{ value: "ano", label: "Año" },
-						]}
-					/>
-				),
-				code: [
-					"<ButtonGroup",
-					'\taria-label="Periodo"',
-					"\titems={[",
-					'\t\t{ value: "semana", label: "Semana" },',
-					'\t\t{ value: "mes", label: "Mes" },',
-					'\t\t{ value: "ano", label: "Año" },',
-					"\t]}",
-					"/>",
-				].join("\n"),
-				imports: ["ButtonGroup"],
-			},
-		],
-	},
 	menu: {
 		kind: "content",
 		options: [
@@ -65,6 +36,30 @@ export const tweaks: Record<string, Tweak> = {
 					"</>",
 				].join("\n"),
 				imports: { "@jotis-me/react": ["Button"], "@untitledui/icons": ["Plus"] },
+			},
+			{
+				label: "Periodos",
+				value: (
+					<ButtonGroup
+						aria-label="Periodo"
+						items={[
+							{ value: "semana", label: "Semana" },
+							{ value: "mes", label: "Mes" },
+							{ value: "ano", label: "Año" },
+						]}
+					/>
+				),
+				code: [
+					"<ButtonGroup",
+					'\taria-label="Periodo"',
+					"\titems={[",
+					'\t\t{ value: "semana", label: "Semana" },',
+					'\t\t{ value: "mes", label: "Mes" },',
+					'\t\t{ value: "ano", label: "Año" },',
+					"\t]}",
+					"/>",
+				].join("\n"),
+				imports: ["ButtonGroup"],
 			},
 		],
 	},

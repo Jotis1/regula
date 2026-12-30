@@ -236,7 +236,7 @@ export function ModalStackedWithTeamExample() {
 			<Modal
 				contained
 				align="center"
-				dividers
+				divider
 				icon={<AvatarGroup size="md" items={EQUIPO} />}
 				iconVariant="light"
 				color="gray"
@@ -259,7 +259,7 @@ export function ModalStackedWithTeamAndLinkExample() {
 			<Modal
 				contained
 				align="center"
-				dividers
+				divider
 				title="Invita a tu equipo"
 				description="Has creado un presupuesto compartido. Invita a quien vaya a usarlo."
 				media={
@@ -292,7 +292,7 @@ export function ModalStackedWithTeamAndInvitesExample() {
 			<Modal
 				contained
 				align="center"
-				dividers
+				divider
 				title="Añade a tu equipo"
 				description="Elige quién trabaja contigo en este presupuesto."
 				media={
@@ -1113,7 +1113,7 @@ export function ModalUserSelectionExample() {
 				title="Compra plazas"
 				description="Elige cuántas plazas necesitas."
 				onClose={cerrar}
-				dividers
+				divider
 				width={480}
 				actions={
 					<>
@@ -1186,7 +1186,7 @@ export function ModalImageCropExample() {
 				description="Sube una imagen de 1600 × 480 px para que se vea bien."
 				onClose={cerrar}
 				width={560}
-				dividers
+				divider
 				actions={
 					<>
 						{cancelar}
@@ -1335,7 +1335,7 @@ export function ModalAppearanceSettingsExample() {
 				description="Cambia cómo se ve tu panel en este navegador."
 				onClose={cerrar}
 				width={560}
-				dividers
+				divider
 				footerStart={<Checkbox label="Aplicar a todos los equipos" size="sm" />}
 				actions={
 					<>
@@ -1432,7 +1432,7 @@ export function ModalForm02Example() {
 				description="Crea su ficha en menos de cinco minutos."
 				onClose={cerrar}
 				width={600}
-				dividers
+				divider
 				actions={
 					<>
 						{cancelar}
@@ -1469,7 +1469,7 @@ export function ModalCalendarEventExample() {
 				color="gray"
 				title="Invitación: revisión de cuentas"
 				description="Arthur Dent - viernes, 8 de enero"
-				dividers
+				divider
 				width={400}
 				footerStart={<Button hierarchy="link-gray">Quizá</Button>}
 				actions={
@@ -1512,7 +1512,7 @@ export function ModalCreateEventExample() {
 				description="Elige la fecha y los detalles del recordatorio."
 				onClose={cerrar}
 				width={600}
-				dividers
+				divider
 				footerStart={<Checkbox label="Avisar a la familia" size="sm" defaultChecked />}
 				actions={
 					<>
@@ -1546,7 +1546,7 @@ export function ModalUserSettingsExample() {
 				title="Arthur Dent"
 				description="@arthurdent"
 				width={560}
-				dividers
+				divider
 				actions={
 					<>
 						<Button hierarchy="secondary" iconLeading={<Save01 size={20} />}>
@@ -1634,7 +1634,7 @@ export function ModalShareProjectExample() {
 				description="Invita a tu equipo a revisarlo y editarlo."
 				onClose={cerrar}
 				width={480}
-				dividers
+				divider
 				footerStart={
 					<Button hierarchy="link-gray" iconLeading={<Code02 size={20} />}>
 						Código para incrustar
@@ -1690,7 +1690,7 @@ export function ModalIntegrationExample() {
 				description="Importa los movimientos cada día y ten las cuentas al día sin subir extractos."
 				onClose={cerrar}
 				width={440}
-				dividers
+				divider
 				footerStart={
 					<Button hierarchy="secondary" iconLeading={<BookOpen01 size={20} />}>
 						Documentación
@@ -1803,7 +1803,7 @@ function MensajeNuevo({ lleno }: { lleno?: boolean }) {
 				title="Mensaje nuevo"
 				onClose={cerrar}
 				width={600}
-				dividers
+				divider
 				footerStart={<AvatarLabel size="xs" name="Arthur Dent" initials="AD" />}
 				actions={
 					<>

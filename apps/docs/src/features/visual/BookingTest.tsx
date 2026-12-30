@@ -96,7 +96,7 @@ export function BookingTest() {
 				</div>
 				<Search name="narrow" width={328} />
 				<Search name="wide" />
-				{/* It has no width of its own here: it is as wide as what it holds */}
+				{/* The box around it has no width of its own here */}
 				<div className="flex">
 					<Search name="row" />
 				</div>

@@ -61,7 +61,7 @@ function Signup() {
 			/>
 			<Select label="Sala" name="sala" options={["Uno", "Dos"]} defaultValue="Dos" />
 			<Select searchable label="Zona" name="zona" options={["Norte", "Sur"]} defaultValue="Sur" />
-			<Select type="tags" label="Áreas" name="area" options={[LONG]} defaultValue={[LONG]} />
+			<MultiSelect display="tags" label="Áreas" name="area" options={[LONG]} defaultValue={[LONG]} />
 			<Input
 				label="Extensión"
 				leadingSelect={{ label: "Departamento", name: "dep", options: [LONG, "IT"] }}

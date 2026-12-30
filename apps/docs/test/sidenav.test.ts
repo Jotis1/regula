@@ -21,14 +21,14 @@ describe("sidebarTree, en el lateral", () => {
 	it("marca la página actual y su grupo", () => {
 		const { items } = sidebarTree("/components/button/");
 		const acciones = items.find((i) => i.label === "Acciones");
-		expect(acciones?.children?.find((c) => c.active)?.href).toBe("/components/button/");
-		expect(items.flatMap((i) => i.children ?? []).filter((c) => c.active)).toHaveLength(1);
+		expect(acciones?.children?.find((c) => c.current)?.href).toBe("/components/button/");
+		expect(items.flatMap((i) => i.children ?? []).filter((c) => c.current)).toHaveLength(1);
 	});
 
 	it("un componente del directo: el mismo árbol de Componentes, con su grupo marcado", () => {
 		const { items } = sidebarTree("/components/stream-scene/");
 		expect(items).toHaveLength(14);
-		expect(items.find((i) => i.label === "Stream")?.children?.some((c) => c.active)).toBe(true);
+		expect(items.find((i) => i.label === "Stream")?.children?.some((c) => c.current)).toBe(true);
 	});
 
 	it("Normas: solo páginas; Empezar: sus páginas y las recetas en un grupo", () => {
@@ -57,7 +57,7 @@ describe("sidebarTree, en el lateral", () => {
 			"/recipes/calendar/",
 			"/recipes/live-panel/",
 		]);
-		expect(group?.children?.filter((c) => c.active).map((c) => c.label)).toEqual(["Precios"]);
+		expect(group?.children?.filter((c) => c.current).map((c) => c.label)).toEqual(["Precios"]);
 	});
 
 	it("la portada, el historial y la 404 están en Empezar", () => {
@@ -106,7 +106,7 @@ describe("menuItems", () => {
 			const marked = (section?.children ?? [])
 				.flatMap((i) => [i, ...(i.children ?? [])])
 				.filter((i) => i.current);
-			const active = tree.flatMap((i) => [i, ...(i.children ?? [])]).filter((i) => i.active);
+			const active = tree.flatMap((i) => [i, ...(i.children ?? [])]).filter((i) => i.current);
 			expect(marked.map((i) => i.label)).toEqual(active.map((i) => i.label));
 			expect(marked).toHaveLength(1);
 		}
