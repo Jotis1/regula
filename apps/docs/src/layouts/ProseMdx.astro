@@ -6,6 +6,7 @@
 import { Button, PageHeader, Pager } from "@jotis-me/react";
 import { Edit02 } from "@untitledui/icons";
 import PageToc from "../components/PageToc.astro";
+import RecipeScreen from "../components/recipes/RecipeScreen.astro";
 import { PAGE_BODY } from "../lib/layout";
 import { recipes } from "../nav";
 import Base from "./Base.astro";
@@ -40,6 +41,7 @@ if (!links) throw new Error(`${normalized}: add it to its place in the navigatio
 <Base title={title} description={description}>
 	<div class="flex flex-col gap-10">
 		<PageHeader title={title} description={description} breadcrumbs={[{ label: "Empezar", href: "/" }, { label: title }]} divider={false} />
+		{recipe >= 0 && <RecipeScreen slug={slug} />}
 		<div class="flex items-start gap-16">
 			<article class={PAGE_BODY}>
 				<slot />
