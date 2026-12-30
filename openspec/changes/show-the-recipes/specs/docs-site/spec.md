@@ -14,12 +14,12 @@ El índice de cada área de normas SHALL decir de qué va cada una, y no solo su
 - **WHEN** alguien abre Composición en un ordenador
 - **THEN** encuentra en el índice la norma sobre deshacer sin conocer su código
 
-### Requirement: Nombres de los iconos enteros
-La galería de iconos SHALL enseñar entero el nombre de cada uno.
+### Requirement: Iconos de línea sin nombre debajo
+La galería de iconos de línea SHALL enseñar solo los dibujos. El nombre de cada uno SHALL salir al pasar el ratón, en su nombre accesible y en el panel del elegido.
 
 #### Scenario: Iconos parecidos
-- **WHEN** se ven juntos `AlignHorizontalCentre01` y `AlignHorizontalCentre02`
-- **THEN** se distinguen por su nombre sin pulsarlos
+- **WHEN** alguien pulsa `AlignHorizontalCentre02`
+- **THEN** el panel enseña su nombre entero, listo para copiar
 
 ### Requirement: Páginas largas por partes
 El historial SHALL enseñar abiertas las tres últimas versiones y las demás, cerradas. En un móvil, la lista de componentes SHALL enseñar los grupos cerrados. Un enlace a una parte cerrada SHALL abrirla.

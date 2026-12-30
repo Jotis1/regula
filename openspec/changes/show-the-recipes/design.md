@@ -12,13 +12,17 @@ Cada una lleva un caso creíble de un oficio distinto, como los dibujos de las n
 
 ## D3. El índice de las normas
 
-Enseña el título corto, sin el código, que ya está junto a cada norma. Los de composición empiezan por «Cuando...»: se enseña lo que va detrás de la coma. Si no cabe en dos líneas, se corta ahí.
+Enseña el título corto, sin el código, que ya está junto a cada norma. Las que no caben en dos líneas llevan en su YAML un título corto, `short`, solo para el índice: «Deshacer o preguntar». Cortar por la coma los de composición, que empiezan por «Cuando...», dejaba frases sin sentido, como «Quítalo». `/standards.json` y el MCP no lo dan.
 
-## D4. Páginas largas
+## D4. Los iconos, sin nombre debajo
 
-El historial enseña abiertas las tres últimas versiones. Las demás son una línea que se abre, con su número y cuántos cambios trae. Un enlace a una versión la abre. Buscar en la página con el navegador también encuentra lo cerrado, con `hidden="until-found"` donde exista.
+La propuesta era enseñar el nombre entero. Jotis lo cambió el 2026-12-30: en la galería se busca un dibujo para usarlo, y el nombre solo hace falta al copiarlo. Se queda en `title`, en el nombre accesible y en el panel. Las banderas, los logos, los pagos, los archivos y los cursores lo conservan.
 
-En la lista de componentes solo cambia el móvil. En un ordenador sirve ver todas las vistas previas seguidas.
+## D5. Páginas largas
+
+El historial enseña abiertas las tres últimas versiones. Las demás son una línea que se abre, con su número y cuántos cambios trae. Un enlace a una versión la abre. Es un `<details>` del navegador: funciona sin JavaScript y, donde el navegador lo admite, buscar en la página también abre lo cerrado.
+
+En la lista de componentes solo cambia el móvil: cada grupo es su título y un botón que lo abre, y el mapa de grupos de arriba, que diría lo mismo, no sale. En un ordenador sirve ver todas las vistas previas seguidas.
 
 ## Riesgos
 

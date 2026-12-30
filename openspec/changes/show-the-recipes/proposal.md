@@ -12,7 +12,7 @@ En el repaso de la web con sus propias normas de composición (2026-12-30, 21 p�
 
 - Cada receta abre con su pantalla, hecha con componentes de Regula, en claro y en oscuro, en ordenador y en móvil.
 - El índice de un área de normas dice el título de cada una.
-- El nombre de un icono se lee entero.
+- Los iconos de línea van sin nombre debajo: se eligen por su dibujo. El nombre sale al pasar el ratón y en el panel.
 - El historial enseña las últimas versiones y las demás se abren. En un móvil, la lista de componentes enseña los grupos y cada uno se abre.
 - Fuera la etiqueta de categoría de las fichas, que ya está en las migas, y los totales repetidos de los iconos.
 
