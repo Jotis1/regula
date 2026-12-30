@@ -1,0 +1,57 @@
+title: Backgrounds
+description: Patterns, hand-drawn strokes and mockups. They work as long as they are few and do not get in the way of the work.
+rules:
+    BKG-001:
+        title: A background pattern goes behind a header, an empty state or a welcome
+        short: Where a background pattern goes
+        statement: >-
+            `BackgroundPattern` (grid, dots, filled squares, concentric circles or squares) is used only behind headers, empty
+            states and welcomes, and always with its fade mask. The same goes for the textures in
+            `@jotis-me/assets/patterns`.
+        rationale: >-
+            Behind a title, the pattern sets the mood. Behind data it is noise. Without a mask it stops dead and looks like a
+            bug.
+        good:
+            - A grid of dots behind a welcome, faded towards the edges.
+        bad:
+            - The same grid, without a mask and behind a list of expenses.
+        review: That there is no pattern behind data or forms, and that the rest have a mask.
+
+    BKG-002:
+        title: Hand-drawn strokes, one or two, never on work screens
+        statement: >-
+            Use one or two of the strokes in `@jotis-me/assets/hand-drawn` (underlines, circles, arrows and accents) per view,
+            and never on a work screen. They go inline inside a text in `text-primary`, so that their ink changes with the
+            theme.
+        rationale: >-
+            A hand-drawn stroke draws a lot of attention. In a welcome it is a nice touch; in a table that you look at every
+            day, it is tiring.
+        good:
+            - An underline in a welcome.
+        bad:
+            - An underline in every row of a work list.
+        review: Count the strokes in each view, and check that there are none on work screens.
+
+    BKG-003:
+        title: In a browser frame, real components; in a device, a screenshot works too
+        short: What goes in a frame or a device
+        statement: >-
+            Mockups are for welcomes, documentation and presentations. Inside `BrowserFrame` go real components, not a
+            screenshot. `ScreenMockup`, `LaptopMockup` and `PhoneMockup` accept a screenshot if it follows the theme of the
+            page (`src` and `srcDark`) and has at least twice as many pixels as the space it fills.
+        rationale: >-
+            A screenshot goes stale with the next change, does not follow the theme and looks blurred on dense screens. The
+            real interface fits in a browser. A laptop or a phone presents the app, sometimes one that is not on the web, and
+            there a screenshot is normal: it only has to follow the theme and not look blurred.
+        good:
+            - The screen inside the frame is the real one
+            - caption: A phone with a screenshot for each theme
+              code: |-
+                  <PhoneMockup src="/phone.png" srcDark="/phone-dark.png" alt="Expenses screen" />
+        bad:
+            - caption: A screenshot, which goes stale and does not follow the theme
+              code: |-
+                  <BrowserFrame url="regula.jotis.me">
+                    <img src="/screenshot.png" alt="Expenses screen" />
+                  </BrowserFrame>
+        review: That no `BrowserFrame` has an image of the interface inside, and that the screenshot in a device follows the theme and does not look blurred.

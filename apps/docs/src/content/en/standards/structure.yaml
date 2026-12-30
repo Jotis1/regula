@@ -1,0 +1,124 @@
+title: Structure
+description: Where everything goes in a repo of the suite, so that you find your way around every project in the same way.
+rules:
+    STR-001:
+        title: The monorepo is divided into apps, packages, examples and scripts
+        short: The folders of the monorepo
+        statement: >-
+            Every workspace of a monorepo lives in one of four folders: `apps/` (what is deployed), `packages/` (what is
+            published or shared), `examples/` (examples of use) and `scripts/` (the tools of the repo). The configuration
+            of the tools (`biome.json`, `turbo.json`, `tsconfig.base.json`) goes in the root.
+        rationale: >-
+            With four fixed folders, the path of a workspace tells you what it is, without opening it: what is in `apps/` is
+            deployed and what is in `packages/` is versioned.
+        good:
+            - The workspaces in their four folders
+        bad:
+            - An app on its own in the root
+
+    STR-002:
+        title: Every workspace has src, test, e2e and scripts, with no tests in src
+        short: The folders of a workspace
+        statement: >-
+            A workspace, or the root of a repo with a single app, keeps in `src/` what is published or deployed, in `test/`
+            the unit tests, in `e2e/` the browser tests and in `scripts/` what is not published (generators, screenshots,
+            measurements). Its configuration goes in its root. There are no tests inside `src/`.
+        rationale: >-
+            This way `src/` is exactly what reaches whoever uses the package or the app, and the tests are always in the
+            same place, whatever the project.
+        good:
+            - The test next to src, not inside it
+        bad:
+            - The test inside src
+
+    STR-003:
+        title: The code of an app goes in src
+        statement: >-
+            A Next app has its routes in `src/app/`, which Next supports out of the box. An Astro app uses its usual
+            folders: `src/pages/`, `src/layouts/`, `src/content/` and `src/assets/`. Static files go in `public/`, in the
+            root of the app.
+        rationale: >-
+            With the code in `src/` and the configuration outside it, you find your way around a Next app and an Astro app in
+            the same way.
+        good:
+            - Next with src/app
+        bad:
+            - Next with app in the root, next to the configuration
+
+    STR-004:
+        title: The src of an app only has framework folders, folders shared by type, and features
+        short: The src of an app
+        statement: >-
+            The top-level folders of `src/` are of three kinds: those of the framework (`app/` in Next; `pages/`,
+            `layouts/`, `content/` and `assets/` in Astro), those shared by type (`components/`, `hooks/`, `lib/`,
+            `styles/` and `data/`) and `features/`, with one folder per feature. The loose files that the framework asks
+            for (`content.config.ts`, `middleware.ts`) also go in the root of `src/`.
+        rationale: >-
+            It is the most common mix: neither React, nor Next, nor Astro imposes one, and the one used by projects like
+            bulletproof-react separates what is shared from what belongs to each feature. With a closed list, a new folder
+            in `src/` is a decision that shows up in the review.
+        good:
+            - What is shared, by type, and each feature in features
+        bad:
+            - A feature on its own among the folders by type
+
+    STR-005:
+        title: What belongs to a single feature lives in its folder
+        statement: >-
+            Every feature with code of its own has its folder, `src/features/<name>/`, organised inside with the same
+            folders by type (`components/`, `lib/`…). What a single feature uses goes in its folder; what two or more use
+            moves up to the shared folder. A feature does not import from another.
+        rationale: >-
+            Deleting or changing a feature should not break another. If two of them share code, it is in a place that says
+            so.
+        good:
+            - A helper that two features use, in lib
+        bad:
+            - A feature that imports from another
+        review: >-
+            That anything new for a single feature is in its folder, and that whatever a second feature starts to use moves
+            up to the shared one. The check "Normas de desarrollo" makes sure that no feature imports from another.
+
+    STR-006:
+        title: The entries of a package in the root of src, private code in internal
+        short: The entries of a package
+        statement: >-
+            Every entry in `exports` has its file or folder in the root of `src/` (`src/index.ts`, `src/app-icon/`), next
+            to the modules that those entries re-export. Whatever no export reaches goes in `src/internal/`.
+        rationale: >-
+            The root of `src/` shows you the API of the package. What is in `internal/` can change without telling anyone,
+            and DOC-001 does not ask for its JSDoc.
+        good:
+            - The entries in the root and private code in internal
+        bad:
+            - A private helper mixed in with the entries
+        review: That the root of `src/` only has entries and what they re-export, and that new private code goes in `internal/`.
+
+    STR-007:
+        title: One component per file, named after its export
+        statement: >-
+            Every component has its file, and the file has the name of the component it exports: `Button.tsx` exports
+            `Button`. Private parts that only that component uses can go in the same file.
+        rationale: >-
+            Looking for a component means looking for its file, without opening anything. It is a SHOULD because there are
+            reasonable exceptions, such as a component with two small variants that are not used separately.
+        good:
+            - A file for each one
+        bad:
+            - caption: Two public components in a file with another name
+              code: |-
+                  src/components/Buttons.tsx   (Button and IconButton)
+        review: That every new component is in its own file, and that the file is named after its export.
+
+    STR-008:
+        title: No builds or caches in Git
+        statement: >-
+            The build output and the caches of the tools (`dist/`, `.astro/`, `.next/`, `.turbo/`, `*.tsbuildinfo`) are in
+            `.gitignore` and out of Git.
+        rationale: >-
+            They change with every build, fill PRs with noise and can leave the repo with an old version of something
+            generated.
+        good:
+            - The caches in .gitignore
+        bad:
+            - The tsc cache in Git

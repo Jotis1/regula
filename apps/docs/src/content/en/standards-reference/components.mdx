@@ -1,0 +1,32 @@
+---
+---
+
+## The live stream pieces
+
+- **Alerts.** `StreamAlert`.
+- **Scenes.** `StreamScene` and `StreamCountdown`.
+- **Overlay.** `CamFrame`, `ChatBox`, `ChatBadge`, `StreamGoal`, `StreamEvents`, `NowPlaying`, `StreamStatus`, `StreamPoll`, `StreamCounter`, `StreamMeter` and `StreamPinnedMessage`.
+- **Channel.** `ChannelPanel` and `ChannelBanner`.
+
+## How big each piece is on Twitch
+
+| Piece | Size |
+| --- | --- |
+| Scene and offline screen | 1920 × 1080 |
+| Profile banner | 1200 × 480 |
+| Channel panel | 320 wide, exported at 640 |
+| Emote | 28, 56 and 112 |
+| Subscriber badge | 18, 36 and 72 |
+
+In pixels. Twitch resizes anything that is not the size it expects, and the text comes out blurred or cut off. `StreamScene` and `ChannelBanner` are canvases of that size, which scale to the available width or to `scale`.
+
+## The live stream in OBS
+
+Build each piece with `@jotis-me/react` on an Astro or Next page with Tailwind and use it as a browser source with a transparent background. `ChatBox` with `translucent` uses `color-mix` and `backdrop-filter`; in an OBS with an old Chromium it falls back to the solid background.
+
+## The live stream in the package
+
+- **Entrance and exit without JavaScript.** The entrance is a transition from `@starting-style` (the `starting:` variant of Tailwind): it shows when the element is mounted. To repeat it, mount it again (change its `key`). The exit is a transition when `state` changes to `exit`; remove the element when it finishes (200 ms). In an OBS with a Chromium older than 117 the element appears without animation.
+- **Lists that grow.** In `StreamEvents` and `ChatBox` each row is recognised by its `id` or, if it has none, by its content. That way, with `animate`, when an event or a message comes in only that one is animated, even if the list is full and the oldest one leaves.
+- **What the audience writes.** `message` in `StreamAlert` and `text` in `ChatBox` are text (`string`) and are rendered as they are, never as HTML. Moderate them first.
+- **Server and client.** They are all server components except `StreamCountdown`, which counts the time. `StreamScene` and `ChannelBanner` are server components too: only their canvas, which measures the container, is a client one. With `scale` they need no JavaScript; without it, in Astro they go in an island (`client:load`), or they do not show until they are measured.

@@ -1,0 +1,135 @@
+title: Stack and tools
+description: What a project of the suite is built with and how it is set up, so that they all start the same way.
+rules:
+    STK-001:
+        title: Apps are built with Next.js or Astro
+        statement: >-
+            An app of the suite uses Next.js or Astro as its framework. For content or documentation, Astro; for an
+            application with a lot of state on the client, Next.js. There is no third framework.
+        rationale: >-
+            The `@jotis-me/*` packages are tested against both, and Regula has one example of each. With just two
+            frameworks, any person or agent who comes to a project knows where everything is.
+        good:
+            - An Astro app with the React island
+        bad:
+            - An app with another bundler and another router
+
+    STK-002:
+        title: Bun is the package manager and the runtime for scripts
+        statement: >-
+            Dependencies are installed with Bun, and the scripts of the repo run with Bun. `packageManager` pins the exact
+            version (`bun@1.5.0`), the only lockfile is `bun.lock`, and the CI installs the version that `packageManager`
+            gives, with `bun-version-file: package.json`.
+        rationale: >-
+            Each package manager resolves versions its own way: with two lockfiles, the repo installs one thing locally
+            and another in the CI. Pinning the Bun version in a single place stops the CI and people's computers from
+            drifting apart.
+        good:
+            - The exact version in package.json, and the CI that reads it
+        bad:
+            - A version range and two lockfiles
+
+    STK-003:
+        title: Biome does the linting and the formatting, without ESLint or Prettier
+        statement: >-
+            A single program reads and formats the code: Biome. The project does not depend on ESLint or Prettier, and does
+            not have their configuration files.
+        rationale: >-
+            Two tools get in each other's way: one formats the code one way, the other asks for something else, and each
+            needs its own configuration. Biome does both jobs, is faster and leaves a single source of rules.
+        good:
+            - Only Biome
+        bad:
+            - Biome next to ESLint and Prettier
+
+    STK-004:
+        title: biome.json has the guide's block, with no rules set to warn
+        short: The biome.json block
+        statement: >-
+            `biome.json` adds the guide's block to what `biome init` generates: the `recommended` preset, the rules of the
+            code standards (`noExplicitAny`, `noTsIgnore`, `noConsole`, `noEnum`, `noNonNullAssertion`, `noDefaultExport`,
+            `useImportType`, `useFilenamingConvention`, `noReExportAll` and `noNamespaceImport`), the ones for tests
+            (`noFocusedTests` and `noSkippedTests`) and the ones for security (`noDangerouslySetInnerHtml` and
+            `noGlobalEval`), the format of the suite (indentation with tabs of width 4, lines of up to 110, double quotes
+            and semicolons), sorted imports, and `.gitignore` as the list of ignored files. A rule is set to `error` or
+            `off`, never to `warn`, and the CI runs `biome ci --error-on-warnings .`.
+        rationale: >-
+            `biome ci` passes even with warnings, so a rule set to `warn` enforces nothing: somebody sees it, ignores it,
+            and in the end there are hundreds. With `error` or `off` you decide whether a rule is worth having, and the CI
+            enforces it.
+        good:
+            - The whole block, with its framework exceptions
+            - The CI step
+        bad:
+            - A rule set to warn
+
+    STK-005:
+        title: build, typecheck and test run with Turbo
+        statement: >-
+            Turbo runs the tasks that go through every workspace (`build`, `typecheck` and `test`), and the root scripts
+            with those names call `turbo run`.
+        rationale: >-
+            Turbo knows what depends on what, runs tasks in parallel and caches what has not changed, in the CI too. A
+            script that goes through the workspaces by hand loses all that and skips the order of the dependencies.
+        good:
+            - The root scripts
+        bad:
+            - A test that does not go through Turbo
+
+    STK-006:
+        title: Apps declare the Node version they are deployed with
+        short: The Node version
+        statement: >-
+            An app deployed on Vercel declares in `engines.node` the major version of Node it is deployed with (`24.x`).
+        rationale: >-
+            Without it, the platform picks its default version, and a change on its side can break a deployment that
+            worked locally. With `engines.node`, the runtime is the one that was tested.
+        good:
+            - The major version, as on the Regula site
+        bad:
+            - An app with vercel.json and without the version
+
+    STK-007:
+        title: Dependabot checks the dependencies every week
+        statement: >-
+            `.github/dependabot.yml` watches the Bun dependencies and the GitHub actions every week. Minor versions and
+            patches come grouped in one PR per ecosystem, major versions come on their own, and the commits have the
+            prefix `build` with the scope `deps`. The repository also has security updates turned on: a dependency with an
+            advisory gets its PR as soon as the fix is out.
+        rationale: >-
+            Dependencies that nobody updates pile up security advisories and big version jumps. One grouped PR a week is
+            reviewed in minutes; major versions come separately because any of them can break something. The fix for an
+            advisory (SEC-001) does not wait until the following week.
+        good:
+            - One ecosystem, weekly and grouped
+            - Security updates, turned on in the repository
+        bad:
+            - Every day, ungrouped and with another prefix
+
+    STK-008:
+        title: Every app that uses Regula starts from the same base
+        statement: >-
+            An app that uses Regula adds four things: the two `@import` lines (Tailwind and
+            `@jotis-me/react/styles.css`) in its main style sheet, its language in `<html>` (LOC-001), `ThemeScript` in
+            the `<head>` with a `storageKey` of its own, and `SkipLink` at the start of the `<body>` (ACC-003). The font,
+            the text colour, the background, the selection colour, font smoothing and the colour of native controls
+            already come with the styles, so they are not repeated in the `<body>`.
+        rationale: >-
+            Whatever each app copies by hand ends up different in each one, and what is missing goes unnoticed until
+            somebody sees it on another device: without smoothing, text looks heavier on a Mac, and without `ThemeScript`
+            dark mode flickers on load.
+        good:
+            - caption: The layout of a Next.js app, with what the app adds and nothing else
+              code: |-
+                  <html lang="es" suppressHydrationWarning>
+                      <head>
+                          <ThemeScript storageKey="my-app-theme" />
+                      </head>
+                      <body>
+                          <SkipLink />
+                          <main id="contenido">{children}</main>
+                      </body>
+                  </html>
+        bad:
+            - It repeats what already comes with the styles, and forgets the theme and the skip link
+        review: That the layout of the app has all four things and does not repeat in the `<body>` what comes with the styles.

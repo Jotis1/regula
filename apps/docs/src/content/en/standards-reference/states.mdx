@@ -1,0 +1,19 @@
+---
+---
+
+## How long each movement lasts
+
+| What moves | Duration |
+| --- | --- |
+| A button that gives when pressed | 100 ms |
+| A change of colour | 100 to 150 ms |
+| Something that leaves | 160 ms |
+| What changes on choosing | 200 ms |
+| Something that enters, or a value that changes | 260 ms |
+| Everything, at most | 300 ms |
+
+Always with the same curve, which slows down as it arrives: `cubic-bezier(.2,.7,.2,1)`. The components already have it, with `motion-safe`.
+
+## A demo that plays itself
+
+The only thing that travels across the screen is a demo pointer, which goes from one component to another. The components stay where they are (STA-007). The home page of this site does it like this.

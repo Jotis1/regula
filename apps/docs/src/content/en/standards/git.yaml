@@ -1,0 +1,91 @@
+title: Git
+description: How to write commits and how code gets into the main branch.
+rules:
+    GIT-001:
+        title: Every commit follows Conventional Commits
+        statement: >-
+            Every commit has a `type(scope): description` header of 100 characters at most, with no full stop at the end. The
+            description starts in lower case, unless its first word is an identifier from the code (`ChatBox`). After a blank
+            line it can have a body and a footer. The types are `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`,
+            `ci`, `chore`, `style` and `revert`. A breaking change has `!` after the type or `BREAKING CHANGE:` in the footer.
+        rationale: >-
+            A fixed format lets tools read the history: they can separate fixes from features and warn about breaking changes,
+            and an agent knows what to write without asking.
+        good:
+            - caption: A header with type and scope, and an identifier at the start of the description
+              code: "feat(react): ChatBox says what the click does"
+        bad:
+            - caption: No type
+              code: Fixes to the proposal
+
+    GIT-002:
+        title: The body explains why and lists the changes
+        statement: >-
+            If the commit needs an explanation, the body says why it is done. When there is more than one change, it lists
+            them, one per line.
+        rationale: >-
+            The header says what; the reason is what the diff does not show, and it is what someone will need a year from now.
+        good:
+            - caption: A header, the reason and a list of changes
+              code: |-
+                  fix(docs): the changelog renders tables
+
+                  The tables in the changelog came out as text with pipes because the parser
+                  did not recognise the table syntax.
+
+                  - Add the table block to the changelog parser
+                  - Add the test for the 0.8.0 entry
+        bad:
+            - caption: A header that says nothing, and no body
+              code: "fix(docs): fixes"
+        review: That the body says why when the diff does not make it clear.
+
+    GIT-003:
+        title: Branches are named type/description
+        statement: >-
+            A branch is named `type/description-in-kebab-case`, with the same type its commits would have.
+        rationale: >-
+            The name of the branch says at a glance what it brings, and lets tools group branches by type.
+        good:
+            - Type, slash and description
+        bad:
+            - caption: No type, and with capitals
+              code: My_changes_today
+        review: That the branch of the PR has the format.
+        exceptions:
+            - where: Branches created by a bot, such as `changeset-release/main` or the ones in `dependabot/`
+              why: The tool sets the name, and you cannot choose it.
+
+    GIT-004:
+        title: Everything gets into the main branch through a PR with its checks green
+        short: Everything goes in by PR, checks green
+        statement: >-
+            Nobody pushes to the main branch directly. Everything goes in through a PR whose required checks have passed.
+        rationale: >-
+            It is the only way for the checks of the other standards to really protect the main branch.
+        good:
+            - A branch with its PR
+        bad:
+            - Pushing straight to the main branch
+        review: That the ruleset of the main branch requires a PR and the required checks.
+
+    GIT-005:
+        title: Each commit is a single change that can be reverted
+        statement: >-
+            Each commit contains a single logical change, of a single type (`feat`, `fix`, `test`, `docs`, `ci`…). It can be
+            reverted without dragging other changes along, and it leaves the repo building and the tests green. A large change
+            is split into several commits and the PR groups them. The test for a change goes in the same commit, and does not
+            count as another type.
+        rationale: >-
+            If something fails in production, a `git revert` of one commit undoes just that change without touching the others
+            in the PR. A commit that mixes a feature, a fix and a CI change forces you to undo it all or rewrite it by hand.
+        good:
+            - caption: Three changes, three commits of their own type, in a single PR
+              code: |-
+                  feat(react): Button accepts loading
+                  fix(docs): the props table respects the order of the types
+                  ci: remote Turbo cache in the jobs that build
+        bad:
+            - caption: A commit that mixes everything
+              code: "feat: several things in Button, the docs and CI"
+        review: That each commit in the PR has a single type of change, can be reverted on its own and leaves the tests green.

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { area } from "../src/lib/standards";
 import { areaInEnglish, areaTexts } from "../src/lib/standards-en";
-import { stored, translatedPieces } from "../src/lib/translated-files";
+import { stored, translatedCaptions, translatedPieces } from "../src/lib/translated-files";
 import { fingerprint, outdated, problemsOf } from "../src/lib/translation";
 
 const wrong = (es: string, en: string) => problemsOf({ id: "x", es, en }).join("\n");
@@ -23,6 +23,10 @@ describe("contenido en inglés (docs-site, «El inglés sigue al español»)", (
 
 	it("todas pasan el repaso automático", () => {
 		expect(pieces.flatMap(problemsOf)).toEqual([]);
+	});
+
+	it("las fichas traen en inglés los pies de sus ejemplos", () => {
+		expect(translatedCaptions()).toEqual([]);
 	});
 });
 

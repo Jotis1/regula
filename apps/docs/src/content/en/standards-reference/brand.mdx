@@ -1,0 +1,55 @@
+---
+---
+
+## The apps of the suite
+
+The component is `AppIcon`; the SVGs, with the favicon and the PWA icons, are in the App icons group of `@jotis-me/assets`.
+
+| App      | Letters | Tone      |
+| -------- | ------- | --------- |
+| Ornatus  | Or      | `indigo`  |
+| Vinculum | Vi      | `sky`     |
+| Pecunia  | Pe      | `emerald` |
+| Emptor   | Em      | `orange`  |
+| Regula   | Re      | `fuchsia` |
+| Scaena   | Sc      | `lime`    |
+| Iter     | It      | `rose`    |
+
+## How the icon is built
+
+Three features, always together, on a side of length L:
+
+- **Corner.** Three corners with a radius of 22.5% of the side and the bottom left one almost square (6/128). It is the silhouette of the family and does not depend on the colour.
+- **Two tones.** The capital in the light tone and the lower-case letter in the medium one.
+- **Tilde.** A tilde (~) centred under the letters, in the medium tone. It is symmetrical about its centre: it rises on the left and falls on the right, in equal parts. It is always the same size, whatever the name. It is also a nod to Spanish, the "ñ" of the brand.
+
+The letters and their measurements:
+
+- Bricolage Grotesque SemiBold (600), optical size 14, font size at 47% of L and letter spacing of -3%.
+- Horizontally: centred by the advance box, including the final letter spacing.
+- Vertically: baseline at 62.5% of L with the tilde and at 66.4% without it. The tilde sits 11/128 below the baseline and is 40/128 long, with a 3.6/128 stroke with round ends and an amplitude of about 3/128.
+- In the SVGs the letters are outlines: they do not depend on the installed font.
+
+## Icon variants
+
+The tone T is from the Tailwind v4 palette.
+
+| Variant | Background                   | Capital / lower case / tilde     | Use                                                                    |
+| ------- | ---------------------------- | -------------------------------- | ---------------------------------------------------------------------- |
+| Main    | `T-950`                      | `T-300` / `T-500` / `T-500`      | The icon of the app, in light and dark                                 |
+| Solid   | `T-600`                      | white / white / no tilde         | Favicon and small sizes: the 950 turns muddy in dark tabs              |
+| Light   | `T-50` + 1 px border `T-200` | `T-800` / `T-600` / `T-600`      | Inside a light interface                                               |
+| Mono    | `zinc-950`                   | white / `zinc-400` / `zinc-400`  | A single colour, on a light background (on a dark one it blends in)    |
+
+- The tilde is only drawn from 32 px; below that, the corner and the two tones remain. Below 20 px, if you do not pass `variant`, you get `solid`.
+- **PWA.** The `maskable` icon is full bleed, with no radius and no corner, in the main variant, and the letters and the tilde fall inside the safe area. In the manifest, `any` is the main one and `maskable`, the maskable one. `apple-touch-icon` is the maskable one at 180 px.
+- This site is a light interface: its header has the Regula icon in the Light variant in the light theme, and the main one in the dark theme.
+
+## Contrast of the icons
+
+| Icon               | 300 on 950 | 500 on 950 | White on 600 | 800 on 50 |
+| ------------------ | ---------- | ---------- | ------------ | --------- |
+| Regula (`fuchsia`) | 8.4:1      | 4.2:1      | 4.7:1        | 7.8:1     |
+| Scaena (`lime`)    | 11.3:1     | 7.5:1      | 3.1:1        | 6.8:1     |
+
+The minimum for the icon is 3:1. They are tones from the Tailwind palette, so they do not need variables of their own in `theme.css`.

@@ -62,14 +62,14 @@ export const color = {
 	"text-hierarchy": () => (
 		<div className={`${card} bg-primary ring-1 ring-secondary ring-inset`}>
 			<p className="text-sm font-medium text-secondary">Gasto de octubre</p>
-			<p className="mt-1 text-xl font-semibold text-primary">1.284,50 €</p>
+			<p className="mt-1 text-xl font-semibold text-primary">1284,50 €</p>
 			<p className="mt-1 text-sm text-tertiary">Un 8 % menos que en septiembre.</p>
 		</div>
 	),
 	"flat-text": () => (
 		<div className={`${card} bg-primary ring-1 ring-secondary ring-inset`}>
 			<p className="text-sm font-medium text-primary">Gasto de octubre</p>
-			<p className="mt-1 text-xl font-semibold text-placeholder">1.284,50 €</p>
+			<p className="mt-1 text-xl font-semibold text-placeholder">1284,50 €</p>
 			<p className="mt-1 text-sm text-primary">Un 8 % menos que en septiembre.</p>
 		</div>
 	),

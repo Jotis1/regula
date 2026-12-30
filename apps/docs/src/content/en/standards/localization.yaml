@@ -1,0 +1,104 @@
+title: Internationalisation
+description: How to write the interface so that adding a language means translating, not rewriting.
+rules:
+    LOC-001:
+        title: The page says which language it is in
+        statement: >-
+            `<html>` has `lang` with the language of the page (`es`). A passage in another language has its own `lang`.
+        rationale: >-
+            With `lang`, a screen reader uses the voice of that language, and the browser offers to translate when it should
+            and hyphenates words properly. Without it, a text in Spanish is read with English phonetics.
+        good:
+            - The language of the page, and that of a quote in another one
+        bad:
+            - A page that does not say which language it is in
+
+    LOC-002:
+        title: Figures, dates and currencies are formatted with Intl
+        statement: >-
+            Figures, dates, times, currencies and lists are formatted with `Intl` (`NumberFormat`, `DateTimeFormat`,
+            `RelativeTimeFormat`, `ListFormat`), with the locale written explicitly. Don't build them by hand or leave them
+            to the locale of the machine. In Spanish, an amount is written `12.845,50 €` and a date, `29 oct 2026`.
+        rationale: >-
+            Each language has its own way with the thousands separator, the currency symbol and the order of the date, and
+            `Intl` already knows it. Without an explicit locale, the server formats with its own and the browser with
+            another, and the page changes when it hydrates.
+        good:
+            - An amount, with its locale
+            - "An amount and a date in Spanish: `12.845,50 €` and `29 oct 2026`."
+        bad:
+            - The amount built by hand
+            - "The format of another country on a page in Spanish: `€1,284.50` and `10/29/26`."
+        review: That no new figure, date or currency is formatted by hand. The check "Normas de desarrollo" finds any format without a locale.
+
+    LOC-003:
+        title: Interface texts live in catalogues
+        statement: >-
+            The texts that the user sees (labels, messages, alternative texts) live in one catalogue per language, outside
+            the code that renders them. A published component gets its texts from props or from a catalogue that can be
+            replaced, with Spanish as the default.
+        rationale: >-
+            A text written inside the JSX means touching the code to translate it, and the texts cannot be reviewed in one
+            go. With catalogues, another language is one more file, and whoever reviews the texts has them all together.
+        good:
+            - The text comes from the catalogue of the language
+        bad:
+            - caption: The text written in the component
+              code: |-
+                  <Button>New expense</Button>
+        review: That new interface texts go in the catalogue and not in the code that renders them.
+
+    LOC-004:
+        title: Sentences are not built from pieces
+        statement: >-
+            Every message is a complete sentence, with its variables inside. Don't join text with data or with other texts.
+            Plurals follow the rules of the language (`Intl.PluralRules` or the message format of the catalogue), not an
+            added `s`.
+        rationale: >-
+            Another language puts the words in a different order, has more than two plural forms or has gender agreement. A
+            sentence in pieces can only be translated piece by piece, and the result is wrong in almost every language.
+        good:
+            - caption: A whole sentence, with its variable and its plural
+              code: |-
+                  t("results.showing", { shown: 96, total: 1179 });
+                  // "Showing 96 of 1179 icons"
+        bad:
+            - caption: The sentence, in pieces
+              code: |-
+                  "Showing " + shown + " of " + total + " icon" + (total === 1 ? "" : "s");
+        review: That no new message is built by joining texts and data.
+
+    LOC-005:
+        title: With several languages, each one has its own path and its hreflang
+        statement: >-
+            An app with more than one language gives each language its own path (`/en/…`), with Spanish at the root, and
+            links the versions of each page with `<link rel="alternate" hreflang>`, including `x-default`. The language is
+            not chosen only by a cookie or by the browser's header. In Astro, `i18n` in the configuration; in Next, a
+            `[lang]` segment. An app in a single language already complies.
+        rationale: >-
+            One URL per language can be linked, shared and indexed; a page that changes language depending on who asks for it
+            cannot. `hreflang` tells the search engine which version to show each person.
+        good:
+            - The versions of a page, linked to each other
+        bad:
+            - The same URL, in whatever language a cookie says
+        review: In an app with several languages, that every new page has its path per language and its `hreflang`.
+
+    LOC-006:
+        title: The interface copes with longer texts
+        statement: >-
+            A text that is 40% longer fits, or adapts as TYP-008 says: it does not spill out of its box or break the design.
+            Containers grow with the text: no fixed widths for anything that holds text, and line breaks where there is
+            room.
+        rationale: >-
+            The same message takes up quite a lot more room in German than in Spanish, and the user can make the letters
+            bigger. A button with a fixed width that only just fits today cuts off its label tomorrow.
+        good:
+            - caption: The button is as wide as its text
+              code: |-
+                  <Button className="w-fit">Save changes</Button>
+        bad:
+            - caption: A fixed width, measured for today's text
+              code: |-
+                  <Button className="w-[132px] truncate">Save changes</Button>
+        review: Try anything new with a much longer text and with larger text set in the browser.

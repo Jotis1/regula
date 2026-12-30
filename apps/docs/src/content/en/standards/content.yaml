@@ -1,0 +1,102 @@
+title: Content
+description: How the suite writes. A friendly voice, dry humour where it is not in the way and texts that say what is going on.
+rules:
+    CNT-001:
+        title: Spanish from Spain, informal address and short sentences
+        statement: >-
+            Texts in Spanish use the Spanish of Spain and the informal "tú". Each sentence says one thing and is read in one
+            go. The same goes for a live stream or a PDF.
+        rationale: >-
+            People who use an app read fast, and hardly ever read everything. A short sentence is understood first time, and
+            the formal "usted" sets a distance that the suite does not want.
+        good:
+            - 'Informal address and short sentences: "Tienes cambios sin guardar. Guárdalos antes de salir." (You have unsaved changes. Save them before you leave.)'
+        bad:
+            - 'Formal address, the passive and a sentence you have to read twice: "Se ruega al usuario que proceda a su guardado…" (The user is kindly requested to proceed to save them…)'
+        review: Read the new texts out loud. Check that they use "tú" and that no sentence has to be read twice.
+
+    CNT-002:
+        title: A friendly voice, without jargon
+        statement: >-
+            The voice is friendly and relaxed, with dry humour. People who use the app do not feel that they are talking to a
+            company without feelings, or to someone who lives in a terminal. No technical jargon and no niche references.
+        rationale: >-
+            The voice is part of the product: with the same one in every app, people recognise the suite. Jargon leaves out
+            anyone who does not know it.
+        good:
+            - 'An empty state that talks like a person: "No expenses yet. How peaceful."'
+        bad:
+            - 'The same empty state, in the voice of a system: "No results found."'
+        review: That the new text sounds like a person and has no technical terms that the user does not need.
+
+    CNT-003:
+        title: One joke per screen at most, and none where it hurts
+        statement: >-
+            One joke per screen at most, and if it does not make the text better, take it out. There is room for humour in
+            empty states, confirmations, loading and errors without consequences. In payments, deletions and serious
+            failures, the text is clear and serious.
+        rationale: >-
+            A joke is welcome when it is not in the way. Someone who has just lost money or data reads it as mockery, and two
+            on the same screen are tiring.
+        good:
+            - 'Humour on saving: "Saved. You won''t forget it now."'
+            - 'In the failed payment, not a single joke: "The payment didn''t go through. The card has expired."'
+        bad:
+            - 'A joke in a failed payment: "Your card has gone on holiday."'
+        review: Count the jokes on each screen, and check that there are none in payments, deletions or serious failures.
+
+    CNT-004:
+        title: A button says what it does, with a verb
+        statement: >-
+            The text of a button is the verb of its action ("Save", "Delete expense", "Export"). "Accept" is not used when
+            there is a better verb. In a modal, the confirm button repeats the verb in the title.
+        rationale: >-
+            Many people read only the buttons. With the verb, you know what is going to happen without reading the rest;
+            "Accept" sends you back to the text to find out what you are accepting.
+        good:
+            - 'Each button says its action: "Save", "Delete expense", "Export".'
+        bad:
+            - '"Accept" does not say what you are accepting.'
+        review: Read only the buttons on the screen and check that it is clear what each one does.
+
+    CNT-005:
+        title: A capital letter only at the start
+        statement: >-
+            Titles, buttons, menus and labels have a capital letter only in the first word and in proper nouns: "Nuevo
+            movimiento" (New transaction), not "Nuevo Movimiento".
+        rationale: >-
+            Putting a capital on every word is an English habit. In Spanish it is a spelling mistake, and it is harder to
+            read.
+        good:
+            - '"Nuevo movimiento" (New transaction), with a capital only at the start.'
+        bad:
+            - '"Nuevo Movimiento", with English-style capitals.'
+        review: That no title, button or label has a capital in the middle unless it is a proper noun.
+
+    CNT-006:
+        title: An error says what is wrong and how to fix it
+        statement: >-
+            An error message says what has happened and what to do now, in the words of the people who use the app. A code or
+            an internal term is not a message: if support needs it, it goes separately. This also applies to the 404 page.
+        rationale: >-
+            An error interrupts what you were doing. If it does not say how to carry on, people try things blindly or leave.
+        good:
+            - 'It says what is wrong and what to do: "That email doesn''t look like an email. Check it."'
+        bad:
+            - 'Nobody outside the team understands "Error 422".'
+        review: Trigger each new error and check that the message says what is wrong and how to carry on.
+
+    CNT-007:
+        title: No emojis, and exclamation marks only if something is really good
+        short: Emojis and exclamation marks
+        statement: >-
+            The interface has no emojis, either in the texts or in place of an icon (ICN-001). Exclamation marks are saved
+            for when something is really good.
+        rationale: >-
+            Each system draws emojis in its own way, and a screen reader reads them out by name. If everything has an
+            exclamation mark, nothing stands out.
+        good:
+            - 'The same thing, said calmly: "Expense saved."'
+        bad:
+            - Emojis and exclamation marks for something that happens ten times a day.
+        review: That every exclamation mark is justified. The check "Normas de desarrollo" makes sure that the code has no emojis.

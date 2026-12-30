@@ -1,0 +1,203 @@
+---
+title: Installation with Tailwind v4
+description: How to use the packages in a Next.js or Astro app.
+---
+
+import Code from "../../../components/compose/Code.astro";
+
+{/* The code with tabs goes here: inside a prop, MDX takes the first one of each line away */}
+
+export const NEXT_LAYOUT = `import { SkipLink } from "@jotis-me/react";
+import { RegulaNext } from "@jotis-me/react/next";
+import { ThemeScript } from "@jotis-me/react/theme";
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export const metadata = { title: "My app" };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+	return (
+		<html lang="en" suppressHydrationWarning>
+			<head>
+				<ThemeScript storageKey="my-app-theme" />
+			</head>
+			<body>
+				<SkipLink />
+				<RegulaNext>
+					<main id="contenido">{children}</main>
+				</RegulaNext>
+			</body>
+		</html>
+	);
+}`;
+
+export const ASTRO_LAYOUT = `---
+import "../styles/global.css";
+import { SkipLink } from "@jotis-me/react";
+import { ThemeScript } from "@jotis-me/react/theme";
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<ThemeScript storageKey="my-app-theme" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<SkipLink />
+		<main id="contenido"><slot /></main>
+	</body>
+</html>`;
+
+export const NEXT_IMAGE = `import { BlogPostCard } from "@jotis-me/react";
+import Image from "next/image";
+import mesa from "./mesa.webp";
+
+<BlogPostCard
+	title="The autumn menu"
+	href="/blog/carta"
+	image={<Image src={mesa} alt="A table by the window" fill sizes="400px" />}
+/>`;
+
+export const ASTRO_PREFETCH = `import { defineConfig } from "astro/config";
+
+export default defineConfig({ prefetch: { prefetchAll: true } });`;
+
+export const ASTRO_IMAGE = `---
+import { BlogPostCard } from "@jotis-me/react";
+import { Image } from "astro:assets";
+import mesa from "../assets/mesa.webp";
+---
+<BlogPostCard title="The autumn menu" href="/blog/carta">
+	<Image slot="image" src={mesa} alt="A table by the window" width={400} />
+</BlogPostCard>`;
+
+export const THEME_HEAD = `import { ThemeScript } from "@jotis-me/react/theme";
+
+<html lang="en" suppressHydrationWarning>
+	<head>
+		<ThemeScript storageKey="my-app-theme" />
+	</head>
+	…
+</html>`;
+
+export const THEME_PICKER = `import { ButtonGroup } from "@jotis-me/react";
+import { type ThemeChoice, useTheme } from "@jotis-me/react/theme";
+
+export function ThemePicker() {
+	const [theme, setTheme] = useTheme();
+	return (
+		<ButtonGroup
+			aria-label="Theme"
+			value={theme}
+			onChange={(v) => setTheme(v as ThemeChoice)}
+			items={[
+				{ value: "system", label: "System" },
+				{ value: "light", label: "Light" },
+				{ value: "dark", label: "Dark" },
+			]}
+		/>
+	);
+}`;
+
+Three packages, all on npm: `@jotis-me/tokens` (colours, typography, spacing and fonts), `@jotis-me/react` (the components and the app icon) and `@jotis-me/assets` (logos, payment icons, cursors, hand-drawn strokes and the favicon and PWA files of each app, which you only install if you use them). Installing `@jotis-me/react` brings in `@jotis-me/tokens`, and with it the line icons of `@untitledui/icons`. If you import them in your code, add that package too.
+
+## Next.js (App Router)
+
+<Code code={"bun add @jotis-me/react tailwindcss @tailwindcss/postcss"} language="sh" />
+
+Create `postcss.config.mjs`:
+
+<Code code={`export default { plugins: { "@tailwindcss/postcss": {} } };`} language="js" />
+
+If your app already has Tailwind v4, like the ones `create-next-app` creates with it, that part is done: all that is missing is `bun add @jotis-me/react`.
+
+In `app/globals.css`:
+
+<Code
+	code={`@import "tailwindcss";
+@import "@jotis-me/react/styles.css";`}
+	language="css"
+/>
+
+Components without state (`Badge`, `PageHeader`, `Alert`…) work as Server Components. The interactive ones (`Modal`, `Tabs`, `DatePicker`…) already have `"use client"`: import them from a server page without wrapping them.
+
+**Links.** With `RegulaNext` in the layout, around the app, the links of all the components become `next/link`: they change page without reloading it and load the next one ahead of time. It works for menus too. `prefetch={false}` turns that early loading off. The full layout is [further down](#what-your-app-adds).
+
+**Images.** The components with a photo (`BlogPostCard`, `Testimonial`, `TeamMemberCard`, `InlineCTA`…) take the one from `next/image`, which fills its space. `sizes` is the width the card takes up:
+
+<Code code={NEXT_IMAGE} language="tsx" />
+
+## Astro
+
+<Code
+	code={`bunx astro add react tailwind
+bun add @jotis-me/react`}
+	language="sh"
+/>
+
+With Astro 5.2 or later, the first command installs React (`@astrojs/react`, `react` and `react-dom`) and Tailwind (`tailwindcss` and `@tailwindcss/vite`), adds them to `astro.config` and creates `src/styles/global.css`. Import it in your layout and add the second line:
+
+<Code
+	code={`@import "tailwindcss";
+@import "@jotis-me/react/styles.css";`}
+	language="css"
+/>
+
+Without a directive, a component is rendered on the server and sends no JavaScript. The interactive ones need a `client:*` directive (`client:load`, `client:visible`…). Props that are functions (`onChange`, `render`) cannot cross from an `.astro` page to an island: wrap the component in a `.tsx` file and pass it the function there.
+
+**Links.** Astro uses `<a>` links, the same ones that Regula renders. To load the page ahead of time on hover, in `astro.config.mjs`:
+
+<Code code={ASTRO_PREFETCH} language="js" />
+
+**Images.** The images from `astro:assets` go in the `slot` of the prop and fill its space:
+
+<Code code={ASTRO_IMAGE} language="astro" />
+
+## What your app adds
+
+With the styles imported you already have the typeface, the text colour, the background, the selection colour, the font smoothing and the colour of the native controls. Don't repeat them on the `<body>`. If you want to change any of them, the class you add wins.
+
+What depends on your app goes in its layout: the language, `ThemeScript` for dark mode, `SkipLink` for skipping to the content with the keyboard and, in Next.js, `RegulaNext` for the links. That is standard [`STK-008`](/standards/stack/#stk-008).
+
+In Next.js, `app/layout.tsx`:
+
+<Code code={NEXT_LAYOUT} language="tsx" />
+
+In Astro, `src/layouts/Layout.astro`:
+
+<Code code={ASTRO_LAYOUT} language="astro" />
+
+**In another language.** The components come with their texts in Spanish. The package also has the catalogue in English, `en`, and you set it once for the whole app with [`RegulaMessages`](/components/regula-messages/).
+
+## Dark mode
+
+The theme is set by the `dark-mode` class on `<html>`. `@jotis-me/react/theme` sets it for you: `ThemeScript` goes in the `<head>` and applies the choice before the page is painted, so there is no flicker. With nothing chosen, it follows the system.
+
+<Code code={THEME_HEAD} language="tsx" />
+
+`suppressHydrationWarning` is for Next: it tells React that the class of `<html>` changes before it arrives. In Astro it is not needed.
+
+For choosing, `useTheme` gives you the choice and how to change it, and remembers it in that browser:
+
+<Code code={THEME_PICKER} language="tsx" />
+
+With a content security policy, pass its `nonce` to `ThemeScript`. If you allow scripts by their hash, `themeScript("my-app-theme")` gives you the exact text.
+
+## Names of the utilities
+
+- **Colours.** Each token is the utility with the same name: `bg-primary`, `bg-brand-solid`, `text-secondary`, `text-brand-secondary`, `border-secondary`, `text-fg-quaternary`, `ring-focus-ring`, `bg-utility-brand-50`. No hex values and no raw palette (`bg-indigo-600`): it does not exist in the theme.
+- **Dark.** The `dark-mode` class on `<html>` or on any ancestor. The `dark:` variant responds to that class, not to the system preference.
+- **Transparency.** `alpha-white` and `alpha-black` accept the opacity modifier: `bg-alpha-white/10`, `border-alpha-black/20`.
+- **Radii and blur.** Same names as Tailwind: `rounded-lg` = 10px, `backdrop-blur-lg` = 16px.
+- **Spacing.** The names of the guide are the numeric scale of Tailwind, px ÷ 4: `spacing-xs` (4) = `1`, `spacing-md` (8) = `2`, `spacing-lg` (12) = `3`, `spacing-xl` (16) = `4`, `spacing-3xl` (24) = `6`, `spacing-4xl` (32) = `8`. Container: `max-w-container` (1280); paragraphs: `max-w-paragraph` (720).
+- **Typography.** `text-xs` … `text-xl` and `text-display-xs` … `text-display-2xl`, with their line height; families `font-body`, `font-display` and `font-mono`.
+- **Shadows.** `shadow-xs` … `shadow-3xl`, `shadow-xs-skeuomorphic` and the focus ring `shadow-focus-ring` (`shadow-focus-ring-error` for errors).
+
+## Without Tailwind
+
+All the tokens are also available as CSS variables with the name in the guide: `var(--bg-primary)`, `var(--text-tertiary)`, `var(--spacing-xl)`, `var(--radius-lg)`. Import `@jotis-me/tokens/tokens.css` and `@jotis-me/tokens/fonts.css`.

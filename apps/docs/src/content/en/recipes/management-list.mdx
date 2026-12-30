@@ -1,0 +1,74 @@
+---
+title: Management list
+description: "A table of your own things to search, filter, edit and delete: expenses, customers or orders."
+---
+
+A recipe is a starting point, not a standard. What you do have to follow are the [composition standards](/standards/composition/).
+
+## What people come for
+
+To find one particular thing and change it, or to do the same to several at once.
+
+## What they see first
+
+The list. The title, the search and the filters fit above it without pushing it off the screen. In the example, the state of each order has colour and the rest does not: it is what people look for when they go through the list.
+
+## Selecting and filtering
+
+When several rows are selected, their actions appear above the table, with how many are selected. On changing page or filter, the selection is cleared ([`CPS-013`](/standards/composition/#cps-013)).
+
+To filter, pass a `FilterMenu` in the `extra` of `FilterBar`: it opens next to its button and the list stays in view. To filter by dates, add a `DatePicker` with `range` there.
+
+## Sorting and paginating
+
+[`Table`](/components/table/) sorts the rows it receives, and with pages it only receives those of one. Store the order, sort them all and cut afterwards:
+
+```tsx
+const [sort, setSort] = useState<TableSort>({ key: "date", direction: "descending" });
+
+const sorted = expenses
+	.filter(matches)
+	.toSorted((a, b) => compare(a, b, sort.key) * (sort.direction === "ascending" ? 1 : -1));
+const rows = sorted.slice((page - 1) * SIZE, page * SIZE);
+
+<Table columns={columns} rows={rows} sort={sort} onSortChange={setSort} />
+```
+
+`compare` is yours: it compares two rows by that column, with numbers as numbers and text with `localeCompare`. On searching, filtering or sorting, go back to the first page.
+
+## On a phone
+
+Keep what is needed to recognise the row and what matters most about it. The rest moves below the first column or is hidden:
+
+```tsx
+const columns = [
+	{ key: "concept", label: "Item", primary: true, wrap: true },
+	{ key: "category", label: "Category", narrow: "hide" },
+	{ key: "date", label: "Date", narrow: "below" },
+	{ key: "amount", label: "Amount", align: "right" },
+	{ key: "actions", label: "Actions", type: "action-icons", align: "right" },
+];
+```
+
+## Deleting
+
+[`CPS-015`](/standards/composition/#cps-015) says when to undo and when to ask, and [`ACC-002`](/standards/accessibility/#acc-002) says where the focus goes. With Regula:
+
+- **"Undo"** goes in a notice, which leaves after 10 seconds. If people will only miss it later, that is not enough: ask first.
+- **The question** is a [`Modal`](/components/modal/).
+
+## What is usually too much
+
+- A column for every piece of data that is stored.
+- A card with figures above the list that nobody asked for.
+- The filters open when people almost always search by name.
+
+## Think about this too
+
+- **When there is nothing yet.** Say what goes here and add the button to create one.
+- **When the filter finds nothing.** That is a different message, with a button to remove the filters.
+- **When saving or deleting fails.** The row goes back to its place and a message says what happened.
+
+## What to build it with
+
+[`FilterBar`](/components/filter-bar/) above [`Table`](/components/table/) and [`Pagination`](/components/pagination/) below. [`FilterMenu`](/components/filter-menu/) for filtering, [`Modal`](/components/modal/) for adding and editing, [`ToastProvider`](/components/toast-provider/) for the notices, [`Skeleton`](/components/skeleton/) while it loads and [`EmptyState`](/components/empty-state/) when there is nothing.

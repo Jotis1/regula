@@ -1,0 +1,98 @@
+---
+title: Live stream panel and overlay for OBS
+description: "What a streamer uses: their panel for running the chat, and the transparent page that shows in OBS."
+---
+
+A recipe is a starting point, not a standard. What you do have to follow are the [composition standards](/standards/composition/).
+
+## What people come for
+
+To look for a second and act while they talk to their audience. What they do most often is always in view and in the same place.
+
+## What they see first
+
+Whether they are live and whether everything works. After that, the chat. In the example, the chat takes up more room than the notices, and the actions on a message appear right below it.
+
+## Ending the live stream
+
+The button goes far from the ones that are pressed often, and asks first.
+
+## Moderating the chat
+
+Each message in [`ChatBox`](/components/chat-box/) is a button, and a button cannot have others inside. You choose the message, and the actions appear in a bar below the chat, with its place always reserved so that the chat does not change height:
+
+```tsx
+<ChatBox
+	size="sm"
+	messages={messages}
+	onSelect={setPicked}
+	selectedId={picked?.id}
+	selectIcon={Shield01}
+	labels={{ select: "Moderate", selected: "Chosen", selectName: (_, user) => `Moderate the message from ${user}` }}
+/>
+<div className="flex min-h-9 flex-wrap items-center gap-2">
+	{picked ? (
+		<>
+			<p className="text-sm text-secondary">Message from {picked.user}</p>
+			<Button size="sm" onClick={pin}>Pin</Button>
+			<Button size="sm" hierarchy="secondary" onClick={remove}>Delete</Button>
+			<Button size="sm" hierarchy="secondary" onClick={silence}>Mute</Button>
+		</>
+	) : (
+		<p className="text-sm text-tertiary">Choose a message to moderate it.</p>
+	)}
+</div>
+```
+
+In a fast chat:
+
+- **It stops by itself while somebody is choosing.** With the mouse over it or the keyboard focus inside, `ChatBox` stops moving and says it is paused. Keep passing it the new messages: they all appear on leaving.
+- **Keep the last 200,** not all of them.
+- **Set `announce={false}`:** a screen reader cannot read every message.
+
+## The overlay page
+
+This is the one you add to OBS as a browser source. It goes over the video, so it has no background, no header and no theme.
+
+In Next it needs **its own root layout**. Put the panel in a route group and leave the overlay outside, with no shared `layout.tsx` in `app/`:
+
+```text
+app/
+├── (panel)/
+│   ├── layout.tsx     html, body, header, ThemeScript and notices
+│   └── page.tsx
+└── overlay/
+    ├── layout.tsx     transparent html and body, nothing else
+    └── page.tsx
+```
+
+```tsx
+import "../globals.css";
+
+export default function OverlayLayout({ children }: { children: ReactNode }) {
+	return (
+		<html lang="en" className="bg-transparent">
+			<body className="bg-transparent">{children}</body>
+		</html>
+	);
+}
+```
+
+The live stream pieces are always dark, so `ThemeScript` is not needed. In Astro, give that page its own layout, with the same two classes.
+
+OBS is another browser: it does not share memory with the panel. What is done in the panel reaches the overlay through the server.
+
+## When the connection drops
+
+- **In the panel,** a [`Banner`](/components/banner/) says that the connection has dropped and that it is trying again, and goes away by itself when it is back. Reserve its place or put it on top, so that the page does not jump. What was already there stays on screen, and the actions that need a connection are disabled.
+- **In the overlay, nothing.** The audience does not need to see an error. The last thing shown stays, and whatever expires, such as a countdown or an alert, is removed.
+- **When it is back,** do not fire all the alerts that piled up at once.
+
+## What is usually too much
+
+- Audience charts during the live stream. They are for looking at afterwards.
+- A notice for every new follower: that is what the list of events is for.
+
+## What to build it with
+
+In the panel, [`StreamStatus`](/components/stream-status/), [`ChatBox`](/components/chat-box/) in `sm`, [`StreamPinnedMessage`](/components/stream-pinned-message/) in `sm`, [`StreamEvents`](/components/stream-events/) and [`ScaledPreview`](/components/scaled-preview/) to see a small version of the overlay. In the overlay, [`StreamAlert`](/components/stream-alert/), [`StreamPinnedMessage`](/components/stream-pinned-message/), [`StreamGoal`](/components/stream-goal/) and [`StreamPoll`](/components/stream-poll/).

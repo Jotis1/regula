@@ -1,0 +1,138 @@
+title: CI
+description: How continuous integration is set up to protect the main branch without making anyone wait longer than needed.
+rules:
+    INT-001:
+        title: A workflow with required checks is not filtered by paths or branches
+        short: Required checks without filters
+        statement: >-
+            The workflow that provides the required checks starts on every PR. It has no `paths`, `paths-ignore`,
+            `branches` or `branches-ignore` under `pull_request`. To avoid extra work, jobs are skipped from the inside,
+            with `if:`.
+        rationale: >-
+            If a filter stops the workflow from starting, its checks are never reported. The PR is left waiting for a
+            "Pending" status that never resolves, and cannot be merged. A job skipped with `if:`, on the other hand, counts
+            as passed.
+        good:
+            - The workflow always starts, and the job decides whether to run
+        bad:
+            - A path filter in the workflow that provides the required checks
+
+    INT-002:
+        title: Jobs are skipped only for safe paths or for what the PR already tested
+        short: Which jobs can be skipped
+        statement: >-
+            A detection job compares what changed with an explicit list of paths that no check reads, such as
+            `openspec/changes/archive/**`. The code jobs are skipped only if every changed file is on the list. A single
+            file outside it is enough for everything to run. The CI, the Turbo and Biome config, the lockfile and the root
+            scripts are never on the list. On the main branch everything runs, unless the merge commit has the same files
+            as the PR and the required check of that PR passed.
+        rationale: >-
+            Skipping by mistake lets unchecked code through; running by mistake only costs a few minutes. That is why you
+            declare what is harmless, not what is affected: `turbo query affected` does not see the files that the CI runs
+            outside Turbo, and with a change in `ci.yml` it would say there is nothing to check. Releases come from the
+            main branch: comparing it with the previous push would accept one that failed. With the same files as the PR, on
+            the other hand, repeating the tests only costs time and gives them another chance to fail for no reason.
+        good:
+            - The list of safe paths, with only what is needed
+        bad:
+            - Deciding from what Turbo sees as affected
+        review: That no CI step reads any path on the list, and that every new path comes with its test. `check:ci` checks that a push is not compared with the previous one.
+
+    INT-003:
+        title: A gate job is the only required check
+        statement: >-
+            The ruleset of the main branch requires a single job, which depends on all the others and runs with `if:
+            always()`. It reads the result of each one with `toJSON(needs)` and fails if any of them failed or was
+            cancelled, if the detection failed, or if a code job was skipped when there was code.
+        rationale: >-
+            GitHub counts a skipped job as passed, even if it was skipped because another job it depends on failed. Without
+            the gate, a broken detection would skip every check and the PR would pass. The ruleset also stays the same when
+            a job is added or split.
+        good:
+            - The gate reads the result of each job
+        bad:
+            - caption: The ruleset requires jobs that can be skipped
+              code: "Required checks: Checks, Browser"
+
+    INT-004:
+        title: Turbo declares everything the deployment reads
+        statement: >-
+            The `outputs` of a Turbo task include everything that a later step or the deployment reads, and its `env`, the
+            environment variables that change what it generates. Its `inputs` include the files it reads from outside its
+            package, except those of a package it already depends on.
+        rationale: >-
+            On a cache hit, Turbo only restores what is declared. If the folder that the Vercel adapter publishes is
+            missing, the build finishes fine in seconds and the deployment comes out empty: it happened to
+            `regula.jotis.me`, which returned 404 on every path. With `inputs` it is the other way round: if a test reads a
+            file that Turbo does not know about, that file changes and the cache repeats the earlier result, even if the
+            test would now fail.
+        good:
+            - The output of the Vercel adapter, and the variable that turns it on
+            - A test that reads the root configuration
+        bad:
+            - Only `dist/`, although Vercel publishes `.vercel/output`
+        review: That every folder read by a step of the CI or of the deployment is in the `outputs` of the task that creates it.
+
+    INT-005:
+        title: An app is deployed only if it has changed
+        statement: >-
+            The Vercel project of each app has an `ignoreCommand` in its `vercel.json` that runs `turbo@<version> query
+            affected --packages <app> --base "$VERCEL_GIT_PREVIOUS_SHA" --exit-code || exit 1`, and reads the version of
+            `turbo` from the root `package.json` instead of repeating it. Don't use `turbo-ignore`, which is deprecated.
+        rationale: >-
+            Deploying without changes wastes builds, and may publish something different from what was there. `turbo query
+            affected` knows which packages the app depends on. When in doubt (a new branch, with no previous commit) it
+            exits with 2, and Vercel only understands 0 (don't build) and 1 (build): any other code makes the deployment
+            fail, so `|| exit 1` turns it into "build". Vercel runs the command before installing, so you have to tell it
+            the version; if it is written a second time, somebody updates one and forgets the other.
+        good:
+            - The app's vercel.json
+        bad:
+            - The deprecated tool, with no version
+
+    INT-006:
+        title: The CI uses Turbo's remote cache, signed
+        statement: >-
+            The step that runs Turbo gets `TURBO_TOKEN` (a secret) and `TURBO_TEAM` (a variable) to use the team's remote
+            cache, the same one that the Vercel builds use. They go in the `env` of that step, not in the job's or the
+            workflow's. The token is only passed on the main branch; without it, the build runs without the remote cache and
+            does not fail. The cache is signed: `remoteCache.signature` in `turbo.json`, and the key
+            `TURBO_REMOTE_CACHE_SIGNATURE_KEY` only in that step and in Vercel's Production environment.
+        rationale: >-
+            Several jobs build the same thing. With the remote cache, the first one builds and the rest restore in seconds.
+            A PR runs unreviewed code: with the token, it could write to the cache that the others use. In the job's `env`,
+            every dependency that runs in the job can read it; in the step, only those of the build. And a Vercel preview
+            also writes to the cache: without a signature, it could leave files there that production would use.
+        good:
+            - Token, key and team in the step that builds, and the signature in turbo.json
+        bad:
+            - The token, in view of everything the job runs
+            - Every job builds from scratch
+
+    INT-007:
+        title: Long suites are split up
+        statement: >-
+            An e2e suite that takes more than 10 minutes is split into jobs that run at the same time, by how long the
+            tests take and not by how many there are: with several browsers, each one gets its own job and the longest is
+            split into shards. Checks that do not depend on each other go in parallel jobs, not in consecutive steps of the
+            same job.
+        rationale: >-
+            A PR takes as long as its slowest job. Splitting does not save machine minutes, but it does save waiting.
+            Playwright splits by number of tests, so a slow browser ends up entirely in the last shard.
+        good:
+            - A matrix by browser, with the longest one in two shards
+        bad:
+            - The whole suite and Lighthouse, one after the other, in a single job
+        review: That no job takes more than 15 minutes on a PR with code; if one does, split it.
+
+    INT-008:
+        title: A new run on the same branch cancels the previous one
+        statement: >-
+            The workflow has a `concurrency` block with one group per branch and `cancel-in-progress: true`.
+        rationale: >-
+            After a new push, the result of the previous run is no use any more. Letting it run only takes up runners and
+            delays the one that matters.
+        good:
+            - One group per branch, which cancels the previous run
+        bad:
+            - Without concurrency, every push adds a run

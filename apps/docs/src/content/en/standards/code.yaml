@@ -1,0 +1,253 @@
+title: Code
+description: How TypeScript is written in the suite, what the compiler warns about and which rules Biome looks after.
+rules:
+    COD-001:
+        title: The tsconfig has all seven flags
+        statement: >-
+            Every `tsconfig.json`, on top of the one the framework generates, has `strict`, `noUncheckedIndexedAccess`,
+            `erasableSyntaxOnly`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch` and
+            `verbatimModuleSyntax`. The check looks at the configuration with its `extends` already resolved, so it does
+            not matter whether a flag comes from the Astro preset or from the base of the monorepo.
+        rationale: >-
+            `noUncheckedIndexedAccess` types `items[0]` as `T | undefined`: without it, the compiler takes for granted
+            that the element exists. `erasableSyntaxOnly` rules out whatever cannot simply be erased (`enum`,
+            `namespace`), and leaves what Node and Bun accept without compiling. `noImplicitOverride`,
+            `noImplicitReturns` and `noFallthroughCasesInSwitch` catch cheap mistakes, and `verbatimModuleSyntax` makes
+            you keep types apart from values.
+        good:
+            - The flags on top of the framework's tsconfig
+        bad:
+            - caption: An index that the type takes for granted
+              code: |-
+                  // Without noUncheckedIndexedAccess, `first` is `Item` even if the list is empty
+                  const first = items[0];
+                  console.error(first.name);
+
+    COD-002:
+        title: Every workspace with TypeScript has its typecheck
+        statement: >-
+            A workspace with a `tsconfig.json` has a `typecheck` script, and the CI runs it. In Astro it is
+            `astro check`, which also looks at the `.astro` files; everywhere else, `tsc --noEmit`.
+        rationale: >-
+            Some bundlers do not check types when they build (`astro build` does not), and the examples are what people
+            copy when they start a project. Without a `typecheck` of its own, a type error reaches production without
+            anyone seeing it.
+        good:
+            - Astro with its check
+        bad:
+            - A workspace with a tsconfig and no script
+
+    COD-003:
+        title: Don't write any
+        statement: >-
+            Whatever is not known is `unknown`, and is narrowed before it is used. There is no `any`, and no casts
+            (`as any`) to silence the compiler.
+        rationale: >-
+            `any` turns off type checking where it is written and in everything it touches afterwards. With `unknown`,
+            the compiler makes you check what comes from outside before you use it.
+        good:
+            - An unknown value that is narrowed
+        bad:
+            - any, to get to the property
+
+    COD-004:
+        title: Don't use the non-null assertion
+        statement: >-
+            Don't write `value!`. If the value may be missing, the code decides what to do: return, throw an error with
+            a clear message or use a default value.
+        rationale: >-
+            `!` tells the compiler to keep quiet without checking anything. With `noUncheckedIndexedAccess` on, it would
+            be the easy way out, and exactly what that option is meant to prevent.
+        good:
+            - The code decides what happens if there is no element
+        bad:
+            - An assertion that silences the compiler
+
+    COD-005:
+        title: Suppressions say why
+        statement: >-
+            Don't use `@ts-ignore` or `@ts-nocheck`. A `@ts-expect-error` or a `biome-ignore` is followed by its reason
+            (in `biome-ignore`, after the colon that follows the rule). If you need to suppress a warning, cover as
+            little as possible: a line, not a file.
+        rationale: >-
+            `@ts-ignore` stays silent when the error goes away, and `@ts-nocheck` turns off a whole file.
+            `@ts-expect-error` fails once it is no longer needed, and the reason is what somebody will need a year from
+            now to decide whether it can be removed.
+        good:
+            - A type test with its reason
+        bad:
+            - A suppression that says nothing, and gives no warning when it is no longer needed
+
+    COD-006:
+        title: Published packages are ESM, with correct exports and types
+        short: ESM packages, with exports and types
+        statement: >-
+            A published package is ESM only (`"type": "module"`), declares `exports`, and every entry has its types.
+            What it publishes must work when imported from Node and from a bundler.
+        rationale: >-
+            When `exports` is wrong, the editor cannot find the types or Node cannot resolve the entry, and those
+            failures only show up when the package is installed. `publint` and `arethetypeswrong` find them before
+            publishing.
+        good:
+            - An entry with its types
+        bad:
+            - No exports and no types for whoever imports it
+
+    COD-007:
+        title: Published packages compile with NodeNext
+        statement: >-
+            The tsconfig of a published package sets `module` and `moduleResolution` to `NodeNext`, so relative imports
+            carry the `.js` extension.
+        rationale: >-
+            An import without an extension works with the project's bundler and fails in Node, where the package is
+            installed. With `NodeNext`, the compiler flags it as you write it, not when somebody imports it.
+        good:
+            - The import with its extension
+        bad:
+            - The import without an extension
+
+    COD-008:
+        title: Sets of values are unions of literals, not enums
+        short: Unions of literals, not enums
+        statement: >-
+            A closed set of values is written as a union of literals (`"sm" | "md" | "lg"`), not as an `enum`.
+        rationale: >-
+            An `enum` generates code at runtime and cannot simply be erased, which `erasableSyntaxOnly` does not allow. A
+            union of literals weighs nothing, is compared with plain text and is serialised as it is.
+        good:
+            - A union of literals
+        bad:
+            - An enum
+
+    COD-009:
+        title: Modules use named exports
+        statement: >-
+            A module uses named exports. `export default` is only for the places where the framework or the tool requires
+            it: the special files of Next (`page`, `layout`, `loading`, `error`, `not-found`…) and configuration files.
+        rationale: >-
+            A default export can be imported under any name, so the same component ends up with three. With named exports,
+            the editor autocompletes, renaming works and searching for a use finds them all.
+        good:
+            - An island with its name
+            - The Next page, which the framework imports by its default export
+        bad:
+            - A component with a default export
+        exceptions:
+            - where: "`**/app/**/{page,layout,template,loading,error,global-error,not-found,default,opengraph-image,twitter-image,icon,apple-icon,sitemap,robots,manifest}.{ts,tsx}`"
+              why: Next.js imports these files by their default export.
+            - where: "`**/*.config.{ts,mts,js,mjs}`"
+              why: The tools (Astro, Vitest, Playwright, PostCSS…) load their configuration from the default export.
+
+    COD-010:
+        title: What is only a type is imported with import type
+        statement: >-
+            An import that only brings types is written `import type { Props } from "…"`, or `import { type Props, render
+            } from "…"` if it also brings values.
+        rationale: >-
+            It makes clear what disappears when the code is compiled, and stops a bundler from loading a module just for
+            its types. With `verbatimModuleSyntax`, the compiler requires it too.
+        good:
+            - The type, marked as such
+        bad:
+            - A type imported as if it were a value
+
+    COD-011:
+        title: Don't re-export with export *
+        statement: >-
+            A module that re-exports does it name by name (`export { Button } from "./Button.js"`), not with `export *`.
+            When the list comes from a generator, the generator writes the names.
+        rationale: >-
+            With `export *`, you cannot see in the file what is public: a name that appears or disappears does not show
+            in the diff, and nobody can tell what the module offers without opening all the others.
+        good:
+            - Every name, one per line
+        bad:
+            - Whatever is there
+
+    COD-012:
+        title: Don't import with import * as, except to go through a module
+        short: No import * as
+        statement: >-
+            Import by name. Use `import * as` only when the code needs every export of the module (to go through them or to
+            look one up by its name), with a `biome-ignore` that gives the reason.
+        rationale: >-
+            A namespace import can stop the bundler from removing what is not used. If the code uses a few names, it
+            imports them; if it really goes through the module, it says so.
+        good:
+            - By name
+            - A catalogue that goes through every icon
+        bad:
+            - The whole module, to use two names
+        exceptions:
+            - where: Code that goes through every export of a module, or looks them up by name
+              why: It needs the whole module. The Biome suppression gives the reason.
+
+    COD-013:
+        title: No console.log in the code in src
+        statement: >-
+            The code in `src/` does not write to the console, except with `console.error` and `console.warn`. Scripts,
+            tests, e2e and configuration files are left out: there, the console is the output of the program.
+        rationale: >-
+            A forgotten `console.log` ends up in production and in the console of whoever uses the package. `error` and
+            `warn` do report something that somebody has to see.
+        good:
+            - A warning worth seeing
+        bad:
+            - A debugging log
+        exceptions:
+            - where: "`**/scripts/**`, `**/test/**`, `**/e2e/**` and `**/*.config.{ts,mts,js,mjs}`"
+              why: "They are programs and tests: the console is their output."
+
+    COD-014:
+        title: Simple things first (KISS)
+        statement: >-
+            Write the most direct solution that solves today's case. No layers, factories, options or abstractions for
+            cases that do not exist yet: add them when the second real case arrives, not before. Between two solutions
+            that work, the one you understand after reading it once wins.
+        rationale: >-
+            Every extra layer has to be read, tested and maintained, even if nobody uses it. Simple code is easier to
+            change when the real case arrives, and a person or an agent understands it without following the trail
+            through five files.
+        good:
+            - The function that does the one thing it is asked to do
+        bad:
+            - A factory with options that nobody uses
+        review: That the change adds no layers, options or abstractions that nobody uses today, and that there is no more direct way of doing the same.
+
+    COD-015:
+        title: Native first
+        statement: >-
+            Before you add a dependency or write your own code, use what the platform already gives you: HTML elements
+            (`<button>`, `<a>`, `<dialog>`, `<details>`, `<input type="date">`, `<form>`) and the APIs of the browser and
+            of JavaScript (`Intl`, `fetch`, `URL`, `structuredClone`, `Array.prototype.toSorted`). Leave the native
+            option only when it does not cover the case, and say why in a comment.
+        rationale: >-
+            Native features already take care of the keyboard, focus, accessibility and performance, add nothing to the
+            bundle and never need updating. Rebuilding them by hand usually leaves some of that out.
+        good:
+            - caption: A collapsible section with details and summary
+              code: |-
+                  <details>
+                    <summary>Order details</summary>
+                    <OrderLines order={order} />
+                  </details>
+        bad:
+            - caption: The same section rebuilt by hand, with state and attributes
+              code: |-
+                  const [open, setOpen] = useState(false);
+                  <div>
+                    <div role="button" tabIndex={0} aria-expanded={open} onClick={() => setOpen(!open)}>
+                      Order details
+                    </div>
+                    {open && <OrderLines order={order} />}
+                  </div>
+        review: That there is no new dependency or code of your own for something that an HTML element, a platform API or a framework component already solves.
+        exceptions:
+            - where: The components that come with the framework (`next/link`, `next/image`, Astro's `<Image>`)
+              why: >-
+                  They count as native: they are the way the framework asks for, and they add the preloading and the
+                  optimisation that the HTML element lacks.
+            - where: The components of `@jotis-me/react`
+              why: >-
+                  Apps use them instead of the bare element, because they bring the design of the suite. The standard
+                  applies to what they render inside.

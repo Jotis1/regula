@@ -1,0 +1,95 @@
+---
+title: Form with unsaved changes
+description: "Create or edit something with several fields: what order they go in, when to point out an error and what happens on leaving without saving."
+---
+
+A recipe is a starting point, not a standard. What you do have to follow are the [composition standards](/standards/composition/).
+
+## What people come for
+
+To get something written down and carry on with their day. People who edit usually change a single field.
+
+## What they see first
+
+The first field to fill in. The title says what is being edited. In the example, the error is below the time and says how to fix it.
+
+## The fields and the buttons
+
+- **What is optional** says so in its label.
+- **The primary button** says what it does ("Save expense"), and "Cancel" goes next to it. It is not disabled because something is missing ([`STA-002`](/standards/states/#sta-002)).
+- **Where it goes.** A few fields fit in a [`Modal`](/components/modal/). If people need to look at the page while they fill it in, a [`Slideout`](/components/slideout/). If there are many, or if somebody may want to come back with a link, use a page.
+
+## Errors
+
+- **On sending, not while typing.** After that, each field is corrected as soon as it stops being wrong.
+- **Next to the field, and saying how to fix it.** Pass it in `error`.
+- **The focus goes to the first field with an error.** The fields where you type or choose accept `ref`.
+- **A failure on saving** does not delete what was written ([`CPS-014`](/standards/composition/#cps-014)). Say so in an [`Alert`](/components/alert/) at the top of the form, and scroll up to it. At the bottom, the notices would cover it. The save button is there to try again.
+
+## Leaving without saving
+
+Ask only if there are changes. A form that is just as it was simply closes, with Escape too.
+
+1. Store the initial values and compare them: that is `dirty`.
+2. In a `Modal` or a `Slideout`, go through the question in its `onClose`. That covers the X, Escape and "Cancel".
+3. Warn on closing the tab too, whether it is a page or a panel:
+
+```tsx
+useEffect(() => {
+	if (!dirty) return;
+	const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+	window.addEventListener("beforeunload", warn);
+	return () => window.removeEventListener("beforeunload", warn);
+}, [dirty]);
+```
+
+4. The links of the app itself and the Back button do not go through `beforeunload`: ask the same question before changing page. For the links, listen to them before the app does:
+
+```tsx
+useEffect(() => {
+	if (!dirty) return;
+	const ask = (event: MouseEvent) => {
+		const link = (event.target as Element).closest("a[href]");
+		const newTab = event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0;
+		if (!link || newTab || link.getAttribute("href")?.startsWith("#")) return;
+		event.preventDefault();
+		event.stopPropagation();
+		setAsking(true);
+	};
+	document.addEventListener("click", ask, true);
+	return () => document.removeEventListener("click", ask, true);
+}, [dirty]);
+```
+
+For a single value, such as a number in a `Modal`, there is no need to ask.
+
+The question is a [`Modal`](/components/modal/) with two clear ways out, "Keep editing" and "Discard changes". On saving, the new values become the initial ones, and the question no longer comes up.
+
+```tsx
+const close = () => (dirty ? setAsking(true) : onClose());
+
+<Modal title="Edit expense" onClose={close} actions={actions}>
+	{fields}
+</Modal>
+<Modal
+	open={asking}
+	title="Discard the changes?"
+	description="What you have written has not been saved."
+	onClose={() => setAsking(false)}
+	actions={
+		<>
+			<Button hierarchy="secondary" onClick={() => setAsking(false)}>Keep editing</Button>
+			<Button destructive onClick={onClose}>Discard changes</Button>
+		</>
+	}
+/>
+```
+
+## What is usually too much
+
+- A field that can be worked out or remembered.
+- An explanation below every field.
+
+## What to build it with
+
+[`Input`](/components/input/), [`NumberInput`](/components/number-input/) for amounts and quantities, [`Select`](/components/select/) or [`RadioGroup`](/components/radio-group/) to choose one, [`DatePicker`](/components/date-picker/) for dates and [`FileUpload`](/components/file-upload/) for files. [`FieldGroup`](/components/field-group/) to group the ones that belong together and [`ToastProvider`](/components/toast-provider/) to say that it has been saved.

@@ -1,0 +1,86 @@
+title: Naming
+description: What the packages of the suite are called, so that the name alone tells you whose they are and where they live.
+rules:
+    NAM-001:
+        title: Private packages are named after their domain, reversed
+        short: Names of private packages
+        statement: >-
+            The `name` of a private package is the domain of the product written in reverse (`me.jotis.regula`). If the
+            package is not deployed on a domain of its own, it is the name of its parent plus one segment
+            (`me.jotis.regula.docs`). Segments are separated by dots, in lower case and with hyphens inside each one.
+        rationale: >-
+            It is the reverse domain notation of Java, Android and iOS. A name like this does not clash with any on npm,
+            says whose package it is and groups only the ones that belong to the same product. A `docs` or an
+            `example-astro` on its own does not say whose it is.
+        good:
+            - The Regula site and its Astro example
+        bad:
+            - Names on their own, with no owner
+
+    NAM-002:
+        title: Published packages use the scope of the organisation
+        statement: >-
+            Every package published on npm is called `@jotis-me/<name>`, with the name in lower case and with hyphens.
+        rationale: >-
+            On npm, names without a scope are first come, first served: anyone could register `me.jotis.regula.react`
+            before us, or publish a similar one. The `@jotis-me` scope is a namespace reserved for the organisation, and
+            whoever installs the package knows whose it is.
+        good:
+            - A published package
+        bad:
+            - A published package with a reverse domain name
+
+    NAM-003:
+        title: Files are named in kebab-case, and components may use PascalCase
+        short: File names
+        statement: >-
+            File names are in kebab-case (`format-date.ts`, `button.test.tsx`) and in ASCII only. Component files (`.tsx`
+            and `.astro`) may also be in PascalCase, with the name of the component (`DatePicker.tsx`, `InlineCTA.tsx`:
+            acronyms are allowed). Next and Astro routes comply just as each framework asks for them.
+        rationale: >-
+            A single rule keeps the same folder from mixing `formatDate.ts`, `format_date.ts` and `FormatDate.ts`, and
+            keeps a system that ignores case, like the one in Windows, from treating two names as one. With PascalCase, you
+            open the folder and see which file is the component.
+        good:
+            - A utility in kebab-case next to its component
+        bad:
+            - A utility in camelCase
+        exceptions:
+            - where: "`**/*.tsx` and `**/*.astro`"
+              why: A component may be in PascalCase because that is the name of its export, and acronyms (`InlineCTA`) are allowed.
+            - where: Dynamic routes in Next and Astro (`[slug].astro`, `[...slug].astro`, `[[...slug]]`)
+              why: The frameworks name them with brackets and an ellipsis, and that is how they recognise them.
+
+    NAM-004:
+        title: An option is named for what it is, never with a number
+        statement: >-
+            The values you choose from in a prop say what each one looks like or does (`columns-newsletter`), never a
+            catalogue number (`large-04`). A rough name is better than a number. Every value of `variant` and of `type`
+            also has a line in its JSDoc that says what it is and, if two are alike, when to choose it. Numbers that
+            measure something, such as `16:9` or `2xl`, stay.
+        rationale: >-
+            Whoever chooses, a person or an AI, often sees only the name, not the drawing. Between `large-01` and
+            `large-13` there is no way to get it right, so they settle for the first one or draw their own by hand.
+        good:
+            - You can choose without opening the site
+        bad:
+            - You have to see them all to know which is which
+
+    NAM-005:
+        title: The same thing has the same name in every component
+        statement: >-
+            Before you name a prop, check whether another one already does the same, and use its name. The common ones are
+            `variant`, the look; `type`, what kind of thing it is, when that changes what it contains or does;
+            `hierarchy`, how much weight an action has; `layout`, how the same parts are arranged; `theme`, what background
+            it sits on; `size`, the size; `value` and `onChange`, the value and its callback; `open` and `onOpenChange`,
+            whether it is open; `labels`, the texts that come with the component; `format`, how a figure is written;
+            `motion`, whether it animates in or out; and `iconLeading` and `iconTrailing`, the icons before and after. The
+            callback of any other value is named after it: `segment` and `onSegmentChange`.
+        rationale: >-
+            If you know how to use one component, you get the next one right. If the look is called `type` in one,
+            `appearance` in another and `display` in a third, you have to look it up every time, and an AI writes the one it
+            remembers and gets it wrong.
+        good:
+            - The look has the same name in all three
+        bad:
+            - Three names for the same thing

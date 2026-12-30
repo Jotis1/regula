@@ -1,0 +1,231 @@
+title: Composition
+description: What leads on a screen, in what order it is read, what is too much and what its users must never lose. They are recipes for deciding, and you check them by looking at the screen.
+rules:
+    CPS-001:
+        title: When you start a screen, decide what people come for and what they have to see first
+        short: What people come for
+        statement: >-
+            Before composing, write in one line what people come for and what data or action they need. That is what weighs
+            most on the screen, through size, colour, a photo or its place, and it is seen without scrolling. If you do
+            not know what they come for, ask.
+        rationale: >-
+            Without that decision, each piece comes out looking as it always does and everything weighs the same. If two
+            things compete to be first, neither is.
+        good:
+            - People come to find out what time the appointment is, and it is the first thing they see.
+        bad:
+            - Three pieces of data of the same size. You have to read them all to find the one that matters.
+        review: Blur the screenshot, on a computer and on a phone. The first thing you see is what the line says, and it is a single thing.
+
+    CPS-002:
+        title: When there are several parts, let them read in a single path
+        short: A single path
+        statement: >-
+            Each part starts where the previous one ends, in the order of the content: the before and then the after, the
+            question and then the answer. Things that follow one another share an edge or an axis.
+        rationale: >-
+            If the eye has to choose between two paths, it loses the thread. The order is part of the message too.
+        good:
+            - Three steps, one after another.
+        bad:
+            - The second step is at the top right and the third is below. You cannot tell which comes next.
+        review: Follow the screen with your finger without lifting it. No two blocks compete to be next.
+
+    CPS-003:
+        title: "When a block has several pieces of data, give out roles: one leads, others support and the rest accompany"
+        short: One leads and others support
+        statement: >-
+            Things with the same role look the same, and things with different roles look different. The role decides the
+            colour (COL-004) and the size (TYP-003). This also goes for a drawing or a diagram: its lines and its shapes
+            have roles. When a drawing cannot be understood without reading, the text leads and the drawing supports it.
+        rationale: >-
+            If everything has the same size, the same thickness and the same colour, you have to read it all to know what
+            matters. And a difference that means nothing reads as a mistake.
+        good:
+            - The before, thin and in grey. The after, in the brand colour. The figure, the strongest of all.
+        bad:
+            - The same lines and the same colour for everything. You cannot see what has improved.
+        review: In each block you can tell, without reading, what leads, what supports and what accompanies. You can say what each difference means.
+
+    CPS-004:
+        title: When you use a strong background, look at how many levels its content needs
+        short: Strong backgrounds
+        statement: >-
+            A background in a vivid colour works for one message and its action. If the content needs several levels, it
+            goes on a neutral background, light or dark, which keeps its own. How much brand a screen has is set by
+            COL-002.
+        rationale: >-
+            The stronger the background, the fewer tones can be told apart on it. Without tones there are no roles to give
+            out, and a colour that is already the floor can no longer point at anything.
+        good:
+            - A sentence and a button. One level is all it needs.
+        bad:
+            - A whole list on the brand colour. Name, detail and figure look the same.
+        review: Inside each block of colour, you can tell what leads from what supports without reading it.
+
+    CPS-005:
+        title: When you present something, show it in use, with a believable case that stays the same across the page
+        short: Show it in use
+        statement: >-
+            Show the part that tells the idea, doing its job, before describing it. The names and the figures are the same
+            from one section to the next. If an idea is hard to explain in words, draw it. Never make up customers,
+            reviews or usage figures.
+        rationale: >-
+            Seeing something is understood sooner than reading about it. With a single case, readers build on what they
+            know; if it changes, they start again.
+        good:
+            - The order and the dishes are from the same dinner, and the prices add up.
+        bad:
+            - A promise and two decorations. You cannot see what it does.
+        review: Cover the text. You can still tell what it is and what it does. The names and figures in a section are those of the previous one.
+
+    CPS-006:
+        title: When you choose the form of some content, let what people will do with it decide
+        short: The form of the content
+        statement: >-
+            Searching and comparing need the same data in the same place. Choosing needs the differences side by side.
+            Reading needs a column. Saying a single thing needs a sentence. What people need in order to decide goes next
+            to the decision.
+        rationale: >-
+            The wrong form makes work even when it is well drawn. It gets chosen out of habit, when nobody has thought about
+            what it is for.
+        good:
+            - The options, one below another. What changes stays in its column.
+        bad:
+            - The same options in sentences. You have to read them and remember.
+        review: Where people compare, the same data falls in a straight line. Where they choose, the difference is seen without reading what the options have in common.
+
+    CPS-007:
+        title: When something is repeated, or does not help people understand, decide or act, remove it
+        short: Remove what is too much
+        statement: >-
+            Each element has to earn its place. A piece of data is said once. A title that names what is already in view, a
+            decoration that says nothing and an option that cannot be used there are all too much.
+        rationale: >-
+            What is not needed competes with what matters. Adding is easy and needs no reason; that is why
+            removing needs one.
+        good:
+            - Where from, where to and at what time, said once.
+        bad:
+            - The same trip in the title, in the label and in the sentence.
+        review: Cover each element. If nothing is lost, it is not needed.
+
+    CPS-008:
+        title: When the content does not fill its place, change the place; when it does not fit, choose what stays
+        short: Too much room or too little
+        statement: >-
+            Something small is not stretched to fill, and does not leave a gap beside it that nobody decided on. When there
+            is little room, the main thing goes first and whole, and the rest is moved, folded or removed. Nothing overlaps
+            or gets squeezed.
+        rationale: >-
+            A stretched control or a stray gap looks like a mistake. Space is good when it separates groups on purpose
+            (LAY-007). In little room, squeezing everything in works out worse than removing what is secondary.
+        good:
+            - The block is the size its content needs.
+        bad:
+            - Two short fields stretched from side to side.
+        review: Look at the screen at 1440 and at 390 px. There are no gaps with something stray in them and no stretched pieces, and on the phone you can see what was chosen.
+
+    CPS-009:
+        title: When a page would suit somebody else just by changing the name, show something that can only be theirs
+        short: Something that is only theirs
+        statement: >-
+            What sets a page apart is what it shows: its product, its place, its way of solving the problem. That goes on
+            the first screen. It stands out through its content, not by changing the brand (BRA-003). If you do not know
+            what is unique about it, ask before drawing.
+        rationale: >-
+            With nothing of their own, all pages end up as the same skeleton: a headline, two buttons and three cards. A
+            different decoration does not fix that.
+        good:
+            - You can see what only this product does.
+        bad:
+            - With another name, it would do for anybody.
+        review: Swap the name and the logo for somebody else's. If the first screen still makes sense, something is missing.
+
+    CPS-010:
+        title: When something changes, keep everything else in place
+        short: Keep everything else in place
+        statement: >-
+            What appears, loads or changes length has its place reserved, or goes on top. The exception is what grows because
+            somebody opens it, such as an accordion: what is below moves down with it, without a jump (STA-006).
+        rationale: >-
+            People who are reading lose their place, and people who were about to press something press something else.
+        good:
+            - The notice has its place from the start. The button does not move.
+        bad:
+            - The notice comes in and pushes the button down.
+        review: Trigger each change (loading, saving, failing) while watching what is around it. Nothing moves unless it has changed.
+
+    CPS-011:
+        title: When a piece of data is clear on its own, show it without a label
+        short: Data without a label
+        statement: >-
+            A time, a price, a place or a person is recognised by its form. If a word is needed, it goes next to the data:
+            "Gate J42". A separate label is for data that can be mistaken for something else, for comparing and for the
+            fields of a form. Without labels, groups are still separated with space (LAY-007) and the main piece of data is
+            still the one that weighs most (CPS-003). A screen reader still says what each group is.
+        rationale: >-
+            With a label on everything, each thing is read twice and nothing stands out.
+        good:
+            - You can tell what each piece of data is, and the time leads.
+        bad:
+            - The same data laid out as a record. Everything weighs the same.
+        review: Cover the labels. The ones you do not miss are not needed.
+
+    CPS-012:
+        title: When a screen is used every day, make it compact; when it is visited once, give it space
+        short: Compact or spacious
+        statement: >-
+            This is decided for the whole screen, not piece by piece, and the spaces come from the scale (LAY-001).
+        rationale: >-
+            People who come back every day already know where everything is, and want to see more without scrolling. People
+            who arrive for the first time need to be told slowly. If each piece goes its own way, the screen serves neither
+            of them.
+        good:
+            - The arrivals at a hotel, which are checked every morning. They all fit.
+        bad:
+            - The same arrivals, with the space of a home page. You have to scroll to see the others.
+        review: Say out loud how often the screen is opened. If it is every day, the daily things are seen without scrolling; if not, it can be read without hurry.
+
+    CPS-013:
+        title: When somebody opens a detail and comes back, let them find things as they left them
+        short: Back to where they were
+        statement: >-
+            The filters, the page and the position are kept, and it is always clear which part of the app you are in. What
+            was selected is not kept: nobody should act on something they can no longer see.
+        rationale: >-
+            People who compare open one, come back and open the next. If they start from scratch each time they come back,
+            they repeat the work once for every item they look at.
+        good:
+            - On coming back, the filter and the page are still there.
+        bad:
+            - On coming back there is no filter and it is the first page. Time to search again.
+        review: Filter, go to the third page, open something and come back with the browser's button. Everything is the same, and nothing is selected.
+
+    CPS-014:
+        title: When somebody has written something, never let them lose it without deciding to
+        short: Never lose what was written
+        statement: >-
+            Neither because saving fails nor because they close it by accident. If there are no changes, do not ask.
+        rationale: >-
+            It took a while to write, and nobody writes the same thing twice. Asking when there is nothing to lose teaches
+            people to accept without reading.
+        good:
+            - It has failed, but what was written is still there.
+        bad:
+            - It has failed, and you have to start again.
+        review: "Write something and make saving fail: it is still there. Close with changes: it asks. Close without changes: it does not ask."
+
+    CPS-015:
+        title: When something is deleted, let people undo it; if that is not possible, ask first
+        short: Undo or ask
+        statement: >-
+            The question names what is going to be deleted.
+        rationale: >-
+            Everybody deletes something by accident. Undo fixes it without bothering those who did mean it; asking every
+            time ends in an automatic yes, and that is why it is kept for what cannot be reversed.
+        good:
+            - It says what was deleted and lets you go back.
+        bad:
+            - It does not say what it was, or let you get it back.
+        review: Delete one thing of each type. Either it can be undone, or a question with its name came up first.

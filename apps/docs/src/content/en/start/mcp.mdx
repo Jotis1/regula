@@ -1,0 +1,90 @@
+---
+title: MCP server
+description: Look up the standards, components, tokens and icons of Regula from your agent.
+---
+
+import Code from "../../../components/compose/Code.astro";
+import Terms from "../../../components/compose/Terms.astro";
+import { API_VERSION, historyTerms } from "../../../features/mcp/contract";
+import { toolTerms } from "../../../features/mcp/guide";
+// The files that this repository uses, so that the page never shows old ones
+import regulaFirst from "../../../../../../.claude/hooks/regula-first.mjs?raw";
+import claudeSettings from "../../../../../../.claude/settings.json?raw";
+import mcpConfig from "../../../../../../.mcp.json?raw";
+
+{/* The code with tabs goes here: inside a prop, MDX takes the first one of each line away */}
+
+export const OPENSPEC_RULE = `rules:
+    design:
+        - If the change touches the UI, say which Regula recipe, standards and components you looked up, which ones you use, and why nothing fits for each piece you build yourself`;
+
+Regula has a remote MCP server at `https://regula.jotis.me/mcp`. It is read-only: it writes nothing, asks for no account or key and does not call other services. It answers with what this site publishes, so a standard, a prop or a token is the one in the guide and not a copy.
+
+## Connecting from Claude Code
+
+At the root of the project, a `.mcp.json` connects it for everybody who opens it ([`AGT-003`](/standards/agents/#agt-003)):
+
+<Code code={mcpConfig.trim()} language="json" />
+
+After that, `/mcp` inside Claude Code shows `regula` among the connected servers.
+
+With `alwaysLoad`, the agent has the tools in view from the start. Without it, it only sees their names and has to look them up before using them. It costs about 2,500 tokens per session.
+
+To use it on your own, in all your projects:
+
+<Code code={"claude mcp add --transport http --scope user regula https://regula.jotis.me/mcp"} language="sh" />
+
+## Other clients
+
+Any client that speaks Streamable HTTP connects with the URL. If it is configured with JSON, start from the `.mcp.json` above: in some clients the names of the keys change.
+
+## Getting the agent to use it
+
+Connecting it is not enough: an agent in a hurry writes its own card without checking whether there already is one. Here are two aids for that, and both can be copied as they are.
+
+### A reminder before creating interface
+
+This Claude Code script stops the creation of an interface file if nothing from Regula has been looked up in the session, and says how to go on. It goes in `.claude/hooks/regula-first.mjs`:
+
+<Code code={regulaFirst.trim()} language="js" />
+
+It is turned on in `.claude/settings.json`. Here it runs with Bun; with Node, change `bun` to `node`.
+
+<Code code={claudeSettings.trim()} language="json" />
+
+It is a reminder, not a guarantee. It speaks up once per session, does not look at what is edited or at what is created from the terminal, and looking something up is not the same as following it. If the server is down, the work goes on.
+
+### A rule in OpenSpec
+
+If the project uses OpenSpec, this rule in `openspec/config.yaml` makes every interface proposal say what was looked up in Regula, before any code is written ([`AGT-013`](/standards/agents/#agt-013)):
+
+<Code code={OPENSPEC_RULE} language="yaml" />
+
+## Tools
+
+The names of the tools and of their parameters are in English. What they return are the texts of the guide, in Spanish, and each result comes with the URL of its page.
+
+<Terms items={toolTerms()} />
+
+## Data in JSON
+
+The same data that the server uses is published as files, in case you prefer to read it without MCP. They all have the version of Regula that they document (`version`) and the version of the contract (`apiVersion`).
+
+<Terms
+	items={[
+		{ term: "/standards.json", text: "The standards, by area, with all their fields and the reference of each area." },
+		{ term: "/components.json", text: "The components with their group, their guide, their props and their snippets." },
+		{ term: "/tokens.json", text: "The tokens with their category, their use and their value in each theme." },
+		{ term: "/icons.json", text: "The icon galleries with the `import` of each one." },
+		{ term: "/changes.json", text: "What has changed in each version of the packages and whether it breaks anything." },
+		{ term: "/guides.json", text: "The Get started guides, such as the installation one, and the recipes, in Markdown and with their code." },
+	]}
+/>
+
+## Contract version
+
+The tools, their parameters and the shape of these JSON files are a contract with its own version, which is not the one of the packages: it is now **{API_VERSION}**. The server announces it on connecting and each JSON has it in `apiVersion`.
+
+While Regula is in 0.x, so is the contract: every change raises the minor, even if it removes something, and the history says so. From `1.0.0`, adding raises the minor, and removing, renaming or changing what something means raises the major. From the first beta, whatever is going to be removed first spends at least one minor marked as deprecated, with `Deprecated: use …` in its description, and keeps working.
+
+<Terms items={historyTerms()} />

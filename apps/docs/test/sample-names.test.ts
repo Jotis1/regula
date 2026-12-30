@@ -7,6 +7,8 @@ const src = join(import.meta.dirname, "../src");
 /** They explain the icons of the suite, which keep the color of the apps still to be built. */
 const ABOUT_ICONS = [
 	"content/standards-reference/brand.mdx",
+	"content/en/standards-reference/brand.mdx",
+	"content/en/components/app-icon.md",
 	"content/components/app-icon.md",
 	"features/visual/examples/brand.tsx",
 ];

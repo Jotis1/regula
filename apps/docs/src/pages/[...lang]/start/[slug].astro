@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
 import { mdxIn } from "../../../components/mdx";
 import ProseMdx from "../../../layouts/ProseMdx.astro";
 import { inEveryLang, langOf } from "../../../lib/i18n";
@@ -10,7 +10,9 @@ export async function getStaticPaths() {
 }
 
 const lang = langOf(Astro.url.pathname);
-const { entry } = Astro.props;
+// Without its text in English yet, the Spanish one (see `lib/content.ts`)
+const own = lang === "en" ? await getEntry("startEn", Astro.props.entry.id) : undefined;
+const entry = own ?? Astro.props.entry;
 const { Content, headings } = await render(entry);
 ---
 

@@ -138,6 +138,23 @@ export function usageOf(
 	return { pairs, card: { ...card, sections }, paired: true };
 }
 
+/** The captions of `pairs` that a translated card leaves out: without them, its examples are not painted. */
+export function captionProblems(
+	pairs: ExamplePair[],
+	spanish: string,
+	english: string,
+	captions: Record<string, string> = {},
+): string[] {
+	const flat = (s: string) => s.replace(/\s+/g, " ");
+	return pairs
+		.flatMap((p) => [p.do.caption, p.dont.caption])
+		.filter(
+			(caption) =>
+				flat(spanish).includes(caption) && !flat(english).includes(captions[caption] ?? caption),
+		)
+		.map((caption) => `\`captions\` needs the English sentence, as it is in the body, of "${caption}"`);
+}
+
 /** The usage sections that the page paints, for «En esta página»: with pairs, «Evita» is a separate section. */
 export function usageToc(
 	usage: Usage,

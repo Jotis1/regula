@@ -1,0 +1,78 @@
+title: Brand
+description: The jotis.me brand and the icons of each app. The way the icon is built never changes; the hue does.
+rules:
+    BRA-001:
+        title: The header of each app says "jotis.me"
+        statement: >-
+            The header of each app says "jotis.me" in lower case, in Bricolage Grotesque bold and `text-primary`. There is no
+            separate logo. The Yoruverse logo is only for the apps that are part of Yoruverse.
+        rationale: >-
+            It is what ties the apps of the suite together. Always written the same way, it is recognised without needing a
+            logo.
+        good:
+            - >-
+                "jotis.me" in Bricolage Grotesque bold and `text-primary`.
+        bad:
+            - In Geist, in capitals and in indigo, it is no longer the brand.
+        review: Look at the header of the app in light and in dark.
+        exceptions:
+            - where: An app made for a client (`COL-009`)
+              why: Its header has the name or the logo of the client, and not "jotis.me". People who visit it are looking for that client.
+
+    BRA-002:
+        title: The icon of an app comes from AppIcon, unaltered
+        statement: >-
+            The icon is the one from `AppIcon` or its SVGs in `@jotis-me/assets`: a tile with the first two letters, upper
+            case and lower case, the bottom left corner almost square, and the tilde. It has no gradients, shadows, outlined
+            letters, three letters, pictograms, other font or other tilde.
+        rationale: >-
+            The corner, the two tones and the tilde, always together, are what sets a jotis.me icon apart from any other tile
+            with letters.
+        good:
+            - Regula and Ornatus, from the same family.
+        bad:
+            - A gradient with three letters, and a tile in capitals with a shadow and an underline.
+        review: That the icon comes from `AppIcon` or from the SVGs of the package, with no retouching.
+
+    BRA-003:
+        title: The hue of the app only lives in its icon
+        statement: >-
+            The hue of an app is used in its icon and its favicon. The interface of every app stays in `brand` indigo: the
+            icon identifies the app, it does not tint it.
+        rationale: >-
+            With the same brand colour, people who know how to use one app know how to use the others. And the greens and
+            oranges of some icons would be mistaken for statuses.
+        good:
+            - The Regula icon in its hue and the button in indigo.
+        bad:
+            - The green of the icon on the button and in the name, where it looks like a status.
+        review: That the hue of the app does not appear anywhere outside its icon.
+
+    BRA-004:
+        title: A new app chooses its letters and its hue by the same rules
+        short: Letters and hue of a new app
+        statement: >-
+            The letters are the first two of the name; if they match those of another app, the first one and the next
+            consonant. The hue is one from the palette that is not in use and is not next to one in use. Never `red`, which is
+            error; nor `yellow`, because white on `yellow-600` does not reach 3:1; nor a grey, which is the mono variant.
+        rationale: >-
+            The icons are seen together in the app switcher. Two with similar letters or hues get mixed up.
+        good:
+            - Iter, with its first two letters and a hue that was free
+        bad:
+            - Three letters and the hue of Ornatus
+        review: Put the new icon next to those of the suite and check that it cannot be mistaken for any of them.
+
+    BRA-005:
+        title: The size and the place decide the variant of the icon
+        statement: >-
+            The main one is the icon of the app, in light and in dark. `solid` is for the favicon and for under 20 px.
+            `light` is for the light interface (app switcher, settings, documentation). `mono` is for single-colour contexts
+            on a light background. The sizes are 16, 20, 24, 32, 48, 64, 96 and 128 px.
+        rationale: >-
+            The almost black background of the main one turns muddy at 16 px on a dark tab. Each variant solves one place.
+        good:
+            - "`solid` at 16 px and the main one at 64 px."
+        bad:
+            - The main one at 16 px. The letters cannot be read.
+        review: Look at the favicon on a light tab and on a dark one.

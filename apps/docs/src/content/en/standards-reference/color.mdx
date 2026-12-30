@@ -1,0 +1,60 @@
+---
+---
+
+import { ContrastExceptions } from "../../../components/DocTables";
+import TokenExplorer from "../../../components/TokenExplorer.astro";
+
+## Tokens
+
+<TokenExplorer />
+
+## Tone scales
+
+For badges, labels and charts there are the `utility-<hue>-50…700` scales. The background uses `-50`, the border `-200`, the text `-700` and the dot `-500`. Dark mode inverts the scale.
+
+## Contrast
+
+**Regula does not fully meet WCAG AA.** Normal text (`text-primary`, `text-secondary`, `text-tertiary` and `text-quaternary`) is above 4.5:1 on `bg-primary` and `bg-secondary`, in light and dark. The colours in this table fall short in at least one of the two themes: AA asks for 4.5:1 for text and 3:1 for icons, the borders of a control and the series of a chart.
+
+An app that uses them cannot claim to meet AA in full either. In the meantime, use each one as its row says, so that nothing depends on it alone (ACC-005, ACC-008). The figures are calculated from the tokens.
+
+<ContrastExceptions />
+
+## One theme inside another
+
+The theme is set by a class, not by the system preference: `dark-mode` on `<html>` or on any container redefines the tokens from there inwards. Its counterpart is `light-mode`, which gives them back their light value inside a dark page and turns off the `dark:` classes of what it contains. It is for showing both themes at once: a theme preview in the settings, a before and after.
+
+<div class="not-prose dark-mode rounded-xl bg-primary p-4 ring-1 ring-secondary ring-inset">
+	<p class="text-sm text-secondary">Container with `dark-mode`</p>
+	<div class="light-mode mt-3 rounded-lg bg-primary p-4 ring-1 ring-secondary ring-inset">
+		<p class="text-sm font-semibold text-primary">Inside it, a container with `light-mode`</p>
+		<p class="mt-1 text-sm text-tertiary">The same tokens, with their light value.</p>
+	</div>
+</div>
+
+It can be nested once. A `dark-mode` inside a `light-mode` is not supported: its tokens change, but the `dark:` classes do not come back.
+
+## With a client's colour
+
+An app made for a client swaps indigo for their colour with `brandCss`, from `@jotis-me/tokens/brand`. You give it the colour and it returns the CSS with all the brand tokens, in light and dark, with the contrast sorted out. The components do not change: they keep using `bg-brand-solid` and the rest.
+
+If the colour is always the same, save the CSS in a file and import it next to the Regula styles:
+
+```ts
+import { writeFileSync } from "node:fs";
+import { brandCss } from "@jotis-me/tokens/brand";
+
+writeFileSync("src/styles/brand.css", brandCss("#0057b8"));
+```
+
+If each client has their own, put it in the layout, on the server:
+
+```tsx
+<style dangerouslySetInnerHTML={{ __html: brandCss(client.color) }} />
+```
+
+- Buttons use the colour as it is if white text can be read on it (4.5:1). If it is very light, such as a yellow, they come out in a darker tone of the same colour. The exact colour is left for the logo.
+- It only accepts `#rgb` and `#rrggbb`. With anything else it throws an error, so a badly stored value does not reach the page.
+- If the app has a strict CSP, the `<style>` needs its `nonce`. The CSS file does not.
+- A brand red gets mistaken for errors. States still always have a word or an icon.
+- `CreditCard`, the app icons and the `utility-indigo-*` do not change: they are a colour, not the brand.

@@ -1,0 +1,367 @@
+title: Security
+description: >-
+    How to protect dependencies, publishing, workflows and the site, with one standard for each category of the OWASP
+    Top 10:2025.
+rules:
+    SEC-001:
+        title: CI audits the dependencies and fails on high or critical advisories
+        short: Audit the dependencies
+        statement: >-
+            CI runs `bun audit` on the whole lockfile, development dependencies included, and fails on any high or
+            critical advisory without a current exception (SEC-002). It does so in every PR that changes the
+            dependencies, always on `main`, and once a day. Dependabot security updates bring the fix when there is one.
+        rationale: >-
+            A new advisory appears without anyone touching the code, so only a check that runs every day sees it. A PR
+            that does not touch the dependencies does not fix it, and should not be blocked by it. Development
+            dependencies count: they run in CI, with its secrets, and when publishing.
+        good:
+            - caption: The audit step in CI
+              code: |-
+                  - name: Audit
+                    run: bun run check:audit
+        bad:
+            - Auditing only what is published
+
+    SEC-002:
+        title: An audit exception has a reason and expires
+        statement: >-
+            An advisory that cannot be fixed yet goes into `audit-exceptions.json` with its ID (GHSA), the package, the
+            reason and an expiry date no more than three months away. An expired exception fails again, and one whose
+            advisory no longer shows up is removed.
+        rationale: >-
+            Without an expiry date, an exception stays forever and nobody checks again whether there is a fix. The file
+            lives in the repo so that each exception is seen and discussed in the PR that adds it.
+        good:
+            - caption: An exception with a reason and a date
+              code: |-
+                  {
+                      "id": "GHSA-fc5q-39xc-vjpf",
+                      "package": "picomatch",
+                      "why": "No fixed version. Only used by build tools, with globs from the repo",
+                      "until": "2027-02-18"
+                  }
+        bad:
+            - Ignoring the advisory in the workflow, with no date
+
+    SEC-004:
+        title: Only trusted packages run install scripts
+        short: Who runs install scripts
+        statement: >-
+            The root `package.json` declares `trustedDependencies`, empty if no package needs it: Bun only runs the
+            install scripts (`postinstall`) of the packages on that list. A package goes on the list only if it needs
+            its script to work, and the PR that adds it says why.
+        rationale: >-
+            An install script runs third-party code on every machine and in every CI that installs the repo. It is the
+            most common route for supply chain attacks, and the list closes it. If you do not declare it, Bun uses its
+            own, which trusts hundreds of packages.
+        good:
+            - No package needs it
+            - A package that compiles a binary when installed, with its reason in the PR
+        bad:
+            - Trusting everything to stop the complaints
+
+    SEC-005:
+        title: Packages go to npm with trusted publishing and provenance
+        statement: >-
+            Packages are published from GitHub Actions with trusted publishing (OIDC) and `--provenance`. Neither the
+            repo nor its workflows have an npm token (`NPM_TOKEN`, `NODE_AUTH_TOKEN`). The job that publishes uses a
+            GitHub `environment` that only accepts the main branch and asks for approval, and the trusted publisher on
+            npm requires that environment.
+        rationale: >-
+            A long-lived npm token is a secret that can be stolen and used to publish anything in the name of the
+            package. With trusted publishing there is nothing to steal, and provenance proves which commit and which
+            workflow published each version. But npm checks the repository and the workflow file, not the branch: without
+            the environment, anyone who can push a branch can publish with their own version of the workflow, with no PR
+            and no tests.
+        good:
+            - The publishing job uses the environment and asks for the OIDC token
+        bad:
+            - A token in the secrets
+
+    SEC-006:
+        title: Workflows ask for the minimum permissions
+        statement: >-
+            Each workflow declares `permissions` at its root, either empty (`{}`) or read-only. A job that writes asks
+            for its own write permissions, and only the ones it uses.
+        rationale: >-
+            Without `permissions`, the workflow token may have write access to the whole repository. If a step is
+            compromised, the damage is limited to what its job asked for.
+        good:
+            - Read at the root, write in the job that needs it
+        bad:
+            - Write access for every job
+
+    SEC-007:
+        title: Third-party actions are pinned by SHA
+        statement: >-
+            An action from outside `actions/*` and `github/*` is pinned by the full SHA of its commit, with the version
+            in a comment. The SHA is the one for that version in the action's own repository, and CI checks it.
+            Dependabot updates the SHA and the comment. Those in `actions/*` and `github/*` MAY use a major version tag.
+        rationale: >-
+            A tag, or a branch such as `v1`, can be moved to different code at any time, and the workflow would run it
+            without anyone changing anything. In March 2025 the tags of `tj-actions/changed-files` were moved to code
+            that extracted CI secrets, and thousands of repositories wrote them to their logs. A SHA cannot be moved,
+            but it only means something if it belongs to the version written next to it: it could come from a fork of the
+            repository with different code.
+        good:
+            - The SHA of the commit, with the version next to it
+        bad:
+            - A third-party action by tag
+
+    SEC-008:
+        title: Nothing from the event goes into a workflow script
+        statement: >-
+            No workflow uses `pull_request_target`. No `run:` interpolates `${{ github.event.* }}` or
+            `${{ github.head_ref }}`: those values reach the step through `env:` and the script reads them as variables.
+        rationale: >-
+            GitHub replaces `${{ }}` inside the script before running it. Whoever opens the PR chooses the branch name
+            and the PR title, and both can carry shell commands. An environment variable is just text.
+            `pull_request_target` runs the code of the PR with the secrets of the repository.
+        good:
+            - The value arrives through env
+        bad:
+            - The branch name inside the script
+
+    SEC-009:
+        title: No secrets in the repository
+        statement: >-
+            `.env` and `.env.*` are in `.gitignore`, except `.env.example`. The repository has secret scanning and push
+            protection turned on, which block a push that contains a known secret.
+        rationale: >-
+            A secret that reaches Git stays in the history even if it is deleted later, and has to be treated as leaked.
+            Push protection stops it before it leaves the computer.
+        good:
+            - The .gitignore
+        bad:
+            - A .env with values in Git
+
+    SEC-010:
+        title: A SECURITY.md says how to report in private
+        statement: >-
+            The root of the repository has a `SECURITY.md` that says which versions get fixes and how to report a
+            vulnerability in private, with GitHub's private reporting turned on. It asks people not to open a public
+            issue.
+        rationale: >-
+            Anyone who finds a flaw looks for that file first. Without a private channel, the report ends up in a public
+            issue and the flaw is known before the fix exists.
+        good:
+            - caption: The link for private reports
+              code: |-
+                  Report it in private at <https://github.com/<owner>/<repo>/security/advisories/new>.
+        bad:
+            - caption: Asking for an issue
+              code: |-
+                  If you find a security flaw, open an issue.
+
+    SEC-011:
+        title: The server checks permissions on every request (A01)
+        short: Permissions on every request (A01)
+        statement: >-
+            The server checks permissions in every route, Next Server Action, Astro endpoint or API, and denies by
+            default. Hiding a button is not a control. CORS does not combine `*` with credentials. The server does not
+            request a URL that comes from the user without a list of allowed destinations (SSRF).
+        rationale: >-
+            It is the first category of the OWASP Top 10:2025: the one found most often in real applications. A Server
+            Action is a public endpoint even if it does not look like one, and anyone can call it with other arguments.
+        good:
+            - The action checks that the resource belongs to the caller
+        bad:
+            - It deletes whatever it is asked to
+        review: >-
+            That every route, action or endpoint checks on the server who is calling and whether they are allowed to,
+            that CORS does not open more than it needs to, and that no URL from the user reaches a `fetch` on the server
+            without a list of destinations.
+
+    SEC-012:
+        title: Every response carries a CSP and security headers (A02)
+        statement: >-
+            Every response of a deployed app carries a CSP without `unsafe-inline` or `unsafe-eval` in `script-src`, and
+            with `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'none'` and a `form-action` with only the
+            destinations the app uses. It also carries `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`,
+            `Referrer-Policy: strict-origin-when-cross-origin` and a `Permissions-Policy` that turns off what the app
+            does not use. In Astro, the CSP comes from `security.csp` and the headers from `vercel.json`. In Next, the
+            headers go in `headers()` in `next.config.ts` and the CSP, with a nonce, in `proxy.ts`. Production does not
+            serve source maps or debug pages.
+        rationale: >-
+            Headers are the cheapest defence: they do not change the code, and they put a stop to clickjacking, script
+            injection from other origins and downgrades to HTTP. The CSP with hashes or a nonce is native to each
+            framework, and does not need `unsafe-inline` for its own scripts. `base-uri` and `form-action` do not inherit
+            from `default-src`: if you leave them out, anyone who slips HTML in can change where links and forms go.
+        good:
+            - Astro, with the directives it does not add by itself
+            - Astro, with Astro's own CSP and the headers in vercel.json
+        bad:
+            - A CSP that opens the door it was meant to close
+
+    SEC-013:
+        title: Dependencies come only from the npm registry (A03)
+        statement: >-
+            Dependencies come from the npm registry, never from a Git URL, a repository (`org/repo`) or a tarball. The
+            same goes for `overrides` and the lockfile, which CI checks before installing. A script loaded from another
+            origin carries `integrity`.
+        rationale: >-
+            This category is new in the OWASP Top 10:2025 and comes in third. A Git dependency has no immutable version
+            and does not show up in the audit. The lockfile stores the address of each package, and Bun downloads
+            whatever it says even if `package.json` does not change, or installs a different package under a well-known
+            name. The check runs before installing because afterwards its code has already run. A script from another
+            origin without `integrity` runs whatever that origin serves that day. The rest of the category is already
+            covered by SEC-001, SEC-002, SEC-005, SEC-007 and VER-006.
+        good:
+            - From the registry, with its range
+        bad:
+            - From a GitHub branch
+
+    SEC-014:
+        title: No secret reaches the browser (A04)
+        statement: >-
+            Everything goes over HTTPS. No secret reaches the browser: the only public variables are Astro's `PUBLIC_`
+            ones (`astro:env/client`) and Next's `NEXT_PUBLIC_` ones. A random value used for security comes from the
+            Web Crypto API (`crypto.randomUUID`, `crypto.getRandomValues`), never from `Math.random`. Passwords are
+            stored by the authentication provider, not by the app.
+        rationale: >-
+            `Math.random` is predictable and no good for a token. An environment variable that the bundler puts in the
+            client is public, even if its name says secret. Storing passwords well is hard, and a provider already does
+            it.
+        good:
+            - An invitation token
+        bad:
+            - A predictable token
+        review: >-
+            That no secret is read from the client, that random values used for security come from the Web Crypto API and
+            that the app does not store passwords of its own. The check "Normas de desarrollo" finds a `Math.random` in an
+            identifier or a key.
+
+    SEC-015:
+        title: Input is validated and outside HTML is not rendered (A05)
+        statement: >-
+            Raw HTML (`dangerouslySetInnerHTML` in React, `set:html` in Astro) only renders content from the repo itself
+            or content that has been sanitised, with the reason in its suppression comment. There is no `eval` or
+            `new Function`. Input to the server is validated with a schema (Zod, or `astro:schema`). Database queries are
+            parameterised.
+        rationale: >-
+            Text from a user that is rendered as HTML runs any scripts it carries (XSS). Validating with a schema shuts
+            out unexpected types and extra fields at the same time. Biome watches for raw HTML and `eval`.
+        good:
+            - caption: HTML from the package itself, with its reason
+              code: |-
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: fixed drawing from the package itself (device-frames.ts)
+                  <svg dangerouslySetInnerHTML={{ __html: IPHONE_FRAME }} />
+        bad:
+            - A user's comment as HTML
+
+    SEC-016:
+        title: Think about abuse before opening up data or endpoints (A06)
+        short: Think about abuse (A06)
+        statement: >-
+            The `design.md` of an OpenSpec change that touches authentication, user data or a server endpoint has a
+            "Security" section: what can go wrong, who could abuse it and how to prevent it. A public endpoint has a
+            request limit (the Vercel firewall provides one without code).
+        rationale: >-
+            A good implementation does not fix a design flaw: you have to see it before writing the code. The section
+            makes you ask the questions while changing your mind is still cheap.
+        good:
+            - caption: The section for a new endpoint
+              code: |-
+                  ## Security
+                  - Public and read-only: there is no user data.
+                  - Abuse: a loop of requests. Limit of 100 per minute and IP in the Vercel firewall.
+        bad:
+            - caption: A public endpoint with no limit and no analysis
+              code: |-
+                  Adds `/api/search`.
+        review: >-
+            That the proposal for a change with authentication, user data or endpoints has its "Security" section, and
+            that every public endpoint has a request limit.
+
+    SEC-017:
+        title: A proven provider handles the session (A07)
+        statement: >-
+            Authentication comes from a proven library or provider, not from your own code. Session cookies are
+            `HttpOnly`, `Secure` and `SameSite`. Sign-in has a limit on attempts, and a second factor is offered. This
+            only applies to apps with users.
+        rationale: >-
+            Home-made authentication fails in the details (comparing in constant time, rotating the session,
+            invalidating it). An injected script cannot read an `HttpOnly` cookie, but it can read a token in
+            `localStorage`.
+        good:
+            - The session in a cookie that JavaScript cannot see
+        bad:
+            - The token in localStorage
+        review: >-
+            That authentication uses a library or a provider, that the session cookie has its three attributes and that
+            sign-in limits the attempts.
+
+    SEC-018:
+        title: A webhook verifies its signature (A08)
+        statement: >-
+            A webhook verifies its signature before doing anything. Input is validated as SEC-015 says, and packages are
+            published as SEC-005 says.
+        rationale: >-
+            Anyone can call the URL of a webhook. Without the signature, a fake request marks a payment as received.
+        good:
+            - The webhook verifies the signature first
+        bad:
+            - The webhook trusts the body
+        review: That every webhook verifies its signature before reading what it carries.
+
+    SEC-019:
+        title: Errors are logged without personal data and raise an alert (A09)
+        short: Log without personal data (A09)
+        statement: >-
+            Server errors and authentication failures are logged with context (path, time, request identifier), without
+            secrets or personal data. A spike in errors alerts someone. This only applies to apps with a server.
+        rationale: >-
+            An attack that nobody logs is never discovered, and a log with tokens or passwords is one more leak. Without
+            an alert, the log only tells you what happened after the fact.
+        good:
+            - The error, with context and without the whole request
+        bad:
+            - caption: The request headers in the log
+              code: |-
+                  console.error("failed", request.headers);
+        review: >-
+            That server errors are logged without secrets or personal data, and that there is an alert (from Vercel or
+            the provider) when they spike.
+
+    SEC-020:
+        title: When something fails, the server denies (A10)
+        statement: >-
+            On an error or unexpected input, the server fails closed: it denies instead of letting the request through,
+            answers with a generic error with no stack traces or internal paths, limits the size of the input and sets a
+            timeout on external calls. This only applies to apps with a server.
+        rationale: >-
+            This category is new in the OWASP Top 10:2025. A stack trace shows the structure of the server to anyone
+            looking for a way in, and a `catch` that lets requests through turns a failure into access. Without limits, a
+            huge input or a call that never answers brings the server down.
+        good:
+            - A broken body gets a generic error
+        bad:
+            - The server's stack trace in the response
+
+    SEC-021:
+        title: A serious advisory with a fix is always updated
+        statement: >-
+            A high or critical advisory with a fixed version is updated as soon as it is known, ahead of the work in
+            progress and without waiting for the weekly PR. If the app is deployed, the fix reaches production. If the
+            fixed version breaks something, that is no reason to wait: adapt the code. The exception with an expiry date
+            (SEC-002) is only valid while there is no fixed version.
+        rationale: >-
+            React2Shell (`CVE-2025-55182`) let anyone run code on the server with a single request, without signing in,
+            in apps with React Server Components. With a flaw like that, every day without updating is a day when anyone
+            can get in.
+        good:
+            - caption: React2Shell, moved to the fixed version in its own PR
+              code: |-
+                  // Before: "react-server-dom-webpack": "19.2.0"
+                  "react-server-dom-webpack": "19.2.1"
+        bad:
+            - caption: An exception for an advisory that already has a fix
+              code: |-
+                  {
+                      "id": "CVE-2025-55182",
+                      "package": "react-server-dom-webpack",
+                      "why": "Updating breaks a form"
+                  }
+        review: >-
+            That a high or critical advisory with a fixed version does not wait for another PR, is not in
+            `audit-exceptions.json` and is deployed. CI already fails for as long as it stays open (SEC-001).

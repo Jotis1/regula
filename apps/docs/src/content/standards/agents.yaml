@@ -243,7 +243,7 @@ rules:
                 code: |-
                     git commit -m "fix(react): el foco vuelve al botón"
                     # el hook falla: se corrige el fallo y se repite el commit
-              - caption: Con permiso para la #82, se deja el rastro y se fusiona con el CI en verde
+              - caption: "Con permiso para la #82, se deja el rastro y se fusiona con el CI en verde"
                 lang: bash
                 code: |-
                     gh pr checks 82 --watch

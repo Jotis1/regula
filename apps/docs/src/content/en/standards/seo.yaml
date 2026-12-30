@@ -1,0 +1,144 @@
+title: SEO
+description: What a public page needs so that a search engine finds it, understands it and shows it well.
+rules:
+    SEO-001:
+        title: Every page has its own title and description
+        statement: >-
+            Every indexable page of an app that gets deployed has its own `<title>`, not repeated on any other page, and
+            its own description in `<meta name="description">`, one or two sentences long. A page is indexable if it does
+            not have `noindex`.
+        rationale: >-
+            The title and the description are what a search engine shows of the page, and what tells one tab from another.
+            Two pages with the same title compete with each other, and neither says what it is about.
+        good:
+            - The title and the description come from the content of each page
+        bad:
+            - The same title on all of them
+
+    SEO-002:
+        title: Every page says what its canonical URL is
+        statement: >-
+            Every indexable page has a `<link rel="canonical">` with its absolute URL, built with the production domain. In
+            Astro it comes from `site`; in Next, from `metadataBase` and `alternates.canonical`. In Next, `metadataBase` is
+            the production domain written in the code, or a variable with that value as its default, never a required
+            variable. The canonical of the root comes out without a trailing slash (`https://domain`), and that is
+            correct.
+        rationale: >-
+            The same page can be reached at several URLs: with parameters, on the domain of a preview or with a different
+            trailing slash. The canonical says which one is right, so the search engine does not split the value between
+            copies. If `metadataBase` comes from a required variable in the validated environment, the build of a preview
+            that does not have it fails when it prerenders pages such as the 404.
+        good:
+            - Astro, with the domain from `site`
+            - Next, with the production domain as the default and the canonical of each page
+        bad:
+            - A relative URL, which each domain resolves in its own way
+            - caption: Next, with the domain in a required variable, which breaks the build of the previews
+              code: |-
+                  // env.SITE_URL is required in the validated environment: without it, the 404 is not prerendered
+                  export const metadata: Metadata = { metadataBase: new URL(env.SITE_URL) };
+
+    SEO-003:
+        title: The app serves robots.txt and a sitemap
+        statement: >-
+            The app serves `/robots.txt`, which links to the sitemap, and a sitemap with all the indexable pages and no
+            others. The sitemap is generated from the pages in the build, not written by hand. In Next, the App Router does
+            not discover the pages on its own: the sitemap is an `app/sitemap.ts` made from a list of public routes, the
+            same one that the metadata uses.
+        rationale: >-
+            The sitemap tells the search engine which pages there are, without relying on it to find them by following
+            links. Written by hand, it goes stale with the first new page. A page with `noindex` inside the sitemap
+            contradicts itself.
+        good:
+            - robots.txt allows crawling and links to the sitemap
+            - Next, with the sitemap and the metadata from the same list of routes
+        bad:
+            - A public app that shuts out search engines by accident
+
+    SEO-004:
+        title: Every page has a single h1
+        statement: >-
+            Every indexable page has exactly one `<h1>`, which says what the page is about. The other headings go down one
+            level at a time, without skipping any. A component that renders its own title lets you choose the level when it
+            goes inside another page (`headingLevel` in `PageHeader`).
+        rationale: >-
+            The `<h1>` is the title of the page for a search engine and for a screen reader, which also uses the headings
+            as an index. With two, neither says what the topic is; with none, the page has no title.
+        good:
+            - caption: A header inside a page that already has its title
+              code: |-
+                  <h1>Team expenses</h1>
+                  <PageHeader title="This month" headingLevel={2} />
+        bad:
+            - caption: Two page titles
+              code: |-
+                  <h1>Team expenses</h1>
+                  <PageHeader title="This month" />
+
+    SEO-005:
+        title: Internal pages have noindex
+        statement: >-
+            Internal or test pages (canvases, views of a single example, error screens) have
+            `<meta name="robots" content="noindex">`, and no canonical or social card. Preview deployments are not indexed:
+            on Vercel they already respond with `X-Robots-Tag: noindex`.
+        rationale: >-
+            A test page in the results of a search engine confuses whoever lands on it and takes room from the real ones.
+            Blocking it in `robots.txt` is not enough: that stops it being read, but not from showing up if someone links to
+            it.
+        good:
+            - A test page, kept out of search engines
+        bad:
+            - Hiding it with robots.txt alone
+
+    SEO-006:
+        title: A page that moves leaves a redirect behind
+        statement: >-
+            When a page changes its URL, the old one redirects to the new one permanently. In Astro, `redirects` in the
+            configuration; in Next, `redirects()` with `permanent: true`. A published URL never returns a 404 because of a
+            change of name. Before its first beta, a project in 0.x can move a page without a redirect.
+        rationale: >-
+            Links from outside, bookmarks and what the search engine already knew about the page all point to the old URL.
+            Without a redirect, all of that is lost and whoever arrives finds an error.
+        good:
+            - The old route leads to the new one
+        bad:
+            - Renaming the page and nothing else
+        review: That a PR that renames or moves a published page adds the redirect from the previous URL.
+
+    SEO-007:
+        title: Every page has its social card
+        statement: >-
+            Every indexable page has Open Graph with its title, its description, its URL and an image of 1200 by 630px with
+            an absolute URL, and `twitter:card` with `summary_large_image`. One image for the whole app is fine. In Next, a
+            page that defines its own `openGraph` starts from the shared one in the layout (`...sharedOpenGraph`).
+        rationale: >-
+            It is what a chat or a social network shows when someone pastes the link. Without the card you get the bare URL,
+            or a piece of text picked at random. Next merges metadata only at the top level: an `openGraph` on a page
+            replaces the whole one in the layout, and the card loses its image without any warning.
+        good:
+            - The card, with the data of the page itself
+            - caption: Next, a page that starts from the shared card
+              code: |-
+                  export const metadata: Metadata = {
+                      openGraph: { ...sharedOpenGraph, title: "Pricing", url: "/pricing" },
+                  };
+        bad:
+            - An image with a relative URL, which social networks do not resolve
+            - caption: Next, a page that loses the image from the layout
+              code: |-
+                  // Replaces the whole openGraph of the layout: the card is left without an image
+                  export const metadata: Metadata = { openGraph: { title: "Pricing", url: "/pricing" } };
+
+    SEO-008:
+        title: Structured data when it describes the content well
+        statement: >-
+            A page can have JSON-LD structured data from schema.org when its content fits a type (an article, a product, a
+            frequently asked question, the breadcrumbs). What it says matches what you see on the page.
+        rationale: >-
+            Structured data lets the search engine show the page in more detail. Not every page needs it, and data that does
+            not match what you see counts as deception and is penalised.
+        good:
+            - The breadcrumbs of the page, as data
+        bad:
+            - Ratings that the page does not show
+        review: That any structured data added matches what the page shows.

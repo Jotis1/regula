@@ -1,0 +1,84 @@
+title: Process
+description: How a change is decided before it is written, and how it is recorded.
+rules:
+    PRO-001:
+        title: "A code change goes through five steps: explore, propose, review, apply and archive"
+        short: The five steps of a change
+        statement: >-
+            Every code change that is not trivial follows five steps, in this order. Explore: understand the idea and
+            discuss it. Propose: write it with OpenSpec (proposal, specs, design and tasks). Review: a person reads the
+            plan, and it is corrected until they approve it. Apply: write the code. Archive: close the change and move its
+            specs into those of the repo. These are trivial: typos, formatting changes, dependency updates with no API
+            changes, and one-line fixes that do not change behaviour. Fixing a bug is never trivial, even if it is one
+            line.
+        rationale: >-
+            An agent (or a person) that codes without a spec decides in its own way whatever is not written down. With the
+            spec in front of you, the change is reviewed against what was asked for, not against what seems reasonable.
+            Exploring first keeps you from proposing something that was not needed, and correcting a plan costs less than
+            correcting the code. A bug is not trivial because fixing it changes what the code does. For a small one, a short
+            proposal is enough.
+        good:
+            - caption: The five steps, with the approval before the code
+              code: |-
+                  # 1. Explore and discuss the idea
+                  /openspec-explore
+                  # 2. Propose
+                  /openspec-propose fix-chat-scroll
+                  # 3. Review: a person approves it
+                  # 4. Apply
+                  /openspec-apply-change fix-chat-scroll
+                  # 5. Archive
+                  /openspec-archive-change fix-chat-scroll
+        bad:
+            - caption: A new prop in a component, with no OpenSpec change that describes it
+              code: |-
+                  PR #41: feat(react): Button gets the `loadingLabel` prop
+                    packages/react/src/components/Button.tsx   +18 -2
+                    openspec/changes/                           (no changes)
+        review: That every PR with a change in behaviour brings or archives an OpenSpec change.
+
+    PRO-002:
+        title: The spec and the code arrive in sync
+        statement: >-
+            The PR that implements a change leaves the specs describing what the code does. If something is decided
+            differently from the proposal during the implementation, the artifact is updated before merging.
+        rationale: >-
+            A spec that does not match the code is worse than no spec: the next agent trusts it.
+        good:
+            - caption: The design changes, and the artifact is updated in the same PR
+              code: |-
+                  fix(docs): the changelog renders nested lists
+                    apps/docs/src/lib/changelog.ts
+                    openspec/changes/clarify-chat-selection/design.md   (D6 updated)
+        bad:
+            - caption: The code does something else, and the spec still says what it said before
+              code: |-
+                  Spec: "The mark is always shown"
+                  Code: the mark is only shown on hover
+        review: That what the specs of the change say matches what the code of the PR does.
+
+    PRO-003:
+        title: What has no standard is decided in a set order and written down
+        statement: >-
+            The lack of a standard neither allows nor forbids anything by itself. Decide in this order: what the closest
+            standard aims for; the official convention of the framework or tool; what the repo already does; and, if it is
+            still a tie, the simplest option (COD-014). The PR says which case had no standard, what was decided and why.
+            The second time the same case comes up, or the first if it affects more than one project, the standard is
+            proposed with OpenSpec.
+        rationale: >-
+            No guide covers everything. Without an order, each person or agent makes up a different rule, or applies one
+            that does not exist as if it did. Writing the case down shows where the gaps are, and proposing the standard
+            when it comes up again keeps a habit from becoming a standard that nobody decided on.
+        good:
+            - caption: The PR names the gap, the decision and the reason
+              code: |-
+                  **No standard:** where the app's workers go.
+                  **Decision:** `src/features/sync/workers/`, like the folder by type of a feature (what
+                  STR-005 aims for), because only the sync uses them.
+        bad:
+            - caption: A made-up rule, applied as if it existed
+              code: |-
+                  I'm moving the workers to `src/workers/`, which is what the standard says.
+        review: >-
+            That every decision without a standard is written down in the PR with its reason, and that a case that has come
+            up before brings its proposal for a standard.
