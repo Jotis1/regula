@@ -69,7 +69,9 @@ const local = createRequire(join(import.meta.dirname, "../package.json"));
 
 export async function generate(opts: Options): Promise<Manifest> {
 	const project = join(opts.out, "project");
-	rmSync(opts.out, { recursive: true, force: true });
+	// Solo lo que escribe el generador: `--out` puede ser una carpeta con más cosas
+	for (const own of [project, join(opts.out, "manifest.json")])
+		rmSync(own, { recursive: true, force: true });
 	const short = opts.commit.slice(0, 7);
 	const ref = `${opts.branch}@${short}`;
 	const files = new Map<string, Buffer>();

@@ -81,14 +81,6 @@ export function themeVarsFor(name: string): string[] {
 	return [`--color-${name}`];
 }
 
-/** Utilidad de ejemplo que expone un token de color (para la documentación). */
-export function utilityFor(name: string): string {
-	if (name.startsWith("bg-") || name.startsWith("text-") || name.startsWith("border-")) return name;
-	if (name.startsWith("fg-")) return `text-${name}`;
-	if (name.startsWith("focus-ring")) return `ring-${name}`;
-	return `bg-${name}`;
-}
-
 const px = (v: string) => Number.parseFloat(v);
 
 function typeScale(t: TokensFile): string[] {

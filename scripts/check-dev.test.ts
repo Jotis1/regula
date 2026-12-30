@@ -707,9 +707,8 @@ describe("check-dev", () => {
 			expect(changesetProblems(withText(".changeset/README.md", "# Changesets"))).toEqual([]);
 		});
 
-		it("leaves history, frozen copies, outside tools and generated files out of scope", () => {
+		it("leaves history, outside tools and generated files out of scope", () => {
 			for (const path of [
-				"reference/GUIA.md",
 				"openspec/changes/archive/2026-11-01-x/proposal.md",
 				"packages/react/CHANGELOG.md",
 				".claude/commands/opsx/apply.md",

@@ -34,7 +34,6 @@ bun run check:lockfile  # de dónde sale cada dependencia
 | `examples/`  | Proyectos Next.js y Astro que consumen los paquetes |
 | `scripts/`   | Comprobaciones del repo y herramientas del CI       |
 | `openspec/`  | Specs y cambios                                     |
-| `reference/` | Copia congelada de la guía original: no se toca     |
 
 ## Cómo se trabaja
 

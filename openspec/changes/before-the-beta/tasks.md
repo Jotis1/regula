@@ -51,12 +51,12 @@
 
 ## 4. Lo que sobra (PR 4)
 
-- [ ] 4.1 Etiqueta `reference-original` y borrar `reference/`, `check-reference.ts` y su paso del CI; actualizar AGENTS.md, README, `biome.json`, `LNG-005` y el README del artefacto
-- [ ] 4.2 Borrar el trabajo «Capturas aprobadas» y `lighthouse-publicada.yml` con su script y su dependencia
-- [ ] 4.3 `react-18` y `react-dom-18` fuera de la web, y `utilityFor` fuera de `packages/tokens/scripts`
-- [ ] 4.4 Accesibilidad a 390 px dentro del test en claro
-- [ ] 4.5 El generador del artefacto borra solo lo suyo en `--out`
-- [ ] 4.6 El MCP responde sin sangría
+- [x] 4.1 Etiqueta `reference-original` y borrar `reference/`, `check-reference.ts` y su paso del CI; actualizar AGENTS.md, README, `biome.json`, `LNG-005` y el README del artefacto
+- [x] 4.2 Borrar el trabajo «Capturas aprobadas» y `lighthouse-publicada.yml` con su script y su dependencia
+- [x] 4.3 `react-18` y `react-dom-18` fuera de la web, y `utilityFor` fuera de `packages/tokens/scripts`
+- [x] 4.4 Accesibilidad a 390 px dentro del test en claro
+- [x] 4.5 El generador del artefacto borra solo lo suyo en `--out`
+- [x] 4.6 El MCP responde sin sangría
 
 ## 5. Cierre
 

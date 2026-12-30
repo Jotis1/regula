@@ -63,6 +63,10 @@ describe("normas", () => {
 		]);
 	});
 
+	it("answers without indentation: an agent pays for each character", () => {
+		expect(call("list_standards", { area: "git" }).text).not.toContain("\n");
+	});
+
 	// An agent reads this index whole before it chooses an area
 	it("without an area, the index has every rule in one line and stays under 25,000 characters", () => {
 		const { text, json } = call("list_standards");

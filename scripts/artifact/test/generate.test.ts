@@ -2,7 +2,15 @@
 // Se genera una vez, con la red bloqueada: cualquier intento de conexión queda anotado y falla.
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import net from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -26,6 +34,9 @@ const catalog = [...catalogComponents()].sort();
 
 beforeAll(async () => {
 	out = mkdtempSync(join(tmpdir(), "artefacto-"));
+	mkdirSync(join(out, "project"));
+	writeFileSync(join(out, "project/viejo.txt"), "de otra generación");
+	writeFileSync(join(out, "ajeno.txt"), "de otra persona");
 	const original = { fetch: globalThis.fetch, connect: net.Socket.prototype.connect, tls: tls.connect };
 	const block = (what: string) => {
 		network.push(what);
@@ -48,6 +59,11 @@ afterAll(() => rmSync(out, { recursive: true, force: true }));
 describe("generación", () => {
 	it("corre sin red", () => {
 		expect(network).toEqual([]);
+	});
+
+	it("borra lo que generó antes y no toca lo demás de la carpeta", () => {
+		expect(existsSync(join(out, "project/viejo.txt"))).toBe(false);
+		expect(text("../ajeno.txt")).toBe("de otra persona");
 	});
 
 	it("escribe project/ y manifest.json con el sha256 de cada fichero", () => {

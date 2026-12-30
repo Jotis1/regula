@@ -157,6 +157,6 @@ rules:
           - where: Commits de un bot (Dependabot)
             why: >-
                 Copian las notas de versión de cada dependencia, que escribe otro proyecto.
-          - where: "`CHANGELOG.md`, `openspec/changes/archive/`, `reference/` y `.claude/`"
+          - where: "`CHANGELOG.md`, `openspec/changes/archive/` y `.claude/`"
             why: >-
-                Son historial, una copia congelada o archivos que genera una herramienta de fuera. No se reescriben.
+                Son historial o archivos que genera una herramienta de fuera. No se reescriben.

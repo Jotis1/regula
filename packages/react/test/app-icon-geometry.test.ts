@@ -4,7 +4,7 @@ import { Resvg } from "@resvg/resvg-js";
 import { describe, expect, it } from "vitest";
 import { type AppName, appIcon, appIconSvg, apps, validateApps } from "../src/app-icon/index.js";
 
-// SVG de los iconos de app de la guía `9fe2`, copiados aquí como fixtures (la carpeta `reference/` no se lee)
+// SVG de los iconos de app de la guía `9fe2`, copiados aquí como fixtures (etiqueta `reference-original`)
 const ref = join(import.meta.dirname, "fixtures/app-icons");
 
 /**
