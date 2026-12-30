@@ -131,11 +131,11 @@ test("el código copiado del playground es el que se ve e importa de @jotis-me/r
 }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	const pg = await example(page, "/components/badge/");
-	await choose(pg, "type", "modern");
+	await choose(pg, "variant", "modern");
 	await pg.getByRole("button", { name: /copiar/i }).click();
 	await expect
 		.poll(() => clipboard(page))
-		.toBe('import { Badge } from "@jotis-me/react";\n\n<Badge type="modern">Pagado</Badge>');
+		.toBe('import { Badge } from "@jotis-me/react";\n\n<Badge variant="modern">Pagado</Badge>');
 });
 
 test("tres zonas: la cabecera arriba, el lienzo y el código a la izquierda y el inspector, de 320 px, a la derecha", async ({
@@ -203,14 +203,14 @@ test("los grupos: el primero abierto y el resto plegado, cada uno con cuántas p
 	);
 });
 
-test("Ver lo cambiado: Input con `size` e `icon` cambiados lo dice en la fila, en el grupo, en la tira y en el código", async ({
+test("Ver lo cambiado: Input con `size` e `iconLeading` cambiados lo dice en la fila, en el grupo, en la tira y en el código", async ({
 	page,
 }) => {
 	const pg = await example(page, "/components/input/");
 	await choose(pg, "size", "lg");
-	await choose(pg, "icon", "Mail01");
+	await choose(pg, "iconLeading", "Mail01");
 	// Las dos filas lo dicen con texto y traen su «Restablecer»
-	for (const prop of ["size", "icon"]) {
+	for (const prop of ["size", "iconLeading"]) {
 		const row = pg.locator(`[data-prop="${prop}"]`);
 		await expect(row.getByText("Cambiado", { exact: true })).toBeVisible();
 		await expect(row.getByRole("button", { name: `Restablecer ${prop}` })).toHaveText("Restablecer");
@@ -221,12 +221,12 @@ test("Ver lo cambiado: Input con `size` e `icon` cambiados lo dice en la fila, e
 	await expect(pg.locator('[data-pg-group="Iconos y añadidos"]')).toContainText("1 cambiada");
 	await expect(pg.locator('[data-pg-group="Ayuda y validación"]')).not.toContainText("cambiada");
 	// La tira tiene las dos, con su forma en código, y la cabecera las cuenta
-	await expect(changes(pg).locator("[data-change]")).toHaveText(['size="lg"', "icon={Mail01}"]);
+	await expect(changes(pg).locator("[data-change]")).toHaveText(['size="lg"', "iconLeading={Mail01}"]);
 	await expect(count(pg)).toHaveText("2 cambios");
 	await expect(pg.getByRole("button", { name: "Restablecer todo" })).toBeEnabled();
 	// El código marca sus líneas (y solo esas): `CodeSnippet` anuncia cada bloque marcado
 	await expect(code(pg)).toContainText('size="lg"');
-	await expect(code(pg)).toContainText("icon={Mail01}");
+	await expect(code(pg)).toContainText("iconLeading={Mail01}");
 	// Las dos props van en líneas seguidas: un solo bloque marcado
 	await expect(code(pg).getByText("línea destacada")).toHaveCount(1);
 	// Sin cambios no hay ninguna línea marcada
@@ -239,21 +239,21 @@ test("Restablecer: quitar la etiqueta de `size` la devuelve a su valor; «Restab
 }) => {
 	const pg = await example(page, "/components/input/");
 	await choose(pg, "size", "lg");
-	await choose(pg, "icon", "Mail01");
+	await choose(pg, "iconLeading", "Mail01");
 	await changes(pg).getByRole("button", { name: "Quitar el cambio de size" }).click();
 	// `size` vuelve a `md`, su fila deja de decir «Cambiado» y el código deja de incluirla
 	const size = pg.locator('[data-prop="size"]');
 	await expect(size.locator("button[aria-haspopup=listbox]")).toContainText("md");
 	await expect(size.getByText("Cambiado")).toHaveCount(0);
 	await expect(code(pg)).not.toContainText("size=");
-	await expect(changes(pg).locator("[data-change]")).toHaveText(["icon={Mail01}"]);
+	await expect(changes(pg).locator("[data-change]")).toHaveText(["iconLeading={Mail01}"]);
 	await expect(count(pg)).toHaveText("1 cambio");
 	// El foco no se pierde: se queda en la tira
 	await expect(changes(pg)).toBeFocused();
 	// Desde la fila: el foco pasa al control
 	await pg.getByRole("button", { name: "Restablecer icon" }).click();
-	await expect(iconButton(pg, "icon")).toBeFocused();
-	await expect(code(pg)).not.toContainText("icon=");
+	await expect(iconButton(pg, "iconLeading")).toBeFocused();
+	await expect(code(pg)).not.toContainText("iconLeading=");
 	await expect(count(pg)).toHaveText("Sin cambios");
 	// Y todo de una vez
 	await choose(pg, "size", "sm");
@@ -667,7 +667,7 @@ test("PaginationDots: se pulsa en el ejemplo, y con fillMs avanza sola", async (
 
 test("el campo de un icono se ve como los demás", async ({ page }) => {
 	const pg = await example(page, "/components/input/");
-	await control(pg, "icon");
+	await control(pg, "iconLeading");
 	const look = (el: Locator) =>
 		el.evaluate((b) => {
 			const word = [...b.querySelectorAll("span")].filter((s) => s.textContent === "Ninguno").at(-1);
@@ -680,5 +680,5 @@ test("el campo de un icono se ve como los demás", async ({ page }) => {
 		});
 	const other = await look((await control(pg, "labelAside")).locator("button[aria-haspopup=listbox]"));
 	expect(other).not.toBeNull();
-	expect(await look(iconButton(pg, "icon"))).toEqual(other);
+	expect(await look(iconButton(pg, "iconLeading"))).toEqual(other);
 });

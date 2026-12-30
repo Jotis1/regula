@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { es } from "../messages/es.js";
 
-/** Los trece temas del Figma (`Credit card mockup`, `1291:157837`). */
+/** Las trece variantes del Figma (`Credit card mockup`, `1291:157837`). */
 export type CreditCardVariant =
 	| "brand-dark"
 	| "brand-light"
@@ -171,7 +171,7 @@ const THEME: Record<
 	},
 };
 
-// La banda de los temas `*-strip`: el gris 800 del Figma
+// La banda de las variantes `*-strip`: el gris 800 del Figma
 const STRIP = "bg-[#27272a]";
 
 // Canto: borde degradado blanco (0,5 → 0,08) recortado al anillo de 1px

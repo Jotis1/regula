@@ -1,7 +1,7 @@
 ---
 
 name: Footer
-description: "Pie de una web de marketing: los veinte tipos del Figma, en el tema por defecto y en el de marca."
+description: "Pie de una web de marketing: diecinueve tipos, en el tema por defecto y en el de marca."
 interactive: false
 ---
 

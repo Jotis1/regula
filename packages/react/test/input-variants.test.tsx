@@ -224,7 +224,7 @@ describe("Input type=datetime-local", () => {
 		expect(onChange).toHaveBeenCalledTimes(1);
 	});
 
-	it("con icon propio no pone el botón del calendario", () => {
+	it("con iconLeading propio no pone el botón del calendario", () => {
 		render(<Input label="Fecha" type="datetime-local" iconLeading={Clock} />);
 		expect(screen.queryByRole("button", { name: "Elegir fecha" })).toBeNull();
 	});

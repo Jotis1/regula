@@ -459,7 +459,7 @@ describe("Select type=tags", () => {
 		).toEqual(["a", "b"]);
 	});
 
-	it("MultiSelect con display tags hace lo mismo, y sin display sigue resumiendo", () => {
+	it("MultiSelect con variant tags hace lo mismo, y sin variant sigue resumiendo", () => {
 		const { rerender } = render(<MultiSelect label="M" options={["a", "b"]} defaultValue={["a", "b"]} />);
 		expect(screen.getByText("2 elegidos")).toBeTruthy();
 		rerender(<MultiSelect label="M" variant="tags" options={["a", "b"]} defaultValue={["a", "b"]} />);

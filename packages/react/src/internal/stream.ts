@@ -42,7 +42,7 @@ export type StreamMotion = "enter" | "exit";
  * Entrada y salida, la excepción acotada a "sin animaciones decorativas" (guía, Stream - Movimiento).
  * Entra en 250 ms con fundido y 8px de subida; sale en 200 ms subiendo 8px. Con `prefers-reduced-motion`,
  * solo fundido. Sin keyframes: la entrada es una transición desde `@starting-style` (variante `starting:`), así
- * que se ve al montar el elemento; la salida, una transición al cambiar `state` a `exit`. Curvas del bundle.
+ * que se ve al montar el elemento; la salida, una transición al cambiar `motion` a `exit`. Curvas del bundle.
  * Con menos movimiento solo se anima `opacity` y el desplazamiento se queda en 0 (sin saltos).
  */
 export function streamMotion(state: StreamMotion | undefined): string | undefined {

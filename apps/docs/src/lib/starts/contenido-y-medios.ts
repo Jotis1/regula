@@ -255,7 +255,7 @@ export const contenidoYMedios: Record<string, Start> = {
 				disable: ["arrowVariant", "defaultIndex"],
 				reason: "La tira se desliza y no lleva flechas.",
 			},
-			{ when: { variant: "slides" }, disable: ["slideWidth"], reason: 'Solo con type="strip".' },
+			{ when: { variant: "slides" }, disable: ["slideWidth"], reason: 'Solo con variant="strip".' },
 		],
 	},
 	CompareSlider: {

@@ -68,7 +68,7 @@ describe("los de siempre", () => {
 	});
 });
 
-describe("CreditCard: los trece temas", () => {
+describe("CreditCard: las trece variantes", () => {
 	const themes: CreditCardVariant[] = [
 		"brand-dark",
 		"brand-light",

@@ -14,7 +14,7 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Rango.** Con `range` hay dos mandos y el valor es `[mínimo, máximo]` (`value`, `defaultValue` y `onChange` lo llevan así). El relleno va entre los dos, cada mando se maneja por separado con el teclado (Tab pasa del uno al otro) y el mínimo nunca pasa del máximo. Cada uno tiene su nombre accesible, «Mínimo» y «Máximo» por defecto (`labels.min` y `labels.max`). Si `range` cambia con el slider en pantalla, empieza con los valores de ese modo.
 
-**Etiqueta.** `valuePosition="bottom"` escribe el valor de cada mando debajo de él (16px medium) y `valuePosition="top-floating"` lo pone en una burbuja encima (`bg-primary_alt`, `shadow-lg`, 12px semibold); `format` decide cómo se escribe, por ejemplo con el signo de porcentaje detrás. Los lectores dicen ese mismo texto o, si `format` devuelve un nodo, el de `valueText`; sin ninguno, el número. Con etiqueta, el componente reserva el hueco que ocupa.
+**Valor a la vista.** `valuePosition="bottom"` escribe el valor de cada mando debajo de él (16px medium) y `valuePosition="top-floating"` lo pone en una burbuja encima (`bg-primary_alt`, `shadow-lg`, 12px semibold); `format` decide cómo se escribe, por ejemplo con el signo de porcentaje detrás. Los lectores dicen ese mismo texto o, si `format` devuelve un nodo, el de `valueText`; sin ninguno, el número. Con `valuePosition`, el componente reserva el hueco que ocupa.
 
 **En un formulario.** Con `name` se envía el valor; con `range`, dos campos con ese nombre, el mínimo y el máximo, que se leen con `formData.getAll()`. Con `disabled` se atenúa, no se mueve y no se envía.
 

@@ -1,7 +1,7 @@
 ---
 
 name: BlogPostCard
-description: "Tarjeta de entrada del blog: portada, categoría, título, resumen y autor, en ocho tipos."
+description: "Tarjeta de entrada del blog: portada, categoría, título, resumen y autor, suelta o en tarjeta, con cuatro cabeceras."
 interactive: false
 ---
 

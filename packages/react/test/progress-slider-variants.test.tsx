@@ -83,7 +83,7 @@ describe("ProgressBar: etiqueta flotante", () => {
 });
 
 describe("Slider: etiquetas", () => {
-	it("label bottom pone el valor bajo el mando y formatValue lo escribe", () => {
+	it("valuePosition bottom pone el valor bajo el mando y format lo escribe", () => {
 		const { container } = render(
 			<Slider aria-label="Volumen" valuePosition="bottom" defaultValue={40} format={(v) => `${v}%`} />,
 		);
@@ -93,7 +93,7 @@ describe("Slider: etiquetas", () => {
 		expect((container.firstChild as HTMLElement).className).toContain("pb-7.5");
 	});
 
-	it("label top-floating pone el valor en una burbuja encima y sigue al mando", async () => {
+	it("valuePosition top-floating pone el valor en una burbuja encima y sigue al mando", async () => {
 		const { container } = render(
 			<Slider aria-label="Volumen" valuePosition="top-floating" defaultValue={40} />,
 		);
@@ -105,13 +105,13 @@ describe("Slider: etiquetas", () => {
 		expect(bubble.textContent).toBe("42");
 	});
 
-	it("sin label no pinta texto ni reserva hueco", () => {
+	it("sin valuePosition no pinta texto ni reserva hueco", () => {
 		const { container } = render(<Slider aria-label="Volumen" />);
 		expect(container.querySelector("[aria-hidden=true]")).toBeNull();
 		expect((container.firstChild as HTMLElement).className).not.toContain("pb-11");
 	});
 
-	it("the handle says the text of `formatValue`", () => {
+	it("the handle says the text of `format`", () => {
 		render(
 			<Slider
 				aria-label="Volumen"
@@ -208,7 +208,7 @@ describe("Slider: range", () => {
 		expect((left as HTMLInputElement).value).toBe("10");
 	});
 
-	it("con label, cada mando enseña su valor", () => {
+	it("con valuePosition, cada mando enseña su valor", () => {
 		const { container } = render(
 			<Slider
 				range

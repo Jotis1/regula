@@ -8,7 +8,7 @@ astroNote: "Con `scale` no necesita JavaScript. Sin `scale` mide su contenedor: 
 
 **Cuándo usarlo.** Como imagen de cabecera del canal. Sin `scale` se ajusta al ancho disponible; con `scale={1}` mide 1200×480 y se puede exportar tal cual. Es una imagen que se encoge entera: a 360 px, en un móvil, sus textos no se leen. Twitch recorta el banner en móvil y tapa parte con el avatar: el contenido deja 120px de margen a cada lado y el horario va en la derecha, dentro de esa zona segura.
 
-**Evita.** Poner texto pegado a los bordes. Un horario de más de cuatro filas. Para la imagen de canal sin directo (1920×1080) usa `StreamScene` con `variant="offline"`.
+**Evita.** Poner texto pegado a los bordes. Un horario de más de cuatro filas. Para la imagen de canal sin directo (1920×1080) usa `StreamScene` con `type="offline"`.
 
 **Ampliaciones sobre la guía.** `labels.schedule` cambia el nombre del horario ("Horario de directos").
 

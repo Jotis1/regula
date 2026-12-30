@@ -76,7 +76,7 @@ export interface StreamPollProps {
 	 */
 	width?: number | string;
 	/**
-	 * Entrada y salida (`enter` / `exit`), como `state` en el resto de la familia: aquí `state` es el de la votación.
+	 * Entrada y salida (`enter` / `exit`), como en el resto de la familia; `state` es el de la votación.
 	 */
 	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */

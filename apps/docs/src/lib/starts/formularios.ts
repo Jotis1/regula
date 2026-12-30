@@ -382,7 +382,7 @@ export const formularios: Record<string, Start> = {
 			{
 				when: { valuePosition: null },
 				disable: ["format"],
-				reason: "Hace falta label para ver el valor.",
+				reason: "Hace falta valuePosition para ver el valor.",
 			},
 		],
 	},

@@ -218,7 +218,7 @@ const usage: Record<string, string> = {
 	]}
 />
 
-// Variantes del Figma: divider "slash", type "text-line" | "button" | "account"
+// Variantes del Figma: divider "slash", variant "text-line" | "button" | "account"
 <Breadcrumbs
 	variant="account"
 	divider="slash"
@@ -242,7 +242,7 @@ const usage: Record<string, string> = {
 	PaginationDots: `<PaginationDots total={5} current={pagina} onChange={setPagina} variant="line" aria-label="Diapositivas" />`,
 	Pagination: `<Pagination total={10} page={pagina} onChange={setPagina} />
 
-// Variantes del Figma: type, shape, align y tamaño de página
+// Variantes del Figma: variant, shape, align y tamaño de página
 <Pagination variant="card-minimal" align="right" total={10} pageSizes={[10, 20, 50]} onPageSizeChange={(filas) => console.log(filas)} />
 <Pagination variant="card-advanced" total={24} />
 <Pagination variant="card-button-group" shape="circle" total={10} />`,

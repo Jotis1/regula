@@ -22,4 +22,4 @@ astroNote: "Sus avisos (`onSearchChange`, `onRemoveFilter`, `onClear`…) son fu
 
 **Accesibilidad.** Cada campo de `fields` es un grupo con su etiqueta, que se lee antes que el control. Con filtros activos el botón se anuncia como "Filtros 2". Cada X se llama "Quitar" seguido del filtro.
 
-**Textos.** `labels` cambia "Vista", "Buscar", "Filtros" y "Limpiar todo"; el placeholder del buscador es `searchPlaceholder`, y sin él, el texto de `search`.
+**Textos.** `labels` cambia "Vista", "Buscar", "Filtros" y "Limpiar todo"; el placeholder del buscador es `labels.searchPlaceholder`, y sin él, el texto de `search`.

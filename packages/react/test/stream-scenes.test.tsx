@@ -158,7 +158,7 @@ describe("StreamScene", () => {
 		expect(container.textContent).toContain("Mi canal");
 	});
 
-	it("cuatro variantes con su insignia, titular y subtítulo por defecto", () => {
+	it("cuatro tipos con su insignia, titular y subtítulo por defecto", () => {
 		const expected = {
 			starting: ["Empezamos pronto", "Ya casi"],
 			brb: ["Pausa", "Vuelvo enseguida"],

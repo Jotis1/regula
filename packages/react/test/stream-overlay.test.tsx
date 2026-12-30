@@ -109,7 +109,7 @@ describe("StreamAlert", () => {
 		expect(container.textContent).toContain("<b>hola</b><img src=x onerror=alert(1)>");
 	});
 
-	it("`state` aplica la entrada o la salida de la base de Stream; sin él no hay movimiento", () => {
+	it("`motion` aplica la entrada o la salida de la base de Stream; sin él no hay movimiento", () => {
 		const { rerender } = render(<StreamAlert user="u" motion="enter" />);
 		const alert = screen.getByRole("status");
 		for (const c of (streamMotion("enter") ?? "").split(" ")) expect(classes(alert)).toContain(c);
@@ -194,7 +194,7 @@ describe("StreamAlert", () => {
 		vi.useRealTimers();
 	});
 
-	it("does not count without `state` or with less motion", () => {
+	it("does not count without `motion` or with less motion", () => {
 		vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
 		vi.stubGlobal("matchMedia", () => ({ matches: true }));
 		const { container } = render(

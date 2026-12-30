@@ -6,7 +6,7 @@ import { expectAccessibleInThemes } from "./helpers.js";
 const six = [1, 2, 3, 4, 5, 6].map((n) => <p key={n}>Diapositiva {n}</p>);
 const list = () => screen.getByRole("list", { name: "Novedades" });
 
-describe("Carousel type=strip", () => {
+describe("Carousel variant=strip", () => {
 	it("es una lista con nombre y una diapositiva por elemento, todas en el árbol de accesibilidad", () => {
 		render(<Carousel variant="strip" aria-label="Novedades" slides={six} />);
 		expect(screen.getAllByRole("listitem")).toHaveLength(6);
@@ -49,7 +49,7 @@ describe("Carousel type=strip", () => {
 		for (const li of list().querySelectorAll("li")) expect((li as HTMLElement).style.width).toBe("220px");
 	});
 
-	it('`type="slides"` pinta lo mismo que sin `type`', () => {
+	it('`variant="slides"` pinta lo mismo que sin variant', () => {
 		const a = render(<Carousel aria-label="Fotos" slides={six} />).container.innerHTML;
 		const b = render(<Carousel variant="slides" aria-label="Fotos" slides={six} />).container.innerHTML;
 		expect(b).toBe(a);

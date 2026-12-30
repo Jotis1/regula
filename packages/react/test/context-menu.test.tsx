@@ -158,7 +158,7 @@ describe("ContextMenu", () => {
 		expect(onOne).toHaveBeenLastCalledWith("sienna");
 	});
 
-	it("un grupo controlado cambia su marca al cambiar `selected`", async () => {
+	it("un grupo controlado cambia su marca al cambiar `value`", async () => {
 		render(<Controlled />);
 		fireEvent.contextMenu(area());
 		const [alfa, beta] = await screen.findAllByRole("menuitemcheckbox");

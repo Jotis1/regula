@@ -60,7 +60,7 @@ describe("Badge", () => {
 		},
 	);
 
-	it("type badge y modern llevan radio md; modern es blanca con sombra y conserva el punto", () => {
+	it("variant badge y modern llevan radio md; modern es blanca con sombra y conserva el punto", () => {
 		render(
 			<>
 				<Badge variant="badge">A</Badge>

@@ -3,7 +3,7 @@
 name: Carousel
 description: "Pasa diapositivas con flechas, puntos, el teclado y deslizando el dedo, o las enseña en una tira que se desplaza."
 interactive: true
-astroNote: "Pasar de diapositiva necesita JavaScript: úsalo en una isla con `client:load`. Con `type=\"strip\"` la fila se desplaza sin él: la isla (`client:visible`) solo mueve los puntos. Las diapositivas son nodos React, así que va en un `.tsx`."
+astroNote: "Pasar de diapositiva necesita JavaScript: úsalo en una isla con `client:load`. Con `variant=\"strip\"` la fila se desplaza sin él: la isla (`client:visible`) solo mueve los puntos. Las diapositivas son nodos React, así que va en un `.tsx`."
 ---
 
 **Cuándo usarlo.** Una serie corta de contenido del mismo tipo que se ve de una en una: novedades, fotos de un producto, pasos de una presentación. Si el contenido es imprescindible, no lo escondas tras un carrusel: ponlo en una lista.
