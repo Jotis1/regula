@@ -11,8 +11,8 @@
 
 ## 3. Buscador
 
-- [ ] 3.1 Test con las 38 búsquedas, que falle antes del cambio
-- [ ] 3.2 Singular, alias con su propio peso y alias nuevos
+- [x] 3.1 Test con las 38 búsquedas, que falle antes del cambio
+- [x] 3.2 Singular, alias con su propio peso y alias nuevos
 
 ## 4. Claude Code y OpenSpec
 
