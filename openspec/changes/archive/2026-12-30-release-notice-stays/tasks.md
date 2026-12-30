@@ -5,6 +5,6 @@
 
 ## 2. Cierre
 
-- [ ] 2.1 Enseñar a Jotis la captura en claro y oscuro, también a 390 px
-- [ ] 2.2 Tests, tipos, Biome, `check:dev` y e2e de la portada
-- [ ] 2.3 Archivar
+- [x] 2.1 Enseñar a Jotis la captura en claro y oscuro, también a 390 px
+- [x] 2.2 Tests, tipos, Biome, `check:dev` y e2e de la portada
+- [x] 2.3 Archivar
