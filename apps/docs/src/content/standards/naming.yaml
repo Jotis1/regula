@@ -96,3 +96,68 @@ rules:
       verification:
           kind: biome
           check: useFilenamingConvention
+
+    - id: NAM-004
+      title: Una opción se llama por lo que es, nunca por un número
+      level: should
+      appliesTo: package
+      statement: >-
+          Los valores que se eligen en una prop dicen lo que se ve o lo que hace cada uno (`columns-newsletter`), nunca un
+          número de catálogo (`large-04`). Un nombre aproximado vale más que un número. Cada valor de `variant` y de `type`
+          lleva además una línea en su JSDoc que dice qué es y, si dos se parecen, cuándo elegirlo. Los números que miden
+          algo, como `16:9` o `2xl`, se quedan.
+      rationale: >-
+          Quien elige, sea una persona o una IA, muchas veces solo ve el nombre, no el dibujo. Entre `large-01` y
+          `large-13` no hay forma de acertar, así que se queda con el primero o pinta el suyo a mano.
+      examples:
+          good:
+              - caption: Se elige sin abrir la web
+                lang: tsx
+                code: |-
+                    /**
+                     * - `columns`: columns of links, with the brand below.
+                     * - `columns-newsletter`: the same, with a newsletter form beside them.
+                     */
+                    variant?: "columns" | "columns-newsletter";
+          bad:
+              - caption: Hay que verlos todos para saber cuál es
+                lang: tsx
+                code: |-
+                    /** The types of the Figma. */
+                    variant?: "large-01" | "large-02";
+      verification:
+          kind: ci
+          check: Tipos, tests y build
+
+    - id: NAM-005
+      title: Lo mismo se llama igual en todos los componentes
+      level: should
+      appliesTo: package
+      statement: >-
+          Antes de ponerle nombre a una prop se mira si otra ya hace lo mismo, y se usa el suyo. Los comunes son
+          `variant`, el aspecto; `type`, qué cosa es, cuando cambia lo que lleva o lo que hace; `hierarchy`, cuánto pesa
+          una acción; `layout`, cómo se colocan las mismas piezas; `theme`, sobre qué fondo va; `size`, el tamaño; `value`
+          y `onChange`, el valor y su aviso; `open` y `onOpenChange`, si está abierto; `labels`, los textos que trae el
+          componente; `format`, cómo se escribe una cifra; `motion`, si entra o sale; e `iconLeading` e `iconTrailing`,
+          los iconos de delante y de detrás. El aviso de otro valor se llama como él: `segment` y `onSegmentChange`.
+      rationale: >-
+          Quien ya sabe usar un componente acierta con el siguiente. Si el aspecto se llama `type` en uno, `appearance` en
+          otro y `display` en el tercero, hay que buscarlo cada vez, y una IA escribe el que recuerda y falla.
+      examples:
+          good:
+              - caption: El aspecto se llama igual en los tres
+                lang: tsx
+                code: |-
+                    <Tabs variant="underline" />
+                    <RadioGroup variant="card" />
+                    <Banner variant="full" />
+          bad:
+              - caption: Tres nombres para lo mismo
+                lang: tsx
+                code: |-
+                    <Tabs type="underline" />
+                    <RadioGroup appearance="card" />
+                    <Banner layout="full" />
+      verification:
+          kind: ci
+          check: Tipos, tests y build
