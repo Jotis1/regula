@@ -76,21 +76,21 @@ const producto = (
 		<NavMenu.Item
 			href="#"
 			icon={BarChart01}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="Informes"
 			description="Lo que pasa con tu dinero."
 		/>
 		<NavMenu.Item
 			href="#"
 			icon={<Wallet02 />}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="Presupuestos"
 			description="Gasta con un plan."
 		/>
 		<NavMenu.Item
 			href="#"
 			icon={<PieChart01 />}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="Categorías"
 			description="Cada gasto en su sitio."
 		/>
@@ -101,18 +101,18 @@ const usos = (
 		<NavMenu.Item
 			href="#"
 			icon={CheckCircle}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="Ahorrar"
 			description="Metas con fecha."
 		/>
 		<NavMenu.Item
 			href="#"
 			icon={Users01}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="En pareja"
 			description="Cuentas compartidas."
 			badge={
-				<Badge size="sm" color="gray" type="modern">
+				<Badge size="sm" color="gray" variant="modern">
 					Nuevo
 				</Badge>
 			}
@@ -120,7 +120,7 @@ const usos = (
 		<NavMenu.Item
 			href="#"
 			icon={<Briefcase01 />}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="Autónomos"
 			description="Gastos e impuestos."
 		/>
@@ -316,7 +316,7 @@ const headerActions = (
 	</>
 );
 const headerAccount = <Dropdown label="Cuenta" items={[{ label: "Perfil" }, { label: "Salir" }]} />;
-const headerSearch = <Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} size="sm" />;
+const headerSearch = <Input aria-label="Buscar" placeholder="Buscar" iconLeading={SearchLg} size="sm" />;
 
 /** Una cabecera a 1280px de ancho (la CSS elige escritorio por el ancho de la propia cabecera), encogida a la caja. */
 function HeaderPreview({ height, children }: { height: number; children: React.ReactNode }) {
@@ -340,7 +340,7 @@ export function HeaderNavExample() {
 			</HeaderPreview>
 			<HeaderPreview height={65}>
 				<HeaderNav
-					type="underline"
+					variant="underline"
 					brand={headerBrand}
 					items={headerItems}
 					actions={headerActions}
@@ -349,7 +349,7 @@ export function HeaderNavExample() {
 			</HeaderPreview>
 			<HeaderPreview height={129}>
 				<HeaderNav
-					type="dual-tier"
+					variant="dual-tier"
 					brand={headerBrand}
 					items={headerItems}
 					search={headerSearch}
@@ -359,7 +359,7 @@ export function HeaderNavExample() {
 			</HeaderPreview>
 			<HeaderPreview height={109}>
 				<HeaderNav
-					type="tabs"
+					variant="tabs"
 					brand={headerBrand}
 					items={headerItems}
 					actions={headerActions}
@@ -368,7 +368,7 @@ export function HeaderNavExample() {
 			</HeaderPreview>
 			<HeaderPreview height={129}>
 				<HeaderNav
-					type="centered"
+					variant="centered"
 					brand={headerBrand}
 					items={headerItems}
 					account={

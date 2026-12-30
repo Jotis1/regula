@@ -11,4 +11,4 @@ interactive: false
 
 **Accesibilidad.** Es una navegación con nombre y enlaces normales, con `rel="prev"` y `rel="next"`. El foco usa el anillo del sistema, con teclado. Las flechas son decorativas.
 
-**Detalles.** Sin `prev` ni `next` no pinta nada. Funciona sin JavaScript. No trae margen: sepárala del contenido con `className` (`mt-14` en esta web).
+**Detalles.** Sin `previous` ni `next` no pinta nada. Funciona sin JavaScript. No trae margen: sepárala del contenido con `className` (`mt-14` en esta web).

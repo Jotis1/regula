@@ -11,13 +11,13 @@ import { FeaturedIcon } from "./FeaturedIcon.js";
  * `featured-inline` (círculo de marca junto al título), `modern` (cuadro blanco con filo encima) y `modern-inline`
  * (cuadro junto a la etiqueta y la cifra).
  */
-export type MetricCardIconStyle = "featured" | "featured-inline" | "modern" | "modern-inline";
+export type MetricCardIconVariant = "featured" | "featured-inline" | "modern" | "modern-inline";
 
 /**
  * Estilos de gráfica: `sparkline` (pequeña a la derecha de la cifra), `area` (área suave a la derecha, con el icono
  * en el título), `line` (línea a todo el ancho bajo la cifra) y `header` (como `line`, con el título en una banda).
  */
-export type MetricCardChartStyle = "sparkline" | "area" | "line" | "header";
+export type MetricCardChartVariant = "sparkline" | "area" | "line" | "header";
 
 export type MetricCardTrend = "up" | "down" | "flat";
 
@@ -51,20 +51,20 @@ export interface MetricCardProps {
 	onMenu?: () => void;
 	/** Nombre del botón de tres puntos. @default "Más opciones" */
 	menuLabel?: string;
-	/** Icono de la métrica, con el estilo de `iconStyle`. */
+	/** Icono de la métrica, con el estilo de `iconVariant`. */
 	icon?: IconProp;
 	/**
 	 * Look of the box of `icon`.
 	 * @default "featured"
 	 */
-	iconStyle?: MetricCardIconStyle;
+	iconVariant?: MetricCardIconVariant;
 	/** Valores de la mini gráfica, sin ejes. Va en el color del cambio. */
 	chart?: number[];
 	/**
 	 * How `chart` is drawn.
 	 * @default "sparkline"
 	 */
-	chartStyle?: MetricCardChartStyle;
+	chartVariant?: MetricCardChartVariant;
 	/** El cambio como insignia (`↗ 100%` con borde), como en las tarjetas simples del Figma. */
 	changeBadge?: boolean;
 	/** Pie bajo una raya: un enlace «Ver informe» o un botón con ajustes. */
@@ -225,9 +225,9 @@ export function MetricCard({
 	menuLabel,
 	labels,
 	icon,
-	iconStyle = "featured",
+	iconVariant = "featured",
 	chart,
-	chartStyle = "sparkline",
+	chartVariant = "sparkline",
 	changeBadge,
 	footer,
 	className,
@@ -235,15 +235,15 @@ export function MetricCard({
 	const trend = trendOf({ trend: given, change });
 	const tone = toneOf(trend, goodWhen);
 	const hasChart = !!chart?.length && chart.some(Number.isFinite);
-	const inline = iconStyle === "featured-inline";
-	const modernInline = iconStyle === "modern-inline";
-	const header = hasChart && chartStyle === "header";
+	const inline = iconVariant === "featured-inline";
+	const modernInline = iconVariant === "modern-inline";
+	const header = hasChart && chartVariant === "header";
 	const iconNode = icon ? (
 		<FeaturedIcon
 			icon={icon}
 			size="md"
-			variant={iconStyle === "modern" || modernInline ? "modern" : "light"}
-			color={inline ? "brand" : iconStyle === "featured" ? TREND[tone].circle : "gray"}
+			variant={iconVariant === "modern" || modernInline ? "modern" : "light"}
+			color={inline ? "brand" : iconVariant === "featured" ? TREND[tone].circle : "gray"}
 		/>
 	) : null;
 	const changeNode = change ? (
@@ -256,7 +256,7 @@ export function MetricCard({
 			badge={changeBadge}
 		/>
 	) : null;
-	const titleStrong = inline || (hasChart && chartStyle !== "line");
+	const titleStrong = inline || (hasChart && chartVariant !== "line");
 	const labelNode = (
 		<span
 			className={cx(
@@ -275,7 +275,7 @@ export function MetricCard({
 
 	let top: ReactNode;
 	let middle: ReactNode;
-	if (hasChart && (chartStyle === "line" || chartStyle === "header")) {
+	if (hasChart && (chartVariant === "line" || chartVariant === "header")) {
 		top = header ? null : (
 			<div className="flex items-start justify-between gap-2">
 				{labelNode}
@@ -295,7 +295,7 @@ export function MetricCard({
 		top = (
 			<div className="flex items-center justify-between gap-2">
 				<span className="flex min-w-0 items-center gap-3">
-					{chartStyle === "area" ? iconNode : null}
+					{chartVariant === "area" ? iconNode : null}
 					{labelNode}
 				</span>
 				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
@@ -307,7 +307,7 @@ export function MetricCard({
 					className={cx(
 						// The chart goes below only when the figure does not fit at its side
 						"flex max-w-full min-w-min flex-1",
-						chartStyle === "area" ? "flex-wrap items-baseline gap-x-2" : "flex-col gap-2",
+						chartVariant === "area" ? "flex-wrap items-baseline gap-x-2" : "flex-col gap-2",
 					)}
 				>
 					{valueNode}

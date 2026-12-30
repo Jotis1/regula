@@ -84,7 +84,7 @@ export function MetricCardExample() {
 				change="100%"
 				changeBadge
 				icon={TrendUp01}
-				iconStyle="featured"
+				iconVariant="featured"
 				menu
 			/>
 			<MetricCard
@@ -93,7 +93,7 @@ export function MetricCardExample() {
 				change="100%"
 				period="vs. el mes pasado"
 				icon={Zap}
-				iconStyle="featured-inline"
+				iconVariant="featured-inline"
 				menu
 				footer={
 					<a
@@ -110,7 +110,7 @@ export function MetricCardExample() {
 				change="100%"
 				period="vs. el mes pasado"
 				icon={TrendUp01}
-				iconStyle="modern"
+				iconVariant="modern"
 				menu
 			/>
 			<MetricCard
@@ -119,7 +119,7 @@ export function MetricCardExample() {
 				change="100%"
 				changeBadge
 				icon={TrendUp01}
-				iconStyle="modern-inline"
+				iconVariant="modern-inline"
 				menu
 			/>
 			<MetricCard
@@ -136,7 +136,7 @@ export function MetricCardExample() {
 				change="100%"
 				icon={Eye}
 				chart={SERIE}
-				chartStyle="area"
+				chartVariant="area"
 				menu
 			/>
 			<MetricCard
@@ -145,7 +145,7 @@ export function MetricCardExample() {
 				change="100%"
 				period="vs. el mes pasado"
 				chart={SERIE}
-				chartStyle="line"
+				chartVariant="line"
 				menu
 				footer={
 					<>
@@ -163,7 +163,7 @@ export function MetricCardExample() {
 				trend="down"
 				period="vs. el mes pasado"
 				chart={[9, 8, 8, 6, 7, 5, 4, 3]}
-				chartStyle="header"
+				chartVariant="header"
 				menu
 			/>
 		</div>

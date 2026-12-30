@@ -64,7 +64,7 @@ describe("HeaderNav (escritorio)", () => {
 	it("dual-tier: una segunda fila con las subsecciones de la actual y el buscador a la derecha", () => {
 		render(
 			<HeaderNav
-				type="dual-tier"
+				variant="dual-tier"
 				brand={brand}
 				items={ITEMS}
 				search={<input aria-label="Buscar en el panel" />}
@@ -83,7 +83,7 @@ describe("HeaderNav (escritorio)", () => {
 	});
 
 	it("tabs: la segunda fila son enlaces con aspecto de pestaña, sin tablist", () => {
-		render(<HeaderNav type="tabs" brand={brand} items={ITEMS} />);
+		render(<HeaderNav variant="tabs" brand={brand} items={ITEMS} />);
 		expect(screen.queryByRole("tablist")).toBeNull();
 		expect(screen.queryByRole("tab")).toBeNull();
 		const sub = screen.getByRole("navigation", { name: "Subsecciones" });
@@ -96,7 +96,7 @@ describe("HeaderNav (escritorio)", () => {
 
 	it("centered: la navegación va al centro y la segunda fila, centrada", () => {
 		const { container } = render(
-			<HeaderNav type="centered" brand={brand} items={ITEMS} account={account} />,
+			<HeaderNav variant="centered" brand={brand} items={ITEMS} account={account} />,
 		);
 		const main = screen.getByRole("navigation", { name: "Principal" });
 		expect(main.parentElement?.className).toContain("grid-cols-[1fr_auto_1fr]");
@@ -107,14 +107,14 @@ describe("HeaderNav (escritorio)", () => {
 
 	it("sin subsecciones en la actual, no hay segunda fila", () => {
 		const flat = ITEMS.map((i) => ({ ...i, children: undefined }));
-		render(<HeaderNav type="dual-tier" brand={brand} items={flat} />);
+		render(<HeaderNav variant="dual-tier" brand={brand} items={flat} />);
 		expect(screen.queryByRole("navigation", { name: "Subsecciones" })).toBeNull();
 	});
 
 	it("los nombres de las navegaciones se pueden sustituir", () => {
 		render(
 			<HeaderNav
-				type="dual-tier"
+				variant="dual-tier"
 				brand={brand}
 				items={ITEMS}
 				labels={{ nav: "Main", subnav: "Sections", openMenu: "Open menu" }}
@@ -135,7 +135,7 @@ describe("HeaderNav (escritorio)", () => {
 });
 
 describe("HeaderNav (fullWidth)", () => {
-	const wide = <HeaderNav type="dual-tier" brand={brand} items={ITEMS} search={<span>Buscar</span>} />;
+	const wide = <HeaderNav variant="dual-tier" brand={brand} items={ITEMS} search={<span>Buscar</span>} />;
 
 	it("sin la prop el HTML es el de siempre: contenido a 1280px", () => {
 		const html = renderToString(wide);
@@ -144,7 +144,7 @@ describe("HeaderNav (fullWidth)", () => {
 		expect(
 			renderToString(
 				<HeaderNav
-					type="dual-tier"
+					variant="dual-tier"
 					brand={brand}
 					items={ITEMS}
 					fullWidth={false}
@@ -156,7 +156,13 @@ describe("HeaderNav (fullWidth)", () => {
 
 	it("con fullWidth, las dos filas ocupan todo el ancho con 32px a los lados y la móvil no lleva max-w", () => {
 		const { container } = render(
-			<HeaderNav fullWidth type="dual-tier" brand={brand} items={ITEMS} search={<span>Buscar</span>} />,
+			<HeaderNav
+				fullWidth
+				variant="dual-tier"
+				brand={brand}
+				items={ITEMS}
+				search={<span>Buscar</span>}
+			/>,
 		);
 		const html = container.innerHTML;
 		expect(html).not.toContain("max-w-[1280px]");
@@ -386,7 +392,7 @@ describe("HeaderNav (menú móvil)", () => {
 	it("axe en claro y oscuro, con el menú cerrado", async () => {
 		await expectAccessibleInThemes(
 			<HeaderNav
-				type="dual-tier"
+				variant="dual-tier"
 				brand={brand}
 				items={ITEMS}
 				search={<input aria-label="Buscar" />}
@@ -399,7 +405,7 @@ describe("HeaderNav (menú móvil)", () => {
 
 describe("HeaderNav underline y mobileBar", () => {
 	it("underline: una fila con la sección actual subrayada, sin segunda navegación", () => {
-		render(<HeaderNav type="underline" brand={brand} items={ITEMS} />);
+		render(<HeaderNav variant="underline" brand={brand} items={ITEMS} />);
 		expect(screen.queryByRole("navigation", { name: "Subsecciones" })).toBeNull();
 		const nav = screen.getByRole("navigation", { name: "Principal" });
 		const links = within(nav).getAllByRole("link");
@@ -420,7 +426,7 @@ describe("HeaderNav underline y mobileBar", () => {
 
 	it("sin las props nuevas el HTML no cambia: los tipos de siempre no llevan el subrayado ni la barra móvil", () => {
 		for (const type of ["simple", "dual-tier", "tabs", "centered"] as const) {
-			const html = renderToString(<HeaderNav type={type} brand={brand} items={ITEMS} />);
+			const html = renderToString(<HeaderNav variant={type} brand={brand} items={ITEMS} />);
 			expect(html).not.toContain('inset_0_-2px_0_var(--fg-brand-primary_alt)]"' + "h-16");
 			expect(html).toContain("Abrir menú");
 		}
@@ -428,7 +434,7 @@ describe("HeaderNav underline y mobileBar", () => {
 
 	it("axe en claro y oscuro con underline", async () => {
 		await expectAccessibleInThemes(
-			<HeaderNav type="underline" brand={brand} items={ITEMS} actions={actions} account={account} />,
+			<HeaderNav variant="underline" brand={brand} items={ITEMS} actions={actions} account={account} />,
 		);
 	});
 });

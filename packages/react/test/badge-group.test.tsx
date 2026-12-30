@@ -61,7 +61,7 @@ describe("BadgeGroup", () => {
 				<BadgeGroup badge="Aviso" color="warning" href="#">
 					Revisa tus datos
 				</BadgeGroup>
-				<BadgeGroup badge="Nuevo" color="success" type="modern" href="#">
+				<BadgeGroup badge="Nuevo" color="success" variant="modern" href="#">
 					Ya puedes exportar
 				</BadgeGroup>
 			</>,
@@ -101,7 +101,7 @@ describe("BadgeGroup", () => {
 						<BadgeGroup
 							badge="Nuevo"
 							color={color}
-							type="modern"
+							variant="modern"
 							badgePosition="trailing"
 							href="#"
 						>

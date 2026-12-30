@@ -31,7 +31,13 @@ describe("Input y Textarea: sin las props nuevas", () => {
 		).toMatchBefore(INPUT_BEFORE[1]);
 		expect(
 			renderToStaticMarkup(
-				<Input label="Web" prefix="https://" trailing={HelpCircle} icon={Mail01} defaultValue="x" />,
+				<Input
+					label="Web"
+					prefix="https://"
+					iconTrailing={HelpCircle}
+					iconLeading={Mail01}
+					defaultValue="x"
+				/>,
 			),
 		).toMatchBefore(INPUT_BEFORE[2]);
 		expect(
@@ -219,7 +225,7 @@ describe("Input type=datetime-local", () => {
 	});
 
 	it("con icon propio no pone el botón del calendario", () => {
-		render(<Input label="Fecha" type="datetime-local" icon={Clock} />);
+		render(<Input label="Fecha" type="datetime-local" iconLeading={Clock} />);
 		expect(screen.queryByRole("button", { name: "Elegir fecha" })).toBeNull();
 	});
 });

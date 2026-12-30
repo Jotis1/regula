@@ -38,7 +38,7 @@ export interface NumberInputProps extends FieldProps {
 	/**
 	 * Lo que suma o resta cada paso (botones y flechas). Lo que se escribe se redondea al paso más cercano, contado
 	 * desde `min`; el `value` que recibe se enseña siempre tal cual. Sin `step`, suma de uno en uno, y si
-	 * `formatOptions` lleva decimales (divisa, porcentaje…), se conservan.
+	 * `format` lleva decimales (divisa, porcentaje…), se conservan.
 	 * @default 1
 	 */
 	step?: number;
@@ -53,7 +53,7 @@ export interface NumberInputProps extends FieldProps {
 	 */
 	size?: FieldSize;
 	/** Formato del número (`es-ES`): decimales, divisa, porcentaje… */
-	formatOptions?: Intl.NumberFormatOptions;
+	format?: Intl.NumberFormatOptions;
 	/** Text shown while the field is empty. */
 	placeholder?: string;
 	/** Disables the control. */
@@ -140,7 +140,7 @@ export function NumberInput({
 	step,
 	orientation = "horizontal",
 	size = "md",
-	formatOptions,
+	format,
 	placeholder,
 	disabled,
 	name,
@@ -190,10 +190,10 @@ export function NumberInput({
 					minValue={fromZero ? Math.ceil(min / step) * step : min}
 					commitBehavior={off && !fromZero ? "validate" : "snap"}
 					maxValue={max}
-					step={step ?? (hasDecimals(formatOptions) ? undefined : 1)}
+					step={step ?? (hasDecimals(format) ? undefined : 1)}
 					// It changed the number of whoever was only going down the page
 					isWheelDisabled
-					formatOptions={formatOptions}
+					formatOptions={format}
 					isDisabled={disabled}
 					isRequired={required}
 					name={name}

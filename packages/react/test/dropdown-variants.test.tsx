@@ -48,7 +48,7 @@ describe("Dropdown: sin las props nuevas", () => {
 				<Dropdown
 					label="Tema"
 					defaultOpen
-					selectedValue="claro"
+					value="claro"
 					items={[
 						{ label: "Claro", value: "claro" },
 						{ label: "Oscuro", value: "oscuro" },
@@ -179,12 +179,12 @@ describe("Dropdown: footer, título de grupo y trigger de enlace", () => {
 		expect(screen.getAllByRole("menuitem")).toHaveLength(2);
 	});
 
-	it("con selectedValue el enlace sigue marcando la opción elegida", async () => {
+	it("con value el enlace sigue marcando la opción elegida", async () => {
 		render(
 			<Dropdown
 				label="Puede editar"
 				triggerVariant="link"
-				selectedValue="edit"
+				value="edit"
 				items={[
 					{ label: "Propietario", value: "owner" },
 					{ label: "Puede editar", value: "edit" },

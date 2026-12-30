@@ -73,7 +73,7 @@ export interface TreeViewProps {
 	 * abre y cierra; la fila marca y desmarca.
 	 * @default "default"
 	 */
-	type?: "default" | "advanced";
+	variant?: "default" | "advanced";
 	/** Hojas marcadas (controlado), en `advanced`. Las carpetas se marcan solas según sus hojas. */
 	checked?: string[];
 	/** Hojas marcadas al principio (no controlado). */
@@ -197,7 +197,7 @@ const nameOf = (item: TreeItem) => item.textValue ?? (typeof item.label === "str
  * Clic, Enter o espacio eligen el elemento y abren o cierran la carpeta; las flechas mueven el foco sin elegir (→ ← abren y cierran).
  */
 export function TreeView(props: TreeViewProps) {
-	return props.type === "advanced" ? <AdvancedTreeView {...props} /> : <ClassicTreeView {...props} />;
+	return props.variant === "advanced" ? <AdvancedTreeView {...props} /> : <ClassicTreeView {...props} />;
 }
 
 // La fila `sm` es la de siempre, letra a letra; `md` solo cambia el alto y la letra

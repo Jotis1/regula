@@ -22,14 +22,14 @@ const MENU = (
 		<NavMenu.Item
 			href="#"
 			icon={BarChart01}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="Informes"
 			description="Lo que pasa con tu dinero."
 		/>
 		<NavMenu.Item
 			href="#"
 			icon={CurrencyEuro}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="Presupuestos"
 			description="Gasta con un plan."
 		/>
@@ -37,8 +37,8 @@ const MENU = (
 );
 const MENU_CODE = [
 	'<NavMenu.Section title="Producto">',
-	'\t<NavMenu.Item href="#" icon={BarChart01} iconStyle="boxed" title="Informes" description="Lo que pasa con tu dinero." />',
-	'\t<NavMenu.Item href="#" icon={CurrencyEuro} iconStyle="boxed" title="Presupuestos" description="Gasta con un plan." />',
+	'\t<NavMenu.Item href="#" icon={BarChart01} iconVariant="boxed" title="Informes" description="Lo que pasa con tu dinero." />',
+	'\t<NavMenu.Item href="#" icon={CurrencyEuro} iconVariant="boxed" title="Presupuestos" description="Gasta con un plan." />',
 	"</NavMenu.Section>",
 ];
 const HELP = (
@@ -46,14 +46,14 @@ const HELP = (
 		<NavMenu.Item
 			href="#"
 			icon={File04}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="Guías"
 			description="Aprende paso a paso."
 		/>
 		<NavMenu.Item
 			href="#"
 			icon={HelpCircle}
-			iconStyle="boxed"
+			iconVariant="boxed"
 			title="Ayuda"
 			description="Pregunta lo que quieras."
 		/>
@@ -61,8 +61,8 @@ const HELP = (
 );
 const HELP_CODE = [
 	'<NavMenu.Section title="Recursos">',
-	'\t<NavMenu.Item href="#" icon={File04} iconStyle="boxed" title="Guías" description="Aprende paso a paso." />',
-	'\t<NavMenu.Item href="#" icon={HelpCircle} iconStyle="boxed" title="Ayuda" description="Pregunta lo que quieras." />',
+	'\t<NavMenu.Item href="#" icon={File04} iconVariant="boxed" title="Guías" description="Aprende paso a paso." />',
+	'\t<NavMenu.Item href="#" icon={HelpCircle} iconVariant="boxed" title="Ayuda" description="Pregunta lo que quieras." />',
 	"</NavMenu.Section>",
 ];
 
@@ -161,8 +161,8 @@ export const tweaks: Record<string, Tweak> = {
 		options: [
 			{
 				label: "Buscador",
-				value: <Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} size="sm" />,
-				code: '<Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} size="sm" />',
+				value: <Input aria-label="Buscar" placeholder="Buscar" iconLeading={SearchLg} size="sm" />,
+				code: '<Input aria-label="Buscar" placeholder="Buscar" iconLeading={SearchLg} size="sm" />',
 				imports: { [REACT]: ["Input"], [ICONS]: ["SearchLg"] },
 			},
 		],

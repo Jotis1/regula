@@ -29,7 +29,7 @@ describe("RadioGroup, Select y MultiSelect: sin las props nuevas", () => {
 			renderToStaticMarkup(
 				<RadioGroup
 					aria-label="R"
-					appearance="card"
+					variant="card"
 					options={[
 						{ value: "a", label: "A", supporting: "s", hint: "h", media: <i /> },
 						{ value: "b", label: "B", disabled: true },
@@ -38,7 +38,7 @@ describe("RadioGroup, Select y MultiSelect: sin las props nuevas", () => {
 				/>,
 			),
 			renderToStaticMarkup(
-				<RadioGroup aria-label="R" appearance="card" indicator="checkbox" options={options} />,
+				<RadioGroup aria-label="R" variant="card" indicator="checkbox" options={options} />,
 			),
 			renderToStaticMarkup(<Select label="S" options={["x", "y"]} defaultValue="y" hint="h" />),
 			renderToStaticMarkup(
@@ -81,7 +81,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 
 	it("icon-simple pinta una tarjeta con el icono en una caja de 32px", () => {
 		const { container } = render(
-			<RadioGroup aria-label="Plan" appearance="icon-simple" options={plans} defaultValue="basic" />,
+			<RadioGroup aria-label="Plan" variant="icon-simple" options={plans} defaultValue="basic" />,
 		);
 		const radios = screen.getAllByRole("radio");
 		expect(radios).toHaveLength(2);
@@ -95,7 +95,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		render(
 			<RadioGroup
 				aria-label="Plan"
-				appearance="icon-simple"
+				variant="icon-simple"
 				options={[
 					{ value: "a", label: "Plan básico", icon: Zap },
 					{ value: "b", label: "Olivia Rhye", avatar: { initials: "OR" } },
@@ -112,7 +112,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		const { container } = render(
 			<RadioGroup
 				aria-label="Equipo"
-				appearance="icon-simple"
+				variant="icon-simple"
 				options={[
 					{
 						value: "o",
@@ -133,7 +133,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		const { container } = render(
 			<RadioGroup
 				aria-label="Pago"
-				appearance="card"
+				variant="card"
 				options={[
 					{
 						value: "v",
@@ -155,7 +155,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		const { container } = render(
 			<RadioGroup
 				aria-label="Plan"
-				appearance="icon-simple"
+				variant="icon-simple"
 				size="md"
 				options={[
 					{ value: "a", label: "Plan", icon: Zap },
@@ -176,7 +176,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		const { container } = render(
 			<RadioGroup
 				aria-label="Prioridad"
-				appearance="icon-simple"
+				variant="icon-simple"
 				options={[
 					{
 						value: "a",
@@ -210,7 +210,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		render(
 			<RadioGroup
 				aria-label="Plan"
-				appearance="icon-simple"
+				variant="icon-simple"
 				indicator="checkbox"
 				options={plans}
 				defaultValue="basic"
@@ -225,12 +225,12 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 
 	it("es accesible en claro y en oscuro", async () => {
 		await expectAccessibleInThemes(
-			<RadioGroup aria-label="Plan" appearance="icon-simple" options={plans} defaultValue="basic" />,
+			<RadioGroup aria-label="Plan" variant="icon-simple" options={plans} defaultValue="basic" />,
 		);
 		await expectAccessibleInThemes(
 			<RadioGroup
 				aria-label="Pago"
-				appearance="card"
+				variant="card"
 				size="md"
 				indicator="checkbox"
 				options={[{ value: "v", label: "Visa", paymentIcon: <svg />, avatar: { initials: "V" } }]}
@@ -364,12 +364,12 @@ describe("Select type=tags", () => {
 
 	it("enseña cada elegida como etiqueta dentro del campo, y el placeholder si no hay ninguna", () => {
 		const { unmount } = render(
-			<MultiSelect display="tags" label="Equipo" options={team} placeholder="Elige" />,
+			<MultiSelect variant="tags" label="Equipo" options={team} placeholder="Elige" />,
 		);
 		expect(screen.getByText("Elige")).toBeTruthy();
 		unmount();
 		render(
-			<MultiSelect display="tags" label="Equipo" options={team} defaultValue={["olivia", "phoenix"]} />,
+			<MultiSelect variant="tags" label="Equipo" options={team} defaultValue={["olivia", "phoenix"]} />,
 		);
 		const field = screen.getByRole("button", { name: /Equipo/ });
 		expect(within(field).getByText("Olivia Rhye")).toBeTruthy();
@@ -381,7 +381,7 @@ describe("Select type=tags", () => {
 		const onChange = vi.fn();
 		render(
 			<MultiSelect
-				display="tags"
+				variant="tags"
 				label="Equipo"
 				options={team}
 				defaultValue={["olivia"]}
@@ -400,7 +400,7 @@ describe("Select type=tags", () => {
 		const onChange = vi.fn();
 		render(
 			<MultiSelect
-				display="tags"
+				variant="tags"
 				label="Equipo"
 				options={team}
 				defaultValue={["olivia", "lana"]}
@@ -413,7 +413,7 @@ describe("Select type=tags", () => {
 	});
 
 	it("la lista lleva buscador", async () => {
-		render(<MultiSelect display="tags" label="Equipo" options={team} />);
+		render(<MultiSelect variant="tags" label="Equipo" options={team} />);
 		await userEvent.click(screen.getByRole("button", { name: /Equipo/ }));
 		await userEvent.keyboard("lan");
 		expect(screen.getAllByRole("option")).toHaveLength(1);
@@ -421,7 +421,7 @@ describe("Select type=tags", () => {
 
 	it("las etiquetas no llevan X: no hay botones dentro del campo", () => {
 		render(
-			<MultiSelect display="tags" label="Equipo" options={team} defaultValue={["olivia", "phoenix"]} />,
+			<MultiSelect variant="tags" label="Equipo" options={team} defaultValue={["olivia", "phoenix"]} />,
 		);
 		const field = screen.getByRole("button", { name: /Equipo/ });
 		expect(within(field).queryAllByRole("button")).toHaveLength(0);
@@ -430,7 +430,7 @@ describe("Select type=tags", () => {
 	it("una etiqueta con muchas elegidas deja crecer el campo en alto", () => {
 		render(
 			<MultiSelect
-				display="tags"
+				variant="tags"
 				label="Equipo"
 				options={team}
 				defaultValue={["olivia", "phoenix", "lana"]}
@@ -443,7 +443,7 @@ describe("Select type=tags", () => {
 	it("name manda un campo por valor", () => {
 		const { container } = render(
 			<MultiSelect
-				display="tags"
+				variant="tags"
 				label="Equipo"
 				name="equipo"
 				defaultValue={["a", "b"]}
@@ -462,14 +462,14 @@ describe("Select type=tags", () => {
 	it("MultiSelect con display tags hace lo mismo, y sin display sigue resumiendo", () => {
 		const { rerender } = render(<MultiSelect label="M" options={["a", "b"]} defaultValue={["a", "b"]} />);
 		expect(screen.getByText("2 elegidos")).toBeTruthy();
-		rerender(<MultiSelect label="M" display="tags" options={["a", "b"]} defaultValue={["a", "b"]} />);
+		rerender(<MultiSelect label="M" variant="tags" options={["a", "b"]} defaultValue={["a", "b"]} />);
 		expect(screen.queryByText("2 elegidos")).toBeNull();
 	});
 
 	it("es accesible, en claro y en oscuro", async () => {
 		await expectAccessibleInThemes(
 			<MultiSelect
-				display="tags"
+				variant="tags"
 				label="Equipo"
 				hint="Pista"
 				options={team}

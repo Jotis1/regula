@@ -101,7 +101,7 @@ export function QueuedNotification({
 		progress !== undefined ? (
 			<ProgressBar
 				value={progress}
-				label="bottom"
+				valuePosition="bottom"
 				aria-label={progressLabel ?? (typeof props.title === "string" ? props.title : undefined)}
 			/>
 		) : undefined;

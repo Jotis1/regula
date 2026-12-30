@@ -1,7 +1,7 @@
 import { Check, CheckCircle } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
 
-export type CheckIconType = "default" | "line" | "filled";
+export type CheckIconVariant = "default" | "line" | "filled";
 export type CheckIconColor = "brand" | "gray" | "success";
 export type CheckIconSize = "sm" | "md" | "lg" | "xl";
 
@@ -11,7 +11,7 @@ export interface CheckIconProps {
 	 * check en blanco (Figma `Check icon`, `1254:137887`).
 	 * @default "default"
 	 */
-	type?: CheckIconType;
+	variant?: CheckIconVariant;
 	/**
 	 * Color of the circle.
 	 * @default "brand"
@@ -46,8 +46,8 @@ const SOLID: Record<CheckIconColor, string> = {
 };
 
 /** Check en círculo para listas de lo que incluye un plan o de pasos hechos. Es decorativo: el texto va al lado. */
-export function CheckIcon({ type = "default", color = "brand", size = "md", className }: CheckIconProps) {
-	if (type === "line")
+export function CheckIcon({ variant = "default", color = "brand", size = "md", className }: CheckIconProps) {
+	if (variant === "line")
 		return (
 			<span aria-hidden="true" className={cx("inline-flex shrink-0", LINE[color], className)}>
 				<CheckCircle size={{ sm: 20, md: 24, lg: 28, xl: 32 }[size]} />
@@ -59,7 +59,7 @@ export function CheckIcon({ type = "default", color = "brand", size = "md", clas
 			className={cx(
 				"inline-flex shrink-0 items-center justify-center rounded-full",
 				BOX[size],
-				type === "filled" ? [SOLID[color], "text-fg-white"] : TINT[color],
+				variant === "filled" ? [SOLID[color], "text-fg-white"] : TINT[color],
 				className,
 			)}
 		>

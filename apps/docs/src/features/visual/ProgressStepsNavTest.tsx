@@ -1,6 +1,6 @@
 // Isla de la página de prueba de ProgressSteps navegable (`/visual/progress-steps-nav/`): los cinco tipos en las dos
 // orientaciones con `onChange` y pasos con descripción, para pasar axe con `label-content-name-mismatch` (WCAG 2.5.3).
-import { ProgressSteps, type ProgressStepsOrientation, type ProgressStepsType } from "@jotis-me/react";
+import { ProgressSteps, type ProgressStepsOrientation, type ProgressStepsVariant } from "@jotis-me/react";
 import { useState } from "react";
 
 const STEPS = [
@@ -9,7 +9,7 @@ const STEPS = [
 	{ title: "Tu equipo", description: "Empieza a colaborar" },
 	{ title: "Tus redes", description: "Publicación automática" },
 ];
-const TYPES: ProgressStepsType[] = [
+const TYPES: ProgressStepsVariant[] = [
 	"icons-centered",
 	"icons-text",
 	"text-line",
@@ -29,7 +29,7 @@ export function ProgressStepsNavTest() {
 						aria-label={`${type} ${orientation}`}
 						steps={STEPS}
 						current={current}
-						type={type}
+						variant={type}
 						orientation={orientation}
 						onChange={setCurrent}
 					/>

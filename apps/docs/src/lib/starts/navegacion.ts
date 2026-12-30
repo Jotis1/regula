@@ -35,7 +35,7 @@ export const navegacion: Record<string, Start> = {
 		shortcuts: [
 			{
 				label: "Cambiar de cuenta",
-				props: { type: "account", items: "Cuenta y proyecto", divider: "slash" },
+				props: { variant: "account", items: "Cuenta y proyecto", divider: "slash" },
 			},
 		],
 	},
@@ -45,7 +45,7 @@ export const navegacion: Record<string, Start> = {
 		shortcuts: [
 			{
 				label: "Tabla con filas por página",
-				props: { type: "card-advanced", pageSizes: [10, 20, 50], defaultPageSize: 20 },
+				props: { variant: "card-advanced", pageSizes: [10, 20, 50], defaultPageSize: 20 },
 			},
 		],
 		props: { total: 12, defaultPage: 3 },
@@ -62,28 +62,28 @@ export const navegacion: Record<string, Start> = {
 		},
 		rules: [
 			{
-				when: { type: ["page-default", "page-minimal", "card-default"] },
+				when: { variant: ["page-default", "page-minimal", "card-default"] },
 				disable: ["align"],
 				reason: "Solo con card-minimal, card-advanced y card-button-group.",
 			},
 			{
-				when: { type: ["card-minimal", "card-button-group"] },
+				when: { variant: ["card-minimal", "card-button-group"] },
 				disable: ["shape"],
 				reason: "Este tipo no lleva números sueltos.",
 			},
 			{
-				when: { type: ["page-default", "page-minimal", "card-default", "card-button-group"] },
+				when: { variant: ["page-default", "page-minimal", "card-default", "card-button-group"] },
 				disable: ["pageSizes", "defaultPageSize"],
 				reason: "Solo con card-minimal y card-advanced.",
 			},
 			{
-				when: { type: ["card-minimal", "card-advanced"], pageSizes: null },
+				when: { variant: ["card-minimal", "card-advanced"], pageSizes: null },
 				disable: ["defaultPageSize"],
 				reason: "Elige antes unos tamaños en pageSizes.",
 			},
 		],
 		groups: [
-			{ name: "Lo esencial", props: ["type", "total", "defaultPage", "shape", "align"] },
+			{ name: "Lo esencial", props: ["variant", "total", "defaultPage", "shape", "align"] },
 			{ name: "Filas por página", props: ["pageSizes", "defaultPageSize"] },
 		],
 	},
@@ -110,9 +110,9 @@ export const navegacion: Record<string, Start> = {
 		shortcuts: [{ label: "Avanza sola", props: { variant: "line", fillMs: 4000 } }],
 	},
 	Pager: {
-		props: { prev: "Color", next: "Tipografía" },
+		props: { previous: "Color", next: "Tipografía" },
 		tweaks: {
-			prev: {
+			previous: {
 				kind: "content",
 				options: [
 					{
@@ -211,7 +211,7 @@ export const navegacion: Record<string, Start> = {
 		wide: 1360,
 		atTop: true,
 		props: {
-			type: "dual-tier",
+			variant: "dual-tier",
 			brand: "Icono y nombre",
 			items: "Con menús",
 			search: "Buscador",
@@ -224,9 +224,9 @@ export const navegacion: Record<string, Start> = {
 		},
 		rules: [
 			{
-				when: { type: ["simple", "tabs", "centered", "underline"] },
+				when: { variant: ["simple", "tabs", "centered", "underline"] },
 				disable: ["search"],
-				reason: "En escritorio, el buscador solo sale con type dual-tier.",
+				reason: "En escritorio, el buscador solo sale con variant dual-tier.",
 			},
 			{
 				when: { previewItem: null },
@@ -241,7 +241,7 @@ export const navegacion: Record<string, Start> = {
 			},
 		],
 		groups: [
-			{ name: "Lo esencial", props: ["type", "items", "previewItem", "menu"] },
+			{ name: "Lo esencial", props: ["variant", "items", "previewItem", "menu"] },
 			{ name: "Contenido", props: ["brand", "search", "actions", "account"] },
 			{ name: "Aspecto", props: ["floating", "fullWidth"] },
 			{ name: "Solo en el móvil", props: ["mobileActions"] },
@@ -254,7 +254,7 @@ export const navegacion: Record<string, Start> = {
 			{
 				label: "Web pública con menú a todo el ancho",
 				props: {
-					type: "simple",
+					variant: "simple",
 					items: "Dos columnas",
 					menu: "full-width",
 					previewItem: "Producto",
@@ -265,7 +265,7 @@ export const navegacion: Record<string, Start> = {
 			{
 				label: "Web pública flotante",
 				props: {
-					type: "simple",
+					variant: "simple",
 					floating: true,
 					actions: "Entrar y empezar",
 					account: "",
@@ -352,7 +352,7 @@ export const navegacion: Record<string, Start> = {
 			],
 		},
 	},
-	// Con submenú, secciones, pie y cuenta, cada `type` se ve distinto: `dual-tier` y `slim` abren el panel de Panel.
+	// Con submenú, secciones, pie y cuenta, cada `variant` se ve distinto: `dual-tier` y `slim` abren el panel de Panel.
 	SidebarNav: {
 		wide: 700,
 		tall: true,
@@ -376,25 +376,29 @@ export const navegacion: Record<string, Start> = {
 		},
 		rules: [
 			{
-				when: { type: ["simple", "dual-tier", "slim"] },
+				when: { variant: ["simple", "dual-tier", "slim"] },
 				disable: ["sections"],
 				reason: "Solo con sections-dividers y sections-subheadings.",
 			},
 			{
-				when: { type: ["sections-dividers", "sections-subheadings"] },
+				when: { variant: ["sections-dividers", "sections-subheadings"] },
 				disable: ["items"],
 				reason: "Con este tipo, los apartados van en sections.",
 			},
 			{
-				when: { type: ["simple", "dual-tier", "sections-dividers", "sections-subheadings"] },
+				when: { variant: ["simple", "dual-tier", "sections-dividers", "sections-subheadings"] },
 				disable: ["mark"],
-				reason: "Solo con type slim, donde no cabe el nombre.",
+				reason: "Solo con variant slim, donde no cabe el nombre.",
 			},
-			{ when: { type: "slim" }, disable: ["search", "featured"], reason: "No cabe con type slim." },
 			{
-				when: { type: "slim" },
+				when: { variant: "slim" },
+				disable: ["search", "featured"],
+				reason: "No cabe con variant slim.",
+			},
+			{
+				when: { variant: "slim" },
 				disable: ["searchShortcut"],
-				reason: "Con type slim solo sale la lupa.",
+				reason: "Con variant slim solo sale la lupa.",
 			},
 			{
 				when: { onOpenSearch: null },
@@ -408,7 +412,7 @@ export const navegacion: Record<string, Start> = {
 			},
 		],
 		groups: [
-			{ name: "Lo esencial", props: ["type", "items", "sections"] },
+			{ name: "Lo esencial", props: ["variant", "items", "sections"] },
 			{ name: "Arriba", props: ["brand", "mark", "search", "onOpenSearch", "searchShortcut"] },
 			{ name: "Abajo", props: ["featured", "footerItems", "account", "user"] },
 		],
@@ -419,7 +423,11 @@ export const navegacion: Record<string, Start> = {
 			},
 			{
 				label: "Ajustes por secciones",
-				props: { type: "sections-subheadings", sections: "Ajustes de una cuenta", footerItems: "" },
+				props: {
+					variant: "sections-subheadings",
+					sections: "Ajustes de una cuenta",
+					footerItems: "",
+				},
 			},
 		],
 	},
@@ -446,23 +454,26 @@ export const navegacion: Record<string, Start> = {
 			],
 		},
 		shortcuts: [
-			{ label: "Por fechas", props: { type: "date", extra: "Atajos de fecha", activeFilters: null } },
+			{
+				label: "Por fechas",
+				props: { variant: "date", extra: "Atajos de fecha", activeFilters: null },
+			},
 		],
 		groups: [
 			{
 				name: "Lo esencial",
-				props: ["type", "activeFilters", "segments", "search", "searchPlaceholder"],
+				props: ["variant", "activeFilters", "segments", "search", "searchPlaceholder"],
 			},
 			{ name: "Piezas de cada tipo", props: ["dates", "extra", "fields", "conditions"] },
 		],
 		rules: [
 			{
-				when: { type: ["simple", "date", "dropdowns", "dropdowns-date", "advanced"] },
+				when: { variant: ["simple", "date", "dropdowns", "dropdowns-date", "advanced"] },
 				disable: ["segments", "defaultSegment"],
 				reason: "Este tipo no lleva vistas.",
 			},
 			{
-				when: { type: ["tabs-date", "dropdowns", "dropdowns-date", "advanced"] },
+				when: { variant: ["tabs-date", "dropdowns", "dropdowns-date", "advanced"] },
 				disable: ["search", "searchPlaceholder"],
 				reason: "Este tipo no lleva buscador.",
 			},
@@ -472,30 +483,30 @@ export const navegacion: Record<string, Start> = {
 				reason: "Es el texto del buscador.",
 			},
 			{
-				when: { type: ["dropdowns", "dropdowns-date", "advanced"] },
+				when: { variant: ["dropdowns", "dropdowns-date", "advanced"] },
 				disable: ["activeFilters"],
 				reason: "Aquí los filtros se ven en sus campos.",
 			},
 			...[null, ["tabs-search", "dropdowns", "advanced"]].map((type) => ({
-				when: { type },
+				when: { variant: type },
 				disable: ["dates"],
 				reason: "Solo en los tipos con fechas.",
 			})),
 			{
 				when: {
-					type: ["simple", "tabs-date", "dropdowns", "dropdowns-date", "advanced"],
+					variant: ["simple", "tabs-date", "dropdowns", "dropdowns-date", "advanced"],
 				},
 				disable: ["extra"],
 				reason: "Solo en «tabs-search» y «date».",
 			},
 			...[null, ["simple", "tabs-search", "tabs-date", "date", "advanced"]].map((type) => ({
-				when: { type },
+				when: { variant: type },
 				disable: ["fields"],
 				reason: "Solo en «dropdowns» y «dropdowns-date».",
 			})),
 			...[null, ["simple", "tabs-search", "tabs-date", "date", "dropdowns", "dropdowns-date"]].map(
 				(type) => ({
-					when: { type },
+					when: { variant: type },
 					disable: ["conditions", "conditionFields", "conditionOperators"],
 					reason: "Solo en «advanced».",
 				}),

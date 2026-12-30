@@ -44,7 +44,7 @@ function Search({ name, width }: { name: string; width?: number }) {
 				segments={VIEWS}
 				defaultSegment="hoy"
 				searchValue={query}
-				onSearch={setQuery}
+				onSearchChange={setQuery}
 				extra={
 					<Button hierarchy="secondary" size="sm" onClick={() => setQuery("")}>
 						Quitar filtros
@@ -69,7 +69,7 @@ export function BookingTest() {
 					<RadioGroup label="Comida" options={LUNCH} value={time} onChange={setTime} />
 					<RadioGroup
 						label="Cena"
-						appearance="card"
+						variant="card"
 						options={DINNER}
 						value={time}
 						onChange={setTime}
@@ -80,7 +80,7 @@ export function BookingTest() {
 					<RadioGroup label="En lista" options={DINNER} defaultValue="20:30" error />
 					<RadioGroup
 						label="En tarjetas"
-						appearance="card"
+						variant="card"
 						options={DINNER}
 						defaultValue="20:30"
 						error
@@ -132,7 +132,7 @@ export function BookingTest() {
 				</div>
 			</Container>
 			<Footer
-				type="small-01"
+				variant="compact-links"
 				brand={
 					<span data-edge="footer" className="text-primary">
 						La Lonja

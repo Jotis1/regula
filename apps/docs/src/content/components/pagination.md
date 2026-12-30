@@ -8,7 +8,7 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Visual.** Separada de la tabla por una línea `border-secondary`.
 
-**Tipos.** Los diez del Figma (`Pagination`, `1115:68622`) son seis `type` y la alineación:
+**Tipos.** Los diez del Figma (`Pagination`, `1115:68622`) son seis `variant` y la alineación:
 - `page-minimal` (por defecto, el de siempre): Anterior y Siguiente como botones, números en medio.
 - `page-default`: Anterior y Siguiente como texto.
 - `card-default`: como `page-minimal` con el relleno de una tarjeta.

@@ -45,7 +45,7 @@ it("every link is the chosen one, and without choosing it is an <a>", () => {
 			<SidebarNav brand="Regula" items={[{ label: "Panel", href: "/panel" }]} />
 			<Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Aquí" }]} />
 			<Button href="/gastos">Gastos</Button>
-			<Footer type="small-01" links={[{ label: "Términos", href: "/terminos" }]} />
+			<Footer variant="compact-links" links={[{ label: "Términos", href: "/terminos" }]} />
 		</>
 	);
 	const { rerender } = render(<RegulaLinks link={Own}>{page}</RegulaLinks>);
@@ -79,7 +79,7 @@ it("a link to another tab says so, also with a name of its own", () => {
 			<BlogPostCard href="/blog" title="Aquí" />
 			<TeamMemberCard name="Ana" role="Directora" href="https://example.com" target="_blank" />
 			<Footer
-				type="small-01"
+				variant="compact-links"
 				links={[{ label: "Estado", href: "https://example.com", target: "_blank" }]}
 			/>
 			<Button href="https://example.com" target="_blank" aria-label="Ver el código">

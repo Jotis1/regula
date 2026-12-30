@@ -23,13 +23,13 @@ interface SliderBaseProps {
 	step?: number;
 	/**
 	 * Dónde se enseña el valor de cada mando: `bottom`, debajo del mando, o `top-floating`, en una burbuja encima. Sin
-	 * `label`, no se enseña.
+	 * `valuePosition`, no se enseña.
 	 */
-	label?: "bottom" | "top-floating";
-	/** Cómo se escribe cada valor en `label`. Por defecto, el número tal cual. */
-	formatValue?: (value: number) => ReactNode;
+	valuePosition?: "bottom" | "top-floating";
+	/** Cómo se escribe cada valor en `valuePosition`. Por defecto, el número tal cual. */
+	format?: (value: number) => ReactNode;
 	/**
-	 * What a screen reader says for each value, such as "40 %". Without it, the text of `formatValue` or, if there is
+	 * What a screen reader says for each value, such as "40 %". Without it, the text of `format` or, if there is
 	 * none, the number.
 	 */
 	valueText?: (value: number) => string;
@@ -81,11 +81,11 @@ const THUMB =
 /** Control deslizante para un valor, o para un rango con dos mandos; flechas, Inicio y Fin con teclado en cada mando. */
 export function Slider(props: SliderProps) {
 	const m = useMessages();
-	const { min = 0, max = 100, step, label, formatValue, valueText, disabled, name } = props;
+	const { min = 0, max = 100, step, valuePosition, valueText, disabled, name } = props;
 	const { "aria-label": ariaLabel, className } = props;
-	const format = formatValue ?? ((v: number) => v);
+	const format = props.format ?? ((v: number) => v);
 	const spoken = (v: number) => {
-		const text = valueText ? valueText(v) : formatValue?.(v);
+		const text = valueText ? valueText(v) : props.format?.(v);
 		return typeof text === "string" ? text : undefined;
 	};
 	const names = props.range ? (props.thumbLabels ?? [m.sliderMin, m.sliderMax]) : [];
@@ -135,8 +135,8 @@ export function Slider(props: SliderProps) {
 			// La burbuja de encima y el texto de debajo sobresalen de la pista: su hueco se reserva con relleno.
 			className={cx(
 				"inline-block w-full",
-				label === "top-floating" && "pt-[46px]",
-				label === "bottom" && "pb-7.5",
+				valuePosition === "top-floating" && "pt-[46px]",
+				valuePosition === "bottom" && "pb-7.5",
 				disabled && "opacity-50",
 				className,
 			)}
@@ -181,13 +181,13 @@ export function Slider(props: SliderProps) {
 									aria-label={names[i]}
 									className={cx(THUMB, slide)}
 								>
-									{label ? (
+									{valuePosition ? (
 										// Decorativo: el valor ya lo anuncia el mando
 										<span
 											aria-hidden="true"
 											className={cx(
 												"pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-body",
-												label === "bottom"
+												valuePosition === "bottom"
 													? "top-8 -translate-y-1/2 text-md font-medium text-primary"
 													: "-top-[38px] rounded-md bg-primary_alt px-2 py-1.5 text-xs font-semibold leading-[18px] text-secondary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
 											)}

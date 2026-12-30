@@ -589,8 +589,13 @@ export function ModalEmailInviteExample() {
 				}
 			>
 				<div className="flex flex-col gap-3">
-					<Input label="Correo" type="email" icon={Mail01} placeholder="tu@regula.app" />
-					<Input aria-label="Otro correo" type="email" icon={Mail01} placeholder="tu@regula.app" />
+					<Input label="Correo" type="email" iconLeading={Mail01} placeholder="tu@regula.app" />
+					<Input
+						aria-label="Otro correo"
+						type="email"
+						iconLeading={Mail01}
+						placeholder="tu@regula.app"
+					/>
 					<Button hierarchy="link-color" iconLeading={Plus} className="self-start">
 						Añadir otro
 					</Button>
@@ -771,11 +776,11 @@ export function ModalPasswordPromptExample() {
 				}
 			>
 				<div className="flex flex-col gap-4">
-					<Input label="Correo o usuario" icon={Mail01} defaultValue="arthur@example.com" />
+					<Input label="Correo o usuario" iconLeading={Mail01} defaultValue="arthur@example.com" />
 					<Input
 						label="Contraseña"
 						type="password"
-						icon={Lock01}
+						iconLeading={Lock01}
 						defaultValue="contraseña"
 						revealable
 					/>
@@ -808,7 +813,7 @@ export function ModalLogInExample() {
 				actions={
 					<div className="flex w-full flex-col gap-3">
 						<Button>Entrar</Button>
-						<SocialButton provider="google" theme="color" logo={<SocialGoogleLogo />} />
+						<SocialButton provider="google" variant="color" logo={<SocialGoogleLogo />} />
 					</div>
 				}
 			>
@@ -841,7 +846,7 @@ export function ModalSignUp01Example() {
 				actions={
 					<div className="flex w-full flex-col gap-3">
 						<Button>Crear cuenta</Button>
-						<SocialButton provider="google" theme="color" logo={<SocialGoogleLogo />} />
+						<SocialButton provider="google" variant="color" logo={<SocialGoogleLogo />} />
 					</div>
 				}
 			>
@@ -872,9 +877,9 @@ export function ModalSignUp02Example() {
 					<Input aria-label="Correo" type="email" placeholder="tu@regula.app" />
 					<Button>Empezar</Button>
 					<ContentDivider label="o" />
-					<SocialButton provider="google" theme="color" logo={<SocialGoogleLogo />} />
-					<SocialButton provider="facebook" theme="color" logo={<SocialFacebookLogoGray />} />
-					<SocialButton provider="apple" theme="color" logo={<SocialAppleLogoGray />} />
+					<SocialButton provider="google" variant="color" logo={<SocialGoogleLogo />} />
+					<SocialButton provider="facebook" variant="color" logo={<SocialFacebookLogoGray />} />
+					<SocialButton provider="apple" variant="color" logo={<SocialAppleLogoGray />} />
 				</div>
 			</Modal>
 		</Lienzo>
@@ -904,7 +909,7 @@ export function ModalPlan01Example() {
 			>
 				<RadioGroup
 					aria-label="Plan"
-					appearance="card"
+					variant="card"
 					indicator="checkbox"
 					defaultValue="basico"
 					options={[
@@ -943,7 +948,7 @@ export function ModalPlan02Example() {
 				<span className="flex flex-col gap-2">
 					{lista.map((l) => (
 						<span key={l} className="flex items-center gap-2">
-							<CheckIcon type="line" size="sm" />
+							<CheckIcon variant="line" size="sm" />
 							{l}
 						</span>
 					))}
@@ -977,7 +982,7 @@ export function ModalPlan02Example() {
 			>
 				<RadioGroup
 					aria-label="Plan"
-					appearance="card"
+					variant="card"
 					indicator="checkbox"
 					defaultValue="basico"
 					className="flex-row flex-wrap [&>label]:flex-1"
@@ -1020,7 +1025,7 @@ export function ModalPaymentMethodExample() {
 			>
 				<RadioGroup
 					aria-label="Método de pago"
-					appearance="card"
+					variant="card"
 					indicator="checkbox"
 					defaultValue="visa"
 					options={[
@@ -1079,7 +1084,7 @@ export function ModalPaymentDetailsWithImageExample() {
 				contained
 				media={
 					<CreditCard
-						theme="brand-dark"
+						variant="brand-dark"
 						holder="Arthur Dent"
 						expiry="06/28"
 						aria-label="Tarjeta de Arthur Dent"
@@ -1307,7 +1312,7 @@ export function ModalBannerAppearanceExample() {
 				<div className="grid grid-cols-2 gap-4">
 					<RadioGroup
 						aria-label="Aspecto"
-						appearance="card"
+						variant="card"
 						defaultValue="Sencillo"
 						className="col-span-2 grid grid-cols-2 gap-4"
 						options={[
@@ -1346,7 +1351,7 @@ export function ModalAppearanceSettingsExample() {
 			>
 				<RadioGroup
 					aria-label="Tema"
-					appearance="card"
+					variant="card"
 					defaultValue="sistema"
 					className="grid grid-cols-3 gap-3"
 					options={[
@@ -1401,7 +1406,7 @@ export function ModalForm01Example() {
 			>
 				<div className="grid grid-cols-2 gap-4">
 					<Input label="Concepto" placeholder="¿De qué es?" className="col-span-2" />
-					<Input label="Empresa" icon={SearchLg} placeholder="Busca la empresa" />
+					<Input label="Empresa" iconLeading={SearchLg} placeholder="Busca la empresa" />
 					<Input label="Web" prefix="https://" placeholder="www.ejemplo.com" />
 					<Input label="Importe" placeholder="0,00 €" />
 					<Select
@@ -1527,7 +1532,11 @@ export function ModalCreateEventExample() {
 						<DatePicker label="Desde" defaultValue={{ start: new Date(2027, 0, 8) }} />
 						<DatePicker label="Hasta" defaultValue={{ start: new Date(2027, 0, 14) }} />
 					</div>
-					<Input label="Lugar" icon={<MarkerPin01 size={20} />} placeholder="Añade un lugar" />
+					<Input
+						label="Lugar"
+						iconLeading={<MarkerPin01 size={20} />}
+						placeholder="Añade un lugar"
+					/>
 					<Textarea label="Descripción" placeholder="Escribe una descripción" />
 				</div>
 			</Modal>
@@ -1563,7 +1572,7 @@ export function ModalUserSettingsExample() {
 					</div>
 					<Input
 						label="Correo"
-						icon={Mail01}
+						iconLeading={Mail01}
 						defaultValue="arthur@example.com"
 						hint="Verificado el 2 de enero de 2027"
 					/>
@@ -1655,7 +1664,7 @@ export function ModalShareProjectExample() {
 					/>
 					<Input
 						aria-label="Buscar personas"
-						icon={SearchLg}
+						iconLeading={SearchLg}
 						placeholder="Busca por nombre o correo"
 					/>
 					<ul className="m-0 flex list-none flex-col gap-3 p-0">
@@ -1701,13 +1710,13 @@ export function ModalIntegrationExample() {
 				<div className="flex flex-col gap-3">
 					<p className="m-0 text-sm font-semibold text-primary">Regula podrá:</p>
 					<ul className="m-0 flex list-none flex-col gap-2 p-0">
-						<CheckItem type="line" color="gray" size="sm">
+						<CheckItem variant="line" color="gray" size="sm">
 							Leer los movimientos de tus cuentas
 						</CheckItem>
-						<CheckItem type="line" color="gray" size="sm">
+						<CheckItem variant="line" color="gray" size="sm">
 							Leer los saldos
 						</CheckItem>
-						<CheckItem type="line" color="gray" size="sm">
+						<CheckItem variant="line" color="gray" size="sm">
 							Ver los recibos domiciliados
 						</CheckItem>
 					</ul>

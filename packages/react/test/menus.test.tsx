@@ -187,7 +187,7 @@ describe("Dropdown", () => {
 	];
 
 	it("con elección, la opción elegida lleva check y se anuncia como menuitemradio marcada", async () => {
-		render(<Dropdown label="Tema" selectedValue="claro" items={themes} />);
+		render(<Dropdown label="Tema" value="claro" items={themes} />);
 		await userEvent.click(screen.getByRole("button", { name: "Tema" }));
 		const radios = screen.getAllByRole("menuitemradio");
 		expect(radios.map((r) => r.textContent)).toEqual(["Sistema", "Claro", "Oscuro"]);
@@ -199,14 +199,7 @@ describe("Dropdown", () => {
 
 	it("con elección, elegir otra con el teclado avisa con su valor, cierra y devuelve el foco al botón", async () => {
 		const onSelectionChange = vi.fn();
-		render(
-			<Dropdown
-				label="Tema"
-				selectedValue="claro"
-				onSelectionChange={onSelectionChange}
-				items={themes}
-			/>,
-		);
+		render(<Dropdown label="Tema" value="claro" onChange={onSelectionChange} items={themes} />);
 		const trigger = screen.getByRole("button", { name: "Tema" });
 		trigger.focus();
 		await userEvent.keyboard("{Enter}");
@@ -216,8 +209,8 @@ describe("Dropdown", () => {
 		await waitFor(() => expect(document.activeElement).toBe(trigger));
 	});
 
-	it("con elección, la marca sigue a selectedValue cada vez que se abre, lo decide quien lo usa", async () => {
-		const { rerender } = render(<Dropdown label="Tema" selectedValue="claro" items={themes} />);
+	it("con elección, la marca sigue a value cada vez que se abre, lo decide quien lo usa", async () => {
+		const { rerender } = render(<Dropdown label="Tema" value="claro" items={themes} />);
 		await userEvent.click(screen.getByRole("button", { name: "Tema" }));
 		await userEvent.click(screen.getByRole("menuitemradio", { name: "Oscuro" }));
 		// El menú solo avisa: si quien lo usa no cambia el valor, al abrirlo de nuevo sigue marcada «Claro»
@@ -228,7 +221,7 @@ describe("Dropdown", () => {
 			"false",
 		]);
 		await userEvent.keyboard("{Escape}");
-		rerender(<Dropdown label="Tema" selectedValue="oscuro" items={themes} />);
+		rerender(<Dropdown label="Tema" value="oscuro" items={themes} />);
 		await userEvent.click(screen.getByRole("button", { name: "Tema" }));
 		expect(screen.getAllByRole("menuitemradio").map((r) => r.getAttribute("aria-checked"))).toEqual([
 			"false",
@@ -249,9 +242,7 @@ describe("Dropdown", () => {
 	});
 
 	it("con elección abierta de inicio, el HTML de servidor marca la elegida y no deja referencias rotas", () => {
-		const html = renderToString(
-			<Dropdown label="Tema" defaultOpen selectedValue="oscuro" items={themes} />,
-		);
+		const html = renderToString(<Dropdown label="Tema" defaultOpen value="oscuro" items={themes} />);
 		expect(html.match(/role="menuitemradio"/g)).toHaveLength(3);
 		expect(html.match(/aria-checked="true"/g)).toHaveLength(1);
 		expect(danglingAriaRefsOnServer(html)).toEqual([]);
@@ -273,8 +264,8 @@ describe("FilterBar", () => {
 			<FilterBar
 				segments={segments}
 				defaultSegment="t"
-				onSegment={onSegment}
-				onSearch={onSearch}
+				onSegmentChange={onSegment}
+				onSearchChange={onSearch}
 				searchPlaceholder="Buscar movimientos"
 				activeFilters={[{ label: "Categoría: Hogar" }, "Importe > 50 €"]}
 				onRemoveFilter={onRemoveFilter}

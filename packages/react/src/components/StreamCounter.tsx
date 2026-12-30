@@ -17,7 +17,7 @@ export interface StreamCounterProps {
 	/** Sin él, la tarjeta mide lo que su contenido. */
 	width?: number | string;
 	/** Entrada y salida de la tarjeta: `enter` en 250 ms, `exit` en 200 ms. Con menos movimiento, solo fundido. */
-	state?: StreamMotion;
+	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -29,13 +29,13 @@ const MAX_ITEMS = SLOTS.length;
 const safe = (n: number) => (Number.isInteger(n) && n >= 0 ? n : 0);
 
 /** Contadores del directo («Muertes 37 - Sustos 12») en una fila, siempre en oscuro. */
-export function StreamCounter({ items, width, state, className }: StreamCounterProps) {
+export function StreamCounter({ items, width, motion, className }: StreamCounterProps) {
 	return (
 		<dl
 			className={cx(
 				STREAM_ROOT,
 				"m-0 inline-flex max-w-full items-center gap-6 rounded-xl border border-secondary bg-primary_alt px-5 py-3",
-				streamMotion(state),
+				streamMotion(motion),
 				className,
 			)}
 			style={width == null ? undefined : { width }}

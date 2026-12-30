@@ -68,8 +68,8 @@ export const tweaks: Record<string, Tweak> = {
 		options: [
 			{
 				label: "Buscador",
-				value: <Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} />,
-				code: '<Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} />',
+				value: <Input aria-label="Buscar" placeholder="Buscar" iconLeading={SearchLg} />,
+				code: '<Input aria-label="Buscar" placeholder="Buscar" iconLeading={SearchLg} />',
 				imports: { "@jotis-me/react": ["Input"], "@untitledui/icons": ["SearchLg"] },
 			},
 		],

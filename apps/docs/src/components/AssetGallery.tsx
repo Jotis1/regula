@@ -333,7 +333,7 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 						<Input
 							id={searchId}
 							aria-label={c.searchLabel}
-							icon={SearchMd}
+							iconLeading={SearchMd}
 							type="search"
 							autoComplete="off"
 							placeholder={`Buscar entre ${total} ${noun}`}

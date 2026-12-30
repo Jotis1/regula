@@ -49,15 +49,15 @@ const usage: Record<string, string> = {
 	FileAttachment: `<FileAttachment name="Recibo de enero.pdf" detail="200 KB" href="/recibos/enero.pdf" />`,
 	QRCode: `<QRCode value="https://regula.jotis.me" label="QR para abrir Regula" />`,
 	AppStoreBadge: `<AppStoreBadge store="app-store" href="https://apps.apple.com/app/id1" logo={<StoreAppStoreLogo />} />`,
-	SocialButton: `<SocialButton provider="google" theme="gray" logo={<SocialGoogleLogoGray />} />`,
+	SocialButton: `<SocialButton provider="google" variant="gray" logo={<SocialGoogleLogoGray />} />`,
 	SocialButtonGroup: `<SocialButtonGroup label="Entrar con">
-	<SocialButton provider="google" theme="color" logo={<SocialGoogleLogo />} />
-	<SocialButton provider="apple" theme="color" logo={<SocialAppleLogoGray />} />
+	<SocialButton provider="google" variant="color" logo={<SocialGoogleLogo />} />
+	<SocialButton provider="apple" variant="color" logo={<SocialAppleLogoGray />} />
 </SocialButtonGroup>`,
 	CloseButton: `<CloseButton label="Cerrar aviso" />`,
 	ButtonUtility: `<ButtonUtility icon={Copy01} label="Copiar enlace" onClick={() => console.log("Copiar")} />`,
 	Badge: `<Badge color="success">Pagado</Badge>
-<Badge type="modern" color="success" dot>En línea</Badge>`,
+<Badge variant="modern" color="success" dot>En línea</Badge>`,
 	BadgeGroup: `<BadgeGroup badge="Nuevo" href="/novedades/">
 	Hemos publicado los estados vacíos
 </BadgeGroup>`,
@@ -74,8 +74,8 @@ const usage: Record<string, string> = {
 	Avatar: `<Avatar initials="AD" alt="Arthur Dent" status="online" />`,
 	AvatarGroup: `<AvatarGroup max={3} items={[{ initials: "AB" }, { initials: "CD" }, { initials: "EF" }, { initials: "GH" }]} />`,
 	Rating: `<Rating value={4.5} />`,
-	RatingBadge: `<RatingBadge title="Mejor herramienta de diseño" supportingText="2.000+ reseñas" />`,
-	CheckIcon: `<CheckIcon type="filled" color="success" size="md" />`,
+	RatingBadge: `<RatingBadge title="Mejor herramienta de diseño" supporting="2.000+ reseñas" />`,
+	CheckIcon: `<CheckIcon variant="filled" color="success" size="md" />`,
 	CheckItem: `<ul>
 	<CheckItem>Hasta 10 usuarios</CheckItem>
 	<CheckItem>20 GB por persona</CheckItem>
@@ -112,7 +112,7 @@ const usage: Record<string, string> = {
 	ProgressCircle: `<ProgressCircle value={40} label="Usuarios activos" />
 <ProgressCircle value={40} shape="half" size="sm" label="Usuarios activos" />`,
 	AppIcon: `<AppIcon app="regula" size={48} />`,
-	Input: `<Input label="Correo" type="email" icon={Mail01} placeholder="tu@jotis.me" required />`,
+	Input: `<Input label="Correo" type="email" iconLeading={Mail01} placeholder="tu@jotis.me" required />`,
 	NumberInput: `<NumberInput label="Invitados" defaultValue={2} min={1} max={12} />`,
 	TagInput: `<TagInput label="Etiquetas" defaultValue={["diseño", "código"]} onChange={(valor) => console.log(valor)} />`,
 	VerificationCodeInput: `<VerificationCodeInput label="Código de verificación" onComplete={(code) => console.log(code)} />`,
@@ -203,7 +203,7 @@ const usage: Record<string, string> = {
 <Tabs
 	aria-label="En esta página"
 	orientation="vertical"
-	type="line"
+	variant="line"
 	defaultValue="uso"
 	items={[
 		{ id: "uso", label: "Uso", href: "#uso" },
@@ -220,7 +220,7 @@ const usage: Record<string, string> = {
 
 // Variantes del Figma: divider "slash", type "text-line" | "button" | "account"
 <Breadcrumbs
-	type="account"
+	variant="account"
 	divider="slash"
 	items={[
 		{ label: "Regula", avatar: <AppIcon app="regula" size={24} /> },
@@ -243,15 +243,15 @@ const usage: Record<string, string> = {
 	Pagination: `<Pagination total={10} page={pagina} onChange={setPagina} />
 
 // Variantes del Figma: type, shape, align y tamaño de página
-<Pagination type="card-minimal" align="right" total={10} pageSizes={[10, 20, 50]} onPageSizeChange={(filas) => console.log(filas)} />
-<Pagination type="card-advanced" total={24} />
-<Pagination type="card-button-group" shape="circle" total={10} />`,
+<Pagination variant="card-minimal" align="right" total={10} pageSizes={[10, 20, 50]} onPageSizeChange={(filas) => console.log(filas)} />
+<Pagination variant="card-advanced" total={24} />
+<Pagination variant="card-button-group" shape="circle" total={10} />`,
 	Pager: `<Pager
-	prev={{ href: "/components/badge/", label: "Badge" }}
+	previous={{ href: "/components/badge/", label: "Badge" }}
 	next={{ href: "/components/button/", label: "Button" }}
 />`,
 	SidebarNav: `<SidebarNav
-	type="dual-tier"
+	variant="dual-tier"
 	brand={
 		<>
 			<AppIcon app="regula" size={32} />
@@ -278,7 +278,7 @@ const usage: Record<string, string> = {
 	}}
 />`,
 	HeaderNav: `<HeaderNav
-	type="dual-tier"
+	variant="dual-tier"
 	brand={<AppIcon app="regula" size={32} />}
 	items={[
 		{ label: "Inicio", href: "/" },
@@ -292,7 +292,7 @@ const usage: Record<string, string> = {
 			],
 		},
 	]}
-	search={<Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} />}
+	search={<Input aria-label="Buscar" placeholder="Buscar" iconLeading={SearchLg} />}
 	account={<Dropdown label="Cuenta" items={[{ label: "Perfil" }]} />}
 />
 
@@ -376,7 +376,7 @@ const usage: Record<string, string> = {
 	]}
 />`,
 	TeamMemberCard: `<TeamMemberCard
-	type="image-top"
+	variant="image-top"
 	name="Arthur Dent"
 	role="Fundador y director"
 	image={<img src="/equipo/arthur.jpg" alt="Arthur Dent" />}
@@ -389,7 +389,7 @@ const usage: Record<string, string> = {
 	image={<img src="/testimonios/lucia.jpg" alt="" />}
 />`,
 	PricingCard: `<PricingCard
-	type="icon"
+	variant="icon"
 	name="Básico"
 	price="10 €"
 	period="al mes"
@@ -406,7 +406,7 @@ const usage: Record<string, string> = {
 	employment="Jornada completa"
 />`,
 	Footer: `<Footer
-	type="large-01"
+	variant="columns"
 	brand={<a href="/">Regula</a>}
 	columns={[
 		{ title: "Producto", links: [{ label: "Precios", href: "/precios" }] },
@@ -421,7 +421,7 @@ const usage: Record<string, string> = {
 	]}
 	defaultSegment="todo"
 	searchValue={busqueda}
-	onSearch={setBusqueda}
+	onSearchChange={setBusqueda}
 	activeFilters={["Pagado", "Este mes"]}
 	onRemoveFilter={(filtro) => console.log(filtro)}
 	onClear={() => setBusqueda("")}
@@ -463,10 +463,10 @@ const usage: Record<string, string> = {
 	<Pagar />
 </ToastProvider>`,
 	RegulaMessages: `<RegulaMessages messages={{ previous: "Previous", next: "Next" }}>
-	<Pagination type="page-default" total={10} />
+	<Pagination variant="page-default" total={10} />
 </RegulaMessages>`,
 	RegulaLinks: `<RegulaLinks link={MiEnlace}>
-	<Pager prev={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />
+	<Pager previous={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />
 </RegulaLinks>`,
 	Container: `<Container as="main" className="py-8">
 	<PageHeader title="Gastos" />
@@ -664,7 +664,7 @@ const usage: Record<string, string> = {
 	}
 />`,
 	ScaledPreview: `<ScaledPreview width={1920} box={[360, 203]}>
-	<StreamScene scale={1} variant="starting" seconds={300} countdownLabel="Para empezar" />
+	<StreamScene scale={1} type="starting" seconds={300} countdownLabel="Para empezar" />
 </ScaledPreview>`,
 	TransparencyGrid: `<TransparencyGrid size="md" className="rounded-2xl p-6">
 	<CamFrame ratio="16:9" width={400} name="Tu canal" />
@@ -679,7 +679,7 @@ const usage: Record<string, string> = {
 </div>`,
 	BackgroundOverlay: `<div className="relative overflow-hidden rounded-xl">
 	<img src="/portada.jpg" alt="" />
-	<BackgroundOverlay type="gradient" />
+	<BackgroundOverlay variant="gradient" />
 	<h2 className="absolute bottom-6 left-6 text-white">Tu dinero, claro</h2>
 </div>`,
 	ScreenMockup: `<ScreenMockup
@@ -701,14 +701,14 @@ const usage: Record<string, string> = {
 	BrowserFrame: `<BrowserFrame url="regula.jotis.me/resumen" height={260}>
 	<MetricCard label="Gasto de octubre" value="1.284,50 €" />
 </BrowserFrame>`,
-	CreditCard: `<CreditCard theme="brand-dark" company="Regula" holder="Arthur Dent" expiry="06/29" last4="4821" />`,
+	CreditCard: `<CreditCard variant="brand-dark" company="Regula" holder="Arthur Dent" expiry="06/29" last4="4821" />`,
 	Carousel: `<Carousel
 	aria-label="Novedades"
 	slides={[<Tarjeta titulo="Importa tus extractos" />, <Tarjeta titulo="Categoriza solo" />, <Tarjeta titulo="Comparte informes" />]}
 />
 
 <Carousel
-	type="strip"
+	variant="strip"
 	slideWidth={260}
 	aria-label="Novedades"
 	slides={[<Tarjeta titulo="Importa tus extractos" />, <Tarjeta titulo="Categoriza solo" />, <Tarjeta titulo="Comparte informes" />]}
@@ -731,7 +731,7 @@ const usage: Record<string, string> = {
 />`,
 	LineChart: `<LineChart
 	aria-label="Gastos de agosto a octubre"
-	labels={["Ago", "Sep", "Oct"]}
+	categories={["Ago", "Sep", "Oct"]}
 	series={[
 		{ name: "Gastos", data: [1240, 1060, 1284] },
 		{ name: "Presupuesto", data: [1100, 1200, 1200] },
@@ -742,7 +742,7 @@ const usage: Record<string, string> = {
 />`,
 	BarChart: `<BarChart
 	aria-label="Gasto por categoría y mes"
-	labels={["Ago", "Sep", "Oct"]}
+	categories={["Ago", "Sep", "Oct"]}
 	series={[
 		{ name: "Hogar", data: [700, 700, 700] },
 		{ name: "Ocio", data: [190, 170, 210] },
@@ -780,12 +780,12 @@ const usage: Record<string, string> = {
 	aria-label="Visitas por día"
 />`,
 	ChartMarker: `<LineChart
-	labels={["Ago", "Sep", "Oct"]}
+	categories={["Ago", "Sep", "Oct"]}
 	series={[{ name: "Gastos", data: [1240, 1060, 1284] }]}
 	marker={{ index: 2, label: "Octubre de 2026" }}
 />`,
 	ChartLegend: `<ChartLegend series={[{ name: "Gastos" }, { name: "Presupuesto" }]} />`,
-	StreamAlert: `<StreamAlert key="alerta-12" type="raid" user="TioBigotes" amount={1284} state="enter" />`,
+	StreamAlert: `<StreamAlert key="alerta-12" type="raid" user="TioBigotes" amount={1284} motion="enter" />`,
 	StreamEvents: `<StreamEvents
 	animate
 	items={[
@@ -827,7 +827,7 @@ const usage: Record<string, string> = {
 />`,
 	NowPlaying: `<NowPlaying title="Cuatro paredes y un techo" artist="Los Vecinos del Quinto" progress={0.42} />`,
 	StreamCountdown: `<StreamCountdown seconds={600} label="Empezamos en" />`,
-	StreamScene: `<StreamScene variant="brb" seconds={480} countdownLabel="Vuelvo en" />`,
+	StreamScene: `<StreamScene type="brb" seconds={480} countdownLabel="Vuelvo en" />`,
 	ChannelPanel: `<ChannelPanel
 	title="Horario"
 	icon={Calendar}

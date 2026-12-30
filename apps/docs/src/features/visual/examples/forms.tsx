@@ -42,19 +42,19 @@ export function InputExample() {
 			<Input
 				label="Correo"
 				required
-				icon={Mail01}
+				iconLeading={Mail01}
 				placeholder="tu@jotis.me"
 				hint="Solo lo usamos para avisos."
 			/>
-			<Input label="Importe" placeholder="0,00" trailing={CurrencyEuro} />
+			<Input label="Importe" placeholder="0,00" iconTrailing={CurrencyEuro} />
 			<Input
 				label="Correo"
-				icon={Mail01}
+				iconLeading={Mail01}
 				defaultValue="mal@correo"
 				error="Introduce un correo válido."
 			/>
 			<Input label="Usuario" disabled defaultValue="jotis" />
-			<Input label="Buscar" size="sm" icon={SearchLg} placeholder="sm" />
+			<Input label="Buscar" size="sm" iconLeading={SearchLg} placeholder="sm" />
 			<Input label="Nombre" size="lg" placeholder="lg" />
 			<Input label="Web" prefix="https://" placeholder="jotis.me" />
 			<Input
@@ -177,7 +177,7 @@ export function SelectExample() {
 				options={["Madrid", "Valencia", "Sevilla", "Barcelona", "Bilbao"]}
 			/>
 			<MultiSelect
-				display="tags"
+				variant="tags"
 				label="Equipo"
 				defaultValue={["arthur", "ford", "trillian"]}
 				options={MEMBERS}
@@ -250,7 +250,7 @@ export function RadioGroupExample() {
 			/>
 			<div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
 				<RadioGroup
-					appearance="card"
+					variant="card"
 					aria-label="Plan"
 					defaultValue="equipo"
 					options={[
@@ -271,7 +271,7 @@ export function RadioGroupExample() {
 					]}
 				/>
 				<RadioGroup
-					appearance="card"
+					variant="card"
 					indicator="checkbox"
 					aria-label="Responsable"
 					defaultValue="arthur"
@@ -295,7 +295,7 @@ export function RadioGroupExample() {
 			</div>
 			<div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
 				<RadioGroup
-					appearance="icon-simple"
+					variant="icon-simple"
 					aria-label="Plan con icono"
 					defaultValue="basico"
 					options={[
@@ -316,7 +316,7 @@ export function RadioGroupExample() {
 					]}
 				/>
 				<RadioGroup
-					appearance="icon-simple"
+					variant="icon-simple"
 					indicator="checkbox"
 					aria-label="Responsable"
 					defaultValue="arthur"
@@ -338,7 +338,7 @@ export function RadioGroupExample() {
 					]}
 				/>
 				<RadioGroup
-					appearance="icon-simple"
+					variant="icon-simple"
 					indicator="checkbox"
 					aria-label="Método de pago"
 					defaultValue="visa"
@@ -358,7 +358,7 @@ export function RadioGroupExample() {
 					]}
 				/>
 				<RadioGroup
-					appearance="icon-simple"
+					variant="icon-simple"
 					size="md"
 					aria-label="Plan md"
 					defaultValue="pro"
@@ -407,22 +407,28 @@ export function SliderExample() {
 			<div className="pt-3">
 				<Slider defaultValue={40} aria-label="Presupuesto" />
 			</div>
-			<Slider defaultValue={40} aria-label="Volumen" label="bottom" formatValue={percent} />
-			<Slider defaultValue={40} aria-label="Brillo" label="top-floating" formatValue={percent} />
-			<Slider range defaultValue={[25, 50]} aria-label="Precio" label="bottom" formatValue={percent} />
+			<Slider defaultValue={40} aria-label="Volumen" valuePosition="bottom" format={percent} />
+			<Slider defaultValue={40} aria-label="Brillo" valuePosition="top-floating" format={percent} />
+			<Slider
+				range
+				defaultValue={[25, 50]}
+				aria-label="Precio"
+				valuePosition="bottom"
+				format={percent}
+			/>
 			<Slider
 				range
 				defaultValue={[25, 50]}
 				aria-label="Rango"
-				label="top-floating"
-				formatValue={percent}
+				valuePosition="top-floating"
+				format={percent}
 			/>
 			<Slider
 				disabled
 				defaultValue={40}
 				aria-label="Desactivado"
-				label="bottom"
-				formatValue={percent}
+				valuePosition="bottom"
+				format={percent}
 			/>
 		</div>
 	);
@@ -451,7 +457,7 @@ export function FileUploadExample() {
 				className="mt-8"
 				accept=".pdf,.mp4,.fig"
 				hint="PDF, MP4 o Figma (máx. 50 MB)"
-				progressStyle="fill"
+				progressVariant="fill"
 				files={[
 					{
 						name: "requisitos.pdf",
@@ -770,16 +776,16 @@ export function FieldGroupExample() {
 			<FieldGroup
 				label="Avisos"
 				hint="Por dónde te avisamos."
-				appearance="card"
+				variant="card"
 				required
 				error="Elige al menos uno."
 			>
 				{channels}
 			</FieldGroup>
-			<FieldGroup label="Dirección" appearance="card">
+			<FieldGroup label="Dirección" variant="card">
 				<Input label="Calle" placeholder="Calle Mayor, 1" />
 			</FieldGroup>
-			<FieldGroup label="Avisos" appearance="card" disabled>
+			<FieldGroup label="Avisos" variant="card" disabled>
 				{channels}
 			</FieldGroup>
 		</div>

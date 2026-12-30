@@ -33,7 +33,7 @@ describe("text in lines", () => {
 describe("missing data", () => {
 	it("the line stops, and the gap is read as «Sin datos»", async () => {
 		const { container } = render(
-			<LineChart labels={labels} series={[{ name: "Reservas", data: [40, null, 61, 70] }]} />,
+			<LineChart categories={labels} series={[{ name: "Reservas", data: [40, null, 61, 70] }]} />,
 		);
 		const d = container.querySelector('path[fill="none"]')?.getAttribute("d") ?? "";
 		expect(d.match(/M/g)).toHaveLength(2);
@@ -46,33 +46,33 @@ describe("missing data", () => {
 
 	it("a value between two gaps is a point, and the last one with data ends the line", () => {
 		const { container } = render(
-			<LineChart labels={labels} series={[{ data: [40, Number.NaN, 61] }]} interactive={false} />,
+			<LineChart categories={labels} series={[{ data: [40, Number.NaN, 61] }]} interactive={false} />,
 		);
 		expect(container.querySelectorAll("[data-alone]")).toHaveLength(2);
 		expect(container.querySelectorAll('circle[r="4.5"]')).toHaveLength(1);
 	});
 
 	it("measuring from a gap makes nothing up", async () => {
-		render(<LineChart labels={labels} series={[{ name: "A", data: [null, 5, 9, 4] }]} />);
+		render(<LineChart categories={labels} series={[{ name: "A", data: [null, 5, 9, 4] }]} />);
 		await userEvent.tab();
 		await userEvent.keyboard("{Home}{Shift>}{ArrowRight}{/Shift}");
 		expect(screen.getByText(/De Ene a Feb/).textContent).toBe("De Ene a Feb: A Sin datos");
 	});
 
 	it("a real zero is a zero", () => {
-		const { container } = render(<BarChart labels={["Ene", "Feb"]} series={[{ data: [0, null] }]} />);
+		const { container } = render(<BarChart categories={["Ene", "Feb"]} series={[{ data: [0, null] }]} />);
 		expect(cells(container)).toEqual(["0", "Sin datos"]);
 	});
 
 	it("bars: the sum and the mean count only what there is", () => {
 		const { rerender } = render(
-			<BarChart labels={labels} series={[{ data: [10, null, 30] }]} selected={[0, 1, 2]} />,
+			<BarChart categories={labels} series={[{ data: [10, null, 30] }]} selected={[0, 1, 2]} />,
 		);
 		expect(screen.getByText("3 barras: 40").parentElement?.textContent).toBe("3 barras: 40. Media de 20");
-		rerender(<BarChart labels={labels} series={[{ data: [10, null, 30] }]} selected={[2]} />);
+		rerender(<BarChart categories={labels} series={[{ data: [10, null, 30] }]} selected={[2]} />);
 		// Without data in February there is nothing to compare with
 		expect(screen.getByText("Mar: 30").parentElement?.textContent).toBe("Mar: 30");
-		rerender(<BarChart labels={labels} series={[{ data: [10, null, 30] }]} selected={[1]} />);
+		rerender(<BarChart categories={labels} series={[{ data: [10, null, 30] }]} selected={[1]} />);
 		expect(screen.getByText("Feb: Sin datos")).toBeTruthy();
 	});
 
@@ -91,18 +91,18 @@ describe("grouped bars", () => {
 
 	it("each series on its own, with its change", () => {
 		const { container, rerender } = render(
-			<BarChart stacked={false} labels={labels} series={money} selected={[2]} />,
+			<BarChart stacked={false} categories={labels} series={money} selected={[2]} />,
 		);
 		expect(screen.getByText(/Mar frente a Feb/).textContent).toBe(
 			"Mar frente a Feb: Ingresos 2.200 (+100), Gastos 1.400 (-300)",
 		);
 		expect(container.textContent).not.toContain("3.600");
-		rerender(<BarChart stacked={false} labels={labels} series={money} selected={[0, 2]} />);
+		rerender(<BarChart stacked={false} categories={labels} series={money} selected={[0, 2]} />);
 		expect(screen.getByText(/2 barras/).textContent).toBe("2 barras: Ingresos 4.200, Gastos 2.900");
 	});
 
 	it("with one series in view, the summary is the usual one", async () => {
-		render(<BarChart stacked={false} labels={labels} series={money} selected={[2]} />);
+		render(<BarChart stacked={false} categories={labels} series={money} selected={[2]} />);
 		await userEvent.click(screen.getByRole("button", { name: "Gastos" }));
 		expect(screen.getByText("Mar: 2.200")).toBeTruthy();
 	});
@@ -114,17 +114,17 @@ describe("horizontal bars", () => {
 
 	it("44 px for each bar, unless the app gives a height", () => {
 		const { rerender } = render(
-			<BarChart orientation="horizontal" labels={["A", "B", "C", "D", "E"]} series={series} />,
+			<BarChart orientation="horizontal" categories={["A", "B", "C", "D", "E"]} series={series} />,
 		);
 		expect(plot().style.height).toBe(`${4 + 5 * 44 + 28}px`);
-		rerender(<BarChart orientation="horizontal" labels={places} series={series} height={300} />);
+		rerender(<BarChart orientation="horizontal" categories={places} series={series} height={300} />);
 		expect(plot().style.height).toBe("300px");
 	});
 
 	it("up and down move through the bars, and Enter selects", async () => {
 		const onSelect = vi.fn();
 		const { container } = render(
-			<BarChart orientation="horizontal" labels={places} series={series} onSelect={onSelect} />,
+			<BarChart orientation="horizontal" categories={places} series={series} onSelect={onSelect} />,
 		);
 		await userEvent.tab();
 		await userEvent.keyboard("{ArrowUp}{Enter}");
@@ -135,7 +135,9 @@ describe("horizontal bars", () => {
 	});
 
 	it("the pointer chooses by its height, not by its width", () => {
-		const { container } = render(<BarChart orientation="horizontal" labels={places} series={series} />);
+		const { container } = render(
+			<BarChart orientation="horizontal" categories={places} series={series} />,
+		);
 		plot().getBoundingClientRect = () => new DOMRect(0, 0, 640, 164);
 		fireEvent.pointerMove(plot(), { clientX: 630, clientY: 10, pointerType: "mouse" });
 		expect(tip(container)).toContain("Terraza");
@@ -145,7 +147,7 @@ describe("horizontal bars", () => {
 		render(
 			<BarChart
 				orientation="horizontal"
-				labels={places}
+				categories={places}
 				series={series}
 				axisLabels={{ x: "Mesas", y: "Zona" }}
 			/>,
@@ -282,8 +284,8 @@ describe("without data", () => {
 	it("says it, without a scale and without controls", () => {
 		const { container } = render(
 			<>
-				<LineChart labels={[]} series={[]} />
-				<BarChart labels={labels} series={[{ data: [null, null] }]} />
+				<LineChart categories={[]} series={[]} />
+				<BarChart categories={labels} series={[{ data: [null, null] }]} />
 				<PieChart data={[{ name: "A", value: 0 }]} />
 				<RadarChart axes={labels} series={[]} />
 			</>,
@@ -300,9 +302,9 @@ describe("without data", () => {
 	});
 
 	it("says what the app wants, and a zero in bars is data", () => {
-		render(<BarChart labels={[]} series={[]} empty="Aún no hay reservas" />);
+		render(<BarChart categories={[]} series={[]} empty="Aún no hay reservas" />);
 		expect(screen.getByText("Aún no hay reservas")).toBeTruthy();
-		render(<BarChart labels={["Ene"]} series={[{ data: [0] }]} />);
+		render(<BarChart categories={["Ene"]} series={[{ data: [0] }]} />);
 		expect(screen.queryByText("Sin datos")).toBeNull();
 	});
 });
@@ -316,7 +318,7 @@ describe("warnings while developing", () => {
 		expect(warn).toHaveBeenCalledTimes(1);
 		expect(warn.mock.calls[0]?.[0]).toContain("ActivityGauge: it draws three rings");
 		const six = Array.from({ length: 6 }, () => ({ data: [1] }));
-		render(<BarChart labels={["Ene"]} series={six} />);
+		render(<BarChart categories={["Ene"]} series={six} />);
 		expect(warn).toHaveBeenCalledTimes(2);
 		expect(warn.mock.calls[1]?.[0]).toContain("more than five series");
 		warn.mockRestore();

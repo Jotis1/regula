@@ -38,7 +38,7 @@ export function ReviewTest() {
 				<LineChart
 					aria-label="Ingresos y gastos"
 					legend="top"
-					labels={MONTHS}
+					categories={MONTHS}
 					series={MONEY}
 					marker={{ index: 1 }}
 				/>
@@ -47,7 +47,7 @@ export function ReviewTest() {
 				<BarChart
 					aria-label="Ingresos y gastos en barras"
 					legend="top"
-					labels={MONTHS}
+					categories={MONTHS}
 					series={MONEY}
 					marker={{ index: 1 }}
 				/>
@@ -57,7 +57,7 @@ export function ReviewTest() {
 					orientation="horizontal"
 					aria-label="Ingresos y gastos en horizontal"
 					legend="top"
-					labels={MONTHS}
+					categories={MONTHS}
 					series={MONEY}
 					marker={{ index: 0 }}
 				/>
@@ -73,7 +73,7 @@ export function ReviewTest() {
 			</div>
 			<div data-header="buttons">
 				<PageHeader headingLevel={2} title="Ingresos">
-					<Tabs aria-label="Otra vista" type="button-gray" items={TABS} />
+					<Tabs aria-label="Otra vista" variant="button-gray" items={TABS} />
 				</PageHeader>
 			</div>
 			<div className="h-160">

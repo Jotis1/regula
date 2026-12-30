@@ -77,17 +77,17 @@ export function TabsExample() {
 					{ id: "c", label: "Ajustes" },
 				]}
 			/>
-			<Tabs aria-label="Vista" type="button-brand" items={sections} />
-			<Tabs aria-label="Periodo" type="button-gray" items={sections} />
-			<Tabs aria-label="Modo" type="button-border" items={sections} />
+			<Tabs aria-label="Vista" variant="button-brand" items={sections} />
+			<Tabs aria-label="Periodo" variant="button-gray" items={sections} />
+			<Tabs aria-label="Modo" variant="button-border" items={sections} />
 			<Tabs aria-label="Secciones a todo el ancho" fullWidth items={sections} />
-			<Tabs aria-label="Modo a todo el ancho" type="button-border" fullWidth items={sections} />
+			<Tabs aria-label="Modo a todo el ancho" variant="button-border" fullWidth items={sections} />
 			<div className="flex flex-wrap gap-x-16 gap-y-8">
-				<Tabs aria-label="Ajustes con raya" orientation="vertical" type="line" items={settings} />
+				<Tabs aria-label="Ajustes con raya" orientation="vertical" variant="line" items={settings} />
 				<Tabs
 					aria-label="Ajustes minimal"
 					orientation="vertical"
-					type="button-minimal"
+					variant="button-minimal"
 					items={settings}
 				/>
 			</div>
@@ -98,7 +98,10 @@ export function TabsExample() {
 export function PagerExample() {
 	return (
 		<div className={stack}>
-			<Pager prev={{ href: "#", label: "Breadcrumbs" }} next={{ href: "#", label: "Sidebar nav" }} />
+			<Pager
+				previous={{ href: "#", label: "Breadcrumbs" }}
+				next={{ href: "#", label: "Sidebar nav" }}
+			/>
 			<Pager next={{ href: "#", label: "Sidebar nav" }} />
 		</div>
 	);
@@ -167,8 +170,8 @@ export function ContextMenuExample() {
 					{
 						section: "Barras",
 						selection: "multiple",
-						selected: bars,
-						onSelectionChange: setBars,
+						value: bars,
+						onChange: setBars,
 						items: [
 							{ value: "marcadores", label: "Mostrar marcadores" },
 							{ value: "urls", label: "Mostrar URL completas" },
@@ -178,8 +181,8 @@ export function ContextMenuExample() {
 					{
 						section: "Perfil",
 						selection: "single",
-						selected: profile,
-						onSelectionChange: setProfile,
+						value: profile,
+						onChange: setProfile,
 						items: [
 							{ value: "arthur", label: "Arthur Dent" },
 							{ value: "ford", label: "Ford Prefect" },
@@ -243,8 +246,8 @@ export function DropdownExample() {
 				<Dropdown
 					label="Tema"
 					defaultOpen
-					selectedValue={theme}
-					onSelectionChange={setTheme}
+					value={theme}
+					onChange={setTheme}
 					items={[
 						{ icon: Monitor01, label: "Sistema", value: "sistema" },
 						{ icon: Sun, label: "Claro", value: "claro" },
@@ -344,7 +347,7 @@ export function DropdownExample() {
 				<Dropdown
 					label="Puede editar"
 					triggerVariant="link"
-					selectedValue="edit"
+					value="edit"
 					items={[
 						{ label: "Propietario", value: "owner" },
 						{ label: "Puede editar", value: "edit" },
@@ -452,7 +455,7 @@ export function TreeViewExample() {
 			<TreeView aria-label="Equipo en md" size="md" defaultOpen={["org", "dis"]} items={equipo} />
 			<TreeView
 				aria-label="Equipo con casillas"
-				type="advanced"
+				variant="advanced"
 				defaultOpen={["org", "dis", "proy"]}
 				defaultChecked={["arthur", "ford", "trillian", "zip"]}
 				items={items}

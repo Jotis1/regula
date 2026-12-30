@@ -507,7 +507,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 									type="search"
 									aria-label="Filtrar propiedades"
 									placeholder={`Filtrar las ${playground.controls.length} props`}
-									icon={SearchLg}
+									iconLeading={SearchLg}
 									value={query}
 									onChange={(e) => setQuery(e.target.value)}
 									autoComplete="off"

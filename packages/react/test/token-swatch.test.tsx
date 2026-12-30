@@ -63,7 +63,7 @@ describe("TokenSwatch", () => {
 		expect(row.getAttribute("data-layout")).toBe("row");
 		expect(row.className).not.toContain("rounded-xl");
 		expect(chip(swatches(container)[0] as HTMLElement).className).toContain("size-5");
-		rerender(<TokenSwatch {...props} usage="Texto y titulares." layout="card" />);
+		rerender(<TokenSwatch {...props} usage="Texto y titulares." variant="card" />);
 		const card = container.firstElementChild as HTMLElement;
 		expect(card.getAttribute("data-layout")).toBe("card");
 		expect(card.className).toContain("flex-col");
@@ -121,7 +121,7 @@ describe("TokenSwatch", () => {
 	});
 
 	it("se pinta en el servidor con los dos valores", () => {
-		const html = renderToString(<TokenSwatch {...props} layout="card" />);
+		const html = renderToString(<TokenSwatch {...props} variant="card" />);
 		expect(html).toContain("#18181b");
 		expect(html).toContain("#fafafa");
 	});
@@ -132,7 +132,7 @@ describe("TokenSwatch", () => {
 		await expectAccessibleInThemes(
 			<div>
 				<TokenSwatch {...props} />
-				<TokenSwatch {...props} layout="card" usage="Texto y titulares." />
+				<TokenSwatch {...props} variant="card" usage="Texto y titulares." />
 			</div>,
 		);
 	});

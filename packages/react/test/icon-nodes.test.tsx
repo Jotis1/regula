@@ -44,8 +44,8 @@ describe("las props de icono aceptan un nodo", () => {
 		["InlineCTA", <InlineCTA key="i" icon={rocket} title="Mejora" />],
 		["Modal", <Modal key="m" open contained icon={rocket} title="Hola" />],
 		["EmptyState", <EmptyState key="e" icon={rocket} title="Vacío" />],
-		["Input", <Input key="in" icon={rocket} aria-label="Campo" />],
-		["Input (trailing)", <Input key="it" trailing={rocket} aria-label="Campo" />],
+		["Input", <Input key="in" iconLeading={rocket} aria-label="Campo" />],
+		["Input (trailing)", <Input key="it" iconTrailing={rocket} aria-label="Campo" />],
 		[
 			"Select",
 			<Select key="s" icon={rocket} aria-label="Elige" options={[{ value: "a", label: "A" }]} />,

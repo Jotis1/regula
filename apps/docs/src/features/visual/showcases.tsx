@@ -288,9 +288,14 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={{ width: 240 }}>
 				<SocialButtonGroup layout="row">
-					<SocialButton provider="google" theme="color" iconOnly logo={<SocialGoogleLogo />} />
-					<SocialButton provider="facebook" theme="color" iconOnly logo={<SocialFacebookLogo />} />
-					<SocialButton provider="apple" theme="color" iconOnly logo={<SocialAppleLogoGray />} />
+					<SocialButton provider="google" variant="color" iconOnly logo={<SocialGoogleLogo />} />
+					<SocialButton
+						provider="facebook"
+						variant="color"
+						iconOnly
+						logo={<SocialFacebookLogo />}
+					/>
+					<SocialButton provider="apple" variant="color" iconOnly logo={<SocialAppleLogoGray />} />
 				</SocialButtonGroup>
 			</div>
 		),
@@ -311,7 +316,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 			<div style={box(248)}>
 				<Input
 					label="Correo"
-					icon={Mail01}
+					iconLeading={Mail01}
 					defaultValue="tu@jotis.me"
 					hint="Solo lo usamos para avisos."
 				/>
@@ -391,7 +396,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={box(272)}>
 				<RadioGroup
-					appearance="card"
+					variant="card"
 					aria-label="Plan"
 					defaultValue="equipo"
 					options={[
@@ -496,7 +501,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={box(640)}>
 				<Pager
-					prev={{ href: "#", label: "Instalación" }}
+					previous={{ href: "#", label: "Instalación" }}
 					next={{ href: "#", label: "Sidebar nav" }}
 				/>
 			</div>
@@ -557,7 +562,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 			>
 				<div style={{ width: 1100 }}>
 					<HeaderNav
-						type="dual-tier"
+						variant="dual-tier"
 						brand={<AppIcon app="regula" size={32} />}
 						items={[
 							{ label: "Inicio", href: "#" },
@@ -708,7 +713,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 			<div style={{ width: 288 }}>
 				<JobPostCard
 					href="#"
-					type="card-01"
+					variant="card-link"
 					category="Diseño"
 					title="Diseñador de producto"
 					department="Diseño"
@@ -736,7 +741,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={{ width: 288 }}>
 				<TeamMemberCard
-					type="simple-left"
+					variant="simple-left"
 					name="Arthur Dent"
 					role="Fundador y director"
 					bio="Diez años ordenando cuentas."
@@ -871,7 +876,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 					onClose={noop}
 					actions={<Button>Guardar</Button>}
 				>
-					<Input label="Importe" defaultValue="650,00" trailing={CurrencyEuro} />
+					<Input label="Importe" defaultValue="650,00" iconTrailing={CurrencyEuro} />
 				</Slideout>
 			</div>
 		),
@@ -928,7 +933,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	FieldGroup: {
 		render: () => (
 			<div style={box(248)}>
-				<FieldGroup label="Avisos" appearance="card">
+				<FieldGroup label="Avisos" variant="card">
 					<Checkbox label="Correo" defaultChecked />
 					<Checkbox label="Móvil" />
 				</FieldGroup>
@@ -1109,7 +1114,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	ProgressBar: {
 		render: () => (
 			<div style={box(240)}>
-				<ProgressBar value={62} label="bottom" aria-label="Presupuesto usado" />
+				<ProgressBar value={62} valuePosition="bottom" aria-label="Presupuesto usado" />
 			</div>
 		),
 	},
@@ -1133,7 +1138,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 			<div style={row}>
 				<Badge color="success">Pagado</Badge>
 				<Badge color="warning">Pendiente</Badge>
-				<Badge type="modern" dot color="brand">
+				<Badge variant="modern" dot color="brand">
 					Nuevo
 				</Badge>
 			</div>
@@ -1145,7 +1150,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 				<BadgeGroup badge="Nuevo" size="lg" href="#">
 					Hemos publicado los estados vacíos
 				</BadgeGroup>
-				<BadgeGroup badge="Ver" type="modern" badgePosition="trailing" size="lg" href="#">
+				<BadgeGroup badge="Ver" variant="modern" badgePosition="trailing" size="lg" href="#">
 					Novedades de noviembre
 				</BadgeGroup>
 			</div>
@@ -1175,7 +1180,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div className="flex flex-col gap-3" style={box(300)}>
 				<TokenSwatch
-					layout="card"
+					variant="card"
 					name="text-primary"
 					light="#18181b"
 					dark="#fafafa"
@@ -1183,7 +1188,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 					usage="Texto y titulares sobre bg-primary."
 				/>
 				<TokenSwatch
-					layout="card"
+					variant="card"
 					name="bg-secondary"
 					light="#fafafa"
 					dark="#18181b"
@@ -1231,14 +1236,14 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 	RatingBadge: {
-		render: () => <RatingBadge title="Mejor del año" supportingText="2.000+ reseñas" />,
+		render: () => <RatingBadge title="Mejor del año" supporting="2.000+ reseñas" />,
 	},
 	CheckIcon: {
 		render: () => (
 			<div style={row}>
 				<CheckIcon />
-				<CheckIcon type="line" color="success" />
-				<CheckIcon type="filled" color="success" />
+				<CheckIcon variant="line" color="success" />
+				<CheckIcon variant="filled" color="success" />
 			</div>
 		),
 	},
@@ -1407,7 +1412,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 					interactive={false}
 					width={288}
 					height={120}
-					labels={MESES}
+					categories={MESES}
 					series={[
 						{ name: "Gastos", data: [820, 910, 1100, 880, 1240, 1284] },
 						{ name: "Presupuesto", data: [1000, 1000, 1000, 1100, 1100, 1200] },
@@ -1424,7 +1429,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 					interactive={false}
 					width={288}
 					height={120}
-					labels={MESES}
+					categories={MESES}
 					series={[
 						{ name: "Hogar", data: [650, 650, 650, 700, 700, 700] },
 						{ name: "Ocio", data: [120, 240, 180, 220, 260, 210] },
@@ -1468,7 +1473,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={{ display: "flex", gap: 56, paddingTop: 60 }}>
 				<ChartMarker value="1.218" label="10 ene" height={90} />
-				<ChartMarker value="1.218" type="minimal" height={90} />
+				<ChartMarker value="1.218" variant="minimal" height={90} />
 			</div>
 		),
 	},
@@ -1624,7 +1629,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 			<RegulaLinks link={(props) => <a {...props} />}>
 				<div style={box(320)}>
 					<Pager
-						prev={{ href: "#gastos", label: "Gastos" }}
+						previous={{ href: "#gastos", label: "Gastos" }}
 						next={{ href: "#recibos", label: "Recibos" }}
 					/>
 				</div>
@@ -1635,7 +1640,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<RegulaMessages messages={{ next: "Next", previous: "Previous" }}>
 				<div style={box(320)}>
-					<Pagination type="page-default" total={3} defaultPage={2} />
+					<Pagination variant="page-default" total={3} defaultPage={2} />
 				</div>
 			</RegulaMessages>
 		),
@@ -1830,7 +1835,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	CreditCard: {
 		render: () => (
 			<CreditCard
-				theme="brand-dark"
+				variant="brand-dark"
 				company="Regula"
 				holder="Arthur Dent"
 				expiry="06/29"
@@ -1863,7 +1868,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 				>
 					Regula
 				</p>
-				<BackgroundOverlay type="gradient" />
+				<BackgroundOverlay variant="gradient" />
 			</div>
 		),
 	},
@@ -1934,7 +1939,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	StreamScene: {
 		// StreamStage no mide sin JavaScript: con `scale` fija se pinta a 288 de ancho sin medir nada (D7)
 		render: () => (
-			<StreamScene variant="starting" seconds={300} countdownLabel="Para empezar" scale={288 / 1920} />
+			<StreamScene type="starting" seconds={300} countdownLabel="Para empezar" scale={288 / 1920} />
 		),
 	},
 	StreamCountdown: {

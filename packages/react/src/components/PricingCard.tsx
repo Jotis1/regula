@@ -4,11 +4,11 @@ import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
 import { Badge } from "./Badge.js";
 import { BadgeGroup } from "./BadgeGroup.js";
-import type { CheckIconColor, CheckIconType } from "./CheckIcon.js";
+import type { CheckIconColor, CheckIconVariant } from "./CheckIcon.js";
 import { CheckItem } from "./CheckItem.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
-export type PricingCardType =
+export type PricingCardVariant =
 	| "icon"
 	| "call-out"
 	| "icon-offset"
@@ -22,7 +22,7 @@ export type PricingCardType =
 
 export interface PricingCardProps {
 	/** Los diez tipos del Figma. @default "icon" */
-	type?: PricingCardType;
+	variant?: PricingCardVariant;
 	/** El plan: «Básico». */
 	name: ReactNode;
 	/**
@@ -57,7 +57,7 @@ export interface PricingCardProps {
 }
 
 // Estilo de los checks por tipo, como el Figma
-const CHECKS: Record<PricingCardType, { type: CheckIconType; color: CheckIconColor }> = {
+const CHECKS: Record<PricingCardVariant, { type: CheckIconVariant; color: CheckIconColor }> = {
 	icon: { type: "default", color: "brand" },
 	"call-out": { type: "default", color: "success" },
 	"icon-offset": { type: "line", color: "brand" },
@@ -75,7 +75,7 @@ const CHECKS: Record<PricingCardType, { type: CheckIconType; color: CheckIconCol
  * botones, en diez tipos. Se encoge con su contenedor; en `dual-check-items`, la lista va en dos columnas desde 480 px.
  */
 export function PricingCard({
-	type = "icon",
+	variant = "icon",
 	name,
 	headingLevel = 3,
 	price,
@@ -92,9 +92,9 @@ export function PricingCard({
 	className,
 }: PricingCardProps) {
 	const Heading = `h${headingLevel}` as "h3";
-	const checks = CHECKS[type];
-	const primary = type === "primary-simple" || type === "primary-icon";
-	const left = type === "dual-check-items" || type === "dual-action";
+	const checks = CHECKS[variant];
+	const primary = variant === "primary-simple" || variant === "primary-icon";
+	const left = variant === "dual-check-items" || variant === "dual-action";
 	const priceNode = (size: "lg" | "md") => (
 		<p
 			className={cx(
@@ -127,12 +127,12 @@ export function PricingCard({
 			<ul
 				className={cx(
 					"m-0 grid list-none grid-cols-1 gap-4 p-0",
-					type === "dual-check-items" && "@lg:grid-cols-2 @lg:gap-x-8",
+					variant === "dual-check-items" && "@lg:grid-cols-2 @lg:gap-x-8",
 				)}
 			>
 				{features.map((f, i) => (
 					// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; los elementos pueden ser nodos
-					<CheckItem key={i} type={checks.type} color={checks.color} size="md">
+					<CheckItem key={i} variant={checks.type} color={checks.color} size="md">
 						{f}
 					</CheckItem>
 				))}
@@ -142,7 +142,7 @@ export function PricingCard({
 	const actionsNode = <div className="flex flex-col gap-3 [&>*]:w-full">{actions}</div>;
 
 	let header: ReactNode;
-	if (type === "icon")
+	if (variant === "icon")
 		header = (
 			<div className="flex flex-col items-center gap-2 text-center">
 				<FeaturedIcon icon={icon} variant="light" color="brand" size="lg" className="mb-2" />
@@ -151,7 +151,7 @@ export function PricingCard({
 				{desc}
 			</div>
 		);
-	else if (type === "primary-icon")
+	else if (variant === "primary-icon")
 		header = (
 			<div className="flex flex-col items-center gap-2 text-center">
 				<FeaturedIcon icon={icon} variant="light" color="brand" size="lg" className="mb-2" />
@@ -160,7 +160,7 @@ export function PricingCard({
 				{desc}
 			</div>
 		);
-	else if (type === "icon-offset")
+	else if (variant === "icon-offset")
 		header = (
 			<div className="flex flex-col items-center gap-2 text-center">
 				<Heading className="m-0 text-xl font-semibold text-primary">{name}</Heading>
@@ -168,11 +168,11 @@ export function PricingCard({
 				{desc}
 			</div>
 		);
-	else if (type === "badge" || type === "badge-group")
+	else if (variant === "badge" || variant === "badge-group")
 		header = (
 			<div className="flex flex-col items-center gap-4 text-center">
 				<Heading className="m-0 flex max-w-full">
-					{type === "badge-group" && badge ? (
+					{variant === "badge-group" && badge ? (
 						<BadgeGroup badge={name} color="brand" size="md">
 							{badge}
 						</BadgeGroup>
@@ -191,7 +191,7 @@ export function PricingCard({
 			<div
 				className={cx(
 					"flex gap-4",
-					type === "dual-check-items" ? "flex-wrap items-start justify-between" : "flex-col",
+					variant === "dual-check-items" ? "flex-wrap items-start justify-between" : "flex-col",
 				)}
 			>
 				<div className="flex flex-col gap-1">
@@ -203,10 +203,10 @@ export function PricingCard({
 							</Badge>
 						) : null}
 					</div>
-					{type === "dual-check-items" ? desc : null}
+					{variant === "dual-check-items" ? desc : null}
 				</div>
 				{priceNode("md")}
-				{type === "dual-action" ? desc : null}
+				{variant === "dual-action" ? desc : null}
 			</div>
 		);
 	else
@@ -222,27 +222,27 @@ export function PricingCard({
 		<article
 			className={cx(
 				"@container relative flex w-full flex-col font-body wrap-break-word",
-				type === "icon-offset" && "mt-6",
+				variant === "icon-offset" && "mt-6",
 				// The room of the note, also without it: the cards of a row start level
-				type === "call-out" && "mt-7",
+				variant === "call-out" && "mt-7",
 				primary
 					? "rounded-2xl bg-brand-primary_alt"
 					: "rounded-2xl bg-primary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
-				type === "dual-check-items" ? "max-w-[576px]" : "max-w-[400px]",
+				variant === "dual-check-items" ? "max-w-[576px]" : "max-w-[400px]",
 				className,
 			)}
 		>
-			{callout && type === "call-out" ? (
+			{callout && variant === "call-out" ? (
 				<span className="absolute -top-7 right-4 text-sm font-semibold text-brand-secondary">
 					{callout}
 				</span>
 			) : null}
-			{type === "icon-offset" ? (
+			{variant === "icon-offset" ? (
 				<span className="absolute -top-6 left-1/2 -translate-x-1/2">
 					<FeaturedIcon icon={icon} variant="modern" color="gray" size="lg" />
 				</span>
 			) : null}
-			{type === "banner" && banner ? (
+			{variant === "banner" && banner ? (
 				<p className="m-0 rounded-t-2xl bg-brand-solid px-6 py-3 text-center text-md font-semibold text-white">
 					{banner}
 				</p>
@@ -250,15 +250,15 @@ export function PricingCard({
 			<div
 				className={cx(
 					"flex flex-1 flex-col gap-8 p-8 @max-sm:p-6",
-					type === "icon-offset" && "pt-12 @max-sm:pt-12",
+					variant === "icon-offset" && "pt-12 @max-sm:pt-12",
 				)}
 			>
 				{header}
-				{type === "badge" || type === "dual-action" ? actionsNode : null}
+				{variant === "badge" || variant === "dual-action" ? actionsNode : null}
 				{list}
-				{type === "icon" || type === "badge" || type === "dual-action" ? null : actionsNode}
+				{variant === "icon" || variant === "badge" || variant === "dual-action" ? null : actionsNode}
 			</div>
-			{type === "icon" ? (
+			{variant === "icon" ? (
 				<div className="rounded-b-2xl border-t border-secondary bg-secondary p-8 @max-sm:p-6">
 					{actionsNode}
 				</div>

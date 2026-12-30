@@ -24,7 +24,7 @@ export interface SubscribeCardProps {
 	 * `default` con el avión de papel - `line` con el sobre y una raya de marca arriba.
 	 * @default "default"
 	 */
-	type?: "default" | "line";
+	variant?: "default" | "line";
 	/**
 	 * Recibe el correo al enviar el formulario. Si devuelve una promesa, el botón carga hasta que termina y la tarjeta dice
 	 * si ha ido bien (`successMessage`) o mal (`errorMessage`).
@@ -66,7 +66,7 @@ export function SubscribeCard({
 	title: titleProp,
 	headingLevel = 3,
 	description,
-	type = "default",
+	variant = "default",
 	onSubscribe,
 	successMessage,
 	errorMessage,
@@ -108,13 +108,18 @@ export function SubscribeCard({
 			aria-labelledby={`${id}-title`}
 			className={cx(
 				"flex flex-col gap-8 rounded-2xl bg-secondary p-8 font-body wrap-break-word @container",
-				type === "line"
+				variant === "line"
 					? "rounded-t-none shadow-[inset_0_4px_0_var(--fg-brand-primary_alt)]"
 					: "shadow-[inset_0_0_0_1px_var(--border-secondary)]",
 				className,
 			)}
 		>
-			<FeaturedIcon icon={type === "line" ? Mail01 : Send01} variant="modern" color="gray" size="xl" />
+			<FeaturedIcon
+				icon={variant === "line" ? Mail01 : Send01}
+				variant="modern"
+				color="gray"
+				size="xl"
+			/>
 			<div className="flex flex-col gap-2">
 				<Heading id={`${id}-title`} className="m-0 text-xl font-semibold text-primary text-balance">
 					{title}

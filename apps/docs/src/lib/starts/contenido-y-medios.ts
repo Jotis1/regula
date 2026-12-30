@@ -248,7 +248,7 @@ export const contenidoYMedios: Record<string, Start> = {
 		shortcuts: [
 			{
 				label: "Tira de tarjetas",
-				props: { type: "strip", slides: "Seis tarjetas", slideWidth: 160 },
+				props: { variant: "strip", slides: "Seis tarjetas", slideWidth: 160 },
 			},
 		],
 		tweaks: {
@@ -260,16 +260,16 @@ export const contenidoYMedios: Record<string, Start> = {
 		groups: [
 			{
 				name: "Propiedades",
-				props: ["slides", "type", "arrowStyle", "size", "defaultIndex", "slideWidth"],
+				props: ["slides", "variant", "arrowVariant", "size", "defaultIndex", "slideWidth"],
 			},
 		],
 		rules: [
 			{
-				when: { type: "strip" },
-				disable: ["arrowStyle", "defaultIndex"],
+				when: { variant: "strip" },
+				disable: ["arrowVariant", "defaultIndex"],
 				reason: "La tira se desliza y no lleva flechas.",
 			},
-			{ when: { type: "slides" }, disable: ["slideWidth"], reason: 'Solo con type="strip".' },
+			{ when: { variant: "slides" }, disable: ["slideWidth"], reason: 'Solo con type="strip".' },
 		],
 	},
 	CompareSlider: {

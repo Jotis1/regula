@@ -84,8 +84,8 @@ describe("BackgroundOverlay", () => {
 		const { container } = render(
 			<>
 				<BackgroundOverlay />
-				<BackgroundOverlay type="gradient" blur={false} />
-				<BackgroundOverlay type="transparent" />
+				<BackgroundOverlay variant="gradient" blur={false} />
+				<BackgroundOverlay variant="transparent" />
 			</>,
 		);
 		const [a, b, c] = [...container.children] as HTMLElement[];

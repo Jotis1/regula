@@ -29,7 +29,7 @@ function FilterBarWithPanel({
 				activeFilters={filters}
 				searchValue={props.search ? query : undefined}
 				// Either of the two shows the search
-				onSearch={props.search ? setQuery : undefined}
+				onSearchChange={props.search ? setQuery : undefined}
 				onRemoveFilter={(i) => setFilters(filters?.filter((_, k) => k !== i))}
 				conditions={conditions}
 				onConditionsChange={setConditions}

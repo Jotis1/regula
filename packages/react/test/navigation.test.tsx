@@ -63,14 +63,14 @@ describe("Tabs", () => {
 		expect(tab().className).toContain("data-selected:text-brand-secondary");
 		expect(tab().className).toContain("h-auto");
 		expect(tab().className).not.toContain("h-9");
-		rerender(<Tabs items={items} type="button-brand" />);
+		rerender(<Tabs items={items} variant="button-brand" />);
 		expect(mark()).toContain("bg-brand-primary_alt");
 		expect(tab().className).toContain("h-9");
-		rerender(<Tabs items={items} type="button-gray" size="md" />);
+		rerender(<Tabs items={items} variant="button-gray" size="md" />);
 		expect(mark()).toContain("bg-primary_hover");
 		expect(tab().className).toContain("h-11");
 		expect(tab().className).toContain("text-md");
-		rerender(<Tabs items={items} type="button-border" />);
+		rerender(<Tabs items={items} variant="button-border" />);
 		expect(list().className).toContain("bg-secondary_alt");
 		expect(mark()).toContain("shadow-sm");
 	});
@@ -115,9 +115,9 @@ describe("Tabs", () => {
 		await expectAccessibleInThemes(
 			<div>
 				<Tabs aria-label="Secciones" items={items} />
-				<Tabs aria-label="Vista" type="button-brand" items={items} />
-				<Tabs aria-label="Periodo" type="button-gray" items={items} />
-				<Tabs aria-label="Modo" type="button-border" items={items} />
+				<Tabs aria-label="Vista" variant="button-brand" items={items} />
+				<Tabs aria-label="Periodo" variant="button-gray" items={items} />
+				<Tabs aria-label="Modo" variant="button-border" items={items} />
 				<Tabs aria-label="Con panel" items={items}>
 					{(id) => <p>Contenido {id}</p>}
 				</Tabs>

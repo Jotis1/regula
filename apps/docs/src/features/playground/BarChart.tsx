@@ -4,7 +4,7 @@ import { prepared, type Tweak } from "../../lib/playground";
 export { BarChart as Component } from "@jotis-me/react";
 
 export const tweaks: Record<string, Tweak> = {
-	labels: {
+	categories: {
 		kind: "content",
 		options: [
 			prepared("Meses", ["Ago", "Sep", "Oct", "Nov", "Dic", "Ene"]),

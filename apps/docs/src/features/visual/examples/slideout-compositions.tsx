@@ -188,7 +188,7 @@ export function SlideoutMessagesExample() {
 				width={440}
 			>
 				<Tabs
-					type="button-border"
+					variant="button-border"
 					fullWidth
 					items={[
 						{ id: "recientes", label: "Recientes" },
@@ -249,7 +249,7 @@ export function SlideoutMessageChatExample() {
 				actions={<MessageInput placeholder="Mensaje" className="w-full" />}
 			>
 				<Tabs
-					type="button-border"
+					variant="button-border"
 					fullWidth
 					items={[
 						{ id: "recientes", label: "Recientes" },
@@ -294,7 +294,13 @@ const contactoFacturas = (
 	<>
 		<ContentDivider />
 		<Seccion titulo="Contacto de facturación" texto="Añade un segundo correo para las facturas.">
-			<Input label="Correo" required type="email" icon={Mail01} defaultValue="cuentas@regula.app" />
+			<Input
+				label="Correo"
+				required
+				type="email"
+				iconLeading={Mail01}
+				defaultValue="cuentas@regula.app"
+			/>
 		</Seccion>
 	</>
 );
@@ -319,7 +325,7 @@ export function SlideoutPaymentMethodExample() {
 			>
 				<RadioGroup
 					aria-label="Método de pago"
-					appearance="card"
+					variant="card"
 					indicator="checkbox"
 					defaultValue="visa"
 					options={[
@@ -354,7 +360,7 @@ export function SlideoutPaymentDetailsExample() {
 				actions={confirmar}
 			>
 				<CreditCard
-					theme="brand-dark"
+					variant="brand-dark"
 					holder="Arthur Dent"
 					expiry="06/28"
 					aria-label="Tarjeta de Arthur Dent"
@@ -386,7 +392,7 @@ export function SlideoutPlanExample() {
 			>
 				<RadioGroup
 					aria-label="Plan"
-					appearance="card"
+					variant="card"
 					indicator="checkbox"
 					defaultValue="basico"
 					options={[
@@ -435,7 +441,7 @@ export function SlideoutTeamMembersExample() {
 				footerStart={guardarFiltro}
 				actions={confirmar}
 			>
-				<Input aria-label="Buscar" icon={SearchLg} placeholder="Buscar" />
+				<Input aria-label="Buscar" iconLeading={SearchLg} placeholder="Buscar" />
 				{Object.entries(grupos).map(([grupo, lista]) => (
 					<Seccion key={grupo} titulo={grupo}>
 						<ul className="m-0 flex list-none flex-col gap-3 p-0">
@@ -514,7 +520,7 @@ export function SlideoutFiltersExample() {
 					</div>
 				</Seccion>
 				<Seccion titulo="Rol">
-					<Input aria-label="Buscar rol" icon={SearchLg} placeholder="Buscar" />
+					<Input aria-label="Buscar rol" iconLeading={SearchLg} placeholder="Buscar" />
 					<div className="flex flex-col gap-3">
 						{["Administración", "Edición", "Lectura", "Gestoría"].map((r) => (
 							<Checkbox key={r} label={r} />
@@ -547,7 +553,7 @@ export function SlideoutLabelsExample() {
 					</>
 				}
 			>
-				<Input aria-label="Buscar etiqueta" icon={SearchLg} placeholder="Busca una etiqueta" />
+				<Input aria-label="Buscar etiqueta" iconLeading={SearchLg} placeholder="Busca una etiqueta" />
 				<Seccion titulo="Etiquetas propias">
 					<div className="flex flex-col gap-3">
 						{ETIQUETAS.map(([t, c], i) => (
@@ -986,7 +992,7 @@ export function SlideoutUserSettingsExample() {
 				<Input
 					label="Correo"
 					required
-					icon={Mail01}
+					iconLeading={Mail01}
 					defaultValue="arthur@example.com"
 					hint="Verificado el 2 de enero de 2027"
 				/>
@@ -1111,7 +1117,7 @@ export function SlideoutShareProjectExample() {
 				<Seccion titulo="Quién tiene acceso" texto="Invita a otras personas a verlo y editarlo.">
 					<Input
 						aria-label="Buscar personas"
-						icon={SearchLg}
+						iconLeading={SearchLg}
 						placeholder="Busca por nombre o correo"
 					/>
 					<ul className="m-0 flex list-none flex-col gap-3 p-0">
@@ -1168,7 +1174,7 @@ export function SlideoutCreateEventExample() {
 					time
 					defaultValue={{ start: new Date(2027, 0, 14, 12) }}
 				/>
-				<Input label="Lugar" icon={<MarkerPin01 size={20} />} placeholder="Añade un lugar" />
+				<Input label="Lugar" iconLeading={<MarkerPin01 size={20} />} placeholder="Añade un lugar" />
 				<Textarea label="Descripción" placeholder="Escribe una descripción" />
 				<ContentDivider />
 				<Seccion titulo="Permisos de los invitados">
@@ -1217,7 +1223,7 @@ export function SlideoutIntegrationExample() {
 							"Ver los recibos domiciliados",
 							"Avisarte de cargos raros",
 						].map((t) => (
-							<CheckItem key={t} type="line" color="gray" size="sm">
+							<CheckItem key={t} variant="line" color="gray" size="sm">
 								{t}
 							</CheckItem>
 						))}

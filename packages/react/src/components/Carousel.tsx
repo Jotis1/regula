@@ -62,7 +62,7 @@ export interface CarouselProps {
 	 * Flechas del Figma (`_Testimonial carousel arrow`): `button-chevron` (la de siempre) y `button-arrow` en un círculo,
 	 * o `arrow` sola y larga, sin círculo. Sin ella, la de siempre.
 	 */
-	arrowStyle?: CarouselArrowStyle;
+	arrowVariant?: CarouselArrowVariant;
 	/** Texts for assistive technology, to translate. */
 	labels?: Partial<CarouselLabels>;
 	/** Extra classes, merged with the component's own. */
@@ -70,10 +70,10 @@ export interface CarouselProps {
 	/**
 	 * `slides` pasa de una en una con flechas y puntos. `strip` es una fila que se desplaza en horizontal con el dedo
 	 * o la rueda, se detiene en cada diapositiva y deja ver parte de la siguiente: sin flechas y sin JavaScript para
-	 * desplazarse (`index`, `defaultIndex`, `onChange` y `arrowStyle` no cuentan; de `labels`, solo `slideOf`).
+	 * desplazarse (`index`, `defaultIndex`, `onChange` y `arrowVariant` no cuentan; de `labels`, solo `slideOf`).
 	 * @default "slides"
 	 */
-	type?: CarouselType;
+	variant?: CarouselVariant;
 	/**
 	 * Ancho de cada diapositiva en `strip`, en px. Nunca pasa del ancho del contenedor menos 48px, para que asome la
 	 * siguiente.
@@ -82,7 +82,7 @@ export interface CarouselProps {
 	slideWidth?: number;
 }
 
-export type CarouselType = "slides" | "strip";
+export type CarouselVariant = "slides" | "strip";
 
 /** Lo que hay que arrastrar, en px, para que cuente como pasar de diapositiva. */
 const SWIPE = 48;
@@ -93,14 +93,14 @@ const OWN = "input, textarea, select, [contenteditable=true], [role=slider]";
 
 const ARROW: Record<CarouselSize, string> = { md: "size-9", lg: "size-11" };
 
-export type CarouselArrowStyle = "button-chevron" | "button-arrow" | "arrow";
+export type CarouselArrowVariant = "button-chevron" | "button-arrow" | "arrow";
 
 /**
  * Pasa diapositivas con flechas, puntos, el teclado (← y → con el foco dentro) y deslizando el dedo. No da la vuelta
  * ni avanza solo.
  */
-export function Carousel({ type = "slides", slideWidth, ...props }: CarouselProps) {
-	return type === "strip" ? (
+export function Carousel({ variant = "slides", slideWidth, ...props }: CarouselProps) {
+	return variant === "strip" ? (
 		<CarouselStrip {...props} slideWidth={slideWidth} />
 	) : (
 		<CarouselSlides {...props} />
@@ -187,7 +187,7 @@ function CarouselSlides({
 	index,
 	defaultIndex = 0,
 	onChange,
-	arrowStyle,
+	arrowVariant,
 	labels,
 	className,
 }: Omit<CarouselProps, "type" | "slideWidth">) {
@@ -285,11 +285,11 @@ function CarouselSlides({
 					"absolute top-1/2 z-10 inline-flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-primary text-fg-secondary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary_alt)] transition-colors duration-100 hover:text-fg-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:text-fg-secondary",
 					ARROW[size],
 					prev ? "left-4" : "right-4",
-					arrowStyle === "arrow" &&
+					arrowVariant === "arrow" &&
 						"w-auto rounded-sm bg-transparent px-1 shadow-none hover:text-fg-secondary_hover",
 				)}
 			>
-				{arrowStyle === "arrow" ? (
+				{arrowVariant === "arrow" ? (
 					prev ? (
 						<ArrowNarrowLeft size={size === "lg" ? 48 : 40} />
 					) : (
@@ -298,7 +298,7 @@ function CarouselSlides({
 				) : (
 					<DynIcon
 						icon={
-							arrowStyle === "button-arrow"
+							arrowVariant === "button-arrow"
 								? prev
 									? ArrowLeft
 									: ArrowRight

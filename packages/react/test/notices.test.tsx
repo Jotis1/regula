@@ -316,7 +316,7 @@ describe("Banner", () => {
 		render(
 			<Banner
 				slim
-				layout="full"
+				variant="full"
 				theme="brand"
 				icon={Zap}
 				title="Datos de ejemplo."

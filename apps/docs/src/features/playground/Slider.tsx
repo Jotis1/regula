@@ -4,7 +4,7 @@ import type { Tweak } from "../../lib/playground";
 export { Slider as Component } from "@jotis-me/react";
 
 export const tweaks: Record<string, Tweak> = {
-	formatValue: {
+	format: {
 		kind: "content",
 		options: [
 			{ label: "Euros", value: (v: number) => `${v} €`, code: `(v) => \`\${v} €\`` },

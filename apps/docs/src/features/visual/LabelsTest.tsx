@@ -67,7 +67,7 @@ const CASES: Record<string, ReactNode> = {
 			Texto <Highlight>{EMAIL}</Highlight>
 		</p>
 	),
-	"rating-badge": <RatingBadge title={TEXT} supportingText="2.000+ reseñas" />,
+	"rating-badge": <RatingBadge title={TEXT} supporting="2.000+ reseñas" />,
 	broken: (
 		<div className="flex gap-3">
 			<Avatar src="/visual/no-existe.jpg" alt="Arthur Dent" initials="AD" />

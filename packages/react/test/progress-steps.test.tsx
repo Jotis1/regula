@@ -9,7 +9,7 @@ import {
 	ProgressSteps,
 	type ProgressStepsOrientation,
 	type ProgressStepsProps,
-	type ProgressStepsType,
+	type ProgressStepsVariant,
 } from "../src/index.js";
 import { CASES } from "./fixtures/progress-steps-cases.js";
 import { expectAccessibleInThemes } from "./helpers.js";
@@ -130,7 +130,7 @@ describe("ProgressSteps", () => {
 	});
 
 	it("icons-text es siempre vertical", () => {
-		const { container } = render(<ProgressSteps steps={STEPS} current={1} type="icons-text" />);
+		const { container } = render(<ProgressSteps steps={STEPS} current={1} variant="icons-text" />);
 		expect(container.querySelector("ol")?.className).toContain("flex-col");
 	});
 
@@ -152,7 +152,9 @@ describe("ProgressSteps", () => {
 	});
 
 	it("text-line: una raya sobre cada texto, de marca hasta el actual y gris después, en fila o en columna", () => {
-		const { container, rerender } = render(<ProgressSteps steps={STEPS} current={1} type="text-line" />);
+		const { container, rerender } = render(
+			<ProgressSteps steps={STEPS} current={1} variant="text-line" />,
+		);
 		const bars = () => Array.from(container.querySelectorAll("li > span.h-1"));
 		expect(bars().map((b) => b.className.includes("bg-size-[100%_100%]"))).toEqual([
 			true,
@@ -161,12 +163,12 @@ describe("ProgressSteps", () => {
 			false,
 		]);
 		expect(container.querySelector("ol")?.className).toContain("flex-row");
-		rerender(<ProgressSteps steps={STEPS} current={1} type="text-line" orientation="vertical" />);
+		rerender(<ProgressSteps steps={STEPS} current={1} variant="text-line" orientation="vertical" />);
 		expect(container.querySelector("ol")?.className).toContain("flex-col");
 	});
 
 	it("minimal: «Paso 3 de 4» junto a los cuatro marcadores, sin los títulos a la vista", () => {
-		const { container } = render(<ProgressSteps steps={STEPS} current={2} type="minimal" />);
+		const { container } = render(<ProgressSteps steps={STEPS} current={2} variant="minimal" />);
 		expect(screen.getByText("Paso 3 de 4").className).not.toContain("sr-only");
 		expect(screen.getAllByRole("listitem")).toHaveLength(4);
 		expect(container.querySelectorAll("li > [aria-hidden=true]")).toHaveLength(4);
@@ -178,7 +180,7 @@ describe("ProgressSteps", () => {
 	});
 
 	it("minimal-connected: los marcadores van unidos por líneas y el «Paso 3 de 4» queda para lectores", () => {
-		const { container } = render(<ProgressSteps steps={STEPS} current={2} type="minimal-connected" />);
+		const { container } = render(<ProgressSteps steps={STEPS} current={2} variant="minimal-connected" />);
 		expect(container.querySelectorAll("li > span.w-6")).toHaveLength(3);
 		expect(screen.getByText("Paso 3 de 4").className).toContain("sr-only");
 	});
@@ -188,7 +190,7 @@ describe("ProgressSteps", () => {
 			<ProgressSteps
 				steps={STEPS}
 				current={0}
-				type="minimal"
+				variant="minimal"
 				labels={{ stepOf: (n, total) => `Step ${n}/${total}` }}
 			/>,
 		);
@@ -218,12 +220,12 @@ describe("ProgressSteps", () => {
 				<ProgressSteps
 					steps={STEPS}
 					current={2}
-					type="icons-text"
+					variant="icons-text"
 					marker="number"
 					aria-label="Alta 2"
 				/>
-				<ProgressSteps steps={STEPS} current={1} type="text-line" aria-label="Alta 3" />
-				<ProgressSteps steps={STEPS} current={2} type="minimal" aria-label="Alta 4" />
+				<ProgressSteps steps={STEPS} current={1} variant="text-line" aria-label="Alta 3" />
+				<ProgressSteps steps={STEPS} current={2} variant="minimal" aria-label="Alta 4" />
 			</>,
 		);
 	});
@@ -243,7 +245,7 @@ describe("ProgressSteps: el de siempre", () => {
 	);
 });
 
-const TYPES: ProgressStepsType[] = [
+const TYPES: ProgressStepsVariant[] = [
 	"icons-centered",
 	"icons-text",
 	"text-line",
@@ -261,7 +263,7 @@ describe("ProgressSteps: pasos navegables", () => {
 				<ProgressSteps
 					steps={STEPS}
 					current={0}
-					type={type}
+					variant={type}
 					orientation={orientation}
 					onChange={onChange}
 					aria-label="Alta"
@@ -300,7 +302,7 @@ describe("ProgressSteps: pasos navegables", () => {
 				<ProgressSteps
 					steps={STEPS}
 					current={1}
-					type={type}
+					variant={type}
 					orientation={orientation}
 					onChange={() => {}}
 					marker="number"
@@ -370,7 +372,7 @@ describe("ProgressSteps: contenido del paso actual", () => {
 		"%s en vertical: el contenido va dentro del <li> del actual, bajo su título, en una región polite",
 		(type) => {
 			render(
-				<ProgressSteps steps={STEPS} current={1} type={type} orientation="vertical">
+				<ProgressSteps steps={STEPS} current={1} variant={type} orientation="vertical">
 					{content}
 				</ProgressSteps>,
 			);
@@ -394,7 +396,13 @@ describe("ProgressSteps: contenido del paso actual", () => {
 		"%s en horizontal: el contenido va en un bloque bajo la lista, en una región polite",
 		(type) => {
 			const { container } = render(
-				<ProgressSteps steps={STEPS} current={2} type={type} className="mi-clase" aria-label="Alta">
+				<ProgressSteps
+					steps={STEPS}
+					current={2}
+					variant={type}
+					className="mi-clase"
+					aria-label="Alta"
+				>
 					{content}
 				</ProgressSteps>,
 			);
@@ -434,7 +442,7 @@ describe("ProgressSteps: contenido del paso actual", () => {
 						key={type}
 						steps={STEPS}
 						current={1}
-						type={type}
+						variant={type}
 						marker="number"
 						onChange={() => {}}
 						aria-label={`Alta ${type}`}

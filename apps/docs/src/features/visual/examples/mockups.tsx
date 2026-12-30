@@ -143,22 +143,28 @@ export function CreditCardExample() {
 	return (
 		<div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
 			<CreditCard
-				theme="brand-dark"
+				variant="brand-dark"
 				company="Regula"
 				holder="Arthur Dent"
 				expiry="06/29"
 				last4="4821"
 			/>
-			<CreditCard theme="gray-dark" company="Regula" holder="Arthur Dent" expiry="11/28" last4="0317" />
 			<CreditCard
-				theme="brand-light"
+				variant="gray-dark"
+				company="Regula"
+				holder="Arthur Dent"
+				expiry="11/28"
+				last4="0317"
+			/>
+			<CreditCard
+				variant="brand-light"
 				company="Regula"
 				holder="Arthur Dent"
 				expiry="02/30"
 				last4="7754"
 			/>
 			<CreditCard
-				theme="gray-light"
+				variant="gray-light"
 				company="Regula"
 				holder="Arthur Dent"
 				expiry="09/27"
@@ -172,7 +178,7 @@ export function CreditCardExample() {
 				}}
 			>
 				<CreditCard
-					theme="transparent"
+					variant="transparent"
 					company="Regula"
 					holder="Arthur Dent"
 					expiry="01/31"
@@ -201,7 +207,7 @@ export function CreditCardExample() {
 						}}
 					>
 						<CreditCard
-							theme={theme}
+							variant={theme}
 							company="Regula"
 							holder="Arthur Dent"
 							expiry="06/28"
@@ -211,7 +217,7 @@ export function CreditCardExample() {
 				) : (
 					<CreditCard
 						key={theme}
-						theme={theme}
+						variant={theme}
 						company="Regula"
 						holder="Arthur Dent"
 						expiry="06/28"
@@ -281,7 +287,7 @@ export function ScaledPreviewExample() {
 		<div className="flex flex-wrap items-start gap-6">
 			{/* Una escena de 1920 de ancho en una caja de 360: la escala sale sola (0,1875) */}
 			<ScaledPreview width={1920} box={[360, 203]} className="rounded-lg border border-secondary">
-				<StreamScene scale={1} variant="starting" seconds={300} countdownLabel="Para empezar" />
+				<StreamScene scale={1} type="starting" seconds={300} countdownLabel="Para empezar" />
 			</ScaledPreview>
 			{/* Una pieza de 560 de ancho con la escala dada, 0,6 */}
 			<ScaledPreview

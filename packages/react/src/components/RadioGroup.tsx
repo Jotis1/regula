@@ -66,7 +66,7 @@ export interface RadioGroupProps extends FieldProps {
 	 * (también los admite `card`).
 	 * @default "default"
 	 */
-	appearance?: "default" | "card" | "icon-simple";
+	variant?: "default" | "card" | "icon-simple";
 	/**
 	 * Solo en tarjetas: círculo (`radio`) o casilla con check (`checkbox`), arriba a la derecha.
 	 * @default "radio"
@@ -86,7 +86,7 @@ export function RadioGroup({
 	onChange,
 	size = "sm",
 	name,
-	appearance = "default",
+	variant = "default",
 	indicator = "radio",
 	disabled,
 	label,
@@ -133,7 +133,7 @@ export function RadioGroup({
 	);
 	const foot = <FieldMessage id={id} hint={hint} error={error} />;
 	const errorBorder = error && "shadow-[inset_0_0_0_1px_var(--border-error_subtle)]";
-	if (appearance !== "default") {
+	if (variant !== "default") {
 		const md = size === "md";
 		return (
 			<AriaRadioGroup {...group} className={cx("flex flex-col gap-3 font-body", className)}>

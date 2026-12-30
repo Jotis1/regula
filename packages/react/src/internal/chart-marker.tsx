@@ -4,7 +4,7 @@ import { type CSSProperties, type ReactNode, useId } from "react";
 import { BUBBLE } from "./bubble.js";
 import { cx } from "./cx.js";
 
-export type ChartMarkerType = "line" | "dash" | "minimal";
+export type ChartMarkerVariant = "line" | "dash" | "minimal";
 
 /** La línea vertical de `top` a `bottom` en `x`, con el punto arriba (salvo `minimal`). Va dentro de un `<svg>`. */
 export function MarkerLine({
@@ -17,7 +17,7 @@ export function MarkerLine({
 	x: number;
 	top: number;
 	bottom: number;
-	type: ChartMarkerType;
+	type: ChartMarkerVariant;
 	color: string;
 }) {
 	const id = useId();
@@ -62,7 +62,7 @@ export function MarkerBubble({
 }: {
 	value: ReactNode;
 	label?: ReactNode;
-	type: ChartMarkerType;
+	type: ChartMarkerVariant;
 	className?: string;
 	style?: CSSProperties;
 }) {
@@ -83,7 +83,7 @@ export interface ChartMarkerAt {
 	/** En `LineChart`, la serie del punto marcado. @default 0 */
 	series?: number;
 	/** What is drawn at that point, as the `type` of `ChartMarker`. @default "line" */
-	type?: ChartMarkerType;
+	variant?: ChartMarkerVariant;
 	/** Valor de la burbuja; por defecto, el del punto (o el total de la barra) con `format`. */
 	value?: ReactNode;
 	/** Segunda línea de la burbuja; por defecto, la etiqueta del eje. */
@@ -111,7 +111,7 @@ export function MarkerOverlay({
 	value: ReactNode;
 	label?: ReactNode;
 }) {
-	const type = at.type ?? "line";
+	const type = at.variant ?? "line";
 	// Near the top it would go out over what is above the chart: it goes under the point
 	const under = y < (type === "minimal" ? 48 : 68);
 	return (

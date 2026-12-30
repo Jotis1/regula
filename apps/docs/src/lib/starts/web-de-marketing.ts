@@ -1,23 +1,38 @@
 // Puntos de partida del ejemplo interactivo del grupo «web-de-marketing» del catálogo (design D3).
+import type { FooterVariant } from "@jotis-me/react";
 import type { Rule, Start } from "../playground";
 
 /** `disable` only counts in some of the types: in the rest, its control is off and says why. */
 const only =
 	(all: string[]) =>
 	(types: string[], disable: string[], reason: string): Rule => ({
-		when: { type: all.filter((t) => !types.includes(t)) },
+		when: { variant: all.filter((t) => !types.includes(t)) },
 		disable,
 		reason,
 	});
 
-const large = (...numbers: string[]) => numbers.map((n) => `large-${n}`);
-const inFooter = only([
-	...large("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16"),
-	"small-01",
-	"small-02",
-	"small-03",
-	"small-04",
-]);
+const FOOTERS: FooterVariant[] = [
+	"columns",
+	"columns-social",
+	"columns-app",
+	"columns-newsletter",
+	"columns-tagline",
+	"newsletter-top",
+	"links-app",
+	"links-newsletter",
+	"cta-band",
+	"cta-split",
+	"cta-centered",
+	"cta-centered-columns",
+	"cta-centered-links",
+	"centered",
+	"centered-newsletter",
+	"compact-links",
+	"compact",
+	"compact-social",
+	"compact-app",
+];
+const inFooter = only(FOOTERS);
 const inPricing = only([
 	"icon",
 	"call-out",
@@ -32,15 +47,20 @@ const inPricing = only([
 ]);
 const PHOTO_TYPES = ["image-top", "image-left", "image-glass-floating", "image-glass-full-width"];
 const inTeam = only(["simple-left", "simple-left-top", "simple-center", ...PHOTO_TYPES]);
-const inPost = only(["01", "02", "03", "04"].flatMap((n) => [`simple-${n}`, `card-${n}`]));
-const inJob = only(["simple", "card-01", "card-02"]);
+/** The same for `BlogPostCard`, which goes by its `meta`. */
+const inPost = (meta: string, disable: string[], reason: string): Rule => ({
+	when: { meta: ["category", "read-time", "tags", "overlay"].filter((m) => m !== meta) },
+	disable,
+	reason,
+});
+const inJob = only(["simple", "card-link", "card-details"]);
 
 export const webDeMarketing: Record<string, Start> = {
 	Footer: {
 		wide: 1280,
 		tall: true,
 		props: {
-			type: "large-04",
+			variant: "columns-newsletter",
 			brand: "Icono de la app",
 			description: "Las reglas de la suite jotis.me, con su código al lado.",
 			columns: "Tres columnas",
@@ -53,50 +73,116 @@ export const webDeMarketing: Record<string, Start> = {
 		},
 		rules: [
 			inFooter(
-				large("02", "04", "06", "07", "08", "10", "11", "12", "14"),
+				[
+					"columns-social",
+					"columns-newsletter",
+					"cta-band",
+					"links-app",
+					"links-newsletter",
+					"cta-split",
+					"cta-centered-links",
+					"columns-tagline",
+				],
 				["description"],
 				"Este tipo no lleva texto junto a la marca.",
 			),
 			inFooter(
-				large("02", "04", "05", "06", "07", "08", "10", "11", "12", "14"),
+				[
+					"columns-social",
+					"columns-newsletter",
+					"newsletter-top",
+					"cta-band",
+					"links-app",
+					"links-newsletter",
+					"cta-split",
+					"cta-centered-links",
+					"columns-tagline",
+				],
 				["extra"],
 				"Este tipo no tiene sitio para un añadido.",
 			),
 			inFooter(
-				large("01", "02", "03", "04", "05", "06", "09", "10", "12", "14"),
+				[
+					"columns",
+					"columns-social",
+					"columns-app",
+					"columns-newsletter",
+					"newsletter-top",
+					"cta-band",
+					"cta-centered-columns",
+					"cta-split",
+					"columns-tagline",
+				],
 				["columns"],
 				"Este tipo no lleva columnas.",
 			),
 			inFooter(
-				[...large("07", "08", "11", "15", "16"), "small-01"],
+				[
+					"links-app",
+					"links-newsletter",
+					"cta-centered-links",
+					"centered",
+					"centered-newsletter",
+					"compact-links",
+				],
 				["links"],
 				"Este tipo no lleva los enlaces en fila.",
 			),
 			inFooter(
-				large("05", "06", "09", "10", "11", "12", "13", "14"),
+				[
+					"newsletter-top",
+					"cta-band",
+					"cta-centered-columns",
+					"cta-split",
+					"cta-centered-links",
+					"cta-centered",
+					"columns-tagline",
+				],
 				["cta"],
 				"Este tipo no lleva llamada.",
 			),
 			inFooter(
-				[...large("03", "04", "07", "08", "11", "16"), "small-04"],
+				[
+					"columns-app",
+					"columns-newsletter",
+					"links-app",
+					"links-newsletter",
+					"cta-centered-links",
+					"centered-newsletter",
+					"compact-app",
+				],
 				["aside"],
 				"Este tipo no lleva nada a un lado.",
 			),
-			inFooter(large("04", "08", "13", "15"), ["legal"], "Este tipo no lleva enlaces legales."),
 			inFooter(
-				[...large("02", "06", "07", "10", "11", "12"), "small-03"],
+				["columns-newsletter", "links-newsletter", "cta-centered", "centered"],
+				["legal"],
+				"Este tipo no lleva enlaces legales.",
+			),
+			inFooter(
+				[
+					"columns-social",
+					"cta-band",
+					"links-app",
+					"cta-split",
+					"cta-centered-links",
+					"compact-social",
+				],
 				["social"],
 				"Este tipo no lleva redes.",
 			),
 		],
 		groups: [
-			{ name: "Lo esencial", props: ["type", "theme", "brand", "description"] },
+			{ name: "Lo esencial", props: ["variant", "theme", "brand", "description"] },
 			{ name: "Contenido", props: ["columns", "links", "cta", "aside", "extra"] },
 			{ name: "Línea de abajo", props: ["copyright", "legal", "social"] },
 		],
 		shortcuts: [
-			{ label: "Con el boletín arriba", props: { type: "large-05", cta: "Con el correo" } },
-			{ label: "Con la descarga de la app", props: { type: "large-03", aside: "Descarga de la app" } },
+			{ label: "Con el boletín arriba", props: { variant: "newsletter-top", cta: "Con el correo" } },
+			{
+				label: "Con la descarga de la app",
+				props: { variant: "columns-app", aside: "Descarga de la app" },
+			},
 		],
 	},
 	BlogPostCard: {
@@ -114,20 +200,23 @@ export const webDeMarketing: Record<string, Start> = {
 			image: "Portada",
 		},
 		rules: [
-			inPost(["simple-02", "card-02"], ["readTime"], "Solo sale en los tipos 02."),
-			inPost(["simple-03", "card-03"], ["tags"], "Solo salen en los tipos 03."),
-			inPost(["simple-04", "card-04"], ["readLabel"], "Solo sale en los tipos 04."),
+			inPost("read-time", ["readTime"], "Solo sale con meta en read-time."),
+			inPost("tags", ["tags"], "Solo salen con meta en tags."),
+			inPost("overlay", ["readLabel"], "Solo sale con meta en overlay."),
 			{
-				when: { type: ["simple-03", "card-03"] },
+				when: { meta: "tags" },
 				disable: ["category"],
-				reason: "Los tipos 03 llevan ahí al autor.",
+				reason: "Con las etiquetas, ahí va el autor.",
 			},
 		],
 		groups: [
-			{ name: "Lo esencial", props: ["type", "orientation", "title", "description", "image"] },
+			{
+				name: "Lo esencial",
+				props: ["variant", "meta", "orientation", "title", "description", "image"],
+			},
 			{ name: "Contenido", props: ["category", "author", "readTime", "tags", "readLabel"] },
 		],
-		shortcuts: [{ label: "Entrada destacada", props: { type: "card-01", orientation: "horizontal" } }],
+		shortcuts: [{ label: "Entrada destacada", props: { variant: "card", orientation: "horizontal" } }],
 	},
 	SubscribeCard: {
 		tall: true,
@@ -164,7 +253,7 @@ export const webDeMarketing: Record<string, Start> = {
 			inPricing(["call-out"], ["callout"], "Solo sale en el tipo call-out."),
 		],
 		groups: [
-			{ name: "Lo esencial", props: ["type", "name", "price", "period", "description", "actions"] },
+			{ name: "Lo esencial", props: ["variant", "name", "price", "period", "description", "actions"] },
 			{ name: "Lo que incluye", props: ["features", "featuresTitle", "featuresDescription"] },
 			{ name: "Para destacarlo", props: ["icon", "badge", "banner", "callout"] },
 		],
@@ -172,7 +261,7 @@ export const webDeMarketing: Record<string, Start> = {
 			{
 				label: "Plan gratis",
 				props: {
-					type: "primary-simple",
+					variant: "primary-simple",
 					name: "Gratis",
 					price: "0 €",
 					description: "Para probarlo sin prisa.",
@@ -185,7 +274,7 @@ export const webDeMarketing: Record<string, Start> = {
 			{
 				label: "Plan para empresas",
 				props: {
-					type: "dual-check-items",
+					variant: "dual-check-items",
 					name: "Empresa",
 					price: "A medida",
 					period: "",
@@ -213,12 +302,19 @@ export const webDeMarketing: Record<string, Start> = {
 			viewLabel: "Ver la oferta",
 		},
 		rules: [
-			inJob(["card-01"], ["category", "viewLabel"], "Solo sale en card-01."),
-			inJob(["card-02"], ["flag", "salary"], "Solo sale en card-02."),
-			inJob(["simple", "card-01"], ["departmentColor"], "En card-02 la etiqueta va siempre en gris."),
+			inJob(["card-link"], ["category", "viewLabel"], "Solo sale en card-link."),
+			inJob(["card-details"], ["flag", "salary"], "Solo sale en card-details."),
+			inJob(
+				["simple", "card-link"],
+				["departmentColor"],
+				"En card-details la etiqueta va siempre en gris.",
+			),
 		],
 		groups: [
-			{ name: "Lo esencial", props: ["type", "title", "description", "department", "departmentColor"] },
+			{
+				name: "Lo esencial",
+				props: ["variant", "title", "description", "department", "departmentColor"],
+			},
 			{
 				name: "Condiciones",
 				props: ["location", "flag", "employment", "salary", "category", "viewLabel"],
@@ -240,7 +336,7 @@ export const webDeMarketing: Record<string, Start> = {
 		},
 		rules: [
 			inTeam(PHOTO_TYPES, ["image"], "Solo sale en los tipos image. Aquí, la foto va en avatar."),
-			{ when: { type: PHOTO_TYPES }, disable: ["avatar"], reason: "Estos tipos usan image." },
+			{ when: { variant: PHOTO_TYPES }, disable: ["avatar"], reason: "Estos tipos usan image." },
 			inTeam(
 				["image-glass-floating", "image-glass-full-width"],
 				["href"],
@@ -248,7 +344,7 @@ export const webDeMarketing: Record<string, Start> = {
 			),
 		],
 		groups: [
-			{ name: "Lo esencial", props: ["type", "role", "bio"] },
+			{ name: "Lo esencial", props: ["variant", "role", "bio"] },
 			{ name: "Foto y enlaces", props: ["avatar", "image", "socials", "href"] },
 		],
 	},
@@ -265,13 +361,13 @@ export const webDeMarketing: Record<string, Start> = {
 		},
 		tweaks: { rating: { kind: "number", min: 0, max: 5, step: 0.5 } },
 		groups: [
-			{ name: "Lo esencial", props: ["quote", "name", "role", "company", "type", "size"] },
+			{ name: "Lo esencial", props: ["quote", "name", "role", "company", "variant", "size"] },
 			{ name: "Foto, estrellas y flechas", props: ["image", "rating", "onPrevious", "onNext"] },
 		],
 		shortcuts: [
 			{
 				label: "En un carrusel propio",
-				props: { type: "full-width", onPrevious: "Con flechas", onNext: "Con flechas" },
+				props: { variant: "full-width", onPrevious: "Con flechas", onNext: "Con flechas" },
 			},
 		],
 	},

@@ -56,7 +56,7 @@ function Panel({ mobile }: { mobile?: boolean }) {
 				)}
 			</div>
 			<LineChart
-				labels={MESES}
+				categories={MESES}
 				series={[{ name: "Gastos", data: GASTOS }]}
 				format={{ style: "currency", currency: "EUR" }}
 				interactive={false}
@@ -138,7 +138,7 @@ export function BackgroundOverlayExample() {
 					<p className="absolute top-4 left-4 m-0 font-display text-display-sm font-semibold text-white">
 						Regula
 					</p>
-					<BackgroundOverlay type={type} blur={blur} />
+					<BackgroundOverlay variant={type} blur={blur} />
 					<p className="absolute bottom-3 left-4 m-0 text-sm font-medium text-white">{label}</p>
 				</div>
 			))}

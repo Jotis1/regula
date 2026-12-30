@@ -150,10 +150,10 @@ export function CompareSlider({
 			</span>
 
 			<div className="pointer-events-none absolute inset-x-3 bottom-3 z-[6] flex items-end justify-between">
-				<Badge type="modern" color="gray" size="md">
+				<Badge variant="modern" color="gray" size="md">
 					{beforeLabel}
 				</Badge>
-				<Badge type="modern" color="gray" size="md">
+				<Badge variant="modern" color="gray" size="md">
 					{afterLabel}
 				</Badge>
 			</div>

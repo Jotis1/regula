@@ -2,27 +2,26 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { Link } from "../internal/link.js";
 
-export type FooterType =
-	| "large-01"
-	| "large-02"
-	| "large-03"
-	| "large-04"
-	| "large-05"
-	| "large-06"
-	| "large-07"
-	| "large-08"
-	| "large-09"
-	| "large-10"
-	| "large-11"
-	| "large-12"
-	| "large-13"
-	| "large-14"
-	| "large-15"
-	| "large-16"
-	| "small-01"
-	| "small-02"
-	| "small-03"
-	| "small-04";
+export type FooterVariant =
+	| "columns"
+	| "columns-social"
+	| "columns-app"
+	| "columns-newsletter"
+	| "columns-tagline"
+	| "newsletter-top"
+	| "links-app"
+	| "links-newsletter"
+	| "cta-band"
+	| "cta-split"
+	| "cta-centered"
+	| "cta-centered-columns"
+	| "cta-centered-links"
+	| "centered"
+	| "centered-newsletter"
+	| "compact-links"
+	| "compact"
+	| "compact-social"
+	| "compact-app";
 
 /** A link of the footer. */
 export type FooterLink = {
@@ -55,29 +54,51 @@ export interface FooterColumn {
 }
 
 export interface FooterProps {
-	/** Los tipos del Figma: dieciséis grandes y cuatro pequeños. @default "large-01" */
-	type?: FooterType;
+	/**
+	 * What the footer carries, and where.
+	 * - `columns`: Columns of links, with the brand and the copyright below. The safe choice.
+	 * - `columns-social`: The brand beside the columns, and the social links in a band below.
+	 * - `columns-app`: Columns of links and, beside them, the download of the app.
+	 * - `columns-newsletter`: The brand, the columns and a newsletter form, side by side.
+	 * - `columns-tagline`: The brand beside the columns, and a closing line (`cta`, without its actions) below.
+	 * - `newsletter-top`: A newsletter form over the columns.
+	 * - `links-app`: A few links in a row under the brand, and the download of the app beside them.
+	 * - `links-newsletter`: A few links in a row under the brand, and a newsletter form beside them.
+	 * - `cta-band`: A call to action in a band of colour, over the columns.
+	 * - `cta-split`: A call to action with its buttons at the other side, over the columns.
+	 * - `cta-centered`: A centred call to action with the brand, and no links but the legal ones.
+	 * - `cta-centered-columns`: A centred call to action over the columns.
+	 * - `cta-centered-links`: A centred call to action over the brand, a few links in a row and `aside`.
+	 * - `centered`: The brand and a few links, centred.
+	 * - `centered-newsletter`: The brand and a few links, centred, and a newsletter form below.
+	 * - `compact-links`: One line: the brand, a few links and the copyright.
+	 * - `compact`: One line: the brand and the copyright.
+	 * - `compact-social`: One line: the social links, the brand and the copyright.
+	 * - `compact-app`: The brand with `aside` at the other side, and the copyright below.
+	 * @default "columns"
+	 */
+	variant?: FooterVariant;
 	/** `default` sobre `bg-primary` - `brand` sobre `bg-brand-section`. @default "default" */
 	theme?: "default" | "brand";
 	/** La marca (normalmente un enlace a la portada). */
 	brand?: ReactNode;
-	/** Una o dos líneas bajo la marca, en los tipos con ella al lado: `large-02`, `04`, `06`, `07`, `08`, `10`, `11`, `12` y `14`. */
+	/** Una o dos líneas bajo la marca, en los tipos con ella al lado: `columns-social`, `columns-newsletter`, `links-app`, `links-newsletter`, `cta-split`, `cta-centered-links`, `cta-band`, `columns-tagline`. */
 	description?: ReactNode;
-	/** Bajo la descripción: una valoración, los avatares de clientes… En los tipos con la marca al lado y en `large-05`. */
+	/** Bajo la descripción: una valoración, los avatares de clientes… En los tipos con la marca al lado y en `newsletter-top`. */
 	extra?: ReactNode;
-	/** Columnas de enlaces con su título, en `large-01` a `06`, `09`, `10`, `12` y `14`. */
+	/** Columnas de enlaces con su título, en `columns`, `columns-social`, `columns-app`, `columns-newsletter`, `newsletter-top`, `cta-centered-columns`, `cta-split`, `cta-band`, `columns-tagline`. */
 	columns?: FooterColumn[];
-	/** Enlaces en una fila, en `large-07`, `08`, `11`, `15`, `16` y `small-01`. */
+	/** Enlaces en una fila, en `links-app`, `links-newsletter`, `cta-centered-links`, `centered`, `centered-newsletter`, `compact-links`. */
 	links?: FooterLink[];
-	/** Llamada de arriba (o del pie en `large-14`, sin acciones): título, texto y acciones. En `large-05`, `06` y `09` a `14`. */
+	/** Llamada de arriba (o del pie en `columns-tagline`, sin acciones): título, texto y acciones. En `newsletter-top`, `cta-centered-columns`, `cta-split`, `cta-centered-links`, `cta-band`, `cta-centered`, `columns-tagline`. */
 	cta?: { title: ReactNode; description?: ReactNode; actions?: ReactNode };
-	/** A la derecha: «Descarga la app» con sus insignias, un formulario… En `large-03`, `04`, `07`, `08`, `11`, `16` y `small-04`. */
+	/** A la derecha: «Descarga la app» con sus insignias, un formulario… En `columns-app`, `columns-newsletter`, `links-app`, `links-newsletter`, `cta-centered-links`, `centered-newsletter`, `compact-app`. */
 	aside?: ReactNode;
 	/** «© 2027 Regula. Todos los derechos reservados.» */
 	copyright?: ReactNode;
-	/** Enlaces legales del pie (Términos, Privacidad, Cookies), en `large-04`, `08`, `13` y `15`. */
+	/** Enlaces legales del pie (Términos, Privacidad, Cookies), en `columns-newsletter`, `links-newsletter`, `cta-centered`, `centered`. */
 	legal?: FooterLink[];
-	/** Iconos de redes, como enlaces con nombre, en `large-02`, `06`, `07`, `10`, `11`, `12` y `small-03`. */
+	/** Iconos de redes, como enlaces con nombre, en `columns-social`, `links-app`, `cta-split`, `cta-centered-links`, `cta-band`, `compact-social`. */
 	social?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -115,7 +136,7 @@ const TONE = {
 } as const;
 type Tone = (typeof TONE)[keyof typeof TONE];
 
-// Qué lleva cada tipo, del Figma
+// What each variant carries, with its name in the Figma
 interface Layout {
 	/** Arriba: la llamada centrada, a los lados, o en una banda con fondo. */
 	cta?: "center" | "split" | "band" | "newsletter";
@@ -134,23 +155,28 @@ interface Layout {
 	/** El pie va en una banda con fondo. */
 	bottomBand?: boolean;
 }
-const LAYOUT: Record<Exclude<FooterType, `small-${string}`>, Layout> = {
-	"large-01": { columns: true, bottom: "brand" },
-	"large-02": { brandBlock: "side", columns: true, bottom: "social", bottomBand: true },
-	"large-03": { columns: true, aside: true, strong: true, bottom: "brand" },
-	"large-04": { brandBlock: "side", columns: true, aside: true, strong: true, bottom: "legal" },
-	"large-05": { cta: "newsletter", columns: true, bottom: "brand" },
-	"large-06": { cta: "band", brandBlock: "side", columns: true, bottom: "social" },
-	"large-07": { brandBlock: "side", rowLinks: true, aside: true, bottom: "social" },
-	"large-08": { brandBlock: "side", rowLinks: true, aside: true, bottom: "legal" },
-	"large-09": { cta: "center", columns: true, bottom: "brand" },
-	"large-10": { cta: "split", brandBlock: "side", columns: true, bottom: "social" },
-	"large-11": { cta: "center", brandBlock: "side", rowLinks: true, aside: true, bottom: "social" },
-	"large-12": { cta: "band", brandBlock: "side", columns: true, bottom: "social" },
-	"large-13": { cta: "center", brandBlock: "center", bottom: "legal" },
-	"large-14": { brandBlock: "side", columns: true, bottom: "tagline" },
-	"large-15": { brandBlock: "center", rowLinks: true, bottom: "legal" },
-	"large-16": { brandBlock: "center", rowLinks: true, bottom: "form" },
+const LAYOUT: Record<Exclude<FooterVariant, `compact${string}`>, Layout> = {
+	columns: { columns: true, bottom: "brand" }, // large-01
+	"columns-social": { brandBlock: "side", columns: true, bottom: "social", bottomBand: true }, // large-02
+	"columns-app": { columns: true, aside: true, strong: true, bottom: "brand" }, // large-03
+	"columns-newsletter": { brandBlock: "side", columns: true, aside: true, strong: true, bottom: "legal" }, // large-04
+	"newsletter-top": { cta: "newsletter", columns: true, bottom: "brand" }, // large-05
+	"links-app": { brandBlock: "side", rowLinks: true, aside: true, bottom: "social" }, // large-07
+	"links-newsletter": { brandBlock: "side", rowLinks: true, aside: true, bottom: "legal" }, // large-08
+	"cta-centered-columns": { cta: "center", columns: true, bottom: "brand" }, // large-09
+	"cta-split": { cta: "split", brandBlock: "side", columns: true, bottom: "social" }, // large-10
+	"cta-centered-links": {
+		cta: "center",
+		brandBlock: "side",
+		rowLinks: true,
+		aside: true,
+		bottom: "social",
+	}, // large-11
+	"cta-band": { cta: "band", brandBlock: "side", columns: true, bottom: "social" }, // large-12 and large-06
+	"cta-centered": { cta: "center", brandBlock: "center", bottom: "legal" }, // large-13
+	"columns-tagline": { brandBlock: "side", columns: true, bottom: "tagline" }, // large-14
+	centered: { brandBlock: "center", rowLinks: true, bottom: "legal" }, // large-15
+	"centered-newsletter": { brandBlock: "center", rowLinks: true, bottom: "form" }, // large-16
 };
 
 /** A link, or the button that looks like it. */
@@ -221,13 +247,13 @@ function Columns({ columns, tone, strong }: { columns: FooterColumn[]; tone: Ton
 }
 
 /**
- * Pie de una web de marketing (Figma `Footer`, `1517:334473`): los veinte tipos, con la marca, columnas o una fila de
+ * Pie de una web de marketing (Figma `Footer`, `1517:334473`): diecinueve tipos, con la marca, columnas o una fila de
  * enlaces, una llamada, un bloque a la derecha y el pie con el copyright, en los temas por defecto y de marca. En un
  * contenedor de menos de 1024 px, los bloques van uno debajo de otro, y en uno de menos de 768, las columnas van de dos
  * en dos, como el Figma en móvil.
  */
 export function Footer({
-	type = "large-01",
+	variant = "columns",
 	theme = "default",
 	brand,
 	description,
@@ -255,24 +281,24 @@ export function Footer({
 		</ul>
 	) : null;
 
-	if (type.startsWith("small-")) {
+	if (variant.startsWith("compact")) {
 		const row =
 			"flex flex-wrap items-center justify-between gap-6 @max-3xl:flex-col @max-3xl:items-start";
 		return (
 			<footer className={root}>
 				<div className={cx(WRAP, "py-12")}>
-					{type === "small-01" ? (
+					{variant === "compact-links" ? (
 						<div className={row}>
 							{brand}
 							{links.length ? <Links links={links} tone={tone} /> : null}
 							{copy}
 						</div>
-					) : type === "small-02" ? (
+					) : variant === "compact" ? (
 						<div className={row}>
 							{brand}
 							{copy}
 						</div>
-					) : type === "small-03" ? (
+					) : variant === "compact-social" ? (
 						<div className={cx(row, "@3xl:grid @3xl:grid-cols-3")}>
 							<div className="flex items-center gap-4">{social}</div>
 							<div className="@3xl:justify-self-center">{brand}</div>
@@ -292,7 +318,7 @@ export function Footer({
 		);
 	}
 
-	const L = LAYOUT[type as keyof typeof LAYOUT];
+	const L = LAYOUT[variant as keyof typeof LAYOUT];
 	const brandSide = (
 		<div className="flex max-w-80 flex-col gap-6">
 			{brand}
@@ -351,7 +377,7 @@ export function Footer({
 		top = (
 			<div className="flex flex-wrap items-start justify-between gap-8">
 				<div className="flex flex-col gap-2">
-					{ctaTitle(type === "large-12")}
+					{ctaTitle(L.cta === "band")}
 					{ctaText}
 					{extra && L.cta === "newsletter" ? <div className="mt-4">{extra}</div> : null}
 				</div>
@@ -362,7 +388,7 @@ export function Footer({
 		);
 
 	const middle =
-		// `large-13` has the brand in its call: without it, the brand goes here
+		// `cta-centered` has the brand in its call: without it, the brand goes here
 		L.brandBlock === "center" && !top ? (
 			<div className="flex flex-col items-center gap-8 text-center">
 				{brand}
@@ -443,7 +469,7 @@ export function Footer({
 			<div className={cx(WRAP, "flex flex-col gap-12 pt-12 pb-12 @3xl:pt-16")}>
 				{top && L.cta !== "band" ? top : null}
 				{top && L.cta !== "band" && middle && L.cta !== "center" ? <div className={divider} /> : null}
-				{top && L.cta === "center" && middle && type === "large-11" ? (
+				{top && L.cta === "center" && middle && variant === "cta-centered-links" ? (
 					<div className={divider} />
 				) : null}
 				{middle}

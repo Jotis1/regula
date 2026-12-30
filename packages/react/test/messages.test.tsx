@@ -61,7 +61,7 @@ it("un Modal bajo el proveedor nombra su X con el texto del proveedor; sin él, 
 it("labels manda sobre el proveedor, y lo que no trae sigue siendo del proveedor", () => {
 	render(
 		<RegulaMessages messages={{ previous: "Previous", next: "Next" }}>
-			<Pagination type="page-default" total={3} labels={{ previous: "Atrás" }} />
+			<Pagination variant="page-default" total={3} labels={{ previous: "Atrás" }} />
 		</RegulaMessages>,
 	);
 	expect(names()).toContain("Atrás");

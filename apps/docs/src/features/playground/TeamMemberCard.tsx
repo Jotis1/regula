@@ -10,7 +10,7 @@ import { SOCIAL } from "./lib/social";
 /** In a page, the cards go in columns. Only the one with the photo on the left is wide. */
 export function Component(props: TeamMemberCardProps) {
 	return (
-		<div className={`mx-auto ${props.type === "image-left" ? "max-w-160" : "max-w-80"}`}>
+		<div className={`mx-auto ${props.variant === "image-left" ? "max-w-160" : "max-w-80"}`}>
 			<TeamMemberCard {...props} />
 		</div>
 	);

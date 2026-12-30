@@ -505,7 +505,7 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 			return <CellSelect cell={value as TableCellSelect} />;
 		case "progress": {
 			const v = Math.round(Number(value));
-			return <ProgressBar value={v} label="right" aria-label={name} className="min-w-40" />;
+			return <ProgressBar value={v} valuePosition="right" aria-label={name} className="min-w-40" />;
 		}
 		case "rating": {
 			const v = Number(value);

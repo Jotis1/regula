@@ -50,8 +50,8 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 		<Input
 			size="sm"
 			aria-label="Buscar"
-			icon={SearchLg}
-			trailing={<Kbd variant="field">Ctrl K</Kbd>}
+			iconLeading={SearchLg}
+			iconTrailing={<Kbd variant="field">Ctrl K</Kbd>}
 			value={s.typed}
 			onChange={noop}
 			readOnly

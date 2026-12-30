@@ -141,7 +141,7 @@ function Advanced() {
 	const [conditions, setConditions] = useState<FilterCondition[]>([one, one]);
 	return (
 		<FilterBar
-			type="advanced"
+			variant="advanced"
 			conditions={conditions}
 			conditionFields={fields}
 			conditionOperators={operators}
@@ -154,7 +154,7 @@ describe("filters", () => {
 	it("the buttons of FilterBar with nothing to do are not there", () => {
 		const { rerender } = render(<FilterBar activeFilters={["Mesa 4"]} />);
 		expect(screen.queryAllByRole("button")).toEqual([]);
-		rerender(<FilterBar type="dropdowns-date" activeFilters={["Mesa 4"]} />);
+		rerender(<FilterBar variant="dropdowns-date" activeFilters={["Mesa 4"]} />);
 		expect(screen.queryAllByRole("button")).toEqual([]);
 		expect(screen.getByText("Mesa 4")).toBeTruthy();
 	});

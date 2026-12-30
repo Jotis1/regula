@@ -115,9 +115,9 @@ export interface InputProps
 	 */
 	size?: FieldSize;
 	/** Icono inicial, 20px en `fg-quaternary`. */
-	icon?: IconProp;
+	iconLeading?: IconProp;
 	/** Icono final, 16px. Con error se sustituye por el de alerta. */
-	trailing?: IconProp;
+	iconTrailing?: IconProp;
 	/** Texto fijo delante del valor (`https://`), en `text-tertiary` y separado por un borde. No forma parte del valor. */
 	prefix?: ReactNode;
 	/** Desplegable delante del valor, sin separador (prefijo telefónico). */
@@ -171,8 +171,8 @@ export function Input({
 	hint,
 	error,
 	size = "md",
-	icon,
-	trailing,
+	iconLeading,
+	iconTrailing,
 	prefix,
 	leadingSelect,
 	trailingSelect,
@@ -269,7 +269,7 @@ export function Input({
 			>
 				{logo}
 			</span>
-		) : dateTime && !icon ? (
+		) : dateTime && !iconLeading ? (
 			<button
 				type="button"
 				aria-label={pickerLabel}
@@ -279,8 +279,8 @@ export function Input({
 			>
 				<Calendar size={20} />
 			</button>
-		) : icon ? (
-			iconSlot(icon, 20)
+		) : iconLeading ? (
+			iconSlot(iconLeading, 20)
 		) : null;
 
 	const field = (
@@ -323,8 +323,8 @@ export function Input({
 				<span className="inline-flex text-fg-error-secondary">
 					<AlertCircle size={16} />
 				</span>
-			) : trailing && !password ? (
-				<span className="inline-flex">{iconSlot(trailing, 16)}</span>
+			) : iconTrailing && !password ? (
+				<span className="inline-flex">{iconSlot(iconTrailing, 16)}</span>
 			) : null}
 			{password ? (
 				<button

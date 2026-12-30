@@ -3,7 +3,7 @@ import { cx } from "../internal/cx.js";
 import { es } from "../messages/es.js";
 
 /** Los trece temas del Figma (`Credit card mockup`, `1291:157837`). */
-export type CreditCardTheme =
+export type CreditCardVariant =
 	| "brand-dark"
 	| "brand-light"
 	| "gray-dark"
@@ -23,7 +23,7 @@ export interface CreditCardProps {
 	 * Acabado de la tarjeta. Sus colores son fijos: es un objeto y no cambia con el tema.
 	 * @default "brand-dark"
 	 */
-	theme?: CreditCardTheme;
+	variant?: CreditCardVariant;
 	/** Texto arriba a la izquierda, en Bricolage Grotesque. @default "jotis.me" */
 	company?: ReactNode;
 	/** Titular, en mayúsculas. @default "ADMINISTRADOR" */
@@ -47,7 +47,7 @@ export interface CreditCardProps {
 
 // Colores fijos de la ficha: la tarjeta es un objeto, no parte de la interfaz.
 const THEME: Record<
-	CreditCardTheme,
+	CreditCardVariant,
 	{
 		card: string;
 		fg: string;
@@ -192,7 +192,7 @@ function Contactless({ className }: { className: string }) {
 
 /** Maqueta de tarjeta de pago (316×190, o menos ancha si no cabe) para métodos de pago, onboarding o capturas. Es una imagen con nombre. */
 export function CreditCard({
-	theme = "brand-dark",
+	variant = "brand-dark",
 	company = "jotis.me",
 	holder = "ADMINISTRADOR",
 	expiry,
@@ -202,7 +202,7 @@ export function CreditCard({
 	style,
 	...rest
 }: CreditCardProps) {
-	const t = THEME[theme];
+	const t = THEME[variant];
 	const last = String(last4).slice(-4);
 	const label =
 		rest["aria-label"] ??

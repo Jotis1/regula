@@ -25,7 +25,7 @@ it("emptying the form gives every field back its first value", async () => {
 		<>
 			<MultiSelect label="Equipo" name="m" options={["Ford", "Zaphod"]} defaultValue={["Ford"]} />
 			<MultiSelect
-				display="tags"
+				variant="tags"
 				label="Planeta"
 				name="p"
 				options={["Tierra"]}
@@ -245,7 +245,7 @@ it.each([
 	["1.234,5", 1234.5],
 ])("NumberInput: %s in euros is %d", async (text, value) => {
 	const onChange = vi.fn();
-	render(<NumberInput label="Precio" formatOptions={EUROS} onChange={onChange} />);
+	render(<NumberInput label="Precio" format={EUROS} onChange={onChange} />);
 	const field = screen.getByRole("textbox") as HTMLInputElement;
 	await userEvent.type(field, text);
 	await userEvent.tab();
@@ -256,7 +256,7 @@ it.each([
 it("NumberInput: the format keeps its decimals, and the steps go one by one", async () => {
 	inForm(
 		<>
-			<NumberInput label="Precio" name="p" formatOptions={EUROS} defaultValue={1234.5} />
+			<NumberInput label="Precio" name="p" format={EUROS} defaultValue={1234.5} />
 			<NumberInput label="Personas" name="n" defaultValue={2.4} />
 			<NumberInput label="Horas" name="h" step={0.5} />
 		</>,

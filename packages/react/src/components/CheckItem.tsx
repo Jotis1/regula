@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { CheckIcon, type CheckIconColor, type CheckIconType } from "./CheckIcon.js";
+import { CheckIcon, type CheckIconColor, type CheckIconVariant } from "./CheckIcon.js";
 
 export type CheckItemSize = "sm" | "md" | "lg";
 
@@ -8,7 +8,7 @@ export interface CheckItemProps {
 	/** El texto: lo que incluye el plan, el paso hecho. */
 	children: ReactNode;
 	/** Estilo del check (ver `CheckIcon`). @default "default" */
-	type?: CheckIconType;
+	variant?: CheckIconVariant;
 	/**
 	 * Color of the check, as in `CheckIcon`.
 	 * @default "brand"
@@ -35,7 +35,7 @@ const TEXT: Record<CheckItemSize, string> = {
 /** Una línea con su check: lo que incluye un plan, una ventaja, un paso hecho. Va en una lista. */
 export function CheckItem({
 	children,
-	type = "default",
+	variant = "default",
 	color = "brand",
 	size = "md",
 	as = "li",
@@ -46,7 +46,7 @@ export function CheckItem({
 		<Tag
 			className={cx("flex list-none items-start gap-3 font-body text-tertiary", TEXT[size], className)}
 		>
-			<CheckIcon type={type} color={color} size={size} />
+			<CheckIcon variant={variant} color={color} size={size} />
 			<span className="min-w-0 pt-px wrap-break-word">{children}</span>
 		</Tag>
 	);

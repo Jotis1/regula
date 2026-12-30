@@ -63,7 +63,7 @@ export interface StreamAlertProps {
 	/** Sustituye al icono del tipo. */
 	icon?: IconProp;
 	/** `enter` entra con fundido y 8px de subida en 250 ms, y su cifra cuenta desde cero; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
-	state?: StreamMotion;
+	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -84,7 +84,7 @@ export function StreamAlert({
 	label,
 	labels,
 	icon,
-	state,
+	motion,
 	className,
 }: StreamAlertProps) {
 	const type = streamType(given);
@@ -94,7 +94,7 @@ export function StreamAlert({
 	const data = { amount, currency, months: finite(months), tier, reward };
 	const shown = size ?? streamSize(type, data, message);
 	const live = { role: "status", "aria-live": "polite" } as const;
-	const root = cx(STREAM_ROOT, "max-w-full", streamMotion(state));
+	const root = cx(STREAM_ROOT, "max-w-full", streamMotion(motion));
 
 	if (shown === "sm") {
 		// With no data the default text is a joke about it, not what happened: the pill has to say that
@@ -136,7 +136,7 @@ export function StreamAlert({
 			value={amount as number}
 			money={figure.money}
 			currency={currency}
-			enter={state === "enter"}
+			enter={motion === "enter"}
 		/>
 	) : null;
 

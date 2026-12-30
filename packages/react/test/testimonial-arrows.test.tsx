@@ -33,7 +33,7 @@ describe("Testimonial", () => {
 		rerender(
 			<Testimonial
 				name="Lucía Ramos"
-				type="full-width"
+				variant="full-width"
 				size="sm"
 				onPrevious={() => {}}
 				onNext={onNext}
@@ -51,24 +51,24 @@ describe("Testimonial", () => {
 	});
 });
 
-describe("Carousel arrowStyle", () => {
+describe("Carousel arrowVariant", () => {
 	const slides = ["Uno", "Dos"].map((t) => <p key={t}>{t}</p>);
 
-	it("sin arrowStyle, el HTML de siempre", () => {
+	it("sin arrowVariant, el HTML de siempre", () => {
 		const a = renderToStaticMarkup(<Carousel slides={slides} aria-label="Fotos" />);
 		const b = renderToStaticMarkup(
-			<Carousel slides={slides} aria-label="Fotos" arrowStyle="button-chevron" />,
+			<Carousel slides={slides} aria-label="Fotos" arrowVariant="button-chevron" />,
 		);
 		expect(b).toBe(a);
 	});
 
 	it("button-arrow cambia el icono y arrow quita el círculo", () => {
 		const arrow = renderToStaticMarkup(
-			<Carousel slides={slides} aria-label="Fotos" arrowStyle="button-arrow" />,
+			<Carousel slides={slides} aria-label="Fotos" arrowVariant="button-arrow" />,
 		);
 		const base = renderToStaticMarkup(<Carousel slides={slides} aria-label="Fotos" />);
 		expect(arrow).not.toBe(base);
-		render(<Carousel slides={slides} aria-label="Fotos" arrowStyle="arrow" />);
+		render(<Carousel slides={slides} aria-label="Fotos" arrowVariant="arrow" />);
 		const next = screen.getByRole("button", { name: /siguiente/i });
 		expect(next.className).toContain("bg-transparent");
 		expect(next.querySelector("svg")?.getAttribute("width")).toBe("40");

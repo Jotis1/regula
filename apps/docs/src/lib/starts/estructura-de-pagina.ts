@@ -278,7 +278,7 @@ export const estructuraDePagina: Record<string, Start> = {
 					{
 						label: "Un Pager",
 						value: true,
-						code: '<Pager prev={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />',
+						code: '<Pager previous={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />',
 						imports: ["Pager"],
 					},
 				],
@@ -289,7 +289,7 @@ export const estructuraDePagina: Record<string, Start> = {
 		// The texts of the buttons of a Pagination are only seen from 576 px
 		wide: 700,
 		props: { messages: { previous: "Previous", next: "Next" } },
-		children: '<Pagination type="page-default" total={3} />',
+		children: '<Pagination variant="page-default" total={3} />',
 		tweaks: {
 			messages: {
 				kind: "content",

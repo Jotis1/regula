@@ -4,7 +4,7 @@ import { useCopy } from "../hooks/use-copy.js";
 import { cx } from "../internal/cx.js";
 import { useMessages } from "./RegulaMessages.js";
 
-export type TokenSwatchLayout = "row" | "card";
+export type TokenSwatchVariant = "row" | "card";
 
 export interface TokenSwatchProps {
 	/** El nombre del token («text-primary»). */
@@ -21,7 +21,7 @@ export interface TokenSwatchProps {
 	 * `row` va en una línea, pensada para una celda de `Table`; `card` apila nombre, muestras, utilidad y uso en una tarjeta.
 	 * @default "row"
 	 */
-	layout?: TokenSwatchLayout;
+	variant?: TokenSwatchVariant;
 	/** Avisa tras copiar la utilidad, con lo copiado y si el portapapeles lo aceptó. */
 	onCopy?: (utility: string, ok: boolean) => void;
 	/** Nombres accesibles de las dos muestras. Por defecto, «Tema claro» y «Tema oscuro». */
@@ -39,7 +39,7 @@ const EDGE = {
 	dark: "#3f3f46",
 } as const;
 
-const SIZE: Record<TokenSwatchLayout, string> = { row: "size-5", card: "size-6" };
+const SIZE: Record<TokenSwatchVariant, string> = { row: "size-5", card: "size-6" };
 
 /**
  * Un token de color con sus dos valores a la vez, cada uno con su muestra y su hexadecimal, y su utilidad lista para
@@ -52,7 +52,7 @@ export function TokenSwatch({
 	dark,
 	usage,
 	utility,
-	layout = "row",
+	variant = "row",
 	onCopy,
 	labels,
 	className,
@@ -60,13 +60,13 @@ export function TokenSwatch({
 	const m = useMessages();
 	const copy = useCopy();
 	const t = { light: m.themeLight, dark: m.themeDark, ...labels };
-	const card = layout === "card";
+	const card = variant === "card";
 
 	const swatch = (theme: "light" | "dark", value: string, label: string) => (
 		<span className="inline-flex items-center gap-2" data-theme-swatch={theme}>
 			<span
 				aria-hidden="true"
-				className={cx("shrink-0 rounded-md", SIZE[layout])}
+				className={cx("shrink-0 rounded-md", SIZE[variant])}
 				style={{ backgroundColor: value, boxShadow: `inset 0 0 0 1px ${EDGE[theme]}` }}
 			/>
 			<span className="font-mono text-xs text-tertiary">
@@ -78,7 +78,7 @@ export function TokenSwatch({
 
 	return (
 		<div
-			data-layout={layout}
+			data-layout={variant}
 			className={cx(
 				card
 					? "flex flex-col items-start gap-3 rounded-xl border border-secondary bg-primary p-4"

@@ -17,7 +17,7 @@ import { useMessages } from "./RegulaMessages.js";
 // The package does not depend on the types of Node: the bundler of the app replaces `process.env.NODE_ENV`
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 
-export type HeaderNavType = "simple" | "dual-tier" | "tabs" | "centered" | "underline";
+export type HeaderNavVariant = "simple" | "dual-tier" | "tabs" | "centered" | "underline";
 
 export type HeaderNavMenu = "dropdown" | "full-width";
 
@@ -107,7 +107,7 @@ export interface HeaderNavProps {
 	 * sección actual subrayada en vez de resaltada, como la cabecera de una web de documentación).
 	 * @default "simple"
 	 */
-	type?: HeaderNavType;
+	variant?: HeaderNavVariant;
 	/** La marca, a la izquierda: un `AppIcon` con el nombre, por ejemplo. */
 	brand: ReactNode;
 	/** Las secciones. Con `children`, tienen subsecciones. */
@@ -434,7 +434,7 @@ function rowOf(item: HeaderNavItem, goTo: (name: string) => string, level = 1): 
  * `SidebarNav`.
  */
 export function HeaderNav({
-	type = "simple",
+	variant = "simple",
 	brand,
 	items,
 	search,
@@ -465,10 +465,10 @@ export function HeaderNav({
 		openMenu: labels?.openMenu ?? m.openMenu,
 		closeMenu: labels?.closeMenu ?? m.closeMenu,
 	};
-	const centered = type === "centered";
+	const centered = variant === "centered";
 	const sub = items.find((item) => item.current && item.children?.length)?.children;
-	const second = type !== "simple" && type !== "underline" && sub ? sub : undefined;
-	const underline = type === "underline";
+	const second = variant !== "simple" && variant !== "underline" && sub ? sub : undefined;
+	const underline = variant === "underline";
 	const footer = mobile?.footer ?? account;
 	const menuActions = mobileActions === "menu" ? actions : undefined;
 	const atBottom = mobile?.footerItems?.length || menuActions || footer;
@@ -486,7 +486,7 @@ export function HeaderNav({
 		<>
 			{/* Escritorio */}
 			<div className="@max-5xl:hidden">
-				<div className={cx(type !== "tabs" && second && BORDER)}>
+				<div className={cx(variant !== "tabs" && second && BORDER)}>
 					<div
 						className={cx(
 							wrap,
@@ -512,7 +512,7 @@ export function HeaderNav({
 							className={cx(
 								wrap,
 								"flex items-center gap-8",
-								type === "tabs" ? "h-11" : "h-16",
+								variant === "tabs" ? "h-11" : "h-16",
 								centered && "justify-center",
 							)}
 						>
@@ -521,13 +521,13 @@ export function HeaderNav({
 								label={l.subnav}
 								place={place}
 								linkClass={cx(
-									type === "tabs" ? TAB : PILL,
-									type === "tabs" ? "text-md" : "text-sm",
+									variant === "tabs" ? TAB : PILL,
+									variant === "tabs" ? "text-md" : "text-sm",
 								)}
-								gap={type === "tabs" ? "gap-3" : undefined}
-								className={type === "dual-tier" ? "flex-1" : ""}
+								gap={variant === "tabs" ? "gap-3" : undefined}
+								className={variant === "dual-tier" ? "flex-1" : ""}
 							/>
-							{type === "dual-tier" && search ? (
+							{variant === "dual-tier" && search ? (
 								<div className="w-[320px] flex-none">{search}</div>
 							) : null}
 						</div>

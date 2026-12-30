@@ -29,7 +29,7 @@ import {
 	Slider,
 	Spotlight,
 	Tabs,
-	type TabsType,
+	type TabsVariant,
 	ToastProvider,
 	Toggle,
 	Tooltip,
@@ -41,7 +41,7 @@ import { type ReactNode, useState } from "react";
 
 const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 const TWO = ["sm", "md"] as const;
-const TYPES: TabsType[] = ["underline", "button-brand", "button-gray", "button-border", "button-minimal"];
+const TYPES: TabsVariant[] = ["underline", "button-brand", "button-gray", "button-border", "button-minimal"];
 const TABS = [
 	{ id: "a", label: "Lista" },
 	{ id: "b", label: "Tablero compartido", count: 3 },
@@ -108,7 +108,7 @@ function Steps() {
 			/>
 			{(["icons-centered", "icons-text", "text-line", "minimal-connected"] as const).map((type) => (
 				<div key={type} data-steps={type} className="w-full">
-					<ProgressSteps type={type} steps={STEPS} current={step} onChange={setStep} />
+					<ProgressSteps variant={type} steps={STEPS} current={step} onChange={setStep} />
 				</div>
 			))}
 			<Button onClick={() => setSpot(!spot)}>Señalar</Button>
@@ -131,7 +131,7 @@ function Steps() {
 					</Highlight>
 				</p>
 			</div>
-			<Slider aria-label="Volumen" defaultValue={10} label="top-floating" />
+			<Slider aria-label="Volumen" defaultValue={10} valuePosition="top-floating" />
 			<Slider aria-label="Precio" range defaultValue={[10, 20]} />
 			<div data-tree="classic" className="w-80">
 				<TreeView aria-label="Archivos" items={FILES} defaultOpen={["ui"]} />
@@ -139,7 +139,7 @@ function Steps() {
 			</div>
 			<div data-tree="advanced" className="w-80">
 				<TreeView
-					type="advanced"
+					variant="advanced"
 					aria-label="Marcados"
 					items={FILES}
 					defaultOpen={["ui"]}
@@ -224,7 +224,13 @@ function Data() {
 				Cambiar datos
 			</Button>
 			{(["right", "bottom", "top-floating", "bottom-floating"] as const).map((label) => (
-				<ProgressBar key={label} value={v} label={label} aria-label={label} className="w-80" />
+				<ProgressBar
+					key={label}
+					value={v}
+					valuePosition={label}
+					aria-label={label}
+					className="w-80"
+				/>
 			))}
 			<div className="flex flex-wrap gap-4">
 				{(["xxs", "xs", "sm", "md", "lg"] as const).map((size) => (
@@ -337,7 +343,7 @@ export function MotionTest() {
 								key={type + size}
 								aria-label={`${type} ${size}`}
 								items={TABS}
-								type={type}
+								variant={type}
 								size={size}
 							/>
 						)),
@@ -347,11 +353,17 @@ export function MotionTest() {
 							key={type}
 							aria-label={`vertical ${type}`}
 							items={TABS}
-							type={type}
+							variant={type}
 							orientation="vertical"
 						/>
 					))}
-					<Tabs aria-label="ancho" items={TABS} type="button-border" fullWidth className="w-full" />
+					<Tabs
+						aria-label="ancho"
+						items={TABS}
+						variant="button-border"
+						fullWidth
+						className="w-full"
+					/>
 					{TWO.map((size) => (
 						<ButtonGroup
 							key={size}
@@ -377,7 +389,7 @@ export function MotionTest() {
 						<RadioGroup
 							key={`k${size}`}
 							size={size}
-							appearance="card"
+							variant="card"
 							indicator="checkbox"
 							aria-label={`tarjetas ${size}`}
 							options={OPTIONS}

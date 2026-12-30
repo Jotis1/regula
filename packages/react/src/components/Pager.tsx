@@ -21,7 +21,7 @@ export interface PagerLabels {
 
 export interface PagerProps {
 	/** La página anterior. */
-	prev?: PagerLink;
+	previous?: PagerLink;
 	/** La página siguiente. */
 	next?: PagerLink;
 	/** Textos que trae el componente, para sustituirlos. */
@@ -43,21 +43,21 @@ const DIRECTION = "flex items-center gap-1.5 text-xs text-tertiary";
  * Anterior y siguiente al final de una página: una tarjeta por dirección, con la flecha hacia donde lleva y el nombre de
  * la página. Sin ninguna de las dos no pinta nada. Pásale `className` para separarlo del contenido.
  */
-export function Pager({ prev, next, labels, className, ...rest }: PagerProps) {
-	if (!prev && !next) return null;
+export function Pager({ previous, next, labels, className, ...rest }: PagerProps) {
+	if (!previous && !next) return null;
 	const t = { previous: es.previous, next: es.next, ...labels };
 	return (
 		<nav
 			aria-label={rest["aria-label"] ?? es.prevNext}
 			className={cx("flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-4", className)}
 		>
-			{prev ? (
-				<Link href={prev.href} rel="prev" className={LINK}>
+			{previous ? (
+				<Link href={previous.href} rel="prev" className={LINK}>
 					<span className={DIRECTION}>
 						<ArrowLeft size={16} className="text-fg-quaternary" />
 						{t.previous}
 					</span>
-					<span className="text-md font-semibold wrap-anywhere">{prev.label}</span>
+					<span className="text-md font-semibold wrap-anywhere">{previous.label}</span>
 				</Link>
 			) : null}
 			{next ? (

@@ -88,7 +88,7 @@ describe("ChartMarker", () => {
 		render(
 			<>
 				<ChartMarker value="1.218" label="10 ene 2027" />
-				<ChartMarker value="980" label="11 ene 2027" type="minimal" />
+				<ChartMarker value="980" label="11 ene 2027" variant="minimal" />
 			</>,
 		);
 		expect(screen.getByText("1.218")).toBeTruthy();
@@ -101,15 +101,15 @@ describe("ChartMarker", () => {
 		const { container } = render(
 			<>
 				<LineChart
-					labels={labels}
+					categories={labels}
 					series={[{ name: "Ventas", data: [10, 40, 20] }]}
 					marker={{ index: 1 }}
 					format={(v) => `${v} €`}
 				/>
 				<BarChart
-					labels={labels}
+					categories={labels}
 					series={[{ data: [5, 8, 3] }, { data: [1, 2, 3] }]}
-					marker={{ index: 0, type: "dash" }}
+					marker={{ index: 0, variant: "dash" }}
 				/>
 			</>,
 		);

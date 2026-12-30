@@ -89,7 +89,7 @@ export const formularios: Record<string, Start> = {
 					label: "Dirección de envío",
 					hint: "",
 					children: "Dirección",
-					appearance: "card",
+					variant: "card",
 				},
 			},
 		],
@@ -138,7 +138,7 @@ export const formularios: Record<string, Start> = {
 		tweaks: {
 			placeholder: { kind: "text" },
 			disabled: { kind: "toggle" },
-			trailing: { kind: "icon" },
+			iconTrailing: { kind: "icon" },
 			pickerLabel: { kind: "hidden" },
 			leadingSelect: {
 				kind: "content",
@@ -202,7 +202,7 @@ export const formularios: Record<string, Start> = {
 			incrementLabel: { kind: "hidden" },
 			placeholder: { kind: "hidden" },
 			step: { kind: "number", min: 0.5, step: 0.5 },
-			formatOptions: {
+			format: {
 				kind: "content",
 				options: [
 					{
@@ -227,7 +227,7 @@ export const formularios: Record<string, Start> = {
 					min: 0,
 					max: 1000,
 					step: 50,
-					formatOptions: "Euros",
+					format: "Euros",
 				},
 			},
 		],
@@ -357,7 +357,7 @@ export const formularios: Record<string, Start> = {
 				label: "Elegir cómo pagar",
 				props: {
 					label: "Método de pago",
-					appearance: "icon-simple",
+					variant: "icon-simple",
 					options: "Métodos de pago",
 					defaultValue: "visa",
 				},
@@ -366,7 +366,7 @@ export const formularios: Record<string, Start> = {
 		// As cards: the icons, the prices and `indicator` are only seen there
 		props: {
 			label: "Plan",
-			appearance: "card",
+			variant: "card",
 			defaultValue: "mensual",
 			options: [
 				{ value: "mensual", label: "Mensual" },
@@ -375,7 +375,7 @@ export const formularios: Record<string, Start> = {
 		},
 		rules: [
 			{
-				when: { appearance: "default" },
+				when: { variant: "default" },
 				disable: ["indicator"],
 				reason: "Solo en tarjetas.",
 			},
@@ -390,13 +390,13 @@ export const formularios: Record<string, Start> = {
 		shortcuts: [
 			{
 				label: "Rango de precios",
-				props: { range: true, label: "bottom", formatValue: "Euros", "aria-label": "Precio" },
+				props: { range: true, valuePosition: "bottom", format: "Euros", "aria-label": "Precio" },
 			},
 		],
 		rules: [
 			{
-				when: { label: null },
-				disable: ["formatValue"],
+				when: { valuePosition: null },
+				disable: ["format"],
 				reason: "Hace falta label para ver el valor.",
 			},
 		],
@@ -461,7 +461,11 @@ export const formularios: Record<string, Start> = {
 			},
 		},
 		rules: [
-			{ when: { files: null }, disable: ["progressStyle"], reason: "Hace falta un archivo subiendo." },
+			{
+				when: { files: null },
+				disable: ["progressVariant"],
+				reason: "Hace falta un archivo subiendo.",
+			},
 		],
 	},
 	ColorPicker: {

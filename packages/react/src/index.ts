@@ -66,7 +66,7 @@ export {
 	type BadgeColor,
 	type BadgeProps,
 	type BadgeSize,
-	type BadgeType,
+	type BadgeVariant,
 	type StatusColor,
 } from "./components/Badge.js";
 export {
@@ -74,17 +74,22 @@ export {
 	type BadgeGroupColor,
 	type BadgeGroupProps,
 	type BadgeGroupSize,
-	type BadgeGroupType,
+	type BadgeGroupVariant,
 } from "./components/BadgeGroup.js";
 export { Banner, type BannerEmail, type BannerLabels, type BannerProps } from "./components/Banner.js";
 export { BarChart, type BarChartProps } from "./components/BarChart.js";
-export { BlogPostCard, type BlogPostCardProps, type BlogPostCardType } from "./components/BlogPostCard.js";
+export {
+	BlogPostCard,
+	type BlogPostCardMeta,
+	type BlogPostCardProps,
+	type BlogPostCardVariant,
+} from "./components/BlogPostCard.js";
 export {
 	type BreadcrumbItem,
 	Breadcrumbs,
 	type BreadcrumbsDivider,
 	type BreadcrumbsProps,
-	type BreadcrumbsType,
+	type BreadcrumbsVariant,
 } from "./components/Breadcrumbs.js";
 export { BrowserFrame, type BrowserFrameProps } from "./components/BrowserFrame.js";
 export { Button, type ButtonHierarchy, type ButtonProps, type ButtonSize } from "./components/Button.js";
@@ -107,11 +112,11 @@ export { Card, type CardProps } from "./components/Card.js";
 export { CardHeader, type CardHeaderProps } from "./components/CardHeader.js";
 export {
 	Carousel,
-	type CarouselArrowStyle,
+	type CarouselArrowVariant,
 	type CarouselLabels,
 	type CarouselProps,
 	type CarouselSize,
-	type CarouselType,
+	type CarouselVariant,
 } from "./components/Carousel.js";
 export {
 	ChannelBanner,
@@ -129,7 +134,7 @@ export {
 	ChartMarker,
 	type ChartMarkerAt,
 	type ChartMarkerProps,
-	type ChartMarkerType,
+	type ChartMarkerVariant,
 } from "./components/ChartMarker.js";
 export {
 	ChatBadge,
@@ -153,7 +158,7 @@ export {
 	type CheckIconColor,
 	type CheckIconProps,
 	type CheckIconSize,
-	type CheckIconType,
+	type CheckIconVariant,
 } from "./components/CheckIcon.js";
 export { CheckItem, type CheckItemProps, type CheckItemSize } from "./components/CheckItem.js";
 export { CloseButton, type CloseButtonProps } from "./components/CloseButton.js";
@@ -204,7 +209,7 @@ export {
 	type CopyTooltipProps,
 } from "./components/CopyTooltip.js";
 export { CopyValue, type CopyValueLabels, type CopyValueProps } from "./components/CopyValue.js";
-export { CreditCard, type CreditCardProps, type CreditCardTheme } from "./components/CreditCard.js";
+export { CreditCard, type CreditCardProps, type CreditCardVariant } from "./components/CreditCard.js";
 export { DataList, type DataListItem, type DataListProps } from "./components/DataList.js";
 export {
 	DatePicker,
@@ -258,7 +263,7 @@ export {
 	FilterBar,
 	type FilterBarLabels,
 	type FilterBarProps,
-	type FilterBarType,
+	type FilterBarVariant,
 	type FilterCondition,
 } from "./components/FilterBar.js";
 export {
@@ -274,7 +279,7 @@ export {
 	type FooterColumn,
 	type FooterLink,
 	type FooterProps,
-	type FooterType,
+	type FooterVariant,
 } from "./components/Footer.js";
 export {
 	HeaderNav,
@@ -284,7 +289,7 @@ export {
 	type HeaderNavMobile,
 	type HeaderNavPanel,
 	type HeaderNavProps,
-	type HeaderNavType,
+	type HeaderNavVariant,
 } from "./components/HeaderNav.js";
 export { HelpIcon, type HelpIconProps } from "./components/HelpIcon.js";
 export { Highlight, type HighlightProps } from "./components/Highlight.js";
@@ -333,8 +338,8 @@ export {
 export { MessageInput, type MessageInputProps, type MessageInputVariant } from "./components/MessageInput.js";
 export {
 	MetricCard,
-	type MetricCardChartStyle,
-	type MetricCardIconStyle,
+	type MetricCardChartVariant,
+	type MetricCardIconVariant,
 	type MetricCardProps,
 	type MetricCardTrend,
 } from "./components/MetricCard.js";
@@ -350,7 +355,7 @@ export {
 	type PaginationLabels,
 	type PaginationProps,
 	type PaginationShape,
-	type PaginationType,
+	type PaginationVariant,
 } from "./components/Pagination.js";
 export {
 	PaginationDots,
@@ -362,7 +367,7 @@ export {
 export { PhoneMockup, type PhoneMockupProps } from "./components/PhoneMockup.js";
 export { PieChart, type PieChartProps, type PieChartSlice } from "./components/PieChart.js";
 export { Popover, type PopoverPlacement, type PopoverProps } from "./components/Popover.js";
-export { PricingCard, type PricingCardProps, type PricingCardType } from "./components/PricingCard.js";
+export { PricingCard, type PricingCardProps, type PricingCardVariant } from "./components/PricingCard.js";
 export { ProgressBar, type ProgressBarProps } from "./components/ProgressBar.js";
 export {
 	ProgressCircle,
@@ -378,7 +383,7 @@ export {
 	type ProgressStepsOrientation,
 	type ProgressStepsProps,
 	type ProgressStepsSize,
-	type ProgressStepsType,
+	type ProgressStepsVariant,
 } from "./components/ProgressSteps.js";
 export { QRCode, type QRCodeProps } from "./components/QRCode.js";
 export { RadarChart, type RadarChartProps } from "./components/RadarChart.js";
@@ -412,7 +417,7 @@ export {
 	type SidebarNavLabels,
 	type SidebarNavProps,
 	type SidebarNavSection,
-	type SidebarNavType,
+	type SidebarNavVariant,
 	type SidebarNoticeCardProps,
 	type SidebarProgressCardProps,
 	type SidebarUpgradeCardProps,
@@ -430,7 +435,7 @@ export {
 	SocialButton,
 	type SocialButtonProps,
 	type SocialButtonSize,
-	type SocialButtonTheme,
+	type SocialButtonVariant,
 	type SocialProvider,
 } from "./components/SocialButton.js";
 export { SocialButtonGroup, type SocialButtonGroupProps } from "./components/SocialButtonGroup.js";
@@ -461,13 +466,13 @@ export {
 	type StreamPollOption,
 	type StreamPollProps,
 	type StreamPollState,
-	type StreamPollVariant,
+	type StreamPollType,
 } from "./components/StreamPoll.js";
 export {
 	StreamScene,
 	type StreamSceneFact,
 	type StreamSceneProps,
-	type StreamSceneVariant,
+	type StreamSceneType,
 } from "./components/StreamScene.js";
 export {
 	StreamStatus,
@@ -506,14 +511,14 @@ export {
 	type TabsOrientation,
 	type TabsProps,
 	type TabsSize,
-	type TabsType,
+	type TabsVariant,
 } from "./components/Tabs.js";
 export { Tag, type TagProps, type TagSize } from "./components/Tag.js";
 export { TagInput, type TagInputProps } from "./components/TagInput.js";
 export {
 	TeamMemberCard,
 	type TeamMemberCardProps,
-	type TeamMemberCardType,
+	type TeamMemberCardVariant,
 } from "./components/TeamMemberCard.js";
 export {
 	Terminal,
@@ -549,8 +554,8 @@ export { Toggle, type ToggleProps } from "./components/Toggle.js";
 export { ToggleButton, type ToggleButtonProps } from "./components/ToggleButton.js";
 export {
 	TokenSwatch,
-	type TokenSwatchLayout,
 	type TokenSwatchProps,
+	type TokenSwatchVariant,
 } from "./components/TokenSwatch.js";
 export { Tooltip, type TooltipProps } from "./components/Tooltip.js";
 export {

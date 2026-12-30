@@ -57,17 +57,17 @@ export type ContextMenuSection =
 			/** Whether several can be chosen at once, or only one. */
 			selection: "multiple";
 			/** The `value` of what is chosen. */
-			selected: string[];
+			value: string[];
 			/** Called with what is chosen after each change. */
-			onSelectionChange: (selected: string[]) => void;
+			onChange: (selected: string[]) => void;
 			/** The choices of the group. */
 			items: ContextMenuChoice[];
 	  }
 	| {
 			section: string;
 			selection: "single";
-			selected: string;
-			onSelectionChange: (selected: string) => void;
+			value: string;
+			onChange: (selected: string) => void;
 			items: ContextMenuChoice[];
 	  };
 
@@ -119,7 +119,7 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 			);
 		if (isSection(item)) {
 			const multiple = item.selection === "multiple";
-			const selected = multiple ? item.selected : [item.selected];
+			const selected = multiple ? item.value : [item.value];
 			// React Aria needs ids that no other group of the menu has
 			const prefix = `${i}:`;
 			return (
@@ -134,8 +134,8 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 							keys === "all"
 								? item.items.map((c) => c.value)
 								: [...keys].map((key) => String(key).slice(prefix.length));
-						if (item.selection === "multiple") item.onSelectionChange(next);
-						else if (next[0] !== undefined) item.onSelectionChange(next[0]);
+						if (item.selection === "multiple") item.onChange(next);
+						else if (next[0] !== undefined) item.onChange(next[0]);
 					}}
 				>
 					{item.items.map((choice) => (

@@ -166,7 +166,7 @@ export function LogoGallery({ logos }: { logos: LogoEntry[] }) {
 						<Input
 							id="logo-search"
 							aria-label="Buscar logo"
-							icon={SearchMd}
+							iconLeading={SearchMd}
 							type="search"
 							autoComplete="off"
 							placeholder={`Buscar entre ${total} logos`}

@@ -32,7 +32,7 @@ import { useWidth } from "./use-width.js";
 /** Las props que comparten `BarChart` y `LineChart`. */
 export interface XYChartBaseProps {
 	/** Etiquetas del eje horizontal, una por barra o por punto. */
-	labels: string[];
+	categories: string[];
 	/** Hasta cinco series; el resto, agrupado en «Otros». Sin `color`, la paleta de series en orden. */
 	series: ChartSeries[];
 	/**
@@ -95,7 +95,7 @@ const bar = (x: number, y: number, w: number, h: number, t: number, b: number) =
 
 export function XYChart({
 	kind,
-	labels,
+	categories,
 	series,
 	stacked = false,
 	orientation,
@@ -118,11 +118,11 @@ export function XYChart({
 	const line = kind === "line";
 	const horizontal = !line && orientation === "horizontal";
 	warnSeries(line ? "LineChart" : "BarChart", series);
-	const last = labels.length - 1;
+	const last = categories.length - 1;
 	const plotRef = useRef<HTMLDivElement>(null);
 	const { width, ready } = useWidth(plotRef, initialWidth);
 	const at = (si: number, i: number) => valueAt(series[si]?.data ?? [], i);
-	const isEmpty = !labels.some((_, i) => series.some((_s, si) => at(si, i) !== null));
+	const isEmpty = !categories.some((_, i) => series.some((_s, si) => at(si, i) !== null));
 	// Sin JavaScript no hay controles: serían botones que no responden
 	const live = interactive && ready && !isEmpty;
 
@@ -189,21 +189,21 @@ export function XYChart({
 		scale: [marks[0] ?? 0, marks[marks.length - 1] ?? 1],
 		span: [from, to],
 		grouped: [stacked ? 0 : 1],
-		data: series.flatMap((_, si) => labels.map((_l, i) => at(si, i) ?? 0)),
+		data: series.flatMap((_, si) => categories.map((_l, i) => at(si, i) ?? 0)),
 	});
 	const shown = (si: number) => tween.shown[si] ?? 1;
-	const value = (si: number, i: number) => tween.data[si * labels.length + i] ?? 0;
+	const value = (si: number, i: number) => tween.data[si * categories.length + i] ?? 0;
 	const [lo = 0, hi = 1] = tween.scale;
 	const [a = 0, b = 0] = tween.span;
 	const grouped = tween.grouped[0] ?? 0;
 
 	const markTexts = marks.map(fmt);
 	const markW = Math.max(0, ...markTexts.map(textWidth));
-	const wide = Math.max(0, ...labels.map(textWidth));
+	const wide = Math.max(0, ...categories.map(textWidth));
 	const count = b - a + 1;
 	// In horizontal, the names go in a column on the left, of 40 % at most
 	const rowH = givenHeight === undefined ? ROW : givenHeight / count;
-	const nameLines = labels.map((l) =>
+	const nameLines = categories.map((l) =>
 		horizontal ? wrapText(l, Math.floor((width * 0.4) / 7), rowH < 32 ? 1 : 2) : [l],
 	);
 	const left =
@@ -218,10 +218,11 @@ export function XYChart({
 	const column = plotW / count;
 	const split = !line && !horizontal && wide + 8 > column && column >= 40;
 	if (split)
-		for (const [i, l] of labels.entries()) nameLines[i] = wrapText(l, Math.floor((column - 4) / 6.5), 2);
+		for (const [i, l] of categories.entries())
+			nameLines[i] = wrapText(l, Math.floor((column - 4) / 6.5), 2);
 	const bottom = 28 + (axisLabels?.x ? 20 : 0) + (split && nameLines.some((l) => l[1]) ? LINE : 0);
 	const top = horizontal ? 4 : TOP;
-	const height = givenHeight ?? (horizontal ? top + ROW * Math.max(3, labels.length) + bottom : 240);
+	const height = givenHeight ?? (horizontal ? top + ROW * Math.max(3, categories.length) + bottom : 240);
 	const plotH = Math.max(1, height - top - bottom);
 	// The drawing is worked out in vertical: `xAt` goes along the labels and `yAt` along the values. The horizontal one is
 	// the same, turned: a point (x, y) is seen in (width - y, x)
@@ -232,7 +233,7 @@ export function XYChart({
 	const yAt = (v: number) => ceiling + (across * (hi - v)) / (hi - lo);
 	const zero = yAt(0);
 	// The last label moves to the left when it does not fit, and needs that space too
-	const push = Math.max(0, textWidth(labels[to] ?? "") / 2 - RIGHT - slot / 2);
+	const push = Math.max(0, textWidth(categories[to] ?? "") / 2 - RIGHT - slot / 2);
 	const every = split ? 1 : Math.max(1, Math.ceil(horizontal ? 16 / slot : (wide + 8 + push) / slot));
 	// The numbers of a horizontal scale are skipped from the zero
 	const markEvery = horizontal
@@ -363,7 +364,7 @@ export function XYChart({
 	const bars = () => {
 		const bw = Math.min(32, slot * 0.62);
 		const drawn = series.map((_, i) => i).filter((si) => shown(si) > 0.001);
-		return labels.map((_, i) => {
+		return categories.map((_, i) => {
 			if (xAt(i) < start - slot || xAt(i) > start + along + slot + RIGHT) return null;
 			const x0 = xAt(i) - bw / 2;
 			const dim = selected.length && !selected.includes(i) ? 0.3 : 1;
@@ -441,7 +442,7 @@ export function XYChart({
 		/** The positions with data, in stretches: the line stops where there is none. */
 		const stretches = (si: number) => {
 			const out: number[][] = [];
-			for (const i of labels.keys()) {
+			for (const i of categories.keys()) {
 				if (at(si, i) === null) continue;
 				const run = out[out.length - 1];
 				if (run && run[run.length - 1] === i - 1) run.push(i);
@@ -690,7 +691,7 @@ export function XYChart({
 					x={xAt(mark)}
 					top={yAt(markValue ?? 0)}
 					bottom={zero}
-					type={marker?.type ?? "line"}
+					type={marker?.variant ?? "line"}
 					color={colors[markSeries] ?? "currentColor"}
 				/>
 			) : null}
@@ -719,7 +720,7 @@ export function XYChart({
 			return (
 				<>
 					<span>
-						{m.chart.range(labels[start] ?? "", labels[end] ?? "")}:{" "}
+						{m.chart.range(categories[start] ?? "", categories[end] ?? "")}:{" "}
 						{visible.map((si, k) => {
 							const first = at(si, start);
 							const second = at(si, end);
@@ -757,8 +758,8 @@ export function XYChart({
 		const [first] = chosen;
 		if (first === undefined) return <span>{m.chart.selectHint}</span>;
 		const one = chosen.length === 1;
-		const title = one ? (labels[first] ?? "") : m.chart.selectedBars(chosen.length);
-		const previous = labels[first - 1];
+		const title = one ? (categories[first] ?? "") : m.chart.selectedBars(chosen.length);
+		const previous = categories[first - 1];
 		const away = button(m.chart.clearSelection, clear);
 		// Side by side, the series are compared: adding income and expenses says nothing
 		if (apart)
@@ -811,7 +812,7 @@ export function XYChart({
 				<ChartTip
 					key={tip.turn}
 					shown={tip.on}
-					title={labels[tip.at] ?? ""}
+					title={categories[tip.at] ?? ""}
 					rows={visible.map((si) => ({
 						color: colors[si] ?? "",
 						value: write(at(si, tipAt)),
@@ -842,7 +843,7 @@ export function XYChart({
 					width={width}
 					height={height}
 					value={fmt(markValue)}
-					label={labels[mark]}
+					label={categories[mark]}
 				/>
 			) : null}
 			{isEmpty ? <NoData>{empty ?? m.chart.noData}</NoData> : null}
@@ -920,13 +921,13 @@ export function XYChart({
 					<span className="sr-only" aria-live="polite">
 						{active === null
 							? ""
-							: `${labels[active]}: ${visible.map((si) => `${names[si]} ${write(at(si, active))}`).join(", ")}`}
+							: `${categories[active]}: ${visible.map((si) => `${names[si]} ${write(at(si, active))}`).join(", ")}`}
 					</span>
 				) : null}
 				<ChartTable
 					caption={name}
 					columns={[(horizontal ? axisLabels?.y : axisLabels?.x) ?? m.chart.axis, ...names]}
-					rows={labels.map((label, i) => ({
+					rows={categories.map((label, i) => ({
 						label,
 						values: series.map((_, si) => write(at(si, i))),
 					}))}

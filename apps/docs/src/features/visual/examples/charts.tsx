@@ -34,27 +34,27 @@ export function LineChartExample() {
 	return (
 		<div className="flex flex-col gap-8">
 			<LineChart
-				labels={MESES}
+				categories={MESES}
 				series={LINEAS}
 				format={EUR}
 				aria-label="Gastos y presupuesto, leyenda arriba"
 			/>
 			<LineChart
-				labels={MESES}
+				categories={MESES}
 				series={LINEAS}
 				format={EUR}
 				legend="right"
 				aria-label="Gastos y presupuesto, leyenda a la derecha"
 			/>
 			<LineChart
-				labels={MESES}
+				categories={MESES}
 				series={LINEAS}
 				format={EUR}
 				axisLabels={EJES}
 				aria-label="Gastos y presupuesto, con títulos de ejes"
 			/>
 			<LineChart
-				labels={MESES}
+				categories={MESES}
 				series={LINEAS}
 				format={EUR}
 				legend="right"
@@ -62,7 +62,7 @@ export function LineChartExample() {
 				aria-label="Gastos y presupuesto, leyenda y títulos"
 			/>
 			<LineChart
-				labels={MESES}
+				categories={MESES}
 				series={LINEAS}
 				format={EUR}
 				marker={{ index: 9, label: "Agosto de 2026" }}
@@ -76,27 +76,27 @@ export function BarChartExample() {
 	return (
 		<div className="flex flex-col gap-8">
 			<BarChart
-				labels={MESES}
+				categories={MESES}
 				series={BARRAS}
 				format={EUR}
 				aria-label="Gastos por tipo, leyenda arriba"
 			/>
 			<BarChart
-				labels={MESES}
+				categories={MESES}
 				series={BARRAS}
 				format={EUR}
 				legend="right"
 				aria-label="Gastos por tipo, leyenda a la derecha"
 			/>
 			<BarChart
-				labels={MESES}
+				categories={MESES}
 				series={BARRAS}
 				format={EUR}
 				axisLabels={EJES}
 				aria-label="Gastos por tipo, con títulos de ejes"
 			/>
 			<BarChart
-				labels={MESES}
+				categories={MESES}
 				series={BARRAS}
 				format={EUR}
 				legend="right"
@@ -105,7 +105,7 @@ export function BarChartExample() {
 			/>
 			<BarChart
 				orientation="horizontal"
-				labels={ZONAS}
+				categories={ZONAS}
 				series={RESERVAS}
 				aria-label="Reservas por zona, en horizontal"
 			/>
@@ -223,14 +223,14 @@ export function ChartMarkerExample() {
 		<div className="flex flex-col gap-10">
 			<div className="flex items-end gap-24 pt-16 pl-12">
 				<ChartMarker value="1.218" label="10 ene 2027" height={160} />
-				<ChartMarker value="1.218" label="10 ene 2027" type="dash" height={160} />
-				<ChartMarker value="1.218" type="minimal" height={160} />
+				<ChartMarker value="1.218" label="10 ene 2027" variant="dash" height={160} />
+				<ChartMarker value="1.218" variant="minimal" height={160} />
 			</div>
 			<BarChart
-				labels={MESES}
+				categories={MESES}
 				series={BARRAS}
 				format={EUR}
-				marker={{ index: 11, type: "dash", label: "Octubre de 2026" }}
+				marker={{ index: 11, variant: "dash", label: "Octubre de 2026" }}
 				aria-label="Gastos por categoría, con el marcador en octubre"
 			/>
 		</div>

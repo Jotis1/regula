@@ -138,7 +138,7 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 									<StreamAlert
 										key={alert.key}
 										{...EVENTS[alert.id].alert}
-										state={alert.leaving ? "exit" : "enter"}
+										motion={alert.leaving ? "exit" : "enter"}
 									/>
 								)}
 							</div>

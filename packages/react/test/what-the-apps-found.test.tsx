@@ -115,7 +115,7 @@ describe("FilterBar", () => {
 	it("names each field and clears from one button", () => {
 		render(
 			<FilterBar
-				type="dropdowns"
+				variant="dropdowns"
 				fields={[{ label: "Categorías", control: <Button>Comida</Button> }]}
 				activeFilters={["Comida"]}
 				onClear={() => {}}

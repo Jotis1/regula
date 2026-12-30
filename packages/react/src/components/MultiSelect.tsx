@@ -64,7 +64,7 @@ export interface MultiSelectProps extends FieldProps {
 	 * desmarcando la opción en la lista.
 	 * @default "summary"
 	 */
-	display?: "summary" | "tags";
+	variant?: "summary" | "tags";
 	/** Resumen de lo elegido. Por defecto, "1 elegido" o "n elegidos". */
 	summary?: (selected: Exclude<MultiSelectOption, string>[]) => ReactNode;
 	/** Apoyo tras el resumen, en `text-tertiary` (p. ej. "16 usuarios"). */
@@ -124,7 +124,7 @@ export function MultiSelect({
 	defaultValue = [],
 	onChange,
 	placeholder,
-	display = "summary",
+	variant = "summary",
 	summary: summaryProp,
 	summarySupporting,
 	size = "md",
@@ -357,10 +357,10 @@ export function MultiSelect({
 							className={cx(
 								"flex min-w-0 flex-1 gap-1.5",
 								size === "sm" ? "text-sm" : "text-md",
-								display === "tags" && "flex-wrap",
+								variant === "tags" && "flex-wrap",
 							)}
 						>
-							{chosen.length && display === "tags" ? (
+							{chosen.length && variant === "tags" ? (
 								chosen.map((o) => (
 									<Tag key={o.value} size="md" className="max-w-full">
 										<span className="truncate">{o.label}</span>

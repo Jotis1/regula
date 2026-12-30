@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { FilterBar, type FilterBarType, type FilterCondition, TreeView } from "../src/index.js";
+import { FilterBar, type FilterBarVariant, type FilterCondition, TreeView } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const TV: { html: string } = JSON.parse(
@@ -42,7 +42,7 @@ const operators = [
 ];
 
 describe("FilterBar: los ocho tipos", () => {
-	it.each<FilterBarType>([
+	it.each<FilterBarVariant>([
 		"simple",
 		"tabs-search",
 		"tabs-date",
@@ -53,7 +53,7 @@ describe("FilterBar: los ocho tipos", () => {
 	])("%s se pinta y es accesible en claro y oscuro", async (type) => {
 		await expectAccessibleInThemes(
 			<FilterBar
-				type={type}
+				variant={type}
 				segments={segments}
 				dates={<button type="button">1 ene - 7 ene</button>}
 				extra={<button type="button">Hoy</button>}
@@ -69,27 +69,27 @@ describe("FilterBar: los ocho tipos", () => {
 
 	it("tabs-search: vistas, búsqueda y Filtros; simple: búsqueda, fechas y Filtros", () => {
 		const { unmount } = render(
-			<FilterBar type="tabs-search" search segments={segments} onOpenFilters={() => {}} />,
+			<FilterBar variant="tabs-search" search segments={segments} onOpenFilters={() => {}} />,
 		);
 		expect(screen.getByRole("button", { name: "Ver todo" })).toBeTruthy();
 		expect(screen.getByRole("textbox", { name: "Buscar" })).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Filtros" })).toBeTruthy();
 		unmount();
-		render(<FilterBar type="simple" search dates={<button type="button">Fechas</button>} />);
+		render(<FilterBar variant="simple" search dates={<button type="button">Fechas</button>} />);
 		expect(screen.getByRole("textbox", { name: "Buscar" })).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Fechas" })).toBeTruthy();
 	});
 
-	it("sin type es tabs-search, con extra, y el buscador solo sale si se pide", () => {
+	it("sin variant es tabs-search, con extra, y el buscador solo sale si se pide", () => {
 		const { rerender } = render(
 			<FilterBar segments={segments} extra={<button type="button">Extra</button>} />,
 		);
 		expect(screen.getByRole("button", { name: "Extra" })).toBeTruthy();
 		for (const type of ["simple", "tabs-search", "date"] as const) {
-			rerender(<FilterBar type={type} />);
+			rerender(<FilterBar variant={type} />);
 			expect(screen.queryByRole("textbox"), type).toBeNull();
-			for (const asked of [{ search: true }, { searchValue: "" }, { onSearch: () => {} }]) {
-				rerender(<FilterBar type={type} {...asked} />);
+			for (const asked of [{ search: true }, { searchValue: "" }, { onSearchChange: () => {} }]) {
+				rerender(<FilterBar variant={type} {...asked} />);
 				expect(screen.getByRole("textbox", { name: "Buscar" }), type).toBeTruthy();
 			}
 		}
@@ -99,7 +99,7 @@ describe("FilterBar: los ocho tipos", () => {
 		const onClear = vi.fn();
 		render(
 			<FilterBar
-				type="dropdowns"
+				variant="dropdowns"
 				fields={[
 					{ label: "Estado", control: <select aria-label="Estado" /> },
 					{ label: "Categoría", control: <select aria-label="Categoría" /> },
@@ -116,7 +116,7 @@ describe("FilterBar: los ocho tipos", () => {
 		const onOpenSearch = vi.fn();
 		render(
 			<FilterBar
-				type="dropdowns-date"
+				variant="dropdowns-date"
 				dates={<button type="button">Fechas</button>}
 				onOpenSearch={onOpenSearch}
 				onOpenFilters={() => {}}
@@ -131,7 +131,7 @@ describe("FilterBar: los ocho tipos", () => {
 		const onConditionsChange = vi.fn();
 		const { rerender } = render(
 			<FilterBar
-				type="advanced"
+				variant="advanced"
 				conditions={[]}
 				conditionFields={fields}
 				conditionOperators={operators}
@@ -143,7 +143,7 @@ describe("FilterBar: los ocho tipos", () => {
 		const one: FilterCondition[] = [{ field: "estado", operator: "es", value: "" }];
 		rerender(
 			<FilterBar
-				type="advanced"
+				variant="advanced"
 				conditions={one}
 				conditionFields={fields}
 				conditionOperators={operators}
@@ -196,7 +196,7 @@ describe("TreeView: tamaño y avanzado", () => {
 		render(
 			<TreeView
 				aria-label="Equipo"
-				type="advanced"
+				variant="advanced"
 				items={tree}
 				defaultOpen={["org", "diseno"]}
 				onCheckedChange={onCheckedChange}
@@ -219,7 +219,12 @@ describe("TreeView: tamaño y avanzado", () => {
 	it("advanced: la flecha abre y cierra sin marcar", async () => {
 		const onCheckedChange = vi.fn();
 		render(
-			<TreeView aria-label="Equipo" type="advanced" items={tree} onCheckedChange={onCheckedChange} />,
+			<TreeView
+				aria-label="Equipo"
+				variant="advanced"
+				items={tree}
+				onCheckedChange={onCheckedChange}
+			/>,
 		);
 		expect(screen.queryByText("Diseño")).toBeNull();
 		const rows = screen.getAllByRole("row");
@@ -232,13 +237,18 @@ describe("TreeView: tamaño y avanzado", () => {
 	it("without onMove there is no handle; with it, the handle does not check the row", async () => {
 		const onCheckedChange = vi.fn();
 		const { rerender } = render(
-			<TreeView aria-label="Equipo" type="advanced" items={tree} onCheckedChange={onCheckedChange} />,
+			<TreeView
+				aria-label="Equipo"
+				variant="advanced"
+				items={tree}
+				onCheckedChange={onCheckedChange}
+			/>,
 		);
 		expect(screen.queryByRole("button", { name: /Mover/ })).toBeNull();
 		rerender(
 			<TreeView
 				aria-label="Equipo"
-				type="advanced"
+				variant="advanced"
 				items={tree}
 				onCheckedChange={onCheckedChange}
 				onMove={() => {}}
@@ -252,7 +262,7 @@ describe("TreeView: tamaño y avanzado", () => {
 		await expectAccessibleInThemes(
 			<TreeView
 				aria-label="Equipo"
-				type="advanced"
+				variant="advanced"
 				size="md"
 				items={tree}
 				defaultOpen={["org"]}
@@ -268,7 +278,7 @@ describe("FilterBar: the search, from the app", () => {
 		async (type) => {
 			const onSearch = vi.fn();
 			const bar = (searchValue: string) => (
-				<FilterBar type={type} searchValue={searchValue} onSearch={onSearch} />
+				<FilterBar variant={type} searchValue={searchValue} onSearchChange={onSearch} />
 			);
 			const { rerender } = render(bar("Hogar"));
 			const search = screen.getByRole<HTMLInputElement>("textbox", { name: "Buscar" });

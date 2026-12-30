@@ -46,7 +46,7 @@ export interface PaginationLabels {
 	last: string;
 }
 
-export type PaginationType =
+export type PaginationVariant =
 	"page-default" | "page-minimal" | "card-default" | "card-minimal" | "card-advanced" | "card-button-group";
 
 export type PaginationShape = "square" | "circle";
@@ -71,7 +71,7 @@ export interface PaginationProps {
 	 * botones quedan solo con el icono y los números se sustituyen por «Página N de T».
 	 * @default "page-minimal"
 	 */
-	type?: PaginationType;
+	variant?: PaginationVariant;
 	/**
 	 * Forma de los números.
 	 * @default "square"
@@ -293,7 +293,7 @@ export function Pagination({
 	page,
 	defaultPage = 1,
 	onChange,
-	type = "page-minimal",
+	variant = "page-minimal",
 	shape = "square",
 	align,
 	pageSizes,
@@ -305,7 +305,7 @@ export function Pagination({
 }: PaginationProps) {
 	const m = useMessages();
 	const [rawCurrent, setCurrent] = useControllable(page, defaultPage);
-	const sizes = pageSizes ?? (type === "card-advanced" ? [10, 25, 50, 100] : undefined);
+	const sizes = pageSizes ?? (variant === "card-advanced" ? [10, 25, 50, 100] : undefined);
 	const [size, setSize] = useControllable(pageSize, defaultPageSize ?? sizes?.[0] ?? 10, onPageSizeChange);
 	const pages = Math.max(1, total);
 	// `total` can shrink below the page we are on
@@ -327,7 +327,7 @@ export function Pagination({
 
 	let body: ReactNode;
 	let root: string;
-	if (type === "card-minimal") {
+	if (variant === "card-minimal") {
 		const side = align ?? "right";
 		const info = (
 			<div className="flex items-center gap-3">
@@ -366,7 +366,7 @@ export function Pagination({
 					{buttons}
 				</>
 			);
-	} else if (type === "card-button-group") {
+	} else if (variant === "card-button-group") {
 		root = cx(CARD, align === "left" ? "justify-start" : "justify-end");
 		body = (
 			// The border goes on top: under the buttons, the background of the current page covers it
@@ -378,7 +378,7 @@ export function Pagination({
 				</span>
 			</div>
 		);
-	} else if (type === "card-advanced") {
+	} else if (variant === "card-advanced") {
 		const center = align === "center";
 		root = cx(CARD, "flex-wrap justify-between gap-y-3");
 		const rows = sizes ? (
@@ -423,7 +423,7 @@ export function Pagination({
 				{center ? rows : null}
 			</>
 		);
-	} else if (type === "page-default") {
+	} else if (variant === "page-default") {
 		root = "pt-3 justify-between";
 		body = (
 			<>
@@ -433,7 +433,7 @@ export function Pagination({
 			</>
 		);
 	} else {
-		const card = type === "card-default";
+		const card = variant === "card-default";
 		root = cx("justify-between", card ? CARD : "pt-3");
 		body = (
 			<>

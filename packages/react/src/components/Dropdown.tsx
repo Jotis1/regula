@@ -36,14 +36,14 @@ export interface DropdownAction {
 	danger?: boolean;
 	/** Disables the action: the arrow keys skip it. */
 	disabled?: boolean;
-	/** Where the action goes: it becomes a link. `onSelect` is called too. Not used in a menu with `selectedValue`. */
+	/** Where the action goes: it becomes a link. `onSelect` is called too. Not used in a menu with `value`. */
 	href?: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
 	/** Called when the action is chosen. */
 	onSelect?: () => void;
 	/**
-	 * Identifica la opción en un menú con elección (`selectedValue`): con él se marca y se avisa en `onSelectionChange`.
+	 * Identifica la opción en un menú con elección (`value`): con él se marca y se avisa en `onChange`.
 	 * Cada opción de un menú con elección necesita el suyo.
 	 */
 	value?: string;
@@ -145,9 +145,9 @@ export interface DropdownProps {
 	 * anuncia como opción de radio de menú marcada (`menuitemradio`). Es controlado: cambia cuando cambie este valor.
 	 * Sin él, el menú es de acciones, como siempre.
 	 */
-	selectedValue?: string;
-	/** Se llama con el `value` de la opción elegida, que cierra el menú. Solo con `selectedValue`. */
-	onSelectionChange?: (value: string) => void;
+	value?: string;
+	/** Se llama con el `value` de la opción elegida, que cierra el menú. Solo con `value`. */
+	onChange?: (value: string) => void;
 	/** Nombre del menú para lectores de pantalla. Por defecto, el texto del botón. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
@@ -222,8 +222,8 @@ export function Dropdown({
 	defaultOpen = false,
 	onOpenChange,
 	items,
-	selectedValue,
-	onSelectionChange,
+	value,
+	onChange,
 	className,
 	...rest
 }: DropdownProps) {
@@ -246,8 +246,8 @@ export function Dropdown({
 	const current = accounts?.find((a) => a.value === currentAccount) ?? accounts?.[0];
 	const menuLabel =
 		rest["aria-label"] ?? (typeof label === "string" ? label : (current?.name ?? m.options));
-	// Menú de elección única: solo si hay `selectedValue`. Sin él, ni selección ni cambios en las opciones.
-	const choosing = selectedValue !== undefined;
+	// Menú de elección única: solo si hay `value`. Sin él, ni selección ni cambios en las opciones.
+	const choosing = value !== undefined;
 	const integrations = variant === "integrations";
 	const breadcrumb = variant === "account-breadcrumb";
 
@@ -426,10 +426,10 @@ export function Dropdown({
 				? {
 						selectionMode: "single" as const,
 						disallowEmptySelection: true,
-						selectedKeys: [selectedValue],
+						selectedKeys: [value],
 						onSelectionChange: (keys) => {
 							const [key] = keys === "all" ? [] : keys;
-							if (key !== undefined) onSelectionChange?.(String(key));
+							if (key !== undefined) onChange?.(String(key));
 						},
 					}
 				: {})}

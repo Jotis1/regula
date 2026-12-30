@@ -54,7 +54,7 @@ export interface BannerProps {
 	 * `floating`: con radio y sombra. `full`: pegado al borde superior, a todo el ancho y sin radio.
 	 * @default "floating"
 	 */
-	layout?: "floating" | "full";
+	variant?: "floating" | "full";
 	/** Una línea, centrada y sin icono. */
 	slim?: boolean;
 	/** Muestra la X. Un banner siempre se puede descartar salvo que el aviso bloquee algo de verdad. */
@@ -157,7 +157,7 @@ export function Banner({
 	countdown,
 	now,
 	theme = "default",
-	layout = "floating",
+	variant = "floating",
 	slim,
 	onClose,
 	closeLabel,
@@ -177,7 +177,7 @@ export function Banner({
 				// It stacks by the width it has, not by the window's
 				"@container w-full font-body",
 				brand ? "bg-brand-section_subtle" : "bg-secondary",
-				layout === "floating"
+				variant === "floating"
 					? cx(
 							"rounded-xl",
 							brand
@@ -195,7 +195,7 @@ export function Banner({
 					"relative flex items-center gap-4 @max-[720px]:flex-wrap",
 					// En poco espacio el banner se apila (el estrecho conserva su relleno y su X centrada, como en la guía)
 					!slim && "@max-[720px]:p-4",
-					layout === "full"
+					variant === "full"
 						? "mx-auto max-w-[var(--container-max-width-desktop)] px-8 py-3"
 						: "p-3",
 					// On both sides, so that the text stays in the middle

@@ -76,7 +76,7 @@ export function NavigationTest() {
 				/>
 				<Tabs
 					aria-label="Modo"
-					type="button-border"
+					variant="button-border"
 					items={TABS.map((label, i) => ({ id: String(i), label }))}
 				/>
 				<Tabs
@@ -85,7 +85,7 @@ export function NavigationTest() {
 					items={TABS.map((label, i) => ({ id: String(i), label, href: `#t${i}` }))}
 				/>
 				<ProgressSteps aria-label="Alta" steps={steps} current={1} />
-				<ProgressSteps aria-label="Alta con rayas" type="text-line" steps={steps} current={3} />
+				<ProgressSteps aria-label="Alta con rayas" variant="text-line" steps={steps} current={3} />
 				<ProgressSteps aria-label="Compra" steps={steps} current={step} onChange={setStep} />
 				{/* A parent that takes the width of what is inside */}
 				<div className="flex justify-center">
@@ -96,7 +96,7 @@ export function NavigationTest() {
 					/>
 				</div>
 				<Breadcrumbs items={[{ label: "Archivos", href: "#archivos" }, { label: LONG }]} />
-				<Pager prev={{ href: "#a", label: LONG }} next={{ href: "#b", label: LONG }} />
+				<Pager previous={{ href: "#a", label: LONG }} next={{ href: "#b", label: LONG }} />
 				<PaginationDots aria-label="Puntos" total={5} current={page} onChange={setPage} />
 				<PaginationDots
 					aria-label="Rayas"

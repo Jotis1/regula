@@ -26,8 +26,8 @@ function Controlled() {
 				{
 					section: "Opciones",
 					selection: "multiple",
-					selected,
-					onSelectionChange: setSelected,
+					value: selected,
+					onChange: setSelected,
 					items: [
 						{ value: "a", label: "Alfa" },
 						{ value: "b", label: "Beta" },
@@ -115,8 +115,8 @@ describe("ContextMenu", () => {
 					{
 						section: "Barras",
 						selection: "multiple",
-						selected: ["marcadores"],
-						onSelectionChange: onMany,
+						value: ["marcadores"],
+						onChange: onMany,
 						items: [
 							{ value: "marcadores", label: "Mostrar marcadores" },
 							{ value: "urls", label: "Mostrar URL completas" },
@@ -126,8 +126,8 @@ describe("ContextMenu", () => {
 					{
 						section: "Perfil",
 						selection: "single",
-						selected: "olivia",
-						onSelectionChange: onOne,
+						value: "olivia",
+						onChange: onOne,
 						items: [
 							{ value: "olivia", label: "Olivia Rhye" },
 							{ value: "sienna", label: "Sienna Hewitt" },

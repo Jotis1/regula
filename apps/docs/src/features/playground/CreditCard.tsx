@@ -5,7 +5,7 @@ import { CreditCard, type CreditCardProps } from "@jotis-me/react";
 export function Component(props: CreditCardProps) {
 	return (
 		<div
-			className={`w-fit max-w-full rounded-2xl p-5 ${props.theme?.startsWith("transparent") ? "bg-brand-solid" : ""}`}
+			className={`w-fit max-w-full rounded-2xl p-5 ${props.variant?.startsWith("transparent") ? "bg-brand-solid" : ""}`}
 		>
 			<CreditCard {...props} />
 		</div>

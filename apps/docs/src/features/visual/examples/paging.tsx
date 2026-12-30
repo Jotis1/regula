@@ -27,11 +27,11 @@ export function BreadcrumbsExample() {
 				]}
 			/>
 			<Breadcrumbs divider="slash" items={crumbs} aria-label="Migas con barra" />
-			<Breadcrumbs type="text-line" items={crumbs} aria-label="Migas entre rayas" />
-			<Breadcrumbs type="button" divider="slash" items={crumbs} aria-label="Migas como botones" />
+			<Breadcrumbs variant="text-line" items={crumbs} aria-label="Migas entre rayas" />
+			<Breadcrumbs variant="button" divider="slash" items={crumbs} aria-label="Migas como botones" />
 			<div className="min-h-44">
 				<Breadcrumbs
-					type="account"
+					variant="account"
 					aria-label="Migas con cuenta"
 					items={[
 						{ label: "Regula", avatar: <AppIcon app="regula" size={24} /> },
@@ -58,30 +58,30 @@ export function PaginationExample() {
 	return (
 		<div className={stack}>
 			<Pagination total={10} defaultPage={1} />
-			<Pagination type="page-default" total={10} defaultPage={1} labels={{ nav: "Página, texto" }} />
+			<Pagination variant="page-default" total={10} defaultPage={1} labels={{ nav: "Página, texto" }} />
 			<Pagination
-				type="page-default"
+				variant="page-default"
 				shape="circle"
 				total={10}
 				defaultPage={1}
 				labels={{ nav: "Página, círculo" }}
 			/>
 			<Pagination
-				type="card-default"
+				variant="card-default"
 				shape="circle"
 				total={10}
 				defaultPage={1}
 				labels={{ nav: "Tarjeta" }}
 			/>
 			<Pagination
-				type="card-minimal"
+				variant="card-minimal"
 				total={10}
 				defaultPage={1}
 				pageSizes={[10, 20, 50]}
 				labels={{ nav: "Tarjeta mínima derecha" }}
 			/>
 			<Pagination
-				type="card-minimal"
+				variant="card-minimal"
 				align="left"
 				total={10}
 				defaultPage={1}
@@ -89,7 +89,7 @@ export function PaginationExample() {
 				labels={{ nav: "Tarjeta mínima izquierda" }}
 			/>
 			<Pagination
-				type="card-minimal"
+				variant="card-minimal"
 				align="center"
 				total={10}
 				defaultPage={1}
@@ -97,21 +97,21 @@ export function PaginationExample() {
 				labels={{ nav: "Tarjeta mínima centrada" }}
 			/>
 			<Pagination
-				type="card-button-group"
+				variant="card-button-group"
 				total={10}
 				defaultPage={1}
 				labels={{ nav: "Grupo a la derecha" }}
 			/>
 			<Pagination
-				type="card-button-group"
+				variant="card-button-group"
 				align="left"
 				total={10}
 				defaultPage={1}
 				labels={{ nav: "Grupo a la izquierda" }}
 			/>
-			<Pagination type="card-advanced" total={10} defaultPage={1} labels={{ nav: "Avanzada" }} />
+			<Pagination variant="card-advanced" total={10} defaultPage={1} labels={{ nav: "Avanzada" }} />
 			<Pagination
-				type="card-advanced"
+				variant="card-advanced"
 				align="center"
 				total={10}
 				defaultPage={1}

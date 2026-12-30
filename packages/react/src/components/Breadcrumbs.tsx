@@ -13,7 +13,7 @@ export interface BreadcrumbItem {
 	href?: string;
 	/** Icono en lugar del texto (el texto queda para lectores de pantalla). Pensado para el primero, `home-line`. */
 	icon?: IconProp;
-	/** Avatar o logo delante del texto, para `type="account"` (el logo de la empresa, por ejemplo). */
+	/** Avatar o logo delante del texto, para `variant="account"` (el logo de la empresa, por ejemplo). */
 	avatar?: ReactNode;
 	/**
 	 * A ready-made menu that takes the place of the text, to switch account:
@@ -23,7 +23,7 @@ export interface BreadcrumbItem {
 }
 
 export type BreadcrumbsDivider = "chevron" | "slash";
-export type BreadcrumbsType = "text" | "text-line" | "button" | "account";
+export type BreadcrumbsVariant = "text" | "text-line" | "button" | "account";
 
 export interface BreadcrumbsProps {
 	/** Ruta desde el inicio. El último es la página actual: se pinta en `text-brand-secondary` y sin enlace. */
@@ -38,7 +38,7 @@ export interface BreadcrumbsProps {
 	 * página actual lleva fondo) y `account` (elementos en `text-primary`, con avatares y desplegables de cuenta).
 	 * @default "text"
 	 */
-	type?: BreadcrumbsType;
+	variant?: BreadcrumbsVariant;
 	/**
 	 * Nombre de la navegación para lectores de pantalla.
 	 * @default "Migas de pan"
@@ -50,7 +50,7 @@ export interface BreadcrumbsProps {
 
 const LIST_BASE =
 	"m-0 flex flex-wrap list-none items-center p-0 font-body text-sm font-semibold wrap-anywhere";
-const LIST: Record<BreadcrumbsType, string> = {
+const LIST: Record<BreadcrumbsVariant, string> = {
 	text: "m-0 flex flex-wrap list-none items-center gap-2 p-0 font-body text-sm font-semibold wrap-anywhere text-quaternary [&_svg]:text-fg-quaternary",
 	"text-line": `${LIST_BASE} gap-2 pl-2 text-quaternary max-md:gap-1.5 [&_svg]:text-fg-quaternary`,
 	button: `${LIST_BASE} gap-1 text-quaternary max-md:gap-0.5 [&_svg]:text-fg-quaternary`,
@@ -65,19 +65,21 @@ const LINK =
 export function Breadcrumbs({
 	items,
 	divider = "chevron",
-	type = "text",
+	variant = "text",
 	className,
 	...rest
 }: BreadcrumbsProps) {
-	const account = type === "account";
-	const button = type === "button";
+	const account = variant === "account";
+	const button = variant === "button";
 	const crumb = button ? BUTTON_CRUMB : CRUMB;
 	return (
 		<nav
 			aria-label={rest["aria-label"] ?? es.breadcrumbs}
-			className={cx(type === "text-line" && "border-y border-secondary py-2", className) || undefined}
+			className={
+				cx(variant === "text-line" && "border-y border-secondary py-2", className) || undefined
+			}
 		>
-			<ol className={LIST[type]}>
+			<ol className={LIST[variant]}>
 				{items.map((item, i) => {
 					const last = i === items.length - 1;
 					const content =

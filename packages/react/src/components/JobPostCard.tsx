@@ -25,18 +25,23 @@ export interface JobPostCardProps {
 	departmentColor?: BadgeColor;
 	/** Lugar: «En remoto», «Madrid». */
 	location?: ReactNode;
-	/** Bandera del lugar en `card-02` (de `@untitledui/country-flags`). */
+	/** Bandera del lugar en `card-details` (de `@untitledui/country-flags`). */
 	flag?: ReactNode;
 	/** Jornada: «Jornada completa». */
 	employment?: ReactNode;
-	/** Sueldo, en `card-02`: «40.000-50.000 €». */
+	/** Sueldo, en `card-details`: «40.000-50.000 €». */
 	salary?: ReactNode;
-	/** Encima del título en `card-01`. */
+	/** Encima del título en `card-link`. */
 	category?: ReactNode;
-	/** Enlace de `card-01`. @default "Ver la oferta" */
+	/** Enlace de `card-link`. @default "Ver la oferta" */
 	viewLabel?: string;
-	/** `simple` con una raya encima - `card-01` - `card-02`. @default "simple" */
-	type?: "simple" | "card-01" | "card-02";
+	/**
+	 * - `simple`: loose on the page, with a line on top. For a list of many.
+	 * - `card-link`: a card that ends with a link to the offer.
+	 * - `card-details`: a card with the place, the hours and the salary at a glance.
+	 * @default "simple"
+	 */
+	variant?: "simple" | "card-link" | "card-details";
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -59,35 +64,35 @@ export function JobPostCard({
 	salary,
 	category,
 	viewLabel = es.viewJob,
-	type = "simple",
+	variant = "simple",
 	className,
 }: JobPostCardProps) {
 	const Heading = `h${headingLevel}` as "h3";
-	const card = type !== "simple";
+	const card = variant !== "simple";
 	const meta = [
-		type === "card-02"
+		variant === "card-details"
 			? null
 			: location
 				? { key: "lugar", icon: <MarkerPin01 size={20} />, text: location }
 				: null,
 		employment ? { key: "jornada", icon: <Clock size={20} />, text: employment } : null,
-		type === "card-02" && salary
+		variant === "card-details" && salary
 			? { key: "sueldo", icon: <CurrencyDollarCircle size={20} />, text: salary }
 			: null,
 	].filter((m) => m !== null);
 	const dept = department ? (
 		<Badge
 			size="md"
-			color={type === "card-02" ? "gray" : departmentColor}
+			color={variant === "card-details" ? "gray" : departmentColor}
 			dot
-			type={type === "card-02" ? "modern" : "pill"}
+			variant={variant === "card-details" ? "modern" : "pill"}
 		>
 			{department}
 		</Badge>
 	) : null;
 	const place =
-		type === "card-02" && location ? (
-			<Badge size="md" color="gray" type="modern" flag={flag}>
+		variant === "card-details" && location ? (
+			<Badge size="md" color="gray" variant="modern" flag={flag}>
 				{location}
 			</Badge>
 		) : null;
@@ -103,7 +108,7 @@ export function JobPostCard({
 		>
 			<div className="flex items-start justify-between gap-4">
 				<div className="flex min-w-0 flex-col gap-1">
-					{type === "card-01" && category ? (
+					{variant === "card-link" && category ? (
 						<p className="m-0 text-sm font-semibold text-brand-secondary">{category}</p>
 					) : null}
 					<div className="flex flex-wrap items-center gap-2 @max-md:flex-col @max-md:items-start">
@@ -117,12 +122,12 @@ export function JobPostCard({
 							</Link>
 						</Heading>
 						<span className="flex flex-wrap gap-2">
-							{type === "card-02" ? <span className="@md:hidden">{place}</span> : null}
+							{variant === "card-details" ? <span className="@md:hidden">{place}</span> : null}
 							{dept}
 						</span>
 					</div>
 				</div>
-				{type === "card-01" ? (
+				{variant === "card-link" ? (
 					<span
 						aria-hidden="true"
 						className="flex flex-none items-center gap-1.5 text-sm font-semibold text-brand-secondary @max-md:hidden"
@@ -131,7 +136,7 @@ export function JobPostCard({
 						<ArrowUpRight size={20} />
 					</span>
 				) : null}
-				{type === "card-02" ? <span className="@max-md:hidden">{place}</span> : null}
+				{variant === "card-details" ? <span className="@max-md:hidden">{place}</span> : null}
 			</div>
 			{description ? <p className="m-0 text-md text-tertiary text-pretty">{description}</p> : null}
 			{meta.length ? (

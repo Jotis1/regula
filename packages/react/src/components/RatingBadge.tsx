@@ -6,7 +6,7 @@ export interface RatingBadgeProps {
 	/** Texto principal, en `text-sm` seminegrita: «Mejor herramienta de diseño». */
 	title: ReactNode;
 	/** Texto de apoyo, en `text-xs`: «2.000+ reseñas». */
-	supportingText?: ReactNode;
+	supporting?: ReactNode;
 	/**
 	 * Valoración de las estrellas, de 0 a 5.
 	 * @default 5
@@ -68,7 +68,7 @@ function Wreath({ mirrored }: { mirrored?: boolean }) {
  */
 export function RatingBadge({
 	title,
-	supportingText,
+	supporting,
 	rating = 5,
 	stars = true,
 	ratingLabel,
@@ -81,8 +81,8 @@ export function RatingBadge({
 				{stars ? <Rating value={rating} size="sm" label={ratingLabel} /> : null}
 				<div className="flex max-w-full flex-col items-center text-center text-balance [&>p]:max-w-full wrap-break-word">
 					<p className="m-0 text-sm font-semibold text-primary">{title}</p>
-					{supportingText ? (
-						<p className="m-0 text-xs font-medium text-secondary">{supportingText}</p>
+					{supporting ? (
+						<p className="m-0 text-xs font-medium text-secondary">{supporting}</p>
 					) : null}
 				</div>
 			</div>

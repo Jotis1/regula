@@ -31,7 +31,7 @@ export interface StreamPinnedMessageProps {
 	 */
 	size?: "sm" | "md";
 	/** `enter` entra en 250 ms; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
-	state?: StreamMotion;
+	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -43,7 +43,7 @@ export function StreamPinnedMessage({
 	labels,
 	width,
 	size = "md",
-	state,
+	motion,
 	className,
 }: StreamPinnedMessageProps) {
 	const pinned = labels?.pinned ?? es.pinnedMessage;
@@ -54,7 +54,7 @@ export function StreamPinnedMessage({
 				"max-w-full rounded-2xl border border-secondary bg-primary_alt shadow-xl",
 				size === "sm" ? "px-4 py-3" : "px-5 py-4",
 				width == null && "w-[420px]",
-				streamMotion(state),
+				streamMotion(motion),
 				className,
 			)}
 			style={width == null ? undefined : { width }}

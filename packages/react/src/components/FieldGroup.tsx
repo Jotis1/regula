@@ -21,7 +21,7 @@ export interface FieldGroupProps {
 	 * `plain` without a frame - `card` with a border around it.
 	 * @default "plain"
 	 */
-	appearance?: "plain" | "card";
+	variant?: "plain" | "card";
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -35,7 +35,7 @@ export function FieldGroup({
 	required,
 	requiredLabel = es.required,
 	disabled,
-	appearance = "plain",
+	variant = "plain",
 	className,
 }: FieldGroupProps) {
 	const id = useId();
@@ -47,9 +47,9 @@ export function FieldGroup({
 			aria-describedby={described || undefined}
 			className={cx(
 				"m-0 min-w-0 border-0 p-0 font-body",
-				appearance === "card" &&
+				variant === "card" &&
 					"rounded-xl bg-primary p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)]",
-				appearance === "card" && error && "shadow-[inset_0_0_0_1px_var(--border-error_subtle)]",
+				variant === "card" && error && "shadow-[inset_0_0_0_1px_var(--border-error_subtle)]",
 				className,
 			)}
 		>

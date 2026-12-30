@@ -29,7 +29,7 @@ import {
 	AppStoreBadge,
 	SocialButton,
 	SocialButtonGroup,
-	type SocialButtonTheme,
+	type SocialButtonVariant,
 	type SocialProvider,
 } from "@jotis-me/react";
 import type { ReactNode } from "react";
@@ -39,7 +39,7 @@ import { row, stack } from "./actions";
  * El logo de cada red según el tema: en `brand`, los grises (salen en blanco) salvo Google y Figma; en `color`, los de
  * color, salvo Apple y X, que toman el color del texto y así se ven en oscuro; en `gray`, los grises.
  */
-export const SOCIAL_LOGOS: Record<SocialProvider, Record<SocialButtonTheme, ReactNode>> = {
+export const SOCIAL_LOGOS: Record<SocialProvider, Record<SocialButtonVariant, ReactNode>> = {
 	google: { brand: <SocialGoogleLogo />, color: <SocialGoogleLogo />, gray: <SocialGoogleLogoGray /> },
 	facebook: {
 		brand: <SocialFacebookLogoGray />,
@@ -59,7 +59,7 @@ export const SOCIAL_LOGOS: Record<SocialProvider, Record<SocialButtonTheme, Reac
 void SocialAppleLogo;
 
 const providers: SocialProvider[] = ["google", "facebook", "apple", "x", "figma", "dribbble"];
-const themes: SocialButtonTheme[] = ["brand", "color", "gray"];
+const themes: SocialButtonVariant[] = ["brand", "color", "gray"];
 
 /** Las seis redes en los tres temas, con texto y solo logo; abajo, `lg`. */
 export function SocialButtonExample() {
@@ -68,13 +68,13 @@ export function SocialButtonExample() {
 			{themes.map((theme) => (
 				<div key={theme} className={row}>
 					{providers.map((p) => (
-						<SocialButton key={p} provider={p} theme={theme} logo={SOCIAL_LOGOS[p][theme]} />
+						<SocialButton key={p} provider={p} variant={theme} logo={SOCIAL_LOGOS[p][theme]} />
 					))}
 					{providers.map((p) => (
 						<SocialButton
 							key={`${p}-i`}
 							provider={p}
-							theme={theme}
+							variant={theme}
 							iconOnly
 							logo={SOCIAL_LOGOS[p][theme]}
 						/>
@@ -82,11 +82,11 @@ export function SocialButtonExample() {
 				</div>
 			))}
 			<div className={row}>
-				<SocialButton provider="google" theme="color" size="lg" logo={SOCIAL_LOGOS.google.color} />
+				<SocialButton provider="google" variant="color" size="lg" logo={SOCIAL_LOGOS.google.color} />
 				<SocialButton provider="apple" size="lg" logo={SOCIAL_LOGOS.apple.brand} />
 				<SocialButton
 					provider="google"
-					theme="color"
+					variant="color"
 					size="lg"
 					loading
 					logo={SOCIAL_LOGOS.google.color}
@@ -106,7 +106,12 @@ export function SocialButtonGroupExample() {
 				<div key={theme} className={stack}>
 					<SocialButtonGroup label="Entrar con">
 						{trio.map((p) => (
-							<SocialButton key={p} provider={p} theme={theme} logo={SOCIAL_LOGOS[p][theme]} />
+							<SocialButton
+								key={p}
+								provider={p}
+								variant={theme}
+								logo={SOCIAL_LOGOS[p][theme]}
+							/>
 						))}
 					</SocialButtonGroup>
 					<SocialButtonGroup layout="row" label="Entrar con">
@@ -114,7 +119,7 @@ export function SocialButtonGroupExample() {
 							<SocialButton
 								key={p}
 								provider={p}
-								theme={theme}
+								variant={theme}
 								iconOnly
 								logo={SOCIAL_LOGOS[p][theme]}
 							/>

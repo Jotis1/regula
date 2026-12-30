@@ -841,7 +841,7 @@ export function CalendarView({
 							>
 								{title}
 							</Heading>
-							<Badge size="sm" type="badge" color="gray">
+							<Badge size="sm" variant="badge" color="gray">
 								{t.weekNumber(isoWeek(shown))}
 							</Badge>
 						</div>
@@ -874,8 +874,8 @@ export function CalendarView({
 								label: viewLabels[v],
 								value: v,
 							}))}
-							selectedValue={view}
-							onSelectionChange={(v) => setView(v as CalendarViewMode)}
+							value={view}
+							onChange={(v) => setView(v as CalendarViewMode)}
 						/>
 					) : null}
 					{actions ?? null}

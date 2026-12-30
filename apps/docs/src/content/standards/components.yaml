@@ -238,7 +238,7 @@ rules:
               - caption: La alerta entra al montarse y sale con `state`
                 lang: tsx
                 code: |-
-                    <StreamAlert type="follow" user="Ada" state={leaving ? "exit" : "enter"} />
+                    <StreamAlert type="follow" user="Ada" motion={leaving ? "exit" : "enter"} />
           bad:
               - caption: Una alerta que late mientras está en pantalla
                 lang: tsx

@@ -26,7 +26,7 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 			{ label: "Cuenta activa", props: { children: "Activa", dot: true, color: "success" } },
 			{
 				label: "Cambio de una métrica",
-				props: { children: "12 %", icon: "TrendUp01", color: "success", type: "modern" },
+				props: { children: "12 %", icon: "TrendUp01", color: "success", variant: "modern" },
 			},
 		],
 		children: "Pagado",
@@ -111,7 +111,7 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 		},
 	},
 	RatingBadge: {
-		props: { title: "Mejor del año", supportingText: "2.000+ reseñas" },
+		props: { title: "Mejor del año", supporting: "2.000+ reseñas" },
 		tweaks: {
 			ratingLabel: { kind: "hidden" },
 			rating: { kind: "number", min: 0, max: 5, step: 0.5 },

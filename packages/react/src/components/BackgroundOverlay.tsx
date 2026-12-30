@@ -6,7 +6,7 @@ export interface BackgroundOverlayProps {
 	 * velo, solo el desenfoque.
 	 * @default "default"
 	 */
-	type?: "default" | "gradient" | "transparent";
+	variant?: "default" | "gradient" | "transparent";
 	/**
 	 * Desenfoca lo que hay detrás (8 px).
 	 * @default true
@@ -21,15 +21,15 @@ export interface BackgroundOverlayProps {
  * transparente, con desenfoque. Ocupa su contenedor (`absolute inset-0`), que tiene que ser `relative`; lo que va
  * encima se pone después. Es decorativa. `Modal` y `Slideout` llevan la suya.
  */
-export function BackgroundOverlay({ type = "default", blur = true, className }: BackgroundOverlayProps) {
+export function BackgroundOverlay({ variant = "default", blur = true, className }: BackgroundOverlayProps) {
 	return (
 		<div
 			aria-hidden="true"
 			className={cx(
 				"pointer-events-none absolute inset-0",
 				blur && "backdrop-blur-[8px]",
-				type === "default" && "bg-overlay/70",
-				type === "gradient" && "bg-gradient-to-b from-overlay/35 to-overlay/70",
+				variant === "default" && "bg-overlay/70",
+				variant === "gradient" && "bg-gradient-to-b from-overlay/35 to-overlay/70",
 				className,
 			)}
 		/>

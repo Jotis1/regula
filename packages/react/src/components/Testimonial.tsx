@@ -19,7 +19,7 @@ export interface TestimonialProps {
 	/** La foto del fondo (un nodo; si es decorativa, con \`alt=""\`). */
 	image?: ReactNode;
 	/** \`floating\` el panel separado de los bordes y con radio - \`full-width\` a todo el ancho. @default "floating" */
-	type?: "floating" | "full-width";
+	variant?: "floating" | "full-width";
 	/** \`sm\` texto y estrellas pequeños - \`md\` la cita grande. @default "md" */
 	size?: "sm" | "md";
 	/** Se llama al pulsar la flecha de anterior, para un carrusel propio. Sin ella, esa flecha no sale. */
@@ -46,7 +46,7 @@ export function Testimonial({
 	company,
 	rating,
 	image,
-	type = "floating",
+	variant = "floating",
 	size = "md",
 	onPrevious,
 	onNext,
@@ -99,7 +99,7 @@ export function Testimonial({
 		<figure
 			className={cx(
 				"@container relative m-0 flex min-h-[420px] flex-col justify-end overflow-hidden font-body wrap-break-word",
-				type === "floating" ? "p-4 @md:p-6" : "",
+				variant === "floating" ? "p-4 @md:p-6" : "",
 				className,
 			)}
 		>
@@ -107,7 +107,7 @@ export function Testimonial({
 			<div
 				className={cx(
 					"relative flex flex-col gap-6 bg-overlay/60 p-5 backdrop-blur-md @md:p-6",
-					type === "floating"
+					variant === "floating"
 						? "rounded-2xl shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fg-white)_30%,transparent)]"
 						: "shadow-[inset_0_1px_0_color-mix(in_srgb,var(--fg-white)_30%,transparent)]",
 				)}

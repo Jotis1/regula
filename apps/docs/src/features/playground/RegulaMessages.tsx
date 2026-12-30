@@ -7,7 +7,7 @@ function RegulaMessagesDemo({ messages }: Pick<ComponentProps<typeof RegulaMessa
 	return (
 		<div className="w-full max-w-2xl">
 			<RegulaMessages messages={messages}>
-				<Pagination type="page-default" total={3} />
+				<Pagination variant="page-default" total={3} />
 			</RegulaMessages>
 		</div>
 	);

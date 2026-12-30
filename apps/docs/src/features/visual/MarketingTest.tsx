@@ -4,14 +4,14 @@ import {
 	Button,
 	Footer,
 	type FooterColumn,
-	type FooterType,
+	type FooterVariant,
 	Input,
 	JobPostCard,
 	PricingCard,
-	type PricingCardType,
+	type PricingCardVariant,
 	SubscribeCard,
 	TeamMemberCard,
-	type TeamMemberCardType,
+	type TeamMemberCardVariant,
 	Testimonial,
 } from "@jotis-me/react";
 import type { ReactNode } from "react";
@@ -34,12 +34,26 @@ const GERMAN: FooterColumn[] = [
 	{ title: "Ressourcen", links: links("Veranstaltungen", "Benutzerhandbuch") },
 	{ title: "Rechtliches", links: links("Nutzungsbedingungen", "Datenschutzerklärung") },
 ];
-const TYPES: FooterType[] = [
-	...Array.from({ length: 16 }, (_, i) => `large-${String(i + 1).padStart(2, "0")}` as FooterType),
-	"small-01",
-	"small-02",
-	"small-03",
-	"small-04",
+const TYPES: FooterVariant[] = [
+	"columns",
+	"columns-social",
+	"columns-app",
+	"columns-newsletter",
+	"newsletter-top",
+	"links-app",
+	"links-newsletter",
+	"cta-centered-columns",
+	"cta-split",
+	"cta-centered-links",
+	"cta-band",
+	"cta-centered",
+	"columns-tagline",
+	"centered",
+	"centered-newsletter",
+	"compact-links",
+	"compact",
+	"compact-social",
+	"compact-app",
 ];
 const form = (
 	<div className="flex w-full max-w-[360px] flex-col gap-3">
@@ -51,9 +65,9 @@ const form = (
 	</div>
 );
 
-const foot = (type: FooterType, columns: FooterColumn[], legal: string[]) => (
+const foot = (type: FooterVariant, columns: FooterColumn[], legal: string[]) => (
 	<Footer
-		type={type}
+		variant={type}
 		brand={<span className="font-display text-xl font-semibold text-primary">Regula</span>}
 		description="Tus cuentas, claras y en un sitio."
 		columns={columns}
@@ -72,9 +86,9 @@ const picture = (
 		<img alt="" src="/visual/marketing-test/photo.svg" width="200" height="200" />
 	</picture>
 );
-const plan = (type: PricingCardType, features: number, callout?: string) => (
+const plan = (type: PricingCardVariant, features: number, callout?: string) => (
 	<PricingCard
-		type={type}
+		variant={type}
 		name="Básico"
 		price="10 €"
 		callout={callout}
@@ -83,9 +97,9 @@ const plan = (type: PricingCardType, features: number, callout?: string) => (
 		actions={<Button>Empezar</Button>}
 	/>
 );
-const person = (type: TeamMemberCardType) => (
+const person = (type: TeamMemberCardVariant) => (
 	<TeamMemberCard
-		type={type}
+		variant={type}
 		name="María Fernanda Etxeberria Goikoetxea"
 		role="Fundadora y directora"
 		bio={BIO}
@@ -111,18 +125,18 @@ const CASES: Record<string, ReactNode> = {
 			],
 		]),
 	),
-	"blog-word": <BlogPostCard type="card-01" href="#" title={WORD} description={WORD} image={photo} />,
-	"blog-picture": <BlogPostCard type="card-01" href="#" title="Con foto" image={picture} />,
+	"blog-word": <BlogPostCard variant="card" href="#" title={WORD} description={WORD} image={photo} />,
+	"blog-picture": <BlogPostCard variant="card" href="#" title="Con foto" image={picture} />,
 	"subscribe-word": <SubscribeCard title={WORD} description={WORD} />,
 	testimonial: <Testimonial name={WORD} quote={WORD} rating={2} image={photo} onNext={() => {}} />,
 	"testimonial-picture": <Testimonial name="Trillian" image={picture} />,
-	"job-01": <JobPostCard {...job} type="card-01" department="Investigación y desarrollo" />,
-	"job-02": <JobPostCard {...job} type="card-02" department="Investigación y desarrollo" />,
-	"job-word": <JobPostCard {...job} type="card-01" title={WORD} department="Diseño" />,
+	"job-01": <JobPostCard {...job} variant="card-link" department="Investigación y desarrollo" />,
+	"job-02": <JobPostCard {...job} variant="card-details" department="Investigación y desarrollo" />,
+	"job-word": <JobPostCard {...job} variant="card-link" title={WORD} department="Diseño" />,
 	"price-word": plan("icon", 2),
 };
 
-const PLANS: PricingCardType[] = ["icon", "call-out", "banner", "badge", "badge-group", "primary-icon"];
+const PLANS: PricingCardVariant[] = ["icon", "call-out", "banner", "badge", "badge-group", "primary-icon"];
 
 export function MarketingTest() {
 	return (

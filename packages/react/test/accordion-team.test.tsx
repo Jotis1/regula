@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { Accordion, TeamMemberCard, type TeamMemberCardType } from "../src/index.js";
+import { Accordion, TeamMemberCard, type TeamMemberCardVariant } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const items = [
@@ -65,7 +65,7 @@ describe("TeamMemberCard", () => {
 	};
 
 	it("los siete tipos pintan el nombre, el cargo y las redes", async () => {
-		const types: TeamMemberCardType[] = [
+		const types: TeamMemberCardVariant[] = [
 			"simple-left",
 			"simple-left-top",
 			"simple-center",
@@ -75,7 +75,7 @@ describe("TeamMemberCard", () => {
 			"image-glass-full-width",
 		];
 		for (const type of types) {
-			const { unmount } = render(<TeamMemberCard type={type} {...person} />);
+			const { unmount } = render(<TeamMemberCard variant={type} {...person} />);
 			expect(screen.getByRole("heading", { name: "Ana Martín" }), type).toBeTruthy();
 			expect(screen.getByText("Fundadora y directora"), type).toBeTruthy();
 			expect(screen.getByRole("link", { name: "X" }), type).toBeTruthy();
@@ -83,11 +83,11 @@ describe("TeamMemberCard", () => {
 				expect(screen.getByRole("img", { name: "Ana Martín" }), type).toBeTruthy();
 			unmount();
 		}
-		await expectAccessibleInThemes(<TeamMemberCard type="simple-center" {...person} />);
+		await expectAccessibleInThemes(<TeamMemberCard variant="simple-center" {...person} />);
 	});
 
 	it("headingLevel changes the tag of the name", () => {
-		render(<TeamMemberCard type="simple-center" {...person} headingLevel={2} />);
+		render(<TeamMemberCard variant="simple-center" {...person} headingLevel={2} />);
 		expect(screen.getByRole("heading", { level: 2, name: "Ana Martín" })).toBeTruthy();
 	});
 });
