@@ -1,7 +1,7 @@
 // Repeats the browser tests that a PR adds or changes, so that one that fails now and then is seen in that PR (TST-004).
 // Ten rounds, or the ones that fit in the time: it says how many. A round never retries: one failure is a failure.
 // Usage: bun run scripts/repeat-specs.ts <base> <head>   (exits 1 with the first round that fails)
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { changedFiles, changedSpecs } from "./ci-changes";
 
@@ -23,6 +23,12 @@ export function specsByProject(
 	}
 	return projects;
 }
+
+const code = new Bun.Transpiler({ loader: "ts" });
+
+/** Whether a spec runs the same as before: only its comments or its format change. */
+export const sameCode = (before: string, after: string): boolean =>
+	code.transformSync(before) === code.transformSync(after);
 
 /** Runs rounds until all are done or the next one would not fit. Gives how many passed, or `null` if one failed. */
 export function repeat(
@@ -48,7 +54,19 @@ if (import.meta.main) {
 	const shared = files.filter((f) => /\/e2e\/.*(?<!\.spec)\.ts$|playwright\.config\.ts$/.test(f));
 	if (shared.length)
 		console.log(`Shared by many tests, which are not repeated for it: ${shared.join(", ")}`);
-	const projects = specsByProject(files, (path) => existsSync(join(root, path)));
+	const git = (...args: string[]) => Bun.spawnSync(["git", ...args], { cwd: root });
+	// The same base as `changedFiles`: where the branch starts. A new file is not there
+	const from = git("merge-base", base, head).stdout.toString().trim();
+	const changes = files.filter((file) => {
+		if (!file.endsWith(".spec.ts") || !existsSync(join(root, file))) return true;
+		const before = git("show", `${from}:${file}`);
+		return !before.success || !sameCode(before.stdout.toString(), readFileSync(join(root, file), "utf8"));
+	});
+	const projects = specsByProject(changes, (path) => existsSync(join(root, path)));
+	if (!projects.size) {
+		console.log("Only comments or format change in the tests: there is nothing to repeat.");
+		process.exit(0);
+	}
 	const round = () =>
 		[...projects].every(([dir, specs]) => {
 			console.log(`${dir}: ${specs.join(" ")}`);
