@@ -361,7 +361,7 @@ export const FULL_SIZE: Readonly<
 	StreamScene: {
 		width: 1920,
 		height: 1080,
-		props: { variant: "brb", seconds: 480, countdownLabel: "Vuelvo en" },
+		props: { type: "brb", seconds: 480, countdownLabel: "Vuelvo en" },
 	},
 	ChannelBanner: {
 		width: 1200,
