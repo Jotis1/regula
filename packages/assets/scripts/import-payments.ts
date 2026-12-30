@@ -1,11 +1,11 @@
-// Importa los iconos de métodos de pago del Figma («Payment method icon», 1142:83268) a
-// assets/payments/<metodo>-<tamaño>.svg. Se ejecuta una vez por cada actualización del Figma, no en el build. El
-// conjunto se exporta entero como SVG (download_assets del MCP de Figma) y este script recorta cada variante por su
-// nombre de capa («Size=sm, Payment method=JCB»), con su caja como viewBox.
+// Imports the payment method icons of the Figma («Payment method icon», 1142:83268) to
+// assets/payments/<method>-<size>.svg. It is run once for each update of the Figma, not in the build. The set is
+// exported whole as SVG (download_assets of the Figma MCP) and this script crops each variant by its layer name
+// («Size=sm, Payment method=JCB»), with its box as the viewBox.
 //
-// Cada variante es una caja de 34×24 (`sm`) o 46×32 (`md`) en una rejilla de tres columnas (x = 16, 192 y 368; los `md`
-// 66 px más a la derecha) y filas cada 48 px desde y=16. La caja sale de esa rejilla y se comprueba contra sus trazos.
-// Uso: bun run scripts/import-payments.ts <payments.svg> [--check]
+// Each variant is a box of 34×24 (`sm`) or 46×32 (`md`) in a grid of three columns (x = 16, 192 and 368; the `md` ones
+// 66 px further right) and rows every 48 px from y=16. The box comes from that grid and is checked against its strokes.
+// Usage: bun run scripts/import-payments.ts <payments.svg> [--check]
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { cut, type El, parseSvg } from "./import-logos.ts";
@@ -20,7 +20,7 @@ const GRID = { y0: 16, dy: 48 };
 
 const attr = (el: El, name: string) => el.attrs.find(([k]) => k === name)?.[1];
 
-// Nombres del Figma → nombre de fichero. Se separan las palabras que el Figma escribe juntas y se corrigen tres erratas.
+// Figma names → file name. The words that the Figma writes together are split and three typos are corrected.
 const RENAMES: Record<string, string> = {
 	ApplePay: "apple-pay",
 	GooglePay: "google-pay",

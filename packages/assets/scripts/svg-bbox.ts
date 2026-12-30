@@ -1,9 +1,9 @@
-// Caja aproximada de los trazos de un SVG, que usan los importadores de pagos y de cursores para recortar su marco.
-// Antes vivía en el importador de banderas, que se eliminó al pasar a @untitledui/country-flags.
+// Approximate box of the strokes of an SVG, used by the payment and cursor importers to crop their frame.
+// It used to live in the flags importer, which was removed when moving to @untitledui/country-flags.
 import type { El } from "./import-logos.ts";
 
 const attr = (el: El, name: string) => el.attrs.find(([k]) => k === name)?.[1];
-// Lo que no se pinta tal cual (máscaras, recortes, patrones, filtros y definiciones) no cuenta para medir la caja
+// What is not painted as it is (masks, clips, patterns, filters and definitions) does not count to measure the box
 const NOT_DRAWN = new Set(["mask", "clipPath", "pattern", "filter", "defs"]);
 const walkDrawn = (el: El, fn: (e: El) => void) => {
 	if (NOT_DRAWN.has(el.tag)) return;
@@ -11,7 +11,7 @@ const walkDrawn = (el: El, fn: (e: El) => void) => {
 	for (const c of el.children) walkDrawn(c, fn);
 };
 
-/** Caja aproximada de los trazos absolutos de un grupo; null si trae comandos que no sabe leer. */
+/** Approximate box of the absolute strokes of a group; null if it has commands that it cannot read. */
 export function bboxOf(el: El): [number, number, number, number] | null {
 	let minX = Number.POSITIVE_INFINITY;
 	let minY = Number.POSITIVE_INFINITY;
@@ -26,7 +26,7 @@ export function bboxOf(el: El): [number, number, number, number] | null {
 	};
 	walkDrawn(el, (e) => {
 		if (e.tag === "rect") {
-			if (attr(e, "transform")) return; // se coloca con transform: sus x e y no son del lienzo
+			if (attr(e, "transform")) return; // it is placed with transform: its x and y are not those of the canvas
 			const [x, y, w, h] = ["x", "y", "width", "height"].map((k) =>
 				Number.parseFloat(attr(e, k) ?? "0"),
 			);

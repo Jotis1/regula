@@ -61,7 +61,7 @@ describe("iconos de pago (assets/payments)", () => {
 				problems.push(`${f}: tamaño ${m[1]}×${m[2]}, viewBox ${m[5]}×${m[6]}, esperado ${w}×${h}`);
 			if (/<(image|foreignObject|script|style)\b/i.test(svg))
 				problems.push(`${f}: elemento no permitido`);
-			// Los ids de dentro (máscaras, degradados) llevan el prefijo del icono para que dos no choquen
+			// The ids inside (masks, gradients) carry the prefix of the icon so that two do not clash
 			const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1] as string);
 			if (new Set(ids).size !== ids.length) problems.push(`${f}: ids repetidos`);
 			for (const id of ids) if (!id.startsWith("p-")) problems.push(`${f}: id «${id}» sin prefijo`);

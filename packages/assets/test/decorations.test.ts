@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// La fuente de los trazos y patrones es assets/ del propio paquete (copiados de la guía `9fe2`)
+// The source of the strokes and patterns is assets/ in the package itself (copied from the guide `9fe2`)
 const sources = join(import.meta.dirname, "../assets");
 const dist = join(import.meta.dirname, "../dist");
 

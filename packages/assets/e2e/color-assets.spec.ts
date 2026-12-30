@@ -10,7 +10,7 @@ const walk = (dir: string): string[] =>
 	});
 const dataUrl = (file: string) => `data:image/svg+xml;base64,${readFileSync(file).toString("base64")}`;
 
-// Un SVG que el navegador no consigue decodificar como imagen se vería roto en un <img> o como cursor
+// An SVG that the browser cannot decode as an image would look broken in an <img> or as a cursor
 for (const family of ["logos", "payments", "cursors"]) {
 	test(`los SVG de ${family} se cargan como imagen`, async ({ page }) => {
 		await page.setContent("<body></body>");
@@ -50,7 +50,7 @@ test("un cursor se usa como `cursor` en CSS", async ({ page }) => {
 		() => getComputedStyle(document.getElementById("t") as Element).cursor,
 	);
 	expect(cursor).toMatch(/^url\("data:image\/svg\+xml;base64,.+"\) 6 4, grab$/);
-	// El navegador lo acepta: la imagen del cursor se decodifica y mide lo que dice su SVG
+	// The browser accepts it: the cursor image is decoded and measures what its SVG says
 	const size = await page.evaluate(async (u) => {
 		const img = new Image();
 		img.src = u;

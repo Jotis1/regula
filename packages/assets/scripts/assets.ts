@@ -1,5 +1,5 @@
-// Escribe los recursos de los iconos de app y copia los SVG de los assets en dist/.
-// Uso: bun run scripts/assets.ts (después de tsc)
+// Writes the app icon assets and copies the SVGs of the assets to dist/.
+// Usage: bun run scripts/assets.ts (after tsc)
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type AppIconOptions, type AppName, appIconSvg, apps } from "@jotis-me/react/app-icon";
@@ -7,7 +7,7 @@ import { Resvg } from "@resvg/resvg-js";
 
 const dist = join(import.meta.dirname, "../dist");
 
-// Iconos de app: SVG por variante, favicon y PNG para el manifest y apple-touch-icon
+// App icons: one SVG per variant, favicon and PNG for the manifest and apple-touch-icon
 const out = join(dist, "app-icons");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -36,9 +36,9 @@ for (const app of Object.keys(apps) as AppName[]) {
 }
 console.log(`${Object.keys(apps).length} apps → dist/`);
 
-// Trazos a mano y patrones (de la guía, grupos Hand-drawn y Patterns): la fuente vive en assets/ con la tinta ya en
-// currentColor para que sigan el tema (con `text-primary`: #18181B en claro, #FAFAFA en oscuro). Los rellenos
-// blancos son de clipPath y se quedan. Se copian tal cual.
+// Hand-drawn strokes and patterns (from the guide, groups Hand-drawn and Patterns): the source lives in assets/ with
+// the ink already in currentColor so that they follow the theme (with `text-primary`: #18181B in light, #FAFAFA in
+// dark). The white fills belong to clipPath and stay. They are copied as they are.
 const sources = join(import.meta.dirname, "../assets");
 for (const [group, folder] of [
 	["Hand-drawn", "hand-drawn"],
@@ -52,7 +52,7 @@ for (const [group, folder] of [
 	console.log(`${files.length} SVG de ${group} → dist/${folder}/`);
 }
 
-// Logos de terceros, por set: @jotis-me/assets/logos/<set>/<nombre>.svg
+// Third-party logos, by set: @jotis-me/assets/logos/<set>/<name>.svg
 const logos = join(dist, "logos");
 rmSync(logos, { recursive: true, force: true });
 let logoCount = 0;
@@ -65,7 +65,7 @@ for (const set of ["app", "integration", "social", "store"]) {
 }
 console.log(`${logoCount} SVG de logos → dist/logos/`);
 
-// Recursos en color de carpeta plana, uno por entrada: @jotis-me/assets/<entrada>/<nombre>.svg
+// Colour assets in a flat folder, one per entry: @jotis-me/assets/<entry>/<name>.svg
 for (const [folder, what] of [
 	["payments", "iconos de pago"],
 	["cursors", "cursores"],
