@@ -6,7 +6,7 @@ La auditoría de la 0.26.0 no encontró nada crítico ni alto, pero sí un halla
 
 ## What Changes
 
-- **`check:lockfile` (media)**: falla si el repo tiene un `.npmrc` o un `bunfig.toml`. Hoy los lee y busca en cada línea la dirección de npm, y `https://registry.npmjs.org.evil.example/` pasa. Regula no tiene ninguno de los dos archivos.
+- **`check:lockfile` (media)**: falla si el repo guarda un `.npmrc`, un `bunfig.toml` o un `.env`. Hoy lee los dos primeros y busca en cada línea la dirección de npm, y `https://registry.npmjs.org.evil.example/` pasa. Regula no tiene ninguno.
 - **Publicar en npm (baja)**: solo se puede desde `main` y con el visto bueno de Jotis en GitHub. Lo pide solo cuando hay una versión nueva, no en cada PR fusionada.
 - **`/mcp` (baja)**: una petición lleva como mucho 3 mensajes, no 10. El peor caso baja de 1,15 MB a unos 350 kB, y un test avisa si vuelve a crecer.
 - **CSP de la web**: cada página prohíbe también los plugins (`object-src`), cambiar la dirección base (`base-uri`) y enviar formularios a otra web (`form-action`).

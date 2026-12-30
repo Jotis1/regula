@@ -18,7 +18,7 @@ Ver `proposal.md`. Lo que condiciona el diseño:
 
 ### D1. Prohibir los archivos en vez de leerlos
 
-`check:lockfile` falla con solo encontrar un `.npmrc` o un `bunfig.toml` en la raíz o en un workspace. Alternativa: comparar el origen exacto de cada dirección. Arregla los dos casos encontrados, pero hay que imitar cómo leen npm y Bun esos formatos: escapes, variables, proxies. Prohibirlos quita código y no deja huecos de lectura. Si algún día hace falta un `bunfig.toml`, se cambia la comprobación en esa PR, a la vista.
+`check:lockfile` falla si Git guarda un `.npmrc`, un `bunfig.toml` o un `.env`, salvo `.env.example`. Bun lee el registro de los tres: comprobado con un registro local. Un `.env` sin subir no cuenta. Alternativa: comparar el origen exacto de cada dirección. Arregla los dos casos encontrados, pero hay que imitar cómo leen npm y Bun esos formatos: escapes, variables, proxies. Prohibirlos quita código y no deja huecos de lectura. Si algún día hace falta un `bunfig.toml`, se cambia la comprobación en esa PR, a la vista.
 
 ### D2. Un entorno `npm` en GitHub
 
@@ -47,7 +47,6 @@ Las tres directivas van en `security.csp.directives` de Astro: `object-src 'none
 - [Una publicación sin aprobar deja en espera las siguientes ejecuciones de `Release`, también la que actualiza la PR de versión] → GitHub avisa por correo, y se puede rechazar para seguir.
 - [Exigir el entorno en npmjs.com antes de que lo lleve el flujo rompe la publicación] → El orden de abajo.
 - [Algún ejemplo de la web envía un formulario fuera o usa `<base>`] → No ha salido ninguno al buscar, y el e2e recorre todas las páginas.
-- [Un `.env` en el repo podría cambiar el registro de Bun] → No está comprobado. Se mira en la tarea 1.2.
 
 ## Migration Plan
 

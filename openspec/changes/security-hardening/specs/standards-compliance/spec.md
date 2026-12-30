@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Procedencia de las dependencias comprobada
-El CI SHALL fallar antes de instalar nada, nombrando el archivo, el paquete y `SEC-013`, si una dependencia no sale del registro de npm. SHALL mirar todas las listas de dependencias de cada `package.json`, incluidas las opcionales y `overrides`, y la dirección y el nombre de cada paquete en `bun.lock`. También SHALL fallar si `bun.lock` repite un bloque o una clave, si un paquete sale de un archivo local o si el repo tiene un `.npmrc` o un `bunfig.toml`, diga lo que diga.
+El CI SHALL fallar antes de instalar nada, nombrando el archivo, el paquete y `SEC-013`, si una dependencia no sale del registro de npm. SHALL mirar todas las listas de dependencias de cada `package.json`, incluidas las opcionales y `overrides`, y la dirección y el nombre de cada paquete en `bun.lock`. También SHALL fallar si `bun.lock` repite un bloque o una clave, si un paquete sale de un archivo local o si el repo guarda un `.npmrc`, un `bunfig.toml` o un `.env`, digan lo que digan.
 
 #### Scenario: Dirección ajena en el lockfile
 - **WHEN** una PR cambia en `bun.lock` la dirección de un paquete por la de otro servidor, sin tocar ningún `package.json`
@@ -26,6 +26,10 @@ El CI SHALL fallar antes de instalar nada, nombrando el archivo, el paquete y `S
 #### Scenario: Registro que se parece al de npm
 - **WHEN** una PR añade un `.npmrc` con `registry=https://registry.npmjs.org.evil.example/`
 - **THEN** el CI falla sin instalar nada y nombra el `.npmrc`
+
+#### Scenario: Variables de entorno en el repo
+- **WHEN** una PR añade un `.env` con `BUN_CONFIG_REGISTRY`
+- **THEN** el CI falla sin instalar nada y nombra el `.env`, y un `.env.example` se acepta
 
 ### Requirement: Cabeceras de seguridad comprobadas
 Un test de la web SHALL fallar si la configuración de despliegue no envía en todas las rutas `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y una CSP con `frame-ancestors 'none'`, o si la CSP de una página no lleva `object-src 'none'`, `base-uri 'none'` y `form-action 'self'`. El e2e que recorre todas las páginas SHALL fallar si una página no lleva CSP o si el navegador informa de una violación de la CSP, nombrando la página y la directiva.
