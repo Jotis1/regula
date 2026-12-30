@@ -97,6 +97,7 @@ rules:
 
     - id: STK-004
       title: biome.json lleva el bloque de la guía, sin reglas en warn
+      short: El bloque de biome.json
       level: must
       appliesTo: all
       statement: >-
@@ -216,6 +217,7 @@ rules:
 
     - id: STK-006
       title: Las apps declaran la versión de Node con la que se despliegan
+      short: La versión de Node
       level: should
       appliesTo: app
       statement: >-

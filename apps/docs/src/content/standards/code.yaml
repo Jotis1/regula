@@ -157,6 +157,7 @@ rules:
 
     - id: COD-006
       title: Los paquetes publicados son ESM, con exports y tipos correctos
+      short: Paquetes ESM, con exports y tipos
       level: must
       appliesTo: package
       statement: >-
@@ -212,6 +213,7 @@ rules:
 
     - id: COD-008
       title: Los conjuntos de valores son uniones de literales, no enum
+      short: Uniones de literales, no enum
       level: must
       appliesTo: all
       statement: >-
@@ -337,6 +339,7 @@ rules:
 
     - id: COD-012
       title: No se importa con import * as, salvo al recorrer un módulo
+      short: Sin import * as
       level: must
       appliesTo: all
       statement: >-

@@ -84,6 +84,7 @@ rules:
 
     - id: GIT-004
       title: Todo entra en la rama principal por PR con las comprobaciones en verde
+      short: Todo entra por PR, en verde
       level: must
       appliesTo: all
       statement: >-

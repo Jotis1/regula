@@ -7,6 +7,7 @@ order: 9
 rules:
     - id: SEC-001
       title: El CI audita las dependencias y falla con avisos altos o críticos
+      short: Auditar las dependencias
       level: must
       appliesTo: all
       statement: >-
@@ -66,6 +67,7 @@ rules:
 
     - id: SEC-004
       title: Solo los paquetes de confianza ejecutan scripts de instalación
+      short: Quién ejecuta scripts de instalación
       level: should
       appliesTo: all
       statement: >-
@@ -267,6 +269,7 @@ rules:
 
     - id: SEC-011
       title: El servidor comprueba los permisos en cada petición (A01)
+      short: Permisos en cada petición (A01)
       level: must
       appliesTo: app
       statement: >-
@@ -434,6 +437,7 @@ rules:
 
     - id: SEC-016
       title: Antes de abrir datos o endpoints se piensa en el abuso (A06)
+      short: Pensar en el abuso (A06)
       level: must
       appliesTo: all
       statement: >-
@@ -515,6 +519,7 @@ rules:
 
     - id: SEC-019
       title: Los errores se registran sin datos personales y avisan (A09)
+      short: Registrar sin datos personales (A09)
       level: must
       appliesTo: app
       statement: >-

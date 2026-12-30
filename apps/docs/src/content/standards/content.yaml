@@ -132,6 +132,7 @@ rules:
 
     - id: CNT-007
       title: Sin emojis, y con exclamaciones solo si algo es realmente bueno
+      short: Emojis y exclamaciones
       level: must
       appliesTo: all
       statement: >-

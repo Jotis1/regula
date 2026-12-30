@@ -5,6 +5,7 @@ order: 16
 rules:
     - id: BKG-001
       title: Un patrón de fondo va detrás de una cabecera, un estado vacío o una bienvenida
+      short: Dónde va un patrón de fondo
       level: must
       appliesTo: all
       statement: >-
@@ -48,6 +49,7 @@ rules:
 
     - id: BKG-003
       title: En un marco de navegador, componentes reales; en un dispositivo, también una captura
+      short: Qué va en un marco o un dispositivo
       level: must
       appliesTo: all
       statement: >-

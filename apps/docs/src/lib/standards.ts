@@ -18,6 +18,8 @@ const verification = z.discriminatedUnion("kind", [
 export const rule = z.object({
 	id: z.string().regex(/^[A-Z]{3}-\d{3}$/, "ID must look like NAM-001"),
 	title: z.string(),
+	/** What the index of the page says when the title is too long for it. */
+	short: z.string().max(40).optional(),
 	level: z.enum(["must", "should", "may"]),
 	appliesTo: z.enum(["all", "app", "package"]),
 	statement: z.string(),
@@ -174,6 +176,8 @@ export function standardsJson(
 				url: new URL(`/standards/${id}/`, site).href,
 				rules: data.rules.map((r) => ({
 					...r,
+					// Only for the index of the page
+					short: undefined,
 					examples: {
 						good: r.examples.good.map(exampleJson),
 						bad: r.examples.bad.map(exampleJson),

@@ -5,6 +5,7 @@ order: 4
 rules:
     - id: STR-001
       title: El monorepo se reparte en apps, packages, examples y scripts
+      short: Las carpetas del monorepo
       level: must
       appliesTo: all
       statement: >-
@@ -31,6 +32,7 @@ rules:
 
     - id: STR-002
       title: Cada workspace tiene src, test, e2e y scripts, sin tests en src
+      short: Las carpetas de un workspace
       level: must
       appliesTo: all
       statement: >-
@@ -90,6 +92,7 @@ rules:
 
     - id: STR-004
       title: En el src de una app solo hay carpetas del framework, compartidas por tipo y features
+      short: El src de una app
       level: must
       appliesTo: app
       statement: >-
@@ -155,6 +158,7 @@ rules:
 
     - id: STR-006
       title: Las entradas de un paquete en la raíz de src, lo privado en internal
+      short: Las entradas de un paquete
       level: must
       appliesTo: package
       statement: >-

@@ -27,6 +27,7 @@ rules:
 
     - id: STA-002
       title: El hover sube un escalón y lo deshabilitado baja al 50 %
+      short: Hover y deshabilitado
       level: must
       appliesTo: all
       statement: >-
@@ -59,6 +60,7 @@ rules:
 
     - id: STA-003
       title: Un componente se anima al usarlo o al cambiar sus datos, y nunca estorba
+      short: Cuándo se anima un componente
       level: must
       appliesTo: all
       statement: >-
@@ -84,6 +86,7 @@ rules:
 
     - id: STA-005
       title: El foco se ve siempre, con el anillo del sistema o con el borde de marca en un campo
+      short: El foco se ve siempre
       level: must
       appliesTo: all
       statement: >-
@@ -165,6 +168,7 @@ rules:
 
     - id: STA-007
       title: Donde se presenta el producto, un componente puede usarse solo, y se puede parar
+      short: Componentes que se usan solos
       level: must
       appliesTo: all
       statement: >-

@@ -5,6 +5,7 @@ order: 26
 rules:
     - id: INT-001
       title: Un workflow con checks obligatorios no se filtra por rutas ni por ramas
+      short: Checks obligatorios sin filtros
       level: must
       appliesTo: all
       statement: >-
@@ -38,6 +39,7 @@ rules:
 
     - id: INT-002
       title: Solo se saltan jobs con rutas seguras o con lo que la PR ya probó
+      short: Qué jobs se pueden saltar
       level: must
       appliesTo: all
       statement: >-

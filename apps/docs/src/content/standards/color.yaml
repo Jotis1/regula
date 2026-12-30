@@ -5,6 +5,7 @@ order: 11
 rules:
     - id: COL-001
       title: El color sale de los tokens semánticos, elegidos por su función
+      short: El color sale de los tokens
       level: must
       appliesTo: all
       statement: >-
@@ -101,6 +102,7 @@ rules:
 
     - id: COL-005
       title: Borde fuerte en controles, suave en tarjetas y de marca en foco o elegido
+      short: El borde de cada pieza
       level: must
       appliesTo: all
       statement: >-
@@ -122,6 +124,7 @@ rules:
 
     - id: COL-006
       title: Un estado usa un tono para el fondo, otro para el relleno y otro para el texto
+      short: Los tres tonos de un estado
       level: must
       appliesTo: all
       statement: >-
@@ -143,6 +146,7 @@ rules:
 
     - id: COL-007
       title: Las series de una gráfica van en su orden, con leyenda desde dos
+      short: El orden de las series
       level: must
       appliesTo: all
       statement: >-
