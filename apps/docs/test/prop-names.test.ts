@@ -40,6 +40,9 @@ const DROPPED: Record<string, string> = {
 	requiredLabel: "labels.required",
 };
 
+/** Texts about the content of the app, with none by default: they stay as props. */
+const OWN_TEXT = ["triggerLabel", "progressLabel", "countdownLabel", "valueText", "axisLabels"];
+
 describe("names of the props", () => {
 	it("no component brings back a dropped name", () => {
 		expect(
@@ -58,6 +61,15 @@ describe("names of the props", () => {
 		expect(
 			known.filter((n) => !names.has(n)),
 			"No component has these names any more: take them out of test/fixtures/prop-names.json",
+		).toEqual([]);
+	});
+
+	it("a text that the component brings goes in labels", () => {
+		expect(
+			PROPS.filter(
+				(p) => /[a-z](Labels?|Placeholder|Text|Message)$/.test(p.name) && !OWN_TEXT.includes(p.name),
+			).map((p) => `${p.component}.${p.name}`),
+			"The texts that a component brings are changed in `labels` (NAM-005)",
 		).toEqual([]);
 	});
 
