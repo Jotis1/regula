@@ -73,16 +73,16 @@ const THEME: Record<
 		darkChip: true,
 	},
 	"gray-dark": {
-		card: "bg-[linear-gradient(45deg,#0a0a0a,#404040)] shadow-lg",
+		card: "bg-[linear-gradient(45deg,#09090b,#3f3f46)] shadow-lg",
 		fg: "text-[#ffffff]",
 		sub: "text-[#ffffffcc]",
 		edge: true,
 		darkChip: false,
 	},
 	"gray-light": {
-		card: "bg-[#f5f5f5] shadow-[var(--shadow-lg),inset_0_0_0_1px_#e5e5e5]",
-		fg: "text-[#404040]",
-		sub: "text-[#525252]",
+		card: "bg-[#f4f4f5] shadow-[var(--shadow-lg),inset_0_0_0_1px_#e4e4e7]",
+		fg: "text-[#3f3f46]",
+		sub: "text-[#52525c]",
 		edge: false,
 		darkChip: true,
 	},
@@ -109,16 +109,16 @@ const THEME: Record<
 		strip: "bottom",
 	},
 	"gray-strip": {
-		card: "bg-[#f5f5f5] shadow-lg",
-		fg: "text-[#404040]",
-		sub: "text-[#737373]",
+		card: "bg-[#f4f4f5] shadow-lg",
+		fg: "text-[#3f3f46]",
+		sub: "text-[#71717b]",
 		edge: false,
 		darkChip: true,
 		strip: "bottom",
 	},
 	"gradient-strip": {
 		card: "bg-[linear-gradient(180deg,#a5c0ee,#cfc3ef)] shadow-lg",
-		fg: "text-[#404040]",
+		fg: "text-[#3f3f46]",
 		sub: "text-[#ffffffcc]",
 		edge: false,
 		darkChip: false,
@@ -126,16 +126,16 @@ const THEME: Record<
 	},
 	"salmon-strip": {
 		card: "bg-[#f2d8cf] shadow-lg",
-		fg: "text-[#404040]",
+		fg: "text-[#3f3f46]",
 		sub: "text-[#ffffffcc]",
 		edge: false,
 		darkChip: true,
 		strip: "bottom",
 	},
 	"gray-strip-vertical": {
-		card: "bg-[#f5f5f5] shadow-lg",
+		card: "bg-[#f4f4f5] shadow-lg",
 		fg: "text-[#ffffff]",
-		sub: "text-[#a3a3a3]",
+		sub: "text-[#9f9fa9]",
 		edge: false,
 		darkChip: false,
 		strip: "left",
@@ -159,7 +159,7 @@ const THEME: Record<
 };
 
 // La banda de los temas `*-strip`: el gris 800 del Figma
-const STRIP = "bg-[#262626]";
+const STRIP = "bg-[#27272a]";
 
 // Canto: borde degradado blanco (0,5 → 0,08) recortado al anillo de 1px
 const EDGE: CSSProperties = {

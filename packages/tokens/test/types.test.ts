@@ -3,7 +3,7 @@ import { type ColorName, colors, seriesColors, type ThemedToken, tokens } from "
 
 describe("módulo de tokens tipado", () => {
 	it("devuelve claro y oscuro de un token", () => {
-		expect(tokens["text-primary"]).toMatchObject({ light: "#171717", dark: "#fafafa" });
+		expect(tokens["text-primary"]).toMatchObject({ light: "#18181b", dark: "#fafafa" });
 		expectTypeOf(tokens["text-primary"]).toEqualTypeOf<ThemedToken>();
 		expectTypeOf(tokens["text-primary"].light).toBeString();
 	});

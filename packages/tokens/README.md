@@ -48,7 +48,7 @@ Ponlo junto a `tokens.css`, en cualquier orden. Más en [Color](https://regula.j
 ```ts
 import { tokens, seriesColors } from "@jotis-me/tokens";
 
-tokens["text-primary"]; // { light: "#171717", dark: "#fafafa", usage: "…" }
+tokens["text-primary"]; // { light: "#18181b", dark: "#fafafa", usage: "…" }
 ```
 
 ## Licencia

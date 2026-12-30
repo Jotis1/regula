@@ -153,8 +153,7 @@ function colors(hue: AppIconHue, variant: AppIconVariant) {
 	if (variant === "solid") return { bg: c["600"], l1: "#ffffff", l2: "#ffffff" };
 	if (variant === "light")
 		return { bg: c["50"], l1: c["800"], l2: c["600"], tilde: c["600"], border: c["200"] };
-	if (variant === "mono")
-		return { bg: data.mono, l1: "#ffffff", l2: data.neutral400, tilde: data.neutral400 };
+	if (variant === "mono") return { bg: data.mono, l1: "#ffffff", l2: data.gray400, tilde: data.gray400 };
 	return { bg: c["950"], l1: c["300"], l2: c["500"], tilde: c["500"] };
 }
 

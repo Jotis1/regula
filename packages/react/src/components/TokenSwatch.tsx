@@ -34,9 +34,9 @@ export interface TokenSwatchProps {
 // distinga de su propio color y de cualquier fondo. Un test los compara con los tokens.
 const EDGE = {
 	// color-fijo: el filo es el border-primary claro, valor del token, sea cual sea el tema de la página
-	light: "#d4d4d4",
+	light: "#d4d4d8",
 	// color-fijo: el filo es el border-primary oscuro, valor del token, sea cual sea el tema de la página
-	dark: "#404040",
+	dark: "#3f3f46",
 } as const;
 
 const SIZE: Record<TokenSwatchLayout, string> = { row: "size-5", card: "size-6" };

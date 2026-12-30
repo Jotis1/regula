@@ -28,7 +28,7 @@ import Github from "@jotis-me/assets/logos/social/github.svg?raw";
 <span set:html={Github} />
 ```
 
-`@jotis-me/assets/payments/<nombre>.svg`, `@jotis-me/assets/cursors/<nombre>.svg` (usable como `cursor: url(…) 6 4, grab`), `@jotis-me/assets/hand-drawn/*.svg` (87 trazos) y `@jotis-me/assets/patterns/*.svg` (4 texturas). La tinta de los trazos es `currentColor`: ponlos en línea dentro de un elemento con `text-primary` y saldrán en #171717 en claro y #FAFAFA en oscuro. Uno o dos trazos por vista, nunca en pantallas de trabajo.
+`@jotis-me/assets/payments/<nombre>.svg`, `@jotis-me/assets/cursors/<nombre>.svg` (usable como `cursor: url(…) 6 4, grab`), `@jotis-me/assets/hand-drawn/*.svg` (87 trazos) y `@jotis-me/assets/patterns/*.svg` (4 texturas). La tinta de los trazos es `currentColor`: ponlos en línea dentro de un elemento con `text-primary` y saldrán en #18181b en claro y #FAFAFA en oscuro. Uno o dos trazos por vista, nunca en pantallas de trabajo.
 
 ## Iconos de app
 
