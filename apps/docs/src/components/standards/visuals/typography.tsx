@@ -35,9 +35,9 @@ export const typography = {
 		<p className="font-display text-display-sm font-bold text-primary">Gastos de octubre</p>
 	),
 	"aligned-figures": () => (
-		<Figures values={["1.284,50", "91,10", "111,00"]} className="text-right tabular-nums" />
+		<Figures values={["1284,50", "91,10", "111,00"]} className="text-right tabular-nums" />
 	),
-	"loose-figures": () => <Figures values={["1.284,5", "91,10", "111"]} className="text-left" />,
+	"loose-figures": () => <Figures values={["1284,5", "91,10", "111"]} className="text-left" />,
 	"balanced-title": () => <Title className="text-balance" />,
 	"orphan-title": () => <Title />,
 };

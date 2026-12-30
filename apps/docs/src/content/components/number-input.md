@@ -1,7 +1,7 @@
 ---
 
 name: NumberInput
-description: "Campo numérico con botones para restar y sumar, mínimo, máximo y paso, en formato es-ES."
+description: "Campo numérico con botones para restar y sumar, mínimo, máximo y paso, con el formato del idioma."
 interactive: true
 astroNote: "Los botones y las flechas necesitan JavaScript: úsalo en una isla con `client:load`. `onChange` es una función, así que envuélvelo en un `.tsx`."
 ---
@@ -14,7 +14,7 @@ astroNote: "Los botones y las flechas necesitan JavaScript: úsalo en una isla c
 
 **Teclado.** Flechas arriba y abajo suman y restan el paso; Inicio y Fin van al mínimo y al máximo; Re Pág y Av Pág, diez pasos. Los botones no entran en el orden de tabulación: con teclado basta el campo.
 
-**Formato.** Siempre en `es-ES`, sea cual sea el idioma del navegador: se escribe y se ve con coma decimal (`12,5`) y punto de miles desde cinco cifras (`10.800`). Un punto que no puede ser de miles cuenta como coma: `12.50` es 12,5. La rueda del ratón no cambia el valor.
+**Formato.** El del idioma de `RegulaMessages`, sea cual sea el del navegador. Por defecto, `es-ES`: se escribe y se ve con coma decimal (`12,5`) y punto de miles desde cinco cifras (`10.800`). Un punto que no puede ser de miles cuenta como coma: `12.50` es 12,5. La rueda del ratón no cambia el valor.
 
 **Importes.** Con `format={{ style: "currency", currency: "EUR" }}` se ve en euros, con sus céntimos. Los importes que se escriben enteros no llevan `step`: con él, al salir del campo se ajustan al paso.
 

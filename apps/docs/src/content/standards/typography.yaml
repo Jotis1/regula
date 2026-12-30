@@ -77,7 +77,7 @@ rules:
                 lang: tsx
                 code: |-
                     <h1 className="text-md font-semibold text-secondary">Gastos de octubre</h1>
-                    <p className="font-display text-display-md font-semibold">1.284,50 €</p>
+                    <p className="font-display text-display-md font-semibold">1284,50 €</p>
           bad:
               - caption: Un tamaño inventado, sin su interlineado
                 lang: tsx
@@ -179,14 +179,14 @@ rules:
                 lang: tsx
                 code: |-
                     <article className="prose">
-                        <Markdown>{leccion.texto}</Markdown>
+                        <Markdown>{lesson.text}</Markdown>
                     </article>
           bad:
               - caption: "Una copia propia, que nadie actualiza."
                 lang: css
                 code: |-
-                    .leccion h2 { margin-top: 48px; font-size: 24px; }
-                    .leccion ul { padding-left: 24px; list-style: disc; }
+                    .lesson h2 { margin-top: 48px; font-size: 24px; }
+                    .lesson ul { padding-left: 24px; list-style: disc; }
       verification:
           kind: review
           review: "Que ningún CSS de la app dé estilo a las etiquetas de un texto largo."
@@ -208,24 +208,24 @@ rules:
               - caption: Hay sitio para dos líneas, con guion si hace falta
                 lang: tsx
                 code: |-
-                    <span className="line-clamp-2 wrap-break-word hyphens-auto">{categoria.nombre}</span>
+                    <span className="line-clamp-2 wrap-break-word hyphens-auto">{category.name}</span>
               - caption: Solo hay una línea
                 lang: tsx
                 code: |-
-                    <span className="truncate">{categoria.nombre}</span>
+                    <span className="truncate">{category.name}</span>
               - caption: Un código largo se parte sin guion
                 lang: tsx
                 code: |-
-                    <code className="break-all">{reserva.codigo}</code>
+                    <code className="break-all">{booking.code}</code>
           bad:
               - caption: Se corta en seco
                 lang: tsx
                 code: |-
-                    <span className="overflow-hidden whitespace-nowrap">{categoria.nombre}</span>
+                    <span className="overflow-hidden whitespace-nowrap">{category.name}</span>
               - caption: No se sabe qué se va a borrar
                 lang: tsx
                 code: |-
-                    <h2 className="truncate">¿Borrar {categoria.nombre}?</h2>
+                    <h2 className="truncate">¿Borrar {category.name}?</h2>
       verification:
           kind: review
           review: "Probar cada texto con el nombre más largo que pueda llegar, a 320 px: que no se corte en seco, ni donde hay que decidir."

@@ -18,7 +18,7 @@ astroNote: "Necesita JavaScript: envuelve la parte interactiva de la página en 
 
 **Visual.** Región fija abajo a la derecha, a 16px de los bordes, con los avisos apilados a 12px y el más nuevo abajo. En pantallas estrechas ocupa el ancho menos 16px a cada lado. Como mucho caben cinco: al llegar el sexto, se va el más antiguo. Si no caben en la ventana, la pila se desplaza, con el más nuevo a la vista.
 
-**Accesibilidad.** La región es un `section` con nombre («Avisos»), que los lectores de pantalla ofrecen como punto de referencia. Cada aviso es una `Notification`, que se anuncia sola sin mover el foco. Lo que no deja pasar la región son los clics: la página de debajo sigue respondiendo. Al cerrar un aviso con el teclado, el foco pasa al siguiente o vuelve a donde estaba.
+**Accesibilidad.** La región es un `section` con nombre («Avisos»), que los lectores de pantalla ofrecen como punto de referencia. Cada aviso es una `Notification`, que se anuncia sola sin mover el foco. La región deja pasar los clics: la página de debajo sigue respondiendo. Al cerrar un aviso con el teclado, el foco pasa al siguiente o vuelve a donde estaba.
 
 **Sobre un modal.** Los avisos salen por encima de `Modal` y `Slideout`, y cerrarlos no cierra la capa. Si van a tapar sus botones, suben hasta quedar justo encima. Con el tabulador no se sale del modal, así que con el teclado se llega a ellos al cerrarlo.
 

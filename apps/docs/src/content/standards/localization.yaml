@@ -38,7 +38,7 @@ rules:
           Las cifras, las fechas, las horas, las monedas y las listas se formatean con `Intl` (`NumberFormat`,
           `DateTimeFormat`, `RelativeTimeFormat`, `ListFormat`), con la configuración regional escrita de forma
           explícita. No se montan a mano ni se deja la configuración regional de la máquina. En español, un importe se
-          escribe `1.284,50 €` y una fecha, `29 oct 2026`.
+          escribe `12.845,50 €` y una fecha, `29 oct 2026`.
       rationale: >-
           Cada idioma pone el separador de miles, el símbolo de la moneda y el orden de la fecha a su manera, e
           `Intl` ya lo sabe. Sin configuración regional explícita, el servidor formatea a la suya y el navegador a
@@ -50,7 +50,7 @@ rules:
                 code: |-
                     const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
                     euros.format(1234.5); // "1234,50 €"
-              - caption: "Un importe y una fecha en español: `1.284,50 €` y `29 oct 2026`."
+              - caption: "Un importe y una fecha en español: `12.845,50 €` y `29 oct 2026`."
                 visual: spanish-formats
           bad:
               - caption: El importe montado a mano
