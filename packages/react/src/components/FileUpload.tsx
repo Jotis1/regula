@@ -202,6 +202,13 @@ export function FileUpload({
 						const failed = f.status === "error";
 						const done = !failed && (f.status === "complete" || (f.progress ?? 0) >= 100);
 						const fill = progressStyle === "fill";
+						const size =
+							f.size === undefined ? null : (
+								<>
+									{formatBytes(f.size, m.locale)}
+									<span aria-hidden="true"> | </span>
+								</>
+							);
 						const percent = done ? 100 : Math.round(f.progress ?? 0);
 						return (
 							<li
@@ -251,8 +258,7 @@ export function FileUpload({
 													</span>
 												) : fill ? (
 													<>
-														{formatBytes(f.size ?? 0, m.locale)}
-														<span aria-hidden="true"> | </span>
+														{size}
 														{done ? (
 															<span className="font-medium text-success-primary tabular-nums">
 																<CheckCircle size={14} /> {percent}%
@@ -271,8 +277,7 @@ export function FileUpload({
 													</>
 												) : (
 													<>
-														{formatBytes(f.size ?? 0, m.locale)}
-														<span aria-hidden="true"> | </span>
+														{size}
 														{done ? (
 															<span className="font-medium text-success-primary">
 																<CheckCircle size={14} /> {t.complete}

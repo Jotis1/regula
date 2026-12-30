@@ -176,13 +176,15 @@ export function CodeSnippet({
 	const vertical = variant === "vertical";
 	const lineNumbers = lineNumbersProp ?? !vertical;
 	const list = tabs?.length ? tabs : [{ label: l.code, code: code ?? "" }];
-	const [index, setIndex] = useState(0);
+	const [chosen, setIndex] = useState(0);
+	// The app can take tabs away
+	const index = Math.min(chosen, list.length - 1);
 	const [copied, setCopied] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 	const id = useId();
 	const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-	const current = list[Math.min(index, list.length - 1)] as CodeSnippetTab;
+	const current = list[index] as CodeSnippetTab;
 	const language = current.language ?? languageProp;
 	const rows = (current.diff ?? diff) ? readDiff(current.code) : undefined;
 	const lines = rows ? rows.map((r) => r.text) : current.code.replace(/\n$/, "").split("\n");
@@ -216,10 +218,12 @@ export function CodeSnippet({
 	};
 
 	const onTabKey = (e: KeyboardEvent, i: number) => {
-		const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-		if (!step) return;
+		const last = list.length - 1;
+		const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i ? i - 1 : last, Home: 0, End: last }[
+			e.key
+		];
+		if (next === undefined) return;
 		e.preventDefault();
-		const next = (i + step + list.length) % list.length;
 		setIndex(next);
 		tabRefs.current[next]?.focus();
 	};
