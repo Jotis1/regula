@@ -9,14 +9,14 @@
 
 - [x] 2.1 `version` dice si la versión ya está etiquetada, y `pack` y `publish` corren solo si no; comprobado con un test en `release.test.ts` y con las dos situaciones en local
 - [x] 2.2 `environment: npm` en `publish`, con un test que falla si se quita, y el comentario de `release.yml` al día
-- [ ] 2.3 Con permiso de Jotis, crear en GitHub el entorno `npm`, solo para `main` y con Jotis de revisor; comprobado leyendo sus reglas con la API
+- [x] 2.3 Con permiso de Jotis, crear en GitHub el entorno `npm`, solo para `main` y con Jotis de revisor; comprobado leyendo sus reglas con la API
 - [x] 2.4 `SEC-005` con el entorno, su porqué y su ejemplo; comprobado con los tests de normas
 
 ## 3. MCP
 
 - [x] 3.1 Máximo de 3 mensajes, con su test y el de los 500 kB con los datos reales
 - [x] 3.2 Contrato 0.13.0 y su línea en el historial; comprobado con `mcp-contract.test.ts`
-- [ ] 3.3 Con permiso de Jotis, comprobar en Vercel la regla de 100 peticiones por minuto de `/mcp`, y crearla si no está
+- [x] 3.3 Con permiso de Jotis, comprobar en Vercel la regla de 100 peticiones por minuto de `/mcp`, y crearla si no está
 
 ## 4. CSP
 
@@ -25,7 +25,7 @@
 
 ## 5. Cierre
 
-- [ ] 5.1 Tests, tipos, lint, normas y e2e de la web en los tres navegadores
+- [x] 5.1 Tests, tipos, lint, normas y e2e de la web en los tres navegadores
 
 ## Workflow follow-up
 

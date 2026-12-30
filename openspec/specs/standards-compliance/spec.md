@@ -394,7 +394,7 @@ Regula SHALL cumplir las normas de seguridad el día que se publican:
 - **THEN** puede avisar en privado de una vulnerabilidad, como dice `SECURITY.md`
 
 ### Requirement: Cabeceras de seguridad comprobadas
-Un test de la web SHALL fallar si la configuración de despliegue no envía en todas las rutas `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y una CSP con `frame-ancestors 'none'`. El e2e que recorre todas las páginas SHALL fallar si una página no lleva CSP o si el navegador informa de una violación de la CSP, nombrando la página y la directiva.
+Un test de la web SHALL fallar si la configuración de despliegue no envía en todas las rutas `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y una CSP con `frame-ancestors 'none'`, o si la CSP de una página no lleva `object-src 'none'`, `base-uri 'none'` y `form-action 'self'`. El e2e que recorre todas las páginas SHALL fallar si una página no lleva CSP o si el navegador informa de una violación de la CSP, nombrando la página y la directiva.
 
 #### Scenario: Script bloqueado
 - **WHEN** una PR añade un script en línea que la CSP no permite
@@ -403,6 +403,10 @@ Un test de la web SHALL fallar si la configuración de despliegue no envía en t
 #### Scenario: Cabecera quitada
 - **WHEN** una PR quita `X-Content-Type-Options` de la configuración de despliegue
 - **THEN** el test de las cabeceras falla y nombra la cabecera
+
+#### Scenario: Directiva quitada
+- **WHEN** una PR quita `base-uri` de la CSP de la web
+- **THEN** el test falla y nombra una página y la directiva
 
 ### Requirement: Regula cumple el OWASP Top 10
 La web de Regula SHALL cumplir `SEC-011` a `SEC-020` en lo que le aplica: es pública, de solo lectura y sin usuarios, así que `SEC-017` no aplica, y de `SEC-011` solo aplican CORS y SSRF. La ruta `/mcp` SHALL responder a un cuerpo mal formado con un error JSON-RPC genérico, sin traza, y un test SHALL comprobarlo.
@@ -581,7 +585,7 @@ La web de Regula SHALL cumplir las normas de diseño de la guía. Las que se pue
 - **THEN** la comprobación pasa
 
 ### Requirement: Procedencia de las dependencias comprobada
-El CI SHALL fallar antes de instalar nada, nombrando el archivo, el paquete y `SEC-013`, si una dependencia no sale del registro de npm. SHALL mirar todas las listas de dependencias de cada `package.json`, incluidas las opcionales y `overrides`, y la dirección y el nombre de cada paquete en `bun.lock`. También SHALL fallar si `bun.lock` repite un bloque o una clave, si un paquete sale de un archivo local o si el repo configura otro registro.
+El CI SHALL fallar antes de instalar nada, nombrando el archivo, el paquete y `SEC-013`, si una dependencia no sale del registro de npm. SHALL mirar todas las listas de dependencias de cada `package.json`, incluidas las opcionales y `overrides`, y la dirección y el nombre de cada paquete en `bun.lock`. También SHALL fallar si `bun.lock` repite un bloque o una clave, si un paquete sale de un archivo local o si el repo guarda un `.npmrc`, un `bunfig.toml` o un `.env`, digan lo que digan.
 
 #### Scenario: Dirección ajena en el lockfile
 - **WHEN** una PR cambia en `bun.lock` la dirección de un paquete por la de otro servidor, sin tocar ningún `package.json`
@@ -602,6 +606,14 @@ El CI SHALL fallar antes de instalar nada, nombrando el archivo, el paquete y `S
 #### Scenario: Alias declarado
 - **WHEN** un `package.json` declara `"react-18": "npm:react@18.3.1"`
 - **THEN** el CI lo acepta
+
+#### Scenario: Registro que se parece al de npm
+- **WHEN** una PR añade un `.npmrc` con `registry=https://registry.npmjs.org.evil.example/`
+- **THEN** el CI falla sin instalar nada y nombra el `.npmrc`
+
+#### Scenario: Variables de entorno en el repo
+- **WHEN** una PR añade un `.env` con `BUN_CONFIG_REGISTRY`
+- **THEN** el CI falla sin instalar nada y nombra el `.env`, y un `.env.example` se acepta
 
 ### Requirement: Detección de cambios sin huecos
 Un archivo movido SHALL contar por su ruta de origen y por la de destino. En un push a `main` SHALL correr todo, cambie lo que cambie.
