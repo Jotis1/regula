@@ -33,12 +33,14 @@ Regula no trae un tablero: se hace con sus piezas. Hacen falta dos formas de mov
 - **Con el dedo y con teclado,** un [`Dropdown`](/components/dropdown/) «Mover» en cada tarjeta, con las columnas como opciones. El arrastre del navegador no funciona bien en táctil y no existe con teclado.
 
 ```tsx
-<li
+<Card
+	as="li"
+	size="sm"
 	id={`card-${task.id}`}
 	tabIndex={-1}
 	draggable
 	onDragStart={(event) => event.dataTransfer.setData("text/plain", task.id)}
-	className="flex flex-col gap-3 rounded-xl border border-secondary bg-primary p-3 shadow-xs"
+	className="flex flex-col gap-3"
 >
 	<a href={task.href} draggable={false}>{task.title}</a>
 	<Dropdown
@@ -49,7 +51,7 @@ Regula no trae un tablero: se hace con sus piezas. Hacen falta dos formas de mov
 		selectedValue={task.column}
 		onSelectionChange={(column) => move(task.id, column)}
 	/>
-</li>
+</Card>
 ```
 
 Después de mover:
@@ -75,4 +77,4 @@ Las columnas se desplazan de lado dentro de su caja, y se ve el borde de la sigu
 
 ## Con qué se hace
 
-[`Badge`](/components/badge/) con punto para el nombre de la columna, [`Dropdown`](/components/dropdown/) para mover, [`AvatarGroup`](/components/avatar-group/) para las personas, [`FilterBar`](/components/filter-bar/) encima y [`Modal`](/components/modal/) para abrir una tarjeta sin perder el sitio, o una página si dentro se trabaja un rato. Si lo que se ordena es una lista con niveles, [`TreeView`](/components/tree-view/) ya trae mover con ratón, dedo y teclado.
+[`Card`](/components/card/) para cada tarjeta, [`Badge`](/components/badge/) con punto para el nombre de la columna, [`Dropdown`](/components/dropdown/) para mover, [`AvatarGroup`](/components/avatar-group/) para las personas, [`FilterBar`](/components/filter-bar/) encima y [`Modal`](/components/modal/) para abrir una tarjeta sin perder el sitio, o una página si dentro se trabaja un rato. Si lo que se ordena es una lista con niveles, [`TreeView`](/components/tree-view/) ya trae mover con ratón, dedo y teclado.
