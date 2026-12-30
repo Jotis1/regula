@@ -130,6 +130,7 @@ rules:
 
     - id: PRT-006
       title: Un estado se escribe con su palabra y un enlace enseña su dirección
+      short: Estados y enlaces en papel
       level: must
       appliesTo: app
       statement: >-
@@ -149,6 +150,7 @@ rules:
 
     - id: PRT-007
       title: El PDF lleva título e idioma, y su texto se puede seleccionar
+      short: Título, idioma y texto del PDF
       level: must
       appliesTo: app
       statement: >-

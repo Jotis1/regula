@@ -50,8 +50,14 @@ test("el ancla de una norma retirada lleva a la que la sustituye", async ({ page
 test("el índice de la página enlaza a cada norma del área", async ({ page }) => {
 	await page.goto("/standards/language/");
 	const toc = page.getByRole("navigation", { name: "En esta página" });
-	for (const id of ["LNG-001", "LNG-002", "LNG-003", "LNG-004"])
-		await expect(toc.getByRole("link", { name: id })).toHaveAttribute("href", `#${id.toLowerCase()}`);
+	await expect(toc.getByRole("link", { name: "El código va en inglés" })).toHaveAttribute(
+		"href",
+		"#lng-001",
+	);
+	// A code says nothing to whoever does not know it, and a long title has a short one
+	await expect(toc.getByRole("link", { name: /^[A-Z]{3}-\d{3}$/ })).toHaveCount(0);
+	await page.goto("/standards/composition/");
+	await expect(toc.getByRole("link", { name: "Deshacer o preguntar" })).toHaveAttribute("href", "#cps-015");
 });
 
 async function search(page: Page, text: string) {

@@ -5,6 +5,7 @@ order: 12
 rules:
     - id: TYP-001
       title: Geist para la interfaz, Bricolage para titulares y Mono para código
+      short: Geist, Bricolage y Mono
       level: must
       appliesTo: all
       statement: >-

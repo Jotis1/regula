@@ -21,6 +21,7 @@ const { items } = Astro.props;
 					orientation="vertical"
 					variant="line"
 					aria-label="En esta página"
+					className="[&_a]:whitespace-normal"
 					items={items.map((i) => ({ id: i.slug, label: i.text, href: `#${i.slug}` }))}
 				/>
 			</>

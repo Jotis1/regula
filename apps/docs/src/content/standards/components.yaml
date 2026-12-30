@@ -103,6 +103,7 @@ rules:
 
     - id: CMP-006
       title: "Al cargar, Skeleton si se conoce la forma, Spinner si es corto y ProgressBar si se mide"
+      short: Skeleton, Spinner o ProgressBar
       level: must
       appliesTo: all
       statement: >-
@@ -122,6 +123,7 @@ rules:
 
     - id: CMP-007
       title: "El resultado de una acción va en Notification, lo que hay que leer en Alert y lo de toda la app en Banner"
+      short: Notification, Alert o Banner
       level: must
       appliesTo: all
       statement: >-
@@ -149,6 +151,7 @@ rules:
 
     - id: CMP-008
       title: "Una opción se elige con RadioGroup o Select, varias con Checkbox y un ajuste inmediato con Toggle"
+      short: RadioGroup, Select, Checkbox o Toggle
       level: should
       appliesTo: all
       statement: >-
@@ -250,6 +253,7 @@ rules:
 
     - id: CMP-013
       title: Un directo lleva un solo acento, y «En directo» no va en rojo
+      short: Un solo acento en un directo
       level: must
       appliesTo: all
       statement: >-

@@ -10,7 +10,7 @@ async function ready(page: Page) {
 test("están los 332 SVG: 232 de apps, 16 integraciones y 34 redes, con su recuento", async ({ page }) => {
 	await ready(page);
 	await expect(page.locator("[data-logo]")).toHaveCount(232 + 16 + 34);
-	await expect(page.locator("#logo-count")).toHaveText("282 logos");
+	await expect(page.locator("#logo-count")).toBeEmpty();
 	await page.getByRole("group", { name: "Set de logos" }).getByRole("button", { name: "Redes" }).click();
 	await expect(page.locator("#logo-count")).toHaveText("34 de 282");
 });
@@ -76,7 +76,7 @@ test("sin resultados: nombra lo buscado y «Limpiar búsqueda» devuelve los log
 	await expect(page.locator("#logo-count")).toHaveText("0 de 282");
 	await expect(page.getByRole("heading", { name: "Nada con «zzzz»" })).toBeVisible();
 	await page.getByRole("button", { name: "Limpiar búsqueda" }).click();
-	await expect(page.locator("#logo-count")).toHaveText("282 logos");
+	await expect(page.locator("#logo-count")).toBeEmpty();
 	await expect(page.getByLabel("Buscar logo")).toBeFocused();
 });
 

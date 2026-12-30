@@ -33,7 +33,7 @@ const tokens = tokenSections(area.id, type.groups);
 	title={title}
 	description={description}
 	headings={[
-		...rules.map((r) => ({ slug: anchorOf(r.id), text: r.id })),
+		...rules.map((r) => ({ slug: anchorOf(r.id), text: r.short ?? r.title })),
 		...(reference?.headings.filter((h) => h.depth === 2) ?? []),
 		...tokens,
 		...(retired.length ? [{ slug: "normas-retiradas", text: "Normas retiradas" }] : []),

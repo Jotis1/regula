@@ -5,6 +5,7 @@ order: 1
 rules:
     - id: NAM-001
       title: Los paquetes privados se llaman como su dominio, al revés
+      short: Nombres de los paquetes privados
       level: must
       appliesTo: all
       statement: >-
@@ -65,6 +66,7 @@ rules:
 
     - id: NAM-003
       title: Los archivos se llaman en kebab-case, y los componentes pueden ir en PascalCase
+      short: Nombres de los archivos
       level: must
       appliesTo: all
       statement: >-

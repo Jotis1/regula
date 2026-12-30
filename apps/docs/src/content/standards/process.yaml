@@ -5,6 +5,7 @@ order: 27
 rules:
     - id: PRO-001
       title: "Un cambio de código pasa por cinco pasos: explorar, proponer, revisar, aplicar y archivar"
+      short: Los cinco pasos de un cambio
       level: must
       appliesTo: all
       statement: >-

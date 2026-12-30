@@ -5,6 +5,7 @@ order: 6
 rules:
     - id: TST-001
       title: Cada cambio de comportamiento lleva un test que fallaría sin él
+      short: Cada cambio lleva su test
       level: must
       appliesTo: all
       statement: >-

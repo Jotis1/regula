@@ -121,6 +121,7 @@ rules:
 
     - id: PRF-005
       title: Las fuentes son propias y solo se precargan las del primer pintado
+      short: Las fuentes
       level: must
       appliesTo: app
       statement: >-
@@ -150,6 +151,7 @@ rules:
 
     - id: PRF-006
       title: Una página se pinta en el servidor y solo lleva al navegador lo interactivo
+      short: Pintar en el servidor
       level: should
       appliesTo: app
       statement: >-

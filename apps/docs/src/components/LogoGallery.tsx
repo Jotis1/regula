@@ -155,7 +155,7 @@ export function LogoGallery({ logos }: { logos: LogoEntry[] }) {
 	return (
 		<GalleryShell
 			idPrefix="logo"
-			count={shown === total ? `${total} logos` : `${shown} de ${total}`}
+			count={shown === total ? "" : `${shown} de ${total}`}
 			asideLabel="Logo elegido"
 			chosen={selected ? chosenOf(selected, svg) : undefined}
 			sheetOpen={sheetOpen}
@@ -169,7 +169,7 @@ export function LogoGallery({ logos }: { logos: LogoEntry[] }) {
 							iconLeading={SearchMd}
 							type="search"
 							autoComplete="off"
-							placeholder={`Buscar entre ${total} logos`}
+							placeholder="Buscar logo"
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
 						/>

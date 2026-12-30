@@ -71,6 +71,7 @@ rules:
 
     - id: BRA-004
       title: Una app nueva elige sus letras y su tono con las mismas reglas
+      short: Letras y tono de una app nueva
       level: must
       appliesTo: app
       statement: >-

@@ -131,6 +131,7 @@ rules:
 
     - id: VER-004
       title: Las prerreleases salen con el modo pre y una etiqueta propia
+      short: Las prerreleases
       level: must
       appliesTo: package
       statement: >-
@@ -191,6 +192,7 @@ rules:
 
     - id: VER-006
       title: El lockfile está en el repo y el CI instala con --frozen-lockfile
+      short: El lockfile
       level: must
       appliesTo: all
       statement: >-
@@ -268,6 +270,7 @@ rules:
 
     - id: VER-009
       title: Las dependencias internas usan workspace:, y no llegan a npm
+      short: Dependencias internas
       level: must
       appliesTo: package
       statement: >-

@@ -143,6 +143,15 @@ describe("colección de normas", () => {
 	});
 });
 
+describe("the index of an area", () => {
+	it("says what each rule is about in two lines at most", () => {
+		const long = areas.flatMap((a) =>
+			(a.data as StandardArea).rules.filter((r) => (r.short ?? r.title).length > 60).map((r) => r.id),
+		);
+		expect(long, "give them a `short`").toEqual([]);
+	});
+});
+
 describe("/standards.json", () => {
 	const entries = areas.map((a) => ({ id: a.slug, data: a.data as StandardArea }));
 	const json = standardsJson(entries, "9.9.9", "https://regula.jotis.me/");

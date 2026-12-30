@@ -6,6 +6,7 @@ order: 9.5
 rules:
     - id: CPS-001
       title: Cuando empieces una pantalla, decide a qué viene quien entra y qué tiene que ver primero
+      short: A qué viene quien entra
       level: should
       appliesTo: all
       statement: >-
@@ -27,6 +28,7 @@ rules:
 
     - id: CPS-002
       title: Cuando haya varias partes, que se lean en un solo recorrido
+      short: Un solo recorrido
       level: should
       appliesTo: all
       statement: >-
@@ -47,6 +49,7 @@ rules:
 
     - id: CPS-003
       title: "Cuando un bloque tenga varios datos, reparte papeles: uno manda, otros apoyan y el resto acompaña"
+      short: Un dato manda y otros apoyan
       level: should
       appliesTo: all
       statement: >-
@@ -69,6 +72,7 @@ rules:
 
     - id: CPS-004
       title: Cuando pongas un fondo fuerte, mira cuántos niveles necesita lo de dentro
+      short: Fondos fuertes
       level: should
       appliesTo: all
       statement: >-
@@ -90,6 +94,7 @@ rules:
 
     - id: CPS-005
       title: Cuando presentes algo, enséñalo en uso, con un caso creíble y el mismo en toda la página
+      short: Enseñarlo en uso
       level: should
       appliesTo: all
       statement: >-
@@ -111,6 +116,7 @@ rules:
 
     - id: CPS-006
       title: Cuando elijas la forma de un contenido, que la decida lo que se va a hacer con él
+      short: La forma del contenido
       level: should
       appliesTo: all
       statement: >-
@@ -132,6 +138,7 @@ rules:
 
     - id: CPS-007
       title: Cuando algo se repita o no ayude a entender, decidir o actuar, quítalo
+      short: Quitar lo que sobra
       level: should
       appliesTo: all
       statement: >-
@@ -152,6 +159,7 @@ rules:
 
     - id: CPS-008
       title: Cuando el contenido no llene su sitio, cambia el sitio; cuando no quepa, elige qué se queda
+      short: Si sobra sitio o no cabe
       level: should
       appliesTo: all
       statement: >-
@@ -173,6 +181,7 @@ rules:
 
     - id: CPS-009
       title: Cuando una página valga igual para otro cambiándole el nombre, enseña algo que solo pueda ser suyo
+      short: Algo que solo sea suyo
       level: should
       appliesTo: all
       statement: >-
@@ -195,6 +204,7 @@ rules:
 
     - id: CPS-010
       title: Cuando algo cambie, que lo demás no se mueva de sitio
+      short: Que lo demás no se mueva
       level: should
       appliesTo: all
       statement: >-
@@ -215,6 +225,7 @@ rules:
 
     - id: CPS-011
       title: Cuando un dato se entienda solo, enséñalo sin etiqueta
+      short: Datos sin etiqueta
       level: should
       appliesTo: all
       statement: >-
@@ -237,6 +248,7 @@ rules:
 
     - id: CPS-012
       title: Cuando una pantalla se use a diario, apriétala; cuando se visite una vez, dale aire
+      short: Apretar o dar aire
       level: should
       appliesTo: all
       statement: >-
@@ -257,6 +269,7 @@ rules:
 
     - id: CPS-013
       title: Cuando alguien entre en un detalle y vuelva, que lo encuentre como lo dejó
+      short: Volver a donde estaba
       level: should
       appliesTo: all
       statement: >-
@@ -278,6 +291,7 @@ rules:
 
     - id: CPS-014
       title: Cuando alguien haya escrito algo, que no lo pierda sin decidirlo
+      short: No perder lo escrito
       level: must
       appliesTo: all
       statement: >-
@@ -298,6 +312,7 @@ rules:
 
     - id: CPS-015
       title: Cuando algo se borre, que se pueda deshacer; si no se puede, pregunta antes
+      short: Deshacer o preguntar
       level: must
       appliesTo: all
       statement: >-

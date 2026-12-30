@@ -143,7 +143,8 @@ describe("plantilla de página de componente", () => {
 	it("con un componente del catálogo: migas, grupo, anterior/siguiente y relacionados", () => {
 		expect(button).toContain('href="/components/"');
 		expect(button).toContain('href="/components/#acciones"');
-		expect(button).toMatch(/>Acciones<\/span>/);
+		// The group is in the breadcrumbs, and only there
+		expect(button).not.toMatch(/>Acciones<\/span>/);
 		expect(button).toMatch(/href="\/components\/button-utility\/"[^>]*rel="next"/);
 		expect(button).not.toContain('rel="prev"');
 	});

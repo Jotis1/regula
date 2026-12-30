@@ -5,6 +5,7 @@ order: 28
 rules:
     - id: AGT-001
       title: AGENTS.md en la raíz dice los comandos, la estructura y dónde están las normas
+      short: Qué dice AGENTS.md
       level: must
       appliesTo: all
       statement: >-
@@ -154,6 +155,7 @@ rules:
 
     - id: AGT-005
       title: Lo compartido del agente se versiona y lo personal se ignora
+      short: Lo compartido y lo personal
       level: must
       appliesTo: all
       statement: >-
@@ -216,6 +218,7 @@ rules:
 
     - id: AGT-007
       title: El agente no se salta las comprobaciones ni fusiona sin permiso para esa PR
+      short: Ni saltarse comprobaciones ni fusionar
       level: must
       appliesTo: all
       statement: >-
@@ -360,6 +363,7 @@ rules:
 
     - id: AGT-011
       title: Una dependencia propuesta por el agente se comprueba antes de instalarla
+      short: Comprobar una dependencia nueva
       level: must
       appliesTo: all
       statement: >-
@@ -449,6 +453,7 @@ rules:
 
     - id: AGT-014
       title: El agente no escribe código hasta que una persona aprueba la propuesta
+      short: Sin código hasta aprobar la propuesta
       level: must
       appliesTo: all
       statement: >-
@@ -487,6 +492,7 @@ rules:
 
     - id: AGT-015
       title: Ante una duda que cambia el resultado, el agente pregunta
+      short: Ante la duda, preguntar
       level: must
       appliesTo: all
       statement: >-

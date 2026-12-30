@@ -70,9 +70,9 @@ test.describe("escritorio", () => {
 
 	test("pulsar un enlace lleva a su sección y la marca", async ({ page }) => {
 		await page.goto("/standards/content/");
-		await toc(page).getByRole("link", { name: "CNT-003" }).click();
+		await toc(page).getByRole("link", { name: "Una broma por pantalla" }).click();
 		await expect(page).toHaveURL(/#cnt-003$/);
-		await expect(toc(page).getByRole("link", { name: "CNT-003" })).toHaveAttribute(
+		await expect(toc(page).getByRole("link", { name: "Una broma por pantalla" })).toHaveAttribute(
 			"aria-current",
 			"location",
 		);

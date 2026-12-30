@@ -58,7 +58,7 @@ for (const g of GALLERIES) {
 			const html = await (await request.get(g.path)).text();
 			expect(Buffer.byteLength(html)).toBeLessThan(400 * 1024);
 			await ready(page, g);
-			await expect(page.locator(`#${g.prefix}-count`)).toHaveText(`${g.entries} ${g.noun}`);
+			await expect(page.locator(`#${g.prefix}-count`)).toBeEmpty();
 			expect(await page.locator("[data-item]").count()).toBeGreaterThan(0);
 		});
 
@@ -85,7 +85,7 @@ for (const g of GALLERIES) {
 			await expect(page.getByRole("heading", { name: "Nada con «zzzz»" })).toBeVisible();
 			await page.getByRole("button", { name: "Limpiar búsqueda" }).click();
 			await expect(page.getByLabel(g.label)).toHaveValue("");
-			await expect(page.locator(`#${g.prefix}-count`)).toHaveText(`${g.entries} ${g.noun}`);
+			await expect(page.locator(`#${g.prefix}-count`)).toBeEmpty();
 		});
 	});
 }

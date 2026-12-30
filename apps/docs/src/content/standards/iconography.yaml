@@ -5,6 +5,7 @@ order: 15
 rules:
     - id: ICN-001
       title: Los iconos son los de Untitled UI, y el que falta se dibuja igual
+      short: Los iconos son los de Untitled UI
       level: must
       appliesTo: all
       statement: >-
@@ -33,6 +34,7 @@ rules:
 
     - id: ICN-002
       title: El tamaño del icono sale del texto que acompaña, y no pasa de 24 px
+      short: El tamaño de un icono
       level: must
       appliesTo: all
       statement: >-

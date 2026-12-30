@@ -41,7 +41,7 @@ const count = (set: LogoSetName) => logos.filter((l) => l.set === set).length;
 	<div class="flex flex-col gap-10">
 		<PageHeader title="Logos" divider={false}>
 			<Fragment slot="description">
-				Los {logos.length} logos de servicios de terceros: {count("app")} de apps, {count("integration")} de
+				Los logos de servicios de terceros: {count("app")} de apps, {count("integration")} de
 				integraciones y {count("social")} de redes, estos dos también en gris. Cada uno es un componente suelto de{" "}
 				<code class="font-mono text-md">@jotis-me/assets/logos</code>: tu app solo carga los que importa. Cada marca es de
 				su dueño.

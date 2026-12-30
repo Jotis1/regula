@@ -388,6 +388,27 @@ test("/components/ - Buscar por lo que hace: «fecha» deja DatePicker y Calenda
 	await expect(status).toBeEmpty();
 });
 
+test("/components/ on a phone: the groups start closed, and a button, a link or a search opens them", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/components/");
+	await expect(visibleCards(page)).toHaveCount(0);
+	const [first] = COMPONENT_GROUPS;
+	const toggle = page.locator(`[data-index-group]:has(#${first?.id})`).getByRole("button");
+	await toggle.click();
+	await expect(toggle).toHaveAttribute("aria-expanded", "true");
+	await expect(visibleCards(page)).toHaveCount(first?.components.length ?? 0);
+	await toggle.click();
+	await expect(visibleCards(page)).toHaveCount(0);
+	await page.getByRole("textbox", { name: "Buscar por nombre o por lo que hace" }).fill("fecha");
+	await expect(visibleCards(page)).toHaveCount(2);
+	// The breadcrumbs of a component point to its group
+	await page.goto("/components/button/");
+	await page.locator('main a[href="/components/#acciones"]').click();
+	await expect(page.locator('[data-group="acciones"]')).toBeVisible();
+});
+
 test("/components/ - Sin resultados en el índice: «botonn» enseña un estado vacío que lo nombra y «Limpiar búsqueda»", async ({
 	page,
 }) => {

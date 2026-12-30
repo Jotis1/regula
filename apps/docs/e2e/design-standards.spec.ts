@@ -69,7 +69,12 @@ test("el índice de Documentos y PDF lleva a las normas y a la referencia", asyn
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/standards/print/");
 	const toc = page.getByRole("navigation", { name: "En esta página" });
-	for (const name of ["PRT-001", "Tamaños en puntos", "Con @react-pdf/renderer", "Desde el navegador"])
+	for (const name of [
+		"A4 en vertical, con márgenes de 20 mm",
+		"Tamaños en puntos",
+		"Con @react-pdf/renderer",
+		"Desde el navegador",
+	])
 		await expect(toc.getByRole("link", { name })).toBeVisible();
 });
 
