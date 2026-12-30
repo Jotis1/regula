@@ -172,6 +172,8 @@ function MenuButton({ menu, onMenu, menuLabel }: Pick<MetricCardProps, "menu" | 
 			iconOnly={DotsVertical}
 			label={menuLabel ?? es.moreOptions}
 			onClick={onMenu}
+			// The dots, level with the title and with the edge of the text: the button is bigger than what is seen
+			className="-my-2 -mr-4"
 		/>
 	) : isValidElement(menu) ? (
 		menu
@@ -405,7 +407,7 @@ function TypedMetricCard({
 		);
 	} else {
 		top = icon ? (
-			<div className="flex items-start justify-between gap-2">
+			<div className="flex items-center justify-between gap-2">
 				{iconNode}
 				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
 			</div>

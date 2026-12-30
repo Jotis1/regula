@@ -40,7 +40,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	ButtonGroup: 304,
 	ToggleButton: 184,
 	CalendarView: 5100,
-	EventDetail: 1300,
+	EventDetail: 1320,
 	CamFrame: 330,
 	CardHeader: 120,
 	ChannelBanner: 430,
@@ -157,6 +157,7 @@ export const CARD_HEIGHTS: Record<string, number> = {
 	Carousel: 700,
 	ImageViewer: 488,
 	QRCode: 192,
+	FileAttachment: 240,
 	CompareSlider: 650,
 	...Object.fromEntries(COMPOSITIONS.map((c) => [c.name, c.height])),
 };

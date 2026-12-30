@@ -1,4 +1,4 @@
-import { AlertCircle, Check, File04, Link01 } from "@untitledui/icons";
+import { AlertCircle, Check, Link01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
@@ -7,6 +7,7 @@ import { MessageAudioPlayer } from "../internal/message-audio.js";
 import { PHOTO, PHOTO_FILL } from "../internal/photo.js";
 import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
+import { FileAttachment } from "./FileAttachment.js";
 
 /** Los nueve tipos del Figma (`Message`, `1242:996`). */
 export type MessageType =
@@ -452,29 +453,14 @@ function TypedMessage({
 			</div>
 		);
 	} else if (type === "file" && file) {
-		const inner = (
-			<>
-				<span className="flex size-10 flex-none items-center justify-center [&_svg]:size-10">
-					{file.icon ?? <File04 size={24} />}
-				</span>
-				<span className="flex min-w-0 flex-col text-sm">
-					<span className="truncate font-medium text-secondary">{file.name}</span>
-					{file.size ? <span className="text-tertiary">{file.size}</span> : null}
-				</span>
-			</>
-		);
-		body = file.href ? (
-			<a
+		body = (
+			<FileAttachment
+				name={file.name}
+				detail={file.size}
+				icon={file.icon}
 				href={file.href}
-				className={cx(
-					bubble(sent),
-					"flex items-center gap-3 px-3.5 py-2.5 no-underline hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none",
-				)}
-			>
-				{inner}
-			</a>
-		) : (
-			<div className={cx(bubble(sent), "flex items-center gap-3 px-3.5 py-2.5")}>{inner}</div>
+				className={cx(bubble(sent), "px-3.5 py-2.5", file.href && "hover:bg-primary_hover")}
+			/>
 		);
 	} else if (type === "audio" && audio) {
 		body = (
@@ -536,7 +522,13 @@ function TypedMessage({
 					{...(avatar ?? { initials: typeof author === "string" ? initialsOf(author) : "?" })}
 				/>
 			)}
-			<div className="flex min-w-0 flex-1 flex-col gap-1.5">
+			{/* A photo, a video or a preview has no width of its own; the rest take what they carry */}
+			<div
+				className={cx(
+					"flex min-w-0 flex-col gap-1.5",
+					(type === "image" || type === "video" || type === "link-preview") && "flex-1",
+				)}
+			>
 				<div className="flex items-baseline justify-between gap-2">
 					<span className="text-sm font-medium text-secondary">
 						{sent ? (author ?? labels?.you ?? es.chatMessage.you) : author}

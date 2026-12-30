@@ -98,12 +98,12 @@ const RADIUS_SPOTS: [number, number][] = [
 	[-62, -86],
 	[44, -92],
 	[110, -60],
-	[-128, 30],
+	[-124, 52],
 	[-48, 34],
 	[60, 30],
-	[126, 42],
-	[-150, -6],
-	[150, -2],
+	[120, 50],
+	[-142, -2],
+	[140, -4],
 ];
 
 function Media({
@@ -172,7 +172,8 @@ function Media({
 	}
 	if (media === "folder-glass")
 		return (
-			<div aria-hidden="true">
+			// The folder goes from 10 to 106 in a drawing of 96
+			<div aria-hidden="true" style={{ transform: `translateX(${-10 * scale}px)` }}>
 				<Drawing drawing={emptyMedia["folder-glass"]} scale={scale} />
 			</div>
 		);

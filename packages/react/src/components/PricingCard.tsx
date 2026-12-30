@@ -250,7 +250,7 @@ export function PricingCard({
 			<div
 				className={cx(
 					"flex flex-1 flex-col gap-8 p-8 @max-sm:p-6",
-					type === "icon-offset" && "pt-12",
+					type === "icon-offset" && "pt-12 @max-sm:pt-12",
 				)}
 			>
 				{header}

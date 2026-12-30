@@ -13,6 +13,7 @@ import {
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { Layer } from "../internal/layer.js";
+import { RAISED } from "../internal/raised.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { Kbd } from "./Kbd.js";
 import { useMessages } from "./RegulaMessages.js";
@@ -143,7 +144,10 @@ export function CommandMenu({ open = true, contained, onClose, labels, ...rest }
 					? "pt-6"
 					: "pb-[max(1rem,calc(100dvh-var(--visual-viewport-height,100dvh)+1rem))] before:h-36 before:shrink-[9999] before:content-['']",
 			)}
-			panelClassName="group/cmd flex min-h-0 w-full flex-col max-w-[640px] overflow-hidden rounded-2xl border border-secondary_alt bg-primary_alt font-body shadow-xl"
+			panelClassName={cx(
+				RAISED,
+				"group/cmd flex min-h-0 w-full flex-col max-w-[640px] overflow-hidden rounded-2xl border border-secondary_alt font-body shadow-xl",
+			)}
 		>
 			<CommandSearch key={opening.current} {...rest} onClose={onClose} labels={labels} />
 		</Layer>

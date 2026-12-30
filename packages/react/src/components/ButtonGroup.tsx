@@ -137,7 +137,7 @@ export function ButtonGroup({
 								size === "sm" && withIcon ? "gap-1.5" : "gap-2",
 								"relative border-l border-primary",
 								pad,
-								"font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg enabled:not-aria-pressed:hover:bg-primary_hover enabled:hover:text-secondary_hover focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:text-secondary_hover [&_svg]:text-fg-quaternary",
+								"font-body text-sm font-semibold text-secondary transition-colors duration-100 first:rounded-l-lg first:border-l-0 last:rounded-r-lg enabled:not-aria-pressed:hover:bg-primary_hover enabled:hover:text-secondary_hover focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:text-secondary_hover [&_svg]:text-fg-quaternary aria-pressed:[&_svg]:text-fg-quaternary_hover",
 							)}
 						>
 							{several ? (

@@ -182,7 +182,7 @@ function RadioMark({ checked }: { checked: boolean }) {
 const ACCOUNT_TRIGGER = {
 	"account-avatar": { box: "rounded-full p-0", avatar: "sm", name: false },
 	"account-card-xs": {
-		box: "h-9 w-38 gap-2 rounded-lg border border-primary bg-primary_alt px-2 shadow-[var(--shadow-xs)]",
+		box: "h-9 max-w-60 gap-2 rounded-lg border border-primary bg-primary_alt px-2 shadow-[var(--shadow-xs)]",
 		avatar: "xs",
 		name: true,
 	},

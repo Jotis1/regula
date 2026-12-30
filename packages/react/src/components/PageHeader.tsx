@@ -60,6 +60,9 @@ export function PageHeader(props: PageHeaderProps) {
 	);
 }
 
+/** Each crumb has 8px at its sides for its background: without them, the first one starts where the title. */
+const CRUMBS = "-ml-2";
+
 function ClassicPageHeader({
 	title,
 	description,
@@ -73,7 +76,7 @@ function ClassicPageHeader({
 	const Heading = `h${headingLevel}` as "h1";
 	return (
 		<header className={cx("group/header flex flex-col gap-5 font-body", className)}>
-			{breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
+			{breadcrumbs ? <Breadcrumbs items={breadcrumbs} className={CRUMBS} /> : null}
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div className="min-w-0 wrap-anywhere">
 					<Heading className="m-0 font-display text-display-sm font-semibold text-primary text-balance">
@@ -109,7 +112,7 @@ function TypedPageHeader({
 	const hasBanner = !!banner;
 	const crumbs = breadcrumbs ? (
 		<div className={cx(back && "@max-md:hidden", centered && "flex justify-center")}>
-			<Breadcrumbs items={breadcrumbs} />
+			<Breadcrumbs items={breadcrumbs} className={centered ? undefined : CRUMBS} />
 		</div>
 	) : null;
 	const backLink = back ? (

@@ -171,7 +171,9 @@ export function StreamPoll({
 							/>
 							<span className="min-w-0">
 								<span className="flex items-center gap-1.5 text-md font-semibold">
-									{won ? <CheckIcon size="sm" className="flex-none self-center" /> : null}
+									{won ? (
+										<CheckIcon type="line" size="sm" className="text-fg-white" />
+									) : null}
 									<span className="truncate">{o.label}</span>
 									{won ? <span className="sr-only">{` (${t.winnerMark})`}</span> : null}
 								</span>

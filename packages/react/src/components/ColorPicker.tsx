@@ -294,8 +294,8 @@ const isLight = (color: Color) => {
 const THUMB =
 	// color-fijo: mando blanco con filo negro al 10 % sobre cualquier color (ficha de ColorPicker)
 	"size-5 rounded-full border-2 border-[#ffffff] shadow-[var(--shadow-md),0_0_0_1px_#0000001a] data-focus-visible:shadow-[var(--shadow-md),0_0_0_1px_#0000001a,var(--focus-ring-shadow)]";
-// color-fijo: filo negro al 10 % de las muestras, que pueden ser de cualquier color (ficha de ColorPicker)
-const HAIRLINE = "shadow-[inset_0_0_0_1px_#0000001a]";
+// color-fijo: filo de las muestras, que pueden ser de cualquier color: negro al 10 % y, en oscuro, blanco al 20 %
+const HAIRLINE = "shadow-[inset_0_0_0_1px_#0000001a] dark:shadow-[inset_0_0_0_1px_#ffffff33]";
 const PANEL =
 	"flex flex-col gap-4 rounded-2xl bg-primary_alt font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)]";
 const FIELD_GROUP =
@@ -473,10 +473,13 @@ function Dot({ hex, alpha = 1, size = "size-4" }: { hex: string; alpha?: number;
 	return (
 		<span
 			aria-hidden="true"
-			className={cx("relative flex-none overflow-hidden rounded-full", size, HAIRLINE)}
+			className={cx("relative flex-none overflow-hidden rounded-full", size)}
 			style={CHECKER}
 		>
-			<span className="absolute inset-0" style={{ background: cssColor(hex, alpha) }} />
+			<span
+				className={cx("absolute inset-0 rounded-[inherit]", HAIRLINE)}
+				style={{ background: cssColor(hex, alpha) }}
+			/>
 		</span>
 	);
 }
@@ -802,7 +805,7 @@ function Swatches({
 	label: string;
 }) {
 	return (
-		<fieldset aria-label={label} className="m-0 flex min-w-0 flex-wrap gap-2 border-0 p-1">
+		<fieldset aria-label={label} className="-m-1 flex min-w-0 flex-wrap gap-2 border-0 p-1">
 			{list.map((c) => (
 				<SwatchButton key={c} hex={c} on={fullHex(c) === current} onPick={() => onPick(c)} />
 			))}
@@ -1398,7 +1401,8 @@ function FullColorPicker({
 						size="sm"
 						label={t.close}
 						onClick={onClose}
-						className="absolute top-0 right-0 z-10"
+						// Next to the tabs, level with their text
+						className={cx("absolute right-0 z-10", shown.length === 1 ? "top-0" : "-top-2")}
 					/>
 				) : null}
 				{shown.length === 1 ? (
@@ -1459,7 +1463,7 @@ function FullColorPicker({
 			</>
 		);
 	} else if (type === "saved-sm") {
-		width = "w-52";
+		width = "w-58";
 		padding = "p-3";
 		body = (
 			<>

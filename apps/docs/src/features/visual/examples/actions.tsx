@@ -118,7 +118,7 @@ export function ButtonGroupExample() {
 	];
 	const dots = [
 		{ value: "on", label: "Activos", dot: true },
-		{ value: "off", label: "Pausados", dot: true },
+		{ value: "off", label: "Pausados" },
 		{ value: "all", label: "Todos" },
 	];
 	const views = [

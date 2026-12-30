@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, DotsVertical, File04 } from "@untitledui/icons";
+import { ArrowDown, ArrowUp, DotsVertical } from "@untitledui/icons";
 import { type ReactNode, useId, useState } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
@@ -12,9 +12,11 @@ import { AvatarGroup } from "./AvatarGroup.js";
 import { Badge, type BadgeColor } from "./Badge.js";
 import { Button } from "./Button.js";
 import { Checkbox } from "./Checkbox.js";
+import { FileAttachment } from "./FileAttachment.js";
 import { HelpIcon } from "./HelpIcon.js";
 import { ProgressBar } from "./ProgressBar.js";
 import { Radio } from "./Radio.js";
+import { Rating } from "./Rating.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Toggle } from "./Toggle.js";
 
@@ -455,40 +457,6 @@ function ClassicTable<R>({
 
 /* --- Celdas --- */
 
-function Stars({ value, label }: { value: number; label: string }) {
-	return (
-		<span role="img" aria-label={label} className="inline-flex gap-0.5">
-			{[0, 1, 2, 3, 4].map((i) => {
-				const fill = Math.max(0, Math.min(1, value - i));
-				return (
-					<svg
-						key={i}
-						width="20"
-						height="20"
-						viewBox="0 0 24 24"
-						aria-hidden="true"
-						className="flex-none"
-					>
-						<path
-							d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.5l-5.87 3.07 1.12-6.53L2.5 9.41l6.56-.95L12 2.5z"
-							fill="var(--bg-quaternary)"
-						/>
-						{fill > 0 ? (
-							<path
-								d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.5l-5.87 3.07 1.12-6.53L2.5 9.41l6.56-.95L12 2.5z"
-								fill="var(--fg-warning-secondary)"
-								style={
-									fill < 1 ? { clipPath: `inset(0 ${100 - fill * 100}% 0 0)` } : undefined
-								}
-							/>
-						) : null}
-					</svg>
-				);
-			})}
-		</span>
-	);
-}
-
 function CellSelect({ cell }: { cell: TableCellSelect }) {
 	const [value, setValue] = useState(cell.value);
 	// New rows bring a new value: reset during render, without an effect
@@ -551,15 +519,12 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 		case "file": {
 			const v = value as TableCellFile;
 			return (
-				<span className="flex items-center gap-3">
-					<span className="flex size-10 flex-none items-center justify-center [&_svg]:size-10">
-						{v.icon ?? <File04 size={24} />}
-					</span>
-					<span className="flex min-w-0 flex-col">
-						<span className="font-medium whitespace-nowrap text-primary">{v.name}</span>
-						{v.size ? <span className="text-tertiary">{v.size}</span> : null}
-					</span>
-				</span>
+				<FileAttachment
+					name={v.name}
+					detail={v.size}
+					icon={v.icon}
+					className="inline-flex align-middle"
+				/>
 			);
 		}
 		case "payment": {
@@ -640,7 +605,7 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 		}
 		case "rating": {
 			const v = Number(value);
-			return <Stars value={v} label={t.rating(v)} />;
+			return <Rating size="sm" value={v} label={t.rating(v)} className="align-middle" />;
 		}
 		case "actions": {
 			const v = value as TableCellActions;
@@ -934,7 +899,7 @@ function TypedTable<R>({
 								{selection ? (
 									<td
 										className={cx(
-											"relative w-12 border-b border-secondary py-0 pr-0 pl-6",
+											"relative w-12 border-b border-secondary py-0 pr-0 pl-6 [&>*]:align-middle",
 											pad,
 										)}
 									>

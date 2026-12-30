@@ -179,7 +179,7 @@ export function Modal({
 							footerStart
 								? "ml-auto justify-end [&>*]:flex-none"
 								: horizontal
-									? "[&>*]:flex-none"
+									? "flex-1 justify-end [&>*]:flex-none"
 									: "flex-1 [&>*]:flex-1"
 						}
 					>

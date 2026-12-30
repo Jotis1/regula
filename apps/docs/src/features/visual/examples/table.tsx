@@ -133,7 +133,7 @@ const archivos = [
 	["Llamada de arranque.mp3", "18,6 MB", <FileIcon type="mp3" key="i" />, "4 ene 2027"],
 ].map(([nombre, peso, icono, fecha]) => ({
 	id: String(nombre),
-	archivo: { name: nombre, size: peso, icon: icono },
+	archivo: { name: nombre, icon: icono },
 	peso,
 	fecha,
 	menu: { label: `Más opciones de ${nombre}` },

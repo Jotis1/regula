@@ -1,9 +1,9 @@
-import { File04 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { initialsOf } from "../internal/initials.js";
 import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
+import { FileAttachment } from "./FileAttachment.js";
 import { Tag } from "./Tag.js";
 
 /** Lo que va bajo el texto de un elemento: etiquetas, un archivo o un texto citado. */
@@ -95,17 +95,7 @@ function Supporting({ item }: { item: ActivitySupporting }) {
 		);
 	}
 	if (item.type === "file") {
-		return (
-			<div className="flex items-start gap-3">
-				<span className="flex size-10 shrink-0 items-center justify-center text-fg-quaternary">
-					{item.icon ?? <File04 size={24} />}
-				</span>
-				<div className="flex min-w-0 flex-col text-sm">
-					<span className="font-medium text-secondary">{item.name}</span>
-					{item.size ? <span className="text-tertiary">{item.size}</span> : null}
-				</div>
-			</div>
-		);
+		return <FileAttachment name={item.name} detail={item.size} icon={item.icon} />;
 	}
 	return (
 		<div className="rounded-lg border border-secondary bg-primary_alt p-3 text-sm text-secondary">
@@ -141,7 +131,7 @@ export function ActivityFeed({
 		>
 			{items.map((it, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: lista cronológica fija; los autores se repiten
-				<li key={i} className="relative flex gap-3">
+				<li key={i} className="flex gap-3">
 					<div className="flex flex-col items-center gap-1">
 						<Avatar
 							size={size}
@@ -159,7 +149,7 @@ export function ActivityFeed({
 					</div>
 					<div
 						className={cx(
-							"flex min-w-0 flex-1 flex-col wrap-anywhere",
+							"relative flex min-w-0 flex-1 flex-col wrap-anywhere",
 							messages ? "gap-3" : "gap-0.5",
 							"pr-4",
 							joined && "pb-8",
@@ -209,12 +199,12 @@ export function ActivityFeed({
 							</>
 						)}
 						{it.content ? <div className="mt-2">{it.content}</div> : null}
+						{it.unread ? (
+							<span className="absolute top-1.5 right-0 size-2 rounded-full bg-fg-success-secondary">
+								<span className="sr-only">{labels?.unread ?? es.unread}</span>
+							</span>
+						) : null}
 					</div>
-					{it.unread ? (
-						<span className="absolute top-1 right-0 size-2 rounded-full bg-fg-success-secondary">
-							<span className="sr-only">{labels?.unread ?? es.unread}</span>
-						</span>
-					) : null}
 				</li>
 			))}
 		</ol>

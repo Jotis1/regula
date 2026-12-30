@@ -1,10 +1,11 @@
 "use client";
 
-import { AlertCircle, CheckCircle, File04, Loading02, Trash01, UploadCloud02 } from "@untitledui/icons";
+import { AlertCircle, CheckCircle, Loading02, Trash01, UploadCloud02 } from "@untitledui/icons";
 import { type DragEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { formatBytes } from "../internal/format.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
+import { FileAttachment } from "./FileAttachment.js";
 import { ProgressBar } from "./ProgressBar.js";
 import { useMessages } from "./RegulaMessages.js";
 
@@ -202,7 +203,6 @@ export function FileUpload({
 						const done = !failed && (f.status === "complete" || (f.progress ?? 0) >= 100);
 						const fill = progressStyle === "fill";
 						const percent = done ? 100 : Math.round(f.progress ?? 0);
-						const own = failed ? null : (f.icon ?? fileIcon?.(f) ?? null);
 						return (
 							<li
 								// biome-ignore lint/suspicious/noArrayIndexKey: la lista la gestiona el padre por índice (onRemove(index))
@@ -227,74 +227,78 @@ export function FileUpload({
 										style={{ width: `calc(${percent}% - 2px)` }}
 									/>
 								) : null}
-								{own ? (
-									<span className="relative flex size-10 flex-none items-center justify-center [&_svg]:size-10">
-										{own}
-									</span>
-								) : (
-									<FeaturedIcon
-										icon={failed ? AlertCircle : File04}
-										variant="modern"
-										size="md"
-										color={failed ? "error" : "gray"}
-									/>
-								)}
-								<div
-									className={cx(
-										"flex min-w-0 flex-1 flex-col gap-1 pr-8",
-										fill && "relative",
-									)}
-								>
-									<div className="truncate text-sm font-medium text-secondary">
-										{f.name}
-									</div>
-									<div className="flex items-center gap-1 text-sm text-tertiary [&>span]:inline-flex [&>span]:items-center [&>span]:gap-1">
-										{failed ? (
-											<span className="text-error-primary">{f.error || t.failed}</span>
-										) : fill ? (
-											<>
-												{formatBytes(f.size ?? 0, m.locale)}
-												<span aria-hidden="true"> | </span>
-												{done ? (
-													<span className="font-medium text-success-primary tabular-nums">
-														<CheckCircle size={14} /> {percent}%
-														<span className="sr-only">, {t.complete}</span>
-													</span>
-												) : (
-													<span className="tabular-nums">
-														<UploadCloud02 size={14} /> {percent}%
-														<span className="sr-only">, {t.uploading}</span>
-													</span>
-												)}
-											</>
+								<FileAttachment
+									name={f.name}
+									icon={
+										failed ? (
+											<FeaturedIcon
+												icon={AlertCircle}
+												variant="modern"
+												// The place of the icon makes the drawing of a file as big as it is
+												className="text-fg-error-primary [&_svg]:size-5!"
+											/>
 										) : (
-											<>
-												{formatBytes(f.size ?? 0, m.locale)}
-												<span aria-hidden="true"> | </span>
-												{done ? (
-													<span className="font-medium text-success-primary">
-														<CheckCircle size={14} /> {t.complete}
+											(f.icon ?? fileIcon?.(f))
+										)
+									}
+									className="relative flex-1 items-start pr-8"
+									detail={
+										<>
+											<div className="flex items-center gap-1 [&>span]:inline-flex [&>span]:items-center [&>span]:gap-1">
+												{failed ? (
+													<span className="text-error-primary">
+														{f.error || t.failed}
 													</span>
+												) : fill ? (
+													<>
+														{formatBytes(f.size ?? 0, m.locale)}
+														<span aria-hidden="true"> | </span>
+														{done ? (
+															<span className="font-medium text-success-primary tabular-nums">
+																<CheckCircle size={14} /> {percent}%
+																<span className="sr-only">
+																	, {t.complete}
+																</span>
+															</span>
+														) : (
+															<span className="tabular-nums">
+																<UploadCloud02 size={14} /> {percent}%
+																<span className="sr-only">
+																	, {t.uploading}
+																</span>
+															</span>
+														)}
+													</>
 												) : (
-													<span>
-														<Loading02
-															size={14}
-															className="animate-spin motion-reduce:animate-none"
-														/>{" "}
-														{t.uploading}
-													</span>
+													<>
+														{formatBytes(f.size ?? 0, m.locale)}
+														<span aria-hidden="true"> | </span>
+														{done ? (
+															<span className="font-medium text-success-primary">
+																<CheckCircle size={14} /> {t.complete}
+															</span>
+														) : (
+															<span>
+																<Loading02
+																	size={14}
+																	className="animate-spin motion-reduce:animate-none"
+																/>{" "}
+																{t.uploading}
+															</span>
+														)}
+													</>
 												)}
-											</>
-										)}
-									</div>
-									{!done && !failed && !fill ? (
-										<ProgressBar
-											value={f.progress ?? 0}
-											aria-label={t.progress(f.name)}
-											className="mt-1"
-										/>
-									) : null}
-								</div>
+											</div>
+											{!done && !failed && !fill ? (
+												<ProgressBar
+													value={f.progress ?? 0}
+													aria-label={t.progress(f.name)}
+													className="mt-1"
+												/>
+											) : null}
+										</>
+									}
+								/>
 								<button
 									type="button"
 									disabled={disabled}

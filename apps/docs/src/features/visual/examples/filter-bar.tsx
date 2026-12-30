@@ -261,22 +261,12 @@ export function FilterPanelExample() {
 	return (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] gap-6">
 			<div style={caja}>
-				<Slideout
-					contained
-					title="Filtros"
-					description="Añade filtros para acotar los resultados."
-					onClose={() => {}}
-				>
+				<Slideout contained title="Filtros" onClose={() => {}}>
 					<FilterPanel fields={CAMPOS} operators={OPERADORES} />
 				</Slideout>
 			</div>
 			<div style={caja}>
-				<Slideout
-					contained
-					title="Filtros"
-					description="Añade filtros para acotar los resultados."
-					onClose={() => {}}
-				>
+				<Slideout contained title="Filtros" onClose={() => {}}>
 					<FilterPanel fields={CAMPOS} operators={OPERADORES} defaultValue={ACTIVOS} />
 				</Slideout>
 			</div>

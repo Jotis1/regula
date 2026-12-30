@@ -45,6 +45,7 @@ const usage: Record<string, string> = {
 	<header>…</header>
 	<main id="contenido">…</main>
 </body>`,
+	FileAttachment: `<FileAttachment name="Recibo de enero.pdf" detail="200 KB" href="/recibos/enero.pdf" />`,
 	QRCode: `<QRCode value="https://regula.jotis.me" label="QR para abrir Regula" />`,
 	AppStoreBadge: `<AppStoreBadge store="app-store" href="https://apps.apple.com/app/id1" logo={<StoreAppStoreLogo />} />`,
 	SocialButton: `<SocialButton provider="google" theme="gray" logo={<SocialGoogleLogoGray />} />`,

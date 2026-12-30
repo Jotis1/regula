@@ -153,7 +153,7 @@ export function StreamAlert({
 			>
 				<span
 					aria-hidden="true"
-					className="absolute -right-8 -bottom-14 -z-10 opacity-20 [&_svg]:stroke-1"
+					className="absolute -right-4 -bottom-8 -z-10 opacity-20 @md:-right-8 @md:-bottom-14 @max-md:[&_svg]:size-28 [&_svg]:stroke-1"
 				>
 					{iconSlot(shownIcon, 220)}
 				</span>

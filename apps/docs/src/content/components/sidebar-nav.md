@@ -3,13 +3,13 @@
 name: SidebarNav
 description: "Navegación lateral de las apps de la suite: cinco tipos (simple, dos niveles, estrecho y dos de secciones), submenús, tarjetas destacadas, tarjeta de cuenta y diseño adaptable."
 interactive: true
-astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=\"native\"` los submenús también (son `<details>`), pero los submenús con `script`, el segundo panel, la tarjeta de cuenta y `responsive` necesitan `client:load`. `onLogout`, `account` y `featured` con funciones: envuélvelo en un `.tsx` con `client:load`."
+astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=\"native\"` los submenús también (son `<details>`), pero los submenús con `script`, el segundo panel, la tarjeta de cuenta y `responsive` necesitan `client:load`. `onOpenSearch`, `onLogout`, `account` y `featured` con funciones: envuélvelo en un `.tsx` con `client:load`."
 ---
 
 **Tipos.** Los del Figma (`Sidebar navigation`, `1158:90768`):
 - `simple`: una columna de 296 px. Un elemento con `children` se despliega bajo él.
 - `dual-tier`: la columna de siempre más un segundo panel de 256 px con el submenú del elemento elegido. Empieza con el de la página actual o el que lleva `defaultOpen`; volver a pulsarlo cierra el panel.
-- `slim`: 68 px, solo iconos, cada uno con su nombre en un tooltip; el submenú sale en el segundo panel, con el nombre del elemento como título. La marca es `mark`; la ficha del usuario queda en el avatar y `account` es el `Dropdown` `account-avatar`. No lleva buscador ni tarjeta destacada.
+- `slim`: 68 px, solo iconos, cada uno con su nombre en un tooltip; el submenú sale en el segundo panel, con el nombre del elemento como título. La marca es `mark`; la ficha del usuario queda en el avatar y `account` es el `Dropdown` `account-avatar`. No lleva campo de búsqueda ni tarjeta destacada; con `onOpenSearch`, una lupa.
 - `sections-dividers`: tarjeta redondeada con los grupos de `sections` separados por rayas.
 - `sections-subheadings`: igual, con el título de cada grupo en mayúsculas; con `search` el buscador es una lupa junto a la marca, que enseña el campo debajo.
 
@@ -19,6 +19,8 @@ astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=
 - En `dual-tier` y `slim` la prop se ignora: el elemento elige qué se enseña en el segundo panel y eso necesita estado, así que se comportan como con `script`.
 
 **Buscador y filtro.** El buscador de `search` es un `Input` normal y no filtra nada por sí solo: `onSearch` recibe lo escrito y la app decide qué `items` pasa. En modo `native`, filtrar es cosa de quien usa el componente: su script decide qué elementos se ven y abre los `<details>` que tengan coincidencias (`details.open = true`).
+
+**El buscador de la app.** Si la app tiene un `CommandMenu`, pasa `onOpenSearch`: el buscador es un botón con aspecto de campo que lo abre, y `searchShortcut` («Ctrl K») se enseña a su derecha. Gana a `search`: hay un buscador, no dos. En `slim` es una lupa, y en el menú del móvil este se cierra antes de avisar. El atajo solo se enseña: lo registra la app.
 
 **Página actual.** Un grupo se abre cuando la página actual pasa a estar dentro, y ninguno se cierra solo. En `dual-tier` y `slim`, el segundo panel cambia al de la página actual.
 
@@ -37,7 +39,7 @@ astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=
 **Diferencias con el Figma.** Las que quedan:
 - El menú de la tarjeta de cuenta se abre debajo o encima de ella (lo decide `Dropdown`), no a su derecha.
 - El panel de `slim` no lleva la ficha del usuario con correo: en el Figma está en el panel, aquí en el avatar de la columna.
-- No hay atajo `⌘K` en el buscador; los atajos (`shortcut`) solo se muestran, no registran nada.
+- Los atajos (`shortcut` y `searchShortcut`) solo se muestran, no registran nada.
 - La imagen de la tarjeta destacada con imagen es un hueco (`media`): el Figma enseña un vídeo.
 
 **Ampliaciones sobre la guía.** `onLogout` se llama al pulsar el botón de cerrar sesión de la ficha del usuario (en la guía no hacía nada) y `labels` cambia "Principal", "Buscar", "Cerrar sesión", "Abrir menú" y "Cerrar menú".

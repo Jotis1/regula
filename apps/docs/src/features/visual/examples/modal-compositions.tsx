@@ -6,19 +6,22 @@ import {
 	Avatar,
 	AvatarGroup,
 	AvatarLabel,
-	Badge,
 	Button,
 	Checkbox,
+	CheckIcon,
 	CheckItem,
 	ContentDivider,
+	CopyValue,
 	CreditCard,
 	DataList,
 	DatePicker,
 	FileUpload,
 	Input,
+	MessageInput,
 	Modal,
 	NumberInput,
 	PaginationDots,
+	QRCode,
 	RadioGroup,
 	Select,
 	SocialButton,
@@ -682,34 +685,6 @@ export function ModalAccessRequestExample() {
 
 /* --- Seguridad --- */
 
-/** Un código QR de mentira, dibujado con cuadros fijos. */
-function Qr() {
-	const esquina = (x: number, y: number) =>
-		[0, 14].some((ox) =>
-			[0, 14].some((oy) => !(ox === 14 && oy === 14) && x >= ox && x < ox + 7 && y >= oy && y < oy + 7),
-		);
-	const marco = (x: number, y: number) => {
-		const cx = x % 14 === x ? x : x - 14;
-		const cy = y % 14 === y ? y : y - 14;
-		return cx === 0 || cx === 6 || cy === 0 || cy === 6 || (cx >= 2 && cx <= 4 && cy >= 2 && cy <= 4);
-	};
-	const celdas = Array.from({ length: 21 * 21 }, (_, i) => {
-		const x = i % 21;
-		const y = Math.floor(i / 21);
-		const on = esquina(x, y) ? marco(x, y) : (x * 7 + y * 13 + x * y * 3) % 5 < 2;
-		return { x, y, on };
-	}).filter((c) => c.on);
-	return (
-		<div className="flex justify-center rounded-xl bg-secondary p-4">
-			<svg viewBox="0 0 21 21" width={120} height={120} role="img" aria-label="Código QR">
-				{celdas.map(({ x, y }) => (
-					<rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="var(--fg-primary)" />
-				))}
-			</svg>
-		</div>
-	);
-}
-
 export function Modal2FaCodeExample() {
 	return (
 		<Lienzo alto={600}>
@@ -730,9 +705,18 @@ export function Modal2FaCodeExample() {
 				}
 			>
 				<div className="flex flex-col gap-5">
-					<Qr />
+					<div className="flex justify-center rounded-xl bg-secondary p-4">
+						<QRCode
+							value="otpauth://totp/Regula:arthur@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Regula"
+							label="QR para activar la verificación en dos pasos"
+							size={128}
+						/>
+					</div>
 					<VerificationCodeInput digits={6} size="sm" />
-					<p className="m-0 text-sm text-tertiary">¿No te llega el código? Pídelo otra vez.</p>
+					<div className="flex flex-wrap items-center gap-x-2 text-sm text-tertiary">
+						¿No puedes escanearlo? Escribe esta clave:
+						<CopyValue value="JBSWY3DPEHPK3PXP" />
+					</div>
 				</div>
 			</Modal>
 		</Lienzo>
@@ -947,24 +931,26 @@ export function ModalPlan01Example() {
 }
 
 export function ModalPlan02Example() {
-	const plan = (precio: string, nombre: string, lista: string[], elegido?: boolean) => (
-		<div
-			className={`flex flex-1 flex-col gap-4 rounded-xl p-5 ${elegido ? "shadow-[inset_0_0_0_2px_var(--border-brand)]" : "shadow-[inset_0_0_0_1px_var(--border-secondary)]"}`}
-		>
-			<div>
-				<p className="m-0 font-display text-display-xs font-semibold text-primary">{precio}</p>
-				<p className="m-0 text-sm font-semibold text-primary">{nombre}</p>
-				<p className="m-0 text-sm text-tertiary">Cobro anual</p>
-			</div>
-			<ul className="m-0 flex list-none flex-col gap-2 p-0">
-				{lista.map((l) => (
-					<CheckItem key={l} type="line" size="sm">
-						{l}
-					</CheckItem>
-				))}
-			</ul>
-		</div>
-	);
+	const plan = (value: string, precio: string, nombre: string, lista: string[]) => ({
+		value,
+		label: <span className="font-display text-display-xs font-semibold text-primary">{precio}</span>,
+		hint: (
+			<span className="flex flex-col gap-4">
+				<span>
+					<span className="block font-semibold text-primary">{nombre}</span>
+					Cobro anual
+				</span>
+				<span className="flex flex-col gap-2">
+					{lista.map((l) => (
+						<span key={l} className="flex items-center gap-2">
+							<CheckIcon type="line" size="sm" />
+							{l}
+						</span>
+					))}
+				</span>
+			</span>
+		),
+	});
 	return (
 		<Lienzo alto={520}>
 			<Modal
@@ -989,14 +975,25 @@ export function ModalPlan02Example() {
 					</>
 				}
 			>
-				<div className="flex flex-wrap gap-4">
-					{plan("10 €/mes", "Básico", ["Funciones básicas", "Informes", "Hasta 10 cuentas"], true)}
-					{plan("20 €/mes", "Pro", [
-						"Todo lo del básico",
-						"Informes avanzados",
-						"Hasta 20 cuentas",
-					])}
-				</div>
+				<RadioGroup
+					aria-label="Plan"
+					appearance="card"
+					indicator="checkbox"
+					defaultValue="basico"
+					className="flex-row flex-wrap [&>label]:flex-1"
+					options={[
+						plan("basico", "10 €/mes", "Básico", [
+							"Funciones básicas",
+							"Informes",
+							"Hasta 10 cuentas",
+						]),
+						plan("pro", "20 €/mes", "Pro", [
+							"Todo lo del básico",
+							"Informes avanzados",
+							"Hasta 20 cuentas",
+						]),
+					]}
+				/>
 			</Modal>
 		</Lienzo>
 	);
@@ -1454,17 +1451,20 @@ export function ModalForm02Example() {
 	);
 }
 
+/** El día del evento, en el sitio del icono. */
+const eventDate = (
+	<span className="flex flex-col items-center rounded-lg bg-primary px-3 py-1 text-xs font-semibold text-tertiary shadow-[inset_0_0_0_1px_var(--border-secondary)]">
+		ENE<span className="text-lg text-brand-secondary">8</span>
+	</span>
+);
+
 export function ModalCalendarEventExample() {
 	return (
 		<Lienzo alto={600}>
 			<Modal
 				contained
 				align="center"
-				icon={
-					<span className="flex flex-col items-center rounded-lg bg-primary px-3 py-1 text-xs font-semibold text-brand-secondary shadow-[inset_0_0_0_1px_var(--border-secondary)]">
-						ENE<span className="text-lg text-primary">10</span>
-					</span>
-				}
+				icon={eventDate}
 				iconVariant="modern"
 				color="gray"
 				title="Invitación: revisión de cuentas"
@@ -1745,12 +1745,16 @@ export function ModalAIAssistantExample() {
 							"Prepara un presupuesto",
 							"Resume el mes",
 						].map((t) => (
-							<Badge key={t} size="md" color="gray" type="modern">
+							<Button key={t} hierarchy="secondary" size="sm">
 								{t}
-							</Badge>
+							</Button>
 						))}
 					</div>
-					<Textarea aria-label="Pregunta lo que quieras" placeholder="Pregunta lo que quieras…" />
+					<MessageInput
+						variant="advanced"
+						placeholder="Pregunta lo que quieras…"
+						onAttach={() => {}}
+					/>
 				</div>
 			</Modal>
 		</Lienzo>

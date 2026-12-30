@@ -22,8 +22,8 @@ const Own: LinkComponent = (props) => <a data-own="" {...props} />;
 const SRC = join(import.meta.dirname, "..", "src");
 // jsdom does not put the space between a text and an element out of the line
 const inNewTab = (name: string) => new RegExp(`^${name}\\s?\\(se abre en otra pestaña\\)$`);
-// The jump inside the page, and what somebody writes or sends in a chat
-const PLAIN = ["SkipLink.tsx", "Message.tsx", "link.tsx"];
+// The jump inside the page, what somebody writes or sends in a chat, and a file, which is not a page
+const PLAIN = ["SkipLink.tsx", "Message.tsx", "FileAttachment.tsx", "link.tsx"];
 
 it("no component writes an <a> by hand: it would not be the link of the framework", () => {
 	const written = ["components", "internal"].flatMap((folder) =>
