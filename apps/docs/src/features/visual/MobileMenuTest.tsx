@@ -53,7 +53,7 @@ const HEADERS: Record<string, React.ReactNode> = {
 			brand="Regula"
 			items={[
 				start,
-				{ ...reports, children: pages.map((p, i) => ({ ...p, active: i === 23 })) },
+				{ ...reports, children: pages.map((p, i) => ({ ...p, current: i === 23 })) },
 				documents,
 			]}
 			footerItems={footer}

@@ -166,7 +166,6 @@ export interface Playground {
  */
 export const EXCLUDED = new Set([
 	"open",
-	"isOpen",
 	"defaultOpen",
 	"checked",
 	"defaultChecked",

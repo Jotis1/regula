@@ -5,7 +5,7 @@ import type { Page } from "@playwright/test";
 import { expect, hydrated, test } from "./fixtures";
 
 const MARKERS: Record<string, string> = {
-	ColorPicker: "h-50 w-full cursor-crosshair touch-none",
+	ColorPicker: "h-70 w-full cursor-crosshair touch-none",
 	Carousel: "touch-pan-y overflow-hidden",
 	StreamScene: "inset-[0_0_128px_0]",
 	CalendarView: "flex size-full min-w-0 cursor-pointer flex-col items-start",
