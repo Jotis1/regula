@@ -23,6 +23,6 @@
 
 ## 5. Cierre
 
-- [ ] 5.1 Changeset, tests, tipos, Biome, `check:dev`, `check:ci` y e2e de lo tocado
+- [x] 5.1 Changeset, tests, tipos, Biome, `check:dev`, `check:ci` y e2e de lo tocado
 - [ ] 5.2 Publicado, repetir las 38 búsquedas contra el servidor de verdad
 - [ ] 5.3 Archivar
