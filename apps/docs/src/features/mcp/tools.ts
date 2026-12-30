@@ -366,7 +366,8 @@ const search = defineTool({
 				components.components.map((c) => ({
 					item: c,
 					names: [c.name, c.slug],
-					text: `${c.description} ${c.group?.label ?? ""} ${COMPONENT_KEYWORDS[c.slug] ?? ""}`,
+					keywords: COMPONENT_KEYWORDS[c.slug],
+					text: `${c.description} ${c.group?.label ?? ""}`,
 				})),
 				query,
 			)

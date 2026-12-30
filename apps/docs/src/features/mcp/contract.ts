@@ -5,7 +5,7 @@
 // (VER-012). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "0.13.0";
+export const API_VERSION = "0.14.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -35,6 +35,14 @@ export const CONTRACT_FILES = [
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.14.0",
+		date: "2026-12-30",
+		changes: [
+			"`search` prueba en singular lo que no encuentra tal como se ha escrito: «cards» da `Card`.",
+			"`search` pone los otros nombres de un componente por delante de su descripción: con «side panel», el primero es `Slideout`.",
+		],
+	},
 	{
 		version: "0.13.0",
 		date: "2026-12-30",
