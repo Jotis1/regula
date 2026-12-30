@@ -16,4 +16,4 @@
 ## 3. Cierre
 
 - [x] 3.1 Capturas, tests, accesibilidad y peso
-- [ ] 3.2 Archivar
+- [x] 3.2 Archivar

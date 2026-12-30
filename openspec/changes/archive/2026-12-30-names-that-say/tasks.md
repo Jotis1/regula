@@ -27,4 +27,4 @@
 - [x] 5.1 Changeset con la tabla de nombre viejo y nombre nuevo, y comprobar que `list_changes` la da como cambio que rompe
 - [x] 5.2 Tests, tipos, Biome, `check:dev`, `check:ci`, tamaño y e2e, también los de los ejemplos y el artefacto. Las capturas salen iguales
 - [x] 5.3 Preguntar al MCP por un pie con suscripción y otro con la app: la respuesta basta para elegir sin ver el dibujo
-- [ ] 5.4 Archivar
+- [x] 5.4 Archivar

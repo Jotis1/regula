@@ -139,7 +139,7 @@ Los componentes de Stream SHALL pintarse siempre con el tema oscuro, sea cual se
 - **THEN** la tarjeta usa los valores oscuros de los tokens
 
 #### Scenario: Entrada con movimiento reducido
-- **WHEN** se pinta `StreamAlert` con `state="enter"` y `prefers-reduced-motion: reduce`
+- **WHEN** se pinta `StreamAlert` con `motion="enter"` y `prefers-reduced-motion: reduce`
 - **THEN** la tarjeta aparece con fundido y sin desplazamiento
 
 #### Scenario: Cuenta atrás
@@ -367,7 +367,7 @@ Un `Input` con `type="password"` SHALL incluir un botón para mostrar u ocultar 
 `Pager` SHALL pintar al final de una página una navegación «Anterior y siguiente» con hasta dos enlaces, cada uno con su dirección y el nombre de la página a la que lleva. Sin ninguno de los dos, no SHALL pintar nada. El alto de cada enlace SHALL ser el de su contenido, en cualquier ancho.
 
 #### Scenario: Solo siguiente
-- **WHEN** se pinta un `Pager` con `next={{ href: "/b/", label: "Button group" }}` y sin `prev`
+- **WHEN** se pinta un `Pager` con `next={{ href: "/b/", label: "Button group" }}` y sin `previous`
 - **THEN** hay una navegación llamada «Anterior y siguiente» con un solo enlace, que lleva a `/b/` y dice «Siguiente» y «Button group»
 
 #### Scenario: En un móvil
@@ -535,7 +535,7 @@ Por debajo del ancho de escritorio, `HeaderNav` SHALL sustituir las secciones po
 `Tabs` SHALL admitir `orientation="vertical"`, que apila las pestañas y se recorre con ↑ y ↓, y los tipos `button-minimal` y, solo en vertical, `line`. Por debajo del ancho de escritorio, las pestañas verticales SHALL pasar a un desplegable con las mismas opciones. Sin las props nuevas, `Tabs` SHALL comportarse como hasta ahora.
 
 #### Scenario: Vertical
-- **WHEN** se pinta un `Tabs` con `orientation="vertical"` y `type="line"` y se pulsa ↓ sobre la primera pestaña
+- **WHEN** se pinta un `Tabs` con `orientation="vertical"` y `variant="line"` y se pulsa ↓ sobre la primera pestaña
 - **THEN** la lista tiene `aria-orientation="vertical"`, pasa a la segunda pestaña y la actual lleva una raya vertical de 2px en `fg-brand-primary`
 
 #### Scenario: En móvil
@@ -653,7 +653,7 @@ Las props de icono de los componentes (`icon`, `iconLeading`, `iconTrailing`, `i
 - **THEN** lleva en la esquina la marca de verificado del Figma, con un texto para lectores que lo dice
 
 #### Scenario: Añadir al grupo
-- **WHEN** se pinta `AvatarGroup` con `onAdd` y `addLabel="Invitar"`
+- **WHEN** se pinta `AvatarGroup` con `onAdd` y `labels={{ add: "Invitar" }}`
 - **THEN** al final hay un botón redondo con el icono de más que se llama «Invitar»
 
 ### Requirement: Foto de perfil
@@ -685,7 +685,7 @@ Las props de icono de los componentes (`icon`, `iconLeading`, `iconTrailing`, `i
 `SocialButton` SHALL pintar el botón de inicio de sesión de Google, Facebook, Apple, X, Figma y Dribbble en `md` y `lg`, con texto o solo logo, y en los temas marca, gris y color. `SocialButtonGroup` SHALL agruparlos en fila o en columna. `AppStoreBadge` SHALL pintar el badge de Google Play, App Store, Mac App Store, Galaxy Store y AppGallery en `md` y `lg`, relleno o con contorno, como enlace.
 
 #### Scenario: Botón de Google
-- **WHEN** se pinta `SocialButton` con `provider="google"` y `theme="gray"`
+- **WHEN** se pinta `SocialButton` con `provider="google"` y `variant="gray"`
 - **THEN** es un botón con el logo de Google y el texto por defecto en castellano para entrar con Google
 
 #### Scenario: Badge de tienda
@@ -729,7 +729,7 @@ Las props de icono de los componentes (`icon`, `iconLeading`, `iconTrailing`, `i
 - **THEN** cambia solo el mínimo, que nunca pasa del máximo, y cada mando tiene su nombre accesible
 
 #### Scenario: Etiqueta debajo
-- **WHEN** se pinta un `Slider` con `label="bottom"`
+- **WHEN** se pinta un `Slider` con `valuePosition="bottom"`
 - **THEN** la caja del componente termina donde termina la etiqueta, con un píxel de diferencia como mucho
 
 ### Requirement: Variantes del editor de texto
@@ -761,11 +761,11 @@ Las props de icono de los componentes (`icon`, `iconLeading`, `iconTrailing`, `i
 `SidebarNav` SHALL ofrecer los tipos simple, dos niveles, estrecho, secciones con divisores y secciones con subtítulos, con submenús desplegables, las tarjetas destacadas del Figma y la tarjeta de cuenta abierta y cerrada. `Breadcrumbs` SHALL ofrecer el divisor chevron y barra, y los tipos texto, texto con línea, botón y desplegables de cuenta. `Pagination` SHALL ofrecer los diez tipos del Figma en forma cuadrada y circular.
 
 #### Scenario: Barra estrecha
-- **WHEN** se pinta `SidebarNav` con `type="slim"`
+- **WHEN** se pinta `SidebarNav` con `variant="slim"`
 - **THEN** solo enseña iconos, cada uno con su nombre en un tooltip, y el submenú se abre en un segundo panel
 
 #### Scenario: Paginación de tarjeta
-- **WHEN** se pinta `Pagination` con `type="card-minimal"` y `align="right"`
+- **WHEN** se pinta `Pagination` con `variant="card-minimal"` y `align="right"`
 - **THEN** se ve el texto «Página 2 de 10» y los botones anterior y siguiente alineados a la derecha
 
 ### Requirement: Vistas de semana y día del calendario
@@ -854,7 +854,7 @@ Las props de icono de los componentes (`icon`, `iconLeading`, `iconTrailing`, `i
 `BackgroundPattern` SHALL ofrecer también el patrón tech grid. `BackgroundOverlay` SHALL pintar las capas de fondo del Figma (sólida, degradado y transparente, con desenfoque opcional) que se ponen detrás de un modal o una imagen. `CreditCard` SHALL ofrecer los trece temas del Figma. `BrowserFrame` SHALL ofrecer Safari, minimal monocromo y minimal en color, en claro y oscuro. `FeaturedIcon` SHALL ofrecer los estilos light, gradient, dark, modern, modern neue y outline.
 
 #### Scenario: Tema de tarjeta
-- **WHEN** se pinta `CreditCard` con `theme="gradient-strip-vertical"`
+- **WHEN** se pinta `CreditCard` con `variant="gradient-strip-vertical"`
 - **THEN** la tarjeta lleva la banda vertical con degradado del Figma
 
 ### Requirement: Mockups de pantallas y dispositivos
@@ -892,7 +892,7 @@ Regula SHALL ofrecer las tarjetas de marketing del Figma con su variante de escr
 - `JobPostCard`, simple y en sus dos tipos de tarjeta.
 
 #### Scenario: Tarjeta de precio
-- **WHEN** se pinta `PricingCard` con `type="badge"`, un precio y una lista de ventajas
+- **WHEN** se pinta `PricingCard` con `variant="badge"`, un precio y una lista de ventajas
 - **THEN** se ve el badge del plan, el precio con su periodo y cada ventaja con un `CheckItem`
 
 ### Requirement: Acordeón
@@ -914,7 +914,7 @@ Regula SHALL ofrecer las tarjetas de marketing del Figma con su variante de escr
 - **THEN** el HTML es el mismo que antes de este cambio
 
 #### Scenario: Tipos con segundo panel
-- **WHEN** se pinta `SidebarNav` con `type="slim"` y `disclosure="native"`
+- **WHEN** se pinta `SidebarNav` con `variant="slim"` y `disclosure="native"`
 - **THEN** se comporta como con `disclosure="script"`
 
 ### Requirement: Pasos navegables
@@ -947,7 +947,7 @@ Regula SHALL ofrecer las tarjetas de marketing del Figma con su variante de escr
 Cuando todos los elementos de `Tabs` llevan `href`, `Tabs` SHALL pintarse como una navegación de enlaces con el mismo aspecto que las pestañas, sin `tablist`, con `aria-current` en el actual: `location` si su `href` es un ancla y `page` si no.
 
 #### Scenario: Índice de la página
-- **WHEN** se pinta `Tabs` en vertical con `type="line"`, tres elementos con `href` de ancla y el segundo como actual
+- **WHEN** se pinta `Tabs` en vertical con `variant="line"`, tres elementos con `href` de ancla y el segundo como actual
 - **THEN** es una `<nav>` con nombre y tres enlaces, el segundo con `aria-current="location"` y la raya de 2 px a su izquierda, y no hay ningún elemento con `role="tab"`
 
 #### Scenario: Sin href
@@ -959,10 +959,10 @@ Cuando todos los elementos de `Tabs` llevan `href`, `Tabs` SHALL pintarse como u
 - **THEN** sigue siendo la lista de enlaces, sin pasar al desplegable de las pestañas verticales
 
 ### Requirement: Carrusel en tira
-`Carousel` SHALL admitir `type="strip"`, que enseña las diapositivas en una fila que se desplaza en horizontal, se detiene en cada una y deja ver parte de la siguiente, sin flechas y sin JavaScript para desplazarse.
+`Carousel` SHALL admitir `variant="strip"`, que enseña las diapositivas en una fila que se desplaza en horizontal, se detiene en cada una y deja ver parte de la siguiente, sin flechas y sin JavaScript para desplazarse.
 
 #### Scenario: Deslizar
-- **WHEN** a 390 px se pinta un `Carousel` con `type="strip"` y seis diapositivas, con el JavaScript desactivado
+- **WHEN** a 390 px se pinta un `Carousel` con `variant="strip"` y seis diapositivas, con el JavaScript desactivado
 - **THEN** se ve la primera entera y parte de la segunda, la fila se desplaza con el dedo y se detiene en cada diapositiva, y no hay flechas
 
 #### Scenario: Lista con nombre
@@ -1092,11 +1092,11 @@ Los campos con etiqueta (`Input`, `Textarea`, `Select`, `MultiSelect`, `NumberIn
 `StreamPoll` SHALL enseñar una encuesta o una predicción con su título, cada opción con su cifra, su porcentaje y su barra, y el tiempo que queda a partir de `seconds`. Bloqueada, SHALL decir «Votación cerrada». Terminada, SHALL marcar la opción ganadora y decir cuál ha ganado. En una predicción, SHALL enseñar además cuánta gente ha apostado en cada opción. La entrada y la salida SHALL ir en `motion`.
 
 #### Scenario: Encuesta en marcha
-- **WHEN** se pinta `StreamPoll` con `variant="poll"`, «Sí» a 12 votos, «Ni loco» a 30 y `seconds={42}`
+- **WHEN** se pinta `StreamPoll` con `type="poll"`, «Sí» a 12 votos, «Ni loco» a 30 y `seconds={42}`
 - **THEN** enseña «Encuesta», «Quedan 0:42», «Sí» con 29 % y «Ni loco» con 71 %
 
 #### Scenario: Predicción bloqueada
-- **WHEN** se pinta `StreamPoll` con `variant="prediction"` y `state="locked"`
+- **WHEN** se pinta `StreamPoll` con `type="prediction"` y `state="locked"`
 - **THEN** enseña «Predicción», «Votación cerrada», los puntos de cada opción y cuántas personas han apostado
 
 #### Scenario: Resultado
@@ -1371,7 +1371,7 @@ La librería SHALL exportar `RegulaMessages`, que recibe un catálogo entero o u
 - **THEN** el tamaño se escribe `1.5 KB` y no `1,5 KB`
 
 ### Requirement: Textos de cada componente sustituibles
-Todo texto propio de un componente SHALL poder cambiarse en él, con su prop suelta o con `labels`, y lo que llegue por ahí SHALL mandar sobre el proveedor y sobre el catálogo `es`. En un Server Component, que no ve el proveedor, esa SHALL ser la forma de cambiar sus textos.
+Todo texto propio de un componente SHALL poder cambiarse en él, con `labels`, y lo que llegue por ahí SHALL mandar sobre el proveedor y sobre el catálogo `es`. En un Server Component, que no ve el proveedor, esa SHALL ser la forma de cambiar sus textos.
 
 #### Scenario: Un caso suelto
 - **WHEN** dentro de un `RegulaMessages` en inglés se pinta `<Pagination labels={{ previous: "Atrás" }} />`
@@ -2044,7 +2044,7 @@ En los componentes de Stream, una cifra o una barra SHALL ir hasta su valor nuev
 - **THEN** la cifra y la barra van juntas hasta 900, y un lector de pantalla no encuentra ningún valor intermedio
 
 #### Scenario: Alerta que entra
-- **WHEN** se pinta un raid de 1.284 con `state="enter"` y movimiento reducido
+- **WHEN** se pinta un raid de 1.284 con `motion="enter"` y movimiento reducido
 - **THEN** se lee 1.284 desde el principio
 
 ### Requirement: Plataforma en el directo
@@ -2174,7 +2174,7 @@ La librería SHALL exportar `sevenTvEmotes`, que convierte un conjunto de emotes
 `StreamScene` SHALL admitir un contenido al lado, como el chat, y hasta tres datos con su rótulo en el pie. Sin ellos, SHALL verse como antes.
 
 #### Scenario: Pausa con chat
-- **WHEN** se pinta `StreamScene` con `variant="brb"`, un `ChatBox` al lado y tres datos
+- **WHEN** se pinta `StreamScene` con `type="brb"`, un `ChatBox` al lado y tres datos
 - **THEN** el título y la cuenta van a la izquierda, el chat a la derecha y los tres datos abajo, sin taparse
 
 #### Scenario: Escena de siempre
@@ -2679,10 +2679,10 @@ Un `error` puesto por la app en `RadioGroup`, `Select`, `Autocomplete` o `Number
 - **THEN** el foco va al campo y debajo se lee por qué no se envía
 
 ### Requirement: Slider en un formulario
-`Slider` SHALL admitir `disabled` y `name`. Con `range` SHALL enviar dos campos con ese nombre, el mínimo y el máximo. Los lectores de pantalla SHALL decir el valor con el texto de `valueText` o, sin él, con el de `formatValue` cuando sea texto.
+`Slider` SHALL admitir `disabled` y `name`. Con `range` SHALL enviar dos campos con ese nombre, el mínimo y el máximo. Los lectores de pantalla SHALL decir el valor con el texto de `valueText` o, sin él, con el de `format` cuando sea texto.
 
 #### Scenario: Porcentaje
-- **WHEN** se pinta un `Slider` en 40 cuyo `formatValue` escribe «40 %»
+- **WHEN** se pinta un `Slider` en 40 cuyo `format` escribe «40 %»
 - **THEN** el mando se anuncia como «40 %»
 
 #### Scenario: Desactivado
@@ -3077,11 +3077,11 @@ Dos grupos con elección de un `ContextMenu` SHALL poder usar los mismos valores
 - **THEN** solo «Guías» recibe `no`, y «Rejilla» no cambia
 
 ### Requirement: El buscador de la navegación lateral avisa
-`SidebarNav` con `search` SHALL llamar a `onSearch` con el texto cada vez que cambia. En `sections-subheadings`, la lupa SHALL enseñar el campo y darle el foco.
+`SidebarNav` con `search` SHALL llamar a `onSearchChange` con el texto cada vez que cambia. En `sections-subheadings`, la lupa SHALL enseñar el campo y darle el foco.
 
 #### Scenario: Escribir
 - **WHEN** se escribe «inf» en el buscador
-- **THEN** `onSearch` recibe «inf»
+- **THEN** `onSearchChange` recibe «inf»
 
 #### Scenario: Lupa
 - **WHEN** se pulsa la lupa de `sections-subheadings`
@@ -3311,7 +3311,7 @@ En `Alert`, `Notification`, `Banner` y `EmptyState`, ningún texto ni botón SHA
 - **THEN** se lee «33%»
 
 #### Scenario: Al final
-- **WHEN** `ProgressBar` con `label="top-floating"` llega a 100
+- **WHEN** `ProgressBar` con `valuePosition="top-floating"` llega a 100
 - **THEN** la burbuja queda entera dentro del ancho de la barra
 
 ### Requirement: Foto de una persona que no carga
@@ -3563,7 +3563,7 @@ Cada fila de la lista de `PieChart` y `ActivityGauge` SHALL medir 28 px con un n
 Sin datos, `LineChart`, `BarChart`, `PieChart` y `RadarChart` SHALL enseñar «Sin datos» o el contenido de `empty`, sin una escala inventada y con el mismo alto.
 
 #### Scenario: Sin etiquetas
-- **WHEN** `LineChart` recibe `labels` vacío
+- **WHEN** `LineChart` recibe `categories` vacío
 - **THEN** se lee «Sin datos» y no hay números en el eje
 
 #### Scenario: Circular a cero
@@ -3701,7 +3701,7 @@ Al arrastrar, la diapositiva de `Carousel` SHALL seguir al dedo o al ratón y, a
 - **THEN** pasa a la siguiente y el enlace no se abre
 
 ### Requirement: Puntos de la tira hasta el final
-En `Carousel` con `type="strip"`, los puntos SHALL marcar el último al llegar al final de la fila. Si todas las diapositivas caben a la vez, no SHALL haber puntos.
+En `Carousel` con `variant="strip"`, los puntos SHALL marcar el último al llegar al final de la fila. Si todas las diapositivas caben a la vez, no SHALL haber puntos.
 
 #### Scenario: Pantalla ancha
 - **WHEN** caben cuatro de cinco diapositivas y la fila se desplaza hasta el final
@@ -3736,7 +3736,7 @@ Con `ratio`, la caja de `CompareSlider` SHALL guardar esa proporción a cualquie
 `Footer` SHALL enseñar sus columnas, su marca y su bloque lateral sin que se pisen ni se salgan, desde 320 px y en todos sus tipos. Los enlaces legales SHALL saltar de línea si no caben. Un enlace con `onClick` en lugar de `href` SHALL ser un botón con el mismo aspecto.
 
 #### Scenario: En una tableta
-- **WHEN** se pinta `Footer` `large-04` con cinco columnas a 768 px
+- **WHEN** se pinta `Footer` `columns-newsletter` con cinco columnas a 768 px
 - **THEN** ningún texto se pisa y la página no se desplaza de lado
 
 #### Scenario: Enlaces legales largos
@@ -3766,7 +3766,7 @@ Mientras la promesa de `onSubscribe` no termina, `SubscribeCard` SHALL enseñar 
 En las tarjetas de marketing, una palabra larga SHALL partirse dentro de la tarjeta, el foco SHALL verse entero, una imagen dentro de `<picture>` SHALL llenar su marco y el nombre de la persona, del plan o del puesto SHALL leerse completo. El autor y la categoría de `BlogPostCard` SHALL verse aunque no haya imagen.
 
 #### Scenario: Foco en una entrada
-- **WHEN** se llega con Tab a un `BlogPostCard` de tipo `card-01`
+- **WHEN** se llega con Tab a un `BlogPostCard` con `variant="card"`
 - **THEN** se ve el anillo de foco
 
 #### Scenario: Biografía larga
@@ -4046,7 +4046,7 @@ A `RadioGroup` SHALL llegarse con el tabulador cuando su `value` no es el de nin
 `RadioGroup` con `error` SHALL marcar en rojo el borde de sus opciones sin elegir, en la lista y en tarjetas, lleve texto el error o no.
 
 #### Scenario: Error sin texto en tarjetas
-- **WHEN** `RadioGroup` recibe `appearance="card"` y `error={true}`
+- **WHEN** `RadioGroup` recibe `variant="card"` y `error={true}`
 - **THEN** las tarjetas llevan el borde de error
 
 ### Requirement: La búsqueda de FilterBar, desde la app
@@ -4602,14 +4602,14 @@ En `CommandMenu` y `TagInput`, el Enter que confirma una palabra en un teclado d
 `labels` de `FilterBar` SHALL admitir todos los textos que trae, también los de `advanced`.
 
 #### Scenario: App en inglés
-- **WHEN** se pinta `type="advanced"` con todos sus `labels` en inglés
+- **WHEN** se pinta `variant="advanced"` con todos sus `labels` en inglés
 - **THEN** no queda ningún texto en español
 
 ### Requirement: Buscador de FilterBar solo si se pide
-`FilterBar` SHALL pintar el buscador solo con `search`, `searchValue` u `onSearch`, en todos sus tipos.
+`FilterBar` SHALL pintar el buscador solo con `search`, `searchValue` u `onSearchChange`, en todos sus tipos.
 
 #### Scenario: Barra simple sin búsqueda
-- **WHEN** se pinta `type="simple"` sin ninguna de las tres
+- **WHEN** se pinta `variant="simple"` sin ninguna de las tres
 - **THEN** no hay buscador
 
 ### Requirement: Los mismos nombres para lo mismo
@@ -4633,3 +4633,39 @@ El paquete SHALL tener `Card`: una caja con fondo, borde, radio y relleno, sin c
 #### Scenario: Contenido largo
 - **WHEN** el contenido lleva una palabra más ancha que la tarjeta
 - **THEN** la palabra se parte y no se sale
+
+### Requirement: Aspecto y tipo
+La prop que cambia el aspecto de un componente sin cambiar qué es SHALL llamarse `variant`, y la que dice qué cosa es, `type`. El aspecto de una de sus partes SHALL acabar en `Variant`. `hierarchy` SHALL decir la importancia de un botón; `layout`, cómo se colocan las partes; y `theme`, el tono.
+
+#### Scenario: Lo mismo en tres componentes
+- **WHEN** se piden `Alert`, `Banner` y `Testimonial` a todo el ancho
+- **THEN** los tres llevan `variant="full"`
+
+#### Scenario: Nombre anterior
+- **WHEN** una app escribe `type="pill"` en `Badge`
+- **THEN** la compilación falla con un error de tipo
+
+### Requirement: Valores que dicen lo que son
+Ningún valor de una prop SHALL ser un número de catálogo. Cada valor de `variant` y de `type` SHALL llevar una línea que diga qué es, salvo en `Input` y `ChatBadge`. Esa línea SHALL verse en el editor, en la ficha y en `get_component`.
+
+#### Scenario: Elegir un pie sin verlo
+- **WHEN** un agente pide `Footer` con `get_component`
+- **THEN** lee qué lleva cada valor, como `columns-newsletter`, y puede elegir sin ver el dibujo
+
+#### Scenario: Valor sin explicar
+- **WHEN** se añade un valor a `variant` sin su línea
+- **THEN** los tests fallan
+
+### Requirement: Un nombre para cada gesto
+Elegir un valor SHALL usar `value` y `onChange`, también en `Dropdown` y en las secciones de `ContextMenu`; dar formato a un número, `format`; la entrada y la salida de una pieza del directo, `motion`; el sitio de una cifra, `valuePosition`; y un campo con un icono a cada lado, `iconLeading` e `iconTrailing`.
+
+#### Scenario: Menú de elección única
+- **WHEN** se pinta un `Dropdown` con `value="fecha"` y se elige otra opción
+- **THEN** `onChange` recibe el valor de esa opción
+
+### Requirement: Aviso de copiado en un campo
+Cuando el elemento con `copyAttribute` envuelve un campo, `CopyTooltip` SHALL poner su aviso junto a la caja del campo, sin contar la etiqueta ni la ayuda.
+
+#### Scenario: Campo con etiqueta
+- **WHEN** se pulsa «Copiar» en un `Input` con etiqueta, dentro de un bloque con `data-copy`
+- **THEN** «Copiado» sale centrado sobre la caja del campo, entre la etiqueta y el campo o tapando la etiqueta, y no por encima de ella
