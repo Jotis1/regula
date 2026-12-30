@@ -1,7 +1,6 @@
 // El índice de componentes (`/components/`) en el navegador (design D5 y D8 de redesign-docs-site-v2): el buscador
 // filtra las cards que ya pintó el servidor y cada captura quita su `Skeleton` al cargar. Sin isla.
 import { fold } from "./fold";
-import { openTargets } from "./open-target";
 
 /** Lo que se busca en una card: su nombre como se lee y como se escribe en el código, su descripción y sus palabras clave. */
 export function searchText(label: string, slug: string, description: string, keywords = ""): string {
@@ -67,7 +66,6 @@ export function initComponentIndex(root: HTMLElement) {
 		}
 		// Mientras se busca, el mapa de grupos se aparta: los resultados quedan bajo el buscador
 		if (map) map.hidden = words.length > 0;
-		root.toggleAttribute("data-searching", words.length > 0);
 		empty.hidden = shown > 0;
 		if (term) term.textContent = input.value.trim();
 		count.textContent = words.length ? countText(shown, total) : "";
@@ -89,22 +87,7 @@ export function initComponentIndex(root: HTMLElement) {
 	// El navegador puede devolver lo escrito al volver atrás
 	if (input.value) apply();
 
-	initGroups(root);
 	initSkeletons(root);
-}
-
-/** On a phone each group starts closed: its button opens it, and so does a link to it. */
-function initGroups(root: HTMLElement) {
-	const set = (group: Element | null, open: boolean) => {
-		group?.toggleAttribute("data-open", open);
-		group?.querySelector("[data-index-toggle]")?.setAttribute("aria-expanded", String(open));
-	};
-	root.addEventListener("click", (e) => {
-		const toggle = e.target instanceof Element ? e.target.closest("[data-index-toggle]") : null;
-		if (toggle)
-			set(toggle.closest("[data-index-group]"), toggle.getAttribute("aria-expanded") !== "true");
-	});
-	openTargets((target) => set(target.closest("[data-index-group]"), true));
 }
 
 /**

@@ -9,7 +9,7 @@
 // (`noscript:hidden`). Con él, src/lib/component-index.ts filtra las cards y retira el `Skeleton` de cada captura al cargar.
 import { getCollection } from "astro:content";
 import { Badge, Button, EmptyState, Input, LinkCard, PageHeader } from "@jotis-me/react";
-import { ChevronDown, SearchLg } from "@untitledui/icons";
+import { SearchLg } from "@untitledui/icons";
 import InlineCode from "../../components/InlineCode.astro";
 import SectionTitle from "../../components/SectionTitle.astro";
 import ShowcaseImage from "../../components/ShowcaseImage.astro";
@@ -81,11 +81,8 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 				<section aria-labelledby={group.id} class="relative flex flex-col gap-5" data-index-group>
 					{group.stream && OLD_STREAM_IDS.map((id) => <span id={id} class="absolute top-0 scroll-mt-24" />)}
 					<SectionTitle id={group.id} title={group.label} description={group.description} />
-					{/* Only on a phone, where the thirteen groups open would be thirty screens */}
-					<Button hierarchy="secondary" size="sm" iconTrailing={ChevronDown} aria-expanded="false" aria-controls={`${group.id}-cards`} data-index-toggle className="self-start sm:hidden noscript:hidden aria-expanded:[&>svg]:rotate-180">
-						{group.components.length} componentes<span class="sr-only"> de {group.label}</span>
-					</Button>
-					<ul id={`${group.id}-cards`} class="m-0 grid list-none grid-cols-2 gap-3 p-0 xl:grid-cols-3 xl:gap-4" data-group={group.id}>
+					{/* On a phone the picture and the name are enough, and the descriptions made the page half as long again */}
+					<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 max-sm:[&_a>span:nth-child(2)]:hidden xl:grid-cols-3 xl:gap-4" data-group={group.id}>
 						{group.components.map((name) => (
 							<LinkCard as="li" href={`/components/${slugOf(name)}/`} title={labelOf(name)}>
 								{/* La vista previa va fuera del enlace (HTML válido y sin nada interactivo dentro de él): LinkCard estira el enlace sobre toda la card */}
@@ -112,19 +109,6 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 		<script is:inline type="application/json" data-index-keywords set:html={json(COMPONENT_KEYWORDS)} />
 	</div>
 </Base>
-
-<style>
-	/* On a phone each group is its title until it is opened, so the map of groups would say the same twice */
-	@media (width < 40rem) and (scripting: enabled) {
-		[data-index-map],
-		[data-index]:not([data-searching]) [data-index-group]:not([data-open]) > ul {
-			display: none;
-		}
-		[data-searching] [data-index-toggle] {
-			display: none;
-		}
-	}
-</style>
 
 <script>
 	import { initComponentIndex } from "../../lib/component-index";
