@@ -4,7 +4,7 @@ import type { Start } from "../playground";
 export const contenidoYMedios: Record<string, Start> = {
 	ImageViewer: {
 		tall: true,
-		props: { open: true, contained: true, images: "Tres imágenes" },
+		props: { open: true, contained: true, images: "Tres imágenes", onClose: "Con cerrar" },
 		fill: 440,
 		tweaks: {
 			// With it, the arrows do nothing until the app says so

@@ -7,6 +7,7 @@ import { PHOTOS } from "./lib/landscapes";
 export { ImageViewer as Component } from "@jotis-me/react";
 
 export const tweaks: Record<string, Tweak> = {
+	onClose: { kind: "content", options: [{ label: "Con cerrar", value: () => {}, code: "() => {}" }] },
 	images: {
 		kind: "content",
 		options: [

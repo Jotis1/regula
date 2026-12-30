@@ -9,7 +9,7 @@ const DETAIL = `<EventDetail
 	title="Revisar facturas"
 	time="12:00"
 	date="Jueves, 29 de octubre"
-	onClose={() => setOpen(undefined)}
+	onClose={() => {}}
 />`;
 
 /**
@@ -109,7 +109,7 @@ export const tweaks: Record<string, Tweak> = {
 	},
 	onAddEvent: {
 		kind: "content",
-		options: [{ label: "Con añadir", value: () => {}, code: "(date) => create(date)" }],
+		options: [{ label: "Con añadir", value: () => {}, code: "(date) => console.log(date)" }],
 	},
 	aside: {
 		kind: "content",

@@ -53,7 +53,7 @@ export const tweaks: Record<string, Tweak> = {
 			{
 				label: "Navegable",
 				value: true,
-				code: "(index) => setCurrent(index)",
+				code: "(index) => console.log(index)",
 			},
 		],
 	},

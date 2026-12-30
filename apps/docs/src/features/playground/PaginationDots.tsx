@@ -27,7 +27,7 @@ function PaginationDotsPlayground({
 export const tweaks: Record<string, Tweak> = {
 	onChange: {
 		kind: "content",
-		options: [{ label: "Navegable", value: true, code: "(page) => setCurrent(page)" }],
+		options: [{ label: "Navegable", value: true, code: "(page) => console.log(page)" }],
 	},
 };
 

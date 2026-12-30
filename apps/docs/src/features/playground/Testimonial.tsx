@@ -17,6 +17,6 @@ export const tweaks: Record<string, Tweak> = {
 			photo("Otra foto", client, "/clientes/clienta.jpg"),
 		],
 	},
-	onPrevious: { kind: "content", options: [arrow("() => show(current - 1)")] },
-	onNext: { kind: "content", options: [arrow("() => show(current + 1)")] },
+	onPrevious: { kind: "content", options: [arrow("() => {}")] },
+	onNext: { kind: "content", options: [arrow("() => {}")] },
 };

@@ -1,6 +1,7 @@
 // Fragmentos de código de cada página de componente. Se escriben una vez (el JSX de uso) y se envuelven
 // para Next.js (página de servidor) y para Astro (con `client:load` si el componente es interactivo).
 import { catalogComponents } from "./catalog";
+import { astroPage, crossesAstro, isLive } from "./client-code";
 import { takeOut } from "./constants";
 import type { PropRow } from "./props";
 import { constantTypes } from "./types";
@@ -930,8 +931,7 @@ export function snippetsOf(
 		...line(logos, "@jotis-me/assets/logos"),
 		...line(icons, "@untitledui/icons"),
 	];
-	// A function, and an icon is one, cannot go from a server component to one of the client, nor from .astro to React
-	const live = state.length > 0 || /\) =>|useToast\(/.test(code) || (interactive && icons.length > 0);
+	const live = isLive([...state, code].join("\n"), interactive && icons.length > 0);
 	const head = [
 		...(live ? ['"use client";', ""] : []),
 		...imports,
@@ -941,11 +941,9 @@ export function snippetsOf(
 	const body = state.map((l) => `\t${l}\n`).join("");
 	const next = `${head}\n\n${blocks}export default function Page() {\n${body}\treturn (\n\t\t<>\n${indent(jsx, 3)}\n\t\t</>\n\t);\n}`;
 
-	// From an .astro file, a piece of JSX inside a prop does not reach React either
-	const crosses = !(live || /[{[:]\s*\(?\s*<[A-Za-z>]/.test(code.replace(/\{\/\*.*\*\/\}/g, "")));
 	const directive = interactive || live ? " client:load" : "";
-	const astro = crosses
+	const astro = crossesAstro(code, live)
 		? `---\n${imports.join("\n")}\n${top.map((block) => `\n${block}\n`).join("")}---\n\n${jsx.replace(new RegExp(`<${name}\\b`, "g"), `<${name}${directive}`)}`
-		: `---\n// Lleva iconos, funciones o componentes en las props, y no pasan de un .astro a React:\n// guarda el código de Next.js en src/components/Page.tsx\nimport Page from "../components/Page";\n---\n\n<Page${directive} />`;
+		: astroPage(directive);
 	return { next, astro };
 }

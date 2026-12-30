@@ -253,9 +253,8 @@ export const estructuraDePagina: Record<string, Start> = {
 	RegulaLinks: {
 		props: {
 			link: "MiEnlace",
+			children: "Un Pager",
 		},
-		children:
-			'<Pager prev={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />',
 	},
 	RegulaMessages: {
 		// The texts of the buttons of a Pagination are only seen from 576 px
