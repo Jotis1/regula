@@ -4,13 +4,13 @@ import { Resvg } from "@resvg/resvg-js";
 import { describe, expect, it } from "vitest";
 import { type AppName, appIcon, appIconSvg, apps, validateApps } from "../src/app-icon/index.js";
 
-// SVG de los iconos de app de la guía `9fe2`, copiados aquí como fixtures (etiqueta `reference-original`)
+// SVG of the app icons of the guide `9fe2`, copied here as fixtures (tag `reference-original`)
 const ref = join(import.meta.dirname, "fixtures/app-icons");
 
 /**
- * Números de un trazado en coordenadas absolutas del lienzo de 128. Los SVG de Regula de la guía
- * (1793653059-466a) llevan las letras en unidades de la fuente con `transform="translate(tx ty) scale(k -k)"`;
- * el resto, ya en absolutas. Con transform, H solo mueve x, V solo y, y los demás comandos van en pares x y.
+ * Numbers of a path in absolute coordinates of the 128 canvas. The Regula SVGs of the guide
+ * (1793653059-466a) have the letters in font units with `transform="translate(tx ty) scale(k -k)"`;
+ * the rest, already in absolute ones. With transform, H only moves x, V only y, and the other commands go in x y pairs.
  */
 function absolute(d: string, transform?: string): number[] {
 	const t = transform?.match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)\s*scale\(([-\d.]+)[ ,]+([-\d.]+)\)/);
@@ -25,7 +25,7 @@ function absolute(d: string, transform?: string): number[] {
 	);
 }
 
-/** Piezas de un SVG: color de relleno, trazo y números de su trazado. */
+/** Pieces of an SVG: fill colour, stroke and numbers of its path. */
 function parse(svg: string) {
 	return [...svg.matchAll(/<path ([^>]*)>/g)].map((m) => {
 		const a = m[1] as string;
@@ -63,12 +63,12 @@ describe("icono de app frente a los SVG de la guía", () => {
 					expect(p.d.replace(/[^A-Z]/g, "")).toBe(e.cmds);
 					const nums = (p.d.match(/-?\d*\.?\d+/g) ?? []).map(Number);
 					expect(nums.length).toBe(e.nums.length);
-					// Los SVG de la guía salen de la fuente con unidades fraccionarias; la tabla de letras de bundle.js
-					// las redondea a enteros. La diferencia máxima es 0,04 unidades sobre 128: invisible a cualquier tamaño.
-					// Los de Regula usan ya la tabla de enteros (con transform) y solo difieren en el redondeo: 0,005.
-					// Los de Scaena (guía 1793805785-9fe2) escriben `scale(0.06 -0.06)` redondeado, cuando el factor real
-					// es 0,06016: las letras salen un 0,27 % más pequeñas y se desvían hasta 0,11 sobre 128 (medido).
-					// Sigue siendo invisible; el límite sube solo para Scaena y el raster de abajo vigila el aspecto.
+					// The SVGs of the guide come from the font with fractional units; the letter table of bundle.js
+					// rounds them to integers. The largest difference is 0.04 units over 128: invisible at any size.
+					// The Regula ones already use the integer table (with transform) and only differ in the rounding: 0.005.
+					// The Scaena ones (guide 1793805785-9fe2) write `scale(0.06 -0.06)` rounded, when the real factor
+					// is 0.06016: the letters come out 0.27 % smaller and deviate up to 0.11 over 128 (measured).
+					// It is still invisible; the limit goes up only for Scaena and the raster below watches the look.
 					const limit = app === "scaena" ? 0.12 : 0.05;
 					for (const [j, v] of nums.entries())
 						expect(Math.abs(v - (e.nums[j] as number))).toBeLessThanOrEqual(limit);
@@ -130,10 +130,10 @@ describe("registro de apps", () => {
 		["sky", "mismo tono"],
 		["blue", "vecinos"],
 		["teal", "vecinos"],
-		// purple y pink son los vecinos de fuchsia, el tono de Regula
+		// purple and pink are the neighbours of fuchsia, the hue of Regula
 		["purple", "vecinos"],
 		["pink", "vecinos"],
-		// chartreuse ya no es un tono de la suite (guía 1793653059-466a)
+		// chartreuse is no longer a hue of the suite (guide 1793653059-466a)
 		["chartreuse", "no es un tono de la paleta"],
 	])("rechaza el tono %s", (hue, msg) => {
 		const problems = validateApps({ ...apps, nueva: { name: "Nueva", letters: "Nu", hue } });
@@ -147,7 +147,7 @@ describe("registro de apps", () => {
 });
 
 describe("icono maskable", () => {
-	// Zona segura de los iconos maskable: círculo centrado de radio 40 % del lado
+	// Safe zone of the maskable icons: a centred circle with a radius of 40 % of the side
 	const inSafeZone = (d: string) => {
 		const nums = (d.match(/-?\d*\.?\d+/g) ?? []).map(Number);
 		for (let i = 0; i + 1 < nums.length; i += 2) {
@@ -167,7 +167,7 @@ describe("icono maskable", () => {
 	}
 });
 
-// El primer raster carga resvg: con turbo corriendo todas las tareas a la vez, pasa de los 5 s por defecto
+// The first raster loads resvg: with turbo running all the tasks at once, it goes over the default 5 s
 describe("icono de app rasterizado frente a la guía", () => {
 	const raster = (svg: string) => new Resvg(svg, { fitTo: { mode: "width", value: 128 } }).render().pixels;
 	for (const app of FROM_GUIDE) {

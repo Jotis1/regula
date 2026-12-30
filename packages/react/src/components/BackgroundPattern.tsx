@@ -40,7 +40,7 @@ const GRID_CELL = { sm: 80, md: 96, lg: 128 } as const;
 const DOT_CELL = { sm: 24, md: 32, lg: 40 } as const;
 const TECH_CELL = { sm: 8, md: 12, lg: 16 } as const;
 
-// Máscaras con negro y transparente: solo cuenta el alfa, no es un color de la interfaz.
+// Masks with black and transparent: only the alpha counts, it is not a colour of the interface.
 const MASK: Record<Exclude<BackgroundPatternMask, "none">, string> = {
 	radial: "radial-gradient(closest-side, black, transparent)",
 	"radial-down": "radial-gradient(ellipse 60% 100% at 50% 0, black, transparent)",
@@ -64,9 +64,9 @@ const LINE = {
 } as const;
 
 /**
- * Fondo decorativo detrás de cabeceras, estados vacíos o tarjetas de bienvenida. Ocupa todo su contenedor
- * (`absolute inset-0`): el padre necesita `relative` y el contenido, su propio `relative` para quedar encima.
- * Lleva `aria-hidden`.
+ * Decorative background behind headers, empty states or welcome cards. It fills its whole container
+ * (`absolute inset-0`): the parent needs `relative` and the content, its own `relative` to stay on top.
+ * It has `aria-hidden`.
  */
 export function BackgroundPattern({
 	pattern = "grid",
@@ -122,11 +122,11 @@ export function BackgroundPattern({
 			);
 		}
 	} else if (pattern === "tech-grid") {
-		// Un trozo de 24 × 24 puntos con huecos y opacidades al azar (reparto determinista), que se repite
+		// A piece of 24 × 24 dots with gaps and random opacities (deterministic spread), which repeats
 		const pitch = TECH_CELL[size];
 		w = Math.ceil(areaWidth / pitch) * pitch;
 		h = Math.ceil(areaHeight / pitch) * pitch;
-		// Un solo trazo por nivel de opacidad; cada punto es una línea sin largo, con los extremos redondos
+		// A single path per opacity level; each dot is a line with no length, with round ends
 		const levels = ["", "", ""];
 		for (let y = 0; y < TILE; y++)
 			for (let x = 0; x < TILE; x++) {
@@ -156,7 +156,7 @@ export function BackgroundPattern({
 			tile(cell, <circle cx={cell / 2} cy={cell / 2} r={1.5} fill="var(--utility-neutral-300)" />);
 		} else {
 			if (pattern === "grid-check") {
-				// Reparto determinista, cargado hacia el centro para que la máscara no lo esconda
+				// Deterministic spread, weighted towards the centre so that the mask does not hide it
 				const left = fill ? -Math.round(cols / 2) : 0;
 				const top = fill ? -Math.round(rows / 2) : 0;
 				const n = Math.round(cols * rows * 0.09);

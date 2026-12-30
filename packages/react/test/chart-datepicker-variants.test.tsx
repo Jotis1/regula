@@ -24,7 +24,7 @@ describe("LineChart y BarChart: leyenda y títulos de los ejes", () => {
 			const right = html("right");
 			expect(right).toContain("flex-row");
 			expect(right).toContain("flex-col");
-			// La leyenda va detrás del dibujo
+			// The legend goes after the drawing
 			expect(right.indexOf("</svg>")).toBeLessThan(right.indexOf("<ul"));
 			expect(html(false)).not.toContain("<ul");
 			expect(html("top").indexOf("<ul")).toBeLessThan(html("top").indexOf("<svg"));
@@ -49,7 +49,7 @@ describe("LineChart y BarChart: leyenda y títulos de los ejes", () => {
 			const x = texts.find((t) => t.textContent === "Mes");
 			expect(y?.getAttribute("transform")).toContain("rotate(-90)");
 			expect(x?.getAttribute("y")).toBe("236");
-			// Las etiquetas de los meses suben para dejarle sitio: 240 - 48 + 22
+			// The labels of the months move up to make room for it: 240 - 48 + 22
 			expect(texts.find((t) => t.textContent === "Ene")?.getAttribute("y")).toBe("214");
 		},
 	);
@@ -97,7 +97,7 @@ describe("DatePicker: horas disponibles", () => {
 		render(<DatePicker inline today={TODAY} times={TIMES} onApply={onApply} />);
 		const apply = screen.getByRole("button", { name: "Aplicar" });
 		await userEvent.click(cell(15));
-		// Sin hora todavía no se puede aplicar
+		// Without a time it cannot be applied yet
 		expect(apply.hasAttribute("disabled")).toBe(true);
 		const slot = screen.getByRole("button", { name: "10:30" });
 		await userEvent.click(slot);

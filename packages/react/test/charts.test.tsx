@@ -67,7 +67,7 @@ describe("LineChart", () => {
 		const lines = [...container.querySelectorAll('path[fill="none"]')].map((p) =>
 			p.getAttribute("stroke"),
 		);
-		// Se pintan al revés: la primera queda encima
+		// They are painted in reverse: the first one ends up on top
 		expect(lines).toEqual(PALETTE.slice(0, 3).reverse());
 		expect(screen.getByRole("list")).toBeTruthy();
 		expect(dots(container)).toEqual(PALETTE.slice(0, 3));
@@ -132,7 +132,7 @@ describe("BarChart", () => {
 		expect(container.querySelectorAll("[data-bar]")).toHaveLength(3);
 		expect(container.querySelectorAll('[data-bar="0"] clipPath')).toHaveLength(1);
 		expect(paths(container).map((p) => p.getAttribute("fill"))).toEqual(PALETTE.slice(0, 3));
-		// Todas arrancan en la misma x
+		// They all start at the same x
 		expect(new Set(paths(container).map((p) => p.getAttribute("d")?.split(" ")[0])).size).toBe(1);
 	});
 

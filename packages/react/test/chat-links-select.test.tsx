@@ -1,4 +1,4 @@
-// ChatBox: enlaces, insignias junto al nombre y mensajes seleccionables (add-live-interaction-pieces, D6-D8).
+// ChatBox: links, badges next to the name and selectable messages (add-live-interaction-pieces, D6-D8).
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
@@ -151,7 +151,7 @@ describe("Chat seleccionable", () => {
 				"[@media(hover:none)]:opacity-100",
 			]),
 		);
-		// En táctil, solo la chincheta
+		// On touch, only the pin
 		expect(classes(mark?.querySelector("svg + span"))).toContain("[@media(hover:none)]:hidden");
 	});
 

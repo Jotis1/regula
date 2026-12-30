@@ -73,7 +73,7 @@ describe("Footer", () => {
 		expect(screen.queryByText("Descarga la app")).toBeNull();
 		rerender(<Footer variant="columns-app" {...base} />);
 		expect(screen.getByText("Descarga la app")).toBeTruthy();
-		// Columnas con título oscuro y enlaces de marca
+		// Columns with a dark title and brand links
 		expect(screen.getByRole("link", { name: "Informes" }).className).toContain("text-brand-secondary");
 		rerender(<Footer variant="cta-centered-columns" {...base} />);
 		expect(screen.getByRole("heading", { name: "Empieza hoy" })).toBeTruthy();

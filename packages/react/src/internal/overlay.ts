@@ -1,4 +1,4 @@
-// Fondo de las capas (Modal, Slideout, CommandMenu): `bg-overlay` al 70 % con desenfoque de 16px.
-// `contained` la pinta dentro de su contenedor (absoluta) en vez de sobre toda la ventana, para las vistas previas.
+// Background of the layers (Modal, Slideout, CommandMenu): `bg-overlay` at 70 % with a 16px blur.
+// `contained` paints it inside its container (absolute) instead of over the whole window, for the previews.
 export const OVERLAY = "z-50 flex bg-overlay/70 p-4 [backdrop-filter:var(--backdrop-blur-lg)]";
 export const OVERLAY_POSITION = (contained?: boolean) => (contained ? "absolute inset-0" : "fixed inset-0");

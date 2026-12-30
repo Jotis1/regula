@@ -9,7 +9,7 @@ import { es } from "../messages/es.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { FileAttachment } from "./FileAttachment.js";
 
-/** Los nueve tipos del Figma (`Message`, `1242:996`). */
+/** The nine types of the Figma (`Message`, `1242:996`). */
 export type MessageType =
 	"message" | "reply" | "file" | "audio" | "image" | "video" | "link-preview" | "link" | "typing";
 
@@ -362,7 +362,7 @@ function LinkCard({ link, preview }: { link: MessageLink; preview: boolean }) {
 	);
 }
 
-/** Mensaje de una conversación, recibido (con avatar, a la izquierda) o enviado (a la derecha). */
+/** Message of a conversation, received (with avatar, on the left) or sent (on the right). */
 export function Message({
 	author,
 	avatar,
@@ -442,7 +442,7 @@ export function Message({
 			<div className="overflow-hidden rounded-lg bg-primary-solid">
 				{media.node ??
 					(media.src ? (
-						// biome-ignore lint/a11y/useMediaCaption: el vídeo lo pone quien lo usa; los subtítulos, con <track> en `node`
+						// biome-ignore lint/a11y/useMediaCaption: whoever uses it brings the video; the captions, with <track> in `node`
 						<video
 							src={media.src}
 							poster={media.poster}

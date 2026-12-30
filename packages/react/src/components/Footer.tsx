@@ -133,7 +133,7 @@ export interface FooterProps {
 /** The margins of `Container`, which change at 1024px. */
 const WRAP = "mx-auto w-full max-w-[1280px] px-8 @max-5xl:px-4";
 
-/** Colores por tema: título de columna, enlace, texto, texto suave, divisor y la banda. */
+/** Colours by theme: column title, link, text, soft text, divider and the band. */
 const TONE = {
 	default: {
 		root: "bg-primary",
@@ -164,21 +164,24 @@ type Tone = (typeof TONE)[keyof typeof TONE];
 
 // What each variant carries, with its name in the Figma
 interface Layout {
-	/** Arriba: la llamada centrada, a los lados, o en una banda con fondo. */
+	/** At the top: the call to action centred, at the sides, or in a band with a background. */
 	cta?: "center" | "split" | "band" | "newsletter";
-	/** El bloque de la marca a la izquierda de las columnas, o centrado. */
+	/** The brand block on the left of the columns, or centred. */
 	brandBlock?: "side" | "center" | "bottom";
 	/** Whether the link columns are shown. */
 	columns?: boolean;
-	/** Enlaces en fila bajo la marca. */
+	/** Links in a row under the brand. */
 	rowLinks?: boolean;
 	/** Whether the side block is shown. */
 	aside?: boolean;
-	/** Columnas con título oscuro y enlaces de marca. */
+	/** Columns with a dark title and brand links. */
 	strong?: boolean;
-	/** El pie: marca y copyright, copyright y redes, copyright y legales, formulario y copyright, o lema y copyright. */
+	/**
+	 * The bottom: brand and copyright, copyright and social links, copyright and legal links, form and copyright, or
+	 * tagline and copyright.
+	 */
 	bottom: "brand" | "social" | "legal" | "form" | "tagline";
-	/** El pie va en una banda con fondo. */
+	/** The bottom goes in a band with a background. */
 	bottomBand?: boolean;
 }
 const LAYOUT: Record<Exclude<FooterVariant, `compact${string}`>, Layout> = {
@@ -232,7 +235,7 @@ function Links({ links, tone, className }: { links: FooterLink[]; tone: Tone; cl
 	return (
 		<ul className={cx("m-0 flex list-none flex-wrap gap-x-8 gap-y-3 p-0", className)}>
 			{links.map((l, i) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: enlaces fijos; pueden ser nodos y repetir dirección
+				// biome-ignore lint/suspicious/noArrayIndexKey: fixed links; they can be nodes and repeat their address
 				<li key={i} className="min-w-0">
 					<Action link={l} className={cx("text-md font-semibold", tone.link)} />
 				</li>
@@ -246,14 +249,14 @@ function Columns({ columns, tone, strong }: { columns: FooterColumn[]; tone: Ton
 		// Equal columns, each as wide as its longest word at least: the ones that do not fit go down
 		<div className="flex min-w-0 flex-1 flex-wrap gap-8 @max-3xl:grid @max-3xl:grid-cols-2">
 			{columns.map((c, i) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: columnas fijas; los títulos pueden ser nodos
+				// biome-ignore lint/suspicious/noArrayIndexKey: fixed columns; the titles can be nodes
 				<div key={i} className="flex max-w-full min-w-min flex-1 flex-col gap-4 @max-3xl:min-w-0">
 					<h2 className={cx("m-0 text-sm font-semibold", strong ? tone.titleStrong : tone.title)}>
 						{c.title}
 					</h2>
 					<ul className="m-0 flex list-none flex-col gap-3 p-0">
 						{c.links.map((l, j) => (
-							// biome-ignore lint/suspicious/noArrayIndexKey: enlaces fijos; pueden ser nodos y repetir dirección
+							// biome-ignore lint/suspicious/noArrayIndexKey: fixed links; they can be nodes and repeat their address
 							<li key={j} className="flex flex-wrap items-center gap-2">
 								<Action
 									link={l}
@@ -273,10 +276,10 @@ function Columns({ columns, tone, strong }: { columns: FooterColumn[]; tone: Ton
 }
 
 /**
- * Pie de una web de marketing (Figma `Footer`, `1517:334473`): diecinueve tipos, con la marca, columnas o una fila de
- * enlaces, una llamada, un bloque a la derecha y el pie con el copyright, en los temas por defecto y de marca. En un
- * contenedor de menos de 1024 px, los bloques van uno debajo de otro, y en uno de menos de 768, las columnas van de dos
- * en dos, como el Figma en móvil.
+ * Footer of a marketing site (Figma `Footer`, `1517:334473`): nineteen types, with the brand, columns or a row of
+ * links, a call to action, a block on the right and the bottom with the copyright, in the default and brand themes. In
+ * a container of less than 1024 px, the blocks go one under another, and in one of less than 768, the columns go two by
+ * two, like the Figma on mobile.
  */
 export function Footer({
 	variant = "columns",
@@ -299,7 +302,7 @@ export function Footer({
 	const legalLinks = legal.length ? (
 		<ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">
 			{legal.map((l, i) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: enlaces fijos; pueden ser nodos y repetir dirección
+				// biome-ignore lint/suspicious/noArrayIndexKey: fixed links; they can be nodes and repeat their address
 				<li key={i} className="min-w-0">
 					<Action link={l} className={cx("text-md hover:underline", tone.soft)} />
 				</li>

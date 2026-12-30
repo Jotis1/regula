@@ -1,6 +1,6 @@
 "use client";
 
-// Lo común de `BarChart` y `LineChart`: ejes, burbuja, teclado, selección, leyenda y animación.
+// What `BarChart` and `LineChart` share: axes, bubble, keyboard, selection, legend and animation.
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useId, useRef, useState } from "react";
 import { Button } from "../components/Button.js";
 import { ChartLegend } from "../components/ChartLegend.js";
@@ -29,7 +29,7 @@ import { useHiddenSeries } from "./use-hidden-series.js";
 import { useTween } from "./use-tween.js";
 import { useWidth } from "./use-width.js";
 
-/** Las props que comparten `BarChart` y `LineChart`. */
+/** The props that `BarChart` and `LineChart` share. */
 export interface XYChartBaseProps {
 	/** Labels of the horizontal axis, one for each bar or point. */
 	categories: string[];
@@ -76,7 +76,7 @@ interface XYChartProps extends XYChartBaseProps {
 	orientation?: "vertical" | "horizontal";
 	area?: boolean;
 	name: string;
-	/** Posiciones seleccionadas: varias en barras; el principio y el final del tramo en líneas. */
+	/** Selected positions: several in bars; the start and the end of the stretch in lines. */
 	selection: number[];
 	onSelection: (next: number[]) => void;
 }
@@ -93,7 +93,7 @@ const LINE = 14;
 const ascending = (a: number, b: number) => a - b;
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
-/** Rectángulo con las esquinas de arriba (`t`) y de abajo (`b`) redondeadas por separado. */
+/** Rectangle with the top (`t`) and bottom (`b`) corners rounded separately. */
 const bar = (x: number, y: number, w: number, h: number, t: number, b: number) =>
 	`M${x} ${y + h - b}V${y + t}q0 ${-t} ${t} ${-t}H${x + w - t}q${t} 0 ${t} ${t}V${y + h - b}q0 ${b} ${-b} ${b}H${x + b}q${-b} 0 ${-b} ${-b}Z`;
 
@@ -127,14 +127,14 @@ export function XYChart({
 	const { width, ready } = useWidth(plotRef, initialWidth);
 	const at = (si: number, i: number) => valueAt(series[si]?.data ?? [], i);
 	const isEmpty = !categories.some((_, i) => series.some((_s, si) => at(si, i) !== null));
-	// Sin JavaScript no hay controles: serían botones que no responden
+	// Without JavaScript there are no controls: they would be buttons that do not respond
 	const live = interactive && ready && !isEmpty;
 
 	const [hover, setHover] = useState<number | null>(null);
 	const [highlight, setHighlight] = useState<number | null>(null);
 	const { hidden, visible, toggle } = useHiddenSeries(series);
 	const [zoom, setZoom] = useState<[number, number] | null>(null);
-	/** El tramo mientras se arrastra: se avisa con `onSelect` al soltar. */
+	/** The stretch while it is dragged: `onSelect` is called on release. */
 	const [drag, setDrag] = useState<{ from: number; to: number } | null>(null);
 	const pressed = useRef<number | null>(null);
 	const anchor = useRef<number | null>(null);
@@ -143,7 +143,7 @@ export function XYChart({
 	const write = (v: number | null) => (v === null ? m.chart.noData : fmt(v));
 	const names = series.map((s, i) => s.name ?? m.chart.seriesNumber(i + 1));
 	const colors = series.map((s, i) => seriesColor(i, s.color));
-	// Si llegan menos etiquetas, lo que apuntaba a las que ya no están deja de contar
+	// If fewer labels arrive, what pointed to the ones that are gone stops counting
 	const selected = selection.filter((i) => i >= 0 && i <= last);
 	const [from, to] = zoom && zoom[1] <= last ? zoom : [0, Math.max(0, last)];
 	const zoomed = from > 0 || to < last;
@@ -167,7 +167,7 @@ export function XYChart({
 	const [held, setHeld] = useState<readonly [number, number]>([0, 0]);
 	if (range && (range[0] !== held[0] || range[1] !== held[1])) setHeld(range);
 
-	// Escala: lo que se ve, y nada más
+	// Scale: what is seen, and nothing else
 	let min = 0;
 	let max = 0;
 	for (let i = from; i <= to; i++) {
@@ -250,7 +250,7 @@ export function XYChart({
 	};
 	const positionOf = (e: PointerEvent) => {
 		const box = e.currentTarget.getBoundingClientRect();
-		// La caja puede estar encogida con `transform`: se mide en px del dibujo
+		// The box may be shrunk with `transform`: it is measured in px of the drawing
 		const x = horizontal
 			? (e.clientY - box.top) * (box.height ? height / box.height : 1)
 			: (e.clientX - box.left) * (box.width ? width / box.width : 1);
@@ -359,7 +359,7 @@ export function XYChart({
 			onHighlight={setHighlight}
 			className={cx(
 				side === "right" && "max-w-full flex-none",
-				// El mismo alto con y sin botones, para que la página no salte al activarse
+				// The same height with and without buttons, so that the page does not jump when they turn on
 				interactive && "-ml-2 gap-0 [&>li]:min-h-9 [&>li]:px-2 pointer-coarse:[&>li]:min-h-11",
 			)}
 		/>
@@ -375,13 +375,13 @@ export function XYChart({
 			const v = (si: number) => value(si, i) * shown(si);
 			const up = drawn.reduce((sum, si) => sum + Math.max(0, v(si)), 0);
 			const down = drawn.reduce((sum, si) => sum + Math.min(0, v(si)), 0);
-			// Apiladas: la pila es una sola forma y los tramos se recortan con ella
+			// Stacked: the stack is a single shape and the segments are clipped with it
 			const whole = grouped < 0.001;
 			const clip = `${id}b${i}`;
 			let above = 0;
 			let below = 0;
 			return (
-				// biome-ignore lint/suspicious/noArrayIndexKey: una barra por etiqueta, en orden
+				// biome-ignore lint/suspicious/noArrayIndexKey: one bar for each label, in order
 				<g key={i} data-bar={i}>
 					{whole ? (
 						<clipPath id={clip}>
@@ -410,7 +410,7 @@ export function XYChart({
 							const h = mix(Math.abs(yAt(base + n) - yAt(base)), Math.abs(yAt(n) - zero));
 							const y = mix(Math.min(yAt(base + n), yAt(base)), Math.min(yAt(n), zero));
 							const w = mix(bw, Math.max(1, lane - 2));
-							// 2 px entre tramos, en el lado que no toca el cero
+							// 2 px between segments, on the side that does not touch zero
 							const gap = outer || h < 4 ? 0 : 2 * (1 - grouped);
 							const r = Math.min(4 * grouped, h / 2, w / 2);
 							return (
@@ -510,7 +510,7 @@ export function XYChart({
 							}));
 							if (!runs.length) return null;
 							return (
-								// biome-ignore lint/suspicious/noArrayIndexKey: el orden de las series es fijo
+								// biome-ignore lint/suspicious/noArrayIndexKey: the order of the series is fixed
 								<g key={si} opacity={shown(si)}>
 									<g className={FADE} opacity={fade(si)}>
 										{si === 0 && area ? (
@@ -556,7 +556,7 @@ export function XYChart({
 								</g>
 							);
 						})
-						// La primera serie, encima de las demás
+						// The first series, on top of the others
 						.reverse()}
 				</g>
 				{visible.map((si) =>
@@ -636,7 +636,7 @@ export function XYChart({
 			{horizontal ? <g transform={turn}>{guide}</g> : guide}
 			{marks.map((v, i) => {
 				const y = yAt(v);
-				// Mientras cambia la escala, las marcas nuevas pueden caer fuera del dibujo
+				// While the scale changes, the new marks can fall outside the drawing
 				if (y < ceiling - 1 || y > ceiling + across + 1) return null;
 				if (horizontal)
 					return (
@@ -736,7 +736,7 @@ export function XYChart({
 									</span>
 								);
 							const diff = second - first;
-							// Desde cero no hay porcentaje que valga
+							// From zero no percentage makes sense
 							const ratio = first
 								? ` (${sign(diff)}${chartPercent(Math.abs(diff / first), m.locale)})`
 								: "";
@@ -879,7 +879,7 @@ export function XYChart({
 						ref={plotRef}
 						role="application"
 						aria-label={name}
-						// biome-ignore lint/a11y/noNoninteractiveTabindex: es un control: se recorre con las flechas
+						// biome-ignore lint/a11y/noNoninteractiveTabindex: it is a control: the arrow keys go through it
 						tabIndex={0}
 						className={cx(
 							"relative touch-pan-y rounded-md outline-none select-none focus-visible:shadow-focus-ring",
@@ -912,8 +912,8 @@ export function XYChart({
 					<div
 						className={cx(
 							"mt-2 flex flex-wrap content-start items-center gap-x-3 gap-y-2 text-sm text-tertiary",
-							// Lo que ocupa el resumen con dos series: al seleccionar, la página no salta
-							// shortcut: con más series y poco ancho crece una línea, medirlo si molesta
+							// What the summary takes with two series: on selecting, the page does not jump
+							// shortcut: with more series and little width it grows one line, measure it if it is a nuisance
 							line || apart ? "min-h-21 @lg:min-h-16 @3xl:min-h-11" : "min-h-16 @md:min-h-11",
 						)}
 						aria-live="polite"

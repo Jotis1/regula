@@ -53,7 +53,7 @@ export interface PaginationDotsProps {
 	className?: string;
 }
 
-// Medidas del Figma (nodos 1111:1 y 1111:38): punto de 8 o 10px con 12 o 16 de hueco; raya de 44px de largo
+// Sizes of the Figma (nodes 1111:1 and 1111:38): dot of 8 or 10px with a gap of 12 or 16; dash 44px long
 const MARK: Record<PaginationDotsVariant, Record<PaginationDotsSize, string>> = {
 	dot: { md: "size-2", lg: "size-2.5" },
 	line: { md: "h-2 w-11", lg: "h-2.5 w-11" },
@@ -74,7 +74,7 @@ const AREA: Record<PaginationDotsVariant, Record<PaginationDotsSize, string>> = 
 };
 const FRAME: Record<PaginationDotsSize, string> = { md: "p-2", lg: "p-3" };
 
-/** Puntos o rayas que dicen en qué página o diapositiva estás, y llevan a otra si se les da `onChange`. */
+/** Dots or dashes that say which page or slide you are on, and lead to another one if they get `onChange`. */
 export function PaginationDots({
 	total,
 	current,
@@ -138,7 +138,7 @@ export function PaginationDots({
 			aria-label={goTo(p, n)}
 			aria-current={p === at ? "true" : undefined}
 			onClick={() => onChange(p)}
-			// El botón mide lo que el punto; el área de pulsación es mayor (`before`)
+			// The button is the size of the dot; the press area is larger (`before`)
 			className={cx(
 				shape,
 				"relative cursor-pointer border-0 bg-quaternary p-0 transition-colors duration-100 before:absolute before:content-[''] focus-visible:shadow-focus-ring focus-visible:outline-none",
@@ -151,7 +151,7 @@ export function PaginationDots({
 	);
 
 	return (
-		// biome-ignore lint/a11y/useSemanticElements: un grupo de botones con nombre; un <fieldset> pintaría un marco de formulario
+		// biome-ignore lint/a11y/useSemanticElements: a group of buttons with a name; a <fieldset> would paint a form frame
 		<div role="group" aria-label={ariaLabel} className={frame}>
 			{fills ? (
 				<FillingLines total={n} at={at} fillMs={fillMs} paused={paused} onFilled={onFilled}>

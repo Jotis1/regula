@@ -15,14 +15,14 @@ export interface AnimatedNumberProps {
 }
 
 /**
- * Cifra que pasa por los valores intermedios en 260 ms cuando cambia, para un `MetricCard` o cualquier texto. No se
- * mueve al cargar ni con movimiento reducido, y un lector de pantalla solo encuentra el valor final.
+ * Figure that goes through the values in between in 260 ms when it changes, for a `MetricCard` or any text. It does not
+ * move on load or with reduced motion, and a screen reader only finds the final value.
  */
 export function AnimatedNumber({ value, format }: AnimatedNumberProps) {
 	const { locale } = useMessages();
 	const write = chartFormatter(format, locale);
 	const options = typeof format === "function" ? undefined : format;
-	// Los intermedios no enseñan más decimales que el valor final: un recuento de 3 a 90 no pasa por «41,378»
+	// The ones in between show no more decimals than the final value: a count from 3 to 90 does not go through «41,378»
 	const step = 10 ** Math.min(6, Math.max(decimals(value), options?.style === "percent" ? 2 : 0));
 	return (
 		<span>

@@ -69,7 +69,7 @@ export interface ColorPickerDropdownProps {
 	className?: string;
 }
 
-// color-fijo: el violeta de ejemplo del Figma (`Color picker dropdown`), color inicial del selector
+// color-fijo: the sample violet of the Figma (`Color picker dropdown`), initial colour of the picker
 const FIGMA_VIOLET = "#7f56d9";
 const RING = "outline-none focus-visible:shadow-focus-ring disabled:cursor-not-allowed disabled:opacity-50";
 const SWATCH = "rounded-full shadow-[inset_0_0_0_1px_var(--border-secondary_alt)]";
@@ -83,8 +83,8 @@ const alphaHex = (alpha: number) =>
 		.padStart(2, "0");
 
 /**
- * Selector de color en un desplegable (Figma `Color picker dropdown`, `12424:15898`): uno de los seis disparadores abre,
- * en un popover, el `ColorPicker` con sus pestañas. Escape o la X lo cierran y el foco vuelve al disparador.
+ * Colour picker in a dropdown (Figma `Color picker dropdown`, `12424:15898`): one of the six triggers opens, in a
+ * popover, the `ColorPicker` with its tabs. Escape or the X close it and the focus goes back to the trigger.
  */
 export function ColorPickerDropdown({
 	trigger = "swatch-button",

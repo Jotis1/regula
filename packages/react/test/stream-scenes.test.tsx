@@ -1,4 +1,4 @@
-// Stream (13.5): StreamCountdown y StreamScene, con reloj falso.
+// Stream (13.5): StreamCountdown and StreamScene, with a fake clock.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, render, screen } from "@testing-library/react";

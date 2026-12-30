@@ -7,7 +7,7 @@ import { Input, Select, Textarea } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 const controlOf = (el: HTMLElement) => el.parentElement as HTMLElement;
-/** Texto de los elementos a los que apunta `aria-describedby`. */
+/** Text of the elements that `aria-describedby` points to. */
 const description = (el: HTMLElement) =>
 	(el.getAttribute("aria-describedby") ?? "")
 		.split(" ")
@@ -159,7 +159,7 @@ describe("Input: texto delante, desplegables y contraseña", () => {
 		expect(select.textContent).toBe("+351");
 		expect(input.value).toBe("612 345 678");
 		expect(control(input).contains(select)).toBe(true);
-		// Sin separador entre el desplegable y el texto, como en el Figma.
+		// Without a separator between the dropdown and the text, as in the Figma.
 		expect(input.parentElement?.className).not.toContain("border-l");
 	});
 
@@ -184,7 +184,7 @@ describe("Input: texto delante, desplegables y contraseña", () => {
 	});
 
 	it("el desplegable exige label en el tipo", () => {
-		// @ts-expect-error: sin `label` el desplegable no tendría nombre accesible.
+		// @ts-expect-error: without `label` the dropdown would have no accessible name.
 		const ok = <Input label="Teléfono" leadingSelect={{ options: ["+34"] }} />;
 		expect(ok).toBeTruthy();
 	});
@@ -312,7 +312,7 @@ describe("Select", () => {
 		await userEvent.keyboard("{ArrowDown}{Enter}");
 		expect(onChange).toHaveBeenCalledWith("Ocio");
 		await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
-		// React Aria devuelve el foco al cerrar la lista, en otra tarea
+		// React Aria returns the focus when the list closes, in another task
 		await waitFor(() => expect(document.activeElement).toBe(trigger));
 		expect(trigger.textContent).toBe("Ocio");
 	});
@@ -382,12 +382,12 @@ describe("Select", () => {
 		const trigger = screen.getByRole("button", { name: /Responsable/ });
 		expect(trigger.textContent).toContain("Olivia Rhye");
 		expect(trigger.textContent).toContain("@olivia");
-		expect(trigger.querySelectorAll("svg").length).toBeGreaterThanOrEqual(2); // icono del campo + chevron
+		expect(trigger.querySelectorAll("svg").length).toBeGreaterThanOrEqual(2); // icon of the field + chevron
 		expect(within(trigger).getByText("@olivia").className).toContain("text-tertiary");
 		await userEvent.click(trigger);
 		const opts = screen.getAllByRole("option");
 		expect(opts[0]?.textContent).toContain("@olivia");
-		expect(opts[0]?.querySelector("svg")).not.toBeNull(); // el avatar sin foto es el icono de usuario
+		expect(opts[0]?.querySelector("svg")).not.toBeNull(); // the avatar without a photo is the user icon
 		expect(opts[1]?.querySelector("svg")).not.toBeNull();
 		expect(opts[2]?.querySelector(".bg-utility-green-500")).not.toBeNull();
 		expect(opts[2]?.getAttribute("aria-disabled")).toBe("true");

@@ -41,8 +41,8 @@ const ARROW =
 	"inline-flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fg-white)_50%,transparent)] outline-none transition-colors hover:bg-overlay/40 focus-visible:shadow-focus-ring";
 
 /**
- * Testimonio sobre una foto (Figma `_Quote image bottom panel`, `1376:1163`): un panel de cristal abajo con la cita,
- * las estrellas, el nombre, el cargo y, si las pasas, las flechas. Flotante o a todo el ancho, en dos tamaños.
+ * Testimonial over a photo (Figma `_Quote image bottom panel`, `1376:1163`): a glass panel at the bottom with the
+ * quote, the stars, the name, the job title and, if you pass them, the arrows. Floating or at full width, in two sizes.
  */
 export function Testimonial({
 	quote,

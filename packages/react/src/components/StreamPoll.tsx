@@ -93,7 +93,7 @@ const clock = (s: number) => {
 const count = (n: number | undefined) =>
 	Number.isFinite(n) && (n as number) > 0 ? Math.floor(n as number) : 0;
 
-/** Encuesta o predicción del directo con el avance de cada opción, el tiempo y el resultado, siempre en oscuro. */
+/** Poll or prediction of the stream with the progress of each option, the time and the result, always in dark. */
 export function StreamPoll({
 	type = "poll",
 	title,
@@ -141,7 +141,7 @@ export function StreamPoll({
 				{state === "locked" ? (
 					<span className="font-medium text-secondary">{t.locked}</span>
 				) : state === "active" && Number.isFinite(seconds) ? (
-					// `aria-live="off"`, como StreamCountdown: no se lee cada segundo.
+					// `aria-live="off"`, like StreamCountdown: it is not read every second.
 					<span role="timer" aria-live="off" className={cx(TABULAR, "text-tertiary")}>
 						{t.remaining(clock(seconds as number))}
 					</span>

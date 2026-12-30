@@ -57,14 +57,14 @@ const BASE =
 	"relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-1.5 text-fg-quaternary no-underline focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 not-disabled:not-aria-disabled:hover:bg-primary_hover not-disabled:not-aria-disabled:hover:text-fg-quaternary_hover";
 
 const HIERARCHY: Record<ButtonUtilityHierarchy, string> = {
-	// Borde de 1px como sombra interior, como `Button` secundario: no suma al tamaño
+	// 1px border as an inner shadow, like the secondary `Button`: it does not add to the size
 	secondary: "bg-primary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]",
 	tertiary: "bg-transparent",
 };
 
 /**
- * Botón pequeño de solo icono para barras de herramientas (copiar, editar, borrar una fila). Dice qué hace en un
- * tooltip al pasar el ratón o al enfocarlo.
+ * Small icon-only button for toolbars (copy, edit, delete a row). It says what it does in a tooltip on hover or on
+ * focus.
  */
 export function ButtonUtility({
 	icon,
@@ -105,7 +105,7 @@ export function ButtonUtility({
 			</button>
 		);
 	}
-	// Deshabilitado no dice nada: sin tooltip, como un botón que no responde
+	// Disabled, it says nothing: no tooltip, like a button that does not respond
 	if (!tooltip || inactive) return control;
 	return (
 		<Tooltip title={label} placement={tooltipPlacement} open={tooltipOpen}>

@@ -47,7 +47,7 @@ const active = () => {
 	return id ? document.getElementById(id) : null;
 };
 
-/** CommandMenu con resultados de otra fuente, que no contienen lo escrito en su etiqueta. */
+/** CommandMenu with results from another source, which do not contain what was typed in their label. */
 function Remote({ seen, onSelect }: { seen: string[]; onSelect: () => void }) {
 	const [q, setQ] = useState("");
 	const items = q ? [{ label: `Resultado para ${q.length} letras`, onSelect }] : [];
@@ -125,7 +125,7 @@ describe("CommandMenu", () => {
 		const opener = screen.getByRole("button", { name: "Abrir" });
 		await userEvent.click(opener);
 		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("combobox")));
-		// El foco no sale del diálogo
+		// The focus does not leave the dialog
 		await userEvent.tab();
 		expect(screen.getByRole("dialog").contains(document.activeElement)).toBe(true);
 		await userEvent.keyboard("{Escape}");

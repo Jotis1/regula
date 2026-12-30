@@ -1,4 +1,4 @@
-// Geometría del icono de app, también como entrada sin React: `@jotis-me/react/app-icon`
+// Geometry of the app icon, also as an entry without React: `@jotis-me/react/app-icon`
 export {
 	type AppIconGeometry,
 	type AppIconOptions,
@@ -605,7 +605,7 @@ export {
 	formatNumber,
 	formatPercent,
 } from "./internal/format.js";
-// Las props de icono aceptan un componente (`Plus` de `@untitledui/icons`) o un nodo
+// The icon props accept a component (`Plus` from `@untitledui/icons`) or a node
 export type { IconComponent, IconComponentProps, IconProp } from "./internal/icon.js";
 export type { LinkComponent } from "./internal/link.js";
 export {

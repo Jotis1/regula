@@ -1,4 +1,4 @@
-// Stream (13.6): ChannelPanel y ChannelBanner.
+// Stream (13.6): ChannelPanel and ChannelBanner.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
@@ -118,7 +118,7 @@ describe("ChannelBanner", () => {
 		expect(classes(heading.parentElement)).toEqual(expect.arrayContaining(["left-[120px]", "w-[560px]"]));
 		const list = screen.getByRole("list", { name: "Horario de directos" });
 		expect(classes(list)).toEqual(expect.arrayContaining(["right-[120px]", "w-[300px]"]));
-		// 120 + 560 = 680 y 1200 − 120 − 300 = 780: ni se tocan ni se salen de la zona segura.
+		// 120 + 560 = 680 and 1200 - 120 - 300 = 780: they neither touch nor leave the safe zone.
 		expect(
 			within(list)
 				.getAllByRole("listitem")

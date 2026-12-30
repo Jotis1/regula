@@ -8,7 +8,7 @@ export const STEPS: ProgressStep[] = [
 	{ title: "Tus redes", description: "Publicación automática", icon: Stars02 },
 ];
 
-/** Combinaciones cuyo HTML se guardó antes de añadir `onChange` y `children` (progress-steps-before.json). */
+/** Combinations whose HTML was saved before adding `onChange` and `children` (progress-steps-before.json). */
 export const CASES = {
 	iconsCentered: { steps: STEPS, current: 1, "aria-label": "Alta" },
 	iconsCenteredVertical: {

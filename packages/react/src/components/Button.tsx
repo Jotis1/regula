@@ -98,9 +98,9 @@ const ICON_ONLY: Record<ButtonSize, string> = {
 const SKEUO_BORDER = "shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]";
 const SKEUO_ERROR_BORDER =
 	"shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-error_subtle)]";
-// Borde interior del primario: degradado blanco del 12 % a 0 (ficha de Button)
+// Inner border of the primary: white gradient from 12 % to 0 (Button card)
 const HIGHLIGHT =
-	// color-fijo: brillo interior del botón primario, blanco 12 % → 0 en ambos temas (ficha de Button)
+	// color-fijo: inner shine of the primary button, white 12 % → 0 in both themes (Button card)
 	"before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:p-0.5 before:content-[''] before:bg-[linear-gradient(180deg,#ffffff1f,#ffffff00)] before:[mask:linear-gradient(black_0_0)_content-box_exclude,linear-gradient(black_0_0)]";
 
 const HIERARCHY: Record<ButtonHierarchy, string> = {
@@ -123,7 +123,7 @@ const DESTRUCTIVE: Record<ButtonHierarchy, string> = {
 	"link-gray": "text-error-primary not-disabled:not-aria-disabled:hover:text-error-primary_hover",
 };
 
-/** La acción de la pantalla: cinco jerarquías y cinco tamaños. Acepta `ref` (al `<button>` o al `<a>`). */
+/** The action of the screen: five hierarchies and five sizes. It takes `ref` (to the `<button>` or the `<a>`). */
 export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(function Button(
 	{
 		hierarchy = "primary",
@@ -154,7 +154,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 	const spinner = (
 		<Loading02
 			size={iconSize}
-			// Parado y no quitado: al terminar, se funde en el ángulo en el que estaba
+			// Paused and not removed: when it ends, it fades out at the angle it was at
 			className={cx(
 				"animate-spin motion-reduce:animate-none",
 				loading === false && "[animation-play-state:paused]",
@@ -162,7 +162,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 		/>
 	);
 	const wide = !link && (size === "lg" || size === "xl");
-	// Con la prop `loading`, el hueco del indicador existe siempre y mide cero hasta que hace falta
+	// With the `loading` prop, the slot of the spinner always exists and measures zero until it is needed
 	const slot = (
 		<span
 			aria-hidden="true"

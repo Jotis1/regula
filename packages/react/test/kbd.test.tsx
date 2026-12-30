@@ -16,12 +16,12 @@ describe("Kbd", () => {
 		const field = screen.getByText("Ctrl K");
 		expect(menu.tagName).toBe("KBD");
 		expect(field.tagName).toBe("KBD");
-		// `menu`, por defecto: texto de 12px de la fuente del cuerpo con filo, sin fondo
+		// `menu`, by default: 12px text in the body font with an edge, without a background
 		for (const c of ["font-body", "text-xs", "text-quaternary", "rounded-sm"])
 			expect(menu.className).toContain(c);
 		expect(menu.className).not.toContain("bg-secondary");
 		expect(menu.className).not.toContain("h-[22px]");
-		// `field`: 22px de alto, fondo `bg-secondary` y Geist Mono
+		// `field`: 22px high, `bg-secondary` background and Geist Mono
 		for (const c of ["h-[22px]", "bg-secondary", "font-mono", "text-xs", "rounded-sm"])
 			expect(field.className).toContain(c);
 		expect(field.className).not.toContain("font-body");

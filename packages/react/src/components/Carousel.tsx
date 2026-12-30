@@ -87,7 +87,7 @@ export interface CarouselProps {
 
 export type CarouselVariant = "slides" | "strip";
 
-/** Lo que hay que arrastrar, en px, para que cuente como pasar de diapositiva. */
+/** How far you have to drag, in px, for it to count as changing slide. */
 const SWIPE = 48;
 /** Below this, in px, it is a press and not a drag. */
 const SLOP = 6;
@@ -99,8 +99,8 @@ const ARROW: Record<CarouselSize, string> = { md: "size-9", lg: "size-11" };
 export type CarouselArrowVariant = "button-chevron" | "button-arrow" | "arrow";
 
 /**
- * Pasa diapositivas con flechas, puntos, el teclado (← y → con el foco dentro) y deslizando el dedo. No da la vuelta
- * ni avanza solo.
+ * Changes slides with arrows, dots, the keyboard (← and → with the focus inside) and by swiping. It does not loop or
+ * advance on its own.
  */
 export function Carousel({ variant = "slides", slideWidth, ...props }: CarouselProps) {
 	return variant === "strip" ? (
@@ -111,8 +111,8 @@ export function Carousel({ variant = "slides", slideWidth, ...props }: CarouselP
 }
 
 /**
- * La lista y el desplazamiento son HTML y CSS: se ven y funcionan sin hidratar. El JavaScript solo mueve los
- * puntos, que sin él marcan la primera.
+ * The list and the scrolling are HTML and CSS: they are seen and work without hydrating. JavaScript only moves the
+ * dots, which without it mark the first one.
  */
 function CarouselStrip({
 	slides,
@@ -127,7 +127,7 @@ function CarouselStrip({
 	const [at, setAt] = useState(0);
 	const [fits, setFits] = useState(false);
 	const total = slides.length;
-	// biome-ignore lint/correctness/useExhaustiveDependencies: se vuelve a observar si cambia el número de diapositivas
+	// biome-ignore lint/correctness/useExhaustiveDependencies: it observes again if the number of slides changes
 	useEffect(() => {
 		const root = list.current;
 		if (!root || typeof ResizeObserver === "undefined") return;
@@ -154,14 +154,14 @@ function CarouselStrip({
 			<ul
 				ref={list}
 				aria-label={ariaLabel}
-				// biome-ignore lint/a11y/noNoninteractiveTabindex: la tira se desplaza; con el teclado tiene que poder enfocarse para moverla
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: the strip scrolls; with the keyboard it must be focusable to move it
 				tabIndex={0}
 				className="m-0 flex list-none snap-x snap-mandatory gap-3 overflow-x-auto rounded-md p-0 pb-3 outline-none focus-visible:shadow-focus-ring motion-safe:scroll-smooth"
 				style={{ scrollSnapType: "x mandatory" }}
 			>
 				{slides.map((slide, i) => (
 					<li
-						// biome-ignore lint/suspicious/noArrayIndexKey: las diapositivas se identifican por su posición
+						// biome-ignore lint/suspicious/noArrayIndexKey: slides are identified by their position
 						key={i}
 						className="min-w-0 max-w-[calc(100%-3rem)] flex-none snap-start"
 						style={{ width: slideWidth }}
@@ -219,7 +219,7 @@ function CarouselSlides({
 	};
 
 	const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
-		// Las flechas de un campo de texto o de un control interno son suyas
+		// The arrow keys of a text field or of an inner control are its own
 		const target = e.target as HTMLElement;
 		if (target.closest(OWN)) return;
 		if (e.key === "ArrowLeft") {
@@ -281,7 +281,7 @@ function CarouselSlides({
 			<button
 				type="button"
 				aria-label={l[dir]}
-				// aria-disabled y no `disabled`: si el foco está en la flecha al llegar al extremo, no se pierde
+				// aria-disabled and not `disabled`: if the focus is on the arrow when it reaches the end, it is not lost
 				aria-disabled={(prev ? at === 0 : at === total - 1) || undefined}
 				onClick={() => go(at + (prev ? -1 : 1))}
 				className={cx(
@@ -317,7 +317,7 @@ function CarouselSlides({
 	};
 
 	return (
-		// biome-ignore lint/a11y/useSemanticElements: una región con nombre y rol descrito, no un <section> con encabezado
+		// biome-ignore lint/a11y/useSemanticElements: a region with a name and a described role, not a <section> with a heading
 		<div
 			role="region"
 			aria-roledescription={l.carousel}
@@ -333,7 +333,7 @@ function CarouselSlides({
 				onPointerCancel={stop}
 				onClickCapture={onClickCapture}
 				onDragStart={onDragStart}
-				// Deslizar de lado es del carrusel; el desplazamiento vertical de la página, no
+				// Swiping sideways belongs to the carousel; the vertical scrolling of the page does not
 				className="touch-pan-y overflow-hidden"
 			>
 				<div
@@ -349,9 +349,9 @@ function CarouselSlides({
 					}}
 				>
 					{slides.map((slide, i) => (
-						// biome-ignore lint/a11y/useSemanticElements: un grupo con rol descrito («diapositiva»); un <fieldset> pintaría un marco de formulario
+						// biome-ignore lint/a11y/useSemanticElements: a group with a described role («diapositiva»); a <fieldset> would paint a form frame
 						<div
-							// biome-ignore lint/suspicious/noArrayIndexKey: las diapositivas se identifican por su posición
+							// biome-ignore lint/suspicious/noArrayIndexKey: slides are identified by their position
 							key={i}
 							role="group"
 							aria-roledescription={l.slide}

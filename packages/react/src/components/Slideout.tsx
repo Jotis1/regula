@@ -50,8 +50,8 @@ export interface SlideoutProps {
 }
 
 /**
- * Panel lateral derecho para ver o editar el detalle de un elemento sin perder la lista de fondo.
- * Más de tres campos, o comparar con la lista: slideout. Para confirmar una decisión, `Modal`.
+ * Right side panel to view or edit the detail of an item without losing the list behind it.
+ * More than three fields, or comparing with the list: slideout. To confirm a decision, `Modal`.
  */
 export function Slideout({
 	open = true,

@@ -218,7 +218,7 @@ describe("ColorPicker: muestras, barras y paleta", () => {
 		const grid = screen.getByRole("radiogroup", { name: "Paleta" });
 		const radios = within(grid).getAllByRole("radio");
 		expect(radios).toHaveLength(18 * 11);
-		// Una sola parada de tabulación
+		// A single tab stop
 		expect(radios.filter((r) => r.tabIndex === 0)).toHaveLength(1);
 		await userEvent.click(radios[0] as HTMLElement);
 		expect(onChange).toHaveBeenCalledTimes(1);

@@ -8,33 +8,34 @@ import { OVERLAY, OVERLAY_POSITION } from "./overlay.js";
 import { useReturnFocus } from "./return-focus.js";
 
 export interface LayerProps {
-	/** Al pasar a `false`, la capa se va con su última imagen y luego se desmonta. */
+	/** When it becomes `false`, the layer leaves with its last image and is then unmounted. */
 	open: boolean;
-	/** Dentro de su contenedor (posición relativa) y sin atrapar el foco: para vistas previas. No se anima. */
+	/** Inside its container (relative position) and without trapping the focus: for previews. It is not animated. */
 	contained?: boolean;
-	/** Sin él, ni Escape ni el clic fuera cierran la capa. */
+	/** Without it, neither Escape nor a click outside closes the layer. */
 	onClose?: () => void;
-	/** Clases del fondo, además de las comunes (colocación del panel). */
+	/** Classes of the backdrop, besides the common ones (placement of the panel). */
 	overlayClassName: string;
 	overlayStyle?: CSSProperties;
 	panelClassName: string;
 	panelStyle?: CSSProperties;
-	/** De dónde entra el panel y hacia dónde sale. */
+	/** Where the panel comes in from and where it goes out to. */
 	from: keyof typeof FROM;
-	/** Nombre del diálogo, si no lo da su título. */
+	/** Name of the dialog, if its title does not give it. */
 	label?: string;
-	/** Id del título que da nombre al diálogo. */
+	/** Id of the title that names the dialog. */
 	labelledBy?: string;
 	describedBy?: string;
 	children: ReactNode;
 }
 
-// El fondo y el panel duran lo mismo: React Aria espera a la animación del fondo, no a la del panel
+// The backdrop and the panel last the same: React Aria waits for the animation of the backdrop, not for the one of the
+// panel
 const TIMING =
 	"motion-safe:duration-260 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] motion-safe:group-data-exiting/layer:duration-160";
 const FROM = {
 	center: `group-data-entering/layer:translate-y-2 group-data-entering/layer:scale-97 group-data-exiting/layer:translate-y-2 group-data-exiting/layer:scale-97 motion-safe:transition-[translate,scale] ${TIMING}`,
-	// El buscador, que se abre muchas veces: 160 ms también al entrar
+	// The search dialog, which is opened many times: 160 ms on entering too
 	quick: `group-data-entering/layer:scale-97 group-data-exiting/layer:scale-97 motion-safe:transition-[scale] ${TIMING} motion-safe:duration-160`,
 	right: `group-data-entering/layer:translate-x-full group-data-exiting/layer:translate-x-full motion-safe:transition-[translate] ${TIMING}`,
 	left: `group-data-entering/layer:-translate-x-full group-data-exiting/layer:-translate-x-full motion-safe:transition-[translate] ${TIMING}`,
@@ -52,13 +53,15 @@ const UNFOLD =
 	"group/layer fixed inset-0 z-50 flex [clip-path:inset(0)] data-entering:[clip-path:inset(0_0_calc(100%-var(--spacing)*14)_0)] data-exiting:pointer-events-none data-exiting:[clip-path:inset(0_0_calc(100%-var(--spacing)*14)_0)] motion-safe:transition-[clip-path] motion-safe:duration-260 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] motion-safe:data-exiting:duration-160";
 
 /**
- * Capa de diálogo común a Modal, Slideout, CommandMenu y el DatePicker modal. Sobre la página usa React Aria: foco
- * atrapado, Escape y clic fuera cierran, el foco vuelve a quien la abrió y la página no se desplaza debajo. Con
- * `contained` es un diálogo no modal dentro de su contenedor; Escape y el clic en el fondo siguen cerrándolo.
+ * Dialog layer common to Modal, Slideout, CommandMenu and the modal DatePicker. Over the page it uses React Aria:
+ * trapped focus, Escape and a click outside close it, the focus goes back to whoever opened it and the page does not
+ * scroll underneath. With `contained` it is a non-modal dialog inside its container; Escape and a click on the backdrop
+ * still close it.
  */
 export function Layer(props: LayerProps) {
 	const { open } = props;
-	// Mientras se va, se ve lo último que hubo abierto: la app suele vaciar sus datos a la vez que cierra
+	// While it leaves, the last thing that was open is shown: the app usually empties its data at the same time as it
+	// closes
 	const last = useRef(props);
 	const panel = useRef<HTMLElement>(null);
 	if (open) last.current = props;
@@ -78,7 +81,7 @@ export function Layer(props: LayerProps) {
 
 	useReturnFocus(panel, open);
 	useEffect(() => {
-		// Abierta otra vez a mitad de la salida: el foco vuelve dentro
+		// Opened again halfway through the exit: the focus goes back inside
 		const el = panel.current;
 		if (!open || !el) return;
 		// Over another layer, that one takes the focus back from the field, and React Aria leaves it in the panel
@@ -90,8 +93,8 @@ export function Layer(props: LayerProps) {
 	if (contained) {
 		if (!open) return null;
 		return (
-			// biome-ignore lint/a11y/noStaticElementInteractions: el clic en el fondo cierra; con teclado, Escape en el panel
-			// biome-ignore lint/a11y/useKeyWithClickEvents: el clic en el fondo cierra; con teclado, Escape en el panel
+			// biome-ignore lint/a11y/noStaticElementInteractions: a click on the backdrop closes; with the keyboard, Escape in the panel
+			// biome-ignore lint/a11y/useKeyWithClickEvents: a click on the backdrop closes; with the keyboard, Escape in the panel
 			<div
 				className={cx(OVERLAY, OVERLAY_POSITION(true), overlayClassName)}
 				onClick={(e) => {
@@ -138,7 +141,7 @@ export function Layer(props: LayerProps) {
 			}
 			style={overlayStyle}
 		>
-			{/* El panel es el Dialog; Modal solo lo coloca */}
+			{/* The panel is the Dialog; Modal only places it */}
 			<Modal className="contents">
 				<Dialog
 					ref={panel}

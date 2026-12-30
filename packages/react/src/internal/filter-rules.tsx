@@ -1,8 +1,8 @@
 "use client";
 
 import { Plus, XClose } from "@untitledui/icons";
-// Lo que comparten `FilterMenu` y `FilterPanel` (Figma `Filters dropdown menu` y `Filters slideout menu`): las filas de
-// filtros (campo, operador y valor), el estado vacío y los botones del pie.
+// What `FilterMenu` and `FilterPanel` share (Figma `Filters dropdown menu` and `Filters slideout menu`): the filter
+// rows (field, operator and value), the empty state and the footer buttons.
 import { Button } from "../components/Button.js";
 import { MultiSelect, type MultiSelectOption } from "../components/MultiSelect.js";
 import { cx } from "./cx.js";
@@ -67,8 +67,8 @@ const NATIVE_INPUT =
 const supportingOf = (o: MultiSelectOption) => (typeof o === "string" ? undefined : o.supporting);
 
 /**
- * Las filas de filtros. `row` (menú): campo, operador y valor en una línea y la X; `stacked` (panel): campo y operador
- * en una línea y, debajo, el valor con la X.
+ * The filter rows. `row` (menu): field, operator and value on one line and the X; `stacked` (panel): field and operator
+ * on one line and, below, the value with the X.
  */
 export function FilterRows({
 	rules,
@@ -94,7 +94,7 @@ export function FilterRows({
 		>
 			{rules.map((rule, i) => (
 				<RuleRow
-					// biome-ignore lint/suspicious/noArrayIndexKey: los filtros se editan por posición
+					// biome-ignore lint/suspicious/noArrayIndexKey: filters are edited by position
 					key={i}
 					rule={rule}
 					n={i + 1}
@@ -141,7 +141,7 @@ function RuleRow({
 			value={rule.field}
 			placeholder={t.selectField}
 			options={fields}
-			// Al cambiar de campo, el valor se vacía: puede pasar de texto a lista
+			// When the field changes, the value is emptied: it can go from text to a list
 			onChange={(v) =>
 				onPatch({ field: v, value: fields.find((f) => f.value === v)?.options ? [] : "" })
 			}
@@ -168,7 +168,7 @@ function RuleRow({
 			summary={(sel) => t.selected(sel.length)}
 			summarySupporting={(sel) => {
 				const parts = sel.map((o) => supportingOf(o)).filter((s) => typeof s === "string");
-				// «16 usuarios»: suma las cifras de los apoyos si todos empiezan por número
+				// «16 usuarios»: adds up the figures of the supporting texts if they all start with a number
 				const nums = parts.map((s) => Number.parseInt(String(s), 10));
 				if (!parts.length || nums.some(Number.isNaN)) return null;
 				const unit = String(parts[0]).replace(/^\d+\s*/, "");
@@ -222,7 +222,7 @@ function RuleRow({
 	);
 }
 
-/** Sin filtros: título, explicación y «Añadir filtro». */
+/** Without filters: title, explanation and «Añadir filtro». */
 export function FilterEmpty({ onAdd, t }: { onAdd: () => void; t: FilterLabels }) {
 	return (
 		<div className="flex flex-col items-start gap-3">
@@ -249,7 +249,7 @@ export function AddButton({ onAdd, t }: { onAdd: () => void; t: FilterLabels }) 
 	);
 }
 
-/** «Limpiar todo» y «Aplicar filtros». */
+/** «Limpiar todo» and «Aplicar filtros». */
 export function FilterActions({
 	onClear,
 	onApply,
@@ -271,7 +271,7 @@ export function FilterActions({
 	);
 }
 
-/** Una fila nueva, sin campo elegido y con el primer operador. */
+/** A new row, with no field chosen and with the first operator. */
 export const blankRule = (operators: { value: string }[]): FilterRule => ({
 	field: "",
 	operator: operators[0]?.value ?? "",

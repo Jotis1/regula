@@ -26,8 +26,8 @@ export interface RatingBadgeProps {
 	className?: string;
 }
 
-// Corona de laurel del Figma (`Wreath left`, `7460:133318`); la derecha es la misma en espejo
-// biome-ignore format: los trazos del Figma, uno por línea
+// Laurel wreath of the Figma (`Wreath left`, `7460:133318`); the right one is the same, mirrored
+// biome-ignore format: the strokes of the Figma, one per line
 const WREATH = [
 	"M34.188 78.5003C21.8844 76.7967 12.9273 67.1169 8.84084 53.886C7.16207 48.41 6.91909 42.3366 7.50445 35.9867C8.58681 24.6475 13.7888 14.8018 21.3764 7.62214C21.4095 7.58895 21.4206 7.57789 21.4316 7.61108C21.4537 7.64427 21.52 7.67745 21.5531 7.69958C21.5973 7.7217 21.6083 7.69958 21.5752 7.75489C13.5237 15.1337 8.35488 26.8711 7.79161 38.7302C6.91909 55.6671 15.1362 70.668 27.4509 75.8342C29.5162 76.7082 31.6809 77.3719 33.934 77.7149C34.0886 77.914 34.177 78.1905 34.188 78.5003Z",
 	"M3.51737 50.2132C4.52243 51.408 6.12388 52.5806 7.84683 52.127C7.93518 52.2598 8.38801 52.9235 8.45428 53.0231C8.53159 53.1448 8.67517 53.2665 8.78561 53.1669C8.85188 53.1227 8.9071 53.0231 8.84084 52.8682C8.58681 52.5585 8.34383 52.2377 8.05667 51.9058C7.54863 49.2176 6.80864 47.4254 5.26241 45.6112C3.4732 43.5314 1.6398 42.6021 0.502216 42.2149C0.336548 42.1707 0.181926 42.1264 0.0162576 42.0711C-0.0941877 43.111 0.380727 44.6266 0.756241 45.4895C1.48518 47.2595 2.28039 48.8082 3.51737 50.2132Z",
@@ -66,8 +66,8 @@ function Wreath({ mirrored }: { mirrored?: boolean }) {
 }
 
 /**
- * Badge de valoración con corona de laurel (Figma `Ratings badge`, `7460:158976`): estrellas, un texto y un texto
- * de apoyo, para la prueba social de una portada.
+ * Rating badge with a laurel wreath (Figma `Ratings badge`, `7460:158976`): stars, a text and a supporting text, for
+ * the social proof of a home page.
  */
 export function RatingBadge({
 	title,

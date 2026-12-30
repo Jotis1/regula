@@ -8,8 +8,9 @@ import { controlClasses, FieldShell, nativeClasses } from "./field.js";
 import { iconSlot } from "./icon.js";
 
 /**
- * Campo de correo y botón del tipo `email` de `InlineCTA`. Va aparte, como isla, para que `InlineCTA` siga siendo de
- * servidor; usa las mismas piezas que `Input` (marco, etiqueta y nativo) sin cargar sus desplegables.
+ * Email field and button of the `email` type of `InlineCTA`. It goes apart, as an island, so that `InlineCTA` is still
+ * a server component; it uses the same pieces as `Input` (frame, label and native element) without loading its
+ * dropdowns.
  */
 export function InlineCTAEmail({
 	label,

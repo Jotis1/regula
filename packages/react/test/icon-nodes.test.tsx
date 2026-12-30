@@ -18,10 +18,10 @@ import {
 	TreeView,
 } from "../src/index.js";
 
-// Un icono del set completo que no está en el núcleo: se pasa ya pintado, con su propio dibujo
+// An icon of the full set that is not in the core: it is passed already rendered, with its own drawing
 const rocket = <Rocket02 data-testid="rocket" />;
 
-/** El dibujo del icono de prueba, para comprobar que acaba pintado dentro del componente. */
+/** The drawing of the test icon, to check that it ends up rendered inside the component. */
 const rocketPath = () => (renderToStaticMarkup(<Rocket02 />).match(/ d="([^"]+)"/) ?? [])[1] ?? "";
 
 describe("las props de icono aceptan un nodo", () => {

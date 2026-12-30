@@ -21,7 +21,10 @@ export interface LineChartProps extends XYChartBaseProps {
 	onSelect?: (selected: LineChartRange | null) => void;
 }
 
-/** Gráfica de líneas para la evolución de una o varias series en el tiempo. Se recorre, se mide un tramo y se amplía. */
+/**
+ * Line chart for the evolution of one or several series over time. You can move through it, measure a stretch and zoom
+ * in.
+ */
 export function LineChart({
 	area = true,
 	selected,

@@ -37,7 +37,7 @@ import { Select } from "./Select.js";
 import { Slider } from "./Slider.js";
 import { Tabs } from "./Tabs.js";
 
-/** Los doce tipos del Figma (`Color picker`, `12423:52680`). */
+/** The twelve types of the Figma (`Color picker`, `12423:52680`). */
 export type ColorPickerType =
 	| "solid"
 	| "gradient"
@@ -250,7 +250,7 @@ export interface ColorPickerProps {
 	className?: string;
 }
 
-// color-fijo: el índigo de marca, para un texto que no es un color (ficha de ColorPicker)
+// color-fijo: the brand indigo, for a text that is not a colour (ColorPicker card)
 const INDIGO = "#4f39f6";
 const toHsb = (hex: string) => parseColor(fullHex(hex) ?? INDIGO).toFormat("hsb");
 const toHsba = (hex: string, alpha = 1) =>
@@ -266,7 +266,7 @@ const isOther = (value: string | undefined, color: Color) => {
 };
 const pct = (a: number) => Math.round(a * 100);
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
-/** Un hex y una opacidad menor que 1 → su `rgba(…)`; opaco, el hex tal cual. */
+/** A hex and an opacity below 1 → its `rgba(…)`; opaque, the hex as it is. */
 const cssColor = (hex: string, alpha = 1) => {
 	if (alpha >= 1) return hex;
 	const c = toHsba(hex).toFormat("rgb");
@@ -289,11 +289,11 @@ const isLight = (color: Color) => {
 	return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179;
 };
 
-// Mandos blancos de 20px con filo oscuro, legibles sobre cualquier color (ficha de ColorPicker)
+// White 20px thumbs with a dark edge, readable over any colour (ColorPicker card)
 const THUMB =
-	// color-fijo: mando blanco con filo negro al 10 % sobre cualquier color (ficha de ColorPicker)
+	// color-fijo: white thumb with a black edge at 10% over any colour (ColorPicker card)
 	"size-5 rounded-full border-2 border-[#ffffff] shadow-[var(--shadow-md),0_0_0_1px_#0000001a] data-focus-visible:shadow-[var(--shadow-md),0_0_0_1px_#0000001a,var(--focus-ring-shadow)]";
-// color-fijo: filo de las muestras, que pueden ser de cualquier color: negro al 10 % y, en oscuro, blanco al 20 %
+// color-fijo: edge of the swatches, which can be of any colour: black at 10% and, in dark, white at 20%
 const HAIRLINE = "shadow-[inset_0_0_0_1px_#0000001a] dark:shadow-[inset_0_0_0_1px_#ffffff33]";
 const PANEL =
 	"flex flex-col gap-4 rounded-2xl bg-primary_alt font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)]";
@@ -303,18 +303,18 @@ const CELL =
 	"min-w-0 flex-1 border-0 border-l border-solid border-primary bg-transparent px-2.5 font-body text-sm text-primary outline-none first:border-l-0 pointer-coarse:text-md/5";
 const TEXT_BUTTON =
 	"inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-body text-sm font-semibold text-tertiary hover:text-tertiary_hover focus-visible:rounded-sm focus-visible:shadow-focus-ring focus-visible:outline-none [&_svg]:text-fg-quaternary";
-/** Damero de fondo para lo que tiene transparencia. */
+/** Checkerboard background for what has transparency. */
 const CHECKER: CSSProperties = {
 	backgroundImage: "repeating-conic-gradient(var(--bg-quaternary) 0 25%, var(--bg-primary) 0 50%)",
 	backgroundSize: "8px 8px",
 };
 
-// Paletas de `brand` y `gray`: los 600 de Tailwind CSS, como el Figma
-// biome-ignore format: la paleta va en una línea para que la cubra su comentario color-fijo
-// color-fijo: los 600 de las tintas de Tailwind (lima a ámbar), la paleta de marca del Figma (ficha de ColorPicker)
+// `brand` and `gray` palettes: the 600s of Tailwind CSS, like the Figma
+// biome-ignore format: the palette goes on one line so that its color-fijo comment covers it
+// color-fijo: the 600s of the Tailwind hues (lime to amber), the brand palette of the Figma (ColorPicker card)
 const BRAND = ["#65a30d", "#16a34a", "#059669", "#0891b2", "#0284c7", "#2563eb", "#4f46e5", "#7c3aed", "#9333ea", "#c026d3", "#db2777", "#e11d48", "#dc2626", "#ea580c", "#d97706", "#ca8a04"];
-// biome-ignore format: la paleta va en una línea para que la cubra su comentario color-fijo
-// color-fijo: los 600 de los grises de Tailwind (slate, gray, zinc, neutral, stone), la paleta de grises del Figma (ficha de ColorPicker)
+// biome-ignore format: the palette goes on one line so that its color-fijo comment covers it
+// color-fijo: the 600s of the Tailwind grays (slate, gray, zinc, neutral, stone), the gray palette of the Figma (ColorPicker card)
 const GRAY = ["#475569", "#4b5563", "#52525b", "#525252", "#57534e"];
 
 const ADJUSTMENTS: (keyof ColorImageAdjustments)[] = [
@@ -332,7 +332,7 @@ const NO_ADJUSTMENTS: ColorImageAdjustments = {
 	tint: 0,
 };
 
-/** Rejilla de `palette`: 18 tonos por columna y 11 luminosidades por fila, de claro a oscuro. */
+/** Grid of `palette`: 18 hues by column and 11 lightness steps by row, from light to dark. */
 const PALETTE_ROWS = [96, 90, 82, 72, 62, 52, 44, 36, 28, 20, 12];
 const PALETTE_HUES = Array.from({ length: 18 }, (_, i) => i * 20);
 const paletteHex = (hue: number, light: number) =>
@@ -340,7 +340,7 @@ const paletteHex = (hue: number, light: number) =>
 		.toString("hex")
 		.toLowerCase();
 
-/* --- Piezas --- */
+/* --- Parts --- */
 
 function Dot({ hex, alpha = 1, size = "size-4" }: { hex: string; alpha?: number; size?: string }) {
 	return (
@@ -402,7 +402,7 @@ function AlphaSlider({
 	);
 }
 
-/** Campo de número que avisa en cuanto lo escrito es válido y vuelve al valor real al salir. */
+/** Number field that reports as soon as what is written is valid and goes back to the real value on leaving. */
 function NumberCell({
 	label,
 	value,
@@ -479,7 +479,7 @@ function HexCell({
 	);
 }
 
-/** Los campos de un modelo de color, sin el desplegable. */
+/** The fields of a colour model, without the dropdown. */
 function ModelFields({
 	model,
 	color,
@@ -600,7 +600,7 @@ function CssField({
 					try {
 						onChange(parseColor(v.trim()).toFormat("hsba"));
 					} catch {
-						// Aún no es un color: se espera a que lo sea
+						// It is not a colour yet: it waits until it is
 					}
 				}}
 				onBlur={() => setDraft(null)}
@@ -722,7 +722,7 @@ function EyeDropperButton({ onPick, label }: { onPick: (hex: string) => void; la
 					const picked = fullHex(sRGBHex);
 					if (picked) onPick(picked);
 				} catch {
-					// El usuario canceló
+					// The user cancelled
 				}
 			}}
 			className="inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-lg border-0 bg-primary text-fg-quaternary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)] hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"
@@ -741,7 +741,7 @@ function Header({ title, aside }: { title: ReactNode; aside?: ReactNode }) {
 	);
 }
 
-/* --- Degradado --- */
+/* --- Gradient --- */
 
 const gradientCss = (stops: GradientStop[], kind: ColorGradientKind, angle: number) => {
 	const list = [...stops]
@@ -860,7 +860,7 @@ function GradientEditor({
 				/>
 				{stops.map((s, i) => (
 					<div
-						// biome-ignore lint/suspicious/noArrayIndexKey: el índice es la identidad de la parada mientras se edita
+						// biome-ignore lint/suspicious/noArrayIndexKey: the index is the identity of the stop while it is edited
 						key={i}
 						ref={(el) => {
 							handles.current[i] = el;
@@ -903,7 +903,7 @@ function GradientEditor({
 			/>
 			<ul className="m-0 flex list-none flex-col gap-2 p-0">
 				{stops.map((s, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: el índice es la identidad de la parada mientras se edita
+					// biome-ignore lint/suspicious/noArrayIndexKey: the index is the identity of the stop while it is edited
 					<li key={i} className="flex items-center gap-2">
 						<div className={cx(FIELD_GROUP, "w-16 flex-none")}>
 							<NumberCell
@@ -951,7 +951,7 @@ function GradientEditor({
 	);
 }
 
-/* --- Imagen --- */
+/* --- Image --- */
 
 interface ColorImage {
 	/** The image, or `null` while there is none. */
@@ -1000,7 +1000,7 @@ function ImageEditor({
 	const fit = fill === "fit" ? "contain" : "cover";
 	return (
 		<div className="flex flex-col gap-4">
-			{/* biome-ignore lint/a11y/noStaticElementInteractions: zona para soltar archivos con el ratón; con el teclado se sube con el botón de dentro */}
+			{/* biome-ignore lint/a11y/noStaticElementInteractions: area to drop files with the mouse; with the keyboard they are uploaded with the button inside */}
 			<div
 				className={cx(
 					"relative flex aspect-square w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-lg",
@@ -1135,9 +1135,9 @@ function ImageEditor({
 	);
 }
 
-/* --- El selector con tipos --- */
+/* --- The picker with types --- */
 
-/** Selector de color: área de saturación y brillo, barras, campos en cinco modelos, muestras, degradado e imagen. */
+/** Colour picker: saturation and brightness area, sliders, fields in five models, swatches, gradient and image. */
 export function ColorPicker({
 	type: typeProp,
 	tabs,
@@ -1334,7 +1334,7 @@ export function ColorPicker({
 					)}
 					style={{
 						background: cssColor(hex, alpha),
-						// color-fijo: negro o blanco, el que mejor se lee sobre la muestra (ficha de ColorPicker)
+						// color-fijo: black or white, whichever reads better over the swatch (ColorPicker card)
 						color: alpha < 0.5 ? undefined : isLight(color) ? "#000000" : "#ffffff",
 					}}
 				>
@@ -1485,7 +1485,7 @@ export function ColorPicker({
 	);
 }
 
-/** Rejilla de colores de `palette`: un grupo de opciones que se recorre con las flechas (una sola parada de tabulación). */
+/** Grid of colours of `palette`: a group of options that you move through with the arrow keys (a single tab stop). */
 function PaletteGrid({
 	current,
 	onPick,
@@ -1529,7 +1529,7 @@ function PaletteGrid({
 			}}
 		>
 			{cells.map((c, i) => (
-				// biome-ignore lint/a11y/useSemanticElements: celdas de color de una rejilla que se recorre con flechas en dos dimensiones; un <input type=radio> no admite el fondo de color
+				// biome-ignore lint/a11y/useSemanticElements: colour cells of a grid that you move through with arrows in two dimensions; an <input type=radio> does not take the background colour
 				<button
 					key={c + String(i)}
 					ref={(el) => {
@@ -1547,7 +1547,7 @@ function PaletteGrid({
 					style={{ background: c }}
 					className={cx(
 						"aspect-square min-w-0 cursor-pointer border-0 p-0 focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring focus-visible:outline-none",
-						// color-fijo: el marco blanco de la celda elegida, sobre cualquier color de la rejilla (ficha de ColorPicker)
+						// color-fijo: the white frame of the chosen cell, over any colour of the grid (ColorPicker card)
 						c === current && "relative z-10 shadow-[inset_0_0_0_2px_#ffffff,0_0_0_1px_#0000001a]",
 					)}
 				/>

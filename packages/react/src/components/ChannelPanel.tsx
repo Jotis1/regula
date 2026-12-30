@@ -46,7 +46,7 @@ export interface ChannelPanelProps {
 	className?: string;
 }
 
-/** Panel de 320px para la página del canal de Twitch, siempre en oscuro. */
+/** Panel of 320px for the Twitch channel page, always dark. */
 export function ChannelPanel({ title, icon, children, rows, action, width, className }: ChannelPanelProps) {
 	const titleId = useId();
 	const keys = stableKeys(rows ?? [], (r) => `${keyText(r.label)}|${keyText(r.value)}`);

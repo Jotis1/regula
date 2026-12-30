@@ -223,7 +223,7 @@ const real = (d?: Date | null) => (d && !Number.isNaN(d.getTime()) ? d : null);
 const same = (a: Draft, b: Draft) =>
 	a.start?.getTime() === b.start?.getTime() && a.end?.getTime() === b.end?.getTime() && a.time === b.time;
 const sameDay = (a: Date | null, b: Date | null) => !!a && !!b && a.getTime() === b.getTime();
-// "lun" → "Lu", "sáb" → "Sá": las iniciales de dos letras de la guía
+// "lun" → "Lu", "sáb" → "Sá": the two-letter initials of the guide
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const weekday = (d: string) => d.charAt(0).toUpperCase() + d.slice(1, 2);
 
@@ -231,7 +231,7 @@ const NAV =
 	"inline-flex cursor-pointer rounded-lg border-0 bg-transparent p-2 max-sm:p-1 text-fg-quaternary outline-none transition-colors duration-100 data-hovered:bg-primary_hover data-hovered:text-fg-quaternary_hover data-focus-visible:shadow-focus-ring";
 const TODAY_DOT =
 	"after:absolute after:bottom-[5px] after:left-1/2 after:-ml-[2.5px] after:size-[5px] after:rounded-full after:content-['']";
-// Extremos del rango: círculo de marca sobre media celda del tono del tramo, hacia dentro
+// Ends of the range: brand circle over half a cell in the tone of the stretch, inwards
 const RANGE_START =
 	"rounded-none bg-transparent bg-[radial-gradient(circle,var(--bg-brand-solid)_19.5px,transparent_20px),linear-gradient(to_right,transparent_50%,var(--bg-secondary_hover)_50%)]";
 const RANGE_END =
@@ -300,7 +300,7 @@ function DateInput({
 	);
 }
 
-/** Fecha, con o sin hora, que se escribe o se elige en el calendario, o un rango con presets. */
+/** Date, with or without time, that is typed or chosen in the calendar, or a range with presets. */
 export function DatePicker({
 	range = false,
 	value,
@@ -480,7 +480,8 @@ export function DatePicker({
 		}
 		onApply?.(range ? { start: value.start, end: value.end } : { start: value.start });
 	};
-	// Al cerrar, el foco vuelve al disparador; antes no se puede, el resto de la página está inerte mientras el panel está abierto
+	// On closing, the focus goes back to the trigger; it cannot be done before, the rest of the page is inert while the
+	// panel is open
 	const wasOpen = useRef(open);
 	useEffect(() => {
 		if (wasOpen.current && !open && !inline) triggerRef.current?.querySelector("button")?.focus();
@@ -627,7 +628,8 @@ export function DatePicker({
 					<ChevronRight size={20} />
 				</AriaButton>
 			</div>
-			{/* Separación vertical de 4px entre filas, como la rejilla de la guía; el margen negativo quita la de los bordes */}
+			{/* Vertical separation of 4px between rows, like the grid of the guide; the negative margin removes that of the
+			    edges */}
 			<CalendarGrid
 				weekdayStyle="short"
 				className="-my-1 border-separate border-spacing-x-0 border-spacing-y-1 max-sm:mx-auto max-sm:w-full max-sm:max-w-70 max-sm:table-fixed"
@@ -1009,7 +1011,8 @@ export function DatePicker({
 					}
 					onClick={() => setOpen(!open)}
 					className={cx(
-						// `text-tertiary` y no `text-placeholder`: en un botón el texto tiene que llegar a 4,5:1 (en oscuro el de placeholder no llega)
+						// `text-tertiary` and not `text-placeholder`: in a button the text has to reach 4.5:1 (in dark, the placeholder
+						// one does not)
 						!applied.start && "text-tertiary",
 						message && "shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-error_subtle)]",
 					)}

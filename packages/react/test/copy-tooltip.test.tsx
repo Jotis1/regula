@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button, CodeSnippet, CopyTooltip, useCopy } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-// jsdom no tiene CSS ni layout: la posición exacta y el color se miran en Playwright (e2e de la web). Aquí, qué dice la
-// burbuja, cuándo sale y se va, hacia dónde va y que lo copiado llega al portapapeles.
+// jsdom has no CSS or layout: the exact position and the colour are checked in Playwright (e2e of the site). Here, what
+// the bubble says, when it comes and goes, which way it goes and that what is copied reaches the clipboard.
 
 function CopyButton({ value, label = "Copiar" }: { value: string; label?: string }) {
 	const copy = useCopy();
@@ -24,7 +24,7 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-/** Pulsa y deja que se resuelvan la copia y el aviso. */
+/** Presses and lets the copy and the notice resolve. */
 async function press(name: string) {
 	await act(async () => {
 		fireEvent.click(screen.getByRole("button", { name }));
@@ -124,7 +124,7 @@ describe("CopyTooltip", () => {
 		at(10);
 		await press("Copiar");
 		expect(bubble().style.transform).toBe("translate(-50%)");
-		expect(bubble().style.top).toBe("56px"); // el borde de abajo (46) más el hueco de 10
+		expect(bubble().style.top).toBe("56px"); // the bottom edge (46) plus the gap of 10
 		expect(bubble().firstElementChild?.className).toContain("after:bottom-full");
 	});
 
@@ -177,13 +177,13 @@ describe("CopyTooltip", () => {
 				<CopyTooltip copyAttribute="data-copy" />
 			</>,
 		);
-		// Pulsar un hijo del elemento con el atributo también vale
+		// Pressing a child of the element with the attribute works too
 		await act(async () => {
 			fireEvent.click(screen.getByText("Copiar variable"));
 		});
 		expect(writeText).toHaveBeenCalledExactlyOnceWith("var(--bg-primary)");
 		expect(bubble().textContent).toBe("Copiado");
-		// Y uno sin el atributo no copia nada
+		// And one without the attribute copies nothing
 		await act(async () => {
 			fireEvent.click(screen.getByRole("button", { name: "Sin atributo" }));
 		});
@@ -217,9 +217,9 @@ describe("CopyTooltip", () => {
 			fireEvent.click(screen.getByRole("button", { name: "Copiar código" }));
 		});
 		expect(writeText).toHaveBeenCalledWith("const a = 1;");
-		// Su ✓ y su «Copiado», como siempre
+		// Its ✓ and its «Copiado», as always
 		expect(screen.getByRole("button", { name: "Copiado" })).toBeTruthy();
-		// Y la burbuja, vacía
+		// And the bubble, empty
 		expect(bubble().textContent).toBe("");
 	});
 
@@ -245,7 +245,7 @@ describe("CopyTooltip", () => {
 	});
 
 	it("axe en claro y oscuro", async () => {
-		// axe espera con temporizadores de verdad
+		// axe waits with real timers
 		vi.useRealTimers();
 		await expectAccessibleInThemes(
 			<>

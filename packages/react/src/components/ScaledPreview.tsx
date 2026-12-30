@@ -26,7 +26,7 @@ export interface ScaledPreviewProps {
 	children: ReactNode;
 }
 
-/** La escala con la que el contenido cabe en la caja, sin pasar de 1: encoger sí, ampliar no. */
+/** The scale at which the content fits in the box, never over 1: it shrinks, it does not enlarge. */
 function scaleToFit(width: number, [boxWidth, boxHeight]: [number, number], contentHeight?: number): number {
 	const byWidth = boxWidth / width;
 	const byHeight = contentHeight ? boxHeight / contentHeight : Number.POSITIVE_INFINITY;
@@ -34,10 +34,10 @@ function scaleToFit(width: number, [boxWidth, boxHeight]: [number, number], cont
 }
 
 /**
- * Pinta una pieza a su ancho real y la encoge para que quepa en una caja: la vista previa de algo que mide 1920px, como
- * una escena de Stream, en un recuadro de 360. El cálculo no mide nada, así que se pinta en el servidor, sin JavaScript.
- * El contenido sigue siendo el real (con su texto y sus enlaces): si es solo una muestra, envuélvelo en un contenedor
- * con `aria-hidden` e `inert`.
+ * Paints a piece at its real width and shrinks it to fit in a box: the preview of something 1920px wide, like a Stream
+ * scene, in a box of 360. The calculation measures nothing, so it is painted on the server, without JavaScript. The
+ * content is still the real one (with its text and its links): if it is only a sample, wrap it in a container with
+ * `aria-hidden` and `inert`.
  */
 export function ScaledPreview({ width, box, contentHeight, scale, className, children }: ScaledPreviewProps) {
 	// The tangent of the angle is how CSS divides two lengths: the width of the container by the real one

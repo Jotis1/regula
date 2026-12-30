@@ -66,16 +66,16 @@ interface BadgeIconOnly extends BadgeBase {
 export type BadgeProps = BadgeWithText | BadgeIconOnly;
 
 interface Palette {
-	/** Fondo, texto y borde del badge. */
+	/** Background, text and border of the badge. */
 	badge: string;
-	/** Fondo del punto. */
+	/** Background of the dot. */
 	dot: string;
-	/** Color de la X y fondo al pasar por encima. */
+	/** Colour of the X and background while the pointer is over it. */
 	remove: string;
 }
 
-// Clases enteras, no compuestas: Tailwind solo genera las que encuentra escritas.
-/** Clases por color (también para los chips de eventos de CalendarView). */
+// Whole classes, not composed ones: Tailwind only generates the ones it finds written.
+/** Classes per colour (also for the event chips of CalendarView). */
 export const COLOR: Record<BadgeColor, Palette> = {
 	gray: {
 		badge: "bg-utility-neutral-50 text-utility-neutral-700 inset-ring-utility-neutral-200",
@@ -139,7 +139,7 @@ export const COLOR: Record<BadgeColor, Palette> = {
 	},
 };
 
-// `modern` es blanca con sombra en todos los colores; el punto conserva el color
+// `modern` is white with a shadow in every colour; the dot keeps the colour
 const MODERN = "bg-primary text-secondary inset-ring-primary shadow-xs";
 const MODERN_REMOVE = "hover:bg-(--border-primary)";
 
@@ -149,8 +149,8 @@ const PADDING: Record<BadgeVariant, Record<BadgeSize, string>> = {
 	modern: { sm: "px-2 py-0.5", md: "px-2 py-0.5", lg: "px-2.5 py-1 rounded-lg" },
 };
 
-// Rellenos del Figma (Badge, 1046:3819) cuando delante va una bandera o un avatar de 16px, cuando solo hay un icono
-// detrás y cuando solo hay un icono. `pill` y los dos tipos `badge` tienen los suyos.
+// Paddings of the Figma (Badge, 1046:3819) when a flag or a 16px avatar goes before, when there is only an icon after
+// and when there is only an icon. `pill` and the two `badge` types have their own.
 type Part = "lead" | "trail" | "only";
 const FIGMA: Record<Part, Record<"pill" | "badge", Record<BadgeSize, string>>> = {
 	lead: {
@@ -167,11 +167,11 @@ const FIGMA: Record<Part, Record<"pill" | "badge", Record<BadgeSize, string>>> =
 	},
 };
 
-// color-fijo: borde interior de 0,33px al 16 % negro del avatar del Figma, por encima de la foto
+// color-fijo: inner border of 0.33px in 16 % black of the Figma avatar, on top of the photo
 const AVATAR_EDGE =
 	"after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_0_0_0.33px_#00000029]";
 
-/** Etiqueta de estado o categoría de una o dos palabras. */
+/** Status or category label of one or two words. */
 export function Badge({
 	color = "gray",
 	variant = "pill",

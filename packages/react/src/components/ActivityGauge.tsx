@@ -71,7 +71,7 @@ export interface ActivityGaugeProps {
 	className?: string;
 }
 
-// Lado, radios de los tres anillos (en su eje) y grosor, de las cuatro medidas del Figma
+// Side, radii of the three rings (on their axis) and thickness, of the four sizes of the Figma
 const GEO: Record<ActivityGaugeSize, { box: number; r: number[]; w: number }> = {
 	xs: { box: 160, r: [76, 64, 52], w: 8 },
 	sm: { box: 200, r: [94, 78, 62], w: 12 },
@@ -92,8 +92,8 @@ const VALUE: Record<ActivityGaugeSize, { className: string; px: number }> = {
 };
 
 /**
- * Anillos de actividad (Figma `Activity gauge`, `1078:155`): hasta tres anillos concéntricos con su avance y una cifra
- * en el centro, que pasa a ser la del anillo que se mira. Lleva sus valores en una tabla para lectores.
+ * Activity rings (Figma `Activity gauge`, `1078:155`): up to three concentric rings with their progress and a figure in
+ * the centre, which becomes that of the ring being looked at. It carries its values in a table for screen readers.
  */
 export function ActivityGauge({
 	data,
@@ -180,7 +180,7 @@ export function ActivityGauge({
 					const color = seriesColor(i, ring.color);
 					return (
 						<g
-							// biome-ignore lint/suspicious/noArrayIndexKey: un anillo por posición, de fuera adentro
+							// biome-ignore lint/suspicious/noArrayIndexKey: one ring per position, from the outside in
 							key={i}
 							data-ring={i}
 							className="transition-[opacity,stroke-width] duration-260 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"
@@ -189,7 +189,7 @@ export function ActivityGauge({
 							strokeWidth={active === i ? w + 2 : w}
 							opacity={active === null || active === i ? 1 : 0.3}
 						>
-							{/* La pista, del mismo color: se sabe de qué anillo es aunque esté vacío */}
+							{/* The track, in the same colour: you know which ring it belongs to even when it is empty */}
 							<circle cx={c} cy={c} r={r} opacity={0.14} />
 							{part > 0 ? (
 								<circle

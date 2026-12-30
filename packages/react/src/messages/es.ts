@@ -20,7 +20,7 @@ export interface CreditCardSummary {
 	expiry?: string;
 }
 
-/** Catálogo de textos de los componentes, en español. */
+/** Catalogue of texts of the components, in Spanish. */
 export const es = {
 	locale: LOCALE,
 	close: "Cerrar",
@@ -219,7 +219,7 @@ export const es = {
 	chatSelect: "Destacar",
 	chatSelected: "Destacado",
 	chatPaused: "Chat en pausa",
-	// «Destacar el mensaje de lucia_88: ¿Has mirado detrás del cuadro?»; sin nombre en texto, sin «de …».
+	// «Destacar el mensaje de lucia_88: ¿Has mirado detrás del cuadro?»; without a name as text, without «de …».
 	chatSelectName: (action: string, user: string, text: string) =>
 		user ? `${action} el mensaje de ${user}: ${text}` : `${action} el mensaje: ${text}`,
 	goalLevel: (level: string) => `Nivel ${level}`,
@@ -242,7 +242,7 @@ export const es = {
 	nowPlaying: "Suena ahora",
 	paused: "En pausa",
 	songProgress: "Progreso de la canción",
-	// Como en la vista previa de TextEditor: "421 caracteres restantes"
+	// As in the preview of TextEditor: "421 caracteres restantes"
 	charactersLeft: (n: number) =>
 		plural(LOCALE, n, {
 			one: "# carácter restante",
@@ -276,7 +276,7 @@ export const es = {
 	color: "Color",
 	times: "Horas disponibles",
 	noTimes: "No hay horas ese día.",
-	/** El día de hoy en el calendario: «lunes, 5 de octubre, hoy». */
+	/** Today in the calendar: «lunes, 5 de octubre, hoy». */
 	todayDate: (date: string) => `${date}, hoy`,
 	rating: (value: number, max: number) => `${formatNumber(value)} de ${max}`,
 	readPost: "Leer la entrada",
@@ -291,7 +291,7 @@ export const es = {
 	yourChannel: "Tu canal",
 	channelHandle: "twitch.tv/tucanal",
 	streamSchedule: "Horario de directos",
-	/** Nombre de la tarjeta de pago: solo dice lo que hay. */
+	/** Name of the payment card: it only says what there is. */
 	creditCard: ({ company, last4, holder, expiry }: CreditCardSummary) =>
 		[
 			company ? `Tarjeta ${company} terminada en ${last4}` : `Tarjeta terminada en ${last4}`,
@@ -301,7 +301,7 @@ export const es = {
 			.filter(Boolean)
 			.join(", "),
 	countdownUnits: { days: "días", hours: "horas", minutes: "min", seconds: "seg" },
-	/** Lo que lee un lector de pantalla en la cuenta atrás. */
+	/** What a screen reader reads in the countdown. */
 	countdown: (days: number, hours: number, minutes: number, seconds: number) =>
 		`${days} días, ${hours} horas, ${minutes} min, ${seconds} seg`,
 	chart: {
@@ -310,13 +310,13 @@ export const es = {
 		lines: "Gráfica de líneas",
 		pie: "Gráfica circular",
 		radar: "Gráfica de radar",
-		/** Cabeceras de la tabla de valores para lectores de pantalla. */
+		/** Headers of the table of values for screen readers. */
 		series: "Serie",
 		seriesNumber: (n: number) => `Serie ${n}`,
 		value: "Valor",
 		axis: "Eje",
 		total: "Total",
-		/** Nombre del grupo de botones que muestran y ocultan series. */
+		/** Name of the group of buttons that show and hide series. */
 		seriesGroup: "Series",
 		selectHint: "Pulsa una barra para seleccionarla.",
 		measureHint: "Arrastra para medir entre dos puntos.",
@@ -422,7 +422,7 @@ export const es = {
 		value: (n: number) => `Valor del filtro ${n}`,
 		remove: (n: number) => `Quitar el filtro ${n}`,
 		selected: (n: number) => plural(LOCALE, n, { one: "# elegido", other: "# elegidos" }),
-		// El número va aparte, en su insignia
+		// The number goes apart, in its badge
 		active: (n: number) => plural(LOCALE, n, { one: "filtro activo", other: "filtros activos" }),
 	},
 	chatHighlight: "Destacado con puntos",
@@ -461,7 +461,7 @@ export const es = {
 		globalMod: "Moderación global",
 		ambassador: "Embajador",
 	},
-	// Una broma seca por escena y ninguna más (ficha)
+	// One dry joke per scene and no more (card)
 	streamScene: {
 		starting: {
 			badge: "Empezamos pronto",
@@ -532,7 +532,7 @@ export const es = {
 	},
 };
 
-/** Los textos de los componentes: las claves de `es`, con sus tipos. Un catálogo de otro idioma tiene esta forma. */
+/** The texts of the components: the keys of `es`, with their types. A catalogue in another language has this shape. */
 export type Messages = typeof es;
 
 /**

@@ -21,7 +21,7 @@ const TEXT: Partial<Record<AvatarSize, [name: string, supporting: string]>> = {
 	lg: ["text-md", "text-md"],
 };
 
-/** Avatar con nombre y una línea de apoyo, para menús, filas de tabla y el sidebar. */
+/** Avatar with a name and a supporting line, for menus, table rows and the sidebar. */
 export function AvatarLabel({ name, supporting, size = "md", className, ...avatar }: AvatarLabelProps) {
 	const [nameText, supportingText] = TEXT[size] ?? ["text-sm", "text-sm"];
 	return (

@@ -15,18 +15,18 @@ export interface SkeletonProps {
 	className?: string;
 }
 
-// Pulso suave de la guía (1,4 s); sin animación si el sistema pide menos movimiento
+// Soft pulse from the guide (1.4 s); no animation if the system asks for less motion
 const BLOCK =
 	"block rounded-md bg-tertiary motion-safe:animate-[pulse_1.4s_ease-in-out_infinite] motion-reduce:animate-none";
 
-/** Bloque gris que reserva el sitio del contenido mientras carga. Imita la forma real. */
+/** Gray block that holds the place of the content while it loads. It imitates the real shape. */
 export function Skeleton({ width, height, radius, circle, lines, className }: SkeletonProps) {
 	if (lines)
 		return (
 			<div aria-hidden="true" className={cx("flex flex-col gap-2", className)}>
 				{Array.from({ length: lines }, (_, i) => (
 					<span
-						// biome-ignore lint/suspicious/noArrayIndexKey: líneas idénticas sin identidad propia
+						// biome-ignore lint/suspicious/noArrayIndexKey: identical lines with no identity of their own
 						key={i}
 						className={BLOCK}
 						style={{ height: 12, width: i === lines - 1 ? "60%" : "100%" }}

@@ -1,12 +1,15 @@
-// Piezas del marcador de gráficas (Figma `Chart marker`, `8100:193259`): la línea con su punto, en SVG, y la burbuja
-// con el valor. Las usan `ChartMarker` (suelto) y la prop `marker` de `LineChart` y `BarChart`.
+// Pieces of the chart marker (Figma `Chart marker`, `8100:193259`): the line with its dot, in SVG, and the bubble with
+// the value. `ChartMarker` (on its own) and the `marker` prop of `LineChart` and `BarChart` use them.
 import { type CSSProperties, type ReactNode, useId } from "react";
 import { BUBBLE } from "./bubble.js";
 import { cx } from "./cx.js";
 
 export type ChartMarkerVariant = "line" | "dash" | "minimal";
 
-/** La línea vertical de `top` a `bottom` en `x`, con el punto arriba (salvo `minimal`). Va dentro de un `<svg>`. */
+/**
+ * The vertical line from `top` to `bottom` at `x`, with the dot at the top (except in `minimal`). It goes inside an
+ * `<svg>`.
+ */
 export function MarkerLine({
 	x,
 	top,
@@ -21,7 +24,7 @@ export function MarkerLine({
 	color: string;
 }) {
 	const id = useId();
-	// `line` y `dash` se desvanecen hacia abajo, como el Figma; `minimal` es una línea lisa
+	// `line` and `dash` fade downwards, like the Figma; `minimal` is a plain line
 	const stroke = type === "minimal" ? color : `url(#${id})`;
 	return (
 		<g pointerEvents="none">
@@ -52,7 +55,7 @@ export function MarkerLine({
 	);
 }
 
-/** La burbuja oscura con el valor y, debajo, su etiqueta (la fecha); en `minimal`, solo el valor. */
+/** The dark bubble with the value and, below, its label (the date); in `minimal`, only the value. */
 export function MarkerBubble({
 	value,
 	label,
@@ -97,8 +100,8 @@ export interface ChartMarkerAt {
 }
 
 /**
- * La burbuja sobre el `<svg>`: se coloca en porcentajes del `viewBox` para seguir al punto también antes de medir el
- * ancho.
+ * The bubble over the `<svg>`: it is placed in percentages of the `viewBox` so that it follows the point also before
+ * the width is measured.
  */
 export function MarkerOverlay({
 	at,
@@ -129,7 +132,7 @@ export function MarkerOverlay({
 			style={{
 				left: `${(x / width) * 100}%`,
 				top: `calc(${(y / height) * 100}% ${under ? "+" : "-"} 14px)`,
-				// Centrada en el punto, sin salirse por los lados
+				// Centered on the point, without going past the sides
 				transform: `translate(max(${-x}px, min(-50%, ${width - x}px - 100%)), ${under ? "0" : "-100%"})`,
 			}}
 		/>

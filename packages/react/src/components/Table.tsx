@@ -346,14 +346,14 @@ function Card({
 					{actions ?? null}
 				</div>
 			) : null}
-			{/* Desplazamiento horizontal enfocable: con teclado también se puede recorrer una tabla ancha */}
+			{/* Focusable horizontal scroll: a wide table can be moved through with the keyboard too */}
 			<div
 				{...(titleId
 					? { role: "region", "aria-labelledby": titleId }
 					: label
 						? { role: "region", "aria-label": label }
 						: {})}
-				// biome-ignore lint/a11y/noNoninteractiveTabindex: región desplazable; sin foco no se podría recorrer con teclado
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region; without focus it could not be scrolled with the keyboard
 				tabIndex={0}
 				className="overflow-x-auto focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none"
 			>
@@ -376,7 +376,7 @@ function EmptyRow({ span, children }: { span: number; children: ReactNode }) {
 	);
 }
 
-/* --- Celdas --- */
+/* --- Cells --- */
 
 function CellSelect({ cell }: { cell: TableCellSelect }) {
 	const [value, setValue] = useState(cell.value);
@@ -617,8 +617,8 @@ const compare = (a: unknown, b: unknown, text: Intl.Collator) =>
 	typeof a === "number" && typeof b === "number" ? a - b : text.compare(String(a), String(b));
 
 /**
- * Tabla de datos en tarjeta con cabecera, columnas y pie opcional. Mínima: nada que no sea dato.
- * Si no cabe a lo ancho, se desplaza dentro de la tarjeta (también con teclado).
+ * Data table in a card with header, columns and optional footer. Minimal: nothing that is not data.
+ * If it does not fit in width, it scrolls inside the card (with the keyboard too).
  */
 export function Table<R = Record<string, unknown>>({
 	columns,
@@ -720,7 +720,7 @@ export function Table<R = Record<string, unknown>>({
 			className={className}
 			footer={footer}
 		>
-			{/* `relative`: los textos ocultos (`sr-only`, en posición absoluta) se miden contra la tabla, dentro de la región que se desplaza; sin él se miden fuera y ensanchan la página en móvil */}
+			{/* `relative`: the hidden texts (`sr-only`, in absolute position) are measured against the table, inside the region that scrolls; without it they are measured outside and widen the page on mobile */}
 			<table
 				aria-labelledby={titleId}
 				aria-label={titleId ? undefined : label}
@@ -821,7 +821,7 @@ export function Table<R = Record<string, unknown>>({
 									on && "bg-primary_hover",
 								)}
 							>
-								{/* `relative` en la celda: las casillas nativas van ocultas en posición absoluta y, sin él, se salen de la región que se desplaza y ensanchan la página */}
+								{/* `relative` on the cell: the native checkboxes are hidden in absolute position and, without it, they get out of the region that scrolls and widen the page */}
 								{selection ? (
 									<td
 										className={cx(

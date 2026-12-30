@@ -54,8 +54,8 @@ export interface TeamMemberCardProps {
 }
 
 /**
- * Persona del equipo (Figma `_Team member`, `1458:240598`): avatar o foto, nombre, cargo, biografía y redes, en siete
- * tipos; los de cristal ponen el texto en un panel translúcido sobre la foto.
+ * Person of the team (Figma `_Team member`, `1458:240598`): avatar or photo, name, job title, biography and social
+ * links, in seven types; the glass ones put the text in a translucent panel over the photo.
  */
 export function TeamMemberCard({
 	name,

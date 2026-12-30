@@ -50,7 +50,7 @@ export interface InputAddonSelect {
 export type CardNetwork =
 	"visa" | "mastercard" | "amex" | "discover" | "diners" | "jcb" | "unionpay" | "maestro";
 
-/** Red de una tarjeta por sus primeros dígitos, o `undefined` si aún no se sabe. */
+/** Network of a card by its first digits, or `undefined` if it is not known yet. */
 export function detectCardNetwork(number: string): CardNetwork | undefined {
 	const n = number.replace(/\D/g, "");
 	if (/^4/.test(n)) return "visa";
@@ -64,7 +64,7 @@ export function detectCardNetwork(number: string): CardNetwork | undefined {
 	return undefined;
 }
 
-/** Deja solo los dígitos (hasta 19) y los agrupa de cuatro en cuatro. */
+/** Leaves only the digits (up to 19) and groups them in fours. */
 export function formatCardNumber(value: string): string {
 	return (
 		value
@@ -174,7 +174,7 @@ function AddonSelect({
 	);
 }
 
-/** Campo de texto de una línea con etiqueta, pista y error, en tres alturas. */
+/** Single-line text field with label, hint and error, in three heights. */
 export function Input({
 	label,
 	labelAside,
@@ -218,7 +218,7 @@ export function Input({
 	const split =
 		prefix != null || leadingSelect != null || trailingSelect != null || trailingButton != null || file;
 
-	// Tarjeta: el valor que se enseña va agrupado y el que recibe quien lo usa, también (`e.target.value`)
+	// Card: the value shown is grouped, and so is the one that the user of the component gets (`e.target.value`)
 	const cardValue = card && rest.value !== undefined ? formatCardNumber(String(rest.value)) : cardText;
 	const network = card ? detectCardNetwork(cardValue) : undefined;
 	const logo = network ? cardLogos?.[network] : undefined;
@@ -307,7 +307,7 @@ export function Input({
 						? "peer sr-only"
 						: cx(
 								nativeClasses(size),
-								// La fecha y la hora van en el color del texto, y el calendario nativo lo pinta el botón de delante
+								// The date and the time go in the text colour, and the button in front paints the native calendar
 								dateTime &&
 									"[&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-datetime-edit]:text-primary",
 								// A secret: mono, and its dots apart. The placeholder keeps the font of any other field
@@ -352,14 +352,14 @@ export function Input({
 		</>
 	);
 
-	// Botón pegado al campo: el del archivo (que abre el selector) o el de `trailingButton`
+	// Button joined to the field: that of the file (which opens the file picker) or that of `trailingButton`
 	const buttonClasses = cx(
 		"inline-flex flex-none cursor-pointer items-center gap-1 self-stretch border-0 bg-transparent px-3.5 font-body font-semibold text-secondary outline-none transition-colors duration-100 hover:bg-primary_hover hover:text-secondary_hover focus-visible:shadow-[inset_0_0_0_2px_var(--border-brand)] disabled:cursor-not-allowed",
 		size === "sm" ? "text-sm" : "text-sm",
 		fieldSeparator,
 	);
 	const endButton = file ? (
-		// El selector lo abre el propio campo nativo (con el teclado, Espacio o Enter): este botón es para el ratón
+		// The native field itself opens the file picker (with the keyboard, Space or Enter): this button is for the mouse
 		<button
 			type="button"
 			tabIndex={-1}

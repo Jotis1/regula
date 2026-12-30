@@ -24,7 +24,7 @@ const COLORS: [BadgeColor, string][] = [
 	["orange", "orange"],
 ];
 
-// HTML de `Badge` antes de añadir `flag`, `avatar`, `iconTrailing` e `iconOnly` (0.6.0)
+// HTML of `Badge` before adding `flag`, `avatar`, `iconTrailing` and `iconOnly` (0.6.0)
 const BADGE_BEFORE = [
 	'<span class="inline-flex max-w-full items-center whitespace-nowrap font-body font-medium inset-ring rounded-full gap-1 text-xs bg-utility-brand-50 text-utility-brand-700 inset-ring-utility-brand-200 px-2 py-0.5 pl-2"><span aria-hidden="true" class="m-px size-1.5 shrink-0 rounded-full bg-utility-brand-500"></span><span class="truncate">Activo</span></span>',
 	'<span class="inline-flex max-w-full items-center gap-1.5 whitespace-nowrap font-body text-sm font-medium inset-ring bg-utility-red-50 text-utility-red-700 inset-ring-utility-red-200 px-2.5 py-1 rounded-lg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V12M12 16H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"></path></svg><span class="truncate">Error</span><button type="button" data-remove="" aria-label="Quitar" class="-my-0.5 -mr-1 -ml-0.5 inline-flex shrink-0 cursor-pointer rounded-sm bg-transparent p-0.5 transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none relative after:absolute after:-inset-1 after:content-[&#x27;&#x27;] text-utility-red-500 hover:bg-utility-red-200"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"></path></svg></button></span>',
@@ -211,10 +211,10 @@ describe("Badge", () => {
 	});
 
 	it("iconOnly exige label y no admite texto (tipos)", () => {
-		// @ts-expect-error: sin label
+		// @ts-expect-error: without label
 		const sinLabel = <Badge iconOnly={Plus} />;
 		const conTexto = (
-			// @ts-expect-error: iconOnly con texto visible
+			// @ts-expect-error: iconOnly with visible text
 			<Badge iconOnly={Plus} label="Añadir">
 				Añadir
 			</Badge>
@@ -239,7 +239,7 @@ describe("Badge", () => {
 	});
 });
 
-// HTML de `Tag` antes de añadir `flag`, `avatar` y `checkable` (0.6.0)
+// HTML of `Tag` before adding `flag`, `avatar` and `checkable` (0.6.0)
 const TAG_BEFORE = [
 	'<span class="inline-flex max-w-full items-center gap-[3px] whitespace-nowrap rounded-md bg-primary font-body font-medium text-secondary inset-ring inset-ring-primary px-[9px] py-0.5 text-sm"><span aria-hidden="true" class="m-px size-1.5 shrink-0 rounded-full bg-fg-success-secondary"></span><span class="truncate">Facturas</span><span class="shrink-0 rounded-[5px] bg-tertiary px-[5px] text-xs text-secondary">5</span></span>',
 	'<span class="inline-flex max-w-full items-center gap-[3px] whitespace-nowrap rounded-md bg-primary font-body font-medium text-secondary inset-ring inset-ring-primary px-2.5 py-1 text-sm"><span class="truncate">León</span><button type="button" data-remove="" aria-label="Quitar León" class="inline-flex shrink-0 cursor-pointer rounded-[5px] bg-transparent p-0.5 text-fg-quaternary transition-colors duration-100 hover:bg-primary_hover hover:text-fg-quaternary_hover focus-visible:shadow-focus-ring focus-visible:outline-none relative after:absolute after:-inset-1 after:content-[&#x27;&#x27;]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"></path></svg></button></span>',
@@ -416,7 +416,7 @@ describe("Tag", () => {
 	});
 });
 
-// HTML de `Avatar`, `AvatarGroup` y `AvatarLabel` antes de añadir `badge`, `onAdd` y `size` (0.6.0)
+// HTML of `Avatar`, `AvatarGroup` and `AvatarLabel` before adding `badge`, `onAdd` and `size` (0.6.0)
 const BEFORE = {
 	avatar: '<span role="img" aria-label="Administrador, En línea" class="relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid) size-12 text-lg leading-[normal] shadow-[inset_0_0_0_0.5px_#00000029]"><span aria-hidden="true">AD</span><span aria-hidden="true" class="absolute right-0 bottom-0 size-[30%] min-h-1.5 min-w-1.5 rounded-full shadow-[0_0_0_1.5px_var(--bg-primary)] bg-fg-success-secondary"></span></span>',
 	avatarIcon:
@@ -620,7 +620,7 @@ describe("AvatarGroup", () => {
 		const wrapper = container.firstElementChild as HTMLElement;
 		expect(wrapper.className).toContain("gap-2");
 		expect(wrapper.className).toContain("x");
-		// Los avatares siguen solapados en su propio grupo; el botón va aparte, a 8px
+		// The avatars still overlap in their own group; the button goes apart, at 8px
 		expect(wrapper.children[0]?.className).toContain("[&>*+*]:-ml-0.5");
 		const button = screen.getByRole("button", { name: "Invitar" });
 		expect(button.className).toContain("border-dashed");

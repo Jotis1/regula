@@ -86,14 +86,15 @@ export interface StreamSceneProps {
 const GRID = streamGrid(96, "70% 65%");
 const BASE_WIDTH = 1920;
 
-/** El ancho pedido si es un entero de al menos 1920; si no, 1920. */
+/** The requested width if it is an integer of at least 1920; if not, 1920. */
 function canvasWidth(width: number | undefined): number {
 	return Number.isInteger(width) && (width as number) >= BASE_WIDTH ? (width as number) : BASE_WIDTH;
 }
 
 /**
- * Escena de 1920×1080 (o más ancha, con `width`) para los momentos sin juego (empezando, pausa, final, offline), siempre en oscuro. Es de
- * servidor: solo el lienzo (que mide su contenedor sin `scale`) y la cuenta atrás son de cliente.
+ * Scene of 1920×1080 (or wider, with `width`) for the moments without a game (starting, break, ending, offline), always
+ * in dark. It is a server component: only the canvas (which measures its container when there is no `scale`) and the
+ * countdown are client ones.
  */
 export function StreamScene({
 	type = "starting",

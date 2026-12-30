@@ -11,7 +11,7 @@ const memberships = word("membresía regalada", "membresías regaladas");
 const jewels = word("joya", "joyas");
 const count = (n: number, unit: (n: number) => string) => `${formatNumber(n)} ${unit(n)}`;
 
-/** Textos de cada tipo de evento del directo, en español. */
+/** Texts of each type of event of the stream, in Spanish. */
 export const streamEvents: Record<StreamEventType, StreamEventText> = {
 	follow: { name: "Nuevo seguidor", detail: () => "Ya no hay vuelta atrás." },
 	sub: {

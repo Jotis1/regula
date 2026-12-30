@@ -36,7 +36,7 @@ describe("HeaderNav (escritorio)", () => {
 	it("es la cabecera de la página (banner) con la marca, la navegación y la cuenta", () => {
 		render(<HeaderNav brand={brand} items={ITEMS} actions={actions} account={account} />);
 		const header = screen.getByRole("banner");
-		// La marca va en la versión de escritorio y en la de móvil: las dos están en el HTML
+		// The brand goes in the desktop version and in the mobile one: both are in the HTML
 		expect(within(header).getAllByText("Yoruverse")).toHaveLength(2);
 		const nav = within(header).getByRole("navigation", { name: "Principal" });
 		expect(
@@ -77,7 +77,7 @@ describe("HeaderNav (escritorio)", () => {
 				.map((a) => a.textContent),
 		).toEqual(["Resumen", "Avisos2", "Analítica"]);
 		expect(within(sub).getAllByRole("link")[0]?.getAttribute("aria-current")).toBe("page");
-		// El buscador de la segunda fila (el del menú móvil solo existe con el panel abierto)
+		// The search box of the second row (the one of the mobile menu only exists with the panel open)
 		expect(screen.getAllByLabelText("Buscar en el panel")).toHaveLength(1);
 		expect(sub.parentElement?.contains(screen.getByLabelText("Buscar en el panel"))).toBe(true);
 	});

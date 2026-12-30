@@ -52,7 +52,7 @@ export interface RadarChartProps {
 	className?: string;
 }
 
-// El lienzo del Figma (`_Radar chart`): 392 × 372, centro a 7 px por debajo de la mitad y 152 de radio. In a narrower
+// The canvas of the Figma (`_Radar chart`): 392 × 372, centre 7 px below the middle and a radius of 152. In a narrower
 // place it keeps its proportion
 const W = 392;
 const H = 372;
@@ -113,8 +113,8 @@ function layout(axes: string[], width: number, height: number) {
 }
 
 /**
- * Gráfica de radar (Figma `Radar chart`, `1084:7362`): una serie por polígono sobre ejes que salen del centro. Cada eje se
- * recorre para comparar las series, y lleva sus valores en una tabla para lectores.
+ * Radar chart (Figma `Radar chart`, `1084:7362`): one series per polygon over axes that come out of the centre. You
+ * move through the axes to compare the series, and it has their values in a table for screen readers.
  */
 export function RadarChart({
 	axes,
@@ -150,7 +150,7 @@ export function RadarChart({
 	const write = (v: number | null) => (v === null ? m.chart.noData : fmt(v));
 
 	const round = ticks(0, Math.max(0, ...visible.flatMap((si) => axes.map((_, i) => at(si, i) ?? 0))));
-	// Un `max` de cero, como el de unos datos vacíos, no da escala
+	// A `max` of zero, like that of empty data, gives no scale
 	const limit = max && max > 0 ? max : undefined;
 	const goal = limit ?? round[round.length - 1] ?? 1;
 	const count = levels ?? (limit === undefined ? round.length - 1 : 5);
@@ -226,7 +226,7 @@ export function RadarChart({
 				{axisNames.map(({ lines, x: lx, y: ly, anchor }, i) => {
 					const [x, y] = point(i, radius);
 					return (
-						// biome-ignore lint/suspicious/noArrayIndexKey: los ejes pueden repetir nombre; el orden es fijo
+						// biome-ignore lint/suspicious/noArrayIndexKey: axes can repeat their name; the order is fixed
 						<g key={i}>
 							{isEmpty ? null : (
 								<line
@@ -258,7 +258,7 @@ export function RadarChart({
 					);
 				})}
 				{series.map((_, si) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: el orden de las series es fijo
+					// biome-ignore lint/suspicious/noArrayIndexKey: the order of the series is fixed
 					<g key={si} opacity={tween.shown[si] ?? 1}>
 						<polygon
 							data-series={si}
@@ -293,7 +293,7 @@ export function RadarChart({
 								/>
 							);
 						})}
-				{/* La escala, lo último: ningún polígono la tapa */}
+				{/* The scale, last: no polygon covers it */}
 				{marks.map((v) =>
 					!isEmpty && v <= top * 1.001 ? (
 						<text
@@ -354,7 +354,7 @@ export function RadarChart({
 					ref={plotRef}
 					role="application"
 					aria-label={name}
-					// biome-ignore lint/a11y/noNoninteractiveTabindex: es un control: se recorre con las flechas
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: it is a control: you move through it with the arrow keys
 					tabIndex={0}
 					className={cx(box, "rounded-md outline-none focus-visible:shadow-focus-ring")}
 					onPointerDown={onPointer}

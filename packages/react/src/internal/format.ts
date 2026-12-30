@@ -1,8 +1,8 @@
-// Formatos de la guía: castellano de España, `1.284,50 €`, `29 oct 2026`.
+// Formats of the guide: Spanish from Spain, `1.284,50 €`, `29 oct 2026`.
 
 const LOCALE = "es-ES";
 
-// En es-ES, Intl no agrupa los números de cuatro cifras (1284,50); la guía pide 1.284,50.
+// In es-ES, Intl does not group four-digit numbers (1284,50); the guide asks for 1.284,50.
 const number = (options: Intl.NumberFormatOptions, locale = LOCALE) =>
 	new Intl.NumberFormat(locale, { useGrouping: "always", ...options } as Intl.NumberFormatOptions);
 
@@ -11,7 +11,7 @@ export function formatCurrency(value: number, currency = "EUR"): string {
 	return number({ style: "currency", currency }).format(value);
 }
 
-/** `1284.5` → `1.284,5`; con `decimals` fija los decimales. */
+/** `1284.5` → `1.284,5`; with `decimals` it fixes the decimals. */
 export function formatNumber(value: number, decimals?: number): string {
 	return number(
 		decimals === undefined ? {} : { minimumFractionDigits: decimals, maximumFractionDigits: decimals },
@@ -28,7 +28,7 @@ export function formatDate(date: Date, locale = LOCALE): string {
 	return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(date);
 }
 
-/** Nombre del mes con mayúscula inicial: `Octubre 2026`. */
+/** Name of the month with a capital initial: `Octubre 2026`. */
 export function formatMonth(date: Date, locale = LOCALE): string {
 	const s = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" })
 		.format(date)

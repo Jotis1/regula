@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Los números de un dibujo, por grupos: la escala, lo visible que está cada serie, los datos... */
+/** The numbers of a drawing, by groups: the scale, how visible each series is, the data... */
 export type TweenValues = Record<string, number[]>;
 
 const DURATION = 260;
@@ -24,15 +24,16 @@ const mix = (from: TweenValues, to: TweenValues, t: number): TweenValues =>
 	);
 
 /**
- * Lleva los números de lo que se ve a `target` en 260 ms, frenando al final (STA-003). Un `target` nuevo parte de lo que
- * se ve en ese momento. No anima al cargar, salvo desde `initial`, ni con movimiento reducido, ni cuando cambia la cantidad de datos.
+ * Takes the numbers of what is seen to `target` in 260 ms, slowing down at the end (STA-003). A new `target` starts
+ * from what is seen at that moment. It does not animate on load, except from `initial`, nor with reduced motion, nor
+ * when the amount of data changes.
  */
 export function useTween<T extends TweenValues>(target: T, initial?: T): T {
 	const [shown, setShown] = useState<TweenValues>(target);
 	const current = useRef<TweenValues>(initial ?? target);
 	const key = JSON.stringify(target);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: `target` es un objeto nuevo en cada pintado; `key` dice si ha cambiado
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `target` is a new object on every render; `key` says if it changed
 	useEffect(() => {
 		const from = current.current;
 		const set = (values: TweenValues) => {

@@ -1,7 +1,7 @@
-// Logos de mentira para los tests: `@jotis-me/assets` depende de este paquete, así que no se puede importar desde aquí.
-// Pintan un SVG con 20×20 y una marca (`data-logo`) para reconocerlo.
+// Fake logos for the tests: `@jotis-me/assets` depends on this package, so it cannot be imported from here.
+// They paint a 20×20 SVG with a mark (`data-logo`) to recognise it.
 function stub(name: string) {
-	// biome-ignore lint/correctness/noComponentHookFactories: fábrica de logos de prueba, se llama una vez por logo al cargar el módulo
+	// biome-ignore lint/correctness/noComponentHookFactories: factory of test logos, called once per logo when the module loads
 	return function Logo({ size = 20 }: { size?: number }) {
 		return (
 			<svg data-logo={name} width={size} height={size} viewBox="0 0 20 20" aria-hidden="true">

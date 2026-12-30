@@ -19,7 +19,7 @@ export interface FileAttachmentProps {
 	className?: string;
 }
 
-/** Un archivo: su icono, su nombre y un dato, como el peso. Con `href`, es un enlace. */
+/** A file: its icon, its name and a detail, such as its size. With `href`, it is a link. */
 export function FileAttachment({ name, detail, icon, href, className }: FileAttachmentProps) {
 	const content = (
 		<>

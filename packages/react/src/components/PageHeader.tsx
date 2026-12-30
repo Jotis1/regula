@@ -53,7 +53,7 @@ export interface PageHeaderProps {
 /** Each crumb has 8px at its sides for its background: without them, the first one starts where the title. */
 const CRUMBS = "-ml-2";
 
-/** Cabecera de página de app: migas, título, descripción, acciones y línea inferior. */
+/** Header of an app page: breadcrumbs, title, description, actions and bottom line. */
 export function PageHeader({
 	title,
 	description,
@@ -133,7 +133,7 @@ export function PageHeader({
 					</div>
 				) : (
 					<>
-						{/* Sin banda, las migas van encima de la fila del avatar; con banda, a su derecha, como el Figma */}
+						{/* Without a banner, the breadcrumbs go above the avatar row; with a banner, on its right, like the Figma */}
 						{hasBanner ? null : crumbs}
 						{hasBanner ? null : backLink}
 						<div

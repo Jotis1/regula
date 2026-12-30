@@ -73,9 +73,7 @@ function HelpButton({ onPointerDown, onClick, ...rest }: ComponentProps<"button"
 	);
 }
 
-/**
- * Icono de ayuda de 16px que abre un tooltip al pasar el ratón, al enfocarlo o al tocarlo, junto a una etiqueta o un campo.
- */
+/** Help icon of 16px that opens a tooltip on hover, on focus or on touch, next to a label or a field. */
 export function HelpIcon({ title, text, placement, arrow, label, open, className }: HelpIconProps) {
 	const m = useMessages();
 	const name = label ?? (typeof title === "string" ? m.help(title) : m.help(""));

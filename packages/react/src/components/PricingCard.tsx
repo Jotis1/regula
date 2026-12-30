@@ -70,7 +70,7 @@ export interface PricingCardProps {
 	className?: string;
 }
 
-// Estilo de los checks por tipo, como el Figma
+// Style of the checks by type, like the Figma
 const CHECKS: Record<PricingCardVariant, { type: CheckIconVariant; color: CheckIconColor }> = {
 	icon: { type: "default", color: "brand" },
 	"call-out": { type: "default", color: "success" },
@@ -85,8 +85,9 @@ const CHECKS: Record<PricingCardVariant, { type: CheckIconVariant; color: CheckI
 };
 
 /**
- * Tarjeta de un plan de precios (Figma `_Pricing tier card`, `1346:182709`): el plan, la cifra, lo que incluye y los
- * botones, en diez tipos. Se encoge con su contenedor; en `dual-check-items`, la lista va en dos columnas desde 480 px.
+ * Card of a pricing plan (Figma `_Pricing tier card`, `1346:182709`): the plan, the figure, what it includes and the
+ * buttons, in ten types. It shrinks with its container; in `dual-check-items`, the list goes in two columns from 480
+ * px.
  */
 export function PricingCard({
 	variant = "icon",
@@ -145,7 +146,7 @@ export function PricingCard({
 				)}
 			>
 				{features.map((f, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; los elementos pueden ser nodos
+					// biome-ignore lint/suspicious/noArrayIndexKey: fixed list; the items can be nodes
 					<CheckItem key={i} variant={checks.type} color={checks.color} size="md">
 						{f}
 					</CheckItem>

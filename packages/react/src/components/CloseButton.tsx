@@ -19,7 +19,7 @@ const sizes = {
 	lg: { box: "size-11", icon: 24 },
 } as const;
 
-/** Botón cuadrado con la X, para cerrar modales, alertas y notificaciones. */
+/** Square button with the X, to close modals, alerts and notifications. */
 export function CloseButton({
 	label = es.close,
 	size = "sm",

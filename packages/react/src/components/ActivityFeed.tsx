@@ -113,7 +113,7 @@ function Supporting({ item }: { item: ActivitySupporting }) {
 	);
 }
 
-/** Lista cronológica de lo que ha pasado: quién hizo qué y cuándo. */
+/** Chronological list of what has happened: who did what and when. */
 export function ActivityFeed({
 	items,
 	divider = "line",
@@ -137,7 +137,7 @@ export function ActivityFeed({
 			)}
 		>
 			{items.map((it, i) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: lista cronológica fija; los autores se repiten
+				// biome-ignore lint/suspicious/noArrayIndexKey: fixed chronological list; the authors repeat
 				<li key={i} className="flex gap-3">
 					<div className="flex flex-col items-center gap-1">
 						<Avatar

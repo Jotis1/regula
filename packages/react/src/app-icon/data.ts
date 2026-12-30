@@ -1,4 +1,4 @@
-// Fuente: salió una vez de la guía `9fe2` (bundle.js) con el antiguo scripts/extract.ts. Se edita a mano.
+// Source: it came out once of the guide `9fe2` (bundle.js) with the old scripts/extract.ts. It is edited by hand.
 /** Raw app-icon data: glyph geometry, the suite's apps and the hue palettes. Read it through `./index.js`. */
 export const appicon = {
 	geo: {

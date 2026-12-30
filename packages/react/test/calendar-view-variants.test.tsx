@@ -11,7 +11,7 @@ const BEFORE: { full: string; bare: string } = JSON.parse(
 	readFileSync(join(import.meta.dirname, "fixtures/calendar-view-before.json"), "utf8"),
 );
 
-// Viernes 8 de enero de 2027, 14:20: la semana va del lunes 4 al domingo 10
+// Friday 8 January 2027, 14:20: the week goes from Monday 4 to Sunday 10
 const TODAY = new Date(2027, 0, 8, 14, 20);
 const at = (day: number, h: number, m = 0) => new Date(2027, 0, day, h, m);
 
@@ -23,7 +23,7 @@ const events: CalendarEvent[] = [
 ];
 
 const column = (name: RegExp) => screen.getByRole("list", { name });
-// El bloque posicionado es el <li>; su nombre está en él o, con onSelectEvent, en el botón que lleva dentro
+// The positioned block is the <li>; its name is on it or, with onSelectEvent, on the button it has inside
 const block = (scope: ReturnType<typeof within>, name: string | RegExp) =>
 	scope.getByLabelText(name).closest("li") as HTMLElement;
 const px = (el: HTMLElement, prop: "top" | "height" | "left" | "width") => el.style[prop];
@@ -63,17 +63,17 @@ describe("CalendarView: vista de semana", () => {
 		render(<CalendarView today={TODAY} view="week" events={events} />);
 		const friday = column(/8 de enero/);
 		const evt = block(within(friday), "Olivia x Riley, 10:00-11:30");
-		// 96 px por hora: arranca a las 10:00 (960) y mide 144 menos 4 de separación
+		// 96 px per hour: it starts at 10:00 (960) and measures 144 minus 4 of separation
 		expect(px(evt, "top")).toBe("962px");
 		expect(px(evt, "height")).toBe("140px");
-		// Y no está en ninguna otra columna
+		// And it is not in any other column
 		expect(within(column(/4 de enero/)).queryByLabelText(/Olivia/)).toBeNull();
 	});
 
 	it("la línea de la hora actual cruza el día de hoy a las 14:20", () => {
 		render(<CalendarView today={TODAY} view="week" events={events} />);
 		const line = screen.getByRole("separator", { name: "Hora actual: 14:20" });
-		// 14 h 20 min = 860 min → 1.376 px
+		// 14 h 20 min = 860 min → 1,376 px
 		expect(px(line, "top")).toBe("1376px");
 		expect(line.textContent).toContain("14:20");
 	});
@@ -95,7 +95,7 @@ describe("CalendarView: vista de semana", () => {
 		expect(px(deep, "width")).toBe("calc(50% - 4px)");
 		expect(px(deep, "left")).toBe("calc(0% + 2px)");
 		expect(px(long, "left")).toBe("calc(50% + 2px)");
-		// Uno sin pisar ocupa todo el ancho
+		// One without overlap takes the whole width
 		expect(px(block(within(column(/4 de enero/)), /Monday standup/), "width")).toBe("calc(100% - 4px)");
 	});
 
@@ -185,10 +185,10 @@ describe("CalendarView: vista de día y selector", () => {
 describe("CalendarView: tramo de horas", () => {
 	it("con hours solo se pintan esas horas y los eventos se colocan desde la primera", () => {
 		render(<CalendarView today={TODAY} view="week" hours={[8, 18]} events={events} />);
-		// Las 09:00 quedan a una hora del arranque: 96 + 2
+		// 09:00 is one hour from the start: 96 + 2
 		const evt = block(within(column(/4 de enero/)), "Monday standup, 09:00-09:30");
 		expect(px(evt, "top")).toBe("98px");
-		// La línea de las 14:20 queda a 6 h 20 min del arranque: 608 px
+		// The 14:20 line is 6 h 20 min from the start: 608 px
 		expect(px(screen.getByRole("separator"), "top")).toBe("608px");
 		expect(screen.queryByText("07:00")).toBeNull();
 		expect(screen.getByText("17:00")).toBeTruthy();

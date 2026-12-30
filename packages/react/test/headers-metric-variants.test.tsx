@@ -29,7 +29,7 @@ describe("MetricCard: icono y gráfica", () => {
 		const change = screen.getByText("10%").closest(".text-error-primary") as HTMLElement;
 		expect(change).toBeTruthy();
 		expect(within(change).getByText(/Baja/)).toBeTruthy();
-		// La gráfica está a la derecha de la cifra
+		// The chart is to the right of the figure
 		const row = svg.parentElement as HTMLElement;
 		expect(row.lastElementChild).toBe(svg);
 	});
@@ -170,7 +170,7 @@ describe("SectionHeader: pestañas, búsqueda y grupo de botones", () => {
 		);
 		const tabs = screen.getAllByRole("tab");
 		expect(tabs).toHaveLength(3);
-		// Bajo el título: el h2 va antes que la lista de pestañas en el documento
+		// Under the title: the h2 goes before the list of tabs in the document
 		const h2 = screen.getByRole("heading", { level: 2 });
 		expect(
 			h2.compareDocumentPosition(tabs[0] as HTMLElement) & Node.DOCUMENT_POSITION_FOLLOWING,

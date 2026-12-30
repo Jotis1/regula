@@ -50,24 +50,26 @@ type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "classN
 
 export type SocialButtonProps = SocialButtonBase & (AsButton | AsLink);
 
-// Fondos de marca del Figma (`Theme=Brand`), con su hover. Google va como `color`: su marca es el logo sobre blanco.
+// Brand backgrounds from the Figma (`Theme=Brand`), with their hover. Google goes as `color`: its brand is the logo on
+// white.
 const BLACK =
-	// color-fijo: negro de Apple, X y Figma (Figma `Social button`, `base/black`), también en oscuro, donde lleva un borde para no perderse en el fondo, y su hover más claro
+	// color-fijo: black of Apple, X and Figma (Figma `Social button`, `base/black`), also in dark, where it has a border so that it does not get lost in the background, and its lighter hover
 	"bg-[#000000] dark:inset-ring dark:inset-ring-(color:--border-primary) not-disabled:not-aria-disabled:hover:bg-[#262626]";
 const BRAND: Record<SocialProvider, string | undefined> = {
 	google: undefined,
-	// color-fijo: azul de Facebook y su hover (Figma `Social button`), el mismo en los dos temas
+	// color-fijo: Facebook blue and its hover (Figma `Social button`), the same in both themes
 	facebook: "bg-[#1877F2] not-disabled:not-aria-disabled:hover:bg-[#0C63D4]",
 	apple: BLACK,
 	x: BLACK,
 	figma: BLACK,
-	// color-fijo: rosa de Dribbble y su hover (Figma `Social button`), el mismo en los dos temas
+	// color-fijo: Dribbble pink and its hover (Figma `Social button`), the same in both themes
 	dribbble: "bg-[#EA4C89] not-disabled:not-aria-disabled:hover:bg-[#E62872]",
 };
 
 /**
- * Botón de entrar con una red (Figma `Social button`, `1256:130788`): Google, Facebook, Apple, X, Figma y Dribbble,
- * en `md` y `lg`, con texto o solo logo, en los temas marca, color y gris. Es un `Button`: con `href`, un enlace.
+ * Button to sign in with a social network (Figma `Social button`, `1256:130788`): Google, Facebook, Apple, X, Figma and
+ * Dribbble, in `md` and `lg`, with text or only the logo, in the brand, color and gray themes. It is a `Button`: with
+ * `href`, a link.
  */
 export function SocialButton({
 	provider,
@@ -98,7 +100,7 @@ export function SocialButton({
 		size === "md" ? "gap-1.5 [&>svg]:size-4" : "gap-2",
 		iconOnly && "p-3",
 		brand,
-		// El logo pone su color: el gris de los iconos del secundario no lo pisa
+		// The logo sets its own color: the gray of the secondary button's icons does not override it
 		!brand && "[&_svg]:text-current",
 		className,
 	);

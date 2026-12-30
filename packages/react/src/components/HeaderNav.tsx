@@ -352,7 +352,7 @@ function NavLinks({
 		>
 			<ul className={cx("m-0 flex w-max list-none items-center whitespace-nowrap p-0", gap)}>
 				{items.map((item, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
+					// biome-ignore lint/suspicious/noArrayIndexKey: fixed list; labels can be nodes
 					<li key={i} className={preview && place.menu === "dropdown" ? "relative" : undefined}>
 						{item.panel ? (
 							<PanelItem item={item} panel={item.panel} linkClass={linkClass} {...place} />
@@ -433,10 +433,10 @@ function rowOf(item: HeaderNavItem, goTo: (name: string) => string, level = 1): 
 }
 
 /**
- * La barra de arriba de una app o de una web pública: la marca, las secciones, las acciones y la cuenta, en cinco tipos.
- * Escritorio y móvil van en el HTML y la CSS elige por el ancho de la propia cabecera (1024px, una consulta de contenedor, que
- * a pantalla completa es el `lg` de la página); por debajo hay una barra con un botón que abre el menú, el mismo que el de
- * `SidebarNav`.
+ * The top bar of an app or of a public site: the brand, the sections, the actions and the account, in five types.
+ * Desktop and mobile are both in the HTML and the CSS chooses by the width of the header itself (1024px, a container
+ * query, which at full screen is the `lg` of the page); below that there is a bar with a button that opens the menu,
+ * the same one as that of `SidebarNav`.
  */
 export function HeaderNav({
 	variant = "simple",
@@ -489,7 +489,7 @@ export function HeaderNav({
 
 	const bar = (
 		<>
-			{/* Escritorio */}
+			{/* Desktop */}
 			<div className="@max-5xl:hidden">
 				<div className={cx(variant !== "tabs" && second && BORDER)}>
 					<div
@@ -540,7 +540,7 @@ export function HeaderNav({
 				) : null}
 			</div>
 
-			{/* Móvil */}
+			{/* Mobile */}
 			<MobileMenu
 				brand={brand}
 				label={l.nav}

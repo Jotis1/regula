@@ -27,13 +27,13 @@ export interface LinkCardProps {
 
 const CARD =
 	"group relative flex flex-col overflow-hidden rounded-xl border border-secondary text-primary transition-shadow duration-100 has-[a:hover]:border-primary has-[a:hover]:shadow-sm has-[a:focus-visible]:shadow-focus-ring";
-// El enlace estira su ::after sobre toda la card: así pulsar en cualquier punto, también sobre la muestra, lo abre
+// The link stretches its ::after over the whole card: this way pressing anywhere, also over the sample, opens it
 const LINK =
 	"flex flex-1 flex-col gap-0.5 p-4 text-primary no-underline outline-none after:absolute after:inset-0 after:content-['']";
 
 /**
- * Card cuyo enlace cubre toda su superficie. La muestra de arriba no es interactiva y queda fuera del enlace (HTML
- * válido, sin nada interactivo dentro de un enlace); el foco y el ratón marcan la card entera.
+ * Card whose link covers its whole surface. The sample at the top is not interactive and stays out of the link (valid
+ * HTML, with nothing interactive inside a link); the focus and the mouse mark the whole card.
  */
 export function LinkCard({
 	href,

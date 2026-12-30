@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Button, ScaledPreview } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-/** Caja exterior y capa interior de un ScaledPreview ya pintado. */
+/** Outer box and inner layer of a ScaledPreview already rendered. */
 function parts(container: HTMLElement) {
 	const outer = container.firstElementChild as HTMLElement;
 	return { outer, inner: outer.firstElementChild as HTMLElement };
@@ -41,7 +41,7 @@ describe("ScaledPreview", () => {
 	});
 
 	it("con contentHeight cuida también el alto: gana la escala menor", () => {
-		// Ancho: 360 / 1920 = 0,1875. Alto: 100 / 1080 = 0,0926, que es menor
+		// Width: 360 / 1920 = 0.1875. Height: 100 / 1080 = 0.0926, which is smaller
 		const { container } = render(
 			<ScaledPreview width={1920} contentHeight={1080} box={[360, 100]}>
 				x
@@ -51,7 +51,7 @@ describe("ScaledPreview", () => {
 			100 / 1080,
 			4,
 		);
-		// Y si el alto sobra, manda el ancho
+		// And if there is height to spare, the width decides
 		const { container: wide } = render(
 			<ScaledPreview width={1920} contentHeight={1080} box={[360, 400]}>
 				x

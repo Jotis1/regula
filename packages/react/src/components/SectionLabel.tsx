@@ -33,8 +33,8 @@ export interface SectionLabelProps {
 }
 
 /**
- * Título de una sección de ajustes, con su texto de apoyo, y si hace falta la marca de obligatorio, un icono de ayuda
- * y acciones debajo. Va en la columna de la izquierda, junto a los campos de la sección.
+ * Title of a settings section, with its supporting text, and if needed the required mark, a help icon and actions
+ * below. It goes in the left column, next to the fields of the section.
  */
 export function SectionLabel({
 	title,

@@ -52,7 +52,7 @@ describe("Table: ordenar", () => {
 		expect(header.getAttribute("aria-sort")).toBe("ascending");
 		expect(onSortChange).toHaveBeenLastCalledWith({ key: "name", direction: "ascending" });
 		expect(names()).toEqual(["Ana", "Bruno", "Olivia"]);
-		// Con el teclado: Enter sobre el botón de la cabecera da la vuelta
+		// With the keyboard: Enter on the button of the header reverses the order
 		within(header).getByRole("button").focus();
 		await userEvent.keyboard("{Enter}");
 		expect(header.getAttribute("aria-sort")).toBe("descending");
@@ -71,7 +71,7 @@ describe("Table: ordenar", () => {
 		expect(screen.getByRole("columnheader", { name: /Plazas/ }).getAttribute("aria-sort")).toBe(
 			"ascending",
 		);
-		// La columna sin orden no lleva aria-sort
+		// The column without sorting has no aria-sort
 		expect(screen.getByRole("columnheader", { name: /Rol/ }).hasAttribute("aria-sort")).toBe(false);
 	});
 

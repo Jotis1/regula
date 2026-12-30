@@ -34,8 +34,8 @@ const HEADER: Record<DisclosureSize, string> = {
 };
 
 /**
- * Bloque plegable con contenido libre y denso (controles, listas, propiedades): un `<details>` con su `<summary>`, que
- * se abre y se cierra sin JavaScript y se pinta en el servidor. Para una lista de preguntas con respuestas de texto,
+ * Collapsible block with free, dense content (controls, lists, properties): a `<details>` with its `<summary>`, which
+ * opens and closes without JavaScript and is painted on the server. For a list of questions with text answers,
  * `Accordion`.
  */
 export function Disclosure({

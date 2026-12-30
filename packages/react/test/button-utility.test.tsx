@@ -37,7 +37,8 @@ describe("ButtonUtility", () => {
 		await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
 	});
 
-	// El hover se prueba en el e2e de la página (apps/docs/e2e/button-utility.spec.ts): jsdom no lo dispara en React Aria
+	// The hover is tested in the e2e of the page (apps/docs/e2e/button-utility.spec.ts): jsdom does not trigger it in
+	// React Aria
 
 	it("tooltip={false} no abre tooltip pero mantiene el nombre", async () => {
 		render(<ButtonUtility icon={Copy01} label="Copiar" tooltip={false} />);

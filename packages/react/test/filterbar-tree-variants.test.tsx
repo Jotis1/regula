@@ -209,7 +209,7 @@ describe("TreeView: tamaño y avanzado", () => {
 		expect(onCheckedChange).toHaveBeenLastCalledWith(["sienna", "ammar"]);
 		expect(boxes()[1]?.checked).toBe(true);
 		expect(boxes()[2]?.checked).toBe(true);
-		// Organización queda a medias (falta Ingeniería)
+		// Organización is left partly checked (Ingeniería is missing)
 		expect(boxes()[0]?.indeterminate || boxes()[0]?.getAttribute("aria-checked") === "mixed").toBe(true);
 		await userEvent.click(boxes()[3] as HTMLElement);
 		expect(onCheckedChange).toHaveBeenLastCalledWith(["sienna"]);

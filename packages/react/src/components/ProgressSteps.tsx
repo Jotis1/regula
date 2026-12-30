@@ -90,7 +90,7 @@ type State = "complete" | "current" | "pending";
 const MARK: Record<ProgressStepsSize, string> = { sm: "size-6", md: "size-8" };
 const CHECK: Record<ProgressStepsSize, number> = { sm: 12, md: 16 };
 
-/** El marcador de un paso: decorativo, el estado lo dice el texto para lectores. */
+/** The marker of a step: decorative, the text for screen readers says the state. */
 function Marker({
 	marker,
 	size,
@@ -139,7 +139,7 @@ function Marker({
 					<span
 						className={cx("rounded-full bg-fg-quaternary", size === "sm" ? "size-1.5" : "size-2")}
 					/>
-					{/* Anillo de marca, un hueco y un disco de marca con un punto claro: el doble anillo del Figma */}
+					{/* Brand ring, a gap and a brand disc with a light dot: the double ring of the Figma */}
 					<span
 						className={cx(
 							OVER,
@@ -192,7 +192,10 @@ const FILL = {
 const OVER = `absolute inset-0 flex items-center justify-center rounded-full motion-safe:transition-[opacity,scale] motion-safe:duration-100 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)] ${MARK_TURN}`;
 const HIDDEN = "scale-80 opacity-0";
 
-/** Color del texto de un paso: el actual en marca (en oscuro la marca es el gris de los hechos: va más claro); los pendientes, atenuados salvo con el marcador `check`. */
+/**
+ * Colour of the text of a step: the current one in brand (in dark, brand is the gray of the completed ones: it goes
+ * lighter); the pending ones, dimmed except with the `check` marker.
+ */
 const titleColor = (state: State, marker: ProgressStepsMarker) =>
 	state === "current"
 		? "text-brand-secondary dark:text-primary"
@@ -214,11 +217,11 @@ const ROW_WIDTH = "@max-[96px]/step:w-[calc(var(--n)*(100cqi+var(--gap))-var(--g
 const NARROW_CENTER = `${ROW_WIDTH} @max-[96px]/step:relative @max-[96px]/step:left-[calc(((var(--n)-1)/2-var(--i))*(100cqi+var(--gap)))]`;
 const NARROW_START = `${ROW_WIDTH} @max-[96px]/step:ms-[calc(var(--i)*-1*(100cqi+var(--gap)))]`;
 
-/** Botón de un paso navegable: sin borde ni fondo, con el anillo de foco del sistema. */
+/** Button of a step you can go to: no border or background, with the focus ring of the system. */
 const STEP_BUTTON =
 	"cursor-pointer border-0 bg-transparent p-0 text-left outline-none focus-visible:shadow-focus-ring";
 
-/** Pasos de un proceso con su estado: completo, actual o pendiente, en cinco tipos y dos orientaciones. */
+/** Steps of a process with their state: complete, current or pending, in five types and two orientations. */
 export function ProgressSteps({
 	steps,
 	current,
@@ -243,18 +246,18 @@ export function ProgressSteps({
 	const at = Math.max(0, Math.min(total, current));
 	const stateOf = (i: number): State => (i < at ? "complete" : i === at ? "current" : "pending");
 	const minimal = variant === "minimal" || variant === "minimal-connected";
-	// `icons-text` siempre va en columna; en los mínimos, la orientación no cambia nada
+	// `icons-text` always goes in a column; in the minimal ones, the orientation changes nothing
 	const vertical = variant === "icons-text" || (!minimal && orientation === "vertical");
 	const kind = minimal && marker === "featured" ? "check" : marker;
 	const sm = size === "sm";
 	const markPx = sm ? 24 : 32;
 	const stepOf = l.stepOf(Math.min(at + 1, total), total);
 	const interactive = onChange != null;
-	// Con `children` en horizontal, el contenido va en un bloque bajo la lista y `className` pasa a envolver ambos
+	// With `children` in horizontal, the content goes in a block under the list and `className` goes on to wrap both
 	const below = children != null && !vertical;
 	const listClass = below ? undefined : className;
 
-	// El estado de cada paso, en texto solo para lectores, antes del título
+	// The state of each step, in text only for screen readers, before the title
 	const state = (s: State) => <span className="sr-only">{`${l[s]}: `}</span>;
 	const narrow = (s: State) =>
 		vertical || minimal
@@ -276,7 +279,8 @@ export function ProgressSteps({
 				{step.description}
 			</span>
 		) : null;
-	// Con `onChange`, solo el título: la descripción va fuera del botón (`hit`), para que su texto visible sea su nombre
+	// With `onChange`, only the title: the description goes outside the button (`hit`), so that its visible text is its
+	// name
 	const text = (step: ProgressStep, s: State, i: number, align = "") => (
 		<span className={cx("flex min-w-0 flex-col", align, sizes, narrow(s))}>
 			<span
@@ -289,9 +293,9 @@ export function ProgressSteps({
 			{interactive ? null : desc(step, s, i)}
 		</span>
 	);
-	// Con `onChange`, el marcador y el título de un paso son un botón cuyo nombre es el título, y la descripción va
-	// debajo, fuera del botón, como su descripción accesible (WCAG 2.5.3); sin él, van sueltos. `wrap` agrupa el botón
-	// y la descripción; `descStyle`, en vertical, la sangra hasta la columna del título.
+	// With `onChange`, the marker and the title of a step are a button whose name is the title, and the description goes
+	// below, outside the button, as its accessible description (WCAG 2.5.3); without it, they go loose. `wrap` groups the
+	// button and the description; `descStyle`, in vertical, indents it to the column of the title.
 	const hit = (
 		i: number,
 		step: ProgressStep,
@@ -317,14 +321,15 @@ export function ProgressSteps({
 		) : (
 			kids
 		);
-	// En vertical, cada paso lleva su región: solo la del actual tiene contenido, y así se anuncia al cambiar
+	// In vertical, each step has its region: only that of the current one has content, and this way it is announced on
+	// change
 	const live = (i: number, style?: CSSProperties) =>
 		children != null && vertical ? (
 			<div aria-live="polite" className={style ? "mt-3" : "mt-2"} style={style}>
 				{i === at ? children(at) : null}
 			</div>
 		) : null;
-	// Línea que sale de un paso hacia el siguiente: de marca si el paso está completo, y punteada con números
+	// Line that goes from one step to the next: brand if the step is complete, and dotted with numbers
 	const line = (i: number, axis: "x" | "y") =>
 		cx(
 			kind === "number"
@@ -357,7 +362,7 @@ export function ProgressSteps({
 					const s = stateOf(i);
 					return (
 						<li
-							// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
+							// biome-ignore lint/suspicious/noArrayIndexKey: steps are identified by their position
 							key={i}
 							aria-current={s === "current" ? "step" : undefined}
 							style={{ "--i": i } as CSSProperties}
@@ -412,7 +417,7 @@ export function ProgressSteps({
 						const mark = <Marker marker={kind} size={size} state={s} index={i} />;
 						return (
 							<li
-								// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
+								// biome-ignore lint/suspicious/noArrayIndexKey: steps are identified by their position
 								key={i}
 								aria-current={s === "current" ? "step" : undefined}
 								style={{ "--i": i } as CSSProperties}
@@ -452,7 +457,7 @@ export function ProgressSteps({
 			</div>
 		);
 	else {
-		// icons-centered e icons-text
+		// icons-centered and icons-text
 		const gap = sm ? "gap-3" : "gap-4";
 		list = (
 			<SweepList
@@ -471,10 +476,10 @@ export function ProgressSteps({
 					const mark = <Marker marker={kind} size={size} state={s} index={i} icon={step.icon} />;
 					const markHeight = kind === "featured" && step.icon ? (sm ? 40 : 48) : markPx;
 					if (vertical && interactive)
-						// La línea sale del botón: va suelta en el `<li>` y llega hasta el siguiente paso
+						// The line goes out of the button: it is loose in the `<li>` and reaches the next step
 						return (
 							<li
-								// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
+								// biome-ignore lint/suspicious/noArrayIndexKey: steps are identified by their position
 								key={i}
 								aria-current={s === "current" ? "step" : undefined}
 								style={
@@ -523,7 +528,7 @@ export function ProgressSteps({
 					if (vertical)
 						return (
 							<li
-								// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
+								// biome-ignore lint/suspicious/noArrayIndexKey: steps are identified by their position
 								key={i}
 								aria-current={s === "current" ? "step" : undefined}
 								style={{ "--i": i } as CSSProperties}
@@ -546,7 +551,7 @@ export function ProgressSteps({
 						);
 					return (
 						<li
-							// biome-ignore lint/suspicious/noArrayIndexKey: los pasos se identifican por su posición
+							// biome-ignore lint/suspicious/noArrayIndexKey: steps are identified by their position
 							key={i}
 							aria-current={s === "current" ? "step" : undefined}
 							style={{ "--i": i } as CSSProperties}

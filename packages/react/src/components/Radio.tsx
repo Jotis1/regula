@@ -24,7 +24,7 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 	ref?: Ref<HTMLInputElement>;
 }
 
-/** Botón de opción suelto, con `<input type="radio">` nativo. En grupo, usa `RadioGroup`. */
+/** Single option button, with a native `<input type="radio">`. In a group, use `RadioGroup`. */
 export function Radio({ label, hint, size = "sm", id: givenId, className, ...rest }: RadioProps) {
 	const autoId = useId();
 	const id = givenId ?? autoId;

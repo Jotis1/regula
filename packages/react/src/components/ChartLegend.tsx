@@ -20,7 +20,7 @@ export interface ChartLegendProps {
 	className?: string;
 }
 
-/** Leyenda de series con un punto de color y el nombre. Con `onToggle`, también las muestra y las oculta. */
+/** Legend of series with a colour dot and the name. With `onToggle`, it also shows and hides them. */
 export function ChartLegend({
 	series,
 	vertical,
@@ -57,7 +57,7 @@ export function ChartLegend({
 					</>
 				);
 				return (
-					// biome-ignore lint/suspicious/noArrayIndexKey: el orden de las series es fijo y los nombres pueden faltar
+					// biome-ignore lint/suspicious/noArrayIndexKey: the order of the series is fixed and names can be missing
 					<li key={i} className="relative inline-flex items-center gap-2 text-sm text-tertiary">
 						{onToggle ? (
 							<button
@@ -69,7 +69,7 @@ export function ChartLegend({
 								onFocus={(e) => e.currentTarget.matches(":focus-visible") && onHighlight?.(i)}
 								onBlur={() => onHighlight?.(null)}
 								className={cx(
-									// La zona pulsable es la fila entera, no solo el texto
+									// The area to press is the whole row, not only the text
 									"inline-flex cursor-pointer items-center gap-2 rounded-sm text-left outline-none after:absolute after:inset-0 after:rounded-md hover:text-primary focus-visible:after:shadow-focus-ring",
 									off && "line-through",
 								)}

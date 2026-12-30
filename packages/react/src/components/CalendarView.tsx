@@ -144,11 +144,11 @@ export interface CalendarViewProps {
 
 // Below this there is no room for seven columns and the detail: the 896px of `@4xl`
 const WIDE = 896;
-const HOUR = 96; // px por hora, como el Figma
+const HOUR = 96; // px per hour, as in the Figma
 const day0 = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const same = (a: Date, b: Date) => a.getTime() === b.getTime();
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-// La semana empieza en lunes
+// The week starts on Monday
 const weekStart = (d: Date) => addDays(d, -((d.getDay() + 6) % 7));
 const minutesOf = (d: Date) => d.getHours() * 60 + d.getMinutes();
 const clock = (min: number) =>
@@ -168,7 +168,7 @@ const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const weekdayShort = (d: Date, locale: string) =>
 	capital(new Intl.DateTimeFormat(locale, { weekday: "short" }).format(d).replace(".", ""));
 
-/** Número de semana ISO. */
+/** ISO week number. */
 function isoWeek(d: Date): number {
 	const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
 	t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
@@ -192,8 +192,9 @@ interface Placed {
 }
 
 /**
- * Eventos de un día con su hueco: los que se pisan se reparten el ancho de la columna. El que pasa de medianoche sigue al
- * día siguiente. The ones that are whole out of `first` and `last` do not count: a button there would take the focus.
+ * Events of a day with their slot: the ones that overlap share the width of the column. One that goes past midnight
+ * continues on the next day. The ones that are whole out of `first` and `last` do not count: a button there would take
+ * the focus.
  */
 function layoutDay(events: CalendarEvent[], day: Date, first: number, last: number): Placed[] {
 	const items = events
@@ -318,7 +319,7 @@ function Dots({ events }: { events: CalendarEvent[] }) {
 	return (
 		<span className="flex h-1.5 gap-0.75 @xl:hidden">
 			{events.slice(0, 3).map((e, k) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: son puntos, sin nombre propio
+				// biome-ignore lint/suspicious/noArrayIndexKey: they are dots, with no name of their own
 				<span key={k} className={cx("size-1.5 rounded-full", COLOR[e.color ?? "gray"].dot)} />
 			))}
 		</span>
@@ -368,7 +369,7 @@ function DayList({
 					</>
 				);
 				return (
-					// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
+					// biome-ignore lint/suspicious/noArrayIndexKey: several events can share a title
 					<li key={k} className="text-sm">
 						{onSelect ? (
 							<button
@@ -578,7 +579,7 @@ function TimeGrid({
 	return (
 		<section
 			ref={scroller}
-			// biome-ignore lint/a11y/noNoninteractiveTabindex: zona que se desplaza; con el teclado tiene que poder enfocarse para moverla
+			// biome-ignore lint/a11y/noNoninteractiveTabindex: it scrolls; the keyboard has to be able to focus it to move it
 			tabIndex={0}
 			aria-label={t.schedule}
 			className="max-h-[640px] overflow-y-auto focus-visible:shadow-focus-ring focus-visible:outline-none"
@@ -588,7 +589,7 @@ function TimeGrid({
 				<div className="relative w-12 flex-none bg-secondary @xl:w-16" aria-hidden="true">
 					{Array.from({ length: Math.max(0, to - from - 1) }, (_, i) => (
 						<span
-							// biome-ignore lint/suspicious/noArrayIndexKey: las horas son posiciones fijas
+							// biome-ignore lint/suspicious/noArrayIndexKey: the hours are fixed positions
 							key={i}
 							style={{ top: (i + 1) * HOUR }}
 							className={cx(
@@ -616,7 +617,7 @@ function TimeGrid({
 							>
 								{placed.map((p, k) => (
 									<EventBlock
-										// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
+										// biome-ignore lint/suspicious/noArrayIndexKey: several events can share a title
 										key={k}
 										placed={p}
 										origin={origin}
@@ -629,7 +630,7 @@ function TimeGrid({
 					})}
 				</div>
 				{nowShown ? (
-					// biome-ignore lint/a11y/useSemanticElements: la línea lleva dentro la hora y el punto, un <hr> no puede
+					// biome-ignore lint/a11y/useSemanticElements: the line holds the time and the dot, an <hr> cannot
 					<div
 						role="separator"
 						aria-orientation="horizontal"
@@ -667,7 +668,7 @@ function useNow(given?: Date): Date | undefined {
 	return given ?? now;
 }
 
-/** Calendario con vistas de mes, semana y día, cabecera con la fecha de hoy y navegación. */
+/** Calendar with month, week and day views, a header with today's date and navigation. */
 export function CalendarView({
 	events = [],
 	today: todayProp,
@@ -748,7 +749,7 @@ export function CalendarView({
 		else byDay.set(key, [e]);
 	}
 	const eventsOf = (d: Date) => byDay.get(d.getTime()) ?? [];
-	// La semana empieza en lunes
+	// The week starts on Monday
 	const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
 	const weeks = Math.ceil((lead + new Date(y, mo + 1, 0).getDate()) / 7);
 	const cells = Array.from({ length: weeks * 7 }, (_, i) => new Date(y, mo, 1 - lead + i));
@@ -810,7 +811,7 @@ export function CalendarView({
 					: undefined
 			}
 			className={cx(
-				// Se adapta al ancho del propio calendario, no al de la ventana
+				// It adapts to the width of the calendar itself, not to that of the window
 				"@container w-full overflow-hidden rounded-xl border border-secondary bg-primary font-body shadow-xs",
 				beside && "flex flex-wrap",
 				className,
@@ -907,7 +908,7 @@ export function CalendarView({
 							</thead>
 							<tbody>
 								{Array.from({ length: weeks }, (_, w) => (
-									// biome-ignore lint/suspicious/noArrayIndexKey: las semanas del mes son posiciones fijas
+									// biome-ignore lint/suspicious/noArrayIndexKey: the weeks of the month are fixed positions
 									<tr key={w}>
 										{cells.slice(w * 7, w * 7 + 7).map((c) => {
 											const list = eventsOf(c);
@@ -925,7 +926,7 @@ export function CalendarView({
 														: "font-semibold text-secondary",
 											);
 											return (
-												// biome-ignore lint/a11y/useKeyWithClickEvents: con teclado se elige con el botón del número
+												// biome-ignore lint/a11y/useKeyWithClickEvents: with the keyboard it is chosen with the button of the number
 												<td
 													key={c.getTime()}
 													onClick={
@@ -1020,7 +1021,7 @@ export function CalendarView({
 															const Chip = onSelectEvent ? "button" : "div";
 															return (
 																<Chip
-																	// biome-ignore lint/suspicious/noArrayIndexKey: varios eventos pueden compartir título
+																	// biome-ignore lint/suspicious/noArrayIndexKey: several events can share a title
 																	key={k}
 																	type={onSelectEvent && "button"}
 																	aria-current={

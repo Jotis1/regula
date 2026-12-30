@@ -4,8 +4,9 @@ import { describe, expect, it } from "vitest";
 import { Button, TransparencyGrid } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-// jsdom no tiene CSS real: los colores computados y los cuadros pintados se miran en Playwright (e2e de la web). Aquí,
-// que las clases llevan los tokens del tema y no colores fijos, y que el componente no aporta nada a la accesibilidad.
+// jsdom has no real CSS: the computed colours and the painted squares are checked in Playwright (e2e of the site).
+// Here, that the classes carry the tokens of the theme and not fixed colours, and that the component adds nothing to
+// accessibility.
 
 describe("TransparencyGrid", () => {
 	it("el damero usa los tokens de fondo, para que siga el tema, y no colores fijos", () => {

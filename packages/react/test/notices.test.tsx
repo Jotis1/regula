@@ -157,7 +157,7 @@ describe("Alert", () => {
 	});
 
 	it("solo con título, el texto se centra con el icono; con descripción, acciones o barra, va arriba", () => {
-		/** La columna del texto: la que contiene el título. */
+		/** The text column: the one that contains the title. */
 		const column = () => screen.getByText("Guardado").closest(".flex-col") as HTMLElement;
 		const { rerender } = render(<Alert title="Guardado" />);
 		expect(column().className).toContain("self-center");

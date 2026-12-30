@@ -30,10 +30,11 @@ export interface ProgressCircleProps {
 	className?: string;
 }
 
-// Medidas del nodo 1084:2717 del Figma: el grosor del trazo es una décima del diámetro (6px en `xxs`)
+// Sizes of node 1084:2717 of the Figma: the stroke width is a tenth of the diameter (6px in `xxs`)
 const SIZE: Record<ProgressCircleSize, number> = { xxs: 64, xs: 160, sm: 200, md: 240, lg: 280 };
 const STROKE: Record<ProgressCircleSize, number> = { xxs: 6, xs: 16, sm: 20, md: 24, lg: 28 };
-// Cuánto baja el bloque «etiqueta y valor» del centro en el semicírculo (en `xxs` el valor va dentro, sin etiqueta)
+// How far the «label and value» block goes down from the centre in the semicircle (in `xxs` the value goes inside, with
+// no label)
 const HALF_SHIFT: Record<ProgressCircleSize, number> = { xxs: -2.5, xs: 17, sm: 23, md: 30, lg: 33 };
 const VALUE: Record<ProgressCircleSize, string> = {
 	xxs: "text-sm font-semibold",
@@ -50,7 +51,7 @@ const LABEL: Record<ProgressCircleSize, string> = {
 	lg: "text-sm",
 };
 
-/** Progreso en círculo o semicírculo con su valor y una etiqueta, de 64 a 280px. Se pinta en el servidor. */
+/** Progress in a circle or semicircle with its value and a label, from 64 to 280px. It is painted on the server. */
 export function ProgressCircle({
 	value,
 	size = "md",
@@ -68,7 +69,7 @@ export function ProgressCircle({
 	const height = half ? d / 2 + sw / 2 : d;
 	const name = ariaLabel ?? (typeof label === "string" ? label : undefined);
 	const small = size === "xxs";
-	// El círculo arranca arriba y gira a la derecha; el semicírculo, de izquierda a derecha por encima
+	// The circle starts at the top and turns to the right; the semicircle, from left to right over the top
 	const track = half ? `M ${sw / 2} ${d / 2} A ${r} ${r} 0 0 1 ${d - sw / 2} ${d / 2}` : undefined;
 	const draw = (stroke: string, dash?: string) => {
 		const common = {
@@ -109,7 +110,7 @@ export function ProgressCircle({
 					className="block"
 				>
 					{draw("stroke-[var(--border-secondary)]")}
-					{/* Con 0 no se ve: la punta redonda dejaría un punto */}
+					{/* With 0 it is not seen: the round cap would leave a dot */}
 					{draw(
 						cx("stroke-[var(--fg-brand-primary)]", ADVANCE, v === 0 && "opacity-0"),
 						`${v} 100`,

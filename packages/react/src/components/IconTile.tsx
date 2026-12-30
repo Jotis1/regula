@@ -38,8 +38,8 @@ const EDGE_SELECTED =
 	"bg-brand-primary_alt shadow-[inset_0_0_0_2px_var(--border-brand)] focus-visible:shadow-[inset_0_0_0_2px_var(--border-brand),var(--focus-ring-shadow)]";
 
 /**
- * Baldosa con un icono y su nombre, para rejillas de iconos que se eligen. Es un botón (o un enlace con `href`).
- * El elegido se distingue por un filo más grueso, no solo por el color.
+ * Tile with an icon and its name, for grids of icons to choose from. It is a button (or a link with `href`). The chosen
+ * one is told apart by a thicker edge, not only by colour.
  */
 export function IconTile({ icon, label, selected, onSelect, href, size = 24, className }: IconTileProps) {
 	const classes = cx(TILE, selected ? EDGE_SELECTED : EDGE, className);

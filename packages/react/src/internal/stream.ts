@@ -1,4 +1,4 @@
-// Base común de la familia Stream (Twitch), design §12. Sin "use client": la usan componentes de servidor.
+// Common base of the Stream family (Twitch), design §12. Without "use client": server components use it.
 
 import {
 	BellRinging01,
@@ -24,12 +24,12 @@ import { formatCurrency, formatNumber } from "./format.js";
 import type { IconComponent } from "./icon.js";
 
 /**
- * Raíz de cada componente de Stream: siempre en oscuro. `dark-mode` redefine los tokens en su subárbol (el
- * `data-theme="dark"` del bundle), así que se ve igual dentro de una página clara (`.jm-st` del bundle).
+ * Root of every Stream component: always dark. `dark-mode` redefines the tokens in its subtree (the
+ * `data-theme="dark"` of the bundle), so it looks the same inside a light page (`.jm-st` of the bundle).
  */
 export const STREAM_ROOT = "dark-mode font-body text-primary antialiased";
 
-/** Cifras de reloj y contadores: Geist con números tabulares, para que no bailen al cambiar. */
+/** Clock figures and counters: Geist with tabular numbers, so that they do not jiggle when they change. */
 export const TABULAR = "font-body tabular-nums";
 
 /** A bar that changes its value: the same time and curve as `useTween`, so it goes along with its figure. */
@@ -39,11 +39,11 @@ export const STREAM_BAR =
 export type StreamMotion = "enter" | "exit";
 
 /**
- * Entrada y salida, la excepción acotada a "sin animaciones decorativas" (guía, Stream - Movimiento).
- * Entra en 250 ms con fundido y 8px de subida; sale en 200 ms subiendo 8px. Con `prefers-reduced-motion`,
- * solo fundido. Sin keyframes: la entrada es una transición desde `@starting-style` (variante `starting:`), así
- * que se ve al montar el elemento; la salida, una transición al cambiar `motion` a `exit`. Curvas del bundle.
- * Con menos movimiento solo se anima `opacity` y el desplazamiento se queda en 0 (sin saltos).
+ * Enter and exit, the limited exception to "no decorative animations" (guide, Stream - Movimiento).
+ * It enters in 250 ms with a fade and an 8px rise; it leaves in 200 ms rising 8px. With `prefers-reduced-motion`,
+ * only a fade. No keyframes: the enter is a transition from `@starting-style` (`starting:` variant), so
+ * it shows when the element mounts; the exit, a transition when `motion` changes to `exit`. Curves of the bundle.
+ * With less motion only `opacity` is animated and the offset stays at 0 (no jumps).
  */
 export function streamMotion(state: StreamMotion | undefined): string | undefined {
 	if (state === "enter")
@@ -74,7 +74,7 @@ export type StreamEventType =
 	| "superSticker"
 	| "jewels";
 
-/** Icono de cada tipo de evento, compartido por StreamAlert y StreamEvents. Sus textos, en `messages/stream-events`. */
+/** Icon of each type of event, shared by StreamAlert and StreamEvents. Their texts, in `messages/stream-events`. */
 export const STREAM_ICONS: Record<StreamEventType, IconComponent> = {
 	follow: Heart,
 	sub: Star01,
@@ -96,7 +96,7 @@ export const STREAM_ICONS: Record<StreamEventType, IconComponent> = {
 	jewels: Diamond02,
 };
 
-/** Un tipo que no está en la lista (los pone Twitch) cuenta como `follow`. */
+/** A type that is not in the list (Twitch sets them) counts as `follow`. */
 export const streamType = (type: StreamEventType): StreamEventType =>
 	Object.hasOwn(STREAM_ICONS, type) ? type : "follow";
 
@@ -179,13 +179,13 @@ export function streamSize(
 	return QUIET.has(type) && !message ? "sm" : "md";
 }
 
-/** Texto por defecto de una alerta, con la voz de la suite (`stDetail` del bundle). */
+/** Default text of an alert, with the voice of the suite (`stDetail` of the bundle). */
 export function streamDetail(type: StreamEventType, e: StreamEventData, labels?: StreamEventLabels): string {
 	if (MONEY.has(type)) return e.amount == null ? "" : streamMoney(e.amount, e.currency);
 	return streamText(type, labels).detail?.(e) ?? "";
 }
 
-/** Línea corta de un evento en una lista: "Donación - 5,00 €", "Raid entrante - 1.284" (`stShort`). */
+/** Short line of an event in a list: "Donación - 5,00 €", "Raid entrante - 1.284" (`stShort`). */
 export function streamShort(type: StreamEventType, e: StreamEventData, labels?: StreamEventLabels): string {
 	const { name, unit } = streamText(type, labels);
 	let extra = "";
@@ -198,9 +198,9 @@ export function streamShort(type: StreamEventType, e: StreamEventData, labels?: 
 }
 
 /**
- * Claves estables para listas que crecen por un extremo (StreamEvents, ChatBox): `id` si lo hay y, si no, el
- * contenido, con un contador para los repetidos. Con la posición como clave, al entrar un elemento nuevo con la
- * lista llena no se monta nada y la entrada (`starting:`) no se ve.
+ * Stable keys for lists that grow at one end (StreamEvents, ChatBox): `id` if there is one and, if not, the
+ * content, with a counter for the repeated ones. With the position as key, when a new item enters with the
+ * list full nothing is mounted and the enter (`starting:`) is not seen.
  */
 export function stableKeys<T>(items: T[], content: (item: T) => string): string[] {
 	const seen = new Map<string, number>();
@@ -213,7 +213,7 @@ export function stableKeys<T>(items: T[], content: (item: T) => string): string[
 	});
 }
 
-/** Texto de un nodo para derivar una clave: solo cadenas y números. */
+/** Text of a node to derive a key from: only strings and numbers. */
 export const keyText = (node: unknown) =>
 	typeof node === "string" || typeof node === "number" ? String(node) : "";
 
@@ -222,7 +222,7 @@ export type StreamTime = Date | string | number;
 
 const ms = (t: StreamTime) => new Date(t).getTime();
 
-/** Segundos que quedan (nunca negativos): hasta `target` desde `now` (o la hora actual), o `seconds`. */
+/** Seconds left (never negative): until `target` from `now` (or the current time), or `seconds`. */
 export function secondsLeft(p: { seconds?: number; target?: StreamTime; now?: StreamTime }): number {
 	if (p.target != null)
 		return Math.max(
@@ -232,7 +232,7 @@ export function secondsLeft(p: { seconds?: number; target?: StreamTime; now?: St
 	return Math.max(0, Math.floor(finite(p.seconds) ?? 0));
 }
 
-/** `90` → `01:30`; `3725` → `1:02:05` (h:mm:ss si pasa de una hora). */
+/** `90` → `01:30`; `3725` → `1:02:05` (h:mm:ss past one hour). */
 export function streamClock(total: number): string {
 	const t = Math.max(0, Math.floor(finite(total) ?? 0));
 	const h = Math.floor(t / 3600);
@@ -243,12 +243,12 @@ export function streamClock(total: number): string {
 }
 
 /**
- * Rejilla de `border-primary` desvanecida hacia los bordes (`.jm-st-grid` del bundle): StreamScene la usa cada
- * 96px con elipse 70 % × 65 %; ChannelBanner, cada 80px con 80 % × 90 %.
+ * Grid of `border-primary` faded towards the edges (`.jm-st-grid` of the bundle): StreamScene uses it every
+ * 96px with an ellipse of 70 % × 65 %; ChannelBanner, every 80px with 80 % × 90 %.
  * The lines are 2px of the canvas and never less than one of the screen: shrunk, they would disappear.
  */
 export function streamGrid(size: number, ellipse: string): CSSProperties {
-	// color-fijo: máscara de desvanecido (solo cuenta el alfa), como BackgroundPattern
+	// color-fijo: fade mask (only the alpha counts), like BackgroundPattern
 	const mask = `radial-gradient(ellipse ${ellipse} at 50% 50%, black, transparent)`;
 	const line = "max(2px, 1px / var(--stage-scale, 1))";
 	return {

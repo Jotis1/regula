@@ -18,7 +18,7 @@ import {
 import { ARROWS, BUBBLE, type BubbleAlign, type BubbleSide, OPEN_POSITION } from "../internal/bubble.js";
 import { cx } from "../internal/cx.js";
 
-// Lo que Focusable de React Aria pide a su hijo: un elemento del DOM que reciba sus props
+// What Focusable of React Aria asks of its child: a DOM element that takes its props
 type FocusableChild = ReactElement<DOMAttributes<Element>, string>;
 
 export interface TooltipProps {
@@ -46,20 +46,22 @@ export interface TooltipProps {
 	children: ReactNode;
 }
 
-// Fundido de 100 ms. Si otro sale mientras este se va, este deja de verse al momento: nunca hay dos a la vez
+// Fade of 100 ms. If another one comes out while this one leaves, this one stops showing at once: there are never two
+// at a time
 const FADE =
 	"data-entering:opacity-0 data-exiting:pointer-events-none data-exiting:opacity-0 data-exiting:has-[~[role=tooltip]]:invisible motion-safe:transition-opacity motion-safe:duration-100";
 const SUB = "mt-1 block font-medium text-tooltip-supporting-text";
 /**
- * Burbuja oscura que explica un control al pasar el ratón o al enfocarlo; Escape la cierra.
- * Nada imprescindible dentro: en móvil no hay hover.
+ * Dark bubble that explains a control on hover or on focus; Escape closes it.
+ * Nothing essential inside: on mobile there is no hover.
  */
 export function Tooltip({ title, text, open, placement = "top", arrow = "center", children }: TooltipProps) {
 	const id = useId();
 	const padding = text ? "p-3" : "px-3 py-2";
 	const align = arrow === false ? "center" : arrow;
 	const vertical = placement === "top" || placement === "bottom";
-	// Arriba o abajo y centrada, la flecha la coloca React Aria sobre el centro del elemento; el resto, a mano en el borde
+	// Above or below and centered, React Aria places the arrow over the center of the element; the rest, by hand on the
+	// edge
 	const centered = arrow === "center" && vertical;
 	const staticArrow = arrow !== false && !centered;
 	const ariaPlacement = (
@@ -75,7 +77,7 @@ export function Tooltip({ title, text, open, placement = "top", arrow = "center"
 	);
 
 	if (open) {
-		// Forzado (vista previa): en línea sobre el disparador, como en la guía, sin capa flotante
+		// Forced (preview): inline over the trigger, as in the guide, without a floating layer
 		return (
 			<span className="relative inline-flex">
 				{isValidElement(children)

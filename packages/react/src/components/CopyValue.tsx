@@ -26,8 +26,9 @@ export interface CopyValueProps {
 }
 
 /**
- * Un valor con su botón de copiar al lado. Copia con `useCopy`: el icono pasa a un check durante 1,5 s y, si hay un
- * `CopyTooltip` montado, sale su «Copiado» (o su aviso de fallo). Sin él, el resultado se anuncia solo a los lectores de pantalla.
+ * A value with its copy button next to it. It copies with `useCopy`: the icon becomes a check for 1.5 s and, if there
+ * is a `CopyTooltip` mounted, its «Copiado» appears (or its failure notice). Without it, the result is announced only
+ * to screen readers.
  */
 export function CopyValue({ value, children, labels, className }: CopyValueProps) {
 	const m = useMessages();

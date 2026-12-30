@@ -16,7 +16,7 @@ describe("BadgeGroup", () => {
 		const svgs = link.querySelectorAll("svg");
 		expect(svgs).toHaveLength(1);
 		expect(svgs[0]?.getAttribute("aria-hidden")).toBe("true");
-		// Badge delante: la flecha va tras el mensaje, de 16
+		// Badge in front: the arrow goes after the message, at 16
 		expect(svgs[0]?.getAttribute("width")).toBe("16");
 		expect(link.firstElementChild?.textContent).toBe("Nuevo");
 	});

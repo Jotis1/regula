@@ -1,4 +1,4 @@
-// Base común de Stream (design §12): raíz oscura, movimiento, cifras tabulares, tipos de evento y lienzo.
+// Common base of Stream (design §12): dark root, motion, tabular figures, event types and canvas.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { compile } from "@tailwindcss/node";
@@ -70,7 +70,7 @@ describe("movimiento", () => {
 		expect(out).toMatch(
 			/prefers-reduced-motion: reduce\)\s*\{\s*@starting-style\s*\{\s*\.motion-reduce\\:starting\\:translate-y-0\s*\{\s*--tw-translate-y: 0px/,
 		);
-		// Con menos movimiento solo se anima la opacidad (si no, `translate` de 0 a none abre una transición).
+		// With less motion only the opacity is animated (otherwise, `translate` from 0 to none opens a transition).
 		expect(out).toMatch(
 			/prefers-reduced-motion: reduce\)\s*\{\s*\.motion-reduce\\:transition-opacity\s*\{\s*transition-property: opacity/,
 		);
@@ -116,7 +116,7 @@ describe("tipos de evento", () => {
 		expect(streamDetail("raid", { amount: 1 })).toBe("1 espectador acaba de aterrizar.");
 		expect(streamDetail("bits", { amount: 500 })).toBe("500 bits.");
 		expect(streamDetail("bits", { amount: 1 })).toBe("1 bit.");
-		// Espacio duro antes de €, como el resto del paquete (formatCurrency); el bundle usa uno normal.
+		// Non-breaking space before €, like the rest of the package (formatCurrency); the bundle uses a normal one.
 		expect(streamDetail("donation", { amount: 5 })).toBe("5,00 €");
 	});
 

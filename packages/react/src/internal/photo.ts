@@ -1,6 +1,6 @@
 /**
- * Borde fino de una foto (COL-010), para la caja que la envuelve: sin él, una foto clara se funde con la página. Va
- * hacia dentro, para no ocupar sitio, y `alpha-black-10` ya es blanco en oscuro.
+ * Thin border of a photo (COL-010), for the box that wraps it: without it, a light photo blends into the page. It goes
+ * inwards, to take no space, and `alpha-black-10` is already white in dark.
  */
 export const PHOTO =
 	"[&>img]:rounded-[inherit] [&>img]:outline-1 [&>img]:-outline-offset-1 [&>img]:outline-[var(--alpha-black-10)]";

@@ -38,7 +38,7 @@ export interface NowPlayingProps {
 	className?: string;
 }
 
-/** Tarjeta de "suena ahora" con carátula, título, artista y una línea fina de progreso, siempre en oscuro. */
+/** "Now playing" card with cover, title, artist and a thin progress line, always dark. */
 export function NowPlaying({
 	title,
 	artist,

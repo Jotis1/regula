@@ -78,7 +78,7 @@ export interface RadioGroupProps extends FieldProps {
 	className?: string;
 }
 
-/** Grupo de opciones excluyentes con flechas para moverse entre ellas. */
+/** Group of mutually exclusive options with arrow keys to move between them. */
 export function RadioGroup({
 	options,
 	value,
@@ -200,7 +200,7 @@ export function RadioGroup({
 								<span className={cx(radioDot(size), DOT_ARIA)} />
 							) : (
 								<span className={CHECK_ARIA}>
-									{/* El check del icono `check`, en línea: importar Icon traería el set entero a RadioGroup. */}
+									{/* The check of the `check` icon, inline: importing Icon would bring the whole set into RadioGroup. */}
 									<svg
 										width={md ? 14 : 12}
 										height={md ? 14 : 12}

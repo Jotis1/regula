@@ -8,12 +8,12 @@ export interface PhoneMockupProps extends ScreenContent {
 	shadow?: boolean;
 }
 
-// La pantalla del iPhone del Figma: 21/19 de 375 × 812 en 418 × 852; el contenido empieza bajo la barra de estado
+// The iPhone screen of the Figma: 21/19 of 375 × 812 in 418 × 852; the content starts under the status bar
 const PHONE_SCREEN: CSSProperties = { left: "5.02%", top: "2.23%", width: "89.71%", height: "95.31%" };
 
 /**
- * Teléfono (Figma `iPhone mockup`, `1869:445841`) con la captura o el contenido en su pantalla, bajo la barra de estado.
- * Ancho máximo 418, se encoge con el contenedor.
+ * Phone (Figma `iPhone mockup`, `1869:445841`) with the screenshot or the content on its screen, under the status bar.
+ * Maximum width 418, it shrinks with the container.
  */
 export function PhoneMockup({
 	shadow = true,
@@ -43,7 +43,7 @@ export function PhoneMockup({
 				viewBox="0 0 418 852"
 				aria-hidden="true"
 				className="pointer-events-none absolute inset-0 size-full text-primary"
-				// biome-ignore lint/security/noDangerouslySetInnerHtml: dibujo fijo del propio paquete (device-frames.ts)
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: fixed drawing of the package itself (device-frames.ts)
 				dangerouslySetInnerHTML={{ __html: IPHONE_FRAME }}
 			/>
 		</div>

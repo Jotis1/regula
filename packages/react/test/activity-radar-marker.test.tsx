@@ -42,7 +42,7 @@ describe("ActivityGauge", () => {
 		const { container } = render(<ActivityGauge data={[{ name: "A", value: 25 }]} size="xs" />);
 		const [track, arc] = [...container.querySelectorAll("circle")] as SVGCircleElement[];
 		expect(track?.getAttribute("stroke")).toBeNull();
-		// La pista y el arco heredan el color y el grosor del anillo
+		// The track and the arc inherit the colour and the thickness of the ring
 		expect(track?.parentElement?.getAttribute("stroke")).toBe("var(--utility-brand-600)");
 		expect(arc?.parentElement?.getAttribute("stroke-width")).toBe("8");
 		const length = 2 * Math.PI * 76;
@@ -74,7 +74,7 @@ describe("RadarChart", () => {
 	it("niveles redondos, un polígono por serie y la leyenda debajo", () => {
 		const { container } = render(<RadarChart axes={axes} series={series} />);
 		const svg = container.querySelector("svg") as SVGSVGElement;
-		// 4 de la rejilla y 2 de las series
+		// 4 of the grid and 2 of the series
 		expect(svg.querySelectorAll("polygon")).toHaveLength(6);
 		expect([...svg.querySelectorAll("text")].map((t) => t.textContent)).toEqual(
 			expect.arrayContaining(["1.000", "750", "250", "Lun", "Vie"]),
@@ -114,7 +114,7 @@ describe("ChartMarker", () => {
 			</>,
 		);
 		const bubbles = [...container.querySelectorAll(".bg-primary-solid")].map((b) => b.textContent);
-		// La línea, con el valor del punto y su etiqueta; la barra, con el total apilado
+		// The line, with the value of the point and its label; the bar, with the stacked total
 		expect(bubbles).toEqual(["40 €Feb", "6Ene"]);
 		const lines = [...container.querySelectorAll("svg line[stroke-width='2']")];
 		expect(lines.length).toBeGreaterThanOrEqual(2);

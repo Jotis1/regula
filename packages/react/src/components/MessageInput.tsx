@@ -77,7 +77,7 @@ const FIELD =
 const TEXT_ACTION =
 	"inline-flex cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent px-1.5 py-1 font-body text-xs font-semibold text-tertiary hover:bg-primary_hover hover:text-tertiary_hover focus-visible:shadow-focus-ring focus-visible:outline-none disabled:cursor-not-allowed [&_svg]:text-fg-quaternary";
 
-/** Caja para escribir y enviar un mensaje, con botón de adjuntar opcional. */
+/** Box to write and send a message, with an optional attach button. */
 export function MessageInput({
 	placeholder: placeholderProp,
 	value,
@@ -110,7 +110,7 @@ export function MessageInput({
 		setText("");
 	};
 	const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-		// Con un método de entrada (IME) a medias, Enter confirma la palabra, no envía
+		// With an input method (IME) halfway, Enter confirms the word, it does not send
 		if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
 			// On a touch screen there is no Shift at hand, and Enter is the only way to break the line
 			if (window.matchMedia?.("(any-pointer: fine)").matches === false) return;

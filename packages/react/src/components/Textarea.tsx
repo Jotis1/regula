@@ -19,7 +19,7 @@ export interface TextareaProps extends FieldProps, TextareaHTMLAttributes<HTMLTe
 	ref?: Ref<HTMLTextAreaElement>;
 }
 
-/** Campo de texto multilínea con la misma etiqueta, pista y estados que `Input`. */
+/** Multiline text field with the same label, hint and states as `Input`. */
 export function Textarea({
 	label,
 	labelAside,

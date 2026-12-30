@@ -50,7 +50,10 @@ const ICON: Record<StatusColor, IconComponent> = {
 	success: CheckCircle,
 };
 
-/** Piezas que solo usa `Notification`: lo que va en el sitio del icono, la hora junto al título y lo que va bajo el texto. */
+/**
+ * Parts that only `Notification` uses: what goes in the place of the icon, the time next to the title and what goes
+ * under the text.
+ */
 export interface AlertBodyExtras {
 	/** Content shown in the place of the icon, such as an avatar. */
 	lead?: ReactNode;
@@ -60,7 +63,7 @@ export interface AlertBodyExtras {
 	extra?: ReactNode;
 }
 
-/** Clases y contenido comunes a Alert y Notification. */
+/** Classes and content common to Alert and Notification. */
 export function alertBody({
 	color = "gray",
 	title,
@@ -116,8 +119,8 @@ export function alertBody({
 export const ALERT_BASE = "relative flex gap-4 p-4 font-body bg-primary_alt";
 
 /**
- * Aviso en la página sobre algo que afecta a lo que el usuario está viendo.
- * Los errores se anuncian como `alert`; el resto, como `status`.
+ * Notice on the page about something that affects what the user is looking at.
+ * Errors are announced as `alert`; the rest, as `status`.
  */
 export function Alert(props: AlertProps) {
 	const { color = "gray", variant = "floating", className } = props;

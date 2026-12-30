@@ -50,8 +50,9 @@ export interface JobPostCardProps {
 }
 
 /**
- * Oferta de empleo para la página de empleo (Figma `_Job post`, `1506:244681`): puesto, departamento, resumen, lugar,
- * jornada y sueldo, en tres tipos. En un contenedor estrecho, la etiqueta baja bajo el título, como el Figma en móvil.
+ * Job offer for the careers page (Figma `_Job post`, `1506:244681`): position, department, summary, place, working
+ * hours and salary, in three types. In a narrow container, the label goes down under the title, like the Figma on
+ * mobile.
  */
 export function JobPostCard({
 	href,

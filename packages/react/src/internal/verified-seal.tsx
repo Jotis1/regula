@@ -1,4 +1,4 @@
-/** Sello de verificado del Figma: la roseta girada 22,5° y el tick, en una caja de 16. */
+/** Verified seal of the Figma: the rosette turned 22.5° and the tick, in a box of 16. */
 export function VerifiedSeal() {
 	return (
 		<svg viewBox="0 0 16 16" className="size-full" aria-hidden="true">

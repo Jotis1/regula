@@ -2,10 +2,10 @@
 
 import { type RefObject, useLayoutEffect, useState } from "react";
 
-// En servidor useLayoutEffect avisa; allí no hay nada que medir.
+// On the server useLayoutEffect warns; there is nothing to measure there.
 export const useIsoLayoutEffect = typeof window === "undefined" ? () => {} : useLayoutEffect;
 
-/** El ancho real del elemento, y si ya hay JavaScript en marcha. Hasta la primera medida, el ancho es `initial`. */
+/** The real width of the element, and whether JavaScript is running. Until the first measurement, it is `initial`. */
 export function useWidth(ref: RefObject<HTMLElement | null>, initial: number) {
 	const [width, setWidth] = useState(0);
 	const [ready, setReady] = useState(false);

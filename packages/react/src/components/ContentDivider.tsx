@@ -29,7 +29,7 @@ const LINE: Record<NonNullable<ContentDividerProps["variant"]>, string> = {
 	fill: "h-8 bg-secondary",
 };
 
-/** Separador horizontal, solo o con texto o un botón en el centro. */
+/** Horizontal divider, on its own or with text or a button in the centre. */
 export function ContentDivider({
 	label,
 	heading,

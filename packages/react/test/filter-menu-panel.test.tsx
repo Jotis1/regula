@@ -51,7 +51,7 @@ describe("FilterMenu", () => {
 		await userEvent.click(within(dialog).getByRole("button", { name: /Campo del filtro 1/ }));
 		await userEvent.click(await screen.findByRole("option", { name: "Estado" }));
 		await userEvent.type(within(dialog).getByRole("textbox", { name: "Valor del filtro 1" }), "Activo");
-		// Una segunda fila a medias no se aplica
+		// A half-filled second row is not applied
 		await userEvent.click(within(dialog).getByRole("button", { name: "Añadir filtro" }));
 		await userEvent.click(within(dialog).getByRole("button", { name: "Aplicar filtros" }));
 		expect(onApply).toHaveBeenLastCalledWith([{ field: "status", operator: "is", value: "Activo" }]);

@@ -134,7 +134,8 @@ function Countdown({
 					<span
 						className={cx(
 							"text-xs font-medium",
-							// En brand, blanco y no tertiary_on-brand: sobre la celda este daba 4,4:1 (decisión del usuario)
+							// In brand, white and not tertiary_on-brand: on the cell the latter gave 4.4:1
+							// (the user's decision)
 							brand ? "text-primary_on-brand" : "text-tertiary",
 						)}
 					>
@@ -147,8 +148,8 @@ function Countdown({
 }
 
 /**
- * Aviso de ancho de página o flotante para anunciar algo a toda la app: novedades, mantenimiento, captación de
- * correo, cuenta atrás. Uno a la vez. En poco espacio se apila y oculta el icono.
+ * Full-width or floating notice to announce something to the whole app: news, maintenance, email capture, countdown.
+ * One at a time. In little space it stacks and hides the icon.
  */
 export function Banner({
 	title,
@@ -194,7 +195,8 @@ export function Banner({
 			<div
 				className={cx(
 					"relative flex items-center gap-4 @max-[720px]:flex-wrap",
-					// En poco espacio el banner se apila (el estrecho conserva su relleno y su X centrada, como en la guía)
+					// In little space the banner stacks (the narrow one keeps its padding and its centred X, as in the
+					// guide)
 					!slim && "@max-[720px]:p-4",
 					variant === "full"
 						? "mx-auto max-w-[var(--container-max-width-desktop)] px-8 py-3"

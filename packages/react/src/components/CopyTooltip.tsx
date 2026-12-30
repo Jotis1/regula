@@ -38,25 +38,25 @@ export interface CopyTooltipProps {
 interface Placed {
 	/** Whether the bubble has been measured and positioned. */
 	ok: boolean;
-	/** Centro horizontal del elemento pulsado. */
+	/** Horizontal centre of the pressed element. */
 	x: number;
-	/** Borde de la burbuja que toca al elemento: su arriba (burbuja debajo) o su abajo (burbuja encima). */
+	/** Edge of the bubble that touches the element: its top (bubble below) or its bottom (bubble above). */
 	y: number;
 	/** Whether the bubble sits below the element instead of above it. */
 	below: boolean;
-	/** Cuánto se ha movido la burbuja para no salirse de la ventana: la flecha sigue apuntando al elemento. */
+	/** How far the bubble has moved so as not to leave the window: the arrow keeps pointing at the element. */
 	shift: number;
 }
 
 const GAP = 10;
 const MARGIN = 8;
-// La burbuja mide unos 32px de alto: si no cabe encima del elemento, va debajo
+// The bubble is about 32px high: if it does not fit above the element, it goes below
 const ROOM_ABOVE = 32 + GAP + MARGIN;
 
 /**
- * Burbuja «Copiado» como la de `Tooltip`, junto al elemento pulsado, que se va sola. Móntalo una vez por página: lo que
- * se copie con `useCopy`, o con `copyAttribute`, avisa aquí. Dice solo «Copiado», sin repetir el valor, que podría ser
- * largo. Se anuncia a lectores de pantalla sin mover el foco.
+ * «Copiado» bubble like that of `Tooltip`, next to the pressed element, which goes away on its own. Mount it once per
+ * page: what is copied with `useCopy`, or with `copyAttribute`, reports here. It says only «Copiado», without repeating
+ * the value, which could be long. It is announced to screen readers without moving the focus.
  */
 export function CopyTooltip({ copyAttribute, labels, duration = 1500, onCopyError }: CopyTooltipProps) {
 	const m = useMessages();
@@ -65,11 +65,11 @@ export function CopyTooltip({ copyAttribute, labels, duration = 1500, onCopyErro
 	const [pending, setPending] = useState<Omit<Placed, "shift"> | null>(null);
 	const root = useRef<HTMLDivElement>(null);
 	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-	// En una ref: el aviso de fallo puede cambiar sin volver a suscribirse a las copias
+	// In a ref: the failure notice can change without subscribing to the copies again
 	const failure = useRef(onCopyError);
 	failure.current = onCopyError;
 
-	// El aviso de cada copia: dónde va (encima del elemento, o debajo si no cabe) y cuándo se va
+	// The notice of each copy: where it goes (above the element, or below if it does not fit) and when it goes away
 	useEffect(
 		() =>
 			onCopy(({ ok, anchor }) => {
@@ -92,7 +92,7 @@ export function CopyTooltip({ copyAttribute, labels, duration = 1500, onCopyErro
 	);
 	useEffect(() => () => clearTimeout(timer.current), []);
 
-	// Se va también al desplazar la página: ya no estaría junto a lo copiado
+	// It also goes away when the page scrolls: it would no longer be next to what was copied
 	useEffect(() => {
 		const hide = () => {
 			clearTimeout(timer.current);
@@ -103,7 +103,7 @@ export function CopyTooltip({ copyAttribute, labels, duration = 1500, onCopyErro
 		return () => window.removeEventListener("scroll", hide, true);
 	}, []);
 
-	// Con `copyAttribute`, pulsar un elemento que lo lleve copia su valor
+	// With `copyAttribute`, pressing an element that has it copies its value
 	useEffect(() => {
 		if (!copyAttribute) return;
 		const onClick = (event: MouseEvent) => {
@@ -114,7 +114,7 @@ export function CopyTooltip({ copyAttribute, labels, duration = 1500, onCopyErro
 		return () => document.removeEventListener("click", onClick);
 	}, [copyAttribute]);
 
-	// Ya pintada, se mide la burbuja para que no se salga de la ventana por los lados
+	// Once painted, the bubble is measured so that it does not leave the window at the sides
 	useLayoutEffect(() => {
 		if (!pending) return;
 		const half = (root.current?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0;
@@ -126,7 +126,7 @@ export function CopyTooltip({ copyAttribute, labels, duration = 1500, onCopyErro
 
 	const shown = placed ?? pending;
 	return (
-		// Siempre en el documento: un `role="status"` que ya existe y cambia de texto es lo que los lectores anuncian
+		// Always in the document: a `role="status"` that already exists and changes its text is what screen readers announce
 		<div
 			ref={root}
 			role="status"

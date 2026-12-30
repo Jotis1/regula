@@ -22,8 +22,8 @@ export interface SocialButtonGroupProps {
 }
 
 /**
- * Grupo de botones de redes (Figma `Social button group`, `1256:132638`): en columna, a todo el ancho, o en fila,
- * solo con los logos y repartidos a partes iguales.
+ * Group of social buttons (Figma `Social button group`, `1256:132638`): in a column, at full width, or in a row, with
+ * only the logos and shared out in equal parts.
  */
 export function SocialButtonGroup({
 	children,
@@ -33,7 +33,7 @@ export function SocialButtonGroup({
 	className,
 }: SocialButtonGroupProps) {
 	return (
-		// biome-ignore lint/a11y/useSemanticElements: un grupo de botones, no de campos: <fieldset> pediría <legend> y sus estilos
+		// biome-ignore lint/a11y/useSemanticElements: a group of buttons, not of fields: <fieldset> would ask for a <legend> and its styles
 		<div
 			role="group"
 			aria-label={label}

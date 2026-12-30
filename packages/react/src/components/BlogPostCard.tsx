@@ -36,7 +36,7 @@ export interface BlogPostCardProps {
 	/** Who wrote it and when: their name, the date and, optionally, their avatar. */
 	author?: {
 		name: string;
-		/** URL de la foto; sin ella, las iniciales. */
+		/** URL of the photo; without it, the initials. */
 		avatar?: string;
 		date: ReactNode;
 	};
@@ -74,8 +74,8 @@ export interface BlogPostCardProps {
 }
 
 /**
- * Tarjeta de entrada del blog (Figma `Blog post card`, `1390:58`): imagen, categoría, título con su flecha,
- * resumen y autor, suelta o en tarjeta, y en vertical u horizontal.
+ * Blog post card (Figma `Blog post card`, `1390:58`): image, category, title with its arrow, summary and author, loose
+ * or in a card, and vertical or horizontal.
  */
 export function BlogPostCard({
 	href,
@@ -205,7 +205,7 @@ export function BlogPostCard({
 					{meta === "tags" && tags?.length ? (
 						<ul className="m-0 flex list-none flex-wrap gap-2 p-0">
 							{tags.map((t, i) => (
-								// biome-ignore lint/suspicious/noArrayIndexKey: etiquetas fijas; pueden ser nodos
+								// biome-ignore lint/suspicious/noArrayIndexKey: fixed tags; they can be nodes
 								<li key={i}>
 									<Badge size="md" color={t.color ?? "brand"}>
 										{t.label}

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { appIconSvg } from "../src/app-icon/index.js";
 
-// `@jotis-me/react/app-icon` se usa sin React (Astro, scripts): ningún módulo de la entrada importa nada de fuera
+// `@jotis-me/react/app-icon` is used without React (Astro, scripts): no module of the entry imports from outside
 describe("entrada @jotis-me/react/app-icon", () => {
 	const dir = join(import.meta.dirname, "../src/app-icon");
 	const files = readdirSync(dir).filter((f) => f.endsWith(".ts"));

@@ -26,8 +26,8 @@ const VARIANT: Record<KbdVariant, string> = {
 };
 
 /**
- * Tecla o atajo de teclado. Solo se muestra: no registra nada. Dropdown y CommandMenu lo usan con `menu` para los
- * atajos de sus opciones.
+ * Key or keyboard shortcut. It is only shown: it registers nothing. Dropdown and CommandMenu use it with `menu` for the
+ * shortcuts of their options.
  */
 export function Kbd({ variant = "menu", className, children }: KbdProps) {
 	return <kbd className={cx(BASE, VARIANT[variant], className)}>{children}</kbd>;

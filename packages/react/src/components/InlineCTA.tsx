@@ -8,7 +8,7 @@ import { es } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { FileAttachment } from "./FileAttachment.js";
 
-/** Los siete tipos del Figma (`Inline CTA`, `1255:131915`). */
+/** The seven types of the Figma (`Inline CTA`, `1255:131915`). */
 export type InlineCTAType =
 	"image" | "actions" | "email" | "change-plan" | "upgrade-plan" | "payment-method" | "receipt";
 
@@ -128,12 +128,12 @@ function CTAImage({ image, imageAlt }: Pick<InlineCTAProps, "image" | "imageAlt"
 const CARD =
 	"overflow-hidden rounded-xl bg-primary font-body shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]";
 
-// Los botones van a todo el ancho y en columna (la acción arriba) cuando la tarjeta es estrecha, como el Figma en móvil
+// The buttons go full width and in a column (the action on top) when the card is narrow, like the Figma on mobile
 const ACTIONS =
 	"flex flex-wrap items-center gap-3 @max-md:flex-col-reverse @max-md:items-stretch @max-md:[&>*]:w-full";
 const INNER_CARD = "rounded-xl bg-primary p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)]";
 
-/** Tarjeta de invitación dentro de una página para animar a una acción secundaria. Una por pantalla como mucho. */
+/** Invitation card inside a page to encourage a secondary action. One per screen at most. */
 export function InlineCTA({
 	type: typeProp,
 	title,
@@ -221,7 +221,7 @@ export function InlineCTA({
 				{features?.length ? (
 					<ul className="m-0 flex list-none flex-col gap-4 p-0">
 						{features.map((f, i) => (
-							// biome-ignore lint/suspicious/noArrayIndexKey: lista fija del plan
+							// biome-ignore lint/suspicious/noArrayIndexKey: fixed list of the plan
 							<li key={i} className="flex gap-3">
 								<span className="mt-0.5 flex flex-none text-fg-success-primary">
 									<CheckCircle size={20} />

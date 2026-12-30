@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { es } from "../messages/es.js";
 
-/** Las trece variantes del Figma (`Credit card mockup`, `1291:157837`). */
+/** The thirteen variants of the Figma (`Credit card mockup`, `1291:157837`). */
 export type CreditCardVariant =
 	| "brand-dark"
 	| "brand-light"
@@ -58,7 +58,7 @@ export interface CreditCardProps {
 	style?: CSSProperties;
 }
 
-// Colores fijos de la ficha: la tarjeta es un objeto, no parte de la interfaz.
+// Fixed colours from the guide card: the credit card is an object, not part of the interface.
 const THEME: Record<
 	CreditCardVariant,
 	{
@@ -67,7 +67,7 @@ const THEME: Record<
 		sub: string;
 		edge: boolean;
 		darkChip: boolean;
-		/** Banda oscura: abajo (la mitad inferior) o a la izquierda (todo menos la franja de color de la derecha). */
+		/** Dark band: at the bottom (the lower half) or on the left (everything except the colour strip on the right). */
 		strip?: "bottom" | "left";
 	}
 > = {
@@ -171,10 +171,10 @@ const THEME: Record<
 	},
 };
 
-// La banda de las variantes `*-strip`: el gris 800 del Figma
+// The band of the `*-strip` variants: the gray 800 of the Figma
 const STRIP = "bg-[#27272a]";
 
-// Canto: borde degradado blanco (0,5 → 0,08) recortado al anillo de 1px
+// Edge: white gradient border (0.5 → 0.08) clipped to the 1px ring
 const EDGE: CSSProperties = {
 	padding: 1,
 	background: "linear-gradient(135deg, #ffffff80, #ffffff14)",
@@ -203,7 +203,10 @@ function Contactless({ className }: { className: string }) {
 	);
 }
 
-/** Maqueta de tarjeta de pago (316×190, o menos ancha si no cabe) para métodos de pago, onboarding o capturas. Es una imagen con nombre. */
+/**
+ * Mockup of a payment card (316×190, or narrower if it does not fit) for payment methods, onboarding or screenshots. It
+ * is an image with a name.
+ */
 export function CreditCard({
 	variant = "brand-dark",
 	company = "jotis.me",

@@ -94,9 +94,9 @@ export interface ChatBoxProps {
 	className?: string;
 }
 
-// La máscara solo usa el alfa: negro opaco arriba del 30 %, transparente en el borde.
+// The mask only uses the alpha: opaque black past 30%, transparent at the edge.
 const FADE: CSSProperties = {
-	// color-fijo: máscara de desvanecido (solo cuenta el alfa), como BackgroundPattern
+	// color-fijo: fade mask (only the alpha counts), like BackgroundPattern
 	maskImage: "linear-gradient(to bottom, transparent 0, black 30%)",
 	WebkitMaskImage: "linear-gradient(to bottom, transparent 0, black 30%)",
 };
@@ -122,7 +122,7 @@ const MOST = 100;
 
 const contentKey = (m: ChatMessage) => `${keyText(m.user)}|${m.text}`;
 
-/** Chat del directo para overlay: anclado abajo, desvanecido arriba y siempre en oscuro. */
+/** Chat of the live stream for an overlay: anchored at the bottom, faded at the top and always dark. */
 export function ChatBox({
 	messages,
 	width,
@@ -174,7 +174,7 @@ export function ChatBox({
 						{line}
 					</div>,
 				);
-			// Con `onSelect`, todas las filas llevan el mismo relleno, para que no bailen entre sí.
+			// With `onSelect`, all the rows have the same padding, so that they do not shift against each other.
 			const pad = "rounded-md px-2 py-1";
 			if (m.id == null || m.selectable === false || m.type === "event" || m.type === "deleted")
 				return enter(
@@ -188,7 +188,7 @@ export function ChatBox({
 					key={key}
 					type="button"
 					aria-pressed={selected}
-					// El nombre empieza por la acción (design D3 de clarify-chat-selection); el estado va en aria-pressed.
+					// The name starts with the action (design D3 of clarify-chat-selection); the state goes in aria-pressed.
 					aria-label={selectName(selectLabel, keyText(m.user), m.text)}
 					onClick={() => onSelect(m)}
 					style={{ "--chat-label": `${letters * 0.6 * 0.875 + 2.25}rem` } as CSSProperties}
@@ -201,19 +201,19 @@ export function ChatBox({
 						!hasNote(m) &&
 							!selected &&
 							"@max-sm:[--chat-mark:2rem] [@media(hover:none)]:[--chat-mark:2rem]",
-						// `flow-root` contiene el float de la marca.
+						// `flow-root` contains the float of the mark.
 						"group relative flow-root w-full cursor-pointer overflow-clip text-left transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
-						// Como las líneas destacadas de CodeSnippet (D2), con el fondo de marca al 15 %: en oscuro bg-brand-primary_alt es
-						// el mismo gris que el chat y no se vería. La raya es un pseudoelemento y no una sombra,
-						// para que el anillo de foco no la tape.
+						// Like the highlighted lines of CodeSnippet (D2), with the brand background at 15%: in dark, bg-brand-primary_alt
+						// is the same gray as the chat and would not be seen. The stripe is a pseudo-element and not a shadow, so that
+						// the focus ring does not cover it.
 						selected
 							? "bg-brand-primary/15 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-(--fg-brand-primary)"
 							: "hover:bg-secondary_hover",
 					)}
 				>
-					{/* Marca de la acción (D1): flota a la derecha con una línea de alto, así que solo la primera línea
-							    del mensaje le deja sitio y las demás ocupan todo el ancho. Siempre ocupa su sitio, para que el
-							    texto no se mueva al aparecer. */}
+					{/* Mark of the action (D1): it floats on the right and is one line high, so only the first line of the message
+					    leaves it room and the others take the full width. It always takes its place, so that the text does not move
+					    when it appears. */}
 					<span
 						aria-hidden="true"
 						data-chat-action=""
@@ -262,8 +262,8 @@ export function ChatBox({
 					"relative max-w-full overflow-hidden rounded-2xl border border-secondary",
 					width == null && "w-[420px]",
 					height == null && "h-[520px]",
-					// Tailwind emite el sólido y, con `@supports (color: color-mix(…))`, la mezcla al 90 %: con menos, sobre
-					// blanco una respuesta no llega a 4.5:1.
+					// Tailwind emits the solid colour and, with `@supports (color: color-mix(…))`, the mix at 90%: with less, over
+					// white a reply does not reach 4.5:1.
 					translucent ? "bg-primary_alt/90 backdrop-blur-lg" : "bg-primary_alt",
 					className,
 				)}

@@ -130,7 +130,7 @@ describe("CompareSlider", () => {
 		expect(html).toContain("Capa de abajo");
 		expect(html).toContain("Capa de arriba");
 		expect(html).toContain('value="30"');
-		// Sin JavaScript no se puede mover: el mando va desactivado hasta hidratar
+		// Without JavaScript it cannot be moved: the handle is disabled until it hydrates
 		expect(html).toMatch(/<input[^>]*disabled/);
 	});
 

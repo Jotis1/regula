@@ -3,7 +3,7 @@ import axe from "axe-core";
 import type { ReactElement } from "react";
 import { expect } from "vitest";
 
-/** Pinta el componente dos veces, en claro y dentro de `.dark-mode`, y devuelve ambos contenedores. */
+/** Renders the component twice, in light and inside `.dark-mode`, and returns both containers. */
 export function renderInThemes(ui: ReactElement): RenderResult & { light: HTMLElement; dark: HTMLElement } {
 	const result = render(
 		<>
@@ -18,7 +18,7 @@ export function renderInThemes(ui: ReactElement): RenderResult & { light: HTMLEl
 	return { ...result, light, dark };
 }
 
-/** Infracciones de axe de nivel serio o crítico. El contraste se mide en Playwright: jsdom no tiene CSS real. */
+/** Serious or critical axe violations. The contrast is measured in Playwright: jsdom has no real CSS. */
 export async function axeViolations(node: Element) {
 	const result = await axe.run(node, {
 		rules: { "color-contrast": { enabled: false }, region: { enabled: false } },
@@ -29,7 +29,7 @@ export async function axeViolations(node: Element) {
 		.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
 }
 
-/** Pinta en ambos temas y exige cero infracciones serias o críticas en cada uno. */
+/** Renders in both themes and requires zero serious or critical violations in each one. */
 export async function expectAccessibleInThemes(ui: ReactElement) {
 	const { light, dark } = renderInThemes(ui);
 	expect(await axeViolations(light), "tema claro").toEqual([]);
@@ -37,7 +37,7 @@ export async function expectAccessibleInThemes(ui: ReactElement) {
 	return { light, dark };
 }
 
-/** Referencias ARIA (`aria-labelledby`, `aria-describedby`, `aria-controls`) que apuntan a un id que no está en `root`. */
+/** ARIA references (`aria-labelledby`, `aria-describedby`, `aria-controls`) to an id that is not in `root`. */
 export function danglingAriaRefs(root: ParentNode): string[] {
 	const out: string[] = [];
 	for (const el of root.querySelectorAll("[aria-labelledby],[aria-describedby],[aria-controls]")) {
@@ -51,7 +51,7 @@ export function danglingAriaRefs(root: ParentNode): string[] {
 	return out;
 }
 
-/** Pinta en servidor y devuelve las referencias ARIA rotas del HTML resultante (sin hidratar). */
+/** Renders on the server and returns the broken ARIA references of the resulting HTML (without hydrating). */
 export function danglingAriaRefsOnServer(html: string): string[] {
 	const host = document.createElement("div");
 	host.innerHTML = html;

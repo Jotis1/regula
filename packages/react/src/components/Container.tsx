@@ -10,8 +10,8 @@ export interface ContainerProps extends HTMLAttributes<HTMLElement> {
 }
 
 /**
- * La caja de la página: centrada, hasta 1280px (`container-max-width-desktop`), con 16px de padding a los lados
- * (`container-padding-mobile`) y 32px desde `lg` (`container-padding-desktop`).
+ * The box of the page: centred, up to 1280px (`container-max-width-desktop`), with 16px of padding on the sides
+ * (`container-padding-mobile`) and 32px from `lg` (`container-padding-desktop`).
  */
 export function Container({ as: Tag = "div", className, ...props }: ContainerProps) {
 	return (

@@ -7,15 +7,15 @@ import { Button } from "./Button.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
 /**
- * Estilos de icono del Figma (`Metric item`, `1560:266217`): `featured` (círculo de color encima de la etiqueta),
- * `featured-inline` (círculo de marca junto al título), `modern` (cuadro blanco con filo encima) y `modern-inline`
- * (cuadro junto a la etiqueta y la cifra).
+ * Icon styles of the Figma (`Metric item`, `1560:266217`): `featured` (colour circle above the label),
+ * `featured-inline` (brand circle next to the title), `modern` (white square with an edge, above) and `modern-inline`
+ * (square next to the label and the figure).
  */
 export type MetricCardIconVariant = "featured" | "featured-inline" | "modern" | "modern-inline";
 
 /**
- * Estilos de gráfica: `sparkline` (pequeña a la derecha de la cifra), `area` (área suave a la derecha, con el icono
- * en el título), `line` (línea a todo el ancho bajo la cifra) y `header` (como `line`, con el título en una banda).
+ * Chart styles: `sparkline` (small, on the right of the figure), `area` (soft area on the right, with the icon in the
+ * title), `line` (full-width line under the figure) and `header` (like `line`, with the title in a band).
  */
 export type MetricCardChartVariant = "sparkline" | "area" | "line" | "header";
 
@@ -128,7 +128,7 @@ const trendOf = ({ trend, change }: Pick<MetricCardProps, "trend" | "change">): 
 const toneOf = (trend: MetricCardTrend, goodWhen: MetricCardProps["goodWhen"]): MetricCardTrend =>
 	goodWhen !== "down" || trend === "flat" ? trend : trend === "up" ? "down" : "up";
 
-/** Puntos de la mini gráfica en una caja de `w`×`h`, con un margen para el trazo. Lo que no es un número se salta. */
+/** Points of the mini chart in a box of `w`×`h`, with a margin for the stroke. What is not a number is skipped. */
 function sparkPath(data: number[], w: number, h: number) {
 	const numbers = data.filter(Number.isFinite);
 	const min = Math.min(...numbers);
@@ -231,7 +231,7 @@ function Change({
 	);
 }
 
-/** Tarjeta con una cifra clave, su tendencia y el periodo de comparación. */
+/** Card with a key figure, its trend and the comparison period. */
 export function MetricCard({
 	label,
 	value,
@@ -391,7 +391,7 @@ export function MetricCard({
 	return (
 		<div
 			className={cx(
-				// Borde de verdad y no sombra interior: los hijos con fondo taparían la sombra
+				// A real border and not an inner shadow: children with a background would cover the shadow
 				"flex flex-col overflow-hidden rounded-xl border border-solid border-secondary bg-primary font-body shadow-xs",
 				header && "bg-secondary",
 				className,
