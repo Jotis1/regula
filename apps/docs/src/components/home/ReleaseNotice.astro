@@ -1,6 +1,5 @@
 ---
-// The notice of a new version, above the title of the home. The site is static, so whoever visits counts the days: the
-// notice comes hidden and the script shows it before the first paint. A version with no date never shows.
+// The last version with news, above the title of the home. It stays until the next one, so it does not say «new».
 import { BadgeGroup } from "@jotis-me/react";
 import type { ChangelogVersion } from "../../lib/changelog";
 
@@ -11,19 +10,11 @@ const { release } = Astro.props;
 ---
 
 {
-	release && (
-		<div hidden data-release={release.date ?? ""}>
-			<BadgeGroup badge="Nuevo" size="lg" href={`/changelog/#v${release.version}`}>
-				Qué trae Regula {release.version}
+	release?.date && (
+		<div data-release>
+			<BadgeGroup badge={release.version} size="lg" href={`/changelog/#v${release.version}`}>
+				Qué trae esta versión
 			</BadgeGroup>
 		</div>
 	)
 }
-<script is:inline>
-	{
-		const DAYS = 10;
-		const notice = document.querySelector("[data-release]");
-		// Without a date the age is NaN, which is never under the limit
-		if (notice) notice.hidden = !(Date.now() - Date.parse(notice.dataset.release) < DAYS * 86_400_000);
-	}
-</script>
