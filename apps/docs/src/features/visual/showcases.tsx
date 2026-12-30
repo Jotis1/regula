@@ -1767,7 +1767,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 			<ScaledPreview
 				width={560}
 				scale={0.45}
-				box={[252, 75]}
+				box={[252, 70]}
 				className="rounded-lg border border-secondary"
 			>
 				<InlineCTA
