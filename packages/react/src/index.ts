@@ -103,6 +103,7 @@ export {
 	type CalendarViewProps,
 } from "./components/CalendarView.js";
 export { CamFrame, type CamFrameProps, type CamFrameRatio } from "./components/CamFrame.js";
+export { Card, type CardProps } from "./components/Card.js";
 export { CardHeader, type CardHeaderProps } from "./components/CardHeader.js";
 export {
 	Carousel,
