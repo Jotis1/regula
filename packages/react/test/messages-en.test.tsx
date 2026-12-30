@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Modal } from "../src/components/Modal.js";
+import { PageHeader } from "../src/components/PageHeader.js";
 import { RegulaMessages } from "../src/components/RegulaMessages.js";
 import { StreamAlert } from "../src/components/StreamAlert.js";
 import { en, es, type Messages, streamEventsEn } from "../src/index.js";
@@ -139,4 +140,15 @@ it("un StreamAlert con streamEventsEn habla en inglés", () => {
 	render(<StreamAlert type="raid" user="lucia_88" amount={1} labels={streamEventsEn} />);
 	expect(screen.getByRole("status").textContent).toContain("Incoming raid");
 	expect(streamShort("follow", {}, streamEventsEn)).toBe("New follower");
+});
+
+it("the path of a PageHeader takes its name from `labels`", () => {
+	render(
+		<PageHeader
+			title="Flags"
+			breadcrumbs={[{ label: "Icons" }]}
+			labels={{ breadcrumbs: en.breadcrumbs }}
+		/>,
+	);
+	expect(screen.getByRole("navigation").getAttribute("aria-label")).toBe("Breadcrumbs");
 });
