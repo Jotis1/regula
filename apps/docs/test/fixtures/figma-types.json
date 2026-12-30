@@ -1503,7 +1503,7 @@
 		{
 			"label": "Con icono",
 			"props": {
-				"variant": "icon-simple",
+				"variant": "card",
 				"options": [
 					{
 						"value": "mensual",

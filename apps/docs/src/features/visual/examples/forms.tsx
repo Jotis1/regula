@@ -295,7 +295,7 @@ export function RadioGroupExample() {
 			</div>
 			<div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
 				<RadioGroup
-					variant="icon-simple"
+					variant="card"
 					aria-label="Plan con icono"
 					defaultValue="basico"
 					options={[
@@ -316,7 +316,7 @@ export function RadioGroupExample() {
 					]}
 				/>
 				<RadioGroup
-					variant="icon-simple"
+					variant="card"
 					indicator="checkbox"
 					aria-label="Responsable"
 					defaultValue="arthur"
@@ -338,7 +338,7 @@ export function RadioGroupExample() {
 					]}
 				/>
 				<RadioGroup
-					variant="icon-simple"
+					variant="card"
 					indicator="checkbox"
 					aria-label="Método de pago"
 					defaultValue="visa"
@@ -358,7 +358,7 @@ export function RadioGroupExample() {
 					]}
 				/>
 				<RadioGroup
-					variant="icon-simple"
+					variant="card"
 					size="md"
 					aria-label="Plan md"
 					defaultValue="pro"

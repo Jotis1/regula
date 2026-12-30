@@ -342,7 +342,6 @@ export const formularios: Record<string, Start> = {
 				label: "Elegir cómo pagar",
 				props: {
 					label: "Método de pago",
-					variant: "icon-simple",
 					options: "Métodos de pago",
 					defaultValue: "visa",
 				},

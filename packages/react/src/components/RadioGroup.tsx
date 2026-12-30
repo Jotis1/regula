@@ -63,11 +63,10 @@ export interface RadioGroupProps extends FieldProps {
 	/**
 	 * How each option is seen.
 	 * - `default`: the usual circle with its text.
-	 * - `card`: each option in a box, with a border of the brand colour on the chosen one.
-	 * - `icon-simple`: the same box, for options with an `icon`, an `avatar` or a `paymentIcon` (`card` takes them too).
+	 * - `card`: each option in a box, with a border of the brand colour on the chosen one. For few options.
 	 * @default "default"
 	 */
-	variant?: "default" | "card" | "icon-simple";
+	variant?: "default" | "card";
 	/**
 	 * Solo en tarjetas: círculo (`radio`) o casilla con check (`checkbox`), arriba a la derecha.
 	 * @default "radio"
