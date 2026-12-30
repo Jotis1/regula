@@ -32,6 +32,7 @@
 		"default": 48,
 		"pages": {
 			"/changelog/": 70,
+			"/changelog/*/": 70,
 			"/standards/color/": 63,
 			"/components/color-picker/": 57,
 			"/components/modal/compositions/": 104,
