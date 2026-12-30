@@ -381,7 +381,10 @@ export function Input({
 			className={className}
 		>
 			{split ? (
-				<div className={controlClasses(size, error, disabled, true)}>
+				<div
+					data-field-box={trailingButton ? "" : undefined}
+					className={controlClasses(size, error, disabled, true)}
+				>
 					{leadingSelect ? (
 						<AddonSelect
 							select={leadingSelect}
@@ -415,7 +418,9 @@ export function Input({
 					{endButton}
 				</div>
 			) : (
-				<div className={controlClasses(size, error, disabled)}>{field}</div>
+				<div className={controlClasses(size, error, disabled)}>
+					{field}
+				</div>
 			)}
 		</FieldShell>
 	);
