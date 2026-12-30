@@ -16,10 +16,10 @@
 
 ## 4. Claude Code y OpenSpec
 
-- [ ] 4.1 `alwaysLoad` en el `.mcp.json` del repo, la guía y `AGT-003`
-- [ ] 4.2 El hook, con un test por escenario, y su configuración en `.claude/settings.json`
-- [ ] 4.3 La regla en `openspec/config.yaml` y en `AGT-013`
-- [ ] 4.4 `/start/mcp/` con las tres cosas
+- [x] 4.1 `alwaysLoad` en el `.mcp.json` del repo, la guía y `AGT-003`
+- [x] 4.2 El hook, con un test por escenario, y su configuración en `.claude/settings.json`
+- [x] 4.3 La regla en `openspec/config.yaml` y en `AGT-013`
+- [x] 4.4 `/start/mcp/` con las tres cosas
 
 ## 5. Cierre
 
