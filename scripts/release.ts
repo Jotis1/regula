@@ -40,6 +40,9 @@ export function checkVersions(packed: Packed[], manifests: Pick<Packed, "name" |
 /** Git tag of a published version, with the name Changesets gives it. */
 export const tagOf = ({ name, version }: Pick<Packed, "name" | "version">) => `${name}@${version}`;
 
+/** npm's tag of a version: the name of its suffix (`beta` for `1.0.0-beta.0`), so that `latest` stays as it is (VER-004). */
+export const distTag = (version: string) => /^[\d.]+-([a-z]+)/.exec(version)?.[1] ?? "latest";
+
 function published(name: string, version: string): boolean {
 	const r = spawnSync("npm", ["view", `${name}@${version}`, "version"], { encoding: "utf8", shell });
 	return r.status === 0 && r.stdout.trim() === version;
@@ -68,7 +71,16 @@ if (import.meta.main) {
 			console.log(`${name}@${version} ya está en npm: se salta.`);
 			continue;
 		}
-		const args = ["publish", tgz, "--access", "public", "--provenance", "--ignore-scripts"];
+		const args = [
+			"publish",
+			tgz,
+			"--tag",
+			distTag(version),
+			"--access",
+			"public",
+			"--provenance",
+			"--ignore-scripts",
+		];
 		execFileSync("npm", dryRun ? [...args, "--dry-run"] : args, { stdio: "inherit", shell });
 		count++;
 	}

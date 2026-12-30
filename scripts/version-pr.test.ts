@@ -21,6 +21,15 @@ describe("the diff of the version PR", () => {
 		).toEqual([]);
 	});
 
+	it("accepts a prerelease, which keeps its changesets in a folder", () => {
+		expect(
+			versionProblems([
+				change(".changeset/a-change.md", { mode: "000000" }),
+				change(".changeset/pre/a-change.md"),
+			]),
+		).toEqual([]);
+	});
+
 	it("names any other file", () => {
 		for (const path of [
 			".github/workflows/release.yml",

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkVersions, ORDER, releasePlan, tagOf } from "./release";
+import { checkVersions, distTag, ORDER, releasePlan, tagOf } from "./release";
 
 const packed = (name: string, version = "1.2.3") => ({ name, version, tgz: `${name}.tgz` });
 
@@ -57,6 +57,14 @@ describe("releasePlan", () => {
 	});
 });
 
+describe("distTag", () => {
+	it("gives a prerelease its own tag, and `latest` only to a final version (VER-004)", () => {
+		expect(distTag("1.0.0-beta.0")).toBe("beta");
+		expect(distTag("1.0.0-rc.12")).toBe("rc");
+		expect(distTag("1.0.0")).toBe("latest");
+	});
+});
+
 describe("checkVersions", () => {
 	const commit = ORDER.map((name) => ({ name, version: "1.2.3" }));
 
@@ -91,6 +99,13 @@ describe("release.yml", () => {
 		const { publish, pack } = releaseJobs();
 		expect(publish).toMatchObject({ environment: "npm", needs: "pack" });
 		expect(pack?.if).toContain("needs.version.outputs.released == 'false'");
+	});
+
+	it("does not take the changesets that a prerelease already used for new ones", () => {
+		const run = releaseJobs()
+			.version?.steps?.map((s) => s.run ?? "")
+			.join("\n");
+		expect(run).toContain("find .changeset -maxdepth 1 ");
 	});
 
 	it("has one job that writes the version PR, and the one that calculates it can only read", () => {
