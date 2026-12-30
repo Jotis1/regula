@@ -5,7 +5,9 @@
 // Components are named as in their card (`name` in the frontmatter); a test checks that each one in the collection is
 // in a single group and that no group names one that does not exist.
 
-export type SectionId = "start" | "components" | "icons" | "standards";
+import { type NavTexts, nav as TEXTS } from "../i18n/es/nav";
+
+export type SectionId = keyof NavTexts["sections"];
 
 export interface Section {
 	id: SectionId;
@@ -16,10 +18,10 @@ export interface Section {
 
 /** The four sections of the header, in order. No component type gets its own: the stream pieces are a group of Componentes. */
 export const SECTIONS: readonly Section[] = [
-	{ id: "start", label: "Empezar", href: "/start/install/" },
-	{ id: "components", label: "Componentes", href: "/components/" },
-	{ id: "icons", label: "Iconos", href: "/icons/" },
-	{ id: "standards", label: "Normas", href: "/standards/" },
+	{ id: "start", label: TEXTS.sections.start, href: "/start/install/" },
+	{ id: "components", label: TEXTS.sections.components, href: "/components/" },
+	{ id: "icons", label: TEXTS.sections.icons, href: "/icons/" },
+	{ id: "standards", label: TEXTS.sections.standards, href: "/standards/" },
 ];
 
 export interface StandardAreaEntry {
@@ -30,39 +32,39 @@ export interface StandardAreaEntry {
 
 /** The standards areas, in reading order. A test checks they match the files in content/standards. */
 export const STANDARD_AREAS: readonly StandardAreaEntry[] = [
-	{ slug: "naming", label: "Nombres" },
-	{ slug: "language", label: "Idioma" },
-	{ slug: "stack", label: "Stack y herramientas" },
-	{ slug: "structure", label: "Estructura" },
-	{ slug: "code", label: "Código" },
-	{ slug: "testing", label: "Tests" },
-	{ slug: "documentation", label: "Documentación" },
-	{ slug: "versioning", label: "Versiones y dependencias" },
-	{ slug: "security", label: "Seguridad" },
-	{ slug: "composition", label: "Composición" },
-	{ slug: "content", label: "Contenido" },
-	{ slug: "color", label: "Color" },
-	{ slug: "typography", label: "Tipografía" },
-	{ slug: "layout", label: "Espaciado" },
-	{ slug: "states", label: "Sombras y estados" },
-	{ slug: "iconography", label: "Iconografía" },
-	{ slug: "backgrounds", label: "Fondos" },
-	{ slug: "brand", label: "Marca" },
-	{ slug: "print", label: "Documentos y PDF" },
-	{ slug: "components", label: "Componentes" },
-	{ slug: "accessibility", label: "Accesibilidad" },
-	{ slug: "performance", label: "Rendimiento" },
-	{ slug: "seo", label: "SEO" },
-	{ slug: "localization", label: "Internacionalización" },
-	{ slug: "git", label: "Git" },
-	{ slug: "ci", label: "CI" },
-	{ slug: "process", label: "Proceso" },
-	{ slug: "agents", label: "Agentes" },
+	{ slug: "naming", label: TEXTS.pages["/standards/naming/"] },
+	{ slug: "language", label: TEXTS.pages["/standards/language/"] },
+	{ slug: "stack", label: TEXTS.pages["/standards/stack/"] },
+	{ slug: "structure", label: TEXTS.pages["/standards/structure/"] },
+	{ slug: "code", label: TEXTS.pages["/standards/code/"] },
+	{ slug: "testing", label: TEXTS.pages["/standards/testing/"] },
+	{ slug: "documentation", label: TEXTS.pages["/standards/documentation/"] },
+	{ slug: "versioning", label: TEXTS.pages["/standards/versioning/"] },
+	{ slug: "security", label: TEXTS.pages["/standards/security/"] },
+	{ slug: "composition", label: TEXTS.pages["/standards/composition/"] },
+	{ slug: "content", label: TEXTS.pages["/standards/content/"] },
+	{ slug: "color", label: TEXTS.pages["/standards/color/"] },
+	{ slug: "typography", label: TEXTS.pages["/standards/typography/"] },
+	{ slug: "layout", label: TEXTS.pages["/standards/layout/"] },
+	{ slug: "states", label: TEXTS.pages["/standards/states/"] },
+	{ slug: "iconography", label: TEXTS.pages["/standards/iconography/"] },
+	{ slug: "backgrounds", label: TEXTS.pages["/standards/backgrounds/"] },
+	{ slug: "brand", label: TEXTS.pages["/standards/brand/"] },
+	{ slug: "print", label: TEXTS.pages["/standards/print/"] },
+	{ slug: "components", label: TEXTS.pages["/standards/components/"] },
+	{ slug: "accessibility", label: TEXTS.pages["/standards/accessibility/"] },
+	{ slug: "performance", label: TEXTS.pages["/standards/performance/"] },
+	{ slug: "seo", label: TEXTS.pages["/standards/seo/"] },
+	{ slug: "localization", label: TEXTS.pages["/standards/localization/"] },
+	{ slug: "git", label: TEXTS.pages["/standards/git/"] },
+	{ slug: "ci", label: TEXTS.pages["/standards/ci/"] },
+	{ slug: "process", label: TEXTS.pages["/standards/process/"] },
+	{ slug: "agents", label: TEXTS.pages["/standards/agents/"] },
 ];
 
 export interface ComponentGroup {
 	/** Anchor in `/components/` (`/components/#acciones`). */
-	id: string;
+	id: keyof NavTexts["groups"];
 	label: string;
 	/** What the group is for, in one sentence: that of the group map and of the group's header in `/components/`. */
 	description: string;
@@ -81,100 +83,87 @@ const names = (list: string): string[] => list.split(" ");
 export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 	{
 		id: "acciones",
-		label: "Acciones",
-		description: "Lo que se pulsa para que pase algo.",
+		...TEXTS.groups.acciones,
 		components: names(
 			"Button ButtonUtility CloseButton ButtonGroup ToggleButton CopyValue SocialButton SocialButtonGroup AppStoreBadge",
 		),
 	},
 	{
 		id: "formularios",
-		label: "Formularios",
-		description: "Para pedir datos sin que duela.",
+		...TEXTS.groups.formularios,
 		components: names(
 			"Input Textarea Select MultiSelect Autocomplete Checkbox Radio RadioGroup Toggle FieldGroup NumberInput DatePicker FileUpload Slider TagInput VerificationCodeInput ColorPicker ColorPickerDropdown TextEditor",
 		),
 	},
 	{
 		id: "navegacion",
-		label: "Navegación",
-		description: "Para moverse y saber dónde estás.",
+		...TEXTS.groups.navegacion,
 		components: names(
 			"Tabs Dropdown ContextMenu SidebarNav HeaderNav Breadcrumbs Pagination PaginationDots Pager ProgressSteps CommandMenu TreeView SkipLink",
 		),
 	},
 	{
 		id: "capas",
-		label: "Capas",
-		description: "Lo que aparece encima de la página.",
+		...TEXTS.groups.capas,
 		components: names("Modal Slideout Popover HoverCard Tooltip HelpIcon CopyTooltip Spotlight"),
 	},
 	{
 		id: "avisos-y-carga",
-		label: "Avisos y carga",
-		description: "Para decir qué pasa y cuánto falta.",
+		...TEXTS.groups["avisos-y-carga"],
 		components: names(
 			"Alert Notification ToastProvider Banner EmptyState Spinner Skeleton ProgressBar ProgressCircle",
 		),
 	},
 	{
 		id: "etiquetas-e-identidad",
-		label: "Etiquetas e identidad",
-		description: "Estados, personas y marcas.",
+		...TEXTS.groups["etiquetas-e-identidad"],
 		components: names(
 			"Badge BadgeGroup Tag Avatar AvatarGroup AvatarLabel AvatarProfilePhoto FeaturedIcon IconTile AppIcon CheckIcon CheckItem Rating RatingBadge Kbd Highlight TokenSwatch",
 		),
 	},
 	{
 		id: "datos",
-		label: "Datos",
-		description: "Tablas, listas y cifras.",
+		...TEXTS.groups.datos,
 		components: names(
 			"Table FilterBar FilterMenu FilterPanel DataList MetricCard AnimatedNumber ActivityFeed CalendarView EventDetail",
 		),
 	},
 	{
 		id: "graficas",
-		label: "Gráficas",
-		description: "Números que se miran.",
+		...TEXTS.groups.graficas,
 		components: names("LineChart BarChart PieChart RadarChart ActivityGauge ChartLegend ChartMarker"),
 	},
 	{
 		id: "estructura-de-pagina",
-		label: "Estructura de página",
-		description: "Cabeceras, secciones y pies.",
+		...TEXTS.groups["estructura-de-pagina"],
 		components: names(
 			"Container PageHeader SectionHeader SectionLabel SectionFooter Card CardHeader ContentDivider Accordion Disclosure LinkCard InlineCTA RegulaMessages RegulaLinks",
 		),
 	},
 	{
 		id: "contenido-y-medios",
-		label: "Contenido y medios",
-		description: "Texto largo, código, imágenes y vídeo.",
+		...TEXTS.groups["contenido-y-medios"],
 		components: names(
 			"Message MessageInput CodeSnippet Terminal ImageViewer Carousel CompareSlider VideoPlayer QRCode FileAttachment",
 		),
 	},
 	{
 		id: "fondos-y-maquetas",
-		label: "Fondos y maquetas",
-		description: "Decorado y marcos.",
+		...TEXTS.groups["fondos-y-maquetas"],
 		components: names(
 			"BackgroundPattern BackgroundOverlay TransparencyGrid BrowserFrame ScreenMockup LaptopMockup PhoneMockup CreditCard ExampleCard ScaledPreview",
 		),
 	},
 	{
 		id: "web-de-marketing",
-		label: "Web de marketing",
-		description: "Para contar la app a quien no la tiene.",
+		...TEXTS.groups["web-de-marketing"],
 		components: names(
 			"Footer PricingCard Testimonial TeamMemberCard BlogPostCard SubscribeCard JobPostCard",
 		),
 	},
 	{
 		id: "stream",
-		label: "Stream",
-		description: "Lo que se ve en un directo y en la página del canal.",
+		...TEXTS.groups.stream,
 		stream: true,
 		// Alerts, whole scenes, what goes over the game and the channel page
 		components: names(

@@ -1,6 +1,6 @@
 // What the MCP server answers to the three questions of the home. They run at build time, on the same tools and the same
 // public JSON files as the server, so the home never shows an old answer.
-import type { APIRoute } from "astro";
+import type { APIContext, APIRoute } from "astro";
 import { loadData, type RegulaData } from "../features/mcp/data";
 import { TOOLS } from "../features/mcp/tools";
 import { GET as changes } from "../pages/changes.json";
@@ -46,12 +46,13 @@ export function previousWithNews(versions: RegulaData["changes"]["versions"]): s
 	return from;
 }
 
-export async function homeAnswers(context: Parameters<APIRoute>[0]): Promise<HomeAnswers> {
+export async function homeAnswers(site: URL): Promise<HomeAnswers> {
 	// shortcut: `loadData` keeps what it read, so in development a change shows after a restart
-	const data = await loadData((context.site as URL).href, async (url) => {
+	const data = await loadData(site.href, async (url) => {
 		const file = FILES[new URL(url).pathname];
 		if (!file) throw new Error(`home: ${url} is not a public file`);
-		return file(context);
+		// The files only look at the address of the site
+		return file({ site } as APIContext);
 	});
 	return {
 		component: ask(data, "search", "query", "fecha"),

@@ -53,9 +53,11 @@ import {
 	Type01,
 	VideoRecorder,
 } from "@untitledui/icons";
+import { hrefIn, type Lang } from "./i18n";
+import { textsOf } from "./i18n/texts";
 import { STANDARD_AREAS } from "./lib/catalog";
 import { fold } from "./lib/fold";
-import { byId, type NavGroup, type NavItem, navSectionOf, pageOf, pagesOf } from "./nav";
+import { byId, groupLabel, type NavGroup, type NavItem, named, navSectionOf, pageOf, pagesOf } from "./nav";
 
 /** The icon of each group of pages or components and each standards area, by its id. A test checks none is missing or repeated. */
 const GROUP_ICONS: Record<string, IconProp> = {
@@ -135,21 +137,23 @@ const wordsOf = (item: NavItem) => (item.keywords ? fold(item.keywords) : undefi
  * The `SidebarNav` items of a page: the tree of its section. The groups of Components are dropdowns, with the one of
  * the current page open.
  */
-export function sidebarTree(current: string): SidebarTree {
+export function sidebarTree(current: string, lang: Lang = "es"): SidebarTree {
+	const texts = textsOf(lang).nav;
 	const section = byId(navSectionOf(current));
 	const keywords: Record<string, string> = {};
 	const leaf = (item: NavItem): SidebarNavItem => {
 		const extra = wordsOf(item);
-		if (extra) keywords[item.href] = extra;
+		const href = hrefIn(lang, item.href);
+		if (extra) keywords[href] = extra;
 		return {
-			label: item.label,
-			href: item.href,
+			label: named(item, texts).label,
+			href,
 			icon: PAGE_ICONS[item.href],
 			current: item.href === pageOf(current),
 		};
 	};
 	const parent = (group: NavGroup): SidebarNavItem => ({
-		label: group.label,
+		label: groupLabel(group, texts),
 		icon: GROUP_ICONS[group.id],
 		badge: String(group.items.length),
 		children: group.items.map(leaf),

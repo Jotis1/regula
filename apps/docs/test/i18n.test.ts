@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { hrefIn, inEveryLang, langOf, pathOf } from "../src/i18n";
+import { fill, hrefIn, inEveryLang, langOf, pathOf } from "../src/i18n";
+import { textsOf } from "../src/i18n/texts";
+import { menuItems, nav } from "../src/nav";
+import { sidebarTree } from "../src/side-nav";
 
 describe("direcciones en dos idiomas (docs-site, «La web en español y en inglés»)", () => {
 	it("el idioma sale de la dirección, y solo de un `/en` entero", () => {
@@ -31,5 +34,44 @@ describe("direcciones en dos idiomas (docs-site, «La web en español y en ingl�
 			{ params: { slug: "button", lang: "en" }, props: { n: 1 } },
 		]);
 		expect(inEveryLang()).toHaveLength(2);
+	});
+});
+
+describe("navegación en los dos idiomas", () => {
+	const linksOf = (items: readonly { href?: string; label?: unknown; children?: unknown }[]): string[] =>
+		items.flatMap((i) => [
+			`${i.href ?? ""} ${i.label}`,
+			...linksOf((i.children as { href?: string; label?: unknown }[]) ?? []),
+		]);
+
+	it("en inglés, cada enlace del lateral lleva a /en/, y no queda ningún nombre en español", () => {
+		const spanish = new Set(
+			linksOf(["/", "/components/", "/icons/", "/standards/"].flatMap((p) => sidebarTree(p).items)),
+		);
+		for (const path of ["/", "/components/", "/icons/", "/standards/"]) {
+			const links = linksOf(sidebarTree(path, "en").items);
+			for (const link of links) expect(link).toMatch(/^( |\/en\/)/);
+			for (const link of links.filter((l) => l.startsWith(" ")))
+				expect(link === " Stream" || !spanish.has(link), link).toBe(true);
+		}
+	});
+
+	it("cada página con nombre propio está en el catálogo, y al revés", () => {
+		const pages = [...nav.flatMap((s) => s.items.map((i) => i.href)), "/components/"];
+		expect(pages.sort()).toEqual(Object.keys(textsOf("es").nav.pages).sort());
+	});
+
+	it("el menú del móvil marca la misma página en los dos idiomas", () => {
+		const current = (lang: "es" | "en") =>
+			linksOf(menuItems("/icons/flags/", lang, textsOf(lang).nav)).filter((l) => l.includes("flags"));
+		expect(current("es")).toEqual(["/icons/flags/ Banderas"]);
+		expect(current("en")).toEqual(["/en/icons/flags/ Flags"]);
+	});
+});
+
+describe("fill", () => {
+	it("rellena los huecos y deja a la vista el que no tiene valor", () => {
+		expect(fill("{n} de {total}", { n: 0, total: 3 })).toBe("0 de 3");
+		expect(fill("{n} de {total}", { n: 1 })).toBe("1 de {total}");
 	});
 });

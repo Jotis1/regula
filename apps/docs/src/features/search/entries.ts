@@ -14,15 +14,8 @@ export interface SearchEntry {
 	keywords?: string;
 }
 
-/** Order and name of the groups in the menu. */
-export const GROUPS: [SearchGroup, string][] = [
-	["pages", "Páginas"],
-	["components", "Componentes"],
-	["tokens", "Tokens"],
-	["icons", "Iconos"],
-	["standards", "Normas"],
-	["text", "En el texto"],
-];
+/** Order of the groups in the menu. */
+const GROUPS: SearchGroup[] = ["pages", "components", "tokens", "icons", "standards", "text"];
 
 const LIMIT: Record<SearchGroup, number> = {
 	pages: 8,
@@ -117,7 +110,7 @@ export function searchGroups(
 	entries: SearchEntry[],
 	query: string,
 	text: SearchEntry[] = [],
-): { group: SearchGroup; label: string; entries: SearchEntry[] }[] {
+): { group: SearchGroup; entries: SearchEntry[] }[] {
 	const needle = fold(query.trim());
 	const found = new Map<SearchGroup, SearchEntry[]>();
 	if (!needle)
@@ -142,9 +135,8 @@ export function searchGroups(
 			text.filter((e) => !shown.has(e.href)),
 		);
 	}
-	return GROUPS.map(([group, label]) => ({
+	return GROUPS.map((group) => ({
 		group,
-		label,
 		entries: (found.get(group) ?? []).slice(0, LIMIT[group]),
 	})).filter((g) => g.entries.length > 0);
 }

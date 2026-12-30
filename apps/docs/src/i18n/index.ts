@@ -24,3 +24,7 @@ export const inEveryLang = <P extends Record<string, unknown>, D = undefined>(
 			props: props as D,
 		})),
 	);
+
+/** Puts the values in the `{gaps}` of a text: `fill("{n} props", { n: 3 })`. */
+export const fill = (text: string, values: Record<string, string | number>): string =>
+	text.replace(/\{(\w+)\}/g, (gap, name: string) => String(values[name] ?? gap));

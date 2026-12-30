@@ -5,11 +5,13 @@
 import { Button, Dropdown } from "@jotis-me/react";
 import { type ThemeChoice, useTheme } from "@jotis-me/react/theme";
 import { ChevronDown, Monitor01, Moon01, Sun } from "@untitledui/icons";
-import { THEME_OPTIONS } from "../lib/theme";
+import type { Lang } from "../i18n";
+import type { ShellTexts } from "../i18n/es/shell";
+import { InLang } from "./InLang";
 
 const ICONS = { system: Monitor01, light: Sun, dark: Moon01 } as const;
 
-const ITEMS = THEME_OPTIONS.map((o) => ({ icon: ICONS[o.value], label: o.label, value: o.value }));
+const THEMES: ThemeChoice[] = ["system", "light", "dark"];
 
 // Class names are written out in full so Tailwind can find them
 const ICON_SHOWN: Record<ThemeChoice, string> = {
@@ -23,43 +25,48 @@ const TEXT_SHOWN: Record<ThemeChoice, string> = {
 	dark: "hidden in-data-[theme-choice=dark]:inline",
 };
 
-// Same button the Dropdown renders by default, plus the chosen icon in its `iconLeading` slot, so icon and text line
-// up as in any other button of the system
-const TRIGGER = (
-	<Button
-		hierarchy="secondary"
-		iconTrailing={ChevronDown}
-		iconLeading={
-			// biome-ignore lint/complexity/noUselessFragments: IconProp takes one element, so the mapped icons need a wrapper
-			<>
-				{THEME_OPTIONS.map((o) => {
-					const Icon = ICONS[o.value];
-					return <Icon key={o.value} size={20} className={ICON_SHOWN[o.value]} />;
-				})}
-			</>
-		}
-	>
-		{/* The accessible name is «Tema: Claro»: hidden texts (display: none) do not count */}
-		<span className="sr-only">Tema: </span>
-		{THEME_OPTIONS.map((o) => (
-			<span key={o.value} className={TEXT_SHOWN[o.value]}>
-				{o.label}
-			</span>
-		))}
-	</Button>
-);
+interface ThemeMenuProps {
+	texts: ShellTexts["theme"];
+	lang: Lang;
+}
 
-export function ThemeMenu() {
+export function ThemeMenu({ texts, lang }: ThemeMenuProps) {
 	// The choice is unknown until hydration (CSS shows it); the menu only opens once hydrated
 	const [choice, setTheme] = useTheme();
 
 	return (
-		<Dropdown
-			trigger={TRIGGER}
-			aria-label="Tema"
-			value={choice}
-			onChange={(value) => setTheme(value as ThemeChoice)}
-			items={ITEMS}
-		/>
+		<InLang lang={lang}>
+			<Dropdown
+				trigger={
+					// Same button the Dropdown renders by default, plus the chosen icon in its `iconLeading` slot, so icon and
+					// text line up as in any other button of the system
+					<Button
+						hierarchy="secondary"
+						iconTrailing={ChevronDown}
+						iconLeading={
+							// biome-ignore lint/complexity/noUselessFragments: IconProp takes one element, so the mapped icons need a wrapper
+							<>
+								{THEMES.map((value) => {
+									const Icon = ICONS[value];
+									return <Icon key={value} size={20} className={ICON_SHOWN[value]} />;
+								})}
+							</>
+						}
+					>
+						{/* The accessible name is «Tema: Claro»: hidden texts (display: none) do not count */}
+						<span className="sr-only">{texts.label}: </span>
+						{THEMES.map((value) => (
+							<span key={value} className={TEXT_SHOWN[value]}>
+								{texts[value]}
+							</span>
+						))}
+					</Button>
+				}
+				aria-label={texts.label}
+				value={choice}
+				onChange={(value) => setTheme(value as ThemeChoice)}
+				items={THEMES.map((value) => ({ icon: ICONS[value], label: texts[value], value }))}
+			/>
+		</InLang>
 	);
 }

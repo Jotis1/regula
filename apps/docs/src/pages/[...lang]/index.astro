@@ -49,7 +49,7 @@ const files = import.meta.glob<string>("../../../../../packages/*/CHANGELOG.md",
 const release = lastWithNews(mergeChangelogs(Object.values(files)));
 // A yellow, because it shows both things: the scale and the fix of the contrast
 const brand = brandOf("#ffd500");
-const answers = await homeAnswers(Astro);
+const answers = await homeAnswers(Astro.site as URL);
 
 const previewIcons: IconComponent[] = [SearchLg, Calendar, Bell01, Lock01, Zap];
 const swatches = ["bg-brand-solid", "bg-primary-solid", "bg-tertiary", "bg-success-solid", "bg-error-solid"];
