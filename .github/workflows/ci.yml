@@ -84,8 +84,6 @@ jobs:
             - run: bun install --frozen-lockfile
             - name: Biome
               run: bunx biome ci --error-on-warnings .
-            - name: Nada lee reference/ (congelada)
-              run: bun run check:reference
             # NAM-001 y NAM-002: los paquetes privados en dominio inverso y los publicados bajo @jotis-me
             - name: Nombres de paquete
               run: bun run check:names

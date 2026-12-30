@@ -68,10 +68,9 @@ bun run lint                 # Biome: lint y formato
 | `packages/`  | Paquetes publicados en npm                                                          |
 | `apps/docs`  | La web regula.jotis.me (Astro)                                                      |
 | `examples/`  | Proyectos Next.js y Astro que consumen los paquetes                                 |
-| `reference/` | Copia congelada de la guía original (versión `9fe2`): solo procedencia, nada la lee |
 | `openspec/`  | Specs y cambios                                                                     |
 
-El repo es la fuente de verdad del sistema (tokens, iconos, marca, componentes, fichas y guía). El artefacto "Jotis.me" de Claude se genera desde aquí y es de solo lectura.
+El repo es la fuente de verdad del sistema (tokens, iconos, marca, componentes, fichas y guía). El artefacto "Jotis.me" de Claude se genera desde aquí y es de solo lectura. La guía original de la que salió todo (versión `9fe2`, carpeta `reference/`) está en el historial, en la etiqueta `reference-original`.
 
 ## Licencia
 

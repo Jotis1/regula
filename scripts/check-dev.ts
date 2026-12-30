@@ -559,9 +559,9 @@ const FORBIDDEN = new RegExp(DASH);
 // No spaces inside the backticks: "`right` - `left`" with a dot would otherwise look like a mention.
 const MENTION = new RegExp(`«[ ]?${DASH}[ ]?»|\`${DASH}\``, "g");
 const TEXT_FILE = /\.(md|mdx|ya?ml|jsonc?|tsx?|mts|astro|mjs|cjs|js|css|html|svg|txt)$/;
-/** History, frozen copies, files written by outside tools and generated output stay as they are. */
+/** History, files written by outside tools and generated output stay as they are. */
 const OUT_OF_TYPOGRAPHY =
-	/^(reference\/|openspec\/changes\/archive\/|\.claude\/|\.agents\/|packages\/assets\/assets\/)|(^|\/)CHANGELOG\.md$|\.generated\./;
+	/^(openspec\/changes\/archive\/|\.claude\/|\.agents\/|packages\/assets\/assets\/)|(^|\/)CHANGELOG\.md$|\.generated\./;
 
 /** Whether LNG-005 applies to a file tracked by Git. */
 export const inTypographyScope = (path: string): boolean =>
@@ -862,9 +862,7 @@ const HAND_DOTS = /•{2,}|(["'`>])\*{3,}(?=["'`<])/;
 
 /** Rules of code and text that a search can see in any source: formats, random ids, emojis and secrets by hand. */
 export function sourceProblems(file: SourceFile): string[] {
-	// `reference/` is a frozen copy
-	if (/^reference\//.test(file.path) || TESTS.test(file.path) || WRONG_ON_PURPOSE.test(file.path))
-		return [];
+	if (TESTS.test(file.path) || WRONG_ON_PURPOSE.test(file.path)) return [];
 	const { covers, problems: out } = ignoredLines(file);
 	const rules: [string, RegExp, string][] = [
 		["LOC-002", NO_LOCALE, "a format without its locale; write it (`es-ES`)"],

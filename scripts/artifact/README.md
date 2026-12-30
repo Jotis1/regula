@@ -33,7 +33,7 @@ Lo que la herramienta lee (`action: "read"` con `path` o `paths`) lo guarda en l
 
 **Si una publicación se rechaza** («You haven't viewed the latest version»), alguien ha publicado una versión nueva, a menudo el propio tipo, que actualiza sus ficheros (`artifact-type/…`, `index.html`). Haz un `read` del `url` sin `path`, mira con `list` + `scope: "files"` si cambió algo de `project/` y vuelve a enviar. `out_dir` no admite rutas cortas de Windows (`JUANCU~1`): usa la carpeta por defecto.
 
-Si hay que volver atrás: republica los ficheros de `reference/` (versión `9fe2`) sin `"editing": "code"`. El repo no depende del artefacto en ningún paso.
+Si hay que volver atrás: republica los ficheros de `reference/` (versión `9fe2`), que están en la etiqueta `reference-original`, sin `"editing": "code"`. El repo no depende del artefacto en ningún paso.
 
 ## Por qué así
 

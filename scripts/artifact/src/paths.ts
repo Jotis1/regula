@@ -1,4 +1,4 @@
-// Rutas del repo que lee el generador. Nunca `reference/` (design D1): todo sale de los paquetes y de la web.
+// Rutas del repo que lee el generador. Todo sale de los paquetes y de la web.
 import { join } from "node:path";
 
 export const ROOT = join(import.meta.dirname, "../../..");
