@@ -1,0 +1,36 @@
+## ADDED Requirements
+
+### Requirement: Cada receta enseña su pantalla
+Cada receta SHALL abrir con la pantalla de la que habla, hecha con componentes de Regula, que sigue el tema de la web y se adapta al ancho. SHALL tener un nombre accesible y SHALL NOT añadir paradas de tabulador.
+
+#### Scenario: Abrir la receta del panel
+- **WHEN** alguien abre la receta del panel en un móvil en oscuro
+- **THEN** ve antes del texto un panel en oscuro, con la forma que tendría en ese móvil
+
+### Requirement: Índice de normas con sus títulos
+El índice de cada área de normas SHALL decir de qué va cada una, y no solo su código.
+
+#### Scenario: Buscar una norma en su área
+- **WHEN** alguien abre Composición en un ordenador
+- **THEN** encuentra en el índice la norma sobre deshacer sin conocer su código
+
+### Requirement: Nombres de los iconos enteros
+La galería de iconos SHALL enseñar entero el nombre de cada uno.
+
+#### Scenario: Iconos parecidos
+- **WHEN** se ven juntos `AlignHorizontalCentre01` y `AlignHorizontalCentre02`
+- **THEN** se distinguen por su nombre sin pulsarlos
+
+### Requirement: Páginas largas por partes
+El historial SHALL enseñar abiertas las tres últimas versiones y las demás, cerradas. En un móvil, la lista de componentes SHALL enseñar los grupos cerrados. Un enlace a una parte cerrada SHALL abrirla.
+
+#### Scenario: Enlace a una versión vieja
+- **WHEN** alguien abre un enlace a la 0.17.0
+- **THEN** esa versión aparece abierta y a la vista
+
+### Requirement: Un dato, una vez
+Una ficha SHALL NOT repetir su categoría fuera de las migas, y la galería de iconos SHALL decir su total una sola vez por pestaña.
+
+#### Scenario: Ficha de Button
+- **WHEN** se abre la ficha de `Button`
+- **THEN** «Acciones» sale en las migas y no en una etiqueta debajo del título
