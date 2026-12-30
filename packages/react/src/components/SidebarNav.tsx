@@ -246,10 +246,15 @@ function NavList({ items, slim, native, tiered, labelledBy }: NavListProps) {
 /** La ficha del usuario de `slim`: solo el avatar, con el nombre para lectores. */
 function SlimUser({ user }: { user: AvatarLabelProps }) {
 	const m = useMessages();
-	const { name, supporting: _supporting, size: _size, labels, ...avatar } = user;
+	const { name, supporting: _supporting, size: _size, status = "online", labels, ...avatar } = user;
 	return (
 		<span className="relative flex">
-			<Avatar size="md" status="online" {...avatar} labels={{ status: m.online, ...labels }} />
+			<Avatar
+				size="md"
+				status={status}
+				{...avatar}
+				labels={{ status: status === "offline" ? m.offline : m.online, ...labels }}
+			/>
 			<span className="sr-only">{name}</span>
 		</span>
 	);
