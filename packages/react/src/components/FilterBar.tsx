@@ -19,6 +19,20 @@ export interface FilterBarLabels {
 	filters: string;
 	/** The button that removes all the filters. @default "Limpiar todo" */
 	clear: string;
+	/** The button that opens the rest of the filters, in `dropdowns-date`. @default "Más filtros" */
+	moreFilters: string;
+	/** The button that adds a condition, in `advanced`. @default "Añadir un filtro" */
+	addFilter: string;
+	/** Placeholder of the value of a condition. @default "Escribe un valor" */
+	enterValue: string;
+	/** Name of the field of the condition `n`. @default "Campo del filtro 1" */
+	field: (n: number) => string;
+	/** Name of the operator of the condition `n`. @default "Operador del filtro 1" */
+	operator: (n: number) => string;
+	/** Name of the value of the condition `n`. @default "Valor del filtro 1" */
+	value: (n: number) => string;
+	/** Name of the button that removes the condition `n`. @default "Quitar el filtro 1" */
+	remove: (n: number) => string;
 }
 
 export interface FilterBarProps {
@@ -98,6 +112,39 @@ export function FilterBar(props: FilterBarProps) {
 	return props.type === undefined ? <ClassicFilterBar {...props} /> : <TypedFilterBar {...props} />;
 }
 
+/** The filters that are on, with their X. */
+function ActiveFilters({
+	list,
+	onRemove,
+	onClear,
+	clear,
+}: {
+	list: NonNullable<FilterBarProps["activeFilters"]>;
+	onRemove: FilterBarProps["onRemoveFilter"];
+	onClear?: () => void;
+	clear: string;
+}) {
+	return (
+		<div className="flex flex-wrap items-center gap-2">
+			{list.map((f, i) => (
+				<Tag
+					// biome-ignore lint/suspicious/noArrayIndexKey: el índice es lo que recibe onRemoveFilter
+					key={i}
+					size="md"
+					onRemove={onRemove ? () => onRemove(i) : undefined}
+				>
+					{typeof f === "string" ? f : f.label}
+				</Tag>
+			))}
+			{onClear ? (
+				<Button hierarchy="link-gray" size="sm" onClick={onClear}>
+					{clear}
+				</Button>
+			) : null}
+		</div>
+	);
+}
+
 /** La de siempre: su HTML no cambia. */
 function ClassicFilterBar({
 	segments,
@@ -172,26 +219,12 @@ function ClassicFilterBar({
 				</div>
 			</div>
 			{count ? (
-				<div className="flex flex-wrap items-center gap-2">
-					{activeFilters.map((f, i) => {
-						const text = typeof f === "string" ? f : f.label;
-						return (
-							<Tag
-								// biome-ignore lint/suspicious/noArrayIndexKey: el índice es lo que recibe onRemoveFilter
-								key={i}
-								size="md"
-								onRemove={onRemoveFilter ? () => onRemoveFilter(i) : undefined}
-							>
-								{text}
-							</Tag>
-						);
-					})}
-					{onClear ? (
-						<Button hierarchy="link-gray" size="sm" onClick={onClear}>
-							{t.clear}
-						</Button>
-					) : null}
-				</div>
+				<ActiveFilters
+					list={activeFilters}
+					onRemove={onRemoveFilter}
+					onClear={onClear}
+					clear={t.clear}
+				/>
 			) : null}
 		</div>
 	);
@@ -508,26 +541,12 @@ function TypedFilterBar({
 			</div>
 			{/* The types with `fields` already have their button to clear above */}
 			{count && type !== "advanced" ? (
-				<div className="flex flex-wrap items-center gap-2">
-					{activeFilters.map((f, i) => {
-						const text = typeof f === "string" ? f : f.label;
-						return (
-							<Tag
-								// biome-ignore lint/suspicious/noArrayIndexKey: el índice es lo que recibe onRemoveFilter
-								key={i}
-								size="md"
-								onRemove={onRemoveFilter ? () => onRemoveFilter(i) : undefined}
-							>
-								{text}
-							</Tag>
-						);
-					})}
-					{onClear && !clearAbove ? (
-						<Button hierarchy="link-gray" size="sm" onClick={onClear}>
-							{t.clear}
-						</Button>
-					) : null}
-				</div>
+				<ActiveFilters
+					list={activeFilters}
+					onRemove={onRemoveFilter}
+					onClear={clearAbove ? undefined : onClear}
+					clear={t.clear}
+				/>
 			) : null}
 		</div>
 	);
