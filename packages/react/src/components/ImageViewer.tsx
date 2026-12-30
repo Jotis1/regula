@@ -33,7 +33,7 @@ export interface ImageViewerLabels {
 	close: string;
 	/** Accessible name of the zoom button. */
 	enlarge: string;
-	/** Position of the image: «2 de 5». */
+	/** Position of the image: "2 de 5". */
 	imageOf: (n: number, total: number) => string;
 	/** Notice when an image does not load. */
 	failed: string;

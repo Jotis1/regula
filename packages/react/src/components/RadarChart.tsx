@@ -22,31 +22,31 @@ import { ChartLegend } from "./ChartLegend.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface RadarChartProps {
-	/** Los ejes, en el sentido de las agujas del reloj desde arriba: «Lun», «Mar»… */
+	/** The axes, clockwise from the top: "Mon", "Tue"… */
 	axes: string[];
-	/** Hasta cinco series, con un valor por eje. Sin `color`, la paleta de series en orden. */
+	/** Up to five series, with one value per axis. Without `color`, the series palette in order. */
 	series: ChartSeries[];
-	/** Valor del borde exterior. Por defecto, un techo redondo del mayor valor. */
+	/** Value of the outer edge. By default, a round ceiling for the highest value. */
 	max?: number;
-	/** Polígonos de la rejilla. Por defecto, los que dan números redondos. */
+	/** Polygons of the grid. By default, the ones that give round numbers, or 5 with `max`. */
 	levels?: number;
 	/**
-	 * Leyenda: `"bottom"` debajo, `"right"` en columna a la derecha, `false` ninguna. Por defecto, debajo con dos series
-	 * o más. On the right it goes below when the drawing would have less than 320 px.
+	 * Legend: `"bottom"` below, `"right"` in a column on the right, `false` none. By default, below with two series or
+	 * more. On the right it goes below when the drawing would have less than 320 px.
 	 */
 	legend?: false | "bottom" | "right";
-	/** What is shown without data, instead of «Sin datos». */
+	/** What is shown without data, instead of "Sin datos". */
 	empty?: ReactNode;
-	/** Cómo se escriben los valores: opciones de `Intl.NumberFormat` (desde el servidor o en una isla) o una función. */
+	/** How the values are written: options of `Intl.NumberFormat` (from the server or in an island) or a function. */
 	format?: ChartFormat;
 	/**
-	 * Con `false` es solo un dibujo: no se recorre y nada recibe el foco. Para maquetas y papel.
+	 * With `false` it is only a drawing: it cannot be explored and nothing takes the focus. For mockups and paper.
 	 * @default true
 	 */
 	interactive?: boolean;
-	/** Qué cuenta la gráfica, para lectores de pantalla. @default "Gráfica de radar" */
+	/** What the chart tells, for screen readers. @default "Gráfica de radar" */
 	"aria-label"?: string;
-	/** Cabeceras de la tabla de valores para lectores de pantalla, para sustituirlas. */
+	/** Headers of the table of values for screen readers, to replace them. */
 	labels?: { axis?: string; series?: (n: number) => string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -291,6 +291,12 @@ describe("MetricCard", () => {
 		expect(container.innerHTML).not.toContain("success");
 		rerender(<MetricCard label="Reservas" value="3" change="0%" trend="up" />);
 		expect(container.textContent).toContain("Sube 0%");
+		for (const change of ["-5%", "\u22125 %", "-50 €", "€-50", "(-5%)", -5]) {
+			rerender(<MetricCard label="Reservas" value="3" change={change} />);
+			expect(container.textContent).toContain(`Baja ${change}`);
+		}
+		rerender(<MetricCard label="Reservas" value="3" change="10-20%" />);
+		expect(container.textContent).toContain("Sube 10-20%");
 		rerender(<MetricCard label="Reservas" value="3" change="10%" />);
 		expect(container.textContent).toContain("Sube 10%");
 		rerender(

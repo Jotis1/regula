@@ -5,13 +5,13 @@ import { Avatar, type AvatarProps, type AvatarSize } from "./Avatar.js";
 import { Tooltip } from "./Tooltip.js";
 
 export interface AvatarGroupProps {
-	/** Props de cada `Avatar`. */
+	/** Props of each `Avatar`. */
 	items: AvatarProps[];
-	/** Cuántos se ven como mucho. Los que faltan se cuentan en un «+N» al final. Sin él, se ven todos. */
+	/** How many show at most. The missing ones are counted in a "+N" at the end. Without it, they all show. */
 	max?: number;
-	/** Tamaño de todos los avatares. Por defecto, `sm`. */
+	/** Size of all the avatars. By default, `sm`. */
 	size?: AvatarProps["size"];
-	/** Con `onAdd`, al final va un botón redondo de borde discontinuo con el icono de más, a 8px del grupo. */
+	/** With `onAdd`, a round button with a dashed border and the plus icon goes at the end, 8px from the group. */
 	onAdd?: () => void;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {

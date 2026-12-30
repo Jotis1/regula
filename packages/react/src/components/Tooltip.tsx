@@ -24,22 +24,25 @@ type FocusableChild = ReactElement<DOMAttributes<Element>, string>;
 export interface TooltipProps {
 	/** The text of the tooltip. */
 	title: ReactNode;
-	/** Segunda línea, en `tooltip-supporting-text`. */
+	/** Second line, in `tooltip-supporting-text`. */
 	text?: ReactNode;
-	/** Fuerza el tooltip visible (vistas previas y capturas). */
+	/** Forces the tooltip to be visible (previews and screenshots). */
 	open?: boolean;
 	/**
-	 * Lado del elemento en el que sale la burbuja. Si no cabe, se voltea.
+	 * Side of the element where the bubble appears. If it does not fit, it flips.
 	 * @default "top"
 	 */
 	placement?: BubbleSide;
 	/**
-	 * Flecha: `center` (sobre el centro del elemento), `start` o `end` (a 12px de la esquina de la burbuja), o `false`
-	 * para quitarla.
+	 * Arrow: `center` (over the centre of the element), `start` or `end` (12px from the corner of the bubble), or
+	 * `false` to remove it.
 	 * @default "center"
 	 */
 	arrow?: BubbleAlign | false;
-	/** El elemento que lo dispara: tiene que poder recibir el foco y pasar `ref` y props al DOM, como `Button`. */
+	/**
+	 * The element that triggers it: it has to be able to take the focus and pass `ref` and props to the DOM, like
+	 * `Button`.
+	 */
 	children: ReactNode;
 }
 

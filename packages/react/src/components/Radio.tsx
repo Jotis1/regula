@@ -11,12 +11,12 @@ import {
 import { cx } from "../internal/cx.js";
 
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
-	/** Etiqueta junto al botón. */
+	/** Label next to the button. */
 	label?: ReactNode;
-	/** Texto de apoyo bajo la etiqueta. */
+	/** Supporting text under the label. */
 	hint?: ReactNode;
 	/**
-	 * Círculo de 16px (`sm`) o 20px (`md`).
+	 * Circle of 16px (`sm`) or 20px (`md`).
 	 * @default "sm"
 	 */
 	size?: ChoiceSize;

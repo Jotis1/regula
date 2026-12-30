@@ -63,7 +63,7 @@ export interface DateRange {
 	start: Date | null;
 	/** Last day of the range, or `null` if none is chosen. */
 	end?: Date | null;
-	/** Hora elegida («10:30») con `time` o `times`. En `onApply`, `start` ya lleva esa hora. */
+	/** Chosen time ("10:30") with `time` or `times`. In `onApply`, `start` already carries that time. */
 	time?: string;
 }
 
@@ -73,7 +73,7 @@ export interface DatePickerPreset {
 	label: string;
 	/** First day of the range the shortcut picks. */
 	start: Date;
-	/** Sin `end`, el preset es un solo día. */
+	/** Without `end`, the preset is a single day. */
 	end?: Date;
 }
 
@@ -91,11 +91,11 @@ export interface DatePickerTime {
 export interface DatePickerLabels {
 	/** Name of the button that opens the calendar, and of the field when it has no `label`. */
 	pickDate: string;
-	/** Texto del disparador sin fecha y sin `placeholder`, con rango. */
+	/** Text of the trigger with no date and no `placeholder`, with a range. */
 	pickDates: string;
-	/** Nombre accesible del panel. */
+	/** Accessible name of the panel. */
 	dialog: string;
-	/** Nombre accesible de la cuadrícula del mes. */
+	/** Accessible name of the grid of the month. */
 	calendar: string;
 	/** Accessible name of the previous month button. */
 	previousMonth: string;
@@ -107,7 +107,7 @@ export interface DatePickerLabels {
 	apply: string;
 	/** Text of the button that takes the dates of a range away. */
 	clear: string;
-	/** Nombre de la lista de horas (`times`). */
+	/** Name of the list of times (`times`). */
 	times: string;
 	/** Name of the list of months. */
 	month: string;
@@ -143,22 +143,22 @@ export interface DatePickerLabels {
 
 /** `size` and `name` are for the field of a single date. */
 export interface DatePickerProps extends FieldProps {
-	/** Elige un rango (inicio y fin) en lugar de una fecha. */
+	/** Picks a range (start and end) instead of one date. */
 	range?: boolean;
 	/** The date or the range, controlled: `{ start, end }`, or only `start`. Empty is `{ start: null }`. */
 	value?: DateRange;
-	/** Valor inicial: `{ start, end }`; con una fecha, solo `start`. */
+	/** Initial value: `{ start, end }`; with one date, only `start`. */
 	defaultValue?: DateRange;
 	/**
 	 * Called with the date on Apply, and on leaving the field (or on Enter) after typing one. An empty or wrong field
 	 * gives `start: null` if there was a date before.
 	 */
 	onApply?: (value: DateRange) => void;
-	/** Atajos a la izquierda del calendario: "Este mes", "Mes pasado". */
+	/** Shortcuts on the left of the calendar: "This month", "Last month". */
 	presets?: DatePickerPreset[];
 	/** Text while there is no date. By default, how to type it (`dd/mm/aaaa`) or, in a range, "Elegir fechas". */
 	placeholder?: string;
-	/** Abre o cierra el panel desde fuera. */
+	/** Opens or closes the panel from outside. */
 	open?: boolean;
 	/** Whether the panel starts open. */
 	defaultOpen?: boolean;
@@ -189,23 +189,23 @@ export interface DatePickerProps extends FieldProps {
 	/** The element that takes the focus, to call `focus()` on it: the `<input>` or, with `range`, the button. */
 	ref?: Ref<HTMLElement>;
 	/**
-	 * Horas disponibles («09:00», «09:30»…): una lista junto al calendario para elegir la hora del día elegido. Con ella,
-	 * Aplicar espera día y hora, y `onApply` recibe `start` con la hora puesta y `time`. No es para rangos. Una hora
-	 * completa va como `{ time: "14:30", disabled: true, note: "Completa" }`. Si dependen del día, pasa una función: recibe
-	 * el día que se está eligiendo, o `null` si aún no hay ninguno, y devuelve su lista.
+	 * Available times ("09:00", "09:30"…): a list next to the calendar to choose the time of the chosen day. With it,
+	 * Apply waits for a day and a time, and `onApply` receives `start` with the time set, and `time`. Not for ranges. A
+	 * time that is full goes as `{ time: "14:30", disabled: true, note: "Completa" }`. If they depend on the day, pass
+	 * a function: it receives the day that is being chosen, or `null` if there is none yet, and returns its list.
 	 */
 	times?: (string | DatePickerTime)[] | ((day: Date | null) => (string | DatePickerTime)[]);
 	/**
-	 * Cómo se abre: `dropdown` (ventana flotante junto al botón) o `modal` (centrada sobre la página, con fondo y foco
-	 * atrapado).
+	 * How it opens: `dropdown` (a floating window next to the button) or `modal` (centred over the page, with a
+	 * backdrop and the focus trapped).
 	 * @default "dropdown"
 	 */
 	presentation?: "dropdown" | "modal";
-	/** Pinta el panel sin campo, botón ni ventana flotante. */
+	/** Renders the panel with no field, button or floating window. */
 	inline?: boolean;
-	/** Día marcado como hoy. Por defecto, la fecha del sistema. */
+	/** Day marked as today. By default, the system date. */
 	today?: Date;
-	/** Textos sustituibles. */
+	/** Replaceable texts. */
 	labels?: Partial<DatePickerLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

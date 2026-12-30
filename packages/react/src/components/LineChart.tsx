@@ -4,20 +4,20 @@ import { useControllable } from "../internal/use-controllable.js";
 import { XYChart, type XYChartBaseProps } from "../internal/xy-chart.js";
 import { useMessages } from "./RegulaMessages.js";
 
-/** El principio y el final de un tramo, como posiciones del eje horizontal. */
+/** The start and the end of a range, as positions on the horizontal axis. */
 export type LineChartRange = [from: number, to: number];
 
 export interface LineChartProps extends XYChartBaseProps {
 	/**
-	 * Relleno suave bajo la primera serie.
+	 * Soft fill under the first series.
 	 * @default true
 	 */
 	area?: boolean;
-	/** Tramo medido, si lo lleva el padre; `null`, ninguno. */
+	/** Measured range, if the parent holds it; `null`, none. */
 	selected?: LineChartRange | null;
-	/** Tramo medido al empezar. */
+	/** Range measured at the start. */
 	defaultSelected?: LineChartRange | null;
-	/** Al medir un tramo o quitarlo, con su principio y su final, o `null`. */
+	/** Called when a range is measured or removed, with its start and its end, or `null`. */
 	onSelect?: (selected: LineChartRange | null) => void;
 }
 

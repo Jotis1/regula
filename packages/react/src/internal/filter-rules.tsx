@@ -15,17 +15,17 @@ export interface FilterField {
 	value: string;
 	/** What is read in the list. */
 	label: string;
-	/** Con opciones, el valor se elige en una lista con casillas, búsqueda, «Restablecer» y «Seleccionar todo». */
+	/** With options, the value is chosen in a list with checkboxes, search, "Restablecer" and "Elegir todo". */
 	options?: MultiSelectOption[];
 }
 
 /** A condition: a field, an operator and a value. */
 export interface FilterRule {
-	/** El `value` del campo; vacío mientras no se elige. */
+	/** The `value` of the field; empty until one is chosen. */
 	field: string;
 	/** The `value` of the operator. */
 	operator: string;
-	/** Texto, o la lista de opciones elegidas si el campo tiene `options`. */
+	/** Text, or the list of chosen options if the field has `options`. */
 	value: string | string[];
 }
 
@@ -55,9 +55,9 @@ export interface FilterLabels {
 	value: (n: number) => string;
 	/** Name of the button that removes each condition, by its number. */
 	remove: (n: number) => string;
-	/** «2 elegidos» en el valor de lista. */
+	/** "2 elegidos" in the value of a list. */
 	selected: (n: number) => string;
-	/** Lo que sigue al número en el nombre del disparador: «Filtros 3 filtros activos». */
+	/** What follows the number in the name of the trigger: "Filtros 3 filtros activos". */
 	active: (n: number) => string;
 }
 

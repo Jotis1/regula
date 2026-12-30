@@ -6,17 +6,17 @@ import { es } from "../messages/es.js";
 import { Rating } from "./Rating.js";
 
 export interface TestimonialProps {
-	/** La cita, sin comillas: las pone el componente. */
+	/** The quote, without quotation marks: the component adds them. */
 	quote?: ReactNode;
 	/** Who gave the testimonial. */
 	name: ReactNode;
-	/** Cargo y empresa: «Diseñadora, Capas». */
+	/** Job title and company: "Designer, Capas". */
 	role?: ReactNode;
-	/** Segunda línea: «Agencia de diseño web». */
+	/** Second line: "Web design agency". */
 	company?: ReactNode;
-	/** Estrellas, de 0 a 5. Sin ella, no hay estrellas. */
+	/** Stars, from 0 to 5. Without it, there are no stars. */
 	rating?: number;
-	/** La foto del fondo (un nodo; si es decorativa, con \`alt=""\`). */
+	/** The background photo (a node; if it is decorative, with `alt=""`). */
 	image?: ReactNode;
 	/**
 	 * Where the glass panel with the quote sits on the photo.
@@ -25,9 +25,9 @@ export interface TestimonialProps {
 	 * @default "floating"
 	 */
 	variant?: "floating" | "full";
-	/** \`sm\` texto y estrellas pequeños - \`md\` la cita grande. @default "md" */
+	/** `sm` small text and stars - `md` the big quote. @default "md" */
 	size?: "sm" | "md";
-	/** Se llama al pulsar la flecha de anterior, para un carrusel propio. Sin ella, esa flecha no sale. */
+	/** Called when the previous arrow is pressed, for a carousel of your own. Without it, that arrow does not show. */
 	onPrevious?: () => void;
 	/** Called when the next arrow is pressed. Without it, that arrow does not show. */
 	onNext?: () => void;

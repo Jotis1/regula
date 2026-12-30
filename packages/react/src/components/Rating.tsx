@@ -6,24 +6,25 @@ export type RatingColor = "yellow" | "gray" | "white";
 export type RatingSize = "sm" | "md" | "lg";
 
 export interface RatingProps {
-	/** Valoración, de 0 a `max`. Cada estrella se rellena en pasos de 10 %: 4,5 son cuatro llenas y una a medias. */
+	/** Rating, from 0 to `max`. Each star fills in steps of 10%: 4.5 is four full ones and one half full. */
 	value: number;
 	/**
-	 * Número de estrellas (de 1 a 5).
+	 * Number of stars (from 1 to 5).
 	 * @default 5
 	 */
 	max?: number;
 	/**
-	 * Color del relleno: `yellow` (el amarillo de aviso), `gray` (el del texto) o `white` (sobre una foto, como en `Testimonial`).
+	 * Colour of the fill: `yellow` (the warning yellow), `gray` (the one of the text) or `white` (over a photo, as in
+	 * `Testimonial`).
 	 * @default "yellow"
 	 */
 	color?: RatingColor;
 	/**
-	 * Lado de cada estrella: `sm` 16 - `md` 20 - `lg` 24.
+	 * Side of each star: `sm` 16 - `md` 20 - `lg` 24.
 	 * @default "md"
 	 */
 	size?: RatingSize;
-	/** Texto para lectores. @default «4,5 de 5» */
+	/** Text for screen readers. @default «4,5 de 5» */
 	label?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

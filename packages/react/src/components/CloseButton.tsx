@@ -5,11 +5,11 @@ import { PRESS } from "../internal/motion.js";
 import { es } from "../messages/es.js";
 
 export interface CloseButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
-	/** Nombre accesible. Por defecto, "Cerrar". */
+	/** Accessible name. By default, "Cerrar". */
 	label?: string;
-	/** Tamaño: `sm` (36 px, por defecto), `md` (40) o `lg` (44, con X de 24). */
+	/** Size: `sm` (36 px, by default), `md` (40) or `lg` (44, with an X of 24). */
 	size?: "sm" | "md" | "lg";
-	/** Para fondos oscuros o de color: X clara y fondo blanco translúcido al pasar por encima. */
+	/** For dark or coloured backgrounds: a light X and a translucent white background on hover. */
 	onDark?: boolean;
 }
 

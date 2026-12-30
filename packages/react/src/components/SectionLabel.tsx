@@ -6,27 +6,27 @@ import { HelpIcon } from "./HelpIcon.js";
 export type SectionLabelSize = "sm" | "md";
 
 export interface SectionLabelProps {
-	/** Nombre de la sección: «Equipo», «Notificaciones». */
+	/** Name of the section: "Team", "Notifications". */
 	title: ReactNode;
-	/** Una línea que explica qué se ajusta aquí. */
+	/** One line that explains what is set here. */
 	description?: ReactNode;
-	/** Marca la sección como obligatoria: asterisco de marca y «obligatorio» para lectores de pantalla. */
+	/** Marks the section as required: an asterisk in the brand colour and "obligatorio" for screen readers. */
 	required?: boolean;
-	/** Texto del icono de ayuda junto al título. Sin él, no hay icono. */
+	/** Text of the help icon next to the title. Without it, there is no icon. */
 	help?: ReactNode;
-	/** Acciones bajo el texto, normalmente `Button` `link-gray` y `link-color` de tamaño `sm`. */
+	/** Actions under the text, usually `link-gray` and `link-color` `Button`s of size `sm`. */
 	actions?: ReactNode;
 	/**
-	 * `sm` título y apoyo de 14 - `md` de 16.
+	 * `sm` title and supporting text of 14 - `md` of 16.
 	 * @default "sm"
 	 */
 	size?: SectionLabelSize;
 	/**
-	 * Nivel del encabezado del título. Solo cambia la etiqueta, no el aspecto.
+	 * Heading level of the title. It only changes the tag, not the look.
 	 * @default 3
 	 */
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-	/** Textos que trae el componente, para sustituirlos: la marca de obligatorio y el nombre del icono de ayuda. */
+	/** Texts that the component brings, to replace them: the required mark and the name of the help icon. */
 	labels?: { required?: string; help?: (title: string) => string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;

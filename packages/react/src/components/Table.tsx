@@ -20,7 +20,7 @@ import { Rating } from "./Rating.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Toggle } from "./Toggle.js";
 
-/** `text`: un texto o título y subtítulo. */
+/** `text`: a text, or a title and a subtitle. */
 export type TableCellText =
 	| ReactNode
 	| {
@@ -29,7 +29,7 @@ export type TableCellText =
 			/** Text under the title. */
 			subtitle?: ReactNode;
 	  };
-/** `avatar`: avatar, nombre y subtítulo (correo, usuario). */
+/** `avatar`: avatar, name and subtitle (email, username). */
 export interface TableCellAvatar {
 	/** The person's name. */
 	name: ReactNode;
@@ -38,7 +38,7 @@ export interface TableCellAvatar {
 	/** Props of the avatar shown before the name. */
 	avatar?: AvatarProps;
 }
-/** `file`: icono del tipo (`FileIcon` de `@untitledui/file-icons`), nombre y tamaño. */
+/** `file`: icon of the type (`FileIcon` from `@untitledui/file-icons`), name and size. */
 export interface TableCellFile {
 	/** The file name. */
 	name: ReactNode;
@@ -47,7 +47,7 @@ export interface TableCellFile {
 	/** Icon of the file type. */
 	icon?: ReactNode;
 }
-/** `payment`: logo de la tarjeta (`@jotis-me/assets/payments`), «Visa terminada en 1234» y caducidad. */
+/** `payment`: logo of the card (`@jotis-me/assets/payments`), "Visa ending in 1234" and expiry date. */
 export interface TableCellPayment {
 	/** Logo of the payment method. */
 	logo?: ReactNode;
@@ -56,29 +56,29 @@ export interface TableCellPayment {
 	/** Text under the label, such as the expiry date. */
 	detail?: ReactNode;
 }
-/** `badge`: una insignia. */
+/** `badge`: one badge. */
 export type TableCellBadge =
 	| string
 	| {
 			/** The text of the badge. */
 			label: ReactNode;
-			/** Color of the badge. */
+			/** Colour of the badge. */
 			color?: BadgeColor;
 			/** A dot before the text. */
 			dot?: boolean;
 			/** Icon before the text. */
 			icon?: IconProp;
 	  };
-/** `badges`: varias insignias; con más de `max`, «+N». */
+/** `badges`: several badges; with more than `max`, "+N". */
 export interface TableCellBadges {
 	/** The text of each badge. */
 	labels: string[];
-	/** Color of the badges. */
+	/** Colour of the badges. */
 	color?: BadgeColor;
-	/** How many show before «+N». @default 3 */
+	/** How many show before "+N". @default 3 */
 	max?: number;
 }
-/** `trend`: el valor y su cambio, en verde con flecha arriba o en rojo con flecha abajo. */
+/** `trend`: the value and its change, in green with an up arrow or in red with a down arrow. */
 export interface TableCellTrend {
 	/** The current value. */
 	value: ReactNode;
@@ -87,35 +87,35 @@ export interface TableCellTrend {
 	/** Whether it went `up` or `down`. */
 	direction: "up" | "down";
 }
-/** `avatar-group`: un texto («10 usuarios») y el grupo; con más de `max`, «+N». */
+/** `avatar-group`: a text ("10 users") and the group; with more than `max`, "+N". */
 export interface TableCellAvatarGroup {
-	/** Text shown after the avatars, such as `+3`. */
+	/** Text shown before the avatars, such as "10 users". */
 	label?: ReactNode;
 	/** Props of each avatar in the group. */
 	avatars: AvatarProps[];
-	/** How many show before «+N». @default 5 */
+	/** How many show before "+N". @default 5 */
 	max?: number;
 }
-/** `select`: un desplegable nativo, con el punto de color de la opción elegida. */
+/** `select`: a native dropdown, with the coloured dot of the chosen option. */
 export interface TableCellSelect {
-	/** Selected option. With `onChange` it is the app who changes it; without it, the cell does. */
+	/** Selected option. With `onChange`, the app changes it; without it, the cell does. */
 	value: string;
-	/** The options to choose from, each with its value, its text and, optionally, a colored dot. */
+	/** The options to choose from, each with its value, its text and, optionally, a coloured dot. */
 	options: { value: string; label: string; dot?: BadgeColor }[];
 	/** Called with the value of the option that was chosen. */
 	onChange?: (value: string) => void;
-	/** Nombre accesible del desplegable. */
+	/** Accessible name of the dropdown. */
 	label: string;
 }
-/** `progress`: de 0 a 100, con el porcentaje a la derecha. */
+/** `progress`: from 0 to 100, with the percentage on the right. */
 export type TableCellProgress = number;
-/** `rating`: de 0 a 5 estrellas. */
+/** `rating`: from 0 to 5 stars. */
 export type TableCellRating = number;
-/** `actions`: botones de texto («Borrar», «Editar»); el último va en el color de marca. */
+/** `actions`: text buttons ("Delete", "Edit"); the last one goes in the brand colour. */
 export type TableCellActions = { label: string; onClick?: () => void }[];
-/** `action-icons`: botones de icono con nombre (copiar, descargar, borrar, editar). */
+/** `action-icons`: icon buttons with a name (copy, download, delete, edit). */
 export type TableCellActionIcons = { icon: IconProp; label: string; onClick?: () => void }[];
-/** `menu`: el botón de tres puntos; con `node`, lo que pases (un `Dropdown`). */
+/** `menu`: the button of three dots; with `node`, what you pass (a `Dropdown`). */
 export type TableCellMenu = {
 	/** Accessible name of the button. */
 	label?: string;
@@ -157,8 +157,8 @@ export interface TableCellData {
 	menu?: TableCellMenu;
 }
 /**
- * Tipos de celda del Figma (`Table cell`, `1222:107305`). El valor de la columna (`row[key]`) toma la forma que dice
- * `TableCellData`. La tendencia positiva y la negativa son un tipo con `direction`.
+ * Cell types of the Figma file (`Table cell`, `1222:107305`). The value of the column (`row[key]`) takes the shape that
+ * `TableCellData` says. The positive and the negative trend are one type with `direction`.
  */
 export type TableCellType = keyof TableCellData;
 
@@ -168,11 +168,11 @@ export interface TableColumn<R = Record<string, unknown>> {
 	key: string;
 	/** The title of the column. */
 	label: ReactNode;
-	/** Columna principal (la primera): `text-primary` medium. Solo una. */
+	/** Main column (the first one): `text-primary` medium. Only one. */
 	primary?: boolean;
-	/** Los números, a la derecha. @default "left" */
+	/** Numbers go on the right. @default "left" */
 	align?: "left" | "right";
-	/** Pinta la celda; por defecto, `row[key]` (o la plantilla de `type`). */
+	/** Paints the cell; by default, `row[key]` (or the template of `type`). */
 	render?: (row: R) => ReactNode;
 	/**
 	 * A ready-made cell: `row[key]` takes the shape that `TableCellData` says for it. `render` wins over it.
@@ -192,18 +192,18 @@ export interface TableColumn<R = Record<string, unknown>> {
 	 * - `menu`: a button of three dots, or what you pass in `node`. For many actions.
 	 */
 	type?: TableCellType;
-	/** La cabecera es un botón que ordena por esta columna (`aria-sort`). */
+	/** The header is a button that sorts by this column (`aria-sort`). */
 	sortable?: boolean;
-	/** Valor por el que se ordena. Por defecto, lo que se lee en la celda. Sin valor, la fila va al final. */
+	/** Value to sort by. By default, what the cell reads. Without a value, the row goes last. */
 	sortValue?: (row: R) => string | number | Date | null | undefined;
-	/** Ayuda junto al título de la columna, en un `HelpIcon`. */
+	/** Help next to the title of the column, in a `HelpIcon`. */
 	help?: ReactNode;
 	/**
-	 * Qué hace la columna si la tabla mide menos de 576px: `hide` la quita, y `below` pone su valor bajo el de la primera.
-	 * Sin ella, la tabla se desplaza. En las dos se pierde el botón de ordenar por esa columna.
+	 * What the column does if the table is narrower than 576px: `hide` takes it away, and `below` puts its value under
+	 * the one of the first column. Without it, the table scrolls. Both lose the button that sorts by that column.
 	 */
 	narrow?: "hide" | "below";
-	/** Deja partir en líneas el texto de la columna, que por defecto va en una. */
+	/** Lets the text of the column break into lines; by default it stays on one. */
 	wrap?: boolean;
 }
 
@@ -218,11 +218,11 @@ export interface TableSort {
 
 /** The texts that the component brings, to replace or translate them. */
 export interface TableLabels {
-	/** Nombre de la casilla de cabecera. */
+	/** Name of the header checkbox. */
 	selectAll: string;
-	/** Nombre de la casilla de cada fila. `name` es lo que se lee en su primera columna, si es texto. */
+	/** Name of the checkbox of each row. `name` is what its first column reads, if it is text. */
 	selectRow: (index: number, name?: string) => string;
-	/** Nombre del botón de ordenar. */
+	/** Name of the sort button. */
 	sortBy: (column: string) => string;
 	/** Accessible name of a rating cell: the value out of five. */
 	rating: (value: number) => string;
@@ -237,50 +237,51 @@ export interface TableLabels {
 export interface TableProps<R = Record<string, unknown>> {
 	/** The columns, from left to right. */
 	columns: TableColumn<R>[];
-	/** Filas. Si tienen `id`, se usa como clave. */
+	/** Rows. If they have an `id`, it is used as the key. */
 	rows: R[];
-	/** Título de la tarjeta; también da nombre a la tabla. */
+	/** Title of the card; it also names the table. */
 	title?: ReactNode;
 	/**
 	 * Level of the heading of the title. It does not change how it looks.
 	 * @default 3
 	 */
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-	/** Total junto al título, en un `Badge` de marca. */
+	/** Total next to the title, in a brand `Badge`. */
 	count?: ReactNode;
 	/** Text under the title. */
 	description?: ReactNode;
 	/** Accessible name of a table without `title`. */
 	"aria-label"?: string;
-	/** Acciones de la cabecera (buscar, exportar): a la vista, sin esconderlas. */
+	/** Actions of the header (search, export): in view, not hidden away. */
 	actions?: ReactNode;
-	/** Lo que se ve sin filas, como un `EmptyState`. @default "Sin datos" */
+	/** What is shown without rows, such as an `EmptyState`. @default "Sin datos" */
 	empty?: ReactNode;
-	/** Pie, por ejemplo una `Pagination`. */
+	/** Footer, for example a `Pagination`. */
 	footer?: ReactNode;
 	/**
-	 * Alto de fila: `md` 72px - `sm` 56px.
+	 * Row height: `md` 72px - `sm` 56px.
 	 * @default "md"
 	 */
 	size?: "sm" | "md";
 	/**
-	 * Orden (controlado). La tabla ordena por esa columna las filas que recibe, y quien la usa solo guarda el orden. Con
-	 * `Pagination`, ordena todas tú antes de cortar la página: si no, solo se ordena la que se ve.
+	 * Sort order (controlled). The table sorts the rows it gets by that column, and whoever uses it only keeps the
+	 * order. With `Pagination`, sort them all yourself before you cut the page: otherwise, only the page in view is
+	 * sorted.
 	 */
 	sort?: TableSort | null;
-	/** Orden al principio (no controlado). */
+	/** Sort order at the start (uncontrolled). */
 	defaultSort?: TableSort | null;
-	/** Avisa con la columna y el sentido al pulsar una cabecera ordenable. */
+	/** Called with the column and the direction when a sortable header is pressed. */
 	onSortChange?: (sort: TableSort) => void;
-	/** Primera columna para elegir filas: casilla (con la de cabecera), radio (una sola) o interruptor. */
+	/** First column to choose rows: checkbox (with the one in the header), radio (only one) or toggle. */
 	selection?: "checkbox" | "radio" | "toggle";
-	/** Claves elegidas (controlado): el `id` de cada fila o su índice como texto. */
+	/** Chosen keys (controlled): the `id` of each row, or its index as text. */
 	selectedKeys?: string[];
 	/** Rows chosen at the start (uncontrolled). */
 	defaultSelectedKeys?: string[];
 	/** Gets the keys of all the chosen rows. */
 	onSelectionChange?: (keys: string[]) => void;
-	/** Filas alternas en `bg-secondary`. */
+	/** Alternate rows in `bg-secondary`. */
 	striped?: boolean;
 	/** Texts of the table, to translate. */
 	labels?: Partial<TableLabels>;

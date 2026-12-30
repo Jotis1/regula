@@ -22,12 +22,12 @@ export interface TabItem {
 	id: string;
 	/** The text of the tab. */
 	label: ReactNode;
-	/** Contador junto a la etiqueta (por ejemplo, elementos sin leer). */
+	/** Counter next to the label (for example, unread items). */
 	count?: number;
 	/**
-	 * Destino del elemento. Si todos los elementos llevan `href`, `Tabs` deja de ser un `tablist` y se pinta como una
-	 * `<nav>` de enlaces con el mismo aspecto: el actual lleva `aria-current` (`location` si el `href` es un ancla, `page`
-	 * si no). Si solo lo llevan algunos, se avisa en desarrollo y se pinta como `tablist`.
+	 * Where the item goes. If all the items have an `href`, `Tabs` stops being a `tablist` and is painted as a `<nav>`
+	 * of links with the same look: the current one gets `aria-current` (`location` if the `href` is an anchor, `page`
+	 * if not). If only some have it, there is a warning in development and it is painted as a `tablist`.
 	 */
 	href?: string;
 }
@@ -35,15 +35,15 @@ export interface TabItem {
 export interface TabsProps {
 	/** The tabs, in order. */
 	items: TabItem[];
-	/** Pestaña activa (controlado). */
+	/** Active tab (controlled). */
 	value?: string;
-	/** Pestaña activa al principio (no controlado). Si falta, la primera. */
+	/** Active tab at the start (uncontrolled). Without it, the first one. */
 	defaultValue?: string;
 	/** Called with the id of the tab that was chosen. */
 	onChange?: (id: string) => void;
 	/**
-	 * `horizontal` o `vertical`: apila las pestañas y se recorre con ↑ y ↓. En vertical, por debajo del ancho de escritorio
-	 * (`lg`), la lista pasa a un desplegable con las mismas opciones.
+	 * `horizontal` or `vertical`: stacks the tabs, and ↑ and ↓ move through them. In vertical, below the desktop width
+	 * (`lg`), the list becomes a dropdown with the same options.
 	 * @default "horizontal"
 	 */
 	orientation?: TabsOrientation;
@@ -59,21 +59,21 @@ export interface TabsProps {
 	 */
 	variant?: TabsVariant;
 	/**
-	 * Alto: `sm` 36 - `md` 44.
+	 * Height: `sm` 36 - `md` 44.
 	 * @default "sm"
 	 */
 	size?: TabsSize;
 	/**
-	 * Las pestañas se reparten todo el ancho disponible (`Full width` del Figma). Solo en horizontal: en vertical la
-	 * lista ya ocupa su columna.
+	 * The tabs share all the available width (`Full width` in the Figma file). Only in horizontal: in vertical the list
+	 * already fills its column.
 	 * @default false
 	 */
 	fullWidth?: boolean;
-	/** Nombre de la lista de pestañas para lectores de pantalla. */
+	/** Name of the list of tabs for screen readers. */
 	"aria-label"?: string;
 	/**
-	 * Contenido de la pestaña activa (ampliación sobre la guía). Si llega, se pinta en un `tabpanel` enlazado a su
-	 * pestaña; si no, el componente es solo la lista y tú pintas el contenido.
+	 * Content of the active tab (an addition to the guide). If it is given, it is painted in a `tabpanel` linked to its
+	 * tab; if not, the component is only the list and you paint the content.
 	 */
 	children?: (id: string) => ReactNode;
 	/** Extra classes, merged with the component's own. */

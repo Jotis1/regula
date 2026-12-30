@@ -24,32 +24,33 @@ export type MetricCardTrend = "up" | "down" | "flat";
 export interface MetricCardProps {
 	/** What the metric measures. */
 	label: ReactNode;
-	/** La cifra, en Bricolage Grotesque 30/38 semibold. */
+	/** The figure, in Bricolage Grotesque 30/38 semibold. */
 	value: ReactNode;
-	/** Cambio frente al periodo anterior, como "12%". */
+	/** Change from the previous period, such as "12%". */
 	change?: ReactNode;
 	/**
-	 * Sube (flecha arriba, en verde), baja (flecha abajo, en rojo) o sigue igual (gris, con una raya): siempre con dibujo,
-	 * nunca solo color. `goodWhen` cambia de lado los colores. Sin él, un cambio de cero (`0%`) es `flat`.
+	 * It goes up (arrow up, in green), goes down (arrow down, in red) or stays the same (grey, with a dash): always
+	 * with a drawing, never colour alone. `goodWhen` swaps the colours. Without `trend`, a change of zero (`0%`) is
+	 * `flat`, a negative one (`-5%`) is `down` and any other is `up`.
 	 * @default "up"
 	 */
 	trend?: MetricCardTrend;
 	/**
-	 * Qué sentido es una buena noticia, y va en verde. En un gasto, `"down"`: si baja sale en verde y si sube, en rojo. La
-	 * flecha no cambia.
+	 * Which direction is good news, and goes in green. For an expense, `"down"`: if it goes down it shows in green and
+	 * if it goes up, in red. The arrow does not change.
 	 * @default "up"
 	 */
 	goodWhen?: "up" | "down";
-	/** Periodo de comparación, como "vs. septiembre". */
+	/** Comparison period, such as "vs. September". */
 	period?: ReactNode;
 	/**
-	 * Menú de la tarjeta: un nodo, como un `Dropdown` con `trigger`, en lugar del botón de tres puntos de `onMenu`.
-	 * `false` esconde ese botón (ampliación sobre la guía).
+	 * Menu of the card: a node, such as a `Dropdown` with `trigger`, in place of the button with three dots of
+	 * `onMenu`. `false` hides that button (an extension of the guide).
 	 */
 	menu?: boolean | ReactNode;
-	/** Pinta el botón de tres puntos, y se llama al pulsarlo (ampliación sobre la guía). */
+	/** Paints the button with three dots, and is called when it is pressed (an extension of the guide). */
 	onMenu?: () => void;
-	/** Icono de la métrica, con el estilo de `iconVariant`. */
+	/** Icon of the metric, in the style of `iconVariant`. */
 	icon?: IconProp;
 	/**
 	 * Look and place of `icon`. With a `chart`, the icon is only seen in `area`.
@@ -60,7 +61,7 @@ export interface MetricCardProps {
 	 * @default "featured"
 	 */
 	iconVariant?: MetricCardIconVariant;
-	/** Valores de la mini gráfica, sin ejes. Va en el color del cambio. */
+	/** Values of the mini chart, without axes. It goes in the colour of the change. */
 	chart?: number[];
 	/**
 	 * Where `chart` goes.
@@ -71,9 +72,9 @@ export interface MetricCardProps {
 	 * @default "sparkline"
 	 */
 	chartVariant?: MetricCardChartVariant;
-	/** El cambio como insignia (`↗ 100%` con borde), como en las tarjetas simples del Figma. */
+	/** The change as a badge (`↗ 100%` with a border), as in the simple cards in Figma. */
 	changeBadge?: boolean;
-	/** Pie bajo una raya: un enlace «Ver informe» o un botón con ajustes. */
+	/** Footer under a line: a "View report" link or a button with settings. */
 	footer?: ReactNode;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
@@ -117,8 +118,11 @@ const TREND = {
 /** «0%» or «0,0 €»: it has figures and all of them are zero. */
 const isZero = (change: ReactNode) => typeof change === "string" && /0/.test(change) && !/[1-9]/.test(change);
 
+/** «-5%», «−5%», «-50 €» or «€-50»: the sign goes before the first figure, so «10-20%» is not one. */
+const isNegative = (change: ReactNode) => /^[\s(]*\p{Sc}?\s?[-\u2212]\s?\p{Sc}?\s?\d/u.test(String(change));
+
 const trendOf = ({ trend, change }: Pick<MetricCardProps, "trend" | "change">): MetricCardTrend =>
-	trend ?? (isZero(change) ? "flat" : "up");
+	trend ?? (isZero(change) ? "flat" : isNegative(change) ? "down" : "up");
 
 /** The trend whose colours it wears: when going down is good, they change sides. */
 const toneOf = (trend: MetricCardTrend, goodWhen: MetricCardProps["goodWhen"]): MetricCardTrend =>

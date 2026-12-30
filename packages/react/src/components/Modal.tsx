@@ -12,17 +12,17 @@ import { useMessages } from "./RegulaMessages.js";
 
 export interface ModalProps {
 	/**
-	 * Visible. Al pasar a `false` se va con su animación: para verla, déjalo montado y cambia `open`.
+	 * Visible. When it changes to `false` it leaves with its animation: to see it, keep it mounted and change `open`.
 	 * @default true
 	 */
 	open?: boolean;
-	/** Pregunta o tarea. El botón de confirmar repite su verbo ("Eliminar", no "Aceptar"). */
+	/** Question or task. The confirm button repeats its verb ("Delete", not "OK"). */
 	title: ReactNode;
 	/** Supporting text under the title. */
 	description?: ReactNode;
-	/** Icono destacado sobre el título (`FeaturedIcon` de 48px). */
+	/** Featured icon above the title (a 48px `FeaturedIcon`). */
 	icon?: IconProp;
-	/** Color del icono. Por defecto, `brand` (`error` si es `destructive`). */
+	/** Colour of the icon. By default, `brand` (`error` if it is `destructive`). */
 	color?: StatusColor;
 	/**
 	 * The shape around the icon, as in `FeaturedIcon`.
@@ -35,18 +35,18 @@ export interface ModalProps {
 	 * @default "light"
 	 */
 	iconVariant?: FeaturedIconVariant;
-	/** Confirma una acción destructiva: icono en `error`. */
+	/** Confirms a destructive action: icon in `error`. */
 	destructive?: boolean;
 	/**
-	 * `stacked`: icono encima y botones a partes iguales. `horizontal`: icono a la izquierda y botones a la derecha.
+	 * `stacked`: icon on top and buttons of equal width. `horizontal`: icon on the left and buttons on the right.
 	 * @default "stacked"
 	 */
 	layout?: "stacked" | "horizontal";
-	/** Botones del pie: normalmente `Button` secundario + primario. Una sola acción principal. */
+	/** Buttons of the footer: usually a secondary `Button` + a primary one. Only one main action. */
 	actions?: ReactNode;
-	/** Contenido, como un formulario corto. */
+	/** Content, such as a short form. */
 	children?: ReactNode;
-	/** Cierra con la X, Escape o un clic fuera. Sin él no hay X y el modal no se puede descartar. */
+	/** Closes with the X, Escape or a click outside. Without it there is no X and the modal cannot be dismissed. */
 	onClose?: () => void;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
@@ -54,19 +54,19 @@ export interface ModalProps {
 		close?: string;
 	};
 	/**
-	 * Ancho máximo.
+	 * Maximum width.
 	 * @default 480
 	 */
 	width?: number | string;
-	/** Cabecera centrada (`stacked`): icono, título y descripción en el centro, como varios tipos del Figma. */
+	/** Centred header (`stacked`): icon, title and description in the middle, like several types in Figma. */
 	align?: "left" | "center";
-	/** Encima de la cabecera: una foto, un carrusel o un vídeo, a todo el ancho del panel con su margen. */
+	/** Above the header: a photo, a carousel or a video, at the full width of the panel with its margin. */
 	media?: ReactNode;
-	/** A la izquierda del pie, frente a los botones: «No volver a mostrar», «¿Necesitas ayuda?», «Copiar enlace»… */
+	/** On the left of the footer, opposite the buttons: "Do not show again", "Need help?", "Copy link"... */
 	footerStart?: ReactNode;
-	/** Rayas bajo la cabecera y sobre el pie, para modales con mucho contenido. */
+	/** Lines under the header and above the footer, for modals with a lot of content. */
 	divider?: boolean;
-	/** Se pinta dentro de su contenedor (posición relativa) en vez de sobre toda la página, sin atrapar el foco. */
+	/** Rendered inside its container (relative position) instead of over the whole page, without trapping the focus. */
 	contained?: boolean;
 }
 

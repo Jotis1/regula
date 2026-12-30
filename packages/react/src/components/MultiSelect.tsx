@@ -72,7 +72,7 @@ export interface MultiSelectProps extends FieldProps {
 	defaultValue?: string[];
 	/** Called with the selected values when the selection changes. */
 	onChange?: (values: string[]) => void;
-	/** Lo que dice el campo sin nada elegido. */
+	/** What the field says with nothing chosen. */
 	placeholder?: string;
 	// `tags` is `Select type="tags"` in the Figma
 	/**
@@ -82,24 +82,27 @@ export interface MultiSelectProps extends FieldProps {
 	 * @default "summary"
 	 */
 	variant?: "summary" | "tags";
-	/** Resumen de lo elegido. Por defecto, "1 elegido" o "n elegidos". */
+	/** Summary of what is chosen. By default, "1 elegido" or "n elegidos". */
 	summary?: (selected: Exclude<MultiSelectOption, string>[]) => ReactNode;
-	/** Apoyo tras el resumen, en `text-tertiary` (p. ej. "16 usuarios"). */
+	/** Supporting text after the summary, in `text-tertiary` (e.g. "16 users"). */
 	summarySupporting?: (selected: Exclude<MultiSelectOption, string>[]) => ReactNode;
 	/**
-	 * Alto del campo: `sm` 36 - `md` 40 - `lg` 44.
+	 * Height of the field: `sm` 36 - `md` 40 - `lg` 44.
 	 * @default "md"
 	 */
 	size?: FieldSize;
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Nombre del campo al enviar el formulario: va un campo por valor, como en un `<select multiple>`. Se leen con `formData.getAll(name)`. */
+	/**
+	 * Name of the field when the form is sent: one field per value, as in a `<select multiple>`. They are read with
+	 * `formData.getAll(name)`.
+	 */
 	name?: string;
 	/** Id of the `<form>` the control belongs to. */
 	form?: string;
-	/** Nombre accesible si no hay `label` visible. */
+	/** Accessible name if there is no visible `label`. */
 	"aria-label"?: string;
-	/** Abierto de inicio, en línea y sin tomar el foco: para vistas previas. */
+	/** Open from the start, inline and without taking the focus: for previews. */
 	defaultOpen?: boolean;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<MultiSelectLabels>;

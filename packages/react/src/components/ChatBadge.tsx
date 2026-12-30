@@ -84,11 +84,11 @@ export interface ChatBadgeProps {
 	/** The channel's own badge, instead of `type`. Give it a `title`. */
 	src?: string;
 	/**
-	 * Lado en px; 18 como mínimo en el chat.
+	 * Side in px; at least 18 in the chat.
 	 * @default 20
 	 */
 	size?: number;
-	/** Sustituye al texto accesible y al del `title` ("Streamer", "Moderador", "VIP"…). */
+	/** Replaces the accessible text and that of the `title` ("Streamer", "Moderador", "VIP"…). */
 	title?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

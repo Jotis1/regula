@@ -30,11 +30,11 @@ export interface VideoPlayerLabels {
 	fullscreen: string;
 	/** Accessible name of the same button in full screen, where it goes back. */
 	exitFullscreen: string;
-	/** Texto de la posición para lectores de pantalla: "1:05 de 4:12". */
+	/** Text of the position for screen readers: "1:05 de 4:12". */
 	position: (current: string, total: string) => string;
-	/** Nombre del control de volumen (`size="lg"`). */
+	/** Name of the volume control (`size="lg"`). */
 	volume: string;
-	/** Nombre del botón de velocidad (`size="lg"`). */
+	/** Name of the speed button (`size="lg"`). */
 	speed: string;
 	/** Name of the subtitles button. With several `tracks`, the one that shows goes after it. */
 	captions: string;
@@ -48,31 +48,30 @@ export interface VideoPlayerTrack {
 	src: string;
 	/** Language of the subtitles: `es`, `en`... */
 	lang: string;
-	/** What it is called: «Español». */
+	/** What it is called: "Español". */
 	label: string;
 }
 
 export type VideoPlayerSize = "sm" | "md" | "lg";
 
 export interface VideoPlayerProps {
-	/** Fichero de vídeo. Sin él, el reproductor es una maqueta (con `poster` y `duration`). */
+	/** Video file. Without it, the player is a mockup (with `poster` and `duration`). */
 	src?: string;
-	/** Imagen antes de reproducir. */
+	/** Image before it plays. */
 	poster?: string;
 	/** Subtitles. They start hidden, and their button goes from one to the next and to none. */
 	tracks?: VideoPlayerTrack[];
-	/** Duración en segundos cuando no hay `src`. */
+	/** Duration in seconds when there is no `src`. */
 	duration?: number;
 	/**
-	 * Tamaño del Figma (nodo `9264:576771`), que cambia los controles y la barra de acciones:
-	 * - `sm`: barra de 4px de relleno con reproducir, volumen y pantalla completa, sin barra de progreso;
-	 * - `md`: reproducir, tiempo, progreso con el tiempo que queda, volumen y pantalla completa;
-	 * - `lg`: como `md`, con control de volumen deslizante y velocidad.
-	 *
-	 * Sin `size`, el reproductor de siempre (barra con tiempo y posición, a 16:9 y a todo el ancho).
+	 * Size from the Figma file (node `9264:576771`), which changes the controls and the action bar. Without `size`, the
+	 * usual player (a bar with time and position, at 16:9 and full width).
+	 * - `sm`: bar with 4px of padding, with play, volume and full screen, and no progress bar;
+	 * - `md`: play, time, progress with the time left, volume and full screen;
+	 * - `lg`: like `md`, with a volume slider and speed.
 	 */
 	size?: VideoPlayerSize;
-	/** Textos de los controles (ampliación sobre la guía). */
+	/** Texts of the controls (an addition to the guide). */
 	labels?: Partial<VideoPlayerLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

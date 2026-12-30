@@ -6,14 +6,14 @@ import { es } from "../messages/es.js";
 export interface QRCodeProps {
 	/** The text or the link the code holds. */
 	value: string;
-	/** What the code is for: «QR para activar la verificación». It is its accessible name. */
+	/** What the code is for: "QR para activar la verificación". It is its accessible name. */
 	label: string;
 	/**
 	 * Side, in px, with its white margin.
 	 * @default 160
 	 */
 	size?: number;
-	/** Icon in the center. The code is made denser so that it still reads. */
+	/** Icon in the centre. The code is made denser so that it still reads. */
 	icon?: IconProp;
 	/** Texts the component brings, to replace them. */
 	labels?: { tooLong?: string };

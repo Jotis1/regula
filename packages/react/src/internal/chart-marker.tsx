@@ -76,11 +76,11 @@ export function MarkerBubble({
 	);
 }
 
-/** Lo que aceptan `LineChart` y `BarChart` en `marker`. */
+/** What `LineChart` and `BarChart` accept in `marker`. */
 export interface ChartMarkerAt {
-	/** Posición en el eje horizontal (el índice de su etiqueta). */
+	/** Position on the horizontal axis (the index of its label). */
 	index: number;
-	/** En `LineChart`, la serie del punto marcado. @default 0 */
+	/** In `LineChart`, the series of the marked point. @default 0 */
 	series?: number;
 	/**
 	 * What is drawn at that point, as the `variant` of `ChartMarker`.
@@ -90,9 +90,9 @@ export interface ChartMarkerAt {
 	 * @default "line"
 	 */
 	variant?: ChartMarkerVariant;
-	/** Valor de la burbuja; por defecto, el del punto (o el total de la barra) con `format`. */
+	/** Value of the bubble; by default, the one of the point (or the total of the bar) with `format`. */
 	value?: ReactNode;
-	/** Segunda línea de la burbuja; por defecto, la etiqueta del eje. */
+	/** Second line of the bubble; by default, the label of the axis. */
 	label?: ReactNode;
 }
 

@@ -25,25 +25,25 @@ export interface RadioGroupOption {
 	label: ReactNode;
 	/** Supporting text under the label. */
 	hint?: ReactNode;
-	/** Solo en tarjetas: apoyo en línea tras la etiqueta, en `text-tertiary` (p. ej. "10 €/mes"). */
+	/** Only in cards: supporting text on the same line after the label, in `text-tertiary` (e.g. "10 €/month"). */
 	supporting?: ReactNode;
-	/** Solo en tarjetas: lo que va delante del texto, de 32px: un `FeaturedIcon`, un `Avatar` o un logo de pago. */
+	/** Only in cards: what goes before the text, 32px in size: a `FeaturedIcon`, an `Avatar` or a payment logo. */
 	media?: ReactNode;
 	/** The option is dimmed and cannot be chosen. */
 	disabled?: boolean;
-	/** Solo en tarjetas: icono en una caja de 32px (40 en `md`) con borde y sombra (`Icon simple` del Figma). */
+	/** Only in cards: icon in a 32px box (40 in `md`) with a border and a shadow (`Icon simple` in the Figma). */
 	icon?: IconProp;
-	/** Solo en tarjetas: avatar redondo de 32px (40 en `md`) delante del texto. */
+	/** Only in cards: round avatar of 32px (40 in `md`) before the text. */
 	avatar?: Pick<AvatarProps, "src" | "alt" | "initials">;
 	/**
-	 * Solo en tarjetas: logo de pago en una caja de 46×32px (58×40 en `md`), como un nodo de `@jotis-me/assets/payments`. El
-	 * paquete no los importa.
+	 * Only in cards: payment logo in a box of 46×32px (58×40 in `md`), such as a node from `@jotis-me/assets/payments`.
+	 * The package does not import them.
 	 */
 	paymentIcon?: ReactNode;
 }
 
 export interface RadioGroupProps extends FieldProps {
-	/** Hasta cinco opciones; con más, `Select`. */
+	/** Up to five options; with more, `Select`. */
 	options: RadioGroupOption[];
 	/** Selected option (controlled). With one that is not in `options`, such as `""`, none is chosen. */
 	value?: string;
@@ -52,28 +52,27 @@ export interface RadioGroupProps extends FieldProps {
 	/** Called with the value of the option that was chosen. */
 	onChange?: (value: string) => void;
 	/**
-	 * Círculos de 16px (`sm`) o 20px (`md`).
+	 * Circles of 16px (`sm`) or 20px (`md`).
 	 * @default "sm"
 	 */
 	size?: ChoiceSize;
-	/** Nombre del campo al enviar el formulario. */
+	/** Name of the field when the form is sent. */
 	name?: string;
 	/** Turns the whole group off: nothing can be chosen, and it is not sent. */
 	disabled?: boolean;
 	/**
 	 * How each option is seen.
 	 * - `default`: the usual circle with its text.
-	 * - `card`: each option in a box, with a border of the brand colour on the chosen one.
-	 * - `icon-simple`: the same box, for options with an `icon`, an `avatar` or a `paymentIcon` (`card` takes them too).
+	 * - `card`: each option in a box, with a border of the brand colour on the chosen one. For few options.
 	 * @default "default"
 	 */
-	variant?: "default" | "card" | "icon-simple";
+	variant?: "default" | "card";
 	/**
-	 * Solo en tarjetas: círculo (`radio`) o casilla con check (`checkbox`), arriba a la derecha.
+	 * Only in cards: circle (`radio`) or box with a check (`checkbox`), at the top right.
 	 * @default "radio"
 	 */
 	indicator?: "radio" | "checkbox";
-	/** Qué se elige, si no hay una etiqueta visible. */
+	/** What is being chosen, if there is no visible label. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

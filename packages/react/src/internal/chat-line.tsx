@@ -48,24 +48,28 @@ export interface ChatMessage {
 	/** Who writes it. */
 	user: ReactNode;
 	/**
-	 * Lo que escribe el espectador. Siempre texto plano: llega del público y se pinta tal cual, nunca como HTML
-	 * (por eso es `string` y no un nodo).
+	 * What the viewer writes. Always plain text: it comes from the public and is painted as it is, never as HTML (that
+	 * is why it is a `string` and not a node).
 	 */
 	text: string;
 	/**
-	 * Tono del nombre: escala `utility-<tono>-700`.
+	 * Tone of the name: the `utility-<tone>-700` scale.
 	 * @default "neutral"
 	 */
 	tone?: ChatTone;
-	/** Insignias delante del nombre, no más de tres: de la lista de `ChatBadge` o imágenes del canal con su título. */
+	/**
+	 * Badges before the name, no more than three: from the list of `ChatBadge`, or images of the channel with their
+	 * title.
+	 */
 	badges?: (ChatBadgeType | ChatBadgeImage)[];
 	/**
-	 * Clave estable. Sin ella se deriva del usuario y el texto: con `animate`, dos mensajes iguales de la misma persona la
-	 * necesitan para que entre el que toca. Con `onSelect` en ChatBox, hace falta para elegirlo.
+	 * Stable key. Without it, it is derived from the user and the text: with `animate`, two equal messages from the
+	 * same person need it so that the right one comes in. With `onSelect` in ChatBox, it is needed to choose the
+	 * message.
 	 */
 	id?: string | number;
 	/**
-	 * Con `onSelect` en ChatBox, `false` lo deja fuera de la selección (un bot, por ejemplo).
+	 * With `onSelect` in ChatBox, `false` leaves it out of the selection (a bot, for example).
 	 * @default true
 	 */
 	selectable?: boolean;

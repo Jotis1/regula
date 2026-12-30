@@ -10,16 +10,16 @@ import { useMessages } from "./RegulaMessages.js";
 
 /** The texts that the component brings, to replace or translate them. */
 export interface CopyValueLabels {
-	/** Nombre del botón. @default "Copiar" */
+	/** Name of the button. @default "Copiar" */
 	copy: string;
 }
 
 export interface CopyValueProps {
-	/** El texto que se copia: un IBAN, un concepto, una clave. */
+	/** The text that is copied: an IBAN, a payment reference, a key. */
 	value: string;
-	/** Lo que se ve, si no es el propio `value` (por ejemplo, el IBAN con otro formato). */
+	/** What is seen, if it is not the `value` itself (for example, the IBAN in another format). */
 	children?: ReactNode;
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<CopyValueLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

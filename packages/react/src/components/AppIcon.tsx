@@ -14,11 +14,11 @@ export type { AppIconHue, AppIconShape, AppIconVariant, AppName };
 export const appIcons = apps;
 
 export interface AppIconProps {
-	/** App de la suite. Para una nueva, `letters` + `hue`. */
+	/** App of the suite. For a new one, `letters` + `hue`. */
 	app?: AppName;
-	/** Dos letras: mayúscula + minúscula. */
+	/** Two letters: uppercase + lowercase. */
 	letters?: string;
-	/** Tono de la paleta para una app nueva. Nunca rojo, amarillo ni grises. */
+	/** Hue of the palette for a new app. Never red, yellow or greys. */
 	hue?: AppIconHue;
 	/**
 	 * Colours of the tile. Without it, `default`, or `solid` under 20 px.
@@ -28,13 +28,16 @@ export interface AppIconProps {
 	 * - `mono`: a black tile with white and grey letters, without the app's hue.
 	 */
 	variant?: AppIconVariant;
-	/** Lado en px. Por defecto, 48. La virgulilla solo se dibuja desde 32px. */
+	/** Side in px. By default, 48. The tilde is only drawn from 32px. */
 	size?: number;
-	/** `square` para el icono maskable de PWA. */
+	/** `square` for the maskable icon of a PWA. */
 	shape?: AppIconShape;
-	/** Fuerza o quita la virgulilla. */
+	/** Forces or removes the tilde. */
 	tilde?: boolean;
-	/** Nombre accesible. Por defecto, el de la app. Vacío si su nombre ya está escrito al lado: el icono queda como adorno. */
+	/**
+	 * Accessible name. By default, the app's. Empty if its name is already written next to it: the icon is then
+	 * decorative.
+	 */
 	label?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

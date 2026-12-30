@@ -9,16 +9,16 @@ import { AnimatedNumber } from "./AnimatedNumber.js";
 
 /** The texts that the component brings, to replace or translate them. */
 export interface StreamGoalLabels {
-	/** Pie al llegar a la meta. @default "Meta conseguida. Toca poner otra." */
+	/** Footer when the goal is reached. @default "Meta conseguida. Toca poner otra." */
 	done: string;
-	/** Pie mientras falta: recibe la cifra con su unidad ("716", "40 €"). */
+	/** Footer while it is not reached: it gets the figure with its unit ("716", "40 €"). */
 	remaining: (missing: string) => string;
 	/** Takes `level`, already written. @default "Nivel 2" */
 	level: (level: string) => string;
 }
 
 export interface StreamGoalProps {
-	/** Nombre de la meta; también nombra la barra. */
+	/** Name of the goal; it also names the bar. */
 	label: ReactNode;
 	/** How much has been reached. */
 	current: number;
@@ -28,16 +28,16 @@ export interface StreamGoalProps {
 	icon?: IconProp;
 	/** Level reached, next to the name, for goals that go up by levels such as a hype train. */
 	level?: number;
-	/** Se añade a las cifras ("subs"). Para dinero, `currency`. */
+	/** It is added to the figures ("subs"). For money, `currency`. */
 	unit?: string;
-	/** ISO code of the money that the figures are, such as `EUR`: «50,30 €». Without `unit`. */
+	/** ISO code of the currency of the figures, such as `EUR`: "50,30 €". Without `unit`. */
 	currency?: string;
 	/**
 	 * Width, in px or as in CSS.
 	 * @default 420
 	 */
 	width?: number | string;
-	/** Sustituye los textos del pie (ampliación sobre la guía). */
+	/** Replaces the texts of the footer (an addition to the guide). */
 	labels?: Partial<StreamGoalLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

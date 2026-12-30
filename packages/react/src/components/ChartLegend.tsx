@@ -2,17 +2,19 @@ import { seriesColor } from "../internal/chart.js";
 import { cx } from "../internal/cx.js";
 
 export interface ChartLegendProps {
-	/** Series en el orden de la gráfica: sin `color`, el de su posición en la paleta. */
+	/** Series in the order of the chart: without `color`, the one of its position in the palette. */
 	series: { name?: string; color?: string }[];
-	/** En columna en lugar de en fila. */
+	/** In a column instead of in a row. */
 	vertical?: boolean;
-	/** Al pulsar un nombre, con su posición. Con ella, cada nombre es un botón que muestra u oculta su serie. */
+	/**
+	 * Called when a name is pressed, with its position. With it, each name is a button that shows or hides its series.
+	 */
 	onToggle?: (index: number) => void;
-	/** Posiciones de las series ocultas, con `onToggle`. */
+	/** Positions of the hidden series, with `onToggle`. */
 	hidden?: number[];
-	/** Al pasar por un nombre o darle el foco, con su posición; `null` al salir. Con `onToggle`. */
+	/** Called when a name is hovered or focused, with its position; `null` on leaving. With `onToggle`. */
 	onHighlight?: (index: number | null) => void;
-	/** Nombre de la lista para lectores de pantalla. */
+	/** Name of the list for screen readers. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

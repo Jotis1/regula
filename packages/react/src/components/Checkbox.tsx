@@ -21,14 +21,14 @@ import {
 import { cx } from "../internal/cx.js";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
-	/** Etiqueta junto a la casilla. */
+	/** Label next to the checkbox. */
 	label?: ReactNode;
-	/** Texto de apoyo bajo la etiqueta. */
+	/** Supporting text under the label. */
 	hint?: ReactNode;
-	/** Selección parcial: guion en lugar de check y `aria-checked="mixed"`. */
+	/** Partial selection: a dash instead of the check, and `aria-checked="mixed"`. */
 	indeterminate?: boolean;
 	/**
-	 * Caja de 16px (`sm`) o 20px (`md`).
+	 * Box of 16px (`sm`) or 20px (`md`).
 	 * @default "sm"
 	 */
 	size?: ChoiceSize;

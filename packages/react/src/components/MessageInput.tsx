@@ -24,7 +24,7 @@ export interface MessageInputLabels {
 }
 
 export interface MessageInputProps {
-	/** También es el nombre accesible del campo si no pasas `aria-label`. */
+	/** It is also the accessible name of the field if you do not pass `aria-label`. */
 	placeholder?: string;
 	/** The text of the field. With it, the app holds it: it also has to empty it when `onChange` says so. */
 	value?: string;
@@ -38,11 +38,11 @@ export interface MessageInputProps {
 	 */
 	attachments?: ReactNode;
 	/**
-	 * Recibe el texto sin espacios a los lados, vacío si solo hay `attachments`. Enter envía y Mayús+Enter salta de
-	 * línea; en una pantalla táctil, Enter salta de línea y se envía con el botón.
+	 * Receives the text without spaces at the sides, empty if there are only `attachments`. Enter sends and Shift+Enter
+	 * breaks the line; on a touch screen, Enter breaks the line and the button sends.
 	 */
 	onSend?: (text: string) => void;
-	/** Con esta prop aparece el botón de adjuntar. */
+	/** With this prop, the attach button appears. */
 	onAttach?: () => void;
 	/** Disables the control. */
 	disabled?: boolean;
@@ -54,13 +54,13 @@ export interface MessageInputProps {
 	 * - `advanced`: the tallest one, with a bar below: `toolbar` (such as a model picker), shortcuts, attach and send.
 	 */
 	variant?: MessageInputVariant;
-	/** Con ella, el botón de micrófono (`textarea` y `advanced`). */
+	/** With it, the microphone button (`textarea` and `advanced`). */
 	onVoice?: () => void;
-	/** Con ella, el botón de emoji (`textarea`). */
+	/** With it, the emoji button (`textarea`). */
 	onEmoji?: () => void;
-	/** Con ella, el botón «Atajos» (`advanced`). */
+	/** With it, the "Atajos" button (`advanced`). */
 	onShortcuts?: () => void;
-	/** A la izquierda de la barra de `advanced`, como el selector de persona o de modelo. */
+	/** On the left of the bar of `advanced`, such as the person or model picker. */
 	toolbar?: ReactNode;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<MessageInputLabels>;

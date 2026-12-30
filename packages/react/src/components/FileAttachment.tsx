@@ -4,16 +4,16 @@ import { cx } from "../internal/cx.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
 export interface FileAttachmentProps {
-	/** El nombre del archivo. Si no cabe, se corta con puntos suspensivos. */
+	/** The file name. If it does not fit, it is cut with an ellipsis. */
 	name: ReactNode;
-	/** Un dato bajo el nombre, ya escrito: «720 KB» o «PDF, 3 páginas». */
+	/** A piece of data under the name, already written: "720 KB" or "PDF, 3 pages". */
 	detail?: ReactNode;
 	/**
-	 * Icono del tipo de archivo, como `<FileIcon type="pdf" />` de `@untitledui/file-icons`. Sin él, uno genérico en un
-	 * recuadro.
+	 * Icon of the file type, such as `<FileIcon type="pdf" />` from `@untitledui/file-icons`. Without it, a generic one
+	 * in a box.
 	 */
 	icon?: ReactNode;
-	/** Dónde se abre o se descarga. Con él, toda la fila es un enlace. */
+	/** Where it opens or downloads from. With it, the whole row is a link. */
 	href?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

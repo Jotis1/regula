@@ -17,12 +17,12 @@ function merge(base: Messages, over: MessagesOverride): Messages {
 
 export interface RegulaMessagesProps {
 	/**
-	 * Textos que sustituyen a los del catálogo `es`: un catálogo entero de otro idioma o solo las claves que cambian.
-	 * Lo que no venga sigue en español. Con `locale` cambia también el formato de fechas y números de los calendarios,
-	 * `NumberInput` y `ColorPicker`.
+	 * Texts that replace the ones of the `es` catalogue: a whole catalogue in another language or only the keys that
+	 * change. What is left out stays in Spanish. With `locale`, the format of dates and numbers of the calendars,
+	 * `NumberInput` and `ColorPicker` changes too.
 	 */
 	messages: MessagesOverride;
-	/** La app, o la parte de ella que cambia de textos. */
+	/** The app, or the part of it whose texts change. */
 	children: ReactNode;
 }
 

@@ -11,9 +11,9 @@ import { Tag } from "./Tag.js";
 
 /** The texts that the component brings, to replace or translate them. */
 export interface FilterBarLabels {
-	/** Nombre del grupo de vistas rápidas. @default "Vista" */
+	/** Name of the group of quick views. @default "Vista" */
 	segments: string;
-	/** Nombre del buscador (el placeholder es `searchPlaceholder`). @default "Buscar" */
+	/** Name of the search box (the placeholder is `searchPlaceholder`). @default "Buscar" */
 	search: string;
 	/** Placeholder of the search box. By default, the text of `search`. */
 	searchPlaceholder: string;
@@ -38,31 +38,40 @@ export interface FilterBarLabels {
 }
 
 export interface FilterBarProps {
-	/** Vistas rápidas, en un `ButtonGroup`. */
+	/** Quick views, in a `ButtonGroup`. */
 	segments?: ButtonGroupItem[];
-	/** Vista elegida (controlado). */
+	/** Chosen view (controlled). */
 	segment?: string;
-	/** Vista elegida al principio (no controlado). */
+	/** View chosen at the start (uncontrolled). */
 	defaultSegment?: string;
 	/** Called with the `value` of the segment that was chosen. */
 	onSegmentChange?: (value: string) => void;
-	/** Muestra el buscador (también aparece si pasas `searchValue` u `onSearchChange`). */
+	/** Shows the search box (it also appears if you pass `searchValue` or `onSearchChange`). */
 	search?: boolean;
-	/** Texto del buscador (controlado). Cámbialo en `onSearchChange`, y pasa `""` para vaciarlo. */
+	/** Text of the search box (controlled). Change it in `onSearchChange`, and pass `""` to empty it. */
 	searchValue?: string;
-	/** Recibe el texto del buscador en cada cambio. */
+	/** Receives the text of the search box on each change. */
 	onSearchChange?: (query: string) => void;
-	/** Abre los filtros que no caben en un `FilterMenu`, con `FilterPanel` en un `Slideout`. Sin él no hay botón Filtros. */
+	/**
+	 * Opens the filters that do not fit in a `FilterMenu`, with `FilterPanel` in a `Slideout`. Without it there is no
+	 * "Filtros" button.
+	 */
 	onOpenFilters?: () => void;
-	/** Filtros aplicados: se ven siempre, como `Tag` con su X. El botón Filtros muestra cuántos hay. */
+	/**
+	 * Applied filters: always in view, as `Tag` with its X, except in `advanced`. The "Filtros" button shows how many
+	 * there are.
+	 */
 	activeFilters?: ({ label: string } | string)[];
 	/** Called with the index of the filter the user removed. */
 	onRemoveFilter?: (index: number) => void;
-	/** "Limpiar todo", junto a los filtros aplicados. Sin él no hay botón. */
+	/** "Limpiar todo", next to the applied filters. Without it there is no button. */
 	onClear?: () => void;
-	/** Controles extra tras el buscador, como un `FilterMenu` o un `DatePicker`. */
+	/**
+	 * Extra controls, such as a `FilterMenu` or a `DatePicker`: after the search box in `tabs-search` and before
+	 * `dates` in `date`.
+	 */
 	extra?: ReactNode;
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<FilterBarLabels>;
 	// Figma `Filters bar`, `12232:376165`
 	/**
@@ -77,19 +86,19 @@ export interface FilterBarProps {
 	 * @default "tabs-search"
 	 */
 	variant?: FilterBarVariant;
-	/** Selector de fechas, como un `DatePicker` de rango. */
+	/** Date selector, such as a `DatePicker` with a range. */
 	dates?: ReactNode;
-	/** Campos con etiqueta de `dropdowns` y `dropdowns-date` (un `Select`, un `Input`…). */
+	/** Fields with a label of `dropdowns` and `dropdowns-date` (a `Select`, an `Input`…). */
 	fields?: { label: string; control: ReactNode }[];
-	/** Condiciones de `advanced`: campo, operador y valor. */
+	/** Conditions of `advanced`: field, operator and value. */
 	conditions?: FilterCondition[];
-	/** Campos que ofrecen las condiciones. */
+	/** Fields that the conditions offer. */
 	conditionFields?: { value: string; label: string }[];
-	/** Operadores que ofrecen las condiciones. */
+	/** Operators that the conditions offer. */
 	conditionOperators?: { value: string; label: string }[];
 	/** Called with the new conditions when they change. */
 	onConditionsChange?: (conditions: FilterCondition[]) => void;
-	/** En `dropdowns-date`, la lupa que abre la búsqueda. Sin él no hay lupa. */
+	/** In `dropdowns-date`, the magnifying glass that opens the search. Without it there is no magnifying glass. */
 	onOpenSearch?: () => void;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -98,7 +107,7 @@ export interface FilterBarProps {
 export type FilterBarVariant =
 	"simple" | "tabs-search" | "tabs-date" | "date" | "dropdowns" | "dropdowns-date" | "advanced";
 
-/** A filter that is on, as a tag of the bar. */
+/** A condition of `advanced`: what is filtered, how and with what. */
 export interface FilterCondition {
 	/** What is filtered, such as `Status`. */
 	field: string;

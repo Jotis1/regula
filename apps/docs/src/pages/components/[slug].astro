@@ -6,6 +6,7 @@ import ComponentPage from "../../layouts/ComponentPage.astro";
 import { splitCard } from "../../lib/card";
 import { playgroundOf } from "../../lib/playground-of";
 import { nativeOf, propsOf } from "../../lib/props";
+import { rowsInSpanish } from "../../lib/props-es";
 import { snippetsOf } from "../../lib/snippets";
 import { constantTypes, typesOf } from "../../lib/types";
 
@@ -36,9 +37,9 @@ const descriptions = Object.fromEntries(
 	name={name}
 	description={description}
 	card={card}
-	props={rows}
+	props={rowsInSpanish(rows)}
 	native={native}
-	types={typesOf(rows)}
+	types={rowsInSpanish(typesOf(rows)).map((t) => ({ ...t, fields: rowsInSpanish(t.fields) }))}
 	next={next}
 	astro={astro}
 	interactive={interactive}

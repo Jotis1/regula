@@ -4,7 +4,7 @@ import { MACBOOK_FRAME } from "../internal/device-frames.js";
 import { Screen, type ScreenContent } from "../internal/mockup-screen.js";
 
 export interface LaptopMockupProps extends ScreenContent {
-	/** Sombra bajo la base. @default true */
+	/** Shadow under the base. @default true */
 	shadow?: boolean;
 }
 

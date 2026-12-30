@@ -61,7 +61,7 @@ describe("RadioGroup, Select y MultiSelect: sin las props nuevas", () => {
 	});
 });
 
-describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
+describe("RadioGroup: icono, avatar e icono de pago", () => {
 	const plans = [
 		{
 			value: "basic",
@@ -79,9 +79,9 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		},
 	];
 
-	it("icon-simple pinta una tarjeta con el icono en una caja de 32px", () => {
+	it("card pinta una tarjeta con el icono en una caja de 32px", () => {
 		const { container } = render(
-			<RadioGroup aria-label="Plan" variant="icon-simple" options={plans} defaultValue="basic" />,
+			<RadioGroup aria-label="Plan" variant="card" options={plans} defaultValue="basic" />,
 		);
 		const radios = screen.getAllByRole("radio");
 		expect(radios).toHaveLength(2);
@@ -95,7 +95,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		render(
 			<RadioGroup
 				aria-label="Plan"
-				variant="icon-simple"
+				variant="card"
 				options={[
 					{ value: "a", label: "Plan básico", icon: Zap },
 					{ value: "b", label: "Olivia Rhye", avatar: { initials: "OR" } },
@@ -112,7 +112,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		const { container } = render(
 			<RadioGroup
 				aria-label="Equipo"
-				variant="icon-simple"
+				variant="card"
 				options={[
 					{
 						value: "o",
@@ -155,7 +155,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		const { container } = render(
 			<RadioGroup
 				aria-label="Plan"
-				variant="icon-simple"
+				variant="card"
 				size="md"
 				options={[
 					{ value: "a", label: "Plan", icon: Zap },
@@ -176,7 +176,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		const { container } = render(
 			<RadioGroup
 				aria-label="Prioridad"
-				variant="icon-simple"
+				variant="card"
 				options={[
 					{
 						value: "a",
@@ -210,7 +210,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 		render(
 			<RadioGroup
 				aria-label="Plan"
-				variant="icon-simple"
+				variant="card"
 				indicator="checkbox"
 				options={plans}
 				defaultValue="basic"
@@ -225,7 +225,7 @@ describe("RadioGroup: icon-simple, avatar e icono de pago", () => {
 
 	it("es accesible en claro y en oscuro", async () => {
 		await expectAccessibleInThemes(
-			<RadioGroup aria-label="Plan" variant="icon-simple" options={plans} defaultValue="basic" />,
+			<RadioGroup aria-label="Plan" variant="card" options={plans} defaultValue="basic" />,
 		);
 		await expectAccessibleInThemes(
 			<RadioGroup

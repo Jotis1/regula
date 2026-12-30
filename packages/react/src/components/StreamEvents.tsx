@@ -52,26 +52,28 @@ export interface StreamEventItem {
 	 * @default "EUR"
 	 */
 	currency?: string;
-	/** Meses de una renovación. */
+	/** Months of a renewal. */
 	months?: number;
-	/** Nombre de la recompensa de un canje (`type="redemption"`). Texto plano. */
+	/** Name of the reward that is redeemed (`type="redemption"`). Plain text. */
 	reward?: string;
-	/** Sustituye a la línea generada ("Donación - 5,00 €", "Raid entrante - 1.284"). */
+	/** Replaces the generated line ("Donación - 5,00 €", "Raid entrante - 1.284"). */
 	detail?: ReactNode;
-	/** Hora relativa, como "2 min" o "ahora": se entiende al instante, la absoluta obliga a calcular. */
+	/**
+	 * Relative time, such as "2 min" or "now": it is understood at once, while the absolute one has to be worked out.
+	 */
 	time?: ReactNode;
 	/**
-	 * Clave estable del evento (ampliación sobre la guía). Sin ella se deriva del tipo, el usuario y la cifra, para
-	 * que con `animate` solo entre la fila nueva cuando llega un evento.
+	 * Stable key of the event (an addition to the guide). Without it, it is derived from the type, the user and the
+	 * figure, so that with `animate` only the new row comes in when an event arrives.
 	 */
 	id?: string | number;
 }
 
 export interface StreamEventsProps {
-	/** Del más reciente al más antiguo. */
+	/** From the most recent to the oldest. */
 	items: StreamEventItem[];
 	/**
-	 * Filas que se ven. Más de siete deja de ser una lista de un vistazo.
+	 * Rows that are seen. With more than seven it is no longer a list to take in at a glance.
 	 * @default 5
 	 */
 	max?: number;
@@ -81,11 +83,11 @@ export interface StreamEventsProps {
 	 */
 	title?: ReactNode;
 	/**
-	 * Ancho de la lista.
+	 * Width of the list.
 	 * @default 360
 	 */
 	width?: number | string;
-	/** La primera fila entra con fundido y 8px de subida al llegar. */
+	/** The first row comes in with a fade and an 8px rise when it arrives. */
 	animate?: boolean;
 	/** Texts of each type of event, for a stream in another language. `detail` of an item wins over them. */
 	labels?: StreamEventLabels;

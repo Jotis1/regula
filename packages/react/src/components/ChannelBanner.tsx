@@ -26,14 +26,16 @@ export interface ChannelBannerProps {
 	 * @default "Directos en Twitch"
 	 */
 	eyebrow?: ReactNode;
-	/** Horario a la derecha, dentro de la zona segura; no más de cuatro filas. */
+	/** Schedule on the right, inside the safe area; no more than four rows. */
 	schedule?: ChannelBannerSlot[];
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
 		/** Name of the schedule for screen readers. @default "Horario de directos" */
 		schedule?: string;
 	};
-	/** Mide `1200 × scale` (`scale={1}` para exportarlo tal cual). Sin él se ajusta al ancho del contenedor. */
+	/**
+	 * It measures `1200 × scale` (`scale={1}` to export it as it is). Without it, it fits the width of the container.
+	 */
 	scale?: number;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

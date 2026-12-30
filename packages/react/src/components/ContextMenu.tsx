@@ -17,27 +17,27 @@ import type { IconProp } from "../internal/icon.js";
 import { MENU_LIST, MENU_PANEL, MenuItemContent, menuItemClasses } from "../internal/menu-item.js";
 import { useMessages } from "./RegulaMessages.js";
 
-/** Una acción del menú, o un submenú si lleva `items`. */
+/** An action of the menu, or a submenu if it has `items`. */
 export interface ContextMenuAction {
 	/** Icon shown before the label. */
 	icon?: IconProp;
 	/** The text of the action. */
 	label: ReactNode;
-	/** Atajo de teclado que se muestra a la derecha (solo texto; no lo registra). */
+	/** Keyboard shortcut shown on the right (only text; it does not register it). */
 	shortcut?: string;
-	/** Acción destructiva. */
+	/** Destructive action. */
 	danger?: boolean;
 	/** Disables the control. */
 	disabled?: boolean;
 	/** Called when the action is chosen. */
 	onSelect?: () => void;
-	/** Texto para la búsqueda por teclado si `label` no es texto. */
+	/** Text for the keyboard search if `label` is not text. */
 	textValue?: string;
-	/** Con `items`, la opción abre un submenú (→ lo abre y ← lo cierra) y `onSelect` no se usa. */
+	/** With `items`, the option opens a submenu (→ opens it and ← closes it) and `onSelect` is not used. */
 	items?: ContextMenuItem[];
 }
 
-/** Una opción de un grupo con elección. */
+/** An option of a group with a choice. */
 export interface ContextMenuChoice {
 	/** Identifies the choice in the menu's value. */
 	value: string;
@@ -49,10 +49,10 @@ export interface ContextMenuChoice {
 	textValue?: string;
 }
 
-/** Un grupo de opciones con elección: varias con check, o una con punto. */
+/** A group of options with a choice: several with a check, or one with a dot. */
 export type ContextMenuSection =
 	| {
-			/** Nombre del grupo para lectores de pantalla. */
+			/** Name of the group for screen readers. */
 			section: string;
 			/** Whether several can be chosen at once, or only one. */
 			selection: "multiple";
@@ -75,15 +75,15 @@ export type ContextMenuSection =
 export type ContextMenuItem = ContextMenuAction | ContextMenuSection | { divider: true };
 
 export interface ContextMenuProps {
-	/** Las opciones del menú: acciones, submenús, grupos con elección y separadores. */
+	/** The options of the menu: actions, submenus, groups with a choice and dividers. */
 	items: ContextMenuItem[];
-	/** La zona sobre la que se abre: lo que lleve el botón derecho. */
+	/** The area it opens over: whatever has the right click. */
 	children: ReactNode;
-	/** Nombre del menú para lectores de pantalla. */
+	/** Name of the menu for screen readers. */
 	"aria-label"?: string;
-	/** Abierto de inicio, en línea y sin tomar el foco: para vistas previas. */
+	/** Open from the start, inline and without taking the focus: for previews. */
 	defaultOpen?: boolean;
-	/** Dónde sale el menú de una vista previa abierta (`defaultOpen`), desde la esquina de la zona, en px. */
+	/** Where the menu of an open preview (`defaultOpen`) appears, from the corner of the area, in px. */
 	previewAt?: { x: number; y: number };
 	/** Extra classes, merged with the component's own. */
 	className?: string;

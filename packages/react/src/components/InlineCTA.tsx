@@ -16,11 +16,11 @@ export type InlineCTAType =
 export interface InlineCTAPlan {
 	/** The plan name. */
 	name: ReactNode;
-	/** Icono del plan, en un `FeaturedIcon` pequeño. */
+	/** Icon of the plan, in a small `FeaturedIcon`. */
 	icon?: IconProp;
-	/** Precio, como «10 €». */
+	/** Price, such as "€10". */
 	price: ReactNode;
-	/** Tras el precio, como «al mes». */
+	/** After the price, such as "per month". */
 	period?: ReactNode;
 	/** A short line about the plan. */
 	description?: ReactNode;
@@ -36,13 +36,13 @@ export interface InlineCTAFeature {
 
 /** The card that will be charged. */
 export interface InlineCTAPayment {
-	/** Logo de la tarjeta, como `<PaymentVisaMd />` de `@jotis-me/assets/payments`. */
+	/** Logo of the card, such as `<PaymentVisaMd />` from `@jotis-me/assets/payments`. */
 	logo?: ReactNode;
-	/** «Visa terminada en 1234». */
+	/** "Visa ending in 1234". */
 	label: ReactNode;
-	/** «Caduca el 06/2028». */
+	/** "Expires 06/2028". */
 	expiry?: ReactNode;
-	/** Correo de facturación. */
+	/** Billing email. */
 	email?: ReactNode;
 }
 
@@ -50,9 +50,9 @@ export interface InlineCTAPayment {
 export interface InlineCTAFile {
 	/** The file name. */
 	name: ReactNode;
-	/** Tamaño ya escrito, como «200 KB». */
+	/** Size, already written out, such as "200 KB". */
 	size?: ReactNode;
-	/** Icono del tipo de archivo, como `<FileIcon type="pdf" />` de `@untitledui/file-icons`. */
+	/** Icon of the file type, such as `<FileIcon type="pdf" />` from `@untitledui/file-icons`. */
 	icon?: ReactNode;
 }
 
@@ -67,22 +67,22 @@ export interface InlineCTALabels {
 }
 
 export interface InlineCTAProps {
-	/** Qué se propone, como "Conecta tu banco". */
+	/** What is being proposed, such as "Connect your bank". */
 	title: ReactNode;
 	/**
-	 * Nivel del encabezado del título. Solo cambia la etiqueta, no el aspecto.
+	 * Heading level of the title. It only changes the tag, not the look.
 	 * @default 3
 	 */
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-	/** Qué gana quien lo haga. */
+	/** What whoever does it gains. */
 	description?: ReactNode;
-	/** Los botones: siempre uno para descartar ("Ahora no") y la acción, la última. */
+	/** The buttons: always one to dismiss ("Not now") and the action, which goes last. */
 	actions?: ReactNode;
-	/** Icono destacado (`FeaturedIcon` modern gris de 48px) sobre el título. */
+	/** Featured icon (a grey modern `FeaturedIcon` of 48px) above the title. */
 	icon?: IconProp;
-	/** Imagen a la izquierda (240px de ancho), o arriba si la tarjeta es estrecha: una URL o un nodo. */
+	/** Image on the left (240px wide), or on top if the card is narrow: a URL or a node. */
 	image?: string | ReactNode;
-	/** Texto alternativo de la imagen cuando es una URL. Sin él, la imagen es decorativa. */
+	/** Alternative text of the image when it is a URL. Without it, the image is decorative. */
 	imageAlt?: string;
 	/**
 	 * What the card carries. Without it, `image` if there is `image`, and `actions` if not. The buttons fill a narrow card.
@@ -97,15 +97,15 @@ export interface InlineCTAProps {
 	type?: InlineCTAType;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<InlineCTALabels>;
-	/** Avisa con el correo escrito al pulsar el botón (o Enter) en `email`. */
+	/** Called with the email that was written when the button (or Enter) is pressed in `email`. */
 	onSubmit?: (email: string) => void;
-	/** El plan de `change-plan`. */
+	/** The plan of `change-plan`. */
 	plan?: InlineCTAPlan;
-	/** Lo que incluye el plan de `upgrade-plan`, cada cosa con su check. */
+	/** What the plan of `upgrade-plan` includes, each thing with its check. */
 	features?: InlineCTAFeature[];
-	/** El método de pago de `payment-method`. */
+	/** The payment method of `payment-method`. */
 	payment?: InlineCTAPayment;
-	/** El archivo de `receipt`. */
+	/** The file of `receipt`. */
 	file?: InlineCTAFile;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

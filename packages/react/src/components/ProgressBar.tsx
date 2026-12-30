@@ -3,19 +3,19 @@ import { ADVANCE } from "../internal/motion.js";
 import { Percent } from "../internal/tween-text.js";
 
 export interface ProgressBarProps {
-	/** De 0 a 100. El porcentaje se enseña sin decimales. */
+	/** From 0 to 100. The percentage is shown without decimals. */
 	value: number;
 	/**
-	 * Porcentaje a la derecha (por defecto), debajo o sin texto. `top-floating` y `bottom-floating` lo ponen en una
-	 * burbuja que sigue el final de la barra, encima o debajo.
+	 * Percentage on the right (the default), below or with no text. `top-floating` and `bottom-floating` put it in a
+	 * bubble that follows the end of the bar, above or below.
 	 */
 	valuePosition?: "right" | "bottom" | "top-floating" | "bottom-floating" | false;
 	/**
-	 * Color de la barra. `warning` y `error` avisan de un límite: di también con texto qué pasa.
+	 * Colour of the bar. `warning` and `error` warn of a limit: say in text what is happening too.
 	 * @default "brand"
 	 */
 	color?: "brand" | "success" | "warning" | "error";
-	/** Qué progresa: "Presupuesto usado", "Subida". */
+	/** What is progressing: "Budget used", "Upload". */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

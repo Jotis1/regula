@@ -38,11 +38,11 @@ export interface SubscribeCardProps {
 	 */
 	variant?: "default" | "line";
 	/**
-	 * Recibe el correo al enviar el formulario. Si devuelve una promesa, el botón carga hasta que termina y la tarjeta dice
-	 * si ha ido bien (`labels.success`) o mal (`labels.error`).
+	 * Gets the email when the form is sent. If it returns a promise, the button shows that it is loading until it ends,
+	 * and the card says whether it went well (`labels.success`) or badly (`labels.error`).
 	 */
 	onSubscribe?: (email: string) => unknown;
-	/** Campos propios entre el correo y el botón, como la casilla de consentimiento. */
+	/** Fields of your own between the email and the button, such as the consent checkbox. */
 	children?: ReactNode;
 	/**
 	 * Example inside the email field.
@@ -51,7 +51,7 @@ export interface SubscribeCardProps {
 	placeholder?: string;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<SubscribeCardLabels>;
-	/** Bajo el campo: «Lee nuestra política de privacidad», con su enlace. */
+	/** Under the field: "Read our privacy policy", with its link. */
 	privacy?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

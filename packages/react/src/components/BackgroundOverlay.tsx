@@ -10,7 +10,7 @@ export interface BackgroundOverlayProps {
 	 */
 	variant?: "default" | "gradient" | "transparent";
 	/**
-	 * Desenfoca lo que hay detrás (8 px).
+	 * Blurs what is behind (8 px).
 	 * @default true
 	 */
 	blur?: boolean;

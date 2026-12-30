@@ -14,7 +14,7 @@ import { useMessages } from "./RegulaMessages.js";
 export interface BannerEmail {
 	/** What the empty field reads. @default "Tu correo" */
 	placeholder?: string;
-	/** Texto bajo el campo, como "Puedes darte de baja cuando quieras." */
+	/** Text under the field, such as "You can unsubscribe whenever you want." */
 	hint?: ReactNode;
 	/** Called with the address when the form is submitted. */
 	onSubmit?: (value: string) => void;
@@ -22,9 +22,9 @@ export interface BannerEmail {
 
 /** The texts that the component brings, to replace or translate them. */
 export interface BannerLabels {
-	/** Las unidades de la cuenta atrás, bajo cada cifra. */
+	/** The units of the countdown, under each figure. */
 	countdownUnits: { days: string; hours: string; minutes: string; seconds: string };
-	/** Lo que leen los lectores de pantalla en la cuenta atrás. */
+	/** What screen readers read in the countdown. */
 	countdown: (days: number, hours: number, minutes: number, seconds: number) => string;
 	/** Name of the X. @default "Cerrar aviso" */
 	close: string;
@@ -37,18 +37,18 @@ export interface BannerProps {
 	title: ReactNode;
 	/** Supporting text under the title. */
 	description?: ReactNode;
-	/** Icono destacado de 48px: `modern` en el tema por defecto y `light` en `brand`. */
+	/** Featured icon of 48px: `modern` in the default theme and `light` in `brand`. */
 	icon?: IconProp;
 	/** Buttons shown next to the text. */
 	actions?: ReactNode;
-	/** Campo de correo de 360px con botón, para captar suscripciones. */
+	/** Email field of 360px with a button, to collect subscriptions. */
 	email?: BannerEmail;
-	/** Fecha objetivo de una cuenta atrás (días, horas, minutos y segundos). */
+	/** Target date of a countdown (days, hours, minutes and seconds). */
 	countdown?: Date;
-	/** Congela el reloj de la cuenta atrás en esta fecha (capturas y vistas previas). */
+	/** Freezes the clock of the countdown at this date (screenshots and previews). */
 	now?: Date;
 	/**
-	 * `default`: `bg-secondary`. `brand`: `bg-brand-section_subtle` con textos `on-brand`.
+	 * `default`: `bg-secondary`. `brand`: `bg-brand-section_subtle` with `on-brand` texts.
 	 * @default "default"
 	 */
 	theme?: "default" | "brand";
@@ -59,11 +59,11 @@ export interface BannerProps {
 	 * @default "floating"
 	 */
 	variant?: "floating" | "full";
-	/** Una línea, centrada y sin icono. */
+	/** One line, centred and without an icon. */
 	slim?: boolean;
-	/** Muestra la X. Un banner siempre se puede descartar salvo que el aviso bloquee algo de verdad. */
+	/** Shows the X. A banner can always be dismissed, unless the notice really blocks something. */
 	onClose?: () => void;
-	/** Nombre de la región. Por defecto, el título si es texto, o "Aviso". */
+	/** Name of the region. By default, the title if it is text, or "Aviso". */
 	"aria-label"?: string;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<BannerLabels>;

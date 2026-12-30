@@ -6,21 +6,21 @@ export type AppStore = "google-play" | "app-store" | "mac-app-store" | "galaxy-s
 export type AppStoreBadgeSize = "md" | "lg";
 
 export interface AppStoreBadgeProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children"> {
-	/** La tienda: da el nombre del enlace. */
+	/** The store: it gives the link its name. */
 	store: AppStore;
-	/** La página de la app en la tienda. */
+	/** The page of the app in the store. */
 	href: string;
 	/**
-	 * El dibujo de la insignia, de `@jotis-me/assets/logos` (el paquete no lo importa): `StoreAppStoreLogo` en relleno o
-	 * `StoreAppStoreOutlineLogo` en contorno, que toma el color del texto.
+	 * The drawing of the badge, from `@jotis-me/assets/logos` (the package does not import it): `StoreAppStoreLogo`
+	 * filled or `StoreAppStoreOutlineLogo` outlined, which takes the colour of the text.
 	 */
 	logo: ReactNode;
 	/**
-	 * Alto: `md` 40 - `lg` 44; el ancho sigue la proporción del dibujo.
+	 * Height: `md` 40 - `lg` 44; the width follows the proportions of the drawing.
 	 * @default "md"
 	 */
 	size?: AppStoreBadgeSize;
-	/** Nombre del enlace en lugar del de la tienda («App Store»). */
+	/** Name of the link instead of the store's ("App Store"). */
 	label?: string;
 }
 

@@ -3,18 +3,18 @@ import { cx } from "../internal/cx.js";
 import { STREAM_BAR, STREAM_ROOT, type StreamMotion, streamMotion } from "../internal/stream.js";
 
 export interface StreamMeterProps {
-	/** Qué mide («Nivel de miedo»); también nombra la barra. */
+	/** What it measures ("Fear level"); it also names the bar. */
 	label: ReactNode;
-	/** De 0 a 100; fuera de ese rango se acota y `NaN` cuenta como 0. */
+	/** From 0 to 100; outside that range it is clamped, and `NaN` counts as 0. */
 	value: number;
-	/** Marca el medidor como lleno con un anillo índigo que entra y sale con fundido. */
+	/** Marks the meter as full with an indigo ring that fades in and out. */
 	full?: boolean;
 	/**
 	 * Width, in px or as in CSS.
 	 * @default 420
 	 */
 	width?: number | string;
-	/** `enter` entra en 250 ms; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
+	/** `enter` comes in in 250 ms; `exit` goes out in 200 ms. With reduced motion, only a fade. */
 	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -178,6 +178,22 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 		expect(panel.hidden).toBe(true);
 	});
 
+	it("estrecho: el estado del usuario se lee tal como es", () => {
+		const { rerender, container } = render(
+			<SidebarNav variant="slim" items={items} user={{ initials: "OR", name: "Olivia Rhye" }} />,
+		);
+		expect(container.innerHTML).toContain("En línea");
+		rerender(
+			<SidebarNav
+				variant="slim"
+				items={items}
+				user={{ initials: "OR", name: "Olivia Rhye", status: "offline" }}
+			/>,
+		);
+		expect(container.innerHTML).toContain("Desconectado");
+		expect(container.innerHTML).not.toContain("En línea");
+	});
+
 	it("estrecho: la ficha del usuario es el avatar con el nombre para lectores y cerrar sesión", async () => {
 		const onLogout = vi.fn();
 		render(

@@ -30,9 +30,9 @@ import { OptionSelect, type SelectOption } from "../internal/option-select.js";
 import { useFormReset } from "../internal/use-form-reset.js";
 import { useMessages } from "./RegulaMessages.js";
 
-/** Desplegable dentro del campo: prefijo telefónico, divisa… Su valor va aparte del texto. */
+/** Dropdown inside the field: dialling code, currency... Its value is separate from the text. */
 export interface InputAddonSelect {
-	/** Lista corta de opciones, como en `Select` (texto, o con apoyo, icono, avatar o punto). */
+	/** Short list of options, as in `Select` (text, or with supporting text, an icon, an avatar or a dot). */
 	options: SelectOption[];
 	/** Selected option (controlled). */
 	value?: string;
@@ -40,13 +40,13 @@ export interface InputAddonSelect {
 	defaultValue?: string;
 	/** Called with the value of the option that was chosen. */
 	onChange?: (value: string) => void;
-	/** Nombre accesible del desplegable (p. ej. "Prefijo"). Obligatorio: no tiene etiqueta visible. */
+	/** Accessible name of the dropdown (e.g. "Dialling code"). Required: it has no visible label. */
 	label: string;
-	/** Nombre del campo al enviar el formulario. */
+	/** Name of the field when the form is sent. */
 	name?: string;
 }
 
-/** Redes de tarjeta que reconoce `type="card"` por el principio del número. */
+/** Card networks that `type="card"` recognises from the start of the number. */
 export type CardNetwork =
 	"visa" | "mastercard" | "amex" | "discover" | "diners" | "jcb" | "unionpay" | "maestro";
 
@@ -77,11 +77,11 @@ export function formatCardNumber(value: string): string {
 
 const digitsIn = (text: string) => text.replace(/\D/g, "").length;
 
-/** Botón pegado al campo por la derecha, con el filo compartido (`Trailing button` del Figma). */
+/** Button attached to the right of the field, sharing its edge (`Trailing button` in Figma). */
 export interface InputTrailingButton {
 	/** The text of the button. */
 	label: ReactNode;
-	/** Icono de 20px delante del texto. */
+	/** 20px icon before the text. */
 	icon?: IconProp;
 	/** Called when the button is pressed. */
 	onClick?: MouseEventHandler<HTMLButtonElement>;
@@ -105,37 +105,40 @@ export interface InputProps
 	extends FieldProps,
 		Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix" | "type"> {
 	/**
-	 * Como el nativo, más `card`: número de tarjeta que agrupa los dígitos de cuatro en cuatro y enseña la red detectada
-	 * (`cardLogos`). `datetime-local` pinta fecha y hora con el icono del calendario, y `file` el campo de archivo con el
-	 * botón «Elegir archivo».
+	 * Like the native one, plus `card`: a card number that groups the digits in fours and shows the network it detects
+	 * (`cardLogos`). `datetime-local` paints the date and time with the calendar icon, and `file` the file field with
+	 * the "Elegir archivo" button.
 	 */
 	type?: HTMLInputTypeAttribute | "card";
 	/**
-	 * Logo de cada red para `type="card"`, como un nodo de `@jotis-me/assets/payments`. El paquete no los importa. Sin el de la
-	 * red detectada, no se pinta ninguno.
+	 * Logo of each network for `type="card"`, such as a node from `@jotis-me/assets/payments`. The package does not
+	 * import them. Without the one of the detected network, none is painted.
 	 */
 	cardLogos?: Partial<Record<CardNetwork, ReactNode>>;
-	/** Botón detrás del campo, pegado a él (copiar, aplicar…). */
+	/** Button after the field, attached to it (copy, apply...). */
 	trailingButton?: InputTrailingButton;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<InputLabels>;
 	/**
-	 * Alto: `sm` 36 - `md` 40 - `lg` 44. En `md` y `lg` el valor va a 16px para que iOS no haga zoom.
+	 * Height: `sm` 36 - `md` 40 - `lg` 44. In `md` and `lg` the value is at 16px so that iOS does not zoom in.
 	 * @default "md"
 	 */
 	size?: FieldSize;
-	/** Icono inicial, 20px en `fg-quaternary`. */
+	/** Leading icon, 20px in `fg-quaternary`. */
 	iconLeading?: IconProp;
-	/** Icono final, 16px. Con error se sustituye por el de alerta. */
+	/** Trailing icon, 16px. With an error, the alert one replaces it. */
 	iconTrailing?: IconProp;
-	/** Texto fijo delante del valor (`https://`), en `text-tertiary` y separado por un borde. No forma parte del valor. */
+	/**
+	 * Fixed text before the value (`https://`), in `text-tertiary` and separated by a border. It is not part of the
+	 * value.
+	 */
 	prefix?: ReactNode;
-	/** Desplegable delante del valor, sin separador (prefijo telefónico). */
+	/** Dropdown before the value, with no separator (dialling code). */
 	leadingSelect?: InputAddonSelect;
-	/** Desplegable detrás del valor, sin separador (divisa). */
+	/** Dropdown after the value, with no separator (currency). */
 	trailingSelect?: InputAddonSelect;
 	/**
-	 * Con `type="password"`, botón para mostrar u ocultar lo escrito.
+	 * With `type="password"`, a button to show or hide what is written.
 	 * @default true
 	 */
 	revealable?: boolean;

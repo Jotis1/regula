@@ -63,7 +63,7 @@ export type TerminalLine =
 
 /** Something that a program asks before it goes on. */
 export interface TerminalQuestion {
-	/** What it asks: «¿Seguir? (s/n)». */
+	/** What it asks: "¿Seguir? (s/n)". */
 	question: string;
 	/** What somebody types. Without it, it is still waiting. */
 	answer?: string;
@@ -81,7 +81,7 @@ export interface TerminalTask {
 	task: string;
 	/** How it is going: its icon, and its text for a screen reader. */
 	state: TerminalTaskState;
-	/** How long it has taken, as it is read: «4,2 s». */
+	/** How long it has taken, as it is read: "4.2 s". */
 	time?: string;
 }
 

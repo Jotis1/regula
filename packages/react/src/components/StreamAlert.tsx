@@ -51,7 +51,7 @@ export interface StreamAlertProps {
 	size?: StreamAlertSize;
 	/** Where it happened, with its logo in white. For a stream that goes out on several platforms. */
 	platform?: StreamPlatform;
-	/** Quien provoca el evento. */
+	/** Who causes the event. */
 	user: ReactNode;
 	/** The event's figure: gifted subs, raid viewers, bits, streams in a row or money. */
 	amount?: number;
@@ -61,26 +61,29 @@ export interface StreamAlertProps {
 	 * @default "EUR"
 	 */
 	currency?: string;
-	/** Meses de una renovación. */
+	/** Months of a renewal. */
 	months?: number;
-	/** Nivel de una suscripción. */
+	/** Tier of a subscription. */
 	tier?: number | string;
-	/** Nombre de la recompensa de un canje (`type="redemption"`). Texto plano. */
+	/** Name of the reward that is redeemed (`type="redemption"`). Plain text. */
 	reward?: string;
 	/**
-	 * Mensaje del espectador. Siempre texto plano: llega del público y se pinta tal cual, nunca como HTML
-	 * (por eso es `string` y no un nodo). Modéralo antes.
+	 * Message of the viewer. Always plain text: it comes from the public and is painted as it is, never as HTML (that
+	 * is why it is a `string` and not a node). Moderate it first.
 	 */
 	message?: string;
-	/** Sustituye al texto por defecto del tipo ("Ya no hay vuelta atrás."…). La cifra de `amount` se sigue viendo. */
+	/** Replaces the default text of the type ("Ya no hay vuelta atrás."…). The figure of `amount` still shows. */
 	detail?: ReactNode;
-	/** Sustituye a la etiqueta del tipo ("Nuevo seguidor"…). */
+	/** Replaces the label of the type ("Nuevo seguidor"…). */
 	label?: ReactNode;
 	/** Texts of each type of event, for a stream in another language. `label` and `detail` win over them. */
 	labels?: StreamEventLabels;
-	/** Sustituye al icono del tipo. */
+	/** Replaces the icon of the type. */
 	icon?: IconProp;
-	/** `enter` entra con fundido y 8px de subida en 250 ms, y su cifra cuenta desde cero; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
+	/**
+	 * `enter` comes in with a fade and an 8px rise in 250 ms, and its figure counts up from zero; `exit` goes out in
+	 * 200 ms. With reduced motion, only a fade.
+	 */
 	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

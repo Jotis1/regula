@@ -3,13 +3,13 @@ import type { ReactNode } from "react";
 // El paquete no depende de los tipos de Node: el empaquetador de la app sustituye `process.env.NODE_ENV`
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 
-/** A line, or a color of the bars: its name and a value for each label. */
+/** A line, or a colour of the bars: its name and a value for each label. */
 export interface ChartSeries {
-	/** Nombre en la leyenda, en la burbuja y en la tabla para lectores. */
+	/** Name in the legend, in the bubble and in the table for screen readers. */
 	name?: string;
-	/** One value per label. `null`, or a value that is not a number, is a gap: «Sin datos». */
+	/** One value per label. `null`, or a value that is not a number, is a gap: "Sin datos". */
 	data: (number | null)[];
-	/** Color propio (cualquier color CSS). Por defecto, el de su posición en la paleta de series. */
+	/** Its own colour (any CSS colour). By default, the one of its position in the palette of series. */
 	color?: string;
 }
 
@@ -75,8 +75,8 @@ export const partForKey = (key: string, current: number, n: number): number | un
 	})[key];
 
 /**
- * Cómo se escriben los números: una función, u opciones de `Intl.NumberFormat`. El objeto es el que sirve desde una
- * página de servidor de Next.js o en una isla de Astro, porque una función no puede viajar al navegador.
+ * How numbers are written: a function, or `Intl.NumberFormat` options. The object is the one that works from a server
+ * page of Next.js or in an Astro island, because a function cannot travel to the browser.
  */
 export type ChartFormat = ((v: number) => string) | Intl.NumberFormatOptions;
 
@@ -117,7 +117,10 @@ export function ticks(min: number, max: number): number[] {
 	return Array.from({ length: last - first + 1 }, (_, i) => Number(((first + i) * step).toPrecision(12)));
 }
 
-/** Títulos de los ejes (`axisLabels`): el del eje vertical va girado a la izquierda y el del horizontal bajo las etiquetas. */
+/**
+ * Titles of the axes (`axisLabels`): the one of the vertical axis goes rotated on the left, and the one of the
+ * horizontal axis under the labels.
+ */
 export interface AxisTitles {
 	/** The one of the horizontal axis. */
 	x?: string;
@@ -125,7 +128,7 @@ export interface AxisTitles {
 	y?: string;
 }
 
-/** `legend`: `true` y `"top"` la ponen encima; `"right"`, en columna a la derecha; `false`, ninguna. */
+/** `legend`: `true` and `"top"` put it above; `"right"`, in a column on the right; `false`, none. */
 export type ChartLegendPosition = boolean | "top" | "right";
 
 export const legendSide = (

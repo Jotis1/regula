@@ -6,7 +6,7 @@ import { es } from "../messages/es.js";
 import { Badge, type BadgeColor } from "./Badge.js";
 
 export interface JobPostCardProps {
-	/** La oferta. El título es el enlace y toda la tarjeta responde al clic. */
+	/** The job offer. The title is the link and the whole card responds to a click. */
 	href: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
@@ -19,19 +19,19 @@ export interface JobPostCardProps {
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** A short summary of the job. */
 	description?: ReactNode;
-	/** Departamento, en una etiqueta con punto: «Diseño». */
+	/** Department, in a badge with a dot: "Design". */
 	department?: ReactNode;
-	/** Color del punto del departamento. @default "blue" */
+	/** Colour of the dot of the department. @default "blue" */
 	departmentColor?: BadgeColor;
-	/** Lugar: «En remoto», «Madrid». */
+	/** Place: "Remote", "Madrid". */
 	location?: ReactNode;
-	/** Bandera del lugar en `card-details` (de `@untitledui/country-flags`). */
+	/** Flag of the place in `card-details` (from `@untitledui/country-flags`). */
 	flag?: ReactNode;
-	/** Jornada: «Jornada completa». */
+	/** Working hours: "Full time". */
 	employment?: ReactNode;
-	/** Sueldo, en `card-details`: «40.000-50.000 €». */
+	/** Salary, in `card-details`: "€40,000-50,000". */
 	salary?: ReactNode;
-	/** Encima del título en `card-link`. */
+	/** Above the title in `card-link`. */
 	category?: ReactNode;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {

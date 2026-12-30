@@ -16,20 +16,21 @@ export interface CopyTooltipLabels {
 
 export interface CopyTooltipProps {
 	/**
-	 * Un atributo cuyo valor se copia al pulsar cualquier elemento que lo lleve (`data-copy`): para HTML sin JavaScript
-	 * propio, como las tablas de la web. Sin él, solo avisa de lo que se copie con `useCopy`.
+	 * An attribute whose value is copied on pressing any element that has it (`data-copy`): for HTML with no JavaScript
+	 * of its own, such as the tables of the website. Without it, it only announces what is copied with `useCopy`.
 	 */
 	copyAttribute?: string;
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<CopyTooltipLabels>;
 	/**
-	 * Cuánto se queda la burbuja, en ms.
+	 * How long the bubble stays, in ms.
 	 * @default 1500
 	 */
 	duration?: number;
 	/**
-	 * Se llama cuando una copia falla (el navegador no deja usar el portapapeles). Con ella, el componente no pinta su
-	 * burbuja de fallo: el aviso lo da quien la pasa, por ejemplo con una `Notification` de error que no se cierre sola.
+	 * Called when a copy fails (the browser does not allow using the clipboard). With it, the component does not render
+	 * its failure bubble: whoever passes it gives the notice, for example with an error `Notification` that does not
+	 * close by itself.
 	 */
 	onCopyError?: () => void;
 }

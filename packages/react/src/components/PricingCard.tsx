@@ -37,34 +37,34 @@ export interface PricingCardProps {
 	 * @default "icon"
 	 */
 	variant?: PricingCardVariant;
-	/** El plan: «Básico». */
+	/** The plan: "Basic". */
 	name: ReactNode;
 	/**
 	 * Heading level of the plan name. It only changes the tag, not the look.
 	 * @default 3
 	 */
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-	/** «10 €/mes», o la cifra sola con `period`. */
+	/** "10 €/month", or the figure alone with `period`. */
 	price: ReactNode;
-	/** Tras la cifra, pequeño: «al mes». */
+	/** After the figure, small: "per month". */
 	period?: ReactNode;
-	/** A short line under the plan name. */
+	/** A short line under the plan name or under the price, depending on `variant`. */
 	description?: ReactNode;
-	/** Etiqueta junto al plan: «Popular». Solo se ve en `dual-check-items`, `badge-group` y `dual-action`. */
+	/** Badge next to the plan: "Popular". It only shows in `dual-check-items`, `badge-group` and `dual-action`. */
 	badge?: ReactNode;
-	/** Icono del plan en `icon`, `icon-offset` y `primary-icon`. @default "zap" */
+	/** Icon of the plan in `icon`, `icon-offset` and `primary-icon`. @default "zap" */
 	icon?: IconProp;
-	/** Lo que incluye, una línea por elemento. */
+	/** What it includes, one line per item. */
 	features: ReactNode[];
-	/** Encima de la lista: «Funciones» y una línea («Todo lo del plan gratis, y…»). */
+	/** Title above the list: "Features". */
 	featuresTitle?: ReactNode;
 	/** Text above the list of features. */
 	featuresDescription?: ReactNode;
-	/** Los botones, a todo el ancho. */
+	/** The buttons, at full width. */
 	actions: ReactNode;
-	/** La banda de `banner`: «El plan más elegido». */
+	/** The band of `banner`: "The most popular plan". */
 	banner?: ReactNode;
-	/** La nota de `call-out`, encima a la derecha: «¡El más elegido!». */
+	/** The note of `call-out`, above on the right: "The most popular!". */
 	callout?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

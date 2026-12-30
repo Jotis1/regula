@@ -8,9 +8,9 @@ import { Badge } from "./Badge.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface CompareSliderProps {
-	/** La capa de abajo: lo que se ve a la izquierda de la línea. */
+	/** The layer below: what is seen on the left of the line. */
 	before: ReactNode;
-	/** La capa de arriba: lo que se ve a la derecha de la línea. */
+	/** The layer on top: what is seen on the right of the line. */
 	after: ReactNode;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
@@ -19,23 +19,23 @@ export interface CompareSliderProps {
 		/** Text of the corner at the bottom right, also said with the value. @default "Después" */
 		after?: string;
 	};
-	/** Posición de la línea, de 0 a 100 (controlado). */
+	/** Position of the line, from 0 to 100 (controlled). */
 	value?: number;
 	/**
-	 * Posición inicial de la línea, de 0 a 100.
+	 * Initial position of the line, from 0 to 100.
 	 * @default 50
 	 */
 	defaultValue?: number;
 	/** Called with the position of the divider, from 0 to 100, as it moves. */
 	onChange?: (value: number) => void;
 	/**
-	 * Alto de la caja, en px.
+	 * Height of the box, in px.
 	 * @default 320
 	 */
 	height?: number;
 	/** The proportion of the box at any width, as in CSS: `"16 / 9"`. With it, `height` does not count. */
 	ratio?: string;
-	/** Nombre del control para lectores de pantalla: qué se compara. */
+	/** Name of the control for screen readers: what is compared. */
 	label: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

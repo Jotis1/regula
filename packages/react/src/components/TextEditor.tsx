@@ -58,7 +58,7 @@ export interface TextEditorLabels {
 	removeLink: string;
 	/** Accessible name of the align left button. */
 	alignLeft: string;
-	/** Accessible name of the align center button. */
+	/** Accessible name of the align centre button. */
 	alignCenter: string;
 	/** Accessible name of the align right button. */
 	alignRight: string;
@@ -80,9 +80,9 @@ export interface TextEditorLabels {
 	apply: string;
 	/** Accessible name of the generate button. */
 	generate: string;
-	/** Accessible name of the text color button and its panel. */
+	/** Accessible name of the text colour button and its panel. */
 	textColor: string;
-	/** Name of the field for a custom color. */
+	/** Name of the field for a custom colour. */
 	customColor: string;
 	/** Accessible name of the font selector. */
 	font: string;
@@ -94,46 +94,46 @@ export interface TextEditorLabels {
 export type TextEditorToolbar = "simple" | "advanced" | "floating";
 
 export interface TextEditorProps {
-	/** Etiqueta visible encima de la barra. */
+	/** Visible label above the toolbar. */
 	label?: ReactNode;
 	/**
-	 * HTML inicial, que se pinta tal cual: solo HTML de confianza. Si lo escribió un usuario (un formulario público, un
-	 * comentario), límpialo antes de pasarlo (con DOMPurify u otro), o un `<img onerror>` se ejecuta al abrir el editor.
+	 * Initial HTML, painted as it comes: only trusted HTML. If a user wrote it (a public form, a comment), clean it
+	 * before you pass it (with DOMPurify or another), or an `<img onerror>` runs when the editor opens.
 	 */
 	defaultValue?: string;
-	/** Recibe el HTML en cada cambio, o `""` si no queda nada. Límpialo antes de guardarlo. */
+	/** Gets the HTML on every change, or `""` if nothing is left. Clean it before you save it. */
 	onChange?: (html: string) => void;
 	/**
 	 * Text of the empty editor.
 	 * @default "Escribe aquí…"
 	 */
 	placeholder?: string;
-	/** Muestra los caracteres que quedan, o los que sobran, en lugar de `hint`. No corta el texto. */
+	/** Shows the characters that are left, or the ones over the limit, in place of `hint`. It does not cut the text. */
 	maxLength?: number;
-	/** Pista bajo el área, si no hay `maxLength`. */
+	/** Hint below the area, if there is no `maxLength`. */
 	hint?: ReactNode;
-	/** Alto mínimo del área en px. @default 160 */
+	/** Minimum height of the area in px. @default 160 */
 	minHeight?: number;
 	/**
-	 * Barra del Figma en lugar de la de siempre:
-	 * - `simple`: negrita, cursiva, subrayado, color, alineación y lista.
-	 * - `advanced`: lo anterior más tipo y tamaño de letra, enlace e imagen (y `generate` con `onGenerate`).
-	 * - `floating`: una barra sobre el texto seleccionado, con los botones de `simple` en `sm` y de `advanced` en `md`.
-	 *   Escape la cierra.
-	 *
-	 * Sin `toolbar`, la barra de siempre.
+	 * Toolbar from the Figma file, in place of the usual one, which is what you get without `toolbar`:
+	 * - `simple`: bold, italic, underline, colour, alignment and list.
+	 * - `advanced`: all of that plus font and font size, link and image (and `generate` with `onGenerate`).
+	 * - `floating`: a toolbar over the selected text, with the buttons of `simple` in `sm` and those of `advanced` in
+	 *   `md`. Escape closes it.
 	 */
 	toolbar?: TextEditorToolbar;
 	/**
-	 * `sm`: área de 16px de relleno y texto de 14px. `md`: 20px y 16px.
+	 * `sm`: area with 16px of padding and 14px text. `md`: 20px and 16px.
 	 * @default "md"
 	 */
 	size?: "sm" | "md";
-	/** Botón de generar texto de la barra `advanced` y de la flotante `md`. Sin él, no se pinta. */
+	/**
+	 * Button to generate text, in the `advanced` toolbar and in the floating `md` one. Without it, it is not painted.
+	 */
 	onGenerate?: () => void;
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Textos sustituibles. */
+	/** Replaceable texts. */
 	labels?: Partial<TextEditorLabels>;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;

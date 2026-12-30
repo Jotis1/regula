@@ -7,24 +7,24 @@ export type ProgressCircleSize = "xxs" | "xs" | "sm" | "md" | "lg";
 export type ProgressCircleShape = "circle" | "half";
 
 export interface ProgressCircleProps {
-	/** De 0 a 100. Fuera de ese rango se recorta. */
+	/** From 0 to 100. Outside that range it is clamped. */
 	value: number;
 	/**
-	 * Diámetro: `xxs` 64 - `xs` 160 - `sm` 200 - `md` 240 - `lg` 280. El semicírculo tiene el mismo ancho y algo más de la
-	 * mitad de alto.
+	 * Diameter: `xxs` 64 - `xs` 160 - `sm` 200 - `md` 240 - `lg` 280. The half circle has the same width and a bit more
+	 * than half the height.
 	 * @default "md"
 	 */
 	size?: ProgressCircleSize;
 	/**
-	 * Círculo entero (empieza arriba) o semicírculo (de izquierda a derecha).
+	 * Full circle (it starts at the top) or half circle (from left to right).
 	 * @default "circle"
 	 */
 	shape?: ProgressCircleShape;
-	/** Qué progresa («Usuarios activos»): sobre el valor, o debajo en `xxs`. También da nombre a la barra. */
+	/** What is progressing ("Active users"): over the value, or below it in `xxs`. It also names the bar. */
 	label?: ReactNode;
-	/** Texto del valor. Por defecto, el porcentaje redondeado («40%»). */
+	/** Text of the value. By default, the rounded percentage ("40%"). */
 	valueText?: string;
-	/** Nombre de la barra si no hay `label` o no es texto. */
+	/** Name of the bar if there is no `label` or it is not text. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -10,7 +10,7 @@ import { FeaturedIcon } from "./FeaturedIcon.js";
 
 export interface AlertProps {
 	/**
-	 * El color va solo en el icono: el texto sigue en `text-secondary` / `text-tertiary`.
+	 * The colour goes only on the icon: the text stays in `text-secondary` / `text-tertiary`.
 	 * @default "gray"
 	 */
 	color?: StatusColor;
@@ -18,16 +18,18 @@ export interface AlertProps {
 	title: ReactNode;
 	/** Supporting text under the title. */
 	description?: ReactNode;
-	/** Botones `link-gray` + `link-color`. */
+	/** `link-gray` + `link-color` buttons. */
 	actions?: ReactNode;
-	/** Muestra la X para descartarlo. */
+	/** Shows the X to dismiss it. */
 	onClose?: () => void;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
 		/** Name of the X. @default "Descartar" */
 		close?: string;
 	};
-	/** Icono propio. Por defecto, uno según el color (`alert-circle` en error, `check-circle` en éxito…). */
+	/**
+	 * Its own icon. By default, one that depends on the colour (`alert-circle` for error, `check-circle` for success…).
+	 */
 	icon?: IconProp;
 	/**
 	 * Where it sits on the page.

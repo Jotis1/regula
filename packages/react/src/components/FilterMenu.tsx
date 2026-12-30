@@ -22,27 +22,29 @@ import { useMessages } from "./RegulaMessages.js";
 export type { FilterField, FilterLabels, FilterRule } from "../internal/filter-rules.js";
 
 export interface FilterMenuProps {
-	/** Los campos por los que se filtra; con `options`, su valor se elige en una lista con casillas. */
+	/** The fields to filter by; with `options`, their value is chosen in a list with checkboxes. */
 	fields: FilterField[];
-	/** Los operadores: «Es», «Contiene», «No contiene»… */
+	/** The operators: "Is", "Contains", "Does not contain"… */
 	operators: { value: string; label: string }[];
-	/** Los filtros aplicados (controlado): su número sale en el disparador. */
+	/** The applied filters (controlled): how many there are is shown in the trigger. */
 	value?: FilterRule[];
 	/**
 	 * Filters applied at the start (uncontrolled).
 	 * @default []
 	 */
 	defaultValue?: FilterRule[];
-	/** Recibe los filtros al pulsar «Aplicar filtros» (sin las filas a medias) o `[]` al limpiar y aplicar. */
+	/**
+	 * Receives the filters on pressing "Aplicar filtros" (without the half-filled rows), or `[]` with "Limpiar todo".
+	 */
 	onApply?: (rules: FilterRule[]) => void;
 	/**
-	 * Lado del menú respecto del botón: `start` alineado a la izquierda, `end` a la derecha.
+	 * Side of the menu relative to the button: `start` aligned to the left, `end` to the right.
 	 * @default "start"
 	 */
 	align?: "start" | "end";
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Textos sustituibles. */
+	/** Replaceable texts. */
 	labels?: Partial<FilterLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

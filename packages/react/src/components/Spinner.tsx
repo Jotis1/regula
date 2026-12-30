@@ -6,7 +6,7 @@ export type SpinnerSize = "sm" | "md" | "lg" | "xl";
 export type SpinnerVariant = "line-simple" | "line-spinner" | "dot-circle";
 
 export interface SpinnerProps {
-	/** Diámetro: `sm` 32 - `md` 48 - `lg` 56 - `xl` 64. */
+	/** Diameter: `sm` 32 - `md` 48 - `lg` 56 - `xl` 64. */
 	size?: SpinnerSize;
 	/**
 	 * What spins.
@@ -16,9 +16,9 @@ export interface SpinnerProps {
 	 * @default "line-simple"
 	 */
 	variant?: SpinnerVariant;
-	/** Texto bajo el círculo. Por defecto, "Cargando…"; `false` lo deja solo para lectores de pantalla. */
+	/** Text under the circle. By default, "Cargando…"; `false` leaves it only for screen readers. */
 	label?: ReactNode | false;
-	/** Texto para lectores de pantalla cuando `label` es `false`, para sustituirlo. */
+	/** Text for screen readers when `label` is `false`, to replace it. */
 	labels?: { loading?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;

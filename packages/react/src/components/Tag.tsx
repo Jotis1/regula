@@ -8,32 +8,32 @@ import { es } from "../messages/es.js";
 export type TagSize = "sm" | "md" | "lg";
 
 export interface TagProps {
-	/** Alto: `sm` 24 - `md` 24 con texto de 14 - `lg` 28. */
+	/** Height: `sm` 24 - `md` 24 with 14 text - `lg` 28. */
 	size?: TagSize;
-	/** Contador tras el texto. */
+	/** Counter after the text. */
 	count?: number;
-	/** Punto verde antes del texto. */
+	/** Green dot before the text. */
 	dot?: boolean;
-	/** Bandera de 13px antes del texto, como `<FlagEs />` de `@untitledui/country-flags`. */
+	/** 13px flag before the text, such as `<FlagEs />` from `@untitledui/country-flags`. */
 	flag?: ReactNode;
-	/** Avatar de 16px antes del texto: la URL de una foto o un nodo. */
+	/** Avatar of 16px before the text: the URL of a photo or a node. */
 	avatar?: string | ReactNode;
 	/**
-	 * Casilla delante (14, 16 o 18px) que marca y desmarca el tag. El tag entero es su etiqueta: se marca con un clic
-	 * en el texto o con Espacio.
+	 * Checkbox in front (14, 16 or 18px) that checks and unchecks the tag. The whole tag is its label: it is checked
+	 * with a click on the text or with Space.
 	 */
 	checkable?: boolean;
-	/** Marcado, si lo controlas tú. Sin `checked`, el tag guarda su estado (`defaultChecked`). */
+	/** Checked, if you control it. Without `checked`, the tag keeps its own state (`defaultChecked`). */
 	checked?: boolean;
 	/** Whether the tag starts checked (uncontrolled). */
 	defaultChecked?: boolean;
-	/** Avisa al marcar o desmarcar. */
+	/** Called when it is checked or unchecked. */
 	onChange?: (checked: boolean) => void;
-	/** `name` y `value` de la casilla, para enviarla en un formulario. */
+	/** `name` and `value` of the checkbox, to send it in a form. */
 	name?: string;
 	/** Value of the checkbox when the form is sent. */
 	value?: string;
-	/** Muestra una X para quitarlo. */
+	/** Shows an X to remove it. */
 	onRemove?: () => void;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {

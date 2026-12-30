@@ -6,18 +6,18 @@ import { type ChoiceSize, ChoiceText, choiceLabel } from "../internal/choice.js"
 import { cx } from "../internal/cx.js";
 
 export interface ToggleProps {
-	/** Etiqueta junto al interruptor. */
+	/** Label next to the toggle. */
 	label?: ReactNode;
-	/** Texto de apoyo bajo la etiqueta. */
+	/** Supporting text under the label. */
 	hint?: ReactNode;
 	/**
-	 * Nodo tras el texto de la etiqueta, empujado a la derecha y fuera del interruptor: un clic en él no lo activa.
-	 * Con él, `className` va a la fila entera.
+	 * Node after the text of the label, pushed to the right and outside the toggle: a click on it does not flip it.
+	 * With it, `className` goes on the whole row.
 	 */
 	labelAside?: ReactNode;
-	/** Nombre accesible si no hay `label` visible. Con `label`, manda sobre él. */
+	/** Accessible name if there is no visible `label`. With `label`, it wins over it. */
 	"aria-label"?: string;
-	/** Id del elemento que nombra el interruptor. */
+	/** Id of the element that names the toggle. */
 	"aria-labelledby"?: string;
 	/** Whether it is on (controlled). */
 	checked?: boolean;
@@ -26,7 +26,7 @@ export interface ToggleProps {
 	/** Called with the new state when the user flips it. */
 	onChange?: (checked: boolean) => void;
 	/**
-	 * Pista de 36×20 (`sm`) o 44×24 (`md`).
+	 * Track of 36×20 (`sm`) or 44×24 (`md`).
 	 * @default "sm"
 	 */
 	size?: ChoiceSize;
@@ -39,7 +39,7 @@ export interface ToggleProps {
 	variant?: "default" | "slim";
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Nombre del campo al enviar el formulario. */
+	/** Name of the field when the form is sent. */
 	name?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -14,7 +14,7 @@ export const ARROW_UP =
 
 /** Lado del disparador en el que va la burbuja. */
 export type BubbleSide = "top" | "bottom" | "left" | "right";
-/** Dónde va la flecha en el borde de la burbuja: centrada, o a 12px de su principio o de su final. */
+/** Where the arrow goes on the edge of the bubble: centred, or 12px from its start or its end. */
 export type BubbleAlign = "center" | "start" | "end";
 
 // Clases enteras, no compuestas: Tailwind solo genera las que encuentra escritas.

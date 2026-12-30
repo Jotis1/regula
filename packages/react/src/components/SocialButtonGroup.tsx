@@ -3,19 +3,19 @@ import { cx } from "../internal/cx.js";
 import type { SocialButtonSize } from "./SocialButton.js";
 
 export interface SocialButtonGroupProps {
-	/** Los `SocialButton`: con texto en columna, con `iconOnly` en fila. */
+	/** The `SocialButton`s: with text in a column, with `iconOnly` in a row. */
 	children: ReactNode;
 	/**
-	 * `column` botones a todo el ancho, uno debajo de otro - `row` botones de solo logo, del mismo ancho.
+	 * `column` full-width buttons, one below another - `row` buttons with only the logo, all the same width.
 	 * @default "column"
 	 */
 	layout?: "column" | "row";
 	/**
-	 * El de los botones: separa 10 px (`md`) o 12 px (`lg`) en columna, como el Figma.
+	 * The one of the buttons: it leaves 10 px (`md`) or 12 px (`lg`) between them in a column, as in the Figma.
 	 * @default "md"
 	 */
 	size?: SocialButtonSize;
-	/** Nombre del grupo para lectores («Entrar con»). */
+	/** Name of the group for screen readers ("Sign in with"). */
 	label?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

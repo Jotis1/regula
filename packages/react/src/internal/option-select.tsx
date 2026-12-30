@@ -20,7 +20,7 @@ import { type IconProp, iconSlot } from "./icon.js";
 import { RAISED } from "./raised.js";
 import { useFormReset } from "./use-form-reset.js";
 
-/** Opción de una lista corta: texto, o con apoyo y un icono, avatar o punto delante. */
+/** Option of a short list: a text, or one with supporting text and an icon, avatar or dot in front. */
 export type SelectOption =
 	| string
 	| {
@@ -28,17 +28,17 @@ export type SelectOption =
 			value: string;
 			/** What is read in the list. */
 			label: ReactNode;
-			/** Texto de apoyo tras la etiqueta, en `text-tertiary` (p. ej. "@olivia"). */
+			/** Supporting text after the label, in `text-tertiary` (e.g. "@olivia"). */
 			supporting?: ReactNode;
-			/** Icono delante, 20px en `fg-quaternary`. */
+			/** Icon in front, 20px in `fg-quaternary`. */
 			icon?: IconProp;
-			/** Avatar delante (`xs`, 24px). */
+			/** Avatar in front (`xs`, 24px). */
 			avatar?: Pick<AvatarProps, "src" | "alt" | "initials">;
-			/** Punto de estado delante, del color indicado. */
+			/** Status dot in front, in the given colour. */
 			dot?: BadgeColor;
 			/** The option is dimmed and cannot be chosen. */
 			disabled?: boolean;
-			/** Texto para buscar por letra y para lectores si `label` no es texto. */
+			/** Text for finding it by typing, and for screen readers, if `label` is not text. */
 			textValue?: string;
 	  };
 
@@ -101,7 +101,7 @@ export interface OptionSelectProps {
 	disabled?: boolean;
 	required?: boolean;
 	invalid?: boolean;
-	/** Lo que dice el campo sin nada elegido. Sin él, parte con la primera opción elegida. */
+	/** What the field says with nothing chosen. Without it, it starts with the first option chosen. */
 	placeholder?: string;
 	id?: string;
 	"aria-label"?: string;

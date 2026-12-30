@@ -20,6 +20,6 @@ astroNote: "`onChange` es una función y no cruza de Astro a una isla: envuélve
 
 **Cómo se lee.** Al entrar se dice el título del grupo y su pista o su error, y después la opción. Con `required` y nada elegido, el formulario no se envía y el mensaje del navegador sale bajo el grupo.
 
-**Icono, avatar y pago.** `variant="icon-simple"` es la tarjeta con un delantero por opción: `icon` (en una caja de 32px con borde y sombra), `avatar` (`src`, `initials` o sin nada para el icono de usuario; un avatar redondo de 32px) o `paymentIcon` (un logo de `@jotis-me/assets/payments`, en una caja de 46×32px; el paquete no los importa). Manda `media`, luego `paymentIcon`, `avatar` e `icon`; `card` también los admite. Con `size="md"` el delantero mide 40px (58×40 el logo), el texto 16px y el indicador 20px. El delantero es decorativo: el nombre accesible de la opción es solo su texto.
+**Icono, avatar y pago.** `variant="card"` admite un delantero por opción: `icon` (en una caja de 32px con borde y sombra), `avatar` (`src`, `initials` o sin nada para el icono de usuario; un avatar redondo de 32px) o `paymentIcon` (un logo de `@jotis-me/assets/payments`, en una caja de 46×32px; el paquete no los importa). Manda `media`, luego `paymentIcon`, `avatar` e `icon`. Con `size="md"` el delantero mide 40px (58×40 el logo), el texto 16px y el indicador 20px. El delantero es decorativo: el nombre accesible de la opción es solo su texto.
 
 **Norma.** Para elegir una opción entre varias ([CMP-008](/standards/components/#cmp-008)).

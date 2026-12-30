@@ -3,21 +3,21 @@ import { cx } from "../internal/cx.js";
 import { Link } from "../internal/link.js";
 
 export interface LinkCardProps {
-	/** A dónde lleva la card entera. */
+	/** Where the whole card goes. */
 	href: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
-	/** El nombre, en la primera línea del enlace. */
+	/** The name, on the first line of the link. */
 	title: ReactNode;
-	/** Una línea de apoyo bajo el título, en `text-tertiary`. Forma parte del nombre accesible del enlace. */
+	/** A supporting line under the title, in `text-tertiary`. It is part of the accessible name of the link. */
 	description?: ReactNode;
 	/**
-	 * Una muestra sobre el texto, a todo el ancho. Va fuera del enlace, inerte y oculta a lectores de pantalla: puede
-	 * contener botones o enlaces dibujados sin que reciban foco ni clics.
+	 * A sample above the text, at full width. It goes outside the link, inert and hidden from screen readers: it can
+	 * contain drawn buttons or links without them getting focus or clicks.
 	 */
 	preview?: ReactNode;
 	/**
-	 * El elemento raíz: `li` si la card es un elemento de una lista.
+	 * The root element: `li` if the card is an item of a list.
 	 * @default "div"
 	 */
 	as?: "div" | "li";

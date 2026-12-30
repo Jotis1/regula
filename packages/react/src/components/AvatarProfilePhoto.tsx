@@ -7,18 +7,21 @@ import { es } from "../messages/es.js";
 export type AvatarProfilePhotoSize = "sm" | "md" | "lg";
 
 export interface AvatarProfilePhotoProps {
-	/** URL de la foto. Sin ella, o si no carga, las iniciales o el icono de usuario. */
+	/** URL of the photo. Without it, or if it does not load, the initials or the user icon. */
 	src?: string;
-	/** Nombre de la persona: texto alternativo de la foto o nombre accesible de las iniciales. Sin él, es decorativa. */
+	/**
+	 * Name of the person: alternative text of the photo or accessible name of the initials. Without it, it is
+	 * decorative.
+	 */
 	alt?: string;
-	/** Una o dos letras, en Bricolage Grotesque. */
+	/** One or two letters, in Bricolage Grotesque. */
 	initials?: string;
 	/**
-	 * Lado: `sm` 72 - `md` 96 - `lg` 160, con su filo blanco y su sombra.
+	 * Side: `sm` 72 - `md` 96 - `lg` 160, with its white edge and its shadow.
 	 * @default "md"
 	 */
 	size?: AvatarProfilePhotoSize;
-	/** Sello de verificado abajo a la derecha. */
+	/** Verified seal at the bottom right. */
 	verified?: boolean;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
