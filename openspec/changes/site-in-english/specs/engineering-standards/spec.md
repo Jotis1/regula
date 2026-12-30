@@ -18,3 +18,21 @@ Los commits, títulos y ramas que genera un bot (Dependabot) SHALL quedar fuera 
 #### Scenario: Changeset en los dos idiomas
 - **WHEN** un changeset de Regula trae su texto en español y, debajo, el mismo en inglés
 - **THEN** cumple la norma
+
+### Requirement: Área de internacionalización: varios idiomas
+El área de internacionalización SHALL fijar:
+- con nivel DEBE, que una app con más de un idioma da a cada uno su ruta y enlaza las versiones de cada página con `hreflang`;
+- con nivel DEBERÍA, que la interfaz aguanta textos un 40 % más largos sin cortarse ni romper el diseño.
+
+#### Scenario: App en un solo idioma
+- **WHEN** una app solo tiene español
+- **THEN** cumple la norma de las rutas por idioma sin hacer nada
+
+## ADDED Requirements
+
+### Requirement: Área de internacionalización: idioma del navegador
+El área de internacionalización SHALL fijar, con nivel DEBE, que el idioma no se elige por el navegador ni por una cookie, salvo al entrar por la portada. Ahí una app puede llevar a la de otro idioma con una redirección temporal, si respeta el que la persona haya elegido y no redirige a quien no dice su idioma.
+
+#### Scenario: Página interior que cambia de idioma
+- **WHEN** una app redirige `/pricing/` a `/en/pricing/` por el idioma del navegador
+- **THEN** incumple la norma

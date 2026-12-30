@@ -13,7 +13,7 @@ El español se queda en la raíz y el inglés va en `/en/`, como piden `LOC-005`
 ## D2. Dónde vive cada texto
 
 - Contenido (fichas, normas, guías, recetas): una carpeta `en` con los mismos nombres de archivo. Los datos que no se traducen, como el ID, el nivel o el nombre de una norma, salen siempre del español.
-- Textos de la interfaz: un catálogo por idioma en `src/i18n`. Si al inglés le falta uno, no compila.
+- Textos de la interfaz: un catálogo por idioma en `src/lib/i18n`. Si al inglés le falta uno, no compila.
 - Ejemplos: cada archivo de ejemplos recibe sus textos del idioma de la página, y solo se descarga ese idioma.
 - Descripciones de las props: ya están. En inglés sale el JSDoc tal cual.
 
@@ -29,11 +29,17 @@ Un `Modal` de la web en inglés no puede tener un botón «Cerrar». El catálog
 
 En los componentes que Astro pinta sin JavaScript no llega `RegulaMessages`: ahí los textos van con `labels`.
 
+Los componentes de directo escribían siempre las cifras en español. Reciben `locale`, y la web les pasa el de la página. Descartado usar el del equipo de cada uno: el servidor pintaría una cifra y el navegador otra, y una página en inglés tendría cifras en español.
+
 ## D5. Cambiar de idioma
 
 En la cabecera va un enlace con el nombre del otro idioma, escrito en ese idioma: «English» o «Español». En el móvil va en el menú. Lleva a la misma página y conserva la sección cuando el ancla es igual en los dos, como en las normas (`#sta-003`).
 
-Descartado un desplegable, porque con dos idiomas esconde la única opción que hay. Descartado también elegir por el idioma del navegador: `LOC-005` lo prohíbe, porque un enlace compartido se vería distinto según quién lo abre.
+Descartado un desplegable, porque con dos idiomas esconde la única opción que hay.
+
+El idioma del navegador solo cuenta al entrar por la portada (Jotis, 2026-12-30). Es una redirección temporal en `vercel.json`, que mira tres cosas: el primer idioma de `Accept-Language`, que no haya una cookie con el idioma elegido y que la visita venga de fuera (`Sec-Fetch-Site`). Así no parpadea nada, los buscadores siguen viendo `/` en español y el logo o el enlace «Español» no rebotan. La cookie solo se guarda al elegir idioma o cerrar el aviso.
+
+Descartado hacerlo en todas las páginas: un enlace compartido se vería distinto según quién lo abre. En las demás sale un aviso. Descartado también hacerlo con JavaScript en la portada: se vería primero en español, y Google, que ejecuta la página con el navegador en inglés, dejaría de ver la española.
 
 ## D6. MCP y JSON
 
@@ -84,6 +90,7 @@ Descartado tener el inglés en un archivo aparte: la PR de la versión la abre u
 
 - **Mantener dos idiomas cuesta.** Cada texto que cambie se toca dos veces. El test avisa, pero no lo escribe.
 - **Tiempo de construcción y del CI.** Las páginas publicadas se duplican. Se mide en la primera PR; si la construcción pasa de dos minutos, se decide antes de seguir.
-- **Peso de las páginas.** Una página no puede llevar los dos idiomas. Los límites de peso valen igual para `/en/`.
+- **Peso de las páginas.** Una página no puede llevar los textos de los dos idiomas, salvo los nombres de la navegación. Los límites de peso valen igual para `/en/`.
 - **El código de los ejemplos.** Al sacar los textos de los ejemplos, el código que se copia tiene que seguir leyéndose como hoy. Se prueba con `Button` y una composición en la primera PR.
 - **Nadie nativo lo revisa.** Lo leen agentes y Jotis. La web acepta correcciones por GitHub.
+- **La redirección solo se puede probar en Vercel.** La vista previa local no lee `vercel.json`: se prueba en la vista previa de la tercera PR, antes de fusionarla.

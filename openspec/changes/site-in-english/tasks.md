@@ -1,12 +1,13 @@
 ## 1. La base y una muestra (primera PR)
 
 - [x] 1.1 Las rutas en los dos idiomas desde un solo archivo por página, sin cambiar ninguna dirección en español
-- [ ] 1.2 Catálogos de la interfaz en `src/i18n`: cabecera, navegación, pie, búsqueda, tablas, galerías y 404
+- [x] 1.2 Catálogos de la interfaz en `src/lib/i18n`: cabecera, navegación, pie, búsqueda, tablas, galerías y 404
 - [x] 1.3 Catálogo `en` en `@jotis-me/react`, con sus tests y su changeset
 - [x] 1.4 Huella de cada texto traducido y el test que avisa cuando cambia
 - [x] 1.5 Glosario y repaso automático de una traducción
-- [ ] 1.6 La muestra en inglés: portada, `Button`, un área de normas y una receta, con `noindex` y sin enlazar
-- [ ] 1.7 Medir construcción, CI y peso, y comprobar el código de los ejemplos
+- [x] 1.6 La muestra en inglés: portada, `Button`, un área de normas y una receta, con `noindex` y sin enlazar
+- [x] 1.9 `locale` en los componentes de directo, con sus tests, su ficha y su changeset, y cifras y euros normales en el directo de muestra en inglés
+- [x] 1.7 Medir construcción, CI y peso, y comprobar el código de los ejemplos
 - [ ] 1.8 Jotis da por bueno el tono de la muestra
 
 ## 2. El contenido (segunda PR)
@@ -23,6 +24,8 @@
 - [ ] 3.3 Historial: changesets en los dos idiomas, su comprobación y el inglés de la 0.30.0
 - [ ] 3.4 `LNG-002` y quitar las excepciones de `LOC-003` y `LOC-004`
 - [ ] 3.5 Enlace de idioma en la cabecera y en el menú, `hreflang`, sitemap y fin del `noindex`
+- [ ] 3.6 Idioma al entrar por la portada, elección recordada y aviso en las demás páginas; probarlo en la vista previa de Vercel
+- [ ] 3.7 `LOC-005`: la excepción de la portada, en los dos idiomas
 
 ## 4. Cierre
 

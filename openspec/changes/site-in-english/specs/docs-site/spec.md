@@ -16,7 +16,7 @@ Cada página pública de la web SHALL existir en español, en su dirección de s
 - **THEN** la página de error ofrece volver a la portada en inglés
 
 ### Requirement: Cambio de idioma
-La cabecera SHALL tener un enlace a la misma página en el otro idioma, con el nombre de ese idioma escrito en él. En pantallas estrechas SHALL estar en el menú. La web SHALL NOT cambiar de idioma por la configuración del navegador ni por una visita anterior.
+La cabecera SHALL tener un enlace a la misma página en el otro idioma, con el nombre de ese idioma escrito en él. En pantallas estrechas SHALL estar en el menú. La web SHALL recordar el idioma elegido con ese enlace. Fuera de la portada, la web SHALL NOT cambiar de idioma por la configuración del navegador ni por una visita anterior.
 
 #### Scenario: De español a inglés
 - **WHEN** alguien pulsa «English» en `/standards/states/`
@@ -25,6 +25,32 @@ La cabecera SHALL tener un enlace a la misma página en el otro idioma, con el n
 #### Scenario: Navegador en inglés
 - **WHEN** alguien con el navegador en inglés abre `/components/`
 - **THEN** ve la página en español, con el enlace «English» en la cabecera
+
+### Requirement: Idioma al entrar por la portada
+Al llegar a `/` desde fuera de la web, quien tenga el navegador en un idioma que no sea español, catalán, gallego ni euskera SHALL ir a `/en/`. Si antes eligió un idioma en la web, SHALL mandar ese. La redirección SHALL ser temporal. Quien no dice su idioma, como un buscador, SHALL ver `/` en español. Moverse por la web SHALL NOT redirigir.
+
+#### Scenario: Primera visita en inglés
+- **WHEN** alguien con el navegador en inglés abre `/` por primera vez
+- **THEN** llega a `/en/`
+
+#### Scenario: Idioma elegido
+- **WHEN** esa persona pulsa «Español» y otro día vuelve a abrir `/`
+- **THEN** ve la portada en español
+
+#### Scenario: Buscador
+- **WHEN** un buscador pide `/` sin decir su idioma
+- **THEN** recibe la portada en español, sin redirección
+
+### Requirement: Aviso de que la página está en otro idioma
+Si una página no está en el idioma del navegador y existe en él, la web SHALL decirlo con un aviso escrito en ese idioma y con un enlace a esa versión. El aviso SHALL NOT mover el contenido ni tapar la navegación, y SHALL NOT volver a salir después de cerrarlo o de elegir idioma.
+
+#### Scenario: Enlace compartido
+- **WHEN** alguien con el navegador en inglés abre `/components/button/`
+- **THEN** ve la página en español y un aviso en inglés que lleva a `/en/components/button/`
+
+#### Scenario: Aviso cerrado
+- **WHEN** cierra el aviso y abre otra página en español
+- **THEN** el aviso no sale
 
 ### Requirement: Versiones de una página enlazadas
 Cada página indexable SHALL enlazar con `hreflang` su versión en cada idioma y la de `x-default`, que es la española. El sitemap SHALL traer las de los dos idiomas. El `canonical` y Open Graph de una página SHALL ser los de su idioma.

@@ -14,3 +14,14 @@
 #### Scenario: Texto nuevo sin inglés
 - **WHEN** alguien añade un texto a `es` y no a `en`
 - **THEN** la comprobación de tipos falla
+
+### Requirement: Cifras del directo en otro idioma
+Los componentes de Stream que escriben cifras o importes SHALL admitir `locale` y SHALL escribirlos con su formato. Sin `locale`, SHALL usar `es-ES`, sea cual sea el idioma del navegador o del servidor.
+
+#### Scenario: Raid en inglés
+- **WHEN** se pinta `StreamAlert` con un raid de 1284 personas y `locale="en-GB"`
+- **THEN** se lee «1,284»
+
+#### Scenario: Sin idioma
+- **WHEN** se pinta el mismo sin `locale` en un navegador en inglés
+- **THEN** se lee «1.284»
