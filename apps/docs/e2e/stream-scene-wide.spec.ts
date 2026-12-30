@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "./fixtures";
-import { approvedPath, compare } from "./visual/compare";
+import { approvedPath, compare, MAX_PIXELS } from "./visual/compare";
 
 const SCALE = 4 / 3;
 // Aparte de las del catálogo (`approved/`), que solo admite una captura por componente y tema
@@ -60,5 +60,7 @@ for (const variant of ["starting", "brb", "ending", "offline"] as const)
 			`${name}-dark`,
 		);
 		expect(result.sameSize, "mismo tamaño que la captura aprobada").toBe(true);
-		expect(result.ratio, `píxeles distintos (diff en ${result.diffPath})`).toBeLessThan(0.02);
+		expect(result.pixels, `píxeles distintos (diff en ${result.diffPath})`).toBeLessThanOrEqual(
+			MAX_PIXELS,
+		);
 	});

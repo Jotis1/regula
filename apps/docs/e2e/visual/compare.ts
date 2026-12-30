@@ -11,20 +11,27 @@ export const APPROVED_DIR = join(import.meta.dirname, "approved");
 export const approvedPath = (name: string, theme: "light" | "dark", dir = APPROVED_DIR) =>
 	join(dir, `${name}-${theme}.png`);
 
+/**
+ * Different pixels that a comparison lets through. Two captures of the same build are identical, so it only covers another
+ * machine. A share of the image would let a whole block go by in a tall example.
+ */
+export const MAX_PIXELS = 100;
+
 export interface Comparison {
-	ratio: number;
+	pixels: number;
 	sameSize: boolean;
 	diffPath?: string;
 }
 
 /**
- * Proporción de píxeles distintos entre dos PNG. `threshold` es la tolerancia de color por píxel
+ * Píxeles distintos entre dos PNG. `threshold` es la tolerancia de color por píxel
  * de pixelmatch (0-1); el antialiasing no cuenta. Si cambia el tamaño, la comparación falla entera.
  */
 export function compare(actual: Buffer, expected: Buffer, outDir?: string, label = "diff"): Comparison {
 	const a = PNG.sync.read(actual);
 	const b = PNG.sync.read(expected);
-	if (a.width !== b.width || a.height !== b.height) return { ratio: 1, sameSize: false };
+	if (a.width !== b.width || a.height !== b.height)
+		return { pixels: Number.POSITIVE_INFINITY, sameSize: false };
 	const diff = new PNG({ width: a.width, height: a.height });
 	const bad = pixelmatch(a.data, b.data, diff.data, a.width, a.height, {
 		threshold: 0.1,
@@ -36,7 +43,7 @@ export function compare(actual: Buffer, expected: Buffer, outDir?: string, label
 		diffPath = join(outDir, `${label}.png`);
 		writeFileSync(diffPath, PNG.sync.write(diff));
 	}
-	return { ratio: bad / (a.width * a.height), sameSize: true, diffPath };
+	return { pixels: bad, sameSize: true, diffPath };
 }
 
 export const hasApproved = (name: string, theme: "light" | "dark") => existsSync(approvedPath(name, theme));
