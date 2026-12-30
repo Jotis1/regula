@@ -145,7 +145,8 @@ rules:
           Cada elemento tiene que ganarse el sitio. Un dato se dice una vez. Un título que nombra lo que ya se ve, un
           adorno que no informa y una opción que ahí no se puede usar sobran.
       rationale: >-
-          Lo que sobra compite con lo que importa. Añadir es fácil y nadie pide el motivo; por eso hay que pedírselo a lo que se queda.
+          Lo que sobra compite con lo que importa. Añadir es fácil y nadie pide el motivo; por eso hay que
+          pedírselo a lo que se queda.
       examples:
           good:
               - caption: De dónde, a dónde y a qué hora, dicho una vez.

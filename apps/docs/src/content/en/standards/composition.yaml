@@ -102,8 +102,8 @@ rules:
             Each element has to earn its place. A piece of data is said once. A title that names what is already in view, a
             decoration that says nothing and an option that cannot be used there are all too much.
         rationale: >-
-            What is not needed competes with what matters. Adding is easy and needs no reason; that is why
-            removing needs one.
+            What is not needed competes with what matters. Adding is easy and nobody asks for the reason;
+            that is why what stays has to give one.
         good:
             - Where from, where to and at what time, said once.
         bad:
