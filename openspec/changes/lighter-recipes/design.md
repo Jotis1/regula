@@ -11,7 +11,7 @@ Aprobado por Jotis el 2026-12-30 en lo que dicen. Van en `composition.yaml` porq
 | `CPS-014` | Cuando alguien haya escrito algo, que no lo pierda sin decidirlo | Ni porque falle al guardar ni por cerrar sin querer. Si no hay cambios, no se pregunta. | must |
 | `CPS-015` | Cuando algo se borre, que se pueda deshacer; si no se puede, pregunta antes | La pregunta nombra lo que se borra. | must |
 
-El área es hoy toda `should`. Las dos últimas van en `must` porque lo que evitan es perder datos, y eso no depende del gusto. **Es una propuesta: el nivel no estaba hablado.**
+El área es hoy toda `should`. Las dos últimas van en `must` porque lo que evitan es perder datos, y eso no depende del gusto. Aprobado por Jotis el 2026-12-30.
 
 ## D2. Lo que se añade a las que ya existen
 
