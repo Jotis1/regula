@@ -12,7 +12,9 @@ const bottom = (page: Page) => header(page).evaluate((el) => Math.round(el.getBo
 /** Moves the page as a person does, in steps, and waits for it to stop. */
 const move = async (page: Page, by: number) => {
 	const to = await page.evaluate((d) => Math.max(0, Math.round(scrollY) + d), by);
-	for (let i = 0; i < 4; i++) await page.mouse.wheel(0, by / 4);
+	// Whole steps: WebKit drops the half pixel of each one
+	const step = Math.trunc(by / 4);
+	for (const d of [step, step, step, by - step * 3]) await page.mouse.wheel(0, d);
 	await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(to);
 };
 const open = async (page: Page, size: { width: number; height: number }, path = "/components/input/") => {
