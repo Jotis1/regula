@@ -36,7 +36,7 @@ export function LayersTest() {
 			<Modal title="Horizontal" layout="horizontal" onClose={close} actions={actions} />
 		),
 		"Modal con pie": (
-			<Modal title="Con pie" onClose={close} dividers footerStart={link} actions={actions}>
+			<Modal title="Con pie" onClose={close} divider footerStart={link} actions={actions}>
 				Hola
 			</Modal>
 		),

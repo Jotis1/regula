@@ -6,9 +6,11 @@ interactive: true
 astroNote: "Sus avisos (`onSearch`, `onRemoveFilter`, `onClear`…) son funciones y la vista rápida necesita JavaScript: envuélvela en un `.tsx` y úsala con `client:load`."
 ---
 
-**Tipos.** Los ocho del Figma (`Filters bar`, `12232:376165`), plantillas sobre las mismas props. Sin `type`, la barra de siempre. `simple` (búsqueda, `dates` y Filtros), `tabs-search` (vistas, búsqueda y Filtros), `tabs-date` (vistas, `dates` y Filtros), `date` (`extra` con los atajos de fecha y `dates`; búsqueda y Filtros), `dropdowns` (`fields` con su etiqueta y «Limpiar todo»), `dropdowns-date` (además `dates`, «Más filtros» y la lupa) y `advanced`, el constructor de condiciones (campo, operador y valor, con añadir y quitar): sin condiciones es el «inactivo» del Figma y con ellas el «activo». En una barra estrecha (container queries), Filtros queda en icono, la búsqueda ocupa el ancho y el constructor pasa a un solo botón «Filtros (N)».
+**Tipos.** Los ocho del Figma (`Filters bar`, `12232:376165`), plantillas sobre las mismas props. `simple` (búsqueda, `dates` y Filtros), `tabs-search` (el de por defecto: vistas, búsqueda, `extra` y Filtros), `tabs-date` (vistas, `dates` y Filtros), `date` (`extra` con los atajos de fecha y `dates`; búsqueda y Filtros), `dropdowns` (`fields` con su etiqueta y «Limpiar todo»), `dropdowns-date` (además `dates`, «Más filtros» y la lupa) y `advanced`, el constructor de condiciones (campo, operador y valor, con añadir y quitar): sin condiciones es el «inactivo» del Figma y con ellas el «activo». En una barra estrecha (container queries), Filtros queda en icono, la búsqueda ocupa el ancho y el constructor pasa a un solo botón «Filtros (N)».
 
 **Botones.** «Filtros», «Limpiar todo» y la lupa solo salen si pasas su función: `onOpenFilters`, `onClear` y `onOpenSearch`. En `advanced`, si la barra es estrecha y no hay `onOpenFilters`, las condiciones se editan en la propia barra: campo y operador arriba, y debajo el valor con su X.
+
+**Buscador.** En los tipos que lo llevan, sale con `search`, `searchValue` u `onSearch`.
 
 **Buscar desde la app.** `searchValue` es el texto del buscador: guárdalo en `onSearch` y pasa `""` para vaciarlo. Con él, un «Quitar filtros» de la pantalla vacía quita también la búsqueda ([CMP-005](/standards/components/#cmp-005)). Sin `searchValue`, el buscador lleva su propio texto.
 

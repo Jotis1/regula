@@ -111,7 +111,7 @@ export function SidebarNavExample() {
 				brand="jotis.me"
 				search
 				items={[
-					{ icon: HomeLine, label: "Inicio", href: "/", active: true },
+					{ icon: HomeLine, label: "Inicio", href: "/", current: true },
 					{ icon: BarChart01, label: "Panel", href: "/", badge: 3 },
 					{ icon: Palette, label: "Regula", href: "/" },
 					{ icon: BookOpen01, label: "Iter", href: "/" },

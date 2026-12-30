@@ -102,7 +102,7 @@ export const contenidoYMedios: Record<string, Start> = {
 		children: "He encontrado tres opciones por debajo de 200 €.",
 		groups: [
 			{ name: "Lo esencial", props: ["children", "type", "sent", "author", "time"] },
-			{ name: "Estado", props: ["status", "online", "typing"] },
+			{ name: "Estado", props: ["status", "online"] },
 			{ name: "Debajo del mensaje", props: ["reactions", "actions"] },
 			{ name: "Contenido de cada tipo", props: ["reply", "file", "audio", "media", "link"] },
 		],
@@ -136,7 +136,6 @@ export const contenidoYMedios: Record<string, Start> = {
 				disable: ["children"],
 				reason: "Este tipo no lleva texto.",
 			},
-			{ when: { typing: true }, disable: ["type", "children"], reason: "Está escribiendo." },
 			{ when: { sent: null }, disable: ["status"], reason: "Solo en los enviados." },
 			{ when: { sent: true }, disable: ["online"], reason: "Un mensaje enviado no lleva avatar." },
 		],

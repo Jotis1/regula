@@ -1071,7 +1071,7 @@ export function SlideoutAIAssistantMessageExample() {
 						¿Cambio el calendario y aviso a Ford?
 					</Message>
 					<Message type="audio" sent audio={{ duration: "00:28" }} />
-					<Message avatar={ia} typing />
+					<Message avatar={ia} type="typing" />
 				</div>
 			</Slideout>
 		</Lienzo>

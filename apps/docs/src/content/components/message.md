@@ -5,7 +5,7 @@ description: "Mensaje de una conversación, recibido o enviado, con los nueve ti
 interactive: false
 ---
 
-**Tipos.** Los nueve del Figma (`Message`, `1242:996`): `message`, `reply` (cita encima), `file` (icono, nombre y tamaño; con `href`, enlace), `audio` (reproducir, onda y duración), `image` (con nombre y tamaño debajo), `video` (`<video>` con controles o un nodo), `link-preview` (imagen y enlace), `link` (tarjeta con título y descripción) y `typing`. Sin `type`, el de siempre.
+**Tipos.** Los nueve del Figma (`Message`, `1242:996`): `message`, `reply` (cita encima), `file` (icono, nombre y tamaño; con `href`, enlace), `audio` (reproducir, onda y duración), `image` (con nombre y tamaño debajo), `video` (`<video>` con controles o un nodo), `link-preview` (imagen y enlace), `link` (tarjeta con título y descripción) y `typing`. Por defecto, `message`.
 
 **Reacciones, estado y acciones.** `reactions` es una lista bajo la burbuja, cada una con su contador; con `onReact` son botones con `aria-pressed`. `status` en los enviados pone junto a la hora un check (enviado), dos checks de marca (leído) o el aviso de fallo; con `onRetry`, el aviso es un botón «No se ha enviado. Reintentar el envío». `actions` pinta la barra oscura del Figma con un botón de icono por acción (con su nombre).
 

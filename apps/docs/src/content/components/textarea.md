@@ -14,4 +14,4 @@ astroNote: "Sin directiva funciona como campo nativo dentro de un `<form>`. Si n
 
 **Cómo se lee.** Los lectores de pantalla dicen la etiqueta y, detrás, la pista o el error que la sustituye.
 
-**Etiquetas.** Con `tags` (controlado, con `onTagsChange`) o `defaultTags`, el campo pasa a ser de etiquetas de varias líneas, como `TagInput`: Enter o coma convierten lo escrito en etiqueta, sin repetidas ni vacías, y Retroceso con el campo vacío quita la última. `tagPlacement` pone las etiquetas `inside` (delante del texto, dentro de la caja de 104px, que se enfoca con un clic) u `outside` (debajo). Ya no hay texto libre: `rows`, `value` y `defaultValue` no se usan. `placeholder` y `name` (envía un campo por etiqueta) pasan al campo.
+**Etiquetas.** Un campo de etiquetas de varias líneas es [`TagInput`](/components/tag-input/) con `multiline`.

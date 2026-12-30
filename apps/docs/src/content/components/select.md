@@ -22,6 +22,6 @@ astroNote: "Abrir la lista y elegir necesitan JavaScript: úsalo en una isla con
 
 **Con búsqueda.** Con `searchable` el campo es un cuadro de texto (un combobox de React Aria) con la lupa delante, `placeholder` «Buscar» por defecto y el chevron detrás: al escribir, la lista solo enseña las opciones cuyo texto contiene lo escrito, sin distinguir mayúsculas ni acentos, y la primera queda marcada, así que Enter la elige. Las flechas recorren las que quedan, Escape cierra la lista y, al salir del campo, vuelve el texto de la opción elegida. Sin coincidencias sale `emptyLabel` («Sin resultados»). El texto del campo es el de la opción (`textValue`, o su etiqueta si es texto): el icono, el avatar o el punto solo salen en la lista. No admite `defaultOpen`.
 
-**Con etiquetas.** Con `type="tags"` se eligen varias: `value` y `defaultValue` pasan a ser listas (`string[]`) y `onChange` recibe todas las elegidas. Es un `MultiSelect` que pinta cada elegida como etiqueta dentro del campo (el campo crece en alto si no caben); la lista lleva buscador y casillas, y las etiquetas se quitan desmarcándolas en ella (no llevan X propia, para no meter botones dentro del botón del campo). Con `name` se envía un campo por valor, que se lee con `formData.getAll()`.
+**Varias a la vez.** Es [`MultiSelect`](/components/multi-select/): con `display="tags"` enseña cada elegida como etiqueta dentro del campo.
 
 **Dentro de `Input`.** `leadingSelect` y `trailingSelect` usan esta misma lista, sin marco propio.

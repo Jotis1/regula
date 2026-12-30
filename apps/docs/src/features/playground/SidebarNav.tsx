@@ -24,7 +24,7 @@ function SidebarNavInApp(props: SidebarNavProps) {
 export { SidebarNavInApp as Component };
 
 const PANEL = [
-	{ icon: "Eye", label: "Resumen", href: "#", active: true },
+	{ icon: "Eye", label: "Resumen", href: "#", current: true },
 	{ icon: "Bell01", label: "Avisos", href: "#", badge: 10 },
 	{ icon: "Star01", label: "Guardados", href: "#" },
 ];
@@ -73,12 +73,12 @@ export const tweaks: Record<string, Tweak> = {
 				{ icon: "Users01", label: "Equipo", href: "#" },
 			]),
 			prepared("Lista sencilla", [
-				{ icon: "HomeLine", label: "Inicio", href: "#", active: true },
+				{ icon: "HomeLine", label: "Inicio", href: "#", current: true },
 				{ icon: "File04", label: "Documentos", href: "#" },
 				{ icon: "Users01", label: "Equipo", href: "#" },
 			]),
 			prepared("Con atajos de teclado", [
-				{ icon: "HomeLine", label: "Inicio", href: "#", active: true, shortcut: "⌘1" },
+				{ icon: "HomeLine", label: "Inicio", href: "#", current: true, shortcut: "⌘1" },
 				{ icon: "File04", label: "Documentos", href: "#", shortcut: "⌘2" },
 				{ icon: "Users01", label: "Equipo", href: "#", shortcut: "⌘3" },
 			]),
@@ -92,7 +92,7 @@ export const tweaks: Record<string, Tweak> = {
 					title: "General",
 					items: [
 						{ icon: "HomeLine", label: "Inicio", href: "#" },
-						{ icon: "BarChart01", label: "Panel", href: "#", active: true },
+						{ icon: "BarChart01", label: "Panel", href: "#", current: true },
 					],
 				},
 				{
@@ -115,7 +115,7 @@ export const tweaks: Record<string, Tweak> = {
 				{
 					title: "Tu cuenta",
 					items: [
-						{ icon: "User01", label: "Perfil", href: "#", active: true },
+						{ icon: "User01", label: "Perfil", href: "#", current: true },
 						{ icon: "Bell01", label: "Avisos", href: "#" },
 						{ icon: "Lock01", label: "Contraseña", href: "#" },
 					],

@@ -81,6 +81,7 @@ export function FilterBarExample() {
 			/>
 			<FilterBar
 				type="simple"
+				search
 				dates={
 					<Button hierarchy="secondary" size="sm" iconLeading={Calendar}>
 						Elegir fechas
@@ -88,7 +89,13 @@ export function FilterBarExample() {
 				}
 				onOpenFilters={nada}
 			/>
-			<FilterBar type="tabs-search" segments={vistas} defaultSegment="todo" onOpenFilters={nada} />
+			<FilterBar
+				type="tabs-search"
+				search
+				segments={vistas}
+				defaultSegment="todo"
+				onOpenFilters={nada}
+			/>
 			<FilterBar
 				type="tabs-date"
 				segments={periodos}
@@ -98,6 +105,7 @@ export function FilterBarExample() {
 			/>
 			<FilterBar
 				type="date"
+				search
 				extra={
 					<>
 						<Button hierarchy="secondary" size="sm">
@@ -204,7 +212,13 @@ export function FilterBarExample() {
 				]}
 			/>
 			<div className="flex flex-col gap-6" style={{ width: 375, maxWidth: "100%" }}>
-				<FilterBar type="tabs-search" segments={vistas} defaultSegment="todo" onOpenFilters={nada} />
+				<FilterBar
+					type="tabs-search"
+					search
+					segments={vistas}
+					defaultSegment="todo"
+					onOpenFilters={nada}
+				/>
 				<Avanzada inicial={[{ field: "estado", operator: "es", value: "Activo" }]} />
 			</div>
 		</div>

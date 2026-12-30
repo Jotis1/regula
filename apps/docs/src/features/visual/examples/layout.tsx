@@ -216,9 +216,7 @@ export function SectionHeaderExample() {
 			<SectionHeader
 				title="Miembros del equipo"
 				description="Gestiona tu equipo y sus permisos."
-				buttonGroup={
-					<ButtonGroup size="sm" aria-label="Periodo" defaultValue="12m" items={periodos} />
-				}
+				actions={<ButtonGroup size="sm" aria-label="Periodo" defaultValue="12m" items={periodos} />}
 				menu={menuSeccion}
 			/>
 			<SectionHeader
@@ -239,7 +237,7 @@ export function SectionHeaderExample() {
 				<SectionHeader
 					title="Miembros del equipo"
 					description="Gestiona tu equipo y sus permisos."
-					buttonGroup={
+					actions={
 						<ButtonGroup
 							size="sm"
 							aria-label="Periodo en móvil"
@@ -296,45 +294,37 @@ export function ContentDividerExample() {
 				</Button>
 			</ContentDivider>
 			<ContentDivider variant="fill" label="Pendientes" />
-			<ContentDivider
-				actions={
-					<Button hierarchy="secondary" size="sm">
-						Añadir
-					</Button>
-				}
-			/>
-			<ContentDivider
-				variant="dual"
-				actions={
-					<ButtonGroup
-						size="sm"
-						aria-label="Mover"
-						items={[
-							{ value: "anterior", iconOnly: ArrowLeft, label: "Anterior" },
-							{ value: "nuevo", iconOnly: Plus, label: "Nuevo" },
-							{ value: "siguiente", iconOnly: ArrowRight, label: "Siguiente" },
-						]}
-					/>
-				}
-			/>
-			<ContentDivider
-				variant="fill"
-				actions={
-					<ButtonGroup
-						size="sm"
-						aria-label="Filtro"
-						defaultValue="todo"
-						items={[
-							{ value: "todo", label: "Ver todo" },
-							{ value: "activos", label: "Activos" },
-							{ value: "inactivos", label: "Inactivos" },
-						]}
-					/>
-				}
-			/>
-			<ContentDivider
-				actions={<Button hierarchy="secondary" size="sm" iconOnly={Plus} label="Añadir elemento" />}
-			/>
+			<ContentDivider>
+				<Button hierarchy="secondary" size="sm">
+					Añadir
+				</Button>
+			</ContentDivider>
+			<ContentDivider variant="dual">
+				<ButtonGroup
+					size="sm"
+					aria-label="Mover"
+					items={[
+						{ value: "anterior", iconOnly: ArrowLeft, label: "Anterior" },
+						{ value: "nuevo", iconOnly: Plus, label: "Nuevo" },
+						{ value: "siguiente", iconOnly: ArrowRight, label: "Siguiente" },
+					]}
+				/>
+			</ContentDivider>
+			<ContentDivider variant="fill">
+				<ButtonGroup
+					size="sm"
+					aria-label="Filtro"
+					defaultValue="todo"
+					items={[
+						{ value: "todo", label: "Ver todo" },
+						{ value: "activos", label: "Activos" },
+						{ value: "inactivos", label: "Inactivos" },
+					]}
+				/>
+			</ContentDivider>
+			<ContentDivider>
+				<Button hierarchy="secondary" size="sm" iconOnly={Plus} label="Añadir elemento" />
+			</ContentDivider>
 		</div>
 	);
 }

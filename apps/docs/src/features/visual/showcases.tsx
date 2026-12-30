@@ -535,7 +535,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 						</>
 					}
 					items={[
-						{ icon: HomeLine, label: "Inicio", href: "/", active: true },
+						{ icon: HomeLine, label: "Inicio", href: "/", current: true },
 						{ icon: BarChart01, label: "Panel", href: "/", badge: 3 },
 						{ icon: File04, label: "Ornatus", href: "/" },
 						{ icon: BookOpen01, label: "Iter", href: "/" },
@@ -722,7 +722,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		render: () => (
 			<div style={{ width: 288 }}>
 				<Accordion
-					defaultExpanded={["a"]}
+					defaultOpen={["a"]}
 					items={[
 						{ id: "a", title: "¿Hay prueba gratis?", content: "Sí, 30 días." },
 						{ id: "b", title: "¿Puedo cancelar?", content: "Cuando quieras." },

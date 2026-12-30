@@ -23,7 +23,7 @@ export function MessageExample() {
 				<Message sent time="Jueves 18:03">
 					Sí, y quita las que no tengan batería extraíble.
 				</Message>
-				<Message author="Regula" avatar={{ initials: "Re" }} typing />
+				<Message author="Regula" avatar={{ initials: "Re" }} type="typing" />
 			</div>
 			<div className="grid grid-cols-2 items-start max-sm:grid-cols-1 gap-x-8 gap-y-6">
 				<Message type="message" {...ford} reactions={reacciones} onReact={onReact}>

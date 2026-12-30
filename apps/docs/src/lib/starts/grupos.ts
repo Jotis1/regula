@@ -32,7 +32,7 @@ export const GRUPOS: Record<string, Group[]> = {
 	Textarea: [
 		{ name: "Lo esencial", props: ["label", "placeholder", "size", "rows"] },
 		AYUDA_Y_VALIDACION,
-		{ name: "Etiquetas y estado", props: ["defaultTags", "tagPlacement", "disabled"] },
+		{ name: "Estado", props: ["disabled"] },
 	],
 	TagInput: [
 		{ name: "Lo esencial", props: ["label", "placeholder", "placement", "size", "multiline"] },
@@ -80,7 +80,7 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Estado", props: ["disabled"] },
 	],
 	Select: [
-		{ name: "Lo esencial", props: ["label", "placeholder", "options", "size", "type", "searchable"] },
+		{ name: "Lo esencial", props: ["label", "placeholder", "options", "size", "searchable"] },
 		AYUDA_Y_VALIDACION,
 		{ name: "Icono y estado", props: ["icon", "disabled"] },
 	],

@@ -81,7 +81,7 @@ export const capas: Record<string, Start> = {
 		groups: [
 			{ name: "Lo esencial", props: ["title", "description", "actions", "children"] },
 			{ name: "Icono", props: ["icon", "color", "destructive", "iconVariant"] },
-			{ name: "Aspecto", props: ["layout", "align", "dividers", "width"] },
+			{ name: "Aspecto", props: ["layout", "align", "divider", "width"] },
 			{ name: "Más contenido", props: ["media", "footerStart"] },
 		],
 		shortcuts: [
@@ -116,7 +116,7 @@ export const capas: Record<string, Start> = {
 					icon: "",
 					destructive: false,
 					children: "Formulario corto",
-					dividers: true,
+					divider: true,
 					actions: "Cancelar y guardar",
 				},
 			},

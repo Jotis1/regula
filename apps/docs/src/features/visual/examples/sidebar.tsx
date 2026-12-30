@@ -45,7 +45,7 @@ import {
 import type { ReactNode } from "react";
 
 const panelChildren: SidebarNavItem[] = [
-	{ icon: Eye, label: "Resumen", href: "#", active: true },
+	{ icon: Eye, label: "Resumen", href: "#", current: true },
 	{ icon: Bell01, label: "Avisos", href: "#", badge: 10 },
 	{ icon: BarChart01, label: "Analítica", href: "#" },
 	{ icon: Star01, label: "Guardados", href: "#" },
@@ -385,7 +385,7 @@ export function SidebarNavExample() {
 							{
 								items: [
 									{ icon: HomeLine, label: "Inicio", href: "#" },
-									{ icon: BarChart01, label: "Panel", href: "#", active: true },
+									{ icon: BarChart01, label: "Panel", href: "#", current: true },
 								],
 							},
 							{
@@ -439,7 +439,7 @@ export function SidebarNavExample() {
 							{
 								title: "General",
 								items: [
-									{ icon: BarChart01, label: "Panel", href: "#", active: true },
+									{ icon: BarChart01, label: "Panel", href: "#", current: true },
 									{ icon: File04, label: "Documentos", href: "#" },
 									{ icon: Calendar, label: "Calendario", href: "#" },
 								],

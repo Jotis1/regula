@@ -45,17 +45,19 @@ const CASES: Record<string, ReactNode> = {
 			title="Miembros del equipo"
 			description={TEXT}
 			search={<Input size="sm" aria-label="Buscar" />}
-			buttonGroup={
-				<ButtonGroup
-					size="sm"
-					aria-label="Periodo"
-					items={[
-						{ value: "12m", label: "12 meses" },
-						{ value: "30d", label: "30 días" },
-					]}
-				/>
+			actions={
+				<>
+					<ButtonGroup
+						size="sm"
+						aria-label="Periodo"
+						items={[
+							{ value: "12m", label: "12 meses" },
+							{ value: "30d", label: "30 días" },
+						]}
+					/>
+					{actions}
+				</>
 			}
-			actions={actions}
 			menu={menu}
 		/>
 	),
