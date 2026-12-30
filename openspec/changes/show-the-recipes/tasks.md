@@ -1,8 +1,8 @@
 ## 1. Recetas
 
-- [ ] 1.1 La pieza que enseña una pantalla y la del panel, como en la maqueta
-- [ ] 1.2 Las otras nueve pantallas
-- [ ] 1.3 Que el texto de cada receta hable de su pantalla
+- [x] 1.1 La pieza que enseña una pantalla y la del panel, como en la maqueta
+- [x] 1.2 Las otras nueve pantallas
+- [x] 1.3 Que el texto de cada receta hable de su pantalla
 - [ ] 1.4 Enseñar las diez a Jotis antes de seguir
 
 ## 2. El resto
