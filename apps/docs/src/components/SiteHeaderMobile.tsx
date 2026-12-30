@@ -3,9 +3,9 @@
 // so on a wide one this code, with the whole navigation, does not load. The theme and the search stay in the bar.
 import { AppIcon, HeaderNav } from "@jotis-me/react";
 import { SiteSearch } from "../features/search/SiteSearch";
-import { hrefIn, type Lang } from "../i18n";
-import type { NavTexts } from "../i18n/es/nav";
-import type { ShellTexts } from "../i18n/es/shell";
+import { hrefIn, type Lang } from "../lib/i18n";
+import type { NavTexts } from "../lib/i18n/es/nav";
+import type { ShellTexts } from "../lib/i18n/es/shell";
 import { menuItems } from "../nav";
 import { InLang } from "./InLang";
 import { ThemeMenu } from "./ThemeMenu";

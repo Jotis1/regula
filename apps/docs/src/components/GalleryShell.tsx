@@ -12,6 +12,11 @@ import {
 } from "@jotis-me/react";
 import { Copy01, SearchLg } from "@untitledui/icons";
 import { type ReactNode, useEffect, useState } from "react";
+import { fill } from "../lib/i18n";
+import type { IconsTexts } from "../lib/i18n/es/icons";
+
+/** The texts that every gallery uses, in the language of the page. */
+export type PanelTexts = IconsTexts["panel"];
 
 /** The grid of tiles: a minimum of 76 px on mobile and 96 px from `sm`. */
 export const TILE_GRID =
@@ -36,7 +41,7 @@ export function focusTile(attribute: string, value: string) {
 }
 
 /** The text of an SVG served by URL, for the «SVG» tab of the panel. While it arrives, `null`. */
-export function useSvg(url: string | undefined): string | null {
+export function useSvg(url: string | undefined, { svgCut, svgFailed }: PanelTexts): string | null {
 	const [svg, setSvg] = useState<string | null>(null);
 	useEffect(() => {
 		setSvg(null);
@@ -48,17 +53,13 @@ export function useSvg(url: string | undefined): string | null {
 				if (!alive) return;
 				const text = t.trim();
 				// The folders with texture carry a PNG of tens of kB in base64: it does not fit in a snippet
-				setSvg(
-					text.length > 4000
-						? `${text.slice(0, 3000)}\n<!-- … el resto del SVG está en el fichero -->`
-						: text,
-				);
+				setSvg(text.length > 4000 ? `${text.slice(0, 3000)}\n<!-- ${svgCut} -->` : text);
 			})
-			.catch(() => alive && setSvg("No se pudo cargar el SVG."));
+			.catch(() => alive && setSvg(svgFailed));
 		return () => {
 			alive = false;
 		};
-	}, [url]);
+	}, [url, svgCut, svgFailed]);
 	return svg;
 }
 
@@ -77,10 +78,11 @@ export interface Chosen {
 	samples: { label: string; node: ReactNode }[];
 	/** The code: the first tab is the React one, the one that «Copiar el código» copies. */
 	tabs: CodeSnippetTab[];
-	note?: ReactNode;
+	/** Between backticks, code. */
+	note?: string;
 }
 
-function PanelBody({ chosen, nameId }: { chosen: Chosen; nameId?: string }) {
+function PanelBody({ chosen, nameId, texts }: { chosen: Chosen; nameId?: string; texts: PanelTexts }) {
 	const name = (
 		<>
 			{chosen.name}
@@ -114,7 +116,7 @@ function PanelBody({ chosen, nameId }: { chosen: Chosen; nameId?: string }) {
 					hierarchy="tertiary"
 					size="sm"
 					iconOnly={Copy01}
-					label="Copiar nombre"
+					label={texts.copyName}
 					data-copy={chosen.name}
 				/>
 			</div>
@@ -136,7 +138,19 @@ function PanelBody({ chosen, nameId }: { chosen: Chosen; nameId?: string }) {
 				</ul>
 			) : null}
 			<CodeSnippet lineNumbers={false} tabs={chosen.tabs} />
-			{chosen.note ? <p className="m-0 text-xs text-tertiary">{chosen.note}</p> : null}
+			{chosen.note ? (
+				<p className="m-0 text-xs text-tertiary">
+					{chosen.note.split("`").map((part, i) =>
+						i % 2 ? (
+							<code key={part} className="font-mono">
+								{part}
+							</code>
+						) : (
+							part
+						),
+					)}
+				</p>
+			) : null}
 		</div>
 	);
 }
@@ -154,6 +168,7 @@ export interface GalleryShellProps {
 	/** The bottom sheet (mobile) is open. */
 	sheetOpen: boolean;
 	onSheetClose: () => void;
+	texts: PanelTexts;
 	/** The grid and what goes under it. */
 	children: ReactNode;
 }
@@ -166,6 +181,7 @@ export function GalleryShell({
 	chosen,
 	sheetOpen,
 	onSheetClose,
+	texts,
 	children,
 }: GalleryShellProps) {
 	const code = chosen?.tabs[0]?.code ?? "";
@@ -191,9 +207,9 @@ export function GalleryShell({
 				>
 					{chosen ? (
 						<>
-							<PanelBody chosen={chosen} nameId={`${idPrefix}-detail-name`} />
+							<PanelBody chosen={chosen} nameId={`${idPrefix}-detail-name`} texts={texts} />
 							<Button iconLeading={Copy01} data-copy={code} className="w-full">
-								Copiar el código
+								{texts.copyCode}
 							</Button>
 						</>
 					) : null}
@@ -208,11 +224,11 @@ export function GalleryShell({
 					onClose={onSheetClose}
 					actions={
 						<Button size="lg" iconLeading={Copy01} data-copy={code} className="w-full">
-							Copiar el código
+							{texts.copyCode}
 						</Button>
 					}
 				>
-					<PanelBody chosen={chosen} />
+					<PanelBody chosen={chosen} texts={texts} />
 				</Slideout>
 			) : null}
 		</div>
@@ -224,20 +240,22 @@ export function GalleryEmpty({
 	query,
 	description,
 	onClear,
+	texts,
 }: {
 	query: string;
 	description: string;
 	onClear: () => void;
+	texts: PanelTexts;
 }) {
 	return (
 		<div className="py-12">
 			<EmptyState
 				icon={SearchLg}
-				title={query ? `Nada con «${query}»` : "Sin resultados"}
+				title={query ? fill(texts.nothing, { query }) : texts.noResults}
 				description={description}
 				actions={
 					<Button hierarchy="secondary" onClick={onClear}>
-						Limpiar búsqueda
+						{texts.clear}
 					</Button>
 				}
 			/>

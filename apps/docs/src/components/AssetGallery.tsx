@@ -13,7 +13,6 @@ import { SearchMd } from "@untitledui/icons";
 import { useEffect, useMemo, useState } from "react";
 import {
 	buildEntries,
-	CATEGORY_LABELS,
 	componentName,
 	decodeCategories,
 	decodeTitles,
@@ -22,6 +21,7 @@ import {
 	type GalleryEntry,
 	type GalleryKind,
 	type GalleryVariant,
+	groupOptions,
 	hasSvgModule,
 	importPath,
 	searchQuery,
@@ -29,16 +29,19 @@ import {
 	svgModule,
 	variantLabel,
 } from "../lib/gallery";
+import { fill, type Lang } from "../lib/i18n";
 import {
 	type Chosen,
 	focusTile,
 	GalleryEmpty,
 	GalleryShell,
 	isCompact,
+	type PanelTexts,
 	TILE_GRID,
 	tileFit,
 	useSvg,
 } from "./GalleryShell";
+import { InLang } from "./InLang";
 
 /** How many resources the grid shows at first and how many more «Mostrar más» adds. */
 const FIRST = 96;
@@ -55,97 +58,65 @@ const DRAWING_TILE = "aspect-square min-h-0 p-0 [&>span:last-child]:sr-only";
 const ICON_SIZES = [16, 20, 24] as const;
 type IconSize = (typeof ICON_SIZES)[number];
 
+/** The texts of a gallery, in the language of the page. */
+interface AssetGalleryTexts extends PanelTexts {
+	/** Name of the grid. */
+	list: string;
+	search: string;
+	empty: string;
+	chosen: string;
+	note: string;
+	/** Name of the picker of size or style of the preview. */
+	preview?: string;
+	/** Only with categories: the name of the filter, its "all" option and the name of each category, in order. */
+	filter?: string;
+	filterAll?: string;
+	categories?: Record<string, string>;
+}
+
 interface Config {
 	idPrefix: string;
-	noun: string;
-	searchLabel: string;
-	emptyText: string;
-	asideLabel: string;
-	/** Name of the filter by category and the text of its "all" option. */
-	filterLabel: string;
-	filterAll: string;
-	/** Variants that can be chosen for the preview of the grid (the key, the text of the button). */
-	previews?: { label: string; keys: string[] };
+	/** Variants that can be chosen for the preview of the grid. */
+	previews?: string[];
 	/** Height of the image in the grid. */
 	tileHeight: (variant: GalleryVariant, size: number) => number;
 	/** Height of each variant in the list of the panel; with a single variant, the sizes it is shown in. */
 	panelHeight: (variant: GalleryVariant) => number;
 	sizes: number[];
-	note: string;
 }
 
 const CONFIG: Record<GalleryKind, Config> = {
 	icons: {
 		idPrefix: "icon",
-		noun: "iconos",
-		searchLabel: "Buscar icono",
-		emptyText:
-			"Ningún icono se llama así. Prueba con otra palabra, en inglés (los nombres son los de Untitled UI), o quita el filtro de categoría.",
-		asideLabel: "Icono elegido",
-		filterLabel: "Categoría",
-		filterAll: "Todas las categorías",
 		tileHeight: (_v, size) => size,
 		panelHeight: () => 24,
 		sizes: [16, 20, 24, 32],
-		note: "",
 	},
 	flags: {
 		idPrefix: "flag",
-		noun: "banderas",
-		searchLabel: "Buscar bandera",
-		emptyText:
-			"Ningún país se llama así. Prueba con su nombre en castellano o con su código: españa, japón, es, jp…",
-		asideLabel: "Bandera elegida",
-		filterLabel: "",
-		filterAll: "",
 		tileHeight: () => 24,
 		panelHeight: () => 24,
 		sizes: [16, 20, 24, 32],
-		note: "Cada bandera es un componente con el código ISO de su país. Sin aria-label es decorativa; si va sola, dale nombre.",
 	},
 	payments: {
 		idPrefix: "payment",
-		noun: "métodos de pago",
-		searchLabel: "Buscar método de pago",
-		emptyText:
-			"Ningún método se llama así. Prueba con su nombre en minúsculas: visa, mastercard, stripe…",
-		asideLabel: "Método de pago elegido",
-		filterLabel: "",
-		filterAll: "",
-		previews: { label: "Tamaño", keys: ["sm", "md"] },
+		previews: ["sm", "md"],
 		tileHeight: (v) => (v.key === "sm" ? 24 : 32),
 		panelHeight: (v) => (v.key === "sm" ? 24 : 32),
 		sizes: [],
-		note: "Cada marca es de su dueño: úsala para representar el método de pago, sin cambiar su forma ni sus colores.",
 	},
 	files: {
 		idPrefix: "file",
-		noun: "iconos de archivo",
-		searchLabel: "Buscar tipo de archivo",
-		emptyText:
-			"Ningún icono se llama así. Prueba con la extensión en minúsculas (pdf, docx, json…) o quita el filtro de tipo.",
-		asideLabel: "Icono de archivo elegido",
-		filterLabel: "Tipo",
-		filterAll: "Todos los tipos",
-		previews: { label: "Estilo", keys: ["default", "gray", "solid"] },
+		previews: ["default", "gray", "solid"],
 		tileHeight: () => 40,
 		panelHeight: () => 40,
 		sizes: [],
-		note: "Un solo componente, FileIcon, con type, variant (default, gray o solid) y theme (light o dark). Acepta también un tipo MIME (video/mp4).",
 	},
 	cursors: {
 		idPrefix: "cursor",
-		noun: "cursores",
-		searchLabel: "Buscar cursor",
-		emptyText:
-			"Ningún cursor se llama así. Prueba con otra palabra (hand, resize, zoom, text…) o quita el filtro de estilo.",
-		asideLabel: "Cursor elegido",
-		filterLabel: "Estilo",
-		filterAll: "Todos los estilos",
 		tileHeight: () => 32,
 		panelHeight: () => 32,
 		sizes: [20, 32, 40],
-		note: "El SVG no lleva el punto activo del cursor: lo pones tú en la regla de CSS, tras la URL. Los cursores de macOS 26 son más grandes que 20 × 20 cuando su dibujo sobresale.",
 	},
 };
 
@@ -182,17 +153,18 @@ export function assetCode(
 	entry: GalleryEntry,
 	svg: string | null,
 	preview: GalleryVariant,
+	texts: PanelTexts,
 ) {
 	const components = entry.variants.map((v) => componentName(kind, v.slug));
 	const first = components[0] as string;
 	const label = entry.title ?? entry.name;
 	let react: string;
 	if (kind === "icons") {
-		react = `import { ${first} } from "${importPath(kind)}";\n\n<${first} size={20} />\n\n// con nombre accesible, si va sola\n<${first} size={20} role="img" aria-label="${entry.name}" aria-hidden={undefined} />`;
+		react = `import { ${first} } from "${importPath(kind)}";\n\n<${first} size={20} />\n\n// ${texts.named}\n<${first} size={20} role="img" aria-label="${entry.name}" aria-hidden={undefined} />`;
 	} else if (kind === "files") {
 		react = `import { FileIcon } from "${importPath(kind)}";\n\n${entry.variants.map((v) => fileIconTag(entry.name, v.key, " size={40}")).join("\n")}`;
 	} else if (kind === "flags") {
-		react = `import { ${first} } from "${importPath(kind)}";\n\n<${first} size={24} />\n\n// con nombre accesible, si va sola\n<${first} size={24} role="img" aria-label="${label}" aria-hidden={undefined} />`;
+		react = `import { ${first} } from "${importPath(kind)}";\n\n<${first} size={24} />\n\n// ${texts.named}\n<${first} size={24} role="img" aria-label="${label}" aria-hidden={undefined} />`;
 	} else {
 		const tag = (c: string) => `<${c} size={24} title="${entry.name}" />`;
 		react = `import { ${[...new Set(components)].join(", ")} } from "${importPath(kind)}";\n\n${components.map(tag).join("\n")}`;
@@ -204,11 +176,11 @@ export function assetCode(
 			label: "Astro",
 			code: `---\nimport svg from "${mod}?raw";\n---\n\n<Fragment set:html={svg} />`,
 		});
-	tabs.push({ label: "SVG", code: svg ?? "Cargando…" });
+	tabs.push({ label: "SVG", code: svg ?? texts.loading });
 	if (kind === "cursors")
 		tabs.push({
 			label: "CSS",
-			code: `/* El punto activo (6 4) lo eliges tú */\n.arrastrable {\n  cursor: url("${mod}") 6 4, grab;\n}`,
+			code: `/* ${texts.hotspot} */\n.${texts.draggable} {\n  cursor: url("${mod}") 6 4, grab;\n}`,
 		});
 	return tabs;
 }
@@ -221,6 +193,7 @@ function chosenOf(
 	entry: GalleryEntry,
 	preview: GalleryVariant,
 	svg: string | null,
+	texts: AssetGalleryTexts,
 ): Chosen {
 	const c = CONFIG[kind];
 	const line = kind === "icons";
@@ -229,9 +202,9 @@ function chosenOf(
 	return {
 		name: entry.name,
 		subtitle: entry.title,
-		badge: group ? CATEGORY_LABELS[kind]?.[group] : undefined,
+		badge: group ? texts.categories?.[group] : undefined,
 		big: <Img url={preview.url} height={64} line={line} />,
-		samplesLabel: variants ? "Variantes" : "Tamaños",
+		samplesLabel: variants ? texts.variants : texts.sizes,
 		samples: variants
 			? entry.variants.map((v) => ({
 					label: variantLabel(v.key),
@@ -241,17 +214,8 @@ function chosenOf(
 					label: `${s} px`,
 					node: <Img url={preview.url} height={s} line={line} />,
 				})),
-		tabs: assetCode(kind, entry, svg, preview),
-		note: line ? (
-			<>
-				Un icono sin texto necesita <code className="font-mono">aria-label</code>. Como{" "}
-				<code className="font-mono">&lt;img&gt;</code> no hereda el color: el SVG del paquete usa{" "}
-				<code className="font-mono">currentColor</code>, así que va en línea o con{" "}
-				<code className="font-mono">mask-image</code>.
-			</>
-		) : (
-			c.note
-		),
+		tabs: assetCode(kind, entry, svg, preview, texts),
+		note: texts.note,
 	};
 }
 
@@ -261,15 +225,23 @@ export interface AssetGalleryProps {
 	urls: string;
 	/** Only for `icons`: category → names, encoded (`encodeCategories`). */
 	categories?: string;
-	/** Options of the filter by category (without the "all" one); without them there is no filter. */
-	groups?: { value: string; label: string }[];
-	/** Only for `flags`: the name of each country in Spanish, encoded (`encodeTitles`). */
+	/** Only for `flags`: the name of each country, encoded (`encodeTitles`). */
 	titles?: string;
 	/** Name chosen at first. */
 	initial?: string;
+	texts: AssetGalleryTexts;
+	lang: Lang;
 }
 
-export function AssetGallery({ kind, urls, categories, groups, titles, initial }: AssetGalleryProps) {
+export function AssetGallery(props: AssetGalleryProps) {
+	return (
+		<InLang lang={props.lang}>
+			<Gallery {...props} />
+		</InLang>
+	);
+}
+
+function Gallery({ kind, urls, categories, titles, initial, texts }: AssetGalleryProps) {
 	const c = CONFIG[kind];
 	const entries = useMemo(
 		() =>
@@ -281,10 +253,14 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 			),
 		[kind, urls, categories, titles],
 	);
+	const groups = useMemo(
+		() => texts.categories && groupOptions(entries, texts.categories),
+		[entries, texts.categories],
+	);
 	const [query, setQuery] = useState("");
 	const [group, setGroup] = useState("all");
 	const [size, setSize] = useState<IconSize>(24);
-	const [previewKey, setPreviewKey] = useState(c.previews?.keys[0] ?? "");
+	const [previewKey, setPreviewKey] = useState(c.previews?.[0] ?? "");
 	const [limit, setLimit] = useState(FIRST);
 	const [selected, setSelected] = useState(
 		() => entries.find((e) => e.name === initial) ?? (entries[0] as GalleryEntry),
@@ -328,15 +304,16 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 		}
 	};
 	const preview = variantOf(selected, previewKey);
-	const svg = useSvg(preview.url);
+	const svg = useSvg(preview.url, texts);
 	const hasMore = shown.length < matches.length;
 
 	return (
 		<GalleryShell
 			idPrefix={c.idPrefix}
-			count={matches.length === total ? "" : `${matches.length} de ${total}`}
-			asideLabel={c.asideLabel}
-			chosen={chosenOf(kind, selected, preview, svg)}
+			count={matches.length === total ? "" : fill(texts.count, { n: matches.length, total })}
+			texts={texts}
+			asideLabel={texts.chosen}
+			chosen={chosenOf(kind, selected, preview, svg, texts)}
 			sheetOpen={sheetOpen}
 			onSheetClose={() => setSheetOpen(false)}
 			filters={
@@ -344,11 +321,11 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 					<div className="min-w-50 max-w-90 flex-[1_1_100%] sm:flex-1">
 						<Input
 							id={searchId}
-							aria-label={c.searchLabel}
+							aria-label={texts.search}
 							iconLeading={SearchMd}
 							type="search"
 							autoComplete="off"
-							placeholder={c.searchLabel}
+							placeholder={texts.search}
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
 						/>
@@ -356,8 +333,8 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 					{groups ? (
 						<div className="w-full sm:w-55">
 							<Select
-								aria-label={c.filterLabel}
-								options={[{ value: "all", label: c.filterAll }, ...groups]}
+								aria-label={texts.filter}
+								options={[{ value: "all", label: texts.filterAll }, ...groups]}
 								value={group}
 								onChange={setGroup}
 							/>
@@ -366,16 +343,16 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 					{c.previews ? (
 						<ButtonGroup
 							className="max-sm:hidden"
-							aria-label={`${c.previews.label} de la vista previa`}
+							aria-label={texts.preview}
 							value={previewKey}
 							onChange={setPreviewKey}
-							items={c.previews.keys.map((k) => ({ value: k, label: variantLabel(k) }))}
+							items={c.previews.map((k) => ({ value: k, label: variantLabel(k) }))}
 						/>
 					) : null}
 					{kind === "icons" ? (
 						<ButtonGroup
 							className="max-sm:hidden"
-							aria-label="Tamaño de la vista previa"
+							aria-label={texts.preview}
 							value={String(size)}
 							onChange={(v) => setSize(Number(v) as IconSize)}
 							items={ICON_SIZES.map((s) => ({ value: String(s), label: String(s) }))}
@@ -384,10 +361,7 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 				</>
 			}
 		>
-			<ul
-				aria-label={c.noun.charAt(0).toUpperCase() + c.noun.slice(1)}
-				className={kind === "icons" ? DRAWINGS_GRID : TILE_GRID}
-			>
+			<ul aria-label={texts.list} className={kind === "icons" ? DRAWINGS_GRID : TILE_GRID}>
 				{shown.map((e) => {
 					const v = variantOf(e, previewKey);
 					const height = c.tileHeight(v, size);
@@ -408,7 +382,8 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 			{matches.length === 0 && (
 				<GalleryEmpty
 					query={query.trim()}
-					description={c.emptyText}
+					texts={texts}
+					description={texts.empty}
 					onClear={() => {
 						setQuery("");
 						document.getElementById(searchId)?.focus();
@@ -419,15 +394,15 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 				<div className="flex flex-col items-center gap-2 pt-8">
 					<p className="m-0 text-sm text-tertiary tabular-nums">
 						{matches.length === total
-							? `Los primeros ${shown.length} por orden alfabético`
-							: `Mostrando ${shown.length} de ${matches.length}`}
+							? fill(texts.first, { n: shown.length })
+							: fill(texts.showing, { n: shown.length, total: matches.length })}
 					</p>
 					<Button
 						hierarchy="secondary"
 						id={`${c.idPrefix}-more`}
 						onClick={() => setLimit((n) => n + MORE)}
 					>
-						Mostrar más
+						{texts.more}
 					</Button>
 				</div>
 			)}

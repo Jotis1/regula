@@ -24,9 +24,11 @@ import { VisualExample } from "../features/visual/VisualExample";
 import { type SplitCard, usageOf, usageToc } from "../lib/card";
 import { groupOf, labelOf, neighborsOf, SECTIONS, slugOf } from "../lib/catalog";
 import { compositionCode } from "../lib/composition-code";
+import { fill, hrefIn, langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 import { PAGE_SECTIONS } from "../lib/layout";
 import type { Playground as PlaygroundData } from "../lib/playground";
-import { STARTS } from "../lib/playground-of";
+import { startOf } from "../lib/playground-of";
 import type { NativeTarget, PropRow } from "../lib/props";
 import type { TypeRow } from "../lib/types";
 import Base from "./Base.astro";
@@ -36,6 +38,8 @@ interface Props {
 	description: string;
 	/** The guide card split by label (`splitCard`). */
 	card: SplitCard;
+	/** The captions of the example pairs in a translated card, by the Spanish ones. */
+	captions?: Record<string, string>;
 	props: PropRow[];
 	/** Native attributes that it forwards, one per element; without them, the page says nothing. */
 	native?: NativeTarget[];
@@ -59,6 +63,7 @@ const {
 	name,
 	description,
 	card,
+	captions,
 	props,
 	native = [],
 	types = [],
@@ -69,16 +74,18 @@ const {
 	playground,
 } = Astro.props;
 
+const lang = langOf(Astro.url.pathname);
+const { nav, shell, component: t, playground: playgroundTexts } = textsOf(lang);
 const group = groupOf(name);
 const section = SECTIONS.find((s) => s.id === "components");
 const label = labelOf(name);
 const crumbs = [
-	...(section ? [{ label: section.label, href: section.href }] : []),
-	...(group ? [{ label: group.label, href: `/components/#${group.id}` }] : []),
+	...(section ? [{ label: nav.sections.components, href: hrefIn(lang, section.href) }] : []),
+	...(group ? [{ label: nav.groups[group.id].label, href: hrefIn(lang, `/components/#${group.id}`) }] : []),
 	{ label },
 ];
 const { prev, next: following } = neighborsOf(name);
-const href = (c: string) => `/components/${slugOf(c)}/`;
+const href = (c: string) => hrefIn(lang, `/components/${slugOf(c)}/`);
 // The Stream ones (Scene.dc.html): badge «Siempre en oscuro», note about the theme under the first example, note about
 // OBS under the code and the live stream standards among the related ones
 const stream = group?.stream === true;
@@ -96,7 +103,7 @@ const compositionSource = inlineCompositions
 
 const importLine = `import { ${name} } from "@jotis-me/react"`;
 // «Cuándo usarlo» and «Evita»: the text of the card with the example pairs of the component's starting point
-const usage = usageOf(card, STARTS[name]?.examples);
+const usage = usageOf(card, startOf(name, lang)?.examples, captions);
 // Related, at the end of the page (Main.dc.html): the next three of its group, and its standards in the Stream ones
 const siblings = group ? [...group.components] : [];
 const at = siblings.findIndex((c) => slugOf(c) === slugOf(name));
@@ -109,44 +116,44 @@ const relatedCards = [
 	...(stream
 		? [
 				{
-					href: "/standards/components/#cmp-010",
-					title: "Normas del directo",
-					description: "Tamaños de Twitch, movimiento, color y texto de lo que sale en un directo.",
+					href: hrefIn(lang, "/standards/components/#cmp-010"),
+					title: t.stream.standards,
+					description: t.stream.standardsDescription,
 				},
 			]
 		: []),
 ];
 const has = (...ids: string[]) => usage.card.sections.some((s) => ids.includes(s.id));
 const toc = [
-	playground && { slug: "ejemplo", text: "Ejemplo" },
-	...usageToc(usage),
-	compositions.length > 0 && { slug: "composiciones", text: "Composiciones" },
-	{ slug: "props", text: "Props" },
-	types.length > 0 && { slug: "tipos", text: "Tipos" },
-	{ slug: "codigo", text: "Código" },
-	has("detalles", "accesibilidad", "amplia") && { slug: "detalles", text: "Detalles y accesibilidad" },
-	relatedCards.length > 0 && { slug: "relacionados", text: "Relacionados" },
+	playground && { slug: "ejemplo", text: t.exampleShort },
+	...usageToc(usage, t.sections),
+	compositions.length > 0 && { slug: "composiciones", text: t.sections.compositions },
+	{ slug: "props", text: t.sections.props },
+	types.length > 0 && { slug: "tipos", text: t.sections.types },
+	{ slug: "codigo", text: t.sections.code },
+	has("detalles", "accesibilidad", "amplia") && { slug: "detalles", text: t.sections.details },
+	relatedCards.length > 0 && { slug: "relacionados", text: t.sections.related },
 ].filter((t): t is { slug: string; text: string } => !!t);
 ---
 
 <Base title={label} description={description}>
 	<div class="flex flex-col gap-10">
-		<PageHeader title={label} breadcrumbs={crumbs} divider={false}>
+		<PageHeader title={label} breadcrumbs={crumbs} labels={{ breadcrumbs: shell.breadcrumbs }} divider={false}>
 			<InlineCode slot="description" text={description} />
 			{
 				stream && (
 					<div class="flex">
-						<Badge color="gray" size="sm" icon={Moon01}>Siempre en oscuro</Badge>
+						<Badge color="gray" size="sm" icon={Moon01}>{t.dark}</Badge>
 					</div>
 				)
 			}
 			{/* `CopyTooltip` in Base does the copying: pressing any element with `data-copy` copies its value */}
 			<div class="max-w-130" data-copy={importLine} data-import>
-				<Input size="sm" label="Importación" readOnly value={importLine} trailingButton={{ label: "Copiar", icon: Copy01 }} />
+				<Input size="sm" label={t.importLine} readOnly value={importLine} trailingButton={{ label: t.copy, icon: Copy01 }} />
 			</div>
 			<p class="m-0 max-w-paragraph text-sm text-tertiary">
-				<span class="font-semibold text-secondary">En Astro.</span>{" "}
-				{interactive ? <>Isla con <code class="font-mono">client:load</code>.</> : "Sin isla: se pinta en el servidor."}
+				<span class="font-semibold text-secondary">{t.inAstro}</span>{" "}
+				{interactive ? <>{t.island[0]}<code class="font-mono">client:load</code>{t.island[1]}</> : t.noIsland}
 			</p>
 		</PageHeader>
 		<div class="flex items-start gap-16">
@@ -154,9 +161,9 @@ const toc = [
 			{
 				playground && (
 					<section aria-labelledby="ejemplo" data-pagefind-ignore class="flex flex-col gap-5">
-						<SectionTitle id="ejemplo" title="Ejemplo interactivo" />
+						<SectionTitle id="ejemplo" title={t.sections.example} />
 						<div class="not-prose">
-							<Playground client:visible playground={playground} rows={props} />
+							<Playground client:visible playground={playground} rows={props} texts={playgroundTexts} lang={lang} />
 						</div>
 						{stream && <StreamNote name={name} />}
 						{name === "StreamScene" && <WideScene />}
@@ -169,17 +176,17 @@ const toc = [
 			{
 				compositions.length > 0 && (
 					<section aria-labelledby="composiciones" class="flex flex-col gap-5">
-						<SectionTitle id="composiciones" title="Composiciones" />
+						<SectionTitle id="composiciones" title={t.sections.compositions} />
 						{inlineCompositions ? (
 							<>
-								<p>Montadas con componentes de Regula, con su código para copiar. No se exportan del paquete.</p>
+								<p>{t.compositions.few}</p>
 								{compositions.map((c) => (
 									<div data-composition={c.name}>
 										<h3>{c.title}</h3>
 										<div
 											data-pagefind-ignore
 											role="region"
-											aria-label={`Composición ${c.title}`}
+											aria-label={fill(t.compositions.region, { title: c.title })}
 											tabindex="0"
 											class="not-prose my-4 overflow-x-auto rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] focus-visible:shadow-focus-ring focus-visible:outline-none"
 										>
@@ -189,7 +196,7 @@ const toc = [
 											</div>
 										</div>
 										<div class="not-prose my-4">
-											<CodeSnippet client:visible language="tsx" code={compositionCode(compositionSource, c.name)} />
+											<CodeSnippet client:visible language="tsx" code={compositionCode(compositionSource, c.name)} labels={t.snippet} />
 										</div>
 									</div>
 								))}
@@ -197,11 +204,15 @@ const toc = [
 						) : (
 							<>
 								<p>
-									Los {compositions.length} tipos del Figma de {label} ({compositions.slice(0, 3).map((c) => c.title.toLowerCase()).join(", ")}…), hechos con componentes de Regula y con su código para copiar.
+									{fill(t.compositions.many, {
+										n: compositions.length,
+										label,
+										some: compositions.slice(0, 3).map((c) => c.title.toLowerCase()).join(", "),
+									})}
 								</p>
 								<div class="not-prose my-4">
-									<Button hierarchy="secondary" iconTrailing={ArrowRight} href={`/components/${slugOf(name)}/compositions/`}>
-										Ver las {compositions.length} composiciones
+									<Button hierarchy="secondary" iconTrailing={ArrowRight} href={hrefIn(lang, `/components/${slugOf(name)}/compositions/`)}>
+										{fill(t.compositions.all, { n: compositions.length })}
 									</Button>
 								</div>
 							</>
@@ -211,7 +222,7 @@ const toc = [
 			}
 
 			<section aria-labelledby="props" class="flex flex-col gap-5">
-				<SectionTitle id="props" title="Props" />
+				<SectionTitle id="props" title={t.sections.props} />
 				<!-- From `lg`, the table in its box; below it, a collapsible list, one prop per row -->
 				<PropsTable rows={props} label={label} types={types.map((t) => t.name)} />
 				<NativeProps native={native} />
@@ -220,17 +231,18 @@ const toc = [
 			{
 				types.length > 0 && (
 					<section aria-labelledby="tipos" class="flex flex-col gap-8">
-						<SectionTitle id="tipos" title="Tipos" description="Lo que va dentro de las props. Se importan de @jotis-me/react." />
+						<SectionTitle id="tipos" title={t.sections.types} description={t.types.description} />
 						<TypeTables types={types} />
 					</section>
 				)
 			}
 
 			<section aria-labelledby="codigo" class="flex flex-col gap-5">
-				<SectionTitle id="codigo" title="Código" />
+				<SectionTitle id="codigo" title={t.sections.code} />
 				<div class="not-prose" data-code-tabs>
 					<CodeSnippet
 						client:visible
+						labels={t.snippet}
 						tabs={[
 							{ label: "Next.js", code: next },
 							{ label: "Astro", code: astro },
@@ -242,7 +254,7 @@ const toc = [
 						<div class="not-prose flex gap-3 rounded-xl bg-secondary p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)]">
 							<InfoCircle size={20} className="mt-px flex-none text-fg-quaternary" />
 							<p class="text-sm text-secondary">
-								<strong class="font-semibold text-primary">Isla en Astro.</strong> <InlineCode text={astroNote} />
+								<strong class="font-semibold text-primary">{t.islandNote}</strong> <InlineCode text={astroNote} />
 							</p>
 						</div>
 					)
@@ -252,7 +264,7 @@ const toc = [
 						<div class="not-prose flex gap-3 rounded-xl bg-secondary p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)]" data-obs-note>
 							<Play size={20} className="mt-px flex-none text-fg-quaternary" />
 							<p class="text-sm text-secondary">
-								<strong class="font-semibold text-primary">En OBS.</strong> Móntalo en una página de tu app (Astro o Next) y añádela como fuente de navegador con el fondo transparente.
+								<strong class="font-semibold text-primary">{t.stream.obs}</strong> {t.stream.obsNote}
 							</p>
 						</div>
 					)
@@ -264,8 +276,8 @@ const toc = [
 			{
 				relatedCards.length > 0 && (
 					<section aria-labelledby="relacionados" class="flex flex-col gap-5">
-						<SectionTitle id="relacionados" title="Relacionados" />
-						<nav aria-label="Relacionados" class="not-prose">
+						<SectionTitle id="relacionados" title={t.sections.related} />
+						<nav aria-label={t.sections.related} class="not-prose">
 							<ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 								{relatedCards.map((c) => (
 									<LinkCard as="li" href={c.href} title={c.title}>
@@ -280,6 +292,8 @@ const toc = [
 
 			<Pager
 				className="not-prose"
+				aria-label={shell.pager.label}
+				labels={{ previous: shell.pager.previous, next: shell.pager.next }}
 				previous={prev ? { href: href(prev), label: labelOf(prev) } : undefined}
 				next={following ? { href: href(following), label: labelOf(following) } : undefined}
 			/>

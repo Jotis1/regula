@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { starts as startsEn } from "../src/lib/i18n/en/starts";
+import { playground as texts } from "../src/lib/i18n/es/playground";
 import {
 	type ContentOption,
 	childrenOf,
@@ -17,7 +19,7 @@ import {
 	type State,
 } from "../src/lib/playground";
 import { resolveIcons } from "../src/lib/playground-icons";
-import { playgroundOf, STARTS } from "../src/lib/playground-of";
+import { playgroundOf, STARTS, startOf } from "../src/lib/playground-of";
 import type { PropRow } from "../src/lib/props";
 import { propsOf } from "../src/lib/props";
 
@@ -72,8 +74,41 @@ describe("playground", () => {
 		});
 	});
 
+	it("en inglés, el código y los atajos salen en inglés y las props son las mismas", () => {
+		const pg = playgroundOf("Button", rowsOf("Button"), { interactive: false, dark: false, lang: "en" });
+		if (!pg) throw new Error("Button debería tener playground");
+		expect(pg.controls).toEqual(button()?.controls);
+		expect(codeOf(pg, initialState(pg)).next).toContain("<Button>New expense</Button>");
+		expect(pg.start.shortcuts?.map((s) => s.label)).toEqual(["Confirm a deletion", "Saving", "Go back"]);
+		expect(startOf("Button")).toBe(STARTS.Button);
+	});
+
+	it("cada texto de un punto de partida tiene su inglés, y no sobra ninguno", () => {
+		const TEXT = /^(label|reason|name|children)$/;
+		for (const [name, texts] of Object.entries(startsEn)) {
+			const all = new Set<string>();
+			const written: string[] = [];
+			const look = (value: unknown, key = "") => {
+				if (typeof value === "string") {
+					all.add(value);
+					if (TEXT.test(key)) written.push(value);
+				} else if (value && typeof value === "object")
+					for (const [k, v] of Object.entries(value)) look(v, Array.isArray(value) ? key : k);
+			};
+			look(STARTS[name]);
+			expect(
+				Object.keys(texts).filter((text) => !all.has(text)),
+				`${name}: sobran`,
+			).toEqual([]);
+			expect(
+				written.filter((text) => !(text in texts) && !/^[a-z]+[A-Z]?\w*$/.test(text)),
+				name,
+			).toEqual([]);
+		}
+	});
+
 	it("excluye las props controladas y de estado", () => {
-		const props = controlsOf(rowsOf("Modal")).map((c) => c.prop);
+		const props = controlsOf(rowsOf("Modal"), texts).map((c) => c.prop);
 		expect(props).not.toContain("open");
 		expect(props).not.toContain("contained");
 		expect(props).toContain("layout");
@@ -162,7 +197,7 @@ describe("playground", () => {
 			{ name: "iconTrailing", type: "ReactNode", required: false, description: "" },
 			{ name: "onClick", type: "() => void", required: false, description: "" },
 		];
-		expect(controlsOf(rows, { max: { kind: "number", min: 1, step: 5 } })).toEqual([
+		expect(controlsOf(rows, texts, { max: { kind: "number", min: 1, step: 5 } })).toEqual([
 			{ kind: "number", prop: "value" },
 			{ kind: "number", prop: "max", min: 1, step: 5, default: 100 },
 			{ kind: "icon", prop: "iconTrailing" },
@@ -216,7 +251,7 @@ describe("playground", () => {
 	it("a choice without default starts empty, unless the component needs it", () => {
 		const row = { name: "fill", type: '"red" - "amber"', description: "" };
 		const start = (required: boolean) => {
-			const controls = controlsOf([{ ...row, required }]);
+			const controls = controlsOf([{ ...row, required }], texts);
 			return initialState({ start: {}, controls }).fill;
 		};
 		expect(start(false)).toBeUndefined();
@@ -225,8 +260,10 @@ describe("playground", () => {
 
 	it("a start value with decimals sets the step, so the field does not round it", () => {
 		const rows: PropRow[] = [{ name: "value", type: "number", required: true, description: "" }];
-		expect(controlsOf(rows, {}, { value: 4.5 })).toEqual([{ kind: "number", prop: "value", step: 0.1 }]);
-		expect(controlsOf(rows, {}, { value: 4 })).toEqual([{ kind: "number", prop: "value" }]);
+		expect(controlsOf(rows, texts, {}, { value: 4.5 })).toEqual([
+			{ kind: "number", prop: "value", step: 0.1 },
+		]);
+		expect(controlsOf(rows, texts, {}, { value: 4 })).toEqual([{ kind: "number", prop: "value" }]);
 	});
 
 	it("un ajuste hidden quita el control y uno de content lo crea aunque el tipo no dé selector", () => {
@@ -236,7 +273,7 @@ describe("playground", () => {
 		];
 		const options: ContentOption[] = [{ label: "Iniciales", value: "AD", code: '"AD"' }];
 		expect(
-			controlsOf(rows, { size: { kind: "hidden" }, avatar: { kind: "content", options } }).map(
+			controlsOf(rows, texts, { size: { kind: "hidden" }, avatar: { kind: "content", options } }).map(
 				(c) => c.kind,
 			),
 		).toEqual(["content"]);
@@ -284,7 +321,7 @@ describe("playground", () => {
 			{ name: "value", type: "number", required: false, description: "" },
 			{ name: "onChange", type: "(v: number) => void", required: false, description: "" },
 		];
-		expect(controlsOf(rows)).toEqual([]);
+		expect(controlsOf(rows, texts)).toEqual([]);
 	});
 
 	it("Button: solo icono desactiva los iconos de los lados y el texto, pide el label y vuelve con su valor al quitarlo", () => {
@@ -328,7 +365,7 @@ describe("playground", () => {
 		const pg: Playground = {
 			name: "Button",
 			start: {},
-			controls: controlsOf(rows, {
+			controls: controlsOf(rows, texts, {
 				disabled: { kind: "toggle" },
 				onAdd: {
 					kind: "content",
@@ -415,7 +452,7 @@ describe("playground", () => {
 				description: "",
 			},
 		];
-		const controls = controlsOf(rows);
+		const controls = controlsOf(rows, texts);
 		expect(controls).toMatchObject([
 			{ kind: "choice", prop: "digits", values: ["4", "6"], coerce: true, default: "6" },
 			{

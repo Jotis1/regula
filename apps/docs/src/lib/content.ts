@@ -1,7 +1,7 @@
 // The content of the site in a language. What is not in English yet comes in Spanish: those pages are not published
 // (they carry `noindex` and nothing links to them) until everything is (design D9 of site-in-english).
 import { type CollectionEntry, getCollection } from "astro:content";
-import type { Lang } from "../i18n";
+import type { Lang } from "./i18n";
 import { areaInEnglish } from "./standards-en";
 
 interface Translated {

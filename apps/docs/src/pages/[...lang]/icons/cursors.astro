@@ -1,32 +1,31 @@
 ---
 // Gallery of cursors (`@jotis-me/assets/cursors`). The island (`AssetGallery`) receives the names and the URLs of the
 // SVGs of the package, which the build copies as files: they load as lazy images, not as code of the island.
-import { PageHeader } from "@jotis-me/react";
 import { AssetGallery } from "../../../components/AssetGallery";
-import IconsNav from "../../../components/IconsNav.astro";
-import { inEveryLang } from "../../../i18n";
+import IconsHeader from "../../../components/IconsHeader.astro";
 import Base from "../../../layouts/Base.astro";
-import { CURSOR_CATEGORIES, encodeUrls, groupOptions } from "../../../lib/gallery";
+import { encodeUrls } from "../../../lib/gallery";
 import { galleryEntries, galleryUrls } from "../../../lib/gallery-entries";
+import { fill, inEveryLang, langOf } from "../../../lib/i18n";
+import { textsOf } from "../../../lib/i18n/texts";
 
 export const getStaticPaths = () => inEveryLang();
 
+const lang = langOf(Astro.url.pathname);
+const { sets, panel, galleries } = textsOf(lang).icons;
 const urls = galleryUrls("cursors");
-const entries = galleryEntries("cursors");
-const groups = groupOptions(entries, CURSOR_CATEGORIES);
+const total = galleryEntries("cursors").length;
 ---
 
-<Base
-	title="Cursores"
-	description={`Los ${entries.length} cursores de @jotis-me/assets/cursors, los clásicos y los de macOS 26.`}
->
+<Base title={sets.cursors.title} description={fill(sets.cursors.description, { n: total })}>
 	<div class="flex flex-col gap-10">
-		<PageHeader title="Cursores" divider={false}>
-			<Fragment slot="description">
-				Los cursores, los clásicos y los de macOS 26. Cada uno es un componente suelto de <code class="font-mono text-md">@jotis-me/assets/cursors</code> y un SVG que sirve de <code class="font-mono text-md">cursor</code> en CSS.
-			</Fragment>
-			<IconsNav current="cursors" />
-		</PageHeader>
-		<AssetGallery client:load kind="cursors" urls={encodeUrls(urls)} groups={groups} />
+		<IconsHeader set="cursors" />
+		<AssetGallery
+			client:load
+			kind="cursors"
+			urls={encodeUrls(urls)}
+			texts={{ ...panel, ...galleries.cursors }}
+			lang={lang}
+		/>
 	</div>
 </Base>

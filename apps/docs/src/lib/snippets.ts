@@ -1,8 +1,10 @@
 // Code snippets of each component page. They are written once (the usage JSX) and wrapped for Next.js (server page) and
 // for Astro (with `client:load` if the component is interactive).
+
 import { catalogComponents } from "./catalog";
 import { astroPage, crossesAstro, isLive } from "./client-code";
 import { takeOut } from "./constants";
+import type { Lang } from "./i18n";
 import type { PropRow } from "./props";
 import { constantTypes } from "./types";
 
@@ -847,6 +849,12 @@ const usage: Record<string, string> = {
 />`,
 };
 
+/** The ones that are already in English; the rest stay in Spanish. */
+const usageEn: Record<string, string> = {
+	Button: `<Button iconLeading={Plus}>New expense</Button>
+<Button hierarchy="secondary" href="/settings">Settings</Button>`,
+};
+
 // What a snippet needs besides its JSX, so that it works as it is pasted: the state it names and the components it paints
 const STATE: Record<string, string> = {
 	abierto: "const [abierto, setAbierto] = useState(true);",
@@ -899,8 +907,9 @@ export function snippetsOf(
 	name: string,
 	interactive: boolean,
 	rows: readonly PropRow[] = [],
+	lang: Lang = "es",
 ): { next: string; astro: string } {
-	const written = usage[name];
+	const written = (lang === "en" && usageEn[name]) || usage[name];
 	if (!written) throw new Error(`Falta el fragmento de uso de ${name} en src/lib/snippets.ts`);
 	// A comment in the JSX, not a text that is painted
 	const { jsx, constants } = takeOut(written.replace(/^\/\/ (.*)$/gm, "{/* $1 */}"), constantTypes(rows));

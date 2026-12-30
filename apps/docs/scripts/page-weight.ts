@@ -149,8 +149,10 @@ export interface Budget {
 	pages: Record<string, number>;
 }
 
-/** Limit of a page in bytes: the exact path, if not the first pattern that matches, if not the default one. */
-export function limitOf(budget: Budget, page: string): number {
+/** Limit of a page in bytes: the exact path, if not the first pattern that matches, if not the default one.
+ * The English page has the limit of the Spanish one. */
+export function limitOf(budget: Budget, address: string): number {
+	const page = address.replace(/^\/en\//, "/");
 	const exact = budget.pages[page];
 	if (exact !== undefined) return exact * 1024;
 	for (const [pattern, limit] of Object.entries(budget.pages)) {

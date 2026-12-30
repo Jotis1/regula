@@ -101,12 +101,7 @@ describe("páginas con su propia cabecera", () => {
 	const WITH_HEADER = [
 		"pages/[...lang]/changelog/[...major].astro",
 		"pages/[...lang]/components/index.astro",
-		"pages/[...lang]/icons/index.astro",
-		"pages/[...lang]/icons/logos.astro",
-		"pages/[...lang]/icons/flags.astro",
-		"pages/[...lang]/icons/payments.astro",
-		"pages/[...lang]/icons/files.astro",
-		"pages/[...lang]/icons/cursors.astro",
+		"components/IconsHeader.astro",
 		"layouts/ComponentPage.astro",
 		"layouts/ProseMdx.astro",
 		"layouts/StandardsPage.astro",
@@ -115,6 +110,13 @@ describe("páginas con su propia cabecera", () => {
 		it(`${file} usa PageHeader y no pinta su propio h1`, () => {
 			expect(page(file)).toMatch(/import \{[^}]*\bPageHeader\b[^}]*\} from "@jotis-me\/react"/);
 			expect(page(file)).not.toMatch(/<h1[\s>]/);
+		});
+
+	for (const name of ["index", "logos", "flags", "payments", "files", "cursors"])
+		it(`/icons/ ${name} usa la cabecera de los iconos y no pinta su propio h1`, () => {
+			const file = page(`pages/[...lang]/icons/${name}.astro`);
+			expect(file).toContain("<IconsHeader");
+			expect(file).not.toMatch(/<h1[\s>]/);
 		});
 
 	for (const file of ["pages/[...lang]/index.astro", "pages/404.astro"])

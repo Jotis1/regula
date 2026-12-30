@@ -3,6 +3,9 @@
 // Untitled UI are written by the endpoint `/icons/svg/`; the ones of assets are copied by Vite with `import.meta.glob`)
 // and the `AssetGallery` island receives the entries already grouped. The logos have their own gallery (`LogoGallery`).
 
+import { hrefIn, type Lang } from "./i18n";
+import type { IconsTexts } from "./i18n/es/icons";
+
 export type GalleryKind = "icons" | "flags" | "payments" | "files" | "cursors";
 
 export interface GalleryVariant {
@@ -19,7 +22,7 @@ export interface GalleryEntry {
 	 * file type…
 	 */
 	name: string;
-	/** Readable name that is searched too (the country in Spanish). */
+	/** Readable name that is searched too (the country, in the language of the page). */
 	title?: string;
 	/** Categories it belongs to (almost always one). */
 	groups: string[];
@@ -86,54 +89,9 @@ export const svgModule = (kind: GalleryKind, slug: string) => `@jotis-me/assets/
 /** The assets that are an SVG file of the package `@jotis-me/assets` (the others are components of Untitled UI). */
 export const hasSvgModule = (kind: GalleryKind) => kind === "payments" || kind === "cursors";
 
-const VARIANT_LABELS: Record<string, string> = {
-	icon: "Icono",
-	circle: "Círculo",
-	square: "Cuadrado",
-	rectangle: "Rectángulo",
-	sm: "sm",
-	md: "md",
-	default: "Default",
-	gray: "Gray",
-	solid: "Solid",
-	closed: "Cerrada",
-	open: "Abierta",
-};
+/** The variants whose name is not written like their key; they are values of a prop, so no language translates them. */
+const VARIANT_LABELS: Record<string, string> = { default: "Default", gray: "Gray", solid: "Solid" };
 export const variantLabel = (key: string) => VARIANT_LABELS[key] ?? key;
-
-/** Categories of the line icons: the ones of the Figma, in Spanish. */
-export const ICON_CATEGORIES: Record<string, string> = {
-	layout: "Maquetación",
-	charts: "Gráficas",
-	security: "Seguridad",
-	education: "Educación",
-	development: "Desarrollo",
-	arrows: "Flechas",
-	finance: "Finanzas y comercio",
-	general: "General",
-	alerts: "Alertas y avisos",
-	shapes: "Formas",
-	users: "Usuarios",
-	media: "Medios y dispositivos",
-	images: "Imágenes",
-	communication: "Comunicación",
-	editor: "Editor",
-	time: "Tiempo",
-	files: "Archivos",
-	maps: "Mapas y viajes",
-	weather: "Clima",
-};
-
-/** Categories of the file and folder icons. */
-export const FILE_CATEGORIES: Record<string, string> = {
-	generic: "Genéricos",
-	document: "Documentos",
-	image: "Imágenes",
-	media: "Audio y vídeo",
-	design: "Diseño",
-	development: "Desarrollo",
-	archive: "Comprimidos",
-};
 
 /**
  * Types that `FileIcon` accepts (the list of the package, which does not export it at runtime), with their category.
@@ -191,11 +149,6 @@ export const FILE_GROUP: Record<string, string> = {
 	zip: "archive",
 	empty: "generic",
 	folder: "generic",
-};
-
-export const CURSOR_CATEGORIES: Record<string, string> = {
-	classic: "Clásicos",
-	macos: "macOS 26",
 };
 
 /**
@@ -353,18 +306,23 @@ export function groupOptions(
 export type IconSet = GalleryKind | "logos";
 
 /** The six sets, in the order of their navigation, each at its URL. */
-export const ICON_SETS: { id: IconSet; label: string; href: string }[] = [
-	{ id: "icons", label: "De línea", href: "/icons/" },
-	{ id: "logos", label: "Logos", href: "/icons/logos/" },
-	{ id: "flags", label: "Banderas", href: "/icons/flags/" },
-	{ id: "payments", label: "Pagos", href: "/icons/payments/" },
-	{ id: "files", label: "Archivos", href: "/icons/files/" },
-	{ id: "cursors", label: "Cursores", href: "/icons/cursors/" },
+export const ICON_SETS: { id: IconSet; href: string }[] = [
+	{ id: "icons", href: "/icons/" },
+	{ id: "logos", href: "/icons/logos/" },
+	{ id: "flags", href: "/icons/flags/" },
+	{ id: "payments", href: "/icons/payments/" },
+	{ id: "files", href: "/icons/files/" },
+	{ id: "cursors", href: "/icons/cursors/" },
 ];
 
-/** The items of the navigation of sets (`Tabs` with `href`), each with its count. */
-export const setTabs = (counts: Record<IconSet, number>) =>
-	ICON_SETS.map((s) => ({ ...s, count: counts[s.id] }));
+/** The items of the navigation of sets (`Tabs` with `href`), each with its name and its count. */
+export const setTabs = (counts: Record<IconSet, number>, sets: IconsTexts["sets"], lang: Lang) =>
+	ICON_SETS.map(({ id, href }) => ({
+		id,
+		label: sets[id].tab,
+		href: hrefIn(lang, href),
+		count: counts[id],
+	}));
 
 /**
  * How many logos the gallery shows among the SVGs of `@jotis-me/assets/logos`: the ones of apps, integrations and
@@ -378,10 +336,3 @@ export const countLogos = (paths: string[]) =>
 			return m ? [`${m[1]}/${m[2]}`] : [];
 		}),
 	).size;
-
-/** The readable name of the categories of each gallery (without count), for the label of the panel. */
-export const CATEGORY_LABELS: Partial<Record<GalleryKind, Record<string, string>>> = {
-	icons: ICON_CATEGORIES,
-	files: FILE_CATEGORIES,
-	cursors: CURSOR_CATEGORIES,
-};

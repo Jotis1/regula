@@ -5,16 +5,17 @@
 // are its two islands. Below lg goes SiteHeaderMobile, an island that only hydrates there. The icon goes in the Claro
 // variant in the light theme, as the guide asks inside a light interface, and in the main one in the dark theme (design
 // §9).
-import { AppIcon, HeaderNav, SkipLink } from "@jotis-me/react";
+import { AppIcon, en, es, HeaderNav, SkipLink } from "@jotis-me/react";
 import { SiteSearch } from "../features/search/SiteSearch";
-import { hrefIn, langOf, pathOf } from "../i18n";
-import { textsOf } from "../i18n/texts";
 import { SECTIONS, sectionOf } from "../lib/catalog";
+import { hrefIn, langOf, pathOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 import { SiteHeaderMobile } from "./SiteHeaderMobile";
 import { ThemeMenu } from "./ThemeMenu";
 
 const lang = langOf(Astro.url.pathname);
 const { nav, shell } = textsOf(lang);
+const { openMenu } = lang === "en" ? en : es;
 const current = sectionOf(pathOf(Astro.url.pathname));
 const items = SECTIONS.map((s) => ({
 	label: nav.sections[s.id],
@@ -24,7 +25,7 @@ const items = SECTIONS.map((s) => ({
 ---
 <SkipLink>{shell.skip}</SkipLink>
 {/* @ts-expect-error: the Astro slots reach HeaderNav as props (brand and actions), which the typing of the template does not see */}
-<HeaderNav variant="underline" fullWidth items={items} labels={{ nav: shell.sections }} className="max-lg:hidden">
+<HeaderNav variant="underline" fullWidth items={items} labels={{ nav: shell.sections, openMenu }} className="max-lg:hidden">
 	<a
 		slot="brand"
 		href={hrefIn(lang, "/")}

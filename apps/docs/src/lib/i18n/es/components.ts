@@ -1,7 +1,8 @@
 // `/components/`: what goes around the cards. The names of the groups are in `nav`.
 export const components = {
 	title: "Componentes",
-	description: "Los {total} componentes de @jotis-me/react, agrupados por lo que resuelven, con su descripción.",
+	description:
+		"Los {total} componentes de @jotis-me/react, agrupados por lo que resuelven, con su descripción.",
 	lead: "Los {total} componentes de `@jotis-me/react`, agrupados por lo que resuelven: {app} de aplicación y {stream} de Stream, que van siempre en oscuro.",
 	search: { label: "Buscar por nombre o por lo que hace", placeholder: "Prueba con «fecha» o «aviso»" },
 	count: { some: "{n} de {total} componentes", none: "Sin resultados" },

@@ -73,7 +73,7 @@ rules:
         title: No middle dot or dashes, just the plain hyphen
         statement: >-
             No text in the repo (the guide, comments, JSDoc, interface texts, tests, changesets) and no commit message uses
-            the middle dot ("·") or dashes ("—" and "–"). The plain hyphen takes their place: with spaces when it separates
+            the middle dot, the em dash or the en dash. The plain hyphen takes their place: with spaces when it separates
             (`Donación - 5,00 €`) and without spaces in ranges (`0-100`, `10:00-11:30`).
         rationale: >-
             They are characters that are not on the keyboard: each person or agent types them their own way, or mixes them

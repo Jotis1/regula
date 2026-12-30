@@ -1,7 +1,8 @@
 import type { ChangelogTexts } from "../es/changelog";
 
 export const changelog: ChangelogTexts = {
-	description: "What has changed in each version of @jotis-me/react, @jotis-me/tokens and @jotis-me/assets.",
+	description:
+		"What has changed in each version of @jotis-me/react, @jotis-me/tokens and @jotis-me/assets.",
 	lead: "What has changed in each version. The three packages (`@jotis-me/react`, `tokens` and `assets`) share a version number. The changes up to version 0.30.0 are written in Spanish.",
 	kinds: { major: "Breaking changes", minor: "New", patch: "Fixes" },
 	version: "Version {v}",

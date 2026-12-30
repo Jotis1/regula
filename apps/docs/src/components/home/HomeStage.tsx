@@ -18,11 +18,16 @@ import {
 	Settings01,
 } from "@untitledui/icons";
 import { type ReactNode, useCallback, useRef, useState } from "react";
+import type { Lang } from "../../lib/i18n";
+import type { HomeTexts } from "../../lib/i18n/es/home";
+import { InLang } from "../InLang";
 import { type DemoState, FOLLOWERS, nextBar, nextTab, type ResultId, STEPS, type StepId, TABS } from "./demo";
 import { CARD, TILES } from "./tiles";
 import { useDemo } from "./use-demo";
 
 const noop = () => {};
+
+type StageTexts = HomeTexts["stage"];
 
 type TileId = StepId | ResultId | "icons";
 
@@ -45,11 +50,11 @@ const BELOW: readonly { width: string; tiles: readonly TileId[] }[] = [
 
 const ICONS = [HomeLine, Calendar, Bell01, Heart, Settings01];
 
-const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
-	input: (s) => (
+const OWN: Partial<Record<TileId, (s: DemoState, t: StageTexts) => ReactNode>> = {
+	input: (s, t) => (
 		<Input
 			size="sm"
-			aria-label="Buscar"
+			aria-label={t.search}
 			iconLeading={SearchLg}
 			iconTrailing={<Kbd variant="field">Ctrl K</Kbd>}
 			value={s.typed}
@@ -57,29 +62,44 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 			readOnly
 		/>
 	),
-	tabs: (s) => <Tabs aria-label="Vista" size="sm" items={TABS} value={s.tab} onChange={noop} />,
-	button: (s) => (
+	tabs: (s, t) => (
+		<Tabs
+			aria-label={t.view}
+			size="sm"
+			items={TABS.map((id) => ({ id, label: t.tabs[id] }))}
+			value={s.tab}
+			onChange={noop}
+		/>
+	),
+	button: (s, t) => (
 		<div className="flex gap-3">
-			<Button hierarchy="secondary">Cancelar</Button>
+			<Button hierarchy="secondary">{t.cancel}</Button>
 			<span data-hit>
 				{/* The spinner takes the place of the icon, so the button keeps its width */}
 				<Button iconLeading={Save01} loading={s.saving}>
-					Guardar
+					{t.save}
 				</Button>
 			</span>
 		</div>
 	),
-	badge: (s) => (
+	badge: (s, t) => (
 		<div className="flex items-center justify-between gap-3">
-			<span className="text-sm font-medium text-secondary">Alquiler</span>
+			<span className="text-sm font-medium text-secondary">{t.rent}</span>
 			<Badge color={s.paid ? "success" : "warning"} dot>
-				{s.paid ? "Pagado" : "Pendiente"}
+				{s.paid ? t.paid : t.pending}
 			</Badge>
 		</div>
 	),
 	// A new key mounts the alert again, which is what plays its entrance (CMP-012)
 	// The stream piece brings its own dark box (CMP-010): no card around it.
-	alert: (s) => <StreamAlert key={s.follower} type="follow" user={FOLLOWERS[s.follower] ?? "Ada"} />,
+	alert: (s, t) => (
+		<StreamAlert
+			key={s.follower}
+			type="follow"
+			user={FOLLOWERS[s.follower] ?? "Ada"}
+			labels={{ follow: { name: t.follower } }}
+		/>
+	),
 	icons: () => (
 		<div className="flex items-center justify-between">
 			{ICONS.map((Icon, i) => (
@@ -90,14 +110,14 @@ const OWN: Partial<Record<TileId, (s: DemoState) => ReactNode>> = {
 	),
 };
 
-const paint = (id: TileId, s: DemoState) => OWN[id]?.(s) ?? TILES[id as StepId]?.(s);
+const paint = (id: TileId, s: DemoState, t: StageTexts) => OWN[id]?.(s, t) ?? TILES[id as StepId]?.(s, t);
 
 /** What the pointer aims at inside a card: the control that is about to change. */
 function target(tile: HTMLElement, step: StepId, state: DemoState): Element {
 	const all = (selector: string) => [...tile.querySelectorAll(selector)];
 	switch (step) {
 		case "tabs":
-			return all('[role="tab"]')[TABS.findIndex((t) => t.id === nextTab(state.tab))] ?? tile;
+			return all('[role="tab"]')[TABS.indexOf(nextTab(state.tab))] ?? tile;
 		case "chart":
 			return all(`[data-bar="${nextBar(state.bar)}"]`)[0] ?? tile;
 		// The switch drawn next to its hidden input
@@ -115,7 +135,19 @@ function target(tile: HTMLElement, step: StepId, state: DemoState): Element {
 	}
 }
 
-export function HomeStage() {
+interface HomeStageProps {
+	texts: StageTexts;
+	lang: Lang;
+}
+
+/** `InLang` goes outside: it can wait for its texts, and the effects of the stage need the stage in the page. */
+export const HomeStage = ({ texts, lang }: HomeStageProps) => (
+	<InLang lang={lang}>
+		<Stage texts={texts} />
+	</InLang>
+);
+
+function Stage({ texts }: { texts: StageTexts }) {
 	const root = useRef<HTMLDivElement>(null);
 	const [pointer, setPointer] = useState({ x: 0, y: 0, dragging: false });
 	const place = useCallback((step: StepId, state: DemoState, dragging: boolean) => {
@@ -134,7 +166,7 @@ export function HomeStage() {
 		});
 	}, []);
 	const [paused, setPaused] = useState(false);
-	const { state, active } = useDemo(STEPS, root, paused, place);
+	const { state, active } = useDemo(STEPS, texts.words, root, paused, place);
 	// The cards rest at half the smallest blur of the scale: the whole of it hides what each component is.
 	// The hover lives on this box and `inert` on its child: an inert element is skipped by the mouse too.
 	const card = (id: TileId, className: string) => (
@@ -144,7 +176,7 @@ export function HomeStage() {
 			data-active={active && (active === id || state.result === id) ? "" : undefined}
 			className={`${id === "alert" ? "" : CARD} ${className} opacity-50 blur-[calc(var(--blur-sm)/2)] transition-[filter,opacity] duration-150 hover:opacity-100 hover:blur-none data-active:opacity-100 data-active:blur-none motion-reduce:transition-none`}
 		>
-			<div inert>{paint(id, state)}</div>
+			<div inert>{paint(id, state, texts)}</div>
 		</div>
 	);
 
@@ -176,7 +208,7 @@ export function HomeStage() {
 			<div className="absolute right-6 bottom-66 z-10 motion-reduce:hidden">
 				<ButtonUtility
 					icon={paused ? PlayCircle : PauseCircle}
-					label={paused ? "Seguir la muestra" : "Pausar la muestra"}
+					label={paused ? texts.resume : texts.pause}
 					onClick={() => setPaused(!paused)}
 				/>
 			</div>

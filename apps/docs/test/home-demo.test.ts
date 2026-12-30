@@ -9,7 +9,7 @@ import {
 	saved,
 	TABS,
 	WEEK,
-	WORDS,
+	wordOf,
 } from "../src/components/home/demo";
 
 describe("demo de la portada", () => {
@@ -19,8 +19,9 @@ describe("demo de la portada", () => {
 	it("each step changes its own component; only turning the notifications on brings something else", () => {
 		for (const step of STEPS) {
 			const expected = step === "toggle" ? ["toggle", "follower", "result"] : [expect.any(String)];
-			expect(changed(INITIAL, act(INITIAL, step)), step).toEqual(expect.arrayContaining(expected));
-			expect(changed(INITIAL, act(INITIAL, step)), step).toHaveLength(expected.length);
+			const after = act(INITIAL, step, "fecha");
+			expect(changed(INITIAL, after), step).toEqual(expect.arrayContaining(expected));
+			expect(changed(INITIAL, after), step).toHaveLength(expected.length);
 		}
 		const on = { ...act(INITIAL, "toggle"), result: null };
 		expect(changed(on, act(on, "toggle"))).toEqual(["toggle"]);
@@ -37,9 +38,13 @@ describe("demo de la portada", () => {
 	});
 
 	it("las pestañas dan la vuelta, el slider va y vuelve y la palabra cambia en cada vuelta", () => {
-		expect(TABS.map(() => "").reduce((tab) => nextTab(tab), "resumen")).toBe("resumen");
+		expect(TABS.reduce((tab) => nextTab(tab), INITIAL.tab)).toBe("resumen");
 		expect(act(act(INITIAL, "slider"), "slider").slider).toBe(INITIAL.slider);
-		expect([0, 1, 2, 3].map((round) => act(INITIAL, "input", round).typed)).toEqual([...WORDS, WORDS[0]]);
+		expect([0, 1, 2].map((round) => wordOf(["fecha", "aviso"], round))).toEqual([
+			"fecha",
+			"aviso",
+			"fecha",
+		]);
 	});
 
 	it("the number starts again at its maximum, and the chart goes through every bar", () => {

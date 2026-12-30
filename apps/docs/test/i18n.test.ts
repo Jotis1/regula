@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fill, hrefIn, inEveryLang, langOf, pathOf } from "../src/i18n";
-import { textsOf } from "../src/i18n/texts";
+import { fill, hrefIn, inEveryLang, langOf, pathOf } from "../src/lib/i18n";
+import { textsOf } from "../src/lib/i18n/texts";
 import { menuItems, nav } from "../src/nav";
 import { sidebarTree } from "../src/side-nav";
 

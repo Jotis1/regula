@@ -6,7 +6,8 @@ export const icons = {
 		icons: {
 			tab: "De línea",
 			title: "Iconos",
-			description: "Los {n} iconos de línea de Untitled UI que usa la suite: 24×24, trazo de 2px redondeado.",
+			description:
+				"Los {n} iconos de línea de Untitled UI que usa la suite: 24×24, trazo de 2px redondeado.",
 			/** Around the link to Untitled UI. */
 			lead: [
 				"Los iconos de línea de ",

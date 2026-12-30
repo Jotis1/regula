@@ -1,33 +1,33 @@
 ---
 // Gallery of flags of `@untitledui/country-flags`. The island (`AssetGallery`) receives the codes, the name of each
-// country in Spanish and the URLs of the SVGs that the endpoint `/icons/svg/` writes: they load as lazy images, not as
-// code.
-import { PageHeader } from "@jotis-me/react";
+// country in the language of the page and the URLs of the SVGs that the endpoint `/icons/svg/` writes: they load as
+// lazy images, not as code.
 import { AssetGallery } from "../../../components/AssetGallery";
-import IconsNav from "../../../components/IconsNav.astro";
-import { inEveryLang } from "../../../i18n";
+import IconsHeader from "../../../components/IconsHeader.astro";
 import Base from "../../../layouts/Base.astro";
 import { encodeTitles, encodeUrls } from "../../../lib/gallery";
 import { flagTitles, galleryUrls } from "../../../lib/gallery-entries";
+import { fill, inEveryLang, langOf } from "../../../lib/i18n";
+import { textsOf } from "../../../lib/i18n/texts";
 import { FLAGS } from "../../../lib/untitled";
 
 export const getStaticPaths = () => inEveryLang();
 
+const lang = langOf(Astro.url.pathname);
+const { sets, panel, galleries } = textsOf(lang).icons;
 const urls = galleryUrls("flags");
-const titles = flagTitles();
 ---
 
-<Base
-	title="Banderas"
-	description={`Las ${FLAGS.length} banderas de países de @untitledui/country-flags, en círculo.`}
->
+<Base title={sets.flags.title} description={fill(sets.flags.description, { n: FLAGS.length })}>
 	<div class="flex flex-col gap-10">
-		<PageHeader title="Banderas" divider={false}>
-			<Fragment slot="description">
-				Las banderas de países, en círculo (24 × 24). Cada una es un componente suelto de <code class="font-mono text-md">@untitledui/country-flags</code>, con el código ISO de su país (<code class="font-mono text-md">FlagEs</code>): tu app solo carga las que importa.
-			</Fragment>
-			<IconsNav current="flags" />
-		</PageHeader>
-		<AssetGallery client:load kind="flags" urls={encodeUrls(urls)} titles={encodeTitles(titles)} />
+		<IconsHeader set="flags" />
+		<AssetGallery
+			client:load
+			kind="flags"
+			urls={encodeUrls(urls)}
+			titles={encodeTitles(flagTitles(lang))}
+			texts={{ ...panel, ...galleries.flags }}
+			lang={lang}
+		/>
 	</div>
 </Base>

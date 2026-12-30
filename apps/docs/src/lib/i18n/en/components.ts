@@ -2,11 +2,15 @@ import type { ComponentsTexts } from "../es/components";
 
 export const components: ComponentsTexts = {
 	title: "Components",
-	description: "The {total} components of @jotis-me/react, grouped by what they solve, with their description.",
+	description:
+		"The {total} components of @jotis-me/react, grouped by what they solve, with their description.",
 	lead: "The {total} components of `@jotis-me/react`, grouped by what they solve: {app} for apps and {stream} for Stream, which are always dark.",
 	search: { label: "Search by name or by what it does", placeholder: 'Try "date" or "notice"' },
 	count: { some: "{n} of {total} components", none: "No results" },
-	map: { title: "What you need to do", description: "{n} groups. Choose by the task and jump to the group." },
+	map: {
+		title: "What you need to do",
+		description: "{n} groups. Choose by the task and jump to the group.",
+	},
 	unit: "components",
 	empty: {
 		title: ['Nothing for "', '"'],

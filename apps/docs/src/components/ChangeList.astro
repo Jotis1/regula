@@ -1,20 +1,22 @@
 ---
+import { type ChangeItem, changeHtml } from "../lib/changelog";
 // List of a changelog entry, with its sublists at any depth. The text goes through `changeHtml`: `código` and **bold**
 // as in the rest of the site, and everything else escaped.
-import { type ChangeItem, changeHtml } from "../lib/changelog";
+import { langOf } from "../lib/i18n";
 
 interface Props {
 	items: ChangeItem[];
 	nested?: boolean;
 }
 const { items, nested = false } = Astro.props;
+const lang = langOf(Astro.url.pathname);
 ---
 
 <ul class:list={["flex list-disc flex-col gap-1.5 pl-5 marker:text-quaternary", nested && "mt-1.5"]}>
 	{
 		items.map((item) => (
 			<li>
-				<span set:html={changeHtml(item.text)} />
+				<span set:html={changeHtml(item.text, lang)} />
 				{item.items?.length ? <Astro.self items={item.items} nested /> : null}
 			</li>
 		))

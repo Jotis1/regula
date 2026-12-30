@@ -17,9 +17,9 @@ import SideNav from "../components/SideNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import ThemeScript from "../components/ThemeScript.astro";
-import { langOf, pathOf } from "../i18n";
-import { textsOf } from "../i18n/texts";
 import { sectionOf } from "../lib/catalog";
+import { langOf, pathOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 
 interface Props {
 	title: string;
@@ -133,6 +133,6 @@ const ogImageUrl = new URL(ogImage, origin).href;
 			)
 		}
 		{!bare && <SiteFooter />}
-		{!bare && <CopyTooltip client:idle copyAttribute="data-copy" />}
+		{!bare && <CopyTooltip client:idle copyAttribute="data-copy" lang={lang} texts={textsOf(lang).copy} />}
 	</body>
 </html>

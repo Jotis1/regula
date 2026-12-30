@@ -3,8 +3,6 @@
 // names here are the Spanish ones; `named` puts those of another language.
 import type { HeaderNavItem, IconProp } from "@jotis-me/react";
 import { BookOpen01, Cube01, Flag01, Image01 } from "@untitledui/icons";
-import { type NavHref, type NavTexts, nav as TEXTS } from "./i18n/es/nav";
-import { hrefIn, type Lang } from "./i18n/index";
 import {
 	COMPONENT_GROUPS,
 	COMPONENT_KEYWORDS,
@@ -15,6 +13,8 @@ import {
 	sectionOf,
 	slugOf,
 } from "./lib/catalog";
+import { type NavHref, type NavTexts, nav as TEXTS } from "./lib/i18n/es/nav";
+import { hrefIn, type Lang } from "./lib/i18n/index";
 
 export interface NavItem {
 	label: string;

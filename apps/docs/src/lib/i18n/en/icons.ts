@@ -6,7 +6,8 @@ export const icons: IconsTexts = {
 		icons: {
 			tab: "Line",
 			title: "Icons",
-			description: "The {n} Untitled UI line icons that the suite uses: 24×24, with a rounded 2px stroke.",
+			description:
+				"The {n} Untitled UI line icons that the suite uses: 24×24, with a rounded 2px stroke.",
 			lead: [
 				"The line icons of ",
 				": 24 × 24, with a 2 px stroke, round ends and no fill. They take the colour of the text. Choose one and copy its code.",
@@ -44,7 +45,8 @@ export const icons: IconsTexts = {
 		cursors: {
 			tab: "Cursors",
 			title: "Cursors",
-			description: "The {n} cursors of @jotis-me/assets/cursors, the classic ones and those of macOS 26.",
+			description:
+				"The {n} cursors of @jotis-me/assets/cursors, the classic ones and those of macOS 26.",
 			lead: "The cursors, the classic ones and those of macOS 26. Each one is a separate component of `@jotis-me/assets/cursors` and an SVG that works as a `cursor` in CSS.",
 		},
 	},

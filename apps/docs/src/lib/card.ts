@@ -20,21 +20,12 @@ export interface CardParagraph {
 
 export interface CardSection {
 	id: CardSectionId;
-	title: string;
 	paragraphs: CardParagraph[];
 }
 
 export interface SplitCard {
 	sections: CardSection[];
 }
-
-export const SECTION_TITLES: Record<CardSectionId, string> = {
-	uso: "Úsalo así",
-	evita: "Evita",
-	accesibilidad: "Accesibilidad",
-	amplia: "Amplía o difiere de la guía",
-	detalles: "Detalles",
-};
 
 /** The section of a label. The order matters: «Panel (ampliación sobre la guía)» is an extension, not a detail. */
 export function sectionOf(label: string): CardSectionId {
@@ -52,26 +43,38 @@ export function sectionOf(label: string): CardSectionId {
 
 const LABEL = /^\*\*(.+?)\.\*\*\s+([\s\S]*)$/;
 
-/** Splits the body of a card (Markdown, one paragraph per label) into its sections, in the order of the design. */
-export function splitCard(body: string): SplitCard {
-	const groups = new Map<CardSectionId, CardParagraph[]>();
-	for (const raw of body
+const paragraphsOf = (body: string): CardParagraph[] =>
+	body
 		.split(/\n\s*\n/)
 		.map((p) => p.trim())
-		.filter(Boolean)) {
-		const m = raw.match(LABEL);
-		// A paragraph without a label would be a detail without a title; today there is none, but it is not lost
-		const paragraph = m
-			? { label: m[1] as string, text: m[2] as string, raw }
-			: { label: "", text: raw, raw };
-		const section = sectionOf(paragraph.label);
+		.filter(Boolean)
+		.map((raw) => {
+			const m = raw.match(LABEL);
+			// A paragraph without a label would be a detail without a title; today there is none, but it is not lost
+			return m ? { label: m[1] as string, text: m[2] as string, raw } : { label: "", text: raw, raw };
+		});
+
+/**
+ * Splits the body of a card (Markdown, one paragraph per label) into its sections, in the order of the design. With the
+ * card in Spanish, `body` is its translation: each paragraph goes to the section of the Spanish one in its place.
+ */
+export function splitCard(body: string, spanishBody = body): SplitCard {
+	const paragraphs = paragraphsOf(body);
+	const spanish = paragraphsOf(spanishBody);
+	if (paragraphs.length !== spanish.length)
+		throw new Error(
+			`The translated card has ${paragraphs.length} paragraphs and the Spanish one has ${spanish.length}: they need the same ones, in the same order.`,
+		);
+	const groups = new Map<CardSectionId, CardParagraph[]>();
+	for (const [i, paragraph] of paragraphs.entries()) {
+		const section = sectionOf((spanish[i] as CardParagraph).label);
 		groups.set(section, [...(groups.get(section) ?? []), paragraph]);
 	}
 	const order: CardSectionId[] = ["uso", "evita", "accesibilidad", "amplia", "detalles"];
 	return {
 		sections: order
 			.filter((id) => groups.has(id))
-			.map((id) => ({ id, title: SECTION_TITLES[id], paragraphs: groups.get(id) as CardParagraph[] })),
+			.map((id) => ({ id, paragraphs: groups.get(id) as CardParagraph[] })),
 	};
 }
 
@@ -105,9 +108,16 @@ const squash = (s: string) => s.replace(/\s{2,}/g, " ").trim();
  * Joins the guide card (the text) with the pairs of the starting point (the specimens). The caption of each example
  * card is a sentence of the guide card, letter by letter: a pair whose two sentences are not in it is not painted, and
  * without pairs the guide card stays as it was. The sentences that become a caption leave their paragraph, so as not to
- * be read twice; a paragraph that is left empty is not painted.
+ * be read twice; a paragraph that is left empty is not painted. `captions` gives, by its Spanish caption, the sentence of
+ * a translated card.
  */
-export function usageOf(card: SplitCard, examples: ExamplePair[] = []): Usage {
+export function usageOf(
+	card: SplitCard,
+	pairsOfStart: ExamplePair[] = [],
+	captions: Record<string, string> = {},
+): Usage {
+	const said = (side: ExampleSide) => ({ ...side, caption: captions[side.caption] ?? side.caption });
+	const examples = pairsOfStart.map((e) => ({ ...e, do: said(e.do), dont: said(e.dont) }));
 	const texts = card.sections.flatMap((s) => s.paragraphs.map((p) => p.text));
 	const found = (side: ExampleSide) => texts.some((t) => t.includes(side.caption));
 	const valid = examples.filter((e) => found(e.do) && found(e.dont));
@@ -115,9 +125,9 @@ export function usageOf(card: SplitCard, examples: ExamplePair[] = []): Usage {
 	for (const e of valid) pairs[e.section ?? "uso"].push({ do: e.do, dont: e.dont });
 	if (valid.length === 0) return { pairs, card, paired: false };
 
-	const captions = valid.flatMap((e) => [e.do.caption, e.dont.caption]);
+	const written = valid.flatMap((e) => [e.do.caption, e.dont.caption]);
 	const trim = (p: CardParagraph): CardParagraph | undefined => {
-		const text = squash(captions.reduce((t, c) => t.replace(c, ""), p.text));
+		const text = squash(written.reduce((t, c) => t.replace(c, ""), p.text));
 		if (text === p.text) return p;
 		if (!text) return undefined;
 		return { label: p.label, text, raw: p.label ? `**${p.label}.** ${text}` : text, trimmed: true };
@@ -129,12 +139,15 @@ export function usageOf(card: SplitCard, examples: ExamplePair[] = []): Usage {
 }
 
 /** The usage sections that the page paints, for «En esta página»: with pairs, «Evita» is a separate section. */
-export function usageToc(usage: Usage): { slug: string; text: string }[] {
+export function usageToc(
+	usage: Usage,
+	titles: { usage: string; avoid: string },
+): { slug: string; text: string }[] {
 	const has = (id: "uso" | "evita") =>
 		usage.pairs[id].length > 0 || usage.card.sections.some((s) => s.id === id);
-	if (!usage.paired) return has("uso") || has("evita") ? [{ slug: "uso", text: "Cuándo usarlo" }] : [];
+	if (!usage.paired) return has("uso") || has("evita") ? [{ slug: "uso", text: titles.usage }] : [];
 	return [
-		...(has("uso") ? [{ slug: "uso", text: "Cuándo usarlo" }] : []),
-		...(has("evita") ? [{ slug: "evita", text: "Evita" }] : []),
+		...(has("uso") ? [{ slug: "uso", text: titles.usage }] : []),
+		...(has("evita") ? [{ slug: "evita", text: titles.avoid }] : []),
 	];
 }

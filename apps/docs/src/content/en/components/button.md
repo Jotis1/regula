@@ -1,6 +1,11 @@
 ---
 description: "Button for the action of the screen: rounded rectangle (`radius-lg`), Geist semibold, five hierarchies and five sizes."
 astroNote: "Without a directive it renders without JavaScript: with `href` it navigates. If you need `onClick`, put it in a `.tsx` island with `client:load`."
+captions:
+  "Una sola `primary` por vista o por modal: es la acción que esperas que el usuario haga.": "Only one `primary` per view or modal: it is the action you expect the user to take."
+  "No apiles dos primarios.": "Don't stack two primary buttons."
+  "Si borrar es una opción más, usa `secondary` normal.": "If deleting is just one more option, use a plain `secondary`."
+  "No todo lo negativo es un botón rojo.": "Not every negative action needs a red button."
 ---
 
 **When.** Only one `primary` per view or modal: it is the action you expect the user to take. Use `secondary` for the rest, `tertiary` for minor actions (cancel in a toolbar, "see more"), and `link-color` / `link-gray` inside text or alerts. The standard is [CMP-001](/standards/components/#cmp-001).

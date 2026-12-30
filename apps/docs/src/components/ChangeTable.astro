@@ -1,6 +1,8 @@
 ---
-// Table of a changelog entry (the migration one of 0.8.0, for example).
 import { changeHtml } from "../lib/changelog";
+// Table of a changelog entry (the migration one of 0.8.0, for example).
+import { langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 import { HtmlTable } from "./DocTables";
 
 interface Props {
@@ -8,6 +10,8 @@ interface Props {
 	rows: string[][];
 }
 const { head, rows } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const html = (text: string) => changeHtml(text, lang);
 ---
 
-<HtmlTable head={head.map(changeHtml)} rows={rows.map((row) => row.map(changeHtml))} />
+<HtmlTable name={textsOf(lang).component.table} head={head.map(html)} rows={rows.map((row) => row.map(html))} />

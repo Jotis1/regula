@@ -8,6 +8,7 @@ import * as flags from "@untitledui/country-flags";
 import * as lineIcons from "@untitledui/icons";
 import { type ComponentType, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import type { Lang } from "./i18n";
 
 type Drawable = ComponentType<Record<string, unknown>>;
 
@@ -16,9 +17,12 @@ export const ICON_NAMES: string[] = Object.keys(lineIcons)
 	.filter((k) => /^[A-Z]/.test(k))
 	.sort();
 
-/** The codes of the flags (`es`) with the name of the country in Spanish. */
-export const FLAGS: { code: string; title: string }[] = (() => {
-	const names = new Intl.DisplayNames(["es"], { type: "region" });
+/** The only flag that is not a country: `Intl` does not name it. */
+const WORLD: Record<Lang, string> = { es: "Mundo", en: "World" };
+
+/** The codes of the flags (`es`) with the name of the country in a language. */
+export const flagsIn = (lang: Lang): { code: string; title: string }[] => {
+	const names = new Intl.DisplayNames([lang], { type: "region" });
 	return Object.keys(flags)
 		.filter((k) => /^Flag[A-Z]/.test(k))
 		.map((k) => {
@@ -29,11 +33,12 @@ export const FLAGS: { code: string; title: string }[] = (() => {
 			} catch {
 				// `earth`, `bq1`, `gb2`…: without a region name, the code stays
 			}
-			if (code === "earth") title = "Mundo";
+			if (code === "earth") title = WORLD[lang];
 			return { code, title: title === code ? code : title };
 		})
-		.sort((a, b) => a.title.localeCompare(b.title, "es"));
-})();
+		.sort((a, b) => a.title.localeCompare(b.title, lang));
+};
+export const FLAGS = flagsIn("es");
 
 export { FILE_GROUP as FILE_TYPES } from "./gallery";
 

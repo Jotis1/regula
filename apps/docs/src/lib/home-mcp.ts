@@ -46,7 +46,8 @@ export function previousWithNews(versions: RegulaData["changes"]["versions"]): s
 	return from;
 }
 
-export async function homeAnswers(site: URL): Promise<HomeAnswers> {
+/** `query` is what the agent searches for, in the language of the page. */
+export async function homeAnswers(site: URL, query: string): Promise<HomeAnswers> {
 	// shortcut: `loadData` keeps what it read, so in development a change shows after a restart
 	const data = await loadData(site.href, async (url) => {
 		const file = FILES[new URL(url).pathname];
@@ -55,7 +56,7 @@ export async function homeAnswers(site: URL): Promise<HomeAnswers> {
 		return file({ site } as APIContext);
 	});
 	return {
-		component: ask(data, "search", "query", "fecha"),
+		component: ask(data, "search", "query", query),
 		standard: ask(data, "get_standard", "id", "CMP-001"),
 		version: ask(data, "list_changes", "from", previousWithNews(data.changes.versions)),
 	};

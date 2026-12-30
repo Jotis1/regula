@@ -1,8 +1,8 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
 import { mdxIn } from "../../../components/mdx";
-import { inEveryLang, langOf } from "../../../i18n";
 import ProseMdx from "../../../layouts/ProseMdx.astro";
+import { inEveryLang, langOf } from "../../../lib/i18n";
 
 export async function getStaticPaths() {
 	const entries = await getCollection("recipes");

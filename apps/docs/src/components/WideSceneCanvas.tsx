@@ -3,6 +3,6 @@
 // 2580×1080 canvas measures its container. `headingLevel={2}`: the page already has its `<h1>` (SEO-004).
 import { StreamScene } from "@jotis-me/react";
 
-export function WideSceneCanvas() {
-	return <StreamScene width={2580} type="ending" next="Próximo directo: jueves, 20:00" headingLevel={2} />;
+export function WideSceneCanvas({ next }: { next: string }) {
+	return <StreamScene width={2580} type="ending" next={next} headingLevel={2} />;
 }

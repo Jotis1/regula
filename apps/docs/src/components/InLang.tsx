@@ -1,7 +1,7 @@
 // The language of what an island paints: every island whose components bring texts goes inside. The server waits for
 // the download and paints the same, so nothing changes on arrival.
 import { lazy, type ReactNode, Suspense } from "react";
-import type { Lang } from "../i18n";
+import type { Lang } from "../lib/i18n";
 
 const English = lazy(() => import("./English").then((m) => ({ default: m.English })));
 

@@ -2,7 +2,7 @@
 // between double asterisks becomes <strong> and the links become <a>, as in the Markdown of the guide. Nothing else, so
 // that the text is not rewritten when it is passed to a piece.
 
-import { hrefIn, type Lang } from "../i18n";
+import { hrefIn, type Lang } from "./i18n";
 
 const escapeHtml = (s: string) =>
 	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

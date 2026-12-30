@@ -3,8 +3,10 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { sectionOf, splitCard, usageOf, usageToc } from "../src/lib/card";
 import { catalogComponents, slugOf } from "../src/lib/catalog";
+import { textsOf } from "../src/lib/i18n/texts";
 import { STARTS } from "../src/lib/playground-of";
 
+const titles = textsOf("es").component.sections;
 const dir = fileURLToPath(new URL("../src/content/components/", import.meta.url));
 /** Body of each card: what comes after the frontmatter. */
 const cards = readdirSync(dir)
@@ -72,6 +74,19 @@ describe("fichas repartidas por etiqueta", () => {
 		expect(sections.map((s) => s.id)).toEqual(["uso", "evita", "accesibilidad", "detalles"]);
 		expect(sections.every((s) => s.paragraphs.length > 0)).toBe(true);
 	});
+
+	it("la ficha traducida toma la sección del párrafo español de su lugar, y falla si faltan párrafos", () => {
+		const spanish = "**Foco.** f\n\n**No.** n\n\n**Cuándo.** c";
+		const { sections } = splitCard("**Focus.** f\n\n**Don't.** d\n\n**When.** w", spanish);
+		expect(sections.map((s) => [s.id, s.paragraphs.map((p) => p.label)])).toEqual([
+			["uso", ["When"]],
+			["evita", ["Don't"]],
+			["accesibilidad", ["Focus"]],
+		]);
+		expect(() => splitCard("**Focus.** f", spanish)).toThrow(
+			"has 1 paragraphs and the Spanish one has 3",
+		);
+	});
 });
 
 describe("pares de ejemplo: la ficha da el texto y el arranque los especímenes", () => {
@@ -129,13 +144,29 @@ describe("pares de ejemplo: la ficha da el texto y el arranque los especímenes"
 			.flatMap((s) => s.paragraphs)
 			.find((p) => p.label === "Detalles que ya hace");
 		expect(text("Detalles que ya hace")).toBe(untouched);
-		expect(usageToc(usage).map((t) => t.slug)).toEqual(["uso", "evita"]);
+		expect(usageToc(usage, titles).map((t) => t.slug)).toEqual(["uso", "evita"]);
 	});
 
 	it("un párrafo que es entero pie de tarjetas no se pinta (EmptyState, «Texto»)", () => {
 		const usage = usageOf(splitCard(bodyOf("EmptyState")), STARTS.EmptyState?.examples);
 		expect(usage.card.sections.flatMap((s) => s.paragraphs).map((p) => p.label)).not.toContain("Texto");
-		expect(usageToc(usage).map((t) => t.slug)).toEqual(["uso"]);
+		expect(usageToc(usage, titles).map((t) => t.slug)).toEqual(["uso"]);
+	});
+
+	it("en una ficha traducida, cada pie sale de `captions`, por su frase en español", () => {
+		const [pair] = STARTS.Button?.examples ?? [];
+		if (!pair) throw new Error("Button tiene pares");
+		const card = splitCard("**When.** Only one. Use the rest.\n\n**Don't.** Don't stack two.");
+		const usage = usageOf(card, [pair], {
+			[pair.do.caption]: "Only one.",
+			[pair.dont.caption]: "Don't stack two.",
+		});
+		expect(usage.pairs.uso.map((p) => [p.do.caption, p.dont.caption])).toEqual([
+			["Only one.", "Don't stack two."],
+		]);
+		expect(usage.card.sections.flatMap((s) => s.paragraphs).map((p) => p.text)).toEqual([
+			"Use the rest.",
+		]);
 	});
 
 	it("sin pares, o con pies que no están en la ficha, la ficha queda tal cual y «Evita» no es sección aparte", () => {
@@ -144,6 +175,6 @@ describe("pares de ejemplo: la ficha da el texto y el arranque los especímenes"
 		const other = usageOf(card, STARTS.Button?.examples);
 		expect(other.paired).toBe(false);
 		expect(other.card).toBe(card);
-		expect(usageToc(other)).toEqual([{ slug: "uso", text: "Cuándo usarlo" }]);
+		expect(usageToc(other, titles)).toEqual([{ slug: "uso", text: "Cuándo usarlo" }]);
 	});
 });

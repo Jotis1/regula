@@ -6,7 +6,7 @@ export interface DemoState {
 	typed: string;
 	slider: number;
 	check: boolean;
-	tab: string;
+	tab: (typeof TABS)[number];
 	saving: boolean;
 	paid: boolean;
 	follower: number;
@@ -34,12 +34,7 @@ export const INITIAL: DemoState = {
 	result: null,
 };
 
-export const TABS = [
-	{ id: "resumen", label: "Resumen" },
-	{ id: "movimientos", label: "Movimientos" },
-	{ id: "ajustes", label: "Ajustes" },
-];
-export const WORDS = ["fecha", "aviso", "tabla"];
+export const TABS = ["resumen", "movimientos", "ajustes"] as const;
 export const FOLLOWERS = ["Ada", "Linus", "Grace"];
 export const WEEK = [18, 32, 24, 41, 29];
 const MAX_GUESTS = 6;
@@ -59,14 +54,17 @@ export const STEPS: readonly StepId[] = [
 ];
 
 /** The tab the pointer goes to next. */
-export const nextTab = (tab: string): string =>
-	TABS[(TABS.findIndex((t) => t.id === tab) + 1) % TABS.length]?.id ?? "resumen";
+export const nextTab = (tab: DemoState["tab"]): DemoState["tab"] =>
+	TABS[(TABS.indexOf(tab) + 1) % TABS.length] ?? "resumen";
 
 /** The bar the pointer goes to next. */
 export const nextBar = (bar: number | null): number => (bar === null ? 3 : (bar + 3) % WEEK.length);
 
-/** The state after a step. `round` counts full loops, so the typed word changes from one to the next. */
-export function act(state: DemoState, step: StepId, round = 0): DemoState {
+/** The word to type: `round` counts full loops, so it changes from one to the next. */
+export const wordOf = (words: readonly string[], round: number): string => words[round % words.length] ?? "";
+
+/** The state after a step. `word` is what the search types. */
+export function act(state: DemoState, step: StepId, word = ""): DemoState {
 	switch (step) {
 		case "toggle":
 			// Turning the notifications on brings one
@@ -79,7 +77,7 @@ export function act(state: DemoState, step: StepId, round = 0): DemoState {
 						result: "alert",
 					};
 		case "input":
-			return { ...state, typed: WORDS[round % WORDS.length] ?? "" };
+			return { ...state, typed: word };
 		case "slider":
 			return { ...state, slider: state.slider === 40 ? 75 : 40 };
 		case "check":

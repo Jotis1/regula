@@ -2,9 +2,10 @@
 import { getCollection } from "astro:content";
 import { join } from "node:path";
 import { DARK_PREVIEWS } from "../../../features/visual/registry";
-import { inEveryLang } from "../../../i18n";
 import ComponentPage from "../../../layouts/ComponentPage.astro";
 import { splitCard } from "../../../lib/card";
+import { contentOf } from "../../../lib/content";
+import { inEveryLang, langOf } from "../../../lib/i18n";
 import { playgroundOf } from "../../../lib/playground-of";
 import { nativeOf, propsOf } from "../../../lib/props";
 import { rowsInSpanish } from "../../../lib/props-es";
@@ -16,31 +17,35 @@ export async function getStaticPaths() {
 	return inEveryLang(pages.map((page) => ({ params: { slug: page.id }, props: { page } })));
 }
 
-const { page } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const cards = await contentOf("components", lang);
+const page = cards.find((c) => c.id === Astro.props.page.id) as (typeof cards)[number];
 const { name, description, interactive, astroNote, source: own } = page.data;
 // The card of the guide, split by label without changing its text (design §3)
-const card = splitCard(page.body ?? "");
+const card = splitCard(page.body ?? "", page.spanish);
 // The build runs in apps/docs: the props come from the source of the component
 const source = join(process.cwd(), "../..", own ?? `packages/react/src/components/${name}.tsx`);
 const rows = propsOf(source, name);
-const { next, astro } = snippetsOf(name, interactive, rows);
+const { next, astro } = snippetsOf(name, interactive, rows, lang);
 const native = nativeOf(source, name);
 // On a dark background, like its previews in the guide (the Stream ones)
 const dark = DARK_PREVIEWS.has(name);
-const playground = playgroundOf(name, rows, { interactive, dark, types: constantTypes(rows) });
+const playground = playgroundOf(name, rows, { interactive, dark, types: constantTypes(rows), lang });
+// The JSDoc is in English
+const inLang = <T extends { description: string }>(texts: T[]) =>
+	lang === "es" ? rowsInSpanish(texts) : texts;
 // The description of each component, for the cards of related ones
-const descriptions = Object.fromEntries(
-	(await getCollection("components")).map((p) => [p.data.name, p.data.description]),
-);
+const descriptions = Object.fromEntries(cards.map((p) => [p.data.name, p.data.description]));
 ---
 
 <ComponentPage
 	name={name}
 	description={description}
 	card={card}
-	props={rowsInSpanish(rows)}
+	captions={page.captions}
+	props={inLang(rows)}
 	native={native}
-	types={rowsInSpanish(typesOf(rows)).map((t) => ({ ...t, fields: rowsInSpanish(t.fields) }))}
+	types={inLang(typesOf(rows)).map((t) => ({ ...t, fields: inLang(t.fields) }))}
 	next={next}
 	astro={astro}
 	interactive={interactive}

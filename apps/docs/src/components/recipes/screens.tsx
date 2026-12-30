@@ -26,9 +26,9 @@ import {
 import { Droplets01, Key01, MarkerPin01, Phone, Plus, Shield01, Sun } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { HARBOUR } from "../../features/playground/lib/landscapes";
-import type { Lang } from "../../i18n";
-import type { RecipesTexts } from "../../i18n/es/recipes";
-import { textsOf } from "../../i18n/texts";
+import type { Lang } from "../../lib/i18n";
+import type { RecipesTexts } from "../../lib/i18n/es/recipes";
+import { textsOf } from "../../lib/i18n/texts";
 
 // shortcut: only the prices are in English, the sample of the first PR; the rest come with the examples (task 3.1)
 interface ScreenProps {

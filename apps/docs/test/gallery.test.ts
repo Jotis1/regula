@@ -19,8 +19,6 @@ import { logoCode } from "../src/components/LogoGallery";
 import categoriesByName from "../src/data/icon-categories.json";
 import {
 	buildEntries,
-	CATEGORY_LABELS,
-	CURSOR_CATEGORIES,
 	componentName,
 	countLogos,
 	decodeCategories,
@@ -29,12 +27,10 @@ import {
 	encodeCategories,
 	encodeTitles,
 	encodeUrls,
-	FILE_CATEGORIES,
 	FILE_GROUP,
 	fileIconTag,
 	groupOptions,
 	hasSvgModule,
-	ICON_CATEGORIES,
 	ICON_SETS,
 	importPath,
 	kebab,
@@ -44,7 +40,9 @@ import {
 	setTabs,
 	svgModule,
 } from "../src/lib/gallery";
-import { FLAGS, ICON_NAMES } from "../src/lib/untitled";
+import { icons as en } from "../src/lib/i18n/en/icons";
+import { icons as es } from "../src/lib/i18n/es/icons";
+import { FLAGS, flagsIn, ICON_NAMES } from "../src/lib/untitled";
 
 const assetsPkg = join(import.meta.dirname, "../../../packages/assets");
 const url = (kind: string, slug: string) => `/icons/svg/${kind}/${slug}.svg`;
@@ -98,6 +96,13 @@ describe("entradas de las galerías", () => {
 		for (const e of entries) expect(e.variants.map((v) => v.key)).toEqual(["circle"]);
 		expect(entries.find((e) => e.name === "es")?.title).toBe("España");
 		expect(entries.find((e) => e.name === "jp")?.title).toBe("Japón");
+	});
+
+	it("banderas en inglés: las mismas, con su país en inglés", () => {
+		const flagsEn = flagsIn("en");
+		expect(flagsEn.map((f) => f.code).sort()).toEqual(FLAGS.map((f) => f.code).sort());
+		const title = (code: string) => flagsEn.find((f) => f.code === code)?.title;
+		expect(["es", "jp", "earth"].map(title)).toEqual(["Spain", "Japan", "World"]);
 	});
 
 	it("archivos: cada tipo con default, gray y solid, en su categoría", () => {
@@ -210,10 +215,10 @@ describe("búsqueda", () => {
 
 describe("filtro por categoría", () => {
 	it("solo ofrece las categorías con elementos y cuenta cada una", () => {
-		const opts = groupOptions(icons(), ICON_CATEGORIES);
+		const opts = groupOptions(icons(), es.galleries.icons.categories);
 		expect(opts).toHaveLength(19);
 		expect(opts.find((o) => o.value === "general")?.label).toMatch(/^General \(\d+\)$/);
-		expect(groupOptions(files(), FILE_CATEGORIES).map((o) => o.value)).toEqual([
+		expect(groupOptions(files(), es.galleries.files.categories).map((o) => o.value)).toEqual([
 			"generic",
 			"document",
 			"image",
@@ -223,7 +228,7 @@ describe("filtro por categoría", () => {
 			"archive",
 		]);
 		expect(
-			groupOptions(buildEntries("cursors", assetUrls("cursors")), CURSOR_CATEGORIES).map(
+			groupOptions(buildEntries("cursors", assetUrls("cursors")), es.galleries.cursors.categories).map(
 				(o) => o.label,
 			),
 		).toEqual(["Clásicos (29)", "macOS 26 (21)"]);
@@ -300,12 +305,18 @@ describe("navegación de sets (redesign-docs-site-v2, D7)", () => {
 			"/icons/files/",
 			"/icons/cursors/",
 		]);
-		const tabs = setTabs(counts);
+		const tabs = setTabs(counts, es.sets, "es");
 		expect(tabs.every((t) => t.href.startsWith("/icons/"))).toBe(true);
 		expect(tabs.find((t) => t.id === "flags")).toEqual({
 			id: "flags",
 			label: "Banderas",
 			href: "/icons/flags/",
+			count: 234,
+		});
+		expect(setTabs(counts, en.sets, "en").find((t) => t.id === "flags")).toEqual({
+			id: "flags",
+			label: "Flags",
+			href: "/en/icons/flags/",
 			count: 234,
 		});
 	});
@@ -332,8 +343,8 @@ describe("navegación de sets (redesign-docs-site-v2, D7)", () => {
 			["files", files()],
 		] as const)
 			for (const e of entries)
-				for (const g of e.groups) expect(CATEGORY_LABELS[kind]?.[g], `${kind}: ${g}`).toBeTruthy();
-		expect(CATEGORY_LABELS.flags).toBeUndefined();
+				for (const g of e.groups)
+					expect(es.galleries[kind].categories, `${kind}: ${g}`).toHaveProperty(g);
 	});
 });
 
@@ -341,14 +352,14 @@ describe("código del logo elegido", () => {
 	it("importa el de color y, si lo hay, el gris, de @jotis-me/assets/logos", () => {
 		const [react, astro] = logoCode(
 			{ set: "social", name: "github", url: "/a.svg", gray: { url: "/b.svg", mono: true } },
-			null,
+			"",
 		);
 		expect(react?.code).toContain(
 			'import { SocialGithubLogo, SocialGithubLogoGray } from "@jotis-me/assets/logos";',
 		);
 		expect(react?.code).toContain('<SocialGithubLogoGray size={24} title="github" />');
 		expect(astro?.code).toContain('"@jotis-me/assets/logos/social/github.svg?raw"');
-		const [solo] = logoCode({ set: "app", name: "figma", url: "/a.svg" }, null);
+		const [solo] = logoCode({ set: "app", name: "figma", url: "/a.svg" }, "");
 		expect(solo?.code).toContain('import { AppFigmaLogo } from "@jotis-me/assets/logos";');
 	});
 });

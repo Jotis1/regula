@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { catalogComponents } from "../src/lib/catalog";
+import { playground as texts } from "../src/lib/i18n/es/playground";
 import {
 	type Control,
 	codeOf,
@@ -129,7 +130,13 @@ async function playgroundFor(name: string) {
 		const rows = rowsOf(name);
 		const start = STARTS[name] as Start;
 		const mod = (await import(`../src/features/playground/${name}.tsx`)) as PlaygroundModule;
-		const controls = controlsOf(rows, { ...start.tweaks, ...mod.tweaks }, start.props, start.children);
+		const controls = controlsOf(
+			rows,
+			texts,
+			{ ...start.tweaks, ...mod.tweaks },
+			start.props,
+			start.children,
+		);
 		const pg: Playground = {
 			name,
 			start,

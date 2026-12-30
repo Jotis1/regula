@@ -4,19 +4,27 @@
 // to the pages where nothing fails.
 import { CopyTooltip, type CopyTooltipProps } from "@jotis-me/react";
 import { lazy, Suspense, useState } from "react";
+import type { Lang } from "../lib/i18n";
+import type { CopyTexts } from "../lib/i18n/es/copy";
+import { InLang } from "./InLang";
 
 const CopyError = lazy(() => import("./CopyError").then((m) => ({ default: m.CopyError })));
 
-export function CopyTooltipIsland(props: CopyTooltipProps) {
+interface CopyTooltipIslandProps extends CopyTooltipProps {
+	lang: Lang;
+	texts: CopyTexts;
+}
+
+export function CopyTooltipIsland({ lang, texts, ...props }: CopyTooltipIslandProps) {
 	const [failed, setFailed] = useState(false);
 	return (
-		<>
+		<InLang lang={lang}>
 			<CopyTooltip {...props} onCopyError={() => setFailed(true)} />
 			{failed ? (
 				<Suspense fallback={null}>
-					<CopyError onClose={() => setFailed(false)} />
+					<CopyError texts={texts} onClose={() => setFailed(false)} />
 				</Suspense>
 			) : null}
-		</>
+		</InLang>
 	);
 }

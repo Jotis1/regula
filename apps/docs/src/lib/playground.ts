@@ -2,8 +2,10 @@
 // come from the table of props (`propsOf`): a select for each prop with a closed set of values, a toggle for each
 // boolean, a number field for each number and an icon picker for each icon prop. The tweaks of each component (range of
 // a number, prepared content, hidden props) and its start are written in its `Start`.
+
 import { astroPage, crossesAstro, isLive } from "./client-code";
 import { type Constant, constantOf } from "./constants";
+import type { PlaygroundTexts } from "./i18n/es/playground";
 import type { PropRow } from "./props";
 
 /** A prop value that crosses from Astro to the island. */
@@ -249,17 +251,8 @@ export function iconNamesIn(prop: string, value: unknown): string[] {
 	return [...JSON.stringify(value).matchAll(ICON_IN_JSON)].map((m) => m[2] as string);
 }
 
-/** `error` (`string | boolean`) is handled as prepared content: without error or with a message. */
-const ERROR_OPTION: ContentOption = {
-	label: "Con error",
-	value: "Revisa este campo.",
-	code: '"Revisa este campo."',
-};
-
 const unquote = (v: string) => v.replace(/^"|"$/g, "");
 
-/** The option that has the start value of a content prop. */
-export const DEFAULT_OPTION = "Por defecto";
 // A function has no JSON: without the check, any of them would be the same as no value
 const same = (a: unknown, b: unknown) =>
 	a === b || (JSON.stringify(a) !== undefined && JSON.stringify(a) === JSON.stringify(b));
@@ -299,6 +292,7 @@ export const prepared = (label: string, value: unknown): ContentOption => ({
  */
 export function controlsOf(
 	rows: PropRow[],
+	texts: Pick<PlaygroundTexts, "error" | "default">,
 	tweaks: Record<string, Tweak> = {},
 	startProps: Record<string, unknown> = {},
 	/** The text between the tags of the start: with it, there is a `children` text field. */
@@ -333,8 +327,10 @@ export function controlsOf(
 		)
 			continue;
 		if (tweak?.kind === "hidden") continue;
+		// `error` (`string | boolean`) is handled as prepared content: without error or with a message
 		if (!tweak && row.name === "error" && /boolean/.test(row.type)) {
-			controls.push({ kind: "content", prop: "error", options: [ERROR_OPTION] });
+			const { label, value } = texts.error;
+			controls.push({ kind: "content", prop: "error", options: [prepared(label, value)] });
 			continue;
 		}
 		if (tweak?.kind === "content") {
@@ -344,7 +340,7 @@ export function controlsOf(
 			const options =
 				given === undefined || tweak.options.some((o) => same(o.value, given) || o.label === given)
 					? tweak.options
-					: [{ label: DEFAULT_OPTION, value: given, code: codeOfValue(given) }, ...tweak.options];
+					: [prepared(texts.default, given), ...tweak.options];
 			controls.push({ kind: "content", prop: row.name, options, ...required });
 			continue;
 		}
@@ -547,12 +543,18 @@ export function propsFor(pg: Pick<Playground, "start" | "controls">, state: Stat
 }
 
 /** The example with what its module of the client prepares (nodes, dates), which does not cross from Astro. */
-export const withTweaks = (pg: Playground, rows: PropRow[], tweaks?: Record<string, Tweak>): Playground =>
+export const withTweaks = (
+	pg: Playground,
+	rows: PropRow[],
+	texts: PlaygroundTexts,
+	tweaks?: Record<string, Tweak>,
+): Playground =>
 	tweaks
 		? {
 				...pg,
 				controls: controlsOf(
 					rows,
+					texts,
 					{ ...pg.start.tweaks, ...tweaks },
 					pg.start.props,
 					pg.start.children,

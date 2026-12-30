@@ -4,8 +4,8 @@ import { CommandMenu, Kbd } from "@jotis-me/react";
 import { SearchLg, Star01 } from "@untitledui/icons";
 import { useEffect, useRef, useState } from "react";
 import { InLang } from "../../components/InLang";
-import type { Lang } from "../../i18n";
-import type { ShellTexts } from "../../i18n/es/shell";
+import type { Lang } from "../../lib/i18n";
+import type { ShellTexts } from "../../lib/i18n/es/shell";
 import { plain, type SearchEntry, searchGroups } from "./entries";
 
 interface PagefindResult {

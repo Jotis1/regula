@@ -4,12 +4,16 @@
 // calculated from the packages, and the current one has `aria-current="page"`. On mobile the row scrolls horizontally.
 import { Tabs } from "@jotis-me/react";
 import { buildEntries, countLogos, FILE_GROUP, type IconSet, setTabs } from "../lib/gallery";
+import { langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 import { FLAGS, ICON_NAMES } from "../lib/untitled";
 
 interface Props {
 	current: IconSet;
 }
 const { current } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = textsOf(lang).icons;
 
 // The same SVGs that the pages of each set ask for: here they are only counted
 const logos = import.meta.glob<string>("../../../../packages/assets/dist/logos/*/*.svg", {
@@ -28,19 +32,23 @@ const cursors = import.meta.glob<string>("../../../../packages/assets/dist/curso
 	eager: true,
 });
 
-const items = setTabs({
-	icons: ICON_NAMES.length,
-	logos: countLogos(Object.keys(logos)),
-	flags: FLAGS.length,
-	payments: buildEntries("payments", payments).length,
-	files: Object.keys(FILE_GROUP).length,
-	cursors: Object.keys(cursors).length,
-});
+const items = setTabs(
+	{
+		icons: ICON_NAMES.length,
+		logos: countLogos(Object.keys(logos)),
+		flags: FLAGS.length,
+		payments: buildEntries("payments", payments).length,
+		files: Object.keys(FILE_GROUP).length,
+		cursors: Object.keys(cursors).length,
+	},
+	t.sets,
+	lang,
+);
 ---
 
 <Tabs
 	variant="underline"
-	aria-label="Tipo de icono"
+	aria-label={t.nav}
 	items={items}
 	value={current}
 />

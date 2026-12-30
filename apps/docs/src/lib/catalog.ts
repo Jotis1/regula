@@ -5,7 +5,7 @@
 // Components are named as in their card (`name` in the frontmatter); a test checks that each one in the collection is
 // in a single group and that no group names one that does not exist.
 
-import { type NavTexts, nav as TEXTS } from "../i18n/es/nav";
+import { type NavTexts, nav as TEXTS } from "./i18n/es/nav";
 
 export type SectionId = keyof NavTexts["sections"];
 

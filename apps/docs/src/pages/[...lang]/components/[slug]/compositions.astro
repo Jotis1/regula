@@ -13,10 +13,11 @@ import {
 	INLINE_COMPOSITIONS,
 } from "../../../../features/visual/compositions";
 import { VisualExample } from "../../../../features/visual/VisualExample";
-import { inEveryLang } from "../../../../i18n";
 import Base from "../../../../layouts/Base.astro";
-import { groupOf, labelOf, SECTIONS, slugOf } from "../../../../lib/catalog";
+import { labelOf, SECTIONS, slugOf } from "../../../../lib/catalog";
 import { compositionCode } from "../../../../lib/composition-code";
+import { fill, hrefIn, inEveryLang, langOf } from "../../../../lib/i18n";
+import { textsOf } from "../../../../lib/i18n/texts";
 
 export function getStaticPaths() {
 	// The ones that have few go on the component page (ComponentPage)
@@ -34,22 +35,24 @@ const source = readFileSync(
 	join(process.cwd(), "src/features/visual/examples", `${COMPOSITION_FILES[name]}.tsx`),
 	"utf8",
 );
-const group = groupOf(name);
+const lang = langOf(Astro.url.pathname);
+const { nav, shell, component } = textsOf(lang);
+const t = component.compositions;
 const section = SECTIONS.find((s) => s.id === "components");
 const crumbs = [
-	...(section ? [{ label: section.label, href: section.href }] : []),
-	{ label, href: `/components/${slugOf(name)}/` },
-	{ label: "Composiciones" },
+	...(section ? [{ label: nav.sections.components, href: hrefIn(lang, section.href) }] : []),
+	{ label, href: hrefIn(lang, `/components/${slugOf(name)}/`) },
+	{ label: component.sections.compositions },
 ];
-const title = `Composiciones de ${label}`;
-const intro = `Los ${list.length} tipos del Figma de ${label}, hechos solo con componentes de \`@jotis-me/react\`. No se exportan del paquete: copia el código y cámbialo a tu gusto. Aquí se pintan dentro de su caja; en tu app, ábrelos con \`open\` y ciérralos con \`onClose\`.`;
+const title = fill(t.title, { label });
+const intro = fill(t.intro, { n: list.length, label });
 ---
 
-<Base title={title} description={`Los ${list.length} tipos del Figma de ${label}, hechos con componentes de Regula y listos para copiar.`}>
+<Base title={title} description={fill(t.description, { n: list.length, label })}>
 	<article class="prose min-w-0 max-w-none">
-		<PageHeader title={title} breadcrumbs={crumbs} divider={false} className="not-prose mb-10">
+		<PageHeader title={title} breadcrumbs={crumbs} labels={{ breadcrumbs: shell.breadcrumbs }} divider={false} className="not-prose mb-10">
 			<InlineCode slot="description" text={intro} />
-			<nav aria-label="Composiciones" class="flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+			<nav aria-label={component.sections.compositions} class="flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
 				{list.map((c) => <a href={`#${slugOf(c.name)}`} class="text-tertiary hover:text-secondary">{c.title}</a>)}
 			</nav>
 		</PageHeader>
@@ -59,12 +62,12 @@ const intro = `Los ${list.length} tipos del Figma de ${label}, hechos solo con c
 				<section aria-labelledby={slugOf(c.name)} data-composition={c.name}>
 					<h2 id={slugOf(c.name)}>{c.title}</h2>
 					<p class="text-sm text-tertiary">
-						Tipo del Figma: <span class="font-mono text-secondary">{c.figma}</span>
+						{t.figma} <span class="font-mono text-secondary">{c.figma}</span>
 					</p>
 					<div
 						data-pagefind-ignore
 						role="region"
-						aria-label={`Composición ${c.title}`}
+						aria-label={fill(t.region, { title: c.title })}
 						tabindex="0"
 						class="not-prose my-4 overflow-x-auto rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] focus-visible:shadow-focus-ring focus-visible:outline-none"
 					>
@@ -73,7 +76,7 @@ const intro = `Los ${list.length} tipos del Figma de ${label}, hechos solo con c
 						</div>
 					</div>
 					<div class="not-prose my-4" data-code-tabs>
-						<CodeSnippet client:visible language="tsx" code={compositionCode(source, c.name)} />
+						<CodeSnippet client:visible language="tsx" code={compositionCode(source, c.name)} labels={component.snippet} />
 					</div>
 				</section>
 			))

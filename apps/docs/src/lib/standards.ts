@@ -1,7 +1,7 @@
 // Standards collection: schema, labels and helpers. Kept free of `astro:content` so Vitest can validate the YAML
 // files with the very same schema the build uses (design D1 of add-standards-foundation).
 import { z } from "astro/zod";
-import { standards as texts } from "../i18n/es/standards";
+import { standards as texts } from "./i18n/es/standards";
 import type { ReferenceSection } from "./standards-reference";
 
 /** Code, or a specimen drawn with real components: `visual` is its name in `components/standards/visuals`. */

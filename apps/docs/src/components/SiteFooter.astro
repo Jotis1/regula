@@ -7,8 +7,8 @@ import assets from "@jotis-me/assets/package.json";
 import { AppIcon, Footer } from "@jotis-me/react";
 import react from "@jotis-me/react/package.json";
 import tokens from "@jotis-me/tokens/package.json";
-import { hrefIn, langOf } from "../i18n";
-import { textsOf } from "../i18n/texts";
+import { hrefIn, langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 
 const lang = langOf(Astro.url.pathname);
 const { nav, shell } = textsOf(lang);

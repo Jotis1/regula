@@ -6,16 +6,20 @@
 import { ButtonGroup, IconTile, Input } from "@jotis-me/react";
 import { SearchMd } from "@untitledui/icons";
 import { useState } from "react";
+import { fill, type Lang } from "../lib/i18n";
+import type { IconsTexts } from "../lib/i18n/es/icons";
 import {
 	type Chosen,
 	focusTile,
 	GalleryEmpty,
 	GalleryShell,
 	isCompact,
+	type PanelTexts,
 	TILE_GRID,
 	tileFit,
 	useSvg,
 } from "./GalleryShell";
+import { InLang } from "./InLang";
 
 export type LogoSetName = "app" | "integration" | "social";
 export interface LogoEntry {
@@ -26,11 +30,7 @@ export interface LogoEntry {
 	gray?: { url: string; mono: boolean };
 }
 
-const SET_LABELS: Record<LogoSetName, string> = {
-	app: "Apps",
-	integration: "Integraciones",
-	social: "Redes",
-};
+type LogoTexts = PanelTexts & IconsTexts["logos"];
 const FILTERS = ["all", "app", "integration", "social"] as const;
 type Filter = (typeof FILTERS)[number];
 
@@ -82,7 +82,7 @@ const TILE_HEIGHT = 40;
  * The code of the logo: its components of `@jotis-me/assets/logos` (the color one and, if there is one, the gray one),
  * the imported SVG (Astro without React) and the raw SVG.
  */
-export function logoCode(logo: LogoEntry, svg: string | null) {
+export function logoCode(logo: LogoEntry, svg: string) {
 	const components = [logoComponent(logo.set, logo.name)];
 	if (logo.gray) components.push(logoComponent(logo.set, logo.name, true));
 	const file = `${logo.set}/${logo.name}`;
@@ -95,16 +95,16 @@ export function logoCode(logo: LogoEntry, svg: string | null) {
 			label: "Astro",
 			code: `---\nimport logo from "@jotis-me/assets/logos/${file}.svg?raw";\n---\n\n<Fragment set:html={logo} />`,
 		},
-		{ label: "SVG", code: svg ?? "Cargando…" },
+		{ label: "SVG", code: svg },
 	];
 }
 
 /** What the panel of the chosen logo shows. */
-function chosenOf(logo: LogoEntry, svg: string | null): Chosen {
-	const samples = [{ label: "Color", node: <ColorChip url={logo.url} size={24} /> }];
+function chosenOf(logo: LogoEntry, svg: string | null, texts: LogoTexts): Chosen {
+	const samples = [{ label: texts.color, node: <ColorChip url={logo.url} size={24} /> }];
 	if (logo.gray)
 		samples.push({
-			label: "Gris",
+			label: texts.gray,
 			node: (
 				<span className="inline-flex p-1.5">
 					<LogoImage url={logo.gray.url} mono={logo.gray.mono} size={24} />
@@ -113,30 +113,37 @@ function chosenOf(logo: LogoEntry, svg: string | null): Chosen {
 		});
 	return {
 		name: logo.name,
-		badge: SET_LABELS[logo.set],
+		badge: texts.sets[logo.set],
 		big: <ColorChip url={logo.url} size={64} />,
-		samplesLabel: "Variantes",
+		samplesLabel: texts.variants,
 		samples,
-		tabs: logoCode(logo, svg),
-		note: (
-			<>
-				Cada marca es de su dueño: úsala para representar una integración o un perfil, sin cambiar su
-				forma ni sus colores. En oscuro, una marca negra va en su versión gris (sigue el color del
-				texto) o sobre un fondo claro. Sin <code className="font-mono">title</code> el logo es
-				decorativo; si va solo, dale nombre.
-			</>
-		),
+		tabs: logoCode(logo, svg ?? texts.loading),
+		note: texts.note,
 	};
 }
 
-export function LogoGallery({ logos }: { logos: LogoEntry[] }) {
+interface LogoGalleryProps {
+	logos: LogoEntry[];
+	texts: LogoTexts;
+	lang: Lang;
+}
+
+export function LogoGallery(props: LogoGalleryProps) {
+	return (
+		<InLang lang={props.lang}>
+			<Gallery {...props} />
+		</InLang>
+	);
+}
+
+function Gallery({ logos, texts }: LogoGalleryProps) {
 	const [query, setQuery] = useState("");
 	const [filter, setFilter] = useState<Filter>("all");
 	const [selected, setSelected] = useState(
 		() => logos.find((l) => l.name === "github" && l.set === "social") ?? logos[0],
 	);
 	const [sheetOpen, setSheetOpen] = useState(false);
-	const svg = useSvg(selected?.url);
+	const svg = useSvg(selected?.url, texts);
 	const q = query.trim().toLowerCase();
 	const visible = (l: LogoEntry) => (filter === "all" || l.set === filter) && l.name.includes(q);
 	const shown = logos.filter(visible).length;
@@ -155,9 +162,10 @@ export function LogoGallery({ logos }: { logos: LogoEntry[] }) {
 	return (
 		<GalleryShell
 			idPrefix="logo"
-			count={shown === total ? "" : `${shown} de ${total}`}
-			asideLabel="Logo elegido"
-			chosen={selected ? chosenOf(selected, svg) : undefined}
+			count={shown === total ? "" : fill(texts.count, { n: shown, total })}
+			texts={texts}
+			asideLabel={texts.chosen}
+			chosen={selected ? chosenOf(selected, svg, texts) : undefined}
 			sheetOpen={sheetOpen}
 			onSheetClose={() => setSheetOpen(false)}
 			filters={
@@ -165,22 +173,22 @@ export function LogoGallery({ logos }: { logos: LogoEntry[] }) {
 					<div className="min-w-50 max-w-90 flex-[1_1_100%] sm:flex-1">
 						<Input
 							id="logo-search"
-							aria-label="Buscar logo"
+							aria-label={texts.search}
 							iconLeading={SearchMd}
 							type="search"
 							autoComplete="off"
-							placeholder="Buscar logo"
+							placeholder={texts.search}
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
 						/>
 					</div>
 					<ButtonGroup
-						aria-label="Set de logos"
+						aria-label={texts.filter}
 						value={filter}
 						onChange={(v) => setFilter(v as Filter)}
 						items={FILTERS.map((f) => ({
 							value: f,
-							label: f === "all" ? "Todos" : SET_LABELS[f],
+							label: f === "all" ? texts.filterAll : texts.sets[f],
 						}))}
 					/>
 				</>
@@ -202,7 +210,8 @@ export function LogoGallery({ logos }: { logos: LogoEntry[] }) {
 			{shown === 0 && (
 				<GalleryEmpty
 					query={query.trim()}
-					description="Ningún logo se llama así en este set. Prueba con el nombre de la marca en minúsculas, o con todos los sets."
+					texts={texts}
+					description={texts.empty}
 					onClear={() => {
 						setQuery("");
 						document.getElementById("logo-search")?.focus();

@@ -5,8 +5,8 @@
 import { Button, Dropdown } from "@jotis-me/react";
 import { type ThemeChoice, useTheme } from "@jotis-me/react/theme";
 import { ChevronDown, Monitor01, Moon01, Sun } from "@untitledui/icons";
-import type { Lang } from "../i18n";
-import type { ShellTexts } from "../i18n/es/shell";
+import type { Lang } from "../lib/i18n";
+import type { ShellTexts } from "../lib/i18n/es/shell";
 import { InLang } from "./InLang";
 
 const ICONS = { system: Monitor01, light: Sun, dark: Moon01 } as const;

@@ -1,6 +1,8 @@
 // What the inspector of the interactive example gets from the engine (design D3 of redesign-docs-site-v2): the groups
 // of controls, which props are changed and how they are written, the shortcuts and the lines of the code to highlight.
 // No React and no components: the island (`components/Playground.tsx`) and the tests use it.
+import { fill } from "./i18n";
+import type { PlaygroundTexts } from "./i18n/es/playground";
 import {
 	type Control,
 	codeOfValue,
@@ -17,12 +19,6 @@ type Pg = Pick<Playground, "start" | "controls">;
 /** From how many controls on the inspector shows the filter and a start has to bring its groups. */
 export const MANY_CONTROLS = 12;
 
-/** The only group of a component without `groups`. */
-export const DEFAULT_GROUP = "Propiedades";
-
-/** The group of the controls that the `groups` of the start do not name: the last one. */
-export const REST_GROUP = "Más props";
-
 export interface ControlGroup {
 	name: string;
 	controls: Control[];
@@ -32,9 +28,9 @@ export interface ControlGroup {
  * The controls distributed into the groups of the start, in their order. A group without controls does not appear; the
  * controls that no group names go to «Más props», at the end. Without `groups`, a single group «Propiedades».
  */
-export function groupsOf(pg: Pg): ControlGroup[] {
+export function groupsOf(pg: Pg, texts: PlaygroundTexts): ControlGroup[] {
 	const groups = pg.start.groups;
-	if (!groups?.length) return pg.controls.length ? [{ name: DEFAULT_GROUP, controls: pg.controls }] : [];
+	if (!groups?.length) return pg.controls.length ? [{ name: texts.controls, controls: pg.controls }] : [];
 	const byProp = new Map(pg.controls.map((c) => [c.prop, c]));
 	const used = new Set<string>();
 	const out: ControlGroup[] = [];
@@ -49,7 +45,7 @@ export function groupsOf(pg: Pg): ControlGroup[] {
 		if (controls.length) out.push({ name: group.name, controls });
 	}
 	const rest = pg.controls.filter((c) => !used.has(c.prop));
-	if (rest.length) out.push({ name: REST_GROUP, controls: rest });
+	if (rest.length) out.push({ name: texts.moreProps, controls: rest });
 	return out;
 }
 
@@ -109,10 +105,10 @@ const cut = (text: string) => {
  * How a changed prop is written in the code, in short, for its label: `size="lg"`, `icon={Mail01}`, `loading`,
  * `striped={false}`. A prop that was left without a value, `sin label`.
  */
-export function changeLabel(pg: Pg, state: State, prop: string): string {
+export function changeLabel(pg: Pg, state: State, prop: string, texts: PlaygroundTexts): string {
 	const control = pg.controls.find((c) => c.prop === prop);
 	const value = state[prop];
-	if (empty(value)) return `sin ${prop}`;
+	if (empty(value)) return fill(texts.without, { prop });
 	if (control?.kind === "text" && prop === "children" && pg.start.children !== undefined)
 		return cut(`children: ${String(value)}`);
 	if (value === true) return prop;
@@ -155,15 +151,10 @@ export function highlightOf(lines: Record<string, number[]>, changed: string[]):
 	return [...new Set(changed.flatMap((prop) => lines[prop] ?? []))].sort((a, b) => a - b);
 }
 
-/** «Sin cambios», «1 cambio», «3 cambios». */
-export const changesText = (n: number) => (n === 0 ? "Sin cambios" : n === 1 ? "1 cambio" : `${n} cambios`);
-
-/** «1 cambiada», «2 cambiadas»: el recuento de un grupo. */
-export const groupChangesText = (n: number) => (n === 1 ? "1 cambiada" : `${n} cambiadas`);
-
-/** «1 prop», «4 props». */
-export const propsText = (n: number) => (n === 1 ? "1 prop" : `${n} props`);
+/** «1 cambio», «3 cambios»: a count, with its own text for one and, if it has it, for none. */
+export const countText = (n: number, texts: { none?: string; one: string; other: string }) =>
+	fill(n === 0 && texts.none ? texts.none : n === 1 ? texts.one : texts.other, { n });
 
 /** The reason for a control that is off, as shown in its `hint`: «No aplica: » and the reason of the rule. */
-export const reasonText = (reason: string) =>
-	`No aplica: ${reason.charAt(0).toLowerCase()}${reason.slice(1)}`;
+export const reasonText = (reason: string, texts: PlaygroundTexts) =>
+	fill(texts.notApplicable, { reason: `${reason.charAt(0).toLowerCase()}${reason.slice(1)}` });

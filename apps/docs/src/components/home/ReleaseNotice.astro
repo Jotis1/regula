@@ -2,18 +2,21 @@
 // The last version with news, above the title of the home. It stays until the next one, so it does not say «new».
 import { BadgeGroup } from "@jotis-me/react";
 import type { ChangelogVersion } from "../../lib/changelog";
+import { hrefIn, langOf } from "../../lib/i18n";
+import { textsOf } from "../../lib/i18n/texts";
 
 interface Props {
 	release?: ChangelogVersion;
 }
 const { release } = Astro.props;
+const lang = langOf(Astro.url.pathname);
 ---
 
 {
 	release?.date && (
 		<div data-release>
-			<BadgeGroup badge={release.version} size="lg" href={`/changelog/#v${release.version}`}>
-				Qué trae esta versión
+			<BadgeGroup badge={release.version} size="lg" href={`${hrefIn(lang, "/changelog/")}#v${release.version}`}>
+				{textsOf(lang).home.release}
 			</BadgeGroup>
 		</div>
 	)

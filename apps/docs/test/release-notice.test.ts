@@ -9,10 +9,12 @@ it("announces a version with its number, and not one without a date: it is not o
 	const container = await AstroContainer.create({
 		renderers: await loadRenderers([getContainerRenderer()]),
 	});
-	const render = (date?: string) =>
+	const render = (date?: string, path = "/") =>
 		container.renderToString(ReleaseNotice, {
+			request: new Request(`https://regula.jotis.me${path}`),
 			props: { release: { version: "0.22.0", date, entries: [] } },
 		});
 	expect(await render("2026-12-01")).toContain('href="/changelog/#v0.22.0"');
+	expect(await render("2026-12-01", "/en/")).toContain('href="/en/changelog/#v0.22.0"');
 	expect(await render()).not.toContain("0.22.0");
 });

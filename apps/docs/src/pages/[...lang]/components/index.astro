@@ -14,14 +14,21 @@ import { SearchLg } from "@untitledui/icons";
 import InlineCode from "../../../components/InlineCode.astro";
 import SectionTitle from "../../../components/SectionTitle.astro";
 import ShowcaseImage from "../../../components/ShowcaseImage.astro";
-import { inEveryLang } from "../../../i18n";
 import Base from "../../../layouts/Base.astro";
 import { COMPONENT_GROUPS, COMPONENT_KEYWORDS, labelOf, slugOf } from "../../../lib/catalog";
+import { fill, hrefIn, inEveryLang, langOf } from "../../../lib/i18n";
+import { COMPONENT_KEYWORDS_EN } from "../../../lib/i18n/en/components";
+import { textsOf } from "../../../lib/i18n/texts";
 
 export const getStaticPaths = () => inEveryLang();
 
+const lang = langOf(Astro.url.pathname);
+const { components: t, nav, shell } = textsOf(lang);
 const pages = await getCollection("components");
-const descriptions = new Map(pages.map((p) => [p.data.name, p.data.description]));
+// A card without its English yet keeps the Spanish description
+const translated = lang === "en" ? await getCollection("componentsEn") : [];
+const descriptions = new Map([...pages, ...translated].map((p) => [p.id, p.data.description]));
+const keywords = lang === "en" ? COMPONENT_KEYWORDS_EN : COMPONENT_KEYWORDS;
 const total = pages.length;
 const groups = COMPONENT_GROUPS;
 const streamCount = groups.find((g) => g.stream)?.components.length ?? 0;
@@ -29,50 +36,54 @@ const streamCount = groups.find((g) => g.stream)?.components.length ?? 0;
 const OLD_STREAM_IDS = ["stream-alertas", "stream-escenas", "stream-overlay", "stream-canal"];
 // The first three cards, the ones seen first, are not lazy: one of them is usually the LCP
 const eagerSet = new Set((COMPONENT_GROUPS[0]?.components ?? []).slice(0, 3));
+const lead = fill(t.lead, { total, app: total - streamCount, stream: streamCount }).split("`");
 // `<` out of the JSON so that nothing closes the <script> tag
 const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
 ---
 
 <Base
-	title="Componentes"
-	description={`Los ${total} componentes de @jotis-me/react, agrupados por lo que resuelven, con su descripción.`}
+	title={t.title}
+	description={fill(t.description, { total })}
 >
 	<div class="flex flex-col gap-14" data-index>
-		<PageHeader title="Componentes" breadcrumbs={[{ label: "Componentes" }]} divider={false}>
+		<PageHeader
+			title={t.title}
+			breadcrumbs={[{ label: t.title }]}
+			labels={{ breadcrumbs: shell.breadcrumbs }}
+			divider={false}
+		>
 			<Fragment slot="description">
-				Los {total} componentes de <code class="font-mono">@jotis-me/react</code>, agrupados por lo que resuelven: {
-					total - streamCount
-				} de aplicación y {streamCount} de Stream, que van siempre en oscuro.
+				{lead.map((part, i) => (i % 2 ? <code class="font-mono">{part}</code> : part))}
 			</Fragment>
 			<div class="flex flex-wrap items-end gap-3 noscript:hidden">
 				<div class="w-full max-w-130 min-w-0 sm:w-auto sm:min-w-65 sm:flex-1" data-index-search>
 					<Input
 						id="buscar-componente"
-						label="Buscar por nombre o por lo que hace"
-						placeholder="Prueba con «fecha» o «aviso»"
+						label={t.search.label}
+						placeholder={t.search.placeholder}
 						iconLeading={SearchLg}
 						autoComplete="off"
 						enterKeyHint="search"
 					/>
 				</div>
-				<p class="m-0 basis-full text-sm text-tertiary empty:hidden" role="status" data-index-count></p>
+				<p class="m-0 basis-full text-sm text-tertiary empty:hidden" role="status" data-index-count data-some={t.count.some} data-none={t.count.none}></p>
 			</div>
 		</PageHeader>
 
 		<section aria-labelledby="grupos" class="flex flex-col gap-5" data-index-map>
 			<SectionTitle
 				id="grupos"
-				title="Qué necesitas hacer"
-				description={`${groups.length} grupos. Elige por la tarea y baja al grupo.`}
+				title={t.map.title}
+				description={fill(t.map.description, { n: groups.length })}
 			/>
 			<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 xl:grid-cols-4">
 				{groups.map((g) => (
-					<LinkCard as="li" href={`#${g.id}`} title="" description={g.description}>
+					<LinkCard as="li" href={`#${g.id}`} title="" description={nav.groups[g.id].description}>
 						<Fragment slot="title">
 							{/* No break: the badge never goes alone to another line */}
-							{g.label}&nbsp;<Badge size="sm" className="ml-1 align-middle">
+							{nav.groups[g.id].label}&nbsp;<Badge size="sm" className="ml-1 align-middle">
 								{g.components.length}
-								<span class="sr-only"> componentes</span>
+								<span class="sr-only"> {t.unit}</span>
 							</Badge>
 						</Fragment>
 					</LinkCard>
@@ -84,14 +95,14 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 			groups.map((group) => (
 				<section aria-labelledby={group.id} class="relative flex flex-col gap-5" data-index-group>
 					{group.stream && OLD_STREAM_IDS.map((id) => <span id={id} class="absolute top-0 scroll-mt-24" />)}
-					<SectionTitle id={group.id} title={group.label} description={group.description} />
+					<SectionTitle id={group.id} title={nav.groups[group.id].label} description={nav.groups[group.id].description} />
 					{/* On a phone the picture and the name are enough, and the descriptions made the page half as long again */}
 					<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 max-sm:[&_a>span:nth-child(2)]:hidden xl:grid-cols-3 xl:gap-4" data-group={group.id}>
 						{group.components.map((name) => (
-							<LinkCard as="li" href={`/components/${slugOf(name)}/`} title={labelOf(name)}>
+							<LinkCard as="li" href={hrefIn(lang, `/components/${slugOf(name)}/`)} title={labelOf(name)}>
 								{/* The preview goes outside the link (valid HTML and nothing interactive inside it): LinkCard stretches the link over the whole card */}
 								<ShowcaseImage slot="preview" name={name} slug={slugOf(name)} eager={eagerSet.has(name)} />
-								<InlineCode slot="description" text={descriptions.get(name) ?? ""} />
+								<InlineCode slot="description" text={descriptions.get(slugOf(name)) ?? ""} />
 							</LinkCard>
 						))}
 					</ul>
@@ -103,14 +114,14 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 			{/* The title goes in through its slot, with the gap for what was searched; `title=""` only satisfies the type, as in SectionTitle */}
 			<EmptyState
 				title=""
-				description="Ningún componente coincide. Revisa la errata o prueba con lo que hace: «fecha», «tabla», «aviso»."
+				description={t.empty.description}
 			>
-				<Fragment slot="title">Nada con «<span data-index-term></span>»</Fragment>
-				<Button slot="actions" hierarchy="secondary">Limpiar búsqueda</Button>
+				<Fragment slot="title">{t.empty.title[0]}<span data-index-term></span>{t.empty.title[1]}</Fragment>
+				<Button slot="actions" hierarchy="secondary">{t.empty.clear}</Button>
 			</EmptyState>
 		</div>
 
-		<script is:inline type="application/json" data-index-keywords set:html={json(COMPONENT_KEYWORDS)} />
+		<script is:inline type="application/json" data-index-keywords set:html={json(keywords)} />
 	</div>
 </Base>
 

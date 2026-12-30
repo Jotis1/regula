@@ -2,7 +2,8 @@
 // public `/icons.json` use the same functions, so they list the same icons (spec mcp-server, «Datos públicos en JSON»).
 import categoriesByName from "../data/icon-categories.json";
 import { buildEntries, FILE_GROUP, type GalleryEntry, type GalleryKind, pascal } from "./gallery";
-import { FLAGS, ICON_NAMES } from "./untitled";
+import type { Lang } from "./i18n";
+import { FLAGS, flagsIn, ICON_NAMES } from "./untitled";
 
 const payments = import.meta.glob<string>("../../../../packages/assets/dist/payments/*.svg", {
 	query: "?no-inline",
@@ -46,9 +47,9 @@ export const iconCategories = (): Record<string, string[]> =>
 		]),
 	);
 
-/** Flag code → country name in Spanish. */
-export const flagTitles = (): Record<string, string> =>
-	Object.fromEntries(FLAGS.map(({ code, title }) => [code, title]));
+/** Flag code → country name. */
+export const flagTitles = (lang: Lang = "es"): Record<string, string> =>
+	Object.fromEntries(flagsIn(lang).map(({ code, title }) => [code, title]));
 
 export function galleryEntries(kind: GalleryKind): GalleryEntry[] {
 	return buildEntries(

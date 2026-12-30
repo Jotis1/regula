@@ -53,10 +53,10 @@ import {
 	Type01,
 	VideoRecorder,
 } from "@untitledui/icons";
-import { hrefIn, type Lang } from "./i18n";
-import { textsOf } from "./i18n/texts";
 import { STANDARD_AREAS } from "./lib/catalog";
 import { fold } from "./lib/fold";
+import { hrefIn, type Lang } from "./lib/i18n";
+import { textsOf } from "./lib/i18n/texts";
 import { byId, groupLabel, type NavGroup, type NavItem, named, navSectionOf, pageOf, pagesOf } from "./nav";
 
 /** The icon of each group of pages or components and each standards area, by its id. A test checks none is missing or repeated. */

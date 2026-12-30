@@ -4,8 +4,8 @@
 // allows in empty states. One main action, going back to the home page; the search, as the secondary one.
 import { BackgroundPattern, Button, FeaturedIcon } from "@jotis-me/react";
 import { SearchLg } from "@untitledui/icons";
-import { shell } from "../i18n/es/shell";
 import Base from "../layouts/Base.astro";
+import { shell } from "../lib/i18n/es/shell";
 
 // shortcut: Vercel serves one 404 for every address, so it is in Spanish until `/en/` has its own (task 3.5)
 const t = shell.notFound;

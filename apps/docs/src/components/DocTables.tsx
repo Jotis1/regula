@@ -9,6 +9,8 @@ import {
 	exceptionOver,
 	exceptionRatio,
 } from "../lib/contrast-exceptions";
+import { fill } from "../lib/i18n";
+import type { ComponentTexts } from "../lib/i18n/es/component";
 import { CODE, descriptionParts, inline } from "../lib/inline";
 import type { PropRow } from "../lib/props";
 import { TypeText } from "./TypeText";
@@ -39,12 +41,13 @@ function Description({ text }: { text: string }) {
 }
 
 /** A table of text: the head and the cells are HTML of the repo. */
-export function HtmlTable({ head, rows }: { head: string[]; rows: string[][] }) {
-	const label = head.map((h) => h.replace(/<[^>]+>/g, "")).join(", ");
+/** `name`: what a screen reader hears, with the titles of the columns in `{head}`. */
+export function HtmlTable({ name, head, rows }: { name: string; head: string[]; rows: string[][] }) {
+	const titles = head.map((h) => h.replace(/<[^>]+>/g, "")).join(", ");
 	return (
 		<Table<string[]>
 			size="sm"
-			aria-label={`Tabla: ${label}`}
+			aria-label={fill(name, { head: titles })}
 			columns={head.map((h, i) => ({
 				key: String(i),
 				label: <Rich html={h} />,
@@ -94,27 +97,28 @@ export function ContrastExceptions() {
 	);
 }
 
-export type PropKind = "Prop" | "Campo";
+/** What a row is: a prop, or a field of a type. */
+export type PropKind = "prop" | "field";
 
 /** `types`: the ones that the page explains, to link them. */
-const propColumns = (kind: PropKind, types: string[]): TableColumn<PropRow>[] => [
+const propColumns = (t: ComponentTexts["props"], kind: PropKind, types: string[]): TableColumn<PropRow>[] => [
 	{
 		key: "name",
-		label: kind,
+		label: t[kind].name,
 		primary: true,
 		render: (p) => (
 			<>
 				<code className={CODE}>{p.name}</code>
 				{p.required ? (
-					<span className="ml-1 text-xs font-medium text-brand-tertiary">{requiredIn(kind)}</span>
+					<span className="ml-1 text-xs font-medium text-brand-tertiary">{t[kind].required}</span>
 				) : null}
 			</>
 		),
 	},
-	{ key: "type", label: "Tipo", wrap: true, render: (p) => <TypeText text={p.type} types={types} /> },
+	{ key: "type", label: t.type, wrap: true, render: (p) => <TypeText text={p.type} types={types} /> },
 	{
 		key: "defaultValue",
-		label: "Por defecto",
+		label: t.default,
 		render: (p) =>
 			p.defaultValue === undefined ? (
 				<span className="text-quaternary">-</span>
@@ -124,26 +128,25 @@ const propColumns = (kind: PropKind, types: string[]): TableColumn<PropRow>[] =>
 	},
 	{
 		key: "description",
-		label: "Descripción",
+		label: t.description,
 		wrap: true,
 		render: (p) => <Description text={p.description} />,
 	},
 ];
 
-export const requiredIn = (kind: PropKind) => (kind === "Prop" ? "obligatoria" : "obligatorio");
-
 interface PropsDataTableProps {
 	rows: PropRow[];
 	label: string;
-	kind?: PropKind;
-	types?: string[];
+	kind: PropKind;
+	types: string[];
+	texts: ComponentTexts["props"];
 }
 
-export const PropsDataTable = ({ rows, label, kind = "Prop", types = [] }: PropsDataTableProps) => (
+export const PropsDataTable = ({ rows, label, kind, types, texts }: PropsDataTableProps) => (
 	<Table<PropRow>
 		size="sm"
-		aria-label={`${kind}s de ${label}`}
-		columns={propColumns(kind, types)}
+		aria-label={fill(texts[kind].of, { label })}
+		columns={propColumns(texts, kind, types)}
 		rows={rows}
 	/>
 );
