@@ -26,11 +26,11 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 			{ label: "Cuenta activa", props: { children: "Activa", dot: true, color: "success" } },
 			{
 				label: "Cambio de una métrica",
-				props: { children: "12 %", icon: "TrendUp01", color: "success", type: "modern" },
+				props: { children: "12 %", icon: "TrendUp01", color: "success", variant: "modern" },
 			},
 		],
 		children: "Pagado",
-		tweaks: { label: { kind: "hidden" }, removeLabel: { kind: "hidden" } },
+		tweaks: { label: { kind: "hidden" } },
 		// Los pies son frases de la ficha (content/components/badge.md), letra a letra
 		examples: [
 			{
@@ -66,17 +66,14 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 	},
 	Tag: {
 		children: "Facturas",
-		tweaks: { removeLabel: { kind: "hidden" } },
 	},
 	Avatar: {
 		props: { initials: "AD", alt: "Arthur Dent", count: 3, company: "Stripe" },
-		tweaks: { statusLabel: { kind: "hidden" }, badgeLabel: { kind: "hidden" } },
 		rules: INSIGNIAS,
 	},
 	AvatarGroup: {
 		props: { items: PERSONAS, max: 3 },
 		tweaks: {
-			addLabel: { kind: "hidden" },
 			max: { kind: "number", min: 1, max: 5 },
 		},
 	},
@@ -88,12 +85,10 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 			count: 3,
 			company: "Stripe",
 		},
-		tweaks: { statusLabel: { kind: "hidden" }, badgeLabel: { kind: "hidden" } },
 		rules: INSIGNIAS,
 	},
 	AvatarProfilePhoto: {
 		props: { initials: "AD", alt: "Arthur Dent" },
-		tweaks: { verifiedLabel: { kind: "hidden" } },
 	},
 	CheckIcon: { props: {} },
 	CheckItem: {
@@ -111,9 +106,8 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 		},
 	},
 	RatingBadge: {
-		props: { title: "Mejor del año", supportingText: "2.000+ reseñas" },
+		props: { title: "Mejor del año", supporting: "2.000+ reseñas" },
 		tweaks: {
-			ratingLabel: { kind: "hidden" },
 			rating: { kind: "number", min: 0, max: 5, step: 0.5 },
 		},
 		rules: [{ when: { stars: false }, disable: ["rating"], reason: "Sin estrellas no hay nota." }],

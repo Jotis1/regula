@@ -1,4 +1,4 @@
-// Carousel con `type="strip"` a 390 px y con el JavaScript desactivado: la página se pinta solo en el servidor, se ve la
+// Carousel con `variant="strip"` a 390 px y con el JavaScript desactivado: la página se pinta solo en el servidor, se ve la
 // primera diapositiva entera y parte de la segunda, la fila se desplaza y no hay flechas.
 import { expect, test } from "./fixtures";
 

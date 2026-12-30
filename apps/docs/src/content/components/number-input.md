@@ -16,7 +16,7 @@ astroNote: "Los botones y las flechas necesitan JavaScript: úsalo en una isla c
 
 **Formato.** Siempre en `es-ES`, sea cual sea el idioma del navegador: se escribe y se ve con coma decimal (`12,5`) y punto de miles desde cinco cifras (`10.800`). Un punto que no puede ser de miles cuenta como coma: `12.50` es 12,5. La rueda del ratón no cambia el valor.
 
-**Importes.** Con `formatOptions={{ style: "currency", currency: "EUR" }}` se ve en euros, con sus céntimos. Los importes que se escriben enteros no llevan `step`: con él, al salir del campo se ajustan al paso.
+**Importes.** Con `format={{ style: "currency", currency: "EUR" }}` se ve en euros, con sus céntimos. Los importes que se escriben enteros no llevan `step`: con él, al salir del campo se ajustan al paso.
 
 **Valor fuera de un paso.** El campo enseña siempre el `value` que recibe, aunque no caiga en un paso, y los botones van al siguiente. Lo que se escribe a mano sí se ajusta, salvo si ese valor no cae en ningún paso.
 

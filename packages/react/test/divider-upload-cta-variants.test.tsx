@@ -81,7 +81,7 @@ describe("ContentDivider: con botones", () => {
 
 describe("FileUpload: progreso de relleno e icono de archivo", () => {
 	it("fill pinta el fondo hasta el porcentaje, con una barra de progreso con nombre y el porcentaje junto al tamaño", () => {
-		render(<FileUpload files={files} progressStyle="fill" />);
+		render(<FileUpload files={files} progressVariant="fill" />);
 		const bar = screen.getByRole("progressbar", { name: /video\.mp4/ });
 		expect(bar.getAttribute("aria-valuenow")).toBe("40");
 		expect((bar as HTMLElement).style.width).toBe("calc(40% - 2px)");
@@ -111,7 +111,7 @@ describe("FileUpload: progreso de relleno e icono de archivo", () => {
 	});
 
 	it("con fill es accesible en claro y oscuro", async () => {
-		await expectAccessibleInThemes(<FileUpload files={files} progressStyle="fill" />);
+		await expectAccessibleInThemes(<FileUpload files={files} progressVariant="fill" />);
 	});
 });
 

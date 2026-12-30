@@ -1,17 +1,20 @@
 import { Check, CheckCircle } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
 
-export type CheckIconType = "default" | "line" | "filled";
+export type CheckIconVariant = "default" | "line" | "filled";
 export type CheckIconColor = "brand" | "gray" | "success";
 export type CheckIconSize = "sm" | "md" | "lg" | "xl";
 
 export interface CheckIconProps {
+	// Figma `Check icon`, `1254:137887`
 	/**
-	 * `default` círculo tintado con el check - `line` círculo de contorno con el check - `filled` círculo sólido con el
-	 * check en blanco (Figma `Check icon`, `1254:137887`).
+	 * How the circle is painted.
+	 * - `default`: a circle with a tint of the colour, and the check in the colour.
+	 * - `line`: only the outline of the circle, with the check. The lightest one.
+	 * - `filled`: a circle of the solid colour, with a white check. The one that stands out most.
 	 * @default "default"
 	 */
-	type?: CheckIconType;
+	variant?: CheckIconVariant;
 	/**
 	 * Color of the circle.
 	 * @default "brand"
@@ -46,8 +49,8 @@ const SOLID: Record<CheckIconColor, string> = {
 };
 
 /** Check en círculo para listas de lo que incluye un plan o de pasos hechos. Es decorativo: el texto va al lado. */
-export function CheckIcon({ type = "default", color = "brand", size = "md", className }: CheckIconProps) {
-	if (type === "line")
+export function CheckIcon({ variant = "default", color = "brand", size = "md", className }: CheckIconProps) {
+	if (variant === "line")
 		return (
 			<span aria-hidden="true" className={cx("inline-flex shrink-0", LINE[color], className)}>
 				<CheckCircle size={{ sm: 20, md: 24, lg: 28, xl: 32 }[size]} />
@@ -59,7 +62,7 @@ export function CheckIcon({ type = "default", color = "brand", size = "md", clas
 			className={cx(
 				"inline-flex shrink-0 items-center justify-center rounded-full",
 				BOX[size],
-				type === "filled" ? [SOLID[color], "text-fg-white"] : TINT[color],
+				variant === "filled" ? [SOLID[color], "text-fg-white"] : TINT[color],
 				className,
 			)}
 		>

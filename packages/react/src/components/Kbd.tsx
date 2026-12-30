@@ -5,8 +5,9 @@ export type KbdVariant = "menu" | "field";
 
 export interface KbdProps {
 	/**
-	 * `menu`: el atajo de un elemento de menú, texto de 12px de la fuente del cuerpo con filo `border-secondary`.
-	 * `field`: la pista de un campo o botón de búsqueda («Ctrl K»), de 22px de alto, con fondo `bg-secondary` y Geist Mono.
+	 * Where the shortcut goes.
+	 * - `menu`: at the end of an option of a menu. Small text with a thin border and no background.
+	 * - `field`: inside a search field or button, such as "Ctrl K". Taller, on grey and in a monospaced font.
 	 * @default "menu"
 	 */
 	variant?: KbdVariant;

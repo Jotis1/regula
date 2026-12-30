@@ -172,7 +172,7 @@ describe("CardHeader", () => {
 				badgeColor="success"
 				avatar={{ initials: "AM" }}
 				menu
-				menuLabel="Opciones de Ana"
+				labels={{ menu: "Opciones de Ana" }}
 			/>,
 		);
 		expect(screen.getByText("Nueva").parentElement?.className).toContain("bg-utility-green-50");

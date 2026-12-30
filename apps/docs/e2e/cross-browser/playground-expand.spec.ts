@@ -45,7 +45,7 @@ test("an open menu is seen whole", async ({ page }) => {
 
 test("it takes the window at its real size, and Escape brings it back with its changes", async ({ page }) => {
 	const pg = await open(page, "header-nav");
-	await pg.locator('[data-prop="type"] button[aria-haspopup=listbox]').click();
+	await pg.locator('[data-prop="variant"] button[aria-haspopup=listbox]').click();
 	await page.getByRole("option", { name: "underline" }).click();
 	const height = await page.evaluate(() => document.documentElement.scrollHeight);
 	const button = pg.getByRole("button", { name: "Ampliar" });
@@ -74,7 +74,9 @@ test("it takes the window at its real size, and Escape brings it back with its c
 	await expect(dialog).toHaveCount(0);
 	await expect(button).toBeFocused();
 	await expect(page.locator("[inert] header, header[inert]")).toHaveCount(0);
-	await expect(pg.locator('[data-prop="type"] button[aria-haspopup=listbox]')).toContainText("underline");
+	await expect(pg.locator('[data-prop="variant"] button[aria-haspopup=listbox]')).toContainText(
+		"underline",
+	);
 	expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
 });
 

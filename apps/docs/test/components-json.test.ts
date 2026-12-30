@@ -8,6 +8,7 @@ import * as react from "@jotis-me/react";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { type ComponentEntry, componentsJson } from "../src/lib/components-json";
+import { descriptionParts } from "../src/lib/inline";
 import { nativeOf, propsOf } from "../src/lib/props";
 import { snippetsOf } from "../src/lib/snippets";
 import { typesOf } from "../src/lib/types";
@@ -95,6 +96,39 @@ describe("componentsJson", () => {
 		expect(button?.native.map((t) => t.element)).toEqual(["button", "a"]);
 		expect(button?.native[0]?.attributes).toContain("disabled");
 		expect(json.components.find((c) => c.name === "Avatar")?.native).toEqual([]);
+	});
+
+	it("cada valor de variant, type y ...Variant tiene su línea en la descripción", () => {
+		// `Input` takes the types of HTML, and the badges of the chat are called what they are
+		const exempt = new Set(["Input", "ChatBadge"]);
+		const missing: string[] = [];
+		let checked = 0;
+		for (const c of json.components.filter((c) => !exempt.has(c.name))) {
+			// `type: TableCellType` is `keyof TableCellData`: its values are the fields of that type
+			const valuesOf = (type: string) => {
+				const keyOf = c.types.find((t) => t.name === type)?.accepts[0]?.match(/^keyof (\w+)$/)?.[1];
+				const fields = c.types.find((t) => t.name === keyOf)?.fields;
+				return (
+					fields?.map((f) => f.name.replaceAll('"', "")) ??
+					[...type.matchAll(/"([^"]+)"/g)].map((m) => m[1] as string)
+				);
+			};
+			const rows = [
+				...c.props.map((p) => ({ of: c.name, p })),
+				...c.types.flatMap((t) => t.fields.map((p) => ({ of: `${c.name} (${t.name})`, p }))),
+			];
+			for (const { of, p } of rows) {
+				if (!/^(variant|type)$|Variant$/.test(p.name)) continue;
+				const { items } = descriptionParts(p.description);
+				for (const value of valuesOf(p.type)) {
+					checked++;
+					if (!items.some((item) => item.startsWith(`\`${value}\`: `)))
+						missing.push(`${of}: ${p.name}="${value}"`);
+				}
+			}
+		}
+		expect(missing).toEqual([]);
+		expect(checked).toBeGreaterThan(200);
 	});
 
 	it("trae los tipos que usan las props, y una lista vacía si no hay ninguno", () => {

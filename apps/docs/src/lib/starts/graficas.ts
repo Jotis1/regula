@@ -10,7 +10,7 @@ export const graficas: Record<string, Start> = {
 		tall: true,
 		props: {
 			"aria-label": "Gastos de agosto a enero",
-			labels: ["Ago", "Sep", "Oct", "Nov", "Dic", "Ene"],
+			categories: ["Ago", "Sep", "Oct", "Nov", "Dic", "Ene"],
 			series: "Gastos y presupuesto",
 			format: "Euros",
 			legend: "top",
@@ -40,7 +40,7 @@ export const graficas: Record<string, Start> = {
 		tall: true,
 		props: {
 			"aria-label": "Gasto de agosto a enero",
-			labels: "Meses",
+			categories: "Meses",
 			series: "Hogar y ocio",
 			format: "Euros",
 			legend: "top",
@@ -50,7 +50,7 @@ export const graficas: Record<string, Start> = {
 				label: "Comparar categorías",
 				props: {
 					orientation: "horizontal",
-					labels: "Categorías",
+					categories: "Categorías",
 					series: "Una sola serie",
 					legend: false,
 				},
@@ -64,7 +64,7 @@ export const graficas: Record<string, Start> = {
 		groups: [
 			{
 				name: "Lo esencial",
-				props: ["series", "labels", "stacked", "orientation", "legend", "format"],
+				props: ["series", "categories", "stacked", "orientation", "legend", "format"],
 			},
 			{ name: "Detalles", props: ["marker", "height", "interactive"] },
 		],
@@ -116,7 +116,7 @@ export const graficas: Record<string, Start> = {
 		props: { value: "1.218", label: "10 ene" },
 		tweaks: { height: { kind: "number", min: 80, max: 240, step: 20 } },
 		rules: [
-			{ when: { type: "minimal" }, disable: ["label"], reason: "El mínimo solo lleva el valor." },
+			{ when: { variant: "minimal" }, disable: ["label"], reason: "El mínimo solo lleva el valor." },
 			{ when: { tooltip: null }, disable: ["label"], reason: "Va en la burbuja." },
 		],
 	},

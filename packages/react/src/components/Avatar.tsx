@@ -20,8 +20,6 @@ export interface AvatarProps {
 	size?: AvatarSize;
 	/** Punto de estado abajo a la derecha. */
 	status?: AvatarStatus;
-	/** Texto del estado para lectores de pantalla. Por defecto, "En línea" o "Desconectado". */
-	statusLabel?: string;
 	/** Anillo `bg-primary` para apilar avatares. */
 	ring?: boolean;
 	/**
@@ -37,11 +35,13 @@ export interface AvatarProps {
 	 * estira al círculo.
 	 */
 	company?: string | ReactNode;
-	/**
-	 * Texto de la insignia para lectores de pantalla. Por defecto, «Verificado» o «N notificaciones»; el logo de
-	 * empresa sin `badgeLabel` es decorativo.
-	 */
-	badgeLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** What a screen reader says of the status. By default, "En línea" or "Desconectado". */
+		status?: string;
+		/** What a screen reader says of the badge. By default, "Verificado" or "3 notificaciones", and nothing for a company logo. */
+		badge?: string;
+	};
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -88,25 +88,24 @@ export function Avatar({
 	initials,
 	size = "md",
 	status,
-	statusLabel,
 	ring,
 	badge: asked,
 	count = 0,
 	company,
-	badgeLabel,
+	labels,
 	className,
 }: AvatarProps) {
 	// Nothing to count is not a badge
 	const badge = asked === "count" && count <= 0 ? undefined : asked;
 	// La insignia ocupa el sitio del punto de estado
 	const dot = badge ? undefined : status;
-	const statusText = dot ? (statusLabel ?? es[dot]) : undefined;
+	const statusText = dot ? (labels?.status ?? es[dot]) : undefined;
 	const badgeText =
 		badge === "verified"
-			? (badgeLabel ?? es.verified)
+			? (labels?.badge ?? es.verified)
 			: badge === "count"
-				? (badgeLabel ?? es.notifications(count))
-				: badgeLabel;
+				? (labels?.badge ?? es.notifications(count))
+				: labels?.badge;
 	const announced = statusText ?? badgeText;
 	// Con iniciales y `alt`, el avatar es una imagen con nombre: el estado entra en el nombre
 	const named = Boolean(alt && !src);

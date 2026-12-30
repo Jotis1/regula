@@ -90,13 +90,13 @@ export function ProgressBarExample() {
 				<ProgressBar value={62} aria-label="Presupuesto usado" />
 			</div>
 			<div className="max-w-[360px]">
-				<ProgressBar value={30} label="bottom" aria-label="Subida" />
+				<ProgressBar value={30} valuePosition="bottom" aria-label="Subida" />
 			</div>
 			<div className="max-w-[360px]">
-				<ProgressBar value={50} label="top-floating" aria-label="Importación" />
+				<ProgressBar value={50} valuePosition="top-floating" aria-label="Importación" />
 			</div>
 			<div className="max-w-[360px]">
-				<ProgressBar value={70} label="bottom-floating" aria-label="Copia de seguridad" />
+				<ProgressBar value={70} valuePosition="bottom-floating" aria-label="Copia de seguridad" />
 			</div>
 		</div>
 	);
@@ -143,25 +143,30 @@ export function ProgressStepsExample() {
 				size="sm"
 			/>
 			<ProgressSteps aria-label="Alta con iconos" steps={STEPS} current={1} marker="featured" />
-			<ProgressSteps aria-label="Alta con rayas" steps={STEPS} current={1} type="text-line" />
+			<ProgressSteps aria-label="Alta con rayas" steps={STEPS} current={1} variant="text-line" />
 			<div className="flex flex-wrap items-center gap-x-10 gap-y-4">
-				<ProgressSteps aria-label="Alta mínima" steps={STEPS} current={2} type="minimal" />
+				<ProgressSteps aria-label="Alta mínima" steps={STEPS} current={2} variant="minimal" />
 				<ProgressSteps
 					aria-label="Alta mínima con números"
 					steps={STEPS}
 					current={2}
-					type="minimal"
+					variant="minimal"
 					marker="number"
 				/>
-				<ProgressSteps aria-label="Alta unida" steps={STEPS} current={1} type="minimal-connected" />
+				<ProgressSteps
+					aria-label="Alta unida"
+					steps={STEPS}
+					current={1}
+					variant="minimal-connected"
+				/>
 			</div>
 			<div className="grid grid-cols-3 gap-8">
-				<ProgressSteps aria-label="Alta en columna" steps={STEPS} current={1} type="icons-text" />
+				<ProgressSteps aria-label="Alta en columna" steps={STEPS} current={1} variant="icons-text" />
 				<ProgressSteps
 					aria-label="Alta en columna con números"
 					steps={STEPS}
 					current={1}
-					type="icons-centered"
+					variant="icons-centered"
 					orientation="vertical"
 					marker="number"
 					size="sm"
@@ -170,7 +175,7 @@ export function ProgressStepsExample() {
 					aria-label="Alta en columna con rayas"
 					steps={STEPS}
 					current={1}
-					type="text-line"
+					variant="text-line"
 					orientation="vertical"
 					size="sm"
 				/>

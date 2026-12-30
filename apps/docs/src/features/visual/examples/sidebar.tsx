@@ -183,7 +183,7 @@ function FeaturedCards() {
 					<span className="font-semibold text-primary">Completa tu cuenta</span>
 					<span className="text-quaternary">Paso 3 de 4</span>
 				</div>
-				<ProgressBar value={75} label={false} aria-label="Cuenta completada" />
+				<ProgressBar value={75} valuePosition={false} aria-label="Cuenta completada" />
 				<ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm font-medium text-tertiary">
 					{checks.map((text, i) => (
 						<li key={text} className="flex items-center gap-1.5">
@@ -303,7 +303,7 @@ function FeaturedCards() {
 					<span className="font-semibold text-primary">Prueba gratuita</span>
 					<span className="text-quaternary">Quedan 24 días</span>
 				</div>
-				<ProgressBar value={32} label={false} aria-label="Prueba gratuita usada" />
+				<ProgressBar value={32} valuePosition={false} aria-label="Prueba gratuita usada" />
 				<Button hierarchy="secondary" size="md" className="w-full">
 					Mejorar ahora
 				</Button>
@@ -348,7 +348,7 @@ export function SidebarNavExample() {
 				{frame(
 					1000,
 					<SidebarNav
-						type="slim"
+						variant="slim"
 						brand={brand}
 						mark={mark}
 						onOpenSearch={() => {}}
@@ -364,7 +364,7 @@ export function SidebarNavExample() {
 			{frame(
 				960,
 				<SidebarNav
-					type="dual-tier"
+					variant="dual-tier"
 					brand={brand}
 					search
 					items={mainItems}
@@ -377,7 +377,7 @@ export function SidebarNavExample() {
 				{frame(
 					820,
 					<SidebarNav
-						type="sections-dividers"
+						variant="sections-dividers"
 						brand={brand}
 						onOpenSearch={() => {}}
 						searchShortcut="Ctrl K"
@@ -432,7 +432,7 @@ export function SidebarNavExample() {
 				{frame(
 					820,
 					<SidebarNav
-						type="sections-subheadings"
+						variant="sections-subheadings"
 						brand={brand}
 						search
 						sections={[

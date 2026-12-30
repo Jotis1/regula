@@ -31,7 +31,13 @@ describe("Input y Textarea: sin las props nuevas", () => {
 		).toMatchBefore(INPUT_BEFORE[1]);
 		expect(
 			renderToStaticMarkup(
-				<Input label="Web" prefix="https://" trailing={HelpCircle} icon={Mail01} defaultValue="x" />,
+				<Input
+					label="Web"
+					prefix="https://"
+					iconTrailing={HelpCircle}
+					iconLeading={Mail01}
+					defaultValue="x"
+				/>,
 			),
 		).toMatchBefore(INPUT_BEFORE[2]);
 		expect(
@@ -201,7 +207,7 @@ describe("Input type=datetime-local", () => {
 	});
 
 	it("el botón del calendario abre el selector nativo y se puede cambiar su nombre", async () => {
-		render(<Input label="Fecha" type="datetime-local" pickerLabel="Abrir calendario" />);
+		render(<Input label="Fecha" type="datetime-local" labels={{ picker: "Abrir calendario" }} />);
 		const input = screen.getByLabelText("Fecha") as HTMLInputElement;
 		const showPicker = vi.fn();
 		input.showPicker = showPicker;
@@ -218,8 +224,8 @@ describe("Input type=datetime-local", () => {
 		expect(onChange).toHaveBeenCalledTimes(1);
 	});
 
-	it("con icon propio no pone el botón del calendario", () => {
-		render(<Input label="Fecha" type="datetime-local" icon={Clock} />);
+	it("con iconLeading propio no pone el botón del calendario", () => {
+		render(<Input label="Fecha" type="datetime-local" iconLeading={Clock} />);
 		expect(screen.queryByRole("button", { name: "Elegir fecha" })).toBeNull();
 	});
 });
@@ -266,7 +272,9 @@ describe("Input type=file", () => {
 	});
 
 	it("se pueden cambiar los textos y disabled apaga el botón", () => {
-		render(<Input label="Archivo" type="file" chooseFileLabel="Browse" noFileLabel="Nada" disabled />);
+		render(
+			<Input label="Archivo" type="file" labels={{ chooseFile: "Browse", noFile: "Nada" }} disabled />,
+		);
 		expect(screen.getByText("Nada")).toBeTruthy();
 		expect((screen.getByText("Browse") as HTMLButtonElement).disabled).toBe(true);
 	});

@@ -11,7 +11,7 @@ import { useControllable } from "../internal/use-controllable.js";
 // El paquete no depende de los tipos de Node: el empaquetador de la app sustituye `process.env.NODE_ENV`
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 
-export type TabsType =
+export type TabsVariant =
 	"underline" | "button-brand" | "button-gray" | "button-border" | "button-minimal" | "line";
 export type TabsOrientation = "horizontal" | "vertical";
 export type TabsSize = "sm" | "md";
@@ -48,12 +48,16 @@ export interface TabsProps {
 	 */
 	orientation?: TabsOrientation;
 	/**
-	 * `underline` para secciones de página; `button-border` como control segmentado dentro de una tarjeta;
-	 * `button-brand` cuando la navegación es la protagonista; `button-minimal`, un segmentado sin borde; `line`, una raya de
-	 * 2px a la izquierda de la actual (en horizontal se pinta como `underline`).
+	 * How the chosen tab is marked.
+	 * - `underline`: a line under it. For the sections of a page. In vertical, it is painted as `line`.
+	 * - `button-brand`: a tint of the brand colour behind it. When the navigation is the main thing.
+	 * - `button-gray`: a grey background behind it. The same as `button-brand`, but quieter.
+	 * - `button-border`: a segmented control: all the tabs in a grey box with a border. For inside a card.
+	 * - `button-minimal`: the same segmented control, with no border.
+	 * - `line`: a line on its left, for `orientation="vertical"`. In horizontal, it is painted as `underline`.
 	 * @default "underline"
 	 */
-	type?: TabsType;
+	variant?: TabsVariant;
 	/**
 	 * Alto: `sm` 36 - `md` 44.
 	 * @default "sm"
@@ -76,7 +80,7 @@ export interface TabsProps {
 	className?: string;
 }
 
-const LIST: Record<TabsType, string> = {
+const LIST: Record<TabsVariant, string> = {
 	underline: "gap-3 shadow-[inset_0_-1px_0_var(--border-secondary)]",
 	"button-brand": "",
 	"button-gray": "",
@@ -86,7 +90,7 @@ const LIST: Record<TabsType, string> = {
 	line: "gap-0.5",
 };
 
-const TAB: Record<TabsType, string> = {
+const TAB: Record<TabsVariant, string> = {
 	underline: "h-auto rounded-none px-1 pt-0 pb-3 data-selected:text-brand-secondary",
 	"button-brand":
 		"data-hovered:bg-brand-primary_alt data-hovered:text-brand-secondary data-selected:text-brand-secondary",
@@ -98,7 +102,7 @@ const TAB: Record<TabsType, string> = {
 
 // El mismo aspecto para los enlaces: `aria-current` hace de «seleccionada», y `hover:` y `focus-visible:`, de los estados de
 // React Aria. Van escritos enteros para que Tailwind los encuentre.
-const LINK_TAB: Record<TabsType, string> = {
+const LINK_TAB: Record<TabsVariant, string> = {
 	underline: "h-auto rounded-none px-1 pt-0 pb-3 aria-[current]:text-brand-secondary",
 	"button-brand":
 		"hover:bg-brand-primary_alt hover:text-brand-secondary aria-[current]:text-brand-secondary",
@@ -110,7 +114,7 @@ const LINK_TAB: Record<TabsType, string> = {
 
 // Lo que marca la elegida. Va por debajo del texto de todas (`-z-10` en la lista, que lleva `isolate`), porque al deslizarse
 // pasa por encima de las vecinas.
-const INDICATOR: Record<TabsType, string> = {
+const INDICATOR: Record<TabsVariant, string> = {
 	underline: "inset-x-0 bottom-0 h-0.5 bg-fg-brand-primary_alt",
 	"button-brand": "inset-0 rounded-md bg-brand-primary_alt",
 	"button-gray": "inset-0 rounded-md bg-primary_hover",
@@ -129,7 +133,7 @@ export function Tabs({
 	defaultValue,
 	onChange,
 	orientation = "horizontal",
-	type: givenType = "underline",
+	variant: givenType = "underline",
 	size = "sm",
 	fullWidth = false,
 	children,
@@ -140,7 +144,7 @@ export function Tabs({
 	const vertical = orientation === "vertical";
 	const stretch = fullWidth && !vertical;
 	// La raya lateral solo tiene sentido en vertical, y la raya inferior solo en horizontal
-	const type: TabsType =
+	const type: TabsVariant =
 		givenType === "line" && !vertical
 			? "underline"
 			: givenType === "underline" && vertical

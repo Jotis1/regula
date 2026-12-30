@@ -4,7 +4,5 @@
 import { StreamScene } from "@jotis-me/react";
 
 export function WideSceneCanvas() {
-	return (
-		<StreamScene width={2580} variant="ending" next="Próximo directo: jueves, 20:00" headingLevel={2} />
-	);
+	return <StreamScene width={2580} type="ending" next="Próximo directo: jueves, 20:00" headingLevel={2} />;
 }

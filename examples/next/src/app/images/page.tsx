@@ -12,9 +12,9 @@ export default function Page() {
 			<h1 className="font-display text-display-sm font-semibold">Imágenes</h1>
 			<BlogPostCard title="Con fill" href="/" image={filled} />
 			<BlogPostCard title="Con su tamaño" href="/" image={sized} />
-			<TeamMemberCard type="image-top" name="Ada Lovelace" role="Matemática" image={filled} />
+			<TeamMemberCard variant="image-top" name="Ada Lovelace" role="Matemática" image={filled} />
 			<TeamMemberCard
-				type="image-glass-full-width"
+				variant="image-glass-full-width"
 				name="Grace Hopper"
 				role="Almirante"
 				image={sized}

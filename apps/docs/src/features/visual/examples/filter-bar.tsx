@@ -51,7 +51,7 @@ function Avanzada({ inicial }: { inicial: FilterCondition[] }) {
 	const [condiciones, setCondiciones] = useState(inicial);
 	return (
 		<FilterBar
-			type="advanced"
+			variant="advanced"
 			conditions={condiciones}
 			conditionFields={campos}
 			conditionOperators={operadores}
@@ -73,14 +73,14 @@ export function FilterBarExample() {
 				]}
 				defaultSegment="t"
 				search
-				searchPlaceholder="Buscar movimientos"
+				labels={{ searchPlaceholder: "Buscar movimientos" }}
 				activeFilters={[{ label: "Categoría: Hogar" }, { label: "Importe > 50 €" }]}
 				onRemoveFilter={nada}
 				onClear={nada}
 				onOpenFilters={nada}
 			/>
 			<FilterBar
-				type="simple"
+				variant="simple"
 				search
 				dates={
 					<Button hierarchy="secondary" size="sm" iconLeading={Calendar}>
@@ -90,21 +90,21 @@ export function FilterBarExample() {
 				onOpenFilters={nada}
 			/>
 			<FilterBar
-				type="tabs-search"
+				variant="tabs-search"
 				search
 				segments={vistas}
 				defaultSegment="todo"
 				onOpenFilters={nada}
 			/>
 			<FilterBar
-				type="tabs-date"
+				variant="tabs-date"
 				segments={periodos}
 				defaultSegment="12m"
 				dates={fechas}
 				onOpenFilters={nada}
 			/>
 			<FilterBar
-				type="date"
+				variant="date"
 				search
 				extra={
 					<>
@@ -126,14 +126,14 @@ export function FilterBarExample() {
 				onOpenFilters={nada}
 			/>
 			<FilterBar
-				type="dropdowns"
+				variant="dropdowns"
 				fields={[
 					{
 						label: "Buscar un pedido",
 						control: (
 							<Input
 								size="sm"
-								icon={SearchLg}
+								iconLeading={SearchLg}
 								aria-label="Buscar un pedido"
 								placeholder="Buscar"
 							/>
@@ -171,7 +171,7 @@ export function FilterBarExample() {
 				onClear={nada}
 			/>
 			<FilterBar
-				type="dropdowns-date"
+				variant="dropdowns-date"
 				fields={[
 					{
 						label: "Ordenar por",
@@ -213,7 +213,7 @@ export function FilterBarExample() {
 			/>
 			<div className="flex flex-col gap-6" style={{ width: 375, maxWidth: "100%" }}>
 				<FilterBar
-					type="tabs-search"
+					variant="tabs-search"
 					search
 					segments={vistas}
 					defaultSegment="todo"

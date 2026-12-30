@@ -251,7 +251,7 @@ describe("RadioGroup en tarjetas", () => {
 		const onChange = vi.fn();
 		render(
 			<RadioGroup
-				appearance="card"
+				variant="card"
 				aria-label="Plan"
 				defaultValue="basico"
 				options={PLANS}
@@ -271,7 +271,7 @@ describe("RadioGroup en tarjetas", () => {
 	});
 
 	it("pinta media, apoyo en línea y pista", () => {
-		render(<RadioGroup appearance="card" aria-label="Plan" options={PLANS} />);
+		render(<RadioGroup variant="card" aria-label="Plan" options={PLANS} />);
 		expect(screen.getByTestId("media-basico")).toBeTruthy();
 		expect(screen.getByText("10 €/mes").className).toContain("text-tertiary");
 		expect(screen.getByText("Hasta 10 personas.")).toBeTruthy();
@@ -280,7 +280,7 @@ describe("RadioGroup en tarjetas", () => {
 	it("indicador de casilla con check y opción deshabilitada", () => {
 		const { container } = render(
 			<RadioGroup
-				appearance="card"
+				variant="card"
 				indicator="checkbox"
 				aria-label="Plan"
 				defaultValue="basico"
@@ -291,7 +291,7 @@ describe("RadioGroup en tarjetas", () => {
 		expect((screen.getByRole("radio", { name: /Retirado/ }) as HTMLInputElement).disabled).toBe(true);
 	});
 
-	it("sin appearance, el aspecto de siempre", () => {
+	it("sin variant, el aspecto de siempre", () => {
 		const html = renderToString(<RadioGroup aria-label="Plan" options={PLANS} />);
 		expect(html).not.toContain("rounded-xl");
 		expect(html).not.toContain("10 €/mes");
@@ -299,7 +299,7 @@ describe("RadioGroup en tarjetas", () => {
 
 	it("sin infracciones de axe en claro y oscuro", async () => {
 		await expectAccessibleInThemes(
-			<RadioGroup appearance="card" aria-label="Plan" defaultValue="basico" options={PLANS} />,
+			<RadioGroup variant="card" aria-label="Plan" defaultValue="basico" options={PLANS} />,
 		);
 	});
 });
@@ -369,7 +369,7 @@ describe.each(["default", "card"] as const)("RadioGroup with nothing chosen, or 
 			render(
 				<RadioGroup
 					label="Comida"
-					appearance={appearance}
+					variant={appearance}
 					options={TIMES}
 					onChange={onChange}
 					{...given}
@@ -385,11 +385,11 @@ describe.each(["default", "card"] as const)("RadioGroup with nothing chosen, or 
 
 	it("an error without a text marks the options", () => {
 		const { container, rerender } = render(
-			<RadioGroup label="Comida" appearance={appearance} options={TIMES} />,
+			<RadioGroup label="Comida" variant={appearance} options={TIMES} />,
 		);
 		const marked = () => container.innerHTML.match(/border-error_subtle/g)?.length ?? 0;
 		expect(marked()).toBe(0);
-		rerender(<RadioGroup label="Comida" appearance={appearance} options={TIMES} error />);
+		rerender(<RadioGroup label="Comida" variant={appearance} options={TIMES} error />);
 		expect(marked()).toBe(TIMES.length);
 	});
 });

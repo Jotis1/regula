@@ -12,8 +12,8 @@ export function MajorPicker({
 		<Dropdown
 			label={`Versión ${current}`}
 			items={majors.map((m) => ({ label: `Versión ${m.label}`, value: m.path }))}
-			selectedValue={majors.find((m) => m.label === current)?.path}
-			onSelectionChange={(path) => location.assign(path)}
+			value={majors.find((m) => m.label === current)?.path}
+			onChange={(path) => location.assign(path)}
 		/>
 	);
 }

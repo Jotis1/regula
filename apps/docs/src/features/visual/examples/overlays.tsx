@@ -94,7 +94,7 @@ export function SlideoutExample() {
 				}
 			>
 				<Input label="Concepto" defaultValue="Alquiler" />
-				<Input label="Importe" defaultValue="650,00" trailing={CurrencyEuro} />
+				<Input label="Importe" defaultValue="650,00" iconTrailing={CurrencyEuro} />
 				<Select label="Categoría" options={["Hogar", "Transporte", "Ocio"]} />
 			</Slideout>
 		</div>
@@ -293,7 +293,7 @@ export function BannerExample() {
 				icon={Mail01}
 				title="Resumen semanal por correo."
 				description="Un correo los lunes, nada más."
-				email={{ buttonLabel: "Suscribirme", hint: "Puedes darte de baja cuando quieras." }}
+				email={{ hint: "Puedes darte de baja cuando quieras." }}
 				onClose={() => {}}
 			/>
 			<Banner
@@ -317,7 +317,7 @@ export function BannerExample() {
 			/>
 			<div style={{ margin: "0 -16px" }}>
 				<Banner
-					layout="full"
+					variant="full"
 					theme="brand"
 					slim
 					title="Estás viendo datos de ejemplo."

@@ -15,21 +15,20 @@ import {
 	AvatarGroup,
 	Badge,
 	BlogPostCard,
-	type BlogPostCardType,
 	Button,
 	Carousel,
 	Footer,
 	type FooterColumn,
-	type FooterType,
+	type FooterVariant,
 	Input,
 	JobPostCard,
 	PricingCard,
-	type PricingCardType,
+	type PricingCardVariant,
 	RatingBadge,
 	ScaledPreview,
 	SubscribeCard,
 	TeamMemberCard,
-	type TeamMemberCardType,
+	type TeamMemberCardVariant,
 	Testimonial,
 } from "@jotis-me/react";
 import { FlagEs } from "@untitledui/country-flags";
@@ -44,7 +43,7 @@ const COLUMNAS: FooterColumn[] = [
 				label: "Informes",
 				href: "#",
 				badge: (
-					<Badge size="sm" color="gray" type="modern">
+					<Badge size="sm" color="gray" variant="modern">
 						Nuevo
 					</Badge>
 				),
@@ -119,22 +118,22 @@ const app = (
 		<AppStoreBadge store="google-play" href="#" logo={<StoreGooglePlayLogo />} />
 	</div>
 );
-const ASIDE: Partial<Record<FooterType, "app" | "form">> = {
-	"large-03": "app",
-	"large-04": "form",
-	"large-07": "app",
-	"large-08": "form",
-	"large-11": "app",
-	"large-16": "form",
-	"small-04": "form",
+const ASIDE: Partial<Record<FooterVariant, "app" | "form">> = {
+	"columns-app": "app",
+	"columns-newsletter": "form",
+	"links-app": "app",
+	"links-newsletter": "form",
+	"cta-centered-links": "app",
+	"centered-newsletter": "form",
+	"compact-app": "form",
 };
-const CTA_FORM = new Set<FooterType>(["large-05", "large-06", "large-12"]);
+const CTA_FORM = new Set<FooterVariant>(["newsletter-top", "cta-band"]);
 
-function Pie({ type, theme }: { type: FooterType; theme?: "default" | "brand" }) {
+function Pie({ type, theme }: { type: FooterVariant; theme?: "default" | "brand" }) {
 	const aside = ASIDE[type] === "app" ? app : ASIDE[type] === "form" ? suscripcion : undefined;
 	return (
 		<Footer
-			type={type}
+			variant={type}
 			theme={theme}
 			brand={
 				<a
@@ -146,21 +145,21 @@ function Pie({ type, theme }: { type: FooterType; theme?: "default" | "brand" })
 			}
 			description="Tus cuentas, claras y en un sitio."
 			extra={
-				type === "large-02" || type === "large-06" ? (
-					<RatingBadge title="La mejor app de finanzas" supportingText="2.000+ reseñas" />
-				) : type === "large-04" || type === "large-05" || type === "large-12" ? (
+				type === "columns-social" ? (
+					<RatingBadge title="La mejor app de finanzas" supporting="2.000+ reseñas" />
+				) : type === "columns-newsletter" || type === "newsletter-top" || type === "cta-band" ? (
 					<AvatarGroup
 						size="sm"
 						items={[{ initials: "AD" }, { initials: "TR" }, { initials: "MA" }]}
 					/>
 				) : undefined
 			}
-			columns={type === "large-14" ? COLUMNAS.slice(0, 3) : COLUMNAS}
+			columns={type === "columns-tagline" ? COLUMNAS.slice(0, 3) : COLUMNAS}
 			links={FILA}
 			cta={
 				CTA_FORM.has(type)
 					? {
-							title: type === "large-12" ? "Entérate cuando salga" : "Recibe nuestra carta",
+							title: type === "cta-band" ? "Entérate cuando salga" : "Recibe nuestra carta",
 							description: "Una vez a la semana. Sin spam.",
 							actions: (
 								<div className="flex gap-3">
@@ -169,14 +168,14 @@ function Pie({ type, theme }: { type: FooterType; theme?: "default" | "brand" })
 								</div>
 							),
 						}
-					: type === "large-14"
+					: type === "columns-tagline"
 						? {
 								title: "Ordena tu dinero con Regula",
 								description: "Menos tiempo con las cuentas, más con lo que importa.",
 							}
 						: {
 								title:
-									type === "large-10" ? "Prueba 30 días gratis" : "Empieza hoy con Regula",
+									type === "cta-split" ? "Prueba 30 días gratis" : "Empieza hoy con Regula",
 								description: "Más de 4.000 personas ya ordenan sus cuentas.",
 								actions: (
 									<>
@@ -194,15 +193,29 @@ function Pie({ type, theme }: { type: FooterType; theme?: "default" | "brand" })
 	);
 }
 
-const TIPOS: FooterType[] = [
-	...Array.from({ length: 16 }, (_, i) => `large-${String(i + 1).padStart(2, "0")}` as FooterType),
-	"small-01",
-	"small-02",
-	"small-03",
-	"small-04",
+const TIPOS: FooterVariant[] = [
+	"columns",
+	"columns-social",
+	"columns-app",
+	"columns-newsletter",
+	"newsletter-top",
+	"links-app",
+	"links-newsletter",
+	"cta-centered-columns",
+	"cta-split",
+	"cta-centered-links",
+	"cta-band",
+	"cta-centered",
+	"columns-tagline",
+	"centered",
+	"centered-newsletter",
+	"compact-links",
+	"compact",
+	"compact-social",
+	"compact-app",
 ];
 
-/** Los veinte tipos a 1280 de ancho, encogidos; el tema de marca; y la versión móvil, a 375. */
+/** Los diecinueve tipos a 1280 de ancho, encogidos; el tema de marca; y la versión móvil, a 375. */
 export function FooterExample() {
 	return (
 		<div className="flex flex-col gap-8">
@@ -212,7 +225,7 @@ export function FooterExample() {
 						<figcaption className="text-sm font-medium text-tertiary">{type}</figcaption>
 						<ScaledPreview
 							width={1280}
-							box={[368, type.startsWith("small") ? 70 : 175]}
+							box={[368, type.startsWith("compact") ? 70 : 175]}
 							className="rounded-lg shadow-[inset_0_0_0_1px_var(--border-secondary)]"
 						>
 							<Pie type={type} />
@@ -221,15 +234,15 @@ export function FooterExample() {
 				))}
 			</div>
 			<figure className="m-0 flex flex-col gap-2">
-				<figcaption className="text-sm font-medium text-tertiary">large-01 - marca</figcaption>
+				<figcaption className="text-sm font-medium text-tertiary">columns - marca</figcaption>
 				<ScaledPreview width={1280} box={[768, 280]} className="rounded-lg">
-					<Pie type="large-01" theme="brand" />
+					<Pie type="columns" theme="brand" />
 				</ScaledPreview>
 			</figure>
 			<figure className="m-0 flex flex-col gap-2" data-footer-mobile>
 				<figcaption className="text-sm font-medium text-tertiary">Móvil (375)</figcaption>
 				<div className="w-[375px] max-w-full rounded-lg shadow-[inset_0_0_0_1px_var(--border-secondary)]">
-					<Pie type="large-01" />
+					<Pie type="columns" />
 				</div>
 			</figure>
 		</div>
@@ -260,23 +273,16 @@ const TONOS = ["bg-utility-brand-200", "bg-utility-sky-200", "bg-utility-pink-20
 
 /** Los ocho tipos en vertical y dos en horizontal. */
 export function BlogPostCardExample() {
-	const tipos: BlogPostCardType[] = [
-		"simple-01",
-		"simple-02",
-		"simple-03",
-		"simple-04",
-		"card-01",
-		"card-02",
-		"card-03",
-		"card-04",
-	];
+	const tipos = (["simple", "card"] as const).flatMap((variant) =>
+		(["category", "read-time", "tags", "overlay"] as const).map((meta) => ({ variant, meta })),
+	);
 	return (
 		<div className="flex flex-col gap-10">
 			<div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-8">
-				{tipos.map((type, i) => (
+				{tipos.map((tipo, i) => (
 					<BlogPostCard
-						key={type}
-						type={type}
+						key={`${tipo.variant}-${tipo.meta}`}
+						{...tipo}
 						{...ENTRADA}
 						image={<Portada tono={TONOS[i % 4] as string} />}
 					/>
@@ -290,7 +296,7 @@ export function BlogPostCardExample() {
 				/>
 				<BlogPostCard
 					{...ENTRADA}
-					type="card-01"
+					variant="card"
 					orientation="horizontal"
 					image={<Portada tono="bg-utility-sky-200" />}
 				/>
@@ -318,7 +324,7 @@ export function SubscribeCardExample() {
 				privacy={privacidad}
 			/>
 			<SubscribeCard
-				type="line"
+				variant="line"
 				description="Sin spam. Solo novedades, consejos y entrevistas, una vez a la semana."
 				privacy={privacidad}
 			/>
@@ -344,7 +350,7 @@ const PLAN = {
 	banner: "El plan más elegido",
 	callout: "¡El más elegido!",
 };
-const TIPOS_PLAN: PricingCardType[] = [
+const TIPOS_PLAN: PricingCardVariant[] = [
 	"icon",
 	"call-out",
 	"icon-offset",
@@ -375,7 +381,7 @@ export function PricingCardExample() {
 					<figure key={type} className="m-0 flex flex-col gap-3">
 						<figcaption className="text-sm font-medium text-tertiary">{type}</figcaption>
 						<PricingCard
-							type={type}
+							variant={type}
 							{...PLAN}
 							actions={botones(type === "badge" || type === "dual-action")}
 						/>
@@ -393,7 +399,7 @@ export function PricingCardExample() {
 					].map((plan) => (
 						<PricingCard
 							key={plan.name}
-							type="primary-simple"
+							variant="primary-simple"
 							period="al mes"
 							{...plan}
 							actions={botones(false)}
@@ -404,7 +410,7 @@ export function PricingCardExample() {
 			<figure className="m-0 flex flex-col gap-3">
 				<figcaption className="text-sm font-medium text-tertiary">dual-check-items</figcaption>
 				<PricingCard
-					type="dual-check-items"
+					variant="dual-check-items"
 					{...PLAN}
 					features={[
 						...PLAN.features,
@@ -436,11 +442,11 @@ export function JobPostCardExample() {
 	return (
 		<div className="flex flex-col gap-8">
 			<JobPostCard {...OFERTA} location="En remoto" />
-			<JobPostCard {...OFERTA} type="card-01" location="En remoto" />
-			<JobPostCard {...OFERTA} type="card-02" />
+			<JobPostCard {...OFERTA} variant="card-link" location="En remoto" />
+			<JobPostCard {...OFERTA} variant="card-details" />
 			<div className="flex w-[343px] max-w-full flex-col gap-6">
-				<JobPostCard {...OFERTA} type="card-01" location="En remoto" />
-				<JobPostCard {...OFERTA} type="card-02" location="Madrid" />
+				<JobPostCard {...OFERTA} variant="card-link" location="En remoto" />
+				<JobPostCard {...OFERTA} variant="card-details" location="Madrid" />
 			</div>
 		</div>
 	);
@@ -508,7 +514,7 @@ const redesEquipo = (
 
 /** Los siete tipos. */
 export function TeamMemberCardExample() {
-	const tipos: TeamMemberCardType[] = [
+	const tipos: TeamMemberCardVariant[] = [
 		"simple-left",
 		"simple-left-top",
 		"simple-center",
@@ -522,7 +528,7 @@ export function TeamMemberCardExample() {
 				{tipos.map((type, i) => (
 					<TeamMemberCard
 						key={type}
-						type={type}
+						variant={type}
 						name="Arthur Dent"
 						role="Fundador y director"
 						bio="Diez años ordenando las cuentas de otros; ahora, las tuyas."
@@ -541,7 +547,7 @@ export function TeamMemberCardExample() {
 				))}
 			</div>
 			<TeamMemberCard
-				type="image-left"
+				variant="image-left"
 				name="Arthur Dent"
 				role="Fundador y director"
 				bio="Diez años ordenando las cuentas de otros; ahora, las tuyas."
@@ -577,19 +583,19 @@ export function TestimonialExample() {
 					onPrevious={() => {}}
 					onNext={() => {}}
 				/>
-				<Testimonial {...CITA} type="full-width" image={<Fondo tono="bg-utility-sky-300" />} />
+				<Testimonial {...CITA} variant="full" image={<Fondo tono="bg-utility-sky-300" />} />
 				<Testimonial {...CITA} size="sm" image={<Fondo tono="bg-utility-pink-300" />} />
 				<Testimonial
 					{...CITA}
 					size="sm"
-					type="full-width"
+					variant="full"
 					quote={undefined}
 					image={<Fondo tono="bg-utility-green-300" />}
 				/>
 			</div>
 			<Carousel
 				aria-label="Testimonios"
-				arrowStyle="button-arrow"
+				arrowVariant="button-arrow"
 				slides={[
 					<Testimonial
 						key="a"

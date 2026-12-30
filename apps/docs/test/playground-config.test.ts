@@ -211,11 +211,13 @@ describe("configuración del ejemplo interactivo", () => {
 							problems.push(`${name} «${type.label}»: ${prop}=${JSON.stringify(value)} ${bad}`);
 						continue;
 					}
-					// Sin control: solo vale si la prop es texto libre (un `label`, un `placeholder`), no una variante
+					// Sin control: solo vale si la prop es texto libre (un `label`, un `placeholder`, los `labels`), no una variante
 					const row = rowOf.get(prop);
 					const free =
-						typeof value === "string" &&
-						(inherited(prop) || /^(string|ReactNode|string | ReactNode)$/.test(row?.type ?? ""));
+						prop === "labels" ||
+						(typeof value === "string" &&
+							(inherited(prop) ||
+								/^(string|ReactNode|string | ReactNode)$/.test(row?.type ?? "")));
 					if (!free)
 						problems.push(
 							`${name} «${type.label}»: ${prop} no tiene control y no es texto libre`,

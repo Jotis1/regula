@@ -27,8 +27,8 @@ const verification = rule.verification;
 		<SectionTitle title={`${rule.id} - ${rule.title}`} />
 	</div>
 	<div class="not-prose flex flex-wrap items-center gap-2" data-rule-meta>
-		<Badge color={levelColor[rule.level]} type="badge">{LEVEL_LABEL[rule.level]}</Badge>
-		<Badge color="gray" type="badge">{APPLIES_LABEL[rule.appliesTo]}</Badge>
+		<Badge color={levelColor[rule.level]} variant="badge">{LEVEL_LABEL[rule.level]}</Badge>
+		<Badge color="gray" variant="badge">{APPLIES_LABEL[rule.appliesTo]}</Badge>
 	</div>
 	<p set:html={inline(rule.statement)} />
 	<p><strong class="font-semibold text-primary">Por qué.</strong> <Fragment set:html={inline(rule.rationale)} /></p>

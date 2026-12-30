@@ -42,14 +42,14 @@ export function MediaTest() {
 			</div>
 			<div data-case="strip">
 				<Carousel
-					type="strip"
+					variant="strip"
 					aria-label="Tira"
 					slides={[1, 2, 3, 4, 5].map((n) => <Slide key={n} n={n} />)}
 				/>
 			</div>
 			<div data-case="strip-fits">
 				<Carousel
-					type="strip"
+					variant="strip"
 					aria-label="Corta"
 					slideWidth={100}
 					slides={[<Slide key="1" n={1} />]}

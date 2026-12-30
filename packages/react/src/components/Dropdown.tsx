@@ -36,14 +36,14 @@ export interface DropdownAction {
 	danger?: boolean;
 	/** Disables the action: the arrow keys skip it. */
 	disabled?: boolean;
-	/** Where the action goes: it becomes a link. `onSelect` is called too. Not used in a menu with `selectedValue`. */
+	/** Where the action goes: it becomes a link. `onSelect` is called too. Not used in a menu with `value`. */
 	href?: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
 	/** Called when the action is chosen. */
 	onSelect?: () => void;
 	/**
-	 * Identifica la opción en un menú con elección (`selectedValue`): con él se marca y se avisa en `onSelectionChange`.
+	 * Identifica la opción en un menú con elección (`value`): con él se marca y se avisa en `onChange`.
 	 * Cada opción de un menú con elección necesita el suyo.
 	 */
 	value?: string;
@@ -83,6 +83,18 @@ export type DropdownVariant =
 	| "account-card-md"
 	| "account-breadcrumb";
 
+/** The texts that the component brings, to replace or translate them. */
+export interface DropdownLabels {
+	/** Placeholder and accessible name of the search box. @default "Buscar" */
+	searchPlaceholder: string;
+	/** Text shown when the search finds nothing. @default "Sin resultados" */
+	noResults: string;
+	/** Title of the list of accounts. @default "Cambiar de cuenta" */
+	accounts: string;
+	/** Text of the row that adds an account. @default "Añadir cuenta" */
+	addAccount: string;
+}
+
 export interface DropdownProps {
 	/**
 	 * Texto del botón que abre el menú.
@@ -97,14 +109,22 @@ export interface DropdownProps {
 	 */
 	triggerLabel?: string;
 	/**
-	 * `button` (por defecto) o `link`: texto con el chevron, sin caja, como en un campo de «Puede editar».
+	 * Look of the button that opens the menu, when there is no `trigger` and `variant` does not bring its own.
+	 * - `button`: a button with a border and an arrow.
+	 * - `link`: only the text and the arrow, with no box. For a line of text or a field, such as "Can edit".
 	 * @default "button"
 	 */
 	triggerVariant?: "button" | "link";
 	/**
-	 * Tipo de menú del Figma. `integrations` pinta los logos de `icon` a 20px. Las `account-*` cambian el disparador (el
-	 * botón de siempre, el avatar, la tarjeta `xs`, `sm` o `md`, o las migas) y llevan la lista de `accounts`; salvo
-	 * `account-button` y `account-avatar`, el disparador muestra la cuenta elegida.
+	 * What the menu is for. The `account-*` ones are for changing account, with the list of `accounts`.
+	 * - `default`: a menu of actions, opened from the usual button.
+	 * - `integrations`: a menu of apps, with the logos of `icon` at 20 px.
+	 * - `account-button`: the accounts, opened from the usual button. It does not show the chosen one.
+	 * - `account-avatar`: opened from the avatar of the chosen account, with no name. For a narrow place.
+	 * - `account-card-xs`: opened from a box 36 px high with a small avatar and the name, as wide as the name needs.
+	 * - `account-card-sm`: the same box, 44 px high and with a fixed width.
+	 * - `account-card-md`: a box 56 px high with the avatar, the name and the email. For the bottom of a side menu.
+	 * - `account-breadcrumb`: the avatar and the name with no box, for a step of `Breadcrumbs`.
 	 * @default "default"
 	 */
 	variant?: DropdownVariant;
@@ -114,10 +134,6 @@ export interface DropdownProps {
 	footer?: ReactNode;
 	/** Cuadro de búsqueda arriba del menú: al escribir solo quedan las opciones cuyo texto lo contiene. */
 	searchable?: boolean;
-	/** Texto del cuadro de búsqueda. */
-	searchPlaceholder?: string;
-	/** Texto cuando la búsqueda no encuentra nada. */
-	emptyLabel?: string;
 	/** Lista de cuentas para cambiar de cuenta (variantes `account-*`). */
 	accounts?: DropdownAccount[];
 	/** Cuenta elegida (controlado). */
@@ -126,12 +142,10 @@ export interface DropdownProps {
 	defaultAccount?: string;
 	/** Se llama con el `value` de la cuenta elegida. */
 	onAccountChange?: (value: string) => void;
-	/** Título de la lista de cuentas. */
-	accountsLabel?: string;
 	/** Con ella, al final de las cuentas sale la fila «Añadir cuenta». */
 	onAddAccount?: () => void;
-	/** Text of the button that adds an account. */
-	addAccountLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: Partial<DropdownLabels>;
 	/** Abierto (controlado). */
 	open?: boolean;
 	/** Abierto al principio (no controlado). Así abierto no se lleva el foco ni bloquea la página. */
@@ -145,9 +159,9 @@ export interface DropdownProps {
 	 * anuncia como opción de radio de menú marcada (`menuitemradio`). Es controlado: cambia cuando cambie este valor.
 	 * Sin él, el menú es de acciones, como siempre.
 	 */
-	selectedValue?: string;
-	/** Se llama con el `value` de la opción elegida, que cierra el menú. Solo con `selectedValue`. */
-	onSelectionChange?: (value: string) => void;
+	value?: string;
+	/** Se llama con el `value` de la opción elegida, que cierra el menú. Solo con `value`. */
+	onChange?: (value: string) => void;
 	/** Nombre del menú para lectores de pantalla. Por defecto, el texto del botón. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
@@ -209,29 +223,26 @@ export function Dropdown({
 	header,
 	footer,
 	searchable,
-	searchPlaceholder: searchPlaceholderProp,
-	emptyLabel: emptyLabelProp,
 	accounts,
 	account: accountProp,
 	defaultAccount,
 	onAccountChange,
-	accountsLabel: accountsLabelProp,
 	onAddAccount,
-	addAccountLabel: addAccountLabelProp,
+	labels,
 	open: openProp,
 	defaultOpen = false,
 	onOpenChange,
 	items,
-	selectedValue,
-	onSelectionChange,
+	value,
+	onChange,
 	className,
 	...rest
 }: DropdownProps) {
 	const m = useMessages();
-	const searchPlaceholder = searchPlaceholderProp ?? m.search;
-	const emptyLabel = emptyLabelProp ?? m.noResults;
-	const accountsLabel = accountsLabelProp ?? m.switchAccount;
-	const addAccountLabel = addAccountLabelProp ?? m.addAccount;
+	const searchPlaceholder = labels?.searchPlaceholder ?? m.search;
+	const emptyLabel = labels?.noResults ?? m.noResults;
+	const accountsLabel = labels?.accounts ?? m.switchAccount;
+	const addAccountLabel = labels?.addAccount ?? m.addAccount;
 	const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
 	// Abierto por el usuario: menú modal con el foco dentro, y React Aria lo devuelve al disparador al cerrar.
 	// Abierto de inicio (defaultOpen): sin foco ni bloqueo de la página.
@@ -246,8 +257,8 @@ export function Dropdown({
 	const current = accounts?.find((a) => a.value === currentAccount) ?? accounts?.[0];
 	const menuLabel =
 		rest["aria-label"] ?? (typeof label === "string" ? label : (current?.name ?? m.options));
-	// Menú de elección única: solo si hay `selectedValue`. Sin él, ni selección ni cambios en las opciones.
-	const choosing = selectedValue !== undefined;
+	// Menú de elección única: solo si hay `value`. Sin él, ni selección ni cambios en las opciones.
+	const choosing = value !== undefined;
 	const integrations = variant === "integrations";
 	const breadcrumb = variant === "account-breadcrumb";
 
@@ -426,10 +437,10 @@ export function Dropdown({
 				? {
 						selectionMode: "single" as const,
 						disallowEmptySelection: true,
-						selectedKeys: [selectedValue],
+						selectedKeys: [value],
 						onSelectionChange: (keys) => {
 							const [key] = keys === "all" ? [] : keys;
-							if (key !== undefined) onSelectionChange?.(String(key));
+							if (key !== undefined) onChange?.(String(key));
 						},
 					}
 				: {})}

@@ -7,7 +7,7 @@ import {
 	BackgroundPattern,
 	BrowserFrame,
 	CreditCard,
-	type CreditCardTheme,
+	type CreditCardVariant,
 	FeaturedIcon,
 	type FeaturedIconVariant,
 } from "../src/index.js";
@@ -56,7 +56,7 @@ describe("los de siempre", () => {
 			expect(
 				renderToStaticMarkup(
 					<CreditCard
-						theme={theme as CreditCardTheme}
+						variant={theme as CreditCardVariant}
 						company="Pecunia"
 						holder="ADMINISTRADOR"
 						expiry="06/29"
@@ -68,8 +68,8 @@ describe("los de siempre", () => {
 	});
 });
 
-describe("CreditCard: los trece temas", () => {
-	const themes: CreditCardTheme[] = [
+describe("CreditCard: las trece variantes", () => {
+	const themes: CreditCardVariant[] = [
 		"brand-dark",
 		"brand-light",
 		"gray-dark",
@@ -88,7 +88,7 @@ describe("CreditCard: los trece temas", () => {
 	it("son trece", () => expect(themes).toHaveLength(13));
 
 	it("gradient-strip-vertical lleva la banda vertical sobre el degradado del Figma", () => {
-		const { container } = render(<CreditCard theme="gradient-strip-vertical" />);
+		const { container } = render(<CreditCard variant="gradient-strip-vertical" />);
 		const card = screen.getByRole("img");
 		expect(card.className).toContain("#fbc2eb");
 		expect(container.querySelector("[data-strip='left']")).toBeTruthy();
@@ -97,8 +97,8 @@ describe("CreditCard: los trece temas", () => {
 	it("los de banda horizontal la ponen abajo, y los demás no llevan banda", () => {
 		const { container } = render(
 			<>
-				<CreditCard theme="salmon-strip" aria-label="a" />
-				<CreditCard theme="brand-dark" aria-label="b" />
+				<CreditCard variant="salmon-strip" aria-label="a" />
+				<CreditCard variant="brand-dark" aria-label="b" />
 			</>,
 		);
 		expect(container.querySelectorAll("[data-strip='bottom']")).toHaveLength(1);
@@ -106,13 +106,13 @@ describe("CreditCard: los trece temas", () => {
 	});
 
 	it("beside a vertical band the number has fewer dots and the company stops before the band", () => {
-		render(<CreditCard theme="gray-strip-vertical" company="Asociación de Vecinos" last4="4821" />);
+		render(<CreditCard variant="gray-strip-vertical" company="Asociación de Vecinos" last4="4821" />);
 		expect(screen.getByText("•• 4821")).toBeTruthy();
 		expect(screen.getByText("Asociación de Vecinos").className).toContain("truncate");
 	});
 
 	it.each(themes)("%s tiene nombre y no falla en accesibilidad", async (theme) => {
-		await expectAccessibleInThemes(<CreditCard theme={theme} last4="4821" />);
+		await expectAccessibleInThemes(<CreditCard variant={theme} last4="4821" />);
 	});
 });
 

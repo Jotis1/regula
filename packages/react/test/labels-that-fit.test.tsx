@@ -62,7 +62,7 @@ function List({ of: Label, later }: { of: typeof Tag | typeof Badge; later?: boo
 			{all.map((name) => (
 				<li key={name}>
 					<Label
-						removeLabel={`Quitar ${name}`}
+						labels={{ remove: `Quitar ${name}` }}
 						onRemove={() => (later ? setTimeout(() => remove(name), 20) : remove(name))}
 					>
 						{name}

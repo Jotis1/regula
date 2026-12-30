@@ -36,9 +36,9 @@ export function StreamAlertExample() {
 			{/* From the quietest to the loudest: a pill, cards and the big one. The key plays the entrance again */}
 			<div key={n} className="flex flex-col items-start gap-4">
 				<div className="flex flex-wrap gap-4">
-					<StreamAlert user="lucia_pixel" platform="twitch" state={state} />
-					<StreamAlert type="subscriber" user="Ford Retro" platform="youtube" state={state} />
-					<StreamAlert type="redemption" user="fordXL" reward="Hidratarse" state={state} />
+					<StreamAlert user="lucia_pixel" platform="twitch" motion={state} />
+					<StreamAlert type="subscriber" user="Ford Retro" platform="youtube" motion={state} />
+					<StreamAlert type="redemption" user="fordXL" reward="Hidratarse" motion={state} />
 				</div>
 				<div className="flex flex-wrap items-start gap-4">
 					<StreamAlert
@@ -46,7 +46,7 @@ export function StreamAlertExample() {
 						user="fordXL"
 						tier={1}
 						message="Primera vez que me suscribo a algo que no es una plataforma de series."
-						state={state}
+						motion={state}
 					/>
 					<StreamAlert
 						type="superChat"
@@ -54,10 +54,10 @@ export function StreamAlertExample() {
 						amount={5}
 						message="Para el café. Que se note la ojera."
 						platform="youtube"
-						state={state}
+						motion={state}
 					/>
 				</div>
-				<StreamAlert type="raid" user="TioBigotes" amount={1284} platform="twitch" state={state} />
+				<StreamAlert type="raid" user="TioBigotes" amount={1284} platform="twitch" motion={state} />
 				<div className="flex w-[320px] flex-col gap-4">
 					<StreamAlert type="follow" user="un_nombre_de_25_letras_xx" platform="twitch" />
 					<StreamAlert type="gift" user="un_nombre_de_25_letras_xx" amount={5} />
@@ -290,7 +290,7 @@ export function StreamPollExample() {
 			/>
 			<StreamPoll
 				width={360}
-				variant="prediction"
+				type="prediction"
 				state="locked"
 				title="¿Muere antes del jefe?"
 				options={[
@@ -415,14 +415,14 @@ export function StreamCountdownExample() {
 export function StreamSceneExample() {
 	return (
 		<div className="grid grid-cols-2 gap-4">
-			<StreamScene variant="starting" seconds={300} countdownLabel="Para empezar" />
-			<StreamScene variant="brb" seconds={480} countdownLabel="Vuelvo en" />
-			<StreamScene variant="ending" next="Próximo directo: jueves, 20:00" />
-			<StreamScene variant="offline" next="Lunes, miércoles y viernes - 20:00" />
+			<StreamScene type="starting" seconds={300} countdownLabel="Para empezar" />
+			<StreamScene type="brb" seconds={480} countdownLabel="Vuelvo en" />
+			<StreamScene type="ending" next="Próximo directo: jueves, 20:00" />
+			<StreamScene type="offline" next="Lunes, miércoles y viernes - 20:00" />
 			<StreamScene
 				className="col-span-2"
 				title="Vuelvo en"
-				variant="brb"
+				type="brb"
 				subtitle="Café, agua y seguimos donde estábamos."
 				seconds={480}
 				aside={

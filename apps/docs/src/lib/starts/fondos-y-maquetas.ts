@@ -81,7 +81,7 @@ export const fondosYMaquetas: Record<string, Start> = {
 				reason: "El marco moderno lleva su propio tamaño y su sombra.",
 			},
 			{
-				when: { variant: "3-2" },
+				when: { variant: "thin-frame" },
 				disable: ["breakpoint"],
 				reason: "Solo el marco moderno tiene versión de móvil.",
 			},

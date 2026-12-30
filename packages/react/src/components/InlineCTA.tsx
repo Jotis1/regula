@@ -56,6 +56,16 @@ export interface InlineCTAFile {
 	icon?: ReactNode;
 }
 
+/** The texts that the component brings, to replace or translate them. */
+export interface InlineCTALabels {
+	/** Label of the field of `email`. @default "Suscríbete a las novedades" */
+	email: string;
+	/** Example inside the field of `email`. @default "tu@correo.com" */
+	emailPlaceholder: string;
+	/** Text of the button of `email`. @default "Suscribirse" */
+	submit: string;
+}
+
 export interface InlineCTAProps {
 	/** Qué se propone, como "Conecta tu banco". */
 	title: ReactNode;
@@ -75,20 +85,18 @@ export interface InlineCTAProps {
 	/** Texto alternativo de la imagen cuando es una URL. Sin él, la imagen es decorativa. */
 	imageAlt?: string;
 	/**
-	 * Qué lleva la tarjeta bajo el texto. Sin él, `image` si hay `image`, y si no, `actions`: los botones. `email` añade el campo de correo y su botón; `change-plan` la tarjeta de `plan`;
-	 * `upgrade-plan` la lista de `features`; `payment-method` la tarjeta de `payment`; `receipt` el archivo de `file`.
-	 * En un contenedor estrecho, los botones ocupan todo el ancho.
+	 * What the card carries. Without it, `image` if there is `image`, and `actions` if not. The buttons fill a narrow card.
+	 * - `image`: the text and the buttons, next to a photo.
+	 * - `actions`: the text and the buttons, with an optional icon above.
+	 * - `email`: a field for the email with its button, in place of `actions`.
+	 * - `change-plan`: a box with a `plan`, its price and the buttons.
+	 * - `upgrade-plan`: the list of `features` that the better plan has, each with a check.
+	 * - `payment-method`: a box with the card that will be charged (`payment`), and the buttons in it.
+	 * - `receipt`: a box with a `file` to download, and the buttons next to it.
 	 */
 	type?: InlineCTAType;
-	/** Etiqueta del campo de `email`. @default "Suscríbete a las novedades" */
-	emailLabel?: string;
-	/**
-	 * Example inside the email field.
-	 * @default "tu@correo.com"
-	 */
-	emailPlaceholder?: string;
-	/** Texto del botón de `email`. @default "Suscribirse" */
-	submitLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: Partial<InlineCTALabels>;
 	/** Avisa con el correo escrito al pulsar el botón (o Enter) en `email`. */
 	onSubmit?: (email: string) => void;
 	/** El plan de `change-plan`. */
@@ -134,9 +142,7 @@ export function InlineCTA({
 	icon,
 	image,
 	imageAlt,
-	emailLabel = es.newsletterSignUp,
-	emailPlaceholder = es.emailExample,
-	submitLabel = es.newsletterSubmit,
+	labels,
 	onSubmit,
 	plan,
 	features,
@@ -169,9 +175,9 @@ export function InlineCTA({
 			<>
 				{heading}
 				<InlineCTAEmail
-					label={emailLabel}
-					placeholder={emailPlaceholder}
-					submitLabel={submitLabel}
+					label={labels?.email ?? es.newsletterSignUp}
+					placeholder={labels?.emailPlaceholder ?? es.emailExample}
+					submitLabel={labels?.submit ?? es.newsletterSubmit}
 					onSubmit={onSubmit}
 				/>
 			</>

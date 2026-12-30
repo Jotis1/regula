@@ -9,7 +9,7 @@ import { ThemeMenu } from "./ThemeMenu";
 export function SiteHeaderMobile({ current }: { current: string }) {
 	return (
 		<HeaderNav
-			type="underline"
+			variant="underline"
 			className="lg:hidden"
 			revealOnScrollUp
 			brand={

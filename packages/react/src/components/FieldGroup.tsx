@@ -13,15 +13,20 @@ export interface FieldGroupProps {
 	error?: string | boolean;
 	/** Adds the asterisk after the title, and says it to a screen reader. */
 	required?: boolean;
-	/** What a screen reader says of a required group. @default "obligatorio" */
-	requiredLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** What a screen reader says of a required group. @default "obligatorio" */
+		required?: string;
+	};
 	/** Turns off every field of the group: none can be used or is sent. */
 	disabled?: boolean;
 	/**
-	 * `plain` without a frame - `card` with a border around it.
+	 * Whether the group has a box.
+	 * - `plain`: without a frame.
+	 * - `card`: with a border around it.
 	 * @default "plain"
 	 */
-	appearance?: "plain" | "card";
+	variant?: "plain" | "card";
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -33,9 +38,9 @@ export function FieldGroup({
 	hint,
 	error,
 	required,
-	requiredLabel = es.required,
+	labels,
 	disabled,
-	appearance = "plain",
+	variant = "plain",
 	className,
 }: FieldGroupProps) {
 	const id = useId();
@@ -47,9 +52,9 @@ export function FieldGroup({
 			aria-describedby={described || undefined}
 			className={cx(
 				"m-0 min-w-0 border-0 p-0 font-body",
-				appearance === "card" &&
+				variant === "card" &&
 					"rounded-xl bg-primary p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)]",
-				appearance === "card" && error && "shadow-[inset_0_0_0_1px_var(--border-error_subtle)]",
+				variant === "card" && error && "shadow-[inset_0_0_0_1px_var(--border-error_subtle)]",
 				className,
 			)}
 		>
@@ -70,7 +75,7 @@ export function FieldGroup({
 							*
 						</span>
 						{/* A `fieldset` cannot be aria-required */}
-						<span className="sr-only"> ({requiredLabel})</span>
+						<span className="sr-only"> ({labels?.required ?? es.required})</span>
 					</>
 				) : null}
 			</legend>

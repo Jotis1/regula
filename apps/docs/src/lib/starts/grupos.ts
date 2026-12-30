@@ -15,7 +15,7 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Estado", props: ["destructive", "loading", "disabled"] },
 	],
 	Badge: [
-		{ name: "Lo esencial", props: ["children", "color", "type", "size"] },
+		{ name: "Lo esencial", props: ["children", "color", "variant", "size"] },
 		{
 			name: "Junto al texto",
 			props: ["dot", "icon", "iconTrailing", "flag", "avatar", "onRemove", "iconOnly"],
@@ -40,7 +40,7 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Estado", props: ["disabled"] },
 	],
 	RadioGroup: [
-		{ name: "Lo esencial", props: ["label", "options", "appearance", "indicator", "size"] },
+		{ name: "Lo esencial", props: ["label", "options", "variant", "indicator", "size"] },
 		{ name: "Ayuda y estado", props: ["hint", "error", "required", "disabled"] },
 	],
 	VerificationCodeInput: [
@@ -53,7 +53,7 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Ayuda y estado", props: ["hint", "error", "required", "disabled"] },
 	],
 	ColorPicker: [
-		{ name: "Lo esencial", props: ["type", "swatches", "swatchesLabel"] },
+		{ name: "Lo esencial", props: ["type", "swatches"] },
 		{ name: "Según el tipo", props: ["tabs", "defaultModel", "defaultAlpha", "defaultGradientKind"] },
 	],
 	Input: [
@@ -61,11 +61,18 @@ export const GRUPOS: Record<string, Group[]> = {
 		AYUDA_Y_VALIDACION,
 		{
 			name: "Iconos y añadidos",
-			props: ["icon", "trailing", "prefix", "leadingSelect", "trailingSelect", "trailingButton"],
+			props: [
+				"iconLeading",
+				"iconTrailing",
+				"prefix",
+				"leadingSelect",
+				"trailingSelect",
+				"trailingButton",
+			],
 		},
 		{
 			name: "Solo con algunos tipos",
-			props: ["revealable", "chooseFileLabel", "noFileLabel", "cardLogos"],
+			props: ["revealable", "cardLogos"],
 		},
 	],
 	Table: [
@@ -75,7 +82,7 @@ export const GRUPOS: Record<string, Group[]> = {
 	],
 	NumberInput: [
 		{ name: "Lo esencial", props: ["label", "size", "orientation"] },
-		{ name: "Valor", props: ["min", "max", "step", "formatOptions"] },
+		{ name: "Valor", props: ["min", "max", "step", "format"] },
 		AYUDA_Y_VALIDACION,
 		{ name: "Estado", props: ["disabled"] },
 	],
@@ -93,7 +100,7 @@ export const GRUPOS: Record<string, Group[]> = {
 	MultiSelect: [
 		{
 			name: "Lo esencial",
-			props: ["label", "options", "defaultValue", "placeholder", "display", "size"],
+			props: ["label", "options", "defaultValue", "placeholder", "variant", "size"],
 		},
 		AYUDA_Y_VALIDACION,
 		{ name: "Estado", props: ["disabled"] },
@@ -101,7 +108,6 @@ export const GRUPOS: Record<string, Group[]> = {
 	InlineCTA: [
 		{ name: "Lo esencial", props: ["type", "title", "description", "actions"] },
 		{ name: "Icono e imagen", props: ["icon", "image"] },
-		{ name: "Formulario de correo", props: ["emailLabel", "emailPlaceholder", "submitLabel"] },
 		{ name: "Contenido de cada tipo", props: ["plan", "features", "payment", "file"] },
 	],
 };

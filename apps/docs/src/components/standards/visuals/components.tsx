@@ -98,7 +98,7 @@ export const components = {
 	"empty-dead-end": () => <EmptyState size="sm" title="Sin datos" />,
 	"measured-loading": () => (
 		<div className="w-full max-w-70">
-			<ProgressBar value={60} label="right" aria-label="Importando gastos" />
+			<ProgressBar value={60} valuePosition="right" aria-label="Importando gastos" />
 		</div>
 	),
 	"endless-spinner": () => <Spinner label="Importando 4.000 gastos" />,

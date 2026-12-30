@@ -28,7 +28,7 @@ test("FilterBar: narrow, its icon is centered; and the button opens the filters"
 	await page.setViewportSize(MOBILE);
 	const el = await preview(page, "filter-bar");
 	// Only the icon is left in a type of the design and without filters to count
-	await page.locator('[data-prop="type"] button').first().click();
+	await page.locator('[data-prop="variant"] button').first().click();
 	await page.getByRole("option", { name: "simple", exact: true }).click();
 	await el.getByRole("button", { name: "Limpiar todo" }).click();
 	const button = el.getByRole("button", { name: "Filtros" });

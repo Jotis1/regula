@@ -26,7 +26,7 @@ describe("Tabs: fullWidth", () => {
 			TABS_BEFORE[0],
 		);
 		expect(
-			renderToStaticMarkup(<Tabs aria-label="Modo" type="button-border" size="md" items={items} />),
+			renderToStaticMarkup(<Tabs aria-label="Modo" variant="button-border" size="md" items={items} />),
 		).toMatchBefore(TABS_BEFORE[1]);
 	});
 
@@ -39,7 +39,7 @@ describe("Tabs: fullWidth", () => {
 	});
 
 	it("los segmentados pasan de inline-flex w-fit a flex w-full", () => {
-		render(<Tabs aria-label="Modo" type="button-border" fullWidth items={items} />);
+		render(<Tabs aria-label="Modo" variant="button-border" fullWidth items={items} />);
 		const list = screen.getByRole("tablist");
 		expect(list.className).toContain("w-full");
 		expect(list.className).not.toContain("w-fit");
@@ -58,7 +58,7 @@ describe("Tabs: fullWidth", () => {
 		await userEvent.keyboard("{ArrowRight}");
 		expect(onChange).toHaveBeenCalledWith("b");
 		await expectAccessibleInThemes(
-			<Tabs aria-label="Secciones" type="button-border" fullWidth items={items} />,
+			<Tabs aria-label="Secciones" variant="button-border" fullWidth items={items} />,
 		);
 	});
 });

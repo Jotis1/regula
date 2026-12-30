@@ -29,7 +29,7 @@ function Screen({ mode, brand }: { mode: Mode; brand: Brand }) {
 			<BarChart
 				aria-label="Gasto por mes"
 				height={150}
-				labels={["Jun", "Jul", "Ago", "Sep", "Oct"]}
+				categories={["Jun", "Jul", "Ago", "Sep", "Oct"]}
 				series={[{ name: "Gasto", data: [980, 1420, 1610, 1190, 1284] }]}
 			/>
 			<Toggle label="Avisar al llegar al 80 %" defaultChecked />

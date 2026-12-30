@@ -61,12 +61,13 @@ export interface RadioGroupProps extends FieldProps {
 	/** Turns the whole group off: nothing can be chosen, and it is not sent. */
 	disabled?: boolean;
 	/**
-	 * `card`: cada opción es una tarjeta con borde `border-secondary` que pasa a 2px `border-brand` al elegirla.
-	 * `icon-simple`: la misma tarjeta pensada para llevar delante un `icon`, un `avatar` o un `paymentIcon` por opción
-	 * (también los admite `card`).
+	 * How each option is seen.
+	 * - `default`: the usual circle with its text.
+	 * - `card`: each option in a box, with a border of the brand colour on the chosen one.
+	 * - `icon-simple`: the same box, for options with an `icon`, an `avatar` or a `paymentIcon` (`card` takes them too).
 	 * @default "default"
 	 */
-	appearance?: "default" | "card" | "icon-simple";
+	variant?: "default" | "card" | "icon-simple";
 	/**
 	 * Solo en tarjetas: círculo (`radio`) o casilla con check (`checkbox`), arriba a la derecha.
 	 * @default "radio"
@@ -86,7 +87,7 @@ export function RadioGroup({
 	onChange,
 	size = "sm",
 	name,
-	appearance = "default",
+	variant = "default",
 	indicator = "radio",
 	disabled,
 	label,
@@ -133,7 +134,7 @@ export function RadioGroup({
 	);
 	const foot = <FieldMessage id={id} hint={hint} error={error} />;
 	const errorBorder = error && "shadow-[inset_0_0_0_1px_var(--border-error_subtle)]";
-	if (appearance !== "default") {
+	if (variant !== "default") {
 		const md = size === "md";
 		return (
 			<AriaRadioGroup {...group} className={cx("flex flex-col gap-3 font-body", className)}>

@@ -23,7 +23,7 @@ describe("Tabs como enlaces", () => {
 				aria-label="En esta página"
 				items={ANCLAS}
 				orientation="vertical"
-				type="line"
+				variant="line"
 				defaultValue="props"
 			/>,
 		);
@@ -83,7 +83,7 @@ describe("Tabs como enlaces", () => {
 			"button-minimal",
 			"line",
 		] as const) {
-			const { unmount } = render(<Tabs aria-label="Secciones" items={ANCLAS} type={type} />);
+			const { unmount } = render(<Tabs aria-label="Secciones" items={ANCLAS} variant={type} />);
 			expect(screen.getAllByRole("link")[0]?.className).toContain("aria-[current]:");
 			unmount();
 		}
@@ -94,7 +94,7 @@ describe("Tabs como enlaces", () => {
 
 	it("en vertical no pasa al desplegable: ni listbox ni botón de Select, y la lista no se oculta por debajo de lg", () => {
 		const { container } = render(
-			<Tabs aria-label="En esta página" items={ANCLAS} orientation="vertical" type="line" />,
+			<Tabs aria-label="En esta página" items={ANCLAS} orientation="vertical" variant="line" />,
 		);
 		expect(screen.queryByRole("button")).toBeNull();
 		expect(container.querySelector("[aria-haspopup]")).toBeNull();
@@ -153,7 +153,7 @@ describe("Tabs como enlaces", () => {
 
 	it("es accesible en claro y en oscuro", async () => {
 		await expectAccessibleInThemes(
-			<Tabs aria-label="En esta página" items={ANCLAS} orientation="vertical" type="line" />,
+			<Tabs aria-label="En esta página" items={ANCLAS} orientation="vertical" variant="line" />,
 		);
 	});
 });

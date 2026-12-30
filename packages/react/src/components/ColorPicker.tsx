@@ -95,7 +95,7 @@ export interface ColorPickerLabels {
 	image: string;
 	/** Accessible name of the tab list. */
 	tabs: string;
-	/** Accessible name of the list of saved colors. */
+	/** Title and accessible name of the saved colors. @default "Guardados" */
 	saved: string;
 	/** Text and accessible name of the buttons that add a color or a gradient stop. */
 	add: string;
@@ -105,8 +105,10 @@ export interface ColorPickerLabels {
 	eyedropper: string;
 	/** Accessible name of the color model selector. */
 	model: string;
-	/** Name of the hue channel. */
+	/** Accessible name of the hue bar, and name of the hue channel. @default "Tono" */
 	hue: string;
+	/** Accessible name of the hexadecimal field. @default "Hex" */
+	hex: string;
 	/** Name of the red channel. */
 	red: string;
 	/** Name of the green channel. */
@@ -180,9 +182,19 @@ const ONLY_SOLID: ColorPickerTab[] = ["solid"];
 
 export interface ColorPickerProps {
 	/**
-	 * Tipo del Figma. Sin él, el panel de `solid` sin pestañas ni opacidad: la app recibe solo un hex. `solid`, `gradient` e `image` son el
-	 * mismo panel con sus pestañas, abierto en esa; el resto son piezas sueltas: `swatch`, `saved-sm`, `saved-md`,
-	 * `brand`, `gray` (muestras), `minimal`, `hue-slider`, `transparency-slider` (barras) y `palette` (rejilla de colores).
+	 * The whole panel or a piece of it. Without it, the panel of `solid` with no tabs or opacity: the app only gets a hex.
+	 * - `solid`: the panel with its tabs, open on a single colour: area, bars, fields and saved colours.
+	 * - `gradient`: the same panel, open on the gradient: its shape and its stops.
+	 * - `image`: the same panel, open on the image: upload it, how it fills and its adjustments.
+	 * - `swatch`: a big sample of the colour with its hex, over a few colours to choose from and the hex field.
+	 * - `saved-sm`: small, the saved colours over a hex field for another one.
+	 * - `saved-md`: the saved colours with their title and a button to add one, over the hex field.
+	 * - `brand`: a titled set of bright colours to choose from, with no fields. Pass the ones of the brand in `swatches`.
+	 * - `gray`: the same as `brand`, with greys.
+	 * - `minimal`: the bars of hue and opacity, the eyedropper and the hex field.
+	 * - `hue-slider`: a single bar, for the hue.
+	 * - `transparency-slider`: a single bar, for the opacity.
+	 * - `palette`: a grid with many shades, over the opacity, the fields and the saved colours.
 	 */
 	type?: ColorPickerType;
 	/**
@@ -212,11 +224,6 @@ export interface ColorPickerProps {
 	onModelChange?: (model: ColorModel) => void;
 	/** Colores guardados, en hex. En `brand` y `gray`, por defecto los de la paleta de Tailwind. */
 	swatches?: string[];
-	/**
-	 * Title of the saved colors.
-	 * @default "Colores guardados"
-	 */
-	swatchesLabel?: string;
 	/** Con ella sale «Añadir», que guarda el color actual. */
 	onAddSwatch?: (hex: string) => void;
 	/** Paradas iniciales de `gradient`. Por defecto, del color inicial a uno más oscuro. */
@@ -237,11 +244,7 @@ export interface ColorPickerProps {
 	docsHref?: string;
 	/** Con ella, «Restablecer» en el pie de `brand` y `gray`, que vuelve al color inicial y la llama. */
 	onReset?: () => void;
-	/** Nombre accesible del campo hexadecimal. @default "Hex" */
-	hexLabel?: string;
-	/** Nombre accesible de la barra de tono. @default "Tono" */
-	hueLabel?: string;
-	/** Textos sustituibles de los tipos nuevos. */
+	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<ColorPickerLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -482,7 +485,6 @@ function ModelFields({
 	color,
 	onChange,
 	t,
-	hexLabel,
 	opaque,
 }: {
 	model: ColorModel;
@@ -491,7 +493,6 @@ function ModelFields({
 	color: Color;
 	onChange: (c: Color) => void;
 	t: ColorPickerLabels;
-	hexLabel: string;
 }) {
 	const alpha = alphaOf(color);
 	const withAlpha = (c: Color) => c.toFormat("hsba").withChannelValue("alpha", alpha);
@@ -511,7 +512,7 @@ function ModelFields({
 		return (
 			<div className={FIELD_GROUP}>
 				<HexCell
-					label={hexLabel}
+					label={t.hex}
 					hex={hexOf(color)}
 					dot={<Dot hex={hexOf(color)} alpha={alpha} />}
 					onCommit={(h) => onChange(toHsba(h, alpha))}
@@ -616,7 +617,6 @@ function ModelRow({
 	color,
 	onChange,
 	t,
-	hexLabel,
 	opaque,
 }: {
 	model: ColorModel;
@@ -625,7 +625,6 @@ function ModelRow({
 	color: Color;
 	onChange: (c: Color) => void;
 	t: ColorPickerLabels;
-	hexLabel: string;
 }) {
 	return (
 		<div className="flex items-center gap-2">
@@ -644,14 +643,7 @@ function ModelRow({
 				className="w-20 flex-none"
 			/>
 			<div className="min-w-0 flex-1">
-				<ModelFields
-					model={model}
-					color={color}
-					onChange={onChange}
-					t={t}
-					hexLabel={hexLabel}
-					opaque={opaque}
-				/>
+				<ModelFields model={model} color={color} onChange={onChange} t={t} opaque={opaque} />
 			</div>
 		</div>
 	);
@@ -1158,7 +1150,6 @@ export function ColorPicker({
 	defaultModel = "hex",
 	onModelChange,
 	swatches,
-	swatchesLabel,
 	onAddSwatch,
 	defaultGradient,
 	defaultGradientKind = "linear",
@@ -1169,8 +1160,6 @@ export function ColorPicker({
 	source,
 	docsHref,
 	onReset,
-	hexLabel: hexLabelProp,
-	hueLabel: hueLabelProp,
 	labels,
 	className,
 }: ColorPickerProps) {
@@ -1179,9 +1168,8 @@ export function ColorPicker({
 	const opaque = typeProp === undefined;
 	const alphaProp = opaque ? 1 : alphaGiven;
 	const m = useMessages();
-	const hexLabel = hexLabelProp ?? m.hex;
-	const hueLabel = hueLabelProp ?? m.hue;
-	const t: ColorPickerLabels = { ...m.colorPicker, ...labels };
+	const hueLabel = labels?.hue ?? m.hue;
+	const t: ColorPickerLabels = { ...m.colorPicker, hex: m.hex, ...labels };
 	const [first] = useState(() => toHsba(value ?? defaultValue, alphaProp ?? defaultAlpha));
 	const [color, setColor] = useState(first);
 	const other = isOther(value, color);
@@ -1247,7 +1235,6 @@ export function ColorPicker({
 		if (change.file !== undefined) onImageChange?.(next.file);
 		else onImageAdjust?.(next.adj, next.fill);
 	};
-	const savedLabel = swatchesLabel ?? t.saved;
 	const addButton = onAddSwatch ? (
 		<button type="button" onClick={() => onAddSwatch(hex)} className={TEXT_BUTTON}>
 			<Plus size={16} />
@@ -1257,24 +1244,16 @@ export function ColorPicker({
 	const saved =
 		swatches?.length || addButton ? (
 			<div className="flex flex-col gap-2">
-				<Header title={savedLabel} aside={addButton} />
+				<Header title={t.saved} aside={addButton} />
 				{swatches?.length ? (
-					<Swatches list={swatches} current={hex} onPick={pick} label={savedLabel} />
+					<Swatches list={swatches} current={hex} onPick={pick} label={t.saved} />
 				) : null}
 			</div>
 		) : null;
 	const modelRow = (
-		<ModelRow
-			model={model}
-			setModel={setModel}
-			color={color}
-			onChange={set}
-			t={t}
-			hexLabel={hexLabel}
-			opaque={opaque}
-		/>
+		<ModelRow model={model} setModel={setModel} color={color} onChange={set} t={t} opaque={opaque} />
 	);
-	const hexOnly = <ModelFields model="hex" color={color} onChange={set} t={t} hexLabel={hexLabel} />;
+	const hexOnly = <ModelFields model="hex" color={color} onChange={set} t={t} />;
 
 	let body: ReactNode;
 	let width = "w-80";
@@ -1367,7 +1346,7 @@ export function ColorPicker({
 						list={swatches ?? BRAND.slice(1, 13)}
 						current={hex}
 						onPick={pick}
-						label={savedLabel}
+						label={t.saved}
 						extra={
 							onAddSwatch ? (
 								<button
@@ -1390,13 +1369,13 @@ export function ColorPicker({
 		padding = "p-3";
 		body = (
 			<>
-				<Swatches list={swatches ?? GRAY} current={hex} onPick={pick} label={savedLabel} />
+				<Swatches list={swatches ?? GRAY} current={hex} onPick={pick} label={t.saved} />
 				<div className="flex items-center gap-3">
 					<span className="text-sm font-semibold text-secondary">{t.custom}</span>
 					<div className="min-w-0 flex-1">
 						<div className={FIELD_GROUP}>
 							<HexCell
-								label={hexLabel}
+								label={t.hex}
 								hex={hex}
 								dot={<Dot hex={hex} alpha={alpha} />}
 								onCommit={(h) => set(toHsba(h, alpha))}
@@ -1410,8 +1389,8 @@ export function ColorPicker({
 		width = "w-62";
 		body = (
 			<>
-				<Header title={savedLabel} aside={addButton} />
-				<Swatches list={swatches ?? GRAY} current={hex} onPick={pick} label={savedLabel} />
+				<Header title={t.saved} aside={addButton} />
+				<Swatches list={swatches ?? GRAY} current={hex} onPick={pick} label={t.saved} />
 				{hexOnly}
 			</>
 		);

@@ -21,7 +21,7 @@ export function ConnectedChartsExample() {
 		<div className="flex flex-wrap items-start gap-10">
 			<div className="min-w-[300px] flex-[2]">
 				<BarChart
-					labels={MESES}
+					categories={MESES}
 					series={GASTOS}
 					format={EUR}
 					selected={meses}

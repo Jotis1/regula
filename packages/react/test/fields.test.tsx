@@ -82,7 +82,7 @@ describe("Input", () => {
 	});
 
 	it("iconos inicial (20px) y final (16px)", () => {
-		render(<Input label="Importe" icon={SearchLg} trailing={CurrencyEuro} />);
+		render(<Input label="Importe" iconLeading={SearchLg} iconTrailing={CurrencyEuro} />);
 		const svgs = controlOf(screen.getByLabelText("Importe")).querySelectorAll("svg");
 		expect(svgs).toHaveLength(2);
 		expect(svgs[0]?.getAttribute("width")).toBe("20");
@@ -117,7 +117,7 @@ describe("Input", () => {
 	it("sin infracciones de axe en claro y oscuro", async () => {
 		await expectAccessibleInThemes(
 			<div>
-				<Input label="Correo" required icon={Mail01} hint="Pista" />
+				<Input label="Correo" required iconLeading={Mail01} hint="Pista" />
 				<Input label="Error" error="Introduce un correo válido." />
 				<Input label="Usuario" disabled defaultValue="jotis" />
 			</div>,
@@ -215,7 +215,7 @@ describe("Input: texto delante, desplegables y contraseña", () => {
 
 	it("contraseña: nombres sustituibles y sin botón con revealable={false}", () => {
 		const { rerender } = render(
-			<Input label="Clave" type="password" revealLabels={{ show: "Ver", hide: "Tapar" }} />,
+			<Input label="Clave" type="password" labels={{ showPassword: "Ver", hidePassword: "Tapar" }} />,
 		);
 		expect(screen.getByRole("button", { name: "Ver" })).toBeTruthy();
 		rerender(<Input label="Clave" type="password" revealable={false} />);

@@ -35,7 +35,7 @@ const crumbs = [{ label: "Normas", href: "/standards/" }, { label: title }];
 		<div class="flex items-start gap-16">
 			<article class={`${PAGE_BODY} flex flex-col gap-14`}>
 				<slot />
-				<Pager className="not-prose" prev={prev} next={next} />
+				<Pager className="not-prose" previous={prev} next={next} />
 			</article>
 			<PageToc items={headings}>
 				<div class="mt-4">

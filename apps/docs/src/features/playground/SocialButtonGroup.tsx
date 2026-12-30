@@ -16,15 +16,15 @@ export const tweaks: Record<string, Tweak> = {
 				label: "Google, Facebook y Apple",
 				value: (
 					<>
-						<SocialButton provider="google" theme="color" logo={<SocialGoogleLogo />} />
-						<SocialButton provider="facebook" theme="color" logo={<SocialFacebookLogo />} />
-						<SocialButton provider="apple" theme="color" logo={<SocialAppleLogoGray />} />
+						<SocialButton provider="google" variant="color" logo={<SocialGoogleLogo />} />
+						<SocialButton provider="facebook" variant="color" logo={<SocialFacebookLogo />} />
+						<SocialButton provider="apple" variant="color" logo={<SocialAppleLogoGray />} />
 					</>
 				),
 				code: [
-					'<SocialButton provider="google" theme="color" logo={<SocialGoogleLogo />} />',
-					'<SocialButton provider="facebook" theme="color" logo={<SocialFacebookLogo />} />',
-					'<SocialButton provider="apple" theme="color" logo={<SocialAppleLogoGray />} />',
+					'<SocialButton provider="google" variant="color" logo={<SocialGoogleLogo />} />',
+					'<SocialButton provider="facebook" variant="color" logo={<SocialFacebookLogo />} />',
+					'<SocialButton provider="apple" variant="color" logo={<SocialAppleLogoGray />} />',
 				].join("\n"),
 				imports: { "@jotis-me/react": ["SocialButton"], ...LOGOS },
 			},
@@ -32,25 +32,30 @@ export const tweaks: Record<string, Tweak> = {
 				label: "Solo los logos",
 				value: (
 					<>
-						<SocialButton iconOnly provider="google" theme="color" logo={<SocialGoogleLogo />} />
+						<SocialButton
+							iconOnly
+							provider="google"
+							variant="color"
+							logo={<SocialGoogleLogo />}
+						/>
 						<SocialButton
 							iconOnly
 							provider="facebook"
-							theme="color"
+							variant="color"
 							logo={<SocialFacebookLogo />}
 						/>
 						<SocialButton
 							iconOnly
 							provider="apple"
-							theme="color"
+							variant="color"
 							logo={<SocialAppleLogoGray />}
 						/>
 					</>
 				),
 				code: [
-					'<SocialButton iconOnly provider="google" theme="color" logo={<SocialGoogleLogo />} />',
-					'<SocialButton iconOnly provider="facebook" theme="color" logo={<SocialFacebookLogo />} />',
-					'<SocialButton iconOnly provider="apple" theme="color" logo={<SocialAppleLogoGray />} />',
+					'<SocialButton iconOnly provider="google" variant="color" logo={<SocialGoogleLogo />} />',
+					'<SocialButton iconOnly provider="facebook" variant="color" logo={<SocialFacebookLogo />} />',
+					'<SocialButton iconOnly provider="apple" variant="color" logo={<SocialAppleLogoGray />} />',
 				].join("\n"),
 				imports: { "@jotis-me/react": ["SocialButton"], ...LOGOS },
 			},

@@ -94,7 +94,9 @@ describe("CompareSlider", () => {
 		const { rerender } = render(<CompareSlider {...props} defaultValue={55} />);
 		expect(range().getAttribute("aria-valuetext")).toBe("55 % Después");
 		expect(range().getAttribute("aria-label")).toBe("Tema de la pantalla");
-		rerender(<CompareSlider {...props} defaultValue={55} afterLabel="Oscuro" beforeLabel="Claro" />);
+		rerender(
+			<CompareSlider {...props} defaultValue={55} labels={{ before: "Claro", after: "Oscuro" }} />,
+		);
 		expect(range().getAttribute("aria-valuetext")).toBe("55 % Oscuro");
 		expect(screen.getByText("Claro")).toBeTruthy();
 	});

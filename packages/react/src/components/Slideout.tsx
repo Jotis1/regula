@@ -29,8 +29,11 @@ export interface SlideoutProps {
 	footerStart?: ReactNode;
 	/** Cierra con la X, Escape o un clic fuera. Sin él no hay X y el panel no se puede descartar. */
 	onClose?: () => void;
-	/** Nombre accesible del botón de cerrar. @default «Cerrar» */
-	closeLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the close button. @default "Cerrar" */
+		close?: string;
+	};
 	/**
 	 * Ancho máximo del panel.
 	 * @default 400
@@ -59,7 +62,7 @@ export function Slideout({
 	icon,
 	footerStart,
 	onClose,
-	closeLabel,
+	labels,
 	width,
 	side = "right",
 	contained,
@@ -113,7 +116,7 @@ export function Slideout({
 					) : null}
 				</div>
 				{onClose ? (
-					<CloseButton label={closeLabel ?? m.close} onClick={onClose} className="-mt-2 -mr-2" />
+					<CloseButton label={labels?.close ?? m.close} onClick={onClose} className="-mt-2 -mr-2" />
 				) : null}
 			</div>
 			<LayerBody

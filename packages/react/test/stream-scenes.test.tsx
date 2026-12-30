@@ -28,7 +28,7 @@ describe("frontera servidor/cliente", () => {
 	it("la cuenta atrás es de cliente (cuenta el tiempo); la escena, de servidor con lienzo y cuenta de cliente", () => {
 		expect(isClient("StreamCountdown.tsx")).toBe(true);
 		expect(isClient("StreamScene.tsx")).toBe(false);
-		const html = renderToString(<StreamScene variant="brb" seconds={480} scale={0.25} />);
+		const html = renderToString(<StreamScene type="brb" seconds={480} scale={0.25} />);
 		expect(html).toContain("Vuelvo enseguida");
 		expect(html).toContain("08:00");
 	});
@@ -158,7 +158,7 @@ describe("StreamScene", () => {
 		expect(container.textContent).toContain("Mi canal");
 	});
 
-	it("cuatro variantes con su insignia, titular y subtítulo por defecto", () => {
+	it("cuatro tipos con su insignia, titular y subtítulo por defecto", () => {
 		const expected = {
 			starting: ["Empezamos pronto", "Ya casi"],
 			brb: ["Pausa", "Vuelvo enseguida"],
@@ -166,9 +166,7 @@ describe("StreamScene", () => {
 			offline: ["Sin directo", "Ahora mismo, silencio"],
 		} as const;
 		for (const [variant, [badge, title]] of Object.entries(expected)) {
-			const { unmount } = render(
-				<StreamScene variant={variant as keyof typeof expected} scale={0.25} />,
-			);
+			const { unmount } = render(<StreamScene type={variant as keyof typeof expected} scale={0.25} />);
 			expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(title);
 			expect(screen.getByText(badge)).toBeTruthy();
 			expect(document.querySelector("p")?.textContent?.length).toBeGreaterThan(10);
@@ -178,7 +176,7 @@ describe("StreamScene", () => {
 
 	it("la cuenta atrás solo sale en starting y brb, a 176px y con su etiqueta", () => {
 		const { rerender } = render(
-			<StreamScene variant="starting" seconds={300} countdownLabel="Para empezar" scale={0.25} />,
+			<StreamScene type="starting" seconds={300} countdownLabel="Para empezar" scale={0.25} />,
 		);
 		const timer = screen.getByRole("timer");
 		expect(timer.textContent).toBe("05:00Para empezar");
@@ -189,16 +187,16 @@ describe("StreamScene", () => {
 		expect(classes(timer.lastElementChild)).not.toContain("text-sm");
 		tick(1);
 		expect(timer.firstElementChild?.textContent).toBe("04:59");
-		rerender(<StreamScene variant="ending" seconds={300} scale={0.25} />);
+		rerender(<StreamScene type="ending" seconds={300} scale={0.25} />);
 		expect(screen.queryByRole("timer")).toBeNull();
-		rerender(<StreamScene variant="brb" scale={0.25} />);
+		rerender(<StreamScene type="brb" scale={0.25} />);
 		expect(screen.queryByRole("timer")).toBeNull();
 	});
 
 	it("textos sustituibles, subtítulo oculto con false y pie con canal, próxima fecha y enlace", () => {
 		render(
 			<StreamScene
-				variant="ending"
+				type="ending"
 				title="Gracias"
 				subtitle={false}
 				badge="Fin"
@@ -272,15 +270,15 @@ describe("StreamScene", () => {
 	);
 
 	it("sin width, el HTML es el mismo que con width={1920}", () => {
-		expect(renderToString(<StreamScene variant="ending" scale={0.5} />)).toBe(
-			renderToString(<StreamScene variant="ending" width={1920} scale={0.5} />),
+		expect(renderToString(<StreamScene type="ending" scale={0.5} />)).toBe(
+			renderToString(<StreamScene type="ending" width={1920} scale={0.5} />),
 		);
 	});
 
 	it("pasa axe en claro y oscuro", async () => {
 		vi.useRealTimers();
 		await expectAccessibleInThemes(
-			<StreamScene variant="brb" seconds={480} paused countdownLabel="Vuelvo en" scale={0.25} />,
+			<StreamScene type="brb" seconds={480} paused countdownLabel="Vuelvo en" scale={0.25} />,
 		);
 	});
 });

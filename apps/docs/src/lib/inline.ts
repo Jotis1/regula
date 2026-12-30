@@ -30,3 +30,9 @@ export function inline(text: string): string {
 		.join("");
 	return strong(marked).replace(/(\d+)/g, (_, n: string) => codes[Number(n)] ?? "");
 }
+
+/** A description of the JSDoc in parts: what it says first, and its list of values (lines that start with "- `"). */
+export function descriptionParts(text: string): { lead: string; items: string[] } {
+	const [lead = "", ...items] = `\n${text}`.split(/\n- (?=`)/);
+	return { lead: lead.trim(), items };
+}

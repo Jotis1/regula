@@ -51,7 +51,6 @@ export const avisosYCarga: Record<string, Start> = {
 			description: "Revisa la conexión con el banco.",
 			actions: "Descartar y reintentar",
 		},
-		tweaks: { closeLabel: { kind: "hidden" } },
 	},
 	Notification: {
 		shortcuts: [
@@ -84,7 +83,6 @@ export const avisosYCarga: Record<string, Start> = {
 			description: "Has añadido 42,50 € a Suscripciones.",
 		},
 		tweaks: {
-			closeLabel: { kind: "hidden" },
 			progressLabel: { kind: "hidden" },
 			progress: { kind: "number", min: 0, max: 100, step: 10 },
 		},
@@ -225,11 +223,10 @@ export const avisosYCarga: Record<string, Start> = {
 			description: "Ahora con presupuestos compartidos.",
 			actions: "Ver novedades",
 		},
-		tweaks: { closeLabel: { kind: "hidden" } },
 		shortcuts: [
 			{
 				label: "Una línea sobre la página",
-				props: { layout: "full", slim: true, theme: "brand", actions: null },
+				props: { variant: "full", slim: true, theme: "brand", actions: null },
 			},
 			{
 				label: "Apuntarse a un boletín",
@@ -258,7 +255,7 @@ export const avisosYCarga: Record<string, Start> = {
 					"title",
 					"description",
 					"theme",
-					"layout",
+					"variant",
 					"slim",
 					"icon",
 					"actions",
@@ -388,12 +385,12 @@ export const avisosYCarga: Record<string, Start> = {
 		tweaks: { current: { kind: "number", min: 0, max: 4 } },
 		rules: [
 			{
-				when: { type: ["minimal", "minimal-connected"] },
+				when: { variant: ["minimal", "minimal-connected"] },
 				disable: ["orientation"],
 				reason: "Los tipos mínimos van siempre en fila.",
 			},
 			{
-				when: { type: "icons-text" },
+				when: { variant: "icons-text" },
 				disable: ["orientation"],
 				reason: "Este tipo va siempre en columna.",
 			},

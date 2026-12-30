@@ -151,7 +151,7 @@ describe("Alert", () => {
 		const { rerender } = render(<Alert color="brand" title="Hay una actualización" onClose={onClose} />);
 		await userEvent.click(screen.getByRole("button", { name: "Descartar" }));
 		expect(onClose).toHaveBeenCalledOnce();
-		rerender(<Alert title="Aviso" variant="full" onClose={onClose} closeLabel="Ocultar" />);
+		rerender(<Alert title="Aviso" variant="full" onClose={onClose} labels={{ close: "Ocultar" }} />);
 		expect(screen.getByRole("button", { name: "Ocultar" })).toBeTruthy();
 		expect(screen.getByRole("status").className).toContain("rounded-none");
 	});
@@ -300,7 +300,7 @@ describe("Banner", () => {
 		render(
 			<Banner
 				title="Resumen semanal por correo."
-				email={{ buttonLabel: "Suscribirme", hint: "Puedes darte de baja cuando quieras.", onSubmit }}
+				email={{ hint: "Puedes darte de baja cuando quieras.", onSubmit }}
 			/>,
 		);
 		const box = screen.getByRole("textbox", { name: "Tu correo" }) as HTMLInputElement;
@@ -316,7 +316,7 @@ describe("Banner", () => {
 		render(
 			<Banner
 				slim
-				layout="full"
+				variant="full"
 				theme="brand"
 				icon={Zap}
 				title="Datos de ejemplo."

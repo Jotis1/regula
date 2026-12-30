@@ -31,15 +31,15 @@ describe("ContextMenu", () => {
 					{
 						section: "Rejilla",
 						selection: "single",
-						selected: "si",
-						onSelectionChange: onGrid,
+						value: "si",
+						onChange: onGrid,
 						items: choices,
 					},
 					{
 						section: "Guías",
 						selection: "multiple",
-						selected: ["si"],
-						onSelectionChange: onGuides,
+						value: ["si"],
+						onChange: onGuides,
 						items: choices,
 					},
 				]}
@@ -91,13 +91,7 @@ describe("Dropdown", () => {
 	});
 
 	it("a menu with a chosen option ignores href", async () => {
-		render(
-			<Dropdown
-				label="Vista"
-				selectedValue="a"
-				items={[{ label: "Lista", value: "a", href: "#lista" }]}
-			/>,
-		);
+		render(<Dropdown label="Vista" value="a" items={[{ label: "Lista", value: "a", href: "#lista" }]} />);
 		await userEvent.click(screen.getByRole("button", { name: "Vista" }));
 		expect((await screen.findByRole("menuitemradio", { name: "Lista" })).tagName).toBe("DIV");
 	});
@@ -119,7 +113,7 @@ const PROJECTS = (active?: string): SidebarNavItem[] => [
 describe("SidebarNav", () => {
 	it("the search field tells the app what is written", async () => {
 		const onSearch = vi.fn();
-		render(<SidebarNav search onSearch={onSearch} items={PROJECTS()} />);
+		render(<SidebarNav search onSearchChange={onSearch} items={PROJECTS()} />);
 		await userEvent.type(screen.getByRole("textbox", { name: "Buscar" }), "inf");
 		expect(onSearch.mock.calls).toEqual([["i"], ["in"], ["inf"]]);
 	});
@@ -128,10 +122,10 @@ describe("SidebarNav", () => {
 		const onSearch = vi.fn();
 		render(
 			<SidebarNav
-				type="sections-subheadings"
+				variant="sections-subheadings"
 				brand="Iter"
 				search
-				onSearch={onSearch}
+				onSearchChange={onSearch}
 				sections={[{ title: "General", items: PROJECTS() }]}
 			/>,
 		);
@@ -181,9 +175,9 @@ describe("SidebarNav", () => {
 	});
 
 	it("in two levels the second panel goes to the group of the page", () => {
-		const { rerender } = render(<SidebarNav type="dual-tier" items={PROJECTS("Inicio")} />);
+		const { rerender } = render(<SidebarNav variant="dual-tier" items={PROJECTS("Inicio")} />);
 		expect(screen.queryByRole("group", { name: "Proyectos" })).toBeNull();
-		rerender(<SidebarNav type="dual-tier" items={PROJECTS("Iter")} />);
+		rerender(<SidebarNav variant="dual-tier" items={PROJECTS("Iter")} />);
 		const panel = screen.getByRole("group", { name: "Proyectos" });
 		expect(within(panel).getByRole("link", { name: "Iter" }).getAttribute("aria-current")).toBe("page");
 	});
@@ -332,7 +326,7 @@ describe("TreeView", () => {
 		const tree = (open: string[]) => (
 			<TreeView
 				aria-label="Archivos"
-				type={type}
+				variant={type}
 				items={items}
 				open={open}
 				onOpenChange={onOpenChange}

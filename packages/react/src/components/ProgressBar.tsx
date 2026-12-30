@@ -9,7 +9,7 @@ export interface ProgressBarProps {
 	 * Porcentaje a la derecha (por defecto), debajo o sin texto. `top-floating` y `bottom-floating` lo ponen en una
 	 * burbuja que sigue el final de la barra, encima o debajo.
 	 */
-	label?: "right" | "bottom" | "top-floating" | "bottom-floating" | false;
+	valuePosition?: "right" | "bottom" | "top-floating" | "bottom-floating" | false;
 	/**
 	 * Color de la barra. `warning` y `error` avisan de un límite: di también con texto qué pasa.
 	 * @default "brand"
@@ -31,20 +31,20 @@ const FILL = {
 /** Barra de progreso de 8px con el porcentaje a la derecha, debajo o en una burbuja flotante. */
 export function ProgressBar({
 	value,
-	label = "right",
+	valuePosition = "right",
 	color = "brand",
 	"aria-label": ariaLabel,
 	className,
 }: ProgressBarProps) {
 	const v = Math.max(0, Math.min(100, value || 0));
 	const percent = Math.round(v);
-	const bottom = label === "bottom";
-	const floating = label === "top-floating" || label === "bottom-floating";
+	const bottom = valuePosition === "bottom";
+	const floating = valuePosition === "top-floating" || valuePosition === "bottom-floating";
 	// What has started always shows: under 3 % it would be too thin to see. A 0 paints nothing
 	const width = `${v && Math.max(v, 3)}%`;
 
 	if (floating) {
-		const top = label === "top-floating";
+		const top = valuePosition === "top-floating";
 		return (
 			// La burbuja sobresale de la barra: el hueco que ocupa se reserva con relleno para no pisar lo de al lado
 			<div className={cx("w-full font-body", top ? "pt-[42px]" : "pb-[38px]", className)}>
@@ -96,7 +96,7 @@ export function ProgressBar({
 			>
 				<div className={cx("h-full rounded-full", FILL[color], ADVANCE)} style={{ width }} />
 			</div>
-			{label ? (
+			{valuePosition ? (
 				<span className="tabular-nums">
 					<Percent value={percent} />
 				</span>

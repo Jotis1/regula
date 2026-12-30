@@ -237,7 +237,7 @@ export function SectionHeaderExample() {
 			<SectionHeader
 				title="Miembros del equipo"
 				description="Gestiona tu equipo y sus permisos."
-				search={<Input size="sm" icon={SearchLg} aria-label="Buscar" placeholder="Buscar" />}
+				search={<Input size="sm" iconLeading={SearchLg} aria-label="Buscar" placeholder="Buscar" />}
 			/>
 			<SectionHeader
 				title="Miembros del equipo"
@@ -257,7 +257,7 @@ export function SectionHeaderExample() {
 					</>
 				}
 				menu={menuSeccion}
-				tabs={<Tabs type="button-border" aria-label="Secciones de ajustes" items={pestañas} />}
+				tabs={<Tabs variant="button-border" aria-label="Secciones de ajustes" items={pestañas} />}
 			/>
 			<div style={{ width: 375, maxWidth: "100%" }}>
 				<SectionHeader
@@ -545,9 +545,9 @@ export function LinkCardExample() {
 export function RegulaMessagesExample() {
 	return (
 		<div className="flex w-full flex-col gap-8">
-			<Pagination type="page-default" total={3} />
+			<Pagination variant="page-default" total={3} />
 			<RegulaMessages messages={{ previous: "Previous", next: "Next" }}>
-				<Pagination type="page-default" total={3} />
+				<Pagination variant="page-default" total={3} />
 			</RegulaMessages>
 		</div>
 	);
@@ -558,7 +558,7 @@ export function RegulaLinksExample() {
 		<RegulaLinks link={(props) => <a {...props} />}>
 			<Pager
 				className="w-full"
-				prev={{ href: "#gastos", label: "Gastos" }}
+				previous={{ href: "#gastos", label: "Gastos" }}
 				next={{ href: "#recibos", label: "Recibos" }}
 			/>
 		</RegulaLinks>

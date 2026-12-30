@@ -33,8 +33,8 @@ describe("frontera servidor", () => {
 	it("sin JavaScript son un dibujo con su tabla: ni botones, ni foco, ni anuncios", () => {
 		const html = renderToString(
 			<>
-				<LineChart labels={labels} series={three} />
-				<BarChart labels={labels} series={three} />
+				<LineChart categories={labels} series={three} />
+				<BarChart categories={labels} series={three} />
 				<PieChart data={[{ name: "Hogar", value: 700 }]} />
 				<ActivityGauge data={[{ name: "Móvil", value: 72 }]} legend="right" />
 				<RadarChart axes={labels} series={three} />
@@ -49,8 +49,8 @@ describe("frontera servidor", () => {
 		const error = vi.spyOn(console, "error").mockImplementation(() => {});
 		const html = renderToString(
 			<>
-				<LineChart labels={labels} series={three} format={euros} />
-				<BarChart labels={labels} series={three} />
+				<LineChart categories={labels} series={three} format={euros} />
+				<BarChart categories={labels} series={three} />
 				<PieChart data={[{ name: "Hogar", value: 700 }]} center="700 €" />
 			</>,
 		);
@@ -63,7 +63,7 @@ describe("frontera servidor", () => {
 
 describe("LineChart", () => {
 	it("tres series sin legend: los tres primeros colores de la paleta y leyenda", () => {
-		const { container } = render(<LineChart labels={labels} series={three} />);
+		const { container } = render(<LineChart categories={labels} series={three} />);
 		const lines = [...container.querySelectorAll('path[fill="none"]')].map((p) =>
 			p.getAttribute("stroke"),
 		);
@@ -79,23 +79,23 @@ describe("LineChart", () => {
 	});
 
 	it("leyenda por defecto desde dos series; legend la fuerza o la quita", () => {
-		const { rerender } = render(<LineChart labels={labels} series={three.slice(0, 1)} />);
+		const { rerender } = render(<LineChart categories={labels} series={three.slice(0, 1)} />);
 		expect(screen.queryByRole("list")).toBeNull();
-		rerender(<LineChart labels={labels} series={three.slice(0, 2)} />);
+		rerender(<LineChart categories={labels} series={three.slice(0, 2)} />);
 		expect(screen.getByRole("list")).toBeTruthy();
-		rerender(<LineChart labels={labels} series={three} legend={false} />);
+		rerender(<LineChart categories={labels} series={three} legend={false} />);
 		expect(screen.queryByRole("list")).toBeNull();
-		rerender(<LineChart labels={labels} series={three.slice(0, 1)} legend />);
+		rerender(<LineChart categories={labels} series={three.slice(0, 1)} legend />);
 		expect(screen.getByRole("list")).toBeTruthy();
 	});
 
 	it("aria-label por defecto y propio; color propio de una serie", () => {
-		const { container, rerender } = render(<LineChart labels={labels} series={three} />);
+		const { container, rerender } = render(<LineChart categories={labels} series={three} />);
 		expect(screen.getByRole("application", { name: "Gráfica de líneas" })).toBeTruthy();
 		rerender(
 			<LineChart
 				aria-label="Gastos de agosto a octubre"
-				labels={labels}
+				categories={labels}
 				series={[{ name: "Gastos", data: [1, 2, 3], color: "var(--utility-sky-500)" }]}
 			/>,
 		);
@@ -106,20 +106,20 @@ describe("LineChart", () => {
 	});
 
 	it("escala desde cero hasta un techo redondo, con format en el eje", () => {
-		const { container } = render(<LineChart labels={labels} series={three} format={euros} />);
+		const { container } = render(<LineChart categories={labels} series={three} format={euros} />);
 		const ticks = [...container.querySelectorAll('text[text-anchor="end"]')].map((t) => t.textContent);
 		expect(ticks).toEqual(["0 €", "500 €", "1.000 €", "1.500 €"]);
 	});
 
 	it("área solo bajo la primera serie, y se puede quitar", () => {
-		const { container, rerender } = render(<LineChart labels={labels} series={three} />);
+		const { container, rerender } = render(<LineChart categories={labels} series={three} />);
 		expect(container.querySelectorAll("[data-area]")).toHaveLength(1);
-		rerender(<LineChart labels={labels} series={three} area={false} />);
+		rerender(<LineChart categories={labels} series={three} area={false} />);
 		expect(container.querySelectorAll("[data-area]")).toHaveLength(0);
 	});
 
 	it("axe en claro y oscuro", async () => {
-		await expectAccessibleInThemes(<LineChart labels={labels} series={three} format={euros} />);
+		await expectAccessibleInThemes(<LineChart categories={labels} series={three} format={euros} />);
 	});
 });
 
@@ -127,7 +127,7 @@ describe("BarChart", () => {
 	const paths = (c: HTMLElement) => [...c.querySelectorAll('[data-bar="0"] path[fill]')];
 
 	it("apiladas por defecto: una sola forma por etiqueta, con los colores en orden", () => {
-		const { container } = render(<BarChart labels={labels} series={three} format={euros} />);
+		const { container } = render(<BarChart categories={labels} series={three} format={euros} />);
 		expect(screen.getByRole("application", { name: "Gráfica de barras" })).toBeTruthy();
 		expect(container.querySelectorAll("[data-bar]")).toHaveLength(3);
 		expect(container.querySelectorAll('[data-bar="0"] clipPath')).toHaveLength(1);
@@ -137,13 +137,13 @@ describe("BarChart", () => {
 	});
 
 	it("agrupadas con stacked={false}: cada serie en su sitio y sin recorte común", () => {
-		const { container } = render(<BarChart labels={labels} series={three} stacked={false} />);
+		const { container } = render(<BarChart categories={labels} series={three} stacked={false} />);
 		expect(container.querySelectorAll("clipPath")).toHaveLength(0);
 		expect(new Set(paths(container).map((p) => p.getAttribute("d")?.split(" ")[0])).size).toBe(3);
 	});
 
 	it("axe en claro y oscuro", async () => {
-		await expectAccessibleInThemes(<BarChart labels={labels} series={three} />);
+		await expectAccessibleInThemes(<BarChart categories={labels} series={three} />);
 	});
 });
 

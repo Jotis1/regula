@@ -24,7 +24,7 @@ export function Component() {
 		<div className="flex w-full max-w-md flex-col items-center gap-6">
 			<Badge>{PAGES[at]?.href}</Badge>
 			<RegulaLinks link={Own}>
-				<Pager className="w-full" prev={PAGES[at - 1]} next={PAGES[at + 1]} />
+				<Pager className="w-full" previous={PAGES[at - 1]} next={PAGES[at + 1]} />
 			</RegulaLinks>
 		</div>
 	);

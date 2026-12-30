@@ -124,7 +124,7 @@ export function DataTest() {
 			</Case>
 			<Case name="filter-bar" title="Barra de condiciones, sin panel">
 				<FilterBar
-					type="advanced"
+					variant="advanced"
 					conditions={conditions}
 					onConditionsChange={setConditions}
 					conditionFields={FIELDS}

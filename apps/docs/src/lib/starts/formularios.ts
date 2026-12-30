@@ -89,7 +89,7 @@ export const formularios: Record<string, Start> = {
 					label: "Dirección de envío",
 					hint: "",
 					children: "Dirección",
-					appearance: "card",
+					variant: "card",
 				},
 			},
 		],
@@ -138,8 +138,7 @@ export const formularios: Record<string, Start> = {
 		tweaks: {
 			placeholder: { kind: "text" },
 			disabled: { kind: "toggle" },
-			trailing: { kind: "icon" },
-			pickerLabel: { kind: "hidden" },
+			iconTrailing: { kind: "icon" },
 			leadingSelect: {
 				kind: "content",
 				options: [
@@ -168,11 +167,6 @@ export const formularios: Record<string, Start> = {
 				reason: 'Solo con type="password".',
 			},
 			{
-				when: { type: TIPOS_DE_INPUT.filter((t) => t !== "file") },
-				disable: ["chooseFileLabel", "noFileLabel"],
-				reason: 'Solo con type="file".',
-			},
-			{
 				when: { type: TIPOS_DE_INPUT.filter((t) => t !== "card") },
 				disable: ["cardLogos"],
 				reason: 'Solo con type="card", al escribir el número.',
@@ -198,11 +192,9 @@ export const formularios: Record<string, Start> = {
 	NumberInput: {
 		props: { label: "Invitados", defaultValue: 2, min: 1, max: 12 },
 		tweaks: {
-			decrementLabel: { kind: "hidden" },
-			incrementLabel: { kind: "hidden" },
 			placeholder: { kind: "hidden" },
 			step: { kind: "number", min: 0.5, step: 0.5 },
-			formatOptions: {
+			format: {
 				kind: "content",
 				options: [
 					{
@@ -227,7 +219,7 @@ export const formularios: Record<string, Start> = {
 					min: 0,
 					max: 1000,
 					step: 50,
-					formatOptions: "Euros",
+					format: "Euros",
 				},
 			},
 		],
@@ -249,7 +241,6 @@ export const formularios: Record<string, Start> = {
 	Select: {
 		props: { label: "Categoría", placeholder: "Elige una", options: ["Casa", "Coche", "Ocio"] },
 		tweaks: {
-			emptyLabel: { kind: "hidden" },
 			options: {
 				kind: "content",
 				options: [
@@ -328,12 +319,6 @@ export const formularios: Record<string, Start> = {
 					},
 				],
 			},
-			searchLabel: { kind: "hidden" },
-			emptyTitle: { kind: "hidden" },
-			emptyDescription: { kind: "hidden" },
-			clearSearchLabel: { kind: "hidden" },
-			resetLabel: { kind: "hidden" },
-			selectAllLabel: { kind: "hidden" },
 		},
 		rules: [
 			{
@@ -357,7 +342,7 @@ export const formularios: Record<string, Start> = {
 				label: "Elegir cómo pagar",
 				props: {
 					label: "Método de pago",
-					appearance: "icon-simple",
+					variant: "icon-simple",
 					options: "Métodos de pago",
 					defaultValue: "visa",
 				},
@@ -366,7 +351,7 @@ export const formularios: Record<string, Start> = {
 		// As cards: the icons, the prices and `indicator` are only seen there
 		props: {
 			label: "Plan",
-			appearance: "card",
+			variant: "card",
 			defaultValue: "mensual",
 			options: [
 				{ value: "mensual", label: "Mensual" },
@@ -375,7 +360,7 @@ export const formularios: Record<string, Start> = {
 		},
 		rules: [
 			{
-				when: { appearance: "default" },
+				when: { variant: "default" },
 				disable: ["indicator"],
 				reason: "Solo en tarjetas.",
 			},
@@ -390,14 +375,14 @@ export const formularios: Record<string, Start> = {
 		shortcuts: [
 			{
 				label: "Rango de precios",
-				props: { range: true, label: "bottom", formatValue: "Euros", "aria-label": "Precio" },
+				props: { range: true, valuePosition: "bottom", format: "Euros", "aria-label": "Precio" },
 			},
 		],
 		rules: [
 			{
-				when: { label: null },
-				disable: ["formatValue"],
-				reason: "Hace falta label para ver el valor.",
+				when: { valuePosition: null },
+				disable: ["format"],
+				reason: "Hace falta valuePosition para ver el valor.",
 			},
 		],
 	},
@@ -461,7 +446,11 @@ export const formularios: Record<string, Start> = {
 			},
 		},
 		rules: [
-			{ when: { files: null }, disable: ["progressStyle"], reason: "Hace falta un archivo subiendo." },
+			{
+				when: { files: null },
+				disable: ["progressVariant"],
+				reason: "Hace falta un archivo subiendo.",
+			},
 		],
 	},
 	ColorPicker: {
@@ -470,8 +459,6 @@ export const formularios: Record<string, Start> = {
 		tweaks: {
 			alpha: { kind: "hidden" },
 			model: { kind: "hidden" },
-			hexLabel: { kind: "hidden" },
-			hueLabel: { kind: "hidden" },
 			defaultAlpha: { kind: "number", min: 0, max: 1, step: 0.1 },
 			tabs: {
 				kind: "content",
@@ -529,11 +516,6 @@ export const formularios: Record<string, Start> = {
 				when: { type: ["gradient", "image", "brand", "gray", "saved-md"] },
 				disable: ["defaultAlpha"],
 				reason: "Este tipo no enseña la opacidad.",
-			},
-			{
-				when: { type: TIPOS_DE_COLOR.filter((t) => !["solid", "palette", "saved-md"].includes(t)) },
-				disable: ["swatchesLabel"],
-				reason: "Este tipo no lleva ese título.",
 			},
 		],
 	},

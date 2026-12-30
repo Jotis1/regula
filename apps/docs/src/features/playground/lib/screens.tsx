@@ -7,7 +7,7 @@ const SPENT = [1020, 990, 1150, 1240, 1060, 1284];
 
 const CHART = (height: number) => `<LineChart
 			aria-label="Gasto de mayo a octubre"
-			labels={["May", "Jun", "Jul", "Ago", "Sep", "Oct"]}
+			categories={["May", "Jun", "Jul", "Ago", "Sep", "Oct"]}
 			series={[{ name: "Gasto", data: [1020, 990, 1150, 1240, 1060, 1284] }]}
 			interactive={false}
 			height={${height}}
@@ -15,7 +15,7 @@ const CHART = (height: number) => `<LineChart
 const chart = (height: number) => (
 	<LineChart
 		aria-label="Gasto de mayo a octubre"
-		labels={MONTHS}
+		categories={MONTHS}
 		series={[{ name: "Gasto", data: SPENT }]}
 		interactive={false}
 		height={height}

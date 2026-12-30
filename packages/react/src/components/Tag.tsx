@@ -35,8 +35,11 @@ export interface TagProps {
 	value?: string;
 	/** Muestra una X para quitarlo. */
 	onRemove?: () => void;
-	/** Nombre accesible de la X. Por defecto, "Quitar" seguido del texto. */
-	removeLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the X. By default, "Quitar" and the text of the tag. */
+		remove?: string;
+	};
 	/** The text of the tag. It is cut when it does not fit. */
 	children: ReactNode;
 	/** Extra classes, merged with the component's own. */
@@ -83,11 +86,11 @@ export function Tag({
 	name,
 	value,
 	onRemove,
-	removeLabel,
+	labels,
 	children,
 	className,
 }: TagProps) {
-	const label = removeLabel ?? (typeof children === "string" ? es.removeNamed(children) : es.remove);
+	const label = labels?.remove ?? (typeof children === "string" ? es.removeNamed(children) : es.remove);
 	const media = flag ? (
 		<span aria-hidden="true" className="flex size-[13.33px] shrink-0 [&>*]:size-full">
 			{flag}

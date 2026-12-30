@@ -68,7 +68,7 @@ describe("StreamPoll", () => {
 	it("Predicción bloqueada: «Votación cerrada», puntos y personas", () => {
 		const { container } = render(
 			<StreamPoll
-				variant="prediction"
+				type="prediction"
 				state="locked"
 				seconds={30}
 				title="¿Muere antes del jefe?"
@@ -130,7 +130,7 @@ describe("StreamPoll", () => {
 
 	it("pinta como mucho 10 opciones", () => {
 		const many = Array.from({ length: 12 }, (_, i) => ({ id: i, label: `O${i}`, votes: 1 }));
-		render(<StreamPoll variant="prediction" title="t" options={many} />);
+		render(<StreamPoll type="prediction" title="t" options={many} />);
 		expect(screen.getAllByRole("listitem")).toHaveLength(10);
 	});
 

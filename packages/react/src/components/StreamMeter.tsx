@@ -15,7 +15,7 @@ export interface StreamMeterProps {
 	 */
 	width?: number | string;
 	/** `enter` entra en 250 ms; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
-	state?: StreamMotion;
+	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -23,7 +23,7 @@ export interface StreamMeterProps {
 const clamp = (n: number) => (Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : n === Infinity ? 100 : 0);
 
 /** Barra de 0 a 100 sin cifras, para lo que el chat hace subir y bajar, siempre en oscuro. */
-export function StreamMeter({ label, value, full = false, width, state, className }: StreamMeterProps) {
+export function StreamMeter({ label, value, full = false, width, motion, className }: StreamMeterProps) {
 	const labelId = useId();
 	const v = clamp(value);
 	return (
@@ -32,7 +32,7 @@ export function StreamMeter({ label, value, full = false, width, state, classNam
 				STREAM_ROOT,
 				"relative max-w-full rounded-xl border border-secondary bg-primary_alt px-5 py-4",
 				width == null && "w-[420px]",
-				streamMotion(state),
+				streamMotion(motion),
 				className,
 			)}
 			style={width == null ? undefined : { width }}

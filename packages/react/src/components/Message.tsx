@@ -130,8 +130,16 @@ export interface MessageProps {
 	/** Texto del mensaje. Respuestas cortas, en párrafos. */
 	children?: ReactNode;
 	/**
-	 * Qué lleva el mensaje. `typing` son los puntos de «escribiendo». Los demás usan su prop: `reply` (`reply`), `file` (`file`), `audio`
-	 * (`audio`), `image` y `video` (`media`), `link-preview` y `link` (`link`).
+	 * What the message carries. Each one, except `message` and `typing`, needs its own prop.
+	 * - `message`: only text.
+	 * - `reply`: text, with the message it answers (`reply`) quoted above.
+	 * - `file`: a file to download (`file`), with its icon, name and size.
+	 * - `audio`: a voice message (`audio`), with its player.
+	 * - `image`: a photo (`media`), with its name and size below.
+	 * - `video`: a video (`media`), with its controls.
+	 * - `link-preview`: a link (`link`) with its picture above.
+	 * - `link`: a link (`link`) with a small box for its title and description, and no picture.
+	 * - `typing`: three moving dots: the other person is writing.
 	 */
 	type?: MessageType;
 	/** El texto al que responde (`reply`), en una cita encima del mensaje. */

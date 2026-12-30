@@ -52,7 +52,7 @@ it("un Modal bajo el proveedor nombra su X con el texto del proveedor; sin él, 
 	expect(names()).toEqual(["Close"]);
 	rerender(
 		<RegulaMessages messages={{ close: "Close" }}>
-			<Modal title="Borrar" onClose={() => {}} closeLabel="Descartar" contained />
+			<Modal title="Borrar" onClose={() => {}} labels={{ close: "Descartar" }} contained />
 		</RegulaMessages>,
 	);
 	expect(names()).toEqual(["Descartar"]);
@@ -61,7 +61,7 @@ it("un Modal bajo el proveedor nombra su X con el texto del proveedor; sin él, 
 it("labels manda sobre el proveedor, y lo que no trae sigue siendo del proveedor", () => {
 	render(
 		<RegulaMessages messages={{ previous: "Previous", next: "Next" }}>
-			<Pagination type="page-default" total={3} labels={{ previous: "Atrás" }} />
+			<Pagination variant="page-default" total={3} labels={{ previous: "Atrás" }} />
 		</RegulaMessages>,
 	);
 	expect(names()).toContain("Atrás");
@@ -69,14 +69,14 @@ it("labels manda sobre el proveedor, y lo que no trae sigue siendo del proveedor
 	expect(names()).not.toContain("Previous");
 });
 
-it("la prop suelta manda sobre el proveedor", () => {
+it("labels manda también en un campo, y el resto sigue siendo del proveedor", () => {
 	render(
 		<RegulaMessages messages={{ selectedCount: (n) => `${n} chosen`, search: "Search" }}>
 			<MultiSelect
 				label="Color"
 				options={["Rojo"]}
 				defaultValue={["Rojo"]}
-				searchLabel="Busca"
+				labels={{ search: "Busca" }}
 				defaultOpen
 			/>
 		</RegulaMessages>,

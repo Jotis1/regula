@@ -12,16 +12,13 @@ export interface CompareSliderProps {
 	before: ReactNode;
 	/** La capa de arriba: lo que se ve a la derecha de la línea. */
 	after: ReactNode;
-	/**
-	 * Etiqueta de la esquina de abajo a la izquierda.
-	 * @default "Antes"
-	 */
-	beforeLabel?: string;
-	/**
-	 * Etiqueta de la esquina de abajo a la derecha; también es la capa que anuncia el valor.
-	 * @default "Después"
-	 */
-	afterLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Text of the corner at the bottom left. @default "Antes" */
+		before?: string;
+		/** Text of the corner at the bottom right, also said with the value. @default "Después" */
+		after?: string;
+	};
 	/** Posición de la línea, de 0 a 100 (controlado). */
 	value?: number;
 	/**
@@ -69,8 +66,7 @@ const RANGE =
 export function CompareSlider({
 	before,
 	after,
-	beforeLabel: beforeLabelProp,
-	afterLabel: afterLabelProp,
+	labels,
 	value,
 	defaultValue = 50,
 	onChange,
@@ -80,8 +76,8 @@ export function CompareSlider({
 	className,
 }: CompareSliderProps) {
 	const m = useMessages();
-	const beforeLabel = beforeLabelProp ?? m.compareBefore;
-	const afterLabel = afterLabelProp ?? m.compareAfter;
+	const beforeLabel = labels?.before ?? m.compareBefore;
+	const afterLabel = labels?.after ?? m.compareAfter;
 	const [raw, set] = useControllable(value, defaultValue, onChange);
 	const at = clamp(raw);
 	// Sin JavaScript el mando no puede mover nada: va desactivado hasta que el cliente lo hidrata
@@ -150,10 +146,10 @@ export function CompareSlider({
 			</span>
 
 			<div className="pointer-events-none absolute inset-x-3 bottom-3 z-[6] flex items-end justify-between">
-				<Badge type="modern" color="gray" size="md">
+				<Badge variant="modern" color="gray" size="md">
 					{beforeLabel}
 				</Badge>
-				<Badge type="modern" color="gray" size="md">
+				<Badge variant="modern" color="gray" size="md">
 					{afterLabel}
 				</Badge>
 			</div>

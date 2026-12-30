@@ -18,7 +18,7 @@ astroNote: "Los ítems son enlaces y se pintan sin directiva, y con `disclosure=
 - `native`: un `<details>` con su `<summary>` (icono, texto, `badge` y chevron). Se pinta entero en el servidor y se abre y se cierra sin JavaScript, así que sirve para el lateral de una página estática (Astro sin `client:load`). Empieza abierto el que lleva `defaultOpen` o contiene el elemento activo. El aspecto es el mismo; el chevron gira en 100 ms al abrirse, sin transición si el usuario pide menos movimiento, y el contenido no se anima.
 - En `dual-tier` y `slim` la prop se ignora: el elemento elige qué se enseña en el segundo panel y eso necesita estado, así que se comportan como con `script`.
 
-**Buscador y filtro.** El buscador de `search` es un `Input` normal y no filtra nada por sí solo: `onSearch` recibe lo escrito y la app decide qué `items` pasa. En modo `native`, filtrar es cosa de quien usa el componente: su script decide qué elementos se ven y abre los `<details>` que tengan coincidencias (`details.open = true`).
+**Buscador y filtro.** El buscador de `search` es un `Input` normal y no filtra nada por sí solo: `onSearchChange` recibe lo escrito y la app decide qué `items` pasa. En modo `native`, filtrar es cosa de quien usa el componente: su script decide qué elementos se ven y abre los `<details>` que tengan coincidencias (`details.open = true`).
 
 **El buscador de la app.** Si la app tiene un `CommandMenu`, pasa `onOpenSearch`: el buscador es un botón con aspecto de campo que lo abre, y `searchShortcut` («Ctrl K») se enseña a su derecha. Gana a `search`: hay un buscador, no dos. En `slim` es una lupa, y en el menú del móvil este se cierra antes de avisar. El atajo solo se enseña: lo registra la app.
 

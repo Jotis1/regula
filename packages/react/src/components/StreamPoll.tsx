@@ -6,7 +6,7 @@ import { es } from "../messages/es.js";
 import { AnimatedNumber } from "./AnimatedNumber.js";
 import { CheckIcon } from "./CheckIcon.js";
 
-export type StreamPollVariant = "poll" | "prediction";
+export type StreamPollType = "poll" | "prediction";
 export type StreamPollState = "active" | "locked" | "ended";
 
 /** An answer, and its votes. */
@@ -47,10 +47,12 @@ export interface StreamPollLabels {
 
 export interface StreamPollProps {
 	/**
-	 * What is voted: a poll, or a prediction with its result.
+	 * What is voted.
+	 * - `poll`: a question to the chat. It counts votes.
+	 * - `prediction`: a bet with channel points on what will happen. It counts points and people.
 	 * @default "poll"
 	 */
-	variant?: StreamPollVariant;
+	type?: StreamPollType;
 	/** The question. */
 	title: ReactNode;
 	/** De 2 a 10; las que pasen de 10 no se pintan. */
@@ -74,7 +76,7 @@ export interface StreamPollProps {
 	 */
 	width?: number | string;
 	/**
-	 * Entrada y salida (`enter` / `exit`), como `state` en el resto de la familia: aquí `state` es el de la votación.
+	 * Entrada y salida (`enter` / `exit`), como en el resto de la familia; `state` es el de la votación.
 	 */
 	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
@@ -94,7 +96,7 @@ const count = (n: number | undefined) =>
 
 /** Encuesta o predicción del directo con el avance de cada opción, el tiempo y el resultado, siempre en oscuro. */
 export function StreamPoll({
-	variant = "poll",
+	type = "poll",
 	title,
 	options,
 	seconds,
@@ -123,7 +125,7 @@ export function StreamPoll({
 	const most = Math.max(...shown.map((o) => count(o.votes)));
 	const ended = state === "ended";
 	const winner = ended ? shown.find((o) => o.id === winnerId) : undefined;
-	const prediction = variant === "prediction";
+	const prediction = type === "prediction";
 	return (
 		<div
 			className={cx(
@@ -172,7 +174,7 @@ export function StreamPoll({
 							<span className="min-w-0">
 								<span className="flex items-center gap-1.5 text-md font-semibold">
 									{won ? (
-										<CheckIcon type="line" size="sm" className="text-fg-white" />
+										<CheckIcon variant="line" size="sm" className="text-fg-white" />
 									) : null}
 									<span className="truncate">{o.label}</span>
 									{won ? <span className="sr-only">{` (${t.winnerMark})`}</span> : null}

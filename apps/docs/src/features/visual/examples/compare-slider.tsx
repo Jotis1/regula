@@ -12,8 +12,7 @@ export function CompareSliderExample() {
 				label="Tema de la pantalla"
 				before={<ExpensesScreen mode="dark" />}
 				after={<ExpensesScreen mode="light" />}
-				beforeLabel="Oscuro"
-				afterLabel="Claro"
+				labels={{ before: "Oscuro", after: "Claro" }}
 				height={300}
 			/>
 			<CompareSlider

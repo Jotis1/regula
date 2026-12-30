@@ -5,7 +5,7 @@ import { Carousel } from "@jotis-me/react";
 export function CarouselStripTest() {
 	return (
 		<Carousel
-			type="strip"
+			variant="strip"
 			aria-label="Novedades"
 			slides={[1, 2, 3, 4, 5, 6].map((n) => (
 				<div

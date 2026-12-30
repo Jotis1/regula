@@ -77,8 +77,8 @@ const CASES: Record<string, ReactNode> = {
 	"empty-integrations": <EmptyState size="lg" media="integrations" items={PEOPLE} title="Sin apps" />,
 	"empty-file": <EmptyState size="lg" media="file" title="Sin archivos" />,
 	"empty-folder": <EmptyState size="lg" media="folder" title="Sin carpetas" />,
-	"bar-start": <ProgressBar value={0} label="top-floating" aria-label="Al principio" />,
-	"bar-end": <ProgressBar value={100} label="bottom-floating" aria-label="Al final" />,
+	"bar-start": <ProgressBar value={0} valuePosition="top-floating" aria-label="Al principio" />,
+	"bar-end": <ProgressBar value={100} valuePosition="bottom-floating" aria-label="Al final" />,
 	circle: <ProgressCircle size="xs" value={40} label="Almacenamiento compartido usado" />,
 };
 

@@ -13,7 +13,7 @@ const photo = { src: mesa, alt: "Una mesa junto a la ventana", width: 400 };
 		<h1 class="font-display text-display-sm font-semibold">Imágenes</h1>
 		<BlogPostCard title="Con Image" href="/"><Image slot="image" {...photo} /></BlogPostCard>
 		<BlogPostCard title="Con Picture" href="/"><Picture slot="image" {...photo} formats={["avif", "webp"]} /></BlogPostCard>
-		<TeamMemberCard type="image-top" name="Ada Lovelace" role="Matemática"><Image slot="image" {...photo} /></TeamMemberCard>
+		<TeamMemberCard variant="image-top" name="Ada Lovelace" role="Matemática"><Image slot="image" {...photo} /></TeamMemberCard>
 		<Testimonial quote="La reserva tarda un minuto." name="Arthur Dent"><Picture slot="image" {...photo} formats={["avif", "webp"]} /></Testimonial>
 		<InlineCTA title="Reserva tu mesa" description="Abrimos de martes a domingo."><Image slot="image" {...photo} /></InlineCTA>
 		<Notification title="Mesa confirmada" description="Hoy a las nueve."><Image slot="image" {...photo} /></Notification>

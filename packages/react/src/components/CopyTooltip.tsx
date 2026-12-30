@@ -76,7 +76,9 @@ export function CopyTooltip({ copyAttribute, labels, duration = 1500, onCopyErro
 					failure.current();
 					return;
 				}
-				const rect = anchor.getBoundingClientRect();
+				// Around an `Input`, the bubble goes over its box: over the whole, it would sit above the label
+				const box = anchor.querySelector("[data-field-box]") ?? anchor;
+				const rect = box.getBoundingClientRect();
 				const below = rect.top < ROOM_ABOVE;
 				setPending({ ok, below, x: rect.left + rect.width / 2, y: below ? rect.bottom : rect.top });
 				clearTimeout(timer.current);

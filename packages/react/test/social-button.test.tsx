@@ -11,7 +11,7 @@ import {
 
 describe("SocialButton", () => {
 	it("Google en gris: botón con el logo y el texto en castellano", async () => {
-		const ui = <SocialButton provider="google" theme="gray" logo={<SocialGoogleLogoGray />} />;
+		const ui = <SocialButton provider="google" variant="gray" logo={<SocialGoogleLogoGray />} />;
 		render(ui);
 		const button = screen.getByRole("button", { name: "Entrar con Google" });
 		expect(button.querySelector("svg")).toBeTruthy();
@@ -47,7 +47,7 @@ describe("SocialButton", () => {
 	it("solo logo: el texto queda para lectores; con href es un enlace", () => {
 		render(
 			<>
-				<SocialButton provider="apple" theme="color" iconOnly logo={<SocialAppleLogoGray />} />
+				<SocialButton provider="apple" variant="color" iconOnly logo={<SocialAppleLogoGray />} />
 				<SocialButton provider="x" href="/auth/x" logo={<SocialAppleLogoGray />}>
 					Seguir con X
 				</SocialButton>

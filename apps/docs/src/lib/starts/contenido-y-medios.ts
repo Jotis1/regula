@@ -38,29 +38,15 @@ export const contenidoYMedios: Record<string, Start> = {
 		groups: [
 			{
 				name: "Propiedades",
-				props: [
-					"variant",
-					"placeholder",
-					"defaultValue",
-					"attachments",
-					"toolbar",
-					"disabled",
-					"sendLabel",
-					"attachLabel",
-				],
+				props: ["variant", "placeholder", "defaultValue", "attachments", "toolbar", "disabled"],
 			},
 		],
 		rules: [
 			...[null, ["minimal", "textarea"]].map((variant) => ({
 				when: { variant },
-				disable: ["toolbar", "attachLabel"],
+				disable: ["toolbar"],
 				reason: "Solo se ve en «advanced».",
 			})),
-			{
-				when: { variant: ["minimal", "advanced"] },
-				disable: ["sendLabel"],
-				reason: "Aquí el botón de enviar es un icono.",
-			},
 		],
 	},
 	Message: {
@@ -248,7 +234,7 @@ export const contenidoYMedios: Record<string, Start> = {
 		shortcuts: [
 			{
 				label: "Tira de tarjetas",
-				props: { type: "strip", slides: "Seis tarjetas", slideWidth: 160 },
+				props: { variant: "strip", slides: "Seis tarjetas", slideWidth: 160 },
 			},
 		],
 		tweaks: {
@@ -260,16 +246,16 @@ export const contenidoYMedios: Record<string, Start> = {
 		groups: [
 			{
 				name: "Propiedades",
-				props: ["slides", "type", "arrowStyle", "size", "defaultIndex", "slideWidth"],
+				props: ["slides", "variant", "arrowVariant", "size", "defaultIndex", "slideWidth"],
 			},
 		],
 		rules: [
 			{
-				when: { type: "strip" },
-				disable: ["arrowStyle", "defaultIndex"],
+				when: { variant: "strip" },
+				disable: ["arrowVariant", "defaultIndex"],
 				reason: "La tira se desliza y no lleva flechas.",
 			},
-			{ when: { type: "slides" }, disable: ["slideWidth"], reason: 'Solo con type="strip".' },
+			{ when: { variant: "slides" }, disable: ["slideWidth"], reason: 'Solo con variant="strip".' },
 		],
 	},
 	CompareSlider: {
@@ -277,8 +263,7 @@ export const contenidoYMedios: Record<string, Start> = {
 			label: "Tema de la pantalla",
 			before: "Pantalla oscura",
 			after: "Pantalla clara",
-			beforeLabel: "Oscuro",
-			afterLabel: "Claro",
+			labels: { before: "Oscuro", after: "Claro" },
 		},
 		tweaks: {
 			label: { kind: "hidden" },

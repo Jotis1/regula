@@ -14,8 +14,6 @@ import { useMessages } from "./RegulaMessages.js";
 export interface BannerEmail {
 	/** What the empty field reads. @default "Tu correo" */
 	placeholder?: string;
-	/** The text of the button. @default "Suscribirme" */
-	buttonLabel?: string;
 	/** Texto bajo el campo, como "Puedes darte de baja cuando quieras." */
 	hint?: ReactNode;
 	/** Called with the address when the form is submitted. */
@@ -28,6 +26,10 @@ export interface BannerLabels {
 	countdownUnits: { days: string; hours: string; minutes: string; seconds: string };
 	/** Lo que leen los lectores de pantalla en la cuenta atrás. */
 	countdown: (days: number, hours: number, minutes: number, seconds: number) => string;
+	/** Name of the X. @default "Cerrar aviso" */
+	close: string;
+	/** The button of the email field. @default "Suscribirme" */
+	submit: string;
 }
 
 export interface BannerProps {
@@ -51,19 +53,19 @@ export interface BannerProps {
 	 */
 	theme?: "default" | "brand";
 	/**
-	 * `floating`: con radio y sombra. `full`: pegado al borde superior, a todo el ancho y sin radio.
+	 * Where it sits on the page.
+	 * - `floating`: a card with rounded corners and a shadow, apart from the edges.
+	 * - `full`: from side to side, against the top edge, with no rounded corners.
 	 * @default "floating"
 	 */
-	layout?: "floating" | "full";
+	variant?: "floating" | "full";
 	/** Una línea, centrada y sin icono. */
 	slim?: boolean;
 	/** Muestra la X. Un banner siempre se puede descartar salvo que el aviso bloquee algo de verdad. */
 	onClose?: () => void;
-	/** Nombre de la X. @default "Cerrar aviso" */
-	closeLabel?: string;
 	/** Nombre de la región. Por defecto, el título si es texto, o "Aviso". */
 	"aria-label"?: string;
-	/** Textos de la cuenta atrás, para sustituirlos. */
+	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<BannerLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -157,10 +159,9 @@ export function Banner({
 	countdown,
 	now,
 	theme = "default",
-	layout = "floating",
+	variant = "floating",
 	slim,
 	onClose,
-	closeLabel,
 	labels,
 	className,
 	...rest
@@ -168,7 +169,7 @@ export function Banner({
 	const m = useMessages();
 	const brand = theme === "brand";
 	const [value, setValue] = useState("");
-	const mail = email ? { placeholder: m.yourEmail, buttonLabel: m.subscribe, ...email } : null;
+	const mail = email ? { placeholder: m.yourEmail, ...email } : null;
 
 	return (
 		<section
@@ -177,7 +178,7 @@ export function Banner({
 				// It stacks by the width it has, not by the window's
 				"@container w-full font-body",
 				brand ? "bg-brand-section_subtle" : "bg-secondary",
-				layout === "floating"
+				variant === "floating"
 					? cx(
 							"rounded-xl",
 							brand
@@ -195,7 +196,7 @@ export function Banner({
 					"relative flex items-center gap-4 @max-[720px]:flex-wrap",
 					// En poco espacio el banner se apila (el estrecho conserva su relleno y su X centrada, como en la guía)
 					!slim && "@max-[720px]:p-4",
-					layout === "full"
+					variant === "full"
 						? "mx-auto max-w-[var(--container-max-width-desktop)] px-8 py-3"
 						: "p-3",
 					// On both sides, so that the text stays in the middle
@@ -248,7 +249,7 @@ export function Banner({
 							className="min-w-0 flex-1"
 						/>
 						<Button type="submit" size="sm" hierarchy={brand ? "secondary" : "primary"}>
-							{mail.buttonLabel}
+							{labels?.submit ?? m.subscribe}
 						</Button>
 						{mail.hint ? (
 							<p
@@ -275,7 +276,7 @@ export function Banner({
 				) : null}
 				{onClose ? (
 					<CloseButton
-						label={closeLabel ?? m.closeNotice}
+						label={labels?.close ?? m.closeNotice}
 						onClick={onClose}
 						className={cx(
 							"shrink-0",

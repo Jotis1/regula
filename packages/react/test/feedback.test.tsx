@@ -166,11 +166,11 @@ describe("ProgressBar", () => {
 		expect(bar.parentElement?.className).not.toContain("flex-col");
 	});
 
-	it("label bottom pone el porcentaje debajo; false lo quita", () => {
+	it("valuePosition bottom pone el porcentaje debajo; false lo quita", () => {
 		render(
 			<>
-				<ProgressBar value={30} label="bottom" aria-label="Subida" />
-				<ProgressBar value={30} label={false} aria-label="Sin texto" />
+				<ProgressBar value={30} valuePosition="bottom" aria-label="Subida" />
+				<ProgressBar value={30} valuePosition={false} aria-label="Sin texto" />
 			</>,
 		);
 		expect(screen.getByRole("progressbar", { name: "Subida" }).parentElement?.className).toContain(

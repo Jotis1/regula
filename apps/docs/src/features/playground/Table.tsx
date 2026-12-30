@@ -146,8 +146,8 @@ export const tweaks: Record<string, Tweak> = {
 			},
 			{
 				label: "Buscador",
-				value: <Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} size="sm" />,
-				code: '<Input aria-label="Buscar" placeholder="Buscar" icon={SearchLg} size="sm" />',
+				value: <Input aria-label="Buscar" placeholder="Buscar" iconLeading={SearchLg} size="sm" />,
+				code: '<Input aria-label="Buscar" placeholder="Buscar" iconLeading={SearchLg} size="sm" />',
 				imports: { "@jotis-me/react": ["Input"], "@untitledui/icons": ["SearchLg"] },
 			},
 		],
@@ -157,8 +157,8 @@ export const tweaks: Record<string, Tweak> = {
 		options: [
 			{
 				label: "Páginas",
-				value: <Pagination type="card-default" total={24} />,
-				code: '<Pagination type="card-default" total={24} />',
+				value: <Pagination variant="card-default" total={24} />,
+				code: '<Pagination variant="card-default" total={24} />',
 				imports: ["Pagination"],
 			},
 		],

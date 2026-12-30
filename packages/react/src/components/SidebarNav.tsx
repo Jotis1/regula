@@ -83,20 +83,23 @@ export interface SidebarNavLabels {
 }
 
 /** Tipos del Figma (`Sidebar navigation`, 1158:90768). */
-export type SidebarNavType = "simple" | "dual-tier" | "slim" | "sections-dividers" | "sections-subheadings";
+export type SidebarNavVariant =
+	"simple" | "dual-tier" | "slim" | "sections-dividers" | "sections-subheadings";
 
 /** La tarjeta de cuenta: el `Dropdown` `account-card-md` (en `slim`, `account-avatar`) con sus cuentas y su menú. */
 export type SidebarNavAccount = Omit<DropdownProps, "variant" | "trigger" | "triggerVariant">;
 
 export interface SidebarNavProps {
 	/**
-	 * `simple` (por defecto) - `dual-tier` (segundo panel con el submenú del elemento elegido) - `slim` (solo iconos con
-	 * tooltip y el submenú en un segundo panel) - `sections-dividers` (grupos separados por rayas) -
-	 * `sections-subheadings` (grupos con subtítulo). `slim` y los de secciones son una caja con borde y esquinas
-	 * redondas: deja un margen a su alrededor.
+	 * How the sections are laid out. `slim` and the `sections-*` ones are a box with a border: leave a margin around them.
+	 * - `simple`: one column. The pages of a section unfold under it.
+	 * - `dual-tier`: two columns: the pages of the chosen section open in a second panel.
+	 * - `slim`: a narrow column of icons with their name in a tooltip, and the pages in a second panel.
+	 * - `sections-dividers`: one column with groups (`sections`) separated by lines.
+	 * - `sections-subheadings`: the same groups, separated only by their title, and the search behind a button.
 	 * @default "simple"
 	 */
-	type?: SidebarNavType;
+	variant?: SidebarNavVariant;
 	/** Marca arriba: texto (en Bricolage Grotesque bold) o un nodo, como un `AppIcon` con el nombre. */
 	brand?: ReactNode;
 	/** Marca compacta de `slim`, donde no cabe el nombre. Sin ella, `brand` recortado a un cuadrado. */
@@ -107,7 +110,7 @@ export interface SidebarNavProps {
 	 */
 	search?: boolean;
 	/** Called with the text of the search field when it changes. The app decides which items it passes. */
-	onSearch?: (text: string) => void;
+	onSearchChange?: (text: string) => void;
 	/**
 	 * With it, the search field is a button that looks like a field and opens the search of the app, usually a
 	 * `CommandMenu`. It wins over `search`. In `slim` it is a magnifying glass. In the mobile menu, the menu closes first.
@@ -243,10 +246,10 @@ function NavList({ items, slim, native, tiered, labelledBy }: NavListProps) {
 /** La ficha del usuario de `slim`: solo el avatar, con el nombre para lectores. */
 function SlimUser({ user }: { user: AvatarLabelProps }) {
 	const m = useMessages();
-	const { name, supporting: _supporting, size: _size, ...avatar } = user;
+	const { name, supporting: _supporting, size: _size, labels, ...avatar } = user;
 	return (
 		<span className="relative flex">
-			<Avatar size="md" status="online" statusLabel={m.online} {...avatar} />
+			<Avatar size="md" status="online" {...avatar} labels={{ status: m.online, ...labels }} />
 			<span className="sr-only">{name}</span>
 		</span>
 	);
@@ -304,11 +307,11 @@ function SearchButton({
 
 /** Navegación lateral de 296px de las apps de la suite: marca, búsqueda, secciones, ajustes y ficha del usuario. */
 export function SidebarNav({
-	type = "simple",
+	variant = "simple",
 	brand,
 	mark,
 	search: searchProp,
-	onSearch,
+	onSearchChange,
 	onOpenSearch,
 	searchShortcut,
 	items = [],
@@ -335,9 +338,9 @@ export function SidebarNav({
 		...labels,
 	};
 	const search = searchProp && !onOpenSearch;
-	const slim = type === "slim";
-	const tiered = slim || type === "dual-tier";
-	const sectioned = type === "sections-dividers" || type === "sections-subheadings";
+	const slim = variant === "slim";
+	const tiered = slim || variant === "dual-tier";
+	const sectioned = variant === "sections-dividers" || variant === "sections-subheadings";
 	const native = disclosure === "native" && !tiered;
 	const all = sectioned && sections ? sections.flatMap((s) => s.items) : items;
 	const parents = all
@@ -370,7 +373,8 @@ export function SidebarNav({
 			<div
 				className={cx(
 					"flex flex-col gap-4",
-					type === "sections-dividers" && "[&>*+*]:border-t [&>*+*]:border-secondary [&>*+*]:pt-4",
+					variant === "sections-dividers" &&
+						"[&>*+*]:border-t [&>*+*]:border-secondary [&>*+*]:pt-4",
 				)}
 			>
 				{sections.map((section, i) => {
@@ -438,15 +442,15 @@ export function SidebarNav({
 			<div
 				className={cx(
 					"flex flex-none items-center gap-2 px-2 font-display text-lg font-bold text-primary",
-					type === "sections-subheadings" && search && "justify-between pr-0",
+					variant === "sections-subheadings" && search && "justify-between pr-0",
 				)}
 			>
-				{type === "sections-subheadings" && search ? (
+				{variant === "sections-subheadings" && search ? (
 					<span className="flex min-w-0 items-center gap-2">{brand}</span>
 				) : (
 					brand
 				)}
-				{type === "sections-subheadings" && search ? (
+				{variant === "sections-subheadings" && search ? (
 					<Button
 						hierarchy="tertiary"
 						size="sm"
@@ -463,19 +467,19 @@ export function SidebarNav({
 		)
 	) : null;
 
-	const behindButton = type === "sections-subheadings";
+	const behindButton = variant === "sections-subheadings";
 	const searchField = (mobile?: boolean) => (
 		<Input
 			ref={mobile ? undefined : field}
 			size="md"
-			icon={SearchLg}
+			iconLeading={SearchLg}
 			placeholder={t.search}
 			aria-label={t.search}
 			// The menu paints it again each time it opens: with what was typed, which the app keeps filtering by
 			defaultValue={mobile ? query : undefined}
 			onChange={(e) => {
 				setQuery(e.target.value);
-				onSearch?.(e.target.value);
+				onSearchChange?.(e.target.value);
 			}}
 			className="flex-none"
 		/>
@@ -525,7 +529,7 @@ export function SidebarNav({
 			? "w-[68px] items-center rounded-2xl px-3 shadow-[inset_0_0_0_1px_var(--border-secondary)]"
 			: "w-[296px] px-4",
 		sectioned && "rounded-2xl shadow-[inset_0_0_0_1px_var(--border-secondary)]",
-		type === "simple" && "shadow-[inset_-1px_0_0_var(--border-secondary)]",
+		variant === "simple" && "shadow-[inset_-1px_0_0_var(--border-secondary)]",
 	);
 
 	if (!tiered && !responsive) {
@@ -588,15 +592,18 @@ export function SidebarNav({
 interface CardBase {
 	/** Con ella sale la X arriba a la derecha. */
 	onClose?: () => void;
-	/** Accessible name of the button that closes the card. */
-	closeLabel?: string;
+	/** The texts that the card brings. */
+	labels?: {
+		/** Accessible name of the button that closes the card. @default "Cerrar aviso" */
+		close?: string;
+	};
 	/** Tarjeta blanca con filo en lugar de la gris rellena. */
 	outline?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
-function Card({ onClose, closeLabel, outline, className, children }: CardBase & { children: ReactNode }) {
+function Card({ onClose, labels, outline, className, children }: CardBase & { children: ReactNode }) {
 	const m = useMessages();
 	return (
 		<div
@@ -609,7 +616,7 @@ function Card({ onClose, closeLabel, outline, className, children }: CardBase & 
 			{onClose ? (
 				<CloseButton
 					size="sm"
-					label={closeLabel ?? m.closeNotice}
+					label={labels?.close ?? m.closeNotice}
 					onClick={onClose}
 					className="absolute right-1 top-1"
 				/>
@@ -636,7 +643,11 @@ export interface SidebarProgressCardProps extends CardBase {
 	description?: ReactNode;
 	/** De 0 a 100. */
 	value: number;
-	/** `bar` (por defecto) o `circle`, con el anillo arriba. */
+	/**
+	 * How the progress is seen.
+	 * - `bar`: a bar under the text.
+	 * - `circle`: a ring above the text.
+	 */
 	variant?: "bar" | "circle";
 	/** Los botones de texto de abajo, como «Descartar» y «Mejorar plan». */
 	actions?: ReactNode;
@@ -658,7 +669,7 @@ function ProgressCard({
 				<ProgressCircle value={value} size="xxs" shape="circle" aria-label={name} />
 			) : null}
 			<CardText title={title} description={description} />
-			{variant === "bar" ? <ProgressBar value={value} label={false} aria-label={name} /> : null}
+			{variant === "bar" ? <ProgressBar value={value} valuePosition={false} aria-label={name} /> : null}
 			{actions ? <div className="flex gap-3">{actions}</div> : null}
 		</Card>
 	);

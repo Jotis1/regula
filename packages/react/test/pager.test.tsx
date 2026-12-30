@@ -17,7 +17,7 @@ describe("Pager", () => {
 	});
 
 	it("los dos: cada uno con su dirección, su rel y su flecha hacia donde lleva", () => {
-		render(<Pager prev={{ href: "/a/", label: "Alert" }} next={{ href: "/b/", label: "Badge" }} />);
+		render(<Pager previous={{ href: "/a/", label: "Alert" }} next={{ href: "/b/", label: "Badge" }} />);
 		const prev = screen.getByRole("link", { name: /Anterior\s*Alert/ });
 		const next = screen.getByRole("link", { name: /Siguiente\s*Badge/ });
 		expect([prev.getAttribute("rel"), next.getAttribute("rel")]).toEqual(["prev", "next"]);
@@ -43,7 +43,7 @@ describe("Pager", () => {
 				aria-label="Page navigation"
 				labels={{ previous: "Previous", next: "Next" }}
 				className="mt-14"
-				prev={{ href: "/a/", label: "Alert" }}
+				previous={{ href: "/a/", label: "Alert" }}
 				next={{ href: "/b/", label: "Badge" }}
 			/>,
 		);
@@ -62,7 +62,7 @@ describe("Pager", () => {
 
 	it("axe en claro y oscuro", async () => {
 		await expectAccessibleInThemes(
-			<Pager prev={{ href: "/a/", label: "Alert" }} next={{ href: "/b/", label: "Badge" }} />,
+			<Pager previous={{ href: "/a/", label: "Alert" }} next={{ href: "/b/", label: "Badge" }} />,
 		);
 	});
 });

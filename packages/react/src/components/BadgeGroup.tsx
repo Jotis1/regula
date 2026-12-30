@@ -5,7 +5,7 @@ import { Link } from "../internal/link.js";
 import { isText } from "../internal/removable.js";
 
 export type BadgeGroupColor = "gray" | "brand" | "error" | "warning" | "success";
-export type BadgeGroupType = "pill" | "modern";
+export type BadgeGroupVariant = "pill" | "modern";
 export type BadgeGroupSize = "md" | "lg";
 
 interface Base {
@@ -19,10 +19,12 @@ interface Base {
 	 */
 	color?: BadgeGroupColor;
 	/**
-	 * `pill` del color, redonda - `modern` blanca con sombra y un punto de color.
+	 * Its shape and its background.
+	 * - `pill`: round ends, on a tint of its colour.
+	 * - `modern`: slightly rounded corners, neutral with a shadow, and a dot with the colour.
 	 * @default "pill"
 	 */
-	type?: BadgeGroupType;
+	variant?: BadgeGroupVariant;
 	/**
 	 * Lado del badge: delante o detrás del mensaje.
 	 * @default "leading"
@@ -116,14 +118,14 @@ export function BadgeGroup({
 	badge,
 	children,
 	color = "brand",
-	type = "pill",
+	variant = "pill",
 	badgePosition = "leading",
 	size = "md",
 	className,
 	...rest
 }: BadgeGroupProps) {
 	const palette = COLOR[color];
-	const modern = type === "modern";
+	const modern = variant === "modern";
 	const leading = badgePosition === "leading";
 	const interactive = rest.href !== undefined || rest.onClick !== undefined;
 	const arrow = (px: number) => (interactive ? <ArrowRight size={px} /> : null);

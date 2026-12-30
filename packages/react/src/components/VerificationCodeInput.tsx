@@ -38,8 +38,11 @@ export interface VerificationCodeInputProps extends FieldProps {
 	disabled?: boolean;
 	/** Nombre del campo al enviar el formulario. */
 	name?: string;
-	/** Nombre accesible de cada casilla. Por defecto, "Dígito 1 de 6". */
-	digitLabel?: (n: number, total: number) => string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of each box. By default, "Dígito 1 de 6". */
+		digit?: (n: number, total: number) => string;
+	};
 	/** Focuses the first digit when it appears. */
 	autoFocus?: boolean;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
@@ -83,14 +86,14 @@ export function VerificationCodeInput({
 	onComplete,
 	disabled,
 	name,
-	digitLabel: digitLabelProp,
+	labels,
 	autoFocus,
 	id: givenId,
 	className,
 	ref,
 }: VerificationCodeInputProps) {
 	const m = useMessages();
-	const digitLabel = digitLabelProp ?? m.digitOf;
+	const digitLabel = labels?.digit ?? m.digitOf;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const [inner, setInner] = useState(() => cellsOf(value ?? defaultValue, digits));

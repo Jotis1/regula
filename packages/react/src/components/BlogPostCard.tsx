@@ -9,8 +9,9 @@ import { Avatar } from "./Avatar.js";
 import { Badge, type BadgeColor } from "./Badge.js";
 import { BadgeGroup } from "./BadgeGroup.js";
 
-export type BlogPostCardType =
-	"simple-01" | "simple-02" | "simple-03" | "simple-04" | "card-01" | "card-02" | "card-03" | "card-04";
+export type BlogPostCardVariant = "simple" | "card";
+/** What goes with the title of a `BlogPostCard`. */
+export type BlogPostCardMeta = "category" | "read-time" | "tags" | "overlay";
 
 export interface BlogPostCardProps {
 	/** La entrada. El título es el enlace y toda la tarjeta responde al clic. */
@@ -30,7 +31,7 @@ export interface BlogPostCardProps {
 	image?: ReactNode;
 	/** Categoría: «Diseño». */
 	category?: ReactNode;
-	/** Tiempo de lectura, en `simple-02` y `card-02`: «8 min de lectura». */
+	/** Tiempo de lectura, con `meta="read-time"`: «8 min de lectura». */
 	readTime?: ReactNode;
 	/** Who wrote it: their name and, optionally, their avatar. */
 	author?: {
@@ -39,17 +40,30 @@ export interface BlogPostCardProps {
 		avatar?: string;
 		date: ReactNode;
 	};
-	/** Etiquetas de color, en `simple-03` y `card-03`. */
+	/** Etiquetas de color, con `meta="tags"`. */
 	tags?: { label: ReactNode; color?: BadgeColor }[];
-	/** Texto del enlace de `simple-04` y `card-04`. @default "Leer la entrada" */
-	readLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Text of the link with `meta="overlay"`. @default "Leer la entrada" */
+		read?: string;
+	};
 	/**
-	 * Los tipos del Figma: `simple` (la imagen suelta) o `card` (todo en una tarjeta con borde), cada uno con cuatro
-	 * cabeceras: categoría (01), categoría y tiempo de lectura (02), autor y fecha con etiquetas (03), autor sobre la
-	 * imagen y «Leer la entrada» (04).
-	 * @default "simple-01"
+	 * Whether it has a box.
+	 * - `simple`: the photo and the text, loose on the page.
+	 * - `card`: everything in a card with a border.
+	 * @default "simple"
 	 */
-	type?: BlogPostCardType;
+	variant?: BlogPostCardVariant;
+	// Figma `Blog post card`: 01, 02, 03 and 04, in this order
+	/**
+	 * What goes with the title.
+	 * - `category`: the category above the title, and the author below. The usual one.
+	 * - `read-time`: a badge above the title with the category and the reading time, and the author below.
+	 * - `tags`: the author and the date above the title, and coloured tags below.
+	 * - `overlay`: the author and the category over the photo, and a link to read the post.
+	 * @default "category"
+	 */
+	meta?: BlogPostCardMeta;
 	/**
 	 * `horizontal` con la imagen a la izquierda; en un contenedor de menos de 576 px, vertical, como el Figma en móvil.
 	 * @default "vertical"
@@ -61,7 +75,7 @@ export interface BlogPostCardProps {
 
 /**
  * Tarjeta de entrada del blog (Figma `Blog post card`, `1390:58`): imagen, categoría, título con su flecha,
- * resumen y autor, en ocho tipos y en vertical u horizontal.
+ * resumen y autor, suelta o en tarjeta, y en vertical u horizontal.
  */
 export function BlogPostCard({
 	href,
@@ -74,14 +88,14 @@ export function BlogPostCard({
 	readTime,
 	author,
 	tags,
-	readLabel = es.readPost,
-	type = "simple-01",
+	labels,
+	variant = "simple",
+	meta = "category",
 	orientation = "vertical",
 	className,
 }: BlogPostCardProps) {
 	const Heading = `h${headingLevel}` as "h3";
-	const card = type.startsWith("card");
-	const variant = type.slice(-2);
+	const card = variant === "card";
 	const horizontal = orientation === "horizontal";
 	const authorRow = author ? (
 		<div className="flex items-center gap-2">
@@ -94,7 +108,7 @@ export function BlogPostCard({
 	) : null;
 
 	const over =
-		variant === "04" && (author || category) ? (
+		meta === "overlay" && (author || category) ? (
 			<div className="absolute inset-x-0 bottom-0 flex items-start justify-between gap-4 bg-overlay/60 px-5 pt-6 pb-5 text-sm font-semibold text-white backdrop-blur-[6px]">
 				{author ? (
 					<div className="flex min-w-0 flex-col">
@@ -122,16 +136,16 @@ export function BlogPostCard({
 		</div>
 	) : null;
 
-	// Without a photo, what `04` says over it goes with the text
-	const bare = variant === "04" && !image;
+	// Without a photo, what `overlay` says over it goes with the text
+	const bare = meta === "overlay" && !image;
 	const eyebrow =
-		(variant === "01" || bare) && category ? (
+		(meta === "category" || bare) && category ? (
 			<p className="m-0 text-sm font-semibold text-brand-secondary">{category}</p>
-		) : variant === "02" && (category || readTime) ? (
+		) : meta === "read-time" && (category || readTime) ? (
 			<BadgeGroup badge={category} color="brand" size="md" className="self-start">
 				{readTime}
 			</BadgeGroup>
-		) : variant === "03" && author ? (
+		) : meta === "tags" && author ? (
 			<p className="m-0 text-sm font-semibold text-brand-secondary">
 				{author.name} • {author.date}
 			</p>
@@ -166,7 +180,7 @@ export function BlogPostCard({
 								>
 									{title}
 								</Link>
-								{variant === "04" ? null : (
+								{meta === "overlay" ? null : (
 									<span
 										aria-hidden="true"
 										className="flex shrink-0 pt-1 text-fg-quaternary"
@@ -187,8 +201,8 @@ export function BlogPostCard({
 							) : null}
 						</div>
 					</div>
-					{variant === "01" || variant === "02" || bare ? authorRow : null}
-					{variant === "03" && tags?.length ? (
+					{meta === "category" || meta === "read-time" || bare ? authorRow : null}
+					{meta === "tags" && tags?.length ? (
 						<ul className="m-0 flex list-none flex-wrap gap-2 p-0">
 							{tags.map((t, i) => (
 								// biome-ignore lint/suspicious/noArrayIndexKey: etiquetas fijas; pueden ser nodos
@@ -200,12 +214,12 @@ export function BlogPostCard({
 							))}
 						</ul>
 					) : null}
-					{variant === "04" ? (
+					{meta === "overlay" ? (
 						<span
 							aria-hidden="true"
 							className="flex items-center gap-2 text-md font-semibold text-brand-secondary"
 						>
-							{readLabel}
+							{labels?.read ?? es.readPost}
 							<ArrowUpRight size={20} />
 						</span>
 					) : null}

@@ -15,7 +15,7 @@ const items = SECTIONS.map((s) => ({ label: s.label, href: s.href, current: curr
 ---
 <SkipLink />
 {/* @ts-expect-error: los slots de Astro llegan a HeaderNav como props (brand y actions), que el tipado de la plantilla no ve */}
-<HeaderNav type="underline" fullWidth items={items} labels={{ nav: "Secciones" }} className="max-lg:hidden">
+<HeaderNav variant="underline" fullWidth items={items} labels={{ nav: "Secciones" }} className="max-lg:hidden">
 	<a
 		slot="brand"
 		href="/"

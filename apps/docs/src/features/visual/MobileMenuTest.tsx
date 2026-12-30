@@ -24,7 +24,7 @@ const panel = {
 			<NavMenu.Item
 				href="#videos"
 				icon={BarChart01}
-				iconStyle="boxed"
+				iconVariant="boxed"
 				title="Vídeos"
 				description="Uno."
 			/>

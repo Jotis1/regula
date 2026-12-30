@@ -109,11 +109,11 @@ describe("StreamAlert", () => {
 		expect(container.textContent).toContain("<b>hola</b><img src=x onerror=alert(1)>");
 	});
 
-	it("`state` aplica la entrada o la salida de la base de Stream; sin él no hay movimiento", () => {
-		const { rerender } = render(<StreamAlert user="u" state="enter" />);
+	it("`motion` aplica la entrada o la salida de la base de Stream; sin él no hay movimiento", () => {
+		const { rerender } = render(<StreamAlert user="u" motion="enter" />);
 		const alert = screen.getByRole("status");
 		for (const c of (streamMotion("enter") ?? "").split(" ")) expect(classes(alert)).toContain(c);
-		rerender(<StreamAlert user="u" state="exit" />);
+		rerender(<StreamAlert user="u" motion="exit" />);
 		for (const c of (streamMotion("exit") ?? "").split(" ")) expect(classes(alert)).toContain(c);
 		rerender(<StreamAlert user="u" />);
 		expect(classes(alert).some((c) => c.startsWith("starting:") || c.startsWith("transition"))).toBe(
@@ -183,7 +183,7 @@ describe("StreamAlert", () => {
 
 	it("a reader finds the final figure from the start, while the one on screen counts from zero", () => {
 		vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
-		const { container } = render(<StreamAlert type="raid" user="u" amount={1284} state="enter" />);
+		const { container } = render(<StreamAlert type="raid" user="u" amount={1284} motion="enter" />);
 		const seen = () => container.querySelector("[data-final]")?.textContent;
 		act(() => vi.advanceTimersByTime(60));
 		expect(Number(seen()?.replace(".", ""))).toBeLessThan(1284);
@@ -194,13 +194,13 @@ describe("StreamAlert", () => {
 		vi.useRealTimers();
 	});
 
-	it("does not count without `state` or with less motion", () => {
+	it("does not count without `motion` or with less motion", () => {
 		vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
 		vi.stubGlobal("matchMedia", () => ({ matches: true }));
 		const { container } = render(
 			<>
 				<StreamAlert type="raid" user="u" amount={1284} />
-				<StreamAlert type="raid" user="u" amount={1284} state="enter" />
+				<StreamAlert type="raid" user="u" amount={1284} motion="enter" />
 			</>,
 		);
 		act(() => vi.advanceTimersByTime(20));

@@ -48,7 +48,7 @@ describe("Dropdown: sin las props nuevas", () => {
 				<Dropdown
 					label="Tema"
 					defaultOpen
-					selectedValue="claro"
+					value="claro"
 					items={[
 						{ label: "Claro", value: "claro" },
 						{ label: "Oscuro", value: "oscuro" },
@@ -72,7 +72,9 @@ describe("Dropdown: searchable", () => {
 	});
 
 	it("sin coincidencias dice «Sin resultados», y se puede cambiar el texto", async () => {
-		render(<Dropdown label="Archivos" searchable emptyLabel="Nada por aquí" items={files} />);
+		render(
+			<Dropdown label="Archivos" searchable labels={{ noResults: "Nada por aquí" }} items={files} />,
+		);
 		await userEvent.click(screen.getByRole("button", { name: "Archivos" }));
 		await userEvent.keyboard("zzz");
 		expect(screen.getByText("Nada por aquí")).toBeTruthy();
@@ -179,12 +181,12 @@ describe("Dropdown: footer, título de grupo y trigger de enlace", () => {
 		expect(screen.getAllByRole("menuitem")).toHaveLength(2);
 	});
 
-	it("con selectedValue el enlace sigue marcando la opción elegida", async () => {
+	it("con value el enlace sigue marcando la opción elegida", async () => {
 		render(
 			<Dropdown
 				label="Puede editar"
 				triggerVariant="link"
-				selectedValue="edit"
+				value="edit"
 				items={[
 					{ label: "Propietario", value: "owner" },
 					{ label: "Puede editar", value: "edit" },

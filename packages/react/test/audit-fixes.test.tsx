@@ -110,7 +110,7 @@ it("TreeView: Escape does not uncheck", async () => {
 	render(
 		<TreeView
 			aria-label="Permisos"
-			type="advanced"
+			variant="advanced"
 			defaultChecked={["a", "b"]}
 			onCheckedChange={onCheckedChange}
 			items={[
@@ -471,7 +471,7 @@ it("FieldGroup says that it is required", () => {
 	);
 	expect(screen.getByRole("group", { name: /^Avisos\s*\(obligatorio\)$/ })).toBeTruthy();
 	rerender(
-		<FieldGroup label="Alerts" required requiredLabel="required">
+		<FieldGroup label="Alerts" required labels={{ required: "required" }}>
 			<input />
 		</FieldGroup>,
 	);
@@ -481,7 +481,7 @@ it("FieldGroup says that it is required", () => {
 it("FilterBar: every text of `advanced` can be changed", () => {
 	const { container } = render(
 		<FilterBar
-			type="advanced"
+			variant="advanced"
 			conditions={[{ field: "a", operator: "is", value: "" }]}
 			conditionFields={[{ value: "a", label: "Status" }]}
 			conditionOperators={[{ value: "is", label: "is" }]}
@@ -505,7 +505,13 @@ it("FilterBar: every text of `advanced` can be changed", () => {
 describe("small ones", () => {
 	it("Pagination shows a page size that is not in the list", () => {
 		render(
-			<Pagination type="card-advanced" total={5} defaultPage={1} pageSizes={[10, 50]} pageSize={20} />,
+			<Pagination
+				variant="card-advanced"
+				total={5}
+				defaultPage={1}
+				pageSizes={[10, 50]}
+				pageSize={20}
+			/>,
 		);
 		const select = screen.getByRole("combobox") as HTMLSelectElement;
 		expect(select.value).toBe("20");

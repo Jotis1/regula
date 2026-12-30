@@ -27,7 +27,7 @@ export interface SectionHeaderProps {
 	/** Lo que va bajo el título, como unas `Tabs` o una búsqueda. */
 	children?: ReactNode;
 	/**
-	 * Pestañas bajo el título, como unas `Tabs` de tipo `button-border` (las del Figma, `Section header`, `1214:38`). En
+	 * Pestañas bajo el título, como unas `Tabs` con `variant="button-border"` (las del Figma, `Section header`, `1214:38`). En
 	 * pantallas estrechas pasan bajo las acciones.
 	 */
 	tabs?: ReactNode;

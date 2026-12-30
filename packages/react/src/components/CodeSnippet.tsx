@@ -77,8 +77,9 @@ export interface CodeSnippetProps {
 	/** Pinta el código sin colorear la sintaxis, en el color del texto: para lo que no es código, como unas claves de recuperación. */
 	plain?: boolean;
 	/**
-	 * `horizontal` (por defecto): tarjeta con la columna de números a la izquierda. `vertical`: tarjeta gris que enmarca el
-	 * código, sin números de línea salvo que se pidan, y con las pestañas (si hay) en su cabecera.
+	 * How the card frames the code.
+	 * - `horizontal`: the line numbers in a column on the left, and the title or the tabs in a bar above.
+	 * - `vertical`: a grey card around the code, with the tabs in its header. No line numbers unless you ask for them.
 	 * @default "horizontal"
 	 */
 	variant?: "horizontal" | "vertical";

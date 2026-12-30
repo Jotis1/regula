@@ -60,11 +60,11 @@ describe("Badge", () => {
 		},
 	);
 
-	it("type badge y modern llevan radio md; modern es blanca con sombra y conserva el punto", () => {
+	it("variant badge y modern llevan radio md; modern es blanca con sombra y conserva el punto", () => {
 		render(
 			<>
-				<Badge type="badge">A</Badge>
-				<Badge type="modern" color="success" dot>
+				<Badge variant="badge">A</Badge>
+				<Badge variant="modern" color="success" dot>
 					B
 				</Badge>
 			</>,
@@ -81,7 +81,7 @@ describe("Badge", () => {
 		render(
 			<>
 				<Badge size="sm">S</Badge>
-				<Badge size="lg" type="badge">
+				<Badge size="lg" variant="badge">
 					L
 				</Badge>
 			</>,
@@ -100,7 +100,7 @@ describe("Badge", () => {
 		render(
 			<>
 				<Badge onRemove={onRemove}>Filtro</Badge>
-				<Badge onRemove={() => {}} removeLabel="Quitar filtro">
+				<Badge onRemove={() => {}} labels={{ remove: "Quitar filtro" }}>
 					Otro
 				</Badge>
 			</>,
@@ -117,21 +117,21 @@ describe("Badge", () => {
 	it("sin las props nuevas, el HTML es el de antes", () => {
 		expect(
 			renderToStaticMarkup(
-				<Badge color="brand" type="pill" size="sm" dot>
+				<Badge color="brand" variant="pill" size="sm" dot>
 					Activo
 				</Badge>,
 			),
 		).toMatchBefore(BADGE_BEFORE[0]);
 		expect(
 			renderToStaticMarkup(
-				<Badge color="error" type="badge" size="lg" icon={AlertCircle} onRemove={() => {}}>
+				<Badge color="error" variant="badge" size="lg" icon={AlertCircle} onRemove={() => {}}>
 					Error
 				</Badge>,
 			),
 		).toMatchBefore(BADGE_BEFORE[1]);
 		expect(
 			renderToStaticMarkup(
-				<Badge type="modern" size="md">
+				<Badge variant="modern" size="md">
 					Nuevo
 				</Badge>,
 			),
@@ -149,7 +149,7 @@ describe("Badge", () => {
 		"flag en %s %s: bandera de 16px delante con los rellenos del Figma",
 		(type, size, classes) => {
 			render(
-				<Badge type={type} size={size} flag={<svg data-testid="flag" />}>
+				<Badge variant={type} size={size} flag={<svg data-testid="flag" />}>
 					España
 				</Badge>,
 			);
@@ -186,7 +186,7 @@ describe("Badge", () => {
 		"iconTrailing en %s %s: icono de 12px detrás con los rellenos del Figma",
 		(type, size, classes) => {
 			render(
-				<Badge type={type} size={size} iconTrailing={ArrowRight}>
+				<Badge variant={type} size={size} iconTrailing={ArrowRight}>
 					Ver
 				</Badge>,
 			);
@@ -226,14 +226,14 @@ describe("Badge", () => {
 		await expectAccessibleInThemes(
 			<div>
 				<Badge color="success">Pagado</Badge>
-				<Badge type="modern" dot color="success">
+				<Badge variant="modern" dot color="success">
 					En línea
 				</Badge>
 				<Badge onRemove={() => {}}>Filtro</Badge>
 				<Badge flag={<svg aria-hidden="true" />}>España</Badge>
 				<Badge avatar="/foto.jpg">Lucía</Badge>
 				<Badge iconTrailing={ArrowRight}>Ver</Badge>
-				<Badge iconOnly={Plus} label="Añadir" color="brand" type="badge" />
+				<Badge iconOnly={Plus} label="Añadir" color="brand" variant="badge" />
 			</div>,
 		);
 	});
@@ -271,7 +271,7 @@ describe("Tag", () => {
 		render(
 			<>
 				<Tag onRemove={onRemove}>León</Tag>
-				<Tag size="md" onRemove={() => {}} removeLabel="Quitar ciudad">
+				<Tag size="md" onRemove={() => {}} labels={{ remove: "Quitar ciudad" }}>
 					Madrid
 				</Tag>
 			</>,
@@ -464,7 +464,7 @@ describe("Avatar", () => {
 			<>
 				<Avatar initials="AD" alt="Administrador" status="online" />
 				<Avatar status="offline" />
-				<Avatar status="online" statusLabel="Disponible" />
+				<Avatar status="online" labels={{ status: "Disponible" }} />
 			</>,
 		);
 		expect(screen.getByRole("img", { name: "Administrador, En línea" })).toBeTruthy();
@@ -524,11 +524,16 @@ describe("Avatar", () => {
 		expect(screen.getByText("99+")).toBeTruthy();
 	});
 
-	it("company pinta el logo; es decorativo salvo que badgeLabel lo nombre", () => {
+	it("company pinta el logo; es decorativo salvo que `labels.badge` lo nombre", () => {
 		const { container } = render(
 			<>
 				<Avatar initials="AD" badge="company" company="/empresa.png" />
-				<Avatar initials="LP" badge="company" company="/empresa.png" badgeLabel="Empresa: Pecunia" />
+				<Avatar
+					initials="LP"
+					badge="company"
+					company="/empresa.png"
+					labels={{ badge: "Empresa: Pecunia" }}
+				/>
 			</>,
 		);
 		const logos = container.querySelectorAll("img[src='/empresa.png']");
@@ -608,7 +613,7 @@ describe("AvatarGroup", () => {
 			<AvatarGroup
 				items={[{ initials: "AB" }, { initials: "CD" }]}
 				onAdd={onAdd}
-				addLabel="Invitar"
+				labels={{ add: "Invitar" }}
 				className="x"
 			/>,
 		);
@@ -633,7 +638,7 @@ describe("AvatarGroup", () => {
 	});
 
 	it("el tooltip del botón dice lo mismo que su nombre", async () => {
-		render(<AvatarGroup items={[{ initials: "AB" }]} onAdd={() => {}} addLabel="Invitar" />);
+		render(<AvatarGroup items={[{ initials: "AB" }]} onAdd={() => {}} labels={{ add: "Invitar" }} />);
 		await userEvent.tab();
 		expect((await screen.findByRole("tooltip")).textContent).toBe("Invitar");
 	});
@@ -646,7 +651,7 @@ describe("AvatarGroup", () => {
 			<AvatarGroup
 				items={[{ initials: "AB", alt: "Ana Benítez" }]}
 				onAdd={() => {}}
-				addLabel="Invitar"
+				labels={{ add: "Invitar" }}
 			/>,
 		);
 	});

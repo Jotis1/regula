@@ -15,7 +15,7 @@ const panel = (id: string) => <p>Panel de {id}</p>;
 describe("Tabs verticales", () => {
 	it("la lista es vertical y ↓ pasa a la siguiente pestaña", async () => {
 		render(
-			<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" type="line">
+			<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" variant="line">
 				{panel}
 			</Tabs>,
 		);
@@ -40,7 +40,7 @@ describe("Tabs verticales", () => {
 	});
 
 	it("line: la actual lleva una raya de 2px a la izquierda en fg-brand-primary", () => {
-		render(<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" type="line" />);
+		render(<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" variant="line" />);
 		const [first, second] = screen.getAllByRole("tab");
 		expect(first?.querySelector("span")?.className).toContain("left-0 w-0.5 bg-fg-brand-primary_alt");
 		expect(second?.querySelector("span")).toBeNull();
@@ -49,13 +49,13 @@ describe("Tabs verticales", () => {
 	});
 
 	it("line en horizontal se pinta como underline, y underline en vertical como line", () => {
-		const horizontal = render(<Tabs aria-label="a" items={ITEMS} type="line" />);
-		const underline = render(<Tabs aria-label="a" items={ITEMS} type="underline" />);
+		const horizontal = render(<Tabs aria-label="a" items={ITEMS} variant="line" />);
+		const underline = render(<Tabs aria-label="a" items={ITEMS} variant="underline" />);
 		expect(horizontal.container.innerHTML.replace(/react-aria-_r[^"]*/g, "")).toBe(
 			underline.container.innerHTML.replace(/react-aria-_r[^"]*/g, ""),
 		);
 		const { container } = render(
-			<Tabs aria-label="b" items={ITEMS} orientation="vertical" type="underline" />,
+			<Tabs aria-label="b" items={ITEMS} orientation="vertical" variant="underline" />,
 		);
 		expect(container.querySelector("[role=tab] > span")?.className).toContain("left-0 w-0.5");
 	});
@@ -63,7 +63,7 @@ describe("Tabs verticales", () => {
 	it("button-minimal: segmentado sin borde, la actual sobre bg-primary, en los dos sentidos", () => {
 		for (const orientation of ["horizontal", "vertical"] as const) {
 			const { container, unmount } = render(
-				<Tabs aria-label="m" items={ITEMS} type="button-minimal" orientation={orientation} />,
+				<Tabs aria-label="m" items={ITEMS} variant="button-minimal" orientation={orientation} />,
 			);
 			expect(container.querySelector("[role=tablist]")?.className).toContain("bg-secondary_alt");
 			expect(container.querySelector("[role=tablist]")?.className).not.toContain("inset_0_0_0_1px");
@@ -74,7 +74,7 @@ describe("Tabs verticales", () => {
 
 	it("en vertical la lista se oculta por debajo de lg y un desplegable con las mismas opciones ocupa su lugar", () => {
 		const { container } = render(
-			<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" type="line" />,
+			<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" variant="line" />,
 		);
 		expect(container.querySelector("[role=tablist]")?.className).toContain("max-lg:hidden");
 		const select = container.querySelector("button[aria-haspopup=listbox]") as HTMLElement;
@@ -86,7 +86,13 @@ describe("Tabs verticales", () => {
 	it("el desplegable cambia el panel y la pestaña, y avisa con onChange", async () => {
 		const onChange = vi.fn();
 		const { container } = render(
-			<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" type="line" onChange={onChange}>
+			<Tabs
+				aria-label="Ajustes"
+				items={ITEMS}
+				orientation="vertical"
+				variant="line"
+				onChange={onChange}
+			>
 				{panel}
 			</Tabs>,
 		);
@@ -113,7 +119,7 @@ describe("Tabs verticales", () => {
 
 	it("axe en claro y oscuro", async () => {
 		await expectAccessibleInThemes(
-			<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" type="line">
+			<Tabs aria-label="Ajustes" items={ITEMS} orientation="vertical" variant="line">
 				{panel}
 			</Tabs>,
 		);

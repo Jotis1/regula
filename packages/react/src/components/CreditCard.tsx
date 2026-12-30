@@ -2,8 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { es } from "../messages/es.js";
 
-/** Los trece temas del Figma (`Credit card mockup`, `1291:157837`). */
-export type CreditCardTheme =
+/** Las trece variantes del Figma (`Credit card mockup`, `1291:157837`). */
+export type CreditCardVariant =
 	| "brand-dark"
 	| "brand-light"
 	| "gray-dark"
@@ -20,10 +20,23 @@ export type CreditCardTheme =
 
 export interface CreditCardProps {
 	/**
-	 * Acabado de la tarjeta. Sus colores son fijos: es un objeto y no cambia con el tema.
+	 * Finish of the card. Its colours are fixed: it is an object, and does not change with the theme.
+	 * - `brand-dark`: a dark indigo gradient, with white text.
+	 * - `brand-light`: a pale indigo gradient, with dark indigo text.
+	 * - `gray-dark`: a gradient from black to grey, with white text.
+	 * - `gray-light`: plain light grey with a thin border, and dark text.
+	 * - `transparent`: frosted glass with white text, for a dark or coloured background.
+	 * - `transparent-gradient`: the same glass, with soft touches of pink and green.
+	 * - `transparent-strip`: the same glass, with the lower half dark.
+	 * - `gray-strip`: light grey, with the lower half dark.
+	 * - `gradient-strip`: a gradient from blue to lilac, with the lower half dark.
+	 * - `salmon-strip`: salmon, with the lower half dark.
+	 * - `gray-strip-vertical`: dark, with a light grey strip down the right side.
+	 * - `gradient-strip-vertical`: dark, with a strip from pink to violet down the right side.
+	 * - `salmon-strip-vertical`: dark, with a salmon strip down the right side.
 	 * @default "brand-dark"
 	 */
-	theme?: CreditCardTheme;
+	variant?: CreditCardVariant;
 	/** Texto arriba a la izquierda, en Bricolage Grotesque. @default "jotis.me" */
 	company?: ReactNode;
 	/** Titular, en mayúsculas. @default "ADMINISTRADOR" */
@@ -47,7 +60,7 @@ export interface CreditCardProps {
 
 // Colores fijos de la ficha: la tarjeta es un objeto, no parte de la interfaz.
 const THEME: Record<
-	CreditCardTheme,
+	CreditCardVariant,
 	{
 		card: string;
 		fg: string;
@@ -158,7 +171,7 @@ const THEME: Record<
 	},
 };
 
-// La banda de los temas `*-strip`: el gris 800 del Figma
+// La banda de las variantes `*-strip`: el gris 800 del Figma
 const STRIP = "bg-[#27272a]";
 
 // Canto: borde degradado blanco (0,5 → 0,08) recortado al anillo de 1px
@@ -192,7 +205,7 @@ function Contactless({ className }: { className: string }) {
 
 /** Maqueta de tarjeta de pago (316×190, o menos ancha si no cabe) para métodos de pago, onboarding o capturas. Es una imagen con nombre. */
 export function CreditCard({
-	theme = "brand-dark",
+	variant = "brand-dark",
 	company = "jotis.me",
 	holder = "ADMINISTRADOR",
 	expiry,
@@ -202,7 +215,7 @@ export function CreditCard({
 	style,
 	...rest
 }: CreditCardProps) {
-	const t = THEME[theme];
+	const t = THEME[variant];
 	const last = String(last4).slice(-4);
 	const label =
 		rest["aria-label"] ??

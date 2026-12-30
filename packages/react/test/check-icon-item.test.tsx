@@ -7,9 +7,9 @@ describe("CheckIcon", () => {
 	it("es decorativo y pinta los tres tipos en los tres colores", () => {
 		const { container } = render(
 			<>
-				<CheckIcon type="default" color="success" />
-				<CheckIcon type="line" color="gray" />
-				<CheckIcon type="filled" color="brand" size="xl" />
+				<CheckIcon variant="default" color="success" />
+				<CheckIcon variant="line" color="gray" />
+				<CheckIcon variant="filled" color="brand" size="xl" />
 			</>,
 		);
 		const [d, l, f] = [...container.children] as HTMLElement[];
@@ -26,7 +26,7 @@ describe("CheckItem", () => {
 		render(
 			<ul>
 				<CheckItem>Todas las funciones</CheckItem>
-				<CheckItem type="filled" color="success" size="lg">
+				<CheckItem variant="filled" color="success" size="lg">
 					Soporte prioritario
 				</CheckItem>
 			</ul>,
@@ -46,7 +46,7 @@ describe("CheckItem", () => {
 		await expectAccessibleInThemes(
 			<ul>
 				{(["default", "line", "filled"] as const).map((type) => (
-					<CheckItem key={type} type={type} color="success">
+					<CheckItem key={type} variant={type} color="success">
 						{type}
 					</CheckItem>
 				))}

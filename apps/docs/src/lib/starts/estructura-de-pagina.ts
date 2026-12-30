@@ -60,7 +60,6 @@ export const estructuraDePagina: Record<string, Start> = {
 	},
 	CardHeader: {
 		props: { title: "Suscripciones", badge: "12 activas", description: "Pagos recurrentes de este mes." },
-		tweaks: { menuLabel: { kind: "hidden" } },
 		rules: [{ when: { badge: null }, disable: ["badgeColor"], reason: "No hay insignia." }],
 		shortcuts: [
 			{
@@ -212,14 +211,7 @@ export const estructuraDePagina: Record<string, Start> = {
 			{
 				when: { type: "email" },
 				disable: ["actions"],
-				reason: "Con type email, el botón es submitLabel.",
-			},
-			{
-				when: {
-					type: ["image", "actions", "change-plan", "upgrade-plan", "payment-method", "receipt"],
-				},
-				disable: ["emailLabel", "emailPlaceholder", "submitLabel"],
-				reason: "Solo con type email.",
+				reason: "Con type email, el botón es el del formulario.",
 			},
 			{
 				when: { type: ["image", "actions", "email", "upgrade-plan", "payment-method", "receipt"] },
@@ -278,7 +270,7 @@ export const estructuraDePagina: Record<string, Start> = {
 					{
 						label: "Un Pager",
 						value: true,
-						code: '<Pager prev={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />',
+						code: '<Pager previous={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />',
 						imports: ["Pager"],
 					},
 				],
@@ -289,7 +281,7 @@ export const estructuraDePagina: Record<string, Start> = {
 		// The texts of the buttons of a Pagination are only seen from 576 px
 		wide: 700,
 		props: { messages: { previous: "Previous", next: "Next" } },
-		children: '<Pagination type="page-default" total={3} />',
+		children: '<Pagination variant="page-default" total={3} />',
 		tweaks: {
 			messages: {
 				kind: "content",

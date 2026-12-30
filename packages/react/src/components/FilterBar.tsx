@@ -15,6 +15,8 @@ export interface FilterBarLabels {
 	segments: string;
 	/** Nombre del buscador (el placeholder es `searchPlaceholder`). @default "Buscar" */
 	search: string;
+	/** Placeholder of the search box. By default, the text of `search`. */
+	searchPlaceholder: string;
 	/** The button that opens the filters. @default "Filtros" */
 	filters: string;
 	/** The button that removes all the filters. @default "Limpiar todo" */
@@ -39,22 +41,17 @@ export interface FilterBarProps {
 	/** Vistas rápidas, en un `ButtonGroup`. */
 	segments?: ButtonGroupItem[];
 	/** Vista elegida (controlado). */
-	segmentValue?: string;
+	segment?: string;
 	/** Vista elegida al principio (no controlado). */
 	defaultSegment?: string;
 	/** Called with the `value` of the segment that was chosen. */
-	onSegment?: (value: string) => void;
-	/** Muestra el buscador (también aparece si pasas `searchValue` u `onSearch`). */
+	onSegmentChange?: (value: string) => void;
+	/** Muestra el buscador (también aparece si pasas `searchValue` u `onSearchChange`). */
 	search?: boolean;
-	/** Texto del buscador (controlado). Cámbialo en `onSearch`, y pasa `""` para vaciarlo. */
+	/** Texto del buscador (controlado). Cámbialo en `onSearchChange`, y pasa `""` para vaciarlo. */
 	searchValue?: string;
 	/** Recibe el texto del buscador en cada cambio. */
-	onSearch?: (query: string) => void;
-	/**
-	 * Placeholder del buscador.
-	 * @default "Buscar"
-	 */
-	searchPlaceholder?: string;
+	onSearchChange?: (query: string) => void;
 	/** Abre los filtros que no caben en un `FilterMenu`, con `FilterPanel` en un `Slideout`. Sin él no hay botón Filtros. */
 	onOpenFilters?: () => void;
 	/** Filtros aplicados: se ven siempre, como `Tag` con su X. El botón Filtros muestra cuántos hay. */
@@ -67,15 +64,19 @@ export interface FilterBarProps {
 	extra?: ReactNode;
 	/** Textos que trae el componente, para sustituirlos. */
 	labels?: Partial<FilterBarLabels>;
+	// Figma `Filters bar`, `12232:376165`
 	/**
-	 * Los del Figma (`Filters bar`, `12232:376165`), como plantillas sobre estas props. `simple`: búsqueda a la izquierda, `dates` y Filtros a la derecha. `tabs-search`: vistas, búsqueda, `extra`
-	 * y Filtros. `tabs-date`: vistas, `dates` y Filtros. `date`: `extra` (atajos de fecha) y `dates` a la izquierda,
-	 * búsqueda y Filtros a la derecha. `dropdowns`: `fields` con su etiqueta y «Limpiar todo». `dropdowns-date`: además
-	 * `dates`, «Más filtros» y la lupa. `advanced`: el constructor de `conditions` (inactivo sin condiciones, activo
-	 * con ellas). En estrecho, Filtros queda en icono y la búsqueda ocupa el ancho.
+	 * Which filters it has, and where. Each one uses its own props. In a narrow place, the filters button is only an icon.
+	 * - `simple`: the search on the left, and `dates` and the filters button on the right.
+	 * - `tabs-search`: the views (`segments`) on the left, and the search, `extra` and the filters button on the right.
+	 * - `tabs-date`: the views (`segments`) on the left, and `dates` and the filters button on the right.
+	 * - `date`: `extra` (shortcuts of dates) and `dates` on the left, and the search and the filters button on the right.
+	 * - `dropdowns`: the `fields`, each with its label, and a button to clear them all.
+	 * - `dropdowns-date`: the same, with `dates`, a button for more filters and a magnifying glass.
+	 * - `advanced`: rules that the user builds, one per row: field, operator and value (`conditions`).
 	 * @default "tabs-search"
 	 */
-	type?: FilterBarType;
+	variant?: FilterBarVariant;
 	/** Selector de fechas, como un `DatePicker` de rango. */
 	dates?: ReactNode;
 	/** Campos con etiqueta de `dropdowns` y `dropdowns-date` (un `Select`, un `Input`…). */
@@ -94,7 +95,7 @@ export interface FilterBarProps {
 	className?: string;
 }
 
-export type FilterBarType =
+export type FilterBarVariant =
 	"simple" | "tabs-search" | "tabs-date" | "date" | "dropdowns" | "dropdowns-date" | "advanced";
 
 /** A filter that is on, as a tag of the bar. */
@@ -145,15 +146,14 @@ const NATIVE_INPUT =
 
 /** Barra encima de una tabla o lista: vista rápida, búsqueda, botón de filtros y filtros activos. */
 export function FilterBar({
-	type = "tabs-search",
+	variant = "tabs-search",
 	segments,
-	segmentValue,
+	segment,
 	defaultSegment,
-	onSegment,
+	onSegmentChange,
 	search: withSearch,
 	searchValue,
-	onSearch,
-	searchPlaceholder,
+	onSearchChange,
 	onOpenFilters,
 	activeFilters = [],
 	onRemoveFilter,
@@ -188,22 +188,22 @@ export function FilterBar({
 		<ButtonGroup
 			items={segments}
 			size="sm"
-			value={segmentValue}
+			value={segment}
 			defaultValue={defaultSegment}
-			onChange={onSegment}
+			onChange={onSegmentChange}
 			aria-label={t.segments}
 		/>
 	) : null;
 	const search =
-		withSearch || searchValue !== undefined || onSearch ? (
+		withSearch || searchValue !== undefined || onSearchChange ? (
 			<div className="w-[296px] max-w-full @max-md:w-auto @max-md:flex-1">
 				<Input
 					size="sm"
-					icon={SearchLg}
-					placeholder={searchPlaceholder ?? t.search}
+					iconLeading={SearchLg}
+					placeholder={labels?.searchPlaceholder ?? t.search}
 					aria-label={t.search}
 					value={searchValue}
-					onChange={onSearch ? (e) => onSearch(e.target.value) : undefined}
+					onChange={onSearchChange ? (e) => onSearchChange(e.target.value) : undefined}
 				/>
 			</div>
 		) : null;
@@ -231,7 +231,7 @@ export function FilterBar({
 			{t.clear}
 		</Button>
 	) : null;
-	const clearAbove = type === "dropdowns" || type === "dropdowns-date";
+	const clearAbove = variant === "dropdowns" || variant === "dropdowns-date";
 	const fieldsNode = fields.length
 		? fields.map((f) => (
 				// biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be a flex column in every browser
@@ -253,10 +253,10 @@ export function FilterBar({
 		onConditionsChange?.(conditions.map((c, k) => (k === i ? { ...c, ...patch } : c)));
 
 	// Only the search and the filters: they share the row in a phone too
-	const oneRow = type === "simple" && !dates;
+	const oneRow = variant === "simple" && !dates;
 	let left: ReactNode = null;
 	let right: ReactNode = null;
-	if (type === "simple") {
+	if (variant === "simple") {
 		left = search;
 		right = (
 			<>
@@ -264,7 +264,7 @@ export function FilterBar({
 				{filtersButton(t.filters)}
 			</>
 		);
-	} else if (type === "tabs-search") {
+	} else if (variant === "tabs-search") {
 		left = segmentsNode;
 		right = (
 			<>
@@ -273,7 +273,7 @@ export function FilterBar({
 				{filtersButton(t.filters)}
 			</>
 		);
-	} else if (type === "tabs-date") {
+	} else if (variant === "tabs-date") {
 		left = segmentsNode;
 		right = (
 			<>
@@ -281,7 +281,7 @@ export function FilterBar({
 				{filtersButton(t.filters)}
 			</>
 		);
-	} else if (type === "date") {
+	} else if (variant === "date") {
 		left = (
 			<>
 				{extra}
@@ -294,10 +294,10 @@ export function FilterBar({
 				{filtersButton(t.filters)}
 			</>
 		);
-	} else if (type === "dropdowns") {
+	} else if (variant === "dropdowns") {
 		left = fieldsNode;
 		right = clearButton;
-	} else if (type === "dropdowns-date") {
+	} else if (variant === "dropdowns-date") {
 		left = (
 			<>
 				{fieldsNode}
@@ -454,7 +454,7 @@ export function FilterBar({
 				) : null}
 			</div>
 			{/* The types with `fields` already have their button to clear above */}
-			{count && type !== "advanced" ? (
+			{count && variant !== "advanced" ? (
 				<ActiveFilters
 					list={activeFilters}
 					onRemove={onRemoveFilter}

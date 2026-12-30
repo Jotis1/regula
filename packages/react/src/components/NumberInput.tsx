@@ -38,7 +38,7 @@ export interface NumberInputProps extends FieldProps {
 	/**
 	 * Lo que suma o resta cada paso (botones y flechas). Lo que se escribe se redondea al paso más cercano, contado
 	 * desde `min`; el `value` que recibe se enseña siempre tal cual. Sin `step`, suma de uno en uno, y si
-	 * `formatOptions` lleva decimales (divisa, porcentaje…), se conservan.
+	 * `format` lleva decimales (divisa, porcentaje…), se conservan.
 	 * @default 1
 	 */
 	step?: number;
@@ -53,17 +53,20 @@ export interface NumberInputProps extends FieldProps {
 	 */
 	size?: FieldSize;
 	/** Formato del número (`es-ES`): decimales, divisa, porcentaje… */
-	formatOptions?: Intl.NumberFormatOptions;
+	format?: Intl.NumberFormatOptions;
 	/** Text shown while the field is empty. */
 	placeholder?: string;
 	/** Disables the control. */
 	disabled?: boolean;
 	/** Nombre del campo al enviar el formulario. */
 	name?: string;
-	/** Nombres de los botones. Por defecto, "Restar" y "Sumar". */
-	decrementLabel?: string;
-	/** Accessible name of the button that raises the value. */
-	incrementLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the button that lowers the value. @default "Restar" */
+		decrement?: string;
+		/** Accessible name of the button that raises the value. @default "Sumar" */
+		increment?: string;
+	};
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
 	/** The element that takes the focus, to call `focus()` on it. */
@@ -140,19 +143,18 @@ export function NumberInput({
 	step,
 	orientation = "horizontal",
 	size = "md",
-	formatOptions,
+	format,
 	placeholder,
 	disabled,
 	name,
-	decrementLabel: decrementLabelProp,
-	incrementLabel: incrementLabelProp,
+	labels,
 	id: givenId,
 	className,
 	ref,
 }: NumberInputProps) {
 	const m = useMessages();
-	const decrementLabel = decrementLabelProp ?? m.decrement;
-	const incrementLabel = incrementLabelProp ?? m.increment;
+	const decrementLabel = labels?.decrement ?? m.decrement;
+	const incrementLabel = labels?.increment ?? m.increment;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const { error, clearError, onInvalidCapture } = useFieldError(givenError, value);
@@ -190,10 +192,10 @@ export function NumberInput({
 					minValue={fromZero ? Math.ceil(min / step) * step : min}
 					commitBehavior={off && !fromZero ? "validate" : "snap"}
 					maxValue={max}
-					step={step ?? (hasDecimals(formatOptions) ? undefined : 1)}
+					step={step ?? (hasDecimals(format) ? undefined : 1)}
 					// It changed the number of whoever was only going down the page
 					isWheelDisabled
-					formatOptions={formatOptions}
+					formatOptions={format}
 					isDisabled={disabled}
 					isRequired={required}
 					name={name}

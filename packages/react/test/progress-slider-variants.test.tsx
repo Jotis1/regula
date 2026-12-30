@@ -19,8 +19,10 @@ const noIds = (html: string) => html.replace(/react-aria-_R_[0-9a-z]+H1_/g, "rea
 describe("ProgressBar y Slider: sin las props nuevas", () => {
 	it("el HTML es el de antes", () => {
 		expect(renderToStaticMarkup(<ProgressBar value={40} aria-label="Subida" />)).toBe(BEFORE[0]);
-		expect(renderToStaticMarkup(<ProgressBar value={0} label="bottom" />)).toBe(BEFORE[1]);
-		expect(renderToStaticMarkup(<ProgressBar value={120} label={false} className="x" />)).toBe(BEFORE[2]);
+		expect(renderToStaticMarkup(<ProgressBar value={0} valuePosition="bottom" />)).toBe(BEFORE[1]);
+		expect(renderToStaticMarkup(<ProgressBar value={120} valuePosition={false} className="x" />)).toBe(
+			BEFORE[2],
+		);
 		expect(noIds(renderToStaticMarkup(<Slider aria-label="Volumen" />))).toBe(noIds(BEFORE[3] as string));
 		expect(
 			noIds(
@@ -36,7 +38,9 @@ describe("ProgressBar: etiqueta flotante", () => {
 	it.each(["top-floating", "bottom-floating"] as const)(
 		"%s pone el porcentaje en una burbuja decorativa",
 		(label) => {
-			const { container } = render(<ProgressBar value={50} label={label} aria-label="Subida" />);
+			const { container } = render(
+				<ProgressBar value={50} valuePosition={label} aria-label="Subida" />,
+			);
 			const bar = screen.getByRole("progressbar", { name: "Subida" });
 			expect(bar.getAttribute("aria-valuenow")).toBe("50");
 			const bubble = container.querySelector("[aria-hidden=true]") as HTMLElement;
@@ -49,37 +53,39 @@ describe("ProgressBar: etiqueta flotante", () => {
 	);
 
 	it("reserva el hueco de la burbuja y no la recorta", () => {
-		const { container, rerender } = render(<ProgressBar value={50} label="top-floating" />);
+		const { container, rerender } = render(<ProgressBar value={50} valuePosition="top-floating" />);
 		expect((container.firstChild as HTMLElement).className).toContain("pt-[42px]");
 		expect(screen.getByRole("progressbar").className).not.toContain("overflow-hidden");
-		rerender(<ProgressBar value={50} label="bottom-floating" />);
+		rerender(<ProgressBar value={50} valuePosition="bottom-floating" />);
 		expect((container.firstChild as HTMLElement).className).toContain("pb-[38px]");
 	});
 
 	it("el valor no se duplica para los lectores: solo `aria-valuenow`", () => {
-		render(<ProgressBar value={72} label="top-floating" aria-label="Subida" />);
+		render(<ProgressBar value={72} valuePosition="top-floating" aria-label="Subida" />);
 		expect(screen.queryByText("72%", { ignore: "[aria-hidden=true]" })).toBeNull();
 		expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("72");
 	});
 
 	it("acota el valor a 0-100 y un 0 no pinta nada", () => {
-		const { container } = render(<ProgressBar value={-5} label="top-floating" />);
+		const { container } = render(<ProgressBar value={-5} valuePosition="top-floating" />);
 		expect((container.querySelector("[aria-hidden=true]") as HTMLElement).textContent).toBe("0%");
 		expect((container.querySelector("[style]") as HTMLElement).style.width).toBe("0%");
 	});
 
 	it("es accesible, en claro y en oscuro", async () => {
-		await expectAccessibleInThemes(<ProgressBar value={50} label="top-floating" aria-label="Subida" />);
 		await expectAccessibleInThemes(
-			<ProgressBar value={50} label="bottom-floating" aria-label="Subida" />,
+			<ProgressBar value={50} valuePosition="top-floating" aria-label="Subida" />,
+		);
+		await expectAccessibleInThemes(
+			<ProgressBar value={50} valuePosition="bottom-floating" aria-label="Subida" />,
 		);
 	});
 });
 
 describe("Slider: etiquetas", () => {
-	it("label bottom pone el valor bajo el mando y formatValue lo escribe", () => {
+	it("valuePosition bottom pone el valor bajo el mando y format lo escribe", () => {
 		const { container } = render(
-			<Slider aria-label="Volumen" label="bottom" defaultValue={40} formatValue={(v) => `${v}%`} />,
+			<Slider aria-label="Volumen" valuePosition="bottom" defaultValue={40} format={(v) => `${v}%`} />,
 		);
 		const label = container.querySelector("[aria-hidden=true]") as HTMLElement;
 		expect(label.textContent).toBe("40%");
@@ -87,8 +93,10 @@ describe("Slider: etiquetas", () => {
 		expect((container.firstChild as HTMLElement).className).toContain("pb-7.5");
 	});
 
-	it("label top-floating pone el valor en una burbuja encima y sigue al mando", async () => {
-		const { container } = render(<Slider aria-label="Volumen" label="top-floating" defaultValue={40} />);
+	it("valuePosition top-floating pone el valor en una burbuja encima y sigue al mando", async () => {
+		const { container } = render(
+			<Slider aria-label="Volumen" valuePosition="top-floating" defaultValue={40} />,
+		);
 		const bubble = container.querySelector("[aria-hidden=true]") as HTMLElement;
 		expect(bubble.className).toContain("-top-[38px]");
 		expect((container.firstChild as HTMLElement).className).toContain("pt-[46px]");
@@ -97,19 +105,19 @@ describe("Slider: etiquetas", () => {
 		expect(bubble.textContent).toBe("42");
 	});
 
-	it("sin label no pinta texto ni reserva hueco", () => {
+	it("sin valuePosition no pinta texto ni reserva hueco", () => {
 		const { container } = render(<Slider aria-label="Volumen" />);
 		expect(container.querySelector("[aria-hidden=true]")).toBeNull();
 		expect((container.firstChild as HTMLElement).className).not.toContain("pb-11");
 	});
 
-	it("the handle says the text of `formatValue`", () => {
+	it("the handle says the text of `format`", () => {
 		render(
 			<Slider
 				aria-label="Volumen"
-				label="bottom"
+				valuePosition="bottom"
 				defaultValue={40}
-				formatValue={(v) => `${v} por ciento`}
+				format={(v) => `${v} por ciento`}
 			/>,
 		);
 		expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("40 por ciento");
@@ -129,7 +137,7 @@ describe("Slider: range", () => {
 	});
 
 	it("los nombres de los mandos se pueden cambiar", () => {
-		render(<Slider range aria-label="Precio" thumbLabels={["Desde", "Hasta"]} />);
+		render(<Slider range aria-label="Precio" labels={{ min: "Desde", max: "Hasta" }} />);
 		expect(screen.getByRole("slider", { name: /Desde/ })).toBeTruthy();
 		expect(screen.getByRole("slider", { name: /Hasta/ })).toBeTruthy();
 	});
@@ -169,13 +177,13 @@ describe("Slider: range", () => {
 	});
 
 	it("activar y quitar range empieza de cero: sin NaN ni el tope del mando que ya no está", async () => {
-		const { container, rerender } = render(<Slider aria-label="Precio" label="bottom" />);
-		rerender(<Slider range aria-label="Precio" label="bottom" />);
+		const { container, rerender } = render(<Slider aria-label="Precio" valuePosition="bottom" />);
+		rerender(<Slider range aria-label="Precio" valuePosition="bottom" />);
 		expect(container.textContent).toBe("2575");
 		screen.getAllByRole("slider")[1]?.focus();
 		await userEvent.keyboard("{ArrowLeft}");
 		expect(container.textContent).toBe("2574");
-		rerender(<Slider aria-label="Precio" label="bottom" />);
+		rerender(<Slider aria-label="Precio" valuePosition="bottom" />);
 		const input = screen.getByRole("slider") as HTMLInputElement;
 		expect(input.value).toBe("50");
 		input.focus();
@@ -200,14 +208,14 @@ describe("Slider: range", () => {
 		expect((left as HTMLInputElement).value).toBe("10");
 	});
 
-	it("con label, cada mando enseña su valor", () => {
+	it("con valuePosition, cada mando enseña su valor", () => {
 		const { container } = render(
 			<Slider
 				range
 				aria-label="Precio"
-				label="top-floating"
+				valuePosition="top-floating"
 				defaultValue={[25, 50]}
-				formatValue={(v) => `${v}%`}
+				format={(v) => `${v}%`}
 			/>,
 		);
 		expect([...container.querySelectorAll("[aria-hidden=true]")].map((n) => n.textContent)).toEqual([
@@ -226,8 +234,10 @@ describe("Slider: range", () => {
 
 	it("es accesible, en claro y en oscuro", async () => {
 		await expectAccessibleInThemes(
-			<Slider range aria-label="Precio" label="top-floating" defaultValue={[25, 50]} />,
+			<Slider range aria-label="Precio" valuePosition="top-floating" defaultValue={[25, 50]} />,
 		);
-		await expectAccessibleInThemes(<Slider aria-label="Volumen" label="bottom" defaultValue={40} />);
+		await expectAccessibleInThemes(
+			<Slider aria-label="Volumen" valuePosition="bottom" defaultValue={40} />,
+		);
 	});
 });

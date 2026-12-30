@@ -173,6 +173,7 @@ export const EXCLUDED = new Set([
 	"autoFocus",
 	"contained",
 	"state",
+	"motion",
 ]);
 
 /**
@@ -203,12 +204,12 @@ const NOT_TEXT = new Set([
 	"aria-labelledby",
 	"copyAttribute",
 	"account",
-	"segmentValue",
+	"segment",
 ]);
 
 /** Las props `ReactNode` que suelen ser un texto: tienen campo de texto. Las demás (`actions`, `media`) esperan nodos. */
 const TEXT_NODE =
-	/^(label|hint|title|subtitle|description|caption|prefix|note|text|quote|supporting|supportingText|tagline|eyebrow)$/;
+	/^(label|hint|title|subtitle|description|caption|prefix|note|text|quote|supporting|tagline|eyebrow)$/;
 
 /** Una prop de texto libre: `string` (salvo las técnicas) o un `ReactNode` que suele ser un texto. */
 function isText(row: PropRow, given: unknown): boolean {

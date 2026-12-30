@@ -9,14 +9,19 @@ import { es } from "../messages/es.js";
 export type StatusColor = "gray" | "brand" | "error" | "warning" | "success";
 /** The color of a badge: the ones with a meaning, and the ones that only tell things apart. */
 export type BadgeColor = StatusColor | "slate" | "sky" | "blue" | "indigo" | "purple" | "pink" | "orange";
-export type BadgeType = "pill" | "badge" | "modern";
+export type BadgeVariant = "pill" | "badge" | "modern";
 export type BadgeSize = "sm" | "md" | "lg";
 
 interface BadgeBase {
 	/** Escala utility: fondo `-50`, borde `-200`, texto `-700`, punto `-500`. */
 	color?: BadgeColor;
-	/** `pill` redonda - `badge` con `radius-md` - `modern` blanca con sombra. */
-	type?: BadgeType;
+	/**
+	 * Its shape and its background.
+	 * - `pill`: round ends, on a tint of its colour.
+	 * - `badge`: slightly rounded corners, on a tint of its colour.
+	 * - `modern`: slightly rounded corners, neutral with a border and a shadow. Only the dot keeps the colour.
+	 */
+	variant?: BadgeVariant;
 	/** Alto: `sm` 22 - `md` 24 - `lg` 28. */
 	size?: BadgeSize;
 	/** Punto de color antes del texto. */
@@ -31,8 +36,11 @@ interface BadgeBase {
 	iconTrailing?: IconProp;
 	/** Muestra una X para quitarlo. */
 	onRemove?: () => void;
-	/** Nombre accesible de la X. Por defecto, "Quitar". */
-	removeLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the X. @default "Quitar" */
+		remove?: string;
+	};
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -135,7 +143,7 @@ export const COLOR: Record<BadgeColor, Palette> = {
 const MODERN = "bg-primary text-secondary inset-ring-primary shadow-xs";
 const MODERN_REMOVE = "hover:bg-(--border-primary)";
 
-const PADDING: Record<BadgeType, Record<BadgeSize, string>> = {
+const PADDING: Record<BadgeVariant, Record<BadgeSize, string>> = {
 	pill: { sm: "px-2 py-0.5", md: "px-2.5 py-0.5", lg: "px-3 py-1" },
 	badge: { sm: "px-1.5 py-0.5", md: "px-2 py-0.5", lg: "px-2.5 py-1 rounded-lg" },
 	modern: { sm: "px-2 py-0.5", md: "px-2 py-0.5", lg: "px-2.5 py-1 rounded-lg" },
@@ -143,8 +151,8 @@ const PADDING: Record<BadgeType, Record<BadgeSize, string>> = {
 
 // Rellenos del Figma (Badge, 1046:3819) cuando delante va una bandera o un avatar de 16px, cuando solo hay un icono
 // detrás y cuando solo hay un icono. `pill` y los dos tipos `badge` tienen los suyos.
-type Variant = "lead" | "trail" | "only";
-const FIGMA: Record<Variant, Record<"pill" | "badge", Record<BadgeSize, string>>> = {
+type Part = "lead" | "trail" | "only";
+const FIGMA: Record<Part, Record<"pill" | "badge", Record<BadgeSize, string>>> = {
 	lead: {
 		pill: { sm: "gap-1 pl-[3px] pr-2", md: "gap-1.5 pl-1 pr-2.5", lg: "gap-1.5 pl-1.5 pr-3" },
 		badge: { sm: "gap-1 pl-1 pr-1.5", md: "gap-1.5 pl-1.5 pr-2", lg: "gap-1.5 pl-2 pr-2.5" },
@@ -166,7 +174,7 @@ const AVATAR_EDGE =
 /** Etiqueta de estado o categoría de una o dos palabras. */
 export function Badge({
 	color = "gray",
-	type = "pill",
+	variant = "pill",
 	size = "md",
 	dot,
 	icon,
@@ -176,14 +184,14 @@ export function Badge({
 	iconOnly,
 	label,
 	onRemove,
-	removeLabel = es.remove,
+	labels,
 	children,
 	className,
 }: BadgeProps) {
 	const palette = COLOR[color];
-	const modern = type === "modern";
+	const modern = variant === "modern";
 	const lead = flag ?? avatar;
-	const variant: Variant | undefined = iconOnly
+	const part: Part | undefined = iconOnly
 		? "only"
 		: lead
 			? "lead"
@@ -194,13 +202,13 @@ export function Badge({
 		<span
 			className={cx(
 				"inline-flex max-w-full items-center gap-1.5 whitespace-nowrap font-body text-sm font-medium inset-ring",
-				type === "pill" ? "rounded-full" : "rounded-md",
+				variant === "pill" ? "rounded-full" : "rounded-md",
 				size === "sm" && "gap-1 text-xs",
 				palette.badge,
 				modern && MODERN,
-				PADDING[type][size],
-				dot && type === "pill" && "pl-2",
-				variant && FIGMA[variant][type === "pill" ? "pill" : "badge"][size],
+				PADDING[variant][size],
+				dot && variant === "pill" && "pl-2",
+				part && FIGMA[part][variant === "pill" ? "pill" : "badge"][size],
 				className,
 			)}
 		>
@@ -243,7 +251,7 @@ export function Badge({
 					type="button"
 					data-remove=""
 					onClick={(e) => removeAndFocus(e.currentTarget, onRemove)}
-					aria-label={removeLabel}
+					aria-label={labels?.remove ?? es.remove}
 					className={cx(
 						"-my-0.5 -mr-1 -ml-0.5 inline-flex shrink-0 cursor-pointer rounded-sm bg-transparent p-0.5 transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
 						TOUCH,

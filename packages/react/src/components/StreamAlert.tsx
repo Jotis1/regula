@@ -21,7 +21,25 @@ import { StreamFigure } from "../internal/stream-figure.js";
 
 export interface StreamAlertProps {
 	/**
-	 * Tipo de evento: decide la etiqueta, el icono y el texto por defecto.
+	 * What happened: it decides the label, the icon and the text. One that is not in the list counts as `follow`.
+	 * - `follow`: a new follower.
+	 * - `sub`: a new paid subscription on Twitch.
+	 * - `resub`: a subscription that is renewed, with its `months`.
+	 * - `gift`: subscriptions given to the chat. `amount`: how many.
+	 * - `raid`: another channel sends its viewers. `amount`: how many.
+	 * - `bits`: a cheer with bits, the coin of Twitch. `amount`: how many.
+	 * - `donation`: money for the channel. `amount`: how much.
+	 * - `redemption`: a reward (`reward`) paid with channel points.
+	 * - `streak`: a viewer who has not missed a stream. `amount`: how many in a row.
+	 * - `charity`: money for a cause, not for the channel. `amount`: how much.
+	 * - `hype`: a hype train: the chat gives a lot in a short time.
+	 * - `subscriber`: a new subscriber on YouTube, which is free. For a paid one, `member`.
+	 * - `member`: a new paid membership on YouTube.
+	 * - `milestone`: a member who completes more `months` on YouTube.
+	 * - `memberGift`: memberships given to the chat on YouTube. `amount`: how many.
+	 * - `superChat`: a message paid with money on YouTube. `amount`: how much.
+	 * - `superSticker`: a sticker paid with money on YouTube. `amount`: how much.
+	 * - `jewels`: a gift paid with jewels, the coin of YouTube. `amount`: how many.
 	 * @default "follow"
 	 */
 	type?: StreamEventType;
@@ -63,7 +81,7 @@ export interface StreamAlertProps {
 	/** Sustituye al icono del tipo. */
 	icon?: IconProp;
 	/** `enter` entra con fundido y 8px de subida en 250 ms, y su cifra cuenta desde cero; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
-	state?: StreamMotion;
+	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -84,7 +102,7 @@ export function StreamAlert({
 	label,
 	labels,
 	icon,
-	state,
+	motion,
 	className,
 }: StreamAlertProps) {
 	const type = streamType(given);
@@ -94,7 +112,7 @@ export function StreamAlert({
 	const data = { amount, currency, months: finite(months), tier, reward };
 	const shown = size ?? streamSize(type, data, message);
 	const live = { role: "status", "aria-live": "polite" } as const;
-	const root = cx(STREAM_ROOT, "max-w-full", streamMotion(state));
+	const root = cx(STREAM_ROOT, "max-w-full", streamMotion(motion));
 
 	if (shown === "sm") {
 		// With no data the default text is a joke about it, not what happened: the pill has to say that
@@ -136,7 +154,7 @@ export function StreamAlert({
 			value={amount as number}
 			money={figure.money}
 			currency={currency}
-			enter={state === "enter"}
+			enter={motion === "enter"}
 		/>
 	) : null;
 

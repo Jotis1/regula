@@ -41,7 +41,7 @@ describe("Rating", () => {
 
 describe("RatingBadge", () => {
 	it("pinta las coronas, las estrellas y los textos", async () => {
-		const ui = <RatingBadge title="Mejor herramienta de diseño" supportingText="2.000+ reseñas" />;
+		const ui = <RatingBadge title="Mejor herramienta de diseño" supporting="2.000+ reseñas" />;
 		const { container } = render(ui);
 		expect(screen.getByRole("img", { name: "5 de 5" })).toBeTruthy();
 		expect(screen.getByText("Mejor herramienta de diseño").className).toContain("font-semibold");

@@ -58,7 +58,7 @@ const CASES: Record<string, ReactNode> = {
 	),
 	menu: <MenuWithSearch />,
 	metric: <MetricCard label="Ocio" value="90 €" footer={<ProgressBar value={60} aria-label="Ocio" />} />,
-	filters: <FilterBar segments={VIEWS} searchValue="" onSearch={noop} onOpenFilters={noop} />,
+	filters: <FilterBar segments={VIEWS} searchValue="" onSearchChange={noop} onOpenFilters={noop} />,
 	column: (
 		<div className="flex flex-col gap-3">
 			<StreamStatus status="offline" />

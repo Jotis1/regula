@@ -4,11 +4,11 @@ import { es } from "../messages/es.js";
 import { Button } from "./Button.js";
 
 export type SocialProvider = "google" | "facebook" | "apple" | "x" | "figma" | "dribbble";
-export type SocialButtonTheme = "brand" | "color" | "gray";
+export type SocialButtonVariant = "brand" | "color" | "gray";
 export type SocialButtonSize = "md" | "lg";
 
 interface SocialButtonBase {
-	/** La red: decide el texto por defecto y, con `theme="brand"`, el fondo. */
+	/** La red: decide el texto por defecto y, con `variant="brand"`, el fondo. */
 	provider: SocialProvider;
 	/**
 	 * El logo, de `@jotis-me/assets/logos` (el paquete no los importa). Con `brand`, los `…LogoGray` salen en blanco
@@ -17,10 +17,13 @@ interface SocialButtonBase {
 	 */
 	logo: ReactNode;
 	/**
-	 * `brand` fondo de la marca - `color` blanco con el logo en color - `gray` blanco con el logo en gris.
+	 * Its background and its logo.
+	 * - `brand`: the background of the brand, such as the blue of Facebook. Google is as in `color`.
+	 * - `color`: a neutral button with a border, and the logo in its colours.
+	 * - `gray`: the same neutral button, with the logo in grey. The quietest one.
 	 * @default "brand"
 	 */
-	theme?: SocialButtonTheme;
+	variant?: SocialButtonVariant;
 	/**
 	 * Alto: `md` 40 (logo 16) - `lg` 44 (logo 20).
 	 * @default "md"
@@ -69,7 +72,7 @@ const BRAND: Record<SocialProvider, string | undefined> = {
 export function SocialButton({
 	provider,
 	logo,
-	theme = "brand",
+	variant = "brand",
 	size = "md",
 	iconOnly,
 	children,
@@ -77,14 +80,14 @@ export function SocialButton({
 	...rest
 }: SocialButtonProps) {
 	const text = children ?? es.signInWith[provider];
-	const brand = theme === "brand" ? BRAND[provider] : undefined;
+	const brand = variant === "brand" ? BRAND[provider] : undefined;
 	const mark = (
 		<span
 			aria-hidden="true"
 			className={cx(
 				"flex shrink-0",
 				size === "md" ? "[&>svg]:size-4" : "[&>svg]:size-5",
-				brand ? "text-white" : theme === "gray" ? "text-fg-quaternary" : "text-fg-primary",
+				brand ? "text-white" : variant === "gray" ? "text-fg-quaternary" : "text-fg-primary",
 			)}
 		>
 			{logo}

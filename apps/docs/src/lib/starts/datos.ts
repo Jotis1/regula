@@ -78,7 +78,7 @@ export const datos: Record<string, Start> = {
 					trend: "down",
 					value: "940 €",
 					chart: "Seis meses a la baja",
-					chartStyle: "area",
+					chartVariant: "area",
 				},
 			},
 			{
@@ -87,33 +87,32 @@ export const datos: Record<string, Start> = {
 			},
 			{
 				label: "Con gráfica e informe",
-				props: { chart: "Seis meses al alza", chartStyle: "header", footer: "Ver informe" },
+				props: { chart: "Seis meses al alza", chartVariant: "header", footer: "Ver informe" },
 			},
 		],
 		props: { label: "Gasto del mes", value: "1.284 €", change: "12%", period: "vs. septiembre" },
-		tweaks: { menuLabel: { kind: "hidden" } },
 		groups: [
 			{
 				name: "Lo esencial",
 				props: ["label", "value", "change", "trend", "goodWhen", "period", "changeBadge"],
 			},
-			{ name: "Gráfica e icono", props: ["chart", "chartStyle", "icon", "iconStyle"] },
+			{ name: "Gráfica e icono", props: ["chart", "chartVariant", "icon", "iconVariant"] },
 			{ name: "Menú y pie", props: ["menu", "footer"] },
 		],
 		rules: [
 			{
 				when: { chart: null },
-				disable: ["chartStyle"],
+				disable: ["chartVariant"],
 				reason: "El estilo de la gráfica solo aplica si la tarjeta lleva gráfica.",
 			},
 			{
 				when: { icon: null },
-				disable: ["iconStyle"],
+				disable: ["iconVariant"],
 				reason: "El estilo del icono solo aplica si la tarjeta lleva icono.",
 			},
 			{
-				when: { chart: true, chartStyle: ["sparkline", "line", "header"] },
-				disable: ["icon", "iconStyle"],
+				when: { chart: true, chartVariant: ["sparkline", "line", "header"] },
+				disable: ["icon", "iconVariant"],
 				reason: "Con gráfica, el icono solo sale en el estilo «area».",
 			},
 			{

@@ -82,16 +82,16 @@ describe("a line does not touch the rounded corners of the box at its side", () 
 	const LINE = /shadow-\[inset_(0_1px|1px_0)_0/;
 
 	it("the footer of MetricCard has a line, except under the box of `header`", () => {
-		const footerOf = (chartStyle: "line" | "header") =>
+		const footerOf = (chartVariant: "line" | "header") =>
 			render(
 				<MetricCard
 					label="Gasto"
 					value="10 €"
 					chart={[1, 2]}
-					chartStyle={chartStyle}
-					footer={<p>{chartStyle}</p>}
+					chartVariant={chartVariant}
+					footer={<p>{chartVariant}</p>}
 				/>,
-			).getByText(chartStyle).parentElement?.className;
+			).getByText(chartVariant).parentElement?.className;
 		expect(footerOf("line")).toMatch(LINE);
 		expect(footerOf("header")).not.toMatch(LINE);
 	});
@@ -100,7 +100,7 @@ describe("a line does not touch the rounded corners of the box at its side", () 
 		const panelOf = (type: "dual-tier" | "slim") => {
 			const label = `Panel ${type}`;
 			const items = [{ label, defaultOpen: true, children: [{ label: "Resumen", href: "#" }] }];
-			return render(<SidebarNav type={type} items={items} />).getByRole("group", { name: label })
+			return render(<SidebarNav variant={type} items={items} />).getByRole("group", { name: label })
 				.className;
 		};
 		expect(panelOf("dual-tier")).toMatch(LINE);

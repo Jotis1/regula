@@ -84,13 +84,13 @@ export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) 
 						type="search"
 						label="Filtrar tokens"
 						placeholder="Nombre, valor o uso"
-						icon={SearchMd}
+						iconLeading={SearchMd}
 						autoComplete="off"
 					/>
 				</div>
 				<div className="max-w-full" data-tokens-families="">
 					<Tabs
-						type="button-border"
+						variant="button-border"
 						aria-label="Familia"
 						defaultValue={first}
 						items={families.map((f) => ({
@@ -147,7 +147,7 @@ export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) 
 								{f.tokens.map((t) => (
 									<li key={t.name} data-token-search={t.search} className="min-w-0">
 										<TokenSwatch
-											layout="card"
+											variant="card"
 											name={t.name}
 											light={t.light}
 											dark={t.dark}

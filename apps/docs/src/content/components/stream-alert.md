@@ -13,11 +13,11 @@ interactive: false
 
 **Varias plataformas.** Con `platform` sale su logo en blanco. Si emites en una sola, no lo pongas.
 
-**Movimiento.** `state="enter"` entra con fundido y 8px de subida en 250 ms, y la cifra cuenta desde cero a la vez; `state="exit"` sale en 200 ms. Con `prefers-reduced-motion` solo hay fundido, y la cifra sale ya puesta.
+**Movimiento.** `motion="enter"` entra con fundido y 8px de subida en 250 ms, y la cifra cuenta desde cero a la vez; `motion="exit"` sale en 200 ms. Con `prefers-reduced-motion` solo hay fundido, y la cifra sale ya puesta.
 
 **Evita.** Más de una alerta a la vez. Un color por tipo de evento. Signos de exclamación, salvo que el evento sea realmente bueno. Mensajes de espectadores sin moderar: `message` se pinta tal cual.
 
-**Entrada sin JavaScript.** La entrada sale del CSS (`@starting-style`) y se ve al montar la tarjeta: para enseñar la siguiente alerta de la cola, móntala con otra `key`. La salida es una transición al pasar `state` a `exit`; quita la tarjeta pasados 200 ms. La cola es cosa de la app del overlay, no del componente.
+**Entrada sin JavaScript.** La entrada sale del CSS (`@starting-style`) y se ve al montar la tarjeta: para enseñar la siguiente alerta de la cola, móntala con otra `key`. La salida es una transición al pasar `motion` a `exit`; quita la tarjeta pasados 200 ms. La cola es cosa de la app del overlay, no del componente.
 
 **Diferencias con la guía.** `message` es texto (`string`) y no un nodo: llega del público y el tipo ya impide pasarle marcado.
 

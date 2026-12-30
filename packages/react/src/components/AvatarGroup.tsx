@@ -13,11 +13,11 @@ export interface AvatarGroupProps {
 	size?: AvatarProps["size"];
 	/** Con `onAdd`, al final va un botón redondo de borde discontinuo con el icono de más, a 8px del grupo. */
 	onAdd?: () => void;
-	/**
-	 * Nombre accesible del botón de añadir y texto de su tooltip.
-	 * @default "Añadir persona"
-	 */
-	addLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the add button, and the text of its tooltip. @default "Añadir persona" */
+		add?: string;
+	};
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -47,7 +47,7 @@ const OVERLAP: Record<AvatarSize, string> = {
  * Avatares solapados, cada uno con su anillo, para mostrar quién participa. El solape depende del tamaño, para no tapar
  * las iniciales; si todos llevan foto, es de 8px.
  */
-export function AvatarGroup({ items, max, size = "sm", onAdd, addLabel, className }: AvatarGroupProps) {
+export function AvatarGroup({ items, max, size = "sm", onAdd, labels, className }: AvatarGroupProps) {
 	const rest = max === undefined ? 0 : Math.max(0, items.length - Math.max(0, max));
 	const seen = rest
 		? [
@@ -72,7 +72,7 @@ export function AvatarGroup({ items, max, size = "sm", onAdd, addLabel, classNam
 		</span>
 	);
 	if (!onAdd) return avatars;
-	const label = addLabel ?? es.addPerson;
+	const label = labels?.add ?? es.addPerson;
 	return (
 		<span className={cx("inline-flex items-start gap-2", className)}>
 			{avatars}

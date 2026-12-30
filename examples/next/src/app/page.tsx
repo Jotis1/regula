@@ -18,7 +18,7 @@ export default function Page() {
 				</span>
 			</div>
 			<Footer
-				type="small-01"
+				variant="compact-links"
 				links={[{ label: "Interactivos", href: "/interactive" }]}
 				copyright="Ejemplo de Regula"
 			/>

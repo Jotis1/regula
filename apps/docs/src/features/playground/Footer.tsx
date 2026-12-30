@@ -56,8 +56,8 @@ export const tweaks: Record<string, Tweak> = {
 		options: [
 			node(
 				"Una valoración",
-				<RatingBadge title="La mejor app de finanzas" supportingText="2.000+ reseñas" />,
-				'<RatingBadge title="La mejor app de finanzas" supportingText="2.000+ reseñas" />',
+				<RatingBadge title="La mejor app de finanzas" supporting="2.000+ reseñas" />,
+				'<RatingBadge title="La mejor app de finanzas" supporting="2.000+ reseñas" />',
 				["RatingBadge"],
 			),
 			node(

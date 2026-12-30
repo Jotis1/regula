@@ -174,7 +174,23 @@ export interface TableColumn<R = Record<string, unknown>> {
 	align?: "left" | "right";
 	/** Pinta la celda; por defecto, `row[key]` (o la plantilla de `type`). */
 	render?: (row: R) => ReactNode;
-	/** Plantilla de celda del Figma: el valor de `row[key]` toma la forma del tipo. */
+	/**
+	 * A ready-made cell: `row[key]` takes the shape that `TableCellData` says for it. `render` wins over it.
+	 * - `text`: a text, or a title with a text under it.
+	 * - `avatar`: a person, with their avatar, name and a text under it.
+	 * - `file`: a file, with its icon, name and size.
+	 * - `payment`: a payment method, with its logo, name and detail.
+	 * - `badge`: one badge, such as a status.
+	 * - `badges`: several badges, and "+N" if there are too many.
+	 * - `trend`: a value and its change, in green if it goes up and in red if it goes down.
+	 * - `avatar-group`: several people, with overlapping avatars and a text.
+	 * - `select`: a list to choose a value from, in the row itself.
+	 * - `progress`: a bar from 0 to 100, with the percentage.
+	 * - `rating`: stars, from 0 to 5.
+	 * - `actions`: buttons with text, the last one in the brand colour.
+	 * - `action-icons`: buttons with only an icon.
+	 * - `menu`: a button of three dots, or what you pass in `node`. For many actions.
+	 */
 	type?: TableCellType;
 	/** La cabecera es un botón que ordena por esta columna (`aria-sort`). */
 	sortable?: boolean;
@@ -505,7 +521,7 @@ function renderCell(type: TableCellType, value: unknown, t: TableLabels, name: s
 			return <CellSelect cell={value as TableCellSelect} />;
 		case "progress": {
 			const v = Math.round(Number(value));
-			return <ProgressBar value={v} label="right" aria-label={name} className="min-w-40" />;
+			return <ProgressBar value={v} valuePosition="right" aria-label={name} className="min-w-40" />;
 		}
 		case "rating": {
 			const v = Number(value);

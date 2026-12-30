@@ -13,10 +13,15 @@ export interface FeaturedIconProps {
 	color?: StatusColor;
 	/** Lado: `sm` 32 - `md` 40 - `lg` 48 - `xl` 56. */
 	size?: FeaturedIconSize;
+	// Figma `Featured icon`, `1102:5338`
 	/**
-	 * `light` círculo tintado - `gradient` círculo sólido con dos anillos tintados alrededor - `dark` cuadrado del color
-	 * sólido con el icono en blanco - `modern` cuadrado blanco esqueumórfico - `modern-neue` cuadrado blanco dentro de un
-	 * marco, con sombra - `outline` anillos concéntricos (Figma `Featured icon`, `1102:5338`).
+	 * The shape around the icon.
+	 * - `light`: a circle with a tint of the colour. The usual one.
+	 * - `gradient`: a solid circle with the icon in white, inside two tinted rings.
+	 * - `dark`: a square of the solid colour, with the icon in white. The one that stands out most.
+	 * - `modern`: a neutral square with a border and a light relief, like a key. It ignores `color`.
+	 * - `modern-neue`: the same neutral square inside a second frame, with more shadow. It ignores `color`.
+	 * - `outline`: the icon with no background, inside two thin rings that fade outwards.
 	 */
 	variant?: FeaturedIconVariant;
 	/** Extra classes, merged with the component's own. */

@@ -25,7 +25,7 @@ export const TILES: Partial<Record<StepId, (s: DemoState) => ReactNode>> = {
 	slider: (s) => (
 		<Slider
 			aria-label="Presupuesto"
-			label="bottom"
+			valuePosition="bottom"
 			value={s.slider}
 			onChange={noop}
 			className="block pt-2 **:transition-none!"
@@ -43,7 +43,7 @@ export const TILES: Partial<Record<StepId, (s: DemoState) => ReactNode>> = {
 	chart: (s) => (
 		<BarChart
 			aria-label="Gasto por día"
-			labels={DAYS}
+			categories={DAYS}
 			series={SPENDING}
 			selected={s.bar === null ? [] : [s.bar]}
 			interactive={false}

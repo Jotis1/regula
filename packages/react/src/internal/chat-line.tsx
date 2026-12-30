@@ -17,7 +17,13 @@ export type ChatMessageType = "message" | "highlight" | "announcement" | "superC
 /** A message of the chat. */
 export interface ChatMessage {
 	/**
-	 * What kind of message it is. A deleted one says so, and its text is not in the page.
+	 * What kind of message it is.
+	 * - `message`: what a person writes, as a line of text.
+	 * - `highlight`: a message paid with channel points, in a box with a border and a note above.
+	 * - `announcement`: a notice of the channel, in a grey box with a megaphone.
+	 * - `superChat`: a message paid with money: its `amount` goes in a solid band above the text.
+	 * - `event`: something that happened, such as a follow: the icon of `event`, and `text` tells it.
+	 * - `deleted`: a removed message. It says so, and its text is not in the page.
 	 * @default "message"
 	 */
 	type?: ChatMessageType;

@@ -52,7 +52,7 @@ describe("escala", () => {
 
 describe("recorrer", () => {
 	it("con el puntero: la columna entera responde, con todas las series y el total", () => {
-		const { container } = render(<BarChart labels={labels} series={series} format={EUR} />);
+		const { container } = render(<BarChart categories={labels} series={series} format={EUR} />);
 		box(plot());
 		fireEvent.pointerMove(plot(), { clientX: 630, clientY: 5, pointerType: "mouse" });
 		expect(tip(container)).toBe("Abr400 €Hogar40 €Ocio440 €Total");
@@ -61,7 +61,7 @@ describe("recorrer", () => {
 	});
 
 	it("con el dedo: la burbuja se queda hasta que se toca fuera", () => {
-		const { container } = render(<LineChart labels={labels} series={series} />);
+		const { container } = render(<LineChart categories={labels} series={series} />);
 		box(plot());
 		fireEvent.pointerDown(plot(), { clientX: 630, pointerType: "touch" });
 		fireEvent.pointerUp(plot(), { clientX: 630, pointerType: "touch" });
@@ -72,7 +72,7 @@ describe("recorrer", () => {
 	});
 
 	it("con el teclado: entra por el último, se mueve sin salirse y se anuncia", async () => {
-		const { container } = render(<LineChart labels={labels} series={series} legend={false} />);
+		const { container } = render(<LineChart categories={labels} series={series} legend={false} />);
 		await userEvent.tab();
 		expect(document.activeElement).toBe(plot());
 		await userEvent.keyboard("{ArrowRight}");
@@ -93,7 +93,9 @@ describe("recorrer", () => {
 describe("seleccionar", () => {
 	it("barras: Intro selecciona, el resumen compara y suma, y Escape la quita", async () => {
 		const onSelect = vi.fn();
-		render(<BarChart labels={labels} series={series} legend={false} format={EUR} onSelect={onSelect} />);
+		render(
+			<BarChart categories={labels} series={series} legend={false} format={EUR} onSelect={onSelect} />,
+		);
 		expect(screen.getByText("Pulsa una barra para seleccionarla.")).toBeTruthy();
 		await userEvent.tab();
 		await userEvent.keyboard("{Enter}");
@@ -111,13 +113,13 @@ describe("seleccionar", () => {
 	});
 
 	it("barras controladas: manda el padre", () => {
-		const { rerender } = render(<BarChart labels={labels} series={series} selected={[0]} />);
+		const { rerender } = render(<BarChart categories={labels} series={series} selected={[0]} />);
 		expect(screen.getByText("Ene: 110")).toBeTruthy();
 		box(plot());
 		fireEvent.pointerDown(plot(), { clientX: 630 });
 		fireEvent.pointerUp(plot(), { clientX: 630 });
 		expect(screen.getByText("Ene: 110")).toBeTruthy();
-		rerender(<BarChart labels={labels} series={series} selected={[1]} />);
+		rerender(<BarChart categories={labels} series={series} selected={[1]} />);
 		expect(screen.getByText("Feb: 220")).toBeTruthy();
 	});
 
@@ -163,7 +165,7 @@ describe("medir y ampliar", () => {
 	it("arrastrar mide, avisa al soltar y se puede ampliar y volver", async () => {
 		const onSelect = vi.fn();
 		const { container } = render(
-			<LineChart labels={labels} series={series} format={EUR} onSelect={onSelect} />,
+			<LineChart categories={labels} series={series} format={EUR} onSelect={onSelect} />,
 		);
 		box(plot());
 		fireEvent.pointerDown(plot(), { clientX: 630 });
@@ -187,7 +189,7 @@ describe("medir y ampliar", () => {
 		const onSelect = vi.fn();
 		render(
 			<LineChart
-				labels={labels}
+				categories={labels}
 				series={[{ name: "Altas", data: [0, 5, 9, 4] }]}
 				onSelect={onSelect}
 			/>,
@@ -202,7 +204,7 @@ describe("medir y ampliar", () => {
 describe("leyenda", () => {
 	it("oculta una serie, la escala se ajusta y siempre queda una", async () => {
 		vi.stubGlobal("matchMedia", () => ({ matches: true }));
-		const { container } = render(<LineChart labels={labels} series={series} />);
+		const { container } = render(<LineChart categories={labels} series={series} />);
 		const top = () =>
 			[...container.querySelectorAll('text[text-anchor="end"]')].map((t) => t.textContent).at(-1);
 		expect(top()).toBe("400");
@@ -220,7 +222,7 @@ describe("leyenda", () => {
 	const all = ["Hogar", "Ocio", "Viajes"];
 
 	it.each([
-		["BarChart", (s: ChartSeries[]) => <BarChart labels={labels} series={s} />],
+		["BarChart", (s: ChartSeries[]) => <BarChart categories={labels} series={s} />],
 		["RadarChart", (s: ChartSeries[]) => <RadarChart axes={labels} series={s} />],
 	])("%s: lo oculto sigue a su serie cuando llegan otras", async (_name, chart) => {
 		const make = (names: string[]) => chart(names.map((name) => ({ name, data: [1, 2, 3, 4] })));
@@ -242,7 +244,7 @@ describe("leyenda", () => {
 	it("sin nombre o con uno repetido, cada serie se oculta por su cuenta", async () => {
 		render(
 			<BarChart
-				labels={labels}
+				categories={labels}
 				series={[{ name: "A", data: [1] }, { name: "A", data: [2] }, { data: [3] }]}
 				legend
 			/>,
@@ -256,7 +258,12 @@ describe("selección al cambiar de datos", () => {
 	it("una barra que ya no existe no atenúa las demás ni sale en onSelect", async () => {
 		const onSelect = vi.fn();
 		const chart = (n: number) => (
-			<BarChart labels={labels.slice(0, n)} series={series} defaultSelected={[3]} onSelect={onSelect} />
+			<BarChart
+				categories={labels.slice(0, n)}
+				series={series}
+				defaultSelected={[3]}
+				onSelect={onSelect}
+			/>
 		);
 		const { container, rerender } = render(chart(4));
 		const opacities = () =>
@@ -325,10 +332,10 @@ describe("dibujo", () => {
 
 	it("de apiladas a agrupadas: cada serie acaba en su sitio", () => {
 		vi.stubGlobal("matchMedia", () => ({ matches: true }));
-		const { container, rerender } = render(<BarChart labels={labels} series={series} />);
+		const { container, rerender } = render(<BarChart categories={labels} series={series} />);
 		const starts = () => new Set(paths(container).map((p) => p.getAttribute("d")?.split(" ")[0])).size;
 		expect(starts()).toBe(1);
-		rerender(<BarChart labels={labels} series={series} stacked={false} />);
+		rerender(<BarChart categories={labels} series={series} stacked={false} />);
 		expect(starts()).toBe(2);
 		expect(container.querySelector("clipPath")).toBeNull();
 	});
@@ -345,7 +352,7 @@ describe("dibujo", () => {
 	});
 
 	it("al ocultar una serie, el resumen de lo seleccionado se recalcula sin ella", async () => {
-		render(<BarChart labels={labels} series={series} defaultSelected={[3]} />);
+		render(<BarChart categories={labels} series={series} defaultSelected={[3]} />);
 		expect(screen.getByText("Abr: 440")).toBeTruthy();
 		await userEvent.click(screen.getByRole("button", { name: "Ocio" }));
 		expect(screen.getByText("Abr: 400")).toBeTruthy();
@@ -380,7 +387,7 @@ describe("datos y formato", () => {
 		const cell = (locale: string) => {
 			const { container, unmount } = render(
 				<RegulaMessages messages={{ ...es, locale }}>
-					<BarChart labels={["Ene"]} series={[{ data: [1284.5] }]} />
+					<BarChart categories={["Ene"]} series={[{ data: [1284.5] }]} />
 				</RegulaMessages>,
 			);
 			const text = container.querySelector("td")?.textContent;
@@ -393,7 +400,7 @@ describe("datos y formato", () => {
 
 	it("avisa en desarrollo si la función se ha perdido por el camino", () => {
 		const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-		render(<BarChart labels={labels} series={series} format={null as never} />);
+		render(<BarChart categories={labels} series={series} format={null as never} />);
 		expect(warn.mock.calls[0]?.[0]).toContain("Intl.NumberFormat");
 		warn.mockRestore();
 	});
@@ -401,14 +408,14 @@ describe("datos y formato", () => {
 	it("vacías, a cero, con negativos o con huecos, ningún número roto en el dibujo", () => {
 		const { container } = render(
 			<>
-				<LineChart labels={[]} series={[]} />
-				<BarChart labels={[]} series={[]} />
+				<LineChart categories={[]} series={[]} />
+				<BarChart categories={[]} series={[]} />
 				<PieChart data={[]} />
 				<PieChart data={[{ name: "A", value: 0 }]} />
 				<RadarChart axes={[]} series={[]} />
 				<ActivityGauge data={[{ name: "A", value: Number.NaN }]} />
-				<BarChart labels={labels} series={[{ data: [-5, 3] }, { data: [2, -8, 0, 1] }]} />
-				<LineChart labels={labels} series={[{ data: [-5, Number.NaN, 3] }]} />
+				<BarChart categories={labels} series={[{ data: [-5, 3] }, { data: [2, -8, 0, 1] }]} />
+				<LineChart categories={labels} series={[{ data: [-5, Number.NaN, 3] }]} />
 			</>,
 		);
 		expect(container.innerHTML).not.toMatch(/NaN|Infinity|undefined/);
@@ -416,9 +423,9 @@ describe("datos y formato", () => {
 
 	it("si desaparecen datos, lo que apuntaba a ellos se olvida", () => {
 		const { rerender, container } = render(
-			<LineChart labels={labels} series={series} defaultSelected={[2, 3]} marker={{ index: 3 }} />,
+			<LineChart categories={labels} series={series} defaultSelected={[2, 3]} marker={{ index: 3 }} />,
 		);
-		rerender(<LineChart labels={["Ene"]} series={[{ data: [1] }]} />);
+		rerender(<LineChart categories={["Ene"]} series={[{ data: [1] }]} />);
 		expect(container.querySelector("[data-range]")).toBeNull();
 		expect(container.innerHTML).not.toMatch(/NaN|undefined/);
 	});
@@ -428,7 +435,7 @@ describe("accesibles", () => {
 	it("interactive={false}: solo el dibujo, sin nada que reciba el foco", async () => {
 		const ui = (
 			<>
-				<BarChart labels={labels} series={series} interactive={false} />
+				<BarChart categories={labels} series={series} interactive={false} />
 				<PieChart data={[{ name: "A", value: 1 }]} interactive={false} />
 				<RadarChart axes={labels} series={series} interactive={false} />
 			</>
@@ -443,8 +450,8 @@ describe("accesibles", () => {
 	it("axe con todo encendido", async () => {
 		await expectAccessibleInThemes(
 			<>
-				<BarChart labels={labels} series={series} defaultSelected={[1, 2]} aria-label="Uno" />
-				<LineChart labels={labels} series={series} defaultSelected={[0, 2]} aria-label="Dos" />
+				<BarChart categories={labels} series={series} defaultSelected={[1, 2]} aria-label="Uno" />
+				<LineChart categories={labels} series={series} defaultSelected={[0, 2]} aria-label="Dos" />
 				<PieChart data={[{ name: "A", value: 1 }]} defaultSelected={0} aria-label="Tres" />
 				<ActivityGauge data={[{ name: "A", value: 1 }]} aria-label="Cuatro" />
 				<RadarChart axes={labels} series={series} aria-label="Cinco" />

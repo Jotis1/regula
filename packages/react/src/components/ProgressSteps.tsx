@@ -6,7 +6,7 @@ import { SweepList } from "../internal/sweep-list.js";
 import { es } from "../messages/es.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
-export type ProgressStepsType =
+export type ProgressStepsVariant =
 	"icons-centered" | "icons-text" | "text-line" | "minimal" | "minimal-connected";
 export type ProgressStepsMarker = "check" | "number" | "featured";
 export type ProgressStepsSize = "sm" | "md";
@@ -40,12 +40,15 @@ export interface ProgressStepsProps {
 	/** Índice del paso actual, desde 0. Los anteriores están completos y los siguientes pendientes. */
 	current: number;
 	/**
-	 * Tipo: `icons-centered` (marcadores unidos con el texto debajo, centrado) - `icons-text` (marcador a la izquierda y
-	 * texto a la derecha, siempre en columna) - `text-line` (una raya sobre cada texto) - `minimal` (solo los marcadores,
-	 * con «Paso 3 de 4») - `minimal-connected` (solo los marcadores, unidos por líneas).
+	 * How each step is seen.
+	 * - `icons-centered`: joined marks, with the text centred below each one.
+	 * - `icons-text`: a column, with the mark on the left and the text on the right. For steps with a long text.
+	 * - `text-line`: a line over the text of each step, with no marks.
+	 * - `minimal`: only the marks, after "Step 3 of 4". For a small place.
+	 * - `minimal-connected`: only the marks, joined by lines and with no text.
 	 * @default "icons-centered"
 	 */
-	type?: ProgressStepsType;
+	variant?: ProgressStepsVariant;
 	/**
 	 * Marcador: `check` (punto, anillo y check de marca) - `number` (su número; los completos, un check verde) -
 	 * `featured` (el `icon` de cada paso en un cuadrado).
@@ -219,7 +222,7 @@ const STEP_BUTTON =
 export function ProgressSteps({
 	steps,
 	current,
-	type = "icons-centered",
+	variant = "icons-centered",
 	marker = "check",
 	size = "md",
 	orientation = "horizontal",
@@ -239,9 +242,9 @@ export function ProgressSteps({
 	const total = steps.length;
 	const at = Math.max(0, Math.min(total, current));
 	const stateOf = (i: number): State => (i < at ? "complete" : i === at ? "current" : "pending");
-	const minimal = type === "minimal" || type === "minimal-connected";
+	const minimal = variant === "minimal" || variant === "minimal-connected";
 	// `icons-text` siempre va en columna; en los mínimos, la orientación no cambia nada
-	const vertical = type === "icons-text" || (!minimal && orientation === "vertical");
+	const vertical = variant === "icons-text" || (!minimal && orientation === "vertical");
 	const kind = minimal && marker === "featured" ? "check" : marker;
 	const sm = size === "sm";
 	const markPx = sm ? 24 : 32;
@@ -258,11 +261,11 @@ export function ProgressSteps({
 			? undefined
 			: s !== "current"
 				? "@max-[96px]/step:sr-only"
-				: type === "text-line"
+				: variant === "text-line"
 					? NARROW_START
 					: NARROW_CENTER;
-	const row = { "--n": total, "--gap": type === "text-line" ? "16px" : "0px" } as CSSProperties;
-	const sizes = type === "icons-centered" ? (sm ? "text-xs" : "text-sm") : sm ? "text-sm" : "text-md";
+	const row = { "--n": total, "--gap": variant === "text-line" ? "16px" : "0px" } as CSSProperties;
+	const sizes = variant === "icons-centered" ? (sm ? "text-xs" : "text-sm") : sm ? "text-sm" : "text-md";
 	const desc = (step: ProgressStep, s: State, i: number, style?: CSSProperties) =>
 		step.description != null ? (
 			<span
@@ -338,7 +341,7 @@ export function ProgressSteps({
 		);
 
 	let list: ReactNode;
-	if (type === "text-line")
+	if (variant === "text-line")
 		list = (
 			<SweepList
 				at={at}
@@ -389,7 +392,7 @@ export function ProgressSteps({
 	else if (minimal)
 		list = (
 			<div className={cx("inline-flex items-center gap-3 font-body", listClass)}>
-				{type === "minimal" ? (
+				{variant === "minimal" ? (
 					<span className={cx("font-medium text-secondary", sm ? "text-xs" : "text-sm")}>
 						{stepOf}
 					</span>
@@ -401,7 +404,7 @@ export function ProgressSteps({
 					aria-label={ariaLabel}
 					className={cx(
 						"m-0 flex list-none items-center p-0",
-						type === "minimal" ? "gap-2" : "gap-0",
+						variant === "minimal" ? "gap-2" : "gap-0",
 					)}
 				>
 					{steps.map((step, i) => {
@@ -436,7 +439,7 @@ export function ProgressSteps({
 										{mark}
 									</>
 								)}
-								{type === "minimal-connected" && i < total - 1 ? (
+								{variant === "minimal-connected" && i < total - 1 ? (
 									<span
 										aria-hidden="true"
 										className={cx("block", sm ? "w-5" : "w-6", line(i, "x"))}

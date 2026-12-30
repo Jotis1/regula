@@ -6,7 +6,7 @@ import { StreamStage } from "../internal/stream-stage.js";
 import { es } from "../messages/es.js";
 import { CountdownView } from "./StreamCountdown.js";
 
-export type StreamSceneVariant = "starting" | "brb" | "ending" | "offline";
+export type StreamSceneType = "starting" | "brb" | "ending" | "offline";
 
 /** A fact of the scene: a name and its value. */
 export interface StreamSceneFact {
@@ -18,10 +18,14 @@ export interface StreamSceneFact {
 
 export interface StreamSceneProps {
 	/**
-	 * Which scene it is: it gives the title, the texts and the background.
+	 * Which moment of the stream it is: it gives the title, the texts and the badge.
+	 * - `starting`: the stream is about to start. It can have a countdown.
+	 * - `brb`: a break: the streamer comes back soon. It can have a countdown.
+	 * - `ending`: the goodbye, when the stream ends.
+	 * - `offline`: there is no stream now.
 	 * @default "starting"
 	 */
-	variant?: StreamSceneVariant;
+	type?: StreamSceneType;
 	/** Titular en Bricolage a 152px; no más de 24 caracteres. */
 	title?: ReactNode;
 	/**
@@ -90,7 +94,7 @@ function canvasWidth(width: number | undefined): number {
  * servidor: solo el lienzo (que mide su contenedor sin `scale`) y la cuenta atrás son de cliente.
  */
 export function StreamScene({
-	variant = "starting",
+	type = "starting",
 	title,
 	subtitle,
 	badge,
@@ -111,8 +115,8 @@ export function StreamScene({
 	className,
 }: StreamSceneProps) {
 	const Heading = `h${headingLevel}` as "h1";
-	const d = es.streamScene[variant] ?? es.streamScene.starting;
-	const countdown = (variant === "starting" || variant === "brb") && (seconds != null || target != null);
+	const d = es.streamScene[type] ?? es.streamScene.starting;
+	const countdown = (type === "starting" || type === "brb") && (seconds != null || target != null);
 	const shownFacts = facts?.slice(0, 3) ?? [];
 	const beside = aside != null && aside !== false;
 	return (

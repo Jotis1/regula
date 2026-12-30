@@ -43,7 +43,7 @@ if (!links) throw new Error(`${normalized}: add it to its place in the navigatio
 		<div class="flex items-start gap-16">
 			<article class={PAGE_BODY}>
 				<slot />
-				<Pager className="not-prose mt-14" prev={links.prev} next={links.next} />
+				<Pager className="not-prose mt-14" previous={links.prev} next={links.next} />
 			</article>
 			<PageToc items={toc}>
 				<div class="mt-4">

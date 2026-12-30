@@ -64,11 +64,12 @@ export interface FileUploadProps {
 	/** Disables the control. */
 	disabled?: boolean;
 	/**
-	 * Cómo se ve el progreso: `bar` (una barra bajo el nombre, el de siempre) o `fill` (el fondo del elemento se va
-	 * llenando y el porcentaje va junto al tamaño), como en el Figma.
+	 * How the progress of each file is seen.
+	 * - `bar`: a bar under the name.
+	 * - `fill`: the background of the file fills up, and the percentage goes next to the size.
 	 * @default "bar"
 	 */
-	progressStyle?: "bar" | "fill";
+	progressVariant?: "bar" | "fill";
 	/**
 	 * Icono de cada archivo cuando el archivo no trae el suyo (`UploadFile.icon`): recibe el archivo y devuelve un nodo,
 	 * por ejemplo según su extensión.
@@ -109,7 +110,7 @@ export function FileUpload({
 	files = [],
 	onRemove,
 	disabled,
-	progressStyle = "bar",
+	progressVariant = "bar",
 	fileIcon,
 	labels,
 	id: givenId,
@@ -201,7 +202,7 @@ export function FileUpload({
 					{files.map((f, i) => {
 						const failed = f.status === "error";
 						const done = !failed && (f.status === "complete" || (f.progress ?? 0) >= 100);
-						const fill = progressStyle === "fill";
+						const fill = progressVariant === "fill";
 						const size =
 							f.size === undefined ? null : (
 								<>

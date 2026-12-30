@@ -155,8 +155,7 @@ test("Dropdown: la tabla de props lleva la elección y el check de la elegida no
 }) => {
 	await page.goto("/components/dropdown/");
 	const props = page.getByRole("region", { name: "Props de Dropdown" });
-	await expect(props).toContainText("selectedValue");
-	await expect(props).toContainText("onSelectionChange");
+	await expect(props).toContainText("onChange");
 	// Los ejemplos del registro (el menú de tema, el de cuentas) están en su página de comparación
 	await page.goto("/visual/dropdown/");
 	const examples = page.locator("body > astro-island");

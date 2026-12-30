@@ -56,12 +56,12 @@ export function BadgeGroupExample() {
 			<BadgeGroup badge="Ver" badgePosition="trailing" size="lg" href="#">
 				Novedades de noviembre
 			</BadgeGroup>
-			<BadgeGroup badge="Nuevo" type="modern" href="#">
+			<BadgeGroup badge="Nuevo" variant="modern" href="#">
 				Hemos publicado los estados vacíos
 			</BadgeGroup>
 			<BadgeGroup
 				badge="Arreglar"
-				type="modern"
+				variant="modern"
 				color="error"
 				badgePosition="trailing"
 				size="lg"
@@ -86,10 +86,10 @@ export function BadgeExample() {
 				<Badge color="purple">Beta</Badge>
 			</div>
 			<div className={row}>
-				<Badge type="badge" color="brand" dot>
+				<Badge variant="badge" color="brand" dot>
 					Activo
 				</Badge>
-				<Badge type="modern" dot color="success">
+				<Badge variant="modern" dot color="success">
 					En línea
 				</Badge>
 				<Badge size="sm">sm</Badge>
@@ -104,10 +104,10 @@ export function BadgeExample() {
 				<Badge size="sm" flag={<FlagEs />}>
 					España
 				</Badge>
-				<Badge type="badge" color="brand" flag={<FlagPt />}>
+				<Badge variant="badge" color="brand" flag={<FlagPt />}>
 					Portugal
 				</Badge>
-				<Badge type="modern" size="lg" flag={<FlagMx />}>
+				<Badge variant="modern" size="lg" flag={<FlagMx />}>
 					México
 				</Badge>
 				<Badge color="success" avatar={<Avatar size="xs" />}>
@@ -118,16 +118,16 @@ export function BadgeExample() {
 				<Badge size="sm" color="brand" iconTrailing={ArrowRight}>
 					Ver
 				</Badge>
-				<Badge type="badge" iconTrailing={ArrowUpRight}>
+				<Badge variant="badge" iconTrailing={ArrowUpRight}>
 					Abrir
 				</Badge>
-				<Badge type="modern" size="lg" color="error" iconTrailing={ArrowRight}>
+				<Badge variant="modern" size="lg" color="error" iconTrailing={ArrowRight}>
 					Revisar
 				</Badge>
 				<Badge size="sm" iconOnly={Plus} label="Añadir" />
 				<Badge color="brand" iconOnly={Plus} label="Añadir" />
-				<Badge type="badge" size="lg" color="success" iconOnly={Check} label="Hecho" />
-				<Badge type="modern" iconOnly={ArrowRight} label="Siguiente" />
+				<Badge variant="badge" size="lg" color="success" iconOnly={Check} label="Hecho" />
+				<Badge variant="modern" iconOnly={ArrowRight} label="Siguiente" />
 			</div>
 		</div>
 	);
@@ -219,7 +219,7 @@ export function AvatarExample() {
 						alt="Slartibartfast"
 						badge="company"
 						company={<SocialStripeLogo />}
-						badgeLabel="Stripe"
+						labels={{ badge: "Stripe" }}
 					/>
 				))}
 			</div>
@@ -248,7 +248,7 @@ export function AvatarGroupExample() {
 							{ initials: "+5" },
 						]}
 						onAdd={noop}
-						addLabel="Invitar"
+						labels={{ add: "Invitar" }}
 					/>
 				</div>
 			))}
@@ -265,7 +265,7 @@ export function CheckIconExample() {
 				(["brand", "gray", "success"] as const).map((color) => (
 					<div key={type + color} className={`${row} items-center gap-4`}>
 						{(["sm", "md", "lg", "xl"] as const).map((size) => (
-							<CheckIcon key={size} type={type} color={color} size={size} />
+							<CheckIcon key={size} variant={type} color={color} size={size} />
 						))}
 					</div>
 				)),
@@ -281,7 +281,12 @@ export function CheckItemExample() {
 			{(["default", "line", "filled"] as const).map((type, i) => (
 				<ul key={type} className="m-0 flex flex-col gap-3 p-0">
 					{(["sm", "md", "lg"] as const).map((size) => (
-						<CheckItem key={size} type={type} color={i === 1 ? "success" : "brand"} size={size}>
+						<CheckItem
+							key={size}
+							variant={type}
+							color={i === 1 ? "success" : "brand"}
+							size={size}
+						>
 							Todas las funciones y soporte prioritario
 						</CheckItem>
 					))}
@@ -314,8 +319,8 @@ export function RatingExample() {
 export function RatingBadgeExample() {
 	return (
 		<div className={`${row} items-center gap-8`}>
-			<RatingBadge title="Mejor herramienta de diseño" supportingText="2.000+ reseñas" />
-			<RatingBadge title="Producto del día" supportingText="Votado por la comunidad" stars={false} />
+			<RatingBadge title="Mejor herramienta de diseño" supporting="2.000+ reseñas" />
+			<RatingBadge title="Producto del día" supporting="Votado por la comunidad" stars={false} />
 		</div>
 	);
 }
@@ -411,7 +416,7 @@ export function TokenSwatchExample() {
 			<TokenSwatch name="bg-brand-solid" light="#4f39f6" dark="#4f39f6" utility="bg-brand-solid" />
 			<div className="w-[280px] max-w-full">
 				<TokenSwatch
-					layout="card"
+					variant="card"
 					name="border-primary"
 					light="#d4d4d8"
 					dark="#3f3f46"

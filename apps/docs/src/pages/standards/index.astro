@@ -43,7 +43,7 @@ const levelColor = { must: "brand", should: "warning", may: "gray" } as const;
 									>
 										<span class="font-mono text-sm font-semibold text-primary">{rule.id}</span> {rule.title}
 									</a>
-									<Badge color={levelColor[rule.level]} type="badge">{LEVEL_LABEL[rule.level]}</Badge>
+									<Badge color={levelColor[rule.level]} variant="badge">{LEVEL_LABEL[rule.level]}</Badge>
 								</li>
 							))}
 						</ul>

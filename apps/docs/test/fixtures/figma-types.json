@@ -157,7 +157,7 @@
 			"label": "Google",
 			"props": {
 				"provider": "google",
-				"theme": "color",
+				"variant": "color",
 				"logo": "Google"
 			}
 		},
@@ -165,7 +165,7 @@
 			"label": "Facebook",
 			"props": {
 				"provider": "facebook",
-				"theme": "color",
+				"variant": "color",
 				"logo": "Facebook"
 			}
 		},
@@ -173,7 +173,7 @@
 			"label": "Apple",
 			"props": {
 				"provider": "apple",
-				"theme": "color",
+				"variant": "color",
 				"logo": "Apple"
 			}
 		},
@@ -181,7 +181,7 @@
 			"label": "X",
 			"props": {
 				"provider": "x",
-				"theme": "color",
+				"variant": "color",
 				"logo": "X"
 			}
 		},
@@ -189,7 +189,7 @@
 			"label": "Figma",
 			"props": {
 				"provider": "figma",
-				"theme": "color",
+				"variant": "color",
 				"logo": "Figma"
 			}
 		},
@@ -197,21 +197,21 @@
 			"label": "Dribbble",
 			"props": {
 				"provider": "dribbble",
-				"theme": "color",
+				"variant": "color",
 				"logo": "Dribbble"
 			}
 		},
 		{
 			"label": "De marca",
 			"props": {
-				"theme": "brand",
+				"variant": "brand",
 				"logo": "Google (gris)"
 			}
 		},
 		{
 			"label": "Gris",
 			"props": {
-				"theme": "gray",
+				"variant": "gray",
 				"logo": "Google (gris)"
 			}
 		},
@@ -277,19 +277,19 @@
 		{
 			"label": "Píldora",
 			"props": {
-				"type": "pill"
+				"variant": "pill"
 			}
 		},
 		{
 			"label": "Cuadrada",
 			"props": {
-				"type": "badge"
+				"variant": "badge"
 			}
 		},
 		{
 			"label": "Moderna",
 			"props": {
-				"type": "modern"
+				"variant": "modern"
 			}
 		},
 		{
@@ -335,13 +335,13 @@
 		{
 			"label": "Píldora",
 			"props": {
-				"type": "pill"
+				"variant": "pill"
 			}
 		},
 		{
 			"label": "Moderna",
 			"props": {
-				"type": "modern"
+				"variant": "modern"
 			}
 		},
 		{
@@ -486,19 +486,19 @@
 		{
 			"label": "Con círculo",
 			"props": {
-				"type": "default"
+				"variant": "default"
 			}
 		},
 		{
 			"label": "De contorno",
 			"props": {
-				"type": "line"
+				"variant": "line"
 			}
 		},
 		{
 			"label": "Sólido",
 			"props": {
-				"type": "filled",
+				"variant": "filled",
 				"color": "success"
 			}
 		}
@@ -507,19 +507,19 @@
 		{
 			"label": "Con círculo",
 			"props": {
-				"type": "default"
+				"variant": "default"
 			}
 		},
 		{
 			"label": "De contorno",
 			"props": {
-				"type": "line"
+				"variant": "line"
 			}
 		},
 		{
 			"label": "Sólido",
 			"props": {
-				"type": "filled",
+				"variant": "filled",
 				"color": "success"
 			}
 		},
@@ -725,13 +725,13 @@
 		{
 			"label": "Flotante",
 			"props": {
-				"layout": "floating"
+				"variant": "floating"
 			}
 		},
 		{
 			"label": "A todo el ancho",
 			"props": {
-				"layout": "full"
+				"variant": "full"
 			}
 		},
 		{
@@ -791,25 +791,25 @@
 		{
 			"label": "Etiqueta a la derecha",
 			"props": {
-				"label": "right"
+				"valuePosition": "right"
 			}
 		},
 		{
 			"label": "Etiqueta abajo",
 			"props": {
-				"label": "bottom"
+				"valuePosition": "bottom"
 			}
 		},
 		{
 			"label": "Etiqueta flotante arriba",
 			"props": {
-				"label": "top-floating"
+				"valuePosition": "top-floating"
 			}
 		},
 		{
 			"label": "Etiqueta flotante abajo",
 			"props": {
-				"label": "bottom-floating"
+				"valuePosition": "bottom-floating"
 			}
 		}
 	],
@@ -831,31 +831,31 @@
 		{
 			"label": "Iconos centrados",
 			"props": {
-				"type": "icons-centered"
+				"variant": "icons-centered"
 			}
 		},
 		{
 			"label": "Iconos y texto",
 			"props": {
-				"type": "icons-text"
+				"variant": "icons-text"
 			}
 		},
 		{
 			"label": "Texto con línea",
 			"props": {
-				"type": "text-line"
+				"variant": "text-line"
 			}
 		},
 		{
 			"label": "Mínima",
 			"props": {
-				"type": "minimal"
+				"variant": "minimal"
 			}
 		},
 		{
 			"label": "Mínima conectada",
 			"props": {
-				"type": "minimal-connected"
+				"variant": "minimal-connected"
 			}
 		},
 		{
@@ -889,20 +889,20 @@
 		{
 			"label": "Con desenfoque",
 			"props": {
-				"type": "default",
+				"variant": "default",
 				"blur": true
 			}
 		},
 		{
 			"label": "Con degradado",
 			"props": {
-				"type": "gradient"
+				"variant": "gradient"
 			}
 		},
 		{
 			"label": "Transparente",
 			"props": {
-				"type": "transparent"
+				"variant": "transparent"
 			}
 		},
 		{
@@ -916,7 +916,7 @@
 		{
 			"label": "3:2",
 			"props": {
-				"variant": "3-2"
+				"variant": "thin-frame"
 			}
 		},
 		{
@@ -942,25 +942,25 @@
 		{
 			"label": "Grande 01",
 			"props": {
-				"type": "large-01"
+				"variant": "columns"
 			}
 		},
 		{
 			"label": "Con redes",
 			"props": {
-				"type": "large-02"
+				"variant": "columns-social"
 			}
 		},
 		{
 			"label": "Con aside",
 			"props": {
-				"type": "large-03"
+				"variant": "columns-app"
 			}
 		},
 		{
 			"label": "Con llamada",
 			"props": {
-				"type": "large-09",
+				"variant": "cta-centered-columns",
 				"cta": {
 					"title": "Empieza hoy",
 					"description": "30 días gratis."
@@ -970,7 +970,7 @@
 		{
 			"label": "Pequeño",
 			"props": {
-				"type": "small-01"
+				"variant": "compact-links"
 			}
 		},
 		{
@@ -984,25 +984,29 @@
 		{
 			"label": "Sencilla 01",
 			"props": {
-				"type": "simple-01"
+				"variant": "simple",
+				"meta": "category"
 			}
 		},
 		{
 			"label": "Sencilla 02",
 			"props": {
-				"type": "simple-02"
+				"variant": "simple",
+				"meta": "read-time"
 			}
 		},
 		{
 			"label": "Tarjeta 01",
 			"props": {
-				"type": "card-01"
+				"variant": "card",
+				"meta": "category"
 			}
 		},
 		{
 			"label": "Tarjeta 04",
 			"props": {
-				"type": "card-04"
+				"variant": "card",
+				"meta": "overlay"
 			}
 		},
 		{
@@ -1016,13 +1020,13 @@
 		{
 			"label": "Por defecto",
 			"props": {
-				"type": "default"
+				"variant": "default"
 			}
 		},
 		{
 			"label": "Con línea",
 			"props": {
-				"type": "line"
+				"variant": "line"
 			}
 		},
 		{
@@ -1036,26 +1040,26 @@
 		{
 			"label": "Con icono",
 			"props": {
-				"type": "icon"
+				"variant": "icon"
 			}
 		},
 		{
 			"label": "Destacado",
 			"props": {
-				"type": "call-out",
+				"variant": "call-out",
 				"callout": "¡El más elegido!"
 			}
 		},
 		{
 			"label": "Icono desplazado",
 			"props": {
-				"type": "icon-offset"
+				"variant": "icon-offset"
 			}
 		},
 		{
 			"label": "Dos listas",
 			"props": {
-				"type": "dual-check-items",
+				"variant": "dual-check-items",
 				"featuresTitle": "Funciones",
 				"featuresDescription": "Todo lo del plan gratis, y además:"
 			}
@@ -1063,14 +1067,14 @@
 		{
 			"label": "Con insignia",
 			"props": {
-				"type": "badge",
+				"variant": "badge",
 				"badge": "Popular"
 			}
 		},
 		{
 			"label": "Con aviso",
 			"props": {
-				"type": "banner",
+				"variant": "banner",
 				"banner": "Dos meses gratis"
 			}
 		}
@@ -1079,19 +1083,19 @@
 		{
 			"label": "Sencilla",
 			"props": {
-				"type": "simple"
+				"variant": "simple"
 			}
 		},
 		{
 			"label": "Tarjeta 01",
 			"props": {
-				"type": "card-01"
+				"variant": "card-link"
 			}
 		},
 		{
 			"label": "Tarjeta 02",
 			"props": {
-				"type": "card-02"
+				"variant": "card-details"
 			}
 		},
 		{
@@ -1131,25 +1135,25 @@
 		{
 			"label": "Sencilla a la izquierda",
 			"props": {
-				"type": "simple-left"
+				"variant": "simple-left"
 			}
 		},
 		{
 			"label": "Sencilla centrada",
 			"props": {
-				"type": "simple-center"
+				"variant": "simple-center"
 			}
 		},
 		{
 			"label": "Imagen arriba",
 			"props": {
-				"type": "image-top"
+				"variant": "image-top"
 			}
 		},
 		{
 			"label": "Imagen a la izquierda",
 			"props": {
-				"type": "image-left"
+				"variant": "image-left"
 			}
 		},
 		{
@@ -1163,13 +1167,13 @@
 		{
 			"label": "Flotante",
 			"props": {
-				"type": "floating"
+				"variant": "floating"
 			}
 		},
 		{
 			"label": "A todo el ancho",
 			"props": {
-				"type": "full-width"
+				"variant": "full"
 			}
 		},
 		{
@@ -1296,7 +1300,7 @@
 		{
 			"label": "Con icono",
 			"props": {
-				"icon": "Mail01"
+				"iconLeading": "Mail01"
 			}
 		},
 		{
@@ -1438,13 +1442,13 @@
 		{
 			"label": "Resumen",
 			"props": {
-				"display": "summary"
+				"variant": "summary"
 			}
 		},
 		{
 			"label": "Etiquetas",
 			"props": {
-				"display": "tags"
+				"variant": "tags"
 			}
 		}
 	],
@@ -1486,20 +1490,20 @@
 		{
 			"label": "Tarjetas",
 			"props": {
-				"appearance": "card"
+				"variant": "card"
 			}
 		},
 		{
 			"label": "Tarjetas con casilla",
 			"props": {
-				"appearance": "card",
+				"variant": "card",
 				"indicator": "checkbox"
 			}
 		},
 		{
 			"label": "Con icono",
 			"props": {
-				"appearance": "icon-simple",
+				"variant": "icon-simple",
 				"options": [
 					{
 						"value": "mensual",
@@ -1540,13 +1544,13 @@
 		{
 			"label": "Con valor abajo",
 			"props": {
-				"label": "bottom"
+				"valuePosition": "bottom"
 			}
 		},
 		{
 			"label": "Con valor flotante",
 			"props": {
-				"label": "top-floating"
+				"valuePosition": "top-floating"
 			}
 		},
 		{
@@ -1605,7 +1609,7 @@
 		{
 			"label": "Progreso de relleno",
 			"props": {
-				"progressStyle": "fill"
+				"progressVariant": "fill"
 			}
 		}
 	],
@@ -1830,19 +1834,19 @@
 		{
 			"label": "Botones con flecha",
 			"props": {
-				"arrowStyle": "button-chevron"
+				"arrowVariant": "button-chevron"
 			}
 		},
 		{
 			"label": "Botones con flecha larga",
 			"props": {
-				"arrowStyle": "button-arrow"
+				"arrowVariant": "button-arrow"
 			}
 		},
 		{
 			"label": "Solo flechas",
 			"props": {
-				"arrowStyle": "arrow"
+				"arrowVariant": "arrow"
 			}
 		},
 		{
@@ -1868,7 +1872,7 @@
 		{
 			"label": "Botones",
 			"props": {
-				"type": "button-gray"
+				"variant": "button-gray"
 			}
 		}
 	],
@@ -1882,13 +1886,13 @@
 		{
 			"label": "Con línea",
 			"props": {
-				"type": "text-line"
+				"variant": "text-line"
 			}
 		},
 		{
 			"label": "Con botón",
 			"props": {
-				"type": "button"
+				"variant": "button"
 			}
 		}
 	],
@@ -1896,25 +1900,25 @@
 		{
 			"label": "De página",
 			"props": {
-				"type": "page-default"
+				"variant": "page-default"
 			}
 		},
 		{
 			"label": "Mínima",
 			"props": {
-				"type": "page-minimal"
+				"variant": "page-minimal"
 			}
 		},
 		{
 			"label": "Tarjeta",
 			"props": {
-				"type": "card-default"
+				"variant": "card-default"
 			}
 		},
 		{
 			"label": "Tarjeta avanzada",
 			"props": {
-				"type": "card-advanced",
+				"variant": "card-advanced",
 				"pageSizes": [10, 20, 50],
 				"defaultPageSize": 10
 			}
@@ -1922,13 +1926,13 @@
 		{
 			"label": "Grupo de botones",
 			"props": {
-				"type": "card-button-group"
+				"variant": "card-button-group"
 			}
 		},
 		{
 			"label": "Redonda",
 			"props": {
-				"type": "page-default",
+				"variant": "page-default",
 				"shape": "circle"
 			}
 		}
@@ -1995,31 +1999,31 @@
 		{
 			"label": "Sencilla",
 			"props": {
-				"type": "simple"
+				"variant": "simple"
 			}
 		},
 		{
 			"label": "Dos filas",
 			"props": {
-				"type": "dual-tier"
+				"variant": "dual-tier"
 			}
 		},
 		{
 			"label": "Pestañas",
 			"props": {
-				"type": "tabs"
+				"variant": "tabs"
 			}
 		},
 		{
 			"label": "Centrada",
 			"props": {
-				"type": "centered"
+				"variant": "centered"
 			}
 		},
 		{
 			"label": "Subrayada",
 			"props": {
-				"type": "underline"
+				"variant": "underline"
 			}
 		},
 		{
@@ -2072,7 +2076,7 @@
 			"label": "Sin resultados",
 			"props": {
 				"groups": [],
-				"emptyText": "Nada coincide con tu búsqueda."
+				"labels": { "noResultsHint": "Nada coincide con tu búsqueda." }
 			}
 		}
 	],
@@ -2080,13 +2084,13 @@
 		{
 			"label": "Sencillo",
 			"props": {
-				"type": "default"
+				"variant": "default"
 			}
 		},
 		{
 			"label": "Avanzado",
 			"props": {
-				"type": "advanced"
+				"variant": "advanced"
 			}
 		},
 		{
@@ -2173,28 +2177,28 @@
 			"label": "Con gráfica",
 			"props": {
 				"chart": [820, 910, 880, 1100, 960, 1284],
-				"chartStyle": "sparkline"
+				"chartVariant": "sparkline"
 			}
 		},
 		{
 			"label": "Con área",
 			"props": {
 				"chart": [820, 910, 880, 1100, 960, 1284],
-				"chartStyle": "area"
+				"chartVariant": "area"
 			}
 		},
 		{
 			"label": "Con icono",
 			"props": {
 				"icon": "CurrencyEuro",
-				"iconStyle": "featured"
+				"iconVariant": "featured"
 			}
 		},
 		{
 			"label": "Con icono moderno",
 			"props": {
 				"icon": "CurrencyEuro",
-				"iconStyle": "modern"
+				"iconVariant": "modern"
 			}
 		}
 	],
@@ -2682,19 +2686,19 @@
 		{
 			"label": "Con línea",
 			"props": {
-				"type": "line"
+				"variant": "line"
 			}
 		},
 		{
 			"label": "Discontinuo",
 			"props": {
-				"type": "dash"
+				"variant": "dash"
 			}
 		},
 		{
 			"label": "Mínimo",
 			"props": {
-				"type": "minimal"
+				"variant": "minimal"
 			}
 		}
 	],
@@ -2940,7 +2944,7 @@
 		{
 			"label": "Empezando",
 			"props": {
-				"variant": "starting",
+				"type": "starting",
 				"seconds": 300,
 				"countdownLabel": "Para empezar"
 			}
@@ -2948,7 +2952,7 @@
 		{
 			"label": "Vuelvo enseguida",
 			"props": {
-				"variant": "brb",
+				"type": "brb",
 				"seconds": 480,
 				"countdownLabel": "Vuelvo en"
 			}
@@ -2956,13 +2960,13 @@
 		{
 			"label": "Terminando",
 			"props": {
-				"variant": "ending"
+				"type": "ending"
 			}
 		},
 		{
 			"label": "Desconectado",
 			"props": {
-				"variant": "offline"
+				"type": "offline"
 			}
 		}
 	],

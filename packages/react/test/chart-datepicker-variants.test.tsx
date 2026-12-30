@@ -19,7 +19,7 @@ describe("LineChart y BarChart: leyenda y títulos de los ejes", () => {
 		"%s: legend top y true son lo mismo, right la pone en columna a la derecha y false la quita",
 		(_, Chart) => {
 			const html = (legend: boolean | "top" | "right") =>
-				renderToStaticMarkup(<Chart labels={labels} series={series} legend={legend} />);
+				renderToStaticMarkup(<Chart categories={labels} series={series} legend={legend} />);
 			expect(html("top")).toBe(html(true));
 			const right = html("right");
 			expect(right).toContain("flex-row");
@@ -38,7 +38,11 @@ describe("LineChart y BarChart: leyenda y títulos de los ejes", () => {
 		"%s: axisLabels pinta el título del eje vertical girado y el del horizontal bajo las etiquetas",
 		(_, Chart) => {
 			const { container } = render(
-				<Chart labels={labels} series={series} axisLabels={{ x: "Mes", y: "Usuarios activos" }} />,
+				<Chart
+					categories={labels}
+					series={series}
+					axisLabels={{ x: "Mes", y: "Usuarios activos" }}
+				/>,
 			);
 			const texts = [...container.querySelectorAll("text")];
 			const y = texts.find((t) => t.textContent === "Usuarios activos");
@@ -51,7 +55,7 @@ describe("LineChart y BarChart: leyenda y títulos de los ejes", () => {
 	);
 
 	it("sin axisLabels no hay títulos y los ejes no se mueven", () => {
-		const { container } = render(<LineChart labels={labels} series={series} />);
+		const { container } = render(<LineChart categories={labels} series={series} />);
 		expect(texts(container)).not.toContain("Mes");
 		expect(
 			[...container.querySelectorAll("text")].find((t) => t.textContent === "Ene")?.getAttribute("y"),
@@ -61,7 +65,7 @@ describe("LineChart y BarChart: leyenda y títulos de los ejes", () => {
 	it("es accesible con leyenda a la derecha y títulos", async () => {
 		await expectAccessibleInThemes(
 			<LineChart
-				labels={labels}
+				categories={labels}
 				series={series}
 				legend="right"
 				axisLabels={{ x: "Mes", y: "Usuarios" }}
@@ -69,7 +73,7 @@ describe("LineChart y BarChart: leyenda y títulos de los ejes", () => {
 		);
 		await expectAccessibleInThemes(
 			<BarChart
-				labels={labels}
+				categories={labels}
 				series={series}
 				legend="right"
 				axisLabels={{ x: "Mes", y: "Usuarios" }}

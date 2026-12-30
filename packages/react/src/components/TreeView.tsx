@@ -68,12 +68,12 @@ export interface TreeViewProps {
 	 */
 	size?: "sm" | "md";
 	/**
-	 * `advanced`: cada fila lleva casilla (marcar una carpeta marca todo lo de dentro; con parte marcada, la casilla
-	 * queda a medias), el icono de la carpeta o el archivo y conectores entre niveles. La flecha
-	 * abre y cierra; la fila marca y desmarca.
+	 * What the rows do. In `advanced`, the arrow opens and closes a folder, and a press on the row checks it.
+	 * - `default`: for browsing: a press chooses the row, and opens or closes the folder.
+	 * - `advanced`: for choosing several: each row has a checkbox, and the one of a folder checks all that is inside.
 	 * @default "default"
 	 */
-	type?: "default" | "advanced";
+	variant?: "default" | "advanced";
 	/** Hojas marcadas (controlado), en `advanced`. Las carpetas se marcan solas según sus hojas. */
 	checked?: string[];
 	/** Hojas marcadas al principio (no controlado). */
@@ -197,7 +197,7 @@ const nameOf = (item: TreeItem) => item.textValue ?? (typeof item.label === "str
  * Clic, Enter o espacio eligen el elemento y abren o cierran la carpeta; las flechas mueven el foco sin elegir (→ ← abren y cierran).
  */
 export function TreeView(props: TreeViewProps) {
-	return props.type === "advanced" ? <AdvancedTreeView {...props} /> : <ClassicTreeView {...props} />;
+	return props.variant === "advanced" ? <AdvancedTreeView {...props} /> : <ClassicTreeView {...props} />;
 }
 
 // La fila `sm` es la de siempre, letra a letra; `md` solo cambia el alto y la letra

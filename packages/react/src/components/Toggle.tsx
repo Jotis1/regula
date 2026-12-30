@@ -31,7 +31,9 @@ export interface ToggleProps {
 	 */
 	size?: ChoiceSize;
 	/**
-	 * `slim`: pista de 32×16 (`sm`) o 40×20 (`md`) sin relleno, con el tirador a su misma altura y con borde.
+	 * How thick the track is.
+	 * - `default`: a track with the handle inside.
+	 * - `slim`: a thinner track, with a border and a handle as high as it.
 	 * @default "default"
 	 */
 	variant?: "default" | "slim";

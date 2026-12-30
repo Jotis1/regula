@@ -7,8 +7,8 @@ import {
 	Button,
 	ButtonGroup,
 	MetricCard,
-	type MetricCardChartStyle,
-	type MetricCardIconStyle,
+	type MetricCardChartVariant,
+	type MetricCardIconVariant,
 	PageHeader,
 	SectionHeader,
 	Tabs,
@@ -34,27 +34,27 @@ describe("MetricCard: icono y gráfica", () => {
 		expect(row.lastElementChild).toBe(svg);
 	});
 
-	it("la línea de chartStyle line va a todo el ancho y header pone el título en una banda", () => {
+	it("la línea de chartVariant line va a todo el ancho y header pone el título en una banda", () => {
 		const { container } = render(
 			<>
-				<MetricCard label="Línea" value="1" change="1%" chart={DATA} chartStyle="line" />
-				<MetricCard label="Banda" value="2" change="2%" chart={DATA} chartStyle="header" />
+				<MetricCard label="Línea" value="1" change="1%" chart={DATA} chartVariant="line" />
+				<MetricCard label="Banda" value="2" change="2%" chart={DATA} chartVariant="header" />
 			</>,
 		);
 		expect(container.querySelectorAll("svg[viewBox='0 0 320 64']")).toHaveLength(2);
 		expect((container.children[1] as HTMLElement).className).toContain("bg-secondary");
 	});
 
-	it.each<MetricCardIconStyle>(["featured", "featured-inline", "modern", "modern-inline"])(
-		"iconStyle %s pinta el icono destacado y es accesible",
-		async (iconStyle) => {
+	it.each<MetricCardIconVariant>(["featured", "featured-inline", "modern", "modern-inline"])(
+		"iconVariant %s pinta el icono destacado y es accesible",
+		async (iconVariant) => {
 			const { container } = render(
 				<MetricCard
 					label="Visitas"
 					value="2.000"
 					change="100%"
 					icon={TrendUp01}
-					iconStyle={iconStyle}
+					iconVariant={iconVariant}
 					menu
 				/>,
 			);
@@ -65,16 +65,16 @@ describe("MetricCard: icono y gráfica", () => {
 					value="2.000"
 					change="100%"
 					icon={TrendUp01}
-					iconStyle={iconStyle}
+					iconVariant={iconVariant}
 					menu
 				/>,
 			);
 		},
 	);
 
-	it.each<MetricCardChartStyle>(["sparkline", "area", "line", "header"])(
-		"chartStyle %s es accesible",
-		async (chartStyle) => {
+	it.each<MetricCardChartVariant>(["sparkline", "area", "line", "header"])(
+		"chartVariant %s es accesible",
+		async (chartVariant) => {
 			await expectAccessibleInThemes(
 				<MetricCard
 					label="Visitas"
@@ -83,7 +83,7 @@ describe("MetricCard: icono y gráfica", () => {
 					period="vs. el mes pasado"
 					icon={Eye}
 					chart={DATA}
-					chartStyle={chartStyle}
+					chartVariant={chartVariant}
 					menu
 					footer={<a href="/informe">Ver informe</a>}
 				/>,
@@ -157,7 +157,7 @@ describe("SectionHeader: pestañas, búsqueda y grupo de botones", () => {
 				title="Equipo"
 				tabs={
 					<Tabs
-						type="button-border"
+						variant="button-border"
 						aria-label="Secciones"
 						items={[
 							{ id: "a", label: "Mis datos" },
@@ -212,7 +212,7 @@ describe("SectionHeader: pestañas, búsqueda y grupo de botones", () => {
 				menu={<Button hierarchy="tertiary" size="sm" iconOnly={DotsVertical} label="Más opciones" />}
 				tabs={
 					<Tabs
-						type="button-border"
+						variant="button-border"
 						aria-label="Secciones"
 						items={[{ id: "a", label: "Mis datos" }]}
 					/>

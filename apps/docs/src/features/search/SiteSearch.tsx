@@ -135,12 +135,13 @@ export function SiteSearch() {
 					groups={groups}
 					shortcut={mac ? "⌘K" : "Ctrl K"}
 					placeholder="Busca páginas, componentes, tokens o iconos"
-					emptyText={
-						entries.length
+					labels={{
+						dialog: "Buscar en Regula",
+						search: "Buscar en Regula",
+						noResultsHint: entries.length
 							? "Nada por aquí. Prueba con lo que hace (borrar, fecha) en vez de cómo se llama."
-							: "Cargando el índice…"
-					}
-					labels={{ dialog: "Buscar en Regula", search: "Buscar en Regula" }}
+							: "Cargando el índice…",
+					}}
 				/>
 			) : null}
 		</>

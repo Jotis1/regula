@@ -26,7 +26,7 @@ export interface NavMenuItemProps {
 	 * `plain` el icono suelto - `boxed` dentro de una caja de 40 con borde (los menús de cuatro columnas del Figma).
 	 * @default "plain"
 	 */
-	iconStyle?: "plain" | "boxed";
+	iconVariant?: "plain" | "boxed";
 	/** Tras el título, como «¡Contratamos!» o «Nuevo». */
 	badge?: ReactNode;
 	className?: string;
@@ -42,7 +42,7 @@ export function NavMenuItem({
 	title,
 	description,
 	icon,
-	iconStyle = "plain",
+	iconVariant = "plain",
 	badge,
 	className,
 }: NavMenuItemProps) {
@@ -61,7 +61,7 @@ export function NavMenuItem({
 			)}
 		>
 			{icon ? (
-				iconStyle === "boxed" ? (
+				iconVariant === "boxed" ? (
 					<span
 						className={cx(
 							"flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-fg-secondary shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)]",

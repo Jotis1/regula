@@ -44,7 +44,7 @@ export function ChartsTest() {
 				<BarChart
 					orientation="horizontal"
 					aria-label="Reservas por zona"
-					labels={PLACES}
+					categories={PLACES}
 					series={BOOKINGS.slice(0, 1)}
 				/>
 			</Case>
@@ -52,7 +52,7 @@ export function ChartsTest() {
 				<BarChart
 					orientation="horizontal"
 					aria-label="Reservas por zona y estado"
-					labels={PLACES}
+					categories={PLACES}
 					series={BOOKINGS}
 					axisLabels={{ x: "Reservas", y: "Zona" }}
 				/>
@@ -62,7 +62,7 @@ export function ChartsTest() {
 					orientation="horizontal"
 					stacked={false}
 					aria-label="Confirmadas y canceladas por zona"
-					labels={PLACES}
+					categories={PLACES}
 					series={BOOKINGS}
 				/>
 			</Case>
@@ -70,7 +70,7 @@ export function ChartsTest() {
 				<BarChart
 					orientation="horizontal"
 					aria-label="Diferencia con el año pasado"
-					labels={["Terraza", "Sala interior", "Barra"]}
+					categories={["Terraza", "Sala interior", "Barra"]}
 					series={[{ name: "Diferencia", data: [120, -40, 65] }]}
 					marker={{ index: 2 }}
 				/>
@@ -78,7 +78,7 @@ export function ChartsTest() {
 			<Case name="gap" title="Líneas: a marzo y a mayo les faltan datos">
 				<LineChart
 					aria-label="Reservas por mes"
-					labels={MONTHS}
+					categories={MONTHS}
 					series={[
 						{ name: "Este año", data: [40, 52, null, 61, null, 70] },
 						{ name: "El pasado", data: [30, 35, 38] },
@@ -88,7 +88,7 @@ export function ChartsTest() {
 			<Case name="gap-bars" title="Barras: a marzo le faltan datos">
 				<BarChart
 					aria-label="Reservas por mes, en barras"
-					labels={MONTHS}
+					categories={MONTHS}
 					series={[{ name: "Reservas", data: [40, 52, null, 61, 0, 70] }]}
 				/>
 			</Case>
@@ -97,7 +97,7 @@ export function ChartsTest() {
 					stacked={false}
 					defaultSelected={[2]}
 					aria-label="Ingresos y gastos"
-					labels={MONTHS}
+					categories={MONTHS}
 					series={MONEY}
 					format={EUR}
 				/>
@@ -105,7 +105,13 @@ export function ChartsTest() {
 			<Case name="names" title="Barras verticales con nombres largos">
 				<BarChart
 					aria-label="Gasto por categoría"
-					labels={["Restaurante", "Supermercado", "Transporte", "Suscripciones", "Ocio nocturno"]}
+					categories={[
+						"Restaurante",
+						"Supermercado",
+						"Transporte",
+						"Suscripciones",
+						"Ocio nocturno",
+					]}
 					series={[{ name: "Gasto", data: [320, 410, 90, 45, 130] }]}
 					format={EUR}
 				/>
@@ -113,7 +119,7 @@ export function ChartsTest() {
 			<Case name="year" title="365 barras: la última etiqueta cabe">
 				<BarChart
 					aria-label="Reservas por día"
-					labels={DAYS}
+					categories={DAYS}
 					series={[{ name: "Reservas", data: DAYS.map((_, i) => 20 + ((i * 7) % 30)) }]}
 				/>
 			</Case>
@@ -121,7 +127,7 @@ export function ChartsTest() {
 				<LineChart
 					legend="right"
 					aria-label="Dos zonas por mes"
-					labels={MONTHS}
+					categories={MONTHS}
 					series={[
 						{ name: LONG, data: [40, 52, 30, 61, 50, 70] },
 						{ name: "Sala", data: [20, 32, 60, 41, 20, 30] },
@@ -193,9 +199,9 @@ export function ChartsTest() {
 			</Case>
 			<Case name="empty" title="Sin datos">
 				<div className="grid gap-6">
-					<LineChart labels={MONTHS} series={[]} aria-label="Líneas sin datos" />
+					<LineChart categories={MONTHS} series={[]} aria-label="Líneas sin datos" />
 					<BarChart
-						labels={[]}
+						categories={[]}
 						series={[]}
 						orientation="horizontal"
 						aria-label="Barras sin datos"

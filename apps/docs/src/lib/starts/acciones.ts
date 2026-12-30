@@ -173,7 +173,7 @@ export const acciones: Record<string, Start> = {
 	},
 	SocialButton: {
 		shortcuts: [
-			{ label: "Google", props: { provider: "google", theme: "color", logo: "Google" } },
+			{ label: "Google", props: { provider: "google", variant: "color", logo: "Google" } },
 			{ label: "Facebook", props: { provider: "facebook", logo: "Facebook (gris)" } },
 			{ label: "X", props: { provider: "x", logo: "X (gris)" } },
 		],

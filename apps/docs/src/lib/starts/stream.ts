@@ -152,7 +152,7 @@ export const stream: Record<string, Start> = {
 		shortcuts: [
 			{
 				label: "Predicción terminada",
-				props: { variant: "prediction", state: "ended", winnerId: "no" },
+				props: { type: "prediction", state: "ended", winnerId: "no" },
 			},
 		],
 	},
@@ -188,8 +188,7 @@ export const stream: Record<string, Start> = {
 		],
 	},
 	CamFrame: {
-		props: { width: 360, live: true, name: "Tu canal", role: "ella/él", liveLabel: "En directo" },
-		rules: [{ when: { live: false }, disable: ["liveLabel"], reason: "Solo sale con live." }],
+		props: { width: 360, live: true, name: "Tu canal", role: "ella/él" },
 	},
 	NowPlaying: {
 		props: {
@@ -207,7 +206,7 @@ export const stream: Record<string, Start> = {
 	StreamScene: {
 		wide: 1920,
 		props: {
-			variant: "brb",
+			type: "brb",
 			seconds: 480,
 			countdownLabel: "Vuelvo en",
 			channel: "Tu canal",
@@ -225,7 +224,7 @@ export const stream: Record<string, Start> = {
 		},
 		rules: [
 			{
-				when: { variant: ["ending", "offline"] },
+				when: { type: ["ending", "offline"] },
 				disable: ["seconds", "paused", "countdownLabel"],
 				reason: "Solo hay cuenta atrás al empezar y en la pausa.",
 			},
@@ -236,17 +235,17 @@ export const stream: Record<string, Start> = {
 			},
 		],
 		groups: [
-			{ name: "Lo esencial", props: ["variant", "title", "subtitle", "aside", "width"] },
+			{ name: "Lo esencial", props: ["type", "title", "subtitle", "aside", "width"] },
 			{ name: "Cuenta atrás", props: ["seconds", "countdownLabel", "paused"] },
 			{ name: "Línea de abajo", props: ["channel", "next", "handle", "facts"] },
 		],
 		shortcuts: [
 			{
 				label: "Empezando",
-				props: { variant: "starting", seconds: 300, countdownLabel: "Para empezar" },
+				props: { type: "starting", seconds: 300, countdownLabel: "Para empezar" },
 			},
 			{ label: "Pausa con el chat al lado", props: { aside: "El chat", facts: "Tres datos" } },
-			{ label: "Canal desconectado", props: { variant: "offline", facts: "Un dato" } },
+			{ label: "Canal desconectado", props: { type: "offline", facts: "Un dato" } },
 		],
 	},
 	ChannelPanel: {
@@ -276,6 +275,6 @@ export const stream: Record<string, Start> = {
 			schedule: "Tres días",
 		},
 		// Without `scale` it fits its container, which here is already as wide as the banner
-		tweaks: { scale: { kind: "hidden" }, scheduleLabel: { kind: "hidden" } },
+		tweaks: { scale: { kind: "hidden" } },
 	},
 };

@@ -139,3 +139,13 @@ test("copiar falla: un aviso de error dice qué ha pasado y cómo seguir, y no s
 	await alert.getByRole("button").click();
 	await expect(alert).toHaveCount(0);
 });
+
+test("around an Input with a label, the bubble goes over the box of the field", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await page.goto("/components/input/");
+	await hydrated(page);
+	const block = page.locator("[data-import]");
+	await copyFrom(block.getByRole("button", { name: "Copiar" }));
+	await expect(tooltip(page)).toHaveText("Copiado");
+	await expectAbove(page, block.locator("[data-field-box]"));
+});

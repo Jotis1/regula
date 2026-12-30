@@ -4,21 +4,23 @@ import { Screen, type ScreenContent } from "../internal/mockup-screen.js";
 export type ScreenMockupSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
 export interface ScreenMockupProps extends ScreenContent {
+	// Figma `Screen mockup 3:2`, `1293:158480`, and `Modern screen mockup`, `8268:120483`
 	/**
-	 * `3-2`: pantalla 3:2 con filo oscuro (Figma `Screen mockup 3:2`, `1293:158480`) - `modern`: marco claro de tres
-	 * capas con esquinas grandes (Figma `Modern screen mockup`, `8268:120483`).
-	 * @default "3-2"
+	 * The frame around the screen.
+	 * - `thin-frame`: a thin dark edge, always 3:2. Its width goes in `size`.
+	 * - `modern`: a thick light frame with large rounded corners. Also as a phone, with `breakpoint`.
+	 * @default "thin-frame"
 	 */
-	variant?: "3-2" | "modern";
+	variant?: "thin-frame" | "modern";
 	/**
-	 * Ancho máximo de `3-2`: `xs` 342 - `sm` 480 - `md` 640 - `lg` 768 - `xl` 1024 - `2xl` 1216. Se encoge con el
+	 * Ancho máximo de `thin-frame`: `xs` 342 - `sm` 480 - `md` 640 - `lg` 768 - `xl` 1024 - `2xl` 1216. Se encoge con el
 	 * contenedor.
 	 * @default "md"
 	 */
 	size?: ScreenMockupSize;
 	/** `modern` en escritorio (3:2) o en móvil (alto). @default "desktop" */
 	breakpoint?: "desktop" | "mobile";
-	/** Sombra bajo la pantalla `3-2`. @default true */
+	/** Sombra bajo la pantalla `thin-frame`. @default true */
 	shadow?: boolean;
 }
 
@@ -36,7 +38,7 @@ const WIDTH: Record<ScreenMockupSize, string> = {
  * escritorio o móvil. Se escala al ancho del contenedor.
  */
 export function ScreenMockup({
-	variant = "3-2",
+	variant = "thin-frame",
 	size = "md",
 	breakpoint = "desktop",
 	shadow = true,

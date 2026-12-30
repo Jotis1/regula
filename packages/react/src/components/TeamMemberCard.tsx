@@ -6,7 +6,7 @@ import { Link } from "../internal/link.js";
 import { PHOTO_FILL } from "../internal/photo.js";
 import { Avatar } from "./Avatar.js";
 
-export type TeamMemberCardType =
+export type TeamMemberCardVariant =
 	| "simple-left"
 	| "simple-left-top"
 	| "simple-center"
@@ -37,8 +37,18 @@ export interface TeamMemberCardProps {
 	href?: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
-	/** Los siete tipos del Figma. @default "simple-left" */
-	type?: TeamMemberCardType;
+	/**
+	 * Whether it has an avatar or a photo, and where the text goes.
+	 * - `simple-left`: a round avatar with the text on its right.
+	 * - `simple-left-top`: a round avatar with the text below, aligned to the left.
+	 * - `simple-center`: a round avatar with the text below, centred.
+	 * - `image-top`: a square photo with the text below.
+	 * - `image-left`: a square photo with the text on its right, or below in a narrow place.
+	 * - `image-glass-floating`: a tall photo with the text over it, in a glass panel apart from the edges.
+	 * - `image-glass-full-width`: the same photo, with the glass panel from side to side at the bottom.
+	 * @default "simple-left"
+	 */
+	variant?: TeamMemberCardVariant;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -57,12 +67,12 @@ export function TeamMemberCard({
 	socials,
 	href,
 	target,
-	type = "simple-left",
+	variant = "simple-left",
 	className,
 }: TeamMemberCardProps) {
 	const Heading = `h${headingLevel}` as "h3";
-	const glass = type === "image-glass-floating" || type === "image-glass-full-width";
-	const center = type === "simple-center";
+	const glass = variant === "image-glass-floating" || variant === "image-glass-full-width";
+	const center = variant === "simple-center";
 	const nameNode = (
 		<Heading
 			className={cx(
@@ -105,13 +115,13 @@ export function TeamMemberCard({
 		</div>
 	);
 
-	if (type.startsWith("simple")) {
+	if (variant.startsWith("simple")) {
 		const av = <Avatar size="xl" src={avatar} initials={initialsOf(name)} alt="" />;
 		return (
 			<article
 				className={cx(
 					"flex font-body wrap-break-word",
-					type === "simple-left" ? "flex-row gap-5" : "flex-col gap-5",
+					variant === "simple-left" ? "flex-row gap-5" : "flex-col gap-5",
 					center && "items-center",
 					className,
 				)}
@@ -135,7 +145,7 @@ export function TeamMemberCard({
 				<div
 					className={cx(
 						"relative flex flex-col gap-3 bg-overlay/60 p-5 backdrop-blur-md",
-						type === "image-glass-floating"
+						variant === "image-glass-floating"
 							? "m-4 rounded-2xl shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--fg-white)_30%,transparent)]"
 							: "shadow-[inset_0_1px_0_color-mix(in_srgb,var(--fg-white)_30%,transparent)]",
 					)}
@@ -153,12 +163,12 @@ export function TeamMemberCard({
 	return (
 		<article className={cx("@container font-body wrap-break-word", className)}>
 			{/* Inside the container: an element cannot ask for its own width */}
-			<div className={cx("flex flex-col gap-5", type === "image-left" && "@lg:flex-row @lg:gap-6")}>
+			<div className={cx("flex flex-col gap-5", variant === "image-left" && "@lg:flex-row @lg:gap-6")}>
 				<div
 					className={cx(
 						"relative aspect-square w-full shrink-0 overflow-hidden bg-tertiary",
 						PHOTO_FILL,
-						type === "image-left" && "@lg:w-[46%]",
+						variant === "image-left" && "@lg:w-[46%]",
 					)}
 				>
 					{image}

@@ -50,8 +50,11 @@ export interface SelectProps extends FieldProps {
 	 * queda marcada y Enter la elige. Sin `placeholder`, el campo dice «Buscar» y no parte con ninguna elegida.
 	 */
 	searchable?: boolean;
-	/** Texto de la lista cuando la búsqueda no encuentra nada. Por defecto, «Sin resultados». */
-	emptyLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Text of the list when the search finds nothing. @default "Sin resultados" */
+		noResults?: string;
+	};
 }
 
 /** Desplegable de lista corta con el aspecto de `Input`: opciones con apoyo, icono, avatar o punto, y check en la elegida. */
@@ -74,7 +77,7 @@ export function Select(props: SelectProps) {
 	const id = givenId ?? autoId;
 	const shown = useFieldError(error, props.value);
 
-	const { searchable, emptyLabel, value, defaultValue, onChange, name, form, autoComplete, defaultOpen } =
+	const { searchable, labels, value, defaultValue, onChange, name, form, autoComplete, defaultOpen } =
 		props;
 	const message = typeof shown.error === "string" && shown.error ? shown.error : hint;
 	const shared = {
@@ -116,7 +119,7 @@ export function Select(props: SelectProps) {
 				<OptionCombobox
 					{...shared}
 					ref={props.ref as Ref<HTMLInputElement>}
-					emptyLabel={emptyLabel}
+					emptyLabel={labels?.noResults}
 				/>
 			) : (
 				<OptionSelect {...shared} ref={props.ref as Ref<HTMLButtonElement>} variant="field" />

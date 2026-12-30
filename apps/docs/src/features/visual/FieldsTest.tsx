@@ -61,7 +61,7 @@ function Signup() {
 			/>
 			<Select label="Sala" name="sala" options={["Uno", "Dos"]} defaultValue="Dos" />
 			<Select searchable label="Zona" name="zona" options={["Norte", "Sur"]} defaultValue="Sur" />
-			<MultiSelect display="tags" label="Áreas" name="area" options={[LONG]} defaultValue={[LONG]} />
+			<MultiSelect variant="tags" label="Áreas" name="area" options={[LONG]} defaultValue={[LONG]} />
 			<Input
 				label="Extensión"
 				leadingSelect={{ label: "Departamento", name: "dep", options: [LONG, "IT"] }}
@@ -69,7 +69,7 @@ function Signup() {
 			<RadioGroup label="Pago" options={[{ value: "t", label: "Tarjeta" }]} defaultValue="t" />
 			<TagInput label="Avisos" name="aviso" required defaultValue={[LONG]} />
 			<Autocomplete label="Correo" type="email" />
-			<NumberInput label="Precio" formatOptions={{ style: "currency", currency: "EUR" }} />
+			<NumberInput label="Precio" format={{ style: "currency", currency: "EUR" }} />
 			<Button type="submit">Apuntarse</Button>
 			<Button type="reset" hierarchy="secondary">
 				Vaciar
@@ -112,7 +112,7 @@ export function FieldsTest() {
 						{ value: "t", label: "Tarde" },
 					]}
 				/>
-				<Slider aria-label="Volumen" name="volumen" formatValue={(v) => `${v} %`} />
+				<Slider aria-label="Volumen" name="volumen" format={(v) => `${v} %`} />
 				<Button type="submit">Enviar</Button>
 				<output>Enviado {sent}</output>
 			</form>

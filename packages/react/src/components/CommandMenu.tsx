@@ -51,6 +51,8 @@ export interface CommandMenuLabels {
 	search: string;
 	/** Título del estado vacío. @default "Sin resultados" */
 	noResults: string;
+	/** Text under `noResults`. @default "Prueba con otra palabra." */
+	noResultsHint: ReactNode;
 	/** Pie: "↑ ↓ moverse", "↵ abrir", "esc cerrar". */
 	move: string;
 	/** Accessible name of the button that opens the menu. */
@@ -74,11 +76,6 @@ export interface CommandMenuProps {
 	 * @default "Busca o escribe un comando"
 	 */
 	placeholder?: string;
-	/**
-	 * Texto bajo "Sin resultados".
-	 * @default "Prueba con otra palabra."
-	 */
-	emptyText?: ReactNode;
 	/** Se pinta dentro de su contenedor (posición relativa) en vez de sobre toda la página, sin atrapar el foco. */
 	contained?: boolean;
 	/**
@@ -160,7 +157,6 @@ function CommandSearch({
 	onClose,
 	groups,
 	placeholder,
-	emptyText,
 	autoFocus = true,
 	labels,
 	onQueryChange,
@@ -333,7 +329,7 @@ function CommandSearch({
 					<FeaturedIcon icon={SearchLg} variant="modern" color="gray" size="md" />
 					<div className="m-0 text-md font-semibold text-primary">{t.noResults}</div>
 					<div className="mt-1 max-w-[352px] text-sm text-tertiary">
-						{emptyText ?? m.tryAnother}
+						{labels?.noResultsHint ?? m.tryAnother}
 					</div>
 				</div>
 			)}

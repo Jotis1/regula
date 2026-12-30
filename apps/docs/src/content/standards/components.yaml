@@ -235,10 +235,10 @@ rules:
           juego durante horas. Un emote es parte de lo que alguien ha escrito y se va con su mensaje.
       examples:
           good:
-              - caption: La alerta entra al montarse y sale con `state`
+              - caption: La alerta entra al montarse y sale con `motion`
                 lang: tsx
                 code: |-
-                    <StreamAlert type="follow" user="Ada" state={leaving ? "exit" : "enter"} />
+                    <StreamAlert type="follow" user="Ada" motion={leaving ? "exit" : "enter"} />
           bad:
               - caption: Una alerta que late mientras está en pantalla
                 lang: tsx

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { type ChartMarkerType, MarkerBubble, MarkerLine } from "../internal/chart-marker.js";
+import { type ChartMarkerVariant, MarkerBubble, MarkerLine } from "../internal/chart-marker.js";
 import { cx } from "../internal/cx.js";
 
-export type { ChartMarkerAt, ChartMarkerType } from "../internal/chart-marker.js";
+export type { ChartMarkerAt, ChartMarkerVariant } from "../internal/chart-marker.js";
 
 export interface ChartMarkerProps {
 	/** Valor de la burbuja: «1.218». */
@@ -10,11 +10,13 @@ export interface ChartMarkerProps {
 	/** Segunda línea de la burbuja (la fecha); `minimal` no la lleva. */
 	label?: ReactNode;
 	/**
-	 * `line` punto hueco y línea que se desvanece - `dash` punto lleno y línea de puntos - `minimal` línea lisa sin punto
-	 * y burbuja solo con el valor.
+	 * How the line, the dot and the bubble look.
+	 * - `line`: a hollow dot over a line that fades down.
+	 * - `dash`: a filled dot over a dotted line that fades down.
+	 * - `minimal`: a plain line with no dot, and only the value in the bubble.
 	 * @default "line"
 	 */
-	type?: ChartMarkerType;
+	variant?: ChartMarkerVariant;
 	/** Alto de la línea en px. @default 200 */
 	height?: number;
 	/** Color de la línea y del punto. @default "var(--utility-brand-600)" */
@@ -36,7 +38,7 @@ export interface ChartMarkerProps {
 export function ChartMarker({
 	value,
 	label,
-	type = "line",
+	variant = "line",
 	height = 200,
 	color = "var(--utility-brand-600)",
 	tooltip = true,
@@ -48,7 +50,7 @@ export function ChartMarker({
 				<MarkerBubble
 					value={value}
 					label={label}
-					type={type}
+					type={variant}
 					className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2"
 				/>
 			) : null}
@@ -61,9 +63,9 @@ export function ChartMarker({
 			>
 				<MarkerLine
 					x={6}
-					top={type === "minimal" ? 0 : 6}
+					top={variant === "minimal" ? 0 : 6}
 					bottom={height}
-					type={type}
+					type={variant}
 					color={color}
 				/>
 			</svg>

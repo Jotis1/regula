@@ -34,7 +34,7 @@ describe.each(["default", "card"] as const)("RadioGroup as a field (%s)", (appea
 				hint="Puedes cambiarlo"
 				error={error}
 				options={PLANS}
-				appearance={appearance}
+				variant={appearance}
 			/>
 		);
 		const { rerender } = render(group());
@@ -52,7 +52,7 @@ describe.each(["default", "card"] as const)("RadioGroup as a field (%s)", (appea
 	it("required, it stops the form until something is chosen; disabled, it is not sent", async () => {
 		const { rerender } = render(
 			<form aria-label="Alta">
-				<RadioGroup label="Plan" name="plan" required options={PLANS} appearance={appearance} />
+				<RadioGroup label="Plan" name="plan" required options={PLANS} variant={appearance} />
 			</form>,
 		);
 		let valid = true;
@@ -69,7 +69,7 @@ describe.each(["default", "card"] as const)("RadioGroup as a field (%s)", (appea
 		expect(new FormData(form()).get("plan")).toBe("b");
 		rerender(
 			<form aria-label="Alta">
-				<RadioGroup label="Plan" name="plan" disabled options={PLANS} appearance={appearance} />
+				<RadioGroup label="Plan" name="plan" disabled options={PLANS} variant={appearance} />
 			</form>,
 		);
 		await userEvent.click(screen.getByText("Básico"));
@@ -85,7 +85,7 @@ describe.each(["default", "card"] as const)("RadioGroup as a field (%s)", (appea
 				required
 				error="Elige uno"
 				options={PLANS}
-				appearance={appearance}
+				variant={appearance}
 			/>
 		);
 		// The options carry the ones of React Aria until they hydrate
@@ -126,14 +126,14 @@ describe("Slider in a form", () => {
 	it("says each value as it is written, also after moving", async () => {
 		render(
 			<>
-				<Slider aria-label="Brillo" defaultValue={40} formatValue={(v) => `${v} %`} />
+				<Slider aria-label="Brillo" defaultValue={40} format={(v) => `${v} %`} />
 				<Slider
 					aria-label="Talla"
 					defaultValue={1}
 					max={2}
 					valueText={(v) => ["S", "M", "L"][v] ?? ""}
 				/>
-				<Slider aria-label="Zoom" defaultValue={40} formatValue={(v) => <b>{v}</b>} />
+				<Slider aria-label="Zoom" defaultValue={40} format={(v) => <b>{v}</b>} />
 			</>,
 		);
 		const spoken = (name: string) => screen.getByRole("slider", { name }).getAttribute("aria-valuetext");

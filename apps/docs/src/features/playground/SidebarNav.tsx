@@ -8,7 +8,9 @@ function SidebarNavInApp(props: SidebarNavProps) {
 		<div className="flex h-190 overflow-hidden rounded-xl border border-secondary bg-primary">
 			{/* These types are a box with its own border: against the frame, both lines would touch */}
 			<div
-				className={props.type === "slim" || props.type?.startsWith("sections") ? "flex p-2" : "flex"}
+				className={
+					props.variant === "slim" || props.variant?.startsWith("sections") ? "flex p-2" : "flex"
+				}
 			>
 				<SidebarNav {...props} />
 			</div>

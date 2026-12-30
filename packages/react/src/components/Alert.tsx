@@ -22,12 +22,17 @@ export interface AlertProps {
 	actions?: ReactNode;
 	/** Muestra la X para descartarlo. */
 	onClose?: () => void;
-	/** Nombre de la X. @default "Descartar" */
-	closeLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Name of the X. @default "Descartar" */
+		close?: string;
+	};
 	/** Icono propio. Por defecto, uno según el color (`alert-circle` en error, `check-circle` en éxito…). */
 	icon?: IconProp;
 	/**
-	 * `floating`: tarjeta con borde y radio. `full`: a todo el ancho, sin radio y con línea inferior.
+	 * Where it sits on the page.
+	 * - `floating`: a card with a border and rounded corners, among the content.
+	 * - `full`: from side to side, with no rounded corners and only a line below. For the top of a page or a panel.
 	 * @default "floating"
 	 */
 	variant?: "floating" | "full";
@@ -60,7 +65,7 @@ export function alertBody({
 	description,
 	actions,
 	onClose,
-	closeLabel,
+	labels,
 	icon,
 	lead,
 	time,
@@ -96,7 +101,7 @@ export function alertBody({
 			</div>
 			{onClose ? (
 				<CloseButton
-					label={closeLabel ?? es.dismiss}
+					label={labels?.close ?? es.dismiss}
 					onClick={onClose}
 					className="absolute top-2 right-2"
 				/>

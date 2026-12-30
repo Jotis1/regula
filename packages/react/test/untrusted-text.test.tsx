@@ -46,8 +46,8 @@ describe("CodeSnippet: resaltado que no bloquea", () => {
 describe("Gráficas: el color de una serie es solo un color", () => {
 	const labels = ["Ene", "Feb", "Mar"];
 	const charts = (color: string) => [
-		<BarChart key="b" labels={labels} series={[{ name: "A", data: [1, 2, 3], color }]} legend />,
-		<LineChart key="l" labels={labels} series={[{ name: "A", data: [1, 2, 3], color }]} legend />,
+		<BarChart key="b" categories={labels} series={[{ name: "A", data: [1, 2, 3], color }]} legend />,
+		<LineChart key="l" categories={labels} series={[{ name: "A", data: [1, 2, 3], color }]} legend />,
 		<RadarChart key="r" axes={labels} series={[{ name: "A", data: [1, 2, 3], color }]} legend="right" />,
 		<PieChart key="p" data={[{ name: "A", value: 1, color }]} />,
 		<ActivityGauge key="g" data={[{ name: "A", value: 1, max: 2, color }]} legend="right" />,
@@ -89,7 +89,7 @@ describe("Gráficas: datos casi cero", () => {
 	])("%d y %d se pintan como cero", (a, b) => {
 		for (const Chart of [BarChart, LineChart]) {
 			const { container, unmount } = render(
-				<Chart labels={["Ene", "Feb"]} series={[{ name: "A", data: [a, b] }]} />,
+				<Chart categories={["Ene", "Feb"]} series={[{ name: "A", data: [a, b] }]} />,
 			);
 			expect(container.innerHTML).not.toMatch(/NaN|Infinity/);
 			unmount();

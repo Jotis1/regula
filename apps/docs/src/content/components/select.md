@@ -20,8 +20,8 @@ astroNote: "Abrir la lista y elegir necesitan JavaScript: úsalo en una isla con
 
 **Estados.** Los del marco de `Input`; abierto o con foco, borde de 2px `border-brand` (`border-error` con error), sin anillo exterior. Deshabilitado al 50%. Una opción `disabled` se ve al 50% y no se puede elegir.
 
-**Con búsqueda.** Con `searchable` el campo es un cuadro de texto (un combobox de React Aria) con la lupa delante, `placeholder` «Buscar» por defecto y el chevron detrás: al escribir, la lista solo enseña las opciones cuyo texto contiene lo escrito, sin distinguir mayúsculas ni acentos, y la primera queda marcada, así que Enter la elige. Las flechas recorren las que quedan, Escape cierra la lista y, al salir del campo, vuelve el texto de la opción elegida. Sin coincidencias sale `emptyLabel` («Sin resultados»). El texto del campo es el de la opción (`textValue`, o su etiqueta si es texto): el icono, el avatar o el punto solo salen en la lista. No admite `defaultOpen`.
+**Con búsqueda.** Con `searchable` el campo es un cuadro de texto (un combobox de React Aria) con la lupa delante, `placeholder` «Buscar» por defecto y el chevron detrás: al escribir, la lista solo enseña las opciones cuyo texto contiene lo escrito, sin distinguir mayúsculas ni acentos, y la primera queda marcada, así que Enter la elige. Las flechas recorren las que quedan, Escape cierra la lista y, al salir del campo, vuelve el texto de la opción elegida. Sin coincidencias sale `labels.noResults` («Sin resultados»). El texto del campo es el de la opción (`textValue`, o su etiqueta si es texto): el icono, el avatar o el punto solo salen en la lista. No admite `defaultOpen`.
 
-**Varias a la vez.** Es [`MultiSelect`](/components/multi-select/): con `display="tags"` enseña cada elegida como etiqueta dentro del campo.
+**Varias a la vez.** Es [`MultiSelect`](/components/multi-select/): con `variant="tags"` enseña cada elegida como etiqueta dentro del campo.
 
 **Dentro de `Input`.** `leadingSelect` y `trailingSelect` usan esta misma lista, sin marco propio.

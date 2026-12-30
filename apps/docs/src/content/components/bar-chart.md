@@ -15,7 +15,7 @@ interactive: true
 
 **Formato.** `format` acepta las opciones de `Intl.NumberFormat` (`{ style: "currency", currency: "EUR" }`) o una función. Desde una página de servidor de Next.js o en una isla de Astro usa el objeto: una función no llega al navegador. Sin `format`, los números salen con los separadores del idioma del catálogo.
 
-**Marcador.** `marker` {`index`, `type`?, `value`?, `label`?} deja fijo un `ChartMarker` sobre una barra: la línea desde lo alto de la pila y la burbuja con el total. Mientras se recorre la gráfica, se ve la burbuja de lo que se mira.
+**Marcador.** `marker` {`index`, `variant`?, `value`?, `label`?} deja fijo un `ChartMarker` sobre una barra: la línea desde lo alto de la pila y la burbuja con el total. Mientras se recorre la gráfica, se ve la burbuja de lo que se mira.
 
 **Solo el dibujo.** `interactive={false}` quita el recorrido, la selección y el foco: para maquetas, papel o una miniatura.
 

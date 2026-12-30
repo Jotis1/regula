@@ -57,8 +57,8 @@ export function ThemeMenu() {
 		<Dropdown
 			trigger={TRIGGER}
 			aria-label="Tema"
-			selectedValue={choice}
-			onSelectionChange={(value) => setTheme(value as ThemeChoice)}
+			value={choice}
+			onChange={(value) => setTheme(value as ThemeChoice)}
 			items={ITEMS}
 		/>
 	);

@@ -13,5 +13,5 @@
 ## 3. Cierre
 
 - [x] 3.1 Changeset que avisa del cambio de aspecto, tests, tipos, Biome, `check:dev`, `check:ci` y e2e
-- [ ] 3.2 Publicar la 0.29.0
-- [ ] 3.3 Archivar
+- [x] 3.2 Publicar la 0.29.0
+- [x] 3.3 Archivar

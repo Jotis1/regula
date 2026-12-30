@@ -24,7 +24,7 @@ export default function Page() {
 			{/* `format` como objeto: una función no puede pasar del servidor al cliente */}
 			<BarChart
 				aria-label="Gasto por categoría y mes"
-				labels={["Ago", "Sep", "Oct"]}
+				categories={["Ago", "Sep", "Oct"]}
 				series={[
 					{ name: "Hogar", data: [1700, 1700, 1700] },
 					{ name: "Ocio", data: [190, 170, 210] },

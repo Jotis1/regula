@@ -108,7 +108,7 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 	it("el icono mide 20 px junto a un nombre y 24 px cuando va solo (ICN-002)", () => {
 		const size = (type?: "slim") => {
 			const { container, unmount } = render(
-				<SidebarNav type={type} items={[items[0] as SidebarNavItem]} />,
+				<SidebarNav variant={type} items={[items[0] as SidebarNavItem]} />,
 			);
 			const width = container.querySelector("li svg")?.getAttribute("width");
 			unmount();
@@ -119,7 +119,7 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 	});
 
 	it("dos niveles: el elemento elegido enseña su submenú en un segundo panel", async () => {
-		render(<SidebarNav type="dual-tier" items={items} />);
+		render(<SidebarNav variant="dual-tier" items={items} />);
 		const panel = document.querySelector('[role="group"]') as HTMLElement;
 		expect(panel.hidden).toBe(true); // ninguno elegido
 		const parent = screen.getByRole("button", { name: "Panel" });
@@ -141,12 +141,12 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 				children: [{ ...dashboardChildren[0], current: true }, ...dashboardChildren.slice(1)],
 			},
 		] as SidebarNavItem[];
-		render(<SidebarNav type="dual-tier" items={withActive} />);
+		render(<SidebarNav variant="dual-tier" items={withActive} />);
 		expect(screen.getByRole("button", { name: "Panel" }).getAttribute("aria-expanded")).toBe("true");
 	});
 
 	it("estrecho: solo iconos, cada uno con su nombre en un tooltip", async () => {
-		render(<SidebarNav type="slim" brand="jotis.me" mark="j" items={items} />);
+		render(<SidebarNav variant="slim" brand="jotis.me" mark="j" items={items} />);
 		const home = screen.getByRole("link", { name: "Inicio" });
 		expect(home.textContent).toBe("Inicio"); // el nombre es texto para lectores, no se ve
 		expect(home.querySelector(".sr-only")).toBeTruthy();
@@ -163,7 +163,7 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 
 	it("estrecho: el submenú se abre en un segundo panel con su título, con el teclado", async () => {
 		const closedItems = items.map((item) => ({ ...item, defaultOpen: false }));
-		render(<SidebarNav type="slim" items={closedItems} />);
+		render(<SidebarNav variant="slim" items={closedItems} />);
 		const parent = screen.getByRole("button", { name: "Panel" });
 		expect(parent.getAttribute("aria-expanded")).toBe("false");
 		expect(document.querySelector('[role="group"]')?.hasAttribute("hidden")).toBe(true);
@@ -182,7 +182,7 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 		const onLogout = vi.fn();
 		render(
 			<SidebarNav
-				type="slim"
+				variant="slim"
 				items={items}
 				user={{ initials: "OR", name: "Olivia Rhye", supporting: "olivia@jotis.me" }}
 				onLogout={onLogout}
@@ -211,7 +211,7 @@ describe("SidebarNav: secciones", () => {
 	];
 
 	it("cada grupo con subtítulo es una lista con nombre", () => {
-		render(<SidebarNav type="sections-subheadings" brand="jotis.me" search sections={sections} />);
+		render(<SidebarNav variant="sections-subheadings" brand="jotis.me" search sections={sections} />);
 		expect(screen.getByRole("heading", { name: "General" })).toBeTruthy();
 		expect(screen.getByRole("list", { name: "Equipos" })).toBeTruthy();
 		// La lupa sustituye al campo de búsqueda
@@ -221,7 +221,7 @@ describe("SidebarNav: secciones", () => {
 	});
 
 	it("con divisores, una raya entre grupos y los hijos se despliegan", async () => {
-		const { container } = render(<SidebarNav type="sections-dividers" sections={sections} />);
+		const { container } = render(<SidebarNav variant="sections-dividers" sections={sections} />);
 		expect(container.querySelector("nav > div > div")?.className).toContain("[&>*+*]:border-t");
 		await userEvent.click(screen.getByRole("button", { name: "Carpetas" }));
 		expect(screen.getByRole("link", { name: /Recientes/ })).toBeTruthy();
@@ -336,7 +336,7 @@ describe("SidebarNav: diseño adaptable", () => {
 			const { unmount } = render(
 				<SidebarNav
 					responsive
-					type={type}
+					variant={type}
 					brand="jotis.me"
 					items={items}
 					sections={[{ title: "Uno", items }]}
@@ -363,7 +363,7 @@ describe("SidebarNav: diseño adaptable", () => {
 
 	it("what was typed in the search field is there when the menu opens again", async () => {
 		const typed: string[] = [];
-		render(<SidebarNav responsive search onSearch={(text) => typed.push(text)} items={items} />);
+		render(<SidebarNav responsive search onSearchChange={(text) => typed.push(text)} items={items} />);
 		const open = () => userEvent.click(screen.getByRole("button", { name: "Abrir menú" }));
 		await open();
 		await userEvent.type(within(await screen.findByRole("dialog")).getByLabelText("Buscar"), "a");
@@ -401,11 +401,11 @@ describe("SidebarNav: accesibilidad", () => {
 	});
 
 	it("axe en claro y oscuro: dos niveles, estrecho y secciones", async () => {
-		await expectAccessibleInThemes(<SidebarNav type="dual-tier" brand="jotis.me" items={items} />);
-		await expectAccessibleInThemes(<SidebarNav type="slim" mark="j" brand="jotis.me" items={items} />);
+		await expectAccessibleInThemes(<SidebarNav variant="dual-tier" brand="jotis.me" items={items} />);
+		await expectAccessibleInThemes(<SidebarNav variant="slim" mark="j" brand="jotis.me" items={items} />);
 		await expectAccessibleInThemes(
 			<SidebarNav
-				type="sections-subheadings"
+				variant="sections-subheadings"
 				brand="jotis.me"
 				search
 				sections={[{ title: "General", items: [{ label: "Panel", href: "/" }] }]}
@@ -421,7 +421,7 @@ describe("SidebarNav: marca y cuenta según el tipo", () => {
 	};
 
 	it("estrecho: la cuenta es solo el avatar, sin la tarjeta que no cabe en la columna", async () => {
-		render(<SidebarNav type="slim" items={items} account={account} />);
+		render(<SidebarNav variant="slim" items={items} account={account} />);
 		expect(screen.queryByText("olivia@jotis.me")).toBeNull();
 		const trigger = screen.getByRole("button", { name: /Principal/ });
 		expect(trigger.className).toContain("rounded-full");
@@ -432,7 +432,7 @@ describe("SidebarNav: marca y cuenta según el tipo", () => {
 	it("con subtítulos y lupa, la marca (logo y nombre) va junta y la lupa a la derecha", () => {
 		render(
 			<SidebarNav
-				type="sections-subheadings"
+				variant="sections-subheadings"
 				search
 				brand={
 					<>
@@ -482,7 +482,7 @@ describe("SidebarNav: disclosure", () => {
 			const props =
 				type === "simple" ? { items: grouped } : { sections: [{ title: "General", items: grouped }] };
 			const host = parse(
-				renderToStaticMarkup(<SidebarNav type={type} disclosure="native" {...props} />),
+				renderToStaticMarkup(<SidebarNav variant={type} disclosure="native" {...props} />),
 			);
 			const details = [...host.querySelectorAll("details")];
 			expect(details).toHaveLength(3);
@@ -513,7 +513,7 @@ describe("SidebarNav: disclosure", () => {
 	it.each(["dual-tier", "slim"] as const)("en %s se ignora: el mismo HTML que con script", (type) => {
 		const render = (disclosure: "script" | "native") =>
 			normalizeIds(
-				renderToStaticMarkup(<SidebarNav type={type} items={grouped} disclosure={disclosure} />),
+				renderToStaticMarkup(<SidebarNav variant={type} items={grouped} disclosure={disclosure} />),
 			);
 		expect(render("native")).toBe(render("script"));
 		expect(render("native")).not.toContain("<details");
@@ -532,7 +532,7 @@ describe("SidebarNav: el buscador de la app", () => {
 			const onOpenSearch = vi.fn();
 			const { unmount } = render(
 				<SidebarNav
-					type={type}
+					variant={type}
 					items={items}
 					search
 					onOpenSearch={onOpenSearch}

@@ -6,9 +6,9 @@ import { expectAccessibleInThemes } from "./helpers.js";
 const six = [1, 2, 3, 4, 5, 6].map((n) => <p key={n}>Diapositiva {n}</p>);
 const list = () => screen.getByRole("list", { name: "Novedades" });
 
-describe("Carousel type=strip", () => {
+describe("Carousel variant=strip", () => {
 	it("es una lista con nombre y una diapositiva por elemento, todas en el árbol de accesibilidad", () => {
-		render(<Carousel type="strip" aria-label="Novedades" slides={six} />);
+		render(<Carousel variant="strip" aria-label="Novedades" slides={six} />);
 		expect(screen.getAllByRole("listitem")).toHaveLength(6);
 		expect(list().querySelectorAll("li")).toHaveLength(6);
 		expect(list().querySelector("[inert], [aria-hidden]")).toBeNull();
@@ -16,7 +16,7 @@ describe("Carousel type=strip", () => {
 	});
 
 	it("la lista se desplaza en horizontal y se detiene en cada diapositiva", () => {
-		render(<Carousel type="strip" aria-label="Novedades" slides={six} />);
+		render(<Carousel variant="strip" aria-label="Novedades" slides={six} />);
 		expect(list().className).toContain("overflow-x-auto");
 		expect(list().className).toContain("snap-x");
 		expect(list().className).toContain("snap-mandatory");
@@ -26,13 +26,13 @@ describe("Carousel type=strip", () => {
 	});
 
 	it("no tiene flechas ni botones", () => {
-		render(<Carousel type="strip" aria-label="Novedades" slides={six} />);
+		render(<Carousel variant="strip" aria-label="Novedades" slides={six} />);
 		expect(screen.queryByRole("button")).toBeNull();
 		expect(screen.queryByRole("region")).toBeNull();
 	});
 
 	it("los puntos son solo una indicación: sin botones y marcando la primera sin hidratar", () => {
-		const { container } = render(<Carousel type="strip" aria-label="Novedades" slides={six} />);
+		const { container } = render(<Carousel variant="strip" aria-label="Novedades" slides={six} />);
 		expect(screen.getByText("1 de 6")).toBeTruthy();
 		const dots = container.querySelectorAll("span[aria-hidden=true]");
 		// Six and, over them, the mark of the current one
@@ -43,20 +43,20 @@ describe("Carousel type=strip", () => {
 	});
 
 	it("`slideWidth` da el ancho de cada diapositiva, 300px por defecto", () => {
-		const { rerender } = render(<Carousel type="strip" aria-label="Novedades" slides={six} />);
+		const { rerender } = render(<Carousel variant="strip" aria-label="Novedades" slides={six} />);
 		for (const li of list().querySelectorAll("li")) expect((li as HTMLElement).style.width).toBe("300px");
-		rerender(<Carousel type="strip" aria-label="Novedades" slides={six} slideWidth={220} />);
+		rerender(<Carousel variant="strip" aria-label="Novedades" slides={six} slideWidth={220} />);
 		for (const li of list().querySelectorAll("li")) expect((li as HTMLElement).style.width).toBe("220px");
 	});
 
-	it('`type="slides"` pinta lo mismo que sin `type`', () => {
+	it('`variant="slides"` pinta lo mismo que sin variant', () => {
 		const a = render(<Carousel aria-label="Fotos" slides={six} />).container.innerHTML;
-		const b = render(<Carousel type="slides" aria-label="Fotos" slides={six} />).container.innerHTML;
+		const b = render(<Carousel variant="slides" aria-label="Fotos" slides={six} />).container.innerHTML;
 		expect(b).toBe(a);
 		expect(a).toContain('aria-roledescription="carrusel"');
 	});
 
 	it("axe en claro y oscuro", async () => {
-		await expectAccessibleInThemes(<Carousel type="strip" aria-label="Novedades" slides={six} />);
+		await expectAccessibleInThemes(<Carousel variant="strip" aria-label="Novedades" slides={six} />);
 	});
 });

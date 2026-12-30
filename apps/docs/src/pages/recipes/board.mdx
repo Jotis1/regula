@@ -46,8 +46,8 @@ Regula no trae un tablero: se hace con sus piezas. Hacen falta dos formas de mov
 		label="Mover"
 		triggerLabel={`Mover ${task.title}`}
 		items={columns.map((column) => ({ value: column.id, label: column.label }))}
-		selectedValue={task.column}
-		onSelectionChange={(column) => move(task.id, column)}
+		value={task.column}
+		onChange={(column) => move(task.id, column)}
 	/>
 </Card>
 ```

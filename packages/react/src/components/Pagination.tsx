@@ -46,7 +46,7 @@ export interface PaginationLabels {
 	last: string;
 }
 
-export type PaginationType =
+export type PaginationVariant =
 	"page-default" | "page-minimal" | "card-default" | "card-minimal" | "card-advanced" | "card-button-group";
 
 export type PaginationShape = "square" | "circle";
@@ -64,14 +64,16 @@ export interface PaginationProps {
 	/** Called with the page the user chose (from 1). */
 	onChange?: (n: number) => void;
 	/**
-	 * Los diez del Figma. `page-default` lleva Anterior y Siguiente como texto; `page-minimal` (el de siempre) como botones;
-	 * `card-default` es el mismo con el relleno de una tarjeta; `card-minimal` es «Página N de T» con botones (`align`
-	 * `left`, `center` o `right`); `card-advanced` suma cuadro de página, filas por página y primera y última página
-	 * (`align` `left` o `center`); `card-button-group` agrupa todo en una barra (`align` `left` o `right`). En estrecho, los
-	 * botones quedan solo con el icono y los números se sustituyen por «Página N de T».
+	 * Which controls it has. In a narrow place, the buttons are only icons and the numbers become "Page N of T".
+	 * - `page-default`: the numbers between previous and next, which are plain text. For the foot of a page.
+	 * - `page-minimal`: the same, with previous and next as buttons with a border.
+	 * - `card-default`: the same as `page-minimal`, with the padding of a card. For the foot of a table.
+	 * - `card-minimal`: "Page N of T" and the two buttons, with no numbers. `align`: `left`, `center` or `right`.
+	 * - `card-advanced`: adds a field for the page, the rows per page, and first and last. `align`: `left` or `center`.
+	 * - `card-button-group`: previous, the numbers and next joined in one bar. `align`: `left` or `right`.
 	 * @default "page-minimal"
 	 */
-	type?: PaginationType;
+	variant?: PaginationVariant;
 	/**
 	 * Forma de los números.
 	 * @default "square"
@@ -293,7 +295,7 @@ export function Pagination({
 	page,
 	defaultPage = 1,
 	onChange,
-	type = "page-minimal",
+	variant = "page-minimal",
 	shape = "square",
 	align,
 	pageSizes,
@@ -305,7 +307,7 @@ export function Pagination({
 }: PaginationProps) {
 	const m = useMessages();
 	const [rawCurrent, setCurrent] = useControllable(page, defaultPage);
-	const sizes = pageSizes ?? (type === "card-advanced" ? [10, 25, 50, 100] : undefined);
+	const sizes = pageSizes ?? (variant === "card-advanced" ? [10, 25, 50, 100] : undefined);
 	const [size, setSize] = useControllable(pageSize, defaultPageSize ?? sizes?.[0] ?? 10, onPageSizeChange);
 	const pages = Math.max(1, total);
 	// `total` can shrink below the page we are on
@@ -327,7 +329,7 @@ export function Pagination({
 
 	let body: ReactNode;
 	let root: string;
-	if (type === "card-minimal") {
+	if (variant === "card-minimal") {
 		const side = align ?? "right";
 		const info = (
 			<div className="flex items-center gap-3">
@@ -366,7 +368,7 @@ export function Pagination({
 					{buttons}
 				</>
 			);
-	} else if (type === "card-button-group") {
+	} else if (variant === "card-button-group") {
 		root = cx(CARD, align === "left" ? "justify-start" : "justify-end");
 		body = (
 			// The border goes on top: under the buttons, the background of the current page covers it
@@ -378,7 +380,7 @@ export function Pagination({
 				</span>
 			</div>
 		);
-	} else if (type === "card-advanced") {
+	} else if (variant === "card-advanced") {
 		const center = align === "center";
 		root = cx(CARD, "flex-wrap justify-between gap-y-3");
 		const rows = sizes ? (
@@ -423,7 +425,7 @@ export function Pagination({
 				{center ? rows : null}
 			</>
 		);
-	} else if (type === "page-default") {
+	} else if (variant === "page-default") {
 		root = "pt-3 justify-between";
 		body = (
 			<>
@@ -433,7 +435,7 @@ export function Pagination({
 			</>
 		);
 	} else {
-		const card = type === "card-default";
+		const card = variant === "card-default";
 		root = cx("justify-between", card ? CARD : "pt-3");
 		body = (
 			<>

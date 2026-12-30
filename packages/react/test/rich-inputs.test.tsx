@@ -89,7 +89,7 @@ describe("ColorPicker", () => {
 
 	it("en el HTML de servidor, cada aria-labelledby apunta a un elemento que existe", () => {
 		const container = document.createElement("div");
-		container.innerHTML = renderToString(<ColorPicker hueLabel="Matiz" />);
+		container.innerHTML = renderToString(<ColorPicker labels={{ hue: "Matiz" }} />);
 		const labelled = [...container.querySelectorAll("[aria-labelledby]")]
 			// React Aria gives the button of the model its id when it hydrates
 			.filter((el) => !el.hasAttribute("aria-haspopup"));
@@ -224,7 +224,7 @@ describe("MessageInput", () => {
 		const onAttach = vi.fn();
 		const { rerender } = render(<MessageInput />);
 		expect(screen.queryByRole("button", { name: "Adjuntar archivo" })).toBeNull();
-		rerender(<MessageInput onAttach={onAttach} sendLabel="Mandar" attachLabel="Adjuntar foto" />);
+		rerender(<MessageInput onAttach={onAttach} labels={{ send: "Mandar", attach: "Adjuntar foto" }} />);
 		await userEvent.click(screen.getByRole("button", { name: "Adjuntar foto" }));
 		expect(onAttach).toHaveBeenCalledOnce();
 		expect(screen.getByRole("button", { name: "Mandar" })).toBeTruthy();
@@ -303,7 +303,7 @@ describe("NumberInput", () => {
 	});
 
 	it("nombres de los botones sustituibles y mismo alto que Input en lg", () => {
-		render(<NumberInput label="Invitados" size="lg" decrementLabel="Menos" incrementLabel="Más" />);
+		render(<NumberInput label="Invitados" size="lg" labels={{ decrement: "Menos", increment: "Más" }} />);
 		expect(screen.getByRole("button", { name: "Menos" })).toBeTruthy();
 		expect(field().closest(".rounded-lg")?.className).toContain("min-h-11");
 	});
@@ -556,7 +556,7 @@ describe("VerificationCodeInput", () => {
 				label="Código"
 				size="lg"
 				error="Ese código ha caducado."
-				digitLabel={(n, t) => `Cifra ${n}/${t}`}
+				labels={{ digit: (n, t) => `Cifra ${n}/${t}` }}
 			/>,
 		);
 		const first = cells()[0] as HTMLInputElement;

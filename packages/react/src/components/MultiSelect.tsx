@@ -47,6 +47,22 @@ export type MultiSelectOption =
 
 type Option = Exclude<MultiSelectOption, string>;
 
+/** The texts that the component brings, to replace or translate them. */
+export interface MultiSelectLabels {
+	/** Placeholder and accessible name of the search box. @default "Buscar" */
+	search: string;
+	/** Title shown when the search finds no options. @default "Sin resultados" */
+	noResults: string;
+	/** Text under `noResults`. @default "Prueba con otra palabra." */
+	noResultsHint: string;
+	/** Text of the button that clears the search. @default "Borrar búsqueda" */
+	clearSearch: string;
+	/** Text of the button that clears the selection. @default "Restablecer" */
+	reset: string;
+	/** Text of the button that selects every option. @default "Elegir todo" */
+	selectAll: string;
+}
+
 export interface MultiSelectProps extends FieldProps {
 	/** The options to choose from. */
 	options: MultiSelectOption[];
@@ -58,13 +74,14 @@ export interface MultiSelectProps extends FieldProps {
 	onChange?: (values: string[]) => void;
 	/** Lo que dice el campo sin nada elegido. */
 	placeholder?: string;
+	// `tags` is `Select type="tags"` in the Figma
 	/**
-	 * `summary` (por defecto): el campo resume lo elegido. `tags`: cada elegida es una etiqueta dentro del campo, que
-	 * crece en alto si no caben en una línea (así se pinta `Select type="tags"`). Las etiquetas no llevan X: se quitan
-	 * desmarcando la opción en la lista.
+	 * How the field shows what is chosen.
+	 * - `summary`: a short text in one line. The field keeps its height.
+	 * - `tags`: a tag for each option, and the field grows if they do not fit. They have no X: uncheck them in the list.
 	 * @default "summary"
 	 */
-	display?: "summary" | "tags";
+	variant?: "summary" | "tags";
 	/** Resumen de lo elegido. Por defecto, "1 elegido" o "n elegidos". */
 	summary?: (selected: Exclude<MultiSelectOption, string>[]) => ReactNode;
 	/** Apoyo tras el resumen, en `text-tertiary` (p. ej. "16 usuarios"). */
@@ -84,18 +101,8 @@ export interface MultiSelectProps extends FieldProps {
 	"aria-label"?: string;
 	/** Abierto de inicio, en línea y sin tomar el foco: para vistas previas. */
 	defaultOpen?: boolean;
-	/** Textos: buscador, sin resultados, borrar búsqueda y los dos botones del pie. */
-	searchLabel?: string;
-	/** Title shown when the search finds no options. */
-	emptyTitle?: string;
-	/** Text shown when the search finds no options. */
-	emptyDescription?: string;
-	/** Accessible name of the button that clears the search. */
-	clearSearchLabel?: string;
-	/** Text of the button that clears the selection. */
-	resetLabel?: string;
-	/** Text of the button that selects every option. */
-	selectAllLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: Partial<MultiSelectLabels>;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
 	/** Extra classes, merged with the component's own. */
@@ -124,7 +131,7 @@ export function MultiSelect({
 	defaultValue = [],
 	onChange,
 	placeholder,
-	display = "summary",
+	variant = "summary",
 	summary: summaryProp,
 	summarySupporting,
 	size = "md",
@@ -133,24 +140,19 @@ export function MultiSelect({
 	form,
 	"aria-label": ariaLabel,
 	defaultOpen = false,
-	searchLabel: searchLabelProp,
-	emptyTitle: emptyTitleProp,
-	emptyDescription: emptyDescriptionProp,
-	clearSearchLabel: clearSearchLabelProp,
-	resetLabel: resetLabelProp,
-	selectAllLabel: selectAllLabelProp,
+	labels,
 	id: givenId,
 	className,
 	ref,
 }: MultiSelectProps) {
 	const m = useMessages();
 	const summary = summaryProp ?? ((selected) => m.selectedCount(selected.length));
-	const searchLabel = searchLabelProp ?? m.search;
-	const emptyTitle = emptyTitleProp ?? m.noResults;
-	const emptyDescription = emptyDescriptionProp ?? m.tryAnother;
-	const clearSearchLabel = clearSearchLabelProp ?? m.clearSearch;
-	const resetLabel = resetLabelProp ?? m.reset;
-	const selectAllLabel = selectAllLabelProp ?? m.selectAll;
+	const searchLabel = labels?.search ?? m.search;
+	const emptyTitle = labels?.noResults ?? m.noResults;
+	const emptyDescription = labels?.noResultsHint ?? m.tryAnother;
+	const clearSearchLabel = labels?.clearSearch ?? m.clearSearch;
+	const resetLabel = labels?.reset ?? m.reset;
+	const selectAllLabel = labels?.selectAll ?? m.selectAll;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const [selected, setSelected] = useControllable(value, defaultValue, onChange);
@@ -357,10 +359,10 @@ export function MultiSelect({
 							className={cx(
 								"flex min-w-0 flex-1 gap-1.5",
 								size === "sm" ? "text-sm" : "text-md",
-								display === "tags" && "flex-wrap",
+								variant === "tags" && "flex-wrap",
 							)}
 						>
-							{chosen.length && display === "tags" ? (
+							{chosen.length && variant === "tags" ? (
 								chosen.map((o) => (
 									<Tag key={o.value} size="md" className="max-w-full">
 										<span className="truncate">{o.label}</span>
