@@ -8,7 +8,7 @@
 - [x] 1.6 La muestra en inglés: portada, `Button`, un área de normas y una receta, con `noindex` y sin enlazar
 - [x] 1.9 `locale` en los componentes de directo, con sus tests, su ficha y su changeset, y cifras y euros normales en el directo de muestra en inglés
 - [x] 1.7 Medir construcción, CI y peso, y comprobar el código de los ejemplos
-- [ ] 1.8 Jotis da por bueno el tono de la muestra
+- [x] 1.8 Jotis da por bueno el tono de la muestra
 
 ## 2. El contenido (segunda PR)
 
