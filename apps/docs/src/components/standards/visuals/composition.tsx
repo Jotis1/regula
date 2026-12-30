@@ -228,13 +228,12 @@ const arrivals = [
 	["104", "Ford Prefect", "13:30"],
 	["203", "Trillian Astra", "14:00"],
 	["207", "Marvin Android", "15:15"],
-	["302", "Lintilla Allit", "16:00"],
 	["305", "Fenchurch Lane", "18:45"],
 ] as const;
 /** The same list in the same height: only the air changes, and with it how many fit. */
 const Arrivals = ({ className, row }: { className: string; row: string }) => (
 	<Screen className={`h-72 overflow-hidden ${className}`}>
-		<p className="text-md font-semibold text-primary">Llegan hoy 6</p>
+		<p className="text-md font-semibold text-primary">Llegan hoy 5</p>
 		<div className="flex flex-col divide-y divide-secondary">
 			{arrivals.map(([room, guest, time]) => (
 				<div key={room} className={`flex text-sm ${row}`}>
@@ -261,7 +260,7 @@ const Flats = ({
 	flats: readonly (readonly [string, string])[];
 	page: string;
 }) => (
-	<div className="flex min-w-0 flex-1 flex-col gap-3">
+	<div className="flex min-w-0 flex-1 flex-col gap-4">
 		<span className="text-xs font-semibold text-quaternary">{when}</span>
 		<span className="flex h-6 items-center">
 			{filter ? (
@@ -280,7 +279,7 @@ const Flats = ({
 	</div>
 );
 const Rent = ({ children }: { children: ReactNode }) => (
-	<Screen className="h-80 justify-between">
+	<Screen className="h-76 justify-between">
 		<p className="text-md font-semibold text-primary">Pisos en alquiler</p>
 		<div className="flex gap-4">{children}</div>
 	</Screen>
@@ -289,7 +288,6 @@ const terrace = {
 	filter: "Terraza",
 	flats: [
 		["Calle Luna", "780 €"],
-		["Plaza del Sol", "850 €"],
 		["Calle Mayor", "910 €"],
 	],
 	page: "Página 3 de 5",
@@ -648,8 +646,8 @@ export const composition = {
 			<Moment when="Después" seats="5" notice={full} />
 		</Course>
 	),
-	"tight-for-daily": () => <Arrivals className="gap-2" row="py-2" />,
-	"airy-for-daily": () => <Arrivals className="gap-4 pt-8" row="py-5" />,
+	"tight-for-daily": () => <Arrivals className="gap-3" row="py-2.5" />,
+	"airy-for-daily": () => <Arrivals className="gap-6 pt-8" row="py-6" />,
 	"back-as-it-was": () => (
 		<Rent>
 			<Flats when="Antes" {...terrace} />
@@ -663,7 +661,6 @@ export const composition = {
 				when="Al volver"
 				flats={[
 					["Calle Arco", "620 €"],
-					["Calle Olmo", "640 €"],
 					["Calle Río", "655 €"],
 				]}
 				page="Página 1 de 24"
@@ -672,12 +669,12 @@ export const composition = {
 	),
 	"kept-writing": () => (
 		<Grant
-			text="Quiero estudiar restauración de muebles. Llevo dos años en el taller de mi tía y me falta la parte de química."
-			error="No se ha enviado. Tu texto sigue aquí."
+			text="Quiero aprender a restaurar muebles, como mi tía."
+			error="No se ha enviado"
 			action="Enviar otra vez"
 		/>
 	),
-	"lost-writing": () => <Grant text="" error="No se ha enviado. Vuelve a escribirlo." action="Enviar" />,
+	"lost-writing": () => <Grant text="" error="No se ha enviado" action="Enviar" />,
 	"undo-delete": () => (
 		<Albums>
 			<span className="text-secondary">«Lisboa» borrado</span>
