@@ -7,37 +7,13 @@ import { describe, expect, it, vi } from "vitest";
 import { FilterBar, type FilterBarType, type FilterCondition, TreeView } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-const FB: { full: string; bare: string } = JSON.parse(
-	readFileSync(join(import.meta.dirname, "fixtures/filter-bar-before.json"), "utf8"),
-);
 const TV: { html: string } = JSON.parse(
 	readFileSync(join(import.meta.dirname, "fixtures/tree-view-before.json"), "utf8"),
 );
 const ids = (html: string) => html.replace(/_R_[a-z0-9]+_/g, "_R_").replace(/react-aria\d+-\d+/g, "ra");
 
-describe("FilterBar y TreeView: los de siempre", () => {
+describe("TreeView: el de siempre", () => {
 	it("sin las props nuevas el HTML es el de antes", () => {
-		expect(
-			ids(
-				renderToStaticMarkup(
-					<FilterBar
-						segments={[
-							{ value: "t", label: "Todo" },
-							{ value: "g", label: "Gastos" },
-						]}
-						defaultSegment="t"
-						search
-						searchPlaceholder="Buscar movimientos"
-						activeFilters={[{ label: "Hogar" }, "Importe > 50 €"]}
-						onRemoveFilter={() => {}}
-						onClear={() => {}}
-						extra={<span>extra</span>}
-						onOpenFilters={() => {}}
-					/>,
-				),
-			),
-		).toMatchBefore(FB.full);
-		expect(ids(renderToStaticMarkup(<FilterBar onOpenFilters={() => {}} />))).toMatchBefore(FB.bare);
 		const items = [
 			{ id: "a", label: "Proyectos", children: [{ id: "a1", label: "Brief", meta: "2 KB" }] },
 			{ id: "b", label: "Notas" },
@@ -93,15 +69,30 @@ describe("FilterBar: los ocho tipos", () => {
 
 	it("tabs-search: vistas, búsqueda y Filtros; simple: búsqueda, fechas y Filtros", () => {
 		const { unmount } = render(
-			<FilterBar type="tabs-search" segments={segments} onOpenFilters={() => {}} />,
+			<FilterBar type="tabs-search" search segments={segments} onOpenFilters={() => {}} />,
 		);
 		expect(screen.getByRole("button", { name: "Ver todo" })).toBeTruthy();
 		expect(screen.getByRole("textbox", { name: "Buscar" })).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Filtros" })).toBeTruthy();
 		unmount();
-		render(<FilterBar type="simple" dates={<button type="button">Fechas</button>} />);
+		render(<FilterBar type="simple" search dates={<button type="button">Fechas</button>} />);
 		expect(screen.getByRole("textbox", { name: "Buscar" })).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Fechas" })).toBeTruthy();
+	});
+
+	it("sin type es tabs-search, con extra, y el buscador solo sale si se pide", () => {
+		const { rerender } = render(
+			<FilterBar segments={segments} extra={<button type="button">Extra</button>} />,
+		);
+		expect(screen.getByRole("button", { name: "Extra" })).toBeTruthy();
+		for (const type of ["simple", "tabs-search", "date"] as const) {
+			rerender(<FilterBar type={type} />);
+			expect(screen.queryByRole("textbox"), type).toBeNull();
+			for (const asked of [{ search: true }, { searchValue: "" }, { onSearch: () => {} }]) {
+				rerender(<FilterBar type={type} {...asked} />);
+				expect(screen.getByRole("textbox", { name: "Buscar" }), type).toBeTruthy();
+			}
+		}
 	});
 
 	it("dropdowns pinta cada campo con su etiqueta y «Limpiar todo» avisa", async () => {

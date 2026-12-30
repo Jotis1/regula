@@ -1,9 +1,6 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { DotsVertical, Eye, HomeLine, TrendUp01 } from "@untitledui/icons";
-import { renderToStaticMarkup } from "react-dom/server";
+import { DotsVertical, Eye, TrendUp01 } from "@untitledui/icons";
 import { describe, expect, it } from "vitest";
 import {
 	Avatar,
@@ -17,49 +14,6 @@ import {
 	Tabs,
 } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
-
-const BEFORE: { metric: string; page: string; section: string } = JSON.parse(
-	readFileSync(join(import.meta.dirname, "fixtures/headers-metric-before.json"), "utf8"),
-);
-
-describe("los de siempre", () => {
-	it("sin las props nuevas el HTML de MetricCard, PageHeader y SectionHeader es el de antes", () => {
-		expect(
-			renderToStaticMarkup(
-				<>
-					<MetricCard label="Gasto" value="1.284 €" change="12%" period="vs. septiembre" menu />
-					<MetricCard label="Ingresos" value="2.000 €" change="3%" trend="down" />
-				</>,
-			),
-		).toMatchBefore(BEFORE.metric);
-		expect(
-			renderToStaticMarkup(
-				<PageHeader
-					title="Gastos"
-					description="Lo que entra y sale"
-					breadcrumbs={[{ label: "Inicio", href: "/", icon: HomeLine }, { label: "Gastos" }]}
-					actions={<button type="button">Nuevo</button>}
-				>
-					<p>Hijos</p>
-				</PageHeader>,
-			),
-		).toMatchBefore(BEFORE.page);
-		expect(
-			renderToStaticMarkup(
-				<>
-					<SectionHeader
-						title="Equipo"
-						description="Personas"
-						actions={<button type="button">Invitar</button>}
-					/>
-					<SectionHeader title="Pequeña" size="sm" divider={false}>
-						<p>Hijos</p>
-					</SectionHeader>
-				</>,
-			),
-		).toMatchBefore(BEFORE.section);
-	});
-});
 
 const DATA = [3, 5, 4, 6, 5, 8, 7, 9];
 
@@ -226,12 +180,12 @@ describe("SectionHeader: pestañas, búsqueda y grupo de botones", () => {
 		expect(document.activeElement).toBe(tabs[1]);
 	});
 
-	it("search, buttonGroup y menu van a la derecha, con el menú el último", () => {
+	it("search, actions y menu van a la derecha, con el menú el último", () => {
 		const { container } = render(
 			<SectionHeader
 				title="Equipo"
 				search={<input aria-label="Buscar" />}
-				buttonGroup={
+				actions={
 					<ButtonGroup
 						aria-label="Periodo"
 						items={[

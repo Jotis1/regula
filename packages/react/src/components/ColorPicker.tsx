@@ -32,7 +32,6 @@ import { fullHex, typedHex } from "../internal/hex.js";
 import { Link } from "../internal/link.js";
 import { useControllable } from "../internal/use-controllable.js";
 import { CloseButton } from "./CloseButton.js";
-import { Input } from "./Input.js";
 import { useMessages } from "./RegulaMessages.js";
 import { Select } from "./Select.js";
 import { Slider } from "./Slider.js";
@@ -78,10 +77,6 @@ export interface ColorImageAdjustments {
 	temperature: number;
 	/** Tint, from -100 to 100. */
 	tint: number;
-	/** Highlights, from -100 to 100. */
-	highlights: number;
-	/** Shadows, from -100 to 100. */
-	shadows: number;
 }
 
 /** How the image fills its box. */
@@ -181,10 +176,11 @@ export interface ColorPickerLabels {
 /** The tabs of the panel. */
 export type ColorPickerTab = "solid" | "gradient" | "image";
 const TABS: ColorPickerTab[] = ["solid", "gradient", "image"];
+const ONLY_SOLID: ColorPickerTab[] = ["solid"];
 
 export interface ColorPickerProps {
 	/**
-	 * Tipo del Figma. Sin él, el selector de siempre (área, tono, hex y muestras). `solid`, `gradient` e `image` son el
+	 * Tipo del Figma. Sin él, el panel de `solid` sin pestañas ni opacidad: la app recibe solo un hex. `solid`, `gradient` e `image` son el
 	 * mismo panel con sus pestañas, abierto en esa; el resto son piezas sueltas: `swatch`, `saved-sm`, `saved-md`,
 	 * `brand`, `gray` (muestras), `minimal`, `hue-slider`, `transparency-slider` (barras) y `palette` (rejilla de colores).
 	 */
@@ -192,7 +188,7 @@ export interface ColorPickerProps {
 	/**
 	 * Which tabs the panel of `solid`, `gradient` and `image` shows, in this order. With one, there is no row of tabs. If
 	 * `type` is not in the list, the first one opens.
-	 * @default ["solid", "gradient", "image"]
+	 * @default ["solid", "gradient", "image"], or only `solid` without `type`
 	 */
 	tabs?: ColorPickerTab[];
 	/** The color in hex, controlled. */
@@ -205,7 +201,7 @@ export interface ColorPickerProps {
 	defaultAlpha?: number;
 	/** Recibe el hex en minúsculas con `#` en cada cambio y, con `type`, la opacidad de 0 a 1. */
 	onChange?: (hex: string, alpha?: number) => void;
-	/** Modelo de los campos (controlado), con `type`. */
+	/** Modelo de los campos (controlado). */
 	model?: ColorModel;
 	/**
 	 * Model at the start: how the color is written (uncontrolled).
@@ -324,8 +320,6 @@ const ADJUSTMENTS: (keyof ColorImageAdjustments)[] = [
 	"saturation",
 	"temperature",
 	"tint",
-	"highlights",
-	"shadows",
 ];
 const NO_ADJUSTMENTS: ColorImageAdjustments = {
 	exposure: 0,
@@ -333,8 +327,6 @@ const NO_ADJUSTMENTS: ColorImageAdjustments = {
 	saturation: 0,
 	temperature: 0,
 	tint: 0,
-	highlights: 0,
-	shadows: 0,
 };
 
 /** Rejilla de `palette`: 18 tonos por columna y 11 luminosidades por fila, de claro a oscuro. */
@@ -344,128 +336,6 @@ const paletteHex = (hue: number, light: number) =>
 	parseColor(`hsl(${hue}, ${light > 90 ? 70 : 75}%, ${light}%)`)
 		.toString("hex")
 		.toLowerCase();
-
-/** Selector de color: área de saturación y brillo, barras, campos en cinco modelos, muestras, degradado e imagen. */
-export function ColorPicker(props: ColorPickerProps) {
-	return props.type === undefined ? <LegacyColorPicker {...props} /> : <FullColorPicker {...props} />;
-}
-
-/** El de siempre: área, tono, hex y muestras. Su HTML no cambia. */
-function LegacyColorPicker({
-	value,
-	defaultValue = INDIGO,
-	onChange,
-	swatches,
-	swatchesLabel: swatchesLabelProp,
-	hexLabel: hexLabelProp,
-	hueLabel: hueLabelProp,
-	className,
-}: ColorPickerProps) {
-	const m = useMessages();
-	const swatchesLabel = swatchesLabelProp ?? m.savedColors;
-	const hexLabel = hexLabelProp ?? m.hex;
-	const hueLabel = hueLabelProp ?? m.hue;
-	const [color, setColor] = useState(() => toHsb(value ?? defaultValue));
-	// Lo que se está tecleando en el campo hex, hasta que sea un color válido
-	const [typing, setTyping] = useState<string | null>(null);
-	if (value !== undefined && isOther(value, color)) {
-		setColor(toHsb(value));
-		setTyping(null);
-	}
-	const hex = hexOf(color);
-	const set = (next: Color) => {
-		setColor(next);
-		setTyping(null);
-		onChange?.(hexOf(next));
-	};
-	const take = () => {
-		const typed = typing === null ? undefined : fullHex(typing);
-		if (typed && typed !== hex) set(toHsb(typed));
-		else setTyping(null);
-	};
-
-	return (
-		<I18nProvider locale={m.locale}>
-			<div
-				className={cx(
-					"flex w-80 flex-col gap-4 rounded-2xl bg-primary_alt p-5 font-body shadow-[var(--shadow-xl),inset_0_0_0_1px_var(--border-secondary_alt)]",
-					className,
-				)}
-			>
-				<ColorArea
-					value={color}
-					onChange={set}
-					xChannel="saturation"
-					yChannel="brightness"
-					className="h-50 w-full cursor-crosshair touch-none rounded-lg"
-				>
-					<ColorThumb className={THUMB} />
-				</ColorArea>
-				{/* Sin <Label>, react-aria apunta aria-labelledby a una etiqueta que en el HTML de
-				    servidor no existe; un nombre explícito evita esa referencia rota. */}
-				<ColorSlider
-					value={color}
-					onChange={set}
-					channel="hue"
-					colorSpace="hsb"
-					aria-label={hueLabel}
-				>
-					<SliderTrack className="h-3 cursor-pointer touch-none rounded-full">
-						<ColorThumb className={cx(THUMB, "top-1/2")} />
-					</SliderTrack>
-				</ColorSlider>
-				<div className="flex items-center gap-2">
-					<span
-						aria-hidden="true"
-						className={cx("size-9 flex-none rounded-lg", HAIRLINE)}
-						style={{ background: hex }}
-					/>
-					<Input
-						size="sm"
-						aria-label={hexLabel}
-						className="flex-1"
-						value={typing ?? hex.toUpperCase()}
-						onChange={(e) => {
-							const v = e.target.value;
-							setTyping(v);
-							const typed = typedHex(v);
-							if (typed) {
-								setColor(toHsb(typed));
-								onChange?.(typed);
-							}
-						}}
-						onBlur={take}
-						onKeyDown={onEnter(take)}
-					/>
-				</div>
-				{swatches?.length ? (
-					<div>
-						<div className="mb-2 text-sm font-medium text-secondary">{swatchesLabel}</div>
-						<div className="flex flex-wrap gap-2">
-							{swatches.map((c) => {
-								const on = fullHex(c) === hex;
-								return (
-									<button
-										key={c}
-										type="button"
-										aria-label={c.toUpperCase()}
-										aria-pressed={on}
-										onClick={() => set(toHsb(c))}
-										style={{ background: c }}
-										className={cx(
-											"size-6 cursor-pointer rounded-full border-0 focus-visible:shadow-focus-ring focus-visible:outline-none",
-											on ? "shadow-focus-ring" : HAIRLINE,
-										)}
-									/>
-								);
-							})}
-						</div>
-					</div>
-				) : null}
-			</div>
-		</I18nProvider>
-	);
-}
 
 /* --- Piezas --- */
 
@@ -613,8 +483,11 @@ function ModelFields({
 	onChange,
 	t,
 	hexLabel,
+	opaque,
 }: {
 	model: ColorModel;
+	/** Without its opacity. */
+	opaque?: boolean;
 	color: Color;
 	onChange: (c: Color) => void;
 	t: ColorPickerLabels;
@@ -622,7 +495,7 @@ function ModelFields({
 }) {
 	const alpha = alphaOf(color);
 	const withAlpha = (c: Color) => c.toFormat("hsba").withChannelValue("alpha", alpha);
-	const opacity = (
+	const opacity = opaque ? null : (
 		<NumberCell
 			label={t.opacity}
 			value={pct(alpha)}
@@ -633,7 +506,7 @@ function ModelFields({
 			className="max-w-16 flex-none"
 		/>
 	);
-	if (model === "css") return <CssField color={color} onChange={onChange} label={t.css} />;
+	if (model === "css") return <CssField color={color} onChange={onChange} label={t.css} opaque={opaque} />;
 	if (model === "hex")
 		return (
 			<div className={FIELD_GROUP}>
@@ -699,9 +572,20 @@ function ModelFields({
 	);
 }
 
-function CssField({ color, onChange, label }: { color: Color; onChange: (c: Color) => void; label: string }) {
+function CssField({
+	color,
+	onChange,
+	label,
+	opaque,
+}: {
+	color: Color;
+	onChange: (c: Color) => void;
+	label: string;
+	opaque?: boolean;
+}) {
 	const rgb = color.toFormat("rgb");
-	const text = `rgba(${rgb.getChannelValue("red")}, ${rgb.getChannelValue("green")}, ${rgb.getChannelValue("blue")}, ${Number(alphaOf(color).toFixed(2))})`;
+	const channels = `${rgb.getChannelValue("red")}, ${rgb.getChannelValue("green")}, ${rgb.getChannelValue("blue")}`;
+	const text = opaque ? `rgb(${channels})` : `rgba(${channels}, ${Number(alphaOf(color).toFixed(2))})`;
 	const [draft, setDraft] = useState<string | null>(null);
 	return (
 		<div className={FIELD_GROUP}>
@@ -733,8 +617,10 @@ function ModelRow({
 	onChange,
 	t,
 	hexLabel,
+	opaque,
 }: {
 	model: ColorModel;
+	opaque?: boolean;
 	setModel: (m: ColorModel) => void;
 	color: Color;
 	onChange: (c: Color) => void;
@@ -758,7 +644,14 @@ function ModelRow({
 				className="w-20 flex-none"
 			/>
 			<div className="min-w-0 flex-1">
-				<ModelFields model={model} color={color} onChange={onChange} t={t} hexLabel={hexLabel} />
+				<ModelFields
+					model={model}
+					color={color}
+					onChange={onChange}
+					t={t}
+					hexLabel={hexLabel}
+					opaque={opaque}
+				/>
 			</div>
 		</div>
 	);
@@ -1108,7 +1001,10 @@ function ImageEditor({
 		setRejected(!isImage);
 		if (isImage) setImage({ file: f });
 	};
-	const filter = `brightness(${1 + adj.exposure / 200}) contrast(${1 + adj.contrast / 100}) saturate(${1 + adj.saturation / 100}) sepia(${Math.max(0, adj.temperature) / 200}) hue-rotate(${adj.tint * 0.3}deg)`;
+	// CSS has a filter for warm (sepia) and none for cold: less red and more blue
+	const cold = Math.max(0, -adj.temperature) / 200;
+	const warmth = cold ? `url(#${id}-cold)` : `sepia(${adj.temperature / 200})`;
+	const filter = `brightness(${1 + adj.exposure / 200}) contrast(${1 + adj.contrast / 100}) saturate(${1 + adj.saturation / 100}) ${warmth} hue-rotate(${adj.tint * 0.3}deg)`;
 	const fit = fill === "fit" ? "contain" : "cover";
 	return (
 		<div className="flex flex-col gap-4">
@@ -1131,6 +1027,15 @@ function ImageEditor({
 					choose(e.dataTransfer.files?.[0]);
 				}}
 			>
+				{cold ? (
+					<svg aria-hidden="true" className="absolute size-0">
+						<filter id={`${id}-cold`} colorInterpolationFilters="sRGB">
+							<feColorMatrix
+								values={`${1 - cold} 0 0 0 0 0 1 0 0 0 0 ${cold / 2} 1 0 0 0 0 0 1 0`}
+							/>
+						</filter>
+					</svg>
+				) : null}
 				{file ? (
 					url ? (
 						<div
@@ -1240,11 +1145,12 @@ function ImageEditor({
 
 /* --- El selector con tipos --- */
 
-function FullColorPicker({
-	type = "solid",
+/** Selector de color: área de saturación y brillo, barras, campos en cinco modelos, muestras, degradado e imagen. */
+export function ColorPicker({
+	type: typeProp,
 	tabs,
 	value,
-	alpha: alphaProp,
+	alpha: alphaGiven,
 	defaultValue = INDIGO,
 	defaultAlpha = 1,
 	onChange,
@@ -1268,6 +1174,10 @@ function FullColorPicker({
 	labels,
 	className,
 }: ColorPickerProps) {
+	const type = typeProp ?? "solid";
+	// An app that only keeps the hex would lose the opacity without knowing
+	const opaque = typeProp === undefined;
+	const alphaProp = opaque ? 1 : alphaGiven;
 	const m = useMessages();
 	const hexLabel = hexLabelProp ?? m.hex;
 	const hueLabel = hueLabelProp ?? m.hue;
@@ -1280,7 +1190,7 @@ function FullColorPicker({
 			(other ? toHsba(value as string) : color).withChannelValue("alpha", alphaProp ?? alphaOf(color)),
 		);
 	const [model, setModel] = useControllable(modelProp, defaultModel, onModelChange);
-	const shown = tabs?.length ? tabs : TABS;
+	const shown = tabs?.length ? tabs : opaque ? ONLY_SOLID : TABS;
 	const [picked, setTab] = useState<string>(type);
 	// Another `type` from the app opens its tab, whatever the user had chosen
 	const [asked, setAsked] = useState(type);
@@ -1312,9 +1222,10 @@ function FullColorPicker({
 	const hex = hexOf(color);
 	const alpha = alphaOf(color);
 	const set = (next: Color) => {
-		const c = next.toFormat("hsba");
+		const c = opaque ? next.toFormat("hsba").withChannelValue("alpha", 1) : next.toFormat("hsba");
 		setColor(c);
-		onChange?.(hexOf(c), alphaOf(c));
+		if (opaque) onChange?.(hexOf(c));
+		else onChange?.(hexOf(c), alphaOf(c));
 	};
 	const pick = (h: string) => set(toHsba(h, alpha));
 	const tellGradient = (next: GradientStop[], as: ColorGradientKind) =>
@@ -1353,7 +1264,15 @@ function FullColorPicker({
 			</div>
 		) : null;
 	const modelRow = (
-		<ModelRow model={model} setModel={setModel} color={color} onChange={set} t={t} hexLabel={hexLabel} />
+		<ModelRow
+			model={model}
+			setModel={setModel}
+			color={color}
+			onChange={set}
+			t={t}
+			hexLabel={hexLabel}
+			opaque={opaque}
+		/>
 	);
 	const hexOnly = <ModelFields model="hex" color={color} onChange={set} t={t} hexLabel={hexLabel} />;
 
@@ -1391,7 +1310,7 @@ function FullColorPicker({
 						<EyeDropperButton onPick={pick} label={t.eyedropper} />
 						<div className="flex min-w-0 flex-1 flex-col gap-3">
 							<HueSlider color={color} onChange={set} label={hueLabel} />
-							<AlphaSlider color={color} onChange={set} label={t.opacity} />
+							{opaque ? null : <AlphaSlider color={color} onChange={set} label={t.opacity} />}
 						</div>
 					</div>
 					{modelRow}

@@ -50,51 +50,11 @@ export interface PageHeaderProps {
 	className?: string;
 }
 
-/** Cabecera de página de app: migas, título, descripción, acciones y línea inferior. */
-export function PageHeader(props: PageHeaderProps) {
-	const { avatar, banner, centered, back } = props;
-	return avatar || banner || centered || back ? (
-		<TypedPageHeader {...props} />
-	) : (
-		<ClassicPageHeader {...props} />
-	);
-}
-
 /** Each crumb has 8px at its sides for its background: without them, the first one starts where the title. */
 const CRUMBS = "-ml-2";
 
-function ClassicPageHeader({
-	title,
-	description,
-	breadcrumbs,
-	actions,
-	children,
-	divider = true,
-	headingLevel = 1,
-	className,
-}: PageHeaderProps) {
-	const Heading = `h${headingLevel}` as "h1";
-	return (
-		<header className={cx("group/header flex flex-col gap-5 font-body", className)}>
-			{breadcrumbs ? <Breadcrumbs items={breadcrumbs} className={CRUMBS} /> : null}
-			<div className="flex flex-wrap items-start justify-between gap-4">
-				<div className="min-w-0 wrap-anywhere">
-					<Heading className="m-0 font-display text-display-sm font-semibold text-primary text-balance">
-						{title}
-					</Heading>
-					{description ? (
-						<p className="mt-1 mb-0 text-md text-tertiary text-pretty">{description}</p>
-					) : null}
-				</div>
-				{actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
-			</div>
-			{children ?? null}
-			{divider ? <OwnLine /> : null}
-		</header>
-	);
-}
-
-function TypedPageHeader({
+/** Cabecera de página de app: migas, título, descripción, acciones y línea inferior. */
+export function PageHeader({
 	title,
 	description,
 	breadcrumbs,
@@ -152,7 +112,7 @@ function TypedPageHeader({
 		<div className={cx("flex flex-wrap items-center gap-3", centered && "justify-center")}>{actions}</div>
 	) : null;
 	return (
-		<header className={cx("group/header @container flex flex-col gap-5 font-body", className)}>
+		<header className={cx("group/header @container flex w-full flex-col gap-5 font-body", className)}>
 			{hasBanner ? (
 				<div
 					aria-hidden={banner === true ? "true" : undefined}

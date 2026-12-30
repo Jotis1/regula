@@ -1,15 +1,8 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { ColorPicker, type ColorPickerType } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
-
-const BEFORE: { full: string; bare: string } = JSON.parse(
-	readFileSync(join(import.meta.dirname, "fixtures/color-picker-before.json"), "utf8"),
-);
 
 const box = (name: string) => screen.getByRole("textbox", { name }) as HTMLInputElement;
 const chooseModel = async (label: string) => {
@@ -17,14 +10,20 @@ const chooseModel = async (label: string) => {
 	await userEvent.click(await screen.findByRole("option", { name: label }));
 };
 
-describe("ColorPicker: el de siempre", () => {
-	it("sin type el HTML es el de antes", () => {
-		expect(
-			renderToStaticMarkup(
-				<ColorPicker defaultValue="#7f56d9" swatches={["#4f39f6", "#00a63e", "#7f56d9"]} />,
-			),
-		).toBe(BEFORE.full);
-		expect(renderToStaticMarkup(<ColorPicker />)).toBe(BEFORE.bare);
+describe("ColorPicker sin type", () => {
+	it("es el panel sólido, sin pestañas ni opacidad, y la app recibe solo el hex", async () => {
+		const onChange = vi.fn();
+		render(<ColorPicker alpha={0.2} defaultValue="#7f56d9" onChange={onChange} />);
+		expect(screen.queryByRole("tab")).toBeNull();
+		expect(screen.queryByRole("slider", { name: "Opacidad" })).toBeNull();
+		expect(screen.queryByRole("textbox", { name: "Opacidad" })).toBeNull();
+		await chooseModel("CSS");
+		expect(box("Color CSS").value).toBe("rgb(127, 86, 217)");
+		await userEvent.clear(box("Color CSS"));
+		await userEvent.type(box("Color CSS"), "rgba(255, 0, 0, 0.5)");
+		expect(onChange).toHaveBeenLastCalledWith("#ff0000");
+		await userEvent.tab();
+		expect(box("Color CSS").value).toBe("rgb(255, 0, 0)");
 	});
 });
 
@@ -164,16 +163,9 @@ describe("ColorPicker: imagen", () => {
 	it("los ajustes son barras con nombre y se restablecen", async () => {
 		const onImageAdjust = vi.fn();
 		render(<ColorPicker type="image" onImageAdjust={onImageAdjust} />);
-		for (const name of [
-			"Exposición",
-			"Contraste",
-			"Saturación",
-			"Temperatura",
-			"Matiz",
-			"Luces",
-			"Sombras",
-		])
+		for (const name of ["Exposición", "Contraste", "Saturación", "Temperatura", "Matiz"])
 			expect(screen.getByRole("slider", { name })).toBeTruthy();
+		expect(screen.getAllByRole("slider")).toHaveLength(5);
 		screen.getByRole("slider", { name: "Contraste" }).focus();
 		await userEvent.keyboard("{ArrowRight}");
 		expect(onImageAdjust.mock.lastCall?.[0].contrast).toBe(1);

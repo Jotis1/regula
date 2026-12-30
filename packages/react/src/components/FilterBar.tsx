@@ -44,7 +44,7 @@ export interface FilterBarProps {
 	defaultSegment?: string;
 	/** Called with the `value` of the segment that was chosen. */
 	onSegment?: (value: string) => void;
-	/** Muestra el buscador (también aparece si pasas `onSearch`). */
+	/** Muestra el buscador (también aparece si pasas `searchValue` u `onSearch`). */
 	search?: boolean;
 	/** Texto del buscador (controlado). Cámbialo en `onSearch`, y pasa `""` para vaciarlo. */
 	searchValue?: string;
@@ -68,12 +68,12 @@ export interface FilterBarProps {
 	/** Textos que trae el componente, para sustituirlos. */
 	labels?: Partial<FilterBarLabels>;
 	/**
-	 * Los ocho del Figma (`Filters bar`, `12232:376165`), como plantillas sobre estas props. Sin él, la barra de
-	 * siempre. `simple`: búsqueda a la izquierda, `dates` y Filtros a la derecha. `tabs-search`: vistas, búsqueda y
-	 * Filtros. `tabs-date`: vistas, `dates` y Filtros. `date`: `extra` (atajos de fecha) y `dates` a la izquierda,
+	 * Los del Figma (`Filters bar`, `12232:376165`), como plantillas sobre estas props. `simple`: búsqueda a la izquierda, `dates` y Filtros a la derecha. `tabs-search`: vistas, búsqueda, `extra`
+	 * y Filtros. `tabs-date`: vistas, `dates` y Filtros. `date`: `extra` (atajos de fecha) y `dates` a la izquierda,
 	 * búsqueda y Filtros a la derecha. `dropdowns`: `fields` con su etiqueta y «Limpiar todo». `dropdowns-date`: además
 	 * `dates`, «Más filtros» y la lupa. `advanced`: el constructor de `conditions` (inactivo sin condiciones, activo
 	 * con ellas). En estrecho, Filtros queda en icono y la búsqueda ocupa el ancho.
+	 * @default "tabs-search"
 	 */
 	type?: FilterBarType;
 	/** Selector de fechas, como un `DatePicker` de rango. */
@@ -105,11 +105,6 @@ export interface FilterCondition {
 	operator: string;
 	/** What the field is compared with. */
 	value: string;
-}
-
-/** Barra encima de una tabla o lista: vista rápida, búsqueda, botón de filtros y filtros activos. */
-export function FilterBar(props: FilterBarProps) {
-	return props.type === undefined ? <ClassicFilterBar {...props} /> : <TypedFilterBar {...props} />;
 }
 
 /** The filters that are on, with their X. */
@@ -145,100 +140,17 @@ function ActiveFilters({
 	);
 }
 
-/** La de siempre: su HTML no cambia. */
-function ClassicFilterBar({
-	segments,
-	segmentValue,
-	defaultSegment,
-	onSegment,
-	search,
-	searchValue,
-	onSearch,
-	searchPlaceholder,
-	onOpenFilters,
-	activeFilters = [],
-	onRemoveFilter,
-	onClear,
-	extra,
-	labels,
-	className,
-}: FilterBarProps) {
-	const t = {
-		segments: es.view,
-		search: es.search,
-		filters: es.filters,
-		clear: es.clearAll,
-		...labels,
-	};
-	const count = activeFilters.length;
-	return (
-		<div className={cx("flex flex-col gap-3 font-body", className)}>
-			<div className="flex flex-wrap items-center justify-between gap-3">
-				{segments ? (
-					<ButtonGroup
-						items={segments}
-						size="sm"
-						value={segmentValue}
-						defaultValue={defaultSegment}
-						onChange={onSegment}
-						aria-label={t.segments}
-					/>
-				) : null}
-				<div className="flex min-w-0 grow flex-wrap items-center justify-end gap-3">
-					{search || onSearch ? (
-						// 296px, or its whole row when the row is under 448px: a container query would leave the bar with no
-						// width of its own, and it would close up inside a flex row
-						<div className="w-[296px] max-w-[max(296px,(448px-100%)*999)] grow">
-							<Input
-								size="sm"
-								icon={SearchLg}
-								placeholder={searchPlaceholder ?? t.search}
-								aria-label={t.search}
-								value={searchValue}
-								onChange={onSearch ? (e) => onSearch(e.target.value) : undefined}
-							/>
-						</div>
-					) : null}
-					{extra}
-					{onOpenFilters ? (
-						<Button
-							hierarchy="secondary"
-							size="sm"
-							iconLeading={FilterLines}
-							onClick={onOpenFilters}
-						>
-							{t.filters}
-							{count ? " " : null}
-							{count ? (
-								<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 tabular-nums inset-ring inset-ring-utility-brand-200">
-									{count}
-								</span>
-							) : null}
-						</Button>
-					) : null}
-				</div>
-			</div>
-			{count ? (
-				<ActiveFilters
-					list={activeFilters}
-					onRemove={onRemoveFilter}
-					onClear={onClear}
-					clear={t.clear}
-				/>
-			) : null}
-		</div>
-	);
-}
-
 const NATIVE_INPUT =
 	"h-9 w-full rounded-lg border-0 bg-primary px-3 font-body text-sm pointer-coarse:text-md/5 text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] placeholder:text-placeholder focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
 
-function TypedFilterBar({
-	type,
+/** Barra encima de una tabla o lista: vista rápida, búsqueda, botón de filtros y filtros activos. */
+export function FilterBar({
+	type = "tabs-search",
 	segments,
 	segmentValue,
 	defaultSegment,
 	onSegment,
+	search: withSearch,
 	searchValue,
 	onSearch,
 	searchPlaceholder,
@@ -282,18 +194,19 @@ function TypedFilterBar({
 			aria-label={t.segments}
 		/>
 	) : null;
-	const search = (
-		<div className="w-[296px] max-w-full @max-md:w-auto @max-md:flex-1">
-			<Input
-				size="sm"
-				icon={SearchLg}
-				placeholder={searchPlaceholder ?? t.search}
-				aria-label={t.search}
-				value={searchValue}
-				onChange={onSearch ? (e) => onSearch(e.target.value) : undefined}
-			/>
-		</div>
-	);
+	const search =
+		withSearch || searchValue !== undefined || onSearch ? (
+			<div className="w-[296px] max-w-full @max-md:w-auto @max-md:flex-1">
+				<Input
+					size="sm"
+					icon={SearchLg}
+					placeholder={searchPlaceholder ?? t.search}
+					aria-label={t.search}
+					value={searchValue}
+					onChange={onSearch ? (e) => onSearch(e.target.value) : undefined}
+				/>
+			</div>
+		) : null;
 	const filtersButton = (label: string) =>
 		onOpenFilters ? (
 			<Button
@@ -356,6 +269,7 @@ function TypedFilterBar({
 		right = (
 			<>
 				{search}
+				{extra}
 				{filtersButton(t.filters)}
 			</>
 		);
@@ -516,7 +430,7 @@ function TypedFilterBar({
 	}
 
 	return (
-		<div className={cx("@container flex flex-col gap-3 font-body", className)}>
+		<div className={cx("@container flex w-full flex-col gap-3 font-body", className)}>
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				{left ? (
 					<div

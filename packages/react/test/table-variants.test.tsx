@@ -1,49 +1,15 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { Copy01, Trash01 } from "@untitledui/icons";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { Table, type TableCellType, type TableColumn } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
-
-const BEFORE: { full: string; bare: string } = JSON.parse(
-	readFileSync(join(import.meta.dirname, "fixtures/table-before.json"), "utf8"),
-);
 
 type Row = { id: string; c: string; f: string; i: string };
 const legacyRows: Row[] = [
 	{ id: "a", c: "Alquiler", f: "1 oct", i: "650 €" },
 	{ id: "b", c: "Luz", f: "5 oct", i: "48 €" },
 ];
-
-describe("Table: la de siempre", () => {
-	it("sin las props nuevas el HTML es el de antes", () => {
-		expect(
-			renderToStaticMarkup(
-				<Table<Row>
-					title="Movimientos"
-					count="2"
-					description="Octubre"
-					actions={<button type="button">Exportar</button>}
-					footer={<p>pie</p>}
-					columns={[
-						{ key: "c", label: "Concepto", primary: true },
-						{ key: "f", label: "Fecha" },
-						{ key: "i", label: "Importe", align: "right", render: (r) => <b>{r.i}</b> },
-					]}
-					rows={legacyRows}
-				/>,
-			),
-		).toBe(BEFORE.full);
-		expect(
-			renderToStaticMarkup(
-				<Table<Row> size="sm" columns={[{ key: "c", label: "Concepto" }]} rows={legacyRows} />,
-			),
-		).toBe(BEFORE.bare);
-	});
-});
 
 describe("Table sin título", () => {
 	it("aria-label da nombre a la región que se desplaza y a la tabla", () => {
