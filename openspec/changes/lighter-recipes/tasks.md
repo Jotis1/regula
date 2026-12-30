@@ -18,5 +18,5 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 Tests, tipos, Biome, `check:dev`, `check:ci` y e2e de las normas, las recetas y el MCP
-- [ ] 4.2 Archivar
+- [x] 4.1 Tests, tipos, Biome, `check:dev`, `check:ci` y e2e de las normas, las recetas y el MCP
+- [x] 4.2 Archivar
