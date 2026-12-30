@@ -331,7 +331,7 @@ La web SHALL publicar `/guides.json`, con el nombre, el título, la descripción
 
 #### Scenario: Una portada de producto
 - **WHEN** se llama a `get_guide` con la receta de portada de producto
-- **THEN** devuelve la receta y las once normas de composición
+- **THEN** devuelve la receta y las quince normas de composición
 
 #### Scenario: Buscar cómo hacer una portada
 - **WHEN** se llama a `search` con `portada`
