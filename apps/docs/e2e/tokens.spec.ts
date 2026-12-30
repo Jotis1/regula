@@ -215,7 +215,7 @@ test.describe("explorador de tokens de Color", () => {
 	test("calcula el contraste de texto e iconos contra bg-primary y marca el bajo", async ({ page }) => {
 		await page.goto("/standards/color/");
 		await expect(row(page, "Texto", "text-primary").locator("[data-ratio=light]")).toHaveText(
-			"17,9:1 en claro",
+			"17,7:1 en claro",
 		);
 		await expect(row(page, "Texto", "text-warning-primary").locator("[data-ratio=light]")).toHaveText(
 			"2,9:1 en claro (bajo)",
@@ -224,7 +224,7 @@ test.describe("explorador de tokens de Color", () => {
 			.getByRole("link", { name: /^Iconos/ })
 			.click();
 		await expect(row(page, "Iconos", "fg-quaternary").locator("[data-ratio=dark]")).toHaveText(
-			"2,5:1 en oscuro (bajo)",
+			"2,6:1 en oscuro (bajo)",
 		);
 		// Los rellenos no llevan contraste
 		await families(page)

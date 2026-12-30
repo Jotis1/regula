@@ -66,7 +66,7 @@ const usage: Record<string, string> = {
 	IconTile: `<IconTile icon={Mail01} label="Mail01" selected onSelect={() => console.log("Mail01")} />`,
 	TokenSwatch: `<TokenSwatch
 	name="text-primary"
-	light="#171717"
+	light="#18181b"
 	dark="#fafafa"
 	utility="text-primary"
 />

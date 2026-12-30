@@ -218,7 +218,7 @@ describe("tokens, fuentes y assets", () => {
 		expect(names("Cursores").length).toBe(50);
 		const icon = text("assets/Pagos/visa-md.svg");
 		expect(icon).toContain('xmlns="http://www.w3.org/2000/svg"');
-		expect(text("assets/Hand-drawn/arrow-01.svg")).toContain("#171717");
+		expect(text("assets/Hand-drawn/arrow-01.svg")).toContain("#18181b");
 	});
 
 	it("los logos de terceros van en «Marcas», aparte del grupo «Logos», con los grises en la tinta de los iconos", () => {
@@ -227,7 +227,7 @@ describe("tokens, fuentes y assets", () => {
 		expect(marcas).toContain("social-github-gray.svg");
 		expect(marcas).toContain("app-zapier.svg");
 		const gray = text("assets/Marcas/social-github-gray.svg");
-		expect(gray).toContain("#525252");
+		expect(gray).toContain("#52525c");
 		expect(gray).not.toContain("currentColor");
 		expect(manifest.assets.filter((a) => a.group === "Logos")).toEqual([]);
 	});

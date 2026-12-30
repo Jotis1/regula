@@ -135,7 +135,7 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 		tweaks: { name: { kind: "text" } },
 		props: {
 			name: "text-primary",
-			light: "#171717",
+			light: "#18181b",
 			dark: "#fafafa",
 			utility: "text-primary",
 			usage: "Texto y titulares sobre bg-primary.",

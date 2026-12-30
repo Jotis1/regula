@@ -1177,7 +1177,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 				<TokenSwatch
 					layout="card"
 					name="text-primary"
-					light="#171717"
+					light="#18181b"
 					dark="#fafafa"
 					utility="text-primary"
 					usage="Texto y titulares sobre bg-primary."
@@ -1186,7 +1186,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 					layout="card"
 					name="bg-secondary"
 					light="#fafafa"
-					dark="#171717"
+					dark="#18181b"
 					utility="bg-secondary"
 				/>
 			</div>

@@ -9,7 +9,7 @@ interactive: true
 
 **Evita.** Pasarle algo que no sea un hexadecimal de seis cifras, o un token que no sea de color (sombras, radios, espaciado). Los valores se sacan de `@jotis-me/tokens`: no los copies a mano.
 
-**Visual.** Dos muestras de 20px (24px en `card`) con `radius-md`, cada una con su hexadecimal en Geist Mono 12px `text-tertiary`. El color de cada muestra va en línea, y su filo de 1px es el `border-primary` de su propio tema (`#d4d4d4` en la clara, `#404040` en la oscura), no el de la página: así se distingue de su color y del fondo de la página en cualquier tema. La utilidad es un botón con fondo `bg-secondary` en Geist Mono.
+**Visual.** Dos muestras de 20px (24px en `card`) con `radius-md`, cada una con su hexadecimal en Geist Mono 12px `text-tertiary`. El color de cada muestra va en línea, y su filo de 1px es el `border-primary` de su propio tema (`#d4d4d8` en la clara, `#3f3f46` en la oscura), no el de la página: así se distingue de su color y del fondo de la página en cualquier tema. La utilidad es un botón con fondo `bg-secondary` en Geist Mono.
 
 **Accesibilidad.** Las muestras son decorativas: el valor va en texto, precedido para lectores de pantalla de «Tema claro» o «Tema oscuro». `border-primary` queda por debajo de 3:1 contra el fondo, pero la información está en el hexadecimal, no en el filo. La utilidad es un botón normal.
 
