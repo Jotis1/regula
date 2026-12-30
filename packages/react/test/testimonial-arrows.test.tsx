@@ -33,7 +33,7 @@ describe("Testimonial", () => {
 		rerender(
 			<Testimonial
 				name="Lucía Ramos"
-				variant="full-width"
+				variant="full"
 				size="sm"
 				onPrevious={() => {}}
 				onNext={onNext}

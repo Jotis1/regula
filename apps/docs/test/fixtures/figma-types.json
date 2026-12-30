@@ -1173,7 +1173,7 @@
 		{
 			"label": "A todo el ancho",
 			"props": {
-				"variant": "full-width"
+				"variant": "full"
 			}
 		},
 		{

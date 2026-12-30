@@ -18,8 +18,8 @@ export interface TestimonialProps {
 	rating?: number;
 	/** La foto del fondo (un nodo; si es decorativa, con \`alt=""\`). */
 	image?: ReactNode;
-	/** \`floating\` el panel separado de los bordes y con radio - \`full-width\` a todo el ancho. @default "floating" */
-	variant?: "floating" | "full-width";
+	/** \`floating\` el panel separado de los bordes y con radio - \`full\` a todo el ancho. @default "floating" */
+	variant?: "floating" | "full";
 	/** \`sm\` texto y estrellas pequeños - \`md\` la cita grande. @default "md" */
 	size?: "sm" | "md";
 	/** Se llama al pulsar la flecha de anterior, para un carrusel propio. Sin ella, esa flecha no sale. */

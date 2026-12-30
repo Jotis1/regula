@@ -583,12 +583,12 @@ export function TestimonialExample() {
 					onPrevious={() => {}}
 					onNext={() => {}}
 				/>
-				<Testimonial {...CITA} variant="full-width" image={<Fondo tono="bg-utility-sky-300" />} />
+				<Testimonial {...CITA} variant="full" image={<Fondo tono="bg-utility-sky-300" />} />
 				<Testimonial {...CITA} size="sm" image={<Fondo tono="bg-utility-pink-300" />} />
 				<Testimonial
 					{...CITA}
 					size="sm"
-					variant="full-width"
+					variant="full"
 					quote={undefined}
 					image={<Fondo tono="bg-utility-green-300" />}
 				/>

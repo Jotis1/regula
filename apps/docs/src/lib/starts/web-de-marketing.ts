@@ -367,7 +367,7 @@ export const webDeMarketing: Record<string, Start> = {
 		shortcuts: [
 			{
 				label: "En un carrusel propio",
-				props: { variant: "full-width", onPrevious: "Con flechas", onNext: "Con flechas" },
+				props: { variant: "full", onPrevious: "Con flechas", onNext: "Con flechas" },
 			},
 		],
 	},
