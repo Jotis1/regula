@@ -21,12 +21,16 @@ La galería de iconos de línea SHALL enseñar solo los dibujos. El nombre de ca
 - **WHEN** alguien pulsa `AlignHorizontalCentre02`
 - **THEN** el panel enseña su nombre entero, listo para copiar
 
-### Requirement: Páginas largas por partes
-El historial SHALL enseñar abiertas las tres últimas versiones y las demás, cerradas. En un móvil, la lista de componentes SHALL enseñar los grupos cerrados. Un enlace a una parte cerrada SHALL abrirla.
+### Requirement: Páginas largas más cortas
+El historial SHALL enseñar abiertas las tres últimas versiones y las demás, cerradas. Un enlace a una versión cerrada SHALL abrirla. En un móvil, la lista de componentes SHALL enseñar la imagen y el nombre de todos, sin su descripción.
 
 #### Scenario: Enlace a una versión vieja
 - **WHEN** alguien abre un enlace a la 0.17.0
 - **THEN** esa versión aparece abierta y a la vista
+
+#### Scenario: Componentes en un móvil
+- **WHEN** alguien abre `/components/` en un móvil
+- **THEN** ve la imagen de cada componente sin abrir nada
 
 ### Requirement: Un dato, una vez
 Una ficha SHALL NOT repetir su categoría fuera de las migas, y la galería de iconos SHALL decir su total una sola vez por pestaña.

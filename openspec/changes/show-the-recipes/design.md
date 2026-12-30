@@ -22,7 +22,7 @@ La propuesta era enseñar el nombre entero. Jotis lo cambió el 2026-12-30: en l
 
 El historial enseña abiertas las tres últimas versiones. Las demás son una línea que se abre, con su número y cuántos cambios trae. Un enlace a una versión la abre. Es un `<details>` del navegador: funciona sin JavaScript y, donde el navegador lo admite, buscar en la página también abre lo cerrado.
 
-En la lista de componentes solo cambia el móvil: cada grupo es su título y un botón que lo abre, y el mapa de grupos de arriba, que diría lo mismo, no sale. En un ordenador sirve ver todas las vistas previas seguidas.
+En la lista de componentes solo cambia el móvil: las tarjetas van sin descripción, con su imagen y su nombre. Se probó con los grupos cerrados y Jotis lo descartó el 2026-12-30: los componentes son lo que la web enseña, y no se veía ninguno al entrar.
 
 ## Riesgos
 
