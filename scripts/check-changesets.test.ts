@@ -181,6 +181,16 @@ describe("check, on a Git repository", () => {
 		expect(result.message).toContain("@jotis-me/lib");
 	});
 
+	it("fails when a file moves out of the package", () => {
+		const head = branch("moved-out", () => {
+			mkdirSync(join(dir, "apps"), { recursive: true });
+			run("mv", "packages/lib/src/index.ts", "apps/index.ts");
+		});
+		const result = check(dir, base, head);
+		expect(result.ok).toBe(false);
+		expect(result.message).toContain("@jotis-me/lib");
+	});
+
 	it("passes when only a test changes", () => {
 		const head = branch("only-test", () => write("packages/lib/test/a.test.ts", "// changed\n"));
 		expect(check(dir, base, head).ok).toBe(true);
