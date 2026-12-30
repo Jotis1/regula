@@ -6,6 +6,9 @@ import { checkVersions, ORDER, releasePlan, tagOf } from "./release";
 const packed = (name: string, version = "1.2.3") => ({ name, version, tgz: `${name}.tgz` });
 
 interface Job {
+	if?: string;
+	needs?: string;
+	environment?: string;
 	permissions?: Record<string, string>;
 	steps?: { run?: string; uses?: string }[];
 }
@@ -82,6 +85,12 @@ describe("release.yml", () => {
 		const publishers = Object.keys(jobs).filter((id) => jobs[id]?.permissions?.["id-token"] === "write");
 		expect(publishers).toEqual(["publish"]);
 		expect(unsafeJobs(jobs)).toEqual([]);
+	});
+
+	it("publishes from the environment that asks for approval, and only a version that is not out yet", () => {
+		const { publish, pack } = releaseJobs();
+		expect(publish).toMatchObject({ environment: "npm", needs: "pack" });
+		expect(pack?.if).toContain("needs.version.outputs.released == 'false'");
 	});
 
 	it("has one job that writes the version PR, and the one that calculates it can only read", () => {

@@ -9,6 +9,9 @@
 # npm con trusted publishing (SEC-005): sin ningún token. En npmjs.com, cada paquete tiene que tener como editor de
 # confianza este repositorio (Jotis1/regula) y este flujo (release.yml). Un paquete nuevo necesita una primera
 # publicación a mano, porque npm solo deja configurarlo en paquetes que ya existen.
+#
+# El job que publica usa el entorno `npm` de GitHub, que solo admite main y espera la aprobación de Jotis. En npmjs.com,
+# el editor de confianza de cada paquete exige ese entorno: sin eso, otra rama podría publicar con su propio flujo.
 name: Release
 
 on:
@@ -34,6 +37,8 @@ jobs:
             hasChangesets: ${{ steps.version.outputs.hasChangesets }}
             # Hay changesets, pero vacíos (VER-002): ni PR de versión ni publicación
             newVersions: ${{ steps.version.outputs.newVersions }}
+            # La versión del commit ya está en npm: no se empaqueta ni se pide aprobación
+            released: ${{ steps.released.outputs.released }}
         steps:
             - uses: actions/checkout@v7
               with:
@@ -42,6 +47,14 @@ jobs:
             - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
               with:
                   bun-version-file: package.json
+            # Las etiquetas se crean al final de publicar, y los tres paquetes llevan la misma versión
+            - name: Versión ya publicada
+              id: released
+              run: |
+                  tag="@jotis-me/react@$(jq -r .version packages/react/package.json)"
+                  if git show-ref --quiet --verify "refs/tags/$tag"; then released=true; else released=false; fi
+                  echo "$tag publicada: $released"
+                  echo "released=$released" >> "$GITHUB_OUTPUT"
             - run: bun install --frozen-lockfile
             - name: Versiones y changelogs
               id: version
@@ -92,7 +105,7 @@ jobs:
     pack:
         name: Paquetes
         needs: version
-        if: needs.version.outputs.hasChangesets == 'false'
+        if: needs.version.outputs.hasChangesets == 'false' && needs.version.outputs.released == 'false'
         runs-on: ubuntu-latest
         permissions:
             contents: read
@@ -120,6 +133,7 @@ jobs:
     publish:
         name: Publicación
         needs: pack
+        environment: npm
         runs-on: ubuntu-latest
         permissions:
             contents: write # etiquetas

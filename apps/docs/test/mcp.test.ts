@@ -26,7 +26,7 @@ const text = (result: Awaited<ReturnType<Client["callTool"]>>) =>
 describe("conexión", () => {
 	it("initialize devuelve el nombre, la versión del contrato y la capacidad de herramientas, sin credenciales", async () => {
 		const client = await connect();
-		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.12.0" });
+		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.13.0" });
 		expect(client.getServerCapabilities()).toHaveProperty("tools");
 		await client.close();
 	});
@@ -192,12 +192,12 @@ describe("errores sin trazas (SEC-020)", () => {
 		expect(await response.text()).not.toMatch(LEAK);
 	});
 
-	it("con 11 mensajes se rechaza entera, dice el límite y no carga datos; con 10 responde", async () => {
+	it("con 4 mensajes se rechaza entera, dice el límite y no carga datos; la petición más cara pesa menos de 500 kB", async () => {
 		const call = (id: number) => ({
 			jsonrpc: "2.0",
 			id,
 			method: "tools/call",
-			params: { name: "list_components", arguments: {} },
+			params: { name: "list_changes", arguments: { from: "0.0.1" } },
 		});
 		const batch = (n: number) => JSON.stringify(Array.from({ length: n }, (_, i) => call(i + 1)));
 		let loads = 0;
@@ -218,13 +218,15 @@ describe("errores sin trazas (SEC-020)", () => {
 					},
 				},
 			);
-		const refused = await send(11);
+		const refused = await send(4);
 		expect(refused.status).toBe(400);
-		expect((await refused.json()).error.message).toContain("at most 10 messages");
+		expect((await refused.json()).error.message).toContain("at most 3 messages");
 		expect(loads).toBe(0);
-		const answered = await send(10);
+		const answered = await send(3);
 		expect(answered.status).toBe(200);
-		expect(await answered.json()).toHaveLength(10);
+		const body = await answered.text();
+		expect(JSON.parse(body)).toHaveLength(3);
+		expect(Buffer.byteLength(body)).toBeLessThan(500_000);
 	});
 
 	it("si los datos no cargan, la herramienta da un error con el mensaje y sin la traza", async () => {

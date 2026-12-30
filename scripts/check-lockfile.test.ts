@@ -18,7 +18,7 @@ const good = (): Sources => ({
 		CLSX,
 		'    "react-18": ["react@18.3.1", "", { "dependencies": { "loose": "^1.1.0" } }, "sha512-x"],',
 	),
-	configs: {},
+	files: ["package.json", "bun.lock", ".env.example", "apps/site/src/env.d.ts"],
 });
 const REPEATED = expect.stringContaining("bun.lock (SEC-013): has a block or a package repeated");
 
@@ -107,15 +107,17 @@ describe("where the dependencies come from (SEC-013)", () => {
 			expect(lockfileProblems({ ...good(), lock: text })).toEqual([REPEATED]);
 	});
 
-	it("rejects another registry in .npmrc or bunfig.toml", () => {
-		const repo = good();
-		repo.configs = {
-			".npmrc": "registry=https://registry.npmjs.org/\n@org:registry=https://npm.example.com/",
-			"bunfig.toml": '[install]\nregistry = "$MIRROR"\nexact = true',
-		};
-		expect(lockfileProblems(repo)).toEqual([
-			".npmrc (SEC-013): `@org:registry=https://npm.example.com/` configures another registry",
-			'bunfig.toml (SEC-013): `registry = "$MIRROR"` configures another registry',
-		]);
+	it("rejects any file that can change the registry, without reading it", () => {
+		for (const file of [
+			".npmrc",
+			"bunfig.toml",
+			"apps/site/.npmrc",
+			".env",
+			".env.local",
+			".env.production",
+		])
+			expect(lockfileProblems({ ...good(), files: [file] })).toEqual([
+				`${file} (SEC-013): can configure another registry, so it cannot be in the repo`,
+			]);
 	});
 });

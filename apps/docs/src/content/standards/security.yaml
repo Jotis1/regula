@@ -99,16 +99,20 @@ rules:
       appliesTo: package
       statement: >-
           Los paquetes se publican desde GitHub Actions con trusted publishing (OIDC) y `--provenance`. Ni el repo ni
-          sus workflows tienen un token de npm (`NPM_TOKEN`, `NODE_AUTH_TOKEN`).
+          sus workflows tienen un token de npm (`NPM_TOKEN`, `NODE_AUTH_TOKEN`). El job que publica usa un `environment`
+          de GitHub que solo admite la rama principal y pide aprobación, y el editor de confianza de npm exige ese
+          entorno.
       rationale: >-
           Un token de npm de larga vida es un secreto que se puede robar y que sirve para publicar cualquier cosa en
           nombre del paquete. Con trusted publishing no hay nada que robar, y la provenance demuestra qué commit y qué
-          workflow publicaron cada versión.
+          workflow publicaron cada versión. Pero npm comprueba el repositorio y el archivo del workflow, no la rama: sin
+          el entorno, quien pueda subir una rama puede publicar con su propia versión del workflow, sin PR ni tests.
       examples:
           good:
-              - caption: El job de publicación pide el token de OIDC
+              - caption: El job de publicación usa el entorno y pide el token de OIDC
                 lang: yaml
                 code: |-
+                    environment: npm
                     permissions:
                         id-token: write
                     steps:
@@ -304,7 +308,8 @@ rules:
       appliesTo: app
       statement: >-
           Cada respuesta de una app que se despliega lleva una CSP sin `unsafe-inline` ni `unsafe-eval` en
-          `script-src` y con `frame-ancestors 'none'`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`,
+          `script-src` y con `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'none'` y un `form-action` con solo
+          los destinos que usa la app. También lleva `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`,
           `Referrer-Policy: strict-origin-when-cross-origin` y una `Permissions-Policy` que apaga lo que la app no usa.
           En Astro, la CSP la da `security.csp`, y las cabeceras, `vercel.json`. En Next, las cabeceras van en
           `headers()` de `next.config.ts` y la CSP con nonce en `proxy.ts`. En producción no se sirven mapas de código
@@ -312,9 +317,16 @@ rules:
       rationale: >-
           Las cabeceras son la defensa más barata: no cambian el código y cortan de raíz el clickjacking, la
           inyección de scripts de otros orígenes y la degradación a HTTP. La CSP con hashes o nonce de cada framework
-          es la nativa, y no necesita `unsafe-inline` para sus propios scripts.
+          es la nativa, y no necesita `unsafe-inline` para sus propios scripts. `base-uri` y `form-action` no heredan de
+          `default-src`: si no se escriben, quien cuele HTML puede cambiar a dónde van los enlaces y los formularios.
       examples:
           good:
+              - caption: Astro, con las directivas que no añade solo
+                lang: js
+                code: |-
+                    security: {
+                        csp: { directives: ["object-src 'none'", "base-uri 'none'", "form-action 'self'"] },
+                    }
               - caption: Astro, con la CSP de Astro y las cabeceras en vercel.json
                 lang: json
                 code: |-

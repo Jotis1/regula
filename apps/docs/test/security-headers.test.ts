@@ -64,6 +64,19 @@ describe("CSP de las páginas construidas (SEC-012)", () => {
 		expect(pages.length).toBeGreaterThan(100);
 	});
 
+	it("cada página cierra los plugins, la dirección base y los formularios a otra web", () => {
+		const missing = pages.flatMap((page) => {
+			const html = readFileSync(join(dist, page), "utf8");
+			// Un aviso de redirección no lleva CSP ni contenido
+			if (html.includes('http-equiv="refresh"')) return [];
+			const csp = /<meta http-equiv="content-security-policy" content="([^"]*)"/.exec(html)?.[1] ?? "";
+			return ["object-src 'none'", "base-uri 'none'", "form-action 'self'"]
+				.filter((directive) => !csp.includes(directive))
+				.map((directive) => `${page}: ${directive}`);
+		});
+		expect(missing.slice(0, 10)).toEqual([]);
+	});
+
 	it("cada script en línea de cada página, también el del tema, tiene su hash en script-src", () => {
 		const missing: string[] = [];
 		for (const page of pages) {
