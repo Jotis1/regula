@@ -10,4 +10,4 @@ description: "Poll or prediction for the stream with the progress of each option
 
 **Avoid.** More than five options in a poll: they cannot be read at a glance over the game. Leaving the result on screen for more than a few seconds.
 
-**Extensions of the guide.** It is a new piece of the family, for Twitch polls and predictions. As `state` is the state of the vote, the entrance and exit go in `motion`, as in the whole family; `state` is the state of the vote.
+**Extensions of the guide.** It is a new piece of the family, for Twitch polls and predictions. As `state` is the state of the vote, the entrance and exit go in `motion`, as in the whole family.

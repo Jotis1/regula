@@ -21,7 +21,7 @@ rules:
             Every indexable page has a `<link rel="canonical">` with its absolute URL, built with the production domain. In
             Astro it comes from `site`; in Next, from `metadataBase` and `alternates.canonical`. In Next, `metadataBase` is
             the production domain written in the code, or a variable with that value as its default, never a required
-            variable. The canonical of the root comes out without a trailing slash (`https://dominio`), and that is
+            variable. The canonical of the root comes out without a trailing slash (`https://domain`), and that is
             correct.
         rationale: >-
             The same page can be reached at several URLs: with parameters, on the domain of a preview or with a different

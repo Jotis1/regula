@@ -13,4 +13,4 @@ interactive: false
 
 **Evita.** Más de cinco opciones en una encuesta: no se leen de un vistazo sobre el juego. Dejar el resultado en pantalla más de unos segundos.
 
-**Ampliaciones sobre la guía.** Es una pieza nueva de la familia, para las encuestas y predicciones de Twitch. Como `state` es el estado de la votación, la entrada y la salida van en `motion`, como en toda la familia; `state` es el estado de la votación.
+**Ampliaciones sobre la guía.** Es una pieza nueva de la familia, para las encuestas y predicciones de Twitch. Como `state` es el estado de la votación, la entrada y la salida van en `motion`, como en toda la familia.

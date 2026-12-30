@@ -63,6 +63,7 @@ const PHRASES: Readonly<Record<string, string>> = {
 	"12-meses.png": "12-months.png",
 	"Buscar <Kbd>": "Search <Kbd>",
 	"/ayuda": "/help",
+	"https://dominio": "https://domain",
 	"#contraste": "#contrast",
 	"mi-app-theme": "my-app-theme",
 };
