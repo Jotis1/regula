@@ -134,10 +134,9 @@ const toc = [
 		<PageHeader title={label} breadcrumbs={crumbs} divider={false}>
 			<InlineCode slot="description" text={description} />
 			{
-				group && (
-					<div class="flex flex-wrap gap-2">
-						<Badge color="gray" size="sm">{group.label}</Badge>
-						{stream && <Badge color="gray" size="sm" icon={Moon01}>Siempre en oscuro</Badge>}
+				stream && (
+					<div class="flex">
+						<Badge color="gray" size="sm" icon={Moon01}>Siempre en oscuro</Badge>
 					</div>
 				)
 			}
