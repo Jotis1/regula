@@ -58,7 +58,8 @@ rules:
       statement: >-
           El tamaño de un texto es un estilo de la escala, de `text-xs` a `display-2xl`, con su interlineado y su
           interletrado. Por defecto en la interfaz, `text-sm`; para leer, `text-md`; título de página en una app,
-          `display-sm-semibold`; cifra destacada, `display-md-semibold`.
+          `display-sm-semibold`; cifra destacada, `display-md-semibold`. El nivel de un encabezado dice el orden de la página,
+          no el tamaño: el `h1` puede ser discreto si lo que manda es un dato.
       rationale: >-
           Cada estilo trae el interlineado que le toca, y los grandes, el interletrado un 2 % más cerrado. Un tamaño a
           mano se salta los dos y deja la pantalla con once tamaños parecidos.
@@ -71,11 +72,20 @@ rules:
                 lang: tsx
                 code: |-
                     <p className="text-sm text-secondary">Se guarda solo.</p>
+              - caption: Manda la cifra, y el título sigue siendo el h1
+                lang: tsx
+                code: |-
+                    <h1 className="text-md font-semibold text-secondary">Gastos de octubre</h1>
+                    <p className="font-display text-display-md font-semibold">1.284,50 €</p>
           bad:
               - caption: Un tamaño inventado, sin su interlineado
                 lang: tsx
                 code: |-
                     <p className="text-[13px] text-secondary">Se guarda solo.</p>
+              - caption: Un h4 elegido por su tamaño, en una página que se queda sin h1
+                lang: tsx
+                code: |-
+                    <h4 className="text-md font-semibold text-secondary">Gastos de octubre</h4>
       verification:
           kind: review
           review: Que cada texto use el estilo de su papel. Que no haya tamaños escritos a mano lo comprueba «Normas de desarrollo», en la web y en el paquete.

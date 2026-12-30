@@ -31,20 +31,31 @@ rules:
       appliesTo: all
       statement: >-
           Al pasar el ratón, el fondo cambia un escalón (de `bg-primary` a `bg-primary_hover`) o el texto pasa a su
-          `_hover`. Lo deshabilitado lleva un 50 % de opacidad en todo el control, sin cambiar de color.
+          `_hover`. Lo deshabilitado lleva un 50 % de opacidad en todo el control, sin cambiar de color. Un botón de enviar
+          no se deshabilita porque falte algo: se pulsa y dice qué falta. Si algo tiene que estar deshabilitado, el motivo
+          se lee al lado.
       rationale: >-
           Con la misma señal en todos los controles, se reconoce sin pensar. Un control que cambia de color al
-          deshabilitarse parece otra acción.
+          deshabilitarse parece otra acción. Y uno apagado sin motivo deja a quien lo mira sin saber qué hacer.
       examples:
           good:
               - caption: El mismo botón, activo y deshabilitado al 50 % de opacidad.
                 visual: half-opacity
+              - caption: El motivo, al lado de lo que no se puede usar
+                lang: tsx
+                code: |-
+                    <Button disabled aria-describedby="why">Publicar</Button>
+                    <p id="why" className="text-sm text-tertiary">Solo publica quien administra el equipo.</p>
           bad:
               - caption: El segundo está deshabilitado, pero parece un botón secundario.
                 visual: disabled-recolored
+              - caption: El botón se apaga hasta que todo está bien, y nadie dice qué falta
+                lang: tsx
+                code: |-
+                    <Button type="submit" disabled={!valid}>Guardar</Button>
       verification:
           kind: review
-          review: Pasar el ratón por lo nuevo y mirar sus controles deshabilitados.
+          review: Pasar el ratón por lo nuevo y mirar sus controles deshabilitados. Al lado de cada uno se lee por qué lo está.
 
     - id: STA-003
       title: Un componente se anima al usarlo o al cambiar sus datos, y nunca estorba
