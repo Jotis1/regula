@@ -1,6 +1,6 @@
-// Empaqueta los paquetes públicos con `bun pm pack` (sustituye `workspace:*` por la versión real) y comprueba en
-// cada .tgz que su package.json no contiene `workspace:` (design §11: `npm publish` no lo reescribe y se
-// publicarían dependencias rotas). Deja los .tgz en `.pack/`. Uso: bun run scripts/pack.ts
+// Packs the public packages with `bun pm pack` (it replaces `workspace:*` with the real version) and checks in
+// each .tgz that its package.json does not contain `workspace:` (design §11: `npm publish` does not rewrite it and
+// broken dependencies would be published). It leaves the .tgz files in `.pack/`. Usage: bun run scripts/pack.ts
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -15,9 +15,9 @@ export interface Packed {
 	tgz: string;
 }
 
-/** package.json que va dentro del .tgz (no el del repo). */
+/** package.json inside the .tgz (not the repo's). */
 export function packedManifest(tgz: string): Record<string, unknown> {
-	// `tar` con ruta relativa: en Windows, GNU tar toma `C:\…` por un host remoto.
+	// `tar` with a relative path: on Windows, GNU tar takes `C:\…` for a remote host.
 	const json = execFileSync(
 		"tar",
 		["-xOzf", tgz.replace(`${PACK_DIR}`, ".").replaceAll("\\", "/"), "package/package.json"],

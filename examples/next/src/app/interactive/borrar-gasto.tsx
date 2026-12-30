@@ -1,6 +1,6 @@
 "use client";
 
-// El estado (abierto o cerrado) vive en el cliente; la página que lo usa sigue siendo de servidor.
+// The state (open or closed) lives on the client; the page that uses it is still a server page.
 import { Button, Modal } from "@jotis-me/react";
 import { Trash01 } from "@untitledui/icons";
 import { useState } from "react";

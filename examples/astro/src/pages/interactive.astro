@@ -10,7 +10,7 @@ import Layout from "../layouts/Layout.astro";
 	<main id="contenido" class="flex flex-col gap-6">
 		<h1 class="font-display text-display-sm font-semibold">Componentes interactivos</h1>
 		<Button hierarchy="secondary">Botón estático en la misma página</Button>
-		<!-- Interactivo: necesita una directiva client:* -->
+		<!-- Interactive: it needs a client:* directive -->
 		<ButtonGroup
 			client:load
 			aria-label="Vista"
@@ -20,7 +20,7 @@ import Layout from "../layouts/Layout.astro";
 				{ value: "tabla", label: "Tabla" },
 			]}
 		/>
-		<!-- `format` como objeto: una función no puede pasar a una isla -->
+		<!-- `format` as an object: a function cannot go to an island -->
 		<BarChart
 			client:load
 			aria-label="Gasto por categoría y mes"
@@ -31,11 +31,11 @@ import Layout from "../layouts/Layout.astro";
 			]}
 			format={{ style: "currency", currency: "EUR" }}
 		/>
-		<!-- Con función (onChange): a través de un envoltorio .tsx -->
+		<!-- With a function (onChange): through a .tsx wrapper -->
 		<Periodo client:load />
 		<Gasto client:load />
 		<Tema client:load />
-		<!-- Sin directiva: HTML inicial, sin JavaScript y sin respuesta -->
+		<!-- Without a directive: initial HTML, with no JavaScript and no response -->
 		<div id="sin-directiva">
 			<ButtonGroup aria-label="Sin directiva" defaultValue="x" items={[{ value: "x", label: "X" }, { value: "y", label: "Y" }]} />
 		</div>

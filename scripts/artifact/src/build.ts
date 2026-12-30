@@ -1,5 +1,5 @@
-// bun run artifact:build [--out <carpeta>] [--published <design-system.json>] [--asset-shas <json>] [--blobs <json>]
-// Genera dist-artifact/project/ y dist-artifact/manifest.json desde el commit actual. Sin red.
+// bun run artifact:build [--out <folder>] [--published <design-system.json>] [--asset-shas <json>] [--blobs <json>]
+// Generates dist-artifact/project/ and dist-artifact/manifest.json from the current commit. Without network.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";

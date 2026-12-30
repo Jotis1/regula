@@ -1,5 +1,5 @@
-// Generador del artefacto (design D6) sin navegador: estructura, límites del tipo, tokens, fichas, índice y tipos.
-// Se genera una vez, con la red bloqueada: cualquier intento de conexión queda anotado y falla.
+// Generator of the artifact (design D6) without a browser: structure, limits of the type, tokens, cards, index and
+// types. It is generated once, with the network blocked: any attempt to connect is noted down and fails.
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import { execFileSync } from "node:child_process";
 import {
@@ -84,8 +84,8 @@ describe("catálogo", () => {
 		expect(meta.components.map((c: { name: string }) => c.name).sort()).toEqual(catalog);
 		const exported = Object.entries(react)
 			.filter(
-				// Un objeto cuenta solo si es de React (forwardRef, memo…): las plantillas como `SidebarCards` o `NavMenu`
-				// son objetos con componentes dentro, no componentes (como en apps/docs/test/catalog-sync.test.ts)
+				// An object counts only if it is from React (forwardRef, memo…): templates such as `SidebarCards` or `NavMenu`
+				// are objects with components inside, not components (as in apps/docs/test/catalog-sync.test.ts)
 				([n, v]) =>
 					/^[A-Z]/.test(n) &&
 					(typeof v === "function" || (typeof v === "object" && v !== null && "$$typeof" in v)),
@@ -144,7 +144,7 @@ describe("límites del tipo", () => {
 		const sheet = text("components/bundle.css");
 		expect(sheet).toContain('.dark-mode, [data-theme="dark"] {');
 		expect(sheet).toContain('.light-mode, [data-theme="light"] {');
-		// `dark:` se apaga dentro de un contenedor claro, pero no por el `data-theme="light"` de la raíz
+		// `dark:` turns off inside a light container, but not because of the `data-theme="light"` of the root
 		expect(DARK_VARIANT).toContain(
 			':not(:where(.light-mode, .light-mode *, [data-theme="light"]:not(:root),',
 		);
@@ -305,11 +305,11 @@ describe("índice", () => {
 			expect(i.createdOnFiles.at).toBe("2026-10-29T17:40:00Z");
 			expect(i.assetGroups.Logos.files["logo.svg"].blob).toBe("L1");
 			expect(i.assetGroups.Pagos.files["visa-md.svg"].blob).toBe("B1");
-			// Un grupo publicado que el repo ya no genera se retira del índice
+			// A published group that the repo no longer generates is removed from the index
 			expect(i.assetGroups.Icons).toBeUndefined();
 			expect(i.groups).not.toContain("Icons");
 			expect(m.uploads).toEqual([]);
-			// El mismo nombre con otro contenido: el blob publicado no vale y hay que subir
+			// The same name with other content: the published blob is no good and it has to be uploaded
 			await expect(
 				generate({
 					out: again,
@@ -352,7 +352,7 @@ describe("tipos", () => {
 		);
 		const tsc = join(import.meta.dirname, "../node_modules/typescript/bin/tsc");
 		expect(() =>
-			// El runtime que corre el test (Bun o Node): en un equipo sin Node también funciona
+			// The runtime that runs the test (Bun or Node): it also works on a machine without Node
 			execFileSync(process.execPath, [tsc, "-p", join(out, "tsconfig.json")], { encoding: "utf8" }),
 		).not.toThrow();
 	}, 120_000);
@@ -396,7 +396,7 @@ describe("guía", () => {
 	});
 });
 
-// El paquete de React es la fuente del bundle: sin dist no hay nada que generar
+// The React package is the source of the bundle: without dist there is nothing to generate
 it("usa el dist de @jotis-me/react", () => {
 	expect(existsSync(join(REACT, "dist/index.js"))).toBe(true);
 });

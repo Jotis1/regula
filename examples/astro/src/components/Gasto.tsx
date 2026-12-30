@@ -1,4 +1,5 @@
-// Una cifra que se mueve al cambiar de periodo. Es una isla: sin directiva, la cifra se ve pero no se mueve.
+// A figure that moves when the period changes. It is an island: without a directive, the figure is seen but does not
+// move.
 import { AnimatedNumber, ButtonGroup, MetricCard } from "@jotis-me/react";
 import { useState } from "react";
 

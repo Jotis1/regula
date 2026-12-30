@@ -1,17 +1,18 @@
-# Publicación con Changesets. Solo corre cuando CI termina bien tras un push a main (workflow_run), y trabaja
-# sobre el mismo commit que CI probó. Si hay changesets pendientes abre o actualiza el PR de versión; al fusionar
-# ese PR, un job empaqueta con `bun pm pack` y otro publica cada .tgz con procedencia.
+# Release with Changesets. It only runs when CI ends well after a push to main (workflow_run), and it works on the same
+# commit that CI tested. If there are pending changesets it opens or updates the version PR; when that PR is merged, one
+# job packs with `bun pm pack` and another one publishes each .tgz with provenance.
 #
-# Cuatro jobs para repartir los permisos: los que instalan y ejecutan dependencias (Versión y Paquetes) solo pueden
-# leer, y los que pueden escribir en el repo o publicar en npm no instalan ni construyen, solo reciben un diff o los
-# .tgz. Así una dependencia comprometida no tiene a mano ninguna credencial. Lo vigila scripts/release.test.ts.
+# Four jobs to split the permissions: the ones that install and run dependencies (Versión and Paquetes) can only read,
+# and the ones that can write to the repo or publish to npm do not install or build, they only receive a diff or the
+# .tgz files. That way a compromised dependency has no credential within reach. scripts/release.test.ts watches over it.
 #
-# npm con trusted publishing (SEC-005): sin ningún token. En npmjs.com, cada paquete tiene que tener como editor de
-# confianza este repositorio (Jotis1/regula) y este flujo (release.yml). Un paquete nuevo necesita una primera
-# publicación a mano, porque npm solo deja configurarlo en paquetes que ya existen.
+# npm with trusted publishing (SEC-005): without any token. On npmjs.com, each package has to have this repository
+# (Jotis1/regula) and this workflow (release.yml) as its trusted publisher. A new package needs a first release by hand,
+# because npm only lets you configure it on packages that already exist.
 #
-# El job que publica usa el entorno `npm` de GitHub, que solo admite main y espera la aprobación de Jotis. En npmjs.com,
-# el editor de confianza de cada paquete exige ese entorno: sin eso, otra rama podría publicar con su propio flujo.
+# The job that publishes uses the `npm` environment of GitHub, which only admits main and waits for the approval of
+# Jotis. On npmjs.com, the trusted publisher of each package requires that environment: without it, another branch could
+# publish with its own workflow.
 name: Release
 
 on:
@@ -35,9 +36,9 @@ jobs:
             contents: read
         outputs:
             hasChangesets: ${{ steps.version.outputs.hasChangesets }}
-            # Hay changesets, pero vacíos (VER-002): ni PR de versión ni publicación
+            # There are changesets, but empty ones (VER-002): no version PR and no release
             newVersions: ${{ steps.version.outputs.newVersions }}
-            # La versión del commit ya está en npm: no se empaqueta ni se pide aprobación
+            # The version of the commit is already on npm: nothing is packed and no approval is asked for
             released: ${{ steps.released.outputs.released }}
         steps:
             - uses: actions/checkout@v7
@@ -47,7 +48,7 @@ jobs:
             - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
               with:
                   bun-version-file: package.json
-            # Las etiquetas se crean al final de publicar, y los tres paquetes llevan la misma versión
+            # The tags are created at the end of the release, and the three packages carry the same version
             - name: Versión ya publicada
               id: released
               run: |
@@ -59,7 +60,7 @@ jobs:
             - name: Versiones y changelogs
               id: version
               run: |
-                  # Sin las subcarpetas: en modo pre, `.changeset/pre/` guarda los que ya están en una versión
+                  # Without the subfolders: in pre mode, `.changeset/pre/` keeps the ones that are already in a version
                   if [ -z "$(find .changeset -maxdepth 1 -name '*.md' ! -name README.md)" ]; then
                       echo "hasChangesets=false" >> "$GITHUB_OUTPUT"
                       exit 0
@@ -84,8 +85,8 @@ jobs:
         if: needs.version.outputs.newVersions == 'true'
         runs-on: ubuntu-latest
         permissions:
-            contents: write # rama de la PR de versión
-            pull-requests: write # PR de versión
+            contents: write # branch of the version PR
+            pull-requests: write # version PR
         steps:
             - uses: actions/checkout@v7
               with:
@@ -126,7 +127,7 @@ jobs:
               with:
                   name: paquetes
                   path: .pack/*.tgz
-                  # `.pack` es una carpeta oculta: sin esto, upload-artifact la deja fuera.
+                  # `.pack` is a hidden folder: without this, upload-artifact leaves it out.
                   include-hidden-files: true
                   if-no-files-found: error
                   retention-days: 7
@@ -137,16 +138,17 @@ jobs:
         environment: npm
         runs-on: ubuntu-latest
         permissions:
-            contents: write # etiquetas
-            id-token: write # trusted publishing y procedencia
+            contents: write # tags
+            id-token: write # trusted publishing and provenance
         steps:
             - uses: actions/checkout@v7
               with:
                   ref: ${{ github.event.workflow_run.head_sha }}
-                  # Con las etiquetas que ya existen, para no repetirlas
+                  # With the tags that already exist, so as not to repeat them
                   fetch-depth: 0
-            # Trusted publishing necesita npm ≥ 11.5.1, y Node 24 ya lo trae: no se instala otro. Sin `registry-url`: así
-            # no se configura ningún token. Sin Bun ni cachés: aquí solo entra lo que trae la máquina de GitHub.
+            # Trusted publishing needs npm ≥ 11.5.1, and Node 24 already brings it: no other one is installed. Without
+            # `registry-url`: that way no token is configured. Without Bun or caches: only what the GitHub machine
+            # brings gets in here.
             - uses: actions/setup-node@v7
               with:
                   node-version: 24
@@ -155,8 +157,9 @@ jobs:
               with:
                   name: paquetes
                   path: .pack
-            # Lo que trusted publishing necesita para funcionar, sin enseñar ningún valor secreto: npm ≥ 11.5.1 y
-            # las variables de OIDC de GitHub (solo si existen). Si npm no las ve, falla con ENEEDAUTH sin más.
+            # What trusted publishing needs in order to work, without showing any secret value: npm ≥ 11.5.1 and the
+            # OIDC variables of GitHub (only whether they exist). If npm does not see them, it fails with ENEEDAUTH and
+            # nothing else.
             - name: Diagnóstico de npm (trusted publishing)
               run: |
                   echo "node $(node --version) - npm $(npm --version) - npm en $(command -v npm)"
@@ -166,7 +169,7 @@ jobs:
                   npm config get registry
                   ls -la "$HOME/.npmrc" 2>/dev/null || echo "sin ~/.npmrc"
             - name: Publicación
-              # verbose: npm cuenta el intento de OIDC y, si falla, por qué
+              # verbose: npm reports the OIDC attempt and, if it fails, why
               env:
                   NPM_CONFIG_LOGLEVEL: verbose
               run: node scripts/release.ts

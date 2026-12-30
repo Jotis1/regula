@@ -1,13 +1,13 @@
-// Escribe `asset-shas.json` (paso 4 de la publicación, README.md) sin copiar a mano los listados de assets.
+// Writes `asset-shas.json` (step 4 of publishing, README.md) without copying the asset listings by hand.
 //
-// Todos los assets salen de `packages/assets`. Si no ha cambiado desde el commit de la última sincronización
-// (`lastChange.via` del índice publicado), cada blob del índice sigue siendo el de su asset, así que se le
-// asigna el sha256 del asset generado. Si ha cambiado, falla: entonces toca listar los assets publicados.
+// All the assets come from `packages/assets`. If it has not changed since the commit of the last sync
+// (`lastChange.via` of the published index), each blob of the index is still the one of its asset, so it is
+// assigned the sha256 of the generated asset. If it has changed, it fails: then the published assets must be listed.
 //
-// No usa el `sha256` del listado de assets: el de los trazos (Hand-drawn) no coincide con el del repo aunque el
-// fichero sea el mismo (el listado da el del fichero guardado, no el de lo que se subió).
+// It does not use the `sha256` of the asset listing: the one of the strokes (Hand-drawn) does not match the repo's even
+// if the file is the same (the listing gives the one of the stored file, not of what was uploaded).
 //
-// Uso, después de un `bun run artifact:build` sin `--published` (borrador) desde un árbol limpio:
+// Usage, after a `bun run artifact:build` without `--published` (draft) from a clean tree:
 //   node scripts/artifact/tools/asset-shas.mjs <published.json> <asset-shas.json> [dist-artifact]
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -57,7 +57,7 @@ if (changed) {
 const shas = {};
 const missing = [];
 for (const [group, data] of Object.entries(index.assetGroups ?? {})) {
-	if (group === "Logos") continue; // no sale del repo: el generador conserva los publicados
+	if (group === "Logos") continue; // it does not come from the repo: the generator keeps the published ones
 	for (const [name, record] of Object.entries(data.files ?? {})) {
 		const file = join(dist, "project", "assets", group, name);
 		if (!existsSync(file)) {

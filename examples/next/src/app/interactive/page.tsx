@@ -1,6 +1,6 @@
-// Página de servidor que usa componentes interactivos: ButtonGroup ya lleva "use client"; el Modal va en un
-// envoltorio de cliente porque su estado (abierto o cerrado) no puede vivir en el servidor. Un icono que va de una página
-// de servidor a un componente de cliente se pasa como nodo (`<Clock />`): un componente (`Clock`) es una función y no cruza.
+// Server page that uses interactive components: ButtonGroup already has "use client"; the Modal goes in a client
+// wrapper because its state (open or closed) cannot live on the server. An icon that goes from a server page to a
+// client component is passed as a node (`<Clock />`): a component (`Clock`) is a function and does not cross.
 import { AnimatedNumber, BarChart, ButtonGroup, MetricCard } from "@jotis-me/react";
 import { Clock } from "@untitledui/icons";
 import { BorrarGasto } from "./borrar-gasto";
@@ -21,7 +21,7 @@ export default function Page() {
 					{ value: "d", label: "24 horas", icon: <Clock size={16} /> },
 				]}
 			/>
-			{/* `format` como objeto: una función no puede pasar del servidor al cliente */}
+			{/* `format` as an object: a function cannot go from the server to the client */}
 			<BarChart
 				aria-label="Gasto por categoría y mes"
 				categories={["Ago", "Sep", "Oct"]}

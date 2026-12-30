@@ -1,5 +1,5 @@
-// Cada vista previa del artefacto generado frente a la captura aprobada de su componente (design D6), en claro y en
-// oscuro y con la misma tolerancia que la suite visual de la web: el artefacto pinta lo mismo que las apps.
+// Each preview of the generated artifact against the approved screenshot of its component (design D6), in light and in
+// dark and with the same tolerance as the site's visual suite: the artifact paints the same as the apps.
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { compare, MAX_PIXELS, readApproved, VIEWPORT_WIDTH } from "../../../apps/docs/e2e/visual/compare";

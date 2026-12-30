@@ -1,5 +1,5 @@
-// El bundle del artefacto con React 18 (design D6 y Risks): expone el catálogo en window.Jotis, monta cada ejemplo sin
-// errores y la hoja pinta los tokens en claro y en oscuro (`data-theme="dark"`).
+// The artifact's bundle with React 18 (design D6 and Risks): it exposes the catalogue in window.Jotis, mounts each
+// example without errors and the sheet paints the tokens in light and in dark (`data-theme="dark"`).
 import { colors } from "@jotis-me/tokens";
 import { expect, test } from "@playwright/test";
 import { catalogComponents } from "../../../apps/docs/src/lib/catalog";
