@@ -3,7 +3,7 @@
 // `/changelog/0.x/`. Las versiones salen de los CHANGELOG.md de los paquetes en el build. Con los tres
 // paquetes en `fixed` comparten versión, así que cada una aparece una vez. Sin versiones publicadas, un estado vacío.
 import { Button, EmptyState, PageHeader } from "@jotis-me/react";
-import { Clock } from "@untitledui/icons";
+import { ChevronDown, Clock } from "@untitledui/icons";
 import ChangeList from "../../components/ChangeList.astro";
 import ChangeTable from "../../components/ChangeTable.astro";
 import { MajorPicker } from "../../components/MajorPicker";
@@ -56,6 +56,8 @@ const KINDS: Record<ChangeKind, string> = {
 	minor: "Novedades",
 	patch: "Arreglos",
 };
+/** The versions that start open. The rest are one line each, so that the page can be scanned on a phone. */
+const OPEN = 3;
 const ORDER: ChangeKind[] = ["major", "minor", "patch"];
 const nameOf = (pkg: string) => pkg.replace("@jotis-me/", "");
 const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join(", "));
@@ -76,7 +78,7 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 		<MajorPicker client:load majors={majors.map(({ label, path }) => ({ label, path }))} current={page?.label ?? ""} />
 	)}
 	<div class="flex items-start gap-16" data-majors={JSON.stringify(moved)}>
-	<article class="flex min-w-0 max-w-paragraph flex-1 flex-col gap-14">
+	<article class="flex min-w-0 max-w-paragraph flex-1 flex-col gap-8">
 		{
 			versions.length === 0 ? (
 				<EmptyState
@@ -85,11 +87,15 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 					description="Cuando se publique la primera, sus cambios aparecerán aquí."
 				/>
 			) : (
-				versions.map((v) => (
-					<section aria-labelledby={`v${v.version}`} class="flex flex-col gap-6" data-version={v.version}>
-						<div class="flex flex-col gap-3">
+				versions.map((v, i) => (
+					<details open={i < OPEN} class="group" data-version={v.version}>
+						<summary class="flex cursor-pointer list-none items-center gap-3 rounded-md border-b border-secondary pb-4 outline-none focus-visible:shadow-focus-ring [&::-webkit-details-marker]:hidden">
 							{/* Larger than its sections, so the jump from one version to the next shows */}
-							<h2 id={`v${v.version}`} class="m-0 border-b border-secondary pb-4 font-display text-display-xs font-semibold text-primary">{v.version}</h2>
+							<h2 id={`v${v.version}`} class="m-0 font-display text-display-xs font-semibold text-primary">{v.version}</h2>
+							<span class="text-sm text-tertiary">{v.entries.length} {v.entries.length === 1 ? "cambio" : "cambios"}</span>
+							<ChevronDown aria-hidden="true" className="ml-auto size-5 shrink-0 text-fg-quaternary transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+						</summary>
+						<div class="flex flex-col gap-6 pt-4 pb-6">
 							<p class="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-tertiary" data-packages>
 								En npm:
 								{v.pkgs.map((pkg) => (
@@ -98,7 +104,6 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 									</Button>
 								))}
 							</p>
-						</div>
 						{ORDER.filter((kind) => v.entries.some((e) => e.kind === kind)).map((kind) => (
 							<section>
 								<h3 class="mb-3 text-md font-semibold text-primary">{KINDS[kind]}</h3>
@@ -122,7 +127,8 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 								</ul>
 							</section>
 						))}
-					</section>
+						</div>
+					</details>
 				))
 			)
 		}
@@ -133,6 +139,7 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 </Base>
 
 <script>
+	import { openTargets } from "../../lib/open-target";
 	import { initToc } from "../../lib/toc";
 
 	// Links written before the split point to `/changelog/#v0.21.0`, and what follows the `#` never reaches the server
@@ -141,5 +148,9 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 	const path = major && majors && JSON.parse(majors)[`${major}.x`];
 	if (path && path !== location.pathname) location.replace(path + location.hash);
 
+	openTargets((target) => {
+		const version = target.closest("details");
+		if (version) version.open = true;
+	});
 	initToc();
 </script>

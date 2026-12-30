@@ -4,7 +4,7 @@ import { expect, test } from "./fixtures";
 test("la entrada de la 0.4.0 pinta sus dos listas como <ul>/<li> y no deja guiones sueltos", async ({
 	page,
 }) => {
-	await page.goto("/changelog/");
+	await page.goto("/changelog/#v0.4.0");
 	const version = page.locator('[data-version="0.4.0"]');
 	const novedades = version.locator("section", { has: page.getByRole("heading", { name: "Novedades" }) });
 	const lists = novedades.locator("ul ul");
@@ -41,7 +41,7 @@ test("las subidas de dependencias no salen como arreglos", async ({ page }) => {
 });
 
 test("links each component to its page and each package to its version on npm", async ({ page }) => {
-	await page.goto("/changelog/");
+	await page.goto("/changelog/#v0.19.0");
 	const version = page.locator('[data-version="0.19.0"]');
 	await expect(version.getByRole("link", { name: "MultiSelect" })).toHaveAttribute(
 		"href",
@@ -61,7 +61,7 @@ test("links each component to its page and each package to its version on npm", 
 });
 
 test("a version number is larger than the titles of its sections", async ({ page }) => {
-	await page.goto("/changelog/");
+	await page.goto("/changelog/#v0.21.0");
 	const version = page.locator('[data-version="0.21.0"]');
 	const size = (level: number) =>
 		version
@@ -89,4 +89,24 @@ test("la tabla de migración de la 0.8.0 se pinta como tabla, sin barras sueltas
 	expect((await version.textContent()) ?? "").not.toContain("| ---");
 	// Si no cabe, se desplaza dentro de su caja y no la página
 	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("only the last three versions start open, and a link to another one opens it", async ({ page }) => {
+	await page.goto("/changelog/");
+	const open = page.locator("details[data-version][open]");
+	await expect(open).toHaveCount(3);
+	const old = page.locator('[data-version="0.17.0"]');
+	await expect(old.locator("summary")).toContainText(/\d+ cambios?/);
+	await page.goto("/changelog/#v0.17.0");
+	await expect(old).toHaveAttribute("open", "");
+	await expect(old.locator("h2")).toBeInViewport();
+	// Closed again, the same link opens it: the address does not change, so no `hashchange` arrives
+	await old.locator("summary").click();
+	await expect(old).not.toHaveAttribute("open", "");
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page
+		.getByRole("navigation", { name: "En esta página" })
+		.getByRole("link", { name: "0.17.0" })
+		.click();
+	await expect(old).toHaveAttribute("open", "");
 });
