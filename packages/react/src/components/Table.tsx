@@ -692,10 +692,8 @@ function readable(type: TableCellType | undefined, value: unknown): unknown {
 
 const sortable = (value: unknown) => (value instanceof Date ? value.getTime() : value);
 
-const compare = (a: unknown, b: unknown, locale: string) =>
-	typeof a === "number" && typeof b === "number"
-		? a - b
-		: String(a).localeCompare(String(b), locale, { numeric: true, sensitivity: "base" });
+const compare = (a: unknown, b: unknown, text: Intl.Collator) =>
+	typeof a === "number" && typeof b === "number" ? a - b : text.compare(String(a), String(b));
 
 function TypedTable<R>({
 	columns,
@@ -739,6 +737,8 @@ function TypedTable<R>({
 				? sortCol.sortValue(row)
 				: readable(sortCol?.type, (row as Record<string, unknown>)[sortCol?.key ?? ""]),
 		);
+	// One for the whole table: `localeCompare` makes another in every comparison
+	const text = new Intl.Collator(m.locale, { numeric: true, sensitivity: "base" });
 	const shown =
 		sort && sortCol
 			? keyed
@@ -747,9 +747,7 @@ function TypedTable<R>({
 						// The rows with nothing to compare go last both ways
 						const gone = Number(missing(a.value)) - Number(missing(b.value));
 						if (gone || missing(a.value)) return gone;
-						return (
-							compare(a.value, b.value, m.locale) * (sort.direction === "ascending" ? 1 : -1)
-						);
+						return compare(a.value, b.value, text) * (sort.direction === "ascending" ? 1 : -1);
 					})
 			: keyed;
 	const toggleSort = (key: string) => {
@@ -761,8 +759,9 @@ function TypedTable<R>({
 		onSortChange?.(next);
 	};
 	const allKeys = shown.map((r) => r.key);
-	const allOn = allKeys.length > 0 && allKeys.every((k) => selected.includes(k));
-	const someOn = !allOn && allKeys.some((k) => selected.includes(k));
+	const chosen = new Set(selected);
+	const allOn = allKeys.length > 0 && allKeys.every((k) => chosen.has(k));
+	const someOn = !allOn && allKeys.some((k) => chosen.has(k));
 	const pad = size === "sm" ? "h-14 py-3" : "h-18 py-4";
 	const groupName = `${id}-seleccion`;
 	const narrows = columns.some((c) => c.narrow);
@@ -885,7 +884,7 @@ function TypedTable<R>({
 						</EmptyRow>
 					)}
 					{shown.map(({ row, key }, i) => {
-						const on = selected.includes(key);
+						const on = chosen.has(key);
 						return (
 							<tr
 								key={key}
