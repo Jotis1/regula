@@ -7,13 +7,16 @@ import { clipboard, expect, hydrated, searchReady, test } from "./fixtures";
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-const COMMAND = "claude mcp add --transport http regula https://regula.jotis.me/mcp";
+const COMMAND = "claude mcp add --transport http --scope user regula https://regula.jotis.me/mcp";
 
 test("/start/mcp/ explica la conexión y lista todas las herramientas", async ({ page }) => {
 	await page.goto("/start/mcp/");
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Servidor MCP");
 	await expect(page.getByRole("heading", { level: 2, name: "Conectar desde Claude Code" })).toBeVisible();
-	await expect(page.locator("[data-code]").first()).toContainText(COMMAND);
+	await expect(page.locator("[data-code]").first()).toContainText('"alwaysLoad": true');
+	await expect(page.locator("[data-code]", { hasText: COMMAND })).toBeVisible();
+	// The hook is the file that this repository uses
+	await expect(page.locator("[data-code]", { hasText: "regula-first-" })).toBeVisible();
 	// One entry per tool of the server: the page is built from the same registry. `search` is also a prefix of two
 	// other names, so the term is matched whole.
 	for (const tool of TOOLS)
@@ -41,7 +44,7 @@ test("cada JSON público lleva la versión del contrato en apiVersion", async ({
 test("el comando de Claude Code se copia entero", async ({ page, context }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await page.goto("/start/mcp/");
-	const block = page.locator("[data-code]").first();
+	const block = page.locator("[data-code]", { hasText: COMMAND });
 	// CodeSnippet is an island `client:visible`: its button answers once it is hydrated
 	await hydrated(block.locator("astro-island"));
 	await block.getByRole("button", { name: "Copiar" }).click();

@@ -3,6 +3,7 @@
 	"remoteCache": {
 		"signature": true
 	},
+	"globalDependencies": [".mcp.json", ".claude/settings.json", ".claude/hooks/regula-first.mjs"],
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],

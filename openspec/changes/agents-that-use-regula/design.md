@@ -51,7 +51,7 @@ La documentación no aclara si el arranque espera al servidor. Se mide con el se
 Un solo archivo, `.claude/hooks/regula-first.mjs`, sin dependencias, para dos momentos:
 
 - **Después de una herramienta de Regula** (`mcp__regula__.*`), haya ido bien o mal, deja una marca con el identificador de la sesión en la carpeta temporal. Que cuente también si falla evita que un MCP caído pare el trabajo.
-- **Antes de `Write`**, si el archivo no existe, acaba en `.tsx`, `.jsx`, `.astro` o `.vue` y no es un test, mira la marca. Si no está, lo para y dice qué hacer: `search` o `get_guide`.
+- **Antes de `Write`**, si el archivo no existe, acaba en `.tsx`, `.jsx`, `.astro` o `.vue` y no es un test, mira la marca. Si no está, lo para, deja la marca y dice qué hacer: `search` o `get_guide`. Así para una sola vez por sesión.
 
 No para los retoques: editar lo que ya existe no pasa por aquí. Si el propio hook falla, deja pasar.
 
@@ -90,4 +90,6 @@ Con Claude Code 2.1.358 en Windows, en modo no interactivo (`claude -p`) y con H
 | Tras `/compact` y al retomar la sesión | Mismo `session_id` |
 
 - **El hook se aplica también a los subagentes.** Si la sesión principal ya ha consultado Regula, un subagente pasa sin consultar.
-- **Falta por comprobar:** el arranque de una sesión interactiva con el servidor sin contestar, y que otro cliente ignore `alwaysLoad`. Lo segundo se mira antes de ponerlo en `AGT-003` (D3).
+- **Con el servidor caído, el agente se quedaba encerrado.** Sus herramientas no existen en la sesión, así que ni una llamada fallida dejaba marca. Por eso el hook la deja también al parar. Repetido el caso, avisa una vez, lo dice y crea el archivo.
+- **Otro cliente ignora `alwaysLoad`:** el inspector oficial de MCP (2.21.0) lee ese mismo `.mcp.json` y lista las nueve herramientas.
+- **Falta por comprobar:** el arranque de una sesión interactiva con el servidor sin contestar.

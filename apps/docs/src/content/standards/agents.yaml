@@ -94,9 +94,12 @@ rules:
       statement: >-
           La raíz tiene un `.mcp.json` que declara el servidor `regula` con la URL `https://regula.jotis.me/mcp`.
           Así el agente consulta las normas, los componentes y los tokens sin que cada persona lo conecte a mano.
+          La entrada lleva `alwaysLoad: true`, para que Claude Code tenga sus herramientas a la vista desde el principio.
       rationale: >-
           Las normas cambian. Un agente que las consulta en el MCP trabaja con la versión de hoy y no con la que
-          recuerda, y un agente que no tiene el servidor configurado acaba adivinando.
+          recuerda, y un agente que no tiene el servidor configurado acaba adivinando. Sin `alwaysLoad`, Claude Code solo
+          ve los nombres de las herramientas y tiene que buscarlas antes de usarlas. Los clientes que no conocen la opción
+          la ignoran.
       examples:
           good:
               - caption: El .mcp.json del repo
@@ -106,7 +109,8 @@ rules:
                       "mcpServers": {
                         "regula": {
                           "type": "http",
-                          "url": "https://regula.jotis.me/mcp"
+                          "url": "https://regula.jotis.me/mcp",
+                          "alwaysLoad": true
                         }
                       }
                     }
@@ -415,12 +419,13 @@ rules:
       statement: >-
           Antes de crear un componente propio, el agente busca en Regula, con su MCP (`search`, `list_components`,
           `get_component`) o en la guía. Si hay uno que sirve, lo usa, aunque tenga que componerlo con otros, y con su
-          aspecto de serie: no le pone un botón o un disparador propio si el suyo sirve. Si crea uno propio, la PR dice qué
-          buscó y por qué no servía lo que encontró.
+          aspecto de serie: no le pone un botón o un disparador propio si el suyo sirve. La propuesta de un cambio de
+          interfaz dice qué recetas, normas y componentes de Regula ha consultado, cuáles usa y, por cada pieza propia, por
+          qué no servía ninguno. La PR solo lo repite si cambió al programar. Sin propuesta, se dice en la PR.
       rationale: >-
           Un agente que no busca escribe de nuevo lo que ya existe: un campo de código o un modal propios, con menos
           accesibilidad y sin los tokens de la suite. Cada copia hay que mantenerla aparte, y la suite deja de verse
-          igual en todas sus apps. Decir en la PR qué se buscó deja ver si faltaba algo en Regula.
+          igual en todas sus apps. Dicho en la propuesta, se corrige antes de programar, y se ve si faltaba algo en Regula.
       examples:
           good:
               - caption: El código de un solo uso con el componente de Regula
@@ -439,7 +444,8 @@ rules:
       verification:
           kind: review
           review: >-
-              Que la PR no traiga un componente que Regula ya ofrece, o que diga qué se buscó y por qué no servía.
+              Que la propuesta, o la PR si no la hay, diga qué se ha consultado en Regula y por qué no servía para cada
+              pieza propia, y que no traiga un componente que Regula ya ofrece.
 
     - id: AGT-014
       title: El agente no escribe código hasta que una persona aprueba la propuesta

@@ -90,6 +90,7 @@ import {
 import { HeaderNavExample } from "./examples/header-nav";
 import { HighlightExample } from "./examples/highlight";
 import {
+	CardExample,
 	CardHeaderExample,
 	ContainerExample,
 	ContentDividerExample,
@@ -286,6 +287,7 @@ export const visualExamples: Record<string, ComponentType> = {
 	Terminal: TerminalExample,
 	Container: ContainerExample,
 	PageHeader: PageHeaderExample,
+	Card: CardExample,
 	CardHeader: CardHeaderExample,
 	SectionHeader: SectionHeaderExample,
 	SectionLabel: SectionLabelExample,

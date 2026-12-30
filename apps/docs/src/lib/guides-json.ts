@@ -4,6 +4,9 @@
 import { mdxToMdast } from "satteri";
 import ts from "typescript";
 import { parse } from "yaml";
+import regulaFirst from "../../../../.claude/hooks/regula-first.mjs?raw";
+import claudeSettings from "../../../../.claude/settings.json?raw";
+import mcpConfig from "../../../../.mcp.json?raw";
 import { API_VERSION, historyTerms } from "../features/mcp/contract";
 import { toolTerms } from "../features/mcp/guide";
 import sample from "../features/prose/sample.md?raw";
@@ -24,6 +27,9 @@ const VALUES: Record<string, () => unknown> = {
 	API_VERSION: () => API_VERSION,
 	"historyTerms()": historyTerms,
 	"toolTerms()": toolTerms,
+	"mcpConfig.trim()": () => mcpConfig.trim(),
+	"regulaFirst.trim()": () => regulaFirst.trim(),
+	"claudeSettings.trim()": () => claudeSettings.trim(),
 	"sample.rawContent().trim()": () => sample.trim(),
 };
 

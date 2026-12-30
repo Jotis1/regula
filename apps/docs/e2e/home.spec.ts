@@ -553,7 +553,7 @@ test.describe("the MCP server", () => {
 		await mcp(page).getByRole("button", { name: "Pausar" }).click();
 		await line(page, 3).click();
 		await expect(note(page)).toContainText("Regula responde");
-		await expect(part(page)).toContainText("Campo");
+		await expect(part(page)).toContainText("Calendario");
 		await expect(line(page, 3)).toHaveAttribute("aria-current", "true");
 		await expect(line(page, 3).locator("[data-fill]")).toHaveCSS("animation-play-state", "paused");
 	});

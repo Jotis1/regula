@@ -53,6 +53,11 @@ export const estructuraDePagina: Record<string, Start> = {
 			},
 		],
 	},
+	Card: {
+		props: { header: "Con título" },
+		children: "Este mes se van 84,20 € en pagos recurrentes.",
+		tweaks: { as: { kind: "hidden" } },
+	},
 	CardHeader: {
 		props: { title: "Suscripciones", badge: "12 activas", description: "Pagos recurrentes de este mes." },
 		tweaks: { menuLabel: { kind: "hidden" } },

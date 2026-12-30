@@ -1,5 +1,40 @@
 {
 	"permissions": {
 		"deny": ["Read(**/.env)", "Read(**/.env.*)"]
+	},
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bun \"$CLAUDE_PROJECT_DIR/.claude/hooks/regula-first.mjs\""
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "mcp__regula__.*",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bun \"$CLAUDE_PROJECT_DIR/.claude/hooks/regula-first.mjs\""
+					}
+				]
+			}
+		],
+		"PostToolUseFailure": [
+			{
+				"matcher": "mcp__regula__.*",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bun \"$CLAUDE_PROJECT_DIR/.claude/hooks/regula-first.mjs\""
+					}
+				]
+			}
+		]
 	}
 }

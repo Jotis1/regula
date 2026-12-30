@@ -15,7 +15,7 @@
 - **THEN** la propuesta incumple `AGT-013` y se corrige antes de programar
 
 ### Requirement: Un aviso antes de crear interfaz sin consultar
-En este repo, Claude Code SHALL parar la creación de un archivo de interfaz nuevo si en la sesión no se ha llamado a ninguna herramienta de Regula, y SHALL decir cómo seguir. No SHALL parar la edición de un archivo que ya existe, ni la creación de un test, ni el trabajo si el hook o el MCP fallan.
+En este repo, Claude Code SHALL parar la creación de un archivo de interfaz nuevo si en la sesión no se ha llamado a ninguna herramienta de Regula, y SHALL decir cómo seguir. SHALL parar una sola vez por sesión. No SHALL parar la edición de un archivo que ya existe, ni la creación de un test, ni el trabajo si el hook o el MCP fallan.
 
 #### Scenario: Pantalla nueva sin consultar
 - **WHEN** el agente crea un `.tsx` y no ha llamado a Regula en la sesión
@@ -26,5 +26,5 @@ En este repo, Claude Code SHALL parar la creación de un archivo de interfaz nue
 - **THEN** se crea
 
 #### Scenario: MCP caído
-- **WHEN** la llamada a Regula falla y el agente crea el archivo
+- **WHEN** el servidor no conecta y el agente vuelve a crear el archivo después del aviso
 - **THEN** se crea
