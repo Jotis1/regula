@@ -215,7 +215,7 @@ describe("Input: texto delante, desplegables y contraseña", () => {
 
 	it("contraseña: nombres sustituibles y sin botón con revealable={false}", () => {
 		const { rerender } = render(
-			<Input label="Clave" type="password" revealLabels={{ show: "Ver", hide: "Tapar" }} />,
+			<Input label="Clave" type="password" labels={{ showPassword: "Ver", hidePassword: "Tapar" }} />,
 		);
 		expect(screen.getByRole("button", { name: "Ver" })).toBeTruthy();
 		rerender(<Input label="Clave" type="password" revealable={false} />);

@@ -73,7 +73,7 @@ export function FilterBarExample() {
 				]}
 				defaultSegment="t"
 				search
-				searchPlaceholder="Buscar movimientos"
+				labels={{ searchPlaceholder: "Buscar movimientos" }}
 				activeFilters={[{ label: "Categoría: Hogar" }, { label: "Importe > 50 €" }]}
 				onRemoveFilter={nada}
 				onClear={nada}

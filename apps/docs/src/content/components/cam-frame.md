@@ -9,4 +9,4 @@ interactive: false
 
 **Evita.** Poner fondo al marco: taparía la cámara. Más de una etiqueta por marco. Esquinas distintas de `radius-2xl`, que es la de las tarjetas flotantes del sistema.
 
-**Ampliaciones sobre la guía.** `liveLabel` cambia "En directo". Ojo: `role` es el texto junto al nombre, no un rol ARIA.
+**Ampliaciones sobre la guía.** `labels.live` cambia "En directo". Ojo: `role` es el texto junto al nombre, no un rol ARIA.

@@ -717,8 +717,7 @@ const usage: Record<string, string> = {
 	label="Tema de la pantalla"
 	before={<Pantalla tema="oscuro" />}
 	after={<Pantalla tema="claro" />}
-	beforeLabel="Oscuro"
-	afterLabel="Claro"
+	labels={{ before: "Oscuro", after: "Claro" }}
 	ratio="16 / 9"
 />`,
 	Spotlight: `<Spotlight active note="Ahora en gris" notePlacement="bottom">

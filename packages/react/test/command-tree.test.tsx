@@ -98,7 +98,7 @@ describe("CommandMenu", () => {
 	});
 
 	it("estado vacío con texto sustituible y sin lista", async () => {
-		render(<CommandMenu groups={groups()} emptyText="Prueba con «gasto»." />);
+		render(<CommandMenu groups={groups()} labels={{ noResultsHint: "Prueba con «gasto»." }} />);
 		await userEvent.type(screen.getByRole("combobox"), "zzz");
 		expect(screen.queryByRole("listbox")).toBeNull();
 		const status = screen.getByRole("status");

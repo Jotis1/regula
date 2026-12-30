@@ -56,6 +56,16 @@ export interface InlineCTAFile {
 	icon?: ReactNode;
 }
 
+/** The texts that the component brings, to replace or translate them. */
+export interface InlineCTALabels {
+	/** Label of the field of `email`. @default "Suscríbete a las novedades" */
+	email: string;
+	/** Example inside the field of `email`. @default "tu@correo.com" */
+	emailPlaceholder: string;
+	/** Text of the button of `email`. @default "Suscribirse" */
+	submit: string;
+}
+
 export interface InlineCTAProps {
 	/** Qué se propone, como "Conecta tu banco". */
 	title: ReactNode;
@@ -80,15 +90,8 @@ export interface InlineCTAProps {
 	 * En un contenedor estrecho, los botones ocupan todo el ancho.
 	 */
 	type?: InlineCTAType;
-	/** Etiqueta del campo de `email`. @default "Suscríbete a las novedades" */
-	emailLabel?: string;
-	/**
-	 * Example inside the email field.
-	 * @default "tu@correo.com"
-	 */
-	emailPlaceholder?: string;
-	/** Texto del botón de `email`. @default "Suscribirse" */
-	submitLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: Partial<InlineCTALabels>;
 	/** Avisa con el correo escrito al pulsar el botón (o Enter) en `email`. */
 	onSubmit?: (email: string) => void;
 	/** El plan de `change-plan`. */
@@ -134,9 +137,7 @@ export function InlineCTA({
 	icon,
 	image,
 	imageAlt,
-	emailLabel = es.newsletterSignUp,
-	emailPlaceholder = es.emailExample,
-	submitLabel = es.newsletterSubmit,
+	labels,
 	onSubmit,
 	plan,
 	features,
@@ -169,9 +170,9 @@ export function InlineCTA({
 			<>
 				{heading}
 				<InlineCTAEmail
-					label={emailLabel}
-					placeholder={emailPlaceholder}
-					submitLabel={submitLabel}
+					label={labels?.email ?? es.newsletterSignUp}
+					placeholder={labels?.emailPlaceholder ?? es.emailExample}
+					submitLabel={labels?.submit ?? es.newsletterSubmit}
 					onSubmit={onSubmit}
 				/>
 			</>

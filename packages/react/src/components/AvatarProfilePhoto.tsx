@@ -20,8 +20,11 @@ export interface AvatarProfilePhotoProps {
 	size?: AvatarProfilePhotoSize;
 	/** Sello de verificado abajo a la derecha. */
 	verified?: boolean;
-	/** Texto para lectores del sello. @default "Verificado" */
-	verifiedLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** What a screen reader says of the seal. @default "Verificado" */
+		verified?: string;
+	};
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -53,9 +56,10 @@ export function AvatarProfilePhoto({
 	initials,
 	size = "md",
 	verified,
-	verifiedLabel = es.verified,
+	labels,
 	className,
 }: AvatarProfilePhotoProps) {
+	const verifiedLabel = labels?.verified ?? es.verified;
 	// Con iniciales y nombre, el conjunto es una imagen con nombre (y el sello entra en él)
 	const named = Boolean(alt && !src);
 	const a11y = named

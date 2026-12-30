@@ -120,7 +120,11 @@ describe("SubscribeCard", () => {
 
 	it("own messages and fields; the name of the field is not its placeholder", async () => {
 		render(
-			<SubscribeCard placeholder="ana@regula.app" successMessage="Hecho" onSubscribe={async () => {}}>
+			<SubscribeCard
+				placeholder="ana@regula.app"
+				labels={{ success: "Hecho" }}
+				onSubscribe={async () => {}}
+			>
 				<label>
 					<input type="checkbox" required /> Acepto
 				</label>

@@ -11,7 +11,7 @@ astroNote: "El contexto no pasa de una isla a otra: envuelve con él lo que hay 
 
 **En Next.** Un catálogo con funciones no puede pasar de un Server Component a uno de cliente: pon `RegulaMessages` y su catálogo en un componente propio con `"use client"`, y úsalo en el layout.
 
-**Quién manda.** Primero la prop del texto (`closeLabel`), luego `labels`, luego el `RegulaMessages` más cercano y, al final, el español.
+**Quién manda.** Primero `labels`, luego el `RegulaMessages` más cercano y, al final, el español.
 
 **Fechas y números.** Con `locale` («en-GB»), los calendarios, `DatePicker`, `NumberInput` y `ColorPicker` escriben en ese idioma los meses, los días y los decimales.
 

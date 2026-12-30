@@ -60,10 +60,13 @@ export interface NumberInputProps extends FieldProps {
 	disabled?: boolean;
 	/** Nombre del campo al enviar el formulario. */
 	name?: string;
-	/** Nombres de los botones. Por defecto, "Restar" y "Sumar". */
-	decrementLabel?: string;
-	/** Accessible name of the button that raises the value. */
-	incrementLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the button that lowers the value. @default "Restar" */
+		decrement?: string;
+		/** Accessible name of the button that raises the value. @default "Sumar" */
+		increment?: string;
+	};
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
 	/** The element that takes the focus, to call `focus()` on it. */
@@ -144,15 +147,14 @@ export function NumberInput({
 	placeholder,
 	disabled,
 	name,
-	decrementLabel: decrementLabelProp,
-	incrementLabel: incrementLabelProp,
+	labels,
 	id: givenId,
 	className,
 	ref,
 }: NumberInputProps) {
 	const m = useMessages();
-	const decrementLabel = decrementLabelProp ?? m.decrement;
-	const incrementLabel = incrementLabelProp ?? m.increment;
+	const decrementLabel = labels?.decrement ?? m.decrement;
+	const incrementLabel = labels?.increment ?? m.increment;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const { error, clearError, onInvalidCapture } = useFieldError(givenError, value);

@@ -10,7 +10,7 @@ astroNote: "`onSubscribe` es una función y no cruza de Astro a una isla: envué
 
 **Uso.** En la barra lateral o al final de una entrada del blog. Para la suscripción en una sección de la portada, `InlineCTA` o el pie (`Footer`).
 
-**Envío.** Si `onSubscribe` devuelve una promesa, el botón carga hasta que termina y no se envía dos veces. Después la tarjeta dice si ha ido bien, y vacía el campo, o mal, y deja el correo escrito; al volver a escribir, el mensaje se va. Cambia los textos con `successMessage` y `errorMessage`. Si no devuelve nada, el mensaje lo pones tú.
+**Envío.** Si `onSubscribe` devuelve una promesa, el botón carga hasta que termina y no se envía dos veces. Después la tarjeta dice si ha ido bien, y vacía el campo, o mal, y deja el correo escrito; al volver a escribir, el mensaje se va. Cambia los textos con `labels.success` y `labels.error`. Si no devuelve nada, el mensaje lo pones tú.
 
 **Campos propios.** Lo que pongas dentro va entre el correo y el botón, como un `Checkbox` obligatorio para el consentimiento.
 

@@ -2076,7 +2076,7 @@
 			"label": "Sin resultados",
 			"props": {
 				"groups": [],
-				"emptyText": "Nada coincide con tu búsqueda."
+				"labels": { "noResultsHint": "Nada coincide con tu búsqueda." }
 			}
 		}
 	],

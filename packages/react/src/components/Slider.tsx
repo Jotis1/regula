@@ -69,8 +69,13 @@ export interface RangeSliderProps extends SliderBaseProps {
 	defaultValue?: [number, number];
 	/** Called with the new `[start, end]` as either handle moves. */
 	onChange?: (value: [number, number]) => void;
-	/** Nombre de cada mando para lectores de pantalla. Por defecto, «Mínimo» y «Máximo». */
-	thumbLabels?: [string, string];
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the handle of the minimum. @default "Mínimo" */
+		min?: string;
+		/** Accessible name of the handle of the maximum. @default "Máximo" */
+		max?: string;
+	};
 }
 
 export type SliderProps = SingleSliderProps | RangeSliderProps;
@@ -88,7 +93,7 @@ export function Slider(props: SliderProps) {
 		const text = valueText ? valueText(v) : props.format?.(v);
 		return typeof text === "string" ? text : undefined;
 	};
-	const names = props.range ? (props.thumbLabels ?? [m.sliderMin, m.sliderMax]) : [];
+	const names = props.range ? [props.labels?.min ?? m.sliderMin, props.labels?.max ?? m.sliderMax] : [];
 	const controlled = props.value !== undefined;
 	// Pulled by the pointer, the handle stays under it. With a click or a key, it slides to its place (STA-003).
 	const [pulled, setPulled] = useState(false);

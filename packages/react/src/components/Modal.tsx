@@ -42,8 +42,11 @@ export interface ModalProps {
 	children?: ReactNode;
 	/** Cierra con la X, Escape o un clic fuera. Sin él no hay X y el modal no se puede descartar. */
 	onClose?: () => void;
-	/** Nombre accesible del botón de cerrar. @default «Cerrar» */
-	closeLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the close button. @default "Cerrar" */
+		close?: string;
+	};
 	/**
 	 * Ancho máximo.
 	 * @default 480
@@ -74,7 +77,7 @@ export function Modal({
 	actions,
 	children,
 	onClose,
-	closeLabel,
+	labels,
 	width,
 	contained,
 	align,
@@ -188,7 +191,7 @@ export function Modal({
 			) : null}
 			{onClose ? (
 				<CloseButton
-					label={closeLabel ?? m.close}
+					label={labels?.close ?? m.close}
 					onClick={onClose}
 					className="absolute top-4 right-4"
 				/>

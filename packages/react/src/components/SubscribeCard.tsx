@@ -7,6 +7,16 @@ import { Button } from "./Button.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { useMessages } from "./RegulaMessages.js";
 
+/** The texts that the component brings, to replace or translate them. */
+export interface SubscribeCardLabels {
+	/** Text of the button. @default "Suscribirme" */
+	submit: string;
+	/** Said when the promise of `onSubscribe` ends well. @default "Gracias por suscribirte." */
+	success: ReactNode;
+	/** Said when the promise of `onSubscribe` fails, with the email still written. @default "No se ha podido enviar. Prueba otra vez." */
+	error: ReactNode;
+}
+
 export interface SubscribeCardProps {
 	/**
 	 * Title of the card.
@@ -27,19 +37,9 @@ export interface SubscribeCardProps {
 	variant?: "default" | "line";
 	/**
 	 * Recibe el correo al enviar el formulario. Si devuelve una promesa, el botón carga hasta que termina y la tarjeta dice
-	 * si ha ido bien (`successMessage`) o mal (`errorMessage`).
+	 * si ha ido bien (`labels.success`) o mal (`labels.error`).
 	 */
 	onSubscribe?: (email: string) => unknown;
-	/**
-	 * Said when the promise of `onSubscribe` ends well.
-	 * @default "Gracias por suscribirte."
-	 */
-	successMessage?: ReactNode;
-	/**
-	 * Said when the promise of `onSubscribe` fails. The email stays written.
-	 * @default "No se ha podido enviar. Prueba otra vez."
-	 */
-	errorMessage?: ReactNode;
 	/** Campos propios entre el correo y el botón, como la casilla de consentimiento. */
 	children?: ReactNode;
 	/**
@@ -47,11 +47,8 @@ export interface SubscribeCardProps {
 	 * @default "Tu correo"
 	 */
 	placeholder?: string;
-	/**
-	 * Text of the button.
-	 * @default "Suscribirme"
-	 */
-	buttonLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: Partial<SubscribeCardLabels>;
 	/** Bajo el campo: «Lee nuestra política de privacidad», con su enlace. */
 	privacy?: ReactNode;
 	/** Extra classes, merged with the component's own. */
@@ -68,11 +65,9 @@ export function SubscribeCard({
 	description,
 	variant = "default",
 	onSubscribe,
-	successMessage,
-	errorMessage,
 	children,
 	placeholder: placeholderProp,
-	buttonLabel: buttonLabelProp,
+	labels,
 	privacy,
 	className,
 }: SubscribeCardProps) {
@@ -83,7 +78,7 @@ export function SubscribeCard({
 	const busy = useRef(false);
 	const title = titleProp ?? m.newsletter;
 	const placeholder = placeholderProp ?? m.yourEmail;
-	const buttonLabel = buttonLabelProp ?? m.subscribe;
+	const buttonLabel = labels?.submit ?? m.subscribe;
 	const id = useId();
 	const submit = async (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -161,9 +156,11 @@ export function SubscribeCard({
 					{/* Always there, so that a screen reader hears what comes in */}
 					<div role="status" className="text-sm">
 						{state === "done" ? (
-							<p className="m-0 pt-3 text-success-primary">{successMessage ?? m.subscribed}</p>
+							<p className="m-0 pt-3 text-success-primary">{labels?.success ?? m.subscribed}</p>
 						) : state === "failed" ? (
-							<p className="m-0 pt-3 text-error-primary">{errorMessage ?? m.subscribeFailed}</p>
+							<p className="m-0 pt-3 text-error-primary">
+								{labels?.error ?? m.subscribeFailed}
+							</p>
 						) : null}
 					</div>
 				</div>

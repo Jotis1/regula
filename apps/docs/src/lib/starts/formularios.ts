@@ -139,7 +139,6 @@ export const formularios: Record<string, Start> = {
 			placeholder: { kind: "text" },
 			disabled: { kind: "toggle" },
 			iconTrailing: { kind: "icon" },
-			pickerLabel: { kind: "hidden" },
 			leadingSelect: {
 				kind: "content",
 				options: [
@@ -168,11 +167,6 @@ export const formularios: Record<string, Start> = {
 				reason: 'Solo con type="password".',
 			},
 			{
-				when: { type: TIPOS_DE_INPUT.filter((t) => t !== "file") },
-				disable: ["chooseFileLabel", "noFileLabel"],
-				reason: 'Solo con type="file".',
-			},
-			{
 				when: { type: TIPOS_DE_INPUT.filter((t) => t !== "card") },
 				disable: ["cardLogos"],
 				reason: 'Solo con type="card", al escribir el número.',
@@ -198,8 +192,6 @@ export const formularios: Record<string, Start> = {
 	NumberInput: {
 		props: { label: "Invitados", defaultValue: 2, min: 1, max: 12 },
 		tweaks: {
-			decrementLabel: { kind: "hidden" },
-			incrementLabel: { kind: "hidden" },
 			placeholder: { kind: "hidden" },
 			step: { kind: "number", min: 0.5, step: 0.5 },
 			format: {
@@ -249,7 +241,6 @@ export const formularios: Record<string, Start> = {
 	Select: {
 		props: { label: "Categoría", placeholder: "Elige una", options: ["Casa", "Coche", "Ocio"] },
 		tweaks: {
-			emptyLabel: { kind: "hidden" },
 			options: {
 				kind: "content",
 				options: [
@@ -328,12 +319,6 @@ export const formularios: Record<string, Start> = {
 					},
 				],
 			},
-			searchLabel: { kind: "hidden" },
-			emptyTitle: { kind: "hidden" },
-			emptyDescription: { kind: "hidden" },
-			clearSearchLabel: { kind: "hidden" },
-			resetLabel: { kind: "hidden" },
-			selectAllLabel: { kind: "hidden" },
 		},
 		rules: [
 			{
@@ -474,8 +459,6 @@ export const formularios: Record<string, Start> = {
 		tweaks: {
 			alpha: { kind: "hidden" },
 			model: { kind: "hidden" },
-			hexLabel: { kind: "hidden" },
-			hueLabel: { kind: "hidden" },
 			defaultAlpha: { kind: "number", min: 0, max: 1, step: 0.1 },
 			tabs: {
 				kind: "content",
@@ -533,11 +516,6 @@ export const formularios: Record<string, Start> = {
 				when: { type: ["gradient", "image", "brand", "gray", "saved-md"] },
 				disable: ["defaultAlpha"],
 				reason: "Este tipo no enseña la opacidad.",
-			},
-			{
-				when: { type: TIPOS_DE_COLOR.filter((t) => !["solid", "palette", "saved-md"].includes(t)) },
-				disable: ["swatchesLabel"],
-				reason: "Este tipo no lleva ese título.",
 			},
 		],
 	},

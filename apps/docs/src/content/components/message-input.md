@@ -14,4 +14,4 @@ astroNote: "`onSend` es una función y no cruza de Astro a una isla: envuélvelo
 
 **Alto.** El campo crece con el texto hasta ocho líneas; después se desplaza por dentro.
 
-**Detalles.** Envía el texto sin espacios a los lados. Con un método de entrada (IME) a medias, Enter confirma la palabra y no envía. `attachLabel` cambia el nombre accesible del botón de adjuntar.
+**Detalles.** Envía el texto sin espacios a los lados. Con un método de entrada (IME) a medias, Enter confirma la palabra y no envía. `labels.attach` cambia el nombre accesible del botón de adjuntar.

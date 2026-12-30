@@ -13,8 +13,11 @@ export interface FieldGroupProps {
 	error?: string | boolean;
 	/** Adds the asterisk after the title, and says it to a screen reader. */
 	required?: boolean;
-	/** What a screen reader says of a required group. @default "obligatorio" */
-	requiredLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** What a screen reader says of a required group. @default "obligatorio" */
+		required?: string;
+	};
 	/** Turns off every field of the group: none can be used or is sent. */
 	disabled?: boolean;
 	/**
@@ -33,7 +36,7 @@ export function FieldGroup({
 	hint,
 	error,
 	required,
-	requiredLabel = es.required,
+	labels,
 	disabled,
 	variant = "plain",
 	className,
@@ -70,7 +73,7 @@ export function FieldGroup({
 							*
 						</span>
 						{/* A `fieldset` cannot be aria-required */}
-						<span className="sr-only"> ({requiredLabel})</span>
+						<span className="sr-only"> ({labels?.required ?? es.required})</span>
 					</>
 				) : null}
 			</legend>

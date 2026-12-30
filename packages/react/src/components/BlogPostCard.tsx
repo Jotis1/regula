@@ -42,8 +42,11 @@ export interface BlogPostCardProps {
 	};
 	/** Etiquetas de color, con `meta="tags"`. */
 	tags?: { label: ReactNode; color?: BadgeColor }[];
-	/** Texto del enlace con `meta="overlay"`. @default "Leer la entrada" */
-	readLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Text of the link with `meta="overlay"`. @default "Leer la entrada" */
+		read?: string;
+	};
 	/**
 	 * `simple`: the photo and the text, loose on the page. `card`: everything in a card with a border.
 	 * @default "simple"
@@ -80,7 +83,7 @@ export function BlogPostCard({
 	readTime,
 	author,
 	tags,
-	readLabel = es.readPost,
+	labels,
 	variant = "simple",
 	meta = "category",
 	orientation = "vertical",
@@ -211,7 +214,7 @@ export function BlogPostCard({
 							aria-hidden="true"
 							className="flex items-center gap-2 text-md font-semibold text-brand-secondary"
 						>
-							{readLabel}
+							{labels?.read ?? es.readPost}
 							<ArrowUpRight size={20} />
 						</span>
 					) : null}

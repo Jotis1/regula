@@ -471,7 +471,7 @@ it("FieldGroup says that it is required", () => {
 	);
 	expect(screen.getByRole("group", { name: /^Avisos\s*\(obligatorio\)$/ })).toBeTruthy();
 	rerender(
-		<FieldGroup label="Alerts" required requiredLabel="required">
+		<FieldGroup label="Alerts" required labels={{ required: "required" }}>
 			<input />
 		</FieldGroup>,
 	);

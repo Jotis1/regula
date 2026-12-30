@@ -28,8 +28,11 @@ export interface ChannelBannerProps {
 	eyebrow?: ReactNode;
 	/** Horario a la derecha, dentro de la zona segura; no más de cuatro filas. */
 	schedule?: ChannelBannerSlot[];
-	/** Nombre del horario para lectores de pantalla (ampliación sobre la guía). @default "Horario de directos" */
-	scheduleLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Name of the schedule for screen readers. @default "Horario de directos" */
+		schedule?: string;
+	};
 	/** Mide `1200 × scale` (`scale={1}` para exportarlo tal cual). Sin él se ajusta al ancho del contenedor. */
 	scale?: number;
 	/** Extra classes, merged with the component's own. */
@@ -47,7 +50,7 @@ export function ChannelBanner({
 	tagline,
 	eyebrow,
 	schedule,
-	scheduleLabel,
+	labels,
 	scale,
 	className,
 }: ChannelBannerProps) {
@@ -66,7 +69,7 @@ export function ChannelBanner({
 			</div>
 			{schedule?.length ? (
 				<ul
-					aria-label={scheduleLabel ?? es.streamSchedule}
+					aria-label={labels?.schedule ?? es.streamSchedule}
 					className="absolute top-1/2 right-[120px] m-0 w-[300px] -translate-y-1/2 list-none overflow-hidden rounded-xl border-2 border-secondary bg-primary_alt p-0"
 				>
 					{schedule.map((r, i) => (

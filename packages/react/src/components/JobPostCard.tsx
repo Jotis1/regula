@@ -33,8 +33,11 @@ export interface JobPostCardProps {
 	salary?: ReactNode;
 	/** Encima del título en `card-link`. */
 	category?: ReactNode;
-	/** Enlace de `card-link`. @default "Ver la oferta" */
-	viewLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Text of the link of `card-link`. @default "Ver la oferta" */
+		view?: string;
+	};
 	/**
 	 * - `simple`: loose on the page, with a line on top. For a list of many.
 	 * - `card-link`: a card that ends with a link to the offer.
@@ -63,7 +66,7 @@ export function JobPostCard({
 	employment,
 	salary,
 	category,
-	viewLabel = es.viewJob,
+	labels,
 	variant = "simple",
 	className,
 }: JobPostCardProps) {
@@ -132,7 +135,7 @@ export function JobPostCard({
 						aria-hidden="true"
 						className="flex flex-none items-center gap-1.5 text-sm font-semibold text-brand-secondary @max-md:hidden"
 					>
-						{viewLabel}
+						{labels?.view ?? es.viewJob}
 						<ArrowUpRight size={20} />
 					</span>
 				) : null}

@@ -14,4 +14,4 @@ astroNote: "La cuenta atrás, el formulario de correo y `onClose` necesitan Java
 
 **Cuenta atrás en `brand`.** Las unidades (días, horas…) van en `text-primary_on-brand` y no en `text-tertiary_on-brand` como en la guía: sobre la celda de la cuenta atrás este último se queda en 4,4:1, por debajo del 4,5:1 que pide un texto de 11px.
 
-**Accesibilidad.** Es una región con nombre (el título, o `aria-label`). La cuenta atrás es un `timer` cuyo nombre dice el tiempo entero ("3 días, 2 horas, 29 min, 45 seg"). El correo es un campo `email` obligatorio. La X se llama "Cerrar aviso" (se cambia con `closeLabel`).
+**Accesibilidad.** Es una región con nombre (el título, o `aria-label`). La cuenta atrás es un `timer` cuyo nombre dice el tiempo entero ("3 días, 2 horas, 29 min, 45 seg"). El correo es un campo `email` obligatorio. La X se llama "Cerrar aviso" (se cambia con `labels.close`).

@@ -137,7 +137,7 @@ describe("Slider: range", () => {
 	});
 
 	it("los nombres de los mandos se pueden cambiar", () => {
-		render(<Slider range aria-label="Precio" thumbLabels={["Desde", "Hasta"]} />);
+		render(<Slider range aria-label="Precio" labels={{ min: "Desde", max: "Hasta" }} />);
 		expect(screen.getByRole("slider", { name: /Desde/ })).toBeTruthy();
 		expect(screen.getByRole("slider", { name: /Hasta/ })).toBeTruthy();
 	});

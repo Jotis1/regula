@@ -194,7 +194,6 @@ export const webDeMarketing: Record<string, Start> = {
 			description: "Una guía corta para dejar las cuentas al día sin hojas de cálculo.",
 			category: "Guías",
 			readTime: "5 min de lectura",
-			readLabel: "Leer la entrada",
 			author: "Con iniciales",
 			tags: "Tres etiquetas",
 			image: "Portada",
@@ -202,7 +201,6 @@ export const webDeMarketing: Record<string, Start> = {
 		rules: [
 			inPost("read-time", ["readTime"], "Solo sale con meta en read-time."),
 			inPost("tags", ["tags"], "Solo salen con meta en tags."),
-			inPost("overlay", ["readLabel"], "Solo sale con meta en overlay."),
 			{
 				when: { meta: "tags" },
 				disable: ["category"],
@@ -214,7 +212,7 @@ export const webDeMarketing: Record<string, Start> = {
 				name: "Lo esencial",
 				props: ["variant", "meta", "orientation", "title", "description", "image"],
 			},
-			{ name: "Contenido", props: ["category", "author", "readTime", "tags", "readLabel"] },
+			{ name: "Contenido", props: ["category", "author", "readTime", "tags"] },
 		],
 		shortcuts: [{ label: "Entrada destacada", props: { variant: "card", orientation: "horizontal" } }],
 	},
@@ -299,10 +297,9 @@ export const webDeMarketing: Record<string, Start> = {
 			flag: "Bandera",
 			employment: "Jornada completa",
 			salary: "40.000-50.000 €",
-			viewLabel: "Ver la oferta",
 		},
 		rules: [
-			inJob(["card-link"], ["category", "viewLabel"], "Solo sale en card-link."),
+			inJob(["card-link"], ["category"], "Solo sale en card-link."),
 			inJob(["card-details"], ["flag", "salary"], "Solo sale en card-details."),
 			inJob(
 				["simple", "card-link"],
@@ -317,7 +314,7 @@ export const webDeMarketing: Record<string, Start> = {
 			},
 			{
 				name: "Condiciones",
-				props: ["location", "flag", "employment", "salary", "category", "viewLabel"],
+				props: ["location", "flag", "employment", "salary", "category"],
 			},
 		],
 	},

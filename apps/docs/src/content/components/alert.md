@@ -8,7 +8,7 @@ astroNote: "Con `onClose` o acciones que hacen algo necesita funciones: envuélv
 
 **Visual.** `bg-primary_alt`, borde `border-primary`, `radius-xl`, `shadow-xs`, icono `FeaturedIcon` outline. El color va solo en el icono: el texto sigue en `text-secondary` / `text-tertiary`.
 
-**Accesibilidad.** Los errores se anuncian al momento (`role="alert"`); el resto, sin interrumpir (`role="status"`). El icono cambia con el color, así que el estado no depende solo del color. La X se llama "Descartar" (se cambia con `closeLabel`).
+**Accesibilidad.** Los errores se anuncian al momento (`role="alert"`); el resto, sin interrumpir (`role="status"`). El icono cambia con el color, así que el estado no depende solo del color. La X se llama "Descartar" (se cambia con `labels.close`).
 
 **Detalles.** Sin `icon`, cada color trae el suyo: `info-circle` (gris y marca), `check-circle`, `alert-triangle` y `alert-circle`. Los botones que no caben pasan de línea, y una palabra más larga que la caja se parte.
 

@@ -838,7 +838,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 					]}
 					defaultSegment="t"
 					search
-					searchPlaceholder="Buscar movimientos"
+					labels={{ searchPlaceholder: "Buscar movimientos" }}
 					onOpenFilters={() => {}}
 				/>
 			</div>
@@ -1750,8 +1750,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 					label="Tema de la pantalla"
 					before={<ExpensesScreen mode="dark" />}
 					after={<ExpensesScreen mode="light" />}
-					beforeLabel="Oscuro"
-					afterLabel="Claro"
+					labels={{ before: "Oscuro", after: "Claro" }}
 					defaultValue={45}
 					height={250}
 				/>

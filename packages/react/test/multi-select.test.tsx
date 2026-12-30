@@ -72,11 +72,13 @@ describe("MultiSelect", () => {
 			<MultiSelect
 				label="Equipos"
 				options={TEAMS}
-				searchLabel="Filtrar"
-				emptyTitle="Nada por aquí"
-				clearSearchLabel="Limpiar"
-				resetLabel="Ninguno"
-				selectAllLabel="Todos"
+				labels={{
+					search: "Filtrar",
+					noResults: "Nada por aquí",
+					clearSearch: "Limpiar",
+					reset: "Ninguno",
+					selectAll: "Todos",
+				}}
 			/>,
 		);
 		await userEvent.click(field());

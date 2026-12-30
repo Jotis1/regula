@@ -53,7 +53,7 @@ export const GRUPOS: Record<string, Group[]> = {
 		{ name: "Ayuda y estado", props: ["hint", "error", "required", "disabled"] },
 	],
 	ColorPicker: [
-		{ name: "Lo esencial", props: ["type", "swatches", "swatchesLabel"] },
+		{ name: "Lo esencial", props: ["type", "swatches"] },
 		{ name: "Según el tipo", props: ["tabs", "defaultModel", "defaultAlpha", "defaultGradientKind"] },
 	],
 	Input: [
@@ -72,7 +72,7 @@ export const GRUPOS: Record<string, Group[]> = {
 		},
 		{
 			name: "Solo con algunos tipos",
-			props: ["revealable", "chooseFileLabel", "noFileLabel", "cardLogos"],
+			props: ["revealable", "cardLogos"],
 		},
 	],
 	Table: [
@@ -108,7 +108,6 @@ export const GRUPOS: Record<string, Group[]> = {
 	InlineCTA: [
 		{ name: "Lo esencial", props: ["type", "title", "description", "actions"] },
 		{ name: "Icono e imagen", props: ["icon", "image"] },
-		{ name: "Formulario de correo", props: ["emailLabel", "emailPlaceholder", "submitLabel"] },
 		{ name: "Contenido de cada tipo", props: ["plan", "features", "payment", "file"] },
 	],
 };

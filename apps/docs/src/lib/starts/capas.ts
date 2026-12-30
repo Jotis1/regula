@@ -45,7 +45,6 @@ export const capas: Record<string, Start> = {
 			actions: "Guardar y cancelar",
 		},
 		fill: 440,
-		tweaks: { closeLabel: { kind: "hidden" } },
 		rules: [{ when: { side: "bottom" }, disable: ["width"], reason: "Desde abajo ocupa todo el ancho." }],
 		groups: [
 			{ name: "Lo esencial", props: ["title", "description", "children", "actions"] },
@@ -65,7 +64,6 @@ export const capas: Record<string, Start> = {
 		],
 	},
 	Modal: {
-		tweaks: { closeLabel: { kind: "hidden" } },
 		rules: [
 			{
 				when: { icon: null },

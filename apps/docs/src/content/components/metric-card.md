@@ -14,6 +14,6 @@ astroNote: "Con `onMenu` necesita una función: envuélvelo en un `.tsx` y úsal
 
 **Sin cambios.** Con `trend="flat"`, el cambio va en gris y con una raya. Si no pasas `trend`, un cambio de cero (`0%`) ya sale así. En `chart`, un valor que no es un número se salta.
 
-**Ampliaciones sobre la guía.** En la guía el botón de tres puntos no hacía nada: aquí `onMenu` recibe el clic y `menuLabel` cambia su nombre ("Más opciones"). `menu` también admite un nodo, como un `Dropdown` con su propio `trigger`.
+**Ampliaciones sobre la guía.** En la guía el botón de tres puntos no hacía nada: aquí `onMenu` recibe el clic y `labels.menu` cambia su nombre ("Más opciones"). `menu` también admite un nodo, como un `Dropdown` con su propio `trigger`.
 
 **Movimiento.** Para que la cifra se mueva al cambiar, pasa un [`AnimatedNumber`](/components/animated-number/) en `value`.

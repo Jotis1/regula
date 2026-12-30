@@ -148,12 +148,8 @@ export const navegacion: Record<string, Start> = {
 		tall: true,
 		props: { label: "Opciones", items: "Acciones" },
 		tweaks: {
-			// Names for screen readers, and texts that are only seen while searching or with `onAddAccount`
+			// Name for screen readers
 			triggerLabel: { kind: "hidden" },
-			searchPlaceholder: { kind: "hidden" },
-			emptyLabel: { kind: "hidden" },
-			accountsLabel: { kind: "hidden" },
-			addAccountLabel: { kind: "hidden" },
 		},
 		rules: [
 			{
@@ -462,7 +458,7 @@ export const navegacion: Record<string, Start> = {
 		groups: [
 			{
 				name: "Lo esencial",
-				props: ["variant", "activeFilters", "segments", "search", "searchPlaceholder"],
+				props: ["variant", "activeFilters", "segments", "search"],
 			},
 			{ name: "Piezas de cada tipo", props: ["dates", "extra", "fields", "conditions"] },
 		],
@@ -474,13 +470,8 @@ export const navegacion: Record<string, Start> = {
 			},
 			{
 				when: { variant: ["tabs-date", "dropdowns", "dropdowns-date", "advanced"] },
-				disable: ["search", "searchPlaceholder"],
+				disable: ["search"],
 				reason: "Este tipo no lleva buscador.",
-			},
-			{
-				when: { search: null },
-				disable: ["searchPlaceholder"],
-				reason: "Es el texto del buscador.",
 			},
 			{
 				when: { variant: ["dropdowns", "dropdowns-date", "advanced"] },

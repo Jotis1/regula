@@ -14,4 +14,4 @@ astroNote: "Con `onMenu` necesita una función: envuélvelo en un `.tsx` y úsal
 
 **Detalles.** Funciona sin JavaScript. El título es un `<h3>` (en la guía era un bloque sin nivel de encabezado), y `headingLevel` pone el que toque en tu página sin cambiar el aspecto; la insignia es `brand` si no se indica otro color.
 
-**Ampliaciones sobre la guía.** Como en `MetricCard`: `menuLabel` cambia el nombre del botón de tres puntos ("Más opciones") y `menu` también admite un nodo, como un `Dropdown` con su propio `trigger`.
+**Ampliaciones sobre la guía.** Como en `MetricCard`: `labels.menu` cambia el nombre del botón de tres puntos ("Más opciones") y `menu` también admite un nodo, como un `Dropdown` con su propio `trigger`.

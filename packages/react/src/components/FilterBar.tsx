@@ -15,6 +15,8 @@ export interface FilterBarLabels {
 	segments: string;
 	/** Nombre del buscador (el placeholder es `searchPlaceholder`). @default "Buscar" */
 	search: string;
+	/** Placeholder of the search box. By default, the text of `search`. */
+	searchPlaceholder: string;
 	/** The button that opens the filters. @default "Filtros" */
 	filters: string;
 	/** The button that removes all the filters. @default "Limpiar todo" */
@@ -50,11 +52,6 @@ export interface FilterBarProps {
 	searchValue?: string;
 	/** Recibe el texto del buscador en cada cambio. */
 	onSearchChange?: (query: string) => void;
-	/**
-	 * Placeholder del buscador.
-	 * @default "Buscar"
-	 */
-	searchPlaceholder?: string;
 	/** Abre los filtros que no caben en un `FilterMenu`, con `FilterPanel` en un `Slideout`. Sin él no hay botón Filtros. */
 	onOpenFilters?: () => void;
 	/** Filtros aplicados: se ven siempre, como `Tag` con su X. El botón Filtros muestra cuántos hay. */
@@ -153,7 +150,6 @@ export function FilterBar({
 	search: withSearch,
 	searchValue,
 	onSearchChange,
-	searchPlaceholder,
 	onOpenFilters,
 	activeFilters = [],
 	onRemoveFilter,
@@ -200,7 +196,7 @@ export function FilterBar({
 				<Input
 					size="sm"
 					iconLeading={SearchLg}
-					placeholder={searchPlaceholder ?? t.search}
+					placeholder={labels?.searchPlaceholder ?? t.search}
 					aria-label={t.search}
 					value={searchValue}
 					onChange={onSearchChange ? (e) => onSearchChange(e.target.value) : undefined}

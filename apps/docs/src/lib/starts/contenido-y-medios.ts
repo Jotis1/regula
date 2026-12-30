@@ -38,29 +38,15 @@ export const contenidoYMedios: Record<string, Start> = {
 		groups: [
 			{
 				name: "Propiedades",
-				props: [
-					"variant",
-					"placeholder",
-					"defaultValue",
-					"attachments",
-					"toolbar",
-					"disabled",
-					"sendLabel",
-					"attachLabel",
-				],
+				props: ["variant", "placeholder", "defaultValue", "attachments", "toolbar", "disabled"],
 			},
 		],
 		rules: [
 			...[null, ["minimal", "textarea"]].map((variant) => ({
 				when: { variant },
-				disable: ["toolbar", "attachLabel"],
+				disable: ["toolbar"],
 				reason: "Solo se ve en «advanced».",
 			})),
-			{
-				when: { variant: ["minimal", "advanced"] },
-				disable: ["sendLabel"],
-				reason: "Aquí el botón de enviar es un icono.",
-			},
 		],
 	},
 	Message: {
@@ -277,8 +263,7 @@ export const contenidoYMedios: Record<string, Start> = {
 			label: "Tema de la pantalla",
 			before: "Pantalla oscura",
 			after: "Pantalla clara",
-			beforeLabel: "Oscuro",
-			afterLabel: "Claro",
+			labels: { before: "Oscuro", after: "Claro" },
 		},
 		tweaks: {
 			label: { kind: "hidden" },

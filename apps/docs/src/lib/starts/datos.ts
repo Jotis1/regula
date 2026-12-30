@@ -91,7 +91,6 @@ export const datos: Record<string, Start> = {
 			},
 		],
 		props: { label: "Gasto del mes", value: "1.284 €", change: "12%", period: "vs. septiembre" },
-		tweaks: { menuLabel: { kind: "hidden" } },
 		groups: [
 			{
 				name: "Lo esencial",

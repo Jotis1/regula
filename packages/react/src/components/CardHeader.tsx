@@ -33,8 +33,11 @@ export interface CardHeaderProps {
 	menu?: boolean | ReactNode;
 	/** Pinta el botón de tres puntos, y se llama al pulsarlo. */
 	onMenu?: () => void;
-	/** Nombre del botón de tres puntos. @default "Más opciones" */
-	menuLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the button with three dots. @default "Más opciones" */
+		menu?: string;
+	};
 	/** Avatar de 48px a la izquierda, para fichas de persona (props de `Avatar`). */
 	avatar?: AvatarProps;
 	/** Extra classes, merged with the component's own. */
@@ -53,7 +56,7 @@ export function CardHeader({
 	actions,
 	menu,
 	onMenu,
-	menuLabel,
+	labels,
 	avatar,
 	className,
 	headingLevel = 3,
@@ -85,7 +88,7 @@ export function CardHeader({
 						hierarchy="tertiary"
 						size="sm"
 						iconOnly={DotsVertical}
-						label={menuLabel ?? es.moreOptions}
+						label={labels?.menu ?? es.moreOptions}
 						onClick={onMenu}
 					/>
 				) : isValidElement(menu) ? (

@@ -72,7 +72,9 @@ describe("Dropdown: searchable", () => {
 	});
 
 	it("sin coincidencias dice «Sin resultados», y se puede cambiar el texto", async () => {
-		render(<Dropdown label="Archivos" searchable emptyLabel="Nada por aquí" items={files} />);
+		render(
+			<Dropdown label="Archivos" searchable labels={{ noResults: "Nada por aquí" }} items={files} />,
+		);
 		await userEvent.click(screen.getByRole("button", { name: "Archivos" }));
 		await userEvent.keyboard("zzz");
 		expect(screen.getByText("Nada por aquí")).toBeTruthy();

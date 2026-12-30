@@ -149,7 +149,7 @@ describe("CamFrame", () => {
 		const frame = container.firstElementChild as HTMLElement;
 		expect(frame.textContent).toBe("En directoTu canalella/él");
 		expect(classes(frame.querySelector("[aria-hidden=true]"))).toContain("bg-fg-success-secondary");
-		rerender(<CamFrame live liveLabel="Live" />);
+		rerender(<CamFrame live labels={{ live: "Live" }} />);
 		expect(frame.textContent).toBe("Live");
 		rerender(<CamFrame />);
 		expect(frame.childElementCount).toBe(0);

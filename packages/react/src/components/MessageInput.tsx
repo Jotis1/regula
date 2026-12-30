@@ -9,6 +9,20 @@ import { useMessages } from "./RegulaMessages.js";
 
 export type MessageInputVariant = "minimal" | "textarea" | "advanced";
 
+/** The texts that the component brings, to replace or translate them. */
+export interface MessageInputLabels {
+	/** Text or accessible name of the send button. @default "Enviar" */
+	send: string;
+	/** Text or accessible name of the attach button. @default "Adjuntar archivo" */
+	attach: string;
+	/** Accessible name of the microphone button. @default "Dictar con la voz" */
+	voice: string;
+	/** Accessible name of the emoji button. @default "Añadir un emoji" */
+	emoji: string;
+	/** Text of the shortcuts button. @default "Atajos" */
+	shortcuts: string;
+}
+
 export interface MessageInputProps {
 	/** También es el nombre accesible del campo si no pasas `aria-label`. */
 	placeholder?: string;
@@ -30,13 +44,6 @@ export interface MessageInputProps {
 	onSend?: (text: string) => void;
 	/** Con esta prop aparece el botón de adjuntar. */
 	onAttach?: () => void;
-	/**
-	 * Text of the send button.
-	 * @default "Enviar"
-	 */
-	sendLabel?: string;
-	/** Nombre accesible del botón de adjuntar. */
-	attachLabel?: string;
 	/** Disables the control. */
 	disabled?: boolean;
 	/**
@@ -53,8 +60,8 @@ export interface MessageInputProps {
 	onShortcuts?: () => void;
 	/** A la izquierda de la barra de `advanced`, como el selector de persona o de modelo. */
 	toolbar?: ReactNode;
-	/** Textos de los botones nuevos. */
-	labels?: Partial<{ voice: string; emoji: string; shortcuts: string }>;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: Partial<MessageInputLabels>;
 	/** Accessible name of the field. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
@@ -77,8 +84,6 @@ export function MessageInput({
 	attachments,
 	onSend,
 	onAttach,
-	sendLabel: sendLabelProp,
-	attachLabel: attachLabelProp,
 	disabled,
 	variant,
 	onVoice,
@@ -91,8 +96,8 @@ export function MessageInput({
 }: MessageInputProps) {
 	const m = useMessages();
 	const placeholder = placeholderProp ?? m.writeMessage;
-	const sendLabel = sendLabelProp ?? m.send;
-	const attachLabel = attachLabelProp ?? m.attach;
+	const sendLabel = labels?.send ?? m.send;
+	const attachLabel = labels?.attach ?? m.attach;
 	const [text, setText] = useControllable(value, defaultValue, onChange);
 	const files = Children.toArray(attachments).length > 0;
 	const empty = !text.trim() && !files;

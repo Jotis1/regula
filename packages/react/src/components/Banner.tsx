@@ -28,6 +28,8 @@ export interface BannerLabels {
 	countdownUnits: { days: string; hours: string; minutes: string; seconds: string };
 	/** Lo que leen los lectores de pantalla en la cuenta atrás. */
 	countdown: (days: number, hours: number, minutes: number, seconds: number) => string;
+	/** Name of the X. @default "Cerrar aviso" */
+	close: string;
 }
 
 export interface BannerProps {
@@ -59,11 +61,9 @@ export interface BannerProps {
 	slim?: boolean;
 	/** Muestra la X. Un banner siempre se puede descartar salvo que el aviso bloquee algo de verdad. */
 	onClose?: () => void;
-	/** Nombre de la X. @default "Cerrar aviso" */
-	closeLabel?: string;
 	/** Nombre de la región. Por defecto, el título si es texto, o "Aviso". */
 	"aria-label"?: string;
-	/** Textos de la cuenta atrás, para sustituirlos. */
+	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<BannerLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -160,7 +160,6 @@ export function Banner({
 	variant = "floating",
 	slim,
 	onClose,
-	closeLabel,
 	labels,
 	className,
 	...rest
@@ -275,7 +274,7 @@ export function Banner({
 				) : null}
 				{onClose ? (
 					<CloseButton
-						label={closeLabel ?? m.closeNotice}
+						label={labels?.close ?? m.closeNotice}
 						onClick={onClose}
 						className={cx(
 							"shrink-0",

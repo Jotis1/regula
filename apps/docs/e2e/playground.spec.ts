@@ -367,7 +367,7 @@ test("En móvil: a 390 px el lienzo sigue a la vista, los grupos van en una colu
 	// Al recorrer los controles, el componente sigue a la vista, pegado arriba
 	await choose(pg, "size", "lg");
 	await openAll(pg);
-	await still(pg.locator('[data-prop="noFileLabel"]'));
+	await still(pg.locator('[data-prop="cardLogos"]'));
 	await expect(preview).toBeInViewport();
 	// It goes up with the header of the site, that takes a moment to hide
 	await expect.poll(async () => Math.round((await preview.boundingBox())?.y ?? -1)).toBe(0);
@@ -580,9 +580,11 @@ test("Con teclado: Tab recorre los controles activos, los desactivados se anunci
 	const revealable = last.getByRole("switch", { name: /revealable/ });
 	await expect(revealable).toBeDisabled();
 	await expect(revealable).toHaveAccessibleName(/No aplica: solo con type="password"\./);
-	const chooseFile = pg.locator('[data-prop="chooseFileLabel"] input');
-	await expect(chooseFile).toBeDisabled();
-	await expect(chooseFile).toHaveAccessibleDescription('No aplica: solo con type="file".');
+	const cardLogos = pg.locator('[data-prop="cardLogos"] button[aria-haspopup=listbox]');
+	await expect(cardLogos).toBeDisabled();
+	await expect(cardLogos).toHaveAccessibleDescription(
+		'No aplica: solo con type="card", al escribir el número.',
+	);
 	// Tab no se para en ellos: del grupo sale al código
 	await page.keyboard.press("Tab");
 	expect(await last.evaluate((el) => el.contains(document.activeElement))).toBe(false);

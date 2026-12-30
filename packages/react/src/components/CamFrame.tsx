@@ -24,8 +24,11 @@ export interface CamFrameProps {
 	role?: ReactNode;
 	/** Solo para maquetar: en directo no se pasa nada y OBS pone la cámara debajo. */
 	children?: ReactNode;
-	/** Sustituye a "En directo" (ampliación sobre la guía). */
-	liveLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** The words next to the green dot. @default "En directo" */
+		live?: string;
+	};
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 	/** Inline styles, merged with the component's own. */
@@ -40,7 +43,7 @@ export function CamFrame({
 	name,
 	role,
 	children,
-	liveLabel,
+	labels,
 	className,
 	style,
 }: CamFrameProps) {
@@ -65,7 +68,7 @@ export function CamFrame({
 								aria-hidden="true"
 								className="inline-block size-2 flex-none rounded-full bg-fg-success-secondary"
 							/>
-							{liveLabel ?? es.streamLive}
+							{labels?.live ?? es.streamLive}
 						</span>
 					) : null}
 					{name ? <span className="truncate font-semibold text-primary">{name}</span> : null}

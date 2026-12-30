@@ -126,10 +126,10 @@ describe("ChannelBanner", () => {
 		).toEqual(["Lunes20:00", "Miércoles20:00", "Viernes22:00"]);
 	});
 
-	it("sin horario no hay lista; `scheduleLabel` cambia su nombre", () => {
+	it("sin horario no hay lista; `labels` cambia su nombre", () => {
 		const { rerender } = render(<ChannelBanner scale={0.5} />);
 		expect(screen.queryByRole("list")).toBeNull();
-		rerender(<ChannelBanner scale={0.5} schedule={schedule} scheduleLabel="Schedule" />);
+		rerender(<ChannelBanner scale={0.5} schedule={schedule} labels={{ schedule: "Schedule" }} />);
 		expect(screen.getByRole("list", { name: "Schedule" })).toBeTruthy();
 	});
 

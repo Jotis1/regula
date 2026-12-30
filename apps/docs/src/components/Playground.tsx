@@ -471,7 +471,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 									key={prop}
 									size="md"
 									onRemove={() => reset(prop, "strip")}
-									removeLabel={`Quitar el cambio de ${prop}`}
+									labels={{ remove: `Quitar el cambio de ${prop}` }}
 								>
 									<span className="font-mono text-sm" data-change={prop}>
 										{changeLabel(playground, state, prop)}

@@ -100,7 +100,7 @@ describe("Badge", () => {
 		render(
 			<>
 				<Badge onRemove={onRemove}>Filtro</Badge>
-				<Badge onRemove={() => {}} removeLabel="Quitar filtro">
+				<Badge onRemove={() => {}} labels={{ remove: "Quitar filtro" }}>
 					Otro
 				</Badge>
 			</>,
@@ -271,7 +271,7 @@ describe("Tag", () => {
 		render(
 			<>
 				<Tag onRemove={onRemove}>León</Tag>
-				<Tag size="md" onRemove={() => {}} removeLabel="Quitar ciudad">
+				<Tag size="md" onRemove={() => {}} labels={{ remove: "Quitar ciudad" }}>
 					Madrid
 				</Tag>
 			</>,
@@ -464,7 +464,7 @@ describe("Avatar", () => {
 			<>
 				<Avatar initials="AD" alt="Administrador" status="online" />
 				<Avatar status="offline" />
-				<Avatar status="online" statusLabel="Disponible" />
+				<Avatar status="online" labels={{ status: "Disponible" }} />
 			</>,
 		);
 		expect(screen.getByRole("img", { name: "Administrador, En línea" })).toBeTruthy();
@@ -524,11 +524,16 @@ describe("Avatar", () => {
 		expect(screen.getByText("99+")).toBeTruthy();
 	});
 
-	it("company pinta el logo; es decorativo salvo que badgeLabel lo nombre", () => {
+	it("company pinta el logo; es decorativo salvo que `labels.badge` lo nombre", () => {
 		const { container } = render(
 			<>
 				<Avatar initials="AD" badge="company" company="/empresa.png" />
-				<Avatar initials="LP" badge="company" company="/empresa.png" badgeLabel="Empresa: Pecunia" />
+				<Avatar
+					initials="LP"
+					badge="company"
+					company="/empresa.png"
+					labels={{ badge: "Empresa: Pecunia" }}
+				/>
 			</>,
 		);
 		const logos = container.querySelectorAll("img[src='/empresa.png']");
@@ -608,7 +613,7 @@ describe("AvatarGroup", () => {
 			<AvatarGroup
 				items={[{ initials: "AB" }, { initials: "CD" }]}
 				onAdd={onAdd}
-				addLabel="Invitar"
+				labels={{ add: "Invitar" }}
 				className="x"
 			/>,
 		);
@@ -633,7 +638,7 @@ describe("AvatarGroup", () => {
 	});
 
 	it("el tooltip del botón dice lo mismo que su nombre", async () => {
-		render(<AvatarGroup items={[{ initials: "AB" }]} onAdd={() => {}} addLabel="Invitar" />);
+		render(<AvatarGroup items={[{ initials: "AB" }]} onAdd={() => {}} labels={{ add: "Invitar" }} />);
 		await userEvent.tab();
 		expect((await screen.findByRole("tooltip")).textContent).toBe("Invitar");
 	});
@@ -646,7 +651,7 @@ describe("AvatarGroup", () => {
 			<AvatarGroup
 				items={[{ initials: "AB", alt: "Ana Benítez" }]}
 				onAdd={() => {}}
-				addLabel="Invitar"
+				labels={{ add: "Invitar" }}
 			/>,
 		);
 	});

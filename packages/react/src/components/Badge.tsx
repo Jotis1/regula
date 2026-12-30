@@ -31,8 +31,11 @@ interface BadgeBase {
 	iconTrailing?: IconProp;
 	/** Muestra una X para quitarlo. */
 	onRemove?: () => void;
-	/** Nombre accesible de la X. Por defecto, "Quitar". */
-	removeLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the X. @default "Quitar" */
+		remove?: string;
+	};
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -176,7 +179,7 @@ export function Badge({
 	iconOnly,
 	label,
 	onRemove,
-	removeLabel = es.remove,
+	labels,
 	children,
 	className,
 }: BadgeProps) {
@@ -243,7 +246,7 @@ export function Badge({
 					type="button"
 					data-remove=""
 					onClick={(e) => removeAndFocus(e.currentTarget, onRemove)}
-					aria-label={removeLabel}
+					aria-label={labels?.remove ?? es.remove}
 					className={cx(
 						"-my-0.5 -mr-1 -ml-0.5 inline-flex shrink-0 cursor-pointer rounded-sm bg-transparent p-0.5 transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
 						TOUCH,

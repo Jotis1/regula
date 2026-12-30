@@ -105,7 +105,13 @@ export function QueuedNotification({
 				aria-label={progressLabel ?? (typeof props.title === "string" ? props.title : undefined)}
 			/>
 		) : undefined;
-	const body = alertBody({ ...props, closeLabel: props.closeLabel ?? m.dismiss, lead, time, extra });
+	const body = alertBody({
+		...props,
+		labels: { close: props.labels?.close ?? m.dismiss },
+		lead,
+		time,
+		extra,
+	});
 
 	return (
 		// biome-ignore lint/a11y/noStaticElementInteractions: ratón y foco solo paran el cierre automático; no es un control

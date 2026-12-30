@@ -188,8 +188,7 @@ export const stream: Record<string, Start> = {
 		],
 	},
 	CamFrame: {
-		props: { width: 360, live: true, name: "Tu canal", role: "ella/él", liveLabel: "En directo" },
-		rules: [{ when: { live: false }, disable: ["liveLabel"], reason: "Solo sale con live." }],
+		props: { width: 360, live: true, name: "Tu canal", role: "ella/él" },
 	},
 	NowPlaying: {
 		props: {
@@ -276,6 +275,6 @@ export const stream: Record<string, Start> = {
 			schedule: "Tres días",
 		},
 		// Without `scale` it fits its container, which here is already as wide as the banner
-		tweaks: { scale: { kind: "hidden" }, scheduleLabel: { kind: "hidden" } },
+		tweaks: { scale: { kind: "hidden" } },
 	},
 };

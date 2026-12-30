@@ -49,8 +49,6 @@ export interface MetricCardProps {
 	menu?: boolean | ReactNode;
 	/** Pinta el botón de tres puntos, y se llama al pulsarlo (ampliación sobre la guía). */
 	onMenu?: () => void;
-	/** Nombre del botón de tres puntos. @default "Más opciones" */
-	menuLabel?: string;
 	/** Icono de la métrica, con el estilo de `iconVariant`. */
 	icon?: IconProp;
 	/**
@@ -69,8 +67,17 @@ export interface MetricCardProps {
 	changeBadge?: boolean;
 	/** Pie bajo una raya: un enlace «Ver informe» o un botón con ajustes. */
 	footer?: ReactNode;
-	/** Lo que se lee antes del cambio, para sustituirlo: «Sube», «Baja» y «Sin cambios». */
-	labels?: { rising?: string; falling?: string; unchanged?: string };
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Said before a change that goes up. @default "Sube" */
+		rising?: string;
+		/** Said before a change that goes down. @default "Baja" */
+		falling?: string;
+		/** Said when nothing changes. @default "Sin cambios" */
+		unchanged?: string;
+		/** Accessible name of the button with three dots. @default "Más opciones" */
+		menu?: string;
+	};
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -153,13 +160,13 @@ function MiniChart({ data, tone, wide }: { data: number[]; tone: MetricCardTrend
 	);
 }
 
-function MenuButton({ menu, onMenu, menuLabel }: Pick<MetricCardProps, "menu" | "onMenu" | "menuLabel">) {
+function MenuButton({ menu, onMenu, labels }: Pick<MetricCardProps, "menu" | "onMenu" | "labels">) {
 	return menu === true || (menu === undefined && onMenu) ? (
 		<Button
 			hierarchy="tertiary"
 			size="sm"
 			iconOnly={DotsVertical}
-			label={menuLabel ?? es.moreOptions}
+			label={labels?.menu ?? es.moreOptions}
 			onClick={onMenu}
 			// The dots, level with the title and with the edge of the text: the button is bigger than what is seen
 			className="-my-2 -mr-4"
@@ -222,7 +229,6 @@ export function MetricCard({
 	period,
 	menu,
 	onMenu,
-	menuLabel,
 	labels,
 	icon,
 	iconVariant = "featured",
@@ -279,7 +285,7 @@ export function MetricCard({
 		top = header ? null : (
 			<div className="flex items-start justify-between gap-2">
 				{labelNode}
-				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
+				<MenuButton menu={menu} onMenu={onMenu} labels={labels} />
 			</div>
 		);
 		middle = (
@@ -298,7 +304,7 @@ export function MetricCard({
 					{chartVariant === "area" ? iconNode : null}
 					{labelNode}
 				</span>
-				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
+				<MenuButton menu={menu} onMenu={onMenu} labels={labels} />
 			</div>
 		);
 		middle = (
@@ -323,7 +329,7 @@ export function MetricCard({
 					{iconNode}
 					{labelNode}
 				</span>
-				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
+				<MenuButton menu={menu} onMenu={onMenu} labels={labels} />
 			</div>
 		);
 		middle = (
@@ -340,7 +346,7 @@ export function MetricCard({
 				<div className="flex min-w-0 flex-1 flex-col">
 					<span className="flex items-start justify-between gap-2">
 						{labelNode}
-						<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
+						<MenuButton menu={menu} onMenu={onMenu} labels={labels} />
 					</span>
 					<span className="flex flex-wrap items-center justify-between gap-2">
 						{valueNode}
@@ -353,14 +359,14 @@ export function MetricCard({
 		top = icon ? (
 			<div className="flex items-center justify-between gap-2">
 				{iconNode}
-				<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
+				<MenuButton menu={menu} onMenu={onMenu} labels={labels} />
 			</div>
 		) : null;
 		middle = (
 			<div className="flex flex-col gap-1">
 				<span className="flex items-start justify-between gap-2">
 					{labelNode}
-					{icon ? null : <MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />}
+					{icon ? null : <MenuButton menu={menu} onMenu={onMenu} labels={labels} />}
 				</span>
 				<span className="flex flex-wrap items-center justify-between gap-2">
 					{valueNode}
@@ -382,7 +388,7 @@ export function MetricCard({
 			{header ? (
 				<div className="flex items-center justify-between gap-2 px-5 py-2.5">
 					{labelNode}
-					<MenuButton menu={menu} onMenu={onMenu} menuLabel={menuLabel} />
+					<MenuButton menu={menu} onMenu={onMenu} labels={labels} />
 				</div>
 			) : null}
 			<div

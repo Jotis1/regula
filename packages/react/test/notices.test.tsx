@@ -151,7 +151,7 @@ describe("Alert", () => {
 		const { rerender } = render(<Alert color="brand" title="Hay una actualización" onClose={onClose} />);
 		await userEvent.click(screen.getByRole("button", { name: "Descartar" }));
 		expect(onClose).toHaveBeenCalledOnce();
-		rerender(<Alert title="Aviso" variant="full" onClose={onClose} closeLabel="Ocultar" />);
+		rerender(<Alert title="Aviso" variant="full" onClose={onClose} labels={{ close: "Ocultar" }} />);
 		expect(screen.getByRole("button", { name: "Ocultar" })).toBeTruthy();
 		expect(screen.getByRole("status").className).toContain("rounded-none");
 	});

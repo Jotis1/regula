@@ -17,8 +17,11 @@ export interface RatingBadgeProps {
 	 * @default true
 	 */
 	stars?: boolean;
-	/** Texto para lectores de las estrellas. @default «5 de 5» */
-	ratingLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** What a screen reader says of the stars. By default, "5 de 5". */
+		rating?: string;
+	};
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -71,14 +74,14 @@ export function RatingBadge({
 	supporting,
 	rating = 5,
 	stars = true,
-	ratingLabel,
+	labels,
 	className,
 }: RatingBadgeProps) {
 	return (
 		<div className={cx("inline-flex max-w-full items-center", className)}>
 			<Wreath />
 			<div className="-mr-1 flex min-w-0 flex-col items-center gap-1">
-				{stars ? <Rating value={rating} size="sm" label={ratingLabel} /> : null}
+				{stars ? <Rating value={rating} size="sm" label={labels?.rating} /> : null}
 				<div className="flex max-w-full flex-col items-center text-center text-balance [&>p]:max-w-full wrap-break-word">
 					<p className="m-0 text-sm font-semibold text-primary">{title}</p>
 					{supporting ? (

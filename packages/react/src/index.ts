@@ -225,6 +225,7 @@ export {
 	type DropdownAccount,
 	type DropdownAction,
 	type DropdownItem,
+	type DropdownLabels,
 	type DropdownProps,
 	type DropdownVariant,
 } from "./components/Dropdown.js";
@@ -305,6 +306,7 @@ export {
 	InlineCTA,
 	type InlineCTAFeature,
 	type InlineCTAFile,
+	type InlineCTALabels,
 	type InlineCTAPayment,
 	type InlineCTAPlan,
 	type InlineCTAProps,
@@ -314,6 +316,7 @@ export {
 	type CardNetwork,
 	Input,
 	type InputAddonSelect,
+	type InputLabels,
 	type InputProps,
 	type InputTrailingButton,
 } from "./components/Input.js";
@@ -335,7 +338,12 @@ export {
 	type MessageStatus,
 	type MessageType,
 } from "./components/Message.js";
-export { MessageInput, type MessageInputProps, type MessageInputVariant } from "./components/MessageInput.js";
+export {
+	MessageInput,
+	type MessageInputLabels,
+	type MessageInputProps,
+	type MessageInputVariant,
+} from "./components/MessageInput.js";
 export {
 	MetricCard,
 	type MetricCardChartVariant,
@@ -344,7 +352,12 @@ export {
 	type MetricCardTrend,
 } from "./components/MetricCard.js";
 export { Modal, type ModalProps } from "./components/Modal.js";
-export { MultiSelect, type MultiSelectOption, type MultiSelectProps } from "./components/MultiSelect.js";
+export {
+	MultiSelect,
+	type MultiSelectLabels,
+	type MultiSelectOption,
+	type MultiSelectProps,
+} from "./components/MultiSelect.js";
 export { Notification, type NotificationProps } from "./components/Notification.js";
 export { NowPlaying, type NowPlayingLabels, type NowPlayingProps } from "./components/NowPlaying.js";
 export { NumberInput, type NumberInputProps } from "./components/NumberInput.js";
@@ -480,7 +493,11 @@ export {
 	type StreamStatusProps,
 	type StreamStatusValue,
 } from "./components/StreamStatus.js";
-export { SubscribeCard, type SubscribeCardProps } from "./components/SubscribeCard.js";
+export {
+	SubscribeCard,
+	type SubscribeCardLabels,
+	type SubscribeCardProps,
+} from "./components/SubscribeCard.js";
 export {
 	Table,
 	type TableCellActionIcons,

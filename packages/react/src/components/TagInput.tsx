@@ -47,8 +47,11 @@ export interface TagInputProps extends FieldProps {
 	disabled?: boolean;
 	/** Nombre del campo al enviar el formulario: va un campo por etiqueta. Se leen con `formData.getAll(name)`. */
 	name?: string;
-	/** Nombre accesible de la X de cada etiqueta. Por defecto, "Quitar" seguido de la etiqueta. */
-	removeLabel?: (tag: string) => string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Accessible name of the X of each tag. By default, "Quitar" and the tag. */
+		remove?: (tag: string) => string;
+	};
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
 	/** The element that takes the focus, to call `focus()` on it. */
@@ -73,7 +76,7 @@ export function TagInput({
 	placeholder: placeholderProp,
 	disabled,
 	name,
-	removeLabel,
+	labels,
 	id: givenId,
 	className,
 	ref,
@@ -131,7 +134,7 @@ export function TagInput({
 						size="md"
 						className="min-w-0"
 						onRemove={disabled ? undefined : () => remove(tag)}
-						removeLabel={(removeLabel ?? m.removeNamed)(tag)}
+						labels={{ remove: (labels?.remove ?? m.removeNamed)(tag) }}
 					>
 						{tag}
 					</Tag>

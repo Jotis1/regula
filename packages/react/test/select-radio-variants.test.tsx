@@ -265,7 +265,7 @@ describe("Select searchable", () => {
 	});
 
 	it("sin coincidencias enseña el texto de «Sin resultados», que se puede cambiar", async () => {
-		render(<Select label="Ciudad" searchable emptyLabel="Nada por aquí" options={cities} />);
+		render(<Select label="Ciudad" searchable labels={{ noResults: "Nada por aquí" }} options={cities} />);
 		await userEvent.click(screen.getByRole("combobox", { name: "Ciudad" }));
 		await userEvent.keyboard("zzz");
 		expect(screen.getByText("Nada por aquí")).toBeTruthy();

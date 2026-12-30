@@ -83,6 +83,18 @@ export type DropdownVariant =
 	| "account-card-md"
 	| "account-breadcrumb";
 
+/** The texts that the component brings, to replace or translate them. */
+export interface DropdownLabels {
+	/** Placeholder and accessible name of the search box. @default "Buscar" */
+	searchPlaceholder: string;
+	/** Text shown when the search finds nothing. @default "Sin resultados" */
+	noResults: string;
+	/** Title of the list of accounts. @default "Cambiar de cuenta" */
+	accounts: string;
+	/** Text of the row that adds an account. @default "Añadir cuenta" */
+	addAccount: string;
+}
+
 export interface DropdownProps {
 	/**
 	 * Texto del botón que abre el menú.
@@ -114,10 +126,6 @@ export interface DropdownProps {
 	footer?: ReactNode;
 	/** Cuadro de búsqueda arriba del menú: al escribir solo quedan las opciones cuyo texto lo contiene. */
 	searchable?: boolean;
-	/** Texto del cuadro de búsqueda. */
-	searchPlaceholder?: string;
-	/** Texto cuando la búsqueda no encuentra nada. */
-	emptyLabel?: string;
 	/** Lista de cuentas para cambiar de cuenta (variantes `account-*`). */
 	accounts?: DropdownAccount[];
 	/** Cuenta elegida (controlado). */
@@ -126,12 +134,10 @@ export interface DropdownProps {
 	defaultAccount?: string;
 	/** Se llama con el `value` de la cuenta elegida. */
 	onAccountChange?: (value: string) => void;
-	/** Título de la lista de cuentas. */
-	accountsLabel?: string;
 	/** Con ella, al final de las cuentas sale la fila «Añadir cuenta». */
 	onAddAccount?: () => void;
-	/** Text of the button that adds an account. */
-	addAccountLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: Partial<DropdownLabels>;
 	/** Abierto (controlado). */
 	open?: boolean;
 	/** Abierto al principio (no controlado). Así abierto no se lleva el foco ni bloquea la página. */
@@ -209,15 +215,12 @@ export function Dropdown({
 	header,
 	footer,
 	searchable,
-	searchPlaceholder: searchPlaceholderProp,
-	emptyLabel: emptyLabelProp,
 	accounts,
 	account: accountProp,
 	defaultAccount,
 	onAccountChange,
-	accountsLabel: accountsLabelProp,
 	onAddAccount,
-	addAccountLabel: addAccountLabelProp,
+	labels,
 	open: openProp,
 	defaultOpen = false,
 	onOpenChange,
@@ -228,10 +231,10 @@ export function Dropdown({
 	...rest
 }: DropdownProps) {
 	const m = useMessages();
-	const searchPlaceholder = searchPlaceholderProp ?? m.search;
-	const emptyLabel = emptyLabelProp ?? m.noResults;
-	const accountsLabel = accountsLabelProp ?? m.switchAccount;
-	const addAccountLabel = addAccountLabelProp ?? m.addAccount;
+	const searchPlaceholder = labels?.searchPlaceholder ?? m.search;
+	const emptyLabel = labels?.noResults ?? m.noResults;
+	const accountsLabel = labels?.accounts ?? m.switchAccount;
+	const addAccountLabel = labels?.addAccount ?? m.addAccount;
 	const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
 	// Abierto por el usuario: menú modal con el foco dentro, y React Aria lo devuelve al disparador al cerrar.
 	// Abierto de inicio (defaultOpen): sin foco ni bloqueo de la página.

@@ -219,7 +219,7 @@ export function AvatarExample() {
 						alt="Slartibartfast"
 						badge="company"
 						company={<SocialStripeLogo />}
-						badgeLabel="Stripe"
+						labels={{ badge: "Stripe" }}
 					/>
 				))}
 			</div>
@@ -248,7 +248,7 @@ export function AvatarGroupExample() {
 							{ initials: "+5" },
 						]}
 						onAdd={noop}
-						addLabel="Invitar"
+						labels={{ add: "Invitar" }}
 					/>
 				</div>
 			))}

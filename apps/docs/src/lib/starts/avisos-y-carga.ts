@@ -51,7 +51,6 @@ export const avisosYCarga: Record<string, Start> = {
 			description: "Revisa la conexión con el banco.",
 			actions: "Descartar y reintentar",
 		},
-		tweaks: { closeLabel: { kind: "hidden" } },
 	},
 	Notification: {
 		shortcuts: [
@@ -84,7 +83,6 @@ export const avisosYCarga: Record<string, Start> = {
 			description: "Has añadido 42,50 € a Suscripciones.",
 		},
 		tweaks: {
-			closeLabel: { kind: "hidden" },
 			progressLabel: { kind: "hidden" },
 			progress: { kind: "number", min: 0, max: 100, step: 10 },
 		},
@@ -225,7 +223,6 @@ export const avisosYCarga: Record<string, Start> = {
 			description: "Ahora con presupuestos compartidos.",
 			actions: "Ver novedades",
 		},
-		tweaks: { closeLabel: { kind: "hidden" } },
 		shortcuts: [
 			{
 				label: "Una línea sobre la página",

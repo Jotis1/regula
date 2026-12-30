@@ -10,6 +10,6 @@ astroNote: "Con `scale` no necesita JavaScript. Sin `scale` mide su contenedor: 
 
 **Evita.** Poner texto pegado a los bordes. Un horario de más de cuatro filas. Para la imagen de canal sin directo (1920×1080) usa `StreamScene` con `variant="offline"`.
 
-**Ampliaciones sobre la guía.** `scheduleLabel` cambia el nombre del horario ("Horario de directos").
+**Ampliaciones sobre la guía.** `labels.schedule` cambia el nombre del horario ("Horario de directos").
 
 **Accesibilidad.** El nombre del canal es un `<h2>` y el horario, una lista con nombre.

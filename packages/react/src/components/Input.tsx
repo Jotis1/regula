@@ -87,6 +87,20 @@ export interface InputTrailingButton {
 	onClick?: MouseEventHandler<HTMLButtonElement>;
 }
 
+/** The texts that the component brings, to replace or translate them. */
+export interface InputLabels {
+	/** Text of the button of `type="file"`. @default "Elegir archivo" */
+	chooseFile: string;
+	/** Text of `type="file"` without a file. @default "Ningún archivo seleccionado" */
+	noFile: string;
+	/** Accessible name of the calendar button of `type="datetime-local"`. @default "Elegir fecha" */
+	picker: string;
+	/** Accessible name of the button that shows the password. @default "Mostrar contraseña" */
+	showPassword: string;
+	/** Accessible name of the button that hides the password. @default "Ocultar contraseña" */
+	hidePassword: string;
+}
+
 export interface InputProps
 	extends FieldProps,
 		Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix" | "type"> {
@@ -103,12 +117,8 @@ export interface InputProps
 	cardLogos?: Partial<Record<CardNetwork, ReactNode>>;
 	/** Botón detrás del campo, pegado a él (copiar, aplicar…). */
 	trailingButton?: InputTrailingButton;
-	/** Texto del botón de `type="file"`. Por defecto, «Elegir archivo». */
-	chooseFileLabel?: string;
-	/** Texto de `type="file"` sin archivo. Por defecto, «Ningún archivo seleccionado». */
-	noFileLabel?: string;
-	/** Nombre del botón del calendario de `type="datetime-local"`. Por defecto, «Elegir fecha». */
-	pickerLabel?: string;
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: Partial<InputLabels>;
 	/**
 	 * Alto: `sm` 36 - `md` 40 - `lg` 44. En `md` y `lg` el valor va a 16px para que iOS no haga zoom.
 	 * @default "md"
@@ -129,8 +139,6 @@ export interface InputProps
 	 * @default true
 	 */
 	revealable?: boolean;
-	/** Nombres del botón de la contraseña. Por defecto, "Mostrar contraseña" y "Ocultar contraseña". */
-	revealLabels?: { show: string; hide: string };
 	/** The `<input>`, to call `focus()` on it or read what is written. */
 	ref?: Ref<HTMLInputElement>;
 }
@@ -177,12 +185,9 @@ export function Input({
 	leadingSelect,
 	trailingSelect,
 	revealable = true,
-	revealLabels,
 	cardLogos,
 	trailingButton,
-	chooseFileLabel: chooseFileLabelProp,
-	noFileLabel: noFileLabelProp,
-	pickerLabel: pickerLabelProp,
+	labels,
 	id: givenId,
 	className,
 	disabled,
@@ -191,9 +196,9 @@ export function Input({
 	...rest
 }: InputProps) {
 	const m = useMessages();
-	const chooseFileLabel = chooseFileLabelProp ?? m.chooseFile;
-	const noFileLabel = noFileLabelProp ?? m.noFileChosen;
-	const pickerLabel = pickerLabelProp ?? m.pickDate;
+	const chooseFileLabel = labels?.chooseFile ?? m.chooseFile;
+	const noFileLabel = labels?.noFile ?? m.noFileChosen;
+	const pickerLabel = labels?.picker ?? m.pickDate;
 	const autoId = useId();
 	const id = givenId ?? autoId;
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -331,8 +336,8 @@ export function Input({
 					type="button"
 					aria-label={
 						revealed
-							? (revealLabels?.hide ?? m.hidePassword)
-							: (revealLabels?.show ?? m.showPassword)
+							? (labels?.hidePassword ?? m.hidePassword)
+							: (labels?.showPassword ?? m.showPassword)
 					}
 					disabled={disabled}
 					onClick={() => setRevealed((r) => !r)}
