@@ -626,4 +626,6 @@ export type {
 	StreamMotion,
 	StreamTime,
 } from "./internal/stream.js";
+export { en } from "./messages/en.js";
 export { es, type Messages, type MessagesOverride } from "./messages/es.js";
+export { streamEventsEn } from "./messages/stream-events-en.js";

@@ -12,9 +12,10 @@ export function formatCurrency(value: number, currency = "EUR"): string {
 }
 
 /** `1284.5` → `1.284,5`; with `decimals` it fixes the decimals. */
-export function formatNumber(value: number, decimals?: number): string {
+export function formatNumber(value: number, decimals?: number, locale = LOCALE): string {
 	return number(
 		decimals === undefined ? {} : { minimumFractionDigits: decimals, maximumFractionDigits: decimals },
+		locale,
 	).format(value);
 }
 
