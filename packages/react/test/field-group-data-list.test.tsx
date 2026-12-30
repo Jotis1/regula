@@ -12,7 +12,7 @@ describe("FieldGroup", () => {
 			</FieldGroup>,
 		);
 		const group = light.querySelector("fieldset") as HTMLElement;
-		expect(group.textContent).toBe("Días*Los que abresLunesMartesElige al menos uno");
+		expect(group.textContent).toBe("Días* (obligatorio)Los que abresLunesMartesElige al menos uno");
 		const ids = group.getAttribute("aria-describedby")?.split(" ") ?? [];
 		expect(ids.map((id) => light.querySelector(`[id="${id}"]`)?.textContent)).toEqual([
 			"Los que abres",
