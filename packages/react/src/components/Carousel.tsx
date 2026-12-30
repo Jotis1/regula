@@ -236,6 +236,8 @@ function CarouselSlides({
 	const onPointerMove = (e: PointerEvent<HTMLElement>) => {
 		const s = start.current;
 		if (!s || s.id !== e.pointerId) return;
+		// It was released out of the slide, and nobody said it here
+		if (!e.buttons) return stop();
 		const dx = e.clientX - s.x;
 		if (!dragged.current) {
 			if (Math.abs(dx) < SLOP) return;
