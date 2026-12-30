@@ -18,7 +18,9 @@ export interface TokenSwatchProps {
 	/** La utilidad de Tailwind que se copia al pulsarla («text-primary»). Sin ella no hay botón. */
 	utility?: string;
 	/**
-	 * `row` va en una línea, pensada para una celda de `Table`; `card` apila nombre, muestras, utilidad y uso en una tarjeta.
+	 * How its parts are laid out.
+	 * - `row`: in one line, for a cell of `Table`.
+	 * - `card`: the name, the samples, the utility and the use one under another, in a card.
 	 * @default "row"
 	 */
 	variant?: TokenSwatchVariant;

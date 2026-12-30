@@ -31,7 +31,9 @@ export interface SubscribeCardProps {
 	/** Supporting text under the title. */
 	description?: ReactNode;
 	/**
-	 * `default` con el avión de papel - `line` con el sobre y una raya de marca arriba.
+	 * How the card is seen.
+	 * - `default`: a border around it, and the icon of a paper plane.
+	 * - `line`: a thick line of the brand colour on top, and the icon of an envelope.
 	 * @default "default"
 	 */
 	variant?: "default" | "line";

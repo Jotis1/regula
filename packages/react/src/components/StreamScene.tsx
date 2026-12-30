@@ -18,7 +18,11 @@ export interface StreamSceneFact {
 
 export interface StreamSceneProps {
 	/**
-	 * Which scene it is: it gives the title, the texts and the background.
+	 * Which moment of the stream it is: it gives the title, the texts and the badge.
+	 * - `starting`: the stream is about to start. It can have a countdown.
+	 * - `brb`: a break: the streamer comes back soon. It can have a countdown.
+	 * - `ending`: the goodbye, when the stream ends.
+	 * - `offline`: there is no stream now.
 	 * @default "starting"
 	 */
 	type?: StreamSceneType;

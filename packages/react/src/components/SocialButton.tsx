@@ -17,7 +17,10 @@ interface SocialButtonBase {
 	 */
 	logo: ReactNode;
 	/**
-	 * `brand` fondo de la marca - `color` blanco con el logo en color - `gray` blanco con el logo en gris.
+	 * Its background and its logo.
+	 * - `brand`: the background of the brand, such as the blue of Facebook. Google is as in `color`.
+	 * - `color`: a neutral button with a border, and the logo in its colours.
+	 * - `gray`: the same neutral button, with the logo in grey. The quietest one.
 	 * @default "brand"
 	 */
 	variant?: SocialButtonVariant;

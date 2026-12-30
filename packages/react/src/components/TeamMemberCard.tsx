@@ -37,7 +37,17 @@ export interface TeamMemberCardProps {
 	href?: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
-	/** Los siete tipos del Figma. @default "simple-left" */
+	/**
+	 * Whether it has an avatar or a photo, and where the text goes.
+	 * - `simple-left`: a round avatar with the text on its right.
+	 * - `simple-left-top`: a round avatar with the text below, aligned to the left.
+	 * - `simple-center`: a round avatar with the text below, centred.
+	 * - `image-top`: a square photo with the text below.
+	 * - `image-left`: a square photo with the text on its right, or below in a narrow place.
+	 * - `image-glass-floating`: a tall photo with the text over it, in a glass panel apart from the edges.
+	 * - `image-glass-full-width`: the same photo, with the glass panel from side to side at the bottom.
+	 * @default "simple-left"
+	 */
 	variant?: TeamMemberCardVariant;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

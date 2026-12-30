@@ -15,7 +15,12 @@ export type BadgeSize = "sm" | "md" | "lg";
 interface BadgeBase {
 	/** Escala utility: fondo `-50`, borde `-200`, texto `-700`, punto `-500`. */
 	color?: BadgeColor;
-	/** `pill` redonda - `badge` con `radius-md` - `modern` blanca con sombra. */
+	/**
+	 * Its shape and its background.
+	 * - `pill`: round ends, on a tint of its colour.
+	 * - `badge`: slightly rounded corners, on a tint of its colour.
+	 * - `modern`: slightly rounded corners, neutral with a border and a shadow. Only the dot keeps the colour.
+	 */
 	variant?: BadgeVariant;
 	/** Alto: `sm` 22 - `md` 24 - `lg` 28. */
 	size?: BadgeSize;

@@ -47,7 +47,9 @@ export interface StreamPollLabels {
 
 export interface StreamPollProps {
 	/**
-	 * What is voted: a poll, or a prediction with its result.
+	 * What is voted.
+	 * - `poll`: a question to the chat. It counts votes.
+	 * - `prediction`: a bet with channel points on what will happen. It counts points and people.
 	 * @default "poll"
 	 */
 	type?: StreamPollType;

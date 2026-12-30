@@ -74,10 +74,11 @@ export interface MultiSelectProps extends FieldProps {
 	onChange?: (values: string[]) => void;
 	/** Lo que dice el campo sin nada elegido. */
 	placeholder?: string;
+	// `tags` is `Select type="tags"` in the Figma
 	/**
-	 * `summary` (por defecto): el campo resume lo elegido. `tags`: cada elegida es una etiqueta dentro del campo, que
-	 * crece en alto si no caben en una línea (así se pinta `Select type="tags"`). Las etiquetas no llevan X: se quitan
-	 * desmarcando la opción en la lista.
+	 * How the field shows what is chosen.
+	 * - `summary`: a short text in one line. The field keeps its height.
+	 * - `tags`: a tag for each option, and the field grows if they do not fit. They have no X: uncheck them in the list.
 	 * @default "summary"
 	 */
 	variant?: "summary" | "tags";

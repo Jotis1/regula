@@ -64,8 +64,9 @@ export interface FileUploadProps {
 	/** Disables the control. */
 	disabled?: boolean;
 	/**
-	 * Cómo se ve el progreso: `bar` (una barra bajo el nombre, el de siempre) o `fill` (el fondo del elemento se va
-	 * llenando y el porcentaje va junto al tamaño), como en el Figma.
+	 * How the progress of each file is seen.
+	 * - `bar`: a bar under the name.
+	 * - `fill`: the background of the file fills up, and the percentage goes next to the size.
 	 * @default "bar"
 	 */
 	progressVariant?: "bar" | "fill";

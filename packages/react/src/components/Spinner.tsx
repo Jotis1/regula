@@ -9,8 +9,10 @@ export interface SpinnerProps {
 	/** Diámetro: `sm` 32 - `md` 48 - `lg` 56 - `xl` 64. */
 	size?: SpinnerSize;
 	/**
-	 * `line-simple` arco de un cuarto sobre su pista - `line-spinner` arco largo sin pista - `dot-circle` dieciséis
-	 * puntos que se desvanecen.
+	 * What spins.
+	 * - `line-simple`: a short arc over a grey ring. The usual one.
+	 * - `line-spinner`: a long arc, with no ring behind.
+	 * - `dot-circle`: a circle of dots that fade away.
 	 * @default "line-simple"
 	 */
 	variant?: SpinnerVariant;

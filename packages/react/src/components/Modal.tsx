@@ -25,7 +25,13 @@ export interface ModalProps {
 	/** Color del icono. Por defecto, `brand` (`error` si es `destructive`). */
 	color?: StatusColor;
 	/**
-	 * Estilo del icono destacado.
+	 * The shape around the icon, as in `FeaturedIcon`.
+	 * - `light`: a circle with a tint of the colour. The usual one.
+	 * - `gradient`: a solid circle with the icon in white, inside two tinted rings.
+	 * - `dark`: a square of the solid colour, with the icon in white. The one that stands out most.
+	 * - `modern`: a neutral square with a border and a light relief, like a key. It has no colour.
+	 * - `modern-neue`: the same neutral square inside a second frame, with more shadow. It has no colour.
+	 * - `outline`: the icon with no background, inside two thin rings that fade outwards.
 	 * @default "light"
 	 */
 	iconVariant?: FeaturedIconVariant;

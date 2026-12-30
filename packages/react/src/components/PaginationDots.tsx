@@ -22,7 +22,9 @@ export interface PaginationDotsProps {
 	/** Con él, cada punto es un botón que lleva a esa página. Sin él, es solo un indicador. */
 	onChange?: (page: number) => void;
 	/**
-	 * `dot` (puntos) o `line` (rayas).
+	 * The shape of each mark.
+	 * - `dot`: small dots.
+	 * - `line`: short bars, which can fill up with time (`fillMs`).
 	 * @default "dot"
 	 */
 	variant?: PaginationDotsVariant;

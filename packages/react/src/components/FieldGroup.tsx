@@ -21,7 +21,9 @@ export interface FieldGroupProps {
 	/** Turns off every field of the group: none can be used or is sent. */
 	disabled?: boolean;
 	/**
-	 * `plain` without a frame - `card` with a border around it.
+	 * Whether the group has a box.
+	 * - `plain`: without a frame.
+	 * - `card`: with a border around it.
 	 * @default "plain"
 	 */
 	variant?: "plain" | "card";

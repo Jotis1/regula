@@ -7,7 +7,13 @@ export type CheckItemSize = "sm" | "md" | "lg";
 export interface CheckItemProps {
 	/** El texto: lo que incluye el plan, el paso hecho. */
 	children: ReactNode;
-	/** Estilo del check (ver `CheckIcon`). @default "default" */
+	/**
+	 * How the circle of the check is painted, as in `CheckIcon`.
+	 * - `default`: a circle with a tint of the colour, and the check in the colour.
+	 * - `line`: only the outline of the circle, with the check. The lightest one.
+	 * - `filled`: a circle of the solid colour, with a white check. The one that stands out most.
+	 * @default "default"
+	 */
 	variant?: CheckIconVariant;
 	/**
 	 * Color of the check, as in `CheckIcon`.

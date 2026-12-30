@@ -53,7 +53,9 @@ export interface BannerProps {
 	 */
 	theme?: "default" | "brand";
 	/**
-	 * `floating`: con radio y sombra. `full`: pegado al borde superior, a todo el ancho y sin radio.
+	 * Where it sits on the page.
+	 * - `floating`: a card with rounded corners and a shadow, apart from the edges.
+	 * - `full`: from side to side, against the top edge, with no rounded corners.
 	 * @default "floating"
 	 */
 	variant?: "floating" | "full";

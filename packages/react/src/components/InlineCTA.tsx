@@ -85,9 +85,14 @@ export interface InlineCTAProps {
 	/** Texto alternativo de la imagen cuando es una URL. Sin él, la imagen es decorativa. */
 	imageAlt?: string;
 	/**
-	 * Qué lleva la tarjeta bajo el texto. Sin él, `image` si hay `image`, y si no, `actions`: los botones. `email` añade el campo de correo y su botón; `change-plan` la tarjeta de `plan`;
-	 * `upgrade-plan` la lista de `features`; `payment-method` la tarjeta de `payment`; `receipt` el archivo de `file`.
-	 * En un contenedor estrecho, los botones ocupan todo el ancho.
+	 * What the card carries. Without it, `image` if there is `image`, and `actions` if not. The buttons fill a narrow card.
+	 * - `image`: the text and the buttons, next to a photo.
+	 * - `actions`: the text and the buttons, with an optional icon above.
+	 * - `email`: a field for the email with its button, in place of `actions`.
+	 * - `change-plan`: a box with a `plan`, its price and the buttons.
+	 * - `upgrade-plan`: the list of `features` that the better plan has, each with a check.
+	 * - `payment-method`: a box with the card that will be charged (`payment`), and the buttons in it.
+	 * - `receipt`: a box with a `file` to download, and the buttons next to it.
 	 */
 	type?: InlineCTAType;
 	/** The texts that the component brings, to replace or translate them. */

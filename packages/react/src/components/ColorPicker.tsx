@@ -182,9 +182,19 @@ const ONLY_SOLID: ColorPickerTab[] = ["solid"];
 
 export interface ColorPickerProps {
 	/**
-	 * Tipo del Figma. Sin él, el panel de `solid` sin pestañas ni opacidad: la app recibe solo un hex. `solid`, `gradient` e `image` son el
-	 * mismo panel con sus pestañas, abierto en esa; el resto son piezas sueltas: `swatch`, `saved-sm`, `saved-md`,
-	 * `brand`, `gray` (muestras), `minimal`, `hue-slider`, `transparency-slider` (barras) y `palette` (rejilla de colores).
+	 * The whole panel or a piece of it. Without it, the panel of `solid` with no tabs or opacity: the app only gets a hex.
+	 * - `solid`: the panel with its tabs, open on a single colour: area, bars, fields and saved colours.
+	 * - `gradient`: the same panel, open on the gradient: its shape and its stops.
+	 * - `image`: the same panel, open on the image: upload it, how it fills and its adjustments.
+	 * - `swatch`: a big sample of the colour with its hex, over a few colours to choose from and the hex field.
+	 * - `saved-sm`: small, the saved colours over a hex field for another one.
+	 * - `saved-md`: the saved colours with their title and a button to add one, over the hex field.
+	 * - `brand`: a titled set of bright colours to choose from, with no fields. Pass the ones of the brand in `swatches`.
+	 * - `gray`: the same as `brand`, with greys.
+	 * - `minimal`: the bars of hue and opacity, the eyedropper and the hex field.
+	 * - `hue-slider`: a single bar, for the hue.
+	 * - `transparency-slider`: a single bar, for the opacity.
+	 * - `palette`: a grid with many shades, over the opacity, the fields and the saved colours.
 	 */
 	type?: ColorPickerType;
 	/**

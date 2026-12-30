@@ -48,9 +48,13 @@ export interface TabsProps {
 	 */
 	orientation?: TabsOrientation;
 	/**
-	 * `underline` para secciones de página; `button-border` como control segmentado dentro de una tarjeta;
-	 * `button-brand` cuando la navegación es la protagonista; `button-minimal`, un segmentado sin borde; `line`, una raya de
-	 * 2px a la izquierda de la actual (en horizontal se pinta como `underline`).
+	 * How the chosen tab is marked.
+	 * - `underline`: a line under it. For the sections of a page. In vertical, it is painted as `line`.
+	 * - `button-brand`: a tint of the brand colour behind it. When the navigation is the main thing.
+	 * - `button-gray`: a grey background behind it. The same as `button-brand`, but quieter.
+	 * - `button-border`: a segmented control: all the tabs in a grey box with a border. For inside a card.
+	 * - `button-minimal`: the same segmented control, with no border.
+	 * - `line`: a line on its left, for `orientation="vertical"`. In horizontal, it is painted as `underline`.
 	 * @default "underline"
 	 */
 	variant?: TabsVariant;

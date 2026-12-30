@@ -52,14 +52,22 @@ export interface MetricCardProps {
 	/** Icono de la métrica, con el estilo de `iconVariant`. */
 	icon?: IconProp;
 	/**
-	 * Look of the box of `icon`.
+	 * Look and place of `icon`. With a `chart`, the icon is only seen in `area`.
+	 * - `featured`: a circle above the label, in the colour of the trend.
+	 * - `featured-inline`: a circle of the brand colour, next to the title.
+	 * - `modern`: a neutral square with a border, above the label.
+	 * - `modern-inline`: the same square, on the left of the label and the figure.
 	 * @default "featured"
 	 */
 	iconVariant?: MetricCardIconVariant;
 	/** Valores de la mini gráfica, sin ejes. Va en el color del cambio. */
 	chart?: number[];
 	/**
-	 * How `chart` is drawn.
+	 * Where `chart` goes.
+	 * - `sparkline`: a small line on the right of the figure, with the change under the figure.
+	 * - `area`: the same small line, with `icon` next to the title and the change next to the figure.
+	 * - `line`: a line as wide as the card, under the figure.
+	 * - `header`: the same as `line`, with the title in a grey band above.
 	 * @default "sparkline"
 	 */
 	chartVariant?: MetricCardChartVariant;

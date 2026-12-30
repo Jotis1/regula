@@ -34,8 +34,11 @@ export interface BreadcrumbsProps {
 	 */
 	divider?: BreadcrumbsDivider;
 	/**
-	 * Estilo del Figma: `text` (el de siempre), `text-line` (entre dos rayas), `button` (cada elemento es un botón; la
-	 * página actual lleva fondo) y `account` (elementos en `text-primary`, con avatares y desplegables de cuenta).
+	 * How the path looks.
+	 * - `text`: plain links, with the current page in the brand colour.
+	 * - `text-line`: the same, between two lines that take the full width.
+	 * - `button`: the same links, with the current page on a grey background, like a pressed button.
+	 * - `account`: links in a darker text, with no colour for the current page. For steps with avatars and account menus.
 	 * @default "text"
 	 */
 	variant?: BreadcrumbsVariant;

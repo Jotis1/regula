@@ -46,10 +46,12 @@ export interface MessageInputProps {
 	onAttach?: () => void;
 	/** Disables the control. */
 	disabled?: boolean;
+	// Figma `Message action`, `9206:602532`
 	/**
-	 * Tipo del Figma (`Message action`, `9206:602532`). Sin él, la caja de siempre. `minimal`: una línea con el botón
-	 * de enviar al lado. `textarea`: área de texto con micrófono arriba y adjuntar, emoji y «Enviar» abajo. `advanced`:
-	 * área de texto con micrófono y una barra inferior con `toolbar` a la izquierda y «Atajos» y «Adjuntar» a la derecha.
+	 * How big the box is, and its buttons. Without it, a box of two lines with the buttons to attach and send below.
+	 * - `minimal`: one line, with the send button beside it. It has no button to attach.
+	 * - `textarea`: a taller box with the microphone above, and attach, emoji and send below.
+	 * - `advanced`: the tallest one, with a bar below: `toolbar` (such as a model picker), shortcuts, attach and send.
 	 */
 	variant?: MessageInputVariant;
 	/** Con ella, el botón de micrófono (`textarea` y `advanced`). */

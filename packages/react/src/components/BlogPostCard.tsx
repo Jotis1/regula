@@ -48,14 +48,19 @@ export interface BlogPostCardProps {
 		read?: string;
 	};
 	/**
-	 * `simple`: the photo and the text, loose on the page. `card`: everything in a card with a border.
+	 * Whether it has a box.
+	 * - `simple`: the photo and the text, loose on the page.
+	 * - `card`: everything in a card with a border.
 	 * @default "simple"
 	 */
 	variant?: BlogPostCardVariant;
+	// Figma `Blog post card`: 01, 02, 03 and 04, in this order
 	/**
-	 * What goes with the title (01 to 04 in the Figma). `category`: the category above and the author below. `read-time`:
-	 * the category and the reading time in a badge. `tags`: the author and the date above, and coloured tags below.
-	 * `overlay`: the author and the category over the photo, and a link to read the post.
+	 * What goes with the title.
+	 * - `category`: the category above the title, and the author below. The usual one.
+	 * - `read-time`: a badge above the title with the category and the reading time, and the author below.
+	 * - `tags`: the author and the date above the title, and coloured tags below.
+	 * - `overlay`: the author and the category over the photo, and a link to read the post.
 	 * @default "category"
 	 */
 	meta?: BlogPostCardMeta;

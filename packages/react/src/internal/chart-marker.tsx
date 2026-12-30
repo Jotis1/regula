@@ -82,7 +82,13 @@ export interface ChartMarkerAt {
 	index: number;
 	/** En `LineChart`, la serie del punto marcado. @default 0 */
 	series?: number;
-	/** What is drawn at that point, as the `type` of `ChartMarker`. @default "line" */
+	/**
+	 * What is drawn at that point, as the `variant` of `ChartMarker`.
+	 * - `line`: a hollow dot over a line that fades down.
+	 * - `dash`: a filled dot over a dotted line that fades down.
+	 * - `minimal`: a plain line with no dot, and only the value in the bubble.
+	 * @default "line"
+	 */
 	variant?: ChartMarkerVariant;
 	/** Valor de la burbuja; por defecto, el del punto (o el total de la barra) con `format`. */
 	value?: ReactNode;

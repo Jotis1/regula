@@ -68,9 +68,9 @@ export interface TreeViewProps {
 	 */
 	size?: "sm" | "md";
 	/**
-	 * `advanced`: cada fila lleva casilla (marcar una carpeta marca todo lo de dentro; con parte marcada, la casilla
-	 * queda a medias), el icono de la carpeta o el archivo y conectores entre niveles. La flecha
-	 * abre y cierra; la fila marca y desmarca.
+	 * What the rows do. In `advanced`, the arrow opens and closes a folder, and a press on the row checks it.
+	 * - `default`: for browsing: a press chooses the row, and opens or closes the folder.
+	 * - `advanced`: for choosing several: each row has a checkbox, and the one of a folder checks all that is inside.
 	 * @default "default"
 	 */
 	variant?: "default" | "advanced";

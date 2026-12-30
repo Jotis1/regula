@@ -40,9 +40,12 @@ export interface ProgressStepsProps {
 	/** Índice del paso actual, desde 0. Los anteriores están completos y los siguientes pendientes. */
 	current: number;
 	/**
-	 * Tipo: `icons-centered` (marcadores unidos con el texto debajo, centrado) - `icons-text` (marcador a la izquierda y
-	 * texto a la derecha, siempre en columna) - `text-line` (una raya sobre cada texto) - `minimal` (solo los marcadores,
-	 * con «Paso 3 de 4») - `minimal-connected` (solo los marcadores, unidos por líneas).
+	 * How each step is seen.
+	 * - `icons-centered`: joined marks, with the text centred below each one.
+	 * - `icons-text`: a column, with the mark on the left and the text on the right. For steps with a long text.
+	 * - `text-line`: a line over the text of each step, with no marks.
+	 * - `minimal`: only the marks, after "Step 3 of 4". For a small place.
+	 * - `minimal-connected`: only the marks, joined by lines and with no text.
 	 * @default "icons-centered"
 	 */
 	variant?: ProgressStepsVariant;

@@ -34,8 +34,9 @@ export interface AutocompleteProps extends FieldProps {
 	/** Called with the option when one is chosen from the list. */
 	onSelect?: (option: SelectOption) => void;
 	/**
-	 * `email` completes the domain after the at sign and, on leaving the field, asks about one that looks misspelled. It
-	 * never changes what is written by itself.
+	 * What is written in the field. It never changes what is written by itself.
+	 * - `text`: any text, with the suggestions of `options`.
+	 * - `email`: an address. It completes the domain after the at sign and, on leaving, asks about a misspelled one.
 	 * @default "text"
 	 */
 	type?: "text" | "email";

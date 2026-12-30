@@ -109,14 +109,22 @@ export interface DropdownProps {
 	 */
 	triggerLabel?: string;
 	/**
-	 * `button` (por defecto) o `link`: texto con el chevron, sin caja, como en un campo de «Puede editar».
+	 * Look of the button that opens the menu, when there is no `trigger` and `variant` does not bring its own.
+	 * - `button`: a button with a border and an arrow.
+	 * - `link`: only the text and the arrow, with no box. For a line of text or a field, such as "Can edit".
 	 * @default "button"
 	 */
 	triggerVariant?: "button" | "link";
 	/**
-	 * Tipo de menú del Figma. `integrations` pinta los logos de `icon` a 20px. Las `account-*` cambian el disparador (el
-	 * botón de siempre, el avatar, la tarjeta `xs`, `sm` o `md`, o las migas) y llevan la lista de `accounts`; salvo
-	 * `account-button` y `account-avatar`, el disparador muestra la cuenta elegida.
+	 * What the menu is for. The `account-*` ones are for changing account, with the list of `accounts`.
+	 * - `default`: a menu of actions, opened from the usual button.
+	 * - `integrations`: a menu of apps, with the logos of `icon` at 20 px.
+	 * - `account-button`: the accounts, opened from the usual button. It does not show the chosen one.
+	 * - `account-avatar`: opened from the avatar of the chosen account, with no name. For a narrow place.
+	 * - `account-card-xs`: opened from a box 36 px high with a small avatar and the name, as wide as the name needs.
+	 * - `account-card-sm`: the same box, 44 px high and with a fixed width.
+	 * - `account-card-md`: a box 56 px high with the avatar, the name and the email. For the bottom of a side menu.
+	 * - `account-breadcrumb`: the avatar and the name with no box, for a step of `Breadcrumbs`.
 	 * @default "default"
 	 */
 	variant?: DropdownVariant;

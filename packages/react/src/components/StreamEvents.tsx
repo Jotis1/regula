@@ -18,7 +18,27 @@ import { es } from "../messages/es.js";
 
 /** Something that happened in the channel. */
 export interface StreamEventItem {
-	/** The kind of event: it decides the icon and the text. */
+	/**
+	 * What happened: it decides the icon and the text. One that is not in the list counts as `follow`.
+	 * - `follow`: a new follower.
+	 * - `sub`: a new paid subscription on Twitch.
+	 * - `resub`: a subscription that is renewed, with its `months`.
+	 * - `gift`: subscriptions given to the chat. `amount`: how many.
+	 * - `raid`: another channel sends its viewers. `amount`: how many.
+	 * - `bits`: a cheer with bits, the coin of Twitch. `amount`: how many.
+	 * - `donation`: money for the channel. `amount`: how much.
+	 * - `redemption`: a reward (`reward`) paid with channel points.
+	 * - `streak`: a viewer who has not missed a stream. `amount`: how many in a row.
+	 * - `charity`: money for a cause, not for the channel. `amount`: how much.
+	 * - `hype`: a hype train: the chat gives a lot in a short time.
+	 * - `subscriber`: a new subscriber on YouTube, which is free. For a paid one, `member`.
+	 * - `member`: a new paid membership on YouTube.
+	 * - `milestone`: a member who completes more `months` on YouTube.
+	 * - `memberGift`: memberships given to the chat on YouTube. `amount`: how many.
+	 * - `superChat`: a message paid with money on YouTube. `amount`: how much.
+	 * - `superSticker`: a sticker paid with money on YouTube. `amount`: how much.
+	 * - `jewels`: a gift paid with jewels, the coin of YouTube. `amount`: how many.
+	 */
 	type: StreamEventType;
 	/** Where it happened, with its logo in white. For a stream that goes out on several platforms. */
 	platform?: StreamPlatform;

@@ -20,7 +20,13 @@ export interface AppIconProps {
 	letters?: string;
 	/** Tono de la paleta para una app nueva. Nunca rojo, amarillo ni grises. */
 	hue?: AppIconHue;
-	/** Por debajo de 20px, si no lo pasas, sale `solid`. */
+	/**
+	 * Colours of the tile. Without it, `default`, or `solid` under 20 px.
+	 * - `default`: a very dark tile with the letters in light tones of the app's hue.
+	 * - `solid`: a tile of the app's hue with white letters. It has no tilde. The clearest one at a tiny size.
+	 * - `light`: a pale tile of the app's hue with dark letters and a thin border.
+	 * - `mono`: a black tile with white and grey letters, without the app's hue.
+	 */
 	variant?: AppIconVariant;
 	/** Lado en px. Por defecto, 48. La virgulilla solo se dibuja desde 32px. */
 	size?: number;

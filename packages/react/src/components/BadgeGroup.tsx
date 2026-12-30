@@ -19,7 +19,9 @@ interface Base {
 	 */
 	color?: BadgeGroupColor;
 	/**
-	 * `pill` del color, redonda - `modern` blanca con sombra y un punto de color.
+	 * Its shape and its background.
+	 * - `pill`: round ends, on a tint of its colour.
+	 * - `modern`: slightly rounded corners, neutral with a shadow, and a dot with the colour.
 	 * @default "pill"
 	 */
 	variant?: BadgeGroupVariant;

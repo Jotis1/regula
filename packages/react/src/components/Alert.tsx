@@ -30,7 +30,9 @@ export interface AlertProps {
 	/** Icono propio. Por defecto, uno según el color (`alert-circle` en error, `check-circle` en éxito…). */
 	icon?: IconProp;
 	/**
-	 * `floating`: tarjeta con borde y radio. `full`: a todo el ancho, sin radio y con línea inferior.
+	 * Where it sits on the page.
+	 * - `floating`: a card with a border and rounded corners, among the content.
+	 * - `full`: from side to side, with no rounded corners and only a line below. For the top of a page or a panel.
 	 * @default "floating"
 	 */
 	variant?: "floating" | "full";

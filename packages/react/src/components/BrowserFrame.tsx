@@ -4,9 +4,12 @@ import { cx } from "../internal/cx.js";
 import { TrafficLights } from "../internal/traffic-lights.js";
 
 export interface BrowserFrameProps {
+	// Figma `Browser toolbar`, `7333:23578`
 	/**
-	 * `safari` semáforo, navegación, dirección y acciones - `minimal` semáforo gris y dirección - `minimal-color` como
-	 * `minimal` con el semáforo en color (Figma `Browser toolbar`, `7333:23578`).
+	 * Which bar the browser has.
+	 * - `safari`: a full bar, with the coloured window buttons, the arrows, the address and some actions.
+	 * - `minimal`: a low grey bar, with grey window buttons and the address.
+	 * - `minimal-color`: the same as `minimal`, with the window buttons in colour.
 	 * @default "safari"
 	 */
 	variant?: "safari" | "minimal" | "minimal-color";

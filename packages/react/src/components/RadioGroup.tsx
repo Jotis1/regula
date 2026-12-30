@@ -61,9 +61,10 @@ export interface RadioGroupProps extends FieldProps {
 	/** Turns the whole group off: nothing can be chosen, and it is not sent. */
 	disabled?: boolean;
 	/**
-	 * `card`: cada opción es una tarjeta con borde `border-secondary` que pasa a 2px `border-brand` al elegirla.
-	 * `icon-simple`: la misma tarjeta pensada para llevar delante un `icon`, un `avatar` o un `paymentIcon` por opción
-	 * (también los admite `card`).
+	 * How each option is seen.
+	 * - `default`: the usual circle with its text.
+	 * - `card`: each option in a box, with a border of the brand colour on the chosen one.
+	 * - `icon-simple`: the same box, for options with an `icon`, an `avatar` or a `paymentIcon` (`card` takes them too).
 	 * @default "default"
 	 */
 	variant?: "default" | "card" | "icon-simple";

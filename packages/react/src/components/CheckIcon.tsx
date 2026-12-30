@@ -6,9 +6,12 @@ export type CheckIconColor = "brand" | "gray" | "success";
 export type CheckIconSize = "sm" | "md" | "lg" | "xl";
 
 export interface CheckIconProps {
+	// Figma `Check icon`, `1254:137887`
 	/**
-	 * `default` círculo tintado con el check - `line` círculo de contorno con el check - `filled` círculo sólido con el
-	 * check en blanco (Figma `Check icon`, `1254:137887`).
+	 * How the circle is painted.
+	 * - `default`: a circle with a tint of the colour, and the check in the colour.
+	 * - `line`: only the outline of the circle, with the check. The lightest one.
+	 * - `filled`: a circle of the solid colour, with a white check. The one that stands out most.
 	 * @default "default"
 	 */
 	variant?: CheckIconVariant;

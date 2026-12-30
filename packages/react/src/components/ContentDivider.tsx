@@ -7,7 +7,10 @@ export interface ContentDividerProps {
 	/** El texto como título (`text-md` semibold en `text-primary`) en lugar de `text-sm` en `text-tertiary`. */
 	heading?: boolean;
 	/**
-	 * `single` una línea - `dual` dos líneas - `fill` banda en `bg-secondary`.
+	 * What separates.
+	 * - `single`: a thin line. The usual one.
+	 * - `dual`: two thin lines, close together.
+	 * - `fill`: a grey band, with the text inside.
 	 * @default "single"
 	 */
 	variant?: "single" | "dual" | "fill";

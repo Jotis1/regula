@@ -4,9 +4,11 @@ import { Screen, type ScreenContent } from "../internal/mockup-screen.js";
 export type ScreenMockupSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
 export interface ScreenMockupProps extends ScreenContent {
+	// Figma `Screen mockup 3:2`, `1293:158480`, and `Modern screen mockup`, `8268:120483`
 	/**
-	 * `thin-frame`: pantalla 3:2 con filo oscuro (Figma `Screen mockup 3:2`, `1293:158480`) - `modern`: marco claro de tres
-	 * capas con esquinas grandes (Figma `Modern screen mockup`, `8268:120483`).
+	 * The frame around the screen.
+	 * - `thin-frame`: a thin dark edge, always 3:2. Its width goes in `size`.
+	 * - `modern`: a thick light frame with large rounded corners. Also as a phone, with `breakpoint`.
 	 * @default "thin-frame"
 	 */
 	variant?: "thin-frame" | "modern";

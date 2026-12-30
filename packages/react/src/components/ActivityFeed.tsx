@@ -9,7 +9,12 @@ import { Tag } from "./Tag.js";
 /** Lo que va bajo el texto de un elemento: etiquetas, un archivo o un texto citado. */
 export type ActivitySupporting =
 	| {
-			/** What it is: some tags, a file or a quoted text. */
+			/**
+			 * What goes under the text.
+			 * - `tags`: a row of tags, one per text.
+			 * - `file`: an attached file, with its icon, name and size.
+			 * - `text`: a text in a box, such as a reply or a quote.
+			 */
 			type: "tags";
 			/** Una etiqueta por texto. */
 			tags: string[];
@@ -65,7 +70,9 @@ export interface ActivityFeedProps {
 	 */
 	divider?: ActivityDivider;
 	/**
-	 * `notifications`: quién hizo qué. `messages`: el texto va en una burbuja bajo el autor y su usuario.
+	 * What the list tells.
+	 * - `notifications`: who did what, as plain text under the name. For a history or an inbox.
+	 * - `messages`: what people wrote, each text in a bubble under its author and `handle`.
 	 * @default "notifications"
 	 */
 	type?: "notifications" | "messages";

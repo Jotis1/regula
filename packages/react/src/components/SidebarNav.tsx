@@ -91,10 +91,12 @@ export type SidebarNavAccount = Omit<DropdownProps, "variant" | "trigger" | "tri
 
 export interface SidebarNavProps {
 	/**
-	 * `simple` (por defecto) - `dual-tier` (segundo panel con el submenú del elemento elegido) - `slim` (solo iconos con
-	 * tooltip y el submenú en un segundo panel) - `sections-dividers` (grupos separados por rayas) -
-	 * `sections-subheadings` (grupos con subtítulo). `slim` y los de secciones son una caja con borde y esquinas
-	 * redondas: deja un margen a su alrededor.
+	 * How the sections are laid out. `slim` and the `sections-*` ones are a box with a border: leave a margin around them.
+	 * - `simple`: one column. The pages of a section unfold under it.
+	 * - `dual-tier`: two columns: the pages of the chosen section open in a second panel.
+	 * - `slim`: a narrow column of icons with their name in a tooltip, and the pages in a second panel.
+	 * - `sections-dividers`: one column with groups (`sections`) separated by lines.
+	 * - `sections-subheadings`: the same groups, separated only by their title, and the search behind a button.
 	 * @default "simple"
 	 */
 	variant?: SidebarNavVariant;
@@ -641,7 +643,11 @@ export interface SidebarProgressCardProps extends CardBase {
 	description?: ReactNode;
 	/** De 0 a 100. */
 	value: number;
-	/** `bar` (por defecto) o `circle`, con el anillo arriba. */
+	/**
+	 * How the progress is seen.
+	 * - `bar`: a bar under the text.
+	 * - `circle`: a ring above the text.
+	 */
 	variant?: "bar" | "circle";
 	/** Los botones de texto de abajo, como «Descartar» y «Mejorar plan». */
 	actions?: ReactNode;

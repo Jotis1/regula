@@ -58,9 +58,12 @@ export interface CarouselProps {
 	defaultIndex?: number;
 	/** Called with the index of the slide that is now showing. */
 	onChange?: (index: number) => void;
+	// Figma `_Testimonial carousel arrow`
 	/**
-	 * Flechas del Figma (`_Testimonial carousel arrow`): `button-chevron` (la de siempre) y `button-arrow` en un círculo,
-	 * o `arrow` sola y larga, sin círculo. Sin ella, la de siempre.
+	 * Look of the arrows. Without it, `button-chevron`. It does not apply to `strip`.
+	 * - `button-chevron`: an angle (‹ ›) in a round button.
+	 * - `button-arrow`: an arrow with its line (← →) in a round button.
+	 * - `arrow`: a long, thin arrow with no button around it.
 	 */
 	arrowVariant?: CarouselArrowVariant;
 	/** Texts for assistive technology, to translate. */
@@ -68,9 +71,9 @@ export interface CarouselProps {
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 	/**
-	 * `slides` pasa de una en una con flechas y puntos. `strip` es una fila que se desplaza en horizontal con el dedo
-	 * o la rueda, se detiene en cada diapositiva y deja ver parte de la siguiente: sin flechas y sin JavaScript para
-	 * desplazarse (`index`, `defaultIndex`, `onChange` y `arrowVariant` no cuentan; de `labels`, solo `slideOf`).
+	 * How it moves. `strip` ignores `index`, `defaultIndex`, `onChange`, `arrowVariant` and `labels` other than `slideOf`.
+	 * - `slides`: one slide at a time, with arrows and dots. For slides that take the full width.
+	 * - `strip`: a row that scrolls sideways and shows part of the next slide, with no arrows. For several cards in a row.
 	 * @default "slides"
 	 */
 	variant?: CarouselVariant;

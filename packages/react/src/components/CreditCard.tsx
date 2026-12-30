@@ -20,7 +20,20 @@ export type CreditCardVariant =
 
 export interface CreditCardProps {
 	/**
-	 * Acabado de la tarjeta. Sus colores son fijos: es un objeto y no cambia con el tema.
+	 * Finish of the card. Its colours are fixed: it is an object, and does not change with the theme.
+	 * - `brand-dark`: a dark indigo gradient, with white text.
+	 * - `brand-light`: a pale indigo gradient, with dark indigo text.
+	 * - `gray-dark`: a gradient from black to grey, with white text.
+	 * - `gray-light`: plain light grey with a thin border, and dark text.
+	 * - `transparent`: frosted glass with white text, for a dark or coloured background.
+	 * - `transparent-gradient`: the same glass, with soft touches of pink and green.
+	 * - `transparent-strip`: the same glass, with the lower half dark.
+	 * - `gray-strip`: light grey, with the lower half dark.
+	 * - `gradient-strip`: a gradient from blue to lilac, with the lower half dark.
+	 * - `salmon-strip`: salmon, with the lower half dark.
+	 * - `gray-strip-vertical`: dark, with a light grey strip down the right side.
+	 * - `gradient-strip-vertical`: dark, with a strip from pink to violet down the right side.
+	 * - `salmon-strip-vertical`: dark, with a salmon strip down the right side.
 	 * @default "brand-dark"
 	 */
 	variant?: CreditCardVariant;

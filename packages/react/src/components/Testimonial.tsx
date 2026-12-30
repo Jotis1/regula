@@ -18,7 +18,12 @@ export interface TestimonialProps {
 	rating?: number;
 	/** La foto del fondo (un nodo; si es decorativa, con \`alt=""\`). */
 	image?: ReactNode;
-	/** \`floating\` el panel separado de los bordes y con radio - \`full\` a todo el ancho. @default "floating" */
+	/**
+	 * Where the glass panel with the quote sits on the photo.
+	 * - `floating`: apart from the edges, with rounded corners.
+	 * - `full`: from side to side, against the bottom edge.
+	 * @default "floating"
+	 */
 	variant?: "floating" | "full";
 	/** \`sm\` texto y estrellas pequeños - \`md\` la cita grande. @default "md" */
 	size?: "sm" | "md";

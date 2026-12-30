@@ -64,11 +64,13 @@ export interface PaginationProps {
 	/** Called with the page the user chose (from 1). */
 	onChange?: (n: number) => void;
 	/**
-	 * Los diez del Figma. `page-default` lleva Anterior y Siguiente como texto; `page-minimal` (el de siempre) como botones;
-	 * `card-default` es el mismo con el relleno de una tarjeta; `card-minimal` es «Página N de T» con botones (`align`
-	 * `left`, `center` o `right`); `card-advanced` suma cuadro de página, filas por página y primera y última página
-	 * (`align` `left` o `center`); `card-button-group` agrupa todo en una barra (`align` `left` o `right`). En estrecho, los
-	 * botones quedan solo con el icono y los números se sustituyen por «Página N de T».
+	 * Which controls it has. In a narrow place, the buttons are only icons and the numbers become "Page N of T".
+	 * - `page-default`: the numbers between previous and next, which are plain text. For the foot of a page.
+	 * - `page-minimal`: the same, with previous and next as buttons with a border.
+	 * - `card-default`: the same as `page-minimal`, with the padding of a card. For the foot of a table.
+	 * - `card-minimal`: "Page N of T" and the two buttons, with no numbers. `align`: `left`, `center` or `right`.
+	 * - `card-advanced`: adds a field for the page, the rows per page, and first and last. `align`: `left` or `center`.
+	 * - `card-button-group`: previous, the numbers and next joined in one bar. `align`: `left` or `right`.
 	 * @default "page-minimal"
 	 */
 	variant?: PaginationVariant;

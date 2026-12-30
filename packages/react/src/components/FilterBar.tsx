@@ -64,12 +64,16 @@ export interface FilterBarProps {
 	extra?: ReactNode;
 	/** Textos que trae el componente, para sustituirlos. */
 	labels?: Partial<FilterBarLabels>;
+	// Figma `Filters bar`, `12232:376165`
 	/**
-	 * Los del Figma (`Filters bar`, `12232:376165`), como plantillas sobre estas props. `simple`: búsqueda a la izquierda, `dates` y Filtros a la derecha. `tabs-search`: vistas, búsqueda, `extra`
-	 * y Filtros. `tabs-date`: vistas, `dates` y Filtros. `date`: `extra` (atajos de fecha) y `dates` a la izquierda,
-	 * búsqueda y Filtros a la derecha. `dropdowns`: `fields` con su etiqueta y «Limpiar todo». `dropdowns-date`: además
-	 * `dates`, «Más filtros» y la lupa. `advanced`: el constructor de `conditions` (inactivo sin condiciones, activo
-	 * con ellas). En estrecho, Filtros queda en icono y la búsqueda ocupa el ancho.
+	 * Which filters it has, and where. Each one uses its own props. In a narrow place, the filters button is only an icon.
+	 * - `simple`: the search on the left, and `dates` and the filters button on the right.
+	 * - `tabs-search`: the views (`segments`) on the left, and the search, `extra` and the filters button on the right.
+	 * - `tabs-date`: the views (`segments`) on the left, and `dates` and the filters button on the right.
+	 * - `date`: `extra` (shortcuts of dates) and `dates` on the left, and the search and the filters button on the right.
+	 * - `dropdowns`: the `fields`, each with its label, and a button to clear them all.
+	 * - `dropdowns-date`: the same, with `dates`, a button for more filters and a magnifying glass.
+	 * - `advanced`: rules that the user builds, one per row: field, operator and value (`conditions`).
 	 * @default "tabs-search"
 	 */
 	variant?: FilterBarVariant;

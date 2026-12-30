@@ -102,9 +102,12 @@ export interface HeaderNavMobile {
 
 export interface HeaderNavProps {
 	/**
-	 * `simple` (una fila) - `dual-tier` (una segunda fila con las subsecciones y el buscador) - `tabs` (la segunda fila,
-	 * como pestañas) - `centered` (la navegación al centro y la segunda fila centrada) - `underline` (una fila, con la
-	 * sección actual subrayada en vez de resaltada, como la cabecera de una web de documentación).
+	 * How the sections are laid out. The second row has the pages (`children`) of the current section.
+	 * - `simple`: one row, with the current section on a grey background.
+	 * - `dual-tier`: a second row with the pages of the section and the search.
+	 * - `tabs`: the second row looks like tabs, with a line under the current page.
+	 * - `centered`: the sections in the middle of the bar, and the second row centred too.
+	 * - `underline`: one row, with a line under the current section. For a documentation site.
 	 * @default "simple"
 	 */
 	variant?: HeaderNavVariant;

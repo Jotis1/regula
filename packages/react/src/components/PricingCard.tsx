@@ -21,7 +21,21 @@ export type PricingCardVariant =
 	| "primary-icon";
 
 export interface PricingCardProps {
-	/** Los diez tipos del Figma. @default "icon" */
+	// The ten types of the Figma
+	/**
+	 * What stands out in the card, and where the buttons go. Unless it says otherwise, centred and with the buttons below.
+	 * - `icon`: a round icon above the name, and the buttons in a grey foot.
+	 * - `call-out`: the price first, and a short note (`callout`) above the corner of the card.
+	 * - `icon-offset`: a square icon that sticks out of the top edge.
+	 * - `dual-check-items`: a wide card, with the name and the price at the sides and the features in two columns.
+	 * - `badge`: the name of the plan in a badge, and the buttons above the features.
+	 * - `badge-group`: the name of the plan in a badge, next to the text of `badge`.
+	 * - `dual-action`: aligned to the left, with the buttons above the features.
+	 * - `banner`: a band of the brand colour across the top, with the text of `banner`.
+	 * - `primary-simple`: a card with a tint of the brand colour and no border, with the price first.
+	 * - `primary-icon`: the same tinted card, with a round icon above the price.
+	 * @default "icon"
+	 */
 	variant?: PricingCardVariant;
 	/** El plan: «Básico». */
 	name: ReactNode;

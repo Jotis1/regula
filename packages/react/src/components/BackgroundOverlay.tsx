@@ -2,8 +2,10 @@ import { cx } from "../internal/cx.js";
 
 export interface BackgroundOverlayProps {
 	/**
-	 * `default` velo `bg-overlay` al 70 % - `gradient` el mismo velo, del 35 % arriba al 70 % abajo - `transparent` sin
-	 * velo, solo el desenfoque.
+	 * How much it darkens what is behind.
+	 * - `default`: an even dark veil, at 70 %.
+	 * - `gradient`: the same veil, from 35 % at the top to 70 % at the bottom. For a text at the bottom of a photo.
+	 * - `transparent`: no veil, only the blur.
 	 * @default "default"
 	 */
 	variant?: "default" | "gradient" | "transparent";
