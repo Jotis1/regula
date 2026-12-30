@@ -5,7 +5,7 @@ import type { APIRoute } from "astro";
 import { published } from "../features/mcp/contract";
 import { guidesJson } from "../lib/guides-json";
 
-const files = import.meta.glob<string>("./{start,recipes}/*.mdx", {
+const files = import.meta.glob<string>("../content/{start,recipes}/*.mdx", {
 	query: "?raw",
 	import: "default",
 	eager: true,

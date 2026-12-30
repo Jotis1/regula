@@ -4,11 +4,12 @@
 // share a version, so each one appears once. Without published versions, an empty state.
 import { Button, EmptyState, PageHeader } from "@jotis-me/react";
 import { ChevronDown, Clock } from "@untitledui/icons";
-import ChangeList from "../../components/ChangeList.astro";
-import ChangeTable from "../../components/ChangeTable.astro";
-import { MajorPicker } from "../../components/MajorPicker";
-import PageToc from "../../components/PageToc.astro";
-import Base from "../../layouts/Base.astro";
+import ChangeList from "../../../components/ChangeList.astro";
+import ChangeTable from "../../../components/ChangeTable.astro";
+import { MajorPicker } from "../../../components/MajorPicker";
+import PageToc from "../../../components/PageToc.astro";
+import { inEveryLang } from "../../../i18n";
+import Base from "../../../layouts/Base.astro";
 import {
 	byMajor,
 	type ChangeKind,
@@ -18,21 +19,23 @@ import {
 	mergeChangelogs,
 	npmName,
 	npmUrl,
-} from "../../lib/changelog";
+} from "../../../lib/changelog";
 
 export function getStaticPaths() {
 	// Out of the graph of the site if they do not exist: `glob` returns `{}` and the page shows the empty state
-	const files = import.meta.glob<string>("../../../../../packages/*/CHANGELOG.md", {
+	const files = import.meta.glob<string>("../../../../../../packages/*/CHANGELOG.md", {
 		query: "?raw",
 		import: "default",
 		eager: true,
 	});
 	const majors = byMajor(mergeChangelogs(Object.values(files)));
 	const pages: (MajorChangelog | undefined)[] = majors.length ? majors : [undefined];
-	return pages.map((page, i) => ({
-		params: { major: i === 0 ? undefined : page?.label },
-		props: { page, majors },
-	}));
+	return inEveryLang(
+		pages.map((page, i) => ({
+			params: { major: i === 0 ? undefined : page?.label },
+			props: { page, majors },
+		})),
+	);
 }
 
 interface Props {
@@ -139,8 +142,8 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 </Base>
 
 <script>
-	import { openTargets } from "../../lib/open-target";
-	import { initToc } from "../../lib/toc";
+	import { openTargets } from "../../../lib/open-target";
+	import { initToc } from "../../../lib/toc";
 
 	// Links written before the split point to `/changelog/#v0.21.0`, and what follows the `#` never reaches the server
 	const [, major] = location.hash.match(/^#v(\d+)\./) ?? [];

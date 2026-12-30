@@ -2,8 +2,11 @@
 // The stream of the home, large: on a phone the home shows it whole, and there its chat cannot be read.
 import { Button } from "@jotis-me/react";
 import { ArrowLeft } from "@untitledui/icons";
-import { LiveDemo } from "../components/home/LiveDemo";
-import Base from "../layouts/Base.astro";
+import { LiveDemo } from "../../components/home/LiveDemo";
+import { inEveryLang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+
+export const getStaticPaths = () => inEveryLang();
 ---
 
 <Base title="Directo de muestra en grande" bare noindex>

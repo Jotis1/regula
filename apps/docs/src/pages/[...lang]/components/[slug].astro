@@ -1,18 +1,19 @@
 ---
 import { getCollection } from "astro:content";
 import { join } from "node:path";
-import { DARK_PREVIEWS } from "../../features/visual/registry";
-import ComponentPage from "../../layouts/ComponentPage.astro";
-import { splitCard } from "../../lib/card";
-import { playgroundOf } from "../../lib/playground-of";
-import { nativeOf, propsOf } from "../../lib/props";
-import { rowsInSpanish } from "../../lib/props-es";
-import { snippetsOf } from "../../lib/snippets";
-import { constantTypes, typesOf } from "../../lib/types";
+import { DARK_PREVIEWS } from "../../../features/visual/registry";
+import { inEveryLang } from "../../../i18n";
+import ComponentPage from "../../../layouts/ComponentPage.astro";
+import { splitCard } from "../../../lib/card";
+import { playgroundOf } from "../../../lib/playground-of";
+import { nativeOf, propsOf } from "../../../lib/props";
+import { rowsInSpanish } from "../../../lib/props-es";
+import { snippetsOf } from "../../../lib/snippets";
+import { constantTypes, typesOf } from "../../../lib/types";
 
 export async function getStaticPaths() {
 	const pages = await getCollection("components");
-	return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+	return inEveryLang(pages.map((page) => ({ params: { slug: page.id }, props: { page } })));
 }
 
 const { page } = Astro.props;

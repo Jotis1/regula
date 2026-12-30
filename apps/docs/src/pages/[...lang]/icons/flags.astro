@@ -3,12 +3,15 @@
 // country in Spanish and the URLs of the SVGs that the endpoint `/icons/svg/` writes: they load as lazy images, not as
 // code.
 import { PageHeader } from "@jotis-me/react";
-import { AssetGallery } from "../../components/AssetGallery";
-import IconsNav from "../../components/IconsNav.astro";
-import Base from "../../layouts/Base.astro";
-import { encodeTitles, encodeUrls } from "../../lib/gallery";
-import { flagTitles, galleryUrls } from "../../lib/gallery-entries";
-import { FLAGS } from "../../lib/untitled";
+import { AssetGallery } from "../../../components/AssetGallery";
+import IconsNav from "../../../components/IconsNav.astro";
+import { inEveryLang } from "../../../i18n";
+import Base from "../../../layouts/Base.astro";
+import { encodeTitles, encodeUrls } from "../../../lib/gallery";
+import { flagTitles, galleryUrls } from "../../../lib/gallery-entries";
+import { FLAGS } from "../../../lib/untitled";
+
+export const getStaticPaths = () => inEveryLang();
 
 const urls = galleryUrls("flags");
 const titles = flagTitles();

@@ -2,11 +2,14 @@
 // Gallery of payment methods (`@jotis-me/assets/payments`). The island (`AssetGallery`) receives the names and the URLs
 // of the SVGs of the package, which the build copies as files: they load as lazy images, not as code of the island.
 import { PageHeader } from "@jotis-me/react";
-import { AssetGallery } from "../../components/AssetGallery";
-import IconsNav from "../../components/IconsNav.astro";
-import Base from "../../layouts/Base.astro";
-import { encodeUrls } from "../../lib/gallery";
-import { galleryEntries, galleryUrls } from "../../lib/gallery-entries";
+import { AssetGallery } from "../../../components/AssetGallery";
+import IconsNav from "../../../components/IconsNav.astro";
+import { inEveryLang } from "../../../i18n";
+import Base from "../../../layouts/Base.astro";
+import { encodeUrls } from "../../../lib/gallery";
+import { galleryEntries, galleryUrls } from "../../../lib/gallery-entries";
+
+export const getStaticPaths = () => inEveryLang();
 
 const urls = galleryUrls("payments");
 const entries = galleryEntries("payments");

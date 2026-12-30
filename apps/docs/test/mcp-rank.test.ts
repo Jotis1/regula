@@ -145,7 +145,7 @@ it.each([
 ])("«%s» finds the recipe %s", (query, name) => {
 	const files: Record<string, string> = {};
 	for (const folder of ["start", "recipes"]) {
-		const pages = join(import.meta.dirname, "../src/pages", folder);
+		const pages = join(import.meta.dirname, "../src/content", folder);
 		for (const file of readdirSync(pages).filter((f) => f.endsWith(".mdx")))
 			files[`./${folder}/${file}`] = readFileSync(join(pages, file), "utf8");
 	}

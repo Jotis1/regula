@@ -15,21 +15,24 @@ import {
 	TransparencyGrid,
 } from "@jotis-me/react";
 import { ArrowRight, Bell01, Calendar, Lock01, Plus, SearchLg, Zap } from "@untitledui/icons";
-import readme from "../../../../packages/react/README.md?raw";
-import { CodeSnippetIsland as CodeSnippet } from "../components/CodeSnippetIsland";
-import { BrandDemo } from "../components/home/BrandDemo";
-import HomeIntro from "../components/home/HomeIntro.astro";
-import { HomeStage } from "../components/home/HomeStage";
-import { LiveDemo } from "../components/home/LiveDemo";
-import { McpDemo } from "../components/home/McpDemo";
-import ReleaseNotice from "../components/home/ReleaseNotice.astro";
-import SectionTitle from "../components/SectionTitle.astro";
-import Base from "../layouts/Base.astro";
-import { brandOf } from "../lib/brand-style";
-import { lastWithNews, mergeChangelogs } from "../lib/changelog";
-import { homeAnswers } from "../lib/home-mcp";
-import { installTabs } from "../lib/readme";
-import { ICON_NAMES } from "../lib/untitled";
+import readme from "../../../../../packages/react/README.md?raw";
+import { CodeSnippetIsland as CodeSnippet } from "../../components/CodeSnippetIsland";
+import { BrandDemo } from "../../components/home/BrandDemo";
+import HomeIntro from "../../components/home/HomeIntro.astro";
+import { HomeStage } from "../../components/home/HomeStage";
+import { LiveDemo } from "../../components/home/LiveDemo";
+import { McpDemo } from "../../components/home/McpDemo";
+import ReleaseNotice from "../../components/home/ReleaseNotice.astro";
+import SectionTitle from "../../components/SectionTitle.astro";
+import { inEveryLang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+import { brandOf } from "../../lib/brand-style";
+import { lastWithNews, mergeChangelogs } from "../../lib/changelog";
+import { homeAnswers } from "../../lib/home-mcp";
+import { installTabs } from "../../lib/readme";
+import { ICON_NAMES } from "../../lib/untitled";
+
+export const getStaticPaths = () => inEveryLang();
 
 const components = (await getCollection("components")).length;
 // Always with the point of the thousands: «1.181»
@@ -38,7 +41,7 @@ const rules = (await getCollection("standards")).reduce((n, area) => n + area.da
 // The home shows only the command of each framework; the style sheet and the rest, in the guide
 const install = installTabs(readme).map((t) => ({ label: t.label, code: t.code.split("\n\n")[0] ?? t.code }));
 const frequent = ["Formularios", "Tablas", "Avisos", "Fechas", "Iconos"];
-const files = import.meta.glob<string>("../../../../packages/*/CHANGELOG.md", {
+const files = import.meta.glob<string>("../../../../../packages/*/CHANGELOG.md", {
 	query: "?raw",
 	import: "default",
 	eager: true,
@@ -205,7 +208,7 @@ const sample =
 </Base>
 
 <script>
-	import { openSearch } from "../lib/open-search";
+	import { openSearch } from "../../lib/open-search";
 
 	// The search field of the home page opens the global search (SiteSearch listens to its event): it is read-only,
 	// so typing in it does nothing; it opens with the mouse, with Enter and with the space bar

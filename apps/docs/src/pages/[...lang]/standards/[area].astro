@@ -1,17 +1,18 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
 import { type } from "@jotis-me/tokens";
-import { MDX } from "../../components/mdx";
-import SectionTitle from "../../components/SectionTitle.astro";
-import StandardRule from "../../components/StandardRule.astro";
-import TokenTables from "../../components/TokenTables.astro";
-import StandardsPage from "../../layouts/StandardsPage.astro";
-import { anchorOf, hrefOf } from "../../lib/standards";
-import { tokenSections } from "../../lib/tokens";
+import { MDX } from "../../../components/mdx";
+import SectionTitle from "../../../components/SectionTitle.astro";
+import StandardRule from "../../../components/StandardRule.astro";
+import TokenTables from "../../../components/TokenTables.astro";
+import { inEveryLang } from "../../../i18n";
+import StandardsPage from "../../../layouts/StandardsPage.astro";
+import { anchorOf, hrefOf } from "../../../lib/standards";
+import { tokenSections } from "../../../lib/tokens";
 
 export async function getStaticPaths() {
 	const areas = await getCollection("standards");
-	return areas.map((area) => ({ params: { area: area.id }, props: { area } }));
+	return inEveryLang(areas.map((area) => ({ params: { area: area.id }, props: { area } })));
 }
 
 const { area } = Astro.props;

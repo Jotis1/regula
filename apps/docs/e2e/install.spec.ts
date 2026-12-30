@@ -16,7 +16,7 @@ test("la instalación va en Empezar, antes de las normas", async ({ page }) => {
 	);
 	await expect(page.getByRole("link", { name: "Proponer un cambio" })).toHaveAttribute(
 		"href",
-		"https://github.com/Jotis1/regula/edit/main/apps/docs/src/pages/start/install.mdx",
+		"https://github.com/Jotis1/regula/edit/main/apps/docs/src/content/start/install.mdx",
 	);
 });
 

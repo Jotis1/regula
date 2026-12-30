@@ -99,14 +99,14 @@ describe("esqueleto común de página", () => {
 describe("páginas con su propia cabecera", () => {
 	const page = (file: string) => readFileSync(join(import.meta.dirname, "../src", file), "utf8");
 	const WITH_HEADER = [
-		"pages/changelog/[...major].astro",
-		"pages/components/index.astro",
-		"pages/icons/index.astro",
-		"pages/icons/logos.astro",
-		"pages/icons/flags.astro",
-		"pages/icons/payments.astro",
-		"pages/icons/files.astro",
-		"pages/icons/cursors.astro",
+		"pages/[...lang]/changelog/[...major].astro",
+		"pages/[...lang]/components/index.astro",
+		"pages/[...lang]/icons/index.astro",
+		"pages/[...lang]/icons/logos.astro",
+		"pages/[...lang]/icons/flags.astro",
+		"pages/[...lang]/icons/payments.astro",
+		"pages/[...lang]/icons/files.astro",
+		"pages/[...lang]/icons/cursors.astro",
 		"layouts/ComponentPage.astro",
 		"layouts/ProseMdx.astro",
 		"layouts/StandardsPage.astro",
@@ -117,7 +117,7 @@ describe("páginas con su propia cabecera", () => {
 			expect(page(file)).not.toMatch(/<h1[\s>]/);
 		});
 
-	for (const file of ["pages/index.astro", "pages/404.astro"])
+	for (const file of ["pages/[...lang]/index.astro", "pages/404.astro"])
 		it(`${file} lleva su propio titular, no un PageHeader`, () => {
 			expect(page(file)).not.toContain("PageHeader");
 			expect(page(file)).toMatch(/<h1[\s>]/);

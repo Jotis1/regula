@@ -4,27 +4,26 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PageHeader } from "@jotis-me/react";
-import { CodeSnippetIsland as CodeSnippet } from "../../../components/CodeSnippetIsland";
-import InlineCode from "../../../components/InlineCode.astro";
+import { CodeSnippetIsland as CodeSnippet } from "../../../../components/CodeSnippetIsland";
+import InlineCode from "../../../../components/InlineCode.astro";
 import {
 	COMPOSITION_FILES,
 	COMPOSITIONS,
 	compositionsOf,
 	INLINE_COMPOSITIONS,
-} from "../../../features/visual/compositions";
-import { VisualExample } from "../../../features/visual/VisualExample";
-import Base from "../../../layouts/Base.astro";
-import { groupOf, labelOf, SECTIONS, slugOf } from "../../../lib/catalog";
-import { compositionCode } from "../../../lib/composition-code";
+} from "../../../../features/visual/compositions";
+import { VisualExample } from "../../../../features/visual/VisualExample";
+import { inEveryLang } from "../../../../i18n";
+import Base from "../../../../layouts/Base.astro";
+import { groupOf, labelOf, SECTIONS, slugOf } from "../../../../lib/catalog";
+import { compositionCode } from "../../../../lib/composition-code";
 
 export function getStaticPaths() {
 	// The ones that have few go on the component page (ComponentPage)
-	return [...new Set(COMPOSITIONS.map((c) => c.of))]
-		.filter((name) => compositionsOf(name).length > INLINE_COMPOSITIONS)
-		.map((name) => ({
-			params: { slug: slugOf(name) },
-			props: { name },
-		}));
+	const names = [...new Set(COMPOSITIONS.map((c) => c.of))].filter(
+		(name) => compositionsOf(name).length > INLINE_COMPOSITIONS,
+	);
+	return inEveryLang(names.map((name) => ({ params: { slug: slugOf(name) }, props: { name } })));
 }
 
 const { name } = Astro.props;

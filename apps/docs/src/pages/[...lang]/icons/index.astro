@@ -3,12 +3,15 @@
 // the endpoint `/icons/svg/` writes, not the drawings: it shows the first ones and loads the rest on request. Without
 // JavaScript the first icons and the panel of the first one are visible.
 import { PageHeader } from "@jotis-me/react";
-import { AssetGallery } from "../../components/AssetGallery";
-import IconsNav from "../../components/IconsNav.astro";
-import Base from "../../layouts/Base.astro";
-import { encodeCategories, encodeUrls, groupOptions, ICON_CATEGORIES } from "../../lib/gallery";
-import { galleryEntries, galleryUrls, iconCategories } from "../../lib/gallery-entries";
-import { ICON_NAMES } from "../../lib/untitled";
+import { AssetGallery } from "../../../components/AssetGallery";
+import IconsNav from "../../../components/IconsNav.astro";
+import { inEveryLang } from "../../../i18n";
+import Base from "../../../layouts/Base.astro";
+import { encodeCategories, encodeUrls, groupOptions, ICON_CATEGORIES } from "../../../lib/gallery";
+import { galleryEntries, galleryUrls, iconCategories } from "../../../lib/gallery-entries";
+import { ICON_NAMES } from "../../../lib/untitled";
+
+export const getStaticPaths = () => inEveryLang();
 
 const urls = galleryUrls("icons");
 // The categories of the Figma go by hyphenated name; the Untitled UI icons, by component name

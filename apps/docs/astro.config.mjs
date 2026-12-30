@@ -64,12 +64,16 @@ export default defineConfig({
 	site: SITE,
 	// The compositions route used to be in Spanish; old links keep working (LNG-004)
 	redirects: {
-		"/components/[slug]/composiciones": "/components/[slug]/compositions",
+		// One by one: a redirect with a parameter cannot point to a page that also has the language in its address
+		"/components/modal/composiciones": "/components/modal/compositions",
+		"/components/slideout/composiciones": "/components/slideout/compositions",
 		"/standards/stream": "/standards/components",
 		// `MarketingNav` is part of `HeaderNav`
 		"/components/marketing-nav": "/components/header-nav",
 		"/directo": "/live",
 	},
+	// LOC-005: Spanish at the root and English in `/en/`. The pages come from `src/pages/[...lang]/`
+	i18n: { locales: ["es", "en"], defaultLocale: "es" },
 	adapter: onVercel ? (await import("@astrojs/vercel")).default() : undefined,
 	integrations: [
 		react(),

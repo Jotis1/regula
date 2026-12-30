@@ -1,8 +1,8 @@
 ## 1. La base y una muestra (primera PR)
 
-- [ ] 1.1 Las rutas en los dos idiomas desde un solo archivo por página, sin cambiar ninguna dirección en español
+- [x] 1.1 Las rutas en los dos idiomas desde un solo archivo por página, sin cambiar ninguna dirección en español
 - [ ] 1.2 Catálogos de la interfaz en `src/i18n`: cabecera, navegación, pie, búsqueda, tablas, galerías y 404
-- [ ] 1.3 Catálogo `en` en `@jotis-me/react`, con sus tests y su changeset
+- [x] 1.3 Catálogo `en` en `@jotis-me/react`, con sus tests y su changeset
 - [ ] 1.4 Huella de cada texto traducido y el test que avisa cuando cambia
 - [ ] 1.5 Glosario y repaso automático de una traducción
 - [ ] 1.6 La muestra en inglés: portada, `Button`, un área de normas y una receta, con `noindex` y sin enlazar

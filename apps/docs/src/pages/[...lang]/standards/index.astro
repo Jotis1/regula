@@ -2,10 +2,13 @@
 // Index of every standard, grouped by area: ID, title and level, each linking to its anchor in the area page.
 import { getCollection } from "astro:content";
 import { Badge, PageHeader } from "@jotis-me/react";
-import SectionTitle from "../../components/SectionTitle.astro";
-import Base from "../../layouts/Base.astro";
-import { STANDARD_AREAS } from "../../lib/catalog";
-import { hrefOf, LEVEL_LABEL } from "../../lib/standards";
+import SectionTitle from "../../../components/SectionTitle.astro";
+import { inEveryLang } from "../../../i18n";
+import Base from "../../../layouts/Base.astro";
+import { STANDARD_AREAS } from "../../../lib/catalog";
+import { hrefOf, LEVEL_LABEL } from "../../../lib/standards";
+
+export const getStaticPaths = () => inEveryLang();
 
 const collection = await getCollection("standards");
 const areas = STANDARD_AREAS.flatMap((a) => {

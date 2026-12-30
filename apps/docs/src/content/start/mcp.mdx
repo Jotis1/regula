@@ -1,21 +1,16 @@
 ---
-layout: ../../layouts/ProseMdx.astro
-slug: mcp
 title: Servidor MCP
 description: Consulta las normas, los componentes, los tokens y los iconos de Regula desde tu agente.
 ---
 
 import Code from "../../components/compose/Code.astro";
 import Terms from "../../components/compose/Terms.astro";
-import { MDX } from "../../components/mdx";
 import { API_VERSION, historyTerms } from "../../features/mcp/contract";
 import { toolTerms } from "../../features/mcp/guide";
 // The files that this repository uses, so that the page never shows old ones
 import regulaFirst from "../../../../../.claude/hooks/regula-first.mjs?raw";
 import claudeSettings from "../../../../../.claude/settings.json?raw";
 import mcpConfig from "../../../../../.mcp.json?raw";
-
-export const components = MDX;
 
 {/* The code with tabs goes here: inside a prop, MDX takes the first one of each line away */}
 

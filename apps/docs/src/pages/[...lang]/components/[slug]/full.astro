@@ -3,12 +3,15 @@
 // navigation, out of the search and of the search engines, and with a link back to their page.
 import { Button } from "@jotis-me/react";
 import { ArrowLeft } from "@untitledui/icons";
-import { FullCanvas } from "../../../components/FullCanvas";
-import Base from "../../../layouts/Base.astro";
-import { FULL_SIZE, slugOf } from "../../../lib/catalog";
+import { FullCanvas } from "../../../../components/FullCanvas";
+import { inEveryLang } from "../../../../i18n";
+import Base from "../../../../layouts/Base.astro";
+import { FULL_SIZE, slugOf } from "../../../../lib/catalog";
 
 export function getStaticPaths() {
-	return Object.keys(FULL_SIZE).map((name) => ({ params: { slug: slugOf(name) }, props: { name } }));
+	return inEveryLang(
+		Object.keys(FULL_SIZE).map((name) => ({ params: { slug: slugOf(name) }, props: { name } })),
+	);
 }
 
 const { name } = Astro.props;

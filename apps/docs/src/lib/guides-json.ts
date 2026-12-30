@@ -1,5 +1,5 @@
 // The public JSON `/guides.json` (spec mcp-server, «Herramienta de guías» and «Recetas en el MCP»): the guides of
-// `src/pages/start/` and the recipes of `src/pages/recipes/`, each one as Markdown. The text comes from the same `.mdx` that the site paints. Its Markdown stays as written; what is not Markdown
+// `src/content/start/` and the recipes of `src/content/recipes/`, each one as Markdown. The text comes from the same `.mdx` that the site paints. Its Markdown stays as written; what is not Markdown
 // becomes text here, and what nobody has classified stops the build instead of getting lost.
 import { mdxToMdast } from "satteri";
 import ts from "typescript";

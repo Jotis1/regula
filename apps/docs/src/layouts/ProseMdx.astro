@@ -1,7 +1,7 @@
 ---
-// Layout of the .mdx pages of src/pages (the guides of `/start/` and the recipes of `/recipes/`): PageHeader with breadcrumbs, the content in
-// the reading column, the "En esta página" index on the right (desktop only) and previous/next. Astro passes it the
-// frontmatter, the headings and the path of the file. Without JavaScript the index is a list of links; with it, the
+// Layout of the .mdx pages of src/content (the guides of `/start/` and the recipes of `/recipes/`): PageHeader with breadcrumbs, the content in
+// the reading column, the "En esta página" index on the right (desktop only) and previous/next.
+// Without JavaScript the index is a list of links; with it, the
 // section being read carries `aria-current="location"`.
 import { Button, PageHeader, Pager } from "@jotis-me/react";
 import { Edit02 } from "@untitledui/icons";
@@ -12,15 +12,16 @@ import { recipes } from "../nav";
 import Base from "./Base.astro";
 
 interface Props {
-	frontmatter: { title: string; description?: string; slug: string };
+	/** Name of the file, which is the end of its address. */
+	slug: string;
+	title: string;
+	description: string;
 	headings: { depth: number; slug: string; text: string }[];
+	/** The file, from `apps/docs`, for «Proponer un cambio». */
 	file: string;
 }
-const { frontmatter, headings, file } = Astro.props;
-const { title, description, slug } = frontmatter;
-const normalized = file.replaceAll("\\", "/");
-const source = normalized.slice(normalized.indexOf("apps/docs/"));
-const edit = `https://github.com/Jotis1/regula/edit/main/${source}`;
+const { slug, title, description, headings, file } = Astro.props;
+const edit = `https://github.com/Jotis1/regula/edit/main/apps/docs/${file}`;
 const toc = headings.filter((h) => h.depth === 2);
 // The guide of long texts and the MCP are parts of Empezar and not steps of the reading path: they go back to the
 // installation and have no next. The recipes follow each other
@@ -35,7 +36,7 @@ const links =
 	recipe < 0
 		? pages[slug]
 		: { prev: recipes.items[recipe - 1] ?? install, next: recipes.items[recipe + 1] };
-if (!links) throw new Error(`${normalized}: add it to its place in the navigation (src/nav.ts)`);
+if (!links) throw new Error(`${file}: add it to its place in the navigation (src/nav.ts)`);
 ---
 
 <Base title={title} description={description}>

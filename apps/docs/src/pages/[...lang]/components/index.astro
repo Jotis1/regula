@@ -11,11 +11,14 @@
 import { getCollection } from "astro:content";
 import { Badge, Button, EmptyState, Input, LinkCard, PageHeader } from "@jotis-me/react";
 import { SearchLg } from "@untitledui/icons";
-import InlineCode from "../../components/InlineCode.astro";
-import SectionTitle from "../../components/SectionTitle.astro";
-import ShowcaseImage from "../../components/ShowcaseImage.astro";
-import Base from "../../layouts/Base.astro";
-import { COMPONENT_GROUPS, COMPONENT_KEYWORDS, labelOf, slugOf } from "../../lib/catalog";
+import InlineCode from "../../../components/InlineCode.astro";
+import SectionTitle from "../../../components/SectionTitle.astro";
+import ShowcaseImage from "../../../components/ShowcaseImage.astro";
+import { inEveryLang } from "../../../i18n";
+import Base from "../../../layouts/Base.astro";
+import { COMPONENT_GROUPS, COMPONENT_KEYWORDS, labelOf, slugOf } from "../../../lib/catalog";
+
+export const getStaticPaths = () => inEveryLang();
 
 const pages = await getCollection("components");
 const descriptions = new Map(pages.map((p) => [p.data.name, p.data.description]));
@@ -112,7 +115,7 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 </Base>
 
 <script>
-	import { initComponentIndex } from "../../lib/component-index";
+	import { initComponentIndex } from "../../../lib/component-index";
 
 	const root = document.querySelector<HTMLElement>("[data-index]");
 	if (root) initComponentIndex(root);

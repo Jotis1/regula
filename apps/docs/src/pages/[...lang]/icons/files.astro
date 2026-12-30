@@ -2,11 +2,14 @@
 // Gallery of file icons of `@untitledui/file-icons`. The island (`AssetGallery`) receives the types and the URLs of the
 // SVGs that the endpoint `/icons/svg/` writes: they load as lazy images, not as code of the island.
 import { PageHeader } from "@jotis-me/react";
-import { AssetGallery } from "../../components/AssetGallery";
-import IconsNav from "../../components/IconsNav.astro";
-import Base from "../../layouts/Base.astro";
-import { encodeUrls, FILE_CATEGORIES, groupOptions } from "../../lib/gallery";
-import { galleryEntries, galleryUrls } from "../../lib/gallery-entries";
+import { AssetGallery } from "../../../components/AssetGallery";
+import IconsNav from "../../../components/IconsNav.astro";
+import { inEveryLang } from "../../../i18n";
+import Base from "../../../layouts/Base.astro";
+import { encodeUrls, FILE_CATEGORIES, groupOptions } from "../../../lib/gallery";
+import { galleryEntries, galleryUrls } from "../../../lib/gallery-entries";
+
+export const getStaticPaths = () => inEveryLang();
 
 const urls = galleryUrls("files");
 const entries = galleryEntries("files");

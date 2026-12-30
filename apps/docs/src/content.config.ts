@@ -32,4 +32,17 @@ const standardsReference = defineCollection({
 	schema: z.object({}),
 });
 
-export const collections = { components, standards, standardsReference };
+// The guides of `/start/` and the recipes of `/recipes/`, one MDX file per page
+const prose = (folder: string) =>
+	defineCollection({
+		loader: glob({ pattern: "*.mdx", base: `./src/content/${folder}` }),
+		schema: z.object({ title: z.string(), description: z.string() }),
+	});
+
+export const collections = {
+	components,
+	standards,
+	standardsReference,
+	start: prose("start"),
+	recipes: prose("recipes"),
+};
