@@ -21,20 +21,21 @@ export type HeaderNavVariant = "simple" | "dual-tier" | "tabs" | "centered" | "u
 
 export type HeaderNavMenu = "dropdown" | "full-width";
 
-/** Un menú grande de la cabecera, para una web pública. */
+/** A large menu of the header, for a public website. */
 export interface HeaderNavPanel {
-	/** Las columnas del panel: `NavMenu.Section` con `NavMenu.Item`, o `NavMenu.Card`. */
+	/** The columns of the panel: `NavMenu.Section` with `NavMenu.Item`, or `NavMenu.Card`. */
 	columns: ReactNode[];
-	/** Cabecera del panel (título y descripción), encima de las columnas. No sale en el menú móvil. */
+	/** Header of the panel (title and description), above the columns. It does not show in the mobile menu. */
 	header?: ReactNode;
-	/** Columna aparte con fondo `bg-secondary_alt`: la tarjeta destacada, entradas, vídeos o enlaces. */
+	/** A separate column with a `bg-secondary_alt` background: the featured card, posts, videos or links. */
 	aside?: ReactNode;
-	/** La columna aparte va a la izquierda, sin fondo a todo el ancho: las categorías de un blog. */
+	/** The separate column goes on the left, with no background at full width: the categories of a blog. */
 	asideLeft?: boolean;
-	/** Pie con fondo `bg-secondary_alt`: enlaces o botones. */
+	/** Footer with a `bg-secondary_alt` background: links or buttons. */
 	footer?: ReactNode;
 	/**
-	 * Ancho del panel bajo su botón: `sm` (336 px) - `md` (640) - `lg` (768) - `xl` (800). A todo el ancho no se usa.
+	 * Width of the panel under its button: `sm` (336 px) - `md` (640) - `lg` (768) - `xl` (800). Not used at full
+	 * width.
 	 * @default "sm"
 	 */
 	width?: "sm" | "md" | "lg" | "xl";
@@ -43,11 +44,11 @@ export interface HeaderNavPanel {
 interface HeaderNavItemBase {
 	/** The text of the item. */
 	label: ReactNode;
-	/** Página o sección actual: `aria-current="page"`. En el menú móvil solo se marca la página. */
+	/** Current page or section: `aria-current="page"`. In the mobile menu only the page is marked. */
 	current?: boolean;
-	/** Contador a la derecha, en un `Badge` gris. */
+	/** Counter on the right, in a grey `Badge`. */
 	badge?: ReactNode;
-	/** Icono del menú móvil (20px). En el escritorio no se pinta. */
+	/** Icon of the mobile menu (20px). It is not painted on desktop. */
 	icon?: IconProp;
 }
 
@@ -60,14 +61,14 @@ export type HeaderNavItem = HeaderNavItemBase &
 				/** `_blank` opens the link in another tab, and a screen reader says so. */
 				target?: string;
 				/**
-				 * Subsecciones. En `dual-tier`, `tabs` y `centered`, las de la sección actual van en una segunda fila; en el menú
-				 * móvil, la sección se despliega. Ahí una subsección puede llevar las suyas: hasta tres niveles.
+				 * Subsections. In `dual-tier`, `tabs` and `centered`, those of the current section go in a second row;
+				 * in the mobile menu, the section unfolds. There, a subsection can have its own: up to three levels.
 				 */
 				children?: HeaderNavItem[];
 				panel?: undefined;
 		  }
 		| {
-				/** Un menú grande: el elemento es un botón que lo abre, en vez de un enlace. */
+				/** A large menu: the item is a button that opens it, instead of a link. */
 				panel: HeaderNavPanel;
 				href?: undefined;
 				target?: undefined;
@@ -77,26 +78,26 @@ export type HeaderNavItem = HeaderNavItemBase &
 
 /** The texts that the component brings, to replace or translate them. */
 export interface HeaderNavLabels {
-	/** Nombre de la navegación principal. @default "Principal" */
+	/** Name of the main navigation. @default "Principal" */
 	nav: string;
-	/** Nombre de la segunda fila de navegación. @default "Subsecciones" */
+	/** Name of the second navigation row. @default "Subsecciones" */
 	subnav: string;
-	/** Nombre del botón que abre el menú móvil. @default "Abrir menú" */
+	/** Name of the button that opens the mobile menu. @default "Abrir menú" */
 	openMenu: string;
-	/** Nombre del botón que lo cierra. @default "Cerrar menú" */
+	/** Name of the button that closes it. @default "Cerrar menú" */
 	closeMenu: string;
 }
 
 /** What the menu of a narrow screen adds. */
 export interface HeaderNavMobile {
 	/**
-	 * Una sección que no está en la cabecera, como los ajustes de la cuenta: en el menú móvil sale debajo de las demás, separada
-	 * y abierta. Se pasa solo en sus páginas, igual que su `SidebarNav`.
+	 * A section that is not in the header, such as the account settings: in the mobile menu it shows below the others,
+	 * set apart and open. Pass it only on its own pages, like its `SidebarNav`.
 	 */
 	section?: Pick<HeaderNavItem, "label" | "icon"> & { children: HeaderNavItem[] };
-	/** Enlaces pegados abajo del menú, como Ajustes o Soporte. */
+	/** Links fixed to the bottom of the menu, such as Settings or Support. */
 	footerItems?: HeaderNavItem[];
-	/** Lo último del menú. Sin él, sale `account`. */
+	/** The last thing in the menu. Without it, `account` shows. */
 	footer?: ReactNode;
 }
 
@@ -111,49 +112,50 @@ export interface HeaderNavProps {
 	 * @default "simple"
 	 */
 	variant?: HeaderNavVariant;
-	/** La marca, a la izquierda: un `AppIcon` con el nombre, por ejemplo. */
+	/** The brand, on the left: an `AppIcon` with the name, for example. */
 	brand: ReactNode;
-	/** Las secciones. Con `children`, tienen subsecciones. */
+	/** The sections. With `children`, they have subsections. */
 	items: HeaderNavItem[];
-	/** Buscador: en la segunda fila de `dual-tier` y arriba del menú móvil. */
+	/** Search: in the second row of `dual-tier` and at the top of the mobile menu. */
 	search?: ReactNode;
-	/** Botones e iconos de la derecha. */
+	/** Buttons and icons on the right. */
 	actions?: ReactNode;
 	/**
-	 * `actions` también en la fila móvil (por debajo de 1024px), entre la marca y el botón de menú o `mobileBar`: para
-	 * botones que no deben perderse en móvil, como el del tema. Se pinta dos veces en el HTML (la CSS enseña una), así
-	 * que lo que vaya en `actions` no debe llevar `id` fijos. Con `"menu"` van al pie del menú, a todo el ancho: para
-	 * botones con texto, como «Entrar» y «Empezar».
+	 * `actions` in the mobile row too (below 1024px), between the brand and the menu button or `mobileBar`: for buttons
+	 * that must not get lost on mobile, such as the theme one. It is painted twice in the HTML (the CSS shows one), so
+	 * what goes in `actions` must not have a fixed `id`. With `"menu"` they go at the foot of the menu, at full width:
+	 * for buttons with text, such as "Sign in" and "Get started".
 	 */
 	mobileActions?: boolean | "menu";
-	/** Lo de la esquina: un `Dropdown` con la cuenta, un botón de entrar… */
+	/** What goes in the corner: a `Dropdown` with the account, a sign-in button... */
 	account?: ReactNode;
-	/** El menú móvil (con la cabecera por debajo de 1024px de ancho): una sección más, enlaces de pie y su última pieza. */
+	/** The mobile menu (with the header under 1024px wide): one more section, footer links and its last piece. */
 	mobile?: HeaderNavMobile;
 	/**
-	 * Lo de la derecha de la fila móvil. Si se da, sustituye al botón de menú y al menú integrados: el menú móvil es
-	 * entonces el de quien usa el componente (por ejemplo, una web con su propia navegación a pantalla completa).
+	 * What goes on the right of the mobile row. If given, it replaces the built-in menu button and menu: the mobile
+	 * menu is then up to whoever uses the component (for example, a website with its own full-screen navigation).
 	 */
 	mobileBar?: ReactNode;
 	/**
-	 * El contenido ocupa todo el ancho, con los 32px de relleno de siempre, en lugar de centrarse en 1280px. Úsalo cuando la
-	 * marca deba alinearse con una navegación lateral.
+	 * The content takes the full width, with the usual 32px of padding, instead of being centred at 1280px. Use it when
+	 * the brand has to line up with a side navigation.
 	 */
 	fullWidth?: boolean;
-	/** La cabecera flota en una caja con borde y sombra, separada de los bordes de la página. */
+	/** The header floats in a box with a border and a shadow, away from the edges of the page. */
 	floating?: boolean;
 	/**
-	 * Al bajar por la página se esconde y, al subir un poco, vuelve. Mientras está a la vista, su alto va en la variable de
-	 * CSS `--header-nav-height` de `<html>`, para que lo que se pega arriba le haga sitio. Es para la cabecera de la página:
-	 * una sola, y que ningún contenedor suyo se desplace.
+	 * It hides when you scroll down the page and comes back when you scroll up a little. While it is in view, its
+	 * height goes in the CSS variable `--header-nav-height` of `<html>`, so that whatever sticks to the top makes room
+	 * for it. It is for the header of the page: only one, and with no container of its own that scrolls.
 	 */
 	revealOnScrollUp?: boolean;
 	/**
-	 * Dónde se abren los elementos con `panel`: `dropdown` bajo su botón - `full-width` a todo el ancho de la cabecera.
+	 * Where the items with `panel` open: `dropdown` under their button - `full-width` across the full width of the
+	 * header.
 	 * @default "dropdown"
 	 */
 	menu?: HeaderNavMenu;
-	/** La etiqueta de un elemento con `panel` que empieza abierto, en línea y sin foco: para vistas previas y capturas. */
+	/** The label of an item with `panel` that starts open, inline and without focus: for previews and screenshots. */
 	previewItem?: string;
 	/** Texts for assistive technology, to translate. */
 	labels?: Partial<HeaderNavLabels>;

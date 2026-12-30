@@ -8,37 +8,37 @@ import { Badge, type BadgeColor } from "./Badge.js";
 import { Button } from "./Button.js";
 
 export interface CardHeaderProps {
-	/** Título de la tarjeta (`text-lg` semibold). */
+	/** Title of the card (`text-lg` semibold). */
 	title: ReactNode;
 	/**
-	 * Nivel del encabezado del título. Solo cambia la etiqueta, no el aspecto.
+	 * Heading level of the title. It only changes the tag, not the look.
 	 * @default 3
 	 */
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-	/** Insignia junto al título, como "12 activas". */
+	/** Badge next to the title, such as "12 active". */
 	badge?: ReactNode;
 	/**
-	 * Color de la insignia.
+	 * Colour of the badge.
 	 * @default "brand"
 	 */
 	badgeColor?: BadgeColor;
-	/** Una frase en `text-tertiary` bajo el título. */
+	/** A sentence in `text-tertiary` under the title. */
 	description?: ReactNode;
-	/** Botones a la derecha, o debajo si no caben: la acción principal, la última. */
+	/** Buttons on the right, or below if they do not fit: the main action goes last. */
 	actions?: ReactNode;
 	/**
-	 * Menú de la tarjeta: un nodo, como un `Dropdown` con `trigger`, en lugar del botón de tres puntos de `onMenu`.
-	 * `false` esconde ese botón (ampliación sobre la guía, como en `MetricCard`).
+	 * Menu of the card: a node, such as a `Dropdown` with `trigger`, instead of the three-dot button of `onMenu`.
+	 * `false` hides that button (an extension of the guide, as in `MetricCard`).
 	 */
 	menu?: boolean | ReactNode;
-	/** Pinta el botón de tres puntos, y se llama al pulsarlo. */
+	/** Paints the three-dot button, and is called when it is pressed. */
 	onMenu?: () => void;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
 		/** Accessible name of the button with three dots. @default "Más opciones" */
 		menu?: string;
 	};
-	/** Avatar de 48px a la izquierda, para fichas de persona (props de `Avatar`). */
+	/** Avatar of 48px on the left, for the cards of people (props of `Avatar`). */
 	avatar?: AvatarProps;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -14,37 +14,37 @@ const OwnLine = () => (
 );
 
 export interface PageHeaderProps {
-	/** Título de la página, en Bricolage Grotesque 30/38 semibold. */
+	/** Title of the page, in Bricolage Grotesque 30/38 semibold. */
 	title: ReactNode;
 	/**
-	 * Nivel del encabezado del título. Solo cambia la etiqueta, no el aspecto: usa otro cuando la cabecera va dentro
-	 * de una página que ya tiene su `<h1>`.
+	 * Heading level of the title. It only changes the tag, not the look: use another one when the header goes inside a
+	 * page that already has its `<h1>`.
 	 * @default 1
 	 */
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-	/** Una frase en `text-tertiary` bajo el título. */
+	/** A sentence in `text-tertiary` under the title. */
 	description?: ReactNode;
-	/** Ruta encima del título (`Breadcrumbs`). */
+	/** Path above the title (`Breadcrumbs`). */
 	breadcrumbs?: BreadcrumbItem[];
-	/** Botones a la derecha: la acción principal, la última. */
+	/** Buttons on the right: the main action goes last. */
 	actions?: ReactNode;
-	/** Lo que va bajo el título, como unas `Tabs`. */
+	/** What goes under the title, such as some `Tabs`. */
 	children?: ReactNode;
 	/**
-	 * Línea inferior en `border-secondary`.
+	 * Bottom line in `border-secondary`.
 	 * @default true
 	 */
 	divider?: boolean;
 	/**
-	 * Avatar junto al título (el de una persona o una cuenta), como un `Avatar`. Con `banner`, se monta sobre su borde
-	 * inferior; sin él, va a la izquierda del título, como el Figma (`Page header`, `1239:122640`).
+	 * Avatar next to the title (of a person or an account), such as an `Avatar`. With `banner`, it sits over its bottom
+	 * edge; without it, it goes on the left of the title, as in Figma (`Page header`, `1239:122640`).
 	 */
 	avatar?: ReactNode;
-	/** Banda de portada encima de todo: `true` pinta el degradado de marca; también admite un nodo (una imagen). */
+	/** Cover band above everything: `true` paints the brand gradient; it also takes a node (an image). */
 	banner?: boolean | ReactNode;
-	/** Todo centrado: migas, avatar, título, descripción y acciones. */
+	/** Everything centred: breadcrumbs, avatar, title, description and actions. */
 	centered?: boolean;
-	/** En pantallas estrechas, un enlace «Volver» en lugar de las migas. */
+	/** On narrow screens, a "Volver" link in place of the breadcrumbs. */
 	back?: { href: string; label?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;

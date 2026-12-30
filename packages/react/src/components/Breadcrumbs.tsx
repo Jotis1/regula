@@ -11,9 +11,9 @@ export interface BreadcrumbItem {
 	label: string;
 	/** Where the step links to. The last step, the current page, has none. */
 	href?: string;
-	/** Icono en lugar del texto (el texto queda para lectores de pantalla). Pensado para el primero, `home-line`. */
+	/** Icon instead of the text (the text stays for screen readers). Meant for the first one, `home-line`. */
 	icon?: IconProp;
-	/** Avatar o logo delante del texto, para `variant="account"` (el logo de la empresa, por ejemplo). */
+	/** Avatar or logo before the text, for `variant="account"` (the company logo, for example). */
 	avatar?: ReactNode;
 	/**
 	 * A ready-made menu that takes the place of the text, to switch account:
@@ -26,10 +26,13 @@ export type BreadcrumbsDivider = "chevron" | "slash";
 export type BreadcrumbsVariant = "text" | "text-line" | "button" | "account";
 
 export interface BreadcrumbsProps {
-	/** Ruta desde el inicio. El último es la página actual: se pinta en `text-brand-secondary` y sin enlace. */
+	/**
+	 * Path from the start. The last one is the current page, with no link except in `account`. In `text` and
+	 * `text-line` it is painted in `text-brand-secondary`.
+	 */
 	items: BreadcrumbItem[];
 	/**
-	 * Separador entre elementos.
+	 * Separator between items.
 	 * @default "chevron"
 	 */
 	divider?: BreadcrumbsDivider;
@@ -43,7 +46,7 @@ export interface BreadcrumbsProps {
 	 */
 	variant?: BreadcrumbsVariant;
 	/**
-	 * Nombre de la navegación para lectores de pantalla.
+	 * Name of the navigation for screen readers.
 	 * @default "Migas de pan"
 	 */
 	"aria-label"?: string;

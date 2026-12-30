@@ -10,28 +10,28 @@ import { useFieldError } from "../internal/use-field-error.js";
 export type { SelectOption };
 
 export interface SelectProps extends FieldProps {
-	/** Lista corta (hasta ~12). Con más, usa `searchable`. */
+	/** Short list (up to about 12). With more, use `searchable`. */
 	options: SelectOption[];
-	/** Lo que dice el campo sin nada elegido. Sin él, parte con la primera opción elegida. */
+	/** What the field says with nothing chosen. Without it, it starts with the first option chosen. */
 	placeholder?: string;
 	/**
-	 * Alto: `sm` 36 - `md` 40 - `lg` 44.
+	 * Height: `sm` 36 - `md` 40 - `lg` 44.
 	 * @default "md"
 	 */
 	size?: FieldSize;
-	/** Icono inicial, 20px en `fg-quaternary`. */
+	/** Leading icon, 20px in `fg-quaternary`. */
 	icon?: IconProp;
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Nombre del campo al enviar el formulario. */
+	/** Name of the field when the form is sent. */
 	name?: string;
 	/** Id of the `<form>` the control belongs to. */
 	form?: string;
 	/** Hint for the browser's autofill. */
 	autoComplete?: string;
-	/** Nombre accesible si no hay `label` visible. */
+	/** Accessible name if there is no visible `label`. */
 	"aria-label"?: string;
-	/** Abierto de inicio, para vistas previas. */
+	/** Open from the start, for previews. */
 	defaultOpen?: boolean;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;
@@ -43,11 +43,11 @@ export interface SelectProps extends FieldProps {
 	value?: string;
 	/** Option selected at the start (uncontrolled). */
 	defaultValue?: string;
-	/** Recibe el valor de la opción elegida (no el evento). */
+	/** Gets the value of the chosen option (not the event). */
 	onChange?: (value: string) => void;
 	/**
-	 * El campo es un cuadro de texto: al escribir, la lista solo enseña las opciones que contienen lo escrito, la primera
-	 * queda marcada y Enter la elige. Sin `placeholder`, el campo dice «Buscar» y no parte con ninguna elegida.
+	 * The field is a text box: as you type, the list only shows the options that contain what is written, the first one
+	 * is highlighted and Enter chooses it. Without `placeholder`, the field says "Buscar" and starts with none chosen.
 	 */
 	searchable?: boolean;
 	/** The texts that the component brings, to replace or translate them. */

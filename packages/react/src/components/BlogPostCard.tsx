@@ -14,7 +14,7 @@ export type BlogPostCardVariant = "simple" | "card";
 export type BlogPostCardMeta = "category" | "read-time" | "tags" | "overlay";
 
 export interface BlogPostCardProps {
-	/** La entrada. El título es el enlace y toda la tarjeta responde al clic. */
+	/** The post. The title is the link and the whole card responds to the click. */
 	href: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
@@ -27,20 +27,20 @@ export interface BlogPostCardProps {
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** A short summary of the post. */
 	description?: ReactNode;
-	/** La imagen de portada (el paquete no trae fotos). */
+	/** The cover image (the package brings no photos). */
 	image?: ReactNode;
-	/** Categoría: «Diseño». */
+	/** Category: "Design". */
 	category?: ReactNode;
-	/** Tiempo de lectura, con `meta="read-time"`: «8 min de lectura». */
+	/** Reading time, with `meta="read-time"`: "8 min read". */
 	readTime?: ReactNode;
-	/** Who wrote it: their name and, optionally, their avatar. */
+	/** Who wrote it and when: their name, the date and, optionally, their avatar. */
 	author?: {
 		name: string;
 		/** URL de la foto; sin ella, las iniciales. */
 		avatar?: string;
 		date: ReactNode;
 	};
-	/** Etiquetas de color, con `meta="tags"`. */
+	/** Coloured tags, with `meta="tags"`. */
 	tags?: { label: ReactNode; color?: BadgeColor }[];
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
@@ -65,7 +65,7 @@ export interface BlogPostCardProps {
 	 */
 	meta?: BlogPostCardMeta;
 	/**
-	 * `horizontal` con la imagen a la izquierda; en un contenedor de menos de 576 px, vertical, como el Figma en móvil.
+	 * `horizontal` with the image on the left; in a container of less than 576 px, vertical, as in the Figma on mobile.
 	 * @default "vertical"
 	 */
 	orientation?: "vertical" | "horizontal";

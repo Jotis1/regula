@@ -17,27 +17,30 @@ export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 interface ButtonBase {
 	/**
-	 * Jerarquía: una sola `primary` por vista o modal.
+	 * Hierarchy: a single `primary` per view or modal.
 	 * @default "primary"
 	 */
 	hierarchy?: ButtonHierarchy;
 	/**
-	 * Alto: `xs` 32 - `sm` 36 - `md` 40 - `lg` 44 - `xl` 48.
+	 * Height: `xs` 32 - `sm` 36 - `md` 40 - `lg` 44 - `xl` 48.
 	 * @default "md"
 	 */
 	size?: ButtonSize;
-	/** Acción destructiva. Con `primary`, solo cuando borrar es la acción principal. */
+	/** Destructive action. With `primary`, only when deleting is the main action. */
 	destructive?: boolean;
-	/** Muestra un spinner y, mientras dura, ignora las pulsaciones sin perder el foco. Pásala siempre como `true` o `false`. */
+	/**
+	 * Shows a spinner and, while it lasts, ignores presses without losing the focus. Always pass it as `true` or
+	 * `false`.
+	 */
 	loading?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
 interface WithText extends ButtonBase {
-	/** Icono antes del texto: un componente de `@untitledui/icons` (`Plus`) o un nodo. */
+	/** Icon before the text: a component from `@untitledui/icons` (`Plus`) or a node. */
 	iconLeading?: IconProp;
-	/** Icono después del texto: un componente de `@untitledui/icons` (`Plus`) o un nodo. */
+	/** Icon after the text: a component from `@untitledui/icons` (`Plus`) or a node. */
 	iconTrailing?: IconProp;
 	/** Not allowed with text: for an icon-only button use the `iconOnly` variant. */
 	iconOnly?: undefined;
@@ -48,9 +51,12 @@ interface WithText extends ButtonBase {
 }
 
 interface IconOnly extends ButtonBase {
-	/** Botón solo con icono: un componente de `@untitledui/icons` (`Rocket02`) o un nodo (`<Rocket02 />`). Exige `label` para lectores de pantalla. */
+	/**
+	 * Icon-only button: a component from `@untitledui/icons` (`Rocket02`) or a node (`<Rocket02 />`). It requires
+	 * `label` for screen readers.
+	 */
 	iconOnly: IconProp;
-	/** Nombre accesible del botón solo con icono. */
+	/** Accessible name of the icon-only button. */
 	label: string;
 	/** Not allowed on an icon-only button: the icon goes in `iconOnly`. */
 	iconLeading?: undefined;
@@ -64,7 +70,7 @@ type AsButton = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "clas
 	href?: undefined;
 };
 type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> & {
-	/** Con `href` se pinta como enlace `<a>` con el mismo aspecto. */
+	/** With `href` it is painted as an `<a>` link with the same look. */
 	href: string;
 	disabled?: boolean;
 };

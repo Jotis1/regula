@@ -16,13 +16,13 @@ import { isComplete } from "./FilterMenu.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface FilterPanelProps {
-	/** Los campos por los que se filtra; con `options`, su valor se elige en una lista con casillas. */
+	/** The fields to filter by; with `options`, their value is chosen in a list with checkboxes. */
 	fields: FilterField[];
 	/** The ways a field can be compared, each with its value and its text. */
 	operators: { value: string; label: string }[];
-	/** Los filtros de partida (los aplicados). @default [] */
+	/** The starting filters (the applied ones). @default [] */
 	defaultValue?: FilterRule[];
-	/** Recibe los filtros completos al pulsar «Aplicar filtros», o `[]` con «Limpiar todo». */
+	/** Receives the complete filters on pressing "Aplicar filtros", or `[]` with "Limpiar todo". */
 	onApply?: (rules: FilterRule[]) => void;
 	/** Texts for the panel, to translate. */
 	labels?: Partial<FilterLabels>;

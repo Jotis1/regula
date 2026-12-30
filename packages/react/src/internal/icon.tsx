@@ -12,8 +12,8 @@ export interface IconComponentProps {
 export type IconComponent = ComponentType<IconComponentProps>;
 
 /**
- * Lo que aceptan las props de icono (`icon`, `iconLeading`…): un componente de icono o un nodo ya pintado. Un nombre en
- * cadena (`"plus"`) no vale: es error de tipos.
+ * What the icon props accept (`icon`, `iconLeading`…): an icon component or a node that is already painted. A name as a
+ * string (`"plus"`) is not valid: it is a type error.
  */
 export type IconProp = IconComponent | ReactElement | null | false;
 

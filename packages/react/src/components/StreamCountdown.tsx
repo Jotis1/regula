@@ -8,13 +8,13 @@ import { STREAM_ROOT, type StreamTime, secondsLeft, streamClock, TABULAR } from 
 export type StreamCountdownSize = "md" | "lg" | "xl";
 
 export interface StreamCountdownProps {
-	/** Duración fija en segundos. */
+	/** Fixed duration in seconds. */
 	seconds?: number;
-	/** Fecha objetivo; manda sobre `seconds`. */
+	/** Target date; it wins over `seconds`. */
 	target?: StreamTime;
-	/** Hora fija: congela la cuenta (pruebas y vistas previas). */
+	/** Fixed time: it freezes the count (tests and previews). */
 	now?: StreamTime;
-	/** Detiene la cuenta. */
+	/** Stops the count. */
 	paused?: boolean;
 	/**
 	 * Called once when it gets to 0, to change the scene. Also if `target` had already passed when the page opened. Never
@@ -22,11 +22,11 @@ export interface StreamCountdownProps {
 	 */
 	onEnd?: () => void;
 	/**
-	 * `md` 36px - `lg` 60px - `xl` 96px, o un número en px.
+	 * `md` 36px - `lg` 60px - `xl` 96px, or a number in px.
 	 * @default "lg"
 	 */
 	size?: StreamCountdownSize | number;
-	/** Etiqueta debajo; obligatoria en la práctica si hay dos contadores en pantalla. */
+	/** Label below; in practice, required if there are two counters on screen. */
 	label?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

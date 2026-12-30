@@ -15,33 +15,36 @@ export type ColorPickerDropdownTrigger =
 
 export interface ColorPickerDropdownProps {
 	/**
-	 * El disparador del Figma: `swatch-sm` (muestra de 20) - `swatch-md` (28) - `swatch-button` (botón con muestra y
-	 * texto) - `swatch-button-link` (lo mismo, sin borde) - `hex-input` (campo con muestra, hex y opacidad) - `select`
-	 * (campo con etiqueta y el hex).
+	 * The trigger from the Figma: `swatch-sm` (a swatch of 20) - `swatch-md` (28) - `swatch-button` (a button with a
+	 * swatch and text) - `swatch-button-link` (the same, with no border) - `hex-input` (a field with a swatch, hex and
+	 * opacity) - `select` (a field with a label and the hex).
 	 * @default "swatch-button"
 	 */
 	trigger?: ColorPickerDropdownTrigger;
-	/** Color en hex (controlado). */
+	/** Colour in hex (controlled). */
 	value?: string;
-	/** Color inicial en hex. Por defecto, el violeta del Figma. */
+	/** Initial colour in hex. By default, the violet from the Figma. */
 	defaultValue?: string;
-	/** Opacidad, de 0 a 1 (controlada). */
+	/** Opacity, from 0 to 1 (controlled). */
 	alpha?: number;
 	/**
 	 * Opacity at the start, from 0 to 1 (uncontrolled).
 	 * @default 1
 	 */
 	defaultAlpha?: number;
-	/** Recibe el hex en minúsculas con `#` y la opacidad en cada cambio. */
+	/** Receives the hex in lowercase with `#` and the opacity on each change. */
 	onChange?: (hex: string, alpha: number) => void;
-	/** Texto del botón y etiqueta del campo; con las muestras solas, su nombre para lectores. @default "Color" */
+	/**
+	 * Text of the button and label of the field; with the swatches alone, their name for screen readers.
+	 * @default "Color"
+	 */
 	label?: string;
 	/**
 	 * Which tabs the panel shows, in this order. With one, it goes straight to it, with no row of tabs.
 	 * @default ["solid", "gradient", "image"]
 	 */
 	tabs?: ColorPickerTab[];
-	/** Props del `ColorPicker` del panel: muestras guardadas, «Añadir», modelo… */
+	/** Props of the `ColorPicker` in the panel: saved swatches, "Añadir", model… */
 	pickerProps?: Omit<
 		ColorPickerProps,
 		| "type"
@@ -54,11 +57,11 @@ export interface ColorPickerDropdownProps {
 		| "onClose"
 		| "className"
 	>;
-	/** Name in the form. Sends the color in hex: six digits, or eight if it is not opaque. */
+	/** Name in the form. Sends the colour in hex: six digits, or eight if it is not opaque. */
 	name?: string;
 	/** Disables the button. The form does not send it. */
 	disabled?: boolean;
-	/** Abierto (controlado). */
+	/** Open (controlled). */
 	open?: boolean;
 	/** Called with `true` or `false` when the panel opens or closes. */
 	onOpenChange?: (open: boolean) => void;

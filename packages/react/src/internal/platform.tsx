@@ -1,7 +1,7 @@
 // The platforms a stream can go out on, with their logos in one colour (design D1 of redesign-stream). They are copies of
 // `SocialTwitchLogoGray` and `SocialYoutubeLogoGray`: `@jotis-me/assets` depends on this package, so it cannot be imported.
 
-/** The platforms with their own logo and colors. */
+/** The platforms with their own logo and colours. */
 export type StreamPlatform = "twitch" | "youtube";
 
 const PLATFORMS: Record<StreamPlatform, { name: string; viewBox: string; paths: string[] }> = {

@@ -25,27 +25,27 @@ export interface TagInputProps extends FieldProps {
 	/** Called with all the tags when one is added or removed. */
 	onChange?: (tags: string[]) => void;
 	/**
-	 * `inside`: las etiquetas van en el campo, delante del texto, y el campo crece en alto.
-	 * `outside`: van debajo del campo.
+	 * `inside`: the tags go in the field, before the text, and the field grows in height. `outside`: they go below the
+	 * field.
 	 * @default "inside"
 	 */
 	placement?: "inside" | "outside";
 	/**
-	 * Alto: `sm` 36 - `md` 40 - `lg` 44, mientras las etiquetas quepan en una línea.
+	 * Height: `sm` 36 - `md` 40 - `lg` 44, as long as the tags fit on one line.
 	 * @default "md"
 	 */
 	size?: FieldSize;
 	/**
-	 * Caja de varias líneas, como un `Textarea`: alto mínimo de 104px, las etiquetas y el texto fluyen juntos y un clic en
-	 * cualquier parte la enfoca. Es lo que usa `Textarea` con `tags`.
+	 * Box of several lines, like a `Textarea`: minimum height of 104px, the tags and the text flow together and a click
+	 * anywhere focuses it.
 	 * @default false
 	 */
 	multiline?: boolean;
-	/** Por defecto, "Añadir etiqueta". */
+	/** By default, "Añadir etiqueta". */
 	placeholder?: string;
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Nombre del campo al enviar el formulario: va un campo por etiqueta. Se leen con `formData.getAll(name)`. */
+	/** Name of the field when the form is sent: one field goes for each tag. Read them with `formData.getAll(name)`. */
 	name?: string;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {

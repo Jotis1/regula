@@ -17,26 +17,26 @@ import { useMessages } from "./RegulaMessages.js";
 
 export interface VerificationCodeInputProps extends FieldProps {
 	/**
-	 * Número de dígitos. Con 6 se pinta un guion decorativo entre el tercero y el cuarto.
+	 * Number of digits. With 6, a decorative hyphen is painted between the third and the fourth.
 	 * @default 6
 	 */
 	digits?: 4 | 6;
 	/**
-	 * Casillas de 64 (`sm`), 80 (`md`) o 96px (`lg`).
+	 * Boxes of 64 (`sm`), 80 (`md`) or 96px (`lg`).
 	 * @default "md"
 	 */
 	size?: FieldSize;
-	/** El código escrito, sin huecos. */
+	/** The code typed, without gaps. */
 	value?: string;
 	/** Code at the start (uncontrolled). */
 	defaultValue?: string;
-	/** Cada cambio, con el código escrito hasta ahora (sin huecos). */
+	/** Called on every change, with the code typed so far (without gaps). */
 	onChange?: (code: string) => void;
-	/** Cuando se rellena la última casilla que faltaba, y siempre que se pega o se autocompleta un código entero. */
+	/** Called when the last empty box is filled, and whenever a whole code is pasted or autofilled. */
 	onComplete?: (code: string) => void;
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Nombre del campo al enviar el formulario. */
+	/** Name of the field when the form is sent. */
 	name?: string;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {

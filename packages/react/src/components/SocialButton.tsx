@@ -8,12 +8,12 @@ export type SocialButtonVariant = "brand" | "color" | "gray";
 export type SocialButtonSize = "md" | "lg";
 
 interface SocialButtonBase {
-	/** La red: decide el texto por defecto y, con `variant="brand"`, el fondo. */
+	/** The network: it decides the default text and, with `variant="brand"`, the background. */
 	provider: SocialProvider;
 	/**
-	 * El logo, de `@jotis-me/assets/logos` (el paquete no los importa). Con `brand`, los `…LogoGray` salen en blanco
-	 * (salvo Google y Figma, que van en color); con `color`, los de color (Apple y X, los `…LogoGray`, que toman el
-	 * color del texto); con `gray`, los `…LogoGray`.
+	 * The logo, from `@jotis-me/assets/logos` (the package does not import them). With `brand`, the `…LogoGray` ones
+	 * come out in white (except Google and Figma, which go in colour); with `color`, the ones in colour (for Apple and
+	 * X, the `…LogoGray` ones, which take the colour of the text); with `gray`, the `…LogoGray` ones.
 	 */
 	logo: ReactNode;
 	/**
@@ -25,15 +25,15 @@ interface SocialButtonBase {
 	 */
 	variant?: SocialButtonVariant;
 	/**
-	 * Alto: `md` 40 (logo 16) - `lg` 44 (logo 20).
+	 * Height: `md` 40 (logo 16) - `lg` 44 (logo 20).
 	 * @default "md"
 	 */
 	size?: SocialButtonSize;
 	/** Shows a spinner in place of the logo and ignores the press meanwhile, without losing the focus. */
 	loading?: boolean;
-	/** Solo el logo; el texto queda para lectores. */
+	/** Only the logo; the text is left for screen readers. */
 	iconOnly?: boolean;
-	/** Texto en lugar del de por defecto («Entrar con Google»); con `iconOnly`, el nombre para lectores. */
+	/** Text in place of the default one ("Entrar con Google"); with `iconOnly`, the name for screen readers. */
 	children?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -29,36 +29,36 @@ export interface NumberInputProps extends FieldProps {
 	value?: number;
 	/** Value at the start (uncontrolled). */
 	defaultValue?: number;
-	/** Recibe el número, o `NaN` si el campo se vacía. */
+	/** Receives the number, or `NaN` if the field is emptied. */
 	onChange?: (value: number) => void;
 	/** Smallest value allowed. */
 	min?: number;
 	/** Largest value allowed. */
 	max?: number;
 	/**
-	 * Lo que suma o resta cada paso (botones y flechas). Lo que se escribe se redondea al paso más cercano, contado
-	 * desde `min`; el `value` que recibe se enseña siempre tal cual. Sin `step`, suma de uno en uno, y si
-	 * `format` lleva decimales (divisa, porcentaje…), se conservan.
+	 * What each step adds or takes away (buttons and arrows). What is written is rounded to the nearest step, counted
+	 * from `min`; the `value` it receives is always shown as it is. Without `step`, it goes up one by one, and if
+	 * `format` has decimals (currency, percentage...), they are kept.
 	 * @default 1
 	 */
 	step?: number;
 	/**
-	 * `horizontal`: − y + a los lados. `vertical`: dos chevrons apilados detrás.
+	 * `horizontal`: − and + at the sides. `vertical`: two stacked chevrons at the end.
 	 * @default "horizontal"
 	 */
 	orientation?: "horizontal" | "vertical";
 	/**
-	 * Alto: `sm` 36 - `md` 40 - `lg` 44.
+	 * Height: `sm` 36 - `md` 40 - `lg` 44.
 	 * @default "md"
 	 */
 	size?: FieldSize;
-	/** Formato del número (`es-ES`): decimales, divisa, porcentaje… */
+	/** Format of the number (`es-ES` by default): decimals, currency, percentage... */
 	format?: Intl.NumberFormatOptions;
 	/** Text shown while the field is empty. */
 	placeholder?: string;
 	/** Disables the control. */
 	disabled?: boolean;
-	/** Nombre del campo al enviar el formulario. */
+	/** Name of the field when the form is sent. */
 	name?: string;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {

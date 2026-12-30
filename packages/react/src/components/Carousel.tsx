@@ -28,33 +28,33 @@ export type CarouselSize = "md" | "lg";
 
 /** The texts that the component brings, to replace or translate them. */
 export interface CarouselLabels {
-	/** Descripción del rol de la región («carrusel»). */
+	/** Role description of the region ("carrusel"). */
 	carousel: string;
-	/** Descripción del rol de cada diapositiva («diapositiva»). */
+	/** Role description of each slide ("diapositiva"). */
 	slide: string;
 	/** Accessible name of the previous button. */
 	previous: string;
 	/** Accessible name of the next button. */
 	next: string;
-	/** Nombre de cada diapositiva: «2 de 5». */
+	/** Name of each slide: "2 de 5". */
 	slideOf: (n: number, total: number) => string;
-	/** Nombre de cada punto: «Ir a la página 2 de 5». */
+	/** Name of each dot: "Ir a la página 2 de 5". */
 	goTo: (n: number, total: number) => string;
 }
 
 export interface CarouselProps {
-	/** Una diapositiva por elemento. Las que no se ven quedan fuera del orden de Tab y de los lectores. */
+	/** One slide per item. In `slides`, the ones that are not seen stay out of the Tab order and of screen readers. */
 	slides: ReactNode[];
-	/** Qué enseña el carrusel («Fotos del local»). Obligatorio: es el nombre de la región. */
+	/** What the carousel shows ("Photos of the venue"). Required: it is the name of the region. */
 	"aria-label": string;
 	/**
-	 * Flechas de 36px y puntos `md`, o de 44px y puntos `lg`.
+	 * Arrows of 36px and `md` dots, or of 44px and `lg` dots.
 	 * @default "md"
 	 */
 	size?: CarouselSize;
-	/** Diapositiva actual, desde 0. Con ella, el carrusel es controlado. */
+	/** Current slide, from 0. With it, the carousel is controlled. */
 	index?: number;
-	/** Diapositiva inicial, desde 0. */
+	/** Initial slide, from 0. */
 	defaultIndex?: number;
 	/** Called with the index of the slide that is now showing. */
 	onChange?: (index: number) => void;
@@ -78,8 +78,8 @@ export interface CarouselProps {
 	 */
 	variant?: CarouselVariant;
 	/**
-	 * Ancho de cada diapositiva en `strip`, en px. Nunca pasa del ancho del contenedor menos 48px, para que asome la
-	 * siguiente.
+	 * Width of each slide in `strip`, in px. It never goes over the width of the container minus 48px, so that the next
+	 * one peeks in.
 	 * @default 300
 	 */
 	slideWidth?: number;

@@ -12,31 +12,31 @@ export type ButtonUtilityHierarchy = "secondary" | "tertiary";
 export type ButtonUtilitySize = "xs" | "sm";
 
 interface Base {
-	/** Icono del botón: 16px en `xs`, 20px en `sm`. */
+	/** Icon of the button: 16px in `xs`, 20px in `sm`. */
 	icon: NonNullable<IconProp>;
-	/** Nombre accesible y texto del tooltip. Obligatorio: el botón no lleva texto visible. */
+	/** Accessible name and text of the tooltip. Required: the button has no visible text. */
 	label: string;
 	/**
-	 * `secondary` con borde y sombra - `tertiary` sin fondo hasta pasar por encima.
+	 * `secondary` with a border and a shadow - `tertiary` without a background until the pointer is over it.
 	 * @default "secondary"
 	 */
 	hierarchy?: ButtonUtilityHierarchy;
 	/**
-	 * `xs` icono de 16 - `sm` icono de 20, los dos con 6px de relleno.
+	 * `xs` icon of 16 - `sm` icon of 20, both with 6px of padding.
 	 * @default "sm"
 	 */
 	size?: ButtonUtilitySize;
 	/**
-	 * Enseña `label` en un tooltip al pasar el ratón o al enfocarlo. `false` lo quita.
+	 * Shows `label` in a tooltip on hover or on focus. `false` removes it.
 	 * @default true
 	 */
 	tooltip?: boolean;
 	/**
-	 * Lado del botón en el que sale el tooltip.
+	 * Side of the button where the tooltip appears.
 	 * @default "top"
 	 */
 	tooltipPlacement?: BubbleSide;
-	/** Fuerza el tooltip visible (vistas previas y capturas). */
+	/** Forces the tooltip to be visible (previews and screenshots). */
 	tooltipOpen?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -46,7 +46,7 @@ type AsButton = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "clas
 	href?: undefined;
 };
 type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className"> & {
-	/** Con `href` se pinta como enlace `<a>` con el mismo aspecto. */
+	/** With `href` it is painted as an `<a>` link with the same look. */
 	href: string;
 	disabled?: boolean;
 };

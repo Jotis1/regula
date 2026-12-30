@@ -9,12 +9,12 @@ import { es } from "../messages/es.js";
 export interface StreamPinnedMessageLabels {
 	/** Above the message. @default "Mensaje destacado" */
 	pinned: string;
-	/** Lo que dice si el mensaje se elimina. @default "Mensaje eliminado" */
+	/** What it says if the message is deleted. @default "Mensaje eliminado" */
 	deleted: string;
 }
 
 export interface StreamPinnedMessageProps {
-	/** El mensaje, como en ChatBox. `text` es texto plano. */
+	/** The message, as in ChatBox. `text` is plain text. */
 	message: ChatMessage;
 	/** Emotes by name, as in ChatBox. */
 	emotes?: ChatEmotes;
@@ -30,7 +30,7 @@ export interface StreamPinnedMessageProps {
 	 * @default "md"
 	 */
 	size?: "sm" | "md";
-	/** `enter` entra en 250 ms; `exit` sale en 200 ms. Con menos movimiento, solo fundido. */
+	/** `enter` comes in in 250 ms; `exit` goes out in 200 ms. With reduced motion, only a fade. */
 	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -7,15 +7,15 @@ import { useMessages } from "./RegulaMessages.js";
 export type TokenSwatchVariant = "row" | "card";
 
 export interface TokenSwatchProps {
-	/** El nombre del token («text-primary»). */
+	/** The name of the token ("text-primary"). */
 	name: string;
-	/** Valor claro, en hexadecimal de seis cifras con su almohadilla. */
+	/** Light value, as a six-digit hexadecimal with its hash sign. */
 	light: string;
-	/** Valor oscuro, en hexadecimal de seis cifras con su almohadilla. */
+	/** Dark value, as a six-digit hexadecimal with its hash sign. */
 	dark: string;
-	/** Para qué sirve el token. */
+	/** What the token is for. */
 	usage?: string;
-	/** La utilidad de Tailwind que se copia al pulsarla («text-primary»). Sin ella no hay botón. */
+	/** The Tailwind utility that is copied when it is pressed ("text-primary"). Without it there is no button. */
 	utility?: string;
 	/**
 	 * How its parts are laid out.
@@ -24,9 +24,9 @@ export interface TokenSwatchProps {
 	 * @default "row"
 	 */
 	variant?: TokenSwatchVariant;
-	/** Avisa tras copiar la utilidad, con lo copiado y si el portapapeles lo aceptó. */
+	/** Called after the utility is copied, with what was copied and whether the clipboard accepted it. */
 	onCopy?: (utility: string, ok: boolean) => void;
-	/** Nombres accesibles de las dos muestras. Por defecto, «Tema claro» y «Tema oscuro». */
+	/** Accessible names of the two samples. By default, "Tema claro" and "Tema oscuro". */
 	labels?: { light?: string; dark?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;

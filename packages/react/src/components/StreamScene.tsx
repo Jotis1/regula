@@ -26,27 +26,27 @@ export interface StreamSceneProps {
 	 * @default "starting"
 	 */
 	type?: StreamSceneType;
-	/** Titular en Bricolage a 152px; no más de 24 caracteres. */
+	/** Headline in Bricolage at 152px, or 104px with `aside`; no more than 24 characters. */
 	title?: ReactNode;
 	/**
-	 * Nivel del encabezado del titular. Solo cambia la etiqueta, no el aspecto: usa otro cuando la escena va dentro de
-	 * una página que ya tiene su `<h1>`.
+	 * Heading level of the headline. It only changes the tag, not the look: use another one when the scene goes inside
+	 * a page that already has its `<h1>`.
 	 * @default 1
 	 */
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-	/** `false` lo oculta. */
+	/** `false` hides it. */
 	subtitle?: ReactNode | false;
-	/** Texto de la insignia de estado. */
+	/** Text of the status badge. */
 	badge?: ReactNode;
-	/** Cuenta atrás en segundos (solo en `starting` y `brb`). */
+	/** Countdown in seconds (only in `starting` and `brb`). */
 	seconds?: number;
-	/** Fecha objetivo de la cuenta atrás (solo en `starting` y `brb`). */
+	/** Target date of the countdown (only in `starting` and `brb`). */
 	target?: StreamTime;
-	/** Hora fija para la cuenta atrás (pruebas). */
+	/** Fixed time for the countdown (tests). */
 	now?: StreamTime;
 	/** Called once when the countdown gets to 0, to change the scene. See `StreamCountdown`. */
 	onEnd?: () => void;
-	/** Shows the scene as paused. */
+	/** Stops the countdown. */
 	paused?: boolean;
 	/** Text shown under the countdown. */
 	countdownLabel?: ReactNode;
@@ -55,7 +55,7 @@ export interface StreamSceneProps {
 	 * @default "Tu canal"
 	 */
 	channel?: ReactNode;
-	/** Línea central del pie, como la próxima fecha. Una sola información de horario. */
+	/** Middle line of the footer, such as the next date. A single piece of schedule information. */
 	next?: ReactNode;
 	/**
 	 * Address of the channel, at the bottom.
@@ -70,12 +70,14 @@ export interface StreamSceneProps {
 	/** Up to three facts at the bottom, in place of `channel`, `next` and `handle`. */
 	facts?: StreamSceneFact[];
 	/**
-	 * Ancho del lienzo lógico; el alto es siempre 1080. Para 3440×1440, `width={2580}` con `scale={4/3}`. Un entero de
-	 * al menos 1920; cualquier otro valor se trata como 1920.
+	 * Width of the logical canvas; the height is always 1080. For 3440×1440, `width={2580}` with `scale={4/3}`. A whole
+	 * number of at least 1920; any other value is treated as 1920.
 	 * @default 1920
 	 */
 	width?: number;
-	/** Mide `width × scale`. Sin él se ajusta al ancho del contenedor (en OBS, a 1920, queda 1:1). */
+	/**
+	 * It measures `width × scale`. Without it, it adjusts to the width of the container (in OBS, at 1920, it is 1:1).
+	 */
 	scale?: number;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

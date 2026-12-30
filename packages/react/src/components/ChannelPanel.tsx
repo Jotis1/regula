@@ -18,27 +18,27 @@ export interface ChannelPanelAction {
 	label: ReactNode;
 	/** Where the action goes. Without it, the action is a button. */
 	href?: string;
-	/** Icono tras el texto. */
+	/** Icon after the text. */
 	icon?: IconProp;
 	/** How much the button stands out, as in `Button`. @default "secondary" */
 	hierarchy?: ButtonHierarchy;
-	/** Sin `href`, lo que hace el botón (ampliación sobre la guía). */
+	/** Without `href`, what the button does (an extension of the guide). */
 	onClick?: () => void;
 }
 
 export interface ChannelPanelProps {
-	/** En Bricolage Grotesque 24/32 semibold. */
+	/** In Bricolage Grotesque 24/32 semibold. */
 	title: ReactNode;
 	/** Icon shown next to the title. */
 	icon?: IconProp;
-	/** Párrafos; no más de cuatro líneas cada uno. */
+	/** Paragraphs; no more than four lines each. */
 	children?: ReactNode;
-	/** Filas de datos: horario, normas cortas o enlaces. */
+	/** Rows of data: schedule, short rules or links. */
 	rows?: ChannelPanelRow[];
-	/** Una sola acción, a todo el ancho. */
+	/** A single action, at full width. */
 	action?: ChannelPanelAction;
 	/**
-	 * Twitch pide 320px de ancho (exporta a 640px, 2x).
+	 * Twitch asks for a width of 320px (export at 640px, 2x).
 	 * @default 320
 	 */
 	width?: number | string;

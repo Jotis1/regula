@@ -13,27 +13,27 @@ import { useMessages } from "./RegulaMessages.js";
 
 export interface NotificationProps extends Omit<AlertProps, "variant"> {
 	/**
-	 * Milisegundos hasta cerrarse sola (llama a `onClose`), o `false` para que no se cierre. Solo cuenta si hay
-	 * `onClose`; el tiempo se para mientras el ratón está encima o el foco dentro. Con `actions` son 10000, para que dé
-	 * tiempo a decidir. Usa `false` si lo que pide no se puede perder, como «Reintentar».
+	 * Milliseconds until it closes by itself (it calls `onClose`), or `false` so that it does not close. It only counts
+	 * if there is `onClose`; the time stops while the mouse is over it or the focus is inside. With `actions` it is
+	 * 10000, to give time to decide. Use `false` if what it asks for cannot be missed, such as "Retry".
 	 * @default 6000
 	 */
 	autoClose?: number | false;
 	/**
-	 * Imagen del aviso (Figma «Image»): la URL de una foto o un nodo. En un contenedor de 448px o más va a la
-	 * izquierda, de 160px de ancho; en uno más estrecho, arriba. Es decorativa (el título ya dice de qué va).
+	 * Image of the notice (Figma "Image"): the URL of a photo or a node. In a container of 448px or more it goes on the
+	 * left, 160px wide; in a narrower one, on top. It is decorative (the title already says what it is about).
 	 */
 	image?: string | ReactNode;
-	/** Avatar de quien lo envía, en el sitio del icono (Figma «Avatar»). Con `time`, el aviso es un mensaje. */
+	/** Avatar of who sends it, in place of the icon (Figma "Avatar"). With `time`, the notice is a message. */
 	avatar?: AvatarProps;
-	/** Hora o tiempo junto al título, como «Hace 2 min». Pensado para `avatar`. */
+	/** Time, or how long ago, next to the title, such as "2 min ago". Meant for `avatar`. */
 	time?: ReactNode;
 	/**
-	 * Progreso de 0 a 100 (Figma «Progress indicator»): una barra con el porcentaje bajo el texto, anunciada como
-	 * `progressbar`. Sin `icon` lleva `upload-cloud-02` en un cuadro.
+	 * Progress from 0 to 100 (Figma "Progress indicator"): a bar with the percentage under the text, announced as
+	 * `progressbar`. Without `icon` it has `upload-cloud-02` in a square.
 	 */
 	progress?: number;
-	/** Nombre accesible de la barra de `progress`. Por defecto, el título. */
+	/** Accessible name of the `progress` bar. By default, the title. */
 	progressLabel?: string;
 }
 

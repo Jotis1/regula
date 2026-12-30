@@ -10,29 +10,29 @@ export type AvatarStatus = "online" | "offline";
 export type AvatarBadge = "verified" | "count" | "company";
 
 export interface AvatarProps {
-	/** Foto. Si no carga, se ven las iniciales. Sin `src` ni `initials`, el icono de usuario. */
+	/** Photo. If it does not load, the initials show. Without `src` or `initials`, the user icon. */
 	src?: string;
-	/** Texto alternativo de la foto, o nombre accesible de las iniciales. */
+	/** Alternative text of the photo, or accessible name of the initials. */
 	alt?: string;
-	/** Letters shown when there is no image: the first two, or a whole «+3». */
+	/** Letters shown when there is no image: the first two, or a whole "+3". */
 	initials?: string;
-	/** Diámetro: `xs` 24 - `sm` 32 - `md` 40 - `lg` 48 - `xl` 56 - `2xl` 64. */
+	/** Diameter: `xs` 24 - `sm` 32 - `md` 40 - `lg` 48 - `xl` 56 - `2xl` 64. */
 	size?: AvatarSize;
-	/** Punto de estado abajo a la derecha. */
+	/** Status dot at the bottom right. */
 	status?: AvatarStatus;
-	/** Anillo `bg-primary` para apilar avatares. */
+	/** `bg-primary` ring for stacking avatars. */
 	ring?: boolean;
 	/**
-	 * Insignia en la esquina, en el sitio del punto de estado (si pasas las dos, se pinta la insignia):
-	 * `verified` sello azul con tick - `count` número sobre rojo (`count`) - `company` logo de la empresa
-	 * (`company`). Mide 10 a 20px según `size` y sobresale 2px.
+	 * Badge in the corner, in the place of the status dot (if you pass both, the badge is painted): `verified` blue
+	 * seal with a tick - `count` number on red (`count`) - `company` logo of the company (`company`). It measures 10 to
+	 * 20px depending on `size` and sticks out 2px.
 	 */
 	badge?: AvatarBadge;
-	/** Número de `badge="count"`. Desde 100 se escribe «99+», y con 0 no hay insignia. */
+	/** Number for `badge="count"`. From 100 it reads "99+", and with 0 there is no badge. */
 	count?: number;
 	/**
-	 * Logo de `badge="company"`: la URL de una imagen o un nodo, como un logo de `@jotis-me/assets/logos`, que se
-	 * estira al círculo.
+	 * Logo for `badge="company"`: the URL of an image or a node, such as a logo from `@jotis-me/assets/logos`, which
+	 * stretches to the circle.
 	 */
 	company?: string | ReactNode;
 	/** The texts that the component brings, to replace or translate them. */

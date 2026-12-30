@@ -9,7 +9,7 @@ import { useControllable } from "../internal/use-controllable.js";
 interface ButtonGroupItemBase {
 	/** Identifies the item in `onChange` and in `value`. */
 	value: string;
-	/** Punto de color delante del texto (estado, como el del Figma). */
+	/** Colour dot before the text (status, like the one in the Figma). */
 	dot?: boolean;
 	/** The option is dimmed and cannot be chosen. */
 	disabled?: boolean;
@@ -26,7 +26,7 @@ export type ButtonGroupItem = ButtonGroupItemBase &
 				iconOnly?: undefined;
 		  }
 		| {
-				/** Solo icono: `label` pasa a ser el nombre accesible y no se ve. */
+				/** Icon only: `label` becomes the accessible name and is not seen. */
 				iconOnly: IconProp;
 				label: string;
 				icon?: undefined;
@@ -35,13 +35,13 @@ export type ButtonGroupItem = ButtonGroupItemBase &
 	);
 
 interface ButtonGroupBase {
-	/** De 2 a 5 opciones cortas. */
+	/** From 2 to 5 short options. */
 	items: ButtonGroupItem[];
-	/** Alto del grupo: `md` (40 px, por defecto) o `sm` (36 px). */
+	/** Height of the group: `md` (40 px, by default) or `sm` (36 px). */
 	size?: "sm" | "md";
 	/** Dims the whole group: no option can be chosen. */
 	disabled?: boolean;
-	/** Nombre del grupo para lectores de pantalla. */
+	/** Name of the group for screen readers. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -54,9 +54,9 @@ interface SingleChoice extends ButtonGroupBase {
 	 * @default "single"
 	 */
 	selection?: "single";
-	/** Opción elegida (controlado). Con `selection="multiple"`, la lista de las elegidas. */
+	/** Chosen option (controlled). With `selection="multiple"`, the list of the chosen ones. */
 	value?: string;
-	/** Opción elegida al principio (no controlado). Con `selection="multiple"`, la lista de las elegidas. */
+	/** Option chosen at the start (uncontrolled). With `selection="multiple"`, the list of the chosen ones. */
 	defaultValue?: string;
 	/** Called with the `value` of the item that was chosen or, with `selection="multiple"`, with the list of the ones that are on. */
 	onChange?: (value: string) => void;

@@ -4,7 +4,7 @@ import { IPHONE_FRAME } from "../internal/device-frames.js";
 import { Screen, type ScreenContent } from "../internal/mockup-screen.js";
 
 export interface PhoneMockupProps extends ScreenContent {
-	/** Sombra del teléfono. @default true */
+	/** Shadow of the phone. @default true */
 	shadow?: boolean;
 }
 

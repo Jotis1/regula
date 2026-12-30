@@ -3,14 +3,14 @@ import { cx } from "../internal/cx.js";
 import { Avatar, type AvatarProps, type AvatarSize } from "./Avatar.js";
 
 export interface AvatarLabelProps extends AvatarProps {
-	/** Nombre, en semibold y `text-primary`. */
+	/** Name, in semibold and `text-primary`. */
 	name: ReactNode;
-	/** Línea de apoyo (correo, rol), en `text-tertiary`. */
+	/** Supporting line (email, role), in `text-tertiary`. */
 	supporting?: ReactNode;
 	/**
-	 * Tamaño del avatar y del texto, como el Figma (Avatar label group, 82:2793): `sm` avatar de 32 con nombre
-	 * `text-sm` y apoyo `text-xs` - `md` avatar de 40 con `text-sm` - `lg` avatar de 48 con `text-md`. El resto de
-	 * tamaños de `Avatar` llevan el texto de `md`.
+	 * Size of the avatar and the text, as in the Figma (Avatar label group, 82:2793): `sm` avatar of 32 with the name
+	 * in `text-sm` and the supporting line in `text-xs` - `md` avatar of 40 with `text-sm` - `lg` avatar of 48 with
+	 * `text-md`. The other sizes of `Avatar` take the text of `md`.
 	 * @default "md"
 	 */
 	size?: AvatarSize;

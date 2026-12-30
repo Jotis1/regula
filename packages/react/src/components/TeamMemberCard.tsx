@@ -23,17 +23,17 @@ export interface TeamMemberCardProps {
 	 * @default 3
 	 */
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-	/** Cargo: «Fundadora y directora». */
+	/** Job title: "Founder and director". */
 	role: ReactNode;
 	/** A short biography. */
 	bio?: ReactNode;
-	/** URL de la foto: el avatar en los `simple-*`. Sin ella, las iniciales. */
+	/** URL of the photo: the avatar in the `simple-*` ones. Without it, the initials. */
 	avatar?: string;
-	/** La foto grande de los `image-*` (un nodo: una `<img>` con su `alt`). */
+	/** The big photo of the `image-*` ones (a node: an `<img>` with its `alt`). */
 	image?: ReactNode;
-	/** Enlaces a sus redes, con nombre (iconos de `@jotis-me/assets/logos`). */
+	/** Links to their social networks, with a name (icons from `@jotis-me/assets/logos`). */
 	socials?: ReactNode;
-	/** Con él, el nombre es un enlace (y la flecha del panel de cristal). */
+	/** With it, the name is a link (and the arrow of the glass panel shows). */
 	href?: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;

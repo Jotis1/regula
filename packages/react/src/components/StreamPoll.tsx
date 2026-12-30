@@ -13,11 +13,11 @@ export type StreamPollState = "active" | "locked" | "ended";
 export interface StreamPollOption {
 	/** Identifies the option. */
 	id: string | number;
-	/** Texto de la opción. Texto plano: lo escribe el canal en Twitch. */
+	/** Text of the option. Plain text: the channel writes it on Twitch. */
 	label: string;
-	/** Votos de una encuesta o puntos apostados en una predicción. */
+	/** Votes of a poll or points bet in a prediction. */
 	votes: number;
-	/** Personas que han apostado por la opción (solo en una predicción). */
+	/** People who have bet on the option (only in a prediction). */
 	users?: number;
 }
 
@@ -27,17 +27,17 @@ export interface StreamPollLabels {
 	poll: string;
 	/** Above the question of a prediction. @default "Predicción" */
 	prediction: string;
-	/** Recibe el tiempo en m:ss. @default "Quedan 0:42" */
+	/** Gets the time as m:ss. @default "Quedan 0:42" */
 	remaining: (clock: string) => string;
 	/** When nobody can vote any more. @default "Votación cerrada" */
 	locked: string;
-	/** Recibe el texto de la ganadora. @default "Ha ganado Ni loco" */
+	/** Gets the text of the winning option. @default "Ha ganado Ni loco" */
 	winner: (option: string) => string;
-	/** Terminada sin ganadora. @default "Votación terminada" */
+	/** Ended without a winner. @default "Votación terminada" */
 	ended: string;
-	/** Texto accesible de la marca de la ganadora. @default "ganadora" */
+	/** Accessible text of the mark of the winner. @default "ganadora" */
 	winnerMark: string;
-	/** Recibe la cifra ya formateada. */
+	/** Gets the figure, already formatted. */
 	votes: (n: string) => string;
 	/** Text of a count of points: `n` is the count, already formatted. */
 	points: (n: string) => string;
@@ -55,18 +55,19 @@ export interface StreamPollProps {
 	type?: StreamPollType;
 	/** The question. */
 	title: ReactNode;
-	/** De 2 a 10; las que pasen de 10 no se pintan. */
+	/** From 2 to 10; the ones beyond 10 are not painted. */
 	options: StreamPollOption[];
 	/**
-	 * Segundos que quedan; quien usa la pieza pasa la cifra al día (no lleva reloj). Sin ella no se ve el tiempo.
+	 * Seconds left; whoever uses the component keeps the figure up to date (it has no clock). Without it, the time is
+	 * not shown.
 	 */
 	seconds?: number;
 	/**
-	 * Estado de la votación: en marcha, cerrada (predicción bloqueada) o terminada.
+	 * State of the vote: in progress, closed (a locked prediction) or ended.
 	 * @default "active"
 	 */
 	state?: StreamPollState;
-	/** Opción ganadora, con `state="ended"`. */
+	/** Winning option, with `state="ended"`. */
 	winnerId?: string | number;
 	/** Texts of the poll, to translate. */
 	labels?: Partial<StreamPollLabels>;
@@ -75,9 +76,7 @@ export interface StreamPollProps {
 	 * @default 420
 	 */
 	width?: number | string;
-	/**
-	 * Entrada y salida (`enter` / `exit`), como en el resto de la familia; `state` es el de la votación.
-	 */
+	/** Entrance and exit (`enter` / `exit`), as in the rest of the family; `state` is the one of the vote. */
 	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

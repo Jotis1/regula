@@ -17,16 +17,16 @@ interface SliderBaseProps {
 	 */
 	max?: number;
 	/**
-	 * Salto de las flechas.
+	 * Step of the arrow keys.
 	 * @default 1
 	 */
 	step?: number;
 	/**
-	 * Dónde se enseña el valor de cada mando: `bottom`, debajo del mando, o `top-floating`, en una burbuja encima. Sin
-	 * `valuePosition`, no se enseña.
+	 * Where the value of each handle is shown: `bottom`, below the handle, or `top-floating`, in a bubble above it.
+	 * Without `valuePosition`, it is not shown.
 	 */
 	valuePosition?: "bottom" | "top-floating";
-	/** Cómo se escribe cada valor en `valuePosition`. Por defecto, el número tal cual. */
+	/** How each value is written in `valuePosition`. By default, the number as it is. */
 	format?: (value: number) => ReactNode;
 	/**
 	 * What a screen reader says for each value, such as "40 %". Without it, the text of `format` or, if there is
@@ -37,7 +37,7 @@ interface SliderBaseProps {
 	disabled?: boolean;
 	/** Name of the field when the form is sent. With `range` two fields go, read with `formData.getAll(name)`. */
 	name?: string;
-	/** Qué se ajusta: "Presupuesto", "Volumen". */
+	/** What is being set: "Budget", "Volume". */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -58,9 +58,9 @@ export interface SingleSliderProps extends SliderBaseProps {
 }
 
 export interface RangeSliderProps extends SliderBaseProps {
-	/** Dos mandos: el mínimo y el máximo. */
+	/** Two handles: the minimum and the maximum. */
 	range: true;
-	/** `[mínimo, máximo]` (controlado). */
+	/** `[min, max]` (controlled). */
 	value?: [number, number];
 	/**
 	 * Values at the start (uncontrolled).

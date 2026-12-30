@@ -6,25 +6,25 @@ import { FOLD_DETAILS, FOLD_DETAILS_INNER } from "../internal/motion.js";
 export type DisclosureSize = "sm" | "md";
 
 export interface DisclosureProps {
-	/** El título, siempre visible: es lo que se pulsa para abrir y cerrar. */
+	/** The title, always visible: it is what you press to open and close. */
 	title: ReactNode;
-	/** Lo que va a la derecha del título: un contador, un `Badge`. */
+	/** What goes on the right of the title: a counter, a `Badge`. */
 	aside?: ReactNode;
-	/** Empieza abierto. */
+	/** Starts open. */
 	defaultOpen?: boolean;
 	/**
-	 * Alto de la cabecera: `sm` 40px y `md` 48px.
+	 * Height of the header: `sm` 40px and `md` 48px.
 	 * @default "md"
 	 */
 	size?: DisclosureSize;
 	/**
-	 * Raya inferior.
+	 * Bottom line.
 	 * @default true
 	 */
 	divider?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
-	/** El contenido que se muestra al abrir. */
+	/** The content shown on opening. */
 	children?: ReactNode;
 }
 

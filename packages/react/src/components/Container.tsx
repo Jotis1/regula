@@ -3,7 +3,7 @@ import { cx } from "../internal/cx.js";
 
 export interface ContainerProps extends HTMLAttributes<HTMLElement> {
 	/**
-	 * La etiqueta que se pinta.
+	 * The tag that is rendered.
 	 * @default "div"
 	 */
 	as?: "div" | "main" | "section" | "header" | "footer" | "article";

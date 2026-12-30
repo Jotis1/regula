@@ -13,17 +13,17 @@ import { useMessages } from "./RegulaMessages.js";
 export interface UploadFile {
 	/** The file name. */
 	name: string;
-	/** Tamaño en bytes. */
+	/** Size in bytes. */
 	size?: number;
-	/** De 0 a 100. */
+	/** From 0 to 100. */
 	progress?: number;
-	/** `complete` or `error`. Without it, the file is still uploading. */
+	/** `complete` or `error`. Without it, the file counts as uploading until `progress` gets to 100. */
 	status?: "complete" | "error";
-	/** Mensaje si `status` es `error`. */
+	/** Message if `status` is `error`. */
 	error?: string;
 	/**
-	 * Icono del archivo en lugar del genérico: el de su tipo, como `<FileIcon type="pdf" />` de `@untitledui/file-icons`. El
-	 * paquete no los importa. Con error se sigue pintando el aviso.
+	 * Icon of the file instead of the generic one: the one of its type, such as `<FileIcon type="pdf" />` from
+	 * `@untitledui/file-icons`. The package does not import them. With an error, the warning is still rendered.
 	 */
 	icon?: ReactNode;
 }
@@ -49,15 +49,15 @@ export interface FileUploadLabels {
 }
 
 export interface FileUploadProps {
-	/** Formatos aceptados, como en `<input type="file">`: `.csv,.md`, `image/*`. */
+	/** Accepted formats, as in `<input type="file">`: `.csv,.md`, `image/*`. */
 	accept?: string;
 	/** Allows choosing more than one file. */
 	multiple?: boolean;
-	/** Formatos y tamaño máximo. Dilo siempre antes de que el usuario lo intente. */
+	/** Formats and maximum size. Always say it before the user tries. */
 	hint?: ReactNode;
-	/** Archivos elegidos con clic o soltados. El componente no sube nada. */
+	/** Files chosen with a click or dropped. The component does not upload anything. */
 	onFiles?: (files: File[]) => void;
-	/** Archivos en curso, con el progreso que gestionas tú. */
+	/** Files in progress, with the progress that you manage. */
 	files?: UploadFile[];
 	/** Called with the index of the file the user removed. */
 	onRemove?: (index: number) => void;
@@ -71,11 +71,11 @@ export interface FileUploadProps {
 	 */
 	progressVariant?: "bar" | "fill";
 	/**
-	 * Icono de cada archivo cuando el archivo no trae el suyo (`UploadFile.icon`): recibe el archivo y devuelve un nodo,
-	 * por ejemplo según su extensión.
+	 * Icon of each file when the file does not bring its own (`UploadFile.icon`): it receives the file and returns a
+	 * node, for example according to its extension.
 	 */
 	fileIcon?: (file: UploadFile) => ReactNode;
-	/** Textos sustituibles. */
+	/** Replaceable texts. */
 	labels?: Partial<FileUploadLabels>;
 	/** Id of the control, for a `<label htmlFor>` to point at it. */
 	id?: string;

@@ -25,11 +25,11 @@ export interface CommandItem {
 	icon?: IconProp;
 	/** The text of the command. */
 	label: string;
-	/** Texto de apoyo tras la etiqueta, en `text-tertiary`. */
+	/** Supporting text after the label, in `text-tertiary`. */
 	description?: string;
-	/** Atajo que se muestra a la derecha (solo texto; no lo registra). */
+	/** Shortcut shown on the right (only text; it does not register it). */
 	shortcut?: string;
-	/** Palabras extra para el filtro, separadas por espacios. */
+	/** Extra words for the filter, separated by spaces. */
 	keywords?: string;
 	/** Called when the command is chosen. */
 	onSelect?: () => void;
@@ -45,61 +45,66 @@ export interface CommandGroup {
 
 /** The texts that the component brings, to replace or translate them. */
 export interface CommandMenuLabels {
-	/** Nombre del diálogo. @default "Menú de comandos" */
+	/** Name of the dialog. @default "Menú de comandos" */
 	dialog: string;
-	/** Nombre del buscador. @default "Buscar comandos" */
+	/** Name of the search box. @default "Buscar comandos" */
 	search: string;
-	/** Título del estado vacío. @default "Sin resultados" */
+	/** Title of the empty state. @default "Sin resultados" */
 	noResults: string;
 	/** Text under `noResults`. @default "Prueba con otra palabra." */
 	noResultsHint: ReactNode;
-	/** Pie: "↑ ↓ moverse", "↵ abrir", "esc cerrar". */
+	/** Footer: what ↑ and ↓ do, "moverse". */
 	move: string;
-	/** Accessible name of the button that opens the menu. */
+	/** Footer: what ↵ does, "abrir". */
 	open: string;
-	/** Accessible name of the button that closes the menu. */
+	/** Footer: what esc does, "cerrar". */
 	close: string;
 }
 
 export interface CommandMenuProps {
 	/**
-	 * Visible. Con `false` no se pinta.
+	 * Visible or not. With `false`, it is not rendered.
 	 * @default true
 	 */
 	open?: boolean;
-	/** Al pulsar Escape, fuera del panel o tras ejecutar un comando. */
+	/** Called on pressing Escape, on pressing outside the panel or after running a command. */
 	onClose?: () => void;
-	/** Primero las apps de la suite, luego las acciones de la app actual. */
+	/** First the apps of the suite, then the actions of the current app. */
 	groups: CommandGroup[];
 	/**
-	 * Placeholder del buscador.
+	 * Placeholder of the search box.
 	 * @default "Busca o escribe un comando"
 	 */
 	placeholder?: string;
-	/** Se pinta dentro de su contenedor (posición relativa) en vez de sobre toda la página, sin atrapar el foco. */
+	/** Rendered inside its container (relative position) instead of over the whole page, without trapping the focus. */
 	contained?: boolean;
 	/**
-	 * Lleva el foco al buscador al abrirse.
+	 * Moves the focus to the search box on opening.
 	 * @default true
 	 */
 	autoFocus?: boolean;
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<CommandMenuLabels>;
-	/** Cada cambio del buscador (ampliación sobre la guía): para pedir resultados a otra fuente, como un índice de búsqueda. */
+	/**
+	 * Each change of the search box (an addition to the guide): to ask another source for results, such as a search
+	 * index.
+	 */
 	onQueryChange?: (query: string) => void;
 	/**
-	 * Texto con el que se abre el buscador. Los resultados salen ya filtrados y se llama a `onQueryChange` con él una vez
-	 * al abrir, para que una fuente externa pinte los suyos. Al cerrar y volver a abrir, el buscador parte de él otra vez.
+	 * Text that the search box opens with. The results come out already filtered and `onQueryChange` is called with it
+	 * once on opening, so that an external source renders its own. On closing and opening again, the search box starts
+	 * from it once more.
 	 */
 	defaultQuery?: string;
 	/**
-	 * Filtra los elementos por lo escrito. Con `false`, los grupos se pintan tal cual y el filtro es de la app (ampliación sobre la guía).
+	 * Filters the items by what is typed. With `false`, the groups are rendered as they are and the filter is up to the
+	 * app (an addition to the guide).
 	 * @default true
 	 */
 	filter?: boolean;
 	/**
-	 * The keys that open the menu, shown next to the search field: «Ctrl K» on Windows. Only text: the app registers the
-	 * shortcut. An empty text hides it.
+	 * The keys that open the menu, shown next to the search field: "Ctrl K" on Windows. Only text: the app registers
+	 * the shortcut. An empty text hides it.
 	 * @default "⌘K"
 	 */
 	shortcut?: string;

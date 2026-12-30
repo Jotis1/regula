@@ -7,16 +7,16 @@ import { AnimatedNumber } from "./AnimatedNumber.js";
 export interface StreamCounterItem {
 	/** What the counter measures. */
 	label: ReactNode;
-	/** Entero de 0 o más; cualquier otro valor se pinta como 0. */
+	/** Whole number, 0 or more; any other value is painted as 0. */
 	value: number;
 }
 
 export interface StreamCounterProps {
-	/** Uno o dos contadores; a partir del tercero no se pintan. */
+	/** One or two counters; from the third on, they are not painted. */
 	items: StreamCounterItem[];
-	/** Sin él, la tarjeta mide lo que su contenido. */
+	/** Without it, the card is as wide as its content. */
 	width?: number | string;
-	/** Entrada y salida de la tarjeta: `enter` en 250 ms, `exit` en 200 ms. Con menos movimiento, solo fundido. */
+	/** Entrance and exit of the card: `enter` in 250 ms, `exit` in 200 ms. With reduced motion, only a fade. */
 	motion?: StreamMotion;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

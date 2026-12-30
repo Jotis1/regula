@@ -8,18 +8,18 @@ import { useControllable } from "../internal/use-controllable.js";
 
 /** A section of the accordion: its title and what it hides. */
 export interface AccordionItem {
-	/** Identificador estable; por defecto, la posición. */
+	/** Stable identifier; by default, the position. */
 	id?: string;
-	/** La pregunta. */
+	/** The question. */
 	title: ReactNode;
-	/** La respuesta. */
+	/** The answer. */
 	content: ReactNode;
 }
 
 export interface AccordionProps {
 	/** The panels, in order. */
 	items: AccordionItem[];
-	/** Abiertos (controlado): los `id` (o posiciones como texto). */
+	/** The open ones (controlled): their `id` (or positions as text). */
 	open?: string[];
 	/**
 	 * The ones open at the start (uncontrolled).
@@ -28,13 +28,13 @@ export interface AccordionProps {
 	defaultOpen?: string[];
 	/** Called with the ids of the open panels whenever one opens or closes. */
 	onOpenChange?: (open: string[]) => void;
-	/** Solo uno abierto a la vez: abrir uno cierra el resto. */
+	/** Only one open at a time: opening one closes the rest. */
 	single?: boolean;
-	/** El icono de abrir y cerrar a la izquierda o a la derecha. @default "right" */
+	/** The open and close icon, on the left or on the right. @default "right" */
 	iconPosition?: "left" | "right";
-	/** Una raya entre las preguntas. */
+	/** A line between the questions. */
 	divider?: boolean;
-	/** Nivel del encabezado de cada pregunta. @default 3 */
+	/** Heading level of each question. @default 3 */
 	headingLevel?: 2 | 3 | 4;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

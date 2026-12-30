@@ -5,11 +5,11 @@ import { TweenText } from "../internal/tween-text.js";
 import { useMessages } from "./RegulaMessages.js";
 
 export interface AnimatedNumberProps {
-	/** El número. Al cambiar, la cifra va hasta él desde la que se ve. */
+	/** The number. When it changes, the figure moves to it from the one on screen. */
 	value: number;
 	/**
-	 * Cómo se escribe: opciones de `Intl.NumberFormat`, como `{ style: "currency", currency: "EUR" }`, o una función. La
-	 * función recibe también los valores intermedios, con todos sus decimales, y no puede venir de una página de servidor.
+	 * How it is written: `Intl.NumberFormat` options, such as `{ style: "currency", currency: "EUR" }`, or a function.
+	 * The function also receives the values in between, with all their decimals, and it cannot come from a server page.
 	 */
 	format?: ((value: number) => string) | Intl.NumberFormatOptions;
 }

@@ -536,8 +536,8 @@ export const es = {
 export type Messages = typeof es;
 
 /**
- * Lo que acepta `RegulaMessages`: solo las claves que cambian. En un grupo, como `colorPicker`, también basta con las
- * suyas que cambian.
+ * What `RegulaMessages` accepts: only the keys that change. In a group, such as `colorPicker`, it is also enough to
+ * give the ones that change.
  */
 export type MessagesOverride = {
 	[K in keyof Messages]?: Messages[K] extends string | string[] | ((...args: never[]) => string)

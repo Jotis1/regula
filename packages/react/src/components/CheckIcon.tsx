@@ -16,12 +16,12 @@ export interface CheckIconProps {
 	 */
 	variant?: CheckIconVariant;
 	/**
-	 * Color of the circle.
+	 * Colour of the circle.
 	 * @default "brand"
 	 */
 	color?: CheckIconColor;
 	/**
-	 * Lado: `sm` 20 - `md` 24 - `lg` 28 - `xl` 32.
+	 * Side: `sm` 20 - `md` 24 - `lg` 28 - `xl` 32.
 	 * @default "md"
 	 */
 	size?: CheckIconSize;

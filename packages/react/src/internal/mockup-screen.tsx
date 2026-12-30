@@ -3,19 +3,19 @@ import type { ReactNode } from "react";
 import { cx } from "./cx.js";
 
 export interface ScreenContent {
-	/** Imagen de la pantalla. Con `alt`, es lo único que anuncian los lectores; el marco es decorativo. */
+	/** Image of the screen. With `alt`, it is the only thing that screen readers announce; the frame is decorative. */
 	src?: string;
-	/** La captura del tema oscuro. Sin ella, se ve `src` en los dos. */
+	/** The screenshot of the dark theme. Without it, `src` is shown in both. */
 	srcDark?: string;
 	/**
-	 * Cuándo se descarga la imagen: `lazy` espera a que esté cerca de verse. Con `srcDark`, es lo que evita descargar la
-	 * del tema que no se usa.
+	 * When the image is downloaded: `lazy` waits until it is about to be seen. With `srcDark`, it is what avoids
+	 * downloading the one of the theme that is not in use.
 	 * @default "eager"
 	 */
 	loading?: "eager" | "lazy";
-	/** Texto alternativo de la imagen: qué enseña la pantalla. */
+	/** Alternative text of the image: what the screen shows. */
 	alt?: string;
-	/** Contenido de la pantalla en lugar de una imagen: componentes, un iframe… */
+	/** Content of the screen in place of an image: components, an iframe… */
 	children?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

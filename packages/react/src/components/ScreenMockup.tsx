@@ -13,14 +13,14 @@ export interface ScreenMockupProps extends ScreenContent {
 	 */
 	variant?: "thin-frame" | "modern";
 	/**
-	 * Ancho máximo de `thin-frame`: `xs` 342 - `sm` 480 - `md` 640 - `lg` 768 - `xl` 1024 - `2xl` 1216. Se encoge con el
-	 * contenedor.
+	 * Maximum width of `thin-frame`: `xs` 342 - `sm` 480 - `md` 640 - `lg` 768 - `xl` 1024 - `2xl` 1216. It shrinks
+	 * with the container.
 	 * @default "md"
 	 */
 	size?: ScreenMockupSize;
-	/** `modern` en escritorio (3:2) o en móvil (alto). @default "desktop" */
+	/** `modern` as a desktop (3:2) or as a phone (tall). @default "desktop" */
 	breakpoint?: "desktop" | "mobile";
-	/** Sombra bajo la pantalla `thin-frame`. @default true */
+	/** Shadow under the `thin-frame` screen. @default true */
 	shadow?: boolean;
 }
 

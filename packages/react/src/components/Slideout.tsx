@@ -11,7 +11,7 @@ import { useMessages } from "./RegulaMessages.js";
 
 export interface SlideoutProps {
 	/**
-	 * Visible. Al pasar a `false` se va con su animación: para verla, déjalo montado y cambia `open`.
+	 * Visible. When it changes to `false` it leaves with its animation: to see it, keep it mounted and change `open`.
 	 * @default true
 	 */
 	open?: boolean;
@@ -19,15 +19,15 @@ export interface SlideoutProps {
 	title: ReactNode;
 	/** Supporting text under the title. */
 	description?: ReactNode;
-	/** Contenido: detalle o formulario. Se desplaza si no cabe. */
+	/** Content: a detail or a form. It scrolls if it does not fit. */
 	children?: ReactNode;
-	/** Botones del pie, alineados a la derecha. */
+	/** Buttons of the footer, aligned to the right. */
 	actions?: ReactNode;
-	/** Icono destacado (`modern`, gris) a la izquierda del título, como varios tipos del Figma. */
+	/** Featured icon (`modern`, grey) to the left of the title, as in several types of the Figma. */
 	icon?: IconProp;
-	/** A la izquierda del pie, frente a los botones: «Guardar filtro», «Código para incrustar», «¿Vas?»… */
+	/** On the left of the footer, opposite the buttons: "Save filter", "Embed code", "Are you going?"… */
 	footerStart?: ReactNode;
-	/** Cierra con la X, Escape o un clic fuera. Sin él no hay X y el panel no se puede descartar. */
+	/** Closes with the X, Escape or a click outside. Without it there is no X and the panel cannot be dismissed. */
 	onClose?: () => void;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
@@ -35,17 +35,17 @@ export interface SlideoutProps {
 		close?: string;
 	};
 	/**
-	 * Ancho máximo del panel.
+	 * Maximum width of the panel.
 	 * @default 400
 	 */
 	width?: number | string;
 	/**
-	 * Lado del que sale el panel: a la derecha, a la izquierda o desde abajo, como hoja
-	 * a todo el ancho con el alto de su contenido hasta el 85 % de la pantalla (`width` no se aplica).
+	 * Side the panel comes out of: from the right, from the left or from the bottom, as a full-width sheet as tall as
+	 * its content up to 85% of the screen (`width` does not apply).
 	 * @default "right"
 	 */
 	side?: "right" | "left" | "bottom";
-	/** Se pinta dentro de su contenedor (posición relativa) en vez de sobre toda la página, sin atrapar el foco. */
+	/** Rendered inside its container (relative position) instead of over the whole page, without trapping the focus. */
 	contained?: boolean;
 }
 

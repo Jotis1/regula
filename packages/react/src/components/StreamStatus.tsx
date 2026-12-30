@@ -16,9 +16,9 @@ export interface StreamStatusLabels {
 	rerun: string;
 	/** The channel is not live. @default "Sin directo" */
 	offline: string;
-	/** Tras la cifra, solo para lectores de pantalla. @default "espectadores" */
+	/** After the figure, only for screen readers. @default "espectadores" */
 	viewers: string;
-	/** Tras el tiempo en emisión, solo para lectores de pantalla. @default "en emisión" */
+	/** After the time on air, only for screen readers. @default "en emisión" */
 	uptime: string;
 }
 
@@ -29,15 +29,15 @@ export interface StreamStatusProps {
 	 */
 	status?: StreamStatusValue;
 	/**
-	 * Espectadores; solo en `live`. Quítalo si no quieres exponer la cifra. By platform, `{ twitch: 842, youtube: 516 }`,
-	 * it shows the sum and, next to it, each one with its logo.
+	 * Viewers; only in `live`. Leave it out if you do not want to show the figure. By platform, `{ twitch: 842,
+	 * youtube: 516 }`, it shows the sum and, next to it, each one with its logo.
 	 */
 	viewers?: number | Partial<Record<StreamPlatform, number>>;
-	/** Tiempo en emisión como texto ("2:14:05"); solo en `live`. */
+	/** Time on air as text ("2:14:05"); only in `live`. */
 	uptime?: string;
 	/** The game or category being streamed. */
 	category?: ReactNode;
-	/** Sustituye los textos (ampliación sobre la guía). */
+	/** Replaces the texts (an extension of the guide). */
 	labels?: Partial<StreamStatusLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

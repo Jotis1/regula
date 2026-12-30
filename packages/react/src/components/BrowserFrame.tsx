@@ -14,16 +14,16 @@ export interface BrowserFrameProps {
 	 */
 	variant?: "safari" | "minimal" | "minimal-color";
 	/**
-	 * Tema del navegador: `dark` pinta el marco, la barra y el contenido con los tokens del tema oscuro aunque la página
-	 * esté en claro (la clase `dark-mode`). `light` o sin él, sigue al tema de la página: los tokens no tienen una clase
-	 * que fuerce el claro dentro de una página oscura.
+	 * Theme of the browser: `dark` paints the frame, the bar and the content with the tokens of the dark theme even if
+	 * the page is in light (the `dark-mode` class). `light`, or without it, follows the theme of the page: the tokens
+	 * have no class that forces light inside a dark page.
 	 */
 	theme?: "light" | "dark";
-	/** Dirección que se muestra en la barra. @default "jotis.me" */
+	/** Address shown in the bar. @default "jotis.me" */
 	url?: string;
-	/** Alto del área de contenido. */
+	/** Height of the content area. */
 	height?: number | string;
-	/** La pantalla: componentes reales, no capturas, para que cambien con el tema. */
+	/** The screen: real components, not screenshots, so that they change with the theme. */
 	children?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

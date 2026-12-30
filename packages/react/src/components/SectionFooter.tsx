@@ -3,11 +3,11 @@ import { cx } from "../internal/cx.js";
 import { Line } from "../internal/line.js";
 
 export interface SectionFooterProps {
-	/** A la izquierda: un enlace, un `ButtonGroup`… */
+	/** On the left: a link, a `ButtonGroup`… */
 	start?: ReactNode;
-	/** Botones a la derecha: la acción principal, la última. */
+	/** Buttons on the right: the main action goes last. */
 	actions?: ReactNode;
-	/** Añade el padding de tarjeta (24px a los lados, 16px abajo). */
+	/** Adds the padding of a card (24px at the sides, 16px at the bottom). */
 	card?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

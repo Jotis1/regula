@@ -5,7 +5,7 @@ import { CheckIcon, type CheckIconColor, type CheckIconVariant } from "./CheckIc
 export type CheckItemSize = "sm" | "md" | "lg";
 
 export interface CheckItemProps {
-	/** El texto: lo que incluye el plan, el paso hecho. */
+	/** The text: what the plan includes, the step that is done. */
 	children: ReactNode;
 	/**
 	 * How the circle of the check is painted, as in `CheckIcon`.
@@ -16,17 +16,17 @@ export interface CheckItemProps {
 	 */
 	variant?: CheckIconVariant;
 	/**
-	 * Color of the check, as in `CheckIcon`.
+	 * Colour of the check, as in `CheckIcon`.
 	 * @default "brand"
 	 */
 	color?: CheckIconColor;
 	/**
-	 * `sm` check de 20 y `text-sm` - `md` 24 y `text-md` - `lg` 28 y `text-lg` (Figma `Check item text`, `1345:1610`).
-	 * En un contenedor estrecho baja un paso, como el Figma en móvil.
+	 * `sm` check of 20 and `text-sm` - `md` 24 and `text-md` - `lg` 28 and `text-lg` (Figma `Check item text`,
+	 * `1345:1610`). In a narrow container the text goes down a step, as in the Figma on mobile.
 	 * @default "md"
 	 */
 	size?: CheckItemSize;
-	/** Elemento que pinta: `li` dentro de una lista (`<ul>`), o `div` suelto. @default "li" */
+	/** Element it renders: `li` inside a list (`<ul>`), or `div` on its own. @default "li" */
 	as?: "li" | "div";
 	/** Extra classes, merged with the component's own. */
 	className?: string;

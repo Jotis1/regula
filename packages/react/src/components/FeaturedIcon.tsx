@@ -7,11 +7,11 @@ export type FeaturedIconSize = "sm" | "md" | "lg" | "xl";
 export type FeaturedIconVariant = "light" | "gradient" | "dark" | "modern" | "modern-neue" | "outline";
 
 export interface FeaturedIconProps {
-	/** Por defecto, `check-circle`. */
+	/** By default, `check-circle`. */
 	icon?: IconProp;
-	/** Tiene que coincidir con el significado del contenedor: un modal de borrado lleva `error`. */
+	/** It has to match the meaning of the container: a delete modal has `error`. */
 	color?: StatusColor;
-	/** Lado: `sm` 32 - `md` 40 - `lg` 48 - `xl` 56. */
+	/** Side: `sm` 32 - `md` 40 - `lg` 48 - `xl` 56. */
 	size?: FeaturedIconSize;
 	// Figma `Featured icon`, `1102:5338`
 	/**

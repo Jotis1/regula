@@ -7,28 +7,27 @@ export type BackgroundPatternMask =
 
 export interface BackgroundPatternProps {
 	/**
-	 * `grid` rejilla - `grid-dot` puntos - `grid-check` rejilla con casillas - `tech-grid` matriz de puntos pequeños
-	 * que aparecen y se apagan al azar, como una pantalla de datos - `circles` y `squares`
-	 * concéntricos.
+	 * `grid` grid - `grid-dot` dots - `grid-check` grid with filled squares - `tech-grid` matrix of small dots that
+	 * appear and go out at random, like a data screen - `circles` and `squares` concentric.
 	 * @default "grid"
 	 */
 	pattern?: BackgroundPatternName;
 	/**
-	 * Celda de 80/96/128px en las rejillas, 24/32/40px en `grid-dot` y 8/12/16px en `tech-grid`; lado de 336/480/768px
-	 * en los concéntricos.
+	 * Cell of 80/96/128px in the grids, 24/32/40px in `grid-dot` and 8/12/16px in `tech-grid`; side of 336/480/768px in
+	 * the concentric ones.
 	 * @default "md"
 	 */
 	size?: "sm" | "md" | "lg";
 	/**
-	 * Desvanecido hacia los bordes.
+	 * Fade towards the edges.
 	 * @default "radial"
 	 */
 	mask?: BackgroundPatternMask;
-	/** Ancho del área de la rejilla en px. Sin `width` ni `height`, la rejilla llena su contenedor. */
+	/** Width of the grid area in px. Without `width` or `height`, the grid fills its container. */
 	width?: number;
-	/** Alto del área de la rejilla en px. */
+	/** Height of the grid area in px. */
 	height?: number;
-	/** Reparto de las casillas en `grid-check` y de los puntos en `tech-grid`. @default 7 */
+	/** How the filled squares are spread in `grid-check` and the dots in `tech-grid`. @default 7 */
 	seed?: number;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

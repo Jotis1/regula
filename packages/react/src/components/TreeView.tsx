@@ -27,13 +27,16 @@ export interface TreeItem {
 	id: string;
 	/** The text of the item. */
 	label: ReactNode;
-	/** Icono de 16px. Por defecto, `folder` si lleva `children` y `file-04` si no. También un nodo, como un `Avatar` `xs`. */
+	/**
+	 * 16px icon (20px with `size="md"`). By default, `folder` if it has `children` and `file-04` if not. Also a node,
+	 * such as an `Avatar` `xs`.
+	 */
 	icon?: IconProp;
-	/** Dato a la derecha, como el tamaño del archivo. */
+	/** Detail on the right, such as the size of the file. */
 	meta?: ReactNode;
 	/** The items nested under this one. */
 	children?: TreeItem[];
-	/** Texto para la búsqueda por teclado si `label` no es texto. */
+	/** Text for the keyboard search if `label` is not text. */
 	textValue?: string;
 }
 
@@ -48,22 +51,23 @@ export interface TreeMove {
 }
 
 export interface TreeViewProps {
-	/** Más de cuatro niveles es mala señal. */
+	/** More than four levels is a bad sign. */
 	items: TreeItem[];
 	/** Ids of the open folders (controlled). */
 	open?: string[];
-	/** Ids de las carpetas abiertas al principio. */
+	/** Ids of the folders open at the start. */
 	defaultOpen?: string[];
 	/** Called with the ids of all the open folders when one opens or closes. */
 	onOpenChange?: (ids: string[]) => void;
-	/** Elemento seleccionado al principio (no controlado). */
+	/** Item selected at the start (uncontrolled). */
 	defaultSelected?: string;
-	/** Elemento seleccionado (controlado). */
+	/** Selected item (controlled). */
 	selected?: string;
-	/** Al elegir un elemento con clic, Enter o espacio. */
+	/** Called when an item is chosen with a click, Enter or Space. */
 	onSelect?: (item: TreeItem) => void;
 	/**
-	 * Tamaño de las filas: `sm` (el de siempre) o `md` (más alto y `text-md`), como el Figma (`Tree view`, `12451:566966`).
+	 * Size of the rows: `sm` (the usual one) or `md` (taller and `text-md`), as in the Figma file (`Tree view`,
+	 * `12451:566966`).
 	 * @default "sm"
 	 */
 	size?: "sm" | "md";
@@ -74,18 +78,18 @@ export interface TreeViewProps {
 	 * @default "default"
 	 */
 	variant?: "default" | "advanced";
-	/** Hojas marcadas (controlado), en `advanced`. Las carpetas se marcan solas según sus hojas. */
+	/** Checked leaves (controlled), in `advanced`. Folders are checked by themselves, according to their leaves. */
 	checked?: string[];
-	/** Hojas marcadas al principio (no controlado). */
+	/** Leaves checked at the start (uncontrolled). */
 	defaultChecked?: string[];
-	/** Avisa con las hojas marcadas. */
+	/** Called with the checked leaves. */
 	onCheckedChange?: (ids: string[]) => void;
 	/**
 	 * Lets people move the items: each row gets a handle that works with the mouse, touch and the keyboard. The tree only
 	 * tells you what was moved and where: change `items` yourself. The dragging code loads only with this prop.
 	 */
 	onMove?: (move: TreeMove) => void;
-	/** Nombre del árbol para lectores de pantalla. */
+	/** Name of the tree for screen readers. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

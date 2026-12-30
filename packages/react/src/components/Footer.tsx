@@ -27,7 +27,7 @@ export type FooterVariant =
 export type FooterLink = {
 	/** The text of the link. */
 	label: ReactNode;
-	/** Tras el enlace, como «Nuevo». Solo en las columnas. */
+	/** After the link, such as "New". Only in the columns. */
 	badge?: ReactNode;
 } & (
 	| {
@@ -78,27 +78,53 @@ export interface FooterProps {
 	 * @default "columns"
 	 */
 	variant?: FooterVariant;
-	/** `default` sobre `bg-primary` - `brand` sobre `bg-brand-section`. @default "default" */
+	/** `default` over `bg-primary` - `brand` over `bg-brand-section`. @default "default" */
 	theme?: "default" | "brand";
-	/** La marca (normalmente un enlace a la portada). */
+	/** The brand (usually a link to the home page). */
 	brand?: ReactNode;
-	/** Una o dos líneas bajo la marca, en los tipos con ella al lado: `columns-social`, `columns-newsletter`, `links-app`, `links-newsletter`, `cta-split`, `cta-centered-links`, `cta-band`, `columns-tagline`. */
+	/**
+	 * One or two lines under the brand, in the types with it at the side: `columns-social`, `columns-newsletter`,
+	 * `links-app`, `links-newsletter`, `cta-split`, `cta-centered-links`, `cta-band`, `columns-tagline`.
+	 */
 	description?: ReactNode;
-	/** Bajo la descripción: una valoración, los avatares de clientes… En los tipos con la marca al lado y en `newsletter-top`. */
+	/**
+	 * Under the description: a rating, the avatars of customers… In the types with the brand at the side and in
+	 * `newsletter-top`.
+	 */
 	extra?: ReactNode;
-	/** Columnas de enlaces con su título, en `columns`, `columns-social`, `columns-app`, `columns-newsletter`, `newsletter-top`, `cta-centered-columns`, `cta-split`, `cta-band`, `columns-tagline`. */
+	/**
+	 * Columns of links with their title, in `columns`, `columns-social`, `columns-app`, `columns-newsletter`,
+	 * `newsletter-top`, `cta-centered-columns`, `cta-split`, `cta-band`, `columns-tagline`.
+	 */
 	columns?: FooterColumn[];
-	/** Enlaces en una fila, en `links-app`, `links-newsletter`, `cta-centered-links`, `centered`, `centered-newsletter`, `compact-links`. */
+	/**
+	 * Links in a row, in `links-app`, `links-newsletter`, `cta-centered-links`, `centered`, `centered-newsletter`,
+	 * `compact-links`.
+	 */
 	links?: FooterLink[];
-	/** Llamada de arriba (o del pie en `columns-tagline`, sin acciones): título, texto y acciones. En `newsletter-top`, `cta-centered-columns`, `cta-split`, `cta-centered-links`, `cta-band`, `cta-centered`, `columns-tagline`. */
+	/**
+	 * Call at the top (or at the foot in `columns-tagline`, without actions): title, text and actions. In
+	 * `newsletter-top`, `cta-centered-columns`, `cta-split`, `cta-centered-links`, `cta-band`, `cta-centered`,
+	 * `columns-tagline`.
+	 */
 	cta?: { title: ReactNode; description?: ReactNode; actions?: ReactNode };
-	/** A la derecha: «Descarga la app» con sus insignias, un formulario… En `columns-app`, `columns-newsletter`, `links-app`, `links-newsletter`, `cta-centered-links`, `centered-newsletter`, `compact-app`. */
+	/**
+	 * On the right, or at the foot in `centered-newsletter`: "Download the app" with its badges, a form… In
+	 * `columns-app`, `columns-newsletter`, `links-app`, `links-newsletter`, `cta-centered-links`,
+	 * `centered-newsletter`, `compact-app`.
+	 */
 	aside?: ReactNode;
-	/** «© 2027 Regula. Todos los derechos reservados.» */
+	/** "© 2027 Regula. All rights reserved." */
 	copyright?: ReactNode;
-	/** Enlaces legales del pie (Términos, Privacidad, Cookies), en `columns-newsletter`, `links-newsletter`, `cta-centered`, `centered`. */
+	/**
+	 * Legal links at the foot (Terms, Privacy, Cookies), in `columns-newsletter`, `links-newsletter`, `cta-centered`,
+	 * `centered`.
+	 */
 	legal?: FooterLink[];
-	/** Iconos de redes, como enlaces con nombre, en `columns-social`, `links-app`, `cta-split`, `cta-centered-links`, `cta-band`, `compact-social`. */
+	/**
+	 * Social icons, as links with a name, in `columns-social`, `links-app`, `cta-split`, `cta-centered-links`,
+	 * `cta-band`, `compact-social`.
+	 */
 	social?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

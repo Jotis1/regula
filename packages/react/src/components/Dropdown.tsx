@@ -30,9 +30,9 @@ export interface DropdownAction {
 	icon?: IconProp;
 	/** The text of the action. */
 	label: ReactNode;
-	/** Atajo de teclado que se muestra a la derecha (solo texto; no lo registra). */
+	/** Keyboard shortcut shown on the right (only text; it does not register it). */
 	shortcut?: string;
-	/** Acción destructiva: va al final, tras un separador. */
+	/** Destructive action: it goes last, after a divider. */
 	danger?: boolean;
 	/** Disables the action: the arrow keys skip it. */
 	disabled?: boolean;
@@ -43,29 +43,29 @@ export interface DropdownAction {
 	/** Called when the action is chosen. */
 	onSelect?: () => void;
 	/**
-	 * Identifica la opción en un menú con elección (`value`): con él se marca y se avisa en `onChange`.
-	 * Cada opción de un menú con elección necesita el suyo.
+	 * Identifies the option in a menu with a choice (`value`): with it, the option is marked and `onChange` is called.
+	 * Each option of a menu with a choice needs its own.
 	 */
 	value?: string;
-	/** Texto para la búsqueda por teclado (y para `searchable`) si `label` no es texto. */
+	/** Text for the keyboard search (and for `searchable`) if `label` is not text. */
 	textValue?: string;
 }
 
 /**
- * Lo que va en la lista: una acción, un separador, un título de grupo (`heading`, no se puede elegir) o el sitio donde
- * va la lista de cuentas (`accounts`). Sin ese marcador, la lista de cuentas va al final.
+ * What goes in the list: an action, a divider, a group title (`heading`, it cannot be chosen) or the place where the
+ * list of accounts goes (`accounts`). Without that marker, the list of accounts goes last.
  */
 export type DropdownItem = DropdownAction | { divider: true } | { heading: ReactNode } | { accounts: true };
 
-/** Una cuenta de la lista de cuentas de las variantes `account-*`. */
+/** An account in the list of accounts of the `account-*` variants. */
 export interface DropdownAccount {
 	/** Identifies the account in the menu's value. */
 	value: string;
 	/** The account name. */
 	name: string;
-	/** The account email, shown under the name. */
+	/** The account email, shown under the name in `account-card-md` and `account-breadcrumb`. */
 	email?: string;
-	/** URL de la foto. Sin ella, las iniciales o el icono de usuario. */
+	/** URL of the photo. Without it, the initials or the user icon. */
 	avatar?: string;
 	/** Letters shown when the account has no image. */
 	initials?: string;
@@ -97,15 +97,19 @@ export interface DropdownLabels {
 
 export interface DropdownProps {
 	/**
-	 * Texto del botón que abre el menú.
+	 * Text of the button that opens the menu.
 	 * @default "Opciones"
 	 */
 	label?: ReactNode;
-	/** Disparador propio en lugar del botón: un elemento que pase `ref` y props al DOM, como un `Button` solo icono. */
+	/**
+	 * Your own trigger instead of the button: an element that passes `ref` and props to the DOM, such as an icon-only
+	 * `Button`.
+	 */
 	trigger?: ReactNode;
 	/**
-	 * Nombre accesible del botón que abre el menú, si el texto visible no basta: «Acciones de Ana García» en cada fila de
-	 * una tabla que dice «Acciones». No cambia el texto ni el nombre del menú. Con `trigger` no se usa.
+	 * Accessible name of the button that opens the menu, if the visible text is not enough: "Actions for Ana García" in
+	 * each row of a table that says "Actions". It does not change the text or the name of the menu. Not used with
+	 * `trigger`.
 	 */
 	triggerLabel?: string;
 	/**
@@ -128,41 +132,41 @@ export interface DropdownProps {
 	 * @default "default"
 	 */
 	variant?: DropdownVariant;
-	/** Cabecera del panel, por ejemplo un `AvatarLabel` o el nombre del plan. */
+	/** Header of the panel, for example an `AvatarLabel` or the name of the plan. */
 	header?: ReactNode;
-	/** Pie del panel, separado por una raya: un texto (versión, copyright) o un botón. */
+	/** Footer of the panel, set apart by a line: a text (version, copyright) or a button. */
 	footer?: ReactNode;
-	/** Cuadro de búsqueda arriba del menú: al escribir solo quedan las opciones cuyo texto lo contiene. */
+	/** Search box at the top of the menu: on typing, only the options whose text contains it are left. */
 	searchable?: boolean;
-	/** Lista de cuentas para cambiar de cuenta (variantes `account-*`). */
+	/** List of accounts to switch between (`account-*` variants). */
 	accounts?: DropdownAccount[];
-	/** Cuenta elegida (controlado). */
+	/** Chosen account (controlled). */
 	account?: string;
-	/** Cuenta elegida al principio (no controlado). Si falta, la primera. */
+	/** Account chosen at the start (uncontrolled). If missing, the first one. */
 	defaultAccount?: string;
-	/** Se llama con el `value` de la cuenta elegida. */
+	/** Called with the `value` of the chosen account. */
 	onAccountChange?: (value: string) => void;
-	/** Con ella, al final de las cuentas sale la fila «Añadir cuenta». */
+	/** With it, the "Añadir cuenta" row appears after the accounts. */
 	onAddAccount?: () => void;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<DropdownLabels>;
-	/** Abierto (controlado). */
+	/** Open (controlled). */
 	open?: boolean;
-	/** Abierto al principio (no controlado). Así abierto no se lleva el foco ni bloquea la página. */
+	/** Open at the start (uncontrolled). Open this way, it does not take the focus or block the page. */
 	defaultOpen?: boolean;
-	/** Avisa al abrir y cerrar (ampliación sobre la guía, para el modo controlado). */
+	/** Called on opening and closing (an addition to the guide, for the controlled mode). */
 	onOpenChange?: (open: boolean) => void;
 	/** The entries of the menu, in order. */
 	items: DropdownItem[];
 	/**
-	 * Valor de la opción elegida. Con él, el menú es de elección única: la opción elegida lleva un check a la derecha y se
-	 * anuncia como opción de radio de menú marcada (`menuitemradio`). Es controlado: cambia cuando cambie este valor.
-	 * Sin él, el menú es de acciones, como siempre.
+	 * Value of the chosen option. With it, the menu is single choice: the chosen option has a check on the right and is
+	 * announced as a checked menu radio option (`menuitemradio`). It is controlled: it changes when this value changes.
+	 * Without it, the menu is one of actions, as always.
 	 */
 	value?: string;
-	/** Se llama con el `value` de la opción elegida, que cierra el menú. Solo con `value`. */
+	/** Called with the `value` of the chosen option, which closes the menu. Only with `value`. */
 	onChange?: (value: string) => void;
-	/** Nombre del menú para lectores de pantalla. Por defecto, el texto del botón. */
+	/** Name of the menu for screen readers. By default, the text of the button. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

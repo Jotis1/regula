@@ -4,17 +4,17 @@ import { cx } from "./cx.js";
 export type FieldSize = "sm" | "md" | "lg";
 
 export interface FieldProps {
-	/** Etiqueta visible encima del campo. El placeholder nunca la sustituye. */
+	/** Visible label above the field. The placeholder never replaces it. */
 	label?: ReactNode;
-	/** Añade el asterisco tras la etiqueta (`text-brand-tertiary`, rojo con error). */
+	/** Adds the asterisk after the label (`text-brand-tertiary`, red with an error). */
 	required?: boolean;
-	/** Pista bajo el campo. Con `error` de texto, la sustituye. */
+	/** Hint below the field. An `error` with text replaces it. */
 	hint?: ReactNode;
-	/** Mensaje de error, o `true` para marcar el error sin texto. */
+	/** Error message, or `true` to mark the error without a text. */
 	error?: string | boolean;
 	/**
-	 * Nodo al final de la fila de la etiqueta, a la derecha y fuera del `<label>`: un «Cambiado» con su botón
-	 * «Restablecer», por ejemplo. Un clic en él no enfoca el campo ni abre el desplegable.
+	 * Node at the end of the label row, on the right and outside the `<label>`: a "Changed" with its "Reset" button,
+	 * for example. A click on it does not focus the field or open the dropdown.
 	 */
 	labelAside?: ReactNode;
 }

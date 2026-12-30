@@ -16,13 +16,13 @@ export interface CamFrameProps {
 	 * @default 480
 	 */
 	width?: number | string;
-	/** Añade el punto verde y la palabra "En directo": nunca solo el color. */
+	/** Adds the green dot and the words "En directo": never the colour alone. */
 	live?: boolean;
 	/** The streamer's name, shown on the frame. */
 	name?: ReactNode;
-	/** Pronombres o cargo, junto al nombre. */
+	/** Pronouns or role, next to the name. */
 	role?: ReactNode;
-	/** Solo para maquetar: en directo no se pasa nada y OBS pone la cámara debajo. */
+	/** Only for mockups: when live, nothing is passed and OBS puts the camera underneath. */
 	children?: ReactNode;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {

@@ -1,15 +1,15 @@
 import { cx } from "../internal/cx.js";
 
 export interface SkeletonProps {
-	/** Por defecto, `100%`. */
+	/** By default, `100%`. */
 	width?: number | string;
-	/** Por defecto, 16px. */
+	/** By default, 16px. */
 	height?: number | string;
-	/** Radio; por defecto, `radius-md`. */
+	/** Radius; by default, `radius-md`. */
 	radius?: number | string;
-	/** Círculo, para avatares. */
+	/** Circle, for avatars. */
 	circle?: boolean;
-	/** N líneas de texto de 12px; la última al 60 %. */
+	/** N lines of text of 12px; the last one at 60%. */
 	lines?: number;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

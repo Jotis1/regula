@@ -45,24 +45,25 @@ export interface SidebarNavItem {
 	href?: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
-	/** Página actual: fondo `bg-secondary_hover` y `aria-current="page"`. */
+	/** Current page: `bg-secondary_hover` background and `aria-current="page"`. */
 	current?: boolean;
-	/** Contador o aviso a la derecha, en un `Badge` gris. */
+	/** Counter or notice on the right, in a grey `Badge`. */
 	badge?: ReactNode;
-	/** Atajo de teclado a la derecha (`⌘1`), solo se muestra. */
+	/** Keyboard shortcut on the right (`⌘1`), only shown. */
 	shortcut?: string;
-	/** Algo al final de la fila, como un `chevron-right` o `arrow-up-right`. */
+	/** Something at the end of the row, such as a `chevron-right` or `arrow-up-right`. */
 	trailing?: ReactNode;
 	/**
-	 * Submenú, de un nivel. En `simple` y los de secciones se despliega bajo el elemento (un botón con `aria-expanded`, o un `<details>` con `disclosure="native"`);
-	 * en `dual-tier` y `slim` el elemento elige qué se enseña en el segundo panel.
+	 * Submenu, one level deep. In `simple` and the ones with sections it unfolds under the item (a button with
+	 * `aria-expanded`, or a `<details>` with `disclosure="native"`); in `dual-tier` and `slim` the item chooses what
+	 * the second panel shows.
 	 */
 	children?: Omit<SidebarNavItem, "children" | "defaultOpen">[];
-	/** Con `children`: empieza abierto. Por defecto lo está si él o un hijo es la página actual. */
+	/** With `children`: starts open. By default it does if the item or one of its children is the current page. */
 	defaultOpen?: boolean;
 }
 
-/** Un grupo de elementos con título opcional, para `sections-dividers` y `sections-subheadings`. */
+/** A group of items with an optional title, for `sections-dividers` and `sections-subheadings`. */
 export interface SidebarNavSection {
 	/** Heading of the section. */
 	title?: ReactNode;
@@ -72,13 +73,13 @@ export interface SidebarNavSection {
 
 /** The texts that the component brings, to replace or translate them. */
 export interface SidebarNavLabels {
-	/** Nombre de la navegación. @default "Principal" */
+	/** Name of the navigation. @default "Principal" */
 	nav: string;
-	/** Placeholder y nombre del buscador, y texto de su botón con `onOpenSearch`. @default "Buscar" */
+	/** Placeholder and name of the search field, and text of its button with `onOpenSearch`. @default "Buscar" */
 	search: string;
-	/** Nombre del botón de salir. @default "Cerrar sesión" */
+	/** Name of the log out button. @default "Cerrar sesión" */
 	logout: string;
-	/** Nombre del botón que abre la navegación en pantallas estrechas (`responsive`). @default "Abrir menú" */
+	/** Name of the button that opens the navigation on narrow screens (`responsive`). @default "Abrir menú" */
 	menu: string;
 }
 
@@ -86,7 +87,7 @@ export interface SidebarNavLabels {
 export type SidebarNavVariant =
 	"simple" | "dual-tier" | "slim" | "sections-dividers" | "sections-subheadings";
 
-/** La tarjeta de cuenta: el `Dropdown` `account-card-md` (en `slim`, `account-avatar`) con sus cuentas y su menú. */
+/** The account card: the `account-card-md` `Dropdown` (in `slim`, `account-avatar`) with its accounts and its menu. */
 export type SidebarNavAccount = Omit<DropdownProps, "variant" | "trigger" | "triggerVariant">;
 
 export interface SidebarNavProps {
@@ -100,13 +101,13 @@ export interface SidebarNavProps {
 	 * @default "simple"
 	 */
 	variant?: SidebarNavVariant;
-	/** Marca arriba: texto (en Bricolage Grotesque bold) o un nodo, como un `AppIcon` con el nombre. */
+	/** Brand at the top: text (in bold Bricolage Grotesque) or a node, such as an `AppIcon` with the name. */
 	brand?: ReactNode;
-	/** Marca compacta de `slim`, donde no cabe el nombre. Sin ella, `brand` recortado a un cuadrado. */
+	/** Compact brand for `slim`, where the name does not fit. Without it, `brand` cropped to a square. */
 	mark?: ReactNode;
 	/**
-	 * Muestra el buscador bajo la marca (en `sections-subheadings`, un botón de lupa junto a ella que lo enseña, y en
-	 * `slim`, nada).
+	 * Shows the search field under the brand (in `sections-subheadings`, a magnifying glass button next to it that
+	 * reveals it, and in `slim`, nothing).
 	 */
 	search?: boolean;
 	/** Called with the text of the search field when it changes. The app decides which items it passes. */
@@ -116,42 +117,44 @@ export interface SidebarNavProps {
 	 * `CommandMenu`. It wins over `search`. In `slim` it is a magnifying glass. In the mobile menu, the menu closes first.
 	 */
 	onOpenSearch?: () => void;
-	/** The keys that open the search, shown in its button: «Ctrl K». Only text: the app registers the shortcut. */
+	/** The keys that open the search, shown in its button: "Ctrl K". Only text: the app registers the shortcut. */
 	searchShortcut?: string;
 	/** The items of the navigation, when it has a single list. */
 	items?: SidebarNavItem[];
-	/** Grupos con título para `sections-dividers` y `sections-subheadings`. Sustituye a `items`. */
+	/** Groups with a title for `sections-dividers` and `sections-subheadings`. It replaces `items`. */
 	sections?: SidebarNavSection[];
-	/** Ítems pegados abajo, como Ajustes. */
+	/** Items fixed at the bottom, such as Settings. */
 	footerItems?: Omit<SidebarNavItem, "badge">[];
-	/** Tarjeta destacada sobre la cuenta: un nodo, como los de `SidebarCards`. No sale en `slim`. */
+	/** Featured card above the account: a node, such as the ones of `SidebarCards`. It does not show in `slim`. */
 	featured?: ReactNode;
-	/** Tarjeta de cuenta con menú, al pie. Con `user` también, gana `account`. */
+	/** Account card with a menu, at the foot. With `user` too, `account` wins. */
 	account?: SidebarNavAccount;
-	/** Ficha del usuario al pie, con el botón de cerrar sesión si se pasa `onLogout`. */
+	/** Details of the user at the foot, with the log out button if `onLogout` is passed. */
 	user?: AvatarLabelProps;
-	/** Al pulsar el botón de cerrar sesión de la ficha del usuario (ampliación sobre la guía). */
+	/** Called when the log out button in the details of the user is pressed (an addition to the guide). */
 	onLogout?: () => void;
 	/**
-	 * Diseño adaptable: por debajo de `lg` se pinta una barra con la marca y un botón que abre el menú a pantalla
-	 * completa, el mismo que el de `HeaderNav`. En él, todos los tipos son una lista cuyos elementos se despliegan.
+	 * Responsive design: below `lg` it paints a bar with the brand and a button that opens the menu in full screen, the
+	 * same one as in `HeaderNav`. In it, all the types are a list whose items unfold.
 	 */
 	responsive?: boolean;
-	/** Con `responsive`: el menú empieza abierto y en su sitio, sin atrapar el foco (vistas previas y capturas). */
+	/**
+	 * With `responsive`: the menu starts open and in its place, without trapping the focus (previews and screenshots).
+	 */
 	defaultMenuOpen?: boolean;
 	/** With `responsive`: whether the menu is open, held by the app. A link inside closes it on its own; a button does not. */
 	menuOpen?: boolean;
 	/** Called when the menu opens or closes. */
 	onMenuOpenChange?: (open: boolean) => void;
 	/**
-	 * Cómo se despliegan los elementos con `children` en `simple`, `sections-dividers` y `sections-subheadings`:
-	 * `script` (un botón con `aria-expanded`, con el estado en React) o `native` (un `<details>` con su `<summary>`, que se
-	 * pinta en el servidor y se abre y se cierra sin JavaScript). En `dual-tier` y `slim` se ignora. El filtro del buscador
-	 * lo pone quien usa el componente.
+	 * How the items with `children` unfold in `simple`, `sections-dividers` and `sections-subheadings`: `script` (a
+	 * button with `aria-expanded`, with the state in React) or `native` (a `<details>` with its `<summary>`, which is
+	 * painted on the server and opens and closes without JavaScript). In `dual-tier` and `slim` it is ignored. The
+	 * filter of the search field is up to whoever uses the component.
 	 * @default "script"
 	 */
 	disclosure?: "script" | "native";
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<SidebarNavLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -646,7 +649,7 @@ export interface SidebarProgressCardProps extends CardBase {
 	title: ReactNode;
 	/** Supporting text under the title. */
 	description?: ReactNode;
-	/** De 0 a 100. */
+	/** From 0 to 100. */
 	value: number;
 	/**
 	 * How the progress is seen.

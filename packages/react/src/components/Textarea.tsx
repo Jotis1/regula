@@ -10,8 +10,8 @@ import {
 
 export interface TextareaProps extends FieldProps, TextareaHTMLAttributes<HTMLTextAreaElement> {
 	/**
-	 * Tamaño del Figma (`Textarea input field`, `1238:278`): `md` (texto de 16 px, caja de 128) o `sm` (texto de 14 px,
-	 * pista de 12 y caja de 110).
+	 * Size from the Figma file (`Textarea input field`, `1238:278`): `md` (16 px text) or `sm` (14 px text and 12 px
+	 * hint).
 	 * @default "md"
 	 */
 	size?: "sm" | "md";

@@ -52,16 +52,16 @@ export type ColorPickerType =
 	| "transparency-slider"
 	| "palette";
 
-/** Modelos de color de los campos (`_Color inputs`, `12304:616891`). */
+/** Colour models of the fields (`_Color inputs`, `12304:616891`). */
 export type ColorModel = "hex" | "rgb" | "css" | "hsl" | "hsb";
 
-/** A color of the gradient and where it goes. */
+/** A colour of the gradient and where it goes. */
 export interface GradientStop {
-	/** Posición en la barra, de 0 a 100. */
+	/** Position in the bar, from 0 to 100. */
 	offset: number;
-	/** Hex con `#`. */
+	/** Hex with `#`. */
 	color: string;
-	/** De 0 a 1. @default 1 */
+	/** From 0 to 1. @default 1 */
 	alpha?: number;
 }
 
@@ -87,7 +87,7 @@ export type ColorGradientKind = "linear" | "radial";
 
 /** The texts that the component brings, to replace or translate them. */
 export interface ColorPickerLabels {
-	/** Name of the solid color tab. */
+	/** Name of the solid colour tab. */
 	solid: string;
 	/** Name of the gradient tab. */
 	gradient: string;
@@ -95,15 +95,15 @@ export interface ColorPickerLabels {
 	image: string;
 	/** Accessible name of the tab list. */
 	tabs: string;
-	/** Title and accessible name of the saved colors. @default "Guardados" */
+	/** Title and accessible name of the saved colours. @default "Guardados" */
 	saved: string;
-	/** Text and accessible name of the buttons that add a color or a gradient stop. */
+	/** Text and accessible name of the buttons that add a colour or a gradient stop. */
 	add: string;
 	/** Name of the opacity field. */
 	opacity: string;
 	/** Accessible name of the eyedropper button. */
 	eyedropper: string;
-	/** Accessible name of the color model selector. */
+	/** Accessible name of the colour model selector. */
 	model: string;
 	/** Accessible name of the hue bar, and name of the hue channel. @default "Tono" */
 	hue: string;
@@ -121,7 +121,7 @@ export interface ColorPickerLabels {
 	lightness: string;
 	/** Name of the brightness channel. */
 	brightness: string;
-	/** Name of the CSS color field. */
+	/** Name of the CSS colour field. */
 	css: string;
 	/** Heading of the gradient stops. */
 	stops: string;
@@ -137,7 +137,7 @@ export interface ColorPickerLabels {
 	stop: (n: number) => string;
 	/** Name of the position field of stop number `n`. */
 	stopPosition: (n: number) => string;
-	/** Name of the color field of stop number `n`. */
+	/** Name of the colour field of stop number `n`. */
 	stopColor: (n: number) => string;
 	/** Name of the opacity field of stop number `n`. */
 	stopOpacity: (n: number) => string;
@@ -159,17 +159,17 @@ export interface ColorPickerLabels {
 	imagesOnly: string;
 	/** Name of each image adjustment. */
 	adjustments: Record<keyof ColorImageAdjustments, string>;
-	/** Title of the brand colors panel. */
+	/** Title of the brand colours panel. */
 	brand: string;
-	/** Title of the gray colors panel. */
+	/** Title of the grey colours panel. */
 	gray: string;
 	/** Text next to the custom hex field. */
 	custom: string;
 	/** Text of the link to the documentation. */
 	docs: string;
-	/** Text of the button that resets the color. */
+	/** Text of the button that resets the colour. */
 	reset: string;
-	/** Accessible name of the color grid. */
+	/** Accessible name of the colour grid. */
 	palette: string;
 	/** Accessible name of the close button. */
 	close: string;
@@ -203,46 +203,46 @@ export interface ColorPickerProps {
 	 * @default ["solid", "gradient", "image"], or only `solid` without `type`
 	 */
 	tabs?: ColorPickerTab[];
-	/** The color in hex, controlled. */
+	/** The colour in hex, controlled. */
 	value?: string;
 	/** The opacity from 0 to 1, controlled (with `type`). */
 	alpha?: number;
-	/** Color inicial en hex, de tres o seis cifras. Por defecto, el índigo de la marca. */
+	/** Initial colour in hex, with three or six digits. By default, the brand indigo. */
 	defaultValue?: string;
-	/** Opacidad inicial, de 0 a 1 (con `type`). @default 1 */
+	/** Initial opacity, from 0 to 1 (with `type`). @default 1 */
 	defaultAlpha?: number;
-	/** Recibe el hex en minúsculas con `#` en cada cambio y, con `type`, la opacidad de 0 a 1. */
+	/** Receives the hex in lowercase with `#` on each change and, with `type`, the opacity from 0 to 1. */
 	onChange?: (hex: string, alpha?: number) => void;
-	/** Modelo de los campos (controlado). */
+	/** Model of the fields (controlled). */
 	model?: ColorModel;
 	/**
-	 * Model at the start: how the color is written (uncontrolled).
+	 * Model at the start: how the colour is written (uncontrolled).
 	 * @default "hex"
 	 */
 	defaultModel?: ColorModel;
 	/** Called with the new model when the user switches between hex, RGB, CSS, HSL and HSB. */
 	onModelChange?: (model: ColorModel) => void;
-	/** Colores guardados, en hex. En `brand` y `gray`, por defecto los de la paleta de Tailwind. */
+	/** Saved colours, in hex. In `brand` and `gray`, by default the ones of the Tailwind palette. */
 	swatches?: string[];
-	/** Con ella sale «Añadir», que guarda el color actual. */
+	/** With it, "Añadir" appears, which saves the current colour. */
 	onAddSwatch?: (hex: string) => void;
-	/** Paradas iniciales de `gradient`. Por defecto, del color inicial a uno más oscuro. */
+	/** Initial stops of `gradient`. By default, from the initial colour to a darker one. */
 	defaultGradient?: GradientStop[];
-	/** Forma inicial del degradado. @default "linear" */
+	/** Initial shape of the gradient. @default "linear" */
 	defaultGradientKind?: ColorGradientKind;
-	/** Avisa con la lista de paradas, ordenada por posición, y la forma en cada cambio del degradado. */
+	/** Called with the list of stops, sorted by position, and the shape on each change of the gradient. */
 	onGradientChange?: (stops: GradientStop[], kind: ColorGradientKind) => void;
-	/** Avisa al subir una imagen en `image` (o `null` al quitarla). */
+	/** Called when an image is uploaded in `image` (or with `null` when it is removed). */
 	onImageChange?: (file: File | null) => void;
-	/** Avisa de los ajustes de la imagen (de -100 a 100) y de cómo rellena su sitio. */
+	/** Called with the adjustments of the image (from -100 to 100) and how it fills its place. */
 	onImageAdjust?: (adjustments: ColorImageAdjustments, fill: ColorImageFill) => void;
-	/** Con ella, la X de cerrar del panel de pestañas. */
+	/** With it, the X that closes the panel with tabs. */
 	onClose?: () => void;
-	/** Fuente de la paleta en `brand` y `gray`, a la derecha del título («Tailwind CSS v4.2»). */
+	/** Source of the palette in `brand` and `gray`, on the right of the title ("Tailwind CSS v4.2"). */
 	source?: string;
-	/** Enlace «Documentación» del pie de `brand` y `gray`. */
+	/** "Documentación" link at the foot of `brand` and `gray`. */
 	docsHref?: string;
-	/** Con ella, «Restablecer» en el pie de `brand` y `gray`, que vuelve al color inicial y la llama. */
+	/** With it, "Restablecer" at the foot of `brand` and `gray`, which goes back to the initial colour and calls it. */
 	onReset?: () => void;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: Partial<ColorPickerLabels>;

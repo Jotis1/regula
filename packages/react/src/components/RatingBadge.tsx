@@ -3,17 +3,17 @@ import { cx } from "../internal/cx.js";
 import { Rating } from "./Rating.js";
 
 export interface RatingBadgeProps {
-	/** Texto principal, en `text-sm` seminegrita: «Mejor herramienta de diseño». */
+	/** Main text, in semibold `text-sm`: "Best design tool". */
 	title: ReactNode;
-	/** Texto de apoyo, en `text-xs`: «2.000+ reseñas». */
+	/** Supporting text, in `text-xs`: "2,000+ reviews". */
 	supporting?: ReactNode;
 	/**
-	 * Valoración de las estrellas, de 0 a 5.
+	 * Rating of the stars, from 0 to 5.
 	 * @default 5
 	 */
 	rating?: number;
 	/**
-	 * Con las estrellas encima del texto.
+	 * With the stars above the text.
 	 * @default true
 	 */
 	stars?: boolean;

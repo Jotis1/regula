@@ -6,7 +6,7 @@ import { useMessages } from "./RegulaMessages.js";
 
 export interface BarChartProps extends XYChartBaseProps {
 	/**
-	 * Barras apiladas; `false` para agrupadas.
+	 * Stacked bars; `false` for grouped ones.
 	 * @default true
 	 */
 	stacked?: boolean;
@@ -16,11 +16,11 @@ export interface BarChartProps extends XYChartBaseProps {
 	 * @default "vertical"
 	 */
 	orientation?: "vertical" | "horizontal";
-	/** Posiciones de las barras seleccionadas, si las lleva el padre. */
+	/** Positions of the selected bars, if the parent holds them. */
 	selected?: number[];
-	/** Posiciones seleccionadas al empezar. */
+	/** Positions selected at the start. */
 	defaultSelected?: number[];
-	/** Al cambiar la selección, con las posiciones seleccionadas en orden. */
+	/** Called when the selection changes, with the selected positions in order. */
 	onSelect?: (selected: number[]) => void;
 }
 

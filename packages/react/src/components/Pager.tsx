@@ -7,7 +7,7 @@ import { es } from "../messages/es.js";
 export interface PagerLink {
 	/** Where the link goes. */
 	href: string;
-	/** El nombre de la página a la que lleva. */
+	/** The name of the page it goes to. */
 	label: string;
 }
 
@@ -20,14 +20,14 @@ export interface PagerLabels {
 }
 
 export interface PagerProps {
-	/** La página anterior. */
+	/** The previous page. */
 	previous?: PagerLink;
-	/** La página siguiente. */
+	/** The next page. */
 	next?: PagerLink;
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<PagerLabels>;
 	/**
-	 * Nombre de la navegación para lectores de pantalla.
+	 * Name of the navigation for screen readers.
 	 * @default "Anterior y siguiente"
 	 */
 	"aria-label"?: string;

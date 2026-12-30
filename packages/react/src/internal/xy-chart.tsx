@@ -31,36 +31,40 @@ import { useWidth } from "./use-width.js";
 
 /** Las props que comparten `BarChart` y `LineChart`. */
 export interface XYChartBaseProps {
-	/** Etiquetas del eje horizontal, una por barra o por punto. */
+	/** Labels of the horizontal axis, one for each bar or point. */
 	categories: string[];
-	/** Hasta cinco series; el resto, agrupado en «Otros». Sin `color`, la paleta de series en orden. */
+	/**
+	 * Up to five series: group the rest yourself, in one called "Others". Without `color`, the palette of series in
+	 * order.
+	 */
 	series: ChartSeries[];
 	/**
-	 * Cómo se escriben los valores: opciones de `Intl.NumberFormat`, como `{ style: "currency", currency: "EUR" }`, o una
-	 * función. Desde una página de servidor o en una isla de Astro, el objeto: una función no llega al navegador.
+	 * How the values are written: `Intl.NumberFormat` options, such as `{ style: "currency", currency: "EUR" }`, or a
+	 * function. From a server page or in an Astro island, the object: a function does not reach the browser.
 	 */
 	format?: ChartFormat;
 	/**
-	 * Leyenda: `true` o `"top"` encima, `"right"` en columna a la derecha, `false` ninguna. Por defecto, encima con dos
-	 * series o más. On the right it goes below when the drawing would have less than 320 px.
+	 * Legend: `true` or `"top"` above, `"right"` in a column on the right, `false` none. By default, above with two
+	 * series or more. On the right it goes below when the drawing would have less than 320 px.
 	 */
 	legend?: ChartLegendPosition;
-	/** Títulos de los ejes: `y` va girado a la izquierda y `x` bajo las etiquetas. */
+	/** Titles of the axes: `y` goes rotated on the left and `x` under the labels. */
 	axisLabels?: AxisTitles;
-	/** Ancho del dibujo en px hasta que se mide el contenedor. Después siempre lo ocupa entero. @default 640 */
+	/** Width of the drawing in px until the container is measured. After that it always fills it. @default 640 */
 	width?: number;
 	/** Height of the drawing in px. By default 240, or 44 for each bar in horizontal ones. */
 	height?: number;
-	/** Marcador fijo: línea vertical en una posición, con su punto y la burbuja del valor. */
+	/** Fixed marker: a vertical line at a position, with its dot and the bubble with the value. */
 	marker?: ChartMarkerAt;
-	/** What is shown without data, instead of «Sin datos». */
+	/** What is shown without data, instead of "Sin datos". */
 	empty?: ReactNode;
 	/**
-	 * Con `false` es solo un dibujo: no se recorre, no se selecciona y nada recibe el foco. Para maquetas y papel.
+	 * With `false` it is only a drawing: it cannot be explored or selected, and nothing takes the focus. For mockups
+	 * and paper.
 	 * @default true
 	 */
 	interactive?: boolean;
-	/** Qué cuenta la gráfica, para lectores de pantalla. */
+	/** What the chart tells, for screen readers. */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

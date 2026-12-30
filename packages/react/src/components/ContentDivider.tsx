@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 
 export interface ContentDividerProps {
-	/** Texto en el centro, como "o continúa con" o una fecha. */
+	/** Text in the centre, such as "or continue with" or a date. */
 	label?: ReactNode;
-	/** El texto como título (`text-md` semibold en `text-primary`) en lugar de `text-sm` en `text-tertiary`. */
+	/** The text as a title (`text-md` semibold in `text-primary`) instead of `text-sm` in `text-tertiary`. */
 	heading?: boolean;
 	/**
 	 * What separates.
@@ -15,8 +15,8 @@ export interface ContentDividerProps {
 	 */
 	variant?: "single" | "dual" | "fill";
 	/**
-	 * Lo del centro como en el Figma: un `Button` («Cargar más»), un `Button` solo icono o un `ButtonGroup` (anterior,
-	 * añadir y siguiente, o «Ver todo / Activos / Inactivos»). Sustituye a `label`.
+	 * What goes in the centre, as in the Figma: a `Button` ("Load more"), an icon-only `Button` or a `ButtonGroup`
+	 * (previous, add and next, or "View all / Active / Inactive"). Replaces `label`.
 	 */
 	children?: ReactNode;
 	/** Extra classes, merged with the component's own. */

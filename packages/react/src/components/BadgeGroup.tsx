@@ -9,12 +9,12 @@ export type BadgeGroupVariant = "pill" | "modern";
 export type BadgeGroupSize = "md" | "lg";
 
 interface Base {
-	/** Texto del badge de dentro: una o dos palabras («Nuevo», «Versión 4.0»). */
+	/** Text of the badge inside: one or two words ("New", "Version 4.0"). */
 	badge: ReactNode;
-	/** El mensaje, en una línea. */
+	/** The message, on one line. */
 	children: ReactNode;
 	/**
-	 * Color de la escala utility. En `modern` solo colorea el punto.
+	 * Colour of the utility scale. In `modern` it only colours the dot.
 	 * @default "brand"
 	 */
 	color?: BadgeGroupColor;
@@ -26,12 +26,12 @@ interface Base {
 	 */
 	variant?: BadgeGroupVariant;
 	/**
-	 * Lado del badge: delante o detrás del mensaje.
+	 * Side of the badge: before or after the message.
 	 * @default "leading"
 	 */
 	badgePosition?: "leading" | "trailing";
 	/**
-	 * `md` texto de 12 - `lg` texto de 14.
+	 * `md` text of 12 - `lg` text of 14.
 	 * @default "md"
 	 */
 	size?: BadgeGroupSize;

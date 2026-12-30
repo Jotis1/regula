@@ -5,27 +5,27 @@ import { es } from "../messages/es.js";
 import { Badge } from "./Badge.js";
 import { TransparencyGrid, type TransparencyGridSize } from "./TransparencyGrid.js";
 
-/** What the example says: do it, avoid it, or one of the pair «instead of» and «better». */
+/** What the example says: do it, avoid it, or one of the pair "instead of" and "better". */
 export type ExampleCardVerdict = "do" | "dont" | "instead" | "better";
 
 export interface ExampleCardProps {
-	/** El veredicto, como palabra e icono: «Esto sí», «Esto no», «En lugar de» o «Mejor». */
+	/** The verdict, as a word and an icon: "Esto sí", "Esto no", "En lugar de" or "Mejor". */
 	verdict: ExampleCardVerdict;
-	/** El texto que explica el ejemplo, junto al veredicto. */
+	/** The text that explains the example, next to the verdict. */
 	caption: ReactNode;
-	/** El espécimen: lo que se enseña sobre el damero. Es interactivo salvo que le pongas `inert`. */
+	/** The specimen: what is shown over the checkerboard. It is interactive unless you put `inert` on it. */
 	children?: ReactNode;
 	/**
-	 * Alto mínimo del espécimen, en px.
+	 * Minimum height of the specimen, in px.
 	 * @default 168
 	 */
 	minHeight?: number;
 	/**
-	 * Tamaño del damero (`sm` o `md`), o `false` para un fondo liso.
+	 * Size of the checkerboard (`sm` or `md`), or `false` for a plain background.
 	 * @default "sm"
 	 */
 	grid?: TransparencyGridSize | false;
-	/** La palabra de cada veredicto, para sustituirla. */
+	/** The word of each verdict, to replace it. */
 	labels?: Partial<Record<ExampleCardVerdict, string>>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

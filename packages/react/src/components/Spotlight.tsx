@@ -6,16 +6,16 @@ import { cx } from "../internal/cx.js";
 export type SpotlightPlacement = "top" | "bottom" | "left" | "right";
 
 export interface SpotlightProps {
-	/** Rodea el contenido con el marco y enseña la nota. Sin él, solo se pinta el contenido. */
+	/** Surrounds the content with the frame and shows the note. Without it, only the content is painted. */
 	active?: boolean;
-	/** Lo que quieres decir de esta zona: «Ahora en gris». Va en una burbuja junto al marco. */
+	/** What you want to say about this area: "Now in grey". It goes in a bubble next to the frame. */
 	note?: ReactNode;
 	/**
-	 * Lado del contenido en el que sale la nota.
+	 * Side of the content where the note comes out.
 	 * @default "bottom"
 	 */
 	notePlacement?: SpotlightPlacement;
-	/** La zona que se señala. */
+	/** The area being pointed out. */
 	children: ReactNode;
 }
 

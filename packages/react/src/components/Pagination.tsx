@@ -22,23 +22,26 @@ export interface PaginationLabels {
 	previous: string;
 	/** The button to the page after. @default "Siguiente" */
 	next: string;
-	/** Nombre de la navegación. @default "Paginación" */
+	/** Name of the navigation. @default "Paginación" */
 	nav: string;
-	/** Nombre de cada número. @default (n) => `Página ${n}` */
+	/** Name of each number. @default (n) => `Página ${n}` */
 	page: (n: number) => string;
-	/** Texto de página actual de las variantes `card-*` y en estrecho. @default (n, total) => `Página ${n} de ${total}` */
+	/**
+	 * Text of the current page in the `card-*` variants and in narrow places.
+	 * @default (n, total) => `Página ${n} de ${total}`
+	 */
 	pageOf: (n: number, total: number) => string;
-	/** Texto de cada tamaño de página. @default (n) => `${n} por página` */
+	/** Text of each page size. @default (n) => `${n} por página` */
 	perPage: (n: number) => string;
-	/** Nombre de la lista de tamaños de página. @default "Filas por página" */
+	/** Name of the list of page sizes. @default "Filas por página" */
 	rowsPerPage: string;
-	/** Delante del cuadro de página de `card-advanced`. @default "Página" */
+	/** Before the page box of `card-advanced`. @default "Página" */
 	pageWord: string;
-	/** Delante del cuadro de página de `card-advanced` con `align="center"`. @default "Mostrando página" */
+	/** Before the page box of `card-advanced` with `align="center"`. @default "Mostrando página" */
 	showingPage: string;
-	/** Tras el cuadro de página. @default (total) => `de ${total}` */
+	/** After the page box. @default (total) => `de ${total}` */
 	ofTotal: (total: number) => string;
-	/** Nombre del cuadro de página. @default "Ir a la página" */
+	/** Name of the page box. @default "Ir a la página" */
 	goToPage: string;
 	/** The button to the first page. @default "Primera página" */
 	first: string;
@@ -52,47 +55,50 @@ export type PaginationVariant =
 export type PaginationShape = "square" | "circle";
 
 export interface PaginationProps {
-	/** Número de páginas. */
+	/** Number of pages. */
 	total: number;
-	/** Página actual, desde 1 (controlado). */
+	/** Current page, from 1 (controlled). */
 	page?: number;
 	/**
-	 * Página al principio (no controlado).
+	 * Page at the start (uncontrolled).
 	 * @default 1
 	 */
 	defaultPage?: number;
 	/** Called with the page the user chose (from 1). */
 	onChange?: (n: number) => void;
 	/**
-	 * Which controls it has. In a narrow place, the buttons are only icons and the numbers become "Page N of T".
+	 * Which controls it has. In a narrow place, the buttons are only icons and the numbers become "Página N de T".
 	 * - `page-default`: the numbers between previous and next, which are plain text. For the foot of a page.
 	 * - `page-minimal`: the same, with previous and next as buttons with a border.
 	 * - `card-default`: the same as `page-minimal`, with the padding of a card. For the foot of a table.
-	 * - `card-minimal`: "Page N of T" and the two buttons, with no numbers. `align`: `left`, `center` or `right`.
+	 * - `card-minimal`: "Página N de T" and the two buttons, with no numbers. `align`: `left`, `center` or `right`.
 	 * - `card-advanced`: adds a field for the page, the rows per page, and first and last. `align`: `left` or `center`.
 	 * - `card-button-group`: previous, the numbers and next joined in one bar. `align`: `left` or `right`.
 	 * @default "page-minimal"
 	 */
 	variant?: PaginationVariant;
 	/**
-	 * Forma de los números.
+	 * Shape of the numbers.
 	 * @default "square"
 	 */
 	shape?: PaginationShape;
 	/**
-	 * Alineación de `card-minimal` (`right` por defecto), `card-advanced` (`left` por defecto) y `card-button-group`
-	 * (`right` por defecto).
+	 * Alignment of `card-minimal` (`right` by default), `card-advanced` (`left` by default) and `card-button-group`
+	 * (`right` by default).
 	 */
 	align?: "left" | "center" | "right";
-	/** Tamaños de página de la lista. En `card-advanced` parte de 10, 25, 50 y 100; en `card-minimal`, sin ellos no hay lista. */
+	/**
+	 * Page sizes of the list. In `card-advanced` it starts from 10, 25, 50 and 100; in `card-minimal`, without them
+	 * there is no list.
+	 */
 	pageSizes?: number[];
-	/** Tamaño de página elegido (controlado). */
+	/** Selected page size (controlled). */
 	pageSize?: number;
-	/** Tamaño de página al principio (no controlado). Por defecto, el primero de `pageSizes`. */
+	/** Page size at the start (uncontrolled). By default, the first of `pageSizes`. */
 	defaultPageSize?: number;
 	/** Called with the new number of rows per page. */
 	onPageSizeChange?: (n: number) => void;
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<PaginationLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

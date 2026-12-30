@@ -37,19 +37,19 @@ export interface CreditCardProps {
 	 * @default "brand-dark"
 	 */
 	variant?: CreditCardVariant;
-	/** Texto arriba a la izquierda, en Bricolage Grotesque. @default "jotis.me" */
+	/** Text at the top left, in Bricolage Grotesque. @default "jotis.me" */
 	company?: ReactNode;
-	/** Titular, en mayúsculas. @default "ADMINISTRADOR" */
+	/** Cardholder, in capitals. @default "ADMINISTRADOR" */
 	holder?: string;
-	/** Caducidad, como "06/29". */
+	/** Expiry date, such as "06/29". */
 	expiry?: string;
-	/** Los cuatro últimos dígitos: nunca se muestra el número entero. @default "1234" */
+	/** The last four digits: the whole number is never shown. @default "1234" */
 	last4?: string;
-	/** Red de pago como texto, abajo a la derecha. Sin logotipos. */
+	/** Payment network as text, at the bottom right. No logos. */
 	network?: ReactNode;
 	/**
-	 * Nombre para lectores de pantalla (ampliación sobre la guía). Por defecto resume los datos:
-	 * "Tarjeta Regula terminada en 4821, titular Arthur Dent, caduca 06/29".
+	 * Name for screen readers (an addition to the guide). By default it sums up the data: "Tarjeta Regula terminada en
+	 * 4821, titular Arthur Dent, caduca 06/29".
 	 */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */

@@ -5,9 +5,9 @@ import { cx } from "../internal/cx.js";
 export type { ChartMarkerAt, ChartMarkerVariant } from "../internal/chart-marker.js";
 
 export interface ChartMarkerProps {
-	/** Valor de la burbuja: «1.218». */
+	/** Value of the bubble: "1,218". */
 	value: ReactNode;
-	/** Segunda línea de la burbuja (la fecha); `minimal` no la lleva. */
+	/** Second line of the bubble (the date); `minimal` does not have it. */
 	label?: ReactNode;
 	/**
 	 * How the line, the dot and the bubble look.
@@ -17,12 +17,12 @@ export interface ChartMarkerProps {
 	 * @default "line"
 	 */
 	variant?: ChartMarkerVariant;
-	/** Alto de la línea en px. @default 200 */
+	/** Height of the line in px. @default 200 */
 	height?: number;
-	/** Color de la línea y del punto. @default "var(--utility-brand-600)" */
+	/** Colour of the line and the dot. @default "var(--utility-brand-600)" */
 	color?: string;
 	/**
-	 * Con la burbuja encima.
+	 * With the bubble on top.
 	 * @default true
 	 */
 	tooltip?: boolean;

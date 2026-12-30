@@ -8,18 +8,18 @@ export type PaginationDotsSize = "md" | "lg";
 
 /** The texts that the component brings, to replace or translate them. */
 export interface PaginationDotsLabels {
-	/** Texto solo para lectores del indicador sin botones: «2 de 5». */
+	/** Text only for screen readers of the indicator without buttons: "2 de 5". */
 	pageOf: (n: number, total: number) => string;
-	/** Nombre de cada botón: «Ir a la página 2 de 5». */
+	/** Name of each button: "Ir a la página 2 de 5". */
 	goTo: (n: number, total: number) => string;
 }
 
 export interface PaginationDotsProps {
-	/** Cuántas páginas hay. */
+	/** How many pages there are. */
 	total: number;
-	/** La página actual, desde 1. */
+	/** The current page, from 1. */
 	current: number;
-	/** Con él, cada punto es un botón que lleva a esa página. Sin él, es solo un indicador. */
+	/** With it, each dot is a button that goes to that page. Without it, it is only an indicator. */
 	onChange?: (page: number) => void;
 	/**
 	 * The shape of each mark.
@@ -29,7 +29,7 @@ export interface PaginationDotsProps {
 	 */
 	variant?: PaginationDotsVariant;
 	/**
-	 * `md` (punto de 8px) o `lg` (10px).
+	 * `md` (8px dot) or `lg` (10px).
 	 * @default "md"
 	 */
 	size?: PaginationDotsSize;
@@ -43,11 +43,11 @@ export interface PaginationDotsProps {
 	onFilled?: () => void;
 	/** Holds the filling where it is. */
 	paused?: boolean;
-	/** Sobre una píldora blanca, para ponerlo encima de una imagen. */
+	/** On a pill of the background colour (`bg-primary`), to put it over an image. */
 	framed?: boolean;
 	/** Texts for assistive technology, to translate. */
 	labels?: Partial<PaginationDotsLabels>;
-	/** Nombre del grupo de botones («Diapositivas»). */
+	/** Name of the group of buttons ("Slides"). */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

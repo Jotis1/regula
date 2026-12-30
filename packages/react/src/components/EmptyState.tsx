@@ -21,35 +21,35 @@ export type EmptyStateSize = "sm" | "md" | "lg";
 
 export interface EmptyStateProps {
 	/**
-	 * Icono destacado (`FeaturedIcon` modern gris de 48px) con `media="icon"`, y el del centro de las cabeceras de
-	 * usuarios e integraciones.
+	 * Featured icon (`FeaturedIcon` modern, gray, 48px) with `media="icon"`, and the one in the centre of the headers
+	 * of users and integrations.
 	 * @default "search-lg"
 	 */
 	icon?: IconProp;
-	/** Qué pasa: "Sin resultados", "Aún no hay gastos". */
+	/** What is going on: "No results", "No expenses yet". */
 	title: ReactNode;
-	/** Por qué está vacío y qué hacer. Nada de "¡Ups!". */
+	/** Why it is empty and what to do. No "Oops!". */
 	description?: ReactNode;
-	/** La siguiente acción: normalmente un `Button` secundario y uno primario. */
+	/** The next action: usually a secondary `Button` and a primary one. */
 	actions?: ReactNode;
 	/**
-	 * Cabecera: `icon` (por defecto) - `illustration` - `file` (icono de archivo sobre rejilla) - `folder` -
-	 * `folder-glass` (carpeta translúcida) - `users-radius` (avatares en círculos) - `users-row` - `integrations`.
+	 * Header: `icon` (by default) - `illustration` - `file` (file icon over a grid) - `folder` - `folder-glass`
+	 * (translucent folder) - `users-radius` (avatars in circles) - `users-row` - `integrations`.
 	 * @default "icon"
 	 */
 	media?: EmptyStateMedia;
 	/**
-	 * Dibujo de `media="illustration"`.
+	 * Drawing of `media="illustration"`.
 	 * @default "cloud"
 	 */
 	illustration?: EmptyStateIllustration;
 	/**
-	 * Avatares (`users-radius`, `users-row`) o logos (`integrations`) de la cabecera. Pueden ser fotos, iniciales o
-	 * logos de `@jotis-me/assets/logos`; se recortan y se desvanecen hacia los bordes.
+	 * Avatars (`users-radius`, `users-row`) or logos (`integrations`) of the header. They can be photos, initials or
+	 * logos from `@jotis-me/assets/logos`; they are clipped and fade out towards the edges.
 	 */
 	items?: ReactNode[];
 	/**
-	 * `sm` título de 16 - `md` de 18 - `lg` de 20, y la cabecera a su escala.
+	 * `sm` title of 16 - `md` of 18 - `lg` of 20, and the header to its scale.
 	 * @default "sm"
 	 */
 	size?: EmptyStateSize;

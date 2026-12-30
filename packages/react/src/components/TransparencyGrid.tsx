@@ -6,7 +6,7 @@ export type TransparencyGridSize = "sm" | "md";
 
 export interface TransparencyGridProps extends HTMLAttributes<HTMLDivElement> {
 	/**
-	 * Tamaño de cada cuadro: `sm` de 8px y `md` de 16px.
+	 * Size of each square: `sm` 8px and `md` 16px.
 	 * @default "sm"
 	 */
 	size?: TransparencyGridSize;

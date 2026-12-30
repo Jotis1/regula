@@ -2,21 +2,22 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 
 export interface ScaledPreviewProps {
-	/** El ancho real del contenido, en px: se pinta a este ancho y después se encoge. */
+	/** The real width of the content, in px: it is painted at this width and then scaled down. */
 	width: number;
 	/**
-	 * La caja que ocupa la vista previa, `[ancho, alto]` en px. Lo que se salga de ella queda recortado. Sin ella, llena
-	 * su contenedor y se encoge con él: es lo que va dentro de una maqueta.
+	 * The box that the preview takes up, `[width, height]` in px. What goes over it is cut off. Without it, it fills
+	 * its container and shrinks with it: it is what goes inside a mockup.
 	 */
 	box?: [number, number];
 	/**
-	 * El alto real del contenido, en px. Con él, la escala automática también cuida que no sobre alto; sin él, solo
-	 * mira el ancho. Sin `box`, da el alto si el contenedor no tiene uno.
+	 * The real height of the content, in px. With it, the automatic scale also makes sure that the height is not
+	 * exceeded; without it, it only looks at the width. Without `box`, it gives the height if the container does not
+	 * have one.
 	 */
 	contentHeight?: number;
 	/**
-	 * La escala. Sin ella, la mayor con la que el contenido cabe en la caja (`box[0] / width`, o menos si hay
-	 * `contentHeight`). Sin `box`, la del ancho del contenedor.
+	 * The scale. Without it, the largest one at which the content fits in the box (`box[0] / width`, or less if there
+	 * is a `contentHeight`). Without `box`, the one of the width of the container.
 	 */
 	scale?: number;
 	/** Extra classes, merged with the component's own. */

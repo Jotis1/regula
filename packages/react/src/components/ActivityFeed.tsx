@@ -6,7 +6,7 @@ import { Avatar, type AvatarProps } from "./Avatar.js";
 import { FileAttachment } from "./FileAttachment.js";
 import { Tag } from "./Tag.js";
 
-/** Lo que va bajo el texto de un elemento: etiquetas, un archivo o un texto citado. */
+/** What goes under the text of an item: tags, a file or a quoted text. */
 export type ActivitySupporting =
 	| {
 			/**
@@ -16,21 +16,24 @@ export type ActivitySupporting =
 			 * - `text`: a text in a box, such as a reply or a quote.
 			 */
 			type: "tags";
-			/** Una etiqueta por texto. */
+			/** One tag per text. */
 			tags: string[];
 	  }
 	| {
 			type: "file";
 			/** The name of the file. */
 			name: ReactNode;
-			/** «720 KB». */
+			/** "720 KB". */
 			size?: ReactNode;
-			/** Icono del archivo, como `<FileIcon type="pdf" />` de `@untitledui/file-icons`. Por defecto, un icono genérico. */
+			/**
+			 * Icon of the file, such as `<FileIcon type="pdf" />` from `@untitledui/file-icons`. By default, a generic
+			 * icon.
+			 */
 			icon?: ReactNode;
 	  }
 	| {
 			type: "text";
-			/** Texto en un recuadro, como una respuesta o una cita. */
+			/** Text in a box, such as a reply or a quote. */
 			text: ReactNode;
 	  };
 
@@ -38,23 +41,24 @@ export type ActivitySupporting =
 export interface ActivityItem {
 	/** Who did it. Shown in bold before the action. */
 	author: ReactNode;
-	/** Por defecto, las iniciales del autor. */
+	/** By default, the author's initials. */
 	avatar?: AvatarProps;
 	/** When it happened, as text (`2 hours ago`). */
 	time?: ReactNode;
-	/** Nombre de usuario bajo el autor (`@lana`), en el tipo `messages`. */
+	/** Username under the author (`@lana`), in the `messages` type. */
 	handle?: ReactNode;
 	/**
-	 * Qué pasó. Admite `<strong>` para destacar el objeto. En el tipo `messages` es el mensaje y va en una burbuja.
+	 * What happened. It takes `<strong>` to highlight the object. In the `messages` type it is the message and goes in
+	 * a bubble.
 	 */
 	text: ReactNode;
-	/** Adjunto, etiquetas… bajo el texto. */
+	/** Attachment, tags… under the text. */
 	content?: ReactNode;
-	/** Elemento de apoyo bajo el texto: etiquetas, archivo o texto citado. */
+	/** Supporting element under the text or, in the `messages` type, in its place: tags, a file or a quoted text. */
 	supporting?: ActivitySupporting;
-	/** Punto `fg-success-secondary` a la derecha. */
+	/** `fg-success-secondary` dot on the right. */
 	unread?: boolean;
-	/** Punto de estado en línea en el avatar. */
+	/** Online status dot on the avatar. */
 	online?: boolean;
 }
 
@@ -64,8 +68,8 @@ export interface ActivityFeedProps {
 	/** The events, newest first. */
 	items: ActivityItem[];
 	/**
-	 * Cómo se separan los elementos: `line` con una línea entre ellos, `connector` con una línea
-	 * vertical entre avatares (historial de un elemento) y `none` sin nada.
+	 * How the items are separated: `line` with a line between them, `connector` with a vertical line between avatars
+	 * (history of an item) and `none` with nothing.
 	 * @default "line"
 	 */
 	divider?: ActivityDivider;
@@ -77,11 +81,11 @@ export interface ActivityFeedProps {
 	 */
 	type?: "notifications" | "messages";
 	/**
-	 * Avatar de 40px (`md`) o 32px (`sm`).
+	 * Avatar of 40px (`md`) or 32px (`sm`).
 	 * @default "md"
 	 */
 	size?: "sm" | "md";
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: { unread?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -5,15 +5,15 @@ import { type IconProp, iconSlot } from "../internal/icon.js";
 import { isText, removeAndFocus, TOUCH } from "../internal/removable.js";
 import { es } from "../messages/es.js";
 
-/** The colors that mean something. */
+/** The colours that mean something. */
 export type StatusColor = "gray" | "brand" | "error" | "warning" | "success";
-/** The color of a badge: the ones with a meaning, and the ones that only tell things apart. */
+/** The colour of a badge: the ones with a meaning, and the ones that only tell things apart. */
 export type BadgeColor = StatusColor | "slate" | "sky" | "blue" | "indigo" | "purple" | "pink" | "orange";
 export type BadgeVariant = "pill" | "badge" | "modern";
 export type BadgeSize = "sm" | "md" | "lg";
 
 interface BadgeBase {
-	/** Escala utility: fondo `-50`, borde `-200`, texto `-700`, punto `-500`. */
+	/** Utility scale: background `-50`, border `-200`, text `-700`, dot `-500`. */
 	color?: BadgeColor;
 	/**
 	 * Its shape and its background.
@@ -22,19 +22,19 @@ interface BadgeBase {
 	 * - `modern`: slightly rounded corners, neutral with a border and a shadow. Only the dot keeps the colour.
 	 */
 	variant?: BadgeVariant;
-	/** Alto: `sm` 22 - `md` 24 - `lg` 28. */
+	/** Height: `sm` 22 - `md` 24 - `lg` 28. */
 	size?: BadgeSize;
-	/** Punto de color antes del texto. */
+	/** Colour dot before the text. */
 	dot?: boolean;
-	/** Icono de 12px antes del texto. */
+	/** Icon of 12px before the text. */
 	icon?: IconProp;
-	/** Bandera de 16px antes del texto, como `<FlagEs />` de `@untitledui/country-flags`. */
+	/** Flag of 16px before the text, such as `<FlagEs />` from `@untitledui/country-flags`. */
 	flag?: ReactNode;
-	/** Avatar de 16px antes del texto: la URL de una foto o un nodo. */
+	/** Avatar of 16px before the text: the URL of a photo or a node. */
 	avatar?: string | ReactNode;
-	/** Icono de 12px después del texto. */
+	/** Icon of 12px after the text. */
 	iconTrailing?: IconProp;
-	/** Muestra una X para quitarlo. */
+	/** Shows an X to remove it. */
 	onRemove?: () => void;
 	/** The texts that the component brings, to replace or translate them. */
 	labels?: {
@@ -50,14 +50,14 @@ interface BadgeWithText extends BadgeBase {
 	iconOnly?: undefined;
 	/** Not allowed with text: the text goes in `children`. */
 	label?: undefined;
-	/** Una o dos palabras: el estado no puede depender solo del color. El texto que no cabe se corta. */
+	/** One or two words: the status cannot depend on the colour alone. Text that does not fit is cut off. */
 	children: ReactNode;
 }
 
 interface BadgeIconOnly extends BadgeBase {
-	/** Solo el icono, de 12px, en un badge cuadrado (o redondo en `pill`) de 22, 24 o 28px. */
+	/** Only the icon, of 12px, in a square badge (or a round one in `pill`) of 22, 24 or 28px. */
 	iconOnly: NonNullable<IconProp>;
-	/** Lo que significa el icono, para lectores de pantalla. Obligatorio: no hay texto visible. */
+	/** What the icon means, for screen readers. Required: there is no visible text. */
 	label: string;
 	/** Not allowed on an icon-only badge: its name goes in `label`. */
 	children?: undefined;

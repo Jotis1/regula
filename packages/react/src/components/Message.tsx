@@ -16,13 +16,13 @@ export type MessageType =
 /** A reaction, and how many people left it. */
 export interface MessageReaction {
 	// regula-ignore CNT-007: a reaction is an emoji that a person picks
-	/** El emoji, como «❤️». */
+	/** The emoji, such as "❤️". */
 	emoji: string;
-	/** Cuántas personas reaccionaron. Sin él, una. */
+	/** How many people reacted. Without it, one. */
 	count?: number;
-	/** Nombre para lectores de pantalla, como «Me encanta». Por defecto, el emoji. */
+	/** Name for screen readers, such as "Love it". By default, the emoji. */
 	label?: string;
-	/** La reacción es del usuario: se marca y `onReact` la quita. */
+	/** The reaction is the user's own: it is marked and `onReact` removes it. */
 	reacted?: boolean;
 }
 
@@ -44,21 +44,21 @@ export interface MessageLink {
 	title?: ReactNode;
 	/** Description of the link preview. */
 	description?: ReactNode;
-	/** Imagen de la vista previa (`link-preview`): una URL o un nodo. */
+	/** Image of the preview (`link-preview`): a URL or a node. */
 	image?: string | ReactNode;
 }
 
 /** An image or a video sent in the message. */
 export interface MessageMedia {
-	/** URL de la imagen o del vídeo. */
+	/** URL of the image or the video. */
 	src?: string;
-	/** Un nodo en lugar de `src`, para pintar lo que quieras. */
+	/** A node in place of `src`, to paint whatever you want. */
 	node?: ReactNode;
-	/** Texto alternativo de la imagen o nombre del vídeo. Sin él, la imagen es decorativa. */
+	/** Alternative text of the image or name of the video. Without it, the image is decorative. */
 	alt?: string;
-	/** Fotograma del vídeo antes de reproducirlo. */
+	/** Frame of the video before it is played. */
 	poster?: string;
-	/** Nombre y tamaño bajo la imagen, como en los enviados del Figma. */
+	/** Name under the image, as in the sent ones in Figma. */
 	name?: ReactNode;
 	/** Size shown under the image, as text (`2.4 MB`). */
 	size?: ReactNode;
@@ -70,7 +70,7 @@ export interface MessageFile {
 	name: ReactNode;
 	/** Size of the file, as text (`2.4 MB`). */
 	size?: ReactNode;
-	/** Icono del tipo, como `<FileIcon type="jpg" />` de `@untitledui/file-icons`. */
+	/** Icon of the type, such as `<FileIcon type="jpg" />` from `@untitledui/file-icons`. */
 	icon?: ReactNode;
 	/** Where the file can be downloaded. */
 	href?: string;
@@ -80,7 +80,7 @@ export interface MessageFile {
 export interface MessageAudio {
 	/** URL of the audio file. */
 	src?: string;
-	/** Duración escrita, como «00:28». */
+	/** Duration, written out, such as "00:28". */
 	duration: string;
 }
 
@@ -115,19 +115,21 @@ export interface MessageLabels {
 }
 
 export interface MessageProps {
-	/** Quien escribe. En los enviados, por defecto "Tú". */
+	/** Who writes. In the sent ones, "Tú" by default. */
 	author?: ReactNode;
-	/** Avatar del recibido (32px). Por defecto, las dos primeras letras del autor. */
+	/** Avatar of a received message (32px). By default, the initials of the author. */
 	avatar?: AvatarProps;
 	/** When the message was sent, as text. */
 	time?: ReactNode;
-	/** Enviado por el usuario: a la derecha, sin avatar, burbuja `bg-primary` con la esquina superior derecha recta. */
+	/**
+	 * Sent by the user: on the right, without an avatar, with a `bg-primary` bubble whose top right corner is square.
+	 */
 	sent?: boolean;
-	/** Punto de en línea en el avatar. */
+	/** Online dot on the avatar. */
 	online?: boolean;
-	/** Bajo la burbuja: reacciones, adjuntos, "Visto". */
+	/** Under the bubble: reactions, attachments, "Seen". */
 	footer?: ReactNode;
-	/** Texto del mensaje. Respuestas cortas, en párrafos. */
+	/** Text of the message. Short answers, in paragraphs. */
 	children?: ReactNode;
 	/**
 	 * What the message carries. Each one, except `message` and `typing`, needs its own prop.
@@ -142,7 +144,7 @@ export interface MessageProps {
 	 * - `typing`: three moving dots: the other person is writing.
 	 */
 	type?: MessageType;
-	/** El texto al que responde (`reply`), en una cita encima del mensaje. */
+	/** The text it answers (`reply`), in a quote above the message. */
 	reply?: ReactNode;
 	/** A file attached to the message. */
 	file?: MessageFile;
@@ -152,15 +154,15 @@ export interface MessageProps {
 	media?: MessageMedia;
 	/** A link preview attached to the message. */
 	link?: MessageLink;
-	/** Reacciones bajo el mensaje, cada una con su contador. Con `onReact`, son botones. */
+	/** Reactions under the message, each with its counter from 2 up. With `onReact`, they are buttons. */
 	reactions?: MessageReaction[];
 	/** Called with the emoji the user reacted with. */
 	onReact?: (emoji: string) => void;
-	/** Estado de un mensaje enviado: enviado sin leer, leído o fallido. */
+	/** Status of a sent message: sent but not read, read or failed. */
 	status?: MessageStatus;
-	/** Con `status="failed"`, el icono de fallo es un botón que avisa aquí. */
+	/** With `status="failed"`, the failure icon is a button that calls this. */
 	onRetry?: () => void;
-	/** Panel de acciones bajo la burbuja (editar, copiar, regenerar…), en una barra oscura. */
+	/** Panel of actions under the bubble (edit, copy, regenerate...), in a dark bar. */
 	actions?: MessageAction[];
 	/** Texts for assistive technology, to translate. */
 	labels?: Partial<MessageLabels>;

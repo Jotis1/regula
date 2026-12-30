@@ -9,23 +9,23 @@ import { useMessages } from "./RegulaMessages.js";
 import { Tooltip } from "./Tooltip.js";
 
 export interface HelpIconProps {
-	/** Primera línea del tooltip. Si es texto, también da nombre al botón («Ayuda: título»). */
+	/** First line of the tooltip. If it is text, it also names the button ("Ayuda: title"). */
 	title: ReactNode;
-	/** Segunda línea del tooltip, en `tooltip-supporting-text`. */
+	/** Second line of the tooltip, in `tooltip-supporting-text`. */
 	text?: ReactNode;
 	/**
-	 * Lado del icono en el que sale el tooltip.
+	 * Side of the icon where the tooltip shows.
 	 * @default "top"
 	 */
 	placement?: BubbleSide;
 	/**
-	 * Flecha del tooltip: `center`, `start`, `end` o `false`.
+	 * Arrow of the tooltip: `center`, `start`, `end` or `false`.
 	 * @default "center"
 	 */
 	arrow?: BubbleAlign | false;
-	/** Nombre del botón si `title` no es texto. Por defecto, «Ayuda: <título>». */
+	/** Name of the button. By default, "Ayuda: <title>"; pass it if `title` is not text. */
 	label?: string;
-	/** Fuerza el tooltip visible (vistas previas y capturas). */
+	/** Forces the tooltip to be visible (previews and screenshots). */
 	open?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -110,7 +110,7 @@ export interface StreamEventData {
 	months?: number;
 	/** Level of a subscription. */
 	tier?: number | string;
-	/** Nombre de la recompensa de un canje. Texto plano: lo escribe el canal en Twitch. */
+	/** Name of the reward of a redemption. Plain text: the channel writes it on Twitch. */
 	reward?: string;
 	/** ISO code of the money in `amount`, such as `USD`. */
 	currency?: string;
@@ -217,7 +217,7 @@ export function stableKeys<T>(items: T[], content: (item: T) => string): string[
 export const keyText = (node: unknown) =>
 	typeof node === "string" || typeof node === "number" ? String(node) : "";
 
-/** Fecha de StreamCountdown y StreamScene: `Date`, texto ISO o milisegundos. */
+/** Date of StreamCountdown and StreamScene: `Date`, ISO text or milliseconds. */
 export type StreamTime = Date | string | number;
 
 const ms = (t: StreamTime) => new Date(t).getTime();

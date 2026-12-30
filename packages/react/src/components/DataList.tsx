@@ -4,9 +4,9 @@ import { es } from "../messages/es.js";
 
 /** A name and its value. */
 export interface DataListItem {
-	/** Name of the piece of data: «Plan». */
+	/** Name of the piece of data: "Plan". */
 	label: ReactNode;
-	/** Its value: «Pro». Empty (`null`, `undefined` or `""`), the list says there is none. */
+	/** Its value: "Pro". Empty (`null`, `undefined` or `""`), the list says there is none. */
 	value: ReactNode;
 }
 

@@ -11,9 +11,9 @@ import { useMessages } from "./RegulaMessages.js";
 
 /** A group of the detail, set apart from the others by the space around it. */
 export interface EventDetailSection {
-	/** What the group is, for a screen reader: «Personas», «Archivos». It is not seen. */
+	/** What the group is, for a screen reader: "Personas", "Archivos". It is not seen. */
 	name: string;
-	/** A text over the group, only when it says something the group does not: «Van 3 de 4». */
+	/** A text over the group, only when it says something the group does not: "Van 3 de 4". */
 	label?: ReactNode;
 	/** What the group holds. */
 	content: ReactNode;
@@ -25,7 +25,7 @@ export interface EventDetailProps {
 	/** The icon of the kind of event. Decorative: what it says has to be in the title too. */
 	icon?: IconProp;
 	/**
-	 * Color of the icon, the one of the event in the calendar.
+	 * Colour of the icon, the one of the event in the calendar.
 	 * @default "gray"
 	 */
 	color?: BadgeColor;

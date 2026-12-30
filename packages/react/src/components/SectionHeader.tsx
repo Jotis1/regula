@@ -3,37 +3,43 @@ import { cx } from "../internal/cx.js";
 import { Line } from "../internal/line.js";
 
 export interface SectionHeaderProps {
-	/** Título de la sección: `text-lg` semibold, `text-md` en `sm`. */
+	/** Title of the section: semibold `text-lg`, `text-md` in `sm`. */
 	title: ReactNode;
 	/**
-	 * Nivel del encabezado del título. Solo cambia la etiqueta, no el aspecto.
+	 * Heading level of the title. It only changes the tag, not the look.
 	 * @default 2
 	 */
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-	/** Una frase en `text-tertiary` bajo el título. */
+	/** A sentence in `text-tertiary` under the title. */
 	description?: ReactNode;
-	/** Botones a la derecha, o debajo en estrecho: la acción principal, la última. También un `ButtonGroup`, como uno de periodos. */
+	/**
+	 * Buttons on the right, or below in a narrow place: the main action goes last. Also a `ButtonGroup`, such as one of
+	 * periods.
+	 */
 	actions?: ReactNode;
 	/**
-	 * Tamaño del título.
+	 * Size of the title.
 	 * @default "md"
 	 */
 	size?: "sm" | "md";
 	/**
-	 * Línea inferior en `border-secondary`.
+	 * Bottom line in `border-secondary`.
 	 * @default true
 	 */
 	divider?: boolean;
-	/** Lo que va bajo el título, como unas `Tabs` o una búsqueda. */
+	/** What goes under the title, such as some `Tabs` or a search. */
 	children?: ReactNode;
 	/**
-	 * Pestañas bajo el título, como unas `Tabs` con `variant="button-border"` (las del Figma, `Section header`, `1214:38`). En
-	 * pantallas estrechas pasan bajo las acciones.
+	 * Tabs under the title, such as some `Tabs` with `variant="button-border"` (the ones in the Figma, `Section
+	 * header`, `1214:38`). On narrow screens they go below the actions.
 	 */
 	tabs?: ReactNode;
-	/** Búsqueda a la derecha, como un `Input` con la lupa y el atajo. En estrecho, a todo el ancho bajo el título. */
+	/**
+	 * Search on the right, such as an `Input` with the magnifying glass and the shortcut. In a narrow place, at full
+	 * width under the title.
+	 */
 	search?: ReactNode;
-	/** Menú de la sección a la derecha del todo, como un `Button` de tres puntos o un `Dropdown`. */
+	/** Menu of the section at the far right, such as a `Button` with three dots or a `Dropdown`. */
 	menu?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

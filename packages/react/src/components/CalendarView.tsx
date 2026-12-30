@@ -19,18 +19,21 @@ import { useMessages } from "./RegulaMessages.js";
 
 /** Something in the calendar: its day, its time and its title. */
 export interface CalendarEvent {
-	/** El día del evento. En las vistas de semana y día, también su hora de inicio. */
+	/** The day of the event. In the week and day views, also its start time. */
 	date: Date;
 	/** Yours, to know which one was pressed in `onSelectEvent`. */
 	id?: string | number;
 	/** The text shown on the event. */
 	title: string;
-	/** Hora o importe a la derecha del título (vista de mes) o bajo él (semana y día). Por defecto, la hora de inicio. */
+	/**
+	 * Time or amount to the right of the title (month view) or under it (week and day). By default, the start time,
+	 * except in the cells of the month view.
+	 */
 	time?: string;
-	/** Colores de `Badge`. @default "gray" */
+	/** Colours of `Badge`. @default "gray" */
 	color?: BadgeColor;
 	/**
-	 * Minutos que dura, para las vistas de semana y día (el Figma pinta de 30 a 120).
+	 * Minutes it lasts, for the week and day views (the Figma draws from 30 to 120).
 	 * @default 60
 	 */
 	duration?: number;
@@ -39,7 +42,7 @@ export interface CalendarEvent {
 /** What the calendar shows. */
 export type CalendarViewMode = "month" | "week" | "day";
 
-/** Los textos del calendario: claves del catálogo `es`. */
+/** The texts of the calendar: keys of the `es` catalogue. */
 export type CalendarViewLabels = Pick<
 	Messages,
 	| "previousMonth"
@@ -69,30 +72,33 @@ export type CalendarViewLabels = Pick<
 export interface CalendarViewProps {
 	/** The events to place on the calendar. */
 	events?: CalendarEvent[];
-	/** El día que se marca como hoy (por defecto, la fecha del sistema). Su hora fija la línea de la hora actual. */
+	/** The day marked as today (by default, the system date). Its time sets the line of the current time. */
 	today?: Date;
-	/** Mes que se ve al principio. Por defecto, el de `today`. */
+	/** Month shown at the start. By default, that of `today`. */
 	month?: Date;
 	/**
-	 * Eventos por día; el resto se resume como "N más…", que abre la lista del día.
+	 * Events per day; the rest are summed up as "N más…", which opens the list of the day.
 	 * @default 3
 	 */
 	maxEvents?: number;
 	/**
-	 * Al pulsar un día (con ratón, o con teclado sobre su número). En el mes en estrecho no se llama: tocar un día enseña
-	 * debajo su lista de eventos.
+	 * Called when a day is pressed (with the mouse, or with the keyboard on its number). In the month view on a narrow
+	 * screen it is not called: tapping a day shows its list of events below.
 	 */
 	onSelectDate?: (date: Date) => void;
-	/** Vista (controlada). Con ella, `defaultView` o `onViewChange` aparece el selector de vista. */
+	/**
+	 * View (controlled). With it, with `onViewChange` or with a `defaultView` other than `month`, the view selector
+	 * appears.
+	 */
 	view?: CalendarViewMode;
 	/**
-	 * Vista al principio (no controlada).
+	 * View at the start (uncontrolled).
 	 * @default "month"
 	 */
 	defaultView?: CalendarViewMode;
 	/** Called with the new view when the user switches between day, week and month. */
 	onViewChange?: (view: CalendarViewMode) => void;
-	/** Al pulsar un evento, en cualquier vista o en la lista de un día: con él, cada evento es un botón. */
+	/** Called when an event is pressed, in any view or in the list of a day: with it, each event is a button. */
 	onSelectEvent?: (event: CalendarEvent) => void;
 	/**
 	 * What opens when an event is pressed, such as an `EventDetail`. The calendar makes room for it at its right, in any
@@ -104,22 +110,22 @@ export interface CalendarViewProps {
 	/** The `id` of the event that `detail` shows, which stays marked. */
 	selectedEvent?: string | number;
 	/**
-	 * Called with a day when the user presses «Añadir» in its list. With it, pressing a day of the month opens a small
+	 * Called with a day when the user presses "Añadir" in its list. With it, pressing a day of the month opens a small
 	 * card with its events and that button.
 	 */
 	onAddEvent?: (date: Date) => void;
 	/**
-	 * Hora a la que empieza el desplazamiento de las vistas de semana y día.
+	 * Time at which the scroll of the week and day views starts.
 	 * @default 8
 	 */
 	startHour?: number;
 	/**
-	 * Horas que se pintan en las vistas de semana y día, de la primera a la última (por ejemplo `[8, 18]` para el horario
-	 * de oficina). Los eventos fuera de ese tramo no se ven.
+	 * Hours drawn in the week and day views, from the first to the last (for example `[8, 18]` for office hours).
+	 * Events outside that range are not seen.
 	 * @default [0, 24]
 	 */
 	hours?: [number, number];
-	/** Panel a la derecha de la vista de día (el mini calendario o el detalle del evento del Figma). */
+	/** Panel to the right of the day view (the mini calendar or the event detail of the Figma). */
 	aside?: ReactNode;
 	/**
 	 * Level of the heading of the title. It does not change how it looks.
@@ -128,9 +134,9 @@ export interface CalendarViewProps {
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 	/** Text under the heading, such as the number of events. */
 	subtitle?: ReactNode;
-	/** Acciones a la derecha de la cabecera, como "Nuevo evento". */
+	/** Actions to the right of the header, such as "New event". */
 	actions?: ReactNode;
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<CalendarViewLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

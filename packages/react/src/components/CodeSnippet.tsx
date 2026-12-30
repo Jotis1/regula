@@ -17,7 +17,7 @@ export interface CodeSnippetTab {
 	code: string;
 	/** What the code of this tab is written in. It wins over the `language` of the block. */
 	language?: string;
-	/** Líneas de esta pestaña que se destacan (desde 1). Mandan sobre el `highlight` del bloque. */
+	/** Lines of this tab that are highlighted (from 1). They win over the `highlight` of the block. */
 	highlight?: number[];
 	/** The lines of this tab carry their `+` or `-` in front. It wins over the `diff` of the block. */
 	diff?: boolean;
@@ -46,7 +46,7 @@ export interface CodeSnippetLabels {
 }
 
 export interface CodeSnippetProps {
-	/** Código de una sola pestaña. */
+	/** Code of a single tab. */
 	code?: string;
 	/**
 	 * What the code is written in, which decides its colours: `tsx`, `ts`, `jsx`, `js`, `astro`, `bash`, `json`, `css`,
@@ -55,17 +55,17 @@ export interface CodeSnippetProps {
 	language?: string;
 	/** Over the code: the name of the file, for example. With several `tabs` it does not show, as each has its name. */
 	title?: ReactNode;
-	/** Varias versiones del mismo código, cada una en su pestaña. */
+	/** Several versions of the same code, each in its own tab. */
 	tabs?: CodeSnippetTab[];
 	/**
-	 * Columna de números de línea.
+	 * Column of line numbers.
 	 * @default true
 	 */
 	lineNumbers?: boolean;
 	/**
-	 * Números de línea que se destacan, desde 1: llevan el fondo `bg-brand-primary_alt` y una raya de 2px en
-	 * `fg-brand-primary` a la izquierda. A los lectores de pantalla se les anuncia una vez por cada bloque de líneas seguidas.
-	 * Con `tabs`, cada pestaña puede llevar el suyo.
+	 * Line numbers that are highlighted, from 1: they get the `bg-brand-primary_alt` background and a line of 2px in
+	 * `fg-brand-primary` on the left. Screen readers announce them once for each block of consecutive lines. With
+	 * `tabs`, each tab can have its own.
 	 */
 	highlight?: number[];
 	/**
@@ -74,7 +74,10 @@ export interface CodeSnippetProps {
 	 * @default false
 	 */
 	diff?: boolean;
-	/** Pinta el código sin colorear la sintaxis, en el color del texto: para lo que no es código, como unas claves de recuperación. */
+	/**
+	 * Paints the code without colouring the syntax, in the colour of the text: for what is not code, such as recovery
+	 * keys.
+	 */
 	plain?: boolean;
 	/**
 	 * How the card frames the code.
@@ -84,13 +87,16 @@ export interface CodeSnippetProps {
 	 */
 	variant?: "horizontal" | "vertical";
 	/**
-	 * Alto máximo en píxeles. Si el código es más largo, se recorta con un degradado y un botón "Ver más" lo despliega
-	 * (`Show more` del Figma).
+	 * Maximum height in pixels. If the code is longer, it is cut with a gradient and a "Ver más" button expands it
+	 * (`Show more` in the Figma).
 	 */
 	maxHeight?: number;
-	/** Con él, aparece el botón de ampliar junto al de copiar y se llama al pulsarlo. Qué amplía lo decide quien lo usa. */
+	/**
+	 * With it, the expand button appears next to the copy button, and it is called when that button is pressed. What it
+	 * expands is up to whoever uses it.
+	 */
 	onExpand?: () => void;
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<CodeSnippetLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

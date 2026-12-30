@@ -21,47 +21,48 @@ export interface PieChartSlice {
 	name: string;
 	/** The size of the slice. The chart works out the percentage. */
 	value: number;
-	/** Sin `color`, la paleta de series en orden. */
+	/** Without `color`, the series palette in order. */
 	color?: string;
 }
 
 export interface PieChartProps {
 	/**
-	 * The slices, in order. With more than six, the five largest are shown and the rest go together in «Otros», which
+	 * The slices, in order. With more than six, the five largest are shown and the rest go together in "Otros", which
 	 * opens when pressed. It does not happen when all the rest have their own `color`.
 	 */
 	data: PieChartSlice[];
 	/** Side in px. In a narrower place it shrinks. @default 200 */
 	size?: number;
 	/**
-	 * Hueco del dónut, de 0 (tarta) a 0,9. Desde 0,5 cabe en él el dato de la porción que se mira; con menos, sale en una
-	 * burbuja.
+	 * Hole of the donut, from 0 (a pie) to 0.9. From 0.5 up, the figures of the slice being looked at fit inside it;
+	 * with less, they show in a bubble.
 	 * @default 0.6
 	 */
 	hole?: number;
-	/** Texto en el hueco cuando no se mira ninguna porción, como el total. */
+	/** Text in the hole when no slice is being looked at, such as the total. */
 	center?: ReactNode;
-	/** What is shown without data, instead of «Sin datos». */
+	/** What is shown without data, instead of "Sin datos". */
 	empty?: ReactNode;
-	/** Cómo se escriben los valores: opciones de `Intl.NumberFormat` (desde el servidor o en una isla) o una función. */
+	/** How the values are written: options of `Intl.NumberFormat` (from the server or in an island) or a function. */
 	format?: ChartFormat;
 	/**
-	 * Lista a la derecha con el nombre, el valor y el porcentaje de cada porción: el color solo no basta.
+	 * List on the right with the name, the value and the percentage of each slice: colour alone is not enough.
 	 * @default true
 	 */
 	legend?: boolean;
-	/** Posición de la porción fija, si la lleva el padre; `null`, ninguna. */
+	/** Position of the pinned slice, if the parent holds it; `null`, none. */
 	selected?: number | null;
-	/** Porción fija al empezar. */
+	/** Slice pinned at the start. */
 	defaultSelected?: number | null;
-	/** Al fijar una porción o soltarla, con su posición o `null`. */
+	/** Called when a slice is pinned or released, with its position or `null`. */
 	onSelect?: (selected: number | null) => void;
 	/**
-	 * Con `false` es solo un dibujo: no se recorre, no se selecciona y nada recibe el foco. Para maquetas y papel.
+	 * With `false` it is only a drawing: it cannot be explored or selected, and nothing takes the focus. For mockups
+	 * and paper.
 	 * @default true
 	 */
 	interactive?: boolean;
-	/** Qué cuenta la gráfica, para lectores de pantalla. @default "Gráfica circular" */
+	/** What the chart tells, for screen readers. @default "Gráfica circular" */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

@@ -39,11 +39,14 @@ export interface ToastProviderLabels {
 }
 
 export interface ToastProviderProps {
-	/** La app, o la parte que puede lanzar avisos. Va uno solo, en la raíz. */
+	/** The app, or the part that can launch notices. Only one is needed, at the root. */
 	children?: ReactNode;
-	/** Textos que trae el componente, para sustituirlos. */
+	/** Texts the component brings, to replace them. */
 	labels?: Partial<ToastProviderLabels>;
-	/** Clases de la región. Por defecto es fija abajo a la derecha; las capturas la ponen en su sitio con `static`. */
+	/**
+	 * Classes of the region. By default it is fixed at the bottom right; the screenshots put it in its place with
+	 * `static`.
+	 */
 	className?: string;
 }
 

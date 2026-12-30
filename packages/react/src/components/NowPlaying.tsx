@@ -12,7 +12,7 @@ export interface NowPlayingLabels {
 	playing: string;
 	/** Above the title, while it is paused. @default "En pausa" */
 	paused: string;
-	/** Nombre de la barra. @default "Progreso de la canción" */
+	/** Name of the bar. @default "Progreso de la canción" */
 	progress: string;
 }
 
@@ -21,9 +21,9 @@ export interface NowPlayingProps {
 	title: ReactNode;
 	/** The artist. */
 	artist?: ReactNode;
-	/** URL de la carátula; sin ella, icono de volumen. */
+	/** URL of the cover; without it, a volume icon. */
 	cover?: string;
-	/** De 0 a 1. Sin él no hay barra. Avanza cuando llega un valor nuevo: no se anima por su cuenta. */
+	/** From 0 to 1. Without it there is no bar. It moves when a new value arrives: it is not animated on its own. */
 	progress?: number;
 	/** Shows the track as paused. */
 	paused?: boolean;
@@ -32,7 +32,7 @@ export interface NowPlayingProps {
 	 * @default 360
 	 */
 	width?: number | string;
-	/** Sustituye los textos (ampliación sobre la guía). */
+	/** Replaces the texts (an extension of the guide). */
 	labels?: Partial<NowPlayingLabels>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

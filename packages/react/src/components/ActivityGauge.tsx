@@ -19,52 +19,53 @@ export type ActivityGaugeSize = "xs" | "sm" | "md" | "lg";
 
 /** A ring of the gauge. */
 export interface ActivityGaugeRing {
-	/** Nombre en la leyenda, en el centro al mirar el anillo y en la tabla para lectores. */
+	/** Name in the legend, in the centre when looking at the ring and in the table for screen readers. */
 	name: string;
 	/** How much of the ring is filled, up to `max`. */
 	value: number;
-	/** El total del anillo. @default 100 */
+	/** The total of the ring. @default 100 */
 	max?: number;
-	/** Color propio (cualquier color CSS). Por defecto, la paleta de series en orden, de fuera adentro. */
+	/** Its own colour (any CSS colour). By default, the series palette in order, from the outside in. */
 	color?: string;
 }
 
 export interface ActivityGaugeProps {
-	/** Hasta tres anillos, de fuera adentro. */
+	/** Up to three rings, from the outside in. */
 	data: ActivityGaugeRing[];
 	/**
-	 * Lado: `xs` 160 - `sm` 200 - `md` 240 - `lg` 280. In a narrower place it shrinks.
+	 * Side: `xs` 160 - `sm` 200 - `md` 240 - `lg` 280. In a narrower place it shrinks.
 	 * @default "md"
 	 */
 	size?: ActivityGaugeSize;
-	/** Texto pequeño del centro: «Usuarios activos». */
+	/** Small text in the centre: "Active users". */
 	label?: ReactNode;
-	/** Cifra del centro: «1.000». */
+	/** Figure in the centre: "1,000". */
 	value?: ReactNode;
 	/**
-	 * Lista con el valor de cada anillo: `"bottom"` debajo, `"right"` a la derecha, `false` ninguna.
+	 * List with the value of each ring: `"bottom"` below, `"right"` on the right, `false` none.
 	 * @default false
 	 */
 	legend?: false | "bottom" | "right";
 	/**
-	 * Cómo se escribe el valor de cada anillo: opciones de `Intl.NumberFormat` (desde el servidor o en una isla) o una
-	 * función. Por defecto, solo el porcentaje: «72 %».
+	 * How the value of each ring is written: `Intl.NumberFormat` options (from the server or in an island) or a
+	 * function. By default, only the percentage: "72 %".
 	 */
 	format?: ((value: number, max: number) => string) | Intl.NumberFormatOptions;
-	/** Posición del anillo fijo, si la lleva el padre; `null`, ninguno. */
+	/** Position of the pinned ring, if the parent holds it; `null`, none. */
 	selected?: number | null;
-	/** Anillo fijo al empezar. */
+	/** Ring pinned at the start. */
 	defaultSelected?: number | null;
-	/** Al fijar un anillo o soltarlo, con su posición o `null`. */
+	/** Called when a ring is pinned or released, with its position or `null`. */
 	onSelect?: (selected: number | null) => void;
 	/**
-	 * Con `false` es solo un dibujo: no se recorre, no se selecciona y nada recibe el foco. Para maquetas y papel.
+	 * With `false` it is only a drawing: it cannot be explored or selected, and nothing takes the focus. For mockups
+	 * and paper.
 	 * @default true
 	 */
 	interactive?: boolean;
-	/** Qué cuenta la gráfica, para lectores de pantalla. @default "Gráfica de actividad" */
+	/** What the chart tells, for screen readers. @default "Gráfica de actividad" */
 	"aria-label"?: string;
-	/** Cabeceras de la tabla de valores para lectores de pantalla, para sustituirlas. */
+	/** Headers of the table of values for screen readers, to replace them. */
 	labels?: { series?: string; value?: string };
 	/** Extra classes, merged with the component's own. */
 	className?: string;

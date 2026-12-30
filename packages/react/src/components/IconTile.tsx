@@ -5,18 +5,24 @@ import { Link } from "../internal/link.js";
 export type IconTileSize = 16 | 20 | 24;
 
 export interface IconTileProps {
-	/** El icono: un componente de `@untitledui/icons` o un nodo ya pintado. */
+	/** The icon: a component from `@untitledui/icons` or a node that is already painted. */
 	icon: IconProp;
-	/** El nombre, visible bajo el icono. Si no cabe se recorta con puntos suspensivos, pero va entero en `title` y en el nombre accesible. */
+	/**
+	 * The name, visible under the icon. If it does not fit it is cut with an ellipsis, but it goes in full in `title`
+	 * and in the accessible name.
+	 */
 	label: string;
-	/** Elegida: filo de 2px `border-brand` y fondo `bg-brand-primary_alt`. Con botón se anuncia con `aria-pressed`; con enlace, con `aria-current`. */
+	/**
+	 * Selected: a 2px `border-brand` edge and a `bg-brand-primary_alt` background. As a button it is announced with
+	 * `aria-pressed`; as a link, with `aria-current`.
+	 */
 	selected?: boolean;
-	/** Al pulsarla. Sin `href`, la baldosa es un botón. */
+	/** Called when it is pressed. Without `href`, the tile is a button. */
 	onSelect?: () => void;
-	/** Si lo hay, la baldosa es un enlace a este destino. */
+	/** If there is one, the tile is a link to this address. */
 	href?: string;
 	/**
-	 * Lado de la vista previa del icono, en px.
+	 * Side of the icon preview, in px.
 	 * @default 24
 	 */
 	size?: IconTileSize;

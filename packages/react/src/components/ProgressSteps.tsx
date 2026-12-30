@@ -16,9 +16,9 @@ export type ProgressStepsOrientation = "horizontal" | "vertical";
 export interface ProgressStep {
 	/** The name of the step. */
 	title: ReactNode;
-	/** Texto de apoyo bajo el título. */
+	/** Supporting text under the title. */
 	description?: ReactNode;
-	/** Icono del marcador `featured`. Sin él, ese paso enseña su número. */
+	/** Icon of the `featured` marker. Without it, that step shows its number. */
 	icon?: IconProp;
 }
 
@@ -30,56 +30,56 @@ export interface ProgressStepsLabels {
 	current: string;
 	/** Text for a step that has not started. */
 	pending: string;
-	/** «Paso 3 de 4», en los tipos mínimos. */
+	/** "Paso 3 de 4", in the minimal types. */
 	stepOf: (n: number, total: number) => string;
 }
 
 export interface ProgressStepsProps {
 	/** The steps, in order. */
 	steps: ProgressStep[];
-	/** Índice del paso actual, desde 0. Los anteriores están completos y los siguientes pendientes. */
+	/** Index of the current step, from 0. The ones before it are complete and the ones after it are pending. */
 	current: number;
 	/**
 	 * How each step is seen.
 	 * - `icons-centered`: joined marks, with the text centred below each one.
 	 * - `icons-text`: a column, with the mark on the left and the text on the right. For steps with a long text.
 	 * - `text-line`: a line over the text of each step, with no marks.
-	 * - `minimal`: only the marks, after "Step 3 of 4". For a small place.
+	 * - `minimal`: only the marks, after "Paso 3 de 4". For a small place.
 	 * - `minimal-connected`: only the marks, joined by lines and with no text.
 	 * @default "icons-centered"
 	 */
 	variant?: ProgressStepsVariant;
 	/**
-	 * Marcador: `check` (punto, anillo y check de marca) - `number` (su número; los completos, un check verde) -
-	 * `featured` (el `icon` de cada paso en un cuadrado).
+	 * Marker: `check` (dot, ring and check in the brand colour) - `number` (its number; the complete ones, a green
+	 * check) - `featured` (the `icon` of each step in a square).
 	 * @default "check"
 	 */
 	marker?: ProgressStepsMarker;
 	/**
-	 * Tamaño: `sm` (marcador de 24px) o `md` (32px).
+	 * Size: `sm` (24px marker) or `md` (32px).
 	 * @default "md"
 	 */
 	size?: ProgressStepsSize;
 	/**
-	 * En vertical, el texto de cada paso va a la derecha de su marcador y la línea que los une es vertical.
+	 * In vertical, the text of each step goes to the right of its marker and the line that joins them is vertical.
 	 * @default "horizontal"
 	 */
 	orientation?: ProgressStepsOrientation;
-	/** Textos: el estado de cada paso para lectores de pantalla y el «Paso n de N» de los tipos mínimos. */
+	/** Texts: the state of each step for screen readers and the "Paso n de N" of the minimal types. */
 	labels?: Partial<ProgressStepsLabels>;
 	/**
-	 * Hace navegables los pasos: cada uno (marcador y texto) es un botón cuyo nombre es el título y que llama a
-	 * `onChange` con su índice, también los pendientes. Quien quiera bloquearlos no pasa `onChange` o lo ignora. El
-	 * componente no guarda el paso actual: `current` sigue siendo de quien lo usa.
+	 * Makes the steps navigable: each one (marker and text) is a button whose name is the title and that calls
+	 * `onChange` with its index, the pending ones too. To block them, do not pass `onChange` or ignore the call. The
+	 * component does not keep the current step: `current` still belongs to whoever uses it.
 	 */
 	onChange?: (index: number) => void;
 	/**
-	 * Contenido del paso actual, que recibe su índice. En vertical va dentro del `<li>` del actual, bajo su texto; en
-	 * horizontal, en un bloque bajo la lista (y entonces `className` va en el envoltorio de ambos). Va en una región
-	 * `aria-live="polite"`.
+	 * Content of the current step, which gets its index. In vertical it goes inside the `<li>` of the current one,
+	 * under its text; in horizontal, in a block under the list (and then `className` goes on the wrapper of both). It
+	 * goes in an `aria-live="polite"` region.
 	 */
 	children?: (current: number) => ReactNode;
-	/** Nombre de la lista («Pasos del alta»). */
+	/** Name of the list ("Sign-up steps"). */
 	"aria-label"?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;

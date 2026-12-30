@@ -13,20 +13,23 @@ export type { ChatEmote, ChatEmotes } from "../internal/emotes.js";
 
 /** The texts that the component brings, to replace or translate them. */
 export interface ChatBoxLabels extends ChatRowLabels {
-	/** La acción de elegir un mensaje: va en su marca y al principio de su nombre accesible. @default "Destacar" */
+	/**
+	 * The action of choosing a message: it goes in its mark and at the start of its accessible name.
+	 * @default "Destacar"
+	 */
 	select: string;
-	/** La marca del elegido. @default "Destacado" */
+	/** The mark of the chosen one. @default "Destacado" */
 	selected: string;
 	/** What it says while it waits for the mouse or the focus to leave, if there are new messages. @default "Chat en pausa" */
 	paused: string;
-	/** Nombre accesible de cada mensaje, con la acción delante: `user` llega vacío si no es texto. */
+	/** Accessible name of each message, with the action first: `user` arrives empty if it is not text. */
 	selectName: (action: string, user: string, text: string) => string;
 }
 
 export interface ChatBoxProps {
 	/**
-	 * Del más antiguo al más reciente; no más de 12 visibles. Con `animate`, dos mensajes iguales de la misma persona
-	 * necesitan `id`.
+	 * From the oldest to the newest; no more than 12 visible. With `animate`, two equal messages from the same person
+	 * need an `id`.
 	 */
 	messages: ChatMessage[];
 	/**
@@ -39,19 +42,23 @@ export interface ChatBoxProps {
 	 * @default 520
 	 */
 	height?: number | string;
-	/** Fondo mezclado con transparencia y desenfoque de 16px, legible también sobre blanco; sólido si el navegador no tiene `color-mix`. */
+	/**
+	 * Background mixed with transparency and a blur of 16px, readable over white too; solid if the browser does not
+	 * have `color-mix`.
+	 */
 	translucent?: boolean;
 	/**
-	 * Desvanece la parte de arriba de la lista.
+	 * Fades out the top of the list.
 	 * @default true
 	 */
 	fade?: boolean;
 	/** A new message opens its place in 250 ms and pushes the others up. With less motion, it only fades in. */
 	animate?: boolean;
 	/**
-	 * Hace seleccionables los mensajes (ampliación sobre la guía): cada uno con `id` y sin `selectable: false` pasa a
-	 * ser un botón que llama a `onSelect` con su mensaje, con una marca a la derecha que dice qué hace («Destacar»).
-	 * La lista se desplaza para llegar a los que no caben. Sin ella, el chat es de solo lectura.
+	 * Makes the messages selectable (an extension of the guide): each one with an `id` and without `selectable: false`,
+	 * except those of type `event` or `deleted`, becomes a button that calls `onSelect` with its message, with a mark
+	 * on the right that says what it does ("Destacar"). The list scrolls to reach the ones that do not fit. Without it,
+	 * the chat is read-only.
 	 */
 	onSelect?: (message: ChatMessage) => void;
 	/**
@@ -60,8 +67,8 @@ export interface ChatBoxProps {
 	 */
 	selectIcon?: IconProp;
 	/**
-	 * `id` del mensaje elegido: lleva `aria-pressed`, el fondo y la raya de las líneas destacadas de CodeSnippet y la
-	 * marca «Destacado». Solo con `onSelect`.
+	 * `id` of the chosen message: it gets `aria-pressed`, the background and the line of the highlighted lines of
+	 * CodeSnippet, and the "Destacado" mark. Only with `onSelect`.
 	 */
 	selectedId?: string | number;
 	/**
@@ -72,7 +79,7 @@ export interface ChatBoxProps {
 	/** Emotes by name: each word of a message that is one of them shows its image. See `sevenTvEmotes` for 7TV. */
 	emotes?: ChatEmotes;
 	/**
-	 * Text size: `sm` (16 px), `md` (20 px) or `lg` (28 px), for a 1920 px canvas.
+	 * Text size: `sm` (16 px), `md` (20 px) or `lg` (28 px), for a 1,920 px canvas.
 	 * @default "md"
 	 */
 	size?: "sm" | "md" | "lg";
