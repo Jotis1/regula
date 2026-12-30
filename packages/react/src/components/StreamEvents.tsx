@@ -91,6 +91,11 @@ export interface StreamEventsProps {
 	animate?: boolean;
 	/** Texts of each type of event, for a stream in another language. `detail` of an item wins over them. */
 	labels?: StreamEventLabels;
+	/**
+	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
+	 * @default "es-ES"
+	 */
+	locale?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -107,6 +112,7 @@ export function StreamEvents({
 	width,
 	animate = false,
 	labels,
+	locale,
 	className,
 }: StreamEventsProps) {
 	const titleId = useId();
@@ -155,7 +161,7 @@ export function StreamEvents({
 							<span className="flex min-w-0 flex-1 flex-col">
 								<span className="truncate text-md font-semibold text-primary">{it.user}</span>
 								<span className="truncate text-sm text-tertiary">
-									{it.detail ?? streamShort(it.type, data, labels)}
+									{it.detail ?? streamShort(it.type, data, labels, locale)}
 								</span>
 							</span>
 							<PlatformMark platform={it.platform} />

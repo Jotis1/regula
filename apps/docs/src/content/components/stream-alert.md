@@ -21,7 +21,7 @@ interactive: false
 
 **Diferencias con la guía.** `message` es texto (`string`) y no un nodo: llega del público y el tipo ya impide pasarle marcado.
 
-**En otro idioma.** `labels` cambia, por tipo, el nombre, lo que cuenta la cifra y la frase: `labels={{ raid: { name: "Raid", unit: (n) => (n === 1 ? "viewer" : "viewers") } }}`. Lo que no pongas sigue en español. `label` y `detail`, los de una alerta concreta, mandan sobre `labels`.
+**En otro idioma.** `labels` cambia, por tipo, el nombre, lo que cuenta la cifra y la frase: `labels={{ raid: { name: "Raid", unit: (n) => (n === 1 ? "viewer" : "viewers") } }}`. Lo que no pongas sigue en español. Para el inglés están hechos: `labels={streamEventsEn}`, que exporta el paquete, y `locale="en-GB"` para que la cifra salga como «1,284». `label` y `detail`, los de una alerta concreta, mandan sobre `labels`.
 
 **Ampliaciones sobre la guía.** `labels`, los tres tamaños, la plataforma, la moneda y los tipos que no son los siete de la guía. `reward`, la recompensa de un canje, es texto plano.
 

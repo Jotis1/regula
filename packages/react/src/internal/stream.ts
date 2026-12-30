@@ -139,11 +139,11 @@ export const streamText = (type: StreamEventType, labels?: StreamEventLabels): S
 export const finite = (n: number | undefined) => (Number.isFinite(n) ? n : undefined);
 
 /** Money in its currency. The code comes from the platform: one that does not exist leaves the bare figure. */
-export function streamMoney(amount: number, currency = "EUR"): string {
+export function streamMoney(amount: number, currency = "EUR", locale?: string): string {
 	try {
-		return formatCurrency(amount, currency);
+		return formatCurrency(amount, currency, locale);
 	} catch {
-		return formatNumber(amount);
+		return formatNumber(amount, undefined, locale);
 	}
 }
 
@@ -180,19 +180,29 @@ export function streamSize(
 }
 
 /** Default text of an alert, with the voice of the suite (`stDetail` of the bundle). */
-export function streamDetail(type: StreamEventType, e: StreamEventData, labels?: StreamEventLabels): string {
-	if (MONEY.has(type)) return e.amount == null ? "" : streamMoney(e.amount, e.currency);
+export function streamDetail(
+	type: StreamEventType,
+	e: StreamEventData,
+	labels?: StreamEventLabels,
+	locale?: string,
+): string {
+	if (MONEY.has(type)) return e.amount == null ? "" : streamMoney(e.amount, e.currency, locale);
 	return streamText(type, labels).detail?.(e) ?? "";
 }
 
 /** Short line of an event in a list: "Donación - 5,00 €", "Raid entrante - 1.284" (`stShort`). */
-export function streamShort(type: StreamEventType, e: StreamEventData, labels?: StreamEventLabels): string {
+export function streamShort(
+	type: StreamEventType,
+	e: StreamEventData,
+	labels?: StreamEventLabels,
+	locale?: string,
+): string {
 	const { name, unit } = streamText(type, labels);
 	let extra = "";
-	if (MONEY.has(type) && e.amount != null) extra = streamMoney(e.amount, e.currency);
+	if (MONEY.has(type) && e.amount != null) extra = streamMoney(e.amount, e.currency, locale);
 	else if ((type === "resub" || type === "milestone") && e.months)
-		extra = `${formatNumber(e.months)} ${unit?.(e.months) ?? ""}`;
-	else if (COUNTED.has(type) && e.amount != null) extra = formatNumber(e.amount);
+		extra = `${formatNumber(e.months, undefined, locale)} ${unit?.(e.months) ?? ""}`;
+	else if (COUNTED.has(type) && e.amount != null) extra = formatNumber(e.amount, undefined, locale);
 	else if (type === "redemption" && e.reward) extra = e.reward;
 	return name + (extra ? ` - ${extra}` : "");
 }

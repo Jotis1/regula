@@ -7,8 +7,8 @@ const number = (options: Intl.NumberFormatOptions, locale = LOCALE) =>
 	new Intl.NumberFormat(locale, { useGrouping: "always", ...options } as Intl.NumberFormatOptions);
 
 /** `1284.5` → `1.284,50 €`. */
-export function formatCurrency(value: number, currency = "EUR"): string {
-	return number({ style: "currency", currency }).format(value);
+export function formatCurrency(value: number, currency = "EUR", locale = LOCALE): string {
+	return number({ style: "currency", currency }, locale).format(value);
 }
 
 /** `1284.5` → `1.284,5`; with `decimals` it fixes the decimals. */
@@ -23,6 +23,10 @@ export function formatNumber(value: number, decimals?: number, locale = LOCALE):
 export function formatPercent(value: number, decimals = 0): string {
 	return number({ style: "percent", maximumFractionDigits: decimals }).format(value);
 }
+
+/** What goes after the figure of a percentage: a hard space and `%` in Spanish, only `%` in English. */
+export const percentSign = (locale = LOCALE) =>
+	number({ style: "percent" }, locale).format(0).replace("0", "");
 
 /** `new Date(2026, 9, 29)` → `29 oct 2026`. */
 export function formatDate(date: Date, locale = LOCALE): string {

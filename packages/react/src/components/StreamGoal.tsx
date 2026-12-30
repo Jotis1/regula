@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
-import { formatNumber } from "../internal/format.js";
+import { formatNumber, percentSign } from "../internal/format.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { finite, STREAM_BAR, STREAM_ROOT, streamMoney, TABULAR } from "../internal/stream.js";
 import { StreamNumber } from "../internal/stream-figure.js";
@@ -39,6 +39,11 @@ export interface StreamGoalProps {
 	width?: number | string;
 	/** Replaces the texts of the footer (an addition to the guide). */
 	labels?: Partial<StreamGoalLabels>;
+	/**
+	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
+	 * @default "es-ES"
+	 */
+	locale?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -54,6 +59,7 @@ export function StreamGoal({
 	currency,
 	width,
 	labels,
+	locale,
 	className,
 }: StreamGoalProps) {
 	const labelId = useId();
@@ -61,7 +67,9 @@ export function StreamGoal({
 	const max = Math.max(0, finite(goal) ?? 0);
 	const pct = max ? Math.min(100, Math.max(0, (cur / max) * 100)) : 0;
 	const write = (n: number) =>
-		currency ? streamMoney(n, currency) : `${formatNumber(n)}${unit ? ` ${unit}` : ""}`;
+		currency
+			? streamMoney(n, currency, locale)
+			: `${formatNumber(n, undefined, locale)}${unit ? ` ${unit}` : ""}`;
 	const t: StreamGoalLabels = {
 		done: es.goalDone,
 		remaining: es.goalRemaining,
@@ -86,13 +94,13 @@ export function StreamGoal({
 					</span>
 					{finite(level) != null ? (
 						<span className="rounded-md bg-brand-solid px-1.5 text-sm text-white">
-							{t.level(formatNumber(level as number))}
+							{t.level(formatNumber(level as number, undefined, locale))}
 						</span>
 					) : null}
 				</span>
 				<span className={cx(TABULAR, "flex-none text-sm text-tertiary")}>
 					<b className="font-semibold text-primary">
-						<StreamNumber value={cur} currency={currency} />
+						<StreamNumber value={cur} currency={currency} locale={locale} />
 					</b>
 					{max ? ` / ${write(max)}` : null}
 				</span>
@@ -117,7 +125,7 @@ export function StreamGoal({
 					<span>
 						{/* 0.29 * 100 is 28.999999999999996 */}
 						<AnimatedNumber value={Math.floor(pct + 1e-9)} />
-						{"\u00a0%"}
+						{percentSign(locale)}
 					</span>
 				) : null}
 			</div>

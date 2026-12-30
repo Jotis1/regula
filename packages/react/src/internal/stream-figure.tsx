@@ -11,6 +11,7 @@ export interface StreamFigureProps {
 	/** The figure is money, in `currency`. */
 	money?: boolean;
 	currency?: string;
+	locale?: string;
 	/** Counts from zero when it appears, and not only when it changes. */
 	enter?: boolean;
 	className?: string;
@@ -21,10 +22,11 @@ export interface StreamFigureProps {
  * from the start, so nothing around it moves. A screen reader finds the final value only, always in the same node: if it
  * changed at the end, a live region would read it twice.
  */
-export function StreamFigure({ value, money, currency, enter, className }: StreamFigureProps) {
+export function StreamFigure({ value, money, currency, locale, enter, className }: StreamFigureProps) {
 	const tween = useTween({ value: [value] }, enter ? { value: [0] } : undefined);
 	const shown = tween.value[0] ?? value;
-	const write = (v: number) => (money ? streamMoney(v, currency) : formatNumber(v));
+	const write = (v: number) =>
+		money ? streamMoney(v, currency, locale) : formatNumber(v, undefined, locale);
 	const final = write(value);
 	return (
 		<span className={cx("tabular-nums", className)}>
@@ -43,7 +45,16 @@ export function StreamFigure({ value, money, currency, enter, className }: Strea
 }
 
 /** A figure in the middle of a text, written as the ones that do not move: in `currency` or on its own. */
-export function StreamNumber({ value, currency }: { value: number; currency?: string }) {
-	const write = (v: number) => (currency ? streamMoney(v, currency) : formatNumber(v));
+export function StreamNumber({
+	value,
+	currency,
+	locale,
+}: {
+	value: number;
+	currency?: string;
+	locale?: string;
+}) {
+	const write = (v: number) =>
+		currency ? streamMoney(v, currency, locale) : formatNumber(v, undefined, locale);
 	return <TweenText value={value} text={(v, moving) => write(moving ? Math.round(v) : v)} />;
 }

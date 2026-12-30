@@ -184,7 +184,11 @@ export const hasNote = (m: ChatMessage) =>
 	m.type === "highlight" || m.type === "announcement" || !!m.first || !!m.replyTo;
 
 /** A message in ChatBox: the line, with what its type, `first` and `replyTo` add around it. All `span`: it can go in a button. */
-export function ChatRow({ labels, ...line }: ChatLineProps & { labels?: Partial<ChatRowLabels> }) {
+export function ChatRow({
+	labels,
+	locale,
+	...line
+}: ChatLineProps & { labels?: Partial<ChatRowLabels>; locale?: string }) {
 	const { message: m, emotes, mark = 20 } = line;
 	const note = "mb-0.5 flex items-center gap-1.5 text-[max(0.875rem,0.7em)] leading-normal font-medium";
 	if (m.type === "deleted") return <ChatLine {...line} deleted={labels?.deleted} />;
@@ -214,7 +218,7 @@ export function ChatRow({ labels, ...line }: ChatLineProps & { labels?: Partial<
 						<span className="min-w-0 flex-[1_1_8ch] truncate font-semibold">{m.user}</span>
 						{finite(m.amount) != null ? (
 							<span className="flex-none font-semibold tabular-nums">
-								{streamMoney(m.amount as number, m.currency)}
+								{streamMoney(m.amount as number, m.currency, locale)}
 							</span>
 						) : null}
 					</span>

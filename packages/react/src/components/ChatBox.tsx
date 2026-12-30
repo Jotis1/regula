@@ -86,6 +86,11 @@ export interface ChatBoxProps {
 	/** Texts of each type of message and, with `onSelect`, of the mark and the accessible name. */
 	labels?: Partial<ChatBoxLabels>;
 	/**
+	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
+	 * @default "es-ES"
+	 */
+	locale?: string;
+	/**
 	 * Name of the list for screen readers.
 	 * @default "Chat del directo"
 	 */
@@ -134,6 +139,7 @@ export function ChatBox({
 	selectIcon = Pin01,
 	selectedId,
 	labels,
+	locale,
 	emotes,
 	announce = true,
 	size = "md",
@@ -156,7 +162,9 @@ export function ChatBox({
 		const rows = shown.slice(from).map((m, i) => {
 			const key = keys[from + i] as string;
 			const row = cx(TEXT[size], "min-w-0 wrap-anywhere text-primary");
-			const line = <ChatRow message={m} emotes={emotes} labels={labels} mark={MARK[size]} />;
+			const line = (
+				<ChatRow message={m} emotes={emotes} labels={labels} locale={locale} mark={MARK[size]} />
+			);
 			// Half of the gap above and half below: a focus ring needs its room inside what is cut while it opens
 			const enter = (node: ReactElement) =>
 				animate ? (

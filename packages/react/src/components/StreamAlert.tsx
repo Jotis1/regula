@@ -78,6 +78,11 @@ export interface StreamAlertProps {
 	label?: ReactNode;
 	/** Texts of each type of event, for a stream in another language. `label` and `detail` win over them. */
 	labels?: StreamEventLabels;
+	/**
+	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
+	 * @default "es-ES"
+	 */
+	locale?: string;
 	/** Replaces the icon of the type. */
 	icon?: IconProp;
 	/**
@@ -104,6 +109,7 @@ export function StreamAlert({
 	detail,
 	label,
 	labels,
+	locale,
 	icon,
 	motion,
 	className,
@@ -124,7 +130,7 @@ export function StreamAlert({
 			months ||
 			tier ||
 			(amount != null && type !== "follow" && type !== "subscriber")
-				? streamDetail(type, data, labels)
+				? streamDetail(type, data, labels, locale)
 				: name;
 		// It goes on after the name: no capital and no full stop
 		const says = what.charAt(0).toLowerCase() + what.slice(1).replace(/\.$/, "");
@@ -151,12 +157,13 @@ export function StreamAlert({
 	}
 
 	const figure = streamFigure(type, amount, labels);
-	const text = detail ?? (figure ? null : streamDetail(type, data, labels));
+	const text = detail ?? (figure ? null : streamDetail(type, data, labels, locale));
 	const count = figure ? (
 		<StreamFigure
 			value={amount as number}
 			money={figure.money}
 			currency={currency}
+			locale={locale}
 			enter={motion === "enter"}
 		/>
 	) : null;

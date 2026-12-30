@@ -39,6 +39,11 @@ export interface StreamStatusProps {
 	category?: ReactNode;
 	/** Replaces the texts (an extension of the guide). */
 	labels?: Partial<StreamStatusLabels>;
+	/**
+	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
+	 * @default "es-ES"
+	 */
+	locale?: string;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -57,6 +62,7 @@ export function StreamStatus({
 	uptime,
 	category,
 	labels,
+	locale,
 	className,
 }: StreamStatusProps) {
 	const t: StreamStatusLabels = {
@@ -95,7 +101,7 @@ export function StreamStatus({
 			{live && total != null ? (
 				<span className={meta}>
 					<Eye size={16} className="text-fg-tertiary" />
-					<StreamFigure value={total} />
+					<StreamFigure value={total} locale={locale} />
 					<span className="sr-only"> {t.viewers}</span>
 				</span>
 			) : null}
@@ -103,7 +109,7 @@ export function StreamStatus({
 				? each.map(([platform, n]) => (
 						<span key={platform} className={cx(meta, "text-primary")}>
 							<PlatformMark platform={platform as StreamPlatform} />
-							<StreamFigure value={finite(n) ?? 0} className="text-tertiary" />
+							<StreamFigure value={finite(n) ?? 0} locale={locale} className="text-tertiary" />
 						</span>
 					))
 				: null}
