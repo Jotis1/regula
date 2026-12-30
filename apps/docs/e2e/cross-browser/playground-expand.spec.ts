@@ -74,7 +74,9 @@ test("it takes the window at its real size, and Escape brings it back with its c
 	await expect(dialog).toHaveCount(0);
 	await expect(button).toBeFocused();
 	await expect(page.locator("[inert] header, header[inert]")).toHaveCount(0);
-	await expect(pg.locator('[data-prop="variant"] button[aria-haspopup=listbox]')).toContainText("underline");
+	await expect(pg.locator('[data-prop="variant"] button[aria-haspopup=listbox]')).toContainText(
+		"underline",
+	);
 	expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
 });
 
