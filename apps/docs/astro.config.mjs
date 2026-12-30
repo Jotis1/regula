@@ -84,11 +84,10 @@ export default defineConfig({
 		csp: {
 			// No plugins, no other base for the links and no form to another site: nothing here uses them
 			directives: ["object-src 'none'", "base-uri 'none'", "form-action 'self'"],
-			// The scripts that run before the first paint: the theme and the version notice of the home
+			// The scripts that run before the first paint: the theme
 			scriptDirective: {
 				hashes: [
 					inlineScriptHash("./src/components/ThemeScript.astro"),
-					inlineScriptHash("./src/components/home/ReleaseNotice.astro"),
 					sha256(themeScript(THEME_KEY)),
 					inlineScriptHash("./src/pages/visual/[name].astro"),
 				],

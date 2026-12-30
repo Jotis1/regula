@@ -302,22 +302,10 @@ test.describe("first screen", () => {
 	});
 });
 
-test.describe("notice of a new version", () => {
-	const DAY = 86_400_000;
-	const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString().slice(0, 10);
+test.describe("notice of the last version", () => {
 	const notice = (page: Page) => page.locator("[data-release]");
 
-	/** The same page as if its version had been prepared on `date`. */
-	async function released(page: Page, date: string) {
-		await page.route("/", async (route) => {
-			const response = await route.fetch();
-			const body = (await response.text()).replace(/data-release(="[^"]*")?/, `data-release="${date}"`);
-			await route.fulfill({ response, body });
-		});
-		await page.goto("/");
-	}
-
-	test("shows a version of 3 days ago, with its link, and nothing moves", async ({ page }) => {
+	test("says which version it is and links to it, and nothing moves", async ({ page }) => {
 		await page.addInitScript(() => {
 			new PerformanceObserver((list) => {
 				for (const e of list.getEntries())
@@ -327,23 +315,19 @@ test.describe("notice of a new version", () => {
 					);
 			}).observe({ type: "layout-shift", buffered: true });
 		});
-		await released(page, ago(3));
+		await page.goto("/");
 		const link = notice(page).getByRole("link");
-		await expect(link).toHaveText(/Nuevo[\s\S]*Qué trae Regula \d+\.\d+\.\d+/);
+		await expect(link).toHaveText(/^\s*\d+\.\d+\.\d+\s*Qué trae esta versión\s*$/);
 		await expect(link).toHaveAttribute("href", /^\/changelog\/#v\d+\.\d+\.\d+/);
 		await page.waitForLoadState("networkidle");
 		expect(Number(await page.locator("html").getAttribute("data-shift"))).toBeLessThan(0.02);
 	});
 
-	for (const [name, date] of [
-		["11 days later it is gone, with no new build", ago(11)],
-		["a version with no date never shows", ""],
-	] as const)
-		test(name, async ({ page }) => {
-			await released(page, date);
-			await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-			await expect(notice(page)).toBeHidden();
-		});
+	test("is still there years later", async ({ page }) => {
+		await page.clock.setFixedTime(new Date("2036-01-01"));
+		await page.goto("/");
+		await expect(notice(page)).toBeVisible();
+	});
 });
 
 test.describe("the stream", () => {
@@ -591,7 +575,7 @@ test.describe("without JavaScript", () => {
 
 	test("the titles, the texts and the links are there", async ({ page }) => {
 		await page.goto("/");
-		await expect(page.locator("[data-release]")).toBeHidden();
+		await expect(page.locator("[data-release]")).toBeVisible();
 		for (const id of SECTIONS) await expect(section(page, id).locator("h2")).toBeVisible();
 		await expect(page.getByRole("link", { name: "Ver las piezas de Stream" })).toHaveAttribute(
 			"href",
