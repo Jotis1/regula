@@ -1,20 +1,20 @@
-// La ficha de la guía de cada componente, repartida por etiqueta sin tocar su texto (design §3). Cada párrafo de la
-// ficha empieza por **Etiqueta.**: un diccionario decide su sección y lo que no encaja va a «Detalles», con la
-// etiqueta como título. Las props las explica su tabla: no hay párrafo que las repita. Un test
-// comprueba que, en todas las fichas, cada párrafo acaba en una sola sección y sin cambios.
+// The guide card of each component, split by label without touching its text (design §3). Each paragraph of the card
+// starts with **Etiqueta.**: a dictionary decides its section, and what does not fit goes to «Detalles», with the label
+// as its title. The props are explained by their table: no paragraph repeats them. A test checks that, in all the
+// cards, each paragraph ends in a single section and unchanged.
 
 import type { ExamplePair, ExampleSide } from "./playground";
 
 export type CardSectionId = "uso" | "evita" | "accesibilidad" | "amplia" | "detalles";
 
 export interface CardParagraph {
-	/** La etiqueta sin la negrita ni el punto final: «Cuándo usarla». */
+	/** The label without the bold or the final full stop: «Cuándo usarla». */
 	label: string;
-	/** El resto del párrafo, tras la etiqueta. */
+	/** The rest of the paragraph, after the label. */
 	text: string;
-	/** El párrafo entero, tal cual está en la ficha. */
+	/** The whole paragraph, just as it is in the card. */
 	raw: string;
-	/** Le faltan las frases que ya son pie de una tarjeta de ejemplo (`usageOf`). */
+	/** It lacks the sentences that are already the caption of an example card (`usageOf`). */
 	trimmed?: boolean;
 }
 
@@ -36,14 +36,14 @@ export const SECTION_TITLES: Record<CardSectionId, string> = {
 	detalles: "Detalles",
 };
 
-/** La sección de una etiqueta. El orden importa: «Panel (ampliación sobre la guía)» es ampliación, no detalle. */
+/** The section of a label. The order matters: «Panel (ampliación sobre la guía)» is an extension, not a detail. */
 export function sectionOf(label: string): CardSectionId {
 	const l = label.toLowerCase();
 	if (/ampliaci|diferencia/.test(l)) return "amplia";
 	if (/^(evita|no|límites)$/.test(l)) return "evita";
 	if (/^(accesibilidad|teclado|foco)$/.test(l)) return "accesibilidad";
-	// «Cuándo…», «Uso», «Regla(s)», «Reglas del archivo», «Cuál», «Destructivas», «Una acción principal…» y las
-	// elecciones entre dos componentes («Toggle o Checkbox»)
+	// «Cuándo…», «Uso», «Regla(s)», «Reglas del archivo», «Cuál», «Destructivas», «Una acción principal…» and the choices
+	// between two components («Toggle o Checkbox»)
 	if (/^(cuándo|uso$|reglas?( del archivo)?$|cuál$|destructivas$|una acción principal)/.test(l))
 		return "uso";
 	if (/^[A-Z][A-Za-z]* o [A-Z][A-Za-z]*$/.test(label)) return "uso";
@@ -52,7 +52,7 @@ export function sectionOf(label: string): CardSectionId {
 
 const LABEL = /^\*\*(.+?)\.\*\*\s+([\s\S]*)$/;
 
-/** Reparte el cuerpo de una ficha (Markdown, un párrafo por etiqueta) en sus secciones, en el orden del diseño. */
+/** Splits the body of a card (Markdown, one paragraph per label) into its sections, in the order of the design. */
 export function splitCard(body: string): SplitCard {
 	const groups = new Map<CardSectionId, CardParagraph[]>();
 	for (const raw of body
@@ -60,7 +60,7 @@ export function splitCard(body: string): SplitCard {
 		.map((p) => p.trim())
 		.filter(Boolean)) {
 		const m = raw.match(LABEL);
-		// Un párrafo sin etiqueta sería un detalle sin título; hoy no hay ninguno, pero no se pierde
+		// A paragraph without a label would be a detail without a title; today there is none, but it is not lost
 		const paragraph = m
 			? { label: m[1] as string, text: m[2] as string, raw }
 			: { label: "", text: raw, raw };
@@ -75,27 +75,37 @@ export function splitCard(body: string): SplitCard {
 	};
 }
 
-/** Un lado de un par ya resuelto contra la ficha: lo que pinta el arranque y el pie, que es una frase de la ficha. */
+/**
+ * One side of a pair already resolved against the guide card: what the starting point paints and the caption, which is
+ * a sentence of the card.
+ */
 export interface UsagePair {
 	do: ExampleSide;
 	dont: ExampleSide;
 }
 
-/** «Cuándo usarlo» y «Evita» de una página de componente: los pares de cada sección y la ficha sin sus frases. */
+/**
+ * «Cuándo usarlo» and «Evita» of a component page: the pairs of each section and the guide card without their
+ * sentences.
+ */
 export interface Usage {
 	pairs: Record<"uso" | "evita", UsagePair[]>;
-	/** La ficha sin las frases que ya son pie de una tarjeta. Sin pares, la ficha tal cual. */
+	/**
+	 * The guide card without the sentences that are already the caption of an example card. Without pairs, the guide card
+	 * as it is.
+	 */
 	card: SplitCard;
-	/** Hay algún par: las secciones se pintan con tarjetas de ejemplo y el resto del texto debajo. */
+	/** There is some pair: the sections are painted with example cards and the rest of the text below. */
 	paired: boolean;
 }
 
 const squash = (s: string) => s.replace(/\s{2,}/g, " ").trim();
 
 /**
- * Junta la ficha (el texto) con los pares del arranque (los especímenes). El pie de cada tarjeta es una frase de la
- * ficha, letra a letra: un par cuyas dos frases no estén en ella no se pinta, y sin pares la ficha queda como estaba.
- * Las frases que pasan a ser pie salen de su párrafo, para no leerse dos veces; un párrafo que se queda vacío no se pinta.
+ * Joins the guide card (the text) with the pairs of the starting point (the specimens). The caption of each example
+ * card is a sentence of the guide card, letter by letter: a pair whose two sentences are not in it is not painted, and
+ * without pairs the guide card stays as it was. The sentences that become a caption leave their paragraph, so as not to
+ * be read twice; a paragraph that is left empty is not painted.
  */
 export function usageOf(card: SplitCard, examples: ExamplePair[] = []): Usage {
 	const texts = card.sections.flatMap((s) => s.paragraphs.map((p) => p.text));
@@ -118,7 +128,7 @@ export function usageOf(card: SplitCard, examples: ExamplePair[] = []): Usage {
 	return { pairs, card: { ...card, sections }, paired: true };
 }
 
-/** Las secciones de uso que la página pinta, para «En esta página»: con pares, «Evita» es una sección aparte. */
+/** The usage sections that the page paints, for «En esta página»: with pairs, «Evita» is a separate section. */
 export function usageToc(usage: Usage): { slug: string; text: string }[] {
 	const has = (id: "uso" | "evita") =>
 		usage.pairs[id].length > 0 || usage.card.sections.some((s) => s.id === id);

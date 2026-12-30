@@ -1,4 +1,4 @@
-// Puertos de las vistas previas de superposiciones y avisos de la guía (reference/components/*/preview.html).
+// Ports of the guide's previews of overlays and notices (reference/components/*/preview.html).
 
 import {
 	IntegrationClaudeLogo,
@@ -329,7 +329,7 @@ export function BannerExample() {
 	);
 }
 
-/** Avatares de iniciales para las cabeceras de usuarios: en una app pueden ser fotos; aquí no, para no cargar peso. */
+/** Avatars with initials for the user headers: in an app they can be photos; not here, so as not to add weight. */
 const PEOPLE = ["OR", "PB", "LS", "DW", "CW", "NC", "DG", "AM", "KL", "ZB"].map((i) => (
 	<Avatar key={i} initials={i} size="md" />
 ));

@@ -35,7 +35,7 @@ describe("CodeSnippet: líneas destacadas", () => {
 		const hidden = container.querySelectorAll("code .sr-only");
 		expect(hidden).toHaveLength(3);
 		for (const h of hidden) expect(h.className).toContain("sr-only");
-		// El texto oculto abre cada bloque: va en la primera línea de cada uno
+		// The hidden text opens each block: it goes in the first line of each one
 		expect(marked(container)).toEqual([
 			"línea destacadaconst a = 1",
 			"const b = 2",

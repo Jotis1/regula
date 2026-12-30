@@ -1,5 +1,5 @@
-// Tira de seis diapositivas para la página de prueba `visual/carousel-strip` (e2e sin JavaScript). Las diapositivas son
-// nodos React, así que no se pueden armar en un `.astro`.
+// Strip of six slides for the test page `visual/carousel-strip` (e2e without JavaScript). The slides are React nodes,
+// so they cannot be put together in an `.astro`.
 import { Carousel } from "@jotis-me/react";
 
 export function CarouselStripTest() {

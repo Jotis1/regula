@@ -1,4 +1,4 @@
-// Tipos del artefacto (design D6): un único `index.d.ts` hecho con dts-bundle-generator desde packages/react/dist.
+// Types of the artifact (design D6): a single `index.d.ts` made with dts-bundle-generator from packages/react/dist.
 import Module, { createRequire } from "node:module";
 import { join } from "node:path";
 import { REACT } from "./paths";
@@ -6,9 +6,9 @@ import { REACT } from "./paths";
 const local = createRequire(join(import.meta.dirname, "../package.json"));
 
 /**
- * dts-bundle-generator pide `typescript >=5` como dependencia propia y Bun le enlaza el TypeScript 7 de la raíz, que no
- * tiene API de JavaScript. Mientras corre, `require("typescript")` se resuelve al 6 de este paquete (Bun no admite
- * overrides anidados). Solo cambia esa petición y se restaura al terminar.
+ * dts-bundle-generator asks for `typescript >=5` as its own dependency and Bun links it to the root's TypeScript 7,
+ * which has no JavaScript API. While it runs, `require("typescript")` resolves to the 6 of this package (Bun does not
+ * support nested overrides). Only that request changes and it is restored at the end.
  */
 function withTypeScript6<T>(run: () => T): T {
 	const ts6 = local.resolve("typescript");

@@ -119,13 +119,13 @@ const matches = (item: CommandItem, words: string[]) => {
 };
 
 /**
- * Menú de comandos (⌘K) para saltar entre apps de la suite y lanzar acciones escribiendo.
- * Filtra mientras escribes (etiqueta, descripción y `keywords`); ↑ ↓ para moverse, ↵ para ejecutar, Esc para cerrar.
- * El atajo global lo registra la app: este componente solo se abre y se cierra con `open` y `onClose`.
+ * Command menu (⌘K) to jump between apps of the suite and launch actions by typing. It filters while you type (label,
+ * description and `keywords`); ↑ ↓ to move, ↵ to run, Esc to close. The app registers the global shortcut: this
+ * component is only opened and closed with `open` and `onClose`.
  */
 export function CommandMenu({ open = true, contained, onClose, labels, ...rest }: CommandMenuProps) {
 	const m = useMessages();
-	// Cada apertura es un buscador nuevo, también si llega a mitad de la salida: parte otra vez de su texto inicial
+	// Each opening is a new search box, also if it comes halfway through the exit: it starts again from its initial text
 	const opening = useRef(0);
 	const wasOpen = useRef(false);
 	if (open !== wasOpen.current) {
@@ -137,7 +137,7 @@ export function CommandMenu({ open = true, contained, onClose, labels, ...rest }
 			open={open}
 			from="quick"
 			contained={contained}
-			// Sin `onClose` también se puede descartar, como siempre: solo que la app no se entera
+			// Without `onClose` it can also be dismissed, as always: the app just does not find out
 			onClose={() => onClose?.()}
 			label={labels?.dialog ?? m.commandMenu}
 			// The space above the panel is the first thing to go when the screen is low
@@ -157,7 +157,7 @@ export function CommandMenu({ open = true, contained, onClose, labels, ...rest }
 	);
 }
 
-/** El buscador y su lista. Solo está montado mientras el menú se ve. */
+/** The search box and its list. It is only mounted while the menu is seen. */
 function CommandSearch({
 	onClose,
 	groups,
@@ -183,13 +183,13 @@ function CommandSearch({
 	const [active, setActive] = useState(0);
 	const id = useId();
 	const listRef = useRef<HTMLDivElement>(null);
-	// Último `onQueryChange` y si ya se avisó del texto inicial en esta apertura
+	// Latest `onQueryChange` and whether the initial text was already reported in this opening
 	const notify = useRef(onQueryChange);
 	notify.current = onQueryChange;
 	const announced = useRef(false);
 
-	// Una sola vez por apertura
-	// biome-ignore lint/correctness/useExhaustiveDependencies: solo cuenta el texto con el que se abre
+	// Only once per opening
+	// biome-ignore lint/correctness/useExhaustiveDependencies: only the text it opens with counts
 	useEffect(() => {
 		if (announced.current) return;
 		announced.current = true;
@@ -204,12 +204,12 @@ function CommandSearch({
 	const current = Math.min(active, Math.max(flat.length - 1, 0));
 	const optionId = (i: number) => `${id}-opt-${i}`;
 
-	// Mantiene la opción activa a la vista desplazando solo la lista (scrollIntoView movería también la página)
+	// Keeps the active option in view by scrolling only the list (scrollIntoView would also move the page)
 	useEffect(() => {
 		const list = listRef.current;
 		const el = list?.ownerDocument.getElementById(optionId(current));
 		if (!list || !el) return;
-		const top = el.offsetTop; // la lista es `relative`: offsetTop ya es relativo a ella
+		const top = el.offsetTop; // the list is `relative`: offsetTop is already relative to it
 		if (top < list.scrollTop) list.scrollTop = top;
 		else if (top + el.offsetHeight > list.scrollTop + list.clientHeight)
 			list.scrollTop = top + el.offsetHeight - list.clientHeight;
@@ -250,7 +250,7 @@ function CommandSearch({
 			<div className="flex flex-none items-center gap-2 p-4 text-fg-quaternary shadow-[inset_0_-1px_0_var(--border-secondary)]">
 				<SearchLg size={20} />
 				<input
-					// biome-ignore lint/a11y/noAutofocus: el buscador es lo único que hay que hacer al abrir el menú
+					// biome-ignore lint/a11y/noAutofocus: the search box is the only thing to do when the menu opens
 					autoFocus={autoFocus}
 					data-autofocus={autoFocus ? "" : undefined}
 					value={query}
@@ -280,9 +280,9 @@ function CommandSearch({
 					className="relative max-h-[360px] min-h-0 overflow-auto"
 				>
 					{visible.map((g, gi) => (
-						// biome-ignore lint/a11y/useSemanticElements: grupo de opciones de un listbox; un <fieldset> no vale ahí
+						// biome-ignore lint/a11y/useSemanticElements: group of options of a listbox; a <fieldset> is not valid there
 						<div
-							// biome-ignore lint/suspicious/noArrayIndexKey: los grupos pueden repetir etiqueta
+							// biome-ignore lint/suspicious/noArrayIndexKey: groups can repeat their label
 							key={gi}
 							role="group"
 							aria-labelledby={`${id}-g${gi}`}
@@ -298,7 +298,7 @@ function CommandSearch({
 								index++;
 								const i = index;
 								return (
-									// biome-ignore lint/a11y/useKeyWithClickEvents: el teclado va por el buscador (aria-activedescendant)
+									// biome-ignore lint/a11y/useKeyWithClickEvents: the keyboard goes through the search box (aria-activedescendant)
 									<div
 										key={optionId(i)}
 										id={optionId(i)}
@@ -311,7 +311,7 @@ function CommandSearch({
 									>
 										{item.icon ? iconSlot(item.icon, 20) : null}
 										<span className="flex min-w-0 flex-1 items-baseline gap-2">
-											{/* La etiqueta no se parte: si no cabe todo, se recorta la descripción */}
+											{/* The label does not break: if not everything fits, the description is cut */}
 											<span className="shrink-0 whitespace-nowrap">{item.label}</span>
 											{item.description ? (
 												<span className="truncate font-normal text-tertiary">

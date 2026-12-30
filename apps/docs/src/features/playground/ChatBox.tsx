@@ -1,8 +1,9 @@
-// ChatBox en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
-// Con `animate`, el chat del ejemplo recibe un mensaje cada 2,5 s en ventana deslizante de 8, como en un directo: si no
-// entrara ninguno, la animación no se vería (design D9 de add-live-interaction-pieces). El temporizador es de la web y
-// no del componente: el código del ejemplo sigue enseñando solo `<ChatBox messages={…} animate />`.
-// `onSelect` es una función y no cruza de Astro: se elige como «Seleccionable», y el envoltorio guarda el elegido.
+// ChatBox in the interactive example: one file per component so that each page loads only its own (design D4).
+// With `animate`, the chat of the example receives a message every 2.5 s in a sliding window of 8, as in a live stream:
+// if none came in, the animation would not be seen (design D9 of add-live-interaction-pieces). The timer belongs to the
+// site and not to the component: the code of the example still shows only `<ChatBox messages={…} animate />`.
+// `onSelect` is a function and does not cross from Astro: it is chosen as «Seleccionable», and the wrapper keeps the
+// chosen one.
 import { ChatBox, type ChatBoxProps, type ChatMessage } from "@jotis-me/react";
 import { useEffect, useState } from "react";
 import { DEMO_CHAT } from "../../lib/chat-demo";

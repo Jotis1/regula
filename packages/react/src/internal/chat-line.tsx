@@ -1,4 +1,4 @@
-// Fila de un mensaje del chat: la comparten ChatBox y StreamPinnedMessage para que se vean igual.
+// Row of a chat message: ChatBox and StreamPinnedMessage share it so that they look the same.
 import { Announcement01, CornerUpLeft, SlashCircle01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { ChatBadge, type ChatBadgeImage, type ChatBadgeType } from "../components/ChatBadge.js";
@@ -75,7 +75,7 @@ export interface ChatMessage {
 	selectable?: boolean;
 }
 
-// Clases enteras: Tailwind solo genera las que ve escritas.
+// Whole classes: Tailwind only generates the ones it sees written.
 const TONE: Record<ChatTone, string> = {
 	brand: "text-utility-brand-700",
 	sky: "text-utility-sky-700",
@@ -128,8 +128,8 @@ function Marks({ message: m, mark }: { message: ChatMessage; mark: number }) {
 }
 
 /**
- * Insignias, nombre con dos puntos y texto de un mensaje, en línea (design D7 y D8 de add-live-interaction-pieces).
- * Las insignias y el nombre van en un grupo que no se parte; el texto sigue detrás y parte donde haga falta.
+ * Badges, name with a colon and text of a message, inline (design D7 and D8 of add-live-interaction-pieces). The badges
+ * and the name go in a group that does not break; the text follows and breaks wherever it needs to.
  */
 export function ChatLine({ message: m, emotes, mark = 20, deleted = es.chatDeleted }: ChatLineProps) {
 	// Its text must not be in the page at all
@@ -165,8 +165,8 @@ export function ChatLine({ message: m, emotes, mark = 20, deleted = es.chatDelet
 					{m.text ? ":" : null}
 				</span>
 			</span>
-			{/* Sin espacio entre el nombre y el texto no habría dónde partir la línea, y `wrap-anywhere` cortaría la
-			    primera palabra por la mitad. `<wbr>` da ese punto de corte sin ocupar sitio. */}
+			{/* Without a space between the name and the text there would be nowhere to break the line, and `wrap-anywhere`
+			   would cut the first word in half. `<wbr>` gives that break point without taking up space. */}
 			<wbr />
 			<span className="text-primary">
 				<ChatText text={m.text} emotes={emotes} />

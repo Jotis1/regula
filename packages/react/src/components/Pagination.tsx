@@ -104,7 +104,7 @@ export interface PaginationProps {
 	className?: string;
 }
 
-/** Números que se muestran: todos hasta 7 páginas; con más, recorta con "…". */
+/** Numbers that are shown: all of them up to 7 pages; with more, it cuts with "…". */
 export function pageList(current: number, total: number): (number | "…")[] {
 	if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
 	if (current <= 3 || current >= total - 2) return [1, 2, 3, "…", total - 2, total - 1, total];
@@ -141,7 +141,7 @@ function Numbers({ ctx, size, grouped }: { ctx: Ctx; size: NumberSize; grouped?:
 				{pageList(current, pages).map((n, i) =>
 					n === "…" ? (
 						<span
-							// biome-ignore lint/suspicious/noArrayIndexKey: puede haber dos huecos; su posición los distingue
+							// biome-ignore lint/suspicious/noArrayIndexKey: there can be two gaps; their position tells them apart
 							key={`gap-${i}`}
 							aria-hidden="true"
 							className={cx(
@@ -244,7 +244,8 @@ function PageSizeSelect({
 	text: PaginationLabels;
 	plain?: boolean;
 }) {
-	// `<select>` nativo y no `Select`: este con su lista de React Aria sumaba ~80 kB a todo el que pagina una tabla
+	// Native `<select>` and not `Select`: the latter, with its React Aria list, added ~80 kB to everyone who paginates a
+	// table
 	return (
 		<span className="relative inline-flex items-center">
 			<select
@@ -295,7 +296,7 @@ const ROW =
 	"@container flex w-full items-center gap-3 font-body shadow-[inset_0_1px_0_var(--border-secondary)]";
 const CARD = "px-6 pt-3 pb-4 max-md:px-4 max-md:py-3";
 
-/** Paginación de tabla, de página o de tarjeta, separada del contenido por una línea `border-secondary`. */
+/** Pagination of a table, a page or a card, separated from the content by a `border-secondary` line. */
 export function Pagination({
 	total,
 	page,

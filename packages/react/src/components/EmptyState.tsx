@@ -62,7 +62,7 @@ export interface EmptyStateProps {
 	className?: string;
 }
 
-/** Escala de los dibujos del Figma (hechos a `md`) en cada tamaño. */
+/** Scale of the Figma drawings (made at `md`) in each size. */
 const SCALE: Record<EmptyStateSize, number> = { sm: 0.88, md: 1, lg: 1.28 };
 const ILLUSTRATION_ICON: Record<EmptyStateIllustration, IconComponent> = {
 	cloud: SearchLg,
@@ -81,18 +81,18 @@ function Drawing({ drawing, scale }: { drawing: EmptyMediaDrawing; scale: number
 			aria-hidden="true"
 			focusable="false"
 			className="block overflow-visible"
-			// biome-ignore lint/security/noDangerouslySetInnerHtml: dibujo del propio paquete, importado del Figma
+			// biome-ignore lint/security/noDangerouslySetInnerHtml: drawing of the package itself, imported from the Figma
 			dangerouslySetInnerHTML={{ __html: drawing.inner }}
 		/>
 	);
 }
 
-/** Desvanecido hacia los lados de las cabeceras con avatares o logos. */
+/** Fade towards the sides of the headers with avatars or logos. */
 const FADE_X: CSSProperties = {
 	maskImage: "linear-gradient(90deg, transparent, black 25%, black 75%, transparent)",
 };
 
-/** Avatares en tres anillos alrededor del icono, como el nodo «Users radius» del Figma. */
+/** Avatars in three rings around the icon, like the «Users radius» node of the Figma. */
 const RADIUS_SPOTS: [number, number][] = [
 	[-118, -52],
 	[-62, -86],
@@ -125,7 +125,7 @@ function Media({
 		return (
 			<div aria-hidden="true" className="relative" style={{ width: drawing.width * scale }}>
 				<Drawing drawing={drawing} scale={scale} />
-				{/* El círculo de cristal del Figma: negro al 20 % con desenfoque del fondo */}
+				{/* The glass circle of the Figma: black at 20% with a blurred background */}
 				<span
 					className="absolute inline-flex items-center justify-center rounded-full bg-alpha-black-20 text-fg-white backdrop-blur-sm"
 					style={{
@@ -202,7 +202,7 @@ function Media({
 					const [x, y] = RADIUS_SPOTS[i] as [number, number];
 					return (
 						<span
-							// biome-ignore lint/suspicious/noArrayIndexKey: posiciones fijas
+							// biome-ignore lint/suspicious/noArrayIndexKey: fixed positions
 							key={i}
 							className="absolute top-1/2 left-1/2 inline-flex -translate-x-1/2 -translate-y-1/2"
 							style={{ marginLeft: x * scale, marginTop: y * scale }}
@@ -224,14 +224,14 @@ function Media({
 				style={{ ...FADE_X, width: 512 * scale }}
 			>
 				{items.slice(0, half).map((item, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: posiciones fijas
+					// biome-ignore lint/suspicious/noArrayIndexKey: fixed positions
 					<span key={i} className="inline-flex shrink-0">
 						{item}
 					</span>
 				))}
 				{center}
 				{items.slice(half).map((item, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: posiciones fijas
+					// biome-ignore lint/suspicious/noArrayIndexKey: fixed positions
 					<span key={i + half} className="inline-flex shrink-0">
 						{item}
 					</span>
@@ -239,7 +239,7 @@ function Media({
 			</div>
 		);
 	}
-	// integrations: dos filas desplazadas medio hueco, desvanecidas hacia los lados
+	// integrations: two rows offset by half a slot, faded towards the sides
 	const half = Math.ceil(items.length / 2);
 	const rows = [items.slice(0, half), items.slice(half)];
 	return (
@@ -250,14 +250,14 @@ function Media({
 		>
 			{rows.map((row, r) => (
 				<div
-					// biome-ignore lint/suspicious/noArrayIndexKey: dos filas fijas
+					// biome-ignore lint/suspicious/noArrayIndexKey: two fixed rows
 					key={r}
 					className="flex items-center gap-3"
 					style={{ marginLeft: r === 0 ? 0 : 60 * scale }}
 				>
 					{row.map((item, i) => (
 						<span
-							// biome-ignore lint/suspicious/noArrayIndexKey: posiciones fijas
+							// biome-ignore lint/suspicious/noArrayIndexKey: fixed positions
 							key={i}
 							className="inline-flex shrink-0 items-center justify-center rounded-xl bg-fg-white p-2.5 shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]"
 						>
@@ -270,7 +270,8 @@ function Media({
 	);
 }
 
-// Huecos del Figma: sm 16 entre cabecera y texto, 4 en el texto y 24 hasta las acciones; md 20, 8 y 32; lg 24, 8 y 32
+// Gaps of the Figma: sm 16 between header and text, 4 in the text and 24 to the actions; md 20, 8 and 32; lg 24, 8 and
+// 32
 const TEXT: Record<EmptyStateSize, { root: string; title: string; description: string; actions: string }> = {
 	sm: {
 		root: "flex flex-col items-center gap-4 px-4 py-8 text-center font-body",
@@ -292,7 +293,7 @@ const TEXT: Record<EmptyStateSize, { root: string; title: string; description: s
 	},
 };
 
-/** Lo que se ve cuando una lista, tabla o búsqueda no tiene contenido: qué pasa y qué hacer. */
+/** What is seen when a list, table or search has no content: what happens and what to do. */
 export function EmptyState({
 	icon = SearchLg,
 	title,
@@ -306,13 +307,13 @@ export function EmptyState({
 	className,
 }: EmptyStateProps) {
 	const Heading = `h${headingLevel}` as "h3";
-	// Clases enteras por tamaño: `sm` es el EmptyState de siempre y su HTML no cambia
+	// Whole classes by size: `sm` is the original EmptyState and its HTML does not change
 	const t = TEXT[size];
 	return (
 		<div
 			className={cx(
 				t.root,
-				// Los fondos de rejilla y círculos van por detrás del texto y los botones
+				// The grid and circle backgrounds go behind the text and the buttons
 				media !== "icon" && "isolate",
 				// Their grid is wider than a phone
 				(media === "file" || media === "folder") && "overflow-x-clip",

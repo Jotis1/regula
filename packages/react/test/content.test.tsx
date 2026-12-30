@@ -76,7 +76,7 @@ describe("CalendarView", () => {
 				.getAllByRole("columnheader")
 				.map((h) => h.textContent),
 		).toEqual(["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"]);
-		// 1 de octubre de 2026 es jueves: la primera fila empieza el lunes 28 de septiembre
+		// 1 October 2026 is a Thursday: the first row starts on Monday 28 September
 		const firstRow = within(table).getAllByRole("row")[1] as HTMLElement;
 		expect(within(firstRow).getAllByRole("cell")[0]?.className).toContain("bg-secondary");
 		expect(screen.getByText("jueves, 29 de octubre, hoy")).toBeTruthy();

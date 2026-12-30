@@ -1,7 +1,7 @@
 ---
-// Navegación entre los sets de iconos y recursos (de línea, logos, banderas, pagos, archivos y cursores): `Tabs` `underline`
-// con `href`, que se pinta en el servidor como una `<nav>` de enlaces, sin JavaScript. Cada set lleva su recuento,
-// calculado de los paquetes, y el actual va con `aria-current="page"`. En móvil la fila se desplaza en horizontal.
+// Navigation between the sets of icons and resources (line, logos, flags, payments, files and cursors): `Tabs`
+// `underline` with `href`, painted on the server as a `<nav>` of links, without JavaScript. Each set carries its count,
+// calculated from the packages, and the current one has `aria-current="page"`. On mobile the row scrolls horizontally.
 import { Tabs } from "@jotis-me/react";
 import { buildEntries, countLogos, FILE_GROUP, type IconSet, setTabs } from "../lib/gallery";
 import { FLAGS, ICON_NAMES } from "../lib/untitled";
@@ -11,7 +11,7 @@ interface Props {
 }
 const { current } = Astro.props;
 
-// Los mismos SVG que piden las páginas de cada set: aquí solo se cuentan
+// The same SVGs that the pages of each set ask for: here they are only counted
 const logos = import.meta.glob<string>("../../../../packages/assets/dist/logos/*/*.svg", {
 	query: "?no-inline",
 	import: "default",

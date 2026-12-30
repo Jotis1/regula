@@ -1,9 +1,9 @@
-// Prohíbe colores hex y utilidades de la paleta cruda de Tailwind en los componentes:
-// todo color sale de un token semántico. Uso: bun run scripts/check-colors.ts src
+// Forbids hex colours and utilities of the raw Tailwind palette in the components:
+// every colour comes from a semantic token. Usage: bun run scripts/check-colors.ts src
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
-/** Ficheros con paleta propia documentada en la guía. Cada excepción lleva su motivo. */
+/** Files with a palette of their own documented in the guide. Each exception carries its reason. */
 export const ALLOWED: Record<string, string> = {
 	"components/AppIcon.tsx": "El tono de cada app vive solo en su icono (guía, «Iconos de app»).",
 	"app-icon/data.ts": "La paleta y las letras de cada app (guía, «Iconos de app»).",
@@ -22,17 +22,17 @@ const PALETTE =
 	"slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
 const PREFIX =
 	"bg|text|border|border-[trblxy]|ring|ring-offset|outline|fill|stroke|from|via|to|divide|placeholder|shadow|decoration|accent|caret";
-// `bg-indigo-600`, `hover:text-gray-500/50`; no `bg-utility-neutral-300`, que es un token
+// `bg-indigo-600`, `hover:text-gray-500/50`; not `bg-utility-neutral-300`, which is a token
 const RAW_UTILITY = new RegExp(
 	String.raw`(?<![\w-])(?:[\w-]+:)*(?:${PREFIX})-(?:(?:${PALETTE})-\d{2,3}|white|black)(?:\/\d+)?(?![\w-])`,
 	"g",
 );
 const HEX = /(?<![\w&])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![\w-])/gi;
-// Colores escritos como función: también cuentan, para que no se cuelen como `rgb(…)`
+// Colours written as a function: they count too, so that they do not slip in as `rgb(…)`
 const FUNCTION = /\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(\s*[\d.]/gi;
-// `text-white` y `fg-white` son tokens de la guía, no paleta cruda
+// `text-white` and `fg-white` are tokens of the guide, not the raw palette
 const TOKENS = new Set(["text-white", "text-fg-white"]);
-/** Excepción de una línea con su motivo: `// color-fijo: <motivo de la guía>` en la línea anterior. */
+/** One-line exception with its reason: `// color-fijo: <motivo de la guía>` on the line before. */
 const EXCEPTION = /\/\/\s*color-fijo:\s*\S/;
 
 export interface Finding {

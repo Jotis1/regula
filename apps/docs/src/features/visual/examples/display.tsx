@@ -1,4 +1,4 @@
-// Puertos de las vistas previas de Badge, Tag y los avatares (reference/components/*/preview.html).
+// Ports of the previews of Badge, Tag and the avatars (reference/components/*/preview.html).
 
 import { SocialStripeLogo } from "@jotis-me/assets/logos";
 import {
@@ -34,7 +34,7 @@ import { row, stack } from "./actions";
 
 const noop = () => {};
 
-/** Los cinco colores en `pill` con el badge delante, y `modern` y el badge detrás en los dos tamaños. */
+/** The five colours in `pill` with the badge in front, and `modern` and the badge behind in both sizes. */
 export function BadgeGroupExample() {
 	return (
 		<div className="flex flex-col items-start gap-4">
@@ -133,7 +133,10 @@ export function BadgeExample() {
 	);
 }
 
-/** Lo de siempre, bandera y avatar delante, y la casilla del Figma en los tres tamaños (se marca sin hidratar: es nativa). */
+/**
+ * The usual one, flag and avatar in front, and the Figma checkbox in the three sizes (it is checked without hydrating:
+ * it is native).
+ */
 export function TagExample() {
 	return (
 		<div className={stack}>
@@ -176,8 +179,8 @@ export function TagExample() {
 const AVATAR_SIZES = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
 
 /**
- * Los seis tamaños con iniciales, el estado y el icono sin foto, y las tres insignias del Figma (verificado,
- * contador y empresa) en los seis tamaños. El logo de empresa es uno de `@jotis-me/assets/logos`.
+ * The six sizes with initials, the status and the icon without a photo, and the three badges of the Figma (verified,
+ * counter and company) in the six sizes. The company logo is one from `@jotis-me/assets/logos`.
  */
 export function AvatarExample() {
 	return (
@@ -227,7 +230,7 @@ export function AvatarExample() {
 	);
 }
 
-/** El grupo en `md` y, con `onAdd`, el botón de añadir en los tres tamaños del Figma. */
+/** The group in `md` and, with `onAdd`, the add button in the three sizes of the Figma. */
 export function AvatarGroupExample() {
 	return (
 		<div className={stack}>
@@ -256,8 +259,7 @@ export function AvatarGroupExample() {
 	);
 }
 
-/** Los tres tamaños del Figma: `sm`, `md` (el de siempre) y `lg`. */
-/** Los tres tipos de check en los tres colores, en los cuatro tamaños. */
+/** The three check types in the three colours, in the four sizes. */
 export function CheckIconExample() {
 	return (
 		<div className={stack}>
@@ -274,7 +276,7 @@ export function CheckIconExample() {
 	);
 }
 
-/** Una lista por tipo, con los tres tamaños. */
+/** One list per type, with the three sizes. */
 export function CheckItemExample() {
 	return (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-8">
@@ -296,7 +298,7 @@ export function CheckItemExample() {
 	);
 }
 
-/** Los once rellenos del Figma (de 0 a 5 en medios puntos), en amarillo y en gris, y los tres tamaños. */
+/** The eleven fills of the Figma (from 0 to 5 in half points), in yellow and in gray, and the three sizes. */
 export function RatingExample() {
 	return (
 		<div className={stack}>
@@ -315,7 +317,7 @@ export function RatingExample() {
 	);
 }
 
-/** Con estrellas y sin ellas. */
+/** With stars and without them. */
 export function RatingBadgeExample() {
 	return (
 		<div className={`${row} items-center gap-8`}>
@@ -325,7 +327,7 @@ export function RatingBadgeExample() {
 	);
 }
 
-/** Foto de perfil: con iniciales y sello, el icono de usuario y las iniciales sin sello, en los tres tamaños. */
+/** Profile photo: with initials and seal, the user icon and the initials without seal, in the three sizes. */
 export function AvatarProfilePhotoExample() {
 	return (
 		<div className={stack}>
@@ -388,7 +390,7 @@ export function KbdExample() {
 	);
 }
 
-/** Rejilla de baldosas: una elegida, un enlace y los tres tamaños de vista previa. */
+/** Grid of tiles: a chosen one, a link and the three preview sizes. */
 export function IconTileExample() {
 	return (
 		<div className={stack}>
@@ -408,7 +410,7 @@ export function IconTileExample() {
 	);
 }
 
-/** Un token en fila (para una celda de tabla) y en tarjeta. Lleva su CopyTooltip, que avisa al copiar. */
+/** A token in a row (for a table cell) and in a card. It has its own CopyTooltip, which gives notice on copying. */
 export function TokenSwatchExample() {
 	return (
 		<div className={stack}>

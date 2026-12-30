@@ -1,7 +1,7 @@
 import { COMPOSITION_FILES, COMPOSITIONS } from "./compositions";
 
-// Fichero de src/features/visual/examples/ que exporta `<Nombre>Example` para cada ejemplo del registro (design D11). La isla
-// VisualExample carga solo ese fichero; un test lo compara con registry.ts.
+// File in src/features/visual/examples/ that exports `<Name>Example` for each example in the registry (design D11). The
+// VisualExample island only loads that file; a test compares it with registry.ts.
 export const EXAMPLE_FILES: Record<string, string> = {
 	AppIcon: "brand",
 	FeaturedIcon: "feedback",
@@ -152,6 +152,6 @@ export const EXAMPLE_FILES: Record<string, string> = {
 	StreamScene: "stream",
 	ChannelPanel: "stream",
 	ChannelBanner: "stream",
-	// Las composiciones, en el fichero de su componente
+	// The compositions, in the file of their component
 	...Object.fromEntries(COMPOSITIONS.map((c) => [c.name, COMPOSITION_FILES[c.of] as string])),
 };

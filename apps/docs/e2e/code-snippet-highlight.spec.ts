@@ -1,4 +1,4 @@
-// CodeSnippet: una línea destacada cubre todo el ancho que se desplaza, también si es más larga que el bloque.
+// CodeSnippet: a highlighted line covers the whole width that scrolls, also if it is longer than the block.
 import { expect, hydrated, test } from "./fixtures";
 
 test("Línea destacada larga: el destacado llega de borde a borde del área que se desplaza", async ({

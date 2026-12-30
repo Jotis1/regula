@@ -114,7 +114,7 @@ function colorsOf(data: PieChartSlice[], sizes: number[], kept: number[]): strin
 	return kept.map((i) => (i === grey ? GREY : seriesColor(palette.indexOf(i), color(i))));
 }
 
-/** Gráfica circular o de dónut para el reparto de un total. Cada porción se mira al pasar y se fija al pulsar. */
+/** Pie or donut chart for the split of a total. Each slice is looked at on hover and is fixed on press. */
 export function PieChart({
 	data,
 	size = 200,
@@ -168,7 +168,7 @@ export function PieChart({
 	const inner = r * hole;
 	/** How wide the centre is, as a fraction of the side. Without a hole, the text goes on the slices. */
 	const room = hole ? hole * 0.85 : 1;
-	// Mientras se anima, los números no enseñan más decimales que los datos
+	// While it animates, the numbers do not show more decimals than the data
 	const precision = Math.min(6, Math.max(0, ...goal.map(decimals)));
 	const share = (v: number) => (total ? v / total : 0);
 
@@ -310,7 +310,7 @@ export function PieChart({
 								transformOrigin: `${r}px ${r}px`,
 							},
 						};
-						// Un arco no puede dar la vuelta entera: una sola porción es un anillo
+						// An arc cannot go all the way round: a single slice is a ring
 						if (arc.step >= TURN - 1e-6)
 							return (
 								<circle
@@ -329,7 +329,7 @@ export function PieChart({
 							other && other.apart < 1 && arc.apart < 1
 								? GAP * Math.max(other.apart, arc.apart)
 								: GAP;
-						// En las diminutas, el hueco se queda en la mitad de su ancho
+						// In the tiny ones, the gap stays at half of their width
 						const before = Math.min(between(arcs[k - 1]), arc.step / 4);
 						const after = Math.min(between(arcs[k + 1]), arc.step / 4);
 						return (

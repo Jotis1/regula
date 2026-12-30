@@ -18,7 +18,7 @@ const write = (path: string, text: string) => {
 };
 const gz = (text: string) => gzipSync(Buffer.from(text)).length;
 
-// Isla `Menu` que importa un chunk compartido y, por import dinámico, otro que solo se pide a demanda.
+// `Menu` island that imports a shared chunk and, by dynamic import, another one that is only requested on demand.
 const menu = 'import{a}from"./shared.js";export default a;';
 const shared = `export const a=1;${"x".repeat(2000)}`;
 const lazy = `export const b=2;${"y".repeat(3000)}`;
@@ -33,11 +33,11 @@ write(
 );
 write("components/button/index.html", "<html><body>sin JS</body></html>");
 
-// Isla VisualExample (design D11): pide a demanda el fichero de ejemplos de su componente y no los demás
+// VisualExample island (design D11): it requests on demand the examples file of its component and not the others
 const visual =
 	'const f={"./examples/display.tsx":()=>d(()=>import(`./display.js`)),"./examples/forms.tsx":()=>d(()=>import(`./forms.js`))};';
 const display = `import{a}from"./shared.js";export const AvatarExample=a;${"z".repeat(1000)}`;
-// En su propio dist, para no cambiar la lista de páginas del resto de tests
+// In its own dist, so as not to change the list of pages of the other tests
 const distVisual = mkdtempSync(join(tmpdir(), "page-weight-visual-"));
 afterAll(() => rmSync(distVisual, { recursive: true, force: true }));
 const writeVisual = (path: string, text: string) => {
@@ -109,7 +109,7 @@ describe("page-weight", () => {
 		const budget = { default: 10, pages: { "/": 30, "/components/*/": 50 } };
 		expect(limitOf(budget, "/")).toBe(30 * 1024);
 		expect(limitOf(budget, "/components/button/")).toBe(50 * 1024);
-		// `*` es un segmento: no encaja con el índice ni con rutas más hondas
+		// `*` is one segment: it does not match the index or deeper routes
 		expect(limitOf(budget, "/components/")).toBe(10 * 1024);
 		expect(limitOf(budget, "/components/button/full/")).toBe(10 * 1024);
 	});
@@ -130,7 +130,7 @@ describe("page-weight", () => {
 		const page = weighPage(distStyles, "index.html");
 		expect(page.html.gz).toBe(gz(styledHtml));
 		expect(page.css).toEqual({ raw: sheet.length + print.length, gz: gz(sheet) + gz(print), files: 2 });
-		// Una página sin hojas no pesa nada de CSS
+		// A page without style sheets weighs nothing in CSS
 		expect(weighPage(distStyles, "plain/index.html").css).toEqual({ raw: 0, gz: 0, files: 0 });
 	});
 

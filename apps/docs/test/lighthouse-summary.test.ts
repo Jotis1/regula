@@ -13,7 +13,7 @@ describe("resumen de Lighthouse (PRF-003)", () => {
 	it("el CLS por encima del límite y la accesibilidad por debajo de 90 son errores", () => {
 		expect(levelOf({ performance: 0.99, accessibility: 1, cls: 0.25 })).toBe("error");
 		expect(levelOf({ performance: 0.99, accessibility: 0.89, cls: 0 })).toBe("error");
-		// En el límite justo, pasa
+		// Right at the limit, it passes
 		expect(levelOf({ performance: 0.9, accessibility: 0.9, cls: MAX_CLS })).toBe("notice");
 	});
 

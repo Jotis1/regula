@@ -284,7 +284,7 @@ describe("Dropdown: cuentas", () => {
 		);
 		screen.getByRole("button", { name: "Cuenta" }).focus();
 		await userEvent.keyboard("{Enter}");
-		// al abrir, el foco está en «Ver perfil»; tres bajadas llegan a «Sienna»
+		// on opening, the focus is on «Ver perfil»; three presses down reach «Sienna»
 		await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}{Enter}");
 		expect(onAccountChange).toHaveBeenCalledWith("sienna");
 	});

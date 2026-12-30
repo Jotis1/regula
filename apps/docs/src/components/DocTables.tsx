@@ -77,7 +77,10 @@ const EXCEPTION_COLUMNS: TableColumn<ContrastException>[] = [
 	{ key: "how", label: "Cómo se usa", wrap: true, render: (e) => <Rich html={inline(e.how)} /> },
 ];
 
-/** Excepciones de contraste de la guía: los datos y el cálculo, en lib/contrast-exceptions.ts (también los usa el artefacto). */
+/**
+ * Contrast exceptions of the guide: the data and the calculation, in lib/contrast-exceptions.ts (the artifact uses them
+ * too).
+ */
 export function ContrastExceptions() {
 	return (
 		<div className="not-prose my-4">
@@ -146,15 +149,15 @@ export const PropsDataTable = ({ rows, label, kind = "Prop", types = [] }: Props
 );
 
 export interface TokenRow {
-	/** Lo que se lee en el botón. */
+	/** What is read in the button. */
 	name: string;
-	/** Lo que se copia al pulsarlo. */
+	/** What is copied on pressing it. */
 	copy: string;
-	/** La utilidad, junto al nombre, cuando el botón copia otra cosa o no la enseña. */
+	/** The utility, next to the name, when the button copies something else or does not show it. */
 	hint?: string;
-	/** Una frase pintada con el estilo del token, bajo el nombre (tipografía). */
+	/** A sentence painted with the style of the token, under the name (typography). */
 	text?: CSSProperties;
-	/** La muestra de la segunda columna: su clase (`spacer`, `radius-sample`, `shadow-sample`) y su estilo. */
+	/** The sample of the second column: its class (`spacer`, `radius-sample`, `shadow-sample`) and its style. */
 	sample?: { class: string; style: CSSProperties };
 	value?: string;
 	usage: string;

@@ -75,7 +75,7 @@ export interface NumberInputProps extends FieldProps {
 	className?: string;
 }
 
-// Cada botón es tan ancho como alto es el campo (40×40 en `md`, como el Figma).
+// Each button is as wide as the field is high (40×40 in `md`, like the Figma).
 const SQUARE: Record<FieldSize, string> = { sm: "w-9", md: "w-10", lg: "w-11" };
 const STEPPER =
 	"flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-fg-quaternary outline-none transition-colors duration-100 data-hovered:bg-primary_hover data-hovered:text-fg-quaternary_hover data-pressed:bg-primary_hover data-disabled:cursor-not-allowed data-disabled:opacity-50";
@@ -128,7 +128,7 @@ const onStep = (value: number, from: number, step: number) => {
 	return Math.abs(steps - Math.round(steps)) < 1e-9 + Math.abs(steps) * 1e-12;
 };
 
-/** Campo numérico con botones para restar y sumar, mínimo, máximo y paso, en formato `es-ES`. */
+/** Number field with buttons to subtract and add, minimum, maximum and step, in `es-ES` format. */
 export function NumberInput({
 	label,
 	labelAside,
@@ -202,8 +202,8 @@ export function NumberInput({
 					id={id}
 					aria-labelledby={label ? `${id}-label` : undefined}
 				>
-					{/* Como en el campo: estas referencias mandan sobre las de React Aria, que en el HTML de servidor
-					    apuntarían a su etiqueta y su descripción, que aquí no existen. */}
+					{/* As in the field: these references win over those of React Aria, which in the server HTML would point to its
+					    label and its description, which do not exist here. */}
 					<Group
 						ref={field}
 						aria-labelledby={label ? `${id}-label` : ""}
@@ -226,9 +226,9 @@ export function NumberInput({
 								fieldPadding(size),
 							)}
 						>
-							{/* La pista y el error los pinta FieldShell. En el HTML de servidor, React Aria añadiría a
-							    aria-describedby los ids de su descripción y su error, que aquí no existen: este valor
-							    manda sobre el suyo (vacío, sin pista). */}
+							{/* FieldShell paints the hint and the error. In the server HTML, React Aria would add to aria-describedby the
+							    ids of its description and its error, which do not exist here: this value wins over its own (empty,
+							    without a hint). */}
 							<AriaInput
 								ref={ref}
 								placeholder={placeholder}

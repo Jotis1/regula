@@ -1,5 +1,5 @@
-// DatePicker en Chromium real: el modal se abre centrado con el fondo, atrapa el foco y devuelve el foco al cerrarlo;
-// con horas, elegir día y hora deja el campo con los dos.
+// DatePicker in real Chromium: the modal opens centered with the backdrop, traps the focus and returns the focus when
+// it closes; with times, choosing a day and a time leaves the field with both.
 import { expect, hydrated, islandOf, test } from "./fixtures";
 
 test.use({ viewport: { width: 800, height: 900 } });
@@ -20,7 +20,7 @@ test("el modal elige día y hora y devuelve el foco al botón", async ({ page })
 	await trigger.click();
 	const dialog = page.getByRole("dialog", { name: "Selector de fecha" });
 	await expect(dialog).toBeVisible();
-	// Centrado sobre la página: el panel queda dentro de la ventana y el resto no responde
+	// Centered over the page: the panel is inside the window and the rest does not respond
 	const box = await dialog.boundingBox();
 	expect(box && box.x > 0 && box.y > 0).toBeTruthy();
 	await dialog.getByRole("button", { name: /20 de octubre/ }).click();

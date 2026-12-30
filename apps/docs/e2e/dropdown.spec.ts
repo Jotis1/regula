@@ -1,5 +1,6 @@
-// Dropdown en Chromium real: la búsqueda dentro del menú no pierde el foco al filtrar y las cuentas se cambian con el
-// teclado. Las vistas previas abren el menú en línea (`defaultOpen`), así que se prueba el menú que abre el usuario.
+// Dropdown in real Chromium: the search inside the menu does not lose the focus when filtering, and accounts are
+// switched with the keyboard. The previews open the menu inline (`defaultOpen`), so the menu that the user opens is the
+// one tested.
 import { expect, test } from "./fixtures";
 
 test.use({ viewport: { width: 1000, height: 900 } });
@@ -14,7 +15,7 @@ const ready = async (page: import("@playwright/test").Page) => {
 
 test("con searchable, escribir filtra las opciones y el foco sigue en el buscador", async ({ page }) => {
 	await ready(page);
-	// Se cierran los menús en línea para dejar solo lo que abra el usuario
+	// The inline menus are closed to leave only what the user opens
 	await page.mouse.click(5, 5);
 	const search = page.getByRole("searchbox", { name: "Buscar" });
 	await expect(search).toBeVisible();
@@ -28,7 +29,7 @@ test("con searchable, escribir filtra las opciones y el foco sigue en el buscado
 
 test("el menú de cuentas se abre con el teclado y cambia de cuenta", async ({ page }) => {
 	await ready(page);
-	// Las migas son el último disparador de cuenta de la vista previa y su menú empieza cerrado
+	// The breadcrumbs are the last account trigger of the preview and their menu starts closed
 	const trigger = page.getByRole("button", { name: /Arthur Dent/ }).last();
 	await trigger.focus();
 	await page.keyboard.press("Enter");

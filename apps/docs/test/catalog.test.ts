@@ -13,7 +13,7 @@ import {
 
 const dir = fileURLToPath(new URL("../src/content/components/", import.meta.url));
 
-/** Las fichas de la colección: slug (nombre del fichero) y `name` del frontmatter. */
+/** The cards of the collection: slug (file name) and `name` from the frontmatter. */
 const collection = readdirSync(dir)
 	.filter((f) => f.endsWith(".md"))
 	.map((f) => {
@@ -22,7 +22,8 @@ const collection = readdirSync(dir)
 	});
 
 describe("catálogo de componentes", () => {
-	// El recuento no es fijo: el catálogo crece con cada componente (test/catalog-sync.test.ts lo cruza con el paquete)
+	// The count is not fixed: the catalogue grows with each component (test/catalog-sync.test.ts checks it against the
+	// package)
 	it("la colección tiene una ficha por componente del catálogo, cada una con `name`", () => {
 		expect(collection).toHaveLength(catalogComponents().length);
 		expect(collection.filter((c) => !c.name)).toEqual([]);
@@ -144,7 +145,7 @@ describe("catálogo de secciones", () => {
 			],
 		});
 		expect(neighborsOf("AppStoreBadge").next).toBe("Input");
-		// El último de Componentes no salta a Stream, ni el primero de Stream vuelve a Componentes
+		// The last one of Components does not jump to Stream, nor does the first one of Stream go back to Components
 		expect(neighborsOf("ScaledPreview").next).toBe("Footer");
 		expect(neighborsOf("JobPostCard").next).toBeUndefined();
 		expect(neighborsOf("StreamAlert")).toMatchObject({ prev: undefined, next: "StreamEvents" });

@@ -70,7 +70,7 @@ export interface ModalProps {
 	contained?: boolean;
 }
 
-/** Diálogo sobre la página para confirmar o completar una tarea corta sin salir de ella. Un modal, una decisión. */
+/** Dialog over the page to confirm or complete a short task without leaving it. One modal, one decision. */
 export function Modal({
 	open = true,
 	title,
@@ -171,7 +171,7 @@ export function Modal({
 				<div
 					className={cx(
 						"flex shrink-0 flex-wrap-reverse items-center gap-3 px-6 pb-6",
-						// Sin contenido entre medias basta la raya de la cabecera
+						// With no content in between, the line of the header is enough
 						divider && children
 							? "mt-6 pt-6 shadow-[inset_0_1px_0_var(--border-secondary)]"
 							: divider

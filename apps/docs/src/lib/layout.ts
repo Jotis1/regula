@@ -1,11 +1,11 @@
-// Esqueleto común de las páginas con contenido (design D1 de redesign-docs-site-v2). Son cadenas completas, no
-// piezas sueltas, para que Tailwind las vea en el código fuente.
+// Common skeleton of the pages with content (design D1 of redesign-docs-site-v2). They are complete strings, not
+// loose pieces, so that Tailwind sees them in the source code.
 
 /**
- * Columna de lectura: los textos miden 720 px como máximo; los especímenes, las tablas y el ejemplo interactivo (los
- * `not-prose`) van al ancho del contenido.
+ * Reading column: the texts measure 720 px at most; the specimens, the tables and the interactive example (the
+ * `not-prose` ones) take the width of the content.
  */
 export const PAGE_BODY = "prose min-w-0 max-w-none flex-1";
 
-/** La página de componente reparte sus secciones en columna, a 56 px una de otra. */
+/** The component page lays out its sections in a column, 56 px from one another. */
 export const PAGE_SECTIONS = `${PAGE_BODY} flex flex-col gap-14`;

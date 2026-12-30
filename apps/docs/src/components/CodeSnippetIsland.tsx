@@ -1,6 +1,6 @@
-// `CodeSnippet` como isla de la web. Un componente del paquete no se hidrata directamente: Astro apuntaría la isla al
-// índice de `@jotis-me/react`, que pasa a ser punto de entrada y obliga a conservar todos sus componentes en el JS
-// de cada página. Esta isla lo importa por nombre y el bundler solo se lleva lo que usa.
+// `CodeSnippet` as an island of the site. A component of the package is not hydrated directly: Astro would point the
+// island at the index of `@jotis-me/react`, which becomes an entry point and forces all its components to be kept in
+// the JS of every page. This island imports it by name and the bundler only takes what it uses.
 import { CodeSnippet, type CodeSnippetProps } from "@jotis-me/react";
 
 export function CodeSnippetIsland(props: CodeSnippetProps) {

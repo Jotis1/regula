@@ -9,13 +9,13 @@ const tokens: TokensFile = JSON.parse(readFileSync(join(import.meta.dirname, "..
 let build: (candidates: string[]) => string;
 
 beforeAll(async () => {
-	// Fixture: un proyecto con Tailwind v4 que importa tokens y tema como haría una app
+	// Fixture: a project with Tailwind v4 that imports tokens and theme as an app would
 	const input = `@import "tailwindcss";\n${tokensCss(tokens)}\n${themeCss(tokens)}`;
 	const compiler = await compile(input, { base: import.meta.dirname, onDependency: () => {} });
 	build = (candidates) => compiler.build(candidates);
 });
 
-/** Declaraciones de la regla de una clase en el CSS generado. */
+/** Declarations of the rule of a class in the generated CSS. */
 function rule(css: string, className: string): string {
 	const selector = `.${className.replace(/[:/]/g, (c) => `\\${c}`)}`;
 	const i = css.indexOf(`${selector} {`);

@@ -1,5 +1,6 @@
-// Vista previa de ScreenMockup, LaptopMockup, PhoneMockup y BackgroundOverlay. La pantalla se hace con componentes del
-// paquete (sin fotos), pintada a su tamaño real y encogida con ScaledPreview. Va en su propio fichero: lleva gráficas.
+// Preview of ScreenMockup, LaptopMockup, PhoneMockup and BackgroundOverlay. The screen is made with components of the
+// package (without photos), painted at its real size and shrunk with ScaledPreview. It goes in its own file: it has
+// charts.
 
 import {
 	BackgroundOverlay,
@@ -16,7 +17,9 @@ import {
 const MESES = ["Nov", "Dic", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct"];
 const GASTOS = [820, 910, 1100, 880, 940, 870, 1020, 990, 1150, 1240, 1060, 1284];
 
-/** El panel de ejemplo, a 1200 de ancho (escritorio) o 375 (móvil). Es una muestra: `inert` lo saca del orden de Tab. */
+/**
+ * The example dashboard, 1200 wide (desktop) or 375 (mobile). It is a sample: `inert` takes it out of the Tab order.
+ */
 function Panel({ mobile }: { mobile?: boolean }) {
 	return (
 		<div
@@ -67,7 +70,7 @@ function Panel({ mobile }: { mobile?: boolean }) {
 	);
 }
 
-/** Pantalla 3:2 y moderna (escritorio y móvil), con el panel encogido dentro. */
+/** 3:2 and modern screen (desktop and mobile), with the dashboard shrunk inside. */
 export function ScreenMockupExample() {
 	return (
 		<div className="flex flex-col gap-10">
@@ -92,7 +95,7 @@ export function ScreenMockupExample() {
 	);
 }
 
-/** El portátil con el panel en la pantalla. */
+/** The laptop with the dashboard on its screen. */
 export function LaptopMockupExample() {
 	return (
 		<LaptopMockup className="max-w-[720px]">
@@ -103,7 +106,7 @@ export function LaptopMockupExample() {
 	);
 }
 
-/** El teléfono con el panel móvil, con y sin sombra. */
+/** The phone with the mobile dashboard, with and without shadow. */
 export function PhoneMockupExample() {
 	return (
 		<div className="flex flex-wrap items-start gap-10">
@@ -121,7 +124,7 @@ export function PhoneMockupExample() {
 	);
 }
 
-/** Los tres tipos sobre el mismo fondo, con desenfoque; el de la derecha, sin él. */
+/** The three types on the same background, with blur; the one on the right, without it. */
 export function BackgroundOverlayExample() {
 	return (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-6">

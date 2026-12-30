@@ -39,7 +39,7 @@ const LIGHT: Record<StatusColor, string> = {
 	success: "bg-success-secondary text-featured-icon-light-fg-success",
 };
 
-// Los anillos heredan el color del icono: interior al 30 %, exterior al 10 %
+// The rings inherit the colour of the icon: inner one at 30%, outer one at 10%
 const OUTLINE_RINGS =
 	"relative before:absolute before:inset-1.5 before:rounded-full before:border-2 before:border-current before:opacity-30 before:content-[''] after:absolute after:inset-px after:rounded-full after:border-2 after:border-current after:opacity-10 after:content-['']";
 const OUTLINE: Record<StatusColor, string> = {
@@ -50,7 +50,7 @@ const OUTLINE: Record<StatusColor, string> = {
 	success: "text-fg-success-primary",
 };
 
-// Gradiente: anillo exterior al 50 y anillo interior al 100 de la escala utility; en el centro, el sólido
+// Gradient: outer ring at 50 and inner ring at 100 of the utility scale; in the centre, the solid one
 const GRADIENT: Record<StatusColor, string> = {
 	brand: "bg-[radial-gradient(circle,var(--utility-brand-100)_0_62%,var(--utility-brand-50)_63%)] [&>span]:bg-brand-solid",
 	gray: "bg-[radial-gradient(circle,var(--utility-neutral-100)_0_62%,var(--utility-neutral-50)_63%)] [&>span]:bg-secondary-solid",
@@ -73,7 +73,7 @@ const DARK: Record<StatusColor, string> = {
 	warning: "bg-warning-solid",
 	success: "bg-success-solid",
 };
-// Dark: el borde claro y el brillo interior esqueumórfico del Figma sobre el color sólido
+// Dark: the light border and the skeuomorphic inner shine of the Figma over the solid colour
 const DARK_FRAME =
 	"text-fg-white shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--alpha-white-10),inset_0_-2px_0_var(--alpha-black-10)]";
 const DARK_RADIUS: Record<FeaturedIconSize, string> = {
@@ -82,7 +82,7 @@ const DARK_RADIUS: Record<FeaturedIconSize, string> = {
 	lg: "rounded-[12px]",
 	xl: "rounded-xl",
 };
-// Modern neue: marco blanco con filo y, dentro, un cuadrado blanco con sombra
+// Modern neue: white frame with an edge and, inside, a white square with a shadow
 const NEUE_INNER: Record<FeaturedIconSize, string> = {
 	sm: "size-7 rounded-md",
 	md: "size-9 rounded-lg",
@@ -99,7 +99,7 @@ const MODERN_RADIUS: Record<FeaturedIconSize, string> = {
 	xl: "rounded-xl",
 };
 
-/** Icono dentro de una forma, para encabezar modales, alertas, estados vacíos y tarjetas. Es decorativo. */
+/** Icon inside a shape, to head modals, alerts, empty states and cards. It is decorative. */
 export function FeaturedIcon({
 	icon = CheckCircle,
 	color = "brand",

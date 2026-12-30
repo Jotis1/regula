@@ -60,7 +60,7 @@ export interface TagInputProps extends FieldProps {
 	className?: string;
 }
 
-/** Campo que convierte lo escrito en etiquetas al pulsar Enter o coma, sin repetidas ni vacías. */
+/** Field that turns what is typed into tags on pressing Enter or comma, with no repeated or empty ones. */
 export function TagInput({
 	label,
 	labelAside,
@@ -154,8 +154,8 @@ export function TagInput({
 			size={size}
 			className={className}
 		>
-			{/* biome-ignore lint/a11y/noStaticElementInteractions: el clic solo da el foco al campo, que ya se alcanza con el teclado */}
-			{/* biome-ignore lint/a11y/useKeyWithClickEvents: ídem: el teclado llega al campo con Tab */}
+			{/* biome-ignore lint/a11y/noStaticElementInteractions: the click only gives the focus to the field, which the keyboard already reaches */}
+			{/* biome-ignore lint/a11y/useKeyWithClickEvents: same: the keyboard reaches the field with Tab */}
 			<div
 				// Pressing the box or the X of a tag does not leave the field
 				onMouseDown={(e) => {

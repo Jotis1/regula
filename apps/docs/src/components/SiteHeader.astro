@@ -1,9 +1,10 @@
 ---
-// Cabecera de la web, con el `HeaderNav` del paquete (tipo `underline`, design D5 de docs-site-with-own-components). En
-// escritorio va aquí, sin hidratar: el icono de Regula, «jotis.me» como pide BRA-001, las cuatro secciones con la actual
-// subrayada, la búsqueda con aspecto de campo y el selector de tema, que son sus dos islas. Por debajo de lg va
-// SiteHeaderMobile, una isla que solo se hidrata ahí. El icono va en la variante Claro en el tema claro, como pide la guía
-// dentro de una interfaz clara, y en la principal en el oscuro (design §9).
+// Header of the site, with the `HeaderNav` of the package (`underline` type, design D5 of
+// docs-site-with-own-components). On desktop it goes here, not hydrated: the Regula icon, «jotis.me» as BRA-001 asks,
+// the four sections with the current one underlined, the search that looks like a field and the theme selector, which
+// are its two islands. Below lg goes SiteHeaderMobile, an island that only hydrates there. The icon goes in the Claro
+// variant in the light theme, as the guide asks inside a light interface, and in the main one in the dark theme (design
+// §9).
 import { AppIcon, HeaderNav, SkipLink } from "@jotis-me/react";
 import { SiteSearch } from "../features/search/SiteSearch";
 import { SECTIONS, sectionOf } from "../lib/catalog";
@@ -14,7 +15,7 @@ const current = sectionOf(Astro.url.pathname);
 const items = SECTIONS.map((s) => ({ label: s.label, href: s.href, current: current === s.id }));
 ---
 <SkipLink />
-{/* @ts-expect-error: los slots de Astro llegan a HeaderNav como props (brand y actions), que el tipado de la plantilla no ve */}
+{/* @ts-expect-error: the Astro slots reach HeaderNav as props (brand and actions), which the typing of the template does not see */}
 <HeaderNav variant="underline" fullWidth items={items} labels={{ nav: "Secciones" }} className="max-lg:hidden">
 	<a
 		slot="brand"
@@ -26,7 +27,7 @@ const items = SECTIONS.map((s) => ({ label: s.label, href: s.href, current: curr
 		<span class="font-display text-xl font-bold tracking-[-0.02em]">jotis.me</span>
 	</a>
 	<div slot="actions" class="flex items-center gap-8">
-		{/* El tema va antes que la búsqueda: su ancho cambia con lo elegido y así no mueve la búsqueda */}
+		{/* The theme goes before the search: its width changes with the choice, and so the search does not move */}
 		<ThemeMenu client:idle />
 		<SiteSearch client:idle />
 	</div>

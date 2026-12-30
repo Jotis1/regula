@@ -29,7 +29,7 @@ describe("TokenSwatch", () => {
 			const [l, d] = swatches(root);
 			expect(l?.textContent).toContain("#18181b");
 			expect(d?.textContent).toContain("#fafafa");
-			// El color va en línea: no depende del tema de la página
+			// The colour goes inline: it does not depend on the theme of the page
 			expect(chip(l as HTMLElement).style.backgroundColor).toBe("rgb(24, 24, 27)");
 			expect(chip(d as HTMLElement).style.backgroundColor).toBe("rgb(250, 250, 250)");
 		}
@@ -127,7 +127,7 @@ describe("TokenSwatch", () => {
 	});
 
 	it("axe en claro y oscuro, en fila y en tarjeta", async () => {
-		// axe usa temporizadores reales
+		// axe uses real timers
 		vi.useRealTimers();
 		await expectAccessibleInThemes(
 			<div>

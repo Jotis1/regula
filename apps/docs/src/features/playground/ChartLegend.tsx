@@ -1,4 +1,4 @@
-// ChartLegend en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// ChartLegend in the interactive example: one file per component so that each page loads only its own (design D4).
 import { ChartLegend, type ChartLegendProps } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";
 

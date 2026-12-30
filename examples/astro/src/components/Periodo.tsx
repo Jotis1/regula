@@ -1,4 +1,4 @@
-// Envoltorio .tsx: las props que son funciones (onChange) no pueden pasar de un .astro a una isla.
+// .tsx wrapper: props that are functions (onChange) cannot go from an .astro to an island.
 import { ButtonGroup } from "@jotis-me/react";
 import { Clock } from "@untitledui/icons";
 import { useState } from "react";

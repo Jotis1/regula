@@ -30,7 +30,7 @@ describe("Spotlight", () => {
 		expect(el.children).toHaveLength(4);
 		for (const h of el.children) expect(h.className).toContain("bg-fg-white");
 		expect(el.getAttribute("aria-hidden")).toBe("true");
-		// Sin nota no hay descripción
+		// Without a note there is no description
 		expect(wrapper().hasAttribute("aria-describedby")).toBe(false);
 	});
 

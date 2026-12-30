@@ -12,7 +12,7 @@ const PRESETS: DatePickerPreset[] = [
 	{ label: "Mes pasado", start: new Date(2026, 8, 1), end: new Date(2026, 8, 30) },
 ];
 
-/** Celda del día `n` del mes visible. */
+/** Cell of day `n` of the visible month. */
 const cell = (n: number) =>
 	within(screen.getByRole("grid")).getByText(String(n), {
 		selector: "[role=button]:not([data-outside-month])",
@@ -54,10 +54,10 @@ describe("DatePicker", () => {
 	it("mes en castellano, semana desde el lunes y punto en el día de hoy", () => {
 		render(<DatePicker inline today={TODAY} />);
 		expect(month()).toBe("Octubre 2026");
-		// La cabecera es aria-hidden: cada celda ya se anuncia con el día de la semana completo
+		// The header is aria-hidden: each cell is already announced with the full day of the week
 		const heads = [...document.querySelectorAll("thead th")].map((th) => th.textContent);
 		expect(heads).toEqual(["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"]);
-		// El 1 de octubre de 2026 es jueves: cuarta columna de la primera semana
+		// 1 October 2026 is a Thursday: fourth column of the first week
 		const firstWeek = screen.getAllByRole("row")[0] as HTMLElement;
 		const days = within(firstWeek)
 			.getAllByRole("gridcell")
@@ -78,7 +78,7 @@ describe("DatePicker", () => {
 		await userEvent.keyboard("{Enter}");
 		expect(trigger.getAttribute("aria-expanded")).toBe("true");
 		expect(screen.getByRole("dialog", { name: "Selector de fecha" })).toBeTruthy();
-		// El foco empieza en el día elegido
+		// The focus starts on the chosen day
 		expect(document.activeElement).toBe(cell(29));
 		await userEvent.keyboard("{ArrowRight}");
 		expect(document.activeElement).toBe(cell(30));
@@ -87,7 +87,7 @@ describe("DatePicker", () => {
 		expect(document.activeElement).toBe(cell(6));
 		await userEvent.keyboard("{ArrowUp}{Enter}");
 		expect(values()).toEqual(["30/10/2026"]);
-		// Nada se aplica hasta pulsar Aplicar
+		// Nothing is applied until Aplicar is pressed
 		expect(onApply).not.toHaveBeenCalled();
 		expect(screen.getByDisplayValue("29/10/2026")).toBeTruthy();
 		await userEvent.click(screen.getByRole("button", { name: "Aplicar" }));
@@ -105,7 +105,7 @@ describe("DatePicker", () => {
 		expect(screen.queryByRole("dialog")).toBeNull();
 		expect(document.activeElement).toBe(trigger);
 		expect(field().value).toBe("29/10/2026");
-		// Al volver a abrir, el borrador descartado no reaparece
+		// On opening again, the discarded draft does not come back
 		await userEvent.click(trigger);
 		expect(values()).toEqual(["29/10/2026"]);
 		expect(onApply).not.toHaveBeenCalled();
@@ -128,7 +128,7 @@ describe("DatePicker", () => {
 		await userEvent.click(cell(6));
 		await userEvent.click(cell(17));
 		expect(apply.disabled).toBe(false);
-		// Extremos: círculo de marca dibujado con degradado sobre fondo transparente, no una celda entera de marca
+		// Ends: a brand circle drawn with a gradient on a transparent background, not a whole brand cell
 		expect(cell(6).className.split(" ")).toContain("bg-transparent");
 		expect(cell(6).className.split(" ")).not.toContain("bg-brand-solid");
 		expect(cell(6).className).toContain("radial-gradient(circle,var(--bg-brand-solid)");
@@ -148,7 +148,7 @@ describe("DatePicker", () => {
 		expect(last.getAttribute("aria-pressed")).toBe("true");
 		expect(month()).toBe("Septiembre 2026");
 		expect(values()).toEqual(["01/09/2026", "30/09/2026"]);
-		// Sin `end`, el preset es un solo día y se puede aplicar
+		// Without `end`, the preset is a single day and can be applied
 		await userEvent.click(screen.getByRole("button", { name: "Hoy" }));
 		expect(month()).toBe("Octubre 2026");
 		expect(values()).toEqual(["29/10/2026", "29/10/2026"]);

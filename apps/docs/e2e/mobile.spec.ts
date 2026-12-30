@@ -30,7 +30,7 @@ test("la cabecera móvil tiene marca, búsqueda, tema y menú, sin las secciones
 	await expect(header.getByRole("button", { name: /^Tema/ })).toBeVisible();
 	await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
 	await expect(page.getByRole("navigation", { name: "Secciones" })).toBeHidden();
-	// La navegación lateral de escritorio no se ve: está en el menú
+	// The desktop side navigation is not shown: it is in the menu
 	await expect(page.locator("aside")).toBeHidden();
 });
 
@@ -148,12 +148,12 @@ test("«Sistema» sigue al sistema y borra la elección guardada", async ({ page
 	await expect(page.locator("html")).toHaveClass(/dark-mode/);
 	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBe("dark");
 
-	// Con el sistema en claro, "Sistema" vuelve a claro y deja de recordar
+	// With the system in light, "Sistema" goes back to light and stops remembering
 	await choose(page, "Oscuro", "Sistema");
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
 	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBeNull();
 
-	// Y sigue los cambios del sistema mientras no haya elección
+	// And it follows the changes of the system while there is no choice
 	await page.emulateMedia({ colorScheme: "dark" });
 	await expect(page.locator("html")).toHaveClass(/dark-mode/);
 	await page.emulateMedia({ colorScheme: "light" });

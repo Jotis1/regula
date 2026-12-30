@@ -1,4 +1,4 @@
-// Puertos de las vistas previas de los componentes de formulario.
+// Ports of the previews of the form components.
 
 import {
 	PaymentAmexMd,
@@ -700,7 +700,7 @@ const TEAMS = [
 	{ value: "cli", label: "Atención al cliente", supporting: "4 usuarios" },
 	{ value: "ope", label: "Operaciones", supporting: "2 usuarios" },
 ];
-// Suma los usuarios de los equipos elegidos para el apoyo del resumen, como el Figma («16 usuarios»).
+// Adds up the users of the chosen teams for the supporting text of the summary, like the Figma («16 usuarios»).
 const users = (selected: { supporting?: unknown }[]) =>
 	`${selected.reduce((n, o) => n + (Number.parseInt(String(o.supporting ?? "0"), 10) || 0), 0)} usuarios`;
 

@@ -22,7 +22,7 @@ export interface StreamMeterProps {
 
 const clamp = (n: number) => (Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : n === Infinity ? 100 : 0);
 
-/** Barra de 0 a 100 sin cifras, para lo que el chat hace subir y bajar, siempre en oscuro. */
+/** Bar from 0 to 100 without figures, for what the chat makes go up and down, always in dark. */
 export function StreamMeter({ label, value, full = false, width, motion, className }: StreamMeterProps) {
 	const labelId = useId();
 	const v = clamp(value);
@@ -37,7 +37,7 @@ export function StreamMeter({ label, value, full = false, width, motion, classNa
 			)}
 			style={width == null ? undefined : { width }}
 		>
-			{/* Lleno: un anillo aparte que solo cambia de opacidad, así que con menos movimiento es el mismo fundido. */}
+			{/* Full: a separate ring that only changes its opacity, so with reduced motion it is the same fade. */}
 			<span
 				aria-hidden="true"
 				data-full={full || undefined}
@@ -49,7 +49,7 @@ export function StreamMeter({ label, value, full = false, width, motion, classNa
 			<span id={labelId} className="text-md font-semibold text-primary">
 				{label}
 			</span>
-			{/* biome-ignore lint/a11y/useSemanticElements: <meter> no deja dar forma a la barra igual en todos los navegadores. */}
+			{/* biome-ignore lint/a11y/useSemanticElements: <meter> does not let the bar be shaped the same way in every browser. */}
 			<div
 				role="meter"
 				aria-labelledby={labelId}

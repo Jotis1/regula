@@ -45,21 +45,21 @@ export interface ToggleProps {
 	className?: string;
 }
 
-// Pulsado, el tirador se estira hacia el centro. Ancho, margen y sitio van con la misma duración y con `data-pressed` (en
-// un móvil, `:active` dura más que el toque): así llega ya con su tamaño.
+// While pressed, the thumb stretches towards the center. Width, margin and position go with the same duration and with
+// `data-pressed` (on a phone, `:active` lasts longer than the touch): that way it arrives already at its size.
 const HANDLE: Record<ChoiceSize, string> = {
 	sm: "size-4 group-data-selected:translate-x-4 motion-safe:group-data-pressed:w-5 motion-safe:group-data-selected:group-data-pressed:-ml-1 motion-safe:transition-[translate,width,margin] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
 	md: "size-5 group-data-selected:translate-x-5 motion-safe:group-data-pressed:w-6 motion-safe:group-data-selected:group-data-pressed:-ml-1 motion-safe:transition-[translate,width,margin] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
 };
 
-// Variante fina del Figma (`_Toggle base`, Type=Slim): pista sin relleno con borde `border-secondary` mientras está
-// apagada, y tirador a su misma altura con borde `toggle-border` (encendido, `toggle-slim-border_pressed`).
+// Slim variant of the Figma (`_Toggle base`, Type=Slim): track without fill with a `border-secondary` border while it
+// is off, and thumb at its same height with a `toggle-border` border (on, `toggle-slim-border_pressed`).
 const SLIM_TRACK =
 	"relative flex-none rounded-full bg-tertiary shadow-[inset_0_0_0_1px_var(--border-secondary)] transition-colors duration-150 group-data-selected:bg-brand-solid group-data-selected:shadow-none group-data-selected:group-data-hovered:bg-brand-solid_hover group-data-focus-visible:shadow-[inset_0_0_0_1px_var(--border-secondary),var(--focus-ring-shadow)] group-data-selected:group-data-focus-visible:shadow-focus-ring group-data-disabled:opacity-50";
 const SLIM_HANDLE =
 	"block rounded-full bg-fg-white shadow-[var(--shadow-sm),inset_0_0_0_1px_var(--toggle-border)] group-data-selected:shadow-[var(--shadow-sm),inset_0_0_0_1px_var(--toggle-slim-border_pressed)]";
 
-/** Interruptor (`role="switch"`) para ajustes que se aplican al momento, sin botón de guardar. */
+/** Switch (`role="switch"`) for settings that apply at once, without a save button. */
 export function Toggle({
 	label,
 	hint,
@@ -111,7 +111,7 @@ export function Toggle({
 		</Switch>
 	);
 	if (!aside) return toggle;
-	// El nodo va fuera del `<label>` del interruptor: sus botones no lo activan al pulsarlos
+	// The node goes outside the `<label>` of the switch: its buttons do not turn it on when pressed
 	return (
 		<div className={cx("flex items-start", md ? "gap-3" : "gap-2", className)}>
 			{toggle}

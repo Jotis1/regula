@@ -1,12 +1,15 @@
-// Compara una captura con la aprobada del componente, píxel a píxel con tolerancia.
+// Compares a screenshot with the approved one of the component, pixel by pixel with a tolerance.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 
-/** Ancho de captura: el mismo para las capturas aprobadas y para las páginas de comparación (se define con las alturas). */
+/**
+ * Screenshot width: the same for the approved screenshots and for the comparison pages (it is defined with the
+ * heights).
+ */
 export { VIEWPORT_WIDTH } from "../../src/features/visual/cards";
-/** Capturas aprobadas, una por componente y tema (design D4: los 74 originales salieron de la guía). */
+/** Approved screenshots, one per component and theme (design D4: the 74 original ones came from the guide). */
 export const APPROVED_DIR = join(import.meta.dirname, "approved");
 export const approvedPath = (name: string, theme: "light" | "dark", dir = APPROVED_DIR) =>
 	join(dir, `${name}-${theme}.png`);
@@ -24,8 +27,8 @@ export interface Comparison {
 }
 
 /**
- * Píxeles distintos entre dos PNG. `threshold` es la tolerancia de color por píxel
- * de pixelmatch (0-1); el antialiasing no cuenta. Si cambia el tamaño, la comparación falla entera.
+ * Pixels that differ between two PNGs. `threshold` is the color tolerance per pixel of pixelmatch (0-1); the
+ * antialiasing does not count. If the size changes, the whole comparison fails.
  */
 export function compare(actual: Buffer, expected: Buffer, outDir?: string, label = "diff"): Comparison {
 	const a = PNG.sync.read(actual);
@@ -48,7 +51,7 @@ export function compare(actual: Buffer, expected: Buffer, outDir?: string, label
 
 export const hasApproved = (name: string, theme: "light" | "dark") => existsSync(approvedPath(name, theme));
 
-/** Componentes a los que les falta captura aprobada en algún tema, como «Nombre (claro|oscuro)». */
+/** Components that have no approved screenshot in some theme, as «Nombre (claro|oscuro)». */
 export function missingApproved(names: readonly string[], has = hasApproved): string[] {
 	const label = { light: "claro", dark: "oscuro" } as const;
 	return names.flatMap((name) =>

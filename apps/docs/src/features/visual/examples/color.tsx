@@ -1,11 +1,11 @@
-// Vista previa de ColorPicker (el de siempre y los doce tipos del Figma) y de ColorPickerDropdown. Va en su propio fichero para que las páginas que
-// comparten `forms.tsx` no carguen las pestañas, el degradado ni la subida de imagen.
+// Preview of ColorPicker (the usual one and the twelve types of the Figma) and of ColorPickerDropdown. It goes in its
+// own file so that the pages that share `forms.tsx` do not load the tabs, the gradient or the image upload.
 
 import { ColorPicker, ColorPickerDropdown } from "@jotis-me/react";
 
-// color-fijo: muestras guardadas de la vista previa, como en el Figma
+// color-fijo: saved swatches of the preview, as in the Figma
 const GUARDADOS = ["#4f39f6", "#615fff", "#00a63e", "#d08700", "#e7000b", "#00a6f4", "#e12afb", "#18181b"];
-// color-fijo: degradado de la vista previa, de violeta a violeta oscuro como el Figma
+// color-fijo: gradient of the preview, from violet to dark violet like the Figma
 const DEGRADADO = [
 	{ offset: 0, color: "#7f56d9" },
 	{ offset: 100, color: "#432e73" },
@@ -59,7 +59,7 @@ export function ColorPickerExample() {
 	);
 }
 
-/** Los seis disparadores del Figma; cada uno abre el selector en un popover. */
+/** The six triggers of the Figma; each one opens the picker in a popover. */
 export function ColorPickerDropdownExample() {
 	return (
 		<div className="flex flex-col gap-6">

@@ -1,4 +1,4 @@
-// Stream (13.4): ChatBox, CamFrame, StreamGoal y NowPlaying.
+// Stream (13.4): ChatBox, CamFrame, StreamGoal and NowPlaying.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { compile } from "@tailwindcss/node";
@@ -112,7 +112,7 @@ describe("ChatBox", () => {
 				]),
 			);
 
-		// Ventana deslizante: entra uno y sale el más antiguo, con la misma longitud.
+		// Sliding window: one comes in and the oldest goes out, with the same length.
 		rerender(
 			<ChatBox messages={[...msgs.slice(1), { user: "nachoXL", text: "Primer susto." }]} animate />,
 		);
@@ -236,7 +236,7 @@ describe("NowPlaying", () => {
 		expect(bar.getAttribute("aria-valuenow")).toBe("42");
 		expect(classes(bar)).toContain("h-[3px]");
 		expect((bar.firstElementChild as HTMLElement).style.width).toBe("42%");
-		// Sin carátula, icono de volumen; título y artista en una línea con puntos suspensivos.
+		// Without a cover, a volume icon; title and artist on one line with an ellipsis.
 		expect(card.querySelector("svg")).not.toBeNull();
 		expect(card.querySelectorAll(".truncate")).toHaveLength(2);
 	});

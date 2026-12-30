@@ -107,7 +107,7 @@ describe("ProgressSteps", () => {
 		expect(lines[0]?.className).toContain("bg-brand-solid");
 		expect(lines[1]?.className).toContain("bg-quaternary");
 		expect(container.querySelector("ol")?.className).toContain("flex-row");
-		// Texto centrado bajo el marcador
+		// Text centred under the marker
 		expect(screen.getAllByRole("listitem")[0]?.className).toContain("text-center");
 	});
 
@@ -124,7 +124,7 @@ describe("ProgressSteps", () => {
 		expect(markCol?.querySelector("svg")).not.toBeNull();
 		expect(textCol?.textContent).toContain("Tus datos");
 		expect(markCol?.querySelector(".w-0\\.5")).not.toBeNull();
-		// El último paso no lleva línea
+		// The last step has no line
 		const last = screen.getAllByRole("listitem")[3] as HTMLElement;
 		expect(last.querySelector(".w-0\\.5")).toBeNull();
 	});
@@ -172,7 +172,7 @@ describe("ProgressSteps", () => {
 		expect(screen.getByText("Paso 3 de 4").className).not.toContain("sr-only");
 		expect(screen.getAllByRole("listitem")).toHaveLength(4);
 		expect(container.querySelectorAll("li > [aria-hidden=true]")).toHaveLength(4);
-		// Los títulos solo para lectores
+		// The titles only for screen readers
 		for (const li of screen.getAllByRole("listitem"))
 			expect(li.querySelector(".sr-only")?.textContent).toMatch(/: .+/);
 		expect(container.textContent).not.toContain("Nombre y correo");
@@ -275,10 +275,10 @@ describe("ProgressSteps: pasos navegables", () => {
 			await userEvent.click(screen.getByRole("button", { name: "Tu equipo" }));
 			expect(onChange).toHaveBeenCalledTimes(1);
 			expect(onChange).toHaveBeenCalledWith(2);
-			// Un pendiente y uno completo también se pulsan
+			// A pending one and a completed one can be pressed too
 			await userEvent.click(screen.getByRole("button", { name: "Tus datos" }));
 			expect(onChange).toHaveBeenLastCalledWith(0);
-			// Cada botón va dentro de su <li> y el actual sigue llevando aria-current
+			// Each button goes inside its <li> and the current one still has aria-current
 			const items = screen.getAllByRole("listitem");
 			expect(items.map((li) => li.querySelectorAll("button").length)).toEqual([1, 1, 1, 1]);
 			expect(items.map((li) => li.getAttribute("aria-current"))).toEqual(["step", null, null, null]);
@@ -311,7 +311,7 @@ describe("ProgressSteps: pasos navegables", () => {
 			for (const step of STEPS) {
 				const button = screen.getByRole("button", { name: step.title });
 				expect(button.textContent).not.toContain(step.description);
-				// Lo visible del botón (sin lo que va oculto a los lectores) es su nombre
+				// The visible part of the button (without what is hidden from screen readers) is its name
 				const visible = [...button.querySelectorAll("*")]
 					.filter((el) => el.children.length === 0 && !el.closest("[aria-hidden=true]"))
 					.map((el) => el.textContent)
@@ -383,15 +383,15 @@ describe("ProgressSteps: contenido del paso actual", () => {
 			const region = text.closest("[aria-live]");
 			expect(region?.getAttribute("aria-live")).toBe("polite");
 			expect(items[1]?.contains(region)).toBe(true);
-			// Va después del título
+			// It goes after the title
 			const title = within(items[1] as HTMLElement).getByText("Tu empresa");
 			expect(title.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-			// Los demás pasos no llevan contenido
+			// The other steps have no content
 			expect(screen.getAllByTestId("contenido")).toHaveLength(1);
 		},
 	);
 
-	// `icons-text` siempre es vertical: no tiene versión horizontal
+	// `icons-text` is always vertical: it has no horizontal version
 	it.each(TYPES.filter((t) => t !== "icons-text"))(
 		"%s en horizontal: el contenido va en un bloque bajo la lista, en una región polite",
 		(type) => {
@@ -413,7 +413,7 @@ describe("ProgressSteps: contenido del paso actual", () => {
 			const region = text.closest("[aria-live]") as HTMLElement;
 			expect(region.getAttribute("aria-live")).toBe("polite");
 			expect(ol.compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-			// La clase del usuario pasa al envoltorio de la lista y el bloque
+			// The user's class goes to the wrapper of the list and the block
 			expect((container.firstElementChild as HTMLElement).className).toContain("mi-clase");
 			expect(ol.className).not.toContain("mi-clase");
 		},

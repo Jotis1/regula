@@ -1,5 +1,5 @@
-// Input en Chromium real: el campo de tarjeta agrupa mientras se escribe, el de archivo abre el selector con el botón y
-// muestra el nombre, y el botón de la fecha abre el selector nativo.
+// Input in real Chromium: the card field groups the digits while typing, the file one opens the picker with the button
+// and shows the name, and the button of the date opens the native picker.
 import { expect, test } from "./fixtures";
 
 test.use({ viewport: { width: 1000, height: 1000 } });

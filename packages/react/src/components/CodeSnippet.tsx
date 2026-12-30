@@ -111,12 +111,12 @@ const pieceNode = (p: Piece, key: number): ReactNode =>
 		p.text
 	);
 
-/** Trocea el código en comentarios, cadenas, palabras clave y nombres con los colores de la guía. */
+/** Splits the code into comments, strings, keywords and names with the colours of the guide. */
 export function highlight(src: string, language?: string): ReactNode[] {
 	return colorCode(src, language).map(pieceNode);
 }
 
-/** Lo mismo que `highlight`, repartido por líneas: un comentario o una cadena de varias líneas se parte con ellas. */
+/** The same as `highlight`, divided by lines: a comment or a string of several lines is split with them. */
 function highlightLines(src: string, language?: string): ReactNode[][] {
 	const lines: ReactNode[][] = [[]];
 	let k = 0;
@@ -151,7 +151,7 @@ const Sign = ({ sign }: { sign?: string }) => (
 	</span>
 );
 
-/** Bloque de código con números de línea, resaltado sencillo, pestañas y botón de copiar. */
+/** Code block with line numbers, simple highlighting, tabs and a copy button. */
 export function CodeSnippet({
 	code,
 	language: languageProp,
@@ -215,7 +215,7 @@ export function CodeSnippet({
 		try {
 			await navigator.clipboard.writeText(rows ? final.join("\n") : current.code);
 		} catch {
-			// Sin permiso de portapapeles: no se confirma, y el `CopyTooltip` de la página (si lo hay) lo avisa
+			// Without clipboard permission: it is not confirmed, and the page's `CopyTooltip` (if there is one) says so
 			reportCopyFailure(anchor);
 			return;
 		}
@@ -236,7 +236,8 @@ export function CodeSnippet({
 	};
 
 	const multi = list.length > 1;
-	// Cada línea mide 20 px y el bloque lleva 20 de relleno arriba y abajo: se sabe sin medir si hace falta el recorte
+	// Each line is 20 px high and the block has 20 of padding above and below: whether the cut is needed is known without
+	// measuring
 	const collapsible = maxHeight !== undefined && lines.length * 20 + 40 > maxHeight;
 	const collapsed = collapsible && !expanded;
 	const headerCopy = vertical && (multi || title !== undefined);
@@ -266,7 +267,7 @@ export function CodeSnippet({
 		>
 			{list.map((t, i) => (
 				<button
-					// biome-ignore lint/suspicious/noArrayIndexKey: las pestañas pueden repetir etiqueta
+					// biome-ignore lint/suspicious/noArrayIndexKey: tabs can repeat their label
 					key={i}
 					ref={(el) => {
 						tabRefs.current[i] = el;
@@ -335,19 +336,19 @@ export function CodeSnippet({
 					className="flex-none bg-secondary px-4 py-5 text-right font-mono text-code-sm text-quaternary shadow-[inset_-1px_0_0_var(--border-secondary)] select-none"
 				>
 					{lines.map((_, i) => (
-						// biome-ignore lint/suspicious/noArrayIndexKey: un número por línea
+						// biome-ignore lint/suspicious/noArrayIndexKey: one number per line
 						<div key={i}>{marks[i] === "removed" ? "\u00a0" : ++number}</div>
 					))}
 				</div>
 			) : null}
 			<pre
 				id={collapsible ? `${id}-code` : undefined}
-				// biome-ignore lint/a11y/noNoninteractiveTabindex: si una línea no cabe, el bloque se desplaza y tiene que poder hacerse con teclado
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: if a line does not fit, the block scrolls and that must be possible with the keyboard
 				tabIndex={0}
 				className={`m-0 flex-1 overflow-auto p-5 ${onExpand ? "pr-20" : "pr-14"} font-mono text-code-sm text-primary [tab-size:2] focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none`}
 			>
-				{/* Con líneas destacadas, el código mide lo que su línea más larga (y como poco el bloque), para que el
-				    destacado llegue hasta el final aunque el bloque se desplace en horizontal. */}
+				{/* With highlighted lines, the code is as wide as its longest line (and at least as the block), so that the
+				    highlight reaches the end even if the block scrolls horizontally. */}
 				<code className={byLine ? "block w-max min-w-full" : undefined}>
 					{!byLine
 						? plain
@@ -357,12 +358,12 @@ export function CodeSnippet({
 								? lines.map((line) => [line])
 								: highlightLines(lines.join("\n"), language)
 							).map((nodes, i) => (
-								// biome-ignore lint/suspicious/noArrayIndexKey: una entrada por línea
+								// biome-ignore lint/suspicious/noArrayIndexKey: one entry per line
 								<Fragment key={i}>
 									{marks[i] ? (
 										<span
 											className={cx(
-												// Cubre el relleno del bloque a los dos lados: 20px a la izquierda y el de los botones a la derecha
+												// It covers the padding of the block on both sides: 20px on the left and that of the buttons on the right
 												"-ml-5 inline-block min-h-5 pl-5 align-top",
 												MARK[marks[i]],
 												onExpand
@@ -421,7 +422,7 @@ export function CodeSnippet({
 		</div>
 	);
 
-	// El recorte lo lleva el contenedor de la tarjeta, y el degradado solo el código: el botón queda por encima
+	// The container of the card does the cut, and the gradient covers only the code: the button stays on top
 	const clipped = collapsible ? (
 		<div
 			className={cx(

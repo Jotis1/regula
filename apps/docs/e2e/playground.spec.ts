@@ -1,50 +1,51 @@
-// Ejemplo interactivo de la página de componente (design D3 de redesign-docs-site-v2): tres zonas (cabecera con los
-// atajos, lienzo y código a la izquierda, inspector a la derecha), grupos plegables, filtro, cambios a la vista y, en
-// móvil, una columna con el lienzo pegado arriba y una barra abajo. Y cada ejemplo aguanta el primer y el último valor
-// de cada control sin errores.
+// Interactive example of the component page (design D3 of redesign-docs-site-v2): three zones (header with the
+// shortcuts, canvas and code on the left, inspector on the right), collapsible groups, filter, changes in view and, on
+// mobile, one column with the canvas sticky at the top and a bar at the bottom. And each example withstands the first
+// and the last value of each control without errors.
 import type { Locator, Page } from "@playwright/test";
 import { slugOf } from "../src/lib/catalog";
 import { STARTS } from "../src/lib/playground-of";
 import { clipboard, expect, hydrated, RUNNER_CONNECTION_ERRORS, settled, test } from "./fixtures";
 
-/** La sección del ejemplo, con su isla ya hidratada. */
+/** The section of the example, with its island already hydrated. */
 async function example(page: Page, path: string): Promise<Locator> {
 	await page.goto(path);
 	const pg = page.locator("section[aria-labelledby=ejemplo]");
 	await pg.scrollIntoViewIfNeeded();
 	await hydrated(pg.locator("astro-island").first());
 	await expect(pg.locator("[data-playground]")).toBeVisible();
-	// El ejemplo va dentro de un Suspense (un módulo por componente): la isla se hidrata antes de que React lo confirme,
-	// y un clic en ese hueco se pierde
+	// The example goes inside a Suspense (one module per component): the island hydrates before React commits it, and a
+	// click in that gap is lost
 	await expect
 		.poll(() => pg.locator("[data-playground]").evaluate((el) => window.islandReady(el)))
 		.toBe(true);
 	return pg;
 }
 
-/** El control de una prop (`data-prop`), con su grupo abierto y a la vista. */
+/** The control of a prop (`data-prop`), with its group open and in view. */
 async function control(pg: Locator, prop: string): Promise<Locator> {
 	const el = pg.locator(`[data-playground-controls] [data-prop="${prop}"]`);
 	const group = el.locator("xpath=ancestor::details[1]");
 	if (!(await group.evaluate((d) => (d as HTMLDetailsElement).open)))
 		await group.locator("> summary").click();
-	// Al abrir el grupo, el control se mueve hasta que termina de desplegarse
+	// When the group opens, the control moves until it finishes unfolding
 	await settled(el);
 	await still(el);
 	return el;
 }
 
 /**
- * Deja un elemento a la vista sin animación. La página se desplaza con suavidad y React Aria cierra una lista abierta
- * si algo se desplaza: pulsar un desplegable mientras la página aún se mueve lo abriría y lo cerraría.
+ * Leaves an element in view without animation. The page scrolls smoothly and React Aria closes an open list if
+ * something scrolls: pressing a dropdown while the page is still moving would open it and close it.
  */
 const still = (el: Locator) =>
 	el.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
 
-/** Lo que abre el panel de iconos de un control. */
+/** What opens the icon panel of a control. */
 const iconButton = (pg: Locator, prop: string) => pg.locator(`[data-prop="${prop}"] button[id$="-button"]`);
 
-/** Abre el desplegable de un control (el `Select` del paquete, o el panel de iconos) y elige una opción por su nombre. */
+/** Opens the dropdown of a control (the `Select` of the package, or the icon panel) and chooses an option by its name.
+ * */
 async function choose(pg: Locator, prop: string, value: string) {
 	const el = await control(pg, prop);
 	if ((await el.getAttribute("data-pg-control")) === "icon") {
@@ -57,7 +58,7 @@ async function choose(pg: Locator, prop: string, value: string) {
 		await expect(panel).toHaveCount(0);
 		return;
 	}
-	// El botón del campo (o el chevron del que tiene búsqueda), no el «Restablecer» de su etiqueta
+	// The button of the field (or the chevron of the one with search), not the «Restablecer» of its label
 	await el.locator('button:not([aria-label^="Restablecer"])').click();
 	const lists = pg.page().getByRole("listbox");
 	const option = lists.last().getByRole("option", { name: value, exact: true });
@@ -66,7 +67,7 @@ async function choose(pg: Locator, prop: string, value: string) {
 	await expect(lists).toHaveCount(0);
 }
 
-/** Elige un atajo en el desplegable de la cabecera. */
+/** Chooses a shortcut in the dropdown of the header. */
 async function shortcut(pg: Locator, label: string) {
 	const trigger = pg.locator("[data-playground-shortcuts]").getByRole("button", { name: "Atajos" });
 	await still(trigger);
@@ -74,20 +75,20 @@ async function shortcut(pg: Locator, label: string) {
 	await pg.page().getByRole("listbox").last().getByRole("option", { name: label, exact: true }).click();
 }
 
-/** Pulsa un Toggle: el input va oculto bajo su dibujo, así que se pulsa la etiqueta que lo envuelve. */
+/** Presses a Toggle: the input is hidden under its drawing, so the label that wraps it is pressed. */
 const flip = (toggle: Locator) => toggle.locator("xpath=ancestor::label[1]").click();
 
-/** El interruptor de una prop, con su grupo abierto. */
+/** The switch of a prop, with its group open. */
 const toggleOf = async (pg: Locator, prop: string) => (await control(pg, prop)).getByRole("switch");
 
-/** Abre todos los grupos del inspector. */
+/** Opens all the groups of the inspector. */
 async function openAll(pg: Locator) {
 	for (const group of await pg.locator("[data-playground-controls] details").all())
 		if (!(await group.evaluate((d) => (d as HTMLDetailsElement).open)))
 			await group.locator("> summary").click();
 }
 
-/** Elige en cada control su primer o su último valor. */
+/** Chooses the first or the last value in each control. */
 async function extremes(page: Page, which: "first" | "last") {
 	const pg = page.locator("section[aria-labelledby=ejemplo]");
 	await openAll(pg);
@@ -118,7 +119,7 @@ test("Button: elegir secondary en hierarchy cambia el botón y el código", asyn
 	const before = await button.evaluate((b) => getComputedStyle(b).backgroundColor);
 	await choose(pg, "hierarchy", "secondary");
 	await expect(code(pg)).toContainText('<Button hierarchy="secondary">Nuevo gasto</Button>');
-	// El fondo cambia con una transición
+	// The background changes with a transition
 	await expect.poll(() => button.evaluate((b) => getComputedStyle(b).backgroundColor)).not.toBe(before);
 	await flip(await toggleOf(pg, "loading"));
 	await expect(code(pg)).toContainText('<Button hierarchy="secondary" loading>');
@@ -153,23 +154,23 @@ test("tres zonas: la cabecera arriba, el lienzo y el código a la izquierda y el
 	const strip = await box("[data-playground-changes]");
 	const snippet = await box("[data-playground-code]");
 	const inspector = await box("[data-playground-controls]");
-	// La cabecera, encima de todo: el desplegable de atajos, el recuento y «Restablecer todo», desactivado sin cambios
+	// The header, above everything: the shortcuts dropdown, the count and «Restablecer todo», disabled without changes
 	expect(header.y + header.height).toBeLessThanOrEqual(preview.y);
 	await expect(count(pg)).toHaveText("Sin cambios");
 	await expect(pg.getByRole("button", { name: "Restablecer todo" })).toBeDisabled();
-	// A la izquierda, el lienzo (336 px de alto como poco), la tira de cambios y el código, en ese orden
+	// On the left, the canvas (at least 336 px high), the strip of changes and the code, in that order
 	expect(preview.height).toBeGreaterThanOrEqual(336);
 	expect(preview.y + preview.height).toBeLessThanOrEqual(strip.y + 1);
 	expect(strip.y + strip.height).toBeLessThanOrEqual(snippet.y + 1);
 	await expect(changes(pg)).toHaveText("Todo como viene de fábrica. Toca algo, que para eso está.");
-	// A la derecha, el inspector: 320 px, pegado al lienzo y con su propio desplazamiento
+	// On the right, the inspector: 320 px, against the canvas and with its own scrolling
 	const column = await pg.locator("[data-playground-controls]").locator("xpath=..").boundingBox();
 	expect(Math.round(column?.width ?? 0)).toBe(320);
 	expect(inspector.x).toBeGreaterThanOrEqual(preview.x + preview.width);
 	expect(Math.abs(inspector.y - preview.y)).toBeLessThanOrEqual(1);
 	await expect(pg.locator("[data-playground-controls]")).toHaveCSS("overflow-y", "auto");
 	await expect(pg.getByRole("group", { name: "Propiedades" })).toBeVisible();
-	// Ningún grupo de botones: cada prop con valores cerrados es un desplegable
+	// No button group: each prop with closed values is a dropdown
 	await openAll(pg);
 	await expect(
 		pg.locator("[data-pg-control=choice] button[aria-haspopup=listbox]:not([disabled])"),
@@ -193,9 +194,9 @@ test("los grupos: el primero abierto y el resto plegado, cada uno con cuántas p
 		/^Iconos.*3 props$/,
 		/^Estado.*3 props$/,
 	]);
-	// Con doce controles o menos no hay filtro
+	// With twelve controls or fewer there is no filter
 	await expect(pg.getByRole("searchbox", { name: "Filtrar propiedades" })).toHaveCount(0);
-	// Un componente sin grupos tiene uno solo, «Propiedades», abierto
+	// A component without groups has only one, «Propiedades», open
 	const kbd = await example(page, "/components/kbd/");
 	await expect(kbd.locator("[data-playground-controls] details")).toHaveCount(1);
 	await expect(kbd.locator("[data-playground-controls] details[open] > summary")).toContainText(
@@ -209,27 +210,27 @@ test("Ver lo cambiado: Input con `size` e `iconLeading` cambiados lo dice en la 
 	const pg = await example(page, "/components/input/");
 	await choose(pg, "size", "lg");
 	await choose(pg, "iconLeading", "Mail01");
-	// Las dos filas lo dicen con texto y traen su «Restablecer»
+	// Both rows say it with text and have their «Restablecer»
 	for (const prop of ["size", "iconLeading"]) {
 		const row = pg.locator(`[data-prop="${prop}"]`);
 		await expect(row.getByText("Cambiado", { exact: true })).toBeVisible();
 		await expect(row.getByRole("button", { name: `Restablecer ${prop}` })).toHaveText("Restablecer");
 	}
 	await expect(pg.locator('[data-prop="label"]').getByText("Cambiado")).toHaveCount(0);
-	// Sus grupos dicen cuántas tienen cambiadas
+	// Their groups say how many they have changed
 	await expect(pg.locator('[data-pg-group="Lo esencial"]')).toContainText("1 cambiada");
 	await expect(pg.locator('[data-pg-group="Iconos y añadidos"]')).toContainText("1 cambiada");
 	await expect(pg.locator('[data-pg-group="Ayuda y validación"]')).not.toContainText("cambiada");
-	// La tira tiene las dos, con su forma en código, y la cabecera las cuenta
+	// The strip has both, in their code form, and the header counts them
 	await expect(changes(pg).locator("[data-change]")).toHaveText(['size="lg"', "iconLeading={Mail01}"]);
 	await expect(count(pg)).toHaveText("2 cambios");
 	await expect(pg.getByRole("button", { name: "Restablecer todo" })).toBeEnabled();
-	// El código marca sus líneas (y solo esas): `CodeSnippet` anuncia cada bloque marcado
+	// The code marks their lines (and only those): `CodeSnippet` announces each marked block
 	await expect(code(pg)).toContainText('size="lg"');
 	await expect(code(pg)).toContainText("iconLeading={Mail01}");
-	// Las dos props van en líneas seguidas: un solo bloque marcado
+	// The two props go on consecutive lines: a single marked block
 	await expect(code(pg).getByText("línea destacada")).toHaveCount(1);
-	// Sin cambios no hay ninguna línea marcada
+	// Without changes there is no marked line
 	await pg.getByRole("button", { name: "Restablecer todo" }).click();
 	await expect(code(pg).getByText("línea destacada")).toHaveCount(0);
 });
@@ -241,21 +242,21 @@ test("Restablecer: quitar la etiqueta de `size` la devuelve a su valor; «Restab
 	await choose(pg, "size", "lg");
 	await choose(pg, "iconLeading", "Mail01");
 	await changes(pg).getByRole("button", { name: "Quitar el cambio de size" }).click();
-	// `size` vuelve a `md`, su fila deja de decir «Cambiado» y el código deja de incluirla
+	// `size` goes back to `md`, its row no longer says «Cambiado» and the code no longer includes it
 	const size = pg.locator('[data-prop="size"]');
 	await expect(size.locator("button[aria-haspopup=listbox]")).toContainText("md");
 	await expect(size.getByText("Cambiado")).toHaveCount(0);
 	await expect(code(pg)).not.toContainText("size=");
 	await expect(changes(pg).locator("[data-change]")).toHaveText(["iconLeading={Mail01}"]);
 	await expect(count(pg)).toHaveText("1 cambio");
-	// El foco no se pierde: se queda en la tira
+	// The focus is not lost: it stays on the strip
 	await expect(changes(pg)).toBeFocused();
-	// Desde la fila: el foco pasa al control
+	// From the row: the focus moves to the control
 	await pg.getByRole("button", { name: "Restablecer icon" }).click();
 	await expect(iconButton(pg, "iconLeading")).toBeFocused();
 	await expect(code(pg)).not.toContainText("iconLeading=");
 	await expect(count(pg)).toHaveText("Sin cambios");
-	// Y todo de una vez
+	// And everything at once
 	await choose(pg, "size", "sm");
 	await flip(await toggleOf(pg, "required"));
 	await expect(count(pg)).toHaveText("2 cambios");
@@ -274,7 +275,8 @@ test("Muchas props: Input pasa de doce controles y el filtro «label» deja solo
 	expect(total).toBeGreaterThan(12);
 	const filter = pg.getByRole("searchbox", { name: "Filtrar propiedades" });
 	await expect(filter).toHaveAttribute("placeholder", `Filtrar las ${total} props`);
-	// Con la batería entera la isla puede tardar en hidratar: si el filtro aún no responde, se vuelve a escribir
+	// With the whole test battery the island can take a while to hydrate: if the filter does not respond yet, it is
+	// typed again
 	await expect(async () => {
 		await filter.fill("");
 		await filter.fill("label");
@@ -286,18 +288,18 @@ test("Muchas props: Input pasa de doce controles y el filtro «label» deja solo
 	for (const prop of props) expect(prop.toLowerCase()).toContain("label");
 	expect(props).toContain("label");
 	expect(props).toContain("labelAside");
-	// Los grupos que quedan están abiertos y sus controles se ven
+	// The groups that remain are open and their controls are visible
 	const groups = pg.locator("[data-playground-controls] details");
 	expect(await groups.evaluateAll((els) => els.every((d) => (d as HTMLDetailsElement).open))).toBe(true);
 	for (const el of await controls.all()) await expect(el).toBeVisible();
-	// Sin coincidencias, lo dice y deja una salida
+	// Without matches, it says so and leaves a way out
 	await filter.fill("zzz");
 	await expect(pg.locator("[data-playground-empty]")).toContainText(
 		"Ninguna prop lleva «zzz» en el nombre.",
 	);
 	await pg.getByRole("button", { name: "Limpiar filtro" }).click();
 	await expect(controls).toHaveCount(total);
-	// Al quitar el filtro, vuelve el primero abierto y el resto plegado
+	// When the filter is removed, the first one is open again and the rest collapsed
 	expect(await groups.evaluateAll((els) => els.map((d) => (d as HTMLDetailsElement).open))).toEqual([
 		true,
 		...Array.from({ length: (await groups.count()) - 1 }, () => false),
@@ -310,7 +312,7 @@ test("Atajo de un tipo del Figma: Input → «Tarjeta de pago» pone `type` en `
 	const pg = await example(page, "/components/input/");
 	const trigger = pg.locator("[data-playground-shortcuts]").getByRole("button", { name: "Atajos" });
 	await expect(trigger).toContainText("Empezar desde un atajo");
-	// Un cambio previo: el atajo parte de los valores por defecto, no de los actuales
+	// A previous change: the shortcut starts from the default values, not from the current ones
 	await choose(pg, "size", "lg");
 	await shortcut(pg, "Tarjeta de pago");
 	await expect(trigger).toContainText("Tarjeta de pago");
@@ -327,12 +329,12 @@ test("Atajo de un tipo del Figma: Input → «Tarjeta de pago» pone `type` en `
 		'label="Tarjeta"',
 		'placeholder="1234 1234 1234 1234"',
 	]);
-	// Cambiar otra prop no lo quita; cambiar una de las suyas, sí
+	// Changing another prop does not remove it; changing one of its own does
 	await choose(pg, "size", "sm");
 	await expect(trigger).toContainText("Tarjeta de pago");
 	await choose(pg, "type", "email");
 	await expect(trigger).toContainText("Empezar desde un atajo");
-	// Los atajos van en un único desplegable: ninguna fila de botones
+	// The shortcuts go in a single dropdown: no row of buttons
 	await expect(pg.getByRole("group", { name: "Atajos" })).toHaveCount(0);
 	await expect(pg.locator("[data-playground-presets]")).toHaveCount(0);
 	await expect(pg.locator("[data-playground-shortcuts] button")).toHaveCount(1);
@@ -347,7 +349,7 @@ test("En móvil: a 390 px el lienzo sigue a la vista, los grupos van en una colu
 	const pg = await example(page, "/components/input/");
 	const preview = pg.locator("[data-playground-preview]");
 	const inspector = pg.locator("[data-playground-controls]");
-	// Una columna: el lienzo, los atajos, la tira, los grupos y el código, en ese orden
+	// One column: the canvas, the shortcuts, the strip, the groups and the code, in that order
 	const tops = await Promise.all(
 		[
 			"[data-playground-preview]",
@@ -361,10 +363,10 @@ test("En móvil: a 390 px el lienzo sigue a la vista, los grupos van en una colu
 	const wide = await inspector.boundingBox();
 	expect(wide?.width).toBeGreaterThan(340);
 	await expect(inspector).not.toHaveCSS("overflow-y", "auto");
-	// La cabecera de escritorio no se pinta: el recuento y «Restablecer» van en la barra
+	// The desktop header is not shown: the count and «Restablecer» go in the bar
 	await expect(count(pg)).toBeHidden();
 	await expect(pg.getByRole("button", { name: "Restablecer todo" })).toBeHidden();
-	// Al recorrer los controles, el componente sigue a la vista, pegado arriba
+	// While going through the controls, the component stays in view, sticky at the top
 	await choose(pg, "size", "lg");
 	await openAll(pg);
 	await still(pg.locator('[data-prop="cardLogos"]'));
@@ -372,11 +374,11 @@ test("En móvil: a 390 px el lienzo sigue a la vista, los grupos van en una colu
 	// It goes up with the header of the site, that takes a moment to hide
 	await expect.poll(async () => Math.round((await preview.boundingBox())?.y ?? -1)).toBe(0);
 	await expect(preview.getByRole("textbox")).toBeInViewport();
-	// La barra, pegada abajo: el recuento, «Restablecer» y «Copiar código»
+	// The bar, sticky at the bottom: the count, «Restablecer» and «Copiar código»
 	const bar = pg.locator("[data-playground-bar]");
 	await expect(bar).toBeInViewport();
 	const barBox = await bar.boundingBox();
-	// Pegada al borde inferior mientras el ejemplo sigue por debajo; si el ejemplo acaba antes, a su final
+	// Against the bottom edge while the example continues below; if the example ends before, at its end
 	expect(Math.round((barBox?.y ?? 0) + (barBox?.height ?? 0))).toBeLessThanOrEqual(844);
 	await expect(bar).toContainText("1 cambio");
 	await bar.getByRole("button", { name: "Copiar código" }).click();
@@ -386,7 +388,7 @@ test("En móvil: a 390 px el lienzo sigue a la vista, los grupos van en una colu
 	await bar.getByRole("button", { name: "Restablecer", exact: true }).click();
 	await expect(bar).toContainText("Sin cambios");
 	await expect(bar.getByRole("button", { name: "Restablecer", exact: true })).toBeDisabled();
-	// Nada se sale de la pantalla
+	// Nothing goes off the screen
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
@@ -421,13 +423,13 @@ test("las props: tabla desde `lg` y, por debajo, una lista plegable con el tipo 
 	await expect(section.locator("[data-props-table]")).toBeHidden();
 	const list = section.getByRole("list", { name: "Props de Input" });
 	await expect(list).toBeVisible();
-	// Una por prop, las mismas que la tabla
+	// One per prop, the same ones as the table
 	const rows = await section.locator("[data-props-table] tbody tr").count();
 	await expect(list.locator("> li")).toHaveCount(rows);
 	const size = list.locator('> li[data-prop="size"]');
 	await expect(size.locator("summary")).toContainText("size");
 	await expect(size.locator("summary")).toContainText('"sm" - "md" - "lg"');
-	// Plegada: la descripción y el valor por defecto van dentro
+	// Collapsed: the description and the default value go inside
 	await expect(size.getByText("Por defecto:")).toBeHidden();
 	await size.locator("summary").click();
 	await expect(size.getByText("Por defecto:")).toBeVisible();
@@ -435,7 +437,7 @@ test("las props: tabla desde `lg` y, por debajo, una lista plegable con el tipo 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-// Uno por componente con playground (los de STARTS), para que corran en paralelo
+// One per component with a playground (the ones in STARTS), so that they run in parallel
 for (const name of Object.keys(STARTS))
 	test(`humo: ${name} se monta con el primer y el último valor de cada control sin errores`, async ({
 		page,
@@ -460,7 +462,7 @@ for (const name of Object.keys(STARTS))
 test("BackgroundPattern: el patrón llena su marco y cambia con los controles", async ({ page }) => {
 	const pg = await example(page, "/components/background-pattern/");
 	const preview = pg.locator("[data-playground-preview]");
-	// Sin dibujo de fondo del playground: el único patrón es el del componente
+	// Without a background drawing of the playground: the only pattern is the one of the component
 	await expect(preview.locator("svg")).toHaveCount(1);
 	const frame = await preview.locator("> div").first().boundingBox();
 	expect(frame?.height).toBe(320);
@@ -506,8 +508,8 @@ test("Button: el texto entre las etiquetas se escribe en su campo", async ({ pag
 test("Skeleton: escribir un número en width cambia el ancho y el código", async ({ page }) => {
 	const pg = await example(page, "/components/skeleton/");
 	const width = pg.locator('[data-pg-control="number"]').filter({ hasText: "width" }).locator("input");
-	// El campo numérico puede seguir sin hidratar aunque la isla ya lo esté, y entonces lo escrito se pierde (fallaba
-	// 1 de cada 20 veces, también en main): se repite hasta que el código lo recoge.
+	// The numeric field can still be unhydrated even if the island already is, and then what is typed is lost (it
+	// failed 1 in 20 times, also on main): it is repeated until the code picks it up.
 	await expect(async () => {
 		await width.fill("220");
 		await width.blur();
@@ -522,19 +524,19 @@ test("Prop incompatible: en Button, «iconOnly» desactiva los controles que no 
 	await choose(pg, "iconLeading", "ArrowRight");
 	await choose(pg, "iconOnly", "Plus");
 	const reason = "No aplica: un botón de solo icono no lleva texto ni iconos a los lados.";
-	// Desactivados, con el motivo a la vista y enlazado al campo: es su descripción accesible
+	// Disabled, with the reason in view and linked to the field: it is its accessible description
 	for (const prop of ["iconLeading", "iconTrailing", "children"]) {
 		const field = prop === "children" ? pg.locator('[data-prop="children"] input') : iconButton(pg, prop);
 		await expect(field).toBeDisabled();
 		await expect(field).toHaveAccessibleDescription(reason);
 		await expect(pg.locator(`[data-prop="${prop}"]`)).toContainText(reason);
 	}
-	// El botón no los recibe, el código no los incluye y no cuentan como cambiados
+	// The button does not receive them, the code does not include them and they do not count as changed
 	await expect(code(pg)).toContainText('<Button iconOnly={Plus} label="Nuevo gasto" />');
 	await expect(code(pg)).not.toContainText("iconLeading");
 	await expect(changes(pg).locator("[data-change]")).toHaveText(["iconOnly={Plus}"]);
 	await expect(pg.locator('[data-prop="iconLeading"]').getByText("Cambiado")).toHaveCount(0);
-	// Volver a quitarlo reactiva todo, y el icono de delante vuelve con su valor anterior
+	// Removing it again re-enables everything, and the leading icon comes back with its previous value
 	await choose(pg, "iconOnly", "Ninguno");
 	await expect(iconButton(pg, "iconLeading")).toBeEnabled();
 	await expect(code(pg)).toContainText("<Button iconLeading={ArrowRight}>Nuevo gasto</Button>");
@@ -545,7 +547,7 @@ test("Con teclado: Tab recorre los controles activos, los desactivados se anunci
 }) => {
 	const pg = await example(page, "/components/input/");
 	const inspector = pg.locator("[data-playground-controls]");
-	// Desde el filtro, Tab pasa por la cabecera del primer grupo y por cada control suyo, en orden
+	// From the filter, Tab goes through the header of the first group and through each of its controls, in order
 	await pg.getByRole("searchbox", { name: "Filtrar propiedades" }).focus();
 	await page.keyboard.press("Tab");
 	await expect(inspector.locator("details").first().locator("> summary")).toBeFocused();
@@ -556,9 +558,9 @@ test("Con teclado: Tab recorre los controles activos, los desactivados se anunci
 	await page.keyboard.press("Tab");
 	const size = pg.locator('[data-prop="size"] button[aria-haspopup=listbox]');
 	await expect(size).toBeFocused();
-	// El foco se ve
+	// The focus is visible
 	expect(await size.evaluate((el) => el.matches(":focus-visible"))).toBe(true);
-	// Cambiar uno con el teclado: se abre la lista, flecha abajo y Enter
+	// Change one with the keyboard: the list opens, arrow down and Enter
 	await page.keyboard.press("Enter");
 	await expect(page.getByRole("listbox").last()).toBeVisible();
 	await page.keyboard.press("ArrowDown");
@@ -566,14 +568,14 @@ test("Con teclado: Tab recorre los controles activos, los desactivados se anunci
 	await expect(size).toContainText("lg");
 	await expect(code(pg)).toContainText('size="lg"');
 	await expect(pg.locator("[data-playground-preview] input")).toBeVisible();
-	// «Restablecer» de la fila también se alcanza y se pulsa con el teclado
+	// The «Restablecer» of the row can also be reached and pressed with the keyboard
 	await page.keyboard.press("Shift+Tab");
 	await expect(pg.getByRole("button", { name: "Restablecer size" })).toBeFocused();
 	await page.keyboard.press("Enter");
 	await expect(code(pg)).not.toContainText("size=");
 	await expect(size).toBeFocused();
-	// Los que no aplican con `type="email"`: desactivados y con su motivo. El interruptor lo lleva en su nombre;
-	// los campos, en su descripción (`aria-describedby`)
+	// The ones that do not apply with `type="email"`: disabled and with their reason. The switch has it in its name;
+	// the fields, in their description (`aria-describedby`)
 	const last = inspector.locator("details").last();
 	await last.locator("> summary").focus();
 	await page.keyboard.press("Enter");
@@ -585,10 +587,10 @@ test("Con teclado: Tab recorre los controles activos, los desactivados se anunci
 	await expect(cardLogos).toHaveAccessibleDescription(
 		'No aplica: solo con type="card", al escribir el número.',
 	);
-	// Tab no se para en ellos: del grupo sale al código
+	// Tab does not stop on them: from the group it goes out to the code
 	await page.keyboard.press("Tab");
 	expect(await last.evaluate((el) => el.contains(document.activeElement))).toBe(false);
-	// Con el tipo que toca, vuelven a estar activos
+	// With the right type, they are active again
 	await choose(pg, "type", "password");
 	await expect(revealable).toBeEnabled();
 	await revealable.focus();
@@ -602,7 +604,7 @@ test("los controles se alinean: el motivo de uno desactivado no mueve la etiquet
 	await page.setViewportSize({ width: 1440, height: 900 });
 	const pg = await example(page, "/components/button/");
 	await openAll(pg);
-	// La etiqueta y el campo de cada control, respecto al inspector (que se desplaza por su cuenta)
+	// The label and the field of each control, relative to the inspector (which scrolls on its own)
 	const places = () =>
 		pg.locator("[data-playground-controls] [data-prop]").evaluateAll((els) => {
 			const scroller = els[0]?.closest("[data-playground-controls]");
@@ -621,13 +623,14 @@ test("los controles se alinean: el motivo de uno desactivado no mueve la etiquet
 		});
 	const before = await places();
 	expect(before.length).toBeGreaterThan(3);
-	// Una columna: todas las etiquetas empiezan en el mismo borde
+	// One column: all the labels start at the same edge
 	expect(new Set(before.map((p) => p.labelLeft)).size).toBe(1);
-	// Activar iconOnly desactiva `children` y los dos iconos de los lados, y a cada uno le sale su motivo debajo
+	// Activating iconOnly disables `children` and the two side icons, and each one gets its reason below
 	await choose(pg, "iconOnly", "Plus");
 	await expect(pg.locator('[data-prop="iconLeading"]')).toContainText("No aplica");
 	const after = await places();
-	// El motivo va bajo su campo: ni su etiqueta ni su campo se mueven, y `children`, el primero, sigue donde estaba
+	// The reason goes under its field: neither its label nor its field moves, and `children`, the first one, stays
+	// where it was
 	const at = (rows: typeof before, prop: string) => rows.find((r) => r.prop === prop);
 	expect(at(after, "children")).toEqual(at(before, "children"));
 	for (const prop of ["iconLeading", "iconTrailing"]) {

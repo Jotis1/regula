@@ -125,15 +125,15 @@ const PAGE_ICONS: Record<string, IconProp | undefined> = {
 
 export interface SidebarTree {
 	items: SidebarNavItem[];
-	/** Texto extra por el que el filtro encuentra un enlace, ya sin tildes, por `href`. Solo lo que no está en su nombre. */
+	/** Extra text by which the filter finds a link, already without accents, by `href`. Only what its name lacks. */
 	keywords: Record<string, string>;
 }
 
 const wordsOf = (item: NavItem) => (item.keywords ? fold(item.keywords) : undefined);
 
 /**
- * Los elementos de `SidebarNav` de una página: el árbol de su sección. Los grupos de Componentes son desplegables, con el
- * de la página actual abierto.
+ * The `SidebarNav` items of a page: the tree of its section. The groups of Components are dropdowns, with the one of
+ * the current page open.
  */
 export function sidebarTree(current: string): SidebarTree {
 	const section = byId(navSectionOf(current));

@@ -1,8 +1,8 @@
-// Alert y Notification solo con título: el título se centra en vertical con el icono de 40 px. Con descripción, el
-// título sigue arriba, alineado con el borde superior del icono.
+// Alert and Notification with only a title: the title is centered vertically with the 40 px icon. With a description,
+// the title stays at the top, aligned with the top edge of the icon.
 import { expect, test } from "./fixtures";
 
-/** El centro vertical del icono (primer hijo del aviso) y el del título, en píxeles. */
+/** The vertical center of the icon (first child of the notice) and that of the title, in pixels. */
 async function centres(page: import("@playwright/test").Page, name: string, title: string) {
 	const box = page.locator(`[data-case="${name}"] [role="status"]`);
 	const icon = await box.locator("> *").first().boundingBox();

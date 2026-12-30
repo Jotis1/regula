@@ -1,6 +1,6 @@
-// JavaScript solo de lo que se usa (docs-site, «JavaScript solo de lo que se usa»): la página de un componente
-// descarga el código de su ejemplo interactivo y no el de componentes pesados que no usa. Se buscan fragmentos de
-// clases únicos de cada uno en todo el JavaScript que baja la página, también el de los imports dinámicos.
+// JavaScript only for what is used (docs-site, «JavaScript solo de lo que se usa»): the page of a component downloads
+// the code of its interactive example and not that of heavy components that it does not use. Class fragments unique to
+// each one are searched for in all the JavaScript that the page downloads, including that of the dynamic imports.
 import type { Page } from "@playwright/test";
 import { expect, hydrated, test } from "./fixtures";
 
@@ -11,14 +11,14 @@ const MARKERS: Record<string, string> = {
 	CalendarView: "flex size-full min-w-0 cursor-pointer flex-col items-start",
 };
 
-/** Todo el JavaScript que descarga una página, con su contenido, una vez cargada y hidratadas sus islas. */
+/** All the JavaScript that a page downloads, with its content, once it has loaded and its islands are hydrated. */
 async function scripts(page: Page, path: string): Promise<string> {
 	const bodies: Promise<string>[] = [];
 	page.on("response", (r) => {
 		if (r.url().endsWith(".js")) bodies.push(r.text().catch(() => ""));
 	});
 	await page.goto(path, { waitUntil: "networkidle" });
-	// El ejemplo interactivo o, en los componentes que aún no lo tienen, sus variantes
+	// The interactive example or, in the components that do not have it yet, their variants
 	const example = page
 		.locator("section[aria-labelledby=ejemplo], section[aria-labelledby=variantes]")
 		.first();

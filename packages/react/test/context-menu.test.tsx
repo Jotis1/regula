@@ -56,7 +56,7 @@ describe("ContextMenu", () => {
 		renderMenu();
 		expect(screen.queryByRole("menu")).toBeNull();
 		const notCancelled = fireEvent.contextMenu(area(), { clientX: 40, clientY: 50 });
-		expect(notCancelled).toBe(false); // preventDefault: el navegador no abre el suyo
+		expect(notCancelled).toBe(false); // preventDefault: the browser does not open its own
 		const menu = await screen.findByRole("menu", { name: "Acciones" });
 		const items = within(menu).getAllByRole("menuitem");
 		expect(items.map((i) => i.textContent)).toEqual(["Cortar⌘X", "Copiar⌘C", "Más herramientas"]);
@@ -152,7 +152,7 @@ describe("ContextMenu", () => {
 		]);
 		await userEvent.click(checks[1] as HTMLElement);
 		expect(onMany).toHaveBeenLastCalledWith(["marcadores", "urls"]);
-		// Elegir en un grupo de varias no cierra el menú
+		// Choosing in a multiple-choice group does not close the menu
 		expect(screen.getByRole("menu")).toBeTruthy();
 		await userEvent.click(screen.getAllByRole("menuitemradio")[1] as HTMLElement);
 		expect(onOne).toHaveBeenLastCalledWith("sienna");

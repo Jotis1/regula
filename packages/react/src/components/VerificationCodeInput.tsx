@@ -62,7 +62,7 @@ const CELL: Record<FieldSize, string> = {
 	md: "rounded-xl [font-size:min(var(--text-display-lg),60cqi)]",
 	lg: "rounded-xl [font-size:min(var(--text-display-xl),62.5cqi)]",
 };
-// Reposo con borde de 1px; con cifra o con foco, 2px en border-brand (sin anillo exterior).
+// At rest with a 1px border; with a digit or with focus, 2px in border-brand (no outer ring).
 const BORDER =
 	"shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] [&:not(:placeholder-shown)]:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)]";
 const BORDER_ERROR =
@@ -71,7 +71,7 @@ const BORDER_ERROR =
 const cellsOf = (code: string, n: number) =>
 	Array.from({ length: n }, (_, i) => code.replace(/\D/g, "")[i] ?? "");
 
-/** Código de verificación de 4 o 6 dígitos, una casilla por dígito, con pegado y autocompletado. */
+/** Verification code of 4 or 6 digits, one box per digit, with paste and autofill. */
 export function VerificationCodeInput({
 	label,
 	labelAside,
@@ -145,7 +145,7 @@ export function VerificationCodeInput({
 			onChange?.(next.join(""));
 		},
 	);
-	// Reparte las cifras de `text` desde la casilla `i` (escritura, pegado o autocompletado).
+	// Shares out the digits of `text` from box `i` on (typing, paste or autofill).
 	const fill = (i: number, text: string) => {
 		const typed = text.replace(/\D/g, "");
 		if (!typed) return;
@@ -178,7 +178,7 @@ export function VerificationCodeInput({
 	};
 	const onPaste = (i: number, e: ClipboardEvent<HTMLInputElement>) => {
 		const text = e.clipboardData?.getData("text") ?? "";
-		// Sin datos legibles, el navegador pega el texto en la casilla y se reparte desde `onChange`.
+		// Without readable data, the browser pastes the text into the box and it is shared out from `onChange`.
 		if (!text) return;
 		e.preventDefault();
 		fill(i, text);
@@ -204,8 +204,8 @@ export function VerificationCodeInput({
 				)}
 			>
 				{cells.map((cell, i) => (
-					// Las casillas son fijas: el índice es su identidad.
-					// biome-ignore lint/suspicious/noArrayIndexKey: posición fija de cada dígito
+					// The boxes are fixed: the index is their identity.
+					// biome-ignore lint/suspicious/noArrayIndexKey: fixed position of each digit
 					<span key={i} className="contents">
 						{digits === 6 && i === 3 ? (
 							<span
@@ -230,7 +230,7 @@ export function VerificationCodeInput({
 								inputMode="numeric"
 								pattern="[0-9]*"
 								autoComplete={i === 0 ? "one-time-code" : "off"}
-								// biome-ignore lint/a11y/noAutofocus: solo si lo pide quien lo usa (pantalla de un solo código)
+								// biome-ignore lint/a11y/noAutofocus: only if whoever uses it asks for it (screen with a single code)
 								autoFocus={autoFocus && i === 0}
 								placeholder="0"
 								value={cell}
@@ -244,7 +244,7 @@ export function VerificationCodeInput({
 										next[i] = "";
 										commit(next);
 									} else if (cell && text.length === 2) {
-										// Se escribió junto a la cifra que ya había: queda la nueva.
+										// It was typed next to the digit that was already there: the new one stays.
 										fill(i, text.replace(cell, ""));
 									} else fill(i, text);
 								}}

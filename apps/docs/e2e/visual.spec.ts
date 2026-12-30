@@ -1,5 +1,6 @@
-// Paridad visual: el ejemplo de cada componente en la web frente a su captura aprobada (design D4). Las 74 originales
-// se capturaron de la guía; las de un componente nuevo, o las de uno que cambia de aspecto, se aprueban en su PR.
+// Visual parity: the example of each component on the site against its approved screenshot (design D4). The 74 original
+// ones were captured from the guide; those of a new component, or of one that changes its looks, are approved in its
+// PR.
 import { join } from "node:path";
 import { COMPOSITIONS } from "../src/features/visual/compositions";
 import { CARD_HEIGHTS, slugOf } from "../src/features/visual/registry";
@@ -15,7 +16,7 @@ import {
 } from "./visual/compare";
 import { captureRecipe, RECIPES } from "./visual/recipes";
 
-// El catálogo y las composiciones (design D7)
+// The catalog and the compositions (design D7)
 const entries = [...catalogComponents(), ...COMPOSITIONS.map((c) => c.name)];
 const results = join(import.meta.dirname, "../test-results/visual");
 const themes = ["light", "dark"] as const;
@@ -43,13 +44,13 @@ test.describe("paridad visual con las capturas aprobadas", () => {
 	for (const name of entries) {
 		for (const theme of themes) {
 			test(`${name} (${label[theme]})`, async ({ page }) => {
-				// biome-ignore lint/suspicious/noSkippedTests: salto condicional, solo sin captura aprobada en ese tema
+				// biome-ignore lint/suspicious/noSkippedTests: conditional skip, only without an approved screenshot in that theme
 				test.skip(!hasApproved(name, theme), `${name} no tiene captura aprobada en ${label[theme]}`);
 				await page.setViewportSize({ width: VIEWPORT_WIDTH, height: CARD_HEIGHTS[name] ?? 300 });
 				await page.emulateMedia({ reducedMotion: "reduce" });
 				await page.goto(`/visual/${slugOf(name)}/${theme === "dark" ? "?theme=dark" : ""}`);
 				await page.evaluate(() => document.fonts.ready);
-				// Las gráficas miden su ancho y ponen sus controles al activarse
+				// The charts measure their width and set up their controls when they become active
 				await page.waitForFunction(() =>
 					window.islandReady(document.querySelector("astro-island > :not(template, script)")),
 				);

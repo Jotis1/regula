@@ -1,5 +1,5 @@
-// Los iconos de línea, las banderas y los iconos de archivo de Untitled UI como ficheros SVG: las galerías los cargan como
-// imágenes perezosas (no hay código de iconos en sus islas). Se escriben en el build, no se guardan en el repo.
+// The line icons, the flags and the file icons of Untitled UI as SVG files: the galleries load them as lazy images
+// (there is no icon code in their islands). They are written in the build, they are not kept in the repo.
 import { FileIcon } from "@untitledui/file-icons";
 import type { APIRoute, GetStaticPaths } from "astro";
 import {

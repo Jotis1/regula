@@ -41,10 +41,10 @@ export interface AccordionProps {
 }
 
 /**
- * Preguntas frecuentes (Figma `_FAQ item`, `1358:191490`): cada pregunta es un botón con `aria-expanded` que abre su
- * respuesta en una región con nombre. El icono (más y menos en un círculo) va a la izquierda o a la derecha, con o sin
- * raya entre preguntas, y con `single` solo queda una abierta. Las flechas arriba y abajo, Inicio y Fin mueven el foco
- * entre preguntas.
+ * Frequently asked questions (Figma `_FAQ item`, `1358:191490`): each question is a button with `aria-expanded` that
+ * opens its answer in a named region. The icon (plus and minus in a circle) goes on the left or on the right, with or
+ * without a line between questions, and with `single` only one stays open. The up and down arrows, Home and End move
+ * the focus between questions.
  */
 export function Accordion({
 	items,
@@ -99,7 +99,7 @@ export function Accordion({
 						className={cx("relative flex shrink-0 text-fg-quaternary", Plus)}
 					>
 						<MinusCircle size={24} />
-						{/* El palo del más, que se encoge al abrir */}
+						{/* The bar of the plus, which shrinks when it opens */}
 						<span
 							className={cx(
 								"absolute top-[7px] left-[11px] h-2.5 w-0.5 rounded-full bg-current motion-safe:transition-[scale] motion-safe:duration-260 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]",
@@ -140,7 +140,7 @@ export function Accordion({
 							className={cx(FOLD, isOpen && FOLD_OPEN)}
 						>
 							<div className={cx(FOLD_INNER, isOpen && FOLD_INNER_OPEN)}>
-								{/* El margen, dentro de lo que se pliega: fuera quedaría un resto que desaparece de golpe */}
+								{/* The margin, inside what folds: outside, a remainder would disappear all at once */}
 								<div
 									className={cx(
 										"pt-2 text-md text-tertiary",

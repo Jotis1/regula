@@ -35,7 +35,7 @@ export interface CamFrameProps {
 	style?: CSSProperties;
 }
 
-/** Marco de cámara con el interior vacío (transparente) y etiqueta de nombre y estado, siempre en oscuro. */
+/** Camera frame with an empty (transparent) inside and a label with name and state, always dark. */
 export function CamFrame({
 	ratio = "16:9",
 	width,
@@ -52,7 +52,7 @@ export function CamFrame({
 		<div
 			className={cx(
 				STREAM_ROOT,
-				// Sin fondo: taparía la cámara. El borde va encima del contenido, en un ::after.
+				// No background: it would cover the camera. The border goes over the content, in an ::after.
 				"relative max-w-full overflow-hidden rounded-2xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border-2 after:border-primary",
 				width == null && "w-[480px]",
 				className,

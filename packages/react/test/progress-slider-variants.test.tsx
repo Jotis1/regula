@@ -13,7 +13,7 @@ const BEFORE: string[] = [
 	'<div class="inline-block w-40" data-rac="" role="group" id="react-aria-_R_0_" aria-label="Volumen" data-orientation="horizontal"><div style="position:relative;touch-action:none" class="relative mx-3 h-2 cursor-pointer before:absolute before:-inset-x-3 before:-inset-y-2" data-rac="" data-orientation="horizontal"><div class="absolute -inset-x-3 inset-y-0 rounded-full bg-quaternary"></div><div class="absolute inset-y-0 bg-fg-brand-primary -left-3 rounded-l-full motion-safe:transition-[left,width] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]" style="width:calc(50% + 12px)"></div><div style="position:absolute;left:50%;transform:translate(-50%, -50%);touch-action:none" class="top-1/2 size-6 rounded-full border-2 border-slider-handle-border bg-slider-handle-bg shadow-md outline-none data-focus-visible:shadow-focus-ring motion-safe:transition-[left,width] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]" data-rac=""><div style="border:0;clip:rect(0 0 0 0);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;white-space:nowrap"><input tabindex="0" id="react-aria-_R_0_-0" aria-labelledby="react-aria-_R_5H1_ react-aria-_R_0_" type="range" min="10" max="20" step="1" aria-orientation="horizontal" aria-valuetext="15" aria-describedby="" aria-details="" value="15"/></div></div></div></div>',
 ];
 
-// Los ids que reparte React Aria dependen del orden de montaje: se ignoran en la comparación
+// The ids that React Aria hands out depend on the mounting order: they are ignored in the comparison
 const noIds = (html: string) => html.replace(/react-aria-_R_[0-9a-z]+H1_/g, "react-aria-ID");
 
 describe("ProgressBar y Slider: sin las props nuevas", () => {

@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 import { CodeSnippet } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-// Claves de recuperación: con el coloreado, `if` o `true` salían como palabras clave
+// Recovery codes: with the colouring, `if` or `true` came out as keywords
 const CODES = "a1b2-c3d4\nif00-true\n'x9y8-z7w6";
-/** Los `span` de color: todos menos el de cada línea destacada y su texto oculto. */
+/** The colour `span`s: all but the one of each highlighted line and its hidden text. */
 const tokens = (container: HTMLElement) =>
 	container.querySelectorAll("code span:not(.bg-brand-primary_alt):not(.sr-only)");
 

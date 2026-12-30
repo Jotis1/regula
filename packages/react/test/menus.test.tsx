@@ -42,7 +42,7 @@ describe("SidebarNav", () => {
 		expect(current.className).toContain("aria-[current=page]:bg-secondary_hover");
 		expect(screen.getByRole("link", { name: /Panel/ }).textContent).toBe("Panel3");
 		expect(screen.getByRole("link", { name: "Ajustes" }).getAttribute("href")).toBe("/ajustes/");
-		// Sin href no se inventa un enlace
+		// Without href no link is made up
 		expect(screen.queryByRole("link", { name: "Pecunia" })).toBeNull();
 		expect(screen.getByText("Pecunia").tagName).toBe("SPAN");
 		expect(screen.getByText("Administrador")).toBeTruthy();
@@ -81,13 +81,13 @@ describe("Dropdown", () => {
 		const onSelect = vi.fn();
 		render(<Dropdown label="Acciones" items={make(onSelect)} />);
 		const trigger = screen.getByRole("button", { name: "Acciones" });
-		expect(trigger.getAttribute("aria-haspopup")).toMatch(/^(true|menu)$/); // "true" equivale a "menu"
+		expect(trigger.getAttribute("aria-haspopup")).toMatch(/^(true|menu)$/); // "true" is the same as "menu"
 		expect(trigger.getAttribute("aria-expanded")).toBe("false");
 		await userEvent.click(trigger);
 		const menu = screen.getByRole("menu", { name: "Acciones" });
 		const items = screen.getAllByRole("menuitem");
 		expect(items).toHaveLength(4);
-		// Con ratón, React Aria enfoca el menú; con teclado, el primer ítem
+		// With the mouse, React Aria focuses the menu; with the keyboard, the first item
 		expect(menu.contains(document.activeElement)).toBe(true);
 		await userEvent.keyboard("{Escape}");
 		await waitFor(() => expect(document.activeElement).toBe(trigger));
@@ -99,7 +99,7 @@ describe("Dropdown", () => {
 		await userEvent.keyboard("{ArrowUp}{Enter}");
 		expect(onSelect).toHaveBeenCalledOnce();
 		expect(screen.queryByRole("menu")).toBeNull();
-		// React Aria devuelve el foco en el siguiente fotograma
+		// React Aria returns the focus on the next frame
 		await waitFor(() => expect(document.activeElement).toBe(trigger));
 	});
 
@@ -158,7 +158,7 @@ describe("Dropdown", () => {
 			/>,
 		);
 		const trigger = screen.getByRole("button", { name: "Más" });
-		expect(trigger.getAttribute("aria-haspopup")).toMatch(/^(true|menu)$/); // "true" equivale a "menu"
+		expect(trigger.getAttribute("aria-haspopup")).toMatch(/^(true|menu)$/); // "true" is the same as "menu"
 		await userEvent.click(trigger);
 		expect(onOpenChange).toHaveBeenCalledWith(true);
 		expect(screen.queryByRole("menu")).toBeNull();
@@ -169,7 +169,7 @@ describe("Dropdown", () => {
 	});
 
 	it("abierto de inicio, el HTML de servidor no repite ids ni deja referencias rotas", () => {
-		// Antes, el panel en línea iba dentro de MenuTrigger y cada opción recibía el id del botón
+		// Before, the inline panel went inside MenuTrigger and each option got the id of the button
 		const html = renderToString(
 			<Dropdown label="Acciones" defaultOpen header={<span>Cabecera</span>} items={make()} />,
 		);
@@ -179,7 +179,7 @@ describe("Dropdown", () => {
 		expect(html).not.toMatch(/role="menuitem"[^>]*aria-haspopup/);
 	});
 
-	// Elección única (requisito «Menú con una opción elegida»): el selector de tema de la web
+	// Single choice (requirement «Menú con una opción elegida»): the theme selector of the site
 	const themes = [
 		{ icon: Monitor01, label: "Sistema", value: "sistema" },
 		{ icon: Sun, label: "Claro", value: "claro" },
@@ -193,7 +193,7 @@ describe("Dropdown", () => {
 		expect(radios.map((r) => r.textContent)).toEqual(["Sistema", "Claro", "Oscuro"]);
 		expect(radios.map((r) => r.getAttribute("aria-checked"))).toEqual(["false", "true", "false"]);
 		expect(screen.queryAllByRole("menuitem")).toHaveLength(0);
-		// El check solo en la elegida: 3 iconos de opción + 1 check
+		// The check only on the chosen one: 3 option icons + 1 check
 		expect(radios.map((r) => r.querySelectorAll("svg").length)).toEqual([1, 2, 1]);
 	});
 
@@ -213,7 +213,7 @@ describe("Dropdown", () => {
 		const { rerender } = render(<Dropdown label="Tema" value="claro" items={themes} />);
 		await userEvent.click(screen.getByRole("button", { name: "Tema" }));
 		await userEvent.click(screen.getByRole("menuitemradio", { name: "Oscuro" }));
-		// El menú solo avisa: si quien lo usa no cambia el valor, al abrirlo de nuevo sigue marcada «Claro»
+		// The menu only notifies: if whoever uses it does not change the value, on opening it again «Claro» is still checked
 		await userEvent.click(screen.getByRole("button", { name: "Tema" }));
 		expect(screen.getAllByRole("menuitemradio").map((r) => r.getAttribute("aria-checked"))).toEqual([
 			"false",

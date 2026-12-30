@@ -1,11 +1,11 @@
 ---
-// La ficha de un componente repartida por etiqueta (src/lib/card.ts). La página la pone en dos sitios, como el diseño:
-// `part="uso"` arriba y `part="detalles"` tras el código.
-// «Cuándo usarlo» y «Evita» (design D3 de redesign-docs-site-v2, Main.dc.html): si el arranque del componente trae
-// pares (`examples`), cada sección abre con sus `ExampleCard` «Esto sí» y «Esto no», con el componente real y una
-// frase de la ficha por pie, y debajo el resto del texto. Sin pares, las dos tarjetas de texto de siempre.
-// «Detalles y accesibilidad»: «Detalles» como pares de título y texto, «Accesibilidad» y «Amplía o difiere de la
-// guía» en una tarjeta de marca.
+// The card of a component split by tag (src/lib/card.ts). The page puts it in two places, like the design: `part="uso"`
+// at the top and `part="detalles"` after the code.
+// «Cuándo usarlo» and «Evita» (design D3 of redesign-docs-site-v2, Main.dc.html): if the start of the component brings
+// pairs (`examples`), each section opens with its `ExampleCard` «Esto sí» and «Esto no», with the real component and a
+// sentence of the card as the caption, and below them the rest of the text. Without pairs, the two usual text cards.
+// «Detalles y accesibilidad»: «Detalles» as pairs of title and text, «Accesibilidad» and «Amplía o difiere de la guía»
+// in a brand card.
 import { ExampleCard, type IconComponent } from "@jotis-me/react";
 import { CheckCircle, Stars02, XClose } from "@untitledui/icons";
 import type { CardSection, Usage } from "../lib/card";
@@ -14,9 +14,9 @@ import SectionTitle from "./SectionTitle.astro";
 import { Specimens } from "./Specimens";
 
 interface Props {
-	/** El componente de la página: el que pintan los especímenes. */
+	/** The component of the page: the one the specimens paint. */
 	name: string;
-	/** La ficha con sus pares de ejemplo (`usageOf`). */
+	/** The card with its example pairs (`usageOf`). */
 	usage: Usage;
 	part: "uso" | "detalles";
 }
@@ -27,7 +27,7 @@ const cards = [
 	{ section: find("uso"), icon: CheckCircle, color: "text-fg-success-primary" },
 	{ section: find("evita"), icon: XClose, color: "text-fg-error-primary" },
 ].filter((c) => c.section) as { section: CardSection; icon: IconComponent; color: string }[];
-// Con pares: una sección por parte, con sus tarjetas y lo que queda del texto
+// With pairs: one section per part, with its cards and what is left of the text
 const paired = (["uso", "evita"] as const)
 	.map((id) => ({
 		id,
@@ -52,7 +52,7 @@ const box = "rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] md:
 					<div class="not-prose grid grid-cols-1 gap-4 md:grid-cols-2" data-example-pair>
 						{(["do", "dont"] as const).map((verdict) => (
 							<ExampleCard verdict={verdict} caption={pair[verdict].caption}>
-								{/* El pie con su marcado (`código`): el slot manda sobre la prop, que solo cumple con el tipo */}
+								{/* The caption with its markup (`código`): the slot wins over the prop, which only satisfies the type */}
 								<span slot="caption" set:html={inline(pair[verdict].caption)} />
 								<Specimens name={name} side={pair[verdict]} />
 							</ExampleCard>

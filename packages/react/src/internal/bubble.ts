@@ -1,28 +1,28 @@
-// Aspecto de la burbuja oscura de `Tooltip`, que comparte `CopyTooltip` para que los dos avisos sean iguales.
+// Look of the dark bubble of `Tooltip`, which `CopyTooltip` shares so that both notices are the same.
 
-/** La burbuja: fondo `bg-primary-solid`, texto blanco de 12px semibold, `radius-lg` y `shadow-lg`. */
+/** The bubble: `bg-primary-solid` background, 12px semibold white text, `radius-lg` and `shadow-lg`. */
 export const BUBBLE =
 	"z-20 w-max max-w-[min(320px,calc(100vw-24px))] rounded-lg wrap-break-word bg-primary-solid font-body text-xs font-semibold text-white shadow-lg";
 
-/** Flecha de 12×6 centrada abajo, del color de la burbuja, para una burbuja sobre su elemento. */
+/** Arrow of 12×6 centered at the bottom, in the color of the bubble, for a bubble above its element. */
 export const ARROW =
 	"after:absolute after:top-full after:left-1/2 after:-ml-1.5 after:border-[6px] after:border-b-0 after:border-transparent after:border-t-[var(--bg-primary-solid)]";
 
-/** La misma flecha, pero arriba y hacia arriba, para una burbuja bajo su elemento. */
+/** The same arrow, but at the top and pointing up, for a bubble below its element. */
 export const ARROW_UP =
 	"after:absolute after:bottom-full after:left-1/2 after:-ml-1.5 after:border-[6px] after:border-t-0 after:border-transparent after:border-b-[var(--bg-primary-solid)]";
 
-/** Lado del disparador en el que va la burbuja. */
+/** Side of the trigger where the bubble goes. */
 export type BubbleSide = "top" | "bottom" | "left" | "right";
 /** Where the arrow goes on the edge of the bubble: centred, or 12px from its start or its end. */
 export type BubbleAlign = "center" | "start" | "end";
 
-// Clases enteras, no compuestas: Tailwind solo genera las que encuentra escritas.
+// Whole classes, not composed: Tailwind only generates the ones it finds written.
 const ARROW_BASE = "after:absolute after:border-[6px] after:border-transparent";
 
 /**
- * Flecha de 6px en el borde de la burbuja que mira al disparador. `top`: burbuja encima, flecha abajo; `bottom`:
- * burbuja debajo, flecha arriba; `left` y `right`: burbuja a ese lado, flecha en el borde contrario.
+ * 6px arrow on the edge of the bubble that faces the trigger. `top`: bubble above, arrow at the bottom; `bottom`:
+ * bubble below, arrow at the top; `left` and `right`: bubble on that side, arrow on the opposite edge.
  */
 export const ARROWS: Record<BubbleSide, Record<BubbleAlign, string>> = {
 	top: {
@@ -47,7 +47,7 @@ export const ARROWS: Record<BubbleSide, Record<BubbleAlign, string>> = {
 	},
 };
 
-/** Dónde se coloca la burbuja de una vista previa (`open`) respecto a su disparador, a 10px. */
+/** Where the bubble of a preview (`open`) is placed relative to its trigger, 10px away. */
 export const OPEN_POSITION: Record<BubbleSide, Record<BubbleAlign, string>> = {
 	top: {
 		center: "bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2",

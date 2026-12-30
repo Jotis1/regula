@@ -34,8 +34,8 @@ const WIDTH: Record<ScreenMockupSize, string> = {
 };
 
 /**
- * Maqueta de pantalla para enseñar una captura o una interfaz: la pantalla 3:2 con filo oscuro o el marco moderno, en
- * escritorio o móvil. Se escala al ancho del contenedor.
+ * Screen mockup to show a screenshot or an interface: the 3:2 screen with a dark edge or the modern frame, on desktop
+ * or mobile. It scales to the width of the container.
  */
 export function ScreenMockup({
 	variant = "thin-frame",
@@ -86,7 +86,7 @@ export function ScreenMockup({
 				<Screen src={src} srcDark={srcDark} loading={loading} alt={alt}>
 					{children}
 				</Screen>
-				{/* El filo de 4 px, encima de la pantalla */}
+				{/* The 4 px edge, on top of the screen */}
 				<span
 					aria-hidden="true"
 					className="pointer-events-none absolute inset-0 rounded-[8px] shadow-[inset_0_0_0_4px_var(--bg-primary-solid)]"

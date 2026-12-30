@@ -36,7 +36,7 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
 	ref?: Ref<HTMLInputElement>;
 }
 
-/** Casilla para activar opciones independientes, con etiqueta y texto de apoyo. */
+/** Checkbox to turn on independent options, with a label and supporting text. */
 export function Checkbox({
 	label,
 	hint,
@@ -51,8 +51,8 @@ export function Checkbox({
 	const id = givenId ?? autoId;
 	const ref = useRef<HTMLInputElement>(null);
 	useImperativeHandle(givenRef, () => ref.current as HTMLInputElement, []);
-	// La propiedad `indeterminate` no existe en HTML: se pone al montar, y `aria-checked="mixed"` con ella, para
-	// que el HTML de servidor no anuncie "mixed" en una casilla nativa que todavía no lo está
+	// The `indeterminate` property does not exist in HTML: it is set on mount, and `aria-checked="mixed"` with it, so that
+	// the server HTML does not announce "mixed" on a native checkbox that is not in that state yet
 	useEffect(() => {
 		const input = ref.current;
 		if (!input) return;
@@ -72,7 +72,7 @@ export function Checkbox({
 					indeterminate && "bg-brand-solid shadow-none",
 				)}
 			>
-				{/* Las dos marcas, siempre en su sitio: una caja vacía tiene otra línea base y el texto saltaría al marcar */}
+				{/* Both marks, always in place: an empty box has another baseline and the text would jump when it is checked */}
 				<span className="inline-grid *:[grid-area:1/1]">
 					<Minus
 						size={markSize}

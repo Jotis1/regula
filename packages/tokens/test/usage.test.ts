@@ -7,14 +7,14 @@ import { type TokensFile, tokensCss } from "../scripts/generate.ts";
 const read = (p: string) => JSON.parse(readFileSync(join(import.meta.dirname, p), "utf8"));
 const es: TokensFile = read("../src/tokens.json");
 
-// Nombres de los tokens de color de la guía, en su orden, fijados aquí (versión `9fe2`). La fuente de los tokens es
-// src/tokens.json; quitar o renombrar uno obliga a cambiar también este fixture en el mismo PR.
+// Names of the colour tokens of the guide, in their order, pinned here (version `9fe2`). The source of the tokens is
+// src/tokens.json; removing or renaming one means changing this fixture in the same PR too.
 const names: string[] = read("fixtures/token-names.json");
 
 describe("tokens de la guía", () => {
 	it("src/tokens.json tiene todos, en el mismo orden y sin ninguno de más", () => {
 		expect(es.color.tokens.map((t) => t.name)).toEqual(names);
-		// La paleta `chartreuse` de la guía 1793561361-ae73 ya no existe (1793653059-466a)
+		// The `chartreuse` palette of the guide 1793561361-ae73 no longer exists (1793653059-466a)
 		expect(names.filter((n) => n.includes("chartreuse"))).toEqual([]);
 	});
 
@@ -42,7 +42,7 @@ const notes = (t: TokensFile): string[] => {
 	];
 };
 
-// Las notas de uso se tradujeron una vez desde la guía (antiguo scripts/translate-usage.ts); el castellano es la fuente.
+// The usage notes were translated once from the guide (former scripts/translate-usage.ts); the Spanish is the source.
 describe("notas de uso en castellano", () => {
 	it("no quedan restos en inglés", () => {
 		for (const note of notes(es))

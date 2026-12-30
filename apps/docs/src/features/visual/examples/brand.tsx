@@ -1,4 +1,4 @@
-// Puerto de la vista previa de AppIcon: familia × variantes y escala de tamaños.
+// Port of the AppIcon preview: family × variants and size scale.
 
 import { AppIcon, type AppName, appIcons } from "@jotis-me/react";
 import { Fragment } from "react";

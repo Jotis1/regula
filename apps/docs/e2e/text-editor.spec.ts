@@ -1,5 +1,6 @@
-// TextEditor con barras del Figma en Chromium real: la barra flotante sale sobre la selección y Escape la cierra, y la
-// barra avanzada aplica color, tipo y tamaño de letra a lo seleccionado con el modo de edición del navegador.
+// TextEditor with the bars of the Figma in a real Chromium: the floating bar appears over the selection and Escape
+// closes it, and the advanced bar applies color, font and font size to what is selected with the editing mode of the
+// browser.
 import type { Locator } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -13,7 +14,7 @@ const ready = async (page: import("@playwright/test").Page) => {
 	});
 };
 
-/** Selecciona una palabra del área con doble clic sobre ella. */
+/** Selects a word of the area with a double click on it. */
 const selectWord = async (area: Locator, word: string) => {
 	const box = await area.evaluate((el, w) => {
 		const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -40,14 +41,14 @@ test("flotante: sale sobre la palabra seleccionada, aplica negrita y Escape la c
 	const word = await selectWord(area, "Revisar");
 	const bar = page.locator("[role=toolbar].absolute");
 	await expect(bar).toBeVisible();
-	// Encima del texto seleccionado
+	// Above the selected text
 	const barBox = await bar.boundingBox();
 	expect(barBox && barBox.y + barBox.height).toBeLessThanOrEqual(word.top);
-	// Aunque la palabra esté en el borde izquierdo, la barra no se sale de la pantalla
+	// Even when the word is at the left edge, the bar does not leave the screen
 	expect(barBox?.x).toBeGreaterThanOrEqual(0);
 	await bar.getByRole("button", { name: "Negrita" }).click();
 	await expect(area.locator("b").first()).toContainText("Revisar");
-	// Pulsar un botón no pierde la selección: la barra sigue
+	// Pressing a button does not lose the selection: the bar stays
 	await expect(bar).toBeVisible();
 	await page.keyboard.press("Escape");
 	await expect(bar).toHaveCount(0);
@@ -93,7 +94,7 @@ test("simple: el tooltip de un botón sale al pasar el ratón y con el teclado",
 	const button = bar.getByRole("button", { name: "Subrayado" });
 	await button.scrollIntoViewIfNeeded();
 	const b = (await button.boundingBox()) as { x: number; y: number; width: number; height: number };
-	// React Aria abre el tooltip con un movimiento real del ratón hasta el botón
+	// React Aria opens the tooltip with a real movement of the mouse to the button
 	await page.mouse.move(b.x - 60, b.y - 60);
 	await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
 	const tip = page.locator("[role=tooltip]:not(.pointer-events-none)");

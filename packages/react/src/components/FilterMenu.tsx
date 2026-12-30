@@ -53,14 +53,14 @@ export interface FilterMenuProps {
 const SECONDARY =
 	"shadow-[var(--shadow-xs-skeuomorphic),inset_0_0_0_1px_var(--border-primary)] hover:bg-primary_hover";
 
-/** Una fila está completa con campo y valor. */
+/** A row is complete with field and value. */
 export const isComplete = (r: FilterRule) =>
 	r.field !== "" && (Array.isArray(r.value) ? r.value.length > 0 : r.value.trim() !== "");
 
 /**
- * Menú de filtros (Figma `Filters dropdown menu`, `12232:366410`): el botón «Filtros» con el número de filtros activos
- * abre un popover con una fila por filtro (campo, operador y valor), «Añadir filtro», «Limpiar todo» y «Aplicar filtros».
- * Sin filtros, lo dice. Escape cierra sin aplicar.
+ * Filters menu (Figma `Filters dropdown menu`, `12232:366410`): the «Filtros» button with the number of active filters
+ * opens a popover with one row per filter (field, operator and value), «Añadir filtro», «Limpiar todo» and «Aplicar
+ * filtros». Without filters, it says so. Escape closes without applying.
  */
 export function FilterMenu({
 	fields,
@@ -80,7 +80,7 @@ export function FilterMenu({
 	const [draft, setDraft] = useState<FilterRule[]>(applied);
 	const count = applied.length;
 	const onOpenChange = (o: boolean) => {
-		// Cada vez que se abre, el borrador parte de lo aplicado
+		// Each time it opens, the draft starts from what is applied
 		if (o) setDraft(applied.length ? applied : []);
 		setOpen(o);
 	};
@@ -102,7 +102,7 @@ export function FilterMenu({
 				<FilterLines size={20} className="text-fg-quaternary" />
 				<span className="flex items-center gap-1.5 px-0.5">
 					{t.filters}
-					{/* Los espacios son para el nombre accesible: «Filtros 3 filtros activos»; en flex no se ven */}
+					{/* The spaces are for the accessible name: «Filtros 3 filtros activos»; in flex they are not seen */}
 					{count ? " " : null}
 					{count ? (
 						<span className="rounded-md bg-primary px-1.5 py-0.5 text-xs font-medium text-secondary tabular-nums shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)]">

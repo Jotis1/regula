@@ -1,5 +1,5 @@
-// Tag en el ejemplo interactivo (un fichero por componente: design D4): la bandera, el avatar y el cierre se eligen
-// entre opciones preparadas.
+// Tag in the interactive example (one file per component: design D4): the flag, the avatar and the close button are
+// chosen from prepared options.
 import { Avatar } from "@jotis-me/react";
 import { FlagEs } from "@untitledui/country-flags";
 import type { Tweak } from "../../lib/playground";

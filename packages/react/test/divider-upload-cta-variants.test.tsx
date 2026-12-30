@@ -72,7 +72,7 @@ describe("ContentDivider: con botones", () => {
 		expect(screen.getByRole("button", { name: "Añadir" })).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Añadir elemento" })).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Activos" })).toBeTruthy();
-		// Cada uno lleva una línea a cada lado y ninguno es un separador mudo
+		// Each one has a line on each side and none is a silent separator
 		const rows = container.children;
 		for (const row of rows) expect(row.querySelectorAll(':scope > [aria-hidden="true"]')).toHaveLength(2);
 		expect(screen.queryByRole("separator")).toBeNull();
@@ -87,12 +87,12 @@ describe("FileUpload: progreso de relleno e icono de archivo", () => {
 		expect((bar as HTMLElement).style.width).toBe("calc(40% - 2px)");
 		const items = screen.getAllByRole("listitem");
 		expect(within(items[1] as HTMLElement).getByText(/40%/)).toBeTruthy();
-		// El terminado llega al 100 % y dice «Completado» a los lectores
+		// The finished one reaches 100 % and says «Completado» to screen readers
 		expect(screen.getByRole("progressbar", { name: /informe\.pdf/ }).getAttribute("aria-valuenow")).toBe(
 			"100",
 		);
 		expect((items[0] as HTMLElement).textContent).toContain("100%");
-		// El fallido no lleva relleno
+		// The failed one has no fill
 		expect(screen.queryByRole("progressbar", { name: /roto\.fig/ })).toBeNull();
 	});
 

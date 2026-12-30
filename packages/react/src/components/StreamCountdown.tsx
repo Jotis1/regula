@@ -35,15 +35,15 @@ export interface StreamCountdownProps {
 // regula-ignore TYP-003: it goes over a video of 1920x1080, which is seen smaller
 const SIZE: Record<StreamCountdownSize, string> = { md: "text-[36px]", lg: "text-[60px]", xl: "text-[96px]" };
 
-/** Solo para StreamScene: etiqueta más grande (`.jm-st-scene-main .jm-st-count-label` del bundle). No es pública. */
+/** Only for StreamScene: bigger label (`.jm-st-scene-main .jm-st-count-label` of the bundle). It is not public. */
 interface CountdownSlots {
 	/** Extra classes for the label. Only `StreamScene` uses it; it is not public. */
 	labelClassName?: string;
 }
 
 /**
- * Lógica de la cuenta: cada segundo mira lo que falta en el reloj, hasta 0, donde se queda. Se reinicia si cambian
- * `seconds`, `target` o `now`; con `now` o `paused` no corre.
+ * Logic of the count: every second it looks at what is left on the clock, down to 0, where it stays. It restarts if
+ * `seconds`, `target` or `now` change; with `now` or `paused` it does not run.
  */
 function useCountdown({ seconds, target, now, paused, onEnd }: StreamCountdownProps): number {
 	// In milliseconds: a `Date` written in place is another object each time the page is painted
@@ -77,12 +77,12 @@ function useCountdown({ seconds, target, now, paused, onEnd }: StreamCountdownPr
 	return state.left;
 }
 
-/** Cuenta atrás en mm:ss (h:mm:ss si pasa de una hora) que llega a 00:00 y se queda ahí, siempre en oscuro. */
+/** Countdown in mm:ss (h:mm:ss if it is over an hour) that reaches 00:00 and stays there, always in dark. */
 export function StreamCountdown(props: StreamCountdownProps) {
 	return <CountdownView {...props} />;
 }
 
-/** La cuenta con sus huecos internos; la usa StreamScene. */
+/** The count with its internal slots; StreamScene uses it. */
 export function CountdownView({
 	size = "lg",
 	label,
@@ -97,7 +97,7 @@ export function CountdownView({
 	const custom = typeof size === "number";
 	const style: CSSProperties | undefined = custom ? { fontSize: size } : undefined;
 	return (
-		// `aria-live="off"`: un lector de pantalla no lee cada tic; el valor está ahí si se consulta.
+		// `aria-live="off"`: a screen reader does not read every tick; the value is there if it is looked up.
 		<div
 			role="timer"
 			aria-live="off"
@@ -105,11 +105,11 @@ export function CountdownView({
 		>
 			<span
 				key={here ? "here" : "server"}
-				// Con `target` y sin `now`, el servidor y el navegador pueden ir un segundo distintos.
+				// With `target` and without `now`, the server and the browser can be one second apart.
 				suppressHydrationWarning
 				className={cx(
 					TABULAR,
-					// El tamaño antes que `leading-none`: tailwind-merge quita el interlineado que va antes de un `text-*`.
+					// The size before `leading-none`: tailwind-merge removes the line height that goes before a `text-*`.
 					custom ? null : SIZE[size],
 					"leading-none font-semibold tracking-[-0.02em] text-primary",
 				)}

@@ -7,10 +7,10 @@ import { RECIPES } from "../e2e/visual/recipes";
 import { COMPOSITIONS } from "../src/features/visual/compositions";
 import { catalogComponents } from "../src/lib/catalog";
 
-// Un solo catálogo (design D5): lo que exporta @jotis-me/react, los grupos de la navegación, las páginas de la web y
-// las capturas aprobadas son la misma lista. Añadir un componente sin página, sin grupo o sin captura rompe aquí.
+// A single catalogue (design D5): what @jotis-me/react exports, the groups of the navigation, the pages of the site and
+// the approved screenshots are the same list. Adding a component without a page, a group or a screenshot breaks here.
 
-/** Un componente es una exportación en PascalCase que es una función o un objeto de React (forwardRef, memo…). */
+/** A component is a PascalCase export that is a function or a React object (forwardRef, memo…). */
 function componentsOf(mod: Record<string, unknown>): string[] {
 	return Object.entries(mod)
 		.filter(
@@ -48,7 +48,7 @@ describe("catálogo único", () => {
 	});
 
 	it("cada componente exportado y cada composición tienen captura aprobada en claro y en oscuro, y no sobra ninguna", () => {
-		// Las composiciones (design D7) tienen captura sin ser componentes del paquete
+		// The compositions (design D7) have a screenshot without being components of the package
 		const expected = [...exported, ...COMPOSITIONS.map((c) => c.name), ...RECIPES].sort();
 		expect(approved("light")).toEqual(expected);
 		expect(approved("dark")).toEqual(expected);
@@ -65,7 +65,7 @@ describe("catálogo único", () => {
 	});
 });
 
-/** Componente de prueba para el módulo falso de arriba. */
+/** Test component for the fake module above. */
 function Boton() {
 	return null;
 }

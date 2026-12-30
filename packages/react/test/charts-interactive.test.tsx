@@ -21,11 +21,11 @@ const series = [
 	{ name: "Ocio", data: [10, 20, 30, 40] },
 ];
 const EUR = { style: "currency", currency: "EUR" } as const;
-/** `Intl` separa la unidad con un espacio duro. */
+/** `Intl` separates the unit with a non-breaking space. */
 const plain = (text?: string | null) => text?.replace(/\u00a0/g, " ");
 const tip = (c: HTMLElement) => plain(c.querySelector("[data-chart-tip]")?.textContent);
 const plot = () => screen.getByRole("application");
-/** jsdom no mide: la caja del dibujo se da por hecha, 640 px como en el servidor. */
+/** jsdom does not measure: the box of the drawing is taken for granted, 640 px as on the server. */
 const box = (el: HTMLElement, width = 640, height = 240) => {
 	el.getBoundingClientRect = () => new DOMRect(0, 0, width, height);
 	el.setPointerCapture = () => {};
@@ -230,11 +230,11 @@ describe("leyenda", () => {
 		await userEvent.click(screen.getByRole("button", { name: "Ocio" }));
 		rerender(make(["Ocio", "Viajes"]));
 		expect(pressed()).toEqual(["Ocio:false", "Viajes:true"]);
-		// Si solo queda lo oculto, se ve, y se puede volver a ocultar cuando hay más
+		// If only the hidden one is left, it is shown, and it can be hidden again when there are more
 		rerender(make(["Ocio"]));
 		rerender(make(all));
 		expect(pressed()).toEqual(["Hogar:true", "Ocio:false", "Viajes:true"]);
-		// Ocultar otra mientras falta no la olvida
+		// Hiding another one while it is missing does not forget it
 		rerender(make(["Hogar", "Viajes"]));
 		await userEvent.click(screen.getByRole("button", { name: "Hogar" }));
 		rerender(make(all));

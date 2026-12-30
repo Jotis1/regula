@@ -1,5 +1,5 @@
-// Vista previa de CalendarView: mes, semana y día, y la semana y el día en 375 px. Va en su propio fichero para que las
-// páginas que comparten `data.tsx` no carguen el desplegable de vistas.
+// Preview of CalendarView: month, week and day, and the week and the day at 375 px. It goes in its own file so that the
+// pages that share `data.tsx` do not load the dropdown of views.
 
 import {
 	AvatarLabel,
@@ -16,7 +16,7 @@ import { PHOTOS } from "../photos";
 import { stack } from "./actions";
 
 const at = (day: number, h: number, m = 0) => new Date(2027, 0, day, h, m);
-// Viernes 8 de enero de 2027 a las 14:20, como el Figma
+// Friday 8 January 2027 at 14:20, like the Figma
 const today = at(8, 14, 20);
 
 const events: CalendarEvent[] = [

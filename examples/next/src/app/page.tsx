@@ -1,4 +1,4 @@
-// Página de servidor con componentes sin estado: no envía JavaScript de ellos.
+// Server page with stateless components: it sends no JavaScript for them.
 import { Button, CloseButton, Footer } from "@jotis-me/react";
 import { CheckCircle, Plus } from "@untitledui/icons";
 

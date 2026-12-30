@@ -21,12 +21,12 @@ describe("Pager", () => {
 		const prev = screen.getByRole("link", { name: /Anterior\s*Alert/ });
 		const next = screen.getByRole("link", { name: /Siguiente\s*Badge/ });
 		expect([prev.getAttribute("rel"), next.getAttribute("rel")]).toEqual(["prev", "next"]);
-		// La flecha va antes del texto en «Anterior» y después en «Siguiente»; las dos son decorativas
+		// The arrow goes before the text in «Anterior» and after it in «Siguiente»; both are decorative
 		expect(prev.querySelector("span")?.firstElementChild?.tagName.toLowerCase()).toBe("svg");
 		expect(next.querySelector("span")?.lastElementChild?.tagName.toLowerCase()).toBe("svg");
 		expect(prev.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(1);
 		expect(next.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(1);
-		// «Siguiente» alinea a la derecha
+		// «Siguiente» aligns to the right
 		expect(next.className).toContain("text-right");
 		expect(prev.className).not.toContain("text-right");
 	});

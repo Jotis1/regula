@@ -43,8 +43,8 @@ export interface CompareSliderProps {
 
 const clamp = (n: number) => Math.min(100, Math.max(0, Math.round(n)));
 
-// Tecla → cuánto se mueve la línea (o a dónde salta). El valor lo calculamos nosotros y no el navegador: así Re Pág y
-// Av Pág valen 10 en todos y un test puede comprobarlo.
+// Key → how much the line moves (or where it jumps to). We calculate the value and not the browser: this way Page Up
+// and Page Down are worth 10 in all of them and a test can check it.
 const STEP: Record<string, number> = {
 	ArrowRight: 1,
 	ArrowUp: 1,
@@ -54,14 +54,15 @@ const STEP: Record<string, number> = {
 	PageDown: -10,
 };
 
-// El mando nativo lo dejamos sin dibujo y con un tirador de ancho cero: la línea sigue al puntero sin desfase.
+// We leave the native control without a drawing and with a zero-width thumb: the line follows the pointer with no
+// offset.
 const RANGE =
 	"peer absolute inset-0 z-10 m-0 h-full w-full cursor-ew-resize touch-pan-y appearance-none bg-transparent opacity-0 outline-none [&::-moz-range-thumb]:size-0 [&::-moz-range-thumb]:border-0 [&::-moz-range-track]:bg-transparent [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:size-0 [&::-webkit-slider-thumb]:appearance-none disabled:cursor-default";
 
 /**
- * Dos capas superpuestas y una línea que las reparte: `before` a la izquierda y `after` a la derecha. La línea se mueve
- * con el ratón, el dedo y el teclado (flechas, Re Pág y Av Pág de 10, Inicio y Fin). Se pinta en el servidor en
- * `defaultValue`; sin JavaScript se ve, pero no se mueve.
+ * Two stacked layers and a line that divides them: `before` on the left and `after` on the right. The line moves with
+ * the mouse, the finger and the keyboard (arrows, Page Up and Page Down by 10, Home and End). It is painted on the
+ * server at `defaultValue`; without JavaScript it is seen, but it does not move.
  */
 export function CompareSlider({
 	before,
@@ -80,7 +81,7 @@ export function CompareSlider({
 	const afterLabel = labels?.after ?? m.compareAfter;
 	const [raw, set] = useControllable(value, defaultValue, onChange);
 	const at = clamp(raw);
-	// Sin JavaScript el mando no puede mover nada: va desactivado hasta que el cliente lo hidrata
+	// Without JavaScript the control cannot move anything: it is disabled until the client hydrates it
 	const [ready, setReady] = useState(false);
 	useEffect(() => setReady(true), []);
 
@@ -113,13 +114,14 @@ export function CompareSlider({
 				} as CSSProperties
 			}
 		>
-			{/* La de abajo no se lee ni recibe el foco: la que cuenta para los lectores es la de encima */}
+			{/* The one below is not read and does not take the focus: the one that counts for screen readers is the one on
+			    top */}
 			<div aria-hidden="true" inert className="absolute inset-0">
 				{before}
 			</div>
 			<div className="absolute inset-0 [clip-path:inset(0_0_0_var(--compare-at))]">{after}</div>
 
-			{/* Va antes que el tirador para que este pinte su anillo de foco (`peer`) */}
+			{/* It goes before the handle so that the handle paints its focus ring (`peer`) */}
 			<input
 				type="range"
 				min={0}

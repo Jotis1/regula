@@ -58,8 +58,8 @@ export interface SubscribeCardProps {
 }
 
 /**
- * Tarjeta de suscripción al blog (Figma `Blog subscribe card`, `1391:213014`): icono, título, texto, el campo del
- * correo, una nota de privacidad y el botón a todo el ancho. Es un formulario.
+ * Blog subscription card (Figma `Blog subscribe card`, `1391:213014`): icon, title, text, the email field, a privacy
+ * note and the button at full width. It is a form.
  */
 export function SubscribeCard({
 	title: titleProp,
@@ -123,7 +123,7 @@ export function SubscribeCard({
 				</Heading>
 				{description ? <p className="m-0 text-md text-tertiary text-pretty">{description}</p> : null}
 			</div>
-			{/* `post`: si se envía antes de que cargue JavaScript, el correo no acaba en la dirección */}
+			{/* `post`: if it is submitted before JavaScript loads, the email does not end up in the address */}
 			<form
 				method="post"
 				onSubmit={submit}

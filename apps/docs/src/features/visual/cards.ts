@@ -1,14 +1,18 @@
-// Tarjeta de cada ejemplo del registro: alto y si va siempre en oscuro. Módulo sin React para que lo lean también
-// el generador del artefacto (scripts/artifact) y los scripts de captura.
+// Card of each example in the registry: height and whether it always goes in dark. A module without React so that the
+// artifact generator (scripts/artifact) and the capture scripts can read it too.
 
 import { COMPOSITIONS } from "./compositions";
 
-/** Ancho de diseño de los ejemplos: el de las capturas aprobadas y el que escala la vista previa de las cards del índice. */
+/**
+ * Design width of the examples: that of the approved screenshots and the one that the preview of the index cards
+ * scales.
+ */
 export const VIEWPORT_WIDTH = 800;
 
 /**
- * Alto en px de la tarjeta de cada ejemplo: el de la captura aprobada (800 de ancho) y el de la vista previa del
- * artefacto generado (`@dsCard height`). Los 74 originales son los de la guía `9fe2`; un componente nuevo trae el suyo.
+ * Height in px of each example's card: that of the approved screenshot (800 wide) and that of the preview of the
+ * generated artifact (`@dsCard height`). The 74 original ones are those of the guide `9fe2`; a new component brings its
+ * own.
  */
 export const CARD_HEIGHTS: Record<string, number> = {
 	ActivityFeed: 540,
@@ -164,10 +168,10 @@ export const CARD_HEIGHTS: Record<string, number> = {
 };
 
 /**
- * Vistas previas que ponen la página entera en oscuro (`data-theme="dark"` en `<html>`): las de Stream, que se
- * dibujan siempre en oscuro (design §12). Su página de comparación va en oscuro también en el tema claro, y en
- * su página de componente los ejemplos van sobre fondo oscuro (StreamCountdown no tiene fondo propio: en una
- * página clara no se leería).
+ * Previews that put the whole page in dark (`data-theme="dark"` on `<html>`): the Stream ones, which are always drawn
+ * in dark (design §12). Their comparison page goes in dark in the light theme too, and on their component page the
+ * examples go on a dark background (StreamCountdown has no background of its own: on a light page it could not be
+ * read).
  */
 export const DARK_PREVIEWS = new Set([
 	"StreamAlert",

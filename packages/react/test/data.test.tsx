@@ -176,7 +176,7 @@ describe("ActivityFeed", () => {
 		expect(within(first as HTMLElement).getByText("Sin leer").className).toContain("sr-only");
 		expect(within(first as HTMLElement).getByText("extracto-octubre.csv").tagName).toBe("STRONG");
 		expect(within(second as HTMLElement).queryByText("Sin leer")).toBeNull();
-		// Sin avatar: iniciales del autor
+		// Without an avatar: initials of the author
 		expect(within(second as HTMLElement).getByText("V")).toBeTruthy();
 	});
 

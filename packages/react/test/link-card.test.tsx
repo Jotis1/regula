@@ -13,7 +13,7 @@ describe("LinkCard", () => {
 				description="Grupo segmentado de botones"
 			/>,
 		);
-		// jsdom no tiene CSS: sin la columna flex del navegador, los dos span se unen sin espacio (el e2e lo ve con espacio)
+		// jsdom has no CSS: without the browser's flex column, the two spans join without a space (the e2e sees it with one)
 		const link = screen.getByRole("link", { name: /^Button groups*Grupo segmentado de botones$/ });
 		expect(link.getAttribute("href")).toBe("/components/button-group/");
 		expect(screen.getAllByRole("link")).toHaveLength(1);
@@ -24,7 +24,7 @@ describe("LinkCard", () => {
 		const link = screen.getByRole("link", { name: "Tarjeta" });
 		expect(link.className).toContain("after:absolute");
 		expect(link.className).toContain("after:inset-0");
-		// La raíz es el contenedor de referencia del ::after
+		// The root is the reference container of the ::after
 		expect((container.firstElementChild as HTMLElement).className).toContain("relative");
 	});
 
@@ -46,10 +46,10 @@ describe("LinkCard", () => {
 		expect(muestra.getAttribute("aria-hidden")).toBe("true");
 		expect(muestra.hasAttribute("inert")).toBe(true);
 		expect(muestra.className).toContain("pointer-events-none");
-		// Fuera del enlace, no dentro
+		// Outside the link, not inside
 		expect(link.contains(muestra)).toBe(false);
 		expect(muestra.contains(link)).toBe(false);
-		// Y ni el botón ni el enlace dibujado salen en el árbol de accesibilidad
+		// And neither the button nor the drawn link shows up in the accessibility tree
 		expect(screen.queryByRole("button", { name: "Dentro de la muestra" })).toBeNull();
 		expect(screen.queryByRole("link", { name: "Enlace dibujado" })).toBeNull();
 	});

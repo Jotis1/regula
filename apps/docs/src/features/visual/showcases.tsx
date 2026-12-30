@@ -1,8 +1,8 @@
-// Muestras de las cards de /components/ (change adopt-untitled-ui-icons): lo más característico de cada componente, con sus
-// propios datos de ejemplo. No son los ejemplos del registro (que enseñan todas las variantes y compara la paridad
-// visual): una sola forma, quieta y bien compuesta. Se pintan en /showcase/<componente>/, donde la página las centra y las
-// ajusta a un marco de 640×400; un script (scripts/capture-showcases.ts) las captura a WebP. Las capas que se abren van
-// en línea (`defaultOpen`, `contained`, `inline`): un portal no se pinta en el servidor.
+// Samples of the cards in /components/ (change adopt-untitled-ui-icons): the most characteristic part of each
+// component, with its own example data. They are not the examples of the registry (which show all the variants and are
+// compared by visual parity): a single form, still and well composed. They are painted in /showcase/<component>/, where
+// the page centres them and fits them to a 640×400 frame; a script (scripts/capture-showcases.ts) captures them to
+// WebP. The layers that open go inline (`defaultOpen`, `contained`, `inline`): a portal is not painted on the server.
 
 import {
 	SocialAppleLogoGray,
@@ -190,7 +190,10 @@ import type { CSSProperties, ReactNode } from "react";
 import { ExpensesScreen } from "../../components/ExpensesScreen";
 
 export interface Showcase {
-	/** La muestra del componente: lo más característico, en una sola forma y quieta. Se centra y se ajusta al marco de la captura. */
+	/**
+	 * The sample of the component: its most characteristic part, in a single form and still. It is centred and fitted to
+	 * the frame of the screenshot.
+	 */
 	render: () => ReactNode;
 }
 
@@ -199,7 +202,7 @@ import { PHOTOS } from "./photos";
 const noop = () => {};
 const row: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 };
 const box = (width: number, height?: number): CSSProperties => ({ width, height });
-/** Contenedor de las capas `contained` (Modal, Slideout, CommandMenu): se pintan dentro, no sobre la página. */
+/** Container of the `contained` layers (Modal, Slideout, CommandMenu): they are painted inside, not over the page. */
 const stage = (width: number, height: number): CSSProperties => ({
 	position: "relative",
 	width,
@@ -250,7 +253,7 @@ interface Movimiento {
 }
 
 export const SHOWCASES: Record<string, Showcase> = {
-	// Acciones
+	// Actions
 	Button: { render: () => <Button iconLeading={Plus}>Nuevo gasto</Button> },
 	ButtonGroup: {
 		render: () => (
@@ -270,7 +273,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	SocialButton: {
 		render: () => (
 			<div style={row}>
-				{/* Logos distintos de los de SocialButtonGroup: los de color llevan ids y en /components/ no se repiten */}
+				{/* Logos other than those of SocialButtonGroup: the colour ones have ids that are not repeated in /components/ */}
 				<SocialButton provider="apple" logo={<SocialAppleLogoGray />} />
 				<SocialButton provider="facebook" iconOnly logo={<SocialFacebookLogoGray />} />
 			</div>
@@ -310,7 +313,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 
-	// Formularios
+	// Forms
 	Input: {
 		render: () => (
 			<div style={box(248)}>
@@ -473,7 +476,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 
-	// Navegación
+	// Navigation
 	Tabs: {
 		render: () => (
 			<Tabs
@@ -845,7 +848,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 
-	// Superposiciones
+	// Overlays
 	Modal: {
 		render: () => (
 			<div style={stage(400, 260)}>
@@ -1014,7 +1017,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 
-	// Avisos
+	// Notices
 	Alert: {
 		render: () => (
 			<div style={box(288)}>
@@ -1132,7 +1135,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 
-	// Identidad y etiquetas
+	// Identity and labels
 	Badge: {
 		render: () => (
 			<div style={row}>
@@ -1283,7 +1286,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 
-	// Datos
+	// Data
 	Table: {
 		render: () => (
 			<div style={box(520)}>
@@ -1498,7 +1501,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 
-	// Maquetación
+	// Layout
 	Container: {
 		render: () => (
 			<div
@@ -1674,7 +1677,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 
-	// Contenido
+	// Content
 	Message: {
 		render: () => (
 			<div style={{ display: "flex", flexDirection: "column", gap: 12, width: 288 }}>
@@ -1765,7 +1768,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 
-	// Marca y maquetas
+	// Brand and mockups
 	ScaledPreview: {
 		render: () => (
 			<ScaledPreview
@@ -1936,7 +1939,8 @@ export const SHOWCASES: Record<string, Showcase> = {
 	// Stream
 	StreamAlert: { render: () => <StreamAlert type="sub" user="fordXL" tier={1} /> },
 	StreamScene: {
-		// StreamStage no mide sin JavaScript: con `scale` fija se pinta a 288 de ancho sin medir nada (D7)
+		// StreamStage does not measure without JavaScript: with a fixed `scale` it is painted 288 wide without measuring
+		// anything (D7)
 		render: () => (
 			<StreamScene type="starting" seconds={300} countdownLabel="Para empezar" scale={288 / 1920} />
 		),
@@ -2018,7 +2022,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 		),
 	},
 	ChannelBanner: {
-		// StreamStage, como StreamScene (D7)
+		// StreamStage, like StreamScene (D7)
 		render: () => (
 			<ChannelBanner
 				name="Tu canal"
@@ -2033,7 +2037,7 @@ export const SHOWCASES: Record<string, Showcase> = {
 	},
 };
 
-/** La muestra de un componente, o nada si aún no tiene. */
+/** The sample of a component, or nothing if it does not have one yet. */
 export function ShowcaseOf({ name }: { name: string }) {
 	const showcase = SHOWCASES[name];
 	return showcase ? showcase.render() : null;

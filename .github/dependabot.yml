@@ -1,5 +1,6 @@
-# STK-007: cada semana, las versiones menores y los parches en una sola PR por ecosistema. Las mayores llegan sueltas,
-# porque cada una puede romper algo y necesita su revisión. Los commits salen como `build(deps): …` (GIT-001).
+# STK-007: every week, the minor versions and the patches in a single PR per ecosystem. The major ones come on their
+# own, because each one can break something and needs its own review. The commits come out as `build(deps): …`
+# (GIT-001).
 version: 2
 updates:
     - package-ecosystem: bun

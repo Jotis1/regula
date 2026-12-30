@@ -1,5 +1,6 @@
-// PaginationDots en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
-// `onChange` es una función y no cruza de Astro: aquí se elige como valor preparado y este envoltorio guarda la página.
+// PaginationDots in the interactive example: one file per component, so that each page only loads its own (design D4).
+// `onChange` is a function and does not cross from Astro: here it is chosen as a prepared value and this wrapper keeps
+// the page.
 import { PaginationDots, type PaginationDotsProps } from "@jotis-me/react";
 import { useState } from "react";
 import type { Tweak } from "../../lib/playground";
@@ -10,7 +11,7 @@ function PaginationDotsPlayground({
 	...rest
 }: Omit<PaginationDotsProps, "onChange"> & { onChange?: unknown }) {
 	const [picked, setPicked] = useState<{ from: number; to: number }>();
-	// Mover el control `current` manda sobre lo pulsado
+	// Moving the `current` control overrides what was pressed
 	const shown = picked?.from === current ? picked.to : current;
 	const go = (to: number) => setPicked({ from: current, to });
 	const navigable = onChange != null;

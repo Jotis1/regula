@@ -1,8 +1,7 @@
 ---
-// Tablas de tokens que cierran las páginas de tipografía, espaciado y estados, generadas desde @jotis-me/tokens. Desde
-// `md` cada sección es una tabla; por debajo, una tarjeta por token (nombre que se copia, muestra, valor y uso), sin
-// tabla que se desplace a lo ancho, como el explorador de Color. La copia la hace el `CopyTooltip` de la página
-// (`data-copy`).
+// Token tables that close the typography, spacing and states pages, generated from @jotis-me/tokens. From `md` each
+// section is a table; below, a card per token (name that is copied, sample, value and use), without a table that
+// scrolls sideways, like the Color explorer. The `CopyTooltip` of the page does the copying (`data-copy`).
 import { blur, radius, shadows, spacing, type, width } from "@jotis-me/tokens";
 import { radiusRows, shadowRows, spacingRows, tokenSections } from "../lib/tokens";
 import { TokenCopy, type TokenRow, TokenTable } from "./DocTables";
@@ -12,7 +11,7 @@ interface Props {
 	page: string;
 }
 const { page } = Astro.props;
-// Las anclas de sus títulos, las mismas que pone la página en su índice
+// The anchors of its titles, the same ones that the page puts in its index
 const ids = new Map(tokenSections(page, type.groups).map((s) => [s.text, s.slug]));
 
 const typeUtility = (family: string, style: string) => {
@@ -22,9 +21,9 @@ const typeUtility = (family: string, style: string) => {
 	return [`text-${size}`, w, family === "body" ? "" : `font-${family}`].filter(Boolean).join(" ");
 };
 
-// La muestra se pinta con los valores del token y no con la clase: la clase se monta aquí en tiempo de
-// ejecución y Tailwind no la ve al escanear, así que solo existiría si otro módulo la usa (en dev, además,
-// solo los ya cargados). Así un estilo nuevo aparece bien sin tocar la web.
+// The sample is painted with the values of the token and not with the class: the class is built here at run time and
+// Tailwind does not see it when scanning, so it would only exist if another module uses it (in dev, moreover, only the
+// ones already loaded). This way a new style looks right without touching the site.
 const typeStyle = (family: string, s: (typeof type.groups)[number]["styles"][number]) => ({
 	fontFamily: type.families[family as keyof typeof type.families],
 	fontSize: s.fontSize,

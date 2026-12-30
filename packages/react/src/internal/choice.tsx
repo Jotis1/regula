@@ -3,17 +3,17 @@ import { cx } from "./cx.js";
 
 export type ChoiceSize = "sm" | "md";
 
-// Piezas comunes de Checkbox, Radio, RadioGroup y Toggle: etiqueta envolvente, caja y textos.
+// Common pieces of Checkbox, Radio, RadioGroup and Toggle: wrapping label, box and texts.
 export const choiceLabel = (size: ChoiceSize) =>
 	cx(
 		"group relative inline-flex cursor-pointer items-start font-body has-[:disabled]:cursor-not-allowed data-disabled:cursor-not-allowed",
 		size === "md" ? "gap-3" : "gap-2",
 	);
 
-/** El input real, invisible pero enfocable; la caja de al lado se pinta con `peer-*`. */
+/** The real input, invisible but focusable; the box next to it is rendered with `peer-*`. */
 export const hiddenInput = "peer absolute size-px opacity-0";
 
-/** Caja de 16 o 20px que baja 2px para alinearse con la primera línea. */
+/** Box of 16 or 20px that goes down 2px to line up with the first line. */
 export const choiceBox = (size: ChoiceSize, radio: boolean) =>
 	cx(
 		// The box stays square: it does not follow the scale, where 6px does not exist
@@ -22,8 +22,9 @@ export const choiceBox = (size: ChoiceSize, radio: boolean) =>
 		radio && "rounded-full",
 	);
 
-// La marca se dibuja al elegir y se funde entera al quitarla: borrada trazo a trazo, la punta redonda dejaría un punto. El
-// trazo del check mide 22,6. `_NATIVE` mira al `:checked` del input y `_ARIA`, al `data-selected` de React Aria.
+// The mark is drawn on choosing and fades whole on removing it: erased stroke by stroke, the round tip would leave a
+// dot. The stroke of the check measures 22.6. `_NATIVE` looks at the `:checked` of the input and `_ARIA`, at the
+// `data-selected` of React Aria.
 const MARK =
 	"inline-flex opacity-0 [stroke-dasharray:23] [stroke-dashoffset:23] motion-safe:[transition:opacity_160ms,stroke-dashoffset_0s_160ms]";
 export const CHECK_NATIVE = `${MARK} group-has-[:checked]:opacity-100 group-has-[:checked]:[stroke-dashoffset:0] motion-safe:group-has-[:checked]:[transition:opacity_60ms,stroke-dashoffset_200ms_cubic-bezier(.2,.7,.2,1)]`;
@@ -33,7 +34,7 @@ const DOT =
 export const DOT_NATIVE = `${DOT} group-has-[:checked]:scale-100 group-has-[:checked]:opacity-100`;
 export const DOT_ARIA = `${DOT} group-data-selected:scale-100 group-data-selected:opacity-100`;
 
-/** Punto blanco del radio marcado: 6px, 8px en `md`. */
+/** White dot of the checked radio: 6px, 8px in `md`. */
 export const radioDot = (size: ChoiceSize) =>
 	cx("rounded-full bg-fg-white", size === "md" ? "size-2" : "size-1.5");
 
@@ -44,7 +45,7 @@ interface ChoiceTextProps {
 	className?: string;
 }
 
-/** Etiqueta (`text-secondary` medium) y apoyo (`text-tertiary`); 16px en `md`. */
+/** Label (`text-secondary` medium) and supporting text (`text-tertiary`); 16px in `md`. */
 export function ChoiceText({ label, hint, size, className }: ChoiceTextProps) {
 	if (!label && !hint) return null;
 	const text = size === "md" ? "text-md" : "text-sm";

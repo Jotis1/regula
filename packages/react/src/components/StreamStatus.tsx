@@ -43,14 +43,14 @@ export interface StreamStatusProps {
 	className?: string;
 }
 
-// Nunca rojo para "en directo": en el sistema el rojo es error. El punto va siempre junto a la palabra.
+// Never red for "live": in the system red means error. The dot always goes next to the word.
 const DOT: Record<StreamStatusValue, string> = {
 	live: "bg-fg-success-secondary",
 	rerun: "bg-fg-warning-secondary",
 	offline: "bg-fg-quaternary",
 };
 
-/** Píldora de estado del canal (en directo, reemisión o sin directo), siempre en oscuro. */
+/** Status pill of the channel (live, rerun or offline), always in dark. */
 export function StreamStatus({
 	status = "live",
 	viewers,

@@ -30,7 +30,7 @@ describe("ColorPicker", () => {
 		render(<ColorPicker defaultValue="#4f39f6" onChange={onChange} />);
 		const [saturation, brightness] = screen.getAllByRole("slider").slice(0, 2) as HTMLInputElement[];
 		const hue = screen.getByRole("slider", { name: /tono/i }) as HTMLInputElement;
-		// #4f39f6 tiene un tono de 246,6°
+		// #4f39f6 has a hue of 246.6°
 		expect(Math.abs(Number(hue.value) - 246.6)).toBeLessThan(0.5);
 
 		await userEvent.tab();
@@ -537,7 +537,7 @@ describe("VerificationCodeInput", () => {
 		});
 		expect(all[0]?.getAttribute("autocomplete")).toBe("one-time-code");
 		expect(all[1]?.getAttribute("autocomplete")).toBe("off");
-		// La etiqueta visible enfoca la primera casilla.
+		// The visible label focuses the first box.
 		expect(screen.getByText("Código de verificación").closest("label")?.getAttribute("for")).toBe(
 			all[0]?.id,
 		);

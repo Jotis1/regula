@@ -1,5 +1,5 @@
-// Container (change add-app-building-components): 16px a los lados en un móvil y, en escritorio ancho, 1280px centrado
-// con 32px a cada lado. Se mide en el navegador porque jsdom no aplica los tokens ni las media queries.
+// Container (change add-app-building-components): 16px at the sides on a phone and, on a wide desktop, 1280px centered
+// with 32px on each side. It is measured in the browser because jsdom does not apply the tokens or the media queries.
 import { expect, test } from "./fixtures";
 
 const box = async (page: import("@playwright/test").Page) =>

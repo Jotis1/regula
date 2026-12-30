@@ -1,16 +1,16 @@
-// Catálogo único de la estructura de la web (design §2): qué secciones hay en la cabecera, en qué grupo va cada
-// componente y en qué orden van las áreas de normas. De aquí salen la navegación, el índice de componentes, las
-// descripciones de la búsqueda, las migas, los relacionados y anterior/siguiente. El orden y los nombres de los
-// grupos son los de la navegación del diseño (`reference/docs-design/DocNav.dc.html`).
-// Los componentes se nombran como en su ficha (`name` del frontmatter); un test comprueba que cada uno de la
-// colección está en un solo grupo y que ningún grupo nombra uno que no existe.
+// Single catalogue of the structure of the site (design §2): which sections the header has, which group each component
+// goes in and in what order the standards areas go. The navigation, the component index, the search descriptions, the
+// breadcrumbs, the related ones and previous/next come from here. The order and the names of the groups are those of
+// the navigation in the design (`reference/docs-design/DocNav.dc.html`).
+// Components are named as in their card (`name` in the frontmatter); a test checks that each one in the collection is
+// in a single group and that no group names one that does not exist.
 
 export type SectionId = "start" | "components" | "icons" | "standards";
 
 export interface Section {
 	id: SectionId;
 	label: string;
-	/** Destino de la cabecera: la primera página de la sección. */
+	/** Destination of the header: the first page of the section. */
 	href: string;
 }
 
@@ -61,21 +61,21 @@ export const STANDARD_AREAS: readonly StandardAreaEntry[] = [
 ];
 
 export interface ComponentGroup {
-	/** Ancla en `/components/` (`/components/#acciones`). */
+	/** Anchor in `/components/` (`/components/#acciones`). */
 	id: string;
 	label: string;
-	/** Para qué sirve el grupo, en una frase: la del mapa de grupos y la cabecera del grupo en `/components/`. */
+	/** What the group is for, in one sentence: that of the group map and of the group's header in `/components/`. */
 	description: string;
 	/** Live-stream pieces: always dark. */
 	stream?: true;
-	/** Nombres de componente, en el orden en que se muestran. */
+	/** Component names, in the order in which they are shown. */
 	components: readonly string[];
 }
 
 const names = (list: string): string[] => list.split(" ");
 
 /**
- * Los grupos de componentes, en orden: los de aplicación primero y el de Stream al final. Inside each group, the most
+ * The component groups, in order: the application ones first and the Stream one at the end. Inside each group, the most
  * used go first, each variant after its main component and the rare ones at the end.
  */
 export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
@@ -184,8 +184,8 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 ];
 
 /**
- * Otras palabras por las que la web y el MCP encuentran un componente: en castellano («tabla» encuentra `Table`) y las
- * que usan otros sistemas (`drawer` encuentra `Slideout`).
+ * Other words by which the site and the MCP find a component: in Spanish («tabla» finds `Table`) and those that other
+ * systems use (`drawer` finds `Slideout`).
  */
 export const COMPONENT_KEYWORDS: Readonly<Record<string, string>> = {
 	button: "botón botones acción",
@@ -297,29 +297,27 @@ export const COMPONENT_KEYWORDS: Readonly<Record<string, string>> = {
 	"skip-link": "saltar al contenido",
 };
 
-/** `ButtonGroup` → `button-group`: el nombre de la ficha y de su URL (`/components/<slug>/`). */
+/** `ButtonGroup` → `button-group`: the name of the card and of its URL (`/components/<slug>/`). */
 export function slugOf(name: string): string {
 	return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 }
 
 /**
- * `CodeSnippet` → `Code snippet`: el nombre que se lee (títulos, navegación, cards, buscador). El identificador
- * (`CodeSnippet`) se queda en el código: importaciones, props y referencias en las fichas. Las siglas no se
- * tocan (`InlineCTA` → `Inline CTA`).
+ * `CodeSnippet` → `Code snippet`: the name that is read (titles, navigation, cards, search). The identifier
+ * (`CodeSnippet`) stays in the code: imports, props and references in the guide cards. Acronyms are not touched
+ * (`InlineCTA` → `Inline CTA`).
  */
 export function labelOf(name: string): string {
 	const words = name.match(/[A-Z]+(?![a-z])|[A-Z]?[a-z0-9]+/g) ?? [name];
 	return words.map((w, i) => (i === 0 || /^[A-Z]{2,}$/.test(w) ? w : w.toLowerCase())).join(" ");
 }
 
-/** Todos los componentes del catálogo, en el orden de la navegación. */
+/** All the components of the catalogue, in the order of the navigation. */
 export function catalogComponents(): string[] {
 	return COMPONENT_GROUPS.flatMap((g) => [...g.components]);
 }
 
-/**
- * La sección de la cabecera a la que pertenece una ruta, o `undefined` en la portada.
- */
+/** The section of the header that a route belongs to, or `undefined` on the home page. */
 export function sectionOf(pathname: string): SectionId | undefined {
 	const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
 	if (["/start/", "/recipes/", "/changelog/"].some((p) => path.startsWith(p))) return "start";
@@ -329,15 +327,15 @@ export function sectionOf(pathname: string): SectionId | undefined {
 	return undefined;
 }
 
-/** El grupo de un componente por su nombre (`Button`) o su slug (`button`). */
+/** The group of a component by its name (`Button`) or its slug (`button`). */
 export function groupOf(nameOrSlug: string): ComponentGroup | undefined {
 	const slug = slugOf(nameOrSlug);
 	return COMPONENT_GROUPS.find((g) => g.components.some((c) => slugOf(c) === slug));
 }
 
 /**
- * Anterior y siguiente de un componente, en el orden de la navegación y sin salir de su sección (Componentes o
- * Stream), y sus relacionados: los demás de su grupo. Un nombre fuera del catálogo no tiene ninguno.
+ * Previous and next of a component, in the order of the navigation and without leaving its section (Componentes or
+ * Stream), and its related ones: the others in its group. A name outside the catalogue has none.
  */
 export function neighborsOf(name: string): { prev?: string; next?: string; related: string[] } {
 	const group = groupOf(name);
@@ -352,8 +350,8 @@ export function neighborsOf(name: string): { prev?: string; next?: string; relat
 }
 
 /**
- * Los lienzos de tamaño fijo de Twitch, con su página a tamaño real (`/components/<slug>/full/`) y las props con
- * las que se pintan allí (las de su fragmento de uso).
+ * The fixed-size Twitch canvases, with their page at real size (`/components/<slug>/full/`) and the props they are
+ * painted with there (those of their usage snippet).
  */
 export const FULL_SIZE: Readonly<
 	Record<string, { width: number; height: number; props: Record<string, unknown> }>

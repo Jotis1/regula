@@ -3,8 +3,8 @@
 import { useCallback, useRef, useState } from "react";
 
 /**
- * Estado controlado o no controlado, como un `<input>`: si llega `value`, manda el padre;
- * si no, el componente guarda el suyo empezando por `defaultValue`.
+ * Controlled or uncontrolled state, like an `<input>`: if `value` arrives, the parent is in charge;
+ * if not, the component keeps its own, starting with `defaultValue`.
  */
 export function useControllable<T>(
 	value: T | undefined,

@@ -1,5 +1,5 @@
-// Breadcrumbs en el ejemplo interactivo (un fichero por componente: design D4): los avatares y el menú de cuenta son nodos,
-// que se eligen entre opciones preparadas.
+// Breadcrumbs in the interactive example (one file per component: design D4): the avatars and the account menu are
+// nodes, chosen from prepared options.
 import { Avatar, Dropdown } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";
 

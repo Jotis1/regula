@@ -1,4 +1,4 @@
-// Puntos de partida del ejemplo interactivo del grupo «etiquetas-e-identidad» del catálogo (design D3).
+// Starts of the interactive example of the group «etiquetas-e-identidad» of the catalog (design D3).
 import type { Rule, Start } from "../playground";
 
 const PERSONAS = [
@@ -31,7 +31,7 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 		],
 		children: "Pagado",
 		tweaks: { label: { kind: "hidden" } },
-		// Los pies son frases de la ficha (content/components/badge.md), letra a letra
+		// The captions are sentences of the card (content/components/badge.md), letter by letter
 		examples: [
 			{
 				section: "evita",
@@ -92,7 +92,7 @@ export const etiquetasEIdentidad: Record<string, Start> = {
 	},
 	CheckIcon: { props: {} },
 	CheckItem: {
-		// Fuera de una lista, un `li` no es válido: el ejemplo empieza como `div`
+		// Outside a list, an `li` is not valid: the example starts as a `div`
 		props: { as: "div" },
 		tweaks: { as: { kind: "hidden" } },
 		children: "Hasta 10 usuarios",

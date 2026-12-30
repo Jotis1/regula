@@ -1,5 +1,5 @@
-// LinkCard en el ejemplo interactivo (un fichero por componente: design D4): la muestra de arriba es un nodo, que se
-// elige entre opciones preparadas.
+// LinkCard in the interactive example (one file per component: design D4): the sample at the top is a node, chosen from
+// prepared options.
 import { Badge, Button } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";
 

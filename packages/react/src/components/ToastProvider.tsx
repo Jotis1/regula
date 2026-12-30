@@ -21,14 +21,14 @@ import { useMessages } from "./RegulaMessages.js";
 export const MAX_TOASTS = 5;
 
 export interface ToastApi {
-	/** Añade un aviso a la región y devuelve su id. */
+	/** Adds a notice to the region and returns its id. */
 	show: (props: NotificationProps) => string;
 	/**
-	 * Cambia las props que reciba de un aviso que está en pantalla, y su tiempo empieza de nuevo. Si ya no está, no hace
-	 * nada.
+	 * Changes the props it gets of a notice that is on screen, and its time starts again. If it is no longer there, it
+	 * does nothing.
 	 */
 	update: (id: string, props: Partial<NotificationProps>) => void;
-	/** Quita el aviso con ese id; si ya no está, no hace nada. */
+	/** Removes the notice with that id; if it is no longer there, it does nothing. */
 	dismiss: (id: string) => void;
 }
 
@@ -51,17 +51,17 @@ export interface ToastProviderProps {
 }
 
 interface Toast {
-	/** Lo que devuelve `show` y recibe `dismiss`. */
+	/** What `show` returns and `dismiss` takes. */
 	id: string;
-	/** El aviso, tal como llegó. */
+	/** The notice, just as it came. */
 	props: NotificationProps;
-	/** Cuántas veces ha cambiado. */
+	/** How many times it has changed. */
 	version: number;
-	/** Se está yendo: ya no cuenta para el máximo y se quita cuando acaba de plegarse. */
+	/** It is leaving: it no longer counts towards the maximum and is removed when it finishes folding. */
 	leaving?: boolean;
 }
 
-/** Un aviso con su hueco, que se abre al entrar y se pliega al salir para que los demás se recoloquen. */
+/** A notice with its gap, which opens on entering and folds on leaving so that the others move into place. */
 function ToastItem({
 	toast: { id, props, version, leaving },
 	dismiss,
@@ -81,7 +81,7 @@ function ToastItem({
 	}, [leaving, giveFocus]);
 	useEffect(() => {
 		if (!leaving) return;
-		// Se quita cuando acaba de irse, no con un temporizador. Sin animación (movimiento reducido), en el acto
+		// It is removed when it finishes leaving, not with a timer. Without animation (reduced motion), at once
 		const running = ref.current?.getAnimations?.() ?? [];
 		if (running.length) Promise.allSettled(running.map((a) => a.finished)).then(() => remove(id));
 		else remove(id);
@@ -102,7 +102,7 @@ function ToastItem({
 			)}
 		>
 			<div className={cx(FOLD_INNER, !leaving && [FOLD_INNER_OPEN, "starting:overflow-hidden"])}>
-				{/* La separación va dentro de lo que se pliega: fuera quedaría un resto que desaparece de golpe */}
+				{/* The spacing goes inside what folds: outside there would be a remainder that disappears all at once */}
 				<div className="flex justify-end pt-3">
 					<QueuedNotification
 						{...props}
@@ -111,7 +111,7 @@ function ToastItem({
 						autoClose={props.autoClose ?? ((props.progress ?? 100) < 100 ? false : undefined)}
 						className={cx("pointer-events-auto", props.className)}
 						onClose={() => {
-							// Su temporizador sigue mientras se va
+							// Its timer goes on while it leaves
 							if (leaving) return;
 							props.onClose?.();
 							dismiss(id);
@@ -126,8 +126,9 @@ function ToastItem({
 const ToastContext = createContext<ToastApi | null>(null);
 
 /**
- * Cola de avisos de la app: pinta las `Notification` que se lanzan con `useToast` en una región fija abajo a la
- * derecha, apiladas, con un máximo de cinco. Con un `Modal` o un `Slideout` abierto, suben para no tapar sus botones. Cada aviso se cierra solo o con su botón, como `Notification`.
+ * Queue of notices of the app: it renders the `Notification`s launched with `useToast` in a fixed region at the bottom
+ * right, stacked, with a maximum of five. With a `Modal` or a `Slideout` open, they move up so as not to cover its
+ * buttons. Each notice closes on its own or with its button, like `Notification`.
  */
 export function ToastProvider({ children, labels, className }: ToastProviderProps) {
 	const m = useMessages();
@@ -163,7 +164,7 @@ export function ToastProvider({ children, labels, className }: ToastProviderProp
 		const id = `toast-${next.current}`;
 		setToasts((list) => {
 			const all: Toast[] = [...list, { id, props, version: 0 }];
-			// Los que ya se van no cuentan
+			// The ones already leaving do not count
 			const oldest = all.filter((t) => !t.leaving).slice(0, -MAX_TOASTS);
 			return all.map((t) => (oldest.includes(t) ? { ...t, leaving: true } : t));
 		});
@@ -217,7 +218,7 @@ export function ToastProvider({ children, labels, className }: ToastProviderProp
 	);
 }
 
-/** `show`, `update` y `dismiss` de la cola de avisos. Solo dentro de `ToastProvider`. */
+/** `show`, `update` and `dismiss` of the queue of notices. Only inside `ToastProvider`. */
 export function useToast(): ToastApi {
 	const api = useContext(ToastContext);
 	if (!api) throw new Error("useToast needs a ToastProvider above it: wrap the app in <ToastProvider>.");

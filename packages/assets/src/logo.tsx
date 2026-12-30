@@ -1,23 +1,26 @@
 import type { SVGProps } from "react";
 
-/** `store`: insignias de las tiendas de apps (Google Play, App Store…), en relleno y contorno. */
+/** `store`: badges of the app stores (Google Play, App Store…), filled and outlined. */
 export type LogoSet = "app" | "integration" | "social" | "store";
 
 export interface LogoProps extends Omit<SVGProps<SVGSVGElement>, "children" | "dangerouslySetInnerHTML"> {
-	/** Alto en px; el ancho sigue la proporción del logo. Por defecto, su tamaño en el Figma (32, 20 o 24; 40 las insignias de tienda). */
+	/**
+	 * Height in px; the width follows the logo's proportions. By default, its size in the Figma (32, 20 or 24; 40 for
+	 * the store badges).
+	 */
 	size?: number;
-	/** Nombre accesible («GitHub»). Sin él, el logo es decorativo y queda oculto a lectores de pantalla. */
+	/** Accessible name («GitHub»). Without it, the logo is decorative and stays hidden from screen readers. */
 	title?: string;
 }
 
 const escapeText = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 /**
- * Crea el componente de un logo a partir de su SVG. Los generados en `logos.generated.tsx` la llaman con
- * `@__PURE__`: un bundler deja fuera los logos que no se importan.
+ * Creates the component of a logo from its SVG. The generated ones in `logos.generated.tsx` call it with
+ * `@__PURE__`: a bundler leaves out the logos that are not imported.
  */
 export function makeLogo(width: number, height: number, viewBox: string, inner: string) {
-	// biome-ignore lint/correctness/noComponentHookFactories: se llama una vez por logo al cargar el módulo, no al pintar
+	// biome-ignore lint/correctness/noComponentHookFactories: called once per logo when the module loads, not on render
 	function Logo({ size, title, ...rest }: LogoProps) {
 		const h = size ?? height;
 		return (
@@ -31,7 +34,7 @@ export function makeLogo(width: number, height: number, viewBox: string, inner: 
 				role={title ? "img" : undefined}
 				focusable="false"
 				{...rest}
-				// biome-ignore lint/security/noDangerouslySetInnerHtml: SVG del propio paquete, generado del Figma
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: the package's own SVG, generated from the Figma
 				dangerouslySetInnerHTML={{
 					__html: (title ? `<title>${escapeText(title)}</title>` : "") + inner,
 				}}

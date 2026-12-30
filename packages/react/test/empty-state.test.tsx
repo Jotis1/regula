@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { Button, EmptyState } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-// Textos de la vista previa de la guía
+// Texts of the preview of the guide
 const example = (
 	<EmptyState
 		icon={SearchLg}

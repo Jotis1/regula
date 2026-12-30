@@ -1,4 +1,4 @@
-// Puertos de las vistas previas de datos de la guía (reference/components/*/preview.html).
+// Ports of the guide's data previews (reference/components/*/preview.html).
 
 import {
 	ActivityFeed,
@@ -15,7 +15,7 @@ import { FileIcon } from "@untitledui/file-icons";
 import { Eye, Settings02, TrendUp01, Zap } from "@untitledui/icons";
 import { useState } from "react";
 
-/** Sin icono, con el del tipo, como enlace y con un nombre que no cabe. */
+/** Without an icon, with that of the type, as a link and with a name that does not fit. */
 export function FileAttachmentExample() {
 	return (
 		<div className="flex max-w-80 flex-col gap-4">
@@ -283,7 +283,10 @@ export function ActivityFeedExample() {
 
 const SNIPPET_LONG = Array.from({ length: 24 }, (_, i) => `  clave${i + 1}: "valor ${i + 1}",`).join("\n");
 
-/** La horizontal con pestañas, la vertical con pestañas y recortada con «Ver más», y la vertical simple con ampliar. */
+/**
+ * The horizontal one with tabs, the vertical one with tabs and cut with «Ver más», and the simple vertical one with
+ * enlarge.
+ */
 export function CodeSnippetExample() {
 	return (
 		<div className="flex flex-col gap-6">

@@ -3,13 +3,13 @@
 import { useTween } from "./use-tween.js";
 
 /**
- * Un número que pasa por los valores intermedios al cambiar. Mientras se mueve, lo que se ve queda oculto para los
- * lectores, que solo encuentran el valor final.
+ * A number that goes through the values in between when it changes. While it moves, what is seen is hidden from
+ * screen readers, which only find the final value.
  */
 export function TweenText({ value, text }: { value: number; text: (v: number, moving: boolean) => string }) {
 	const shown = useTween({ value: [value] }).value[0] ?? value;
 	const final = text(value, false);
-	// Desde o hacia algo que no es un número no hay valores intermedios
+	// From or to something that is not a number there are no values in between
 	if (shown === value || !Number.isFinite(shown)) return final;
 	return (
 		<>
@@ -19,7 +19,7 @@ export function TweenText({ value, text }: { value: number; text: (v: number, mo
 	);
 }
 
-/** El porcentaje de `ProgressBar` y `ProgressCircle`: entero mientras se mueve. */
+/** The percentage of `ProgressBar` and `ProgressCircle`: a whole number while it moves. */
 export function Percent({ value }: { value: number }) {
 	return <TweenText value={value} text={(v, moving) => `${moving ? Math.round(v) : v}%`} />;
 }

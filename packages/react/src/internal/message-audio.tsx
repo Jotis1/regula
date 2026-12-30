@@ -5,13 +5,13 @@ import { useRef, useState } from "react";
 import { cx } from "./cx.js";
 import { DynIcon } from "./icon.js";
 
-// Alturas fijas de la onda (no se analiza el audio): el dibujo del Figma, de 0 a 1
+// Fixed heights of the wave (the audio is not analyzed): the drawing of the Figma, from 0 to 1
 const WAVE = [
 	0.3, 0.5, 0.4, 0.7, 0.5, 0.9, 0.6, 0.4, 0.8, 1, 0.7, 0.5, 0.6, 0.9, 0.4, 0.3, 0.6, 0.8, 0.5, 0.7, 1, 0.6,
 	0.4, 0.5, 0.8, 0.6, 0.3, 0.5, 0.7, 0.4,
 ];
 
-/** Reproductor del tipo `audio` de `Message`: botón, onda y duración. Va aparte, como isla, para que `Message` siga siendo de servidor. */
+/** Player of the `audio` type of `Message`: button, wave and duration. It goes apart, as an island, so that `Message` is still a server component. */
 export function MessageAudioPlayer({
 	src,
 	duration,
@@ -27,7 +27,7 @@ export function MessageAudioPlayer({
 	return (
 		<div className="flex items-center gap-3">
 			{src ? (
-				// biome-ignore lint/a11y/useMediaCaption: mensaje de voz; la transcripción, si la hay, va en el propio mensaje
+				// biome-ignore lint/a11y/useMediaCaption: voice message; the transcript, if there is one, goes in the message itself
 				<audio
 					ref={audio}
 					src={src}
@@ -67,7 +67,7 @@ export function MessageAudioPlayer({
 			<span aria-hidden="true" className="flex h-8 min-w-0 flex-1 items-center gap-0.5">
 				{WAVE.map((h, i) => (
 					<span
-						// biome-ignore lint/suspicious/noArrayIndexKey: barras fijas de la onda
+						// biome-ignore lint/suspicious/noArrayIndexKey: fixed bars of the wave
 						key={i}
 						className={cx(
 							"w-0.5 flex-none rounded-full",

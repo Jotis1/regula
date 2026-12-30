@@ -1,5 +1,5 @@
-// El inspector del ejemplo interactivo (design D3 de redesign-docs-site-v2): grupos, filtro, props cambiadas, atajos y
-// las líneas del código que se marcan. Lo que pinta la isla sale de `src/lib/playground-inspector.ts`.
+// The inspector of the interactive example (design D3 of redesign-docs-site-v2): groups, filter, changed props,
+// shortcuts and the lines of code that are marked. What the island paints comes from `src/lib/playground-inspector.ts`.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,7 +46,7 @@ const pages = new Map(
 );
 
 const built = new Map<string, Playground>();
-/** El ejemplo de un componente como lo arma la isla: con los ajustes del punto de partida y los de su módulo. */
+/** The example of a component as the island builds it: with the tweaks of the starting point and of its module. */
 async function playgroundFor(name: string): Promise<Playground> {
 	let pg = built.get(name);
 	if (!pg) {
@@ -133,7 +133,7 @@ describe("grupos del inspector", () => {
 			if (pg.controls.length > MANY_CONTROLS && !pg.start.groups?.length)
 				without.push(`${name} (${pg.controls.length} controles)`);
 		}
-		// Todos los que pasan de doce tienen grupos: si entra uno nuevo sin ellos, se decide aquí
+		// All the ones with more than twelve have groups: if a new one comes in without them, it is decided here
 		expect(without, "añade sus grupos en src/lib/starts/grupos.ts").toEqual([]);
 	}, 180_000);
 
@@ -146,7 +146,7 @@ describe("grupos del inspector", () => {
 		expect(props).toContain("label");
 		expect(props).toContain("labelAside");
 		for (const prop of props) expect(prop.toLowerCase()).toContain("label");
-		// Los grupos sin coincidencias no salen
+		// Groups with no matches do not show
 		for (const group of filtered) expect(group.controls.length).toBeGreaterThan(0);
 		expect(filterGroups(groupsOf(pg), "")).toEqual(groupsOf(pg));
 		expect(filterGroups(groupsOf(pg), "zzz")).toEqual([]);
@@ -171,17 +171,17 @@ describe("cambios a la vista", () => {
 		const lines = code.next.split("\n");
 		const marked = highlightOf(code.lines.next, changedProps(pg, state));
 		expect(marked.length).toBeGreaterThan(0);
-		// Las líneas marcadas son las que escriben esas props, y ninguna otra las escribe
+		// The marked lines are the ones that write those props, and no other line writes them
 		const text = marked.map((n) => lines[n - 1]).join("\n");
 		expect(text).toContain('size="lg"');
 		expect(text).toContain("icon={Mail01}");
-		// En Astro, lo mismo, tres líneas más abajo si el JSX va en varias (el frontmatter)
+		// In Astro, the same, three lines further down if the JSX takes several (the frontmatter)
 		const astro = code.astro.split("\n");
 		const astroText = highlightOf(code.lines.astro, ["size"])
 			.map((n) => astro[n - 1])
 			.join("\n");
 		expect(astroText).toContain('size="lg"');
-		// Restablecer una la quita de la lista y del código
+		// Resetting one removes it from the list and from the code
 		const back = resetProp(pg, state, "size");
 		expect(changedProps(pg, back)).toEqual(["icon"]);
 		expect(codeOf(pg, back).next).not.toContain("size=");
@@ -250,7 +250,7 @@ describe("atajos", () => {
 		const pg = await playgroundFor("Input");
 		const card = pg.start.shortcuts?.find((s) => s.label === "Tarjeta de pago");
 		if (!card) throw new Error("Input debería tener el atajo «Tarjeta de pago»");
-		// Sobre los valores por defecto, no sobre los actuales: el `size` que había se pierde
+		// Over the default values, not over the current ones: the `size` that was there is lost
 		const state = shortcutState(pg, card);
 		expect(state.type).toBe("card");
 		expect(state.size).toBe(initialState(pg).size);
@@ -260,10 +260,10 @@ describe("atajos", () => {
 			placeholder: "1234 1234 1234 1234",
 		});
 		expect(shortcutHolds(pg, state, card)).toBe(true);
-		// Cambiar otra prop no lo quita; cambiar una de las suyas, sí
+		// Changing another prop does not remove it; changing one of its own does
 		expect(shortcutHolds(pg, { ...state, size: "lg" }, card)).toBe(true);
 		expect(shortcutHolds(pg, { ...state, type: "email" }, card)).toBe(false);
-		// Lo que puso el atajo cuenta como cambiado, también lo que no tiene control (`placeholder`)
+		// What the shortcut set counts as changed, also what has no control (`placeholder`)
 		expect(changedProps(pg, state)).toEqual(["type", "label", "placeholder"]);
 		expect(changedProps(pg, resetProp(pg, state, "placeholder"))).toEqual(["type", "label"]);
 	});

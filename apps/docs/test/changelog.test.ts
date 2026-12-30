@@ -66,7 +66,7 @@ ${dated ? "\n2027-01-05\n" : ""}
 	});
 });
 
-// CHANGELOG de ejemplo con el formato de Changesets
+// Sample CHANGELOG in the Changesets format
 const react = `# @jotis-me/react
 
 ## 0.2.0
@@ -154,7 +154,7 @@ describe("historial de cambios desde los CHANGELOG de los paquetes", () => {
 	});
 });
 
-// La entrada de la 0.4.0: un párrafo con su lista pegada, un párrafo entre las dos y otra lista
+// The 0.4.0 entry: a paragraph with its list right after it, a paragraph between the two and another list
 const v040 = [
 	"# @jotis-me/react",
 	"",

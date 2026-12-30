@@ -94,8 +94,8 @@ export interface ChatBadgeProps {
 	className?: string;
 }
 
-// Receta de Badge sobre las escalas utility en oscuro: fondo -50, borde -200, icono -700. Cada una lleva además su
-// icono, así que no depende solo del color. Clases enteras: Tailwind solo genera las que ve escritas.
+// Badge recipe over the utility scales in dark: background -50, border -200, icon -700. Each one also has its icon, so
+// it does not depend on colour alone. Whole classes: Tailwind only generates the ones it sees written.
 const TONES = {
 	brand: "bg-utility-brand-50 text-utility-brand-700 inset-ring-utility-brand-200",
 	emerald: "bg-utility-emerald-50 text-utility-emerald-700 inset-ring-utility-emerald-200",
@@ -142,7 +142,7 @@ const BADGES: Record<ChatBadgeType, { icon: IconComponent; tone: keyof typeof TO
 	ambassador: { icon: Announcement01, tone: "neutral" },
 };
 
-/** Insignia cuadrada de chat, siempre en oscuro: una de las 29 de la lista o la imagen del canal. */
+/** Square chat badge, always dark: one of the 29 in the list or the channel's image. */
 export function ChatBadge({ type = "sub", src, size = 20, title, className }: ChatBadgeProps) {
 	const drawn = (icon: IconComponent, tone: keyof typeof TONES, name: string) => (
 		<span

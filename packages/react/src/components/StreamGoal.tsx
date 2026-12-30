@@ -43,7 +43,7 @@ export interface StreamGoalProps {
 	className?: string;
 }
 
-/** Barra de meta del directo con el avance, lo que falta y el porcentaje, siempre en oscuro. */
+/** Goal bar of the stream with the progress, what is left and the percentage, always in dark. */
 export function StreamGoal({
 	label,
 	current,
@@ -105,7 +105,7 @@ export function StreamGoal({
 				aria-valuenow={Math.min(Math.max(cur, 0), max)}
 				className="mt-3 mb-2 h-3.5 overflow-hidden rounded-full bg-quaternary"
 			>
-				{/* Va con su cifra cuando cambia `current` (ficha); con menos movimiento, salta. */}
+				{/* It moves with its figure when `current` changes (card); with reduced motion, it jumps. */}
 				<div
 					className={cx("h-full rounded-[inherit] bg-brand-solid", STREAM_BAR)}
 					style={{ width: `${pct}%` }}

@@ -1,6 +1,7 @@
-// Resumen de Lighthouse CI como anotaciones de GitHub Actions (`::notice::`, `::warning::` y `::error::`): se ven en
-// la página de la ejecución y se leen por la API pública sin descargar logs. Si no hay informes (Lighthouse no
-// arrancó), anota el final de su salida. Uso (en CI, tras `bun run test:lighthouse`): bun run scripts/lighthouse-summary.ts
+// Summary of Lighthouse CI as GitHub Actions annotations (`::notice::`, `::warning::` and `::error::`): they are seen
+// on the page of the run and are read through the public API without downloading logs. If there are no reports
+// (Lighthouse did not start), it annotates the end of its output. Usage (in the CI, after `bun run test:lighthouse`):
+// bun run scripts/lighthouse-summary.ts
 //
 // PRF-003: what fails the CI is the CLS and the accessibility score, which do not depend on how fast the machine is.
 // The performance score does, so a low one is a warning: it is shown, and it does not fail anything.
@@ -31,7 +32,7 @@ export function summaryOf({ performance, accessibility, cls }: Scores): string {
 	const text = `rendimiento ${Math.round(performance * 100)}, accesibilidad ${Math.round(accessibility * 100)}`;
 	return cls == null ? text : `${text}, CLS ${cls.toFixed(3)}`;
 }
-// Las anotaciones van en una línea: los saltos se escriben como %0A.
+// Annotations go on one line: line breaks are written as %0A.
 const esc = (s: string) => s.replaceAll("%", "%25").replaceAll("\r", "").replaceAll("\n", "%0A");
 
 interface Run {
@@ -48,7 +49,7 @@ interface Audit {
 	details?: { type?: string; overallSavingsMs?: number };
 }
 
-// Métricas que pesan en la nota de rendimiento y lo que Lighthouse dice que más se ahorraría.
+// Metrics that weigh in the performance score and what Lighthouse says would save the most.
 const METRICS: [string, string, (v: number) => string][] = [
 	["first-contentful-paint", "FCP", (v) => `${(v / 1000).toFixed(1)} s`],
 	["largest-contentful-paint", "LCP", (v) => `${(v / 1000).toFixed(1)} s`],

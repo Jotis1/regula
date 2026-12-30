@@ -10,7 +10,7 @@ import {
 
 export type { AppIconHue, AppIconShape, AppIconVariant, AppName };
 
-/** Apps de la suite con su nombre, letras y tono. */
+/** Apps of the suite with their name, letters and hue. */
 export const appIcons = apps;
 
 export interface AppIconProps {
@@ -45,7 +45,7 @@ export interface AppIconProps {
 	style?: CSSProperties;
 }
 
-/** Icono de una app de la suite: baldosa con dos letras en curvas y la virgulilla, en el tono de la app. */
+/** Icon of an app of the suite: a tile with two letters as curves and the tilde, in the hue of the app. */
 export function AppIcon({ size = 48, className, style, ...options }: AppIconProps) {
 	const { label, parts } = appIcon({ ...options, size });
 	return (
@@ -60,7 +60,7 @@ export function AppIcon({ size = 48, className, style, ...options }: AppIconProp
 		>
 			{parts.map((p, i) => (
 				<path
-					// biome-ignore lint/suspicious/noArrayIndexKey: las piezas tienen un orden fijo
+					// biome-ignore lint/suspicious/noArrayIndexKey: the pieces have a fixed order
 					key={i}
 					d={p.d}
 					fill={p.fill}

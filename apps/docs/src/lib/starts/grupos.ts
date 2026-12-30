@@ -1,6 +1,7 @@
-// Los grupos del inspector del ejemplo interactivo (design D3 de redesign-docs-site-v2): qué props van juntas y en qué
-// orden. El primero, «Lo esencial», va abierto. Un componente sin grupos tiene uno solo, «Propiedades»; con más de doce
-// controles, un test pide que los tenga. Un arranque puede traer sus propios `groups`, que mandan sobre estos.
+// The groups of the inspector of the interactive example (design D3 of redesign-docs-site-v2): which props go together
+// and in what order. The first one, «Lo esencial», starts open. A component without groups has only one, «Propiedades»;
+// with more than twelve controls, a test requires it to have them. A start can bring its own `groups`, which win over
+// these.
 import type { Group } from "../playground";
 
 const AYUDA_Y_VALIDACION: Group = {

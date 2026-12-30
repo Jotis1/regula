@@ -79,7 +79,7 @@ export interface VideoPlayerProps {
 	style?: CSSProperties;
 }
 
-/** `252` → `04:12`, como el Figma de los tamaños. */
+/** `252` → `04:12`, like the Figma of the sizes. */
 const clock2 = (s: number) => {
 	const t = Math.max(0, Math.floor(s || 0));
 	return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
@@ -89,7 +89,7 @@ const SPEEDS = [1, 1.25, 1.5, 2, 0.5];
 /** How long the controls stay without being used while it plays. */
 const IDLE_MS = 3000;
 
-// Barra de acciones de cada tamaño: relleno, hueco entre botones y radio del reproductor (Figma 9264:576771)
+// Action bar of each size: padding, gap between buttons and radius of the player (Figma 9264:576771)
 const BAR: Record<VideoPlayerSize, string> = {
 	sm: "gap-0.5 px-1 pt-6 pb-1",
 	md: "gap-0.5 px-5 pt-10 pb-4",
@@ -103,18 +103,18 @@ const clock = (s: number) => {
 	return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 };
 
-// Controles en blanco y negro fijos: van sobre el vídeo, no sobre la interfaz (excepción de la ficha).
+// Controls in fixed black and white: they go over the video, not over the interface (exception of the card).
 const FOCUS = "focus-visible:shadow-focus-ring focus-visible:outline-none";
 const BTN = cx(
 	"inline-flex cursor-pointer rounded-md border-0 bg-transparent p-1.5 text-[#ffffff] transition-colors duration-100 hover:bg-[#ffffff33]",
 	FOCUS,
 );
-// Botón de los tamaños del Figma: 8px de relleno y icono de 16
+// Button of the Figma sizes: 8px of padding and a 16 icon
 const SBTN = BTN.replace("p-1.5", "p-2");
 const THUMB =
 	"[&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#ffffff] [&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[#ffffff]";
 
-/** Reproductor de vídeo 16:9 con botón central, barra de controles, tiempo, volumen y pantalla completa. */
+/** 16:9 video player with a central button, control bar, time, volume and full screen. */
 export function VideoPlayer({
 	src,
 	poster,
@@ -289,7 +289,7 @@ export function VideoPlayer({
 			style={style}
 		>
 			{src ? (
-				// Clic en el vídeo: atajo de ratón; con teclado está el botón de la barra
+				// Click on the video: mouse shortcut; with the keyboard there is the button on the bar
 				<video
 					ref={video}
 					src={src}
@@ -342,7 +342,7 @@ export function VideoPlayer({
 					{l.error}
 				</p>
 			) : playing ? null : (
-				// Atajo de ratón: con teclado se usa el botón de la barra, que es el mismo control
+				// Mouse shortcut: with the keyboard the button on the bar is used, which is the same control
 				<button
 					type="button"
 					tabIndex={-1}

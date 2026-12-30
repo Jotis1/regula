@@ -1,6 +1,6 @@
-// Isla de la página de prueba en 21:9 (`/visual/stream-scene-wide/`): los cuatro tipos de StreamScene con
-// `width={2580}` y `scale={4/3}`, que miden 3440×1440, una debajo de otra. La cuenta atrás va en pausa para que la
-// captura no cambie de un segundo a otro.
+// Island of the 21:9 test page (`/visual/stream-scene-wide/`): the four types of StreamScene with `width={2580}` and
+// `scale={4/3}`, which measure 3440×1440, one below the other. The countdown is paused so that the screenshot does not
+// change from one second to the next.
 import { StreamScene, type StreamSceneType } from "@jotis-me/react";
 
 const SCENES: { type: StreamSceneType; seconds?: number; countdownLabel?: string; next?: string }[] = [

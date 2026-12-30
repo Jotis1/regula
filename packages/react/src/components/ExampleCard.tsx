@@ -36,9 +36,9 @@ const GOOD = new Set<ExampleCardVerdict>(["do", "better"]);
 const SPECIMEN = "flex flex-1 items-center justify-center p-6";
 
 /**
- * Tarjeta de ejemplo para enseñar un uso bueno o malo: el espécimen sobre el damero de transparencia y, debajo, un
- * veredicto con palabra e icono (nunca solo el color) y su texto. Es una `<figure>` con su `<figcaption>` y se pinta
- * en el servidor.
+ * Example card to show a good or a bad use: the specimen over the transparency checkerboard and, below, a verdict with
+ * a word and an icon (never colour alone) and its text. It is a `<figure>` with its `<figcaption>` and is painted on
+ * the server.
  */
 export function ExampleCard({
 	verdict,

@@ -1,10 +1,10 @@
-// Qué ficheros hay que publicar (paso 6 de la publicación, README.md): compara por sha256 los ficheros
-// `project/…` publicados, guardados en una carpeta con `read` + `paths`, con `dist-artifact/manifest.json`.
+// Which files to publish (step 6 of publishing, README.md): compares by sha256 the published
+// `project/…` files, saved in a folder with `read` + `paths`, with `dist-artifact/manifest.json`.
 //
-// Uso: node scripts/artifact/tools/changed-files.mjs <carpeta leída> [dist-artifact] [--json <salida>]
-//   <carpeta leída> es la que contiene `project/` (la herramienta los guarda en `artifact-files/<slug>/`).
-// Saca tres listas: nuevos, cambiados (por sha256) y publicados que ya no salen del repo. El índice
-// (`project/design-system.json`) no entra: se publica aparte, el último.
+// Usage: node scripts/artifact/tools/changed-files.mjs <read folder> [dist-artifact] [--json <output>]
+//   <read folder> is the one that contains `project/` (the tool saves them in `artifact-files/<slug>/`).
+// It gives three lists: new, changed (by sha256) and published ones that no longer come from the repo. The index
+// (`project/design-system.json`) is not included: it is published apart, the last one.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";

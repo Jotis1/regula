@@ -1,5 +1,5 @@
-// SectionHeader en el ejemplo interactivo (un fichero por componente: design D4): las acciones, el buscador y las
-// pestañas son nodos, que se eligen entre opciones preparadas.
+// SectionHeader in the interactive example (one file per component: design D4): the actions, the search box and the
+// tabs are nodes, chosen from prepared options.
 import { Button, ButtonGroup, Input, Tabs } from "@jotis-me/react";
 import { DotsVertical, Plus, SearchLg } from "@untitledui/icons";
 import type { Tweak } from "../../lib/playground";

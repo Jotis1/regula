@@ -1,5 +1,5 @@
-// Navegación lateral del rediseño (reference/docs-design/Main.dc.html), con el `SidebarNav` del paquete: el árbol de
-// la sección actual, con sus grupos como <details> (design D2 de redesign-docs-site-v2).
+// Side navigation of the redesign (reference/docs-design/Main.dc.html), with the `SidebarNav` of the package: the tree
+// of the current section, with its groups as <details> (design D2 of redesign-docs-site-v2).
 import type { Page } from "@playwright/test";
 import { COMPONENT_GROUPS, STANDARD_AREAS } from "../src/lib/catalog";
 import { expect, test } from "./fixtures";
@@ -19,11 +19,11 @@ test("el filtro «tabla» deja Table con su grupo abierto", async ({ page }) => 
 	await filterOf(page).fill("tabla");
 	await expect(link(page, "Table")).toBeVisible();
 	await expect(group(page, "Datos")).toHaveAttribute("open", "");
-	// Lo que no coincide se oculta: Button, que estaba abierto, y el resto de grupos
+	// What does not match is hidden: Button, which was open, and the rest of the groups
 	await expect(link(page, "Button")).toBeHidden();
 	await expect(link(page, "Todos los componentes")).toBeHidden();
 	await expect(group(page, "Acciones")).toBeHidden();
-	// Al vaciarlo vuelve a como estaba: Acciones abierto (la página actual) y Datos cerrado
+	// When it is emptied it goes back to how it was: Acciones open (the current page) and Datos closed
 	await filterOf(page).fill("");
 	await expect(group(page, "Acciones")).toHaveAttribute("open", "");
 	await expect(group(page, "Datos")).not.toHaveAttribute("open", "");
@@ -63,7 +63,8 @@ test("Componentes: «Todos los componentes» y todos los grupos con su recuento"
 		await expect(group(page, g.label).locator("summary")).toHaveText(
 			new RegExp(`^\\s*${g.label}\\s*${g.components.length}$`),
 		);
-	// Acciones: Button, ButtonGroup, ToggleButton, ButtonUtility, CloseButton, CopyValue, SocialButton, SocialButtonGroup y AppStoreBadge
+	// Acciones: Button, ButtonGroup, ToggleButton, ButtonUtility, CloseButton, CopyValue, SocialButton,
+	// SocialButtonGroup and AppStoreBadge
 	await expect(group(page, "Acciones").locator("summary")).toContainText("9");
 	// The stream pieces are one more group of Componentes
 	await expect(group(page, "Stream")).toHaveCount(1);
@@ -133,7 +134,7 @@ test("Normas: sus áreas y nada de componentes; Empezar: instalación", async ({
 	await expect(docnav(page).getByRole("link", { includeHidden: true })).toHaveCount(
 		STANDARD_AREAS.length + 1,
 	);
-	// En Color no salen los grupos de componentes
+	// In Color the component groups do not appear
 	await expect(docnav(page).locator("details")).toHaveCount(0);
 	await expect(docnav(page).getByRole("link", { name: "Table", includeHidden: true })).toHaveCount(0);
 	await page.goto("/start/install/");
@@ -207,7 +208,7 @@ test.describe("páginas sin lateral", () => {
 	] as const)
 		test(`${name} no lleva navegación lateral`, async ({ page }) => {
 			await page.goto(url);
-			// Las páginas de iconos tienen su propio `<aside>` (el icono elegido): se mira la navegación, no la etiqueta
+			// The icon pages have their own `<aside>` (the chosen icon): the navigation is checked, not the tag
 			await expect(page.locator("[data-docnav]")).toHaveCount(0);
 			await expect(docnav(page)).toHaveCount(0);
 			await expect(page.locator("main#contenido")).toBeVisible();

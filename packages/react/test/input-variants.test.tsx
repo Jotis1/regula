@@ -168,7 +168,7 @@ describe("Input trailingButton", () => {
 		const button = screen.getByRole("button", { name: "Copiar" });
 		expect(button.querySelector("svg")).toBeTruthy();
 		expect(button.className).toContain("border-l");
-		// El botón es el último del marco, tras el campo
+		// The button is the last one of the frame, after the field
 		const frame = (screen.getByLabelText("Web") as HTMLElement).closest(
 			"div.overflow-hidden",
 		) as HTMLElement;

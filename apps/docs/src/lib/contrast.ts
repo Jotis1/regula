@@ -1,6 +1,6 @@
-// Contraste WCAG 2.x entre dos colores sRGB, calculado en el build para la tabla de Color (design §6).
+// WCAG 2.x contrast between two sRGB colors, calculated in the build for the table of Color (design §6).
 
-/** Luminancia relativa de un color #rrggbb (o #rgb). Los de 8 dígitos (con alfa) no tienen una sola respuesta. */
+/** Relative luminance of a #rrggbb (or #rgb) color. The 8-digit ones (with alpha) do not have a single answer. */
 export function luminance(hex: string): number | undefined {
 	let h = hex.replace("#", "");
 	if (h.length === 3) h = [...h].map((c) => c + c).join("");
@@ -12,7 +12,7 @@ export function luminance(hex: string): number | undefined {
 	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** Relación de contraste entre dos colores, con un decimal (17,9 y no 17,93). */
+/** Contrast ratio between two colors, with one decimal (17.9 and not 17.93). */
 export function contrast(a: string, b: string): number | undefined {
 	const la = luminance(a);
 	const lb = luminance(b);
@@ -21,9 +21,9 @@ export function contrast(a: string, b: string): number | undefined {
 	return Math.round(((hi + 0.05) / (lo + 0.05)) * 10) / 10;
 }
 
-/** `17.9` → `17,9:1`, como escribe la guía. */
+/** `17.9` → `17,9:1`, as the guide writes it. */
 const DECIMAL = new Intl.NumberFormat("es-ES");
 export const ratio = (n: number) => `${DECIMAL.format(n)}:1`;
 
-/** Mínimos de WCAG AA: 4,5:1 para texto y 3:1 para iconos y elementos gráficos. */
+/** WCAG AA minimums: 4.5:1 for text and 3:1 for icons and graphic elements. */
 export const MIN = { text: 4.5, icon: 3 } as const;

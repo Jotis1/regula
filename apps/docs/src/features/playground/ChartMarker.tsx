@@ -1,4 +1,4 @@
-// ChartMarker en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// ChartMarker in the interactive example: one file per component so that each page loads only its own (design D4).
 import { ChartMarker, type ChartMarkerProps } from "@jotis-me/react";
 
 /** Its bubble goes over its box: the space of the chart where it lives. */

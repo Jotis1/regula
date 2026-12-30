@@ -8,7 +8,7 @@ const types: Record<string, string> = { ".css": "text/css", ".woff2": "font/woff
 
 test("las fuentes se cargan del paquete, sin red externa", async ({ page }) => {
 	const external: string[] = [];
-	// Solo responde el origen de la fixture; cualquier otra petición (Google Fonts, CDNs…) se corta
+	// Only the origin of the fixture responds; any other request (Google Fonts, CDNs…) is cut off
 	await page.route("**/*", (route) => {
 		const url = new URL(route.request().url());
 		if (url.origin !== ORIGIN) {

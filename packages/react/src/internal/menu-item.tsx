@@ -6,13 +6,13 @@ import { cx } from "./cx.js";
 import { type IconProp, iconSlot } from "./icon.js";
 import { RAISED } from "./raised.js";
 
-/** Panel de un menú de opciones (`Dropdown`, `ContextMenu`): `bg-primary_alt`, `radius-xl` (las opciones llevan 6 y van a 6 del borde: LAY-006), `shadow-lg` y filo `border-secondary_alt`. */
+/** Panel of an options menu (`Dropdown`, `ContextMenu`): `bg-primary_alt`, `radius-xl` (the options have 6 and are 6 from the edge: LAY-006), `shadow-lg` and `border-secondary_alt` edge. */
 export const MENU_PANEL = `${RAISED} flex min-w-60 flex-col rounded-xl py-1 font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none`;
 
 /** The list of a menu: React Aria gives the panel the height that fits on the screen, and this is what scrolls. */
 export const MENU_LIST = "min-h-0 overflow-y-auto outline-none";
 
-/** Clases de una opción del menú: 14px medium, `bg-primary_hover` con el ratón o el teclado, y los iconos en `fg-quaternary`. */
+/** Classes of a menu option: 14px medium, `bg-primary_hover` with the mouse or the keyboard, and the icons in `fg-quaternary`. */
 export const menuItemClasses = (danger?: boolean) =>
 	cx(
 		"mx-1.5 my-px flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-[9px] text-sm font-medium outline-none data-focused:bg-primary_hover",
@@ -25,19 +25,19 @@ interface MenuItemContentProps {
 	icon?: IconProp;
 	label: ReactNode;
 	shortcut?: string;
-	/** Check de la opción elegida a la derecha (menú de elección única de `Dropdown`). */
+	/** Check of the chosen option on the right (single choice menu of `Dropdown`). */
 	checked?: boolean;
-	/** Algo a la derecha tras la etiqueta, como el chevron de un submenú. */
+	/** Something on the right after the label, such as the chevron of a submenu. */
 	trailing?: ReactNode;
-	/** Algo a la izquierda de todo, como la marca de una opción de elección. */
+	/** Something on the left of everything, such as the mark of a choice option. */
 	leading?: ReactNode;
 }
 
 /**
- * Lo de dentro de una opción: icono, etiqueta con su atajo y, si toca, el check. Etiqueta, descripción y atajo van en
- * sus huecos de React Aria: así `aria-labelledby` y `aria-describedby` de la opción apuntan a algo también en el HTML de
- * servidor. El atajo va dentro de la etiqueta, para que el nombre accesible sea todo lo que se ve; descripción y teclado
- * quedan vacíos.
+ * The inside of an option: icon, label with its shortcut and, if it applies, the check. Label, description and shortcut
+ * go in their React Aria slots: that way `aria-labelledby` and `aria-describedby` of the option point to something in
+ * the server HTML too. The shortcut goes inside the label, so that the accessible name is everything that is seen;
+ * description and keyboard stay empty.
  */
 export function MenuItemContent({ icon, label, shortcut, checked, trailing, leading }: MenuItemContentProps) {
 	return (
@@ -50,8 +50,8 @@ export function MenuItemContent({ icon, label, shortcut, checked, trailing, lead
 			</Text>
 			<Text slot="description" className="hidden" />
 			<Keyboard className="hidden" />
-			{/* El check de la opción elegida: decorativo, el estado ya lo dice aria-checked. El `!` es para que no
-			    lo pise el color de iconos de la opción (`[&_svg]:text-fg-quaternary`) */}
+			{/* The check of the chosen option: decorative, aria-checked already says the state. The `!` is so that the
+			   icon color of the option (`[&_svg]:text-fg-quaternary`) does not override it */}
 			{checked ? <Check size={16} className="flex-none text-fg-brand-primary!" /> : null}
 			{trailing}
 		</>

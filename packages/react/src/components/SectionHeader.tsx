@@ -45,7 +45,7 @@ export interface SectionHeaderProps {
 	className?: string;
 }
 
-/** Cabecera de una sección dentro de una página: título, descripción, acciones y línea. */
+/** Header of a section inside a page: title, description, actions and line. */
 export function SectionHeader({
 	title,
 	description,
@@ -62,7 +62,8 @@ export function SectionHeader({
 	const Heading = `h${headingLevel}` as "h1";
 	return (
 		<div className={cx("@container flex w-full flex-col gap-4 font-body", className)}>
-			{/* Rejilla: en ancho, título, controles y menú en una fila; en estrecho, el menú junto al título y los controles debajo */}
+			{/* Grid: when wide, title, controls and menu in a row; when narrow, the menu next to the title and the controls
+			    below */}
 			<div
 				className={cx(
 					"grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-4",

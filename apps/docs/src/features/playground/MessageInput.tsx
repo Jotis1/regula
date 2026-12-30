@@ -1,4 +1,4 @@
-// MessageInput en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// MessageInput in the interactive example: one file per component, so that each page only loads its own (design D4).
 // Each button only shows with its function: here it has all of them, as an app would.
 import { Dropdown, MessageInput, type MessageInputProps, Tag } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";

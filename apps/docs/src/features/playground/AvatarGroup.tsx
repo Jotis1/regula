@@ -1,5 +1,5 @@
-// AvatarGroup en el ejemplo interactivo (un fichero por componente: design D4): el botón de añadir aparece con una
-// función, que se elige entre opciones preparadas.
+// AvatarGroup in the interactive example (one file per component: design D4): the add button appears with a function,
+// which is chosen from prepared options.
 import type { Tweak } from "../../lib/playground";
 
 export { AvatarGroup as Component } from "@jotis-me/react";

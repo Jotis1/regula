@@ -11,7 +11,7 @@ interface FloatingProps extends Omit<PopoverProps, "className" | "children"> {
 	children: ReactNode;
 }
 
-/** El `Popover` de React Aria con la entrada y la salida comunes de los paneles flotantes. */
+/** The `Popover` of React Aria with the entrance and exit common to the floating panels. */
 export function Floating({ className, children, ...rest }: FloatingProps) {
 	const panel = useRef<HTMLElement>(null);
 	return (
@@ -35,7 +35,7 @@ function Contents({
 	children: ReactNode;
 }) {
 	useReturnFocus(panel, open);
-	// Abierto otra vez a mitad de la salida, el contenido se monta de nuevo: una lista solo toma el foco al montarse
+	// Opened again halfway through the exit, the content is mounted anew: a list only takes the focus when it mounts
 	const opening = useRef(0);
 	const wasOpen = useRef(open);
 	if (open !== wasOpen.current) {

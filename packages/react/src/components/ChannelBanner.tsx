@@ -44,8 +44,9 @@ export interface ChannelBannerProps {
 const GRID = streamGrid(80, "80% 90%");
 
 /**
- * Banner de perfil de 1200×480, siempre en oscuro. Twitch lo recorta en móvil y tapa parte con el avatar: todo
- * el contenido queda a 120px de cada lado (zona segura). Es de servidor: solo el lienzo, que mide, es de cliente.
+ * Profile banner of 1200×480, always dark. Twitch crops it on mobile and covers part of it with the avatar: all the
+ * content stays 120px from each side (safe area). It is a server component: only the canvas, which measures, is a
+ * client one.
  */
 export function ChannelBanner({
 	name,

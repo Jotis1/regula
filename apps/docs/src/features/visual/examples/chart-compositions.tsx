@@ -1,4 +1,4 @@
-// Composiciones de BarChart: lo que se selecciona en una gráfica cambia lo que cuenta otra.
+// Compositions of BarChart: what is selected in one chart changes what another one tells.
 import { BarChart, PieChart } from "@jotis-me/react";
 import { useState } from "react";
 
@@ -10,7 +10,7 @@ const GASTOS = [
 	{ name: "Transporte", data: [120, 140, 90, 85, 70, 95] },
 ];
 
-/** Al seleccionar meses en las barras, el reparto es el de esos meses. */
+/** When months are selected in the bars, the breakdown is that of those months. */
 export function ConnectedChartsExample() {
 	const [meses, setMeses] = useState<number[]>([]);
 	const reparto = GASTOS.map(({ name, data }) => ({

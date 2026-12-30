@@ -1,8 +1,8 @@
 import { type ClassValue, clsx } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-// tailwind-merge tiene que saber qué nombres propios del tema son tamaños de texto y sombras;
-// si no, trataría `text-display-sm` como un color y lo quitaría al juntarlo con `text-primary`.
+// tailwind-merge has to know which of the theme's own names are text sizes and shadows; if not, it would treat
+// `text-display-sm` as a color and remove it when joining it with `text-primary`.
 const twMerge = extendTailwindMerge({
 	extend: {
 		theme: {
@@ -22,7 +22,7 @@ const twMerge = extendTailwindMerge({
 	},
 });
 
-/** Junta clases y resuelve conflictos de Tailwind: la última gana, así el `className` del consumidor manda. */
+/** Joins classes and resolves Tailwind conflicts: the last one wins, so the consumer's `className` rules. */
 export function cx(...inputs: ClassValue[]): string {
 	return twMerge(clsx(inputs));
 }

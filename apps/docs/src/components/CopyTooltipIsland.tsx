@@ -1,6 +1,7 @@
-// `CopyTooltip` como isla de la web, por la misma razón que `CodeSnippetIsland`. Si una copia falla (el navegador no
-// deja usar el portapapeles), en vez de la burbuja sale un aviso de error que dice qué ha pasado y cómo seguir, y no se
-// cierra solo (design D8). El aviso se carga solo cuando hace falta: no pesa en las páginas donde nada falla.
+// `CopyTooltip` as an island of the site, for the same reason as `CodeSnippetIsland`. If a copy fails (the browser does
+// not allow the use of the clipboard), instead of the bubble there is an error notice that says what happened and how
+// to go on, and it does not close by itself (design D8). The notice is loaded only when it is needed: it adds no weight
+// to the pages where nothing fails.
 import { CopyTooltip, type CopyTooltipProps } from "@jotis-me/react";
 import { lazy, Suspense, useState } from "react";
 

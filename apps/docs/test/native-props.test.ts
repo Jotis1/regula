@@ -1,4 +1,4 @@
-// `nativeOf` (spec docs-site, «Atributos nativos de un componente»): los atributos nativos que reenvía cada componente.
+// `nativeOf` (spec docs-site, «Atributos nativos de un componente»): the native attributes each component forwards.
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -67,6 +67,6 @@ describe("nativeOf", () => {
 			"ToggleButton",
 			"TransparencyGrid",
 		]);
-		// Cada componente se analiza por separado (~0,3 s): los 130 pasan del límite global
+		// Each component is analysed on its own (~0.3 s): all of them go over the global limit
 	}, 180_000);
 });

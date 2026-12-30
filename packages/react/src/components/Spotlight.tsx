@@ -19,8 +19,8 @@ export interface SpotlightProps {
 	children: ReactNode;
 }
 
-// Clases enteras, no compuestas: Tailwind solo genera las que encuentra escritas. El marco está a 8px del contenido y
-// la nota a otros 8px del marco.
+// Whole classes, not composed: Tailwind only generates the ones it finds written. The frame is 8px from the content and
+// the note another 8px from the frame.
 const PLACEMENT: Record<SpotlightPlacement, string> = {
 	top: "bottom-[calc(100%+16px)] left-1/2 -translate-x-1/2",
 	bottom: "top-[calc(100%+16px)] left-1/2 -translate-x-1/2",
@@ -63,9 +63,10 @@ function useStage(active: boolean) {
 }
 
 /**
- * Señala una zona: con `active` la rodea de un marco de selección y enseña su nota, enlazada al contenido como descripción y
- * anunciada al activarse. Sin `active` solo pinta el contenido. El marco se dibuja desde una esquina y la
- * nota sale después; con movimiento reducido, todo es inmediato. Es una sola zona; no lleva fondo oscurecido ni pasos encadenados.
+ * Points out an area: with `active` it surrounds it with a selection frame and shows its note, linked to the content as
+ * its description and announced when it becomes active. Without `active` it only renders the content. The frame is
+ * drawn from one corner and the note comes out afterwards; with reduced motion, everything is immediate. It is a single
+ * area; it has no darkened background and no chained steps.
  */
 export function Spotlight({ active = false, note, notePlacement = "bottom", children }: SpotlightProps) {
 	const noteId = useId();

@@ -1,9 +1,9 @@
-// Importa los logos de terceros del Figma a assets/logos/<set>/<nombre>.svg (y <nombre>-gray.svg). Se ejecuta una vez
-// por cada actualización del Figma, no en el build. Cada set se exporta entero como SVG (download_assets del MCP de
-// Figma sobre su marco, ver assets/logos/figma.json) y este script recorta cada logo por su nombre de capa, con la
-// caja del marco como viewBox, se lleva solo los <defs> que usa y da a sus ids un prefijo propio para que dos logos
-// en la misma página no choquen. Los grises de un solo color pasan a currentColor.
-// Uso: bun run scripts/import-logos.ts <app.svg> <integration.svg> <social.svg>
+// Imports the third-party logos of the Figma to assets/logos/<set>/<name>.svg (and <name>-gray.svg). It is run once
+// for each update of the Figma, not in the build. Each set is exported whole as SVG (download_assets of the Figma MCP
+// on its frame, see assets/logos/figma.json) and this script crops each logo by its layer name, with the box of the
+// frame as the viewBox, takes only the <defs> it uses and gives its ids a prefix of their own so that two logos on the
+// same page do not clash. The single-colour greys become currentColor.
+// Usage: bun run scripts/import-logos.ts <app.svg> <integration.svg> <social.svg>
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -14,7 +14,7 @@ interface Source {
 	items: [name: string, category: string, x: number, y: number][];
 }
 
-// ---- Árbol XML mínimo: el SVG de Figma no lleva comentarios, CDATA ni texto que importe ----
+// ---- Minimal XML tree: the Figma SVG has no comments, CDATA or text that matters ----
 export interface El {
 	tag: string;
 	attrs: [string, string][];
@@ -65,7 +65,7 @@ const refsOf = (el: El) => {
 	return out;
 };
 
-// ---- Nombres ----
+// ---- Names ----
 const APP_RENAMES: Record<string, string> = {
 	"c++": "cpp",
 	"c#": "csharp",
@@ -94,11 +94,11 @@ export function slugOf(set: LogoSet, name: string, category: string): string {
 	return /Grayscale=True/.test(name) ? `${slug}-gray` : slug;
 }
 
-// ---- Recorte de un logo ----
+// ---- Cropping a logo ----
 const COLOR_ATTRS = ["fill", "stroke", "stop-color"];
 
 export function cut(root: El, el: El, box: [number, number, number, number], prefix: string, gray: boolean) {
-	// Lo que ya va dentro del logo (una máscara, un degradado) sale con él: no se copia otra vez a <defs>
+	// What is already inside the logo (a mask, a gradient) comes out with it: it is not copied again to <defs>
 	const inside = new Set<El>();
 	walk(el, (e) => inside.add(e));
 	const defsById = new Map<string, El>();
@@ -111,7 +111,7 @@ export function cut(root: El, el: El, box: [number, number, number, number], pre
 		const id = attr(e, "id");
 		if (id) ownIds.add(id);
 	});
-	// Lo que usa el logo, y lo que usan esas definiciones (un degradado puede heredar de otro)
+	// What the logo uses, and what those definitions use (a gradient can inherit from another)
 	const used = new Set<string>();
 	const referenced = new Set<string>();
 	const pending = [...refsOf(el)];
@@ -125,8 +125,8 @@ export function cut(root: El, el: El, box: [number, number, number, number], pre
 	}
 	const rename = new Map([...referenced].map((id, i) => [id, `${prefix}-${i}`]));
 	const colors = new Set<string>();
-	// Degradados cónicos: Figma los exporta como un <foreignObject> con CSS, que no entienden ni los visores de SVG
-	// ni las herramientas. Se cambian por un degradado lineal con las mismas paradas (diferencia aceptada).
+	// Conic gradients: Figma exports them as a <foreignObject> with CSS, which neither SVG viewers nor the tools
+	// understand. They are replaced by a linear gradient with the same stops (accepted difference).
 	const extraDefs: string[] = [];
 	const conic = (e: El): string | undefined => {
 		const raw = attr(e, "data-figma-gradient-fill");
@@ -180,7 +180,7 @@ export function cut(root: El, el: El, box: [number, number, number, number], pre
 	const defs = [...used].map((id) => serialize(defsById.get(id) as El, true)).join("") + extraDefs.join("");
 	const [x, y, w, h] = box;
 	let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" fill="none">${body}${defs ? `<defs>${defs}</defs>` : ""}</svg>\n`;
-	// Un gris de un solo color sigue el color del texto
+	// A single-colour grey follows the colour of the text
 	const mono = gray && colors.size === 1;
 	if (mono) {
 		const only = [...colors][0] as string;
@@ -197,8 +197,9 @@ function findLogo(root: El, set: LogoSet, name: string, category: string): El {
 					(c) => decodeEntities(attr(c, "id") ?? "") === `App icons / ${category}`,
 				) as El)
 			: top;
-	// Figma no repite ids en todo el SVG: si el nombre ya salió antes (en otra categoría o en una capa de otro logo), lo
-	// llama «<nombre>_2», «_3»… Por anchura, el componente es la coincidencia más cercana a la raíz de su categoría.
+	// Figma does not repeat ids in the whole SVG: if the name already came up (in another category or in a layer of
+	// another logo), it calls it «<name>_2», «_3»… Breadth-first, the component is the match closest to the root of its
+	// category.
 	const matches = (id: string) =>
 		id === name || (id.startsWith(`${name}_`) && /^\d+$/.test(id.slice(name.length + 1)));
 	let found: El | undefined;

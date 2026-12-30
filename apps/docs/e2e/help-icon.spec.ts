@@ -1,9 +1,9 @@
-// HelpIcon con el ratón y el teclado reales (el de SectionLabel: el ejemplo de su propia página está siempre abierto): el
-// tooltip sale apuntando al icono, y se va al quitar el ratón o con Escape.
+// HelpIcon with the real mouse and keyboard (the one of SectionLabel: the example on its own page is always open): the
+// tooltip appears pointing at the icon, and goes away when the mouse leaves or with Escape.
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
-// Hidratado de verdad: Astro quita `ssr` al llamar a hydrateRoot, pero React cuelga sus props después, en otra tarea.
+// Really hydrated: Astro removes `ssr` when it calls hydrateRoot, but React attaches its props later, in another task.
 const hydrated = (page: Page) =>
 	page.waitForFunction(() => {
 		const button = document.querySelector("section[aria-labelledby=ejemplo] button[aria-label^='Ayuda']");
@@ -22,7 +22,7 @@ const still = async (el: Locator) => {
 		.toBe(true);
 };
 
-// Un ratón de verdad: llega al icono desde fuera, en varios pasos (un salto suelto no siempre dispara el hover)
+// A real mouse: it reaches the icon from outside, in several steps (a single jump does not always trigger the hover)
 const approach = async (page: Page, el: Locator) => {
 	await el.scrollIntoViewIfNeeded();
 	await still(el);
@@ -36,22 +36,22 @@ test("al pasar el ratón o llegar con el teclado sale el tooltip, y se cierra", 
 	const pg = page.locator("section[aria-labelledby=ejemplo]");
 	await hydrated(page);
 	const icon = pg.getByRole("button", { name: /^Ayuda/ });
-	// Sin los de las vistas previas forzadas (`open`), que ya están en la página
+	// Without the ones of the forced previews (`open`), which are already on the page
 	const tip = page.locator("[role=tooltip]:not(.pointer-events-none)");
-	// El lienzo monta el componente en diferido: si el ratón llega antes de que esté listo, se vuelve a acercar
+	// The canvas mounts the component lazily: if the mouse arrives before it is ready, it approaches again
 	await expect(async () => {
 		await page.mouse.move(0, 0);
 		await approach(page, icon);
 		await expect(tip).toBeVisible({ timeout: 1500 });
 	}).toPass();
 	const [i, t] = await Promise.all([icon.boundingBox(), tip.boundingBox()]);
-	// Por defecto, encima y centrado sobre el icono
+	// By default, above and centered over the icon
 	expect(t && i && t.y + t.height <= i.y).toBe(true);
 	expect(t && i && Math.abs(t.x + t.width / 2 - (i.x + i.width / 2))).toBeLessThan(2);
 	await page.mouse.move(0, 0);
 	await expect(tip).toHaveCount(0);
-	// Con teclado de verdad, en una página recién cargada (sin el rastro del ratón): Tab desde el lienzo, que va
-	// antes que los controles, hasta el icono
+	// With a real keyboard, on a freshly loaded page (without the trace of the mouse): Tab from the canvas, which comes
+	// before the controls, to the icon
 	await page.reload();
 	await hydrated(page);
 	await pg.getByRole("region", { name: "Vista previa" }).focus();

@@ -9,7 +9,7 @@ describe("módulo de tokens tipado", () => {
 	});
 
 	it("rechaza nombres que no existen", () => {
-		// @ts-expect-error: no hay ningún token con ese nombre
+		// @ts-expect-error: there is no token with that name
 		const missing = colors["text-inexistente"];
 		expect(missing).toBeUndefined();
 		expectTypeOf<"bg-brand-solid">().toExtend<ColorName>();

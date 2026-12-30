@@ -3,23 +3,23 @@
 import { type RefObject, useEffect, useRef } from "react";
 
 /**
- * Devuelve el foco a quien abrió la capa en cuanto empieza a cerrarse. React Aria lo hace al desmontarla, cuando acaba la
- * salida: para entonces, la persona puede estar ya en otra cosa.
+ * Returns the focus to whoever opened the layer as soon as it starts to close. React Aria does it on unmount, when the
+ * exit ends: by then, the person may already be doing something else.
  */
 export function useReturnFocus(panel: RefObject<HTMLElement | null>, open: boolean) {
 	const opener = useRef<Element | null>(null);
 	const wasOpen = useRef(false);
 	if (open !== wasOpen.current) {
 		wasOpen.current = open;
-		// Se mira al pintar: después, el foco ya está dentro de la capa
+		// Read while rendering: afterwards, the focus is already inside the layer
 		if (open && typeof document !== "undefined") opener.current = document.activeElement;
 	}
 	useEffect(() => {
 		if (open || !panel.current?.contains(document.activeElement)) return;
 		const to = opener.current as HTMLElement | null;
-		// Safari no enfoca un botón al pulsarlo con el ratón: no hay a quién volver, y el foco se suelta
+		// Safari does not focus a button pressed with the mouse: there is nobody to go back to, and the focus is dropped
 		if (!to || to === document.body) (document.activeElement as HTMLElement).blur();
-		// Si quien la abrió ya no está (una opción de un menú), React Aria busca a quién devolvérselo
+		// If whoever opened it is gone (an option of a menu), React Aria looks for somebody to give it back to
 		else if (to.isConnected) to.focus?.({ preventScroll: true });
 	}, [open, panel]);
 }

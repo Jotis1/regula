@@ -1,5 +1,5 @@
-// Plantillas de los menús de HeaderNav (design: «paneles con plantillas exportadas»). Se exportan juntas en el
-// objeto `NavMenu` (`NavMenu.Item`, `NavMenu.Section`, `NavMenu.Card`), como `SidebarCards`.
+// Templates of the HeaderNav menus (design: «paneles con plantillas exportadas»). They are exported together in the
+// `NavMenu` object (`NavMenu.Item`, `NavMenu.Section`, `NavMenu.Card`), like `SidebarCards`.
 import type { ReactNode } from "react";
 import { cx } from "./cx.js";
 import { type IconProp, iconSlot } from "./icon.js";
@@ -18,23 +18,23 @@ export interface NavMenuItemProps {
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
 	title: ReactNode;
-	/** Una o dos líneas bajo el título. En el menú móvil no salen. */
+	/** One or two lines under the title. They do not appear in the mobile menu. */
 	description?: ReactNode;
-	/** Icono de 24 en el color de la marca: un nombre del núcleo o un nodo. */
+	/** Icon of 24 in the brand color: a component or a node. */
 	icon?: IconProp;
 	/**
-	 * `plain` el icono suelto - `boxed` dentro de una caja de 40 con borde (los menús de cuatro columnas del Figma).
+	 * `plain` the icon on its own - `boxed` inside a box of 40 with a border (the four-column menus of the Figma).
 	 * @default "plain"
 	 */
 	iconVariant?: "plain" | "boxed";
-	/** Tras el título, como «¡Contratamos!» o «Nuevo». */
+	/** After the title, such as «¡Contratamos!» or «Nuevo». */
 	badge?: ReactNode;
 	className?: string;
 }
 
 /**
- * Elemento de un menú de `HeaderNav` (Figma `_Nav menu item`): icono, título y descripción, o solo el título como
- * enlace corto. Es un enlace con el fondo `bg-primary_hover` al pasar.
+ * Item of a `HeaderNav` menu (Figma `_Nav menu item`): icon, title and description, or only the title as a short link.
+ * It is a link with the `bg-primary_hover` background on hover.
  */
 export function NavMenuItem({
 	href,
@@ -94,15 +94,15 @@ export function NavMenuItem({
 }
 
 export interface NavMenuSectionProps {
-	/** Título de la columna, en el color de la marca. */
+	/** Title of the column, in the brand color. */
 	title?: ReactNode;
-	/** Enlace a la derecha del título («Todos los tutoriales»). */
+	/** Link to the right of the title («Todos los tutoriales»). */
 	action?: ReactNode;
 	children: ReactNode;
 	className?: string;
 }
 
-/** Una columna de un menú: su título y los elementos, en lista. */
+/** A column of a menu: its title and the items, in a list. */
 export function NavMenuSection({ title, action, children, className }: NavMenuSectionProps) {
 	return (
 		<section className={cx("flex min-w-0 flex-col gap-2 font-body in-data-nav-rows:gap-0.5", className)}>
@@ -127,14 +127,14 @@ export interface NavMenuCardProps {
 	href?: string;
 	/** `_blank` opens the link in another tab, and a screen reader says so. */
 	target?: string;
-	/** La imagen o el dibujo de la tarjeta (el paquete no trae fotos). */
+	/** The image or the drawing of the card (the package does not bring photos). */
 	media?: ReactNode;
 	title: ReactNode;
 	description?: ReactNode;
-	/** Acciones bajo el texto: «Descartar», «Ver vídeo»… */
+	/** Actions under the text: «Descartar», «Ver vídeo»… */
 	actions?: ReactNode;
 	/**
-	 * `vertical` la imagen arriba (la tarjeta destacada) - `horizontal` la imagen a la izquierda (entradas y vídeos).
+	 * `vertical` the image at the top (the featured card) - `horizontal` the image on the left (posts and videos).
 	 * @default "vertical"
 	 */
 	layout?: "vertical" | "horizontal";
@@ -142,8 +142,8 @@ export interface NavMenuCardProps {
 }
 
 /**
- * Tarjeta de un menú de `HeaderNav` (Figma `_Nav menu card`): una novedad, una entrada del blog o un vídeo, con su
- * imagen. Con `href`, el título es el enlace.
+ * Card of a `HeaderNav` menu (Figma `_Nav menu card`): a piece of news, a blog post or a video, with its image. With
+ * `href`, the title is the link.
  */
 export function NavMenuCard({
 	href,
@@ -196,5 +196,5 @@ export function NavMenuCard({
 	);
 }
 
-/** Las plantillas de los menús de `HeaderNav`. */
+/** The templates of the `HeaderNav` menus. */
 export const NavMenu = { Item: NavMenuItem, Section: NavMenuSection, Card: NavMenuCard };

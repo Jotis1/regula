@@ -56,7 +56,7 @@ const SIZE: Record<AvatarSize, string> = {
 };
 const ICON_SIZE: Record<AvatarSize, number> = { xs: 16, sm: 20, md: 24, lg: 28, xl: 32, "2xl": 32 };
 
-// Caja de la insignia del Figma (Status icon, 11008:45024): 10 a 20px, a -2px de la esquina
+// Box of the badge in the Figma (Status icon, 11008:45024): 10 to 20px, at -2px from the corner
 const BADGE_BOX: Record<AvatarSize, string> = {
 	xs: "size-2.5",
 	sm: "size-3",
@@ -65,7 +65,7 @@ const BADGE_BOX: Record<AvatarSize, string> = {
 	xl: "size-4.5",
 	"2xl": "size-5",
 };
-// El número del contador: 10px en la caja de 16, como el Figma, y en proporción en el resto
+// The number of the counter: 10px in the box of 16, as in the Figma, and in proportion in the rest
 // regula-ignore-all TYP-003: the counter is drawn to fit its avatar, below the smallest step of the scale
 const COUNT_TEXT: Record<AvatarSize, string> = {
 	xs: "text-[6px]",
@@ -76,12 +76,12 @@ const COUNT_TEXT: Record<AvatarSize, string> = {
 	"2xl": "text-[13px]",
 };
 
-// color-fijo: borde interior de 0,5px al 16 % negro para que la foto no se funda con el fondo (ficha de Avatar)
+// color-fijo: inner border of 0.5px in 16 % black so that the photo does not blend into the background (Avatar card)
 const EDGE = "shadow-[inset_0_0_0_0.5px_#00000029]";
-// color-fijo: el mismo borde interior bajo el anillo para apilar (ficha de Avatar)
+// color-fijo: the same inner border under the ring for stacking (Avatar card)
 const RING = "shadow-[0_0_0_1.5px_var(--bg-primary),inset_0_0_0_0.5px_#00000029]";
 
-/** Foto o iniciales de una persona en círculo, de 24 a 64px. */
+/** Photo or initials of a person in a circle, from 24 to 64px. */
 export function Avatar({
 	src,
 	alt,
@@ -97,7 +97,7 @@ export function Avatar({
 }: AvatarProps) {
 	// Nothing to count is not a badge
 	const badge = asked === "count" && count <= 0 ? undefined : asked;
-	// La insignia ocupa el sitio del punto de estado
+	// The badge takes the place of the status dot
 	const dot = badge ? undefined : status;
 	const statusText = dot ? (labels?.status ?? es[dot]) : undefined;
 	const badgeText =
@@ -107,7 +107,7 @@ export function Avatar({
 				? (labels?.badge ?? es.notifications(count))
 				: labels?.badge;
 	const announced = statusText ?? badgeText;
-	// Con iniciales y `alt`, el avatar es una imagen con nombre: el estado entra en el nombre
+	// With initials and `alt`, the avatar is an image with a name: the status goes into the name
 	const named = Boolean(alt && !src);
 	const a11y = named ? { role: "img", "aria-label": [alt, announced].filter(Boolean).join(", ") } : {};
 	// By letters, so that an emoji is not cut in half
@@ -127,7 +127,7 @@ export function Avatar({
 			className={cx(
 				"relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid)",
 				SIZE[size],
-				// Interlineado de la fuente, como la guía: con el de la escala las iniciales bajan un píxel
+				// Line height of the font, as in the guide: with that of the scale the initials drop one pixel
 				"leading-[normal]",
 				ring ? RING : EDGE,
 				className,
@@ -166,7 +166,7 @@ export function Avatar({
 					) : badge === "count" ? (
 						<span
 							className={cx(
-								// El círculo ocupa 14 de los 16 del Figma; con dos cifras crece a lo ancho
+								// The circle takes 14 of the 16 of the Figma; with two figures it grows in width
 								"m-auto flex h-[87.5%] shrink-0 min-w-[87.5%] items-center justify-center rounded-full border-[1.5px] border-(--bg-primary) bg-fg-error-secondary font-body font-bold text-fg-white tabular-nums",
 								// One figure is a circle; from two, a pill with room at its sides
 								count > 9 ? "px-[0.3em]" : "px-px",

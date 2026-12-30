@@ -3,7 +3,7 @@ import type { ChatEmotes, ChatMessage } from "@jotis-me/react";
 
 const svg = (body: string) =>
 	`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">${body}</svg>`)}`;
-// color-fijo: dibujos de los emotes de ejemplo, que son arte y no interfaz
+// color-fijo: drawings of the example emotes, which are art and not interface
 const cat = (color: string, face: string, move = "") =>
 	`<g>${move}<path d="M10 8l14 10h16L54 8v30a22 20 0 0 1-44 0z" fill="${color}" stroke="#1a1626" stroke-width="3" stroke-linejoin="round"/>${face}</g>`;
 const EYES = '<circle cx="23" cy="34" r="4" fill="#1a1626"/><circle cx="41" cy="34" r="4" fill="#1a1626"/>';

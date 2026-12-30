@@ -1,11 +1,12 @@
-// Importa los cursores del Figma («Cursor», 9342:257073) a assets/cursors/<nombre>.svg. Se ejecuta una vez por cada
-// actualización del Figma, no en el build. El conjunto se exporta entero como SVG (download_assets del MCP de Figma) y
-// este script recorta cada variante por su nombre de capa («Type=Hand grab»), con su caja de 20×20 como viewBox.
+// Imports the cursors of the Figma («Cursor», 9342:257073) to assets/cursors/<name>.svg. It is run once for each
+// update of the Figma, not in the build. The set is exported whole as SVG (download_assets of the Figma MCP) and
+// this script crops each variant by its layer name («Type=Hand grab»), with its 20×20 box as the viewBox.
 //
-// Las cajas están en cuatro filas (y = 16, 68, 120 y 176): las dos primeras cada 52 px desde x=16 (los cursores
-// clásicos) y las dos últimas cada 40 px desde x=16 (los de macOS 26). La caja sale de esa rejilla y se comprueba contra
-// sus trazos. El SVG no lleva el punto activo (hotspot) del cursor: lo pone quien lo usa en su regla de CSS.
-// Uso: bun run scripts/import-cursors.ts <cursors.svg> [--check]
+// The boxes are in four rows (y = 16, 68, 120 and 176): the first two every 52 px from x=16 (the classic cursors)
+// and the last two every 40 px from x=16 (the macOS 26 ones). The box comes from that grid and is checked against
+// its strokes. The SVG does not carry the active point (hotspot) of the cursor: whoever uses it sets it in their CSS
+// rule.
+// Usage: bun run scripts/import-cursors.ts <cursors.svg> [--check]
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { cut, type El, parseSvg } from "./import-logos.ts";
@@ -51,15 +52,16 @@ export function parseCursors(text: string): CursorItem[] {
 		let box: [number, number, number, number] = [0, 0, SIZE, SIZE];
 		if (!bb) warnings.push("no se pudo medir");
 		else {
-			// La celda es la más cercana al centro del dibujo: algunos cursores empiezan fuera de su caja por la izquierda
+			// The cell is the closest one to the centre of the drawing: some cursors start outside their box on the
+			// left
 			const cx = (bb[0] + bb[2]) / 2;
 			const cy = (bb[1] + bb[3]) / 2;
 			const row = [...ROWS].sort(
 				(a, b) => Math.abs(cy - (a.y + SIZE / 2)) - Math.abs(cy - (b.y + SIZE / 2)),
 			)[0] as (typeof ROWS)[number];
 			const x = 16 + row.dx * Math.round((cx - (16 + SIZE / 2)) / row.dx);
-			// Si el dibujo sobresale de su caja (las flechas de macOS 26 llegan unos píxeles más abajo), el viewBox crece
-			// por ese lado para no recortarlo: un píxel y medio más, por el borde blanco y la sombra
+			// If the drawing sticks out of its box (the macOS 26 arrows go a few pixels further down), the viewBox
+			// grows on that side so as not to crop it: a pixel and a half more, for the white border and the shadow
 			const grow = (edge: number, art: number, sign: 1 | -1) =>
 				sign * (art - edge) > 0.5
 					? sign === 1

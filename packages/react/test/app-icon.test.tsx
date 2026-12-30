@@ -6,16 +6,16 @@ import { describe, expect, it } from "vitest";
 import { AppIcon, type AppName, appIcons } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
-// Tonos de la tabla de la guía que usan los tests (bundle.js, APPICON.hues)
+// Hues of the guide's table that the tests use (bundle.js, APPICON.hues)
 const HUE = { indigo600: "#4f39f6", indigo950: "#1e1a4d", teal950: "#022f2e" };
 
-// SVG de los iconos de app de la guía `9fe2`: los fixtures viven en el paquete de iconos
+// SVG of the app icons of the guide `9fe2`: each one saved as a fixture
 const ref = join(import.meta.dirname, "fixtures/app-icons");
 
 /**
- * Números de un trazado en coordenadas absolutas del lienzo de 128. Los SVG de Regula de la guía llevan las letras
- * en unidades de la fuente con `transform="translate(tx ty) scale(k -k)"`; con transform, H solo mueve x, V solo y,
- * y los demás comandos van en pares x y.
+ * Numbers of a path in absolute coordinates of the 128 canvas. The Regula SVGs of the guide have the letters
+ * in font units with `transform="translate(tx ty) scale(k -k)"`; with transform, H only moves x, V only y,
+ * and the other commands go in x y pairs.
  */
 function absolute(d: string, transform?: string): number[] {
 	const t = transform?.match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)\s*scale\(([-\d.]+)[ ,]+([-\d.]+)\)/);
@@ -30,7 +30,7 @@ function absolute(d: string, transform?: string): number[] {
 	);
 }
 
-/** Piezas de un SVG: relleno, trazo, comandos y números del trazado. */
+/** Pieces of an SVG: fill, stroke, commands and numbers of the path. */
 function parse(svg: string) {
 	return [...svg.matchAll(/<path ([^>]*)>/g)].map((m) => {
 		const a = m[1] as string;
@@ -68,9 +68,9 @@ describe("AppIcon frente a los SVG de la guía", () => {
 					const e = expected[i] as (typeof expected)[number];
 					expect(p.cmds).toBe(e.cmds);
 					expect(p.nums.length).toBe(e.nums.length);
-					// La tabla de letras redondea a unidades enteras de la fuente: como mucho 0,04 sobre 128 (design.md §8).
-					// Los SVG de Scaena de la guía escriben `scale(0.06 -0.06)` (el real es 0,06016) y se desvían hasta 0,11:
-					// el límite sube solo para Scaena (igual que en el paquete de iconos de antes).
+					// The letter table rounds to whole font units: at most 0.04 over 128 (design.md §8).
+					// The Scaena SVGs of the guide write `scale(0.06 -0.06)` (the real one is 0.06016) and deviate up to 0.11:
+					// the limit goes up only for Scaena (the same as in the former icons package).
 					const limit = app === "scaena" ? 0.12 : 0.05;
 					for (const [j, v] of p.nums.entries())
 						expect(Math.abs(v - (e.nums[j] as number))).toBeLessThanOrEqual(limit);

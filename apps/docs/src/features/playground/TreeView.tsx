@@ -1,5 +1,5 @@
-// TreeView en el ejemplo interactivo (un fichero por componente: design D4). Los iconos por tipo de archivo son nodos y el
-// punto de partida solo lleva JSON, así que se ponen aquí. Con `onMove`, la lista cambia de verdad.
+// TreeView in the interactive example (one file per component: design D4). The icons by file type are nodes and the
+// starting point only carries JSON, so they are set here. With `onMove`, the list really changes.
 import { type TreeItem, TreeView } from "@jotis-me/react";
 import { FileIcon } from "@untitledui/file-icons";
 import { type ComponentProps, useState } from "react";

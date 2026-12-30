@@ -1,4 +1,4 @@
-// Puntos de partida del ejemplo interactivo del grupo «capas» del catálogo (design D3).
+// Starts of the interactive example of the group «capas» of the catalog (design D3).
 import type { Start } from "../playground";
 
 export const capas: Record<string, Start> = {
@@ -128,9 +128,10 @@ export const capas: Record<string, Start> = {
 			description: "Se borrará también de los informes. No se puede deshacer.",
 			actions: "Cancelar y eliminar",
 		},
-		// `contained` llena a su padre (`absolute inset-0`): sin marco, su padre no mide nada y el diálogo se encoge
+		// `contained` fills its parent (`absolute inset-0`): without a frame, its parent has no size and the dialog
+		// shrinks
 		fill: 560,
-		// Los pies son frases de la ficha (content/components/modal.md), letra a letra
+		// The captions are sentences of the card (content/components/modal.md), letter by letter
 		examples: [
 			{
 				do: {

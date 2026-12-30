@@ -1,5 +1,6 @@
-// Genera la carpeta `project/` del artefacto "Jotis.me" y su `manifest.json` (design D6), sin red: todo sale del repo
-// y de los paquetes ya construidos. La publicación la hace Claude con este resultado (D7, scripts/artifact/README.md).
+// Generates the `project/` folder of the "Jotis.me" artifact and its `manifest.json` (design D6), without network: it
+// all comes from the repo and the packages already built. Claude publishes with this result (D7,
+// scripts/artifact/README.md).
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -19,7 +20,7 @@ import { NAMESPACE, REPO, TITLE, TOKENS } from "./paths";
 import { buildSheet } from "./sheet";
 import { buildTypes } from "./types";
 
-/** Límites del tipo Design System (SKILL.md y from-code.md del tipo). */
+/** Limits of the Design System type (SKILL.md and from-code.md of the type). */
 export const LIMITS = { files: 1008, fileBytes: 15 * 1024 * 1024, bundleBytes: 6_000_000 } as const;
 
 export interface AssetRecord {
@@ -30,17 +31,17 @@ export interface AssetRecord {
 }
 
 export interface Options {
-	/** Carpeta de salida: se escriben `<out>/project/` y `<out>/manifest.json`. */
+	/** Output folder: `<out>/project/` and `<out>/manifest.json` are written. */
 	out: string;
 	commit: string;
 	branch: string;
-	/** ISO-8601 de la sincronización. */
+	/** ISO-8601 of the sync. */
 	date: string;
-	/** Índice publicado (`project/design-system.json` leído justo antes): se conservan sus claves y registros. */
+	/** Published index (`project/design-system.json` read just before): its keys and records are kept. */
 	published?: Record<string, unknown>;
-	/** sha256 de cada asset publicado, por id de blob (de `list_assets`). */
+	/** sha256 of each published asset, by blob id (from `list_assets`). */
 	assetShas?: Record<string, string>;
-	/** Blobs de los assets recién subidos, por `<Grupo>/<nombre>`. */
+	/** Blobs of the assets just uploaded, by `<Grupo>/<nombre>`. */
 	blobs?: Record<string, string>;
 }
 
@@ -55,12 +56,12 @@ export interface Manifest {
 	commit: string;
 	ref: string;
 	generated: string;
-	/** Sin índice publicado: los assets van sin blob y el índice no se puede publicar tal cual. */
+	/** Without a published index: the assets go without a blob and the index cannot be published as it is. */
 	draft: boolean;
 	components: string[];
 	files: ManifestEntry[];
 	assets: (ManifestEntry & { group: string; name: string; blob: string | null })[];
-	/** Assets que hay que subir antes de publicar el índice (`<Grupo>/<nombre>`). */
+	/** Assets to upload before publishing the index (`<Grupo>/<nombre>`). */
 	uploads: string[];
 }
 
@@ -69,7 +70,7 @@ const local = createRequire(join(import.meta.dirname, "../package.json"));
 
 export async function generate(opts: Options): Promise<Manifest> {
 	const project = join(opts.out, "project");
-	// Solo lo que escribe el generador: `--out` puede ser una carpeta con más cosas
+	// Only what the generator writes: `--out` can be a folder with more things
 	for (const own of [project, join(opts.out, "manifest.json")])
 		rmSync(own, { recursive: true, force: true });
 	const short = opts.commit.slice(0, 7);
@@ -87,11 +88,11 @@ export async function generate(opts: Options): Promise<Manifest> {
 	put("components/bundle.js", await buildBundle(components));
 	const sheet = await buildSheet();
 	put("components/bundle.css", sheet);
-	// Las fuentes que enlaza la hoja (también las que el paquete parte por alfabeto, como Bricolage latin-ext)
+	// The fonts the sheet links to (also the ones the package splits by alphabet, such as Bricolage latin-ext)
 	for (const [, font] of sheet.matchAll(/url\(["']?\.\.\/fonts\/([^"')]+)["']?\)/g))
 		put(`fonts/${font}`, readFileSync(join(TOKENS, "dist/fonts", font as string)));
 	put("components/index.d.ts", buildTypes());
-	// React 18 del artefacto, desde el paquete npm (los dos o ninguno: SKILL.md del tipo)
+	// React 18 of the artifact, from the npm package (both or neither: SKILL.md of the type)
 	for (const [lib, pkg] of [
 		["react", "react-18"],
 		["react-dom", "react-dom-18"],
@@ -157,14 +158,15 @@ export async function generate(opts: Options): Promise<Manifest> {
 	return manifest;
 }
 
-/**
- * Índice: sin publicado, uno nuevo (borrador, assets sin blob). Con el publicado, se conservan sus claves, sus grupos
- * que no salen del repo (Logos) y su orden; cada asset generado reutiliza el blob publicado solo si su sha256 coincide
- * (`assetShas`) o toma el recién subido (`blobs`). Si falta alguno, no hay índice publicable: error con la lista.
- */
-/** Grupos de assets que estuvieron publicados y el repo ya no genera: salen del índice al sincronizar. */
+/** Asset groups that were published and that the repo no longer generates: they leave the index on sync. */
 const RETIRED_GROUPS = ["Icons"];
 
+/**
+ * Index: without a published one, a new one (draft, assets without a blob). With the published one, its keys, its
+ * groups that do not come from the repo (Logos) and its order are kept; each generated asset reuses the published blob
+ * only if its sha256 matches (`assetShas`) or takes the one just uploaded (`blobs`). If any is missing, there is no
+ * index to publish: an error with the list.
+ */
 function buildIndex(opts: Options, generated: Asset[], short: string) {
 	const published = opts.published
 		? (structuredClone(opts.published) as Record<string, unknown>)
@@ -188,7 +190,7 @@ function buildIndex(opts: Options, generated: Asset[], short: string) {
 			file: "components/lib/react-dom.production.min.js",
 		},
 	];
-	// Grupos que el repo ya no genera se retiran del índice (los iconos de línea son ahora los de Untitled UI)
+	// Groups that the repo no longer generates are removed from the index (the line icons are now Untitled UI's)
 	const groups = ((published?.groups as string[] | undefined) ?? []).filter(
 		(g) => !RETIRED_GROUPS.includes(g),
 	);
@@ -202,7 +204,7 @@ function buildIndex(opts: Options, generated: Asset[], short: string) {
 	const uploads: string[] = [];
 	for (const [group, tile] of ASSET_GROUPS) {
 		const mine = generated.filter((a) => a.group === group);
-		if (!mine.length) continue; // Logos: se queda el publicado
+		if (!mine.length) continue; // Logos: the published one stays
 		const before = assetGroups[group];
 		const files: Record<string, AssetRecord> = {};
 		for (const a of mine) {

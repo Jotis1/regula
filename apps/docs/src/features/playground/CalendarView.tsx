@@ -1,5 +1,5 @@
-// CalendarView en el ejemplo interactivo (un fichero por componente: design D4): las fechas son objetos `Date`, que no
-// viajan como JSON, así que se eligen entre opciones preparadas.
+// CalendarView in the interactive example (one file per component: design D4): the dates are `Date` objects, which do
+// not travel as JSON, so they are chosen from prepared options.
 import { Button, type CalendarEvent, CalendarView, DataList, EventDetail } from "@jotis-me/react";
 import { type ComponentProps, useState } from "react";
 import { prepared, type Tweak } from "../../lib/playground";

@@ -1,5 +1,5 @@
-// Message en el ejemplo interactivo (un fichero por componente: design D4): lo que enseña cada tipo se elige entre
-// opciones preparadas.
+// Message in the interactive example (one file per component: design D4): what each type shows is chosen from prepared
+// options.
 import { FileIcon } from "@untitledui/file-icons";
 import { prepared, type Tweak } from "../../lib/playground";
 import { PHOTOS } from "./lib/landscapes";

@@ -3,24 +3,25 @@ import { controlsOf, type Playground, type Start } from "./playground";
 import type { PropRow } from "./props";
 import { STARTS } from "./starts/index";
 
-/** El playground de un componente, o `undefined` si no tiene punto de partida o no hay nada que mover. */
+/** The playground of a component, or `undefined` if it has no start or there is nothing to move. */
 export function playgroundOf(
 	name: string,
 	rows: PropRow[],
 	opts: { interactive: boolean; dark: boolean; types?: Record<string, string> },
 ): Playground | undefined {
-	// Los pares de ejemplo se pintan en el servidor: no viajan en las props de la isla
+	// The example pairs are painted on the server: they do not travel in the props of the island
 	const { examples: _examples, ...start } = STARTS[name] ?? {};
 	if (!STARTS[name]) return undefined;
 	const controls = controlsOf(rows, start.tweaks, start.props, start.children);
-	// Sin controles de las props (los controles de contenido llegan con el módulo del componente) no hay ejemplo
+	// Without controls from the props (the content controls arrive with the module of the component) there is no
+	// example
 	if (!controls.length && !hasContentTweaks(start)) return undefined;
 	return { name, start, controls, ...opts };
 }
 
-/** Un componente cuyos controles son solo de contenido preparado (los pone su módulo de cliente). */
+/** A component whose controls are only of prepared content (its client module sets them). */
 const hasContentTweaks = (start: Start) =>
 	Object.values(start.tweaks ?? {}).some((x) => x.kind === "content");
 
-/** Puntos de partida de cada componente, repartidos por grupos en `./starts/`. */
+/** Starts of each component, split by groups in `./starts/`. */
 export { STARTS };

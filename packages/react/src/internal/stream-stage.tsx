@@ -6,21 +6,22 @@ import { STREAM_ROOT } from "./stream.js";
 import { useIsoLayoutEffect } from "./use-width.js";
 
 export interface StreamStageProps {
-	/** Tamaño real del lienzo en px (StreamScene 1920×1080, ChannelBanner 1200×480). */
+	/** Real size of the canvas in px (StreamScene 1920×1080, ChannelBanner 1200×480). */
 	width: number;
 	height: number;
-	/** Escala fija: mide `width × scale`. Sin ella, se ajusta al ancho del contenedor. */
+	/** Fixed scale: it measures `width × scale`. Without it, it fits the width of the container. */
 	scale?: number;
 	className?: string;
-	/** Clases del lienzo interior, que mide siempre `width × height`. */
+	/** Classes of the inner canvas, which always measures `width × height`. */
 	stageClassName?: string;
 	children?: ReactNode;
 }
 
 /**
- * Lienzo de tamaño fijo escalado con `transform` (`stFit` + `.jm-st-fit` / `.jm-st-stage` del bundle).
- * El alto del contenedor sale de `aspect-ratio`, así que el hueco es el correcto desde el primer pintado; el
- * contenido espera a la primera medida para no verse a tamaño real un instante. Con `scale` no mide nada.
+ * Canvas of a fixed size scaled with `transform` (`stFit` + `.jm-st-fit` / `.jm-st-stage` of the bundle).
+ * The height of the container comes from `aspect-ratio`, so the gap is right from the first paint; the
+ * content waits for the first measurement so as not to show at real size for an instant. With `scale` it measures
+ * nothing.
  */
 export function StreamStage({ width, height, scale, className, stageClassName, children }: StreamStageProps) {
 	const ref = useRef<HTMLDivElement>(null);

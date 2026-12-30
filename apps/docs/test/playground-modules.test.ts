@@ -1,5 +1,5 @@
-// Un fichero por componente en src/features/playground/ (design D4 de docs-site-with-own-components): la isla carga el de su
-// página y ninguno más. Tiene que haber uno por cada componente con punto de partida, y solo esos.
+// One file per component in src/features/playground/ (design D4 of docs-site-with-own-components): the island loads the
+// one of its page and no other. There must be one for each component with a starting point, and only those.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -20,7 +20,7 @@ describe("src/features/playground", () => {
 			const src = readFileSync(join(dir, `${name}.tsx`), "utf8");
 			expect(src, name).toMatch(/@jotis-me\/react/);
 			expect(src, name).toMatch(/as Component|export function Component/);
-			// Ni el paquete entero ni otro componente: lo que se importa es lo suyo
+			// Neither the whole package nor another component: what is imported is its own
 			expect(src, name).not.toMatch(/import \* as/);
 		}
 	});

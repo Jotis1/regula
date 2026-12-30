@@ -1,5 +1,5 @@
 ---
-// Solo componentes estáticos: se pintan en el servidor y no envían JavaScript.
+// Only static components: they are painted on the server and send no JavaScript.
 import { Button, CloseButton } from "@jotis-me/react";
 import { Calendar, CheckCircle, Plus } from "@untitledui/icons";
 import Layout from "../layouts/Layout.astro";
@@ -14,7 +14,7 @@ import Layout from "../layouts/Layout.astro";
 			<Button hierarchy="link-color" href="/interactive/">Ver los interactivos</Button>
 			<CloseButton />
 			<span class="text-fg-brand-primary"><CheckCircle size={24} role="img" aria-label="Correcto" aria-hidden={undefined} /></span>
-			<!-- Un icono suelto: se pinta en el servidor, sin enviar JavaScript -->
+			<!-- A standalone icon: it is painted on the server, without sending JavaScript -->
 			<span id="svg-suelto" class="text-fg-tertiary"><Calendar size={24} /></span>
 		</div>
 	</main>

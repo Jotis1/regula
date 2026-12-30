@@ -1,10 +1,10 @@
-// Composición del `Color picker modal` del Figma (`12427:142023`): el selector de paleta en un diálogo sobre la
-// página, en escritorio y en móvil. Solo componentes de Regula; no se exporta del paquete.
+// Composition of the Figma `Color picker modal` (`12427:142023`): the palette picker in a dialog over the page, on
+// desktop and on mobile. Only Regula components; it is not exported from the package.
 
 import { BackgroundOverlay, ColorPicker } from "@jotis-me/react";
 import type { ReactNode } from "react";
 
-/** El lienzo de cada composición: la página de fondo con su velo, del alto que pide. */
+/** The canvas of each composition: the page behind with its overlay, as tall as it asks for. */
 function Lienzo({ alto, children }: { alto: number; children: ReactNode }) {
 	return (
 		<div className="relative overflow-hidden rounded-xl" style={{ height: alto }}>
@@ -12,10 +12,10 @@ function Lienzo({ alto, children }: { alto: number; children: ReactNode }) {
 		</div>
 	);
 }
-// color-fijo: los colores guardados del Figma
+// color-fijo: the saved colours of the Figma
 const GUARDADOS = ["#16a34a", "#2563eb", "#4f46e5", "#9333ea", "#c026d3", "#db2777", "#dc2626", "#ea580c"];
 
-/** El diálogo: el velo y, encima, el selector centrado. */
+/** The dialog: the overlay and, on top, the picker centred. */
 function SelectorDeColor({ onClose }: { onClose: () => void }) {
 	return (
 		<div className="absolute inset-0 flex items-center justify-center p-4">
@@ -42,7 +42,7 @@ export function ColorPickerModalExample() {
 	);
 }
 
-// El ancho de un móvil (375 px), centrado en el lienzo
+// The width of a phone (375 px), centred on the canvas
 export function ColorPickerModalMobileExample() {
 	return (
 		<Lienzo alto={640}>

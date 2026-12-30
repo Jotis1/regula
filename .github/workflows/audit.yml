@@ -1,5 +1,5 @@
-# SEC-001: la auditoría de dependencias, cada día sobre main. Las PR solo la pasan si cambian las dependencias (ci.yml), así
-# que un aviso nuevo se ve aquí: GitHub avisa por correo cuando este flujo falla.
+# SEC-001: the dependency audit, every day on main. PRs only run it if they change the dependencies (ci.yml), so a new
+# advisory shows up here: GitHub sends an email when this workflow fails.
 name: Auditoría diaria
 
 on:

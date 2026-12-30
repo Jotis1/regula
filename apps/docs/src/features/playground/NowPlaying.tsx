@@ -1,4 +1,4 @@
-// NowPlaying en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// NowPlaying in the interactive example: one file per component, so that each page only loads its own (design D4).
 import cover from "../../assets/photos/caratula.webp?url";
 import type { Tweak } from "../../lib/playground";
 

@@ -83,7 +83,7 @@ export interface SidebarNavLabels {
 	menu: string;
 }
 
-/** Tipos del Figma (`Sidebar navigation`, 1158:90768). */
+/** Types of the Figma (`Sidebar navigation`, 1158:90768). */
 export type SidebarNavVariant =
 	"simple" | "dual-tier" | "slim" | "sections-dividers" | "sections-subheadings";
 
@@ -161,8 +161,8 @@ export interface SidebarNavProps {
 }
 
 /**
- * Lo mismo con `disclosure="native"`: un `<details>` con su `<summary>`. Se pinta en el servidor y se abre y se cierra
- * sin JavaScript; el navegador anuncia el estado del `<summary>` por sí solo.
+ * The same with `disclosure="native"`: a `<details>` with its `<summary>`. It is painted on the server and opens and
+ * closes without JavaScript; the browser announces the state of the `<summary>` on its own.
  */
 function NativeDisclosure({ item }: { item: SidebarNavItem }) {
 	const [open, setOpen] = useOpen(item);
@@ -184,7 +184,7 @@ function NativeDisclosure({ item }: { item: SidebarNavItem }) {
 			<div className={FOLD_DETAILS_INNER}>
 				<ul className="m-0 flex list-none flex-col gap-0.5 p-0 pt-0.5 pl-8">
 					{item.children?.map((child, i) => (
-						// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
+						// biome-ignore lint/suspicious/noArrayIndexKey: fixed list; labels can be nodes
 						<li key={i}>
 							<Row item={child} />
 						</li>
@@ -202,11 +202,11 @@ interface NavListProps {
 	items: SidebarNavItem[];
 	/** Shows the narrow version: only icons. */
 	slim?: boolean;
-	/** `disclosure="native"` en un tipo de una columna: los submenús son `<details>`. */
+	/** `disclosure="native"` in a type with one column: the submenus are `<details>`. */
 	native?: boolean;
-	/** Dos niveles o estrecho: los elementos con submenú eligen el segundo panel. */
+	/** Two levels or narrow: the items with a submenu choose the second panel. */
 	tiered?: { openKey: ItemKey | null; onToggle: (key: ItemKey) => void; panelId: string };
-	/** Id del título del grupo, que da nombre a la lista. */
+	/** Id of the title of the group, which names the list. */
 	labelledBy?: string;
 }
 
@@ -246,7 +246,7 @@ function NavList({ items, slim, native, tiered, labelledBy }: NavListProps) {
 	);
 }
 
-/** La ficha del usuario de `slim`: solo el avatar, con el nombre para lectores. */
+/** The user card of `slim`: only the avatar, with the name for screen readers. */
 function SlimUser({ user }: { user: AvatarLabelProps }) {
 	const m = useMessages();
 	const { name, supporting: _supporting, size: _size, status = "online", labels, ...avatar } = user;
@@ -313,7 +313,7 @@ function SearchButton({
 	);
 }
 
-/** Navegación lateral de 296px de las apps de la suite: marca, búsqueda, secciones, ajustes y ficha del usuario. */
+/** Side navigation of 296px of the apps of the suite: brand, search, sections, settings and user card. */
 export function SidebarNav({
 	variant = "simple",
 	brand,
@@ -388,7 +388,7 @@ export function SidebarNav({
 				{sections.map((section, i) => {
 					const headingId = `${bodyId}-${mobile ? "m" : "s"}${i}`;
 					return (
-						// biome-ignore lint/suspicious/noArrayIndexKey: lista fija; las etiquetas pueden ser nodos
+						// biome-ignore lint/suspicious/noArrayIndexKey: fixed list; labels can be nodes
 						<div key={i} className="flex flex-col gap-1">
 							{section.title ? (
 								<h2
@@ -512,7 +512,7 @@ export function SidebarNav({
 	);
 
 	const panel = tiered ? (
-		// biome-ignore lint/a11y/useSemanticElements: un fieldset traería borde y leyenda que habría que quitar; es un grupo con nombre
+		// biome-ignore lint/a11y/useSemanticElements: a fieldset would bring a border and a legend that would have to be removed; it is a group with a name
 		<div
 			id={panelId}
 			role="group"
@@ -541,7 +541,7 @@ export function SidebarNav({
 	);
 
 	if (!tiered && !responsive) {
-		// El de siempre: una sola columna
+		// The usual one: a single column
 		return (
 			<nav
 				aria-label={t.nav}
@@ -595,17 +595,17 @@ export function SidebarNav({
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Tarjetas destacadas (`Nav featured card`, 1157:90307)
+// Featured cards (`Nav featured card`, 1157:90307)
 
 interface CardBase {
-	/** Con ella sale la X arriba a la derecha. */
+	/** With it, the X appears at the top right. */
 	onClose?: () => void;
 	/** The texts that the card brings. */
 	labels?: {
 		/** Accessible name of the button that closes the card. @default "Cerrar aviso" */
 		close?: string;
 	};
-	/** Tarjeta blanca con filo en lugar de la gris rellena. */
+	/** White card with an edge instead of the filled gray one. */
 	outline?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
@@ -657,11 +657,11 @@ export interface SidebarProgressCardProps extends CardBase {
 	 * - `circle`: a ring above the text.
 	 */
 	variant?: "bar" | "circle";
-	/** Los botones de texto de abajo, como «Descartar» y «Mejorar plan». */
+	/** The text buttons at the bottom, such as «Descartar» and «Mejorar plan». */
 	actions?: ReactNode;
 }
 
-/** Tarjeta con progreso (`Progress bar` y `Progress circle` del Figma). */
+/** Card with progress (`Progress bar` and `Progress circle` of the Figma). */
 function ProgressCard({
 	title,
 	description,
@@ -684,21 +684,21 @@ function ProgressCard({
 }
 
 export interface SidebarNoticeCardProps extends CardBase {
-	/** Arriba: un `FeaturedIcon`, un avatar, un grupo de avatares… */
+	/** At the top: a `FeaturedIcon`, an avatar, a group of avatars… */
 	icon?: ReactNode;
-	/** Imagen o vídeo bajo el texto, con las esquinas redondeadas, como en el Figma. */
+	/** Image or video under the text, with rounded corners, as in the Figma. */
 	media?: ReactNode;
 	/** The headline. */
 	title?: ReactNode;
 	/** Supporting text under the title. */
 	description?: ReactNode;
-	/** Entre el texto y los botones: un campo, una lista, un código QR… */
+	/** Between the text and the buttons: a field, a list, a QR code… */
 	children?: ReactNode;
-	/** Los botones de texto de abajo. */
+	/** The text buttons at the bottom. */
 	actions?: ReactNode;
 }
 
-/** Tarjeta de aviso o de invitación: imagen o icono, texto, contenido libre y botones. */
+/** Notice or invitation card: image or icon, text, free content and buttons. */
 function NoticeCard({ icon, media, title, description, children, actions, ...card }: SidebarNoticeCardProps) {
 	return (
 		<Card {...card}>
@@ -712,15 +712,15 @@ function NoticeCard({ icon, media, title, description, children, actions, ...car
 }
 
 export interface SidebarUpgradeCardProps extends Omit<CardBase, "outline"> {
-	/** Icono del cuadro de arriba. */
+	/** Icon of the square at the top. */
 	icon?: IconProp;
 	/** The headline. */
 	title: ReactNode;
-	/** Etiqueta junto al título («20% OFF»). */
+	/** Label next to the title («20% OFF»). */
 	badge?: ReactNode;
 	/** Supporting text under the title. */
 	description?: ReactNode;
-	/** Texto del botón a ancho completo. */
+	/** Text of the full-width button. */
 	cta: ReactNode;
 	/** Called when the button is pressed. */
 	onCta?: () => void;
@@ -728,7 +728,7 @@ export interface SidebarUpgradeCardProps extends Omit<CardBase, "outline"> {
 	href?: string;
 }
 
-/** Invitación a mejorar de plan (`Upgrade CTA` del Figma): tarjeta blanca con icono, etiqueta y botón principal. */
+/** Invitation to upgrade the plan (`Upgrade CTA` of the Figma): white card with icon, label and main button. */
 function UpgradeCard({
 	icon = Star01,
 	title,
@@ -767,9 +767,9 @@ function UpgradeCard({
 }
 
 /**
- * Plantillas de tarjetas destacadas para `SidebarNav featured`. El resto de las del Figma (cookies, referidos, soporte,
- * evento, mensaje, proyectos, prueba gratuita, QR) se hacen con `Notice` y sus huecos; ver la página del componente.
- * Es un objeto y no tres exportaciones para no contar como componentes del catálogo.
+ * Templates of featured cards for `SidebarNav featured`. The rest of those in the Figma (cookies, referrals, support,
+ * event, message, projects, free trial, QR) are made with `Notice` and its slots; see the page of the component. It is
+ * an object and not three exports so as not to count as components of the catalogue.
  */
 export const SidebarCards = {
 	Progress: ProgressCard,

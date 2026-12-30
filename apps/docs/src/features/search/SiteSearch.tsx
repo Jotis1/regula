@@ -1,5 +1,5 @@
-// Búsqueda de la web: CommandMenu de @jotis-me/react con Ctrl+K / Cmd+K sobre páginas, componentes, tokens e
-// iconos (índice propio, /search-index.json) y el texto completo de las páginas (Pagefind, solo tras el build).
+// Search of the site: CommandMenu from @jotis-me/react with Ctrl+K / Cmd+K over pages, components, tokens and icons
+// (its own index, /search-index.json) and the full text of the pages (Pagefind, only after the build).
 import { CommandMenu, Kbd } from "@jotis-me/react";
 import { SearchLg, Star01 } from "@untitledui/icons";
 import { useEffect, useRef, useState } from "react";
@@ -14,7 +14,7 @@ interface Pagefind {
 	debouncedSearch: (q: string) => Promise<{ results: { data: () => Promise<PagefindResult> }[] } | null>;
 }
 
-// Fuera del grafo de Vite: el índice de Pagefind se genera después de `astro build` (en dev no existe)
+// Outside Vite's graph: the Pagefind index is generated after `astro build` (in dev it does not exist)
 const PAGEFIND = "/pagefind/pagefind.js";
 
 export function SiteSearch() {
@@ -31,7 +31,8 @@ export function SiteSearch() {
 
 	useEffect(() => {
 		setMac(/Mac|iPhone|iPad/.test(navigator.platform));
-		// La cabecera pinta escritorio y móvil, y el menú móvil repite su barra: solo responde la que se ve y no está tapada
+		// The header paints desktop and mobile, and the mobile menu repeats its bar: only the one that is seen and not
+		// covered responds
 		const shown = () =>
 			(trigger.current?.getClientRects().length ?? 0) > 0 &&
 			!trigger.current?.closest("[inert], [aria-hidden=true]");
@@ -76,7 +77,7 @@ export function SiteSearch() {
 		if (q.trim().length < 2) return setText([]);
 		const pf = await pagefind.current;
 		const found = await pf?.debouncedSearch(q);
-		if (!found) return; // sin Pagefind (dev) o superada por otra búsqueda
+		if (!found) return; // without Pagefind (dev) or superseded by another search
 		const data = await Promise.all(found.results.slice(0, 6).map((r) => r.data()));
 		// Pagefind only drops a search superseded by another search: a shorter query or a closed menu never reach it
 		if (latest.current !== q) return;
@@ -109,15 +110,16 @@ export function SiteSearch() {
 
 	return (
 		<>
-			{/* Disparador con aspecto de campo (rg-search en reference/docs-design/lib/regula.css). El diseño le pone
-			    text-placeholder, pero es la etiqueta de un botón, no un placeholder: text-quaternary tiene los mismos
-			    valores. */}
+			{/* Trigger that looks like a field (rg-search in reference/docs-design/lib/regula.css). The design gives it
+			    text-placeholder, but it is the label of a button, not a placeholder: text-quaternary has the same
+			    values. */}
 			<button
 				ref={trigger}
 				type="button"
 				onClick={() => setOpen(true)}
 				aria-keyshortcuts="Control+K Meta+K"
-				// Botón de icono de 44px hasta xl (HeaderM.dc.html; con seis secciones, el campo de 300px no cabe a 1024); desde xl, el campo
+				// 44px icon button up to xl (HeaderM.dc.html; the 300px field does not fit at 1024); from xl,
+				// the field
 				className="flex size-11 items-center justify-center gap-2 rounded-lg text-left text-sm text-quaternary transition-colors duration-100 hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none xl:h-10 xl:w-75 xl:justify-start xl:border xl:border-primary xl:bg-primary xl:pr-2 xl:pl-3 xl:shadow-xs"
 			>
 				<SearchLg size={20} className="shrink-0 text-fg-quaternary" />

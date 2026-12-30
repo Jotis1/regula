@@ -1,5 +1,5 @@
-// Todo SVG de color que guarda el paquete (logos, banderas, pagos, archivos…) tiene que ser XML válido: Figma exporta
-// cosas como `xlink:href` sin declarar su espacio de nombres, y un SVG así se rompe al usarlo como imagen.
+// Every colour SVG that the package keeps (logos, payments, cursors…) has to be valid XML: Figma exports things
+// such as `xlink:href` without declaring their namespace, and an SVG like that breaks when used as an image.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";

@@ -1,5 +1,6 @@
-// Los iconos con los que empieza el ejemplo interactivo: los que usan los componentes de la librería. Los demás de Untitled
-// UI y los logos llegan con `loadAllIcons` al usar el selector: si no, cada página de componente cargaría el set entero.
+// The icons that the interactive example starts with: the ones that the components of the library use. The rest of
+// Untitled UI and the logos arrive with `loadAllIcons` when the picker is used: otherwise, each component page would
+// load the whole set.
 import type { IconComponent } from "@jotis-me/react";
 import {
 	AlertCircle,
@@ -195,8 +196,8 @@ export async function loadAllIcons(): Promise<string[]> {
 }
 
 /**
- * Las props con los nombres de icono (`"Plus"`) pasan a los componentes de icono, también dentro de objetos y listas
- * (`{ icon: "Plus" }`). Las props del ejemplo cruzan de Astro como JSON; aquí, ya en el cliente, se resuelven.
+ * The props with icon names (`"Plus"`) become icon components, also inside objects and lists (`{ icon: "Plus" }`). The
+ * props of the example cross from Astro as JSON; here, already on the client, they are resolved.
  */
 export function resolveIcons<T>(value: T, key?: string): T {
 	if (typeof value === "string")

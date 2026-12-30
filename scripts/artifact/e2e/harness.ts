@@ -1,5 +1,5 @@
-// Sirve el artefacto generado como lo pinta el tipo Design System: cada vista previa con la hoja, React 18 y el bundle
-// precargados, desde el mismo origen que sus ficheros. El tema oscuro es `data-theme="dark"` en <html>.
+// Serves the generated artifact as the Design System type paints it: each preview with the sheet, React 18 and the
+// bundle preloaded, from the same origin as its files. The dark theme is `data-theme="dark"` on <html>.
 import { existsSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import type { Page } from "@playwright/test";
@@ -21,10 +21,10 @@ const HEAD = [
 	'<script src="/components/bundle.js"></script>',
 ].join("");
 
-/** Documento vacío con todo precargado, para montar componentes a mano. */
+/** Empty document with everything preloaded, to mount components by hand. */
 export const BLANK = `<!doctype html><html lang="es"><head><meta charset="utf-8">${HEAD}</head><body></body></html>`;
 
-/** Sirve `project/` en ORIGIN; las vistas previas reciben la cabecera del tipo y el tema pedido. */
+/** Serves `project/` at ORIGIN; the previews get the header of the type and the requested theme. */
 export async function serve(page: Page, dark = false): Promise<void> {
 	await page.route(`${ORIGIN}/**`, (route) => {
 		const path = decodeURIComponent(new URL(route.request().url()).pathname);
@@ -41,7 +41,7 @@ export async function serve(page: Page, dark = false): Promise<void> {
 	});
 }
 
-/** Errores de la página y de consola, para comprobar que no hay ninguno. */
+/** Errors of the page and of the console, to check that there are none. */
 export function collectErrors(page: Page): string[] {
 	const errors: string[] = [];
 	page.on("pageerror", (e) => errors.push(e.message));

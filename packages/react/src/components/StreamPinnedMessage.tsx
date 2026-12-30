@@ -36,7 +36,7 @@ export interface StreamPinnedMessageProps {
 	className?: string;
 }
 
-/** Un mensaje del chat destacado en pantalla, con la misma fila que ChatBox, siempre en oscuro. */
+/** A chat message highlighted on screen, with the same row as ChatBox, always in dark. */
 export function StreamPinnedMessage({
 	message,
 	emotes,
@@ -68,7 +68,7 @@ export function StreamPinnedMessage({
 					</span>
 				) : null}
 			</div>
-			{/* 500 caracteres no caben: como mucho cuatro líneas. */}
+			{/* 500 characters do not fit: four lines at most. */}
 			<p
 				className={cx(
 					"m-0 line-clamp-4 wrap-anywhere text-primary",

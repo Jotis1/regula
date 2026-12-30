@@ -1,14 +1,14 @@
 import { cleanup } from "@testing-library/react";
 import { afterEach, expect } from "vitest";
 
-// Entorno de tests de React: activa act() también fuera de render() de Testing Library (p. ej. al hidratar)
+// React test environment: turns act() on outside Testing Library's render() too (e.g. when hydrating)
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 afterEach(() => cleanup());
 
-// Los «HTML de antes» de las pruebas de variantes (change adopt-untitled-ui-icons): los iconos pasaron de los propios a
-// los de `@untitledui/icons`, que dibujan distinto, así que se compara el HTML con cada SVG reducido a `<svg/>`. Lo
-// demás (clases, atributos, estructura) sigue igual de exigente.
+// The «HTML de antes» of the variant tests (change adopt-untitled-ui-icons): the icons went from our own to the ones
+// of `@untitledui/icons`, which draw differently, so the HTML is compared with each SVG reduced to `<svg/>`. The
+// rest (classes, attributes, structure) is as strict as before.
 const withoutSvg = (html: string) => html.replace(/<svg\b[\s\S]*?<\/svg>/g, "<svg/>");
 
 expect.extend({
@@ -24,7 +24,7 @@ expect.extend({
 
 declare module "vitest" {
 	interface Assertion<R, T> {
-		/** Igual que el HTML guardado de antes, sin contar el dibujo de los iconos. */
+		/** The same as the HTML saved before, leaving out the drawing of the icons. */
 		toMatchBefore(expected: string | undefined): R extends void | Promise<void> ? R : never;
 	}
 }

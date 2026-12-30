@@ -1,9 +1,9 @@
-/* Importa esto después de `@import "tailwindcss";` en la hoja principal de la app. */
+/* Import this after `@import "tailwindcss";` in the main sheet of the app. */
 @import "@jotis-me/tokens/fonts.css";
 @import "@jotis-me/tokens/tokens.css";
 @import "@jotis-me/tokens/theme.css";
 
-/* Que el Tailwind de la app genere también las clases que usan los componentes */
+/* So that the app's Tailwind also generates the classes the components use */
 @source "./dist";
 
 /* An icon keeps its shape when a long text beside it asks for its room. Any `shrink` class wins. */

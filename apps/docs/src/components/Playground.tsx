@@ -1,15 +1,15 @@
-// Isla del ejemplo interactivo (design D3 de redesign-docs-site-v2, lienzo «Input» y «ButtonMobile»): pinta el componente
-// con las props del punto de partida y de los controles, y su código para Next.js y Astro. Recibe solo JSON
-// (src/lib/playground.ts).
+// Island of the interactive example (design D3 of redesign-docs-site-v2, «Input» and «ButtonMobile» canvases): it
+// paints the component with the props of the starting point and of the controls, and its code for Next.js and Astro. It
+// receives only JSON (src/lib/playground.ts).
 //
-// Tres zonas. La cabecera, con el desplegable de atajos, el recuento de cambios y «Restablecer todo». A la izquierda, el
-// lienzo sobre damero, la tira de props cambiadas y el código, que marca sus líneas. A la derecha, el inspector, de
-// 320 px y con desplazamiento propio: los controles en grupos plegables y, con más de doce, un filtro pegado arriba.
-// Por debajo de `lg`, una columna: el lienzo pegado arriba, los atajos, la tira, los grupos, el código y una barra
-// pegada abajo con el recuento, «Restablecer» y «Copiar código».
+// Three zones. The header, with the dropdown of shortcuts, the count of changes and «Restablecer todo». At the left,
+// the canvas over a checkerboard, the strip of changed props and the code, which marks its lines. At the right, the
+// inspector, 320 px wide and with its own scroll: the controls in collapsible groups and, with more than twelve, a
+// filter stuck to the top. Below `lg`, one column: the canvas stuck to the top, the shortcuts, the strip, the groups,
+// the code and a bar stuck to the bottom with the count, «Restablecer» and «Copiar código».
 //
-// A component of a whole page (`start.wide`) has the canvas across the whole example and the controls below, and a bar to
-// choose between desktop and phone that says when it is seen smaller than it is.
+// A component of a whole page (`start.wide`) has the canvas across the whole example and the controls below, and a bar
+// to choose between desktop and phone that says when it is seen smaller than it is.
 //
 // Any example can take the whole window. There, from `lg` up, the controls are always at the right and can be hidden.
 import {
@@ -70,13 +70,16 @@ import { IconPicker } from "./IconPicker";
 import { useExpanded } from "./use-expanded";
 import { type View, WideStage } from "./WideStage";
 
-/** Lo que exporta el fichero de un componente (src/features/playground/): el componente y, si los tiene, sus ajustes de cliente. */
+/**
+ * What the file of a component exports (src/features/playground/): the component and, if it has them, its client
+ * settings.
+ */
 interface PlaygroundModule {
 	Component: ComponentType<Record<string, unknown>>;
 	tweaks?: Record<string, Tweak>;
 }
 
-// Un fichero por componente: cada página carga solo el suyo (design D4). El servidor espera a la carga y pinta lo mismo.
+// One file per component: each page loads only its own (design D4). The server waits for the load and paints the same.
 const modules = import.meta.glob<PlaygroundModule>("../features/playground/*.tsx");
 const cache = new Map<string, Promise<PlaygroundModule>>();
 function load(name: string): Promise<PlaygroundModule> {
@@ -113,7 +116,7 @@ export function Playground({ playground, rows }: { playground: Data; rows: PropR
 	return (
 		<Suspense
 			fallback={
-				// Mientras baja el componente (design D8): el lienzo, con su aviso
+				// While the component downloads (design D8): the canvas, with its notice
 				<div className={FRAME}>
 					<TransparencyGrid className="flex min-h-44 items-center justify-center p-5 lg:min-h-84">
 						<Spinner size="sm" label="Montando el ejemplo" />
@@ -126,7 +129,7 @@ export function Playground({ playground, rows }: { playground: Data; rows: PropR
 	);
 }
 
-/** El nombre de la prop, en la letra del código, como etiqueta de su control. */
+/** The name of the prop, in the code font, as the label of its control. */
 const propName = (prop: string) => <span className="font-mono text-sm text-primary">{prop}</span>;
 
 function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] }) {
@@ -144,7 +147,8 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 	const [view, setView] = useState<View>();
 	const [scale, setScale] = useState(1);
 	const strip = useRef<HTMLDivElement>(null);
-	// Los grupos que ya se han abierto por tener cambios siguen abiertos al restablecerlos: no se cierran bajo el cursor
+	// The groups that have already been opened because they had changes stay open when they are reset: they do not
+	// close under the cursor
 	const opened = useRef(new Set<string>());
 	const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 	useEffect(() => () => clearTimeout(copyTimer.current), []);
@@ -154,16 +158,16 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 	const off = disabledProps(playground, state);
 	const changed = changedProps(playground, state);
 	const isChanged = new Set(changed);
-	// Los iconos viajan como nombre (`"Plus"`) y aquí se resuelven a su componente
+	// The icons travel as a name (`"Plus"`) and here they are resolved to their component
 	const props = resolveIcons(propsFor(playground, state)) as Record<string, unknown> & {
 		children?: ReactNode;
 	};
 
 	const shortcuts = playground.start.shortcuts ?? [];
-	// El atajo sigue elegido mientras las props que puso no cambien
+	// The shortcut stays chosen while the props it set do not change
 	const active = shortcuts.find((s) => s.label === shortcut && shortcutHolds(playground, state, s));
-	// Las props que solo pone un atajo y las de valor inicial (`defaultSelected`) no se aplican a un componente ya montado:
-	// se monta de nuevo
+	// The props that only a shortcut sets and the initial value ones (`defaultSelected`) do not apply to a component
+	// that is already mounted: it is mounted again
 	const loose = Object.keys(state).filter(
 		(p) => /^default[A-Z]/.test(p) || !playground.controls.some((c) => c.prop === p),
 	);
@@ -182,7 +186,9 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 				)
 				?.focus(),
 		);
-	/** Devuelve una prop a su valor de partida. Quien lo pide desaparece al hacerlo: el foco pasa a donde diga `focus`. */
+	/**
+	 * Returns a prop to its starting value. What asks for it disappears on doing so: the focus goes where `focus` says.
+	 */
 	const reset = (prop: string, focus: "control" | "strip") => {
 		setState((s) => resetProp(playground, s, prop));
 		if (focus === "control") focusControl(prop);
@@ -193,7 +199,10 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 		setShortcut(undefined);
 	};
 
-	/** Copia el código de la pestaña que se ve (la barra del móvil): `CodeSnippet` no dice cuál es, se lee de su lista. */
+	/**
+	 * Copies the code of the tab in view (the mobile bar): `CodeSnippet` does not say which one it is, it is read from
+	 * its list.
+	 */
 	const copy = async () => {
 		const tab = root.current?.querySelector('[data-playground-code] [role="tab"][aria-selected="true"]');
 		const text = tab?.textContent === "Astro" ? code.astro : code.next;
@@ -208,7 +217,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 		copyTimer.current = setTimeout(() => setCopied(""), result === "ok" ? 1500 : 6000);
 	};
 
-	/** Lo que va tras la etiqueta de un control cambiado: que lo está, con texto, y cómo deshacerlo. */
+	/** What goes after the label of a changed control: that it is changed, in text, and how to undo it. */
 	const aside = (prop: string) =>
 		isChanged.has(prop) ? (
 			<>
@@ -228,7 +237,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 
 	const control = (c: Control) => {
 		const disabled = c.prop in off;
-		// El motivo va en el `hint` del campo, que lo enlaza con `aria-describedby`
+		// The reason goes in the `hint` of the field, which links it with `aria-describedby`
 		const hint = disabled ? reasonText(off[c.prop] as string) : undefined;
 		const shared = { label: propName(c.prop), labelAside: aside(c.prop), disabled, hint };
 		return (
@@ -336,7 +345,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 			</Button>
 		</>
 	);
-	// Por debajo de `lg` el lienzo se queda pegado arriba mientras se recorren los controles; si es muy alto, se desplaza dentro
+	// Below `lg` the canvas stays stuck to the top while going through the controls; if very tall, it scrolls inside
 	const canvas = [
 		"order-first z-2 flex min-h-44 justify-center-safe overflow-auto border-b border-secondary lg:static lg:order-none lg:col-start-1 lg:max-h-none lg:border-b-0 focus-visible:shadow-[inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none",
 		start.tall ? "" : "sticky max-h-[50vh]",
@@ -348,7 +357,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 			? `items-start p-4 ${expanded && !start.atTop ? "lg:items-center-safe" : ""}`
 			: "items-center-safe p-5 lg:p-12",
 	].join(" ");
-	// El lienzo se desplaza por dentro si el componente no cabe: tiene que poder enfocarse para moverlo con el teclado
+	// The canvas scrolls inside if the component does not fit: it has to be focusable to move it with the keyboard
 	const region = { role: "region", "aria-label": "Vista previa", tabIndex: 0 } as const;
 
 	return (
@@ -438,7 +447,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 				)}
 
 				{start.fill ? (
-					// Con marco (BackgroundPattern), sobre `bg-primary`, donde va en la guía, y sin damero
+					// With a frame (BackgroundPattern), over `bg-primary`, as in the guide, no checkerboard
 					<div
 						{...region}
 						data-playground-preview
@@ -518,7 +527,8 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						{visible.map((group, i) => {
 							const count = group.controls.filter((c) => isChanged.has(c.prop)).length;
 							if (count > 0) opened.current.add(group.name);
-							// El primero, abierto; los demás, si tienen cambios (o los han tenido) o el filtro ha dado con ellos
+							// The first one, open; the others, if they have changes (or have had them) or the filter
+							// has matched in them
 							const open = i === 0 || filtering || opened.current.has(group.name);
 							return (
 								<Disclosure
@@ -586,7 +596,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 					data-playground-bar
 					className="sticky bottom-0 z-2 flex flex-wrap items-center gap-2 border-t border-secondary bg-primary_alt p-3 lg:hidden"
 				>
-					{/* A 390 px el recuento y los dos botones no caben en una línea: el recuento va encima */}
+					{/* At 390 px the count and the two buttons do not fit on one line: the count goes above */}
 					<span
 						className="min-w-0 basis-full text-sm font-medium text-secondary sm:grow sm:basis-0"
 						aria-live="polite"

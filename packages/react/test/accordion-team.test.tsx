@@ -20,7 +20,7 @@ describe("Accordion", () => {
 		expect(screen.queryByRole("region", { name: "¿Puedo cambiar de plan?" })).toBeNull();
 		await userEvent.click(second);
 		expect(second.getAttribute("aria-expanded")).toBe("true");
-		// Sin `single`, la primera sigue abierta
+		// Without `single`, the first one stays open
 		expect(first.getAttribute("aria-expanded")).toBe("true");
 	});
 
@@ -33,7 +33,7 @@ describe("Accordion", () => {
 		await userEvent.keyboard("{ArrowDown}");
 		expect(document.activeElement).toBe(b);
 		await userEvent.keyboard(" ");
-		// Con `single`, abrir la segunda cierra la primera
+		// With `single`, opening the second one closes the first
 		expect(b?.getAttribute("aria-expanded")).toBe("true");
 		expect(a?.getAttribute("aria-expanded")).toBe("false");
 		await userEvent.keyboard("{End}");

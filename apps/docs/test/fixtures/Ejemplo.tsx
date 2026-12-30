@@ -1,17 +1,17 @@
-// Componente solo para probar la plantilla de página de componente. No se publica.
+// Component only to test the component page template. It is not published.
 import type { ReactNode } from "react";
 
 export interface EjemploProps {
 	/** Jerarquía visual del ejemplo. */
 	hierarchy?: "primary" | "secondary";
-	/** Tamaño en px. */
+	/** Size in px. */
 	size?: number;
-	/** Texto obligatorio. */
+	/** Required text. */
 	label: string;
 	children?: ReactNode;
 }
 
-/** Componente de ejemplo con dos variantes. */
+/** Example component with two variants. */
 export function Ejemplo({ hierarchy = "primary", size = 40, label, children }: EjemploProps) {
 	return (
 		<button type="button" data-hierarchy={hierarchy} style={{ height: size }}>

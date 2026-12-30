@@ -19,8 +19,8 @@ const LAPTOP_SCREEN: CSSProperties = {
 };
 
 /**
- * Portátil (Figma `Macbook Pro mockup`, `1316:213`) con la captura o el contenido en su pantalla. Ancho máximo 1024,
- * se encoge con el contenedor.
+ * Laptop (Figma `Macbook Pro mockup`, `1316:213`) with the screenshot or the content on its screen. Maximum width 1024,
+ * it shrinks with the container.
  */
 export function LaptopMockup({
 	shadow = true,
@@ -42,7 +42,7 @@ export function LaptopMockup({
 				viewBox="0 0 1024 598"
 				aria-hidden="true"
 				className="absolute inset-0 size-full overflow-visible"
-				// biome-ignore lint/security/noDangerouslySetInnerHtml: dibujo fijo del propio paquete (device-frames.ts)
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: fixed drawing of the package itself (device-frames.ts)
 				dangerouslySetInnerHTML={{ __html: frame }}
 			/>
 			<div className="absolute overflow-clip bg-primary" style={LAPTOP_SCREEN}>

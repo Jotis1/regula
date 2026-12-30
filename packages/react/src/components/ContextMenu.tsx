@@ -92,7 +92,7 @@ export interface ContextMenuProps {
 const isDivider = (item: ContextMenuItem): item is { divider: true } => "divider" in item;
 const isSection = (item: ContextMenuItem): item is ContextMenuSection => "section" in item;
 
-/** El hueco de la izquierda de una opción de elección: un check, un punto, o nada pero con el mismo ancho. */
+/** The slot on the left of an option to choose: a check, a dot, or nothing but with the same width. */
 function Mark({ kind, on }: { kind: "multiple" | "single"; on: boolean }) {
 	return (
 		<span aria-hidden="true" className="inline-flex size-4 flex-none items-center justify-center">
@@ -112,7 +112,7 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 		if (isDivider(item))
 			return (
 				<Separator
-					// biome-ignore lint/suspicious/noArrayIndexKey: los separadores no tienen otra identidad
+					// biome-ignore lint/suspicious/noArrayIndexKey: separators have no other identity
 					key={`sep-${i}`}
 					className="my-1 h-px border-0 bg-[var(--border-secondary)]"
 				/>
@@ -124,7 +124,7 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 			const prefix = `${i}:`;
 			return (
 				<MenuSection
-					// biome-ignore lint/suspicious/noArrayIndexKey: los grupos se identifican por su posición
+					// biome-ignore lint/suspicious/noArrayIndexKey: groups are identified by their position
 					key={`section-${i}`}
 					aria-label={item.section}
 					selectionMode={multiple ? "multiple" : "single"}
@@ -165,7 +165,7 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 		}
 		const row = (
 			<MenuItem
-				// biome-ignore lint/suspicious/noArrayIndexKey: las etiquetas pueden ser nodos o repetirse
+				// biome-ignore lint/suspicious/noArrayIndexKey: labels can be nodes or repeat
 				key={i}
 				id={i}
 				isDisabled={item.disabled}
@@ -186,7 +186,7 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 		);
 		if (!item.items) return row;
 		return (
-			// biome-ignore lint/suspicious/noArrayIndexKey: los submenús se identifican por su posición
+			// biome-ignore lint/suspicious/noArrayIndexKey: submenus are identified by their position
 			<SubmenuTrigger key={`sub-${i}`}>
 				{row}
 				<Floating placement="end top" offset={-4} className={cx("z-30", MENU_PANEL)}>
@@ -203,8 +203,9 @@ function renderItems(items: ContextMenuItem[]): ReactNode[] {
 }
 
 /**
- * Menú que se abre con el botón derecho sobre una zona (en el punto del puntero) o, con teclado, con Mayús+F10 o la
- * tecla de menú. Cancela el menú del navegador. Con acciones, atajos, iconos, grupos con elección, separadores y submenús.
+ * Menu that opens with a right click over an area (at the point of the pointer) or, with the keyboard, with Shift+F10
+ * or the menu key. It cancels the browser's menu. With actions, shortcuts, icons, groups to choose from, separators and
+ * submenus.
  */
 export function ContextMenu({
 	items,
@@ -216,7 +217,7 @@ export function ContextMenu({
 }: ContextMenuProps) {
 	const m = useMessages();
 	const [open, setOpen] = useState(defaultOpen);
-	// Abierto por el usuario: popover con el foco dentro. Abierto de inicio: en línea, sin tomar el foco.
+	// Opened by the user: popover with the focus inside. Open from the start: inline, without taking the focus.
 	const [byUser, setByUser] = useState(false);
 	const [point, setPoint] = useState({ x: 0, y: 0 });
 	const area = useRef<HTMLDivElement>(null);
@@ -230,16 +231,16 @@ export function ContextMenu({
 	}, []);
 
 	const onContextMenu = (e: MouseEvent<HTMLDivElement>) => {
-		// El menú del navegador no sale; el del componente, en el punto del puntero
+		// The browser's menu does not appear; the component's does, at the point of the pointer
 		e.preventDefault();
-		// El foco vuelve aquí al cerrar
+		// The focus comes back here on closing
 		area.current?.focus({ preventScroll: true });
 		openAt(e.clientX, e.clientY);
 	};
 	const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
 		if (!((e.shiftKey && e.key === "F10") || e.key === "ContextMenu")) return;
 		e.preventDefault();
-		// Con teclado, bajo el elemento que tiene el foco, o en la esquina de la zona
+		// With the keyboard, under the element that has the focus, or in the corner of the area
 		const active = document.activeElement;
 		const target =
 			active && active !== area.current && area.current?.contains(active) ? active : area.current;
@@ -259,7 +260,7 @@ export function ContextMenu({
 	);
 
 	return (
-		// biome-ignore lint/a11y/noStaticElementInteractions: la zona solo escucha el botón derecho y la tecla de menú; sus hijos son los controles
+		// biome-ignore lint/a11y/noStaticElementInteractions: the area only listens to the right click and the menu key; its children are the controls
 		<div
 			ref={area}
 			tabIndex={-1}
@@ -269,7 +270,7 @@ export function ContextMenu({
 		>
 			{children}
 			<MenuTrigger
-				// Abierto de inicio, el panel va en línea y para React Aria está cerrado
+				// Open from the start, the panel goes inline and for React Aria it is closed
 				isOpen={open && byUser}
 				onOpenChange={(next) => {
 					setByUser(next);
@@ -279,7 +280,7 @@ export function ContextMenu({
 				<Pressable>
 					<button
 						type="button"
-						// React Aria nombra el menú con su disparador (`aria-labelledby`): el invisible lleva el nombre del menú
+						// React Aria names the menu after its trigger (`aria-labelledby`): the invisible one has the name of the menu
 						aria-label={label}
 						aria-hidden="true"
 						tabIndex={-1}
@@ -292,7 +293,7 @@ export function ContextMenu({
 				</Floating>
 			</MenuTrigger>
 			{inline ? (
-				// Vista previa abierta: el panel va en línea desde `previewAt`, sin foco ni capa
+				// Open preview: the panel goes inline from `previewAt`, with no focus or layer
 				<div
 					className={cx("absolute z-30", MENU_PANEL)}
 					style={{ left: previewAt.x, top: previewAt.y }}

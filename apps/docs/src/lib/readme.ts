@@ -1,6 +1,7 @@
-// Fragmentos de instalación de la portada, sacados del README de @jotis-me/react (design §11): de cada sección
-// (Next.js y Astro), el bloque `sh` con la instalación y el bloque `css` con la hoja, con su ruta, que el README
-// escribe entre comillas invertidas justo antes del bloque. Si el README cambia, la portada cambia con él.
+// Installation snippets of the home page, taken from the README of @jotis-me/react (design §11): from each section
+// (Next.js and Astro), the `sh` block with the installation and the `css` block with the style sheet, with its path,
+// which the README writes between backticks right before the block. If the README changes, the home page changes with
+// it.
 
 export interface InstallTab {
 	label: string;
@@ -12,7 +13,7 @@ const SECTIONS = [
 	{ heading: /^## Astro/m, label: "Astro" },
 ];
 
-/** El texto de una sección `## …` del README, hasta la siguiente. */
+/** The text of a `## …` section of the README, up to the next one. */
 function section(readme: string, heading: RegExp): string {
 	const start = readme.search(heading);
 	if (start < 0) return "";
@@ -20,7 +21,7 @@ function section(readme: string, heading: RegExp): string {
 	return next < 0 ? readme.slice(start) : readme.slice(start, start + 3 + next);
 }
 
-/** Las pestañas de instalación: comandos, la ruta de la hoja y su contenido. */
+/** The installation tabs: commands, the path of the style sheet and its content. */
 export function installTabs(readme: string): InstallTab[] {
 	return SECTIONS.map(({ heading, label }) => {
 		const text = section(readme, heading);

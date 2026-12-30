@@ -1,5 +1,5 @@
-// ContextMenu con el botón derecho real de Chromium: se abre en el punto del puntero, también cerca del borde de la
-// ventana, y no sale el menú del navegador.
+// ContextMenu with the real right button of Chromium: it opens at the point of the pointer, also near the edge of the
+// window, and the menu of the browser does not appear.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -11,7 +11,7 @@ const open = async (page: Page) => {
 		const zone = document.querySelector("div[tabindex='-1'].border-dashed");
 		return !!zone && window.islandReady(zone);
 	});
-	// Las vistas previas abiertas (`defaultOpen`) traen su menú en línea: se cierra con un clic fuera
+	// The open previews (`defaultOpen`) have their menu inline: it closes with a click outside
 	await page.mouse.click(5, 5);
 	const zones = page.locator("div[tabindex='-1'].border-dashed");
 	return zones.first();
@@ -27,7 +27,7 @@ test("el botón derecho abre el menú en el punto del puntero, con el foco en la
 	const menu = page.getByRole("menu", { name: "Acciones" });
 	await expect(menu).toBeVisible();
 	const m = (await menu.boundingBox()) as { x: number; y: number };
-	// El menú nace en el punto del puntero (su esquina superior izquierda)
+	// The menu starts at the point of the pointer (its top left corner)
 	expect(Math.abs(m.x - at.x)).toBeLessThan(8);
 	expect(Math.abs(m.y - at.y)).toBeLessThan(8);
 	await expect(page.getByRole("menuitem", { name: /Cortar/ })).toBeFocused();
@@ -39,7 +39,7 @@ test("cerca del borde de la ventana el menú se voltea y cabe", async ({ page })
 	const zone = await open(page);
 	const box = (await zone.boundingBox()) as { x: number; y: number; width: number; height: number };
 	const view = page.viewportSize() as { width: number; height: number };
-	// Casi en la esquina inferior derecha de la ventana
+	// Almost in the bottom right corner of the window
 	await page.evaluate(() => window.scrollTo(0, 0));
 	const at = {
 		x: Math.min(view.width - 20, box.x + box.width - 10),
@@ -58,7 +58,7 @@ test("cerca del borde de la ventana el menú se voltea y cabe", async ({ page })
 test("el submenú se abre con → y la opción elegida cierra todo", async ({ page }) => {
 	const zone = await open(page);
 	const box = (await zone.boundingBox()) as { x: number; y: number };
-	// El menú que abre el botón derecho es un popover; las vistas previas en línea (`defaultOpen`) no
+	// The menu that the right button opens is a popover; the inline previews (`defaultOpen`) are not
 	const popover = page.locator("[data-trigger=MenuTrigger] [role=menu]");
 	await page.mouse.click(box.x + 330, box.y + 200, { button: "right" });
 	await expect(popover).toHaveCount(1);

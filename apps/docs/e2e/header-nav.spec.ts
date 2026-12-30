@@ -1,5 +1,5 @@
-// HeaderNav a 1440px (la cabecera de escritorio, con su segunda fila) y a 390px (la barra y su menú): una sola
-// versión a la vista en cada ancho, sin desplazamiento horizontal de la cabecera. La CSS elige por el ancho de la propia cabecera.
+// HeaderNav at 1440px (the desktop header, with its second row) and at 390px (the bar and its menu): only one version
+// in view at each width, without horizontal scrolling of the header. The CSS chooses by the width of the header itself.
 import type { Page } from "@playwright/test";
 import { expect, settled, test } from "./fixtures";
 
@@ -17,13 +17,13 @@ test("a 1440px las secciones y la segunda fila se ven, y no el botón de menú",
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/visual/header-nav/");
 	await page.waitForFunction(() => document.querySelectorAll("header").length >= 6);
-	// La caja de 1280px de cada tipo: escritorio, con las secciones a la vista
+	// The 1280px box of each type: desktop, with the sections in view
 	const dual = page.locator("header").nth(2);
 	await expect(dual.getByRole("navigation", { name: "Principal" }).first()).toBeVisible();
 	await expect(dual.getByRole("navigation", { name: "Subsecciones" })).toBeVisible();
 	await expect(dual.getByRole("link", { name: "Resumen" })).toHaveAttribute("aria-current", "page");
 	await expect(dual.getByRole("button", { name: "Abrir menú" })).toBeHidden();
-	// Las pestañas de `tabs` son enlaces, no un tablist
+	// The tabs of `tabs` are links, not a tablist
 	const tabs = page.locator("header").nth(3);
 	await expect(tabs.getByRole("navigation", { name: "Subsecciones" })).toBeVisible();
 	await expect(page.getByRole("tablist")).toHaveCount(0);
@@ -34,7 +34,7 @@ test("a 390px la cabecera es una fila con la marca y el botón de menú, y el pa
 	page,
 }) => {
 	await open(page, 390);
-	// La sexta cabecera del ejemplo es la móvil: una caja de 375px
+	// The sixth header of the example is the mobile one: a 375px box
 	const header = page.locator("header").nth(5);
 	const menu = header.getByRole("button", { name: "Abrir menú" });
 	await expect(menu).toBeVisible();

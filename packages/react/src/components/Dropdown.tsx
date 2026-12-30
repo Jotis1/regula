@@ -181,7 +181,7 @@ const isAction = (item: DropdownItem): item is DropdownAction => "label" in item
 
 const HEADING = "px-4 pt-1.5 pb-0.5 text-xs font-semibold text-brand-secondary";
 
-/** Marca de radio de una cuenta: círculo vacío, o relleno de marca con punto blanco si es la elegida. */
+/** Radio mark of an account: an empty circle, or brand fill with a white dot if it is the chosen one. */
 function RadioMark({ checked }: { checked: boolean }) {
 	return (
 		<span
@@ -196,7 +196,7 @@ function RadioMark({ checked }: { checked: boolean }) {
 	);
 }
 
-// Disparadores de las variantes de cuenta con aspecto propio: caja, alto, tamaño del avatar
+// Triggers of the account variants with their own look: box, height, avatar size
 const ACCOUNT_TRIGGER = {
 	"account-avatar": { box: "rounded-full p-0", avatar: "sm", name: false },
 	"account-card-xs": {
@@ -217,7 +217,7 @@ const ACCOUNT_TRIGGER = {
 	"account-breadcrumb": { box: "h-7 gap-2 rounded-md px-0", avatar: "xs", name: true },
 } as const;
 
-/** Menú de acciones que se abre desde un botón. La acción destructiva va al final, tras un separador, con `danger`. */
+/** Menu of actions that opens from a button. The destructive action goes last, after a separator, with `danger`. */
 export function Dropdown({
 	label,
 	trigger,
@@ -248,8 +248,8 @@ export function Dropdown({
 	const accountsLabel = labels?.accounts ?? m.switchAccount;
 	const addAccountLabel = labels?.addAccount ?? m.addAccount;
 	const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
-	// Abierto por el usuario: menú modal con el foco dentro, y React Aria lo devuelve al disparador al cerrar.
-	// Abierto de inicio (defaultOpen): sin foco ni bloqueo de la página.
+	// Opened by the user: modal menu with the focus inside, and React Aria returns it to the trigger on closing. Open from
+	// the start (defaultOpen): without focus and without blocking the page.
 	const [byUser, setByUser] = useState(false);
 	const [search, setSearch] = useState("");
 	const { contains } = useFilter({ sensitivity: "base" });
@@ -261,7 +261,7 @@ export function Dropdown({
 	const current = accounts?.find((a) => a.value === currentAccount) ?? accounts?.[0];
 	const menuLabel =
 		rest["aria-label"] ?? (typeof label === "string" ? label : (current?.name ?? m.options));
-	// Menú de elección única: solo si hay `value`. Sin él, ni selección ni cambios en las opciones.
+	// Single-choice menu: only if there is a `value`. Without it, no selection and no changes in the options.
 	const choosing = value !== undefined;
 	const integrations = variant === "integrations";
 	const breadcrumb = variant === "account-breadcrumb";
@@ -288,7 +288,7 @@ export function Dropdown({
 		>
 			{({ isSelected }) => (
 				<MenuItemContent
-					// Los logos de integraciones son nodos de 20px dentro de la caja de 16px del icono
+					// The logos of integrations are 20px nodes inside the 16px box of the icon
 					icon={
 						integrations && isValidElement(item.icon) ? (
 							<span className="flex size-4 flex-none items-center justify-center [&>*]:size-5 [&>*]:shrink-0">
@@ -374,7 +374,7 @@ export function Dropdown({
 			</MenuItem>
 		) : null;
 
-	// La lista se parte en tramos por los títulos: cada título abre un grupo con su nombre para lectores
+	// The titles split the list into stretches: each title opens a group with its name for screen readers
 	const rendered: ReactNode[] = [];
 	let group: { heading: ReactNode; key: string; nodes: ReactNode[] } | null = null;
 	const flush = () => {
@@ -396,7 +396,7 @@ export function Dropdown({
 			flush();
 			rendered.push(
 				<Separator
-					// biome-ignore lint/suspicious/noArrayIndexKey: los separadores no tienen otra identidad
+					// biome-ignore lint/suspicious/noArrayIndexKey: separators have no other identity
 					key={`sep-${i}`}
 					className="my-1 h-px border-0 bg-[var(--border-secondary)]"
 				/>,
@@ -428,7 +428,7 @@ export function Dropdown({
 		<Menu
 			aria-label={menuLabel}
 			{...(byUser ? {} : { autoFocus: false })}
-			// En línea, fuera de MenuTrigger, nada lo cierra al elegir: se cierra aquí
+			// Inline, outside MenuTrigger, nothing closes it on choosing: it is closed here
 			onAction={inline ? () => setOpen(false) : undefined}
 			{...(searchable
 				? {
@@ -491,7 +491,7 @@ export function Dropdown({
 
 	const panelClass = cx(PANEL, integrations && "min-w-54");
 
-	// Disparador: el propio, el de la variante de cuenta o el botón de siempre
+	// Trigger: the custom one, that of the account variant or the usual button
 	const accountStyle =
 		variant in ACCOUNT_TRIGGER ? ACCOUNT_TRIGGER[variant as keyof typeof ACCOUNT_TRIGGER] : null;
 	const defaultTrigger = accountStyle ? (
@@ -550,12 +550,12 @@ export function Dropdown({
 	return (
 		<div className={cx("relative inline-block", className)}>
 			<MenuTrigger
-				// Abierto de inicio, el panel va en línea fuera de MenuTrigger y para React Aria está cerrado. Dentro, cada
-				// MenuItem recibiría las props del disparador (su id, aria-controls…) y el HTML de servidor repetiría el id
-				// del botón en cada opción.
+				// Open from the start, the panel goes inline outside MenuTrigger and for React Aria it is closed. Inside, each
+				// MenuItem would get the props of the trigger (its id, aria-controls…) and the server HTML would repeat the id of
+				// the button in each option.
 				isOpen={open && byUser}
 				onOpenChange={(next) => {
-					// Con el menú en línea abierto, el botón lo cierra (MenuTrigger solo abriría el popover)
+					// With the inline menu open, the button closes it (MenuTrigger would only open the popover)
 					if (next && inline) {
 						setOpen(false);
 						return;
@@ -573,8 +573,8 @@ export function Dropdown({
 				</Floating>
 			</MenuTrigger>
 			{inline ? (
-				// Abierto de inicio (vista previa): el panel va en línea bajo el botón, como en la guía. Un popover
-				// flotante se daría la vuelta, se recortaría a la ventana y se cerraría al desplazar la página.
+				// Open from the start (preview): the panel goes inline under the button, as in the guide. A floating popover would
+				// flip, be cut to the window and close when the page scrolls.
 				<div className={cx("absolute top-[calc(100%+4px)] left-0 z-30", panelClass)}>{panel}</div>
 			) : null}
 		</div>

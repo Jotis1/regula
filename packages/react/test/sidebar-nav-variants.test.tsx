@@ -27,7 +27,7 @@ const dashboardChildren = [
 	{ icon: Star01, label: "Guardados", href: "/panel/guardados/" },
 ];
 
-// React reparte ids por orden de render y este componente pide dos más que antes: no es parte del HTML que se compara
+// React hands out ids by render order and this component asks for two more than before: not part of the HTML compared
 const normalizeIds = (html: string) => html.replace(/_R_[a-z0-9]+_/g, "_R_");
 
 const items: SidebarNavItem[] = [
@@ -66,9 +66,9 @@ describe("SidebarNav: submenús desplegables", () => {
 		render(<SidebarNav items={items} />);
 		const toggle = screen.getByRole("button", { name: "Panel" });
 		expect(toggle.getAttribute("aria-expanded")).toBe("false");
-		// Cerrado, los hijos no están en el árbol de accesibilidad
+		// Closed, the children are not in the accessibility tree
 		expect(screen.queryByRole("link", { name: "Resumen" })).toBeNull();
-		await userEvent.tab(); // Inicio
+		await userEvent.tab(); // Home
 		await userEvent.tab();
 		expect(document.activeElement).toBe(toggle);
 		await userEvent.keyboard("{Enter}");
@@ -121,7 +121,7 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 	it("dos niveles: el elemento elegido enseña su submenú en un segundo panel", async () => {
 		render(<SidebarNav variant="dual-tier" items={items} />);
 		const panel = document.querySelector('[role="group"]') as HTMLElement;
-		expect(panel.hidden).toBe(true); // ninguno elegido
+		expect(panel.hidden).toBe(true); // none chosen
 		const parent = screen.getByRole("button", { name: "Panel" });
 		expect(parent.getAttribute("aria-controls")).toBe(panel.id);
 		await userEvent.click(parent);
@@ -148,7 +148,7 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 	it("estrecho: solo iconos, cada uno con su nombre en un tooltip", async () => {
 		render(<SidebarNav variant="slim" brand="jotis.me" mark="j" items={items} />);
 		const home = screen.getByRole("link", { name: "Inicio" });
-		expect(home.textContent).toBe("Inicio"); // el nombre es texto para lectores, no se ve
+		expect(home.textContent).toBe("Inicio"); // the name is text for screen readers, it is not seen
 		expect(home.querySelector(".sr-only")).toBeTruthy();
 		expect(home.className).toContain("size-10");
 		await userEvent.tab();
@@ -156,7 +156,7 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 		const tip = await screen.findByRole("tooltip");
 		expect(tip.textContent).toBe("Inicio");
 		expect(screen.getByRole("link", { name: "Equipo" })).toBeTruthy();
-		// La marca compacta, no el nombre entero
+		// The compact mark, not the whole name
 		expect(screen.queryByText("jotis.me")).toBeNull();
 		expect(screen.getByText("j")).toBeTruthy();
 	});
@@ -173,7 +173,7 @@ describe("SidebarNav: dos niveles y estrecho", () => {
 		expect(panel.hidden).toBe(false);
 		expect(within(panel).getByRole("heading", { name: "Panel" })).toBeTruthy();
 		expect(within(panel).getAllByRole("link")).toHaveLength(3);
-		// Escape no existe aquí: se cierra volviendo a pulsar
+		// Escape does not exist here: it is closed by pressing again
 		await userEvent.keyboard("{Enter}");
 		expect(panel.hidden).toBe(true);
 	});
@@ -230,7 +230,7 @@ describe("SidebarNav: secciones", () => {
 		render(<SidebarNav variant="sections-subheadings" brand="jotis.me" search sections={sections} />);
 		expect(screen.getByRole("heading", { name: "General" })).toBeTruthy();
 		expect(screen.getByRole("list", { name: "Equipos" })).toBeTruthy();
-		// La lupa sustituye al campo de búsqueda
+		// The magnifying glass replaces the search field
 		expect(screen.queryByRole("textbox")).toBeNull();
 		expect(screen.getByRole("button", { name: "Buscar" })).toBeTruthy();
 		expect(screen.getByRole("link", { name: /Catálogo/ }).textContent).toBe("Catálogo⌘1›");
@@ -330,7 +330,7 @@ describe("SidebarNav: diseño adaptable", () => {
 	it("con responsive, una barra con el botón de menú abre el menú a pantalla completa", async () => {
 		const { container } = render(<SidebarNav responsive brand="jotis.me" items={items} />);
 		const wide = container.querySelector("nav > .hidden");
-		expect(wide?.className).toContain("lg:flex"); // el lateral, solo desde `lg`
+		expect(wide?.className).toContain("lg:flex"); // the side one, only from `lg`
 		const button = screen.getByRole("button", { name: "Abrir menú" });
 		expect(button.getAttribute("aria-expanded")).toBe("false");
 		await userEvent.click(button);
@@ -507,14 +507,14 @@ describe("SidebarNav: disclosure", () => {
 				"Equipo",
 				"Favoritos",
 			]);
-			// Panel: cerrado; Equipo: contiene el activo; Favoritos: defaultOpen
+			// Panel: closed; Equipo: contains the active one; Favoritos: defaultOpen
 			expect(details.map((d) => d.hasAttribute("open"))).toEqual([false, true, true]);
 			expect(details[1]?.querySelector("a[aria-current='page']")?.textContent).toBe("Miembros");
-			// El navegador anuncia el estado del summary: nada de aria-expanded ni aria-controls
+			// The browser announces the state of the summary: no aria-expanded or aria-controls
 			expect(host.innerHTML).not.toContain("aria-expanded");
 			expect(host.innerHTML).not.toContain("aria-controls");
 			expect(host.querySelector("button")).toBeNull();
-			// El chevron gira con details[open], y sin movimiento si se pide reducirlo
+			// The chevron turns with details[open], and without motion if reducing it is requested
 			const chevron = details[0]?.querySelector("summary svg:last-of-type");
 			expect(chevron?.getAttribute("class")).toContain("group-open/disclosure:rotate-180");
 			expect(chevron?.getAttribute("class")).toContain("motion-reduce:transition-none");

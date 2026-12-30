@@ -1,6 +1,6 @@
-// Navegación de la web, desde el catálogo (src/lib/catalog.ts): las páginas que no son de componente, que usan
-// también la búsqueda y los tests, y la navegación lateral completa de DocNav.dc.html, con los componentes por
-// grupos. Los textos van en castellano; las URLs, en inglés.
+// Navigation of the site, from the catalog (src/lib/catalog.ts): the pages that are not of a component, which the
+// search and the tests use too, and the complete side navigation of DocNav.dc.html, with the components by groups. The
+// texts are in Spanish; the URLs, in English.
 import type { HeaderNavItem, IconProp } from "@jotis-me/react";
 import { BookOpen01, Cube01, Flag01, Image01 } from "@untitledui/icons";
 import {
@@ -17,7 +17,7 @@ import {
 export interface NavItem {
 	label: string;
 	href: string;
-	/** Más texto por el que lo encuentra el filtro (no se muestra). */
+	/** More text by which the filter finds it (not shown). */
 	keywords?: string;
 }
 export interface NavGroup {
@@ -30,7 +30,7 @@ export interface NavSection {
 	title: string;
 	items: NavItem[];
 	groups: NavGroup[];
-	/** Recuento que se muestra junto al título (componentes de la sección). */
+	/** Count shown next to the title (components of the section). */
 	count?: number;
 }
 
@@ -97,7 +97,7 @@ export const recipes: NavGroup = {
 };
 const countOf = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
 
-/** La navegación lateral, con las secciones de la cabecera: Empezar, Iconos, Componentes y Normas. */
+/** The side navigation, with the sections of the header: Empezar, Iconos, Componentes and Normas. */
 export const docNav: NavSection[] = [
 	{
 		id: "start",
@@ -167,12 +167,12 @@ export const docNav: NavSection[] = [
 	},
 ];
 
-/** Las páginas que no son de componente (portada, instalación, recetas, iconos y normas), por sección. */
+/** The pages that are not of a component (home page, installation, recipes, icons and standards), by section. */
 export const nav = docNav
 	.filter((s) => s.items.length > 0)
 	.map((s) => ({ title: s.title, items: [...s.items, ...s.groups.flatMap((g) => g.items)] }));
 
-/** El bloque de la navegación que contiene la ruta; lo que no es de ninguno (portada, 404) cuenta como Empezar. */
+/** The block of the navigation that contains the path; what belongs to none (home page, 404) counts as Empezar. */
 export const navSectionOf = (pathname: string): SectionId => sectionOf(pathname) ?? "start";
 
 export const byId = (id: SectionId) => docNav.find((s) => s.id === id) as NavSection;

@@ -1,19 +1,19 @@
-// Enlaces dentro de un mensaje del chat (design D7 de add-live-interaction-pieces). Solo se marcan: el texto sigue
-// siendo texto plano y nada se pinta como HTML ni se puede pulsar.
+// Links inside a chat message (design D7 of add-live-interaction-pieces). They are only marked: the text is still plain
+// text and nothing is rendered as HTML or can be pressed.
 
 export interface TextPart {
 	text: string;
 	link: boolean;
 }
 
-// `http://`, `https://` o `www.`, seguido de algo que no sea espacio; el resto se recorta después.
+// `http://`, `https://` or `www.`, followed by something that is not a space; the rest is trimmed afterwards.
 const CANDIDATE = /(?:https?:\/\/|www\.)\S+/gi;
-// Puntuación que cierra la frase y no la dirección: «mira https://jotis.me.»
+// Punctuation that closes the sentence and not the address: «mira https://jotis.me.»
 const TRAILING = new Set(".,;:!?¡¿\"'»…");
-// Lo mínimo para que sea una dirección: algo de nombre tras el prefijo.
+// The minimum for it to be an address: some name after the prefix.
 const HAS_HOST = /^(?:https?:\/\/|www\.)[\p{L}\p{N}]/iu;
 
-/** Recorta la puntuación del final; un `)` solo se queda si cierra un `(` de la propia dirección. */
+/** Trims the punctuation at the end; a `)` only stays if it closes a `(` of the address itself. */
 function trimEnd(url: string): string {
 	// One pass from the end: anyone can write in a chat, and a message must not cost more than its length
 	let unmatched = url.split(")").length - url.split("(").length;
@@ -26,7 +26,7 @@ function trimEnd(url: string): string {
 	return url.slice(0, end);
 }
 
-/** Parte el texto en trozos de texto y de enlace, en orden. Sin enlaces, un solo trozo. */
+/** Splits the text into pieces of text and of link, in order. Without links, a single piece. */
 export function splitLinks(text: string): TextPart[] {
 	const parts: TextPart[] = [];
 	let last = 0;

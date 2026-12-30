@@ -31,7 +31,7 @@ export interface BrowserFrameProps {
 	style?: CSSProperties;
 }
 
-/** Marco de navegador para enseñar una pantalla de la app dentro de una página. Decorativo salvo su contenido. */
+/** Browser frame to show a screen of the app inside a page. Decorative except for its content. */
 export function BrowserFrame({
 	variant = "safari",
 	theme,
@@ -94,11 +94,11 @@ export function BrowserFrame({
 					</>
 				)}
 			</div>
-			{/* Región con foco: si la pantalla no cabe (alto fijo o un ancho estrecho), se desplaza y tiene que poder
-			    hacerse con el teclado. Su nombre es la dirección de la barra */}
+			{/* Region with focus: if the screen does not fit (fixed height or a narrow width), it scrolls and it must be
+			    possible to do so with the keyboard. Its name is the address in the bar */}
 			<section
 				aria-label={url}
-				// biome-ignore lint/a11y/noNoninteractiveTabindex: el contenido puede desplazarse y necesita foco de teclado
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: the content can scroll and needs keyboard focus
 				tabIndex={0}
 				className="relative overflow-auto focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none"
 				style={height !== undefined ? { height } : undefined}

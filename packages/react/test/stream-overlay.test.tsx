@@ -1,4 +1,4 @@
-// Stream (13.3): StreamAlert, StreamEvents, StreamStatus y ChatBadge.
+// Stream (13.3): StreamAlert, StreamEvents, StreamStatus and ChatBadge.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, render, screen, within } from "@testing-library/react";
@@ -295,7 +295,7 @@ describe("StreamEvents", () => {
 		rerender(<StreamEvents items={all} animate />);
 		const after = screen.getAllByRole("listitem");
 		expect(after[0]?.textContent).toContain("lucia_pixel");
-		// La fila de Marta es el mismo nodo: no se vuelve a montar ni a animar.
+		// Marta's row is the same node: it is not mounted or animated again.
 		expect(after[1]).toBe(before[0]);
 		expect(classes(after[1]).some((c) => c.startsWith("starting:"))).toBe(false);
 	});

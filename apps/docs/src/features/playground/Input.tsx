@@ -1,4 +1,4 @@
-// Input en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// Input in the interactive example: one file per component, so that each page only loads its own (design D4).
 import { PaymentAmexMd, PaymentMastercardMd, PaymentVisaMd } from "@jotis-me/assets/payments";
 import { Copy01 } from "@untitledui/icons";
 import type { Tweak } from "../../lib/playground";

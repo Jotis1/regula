@@ -57,7 +57,10 @@ export interface SelectProps extends FieldProps {
 	};
 }
 
-/** Desplegable de lista corta con el aspecto de `Input`: opciones con apoyo, icono, avatar o punto, y check en la elegida. */
+/**
+ * Dropdown of a short list with the look of `Input`: options with supporting text, icon, avatar or dot, and a check on
+ * the chosen one.
+ */
 export function Select(props: SelectProps) {
 	const {
 		label,

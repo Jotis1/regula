@@ -1,6 +1,6 @@
-// Slideout en el ejemplo interactivo (un fichero por componente: design D4): las acciones y lo que va al pie a la
-// izquierda son nodos, que se eligen entre opciones preparadas. It is painted inside the canvas: its code does not
-// say so, because in an app it covers the page.
+// Slideout in the interactive example (one file per component: design D4): the actions and what goes in the footer on
+// the left are nodes, chosen from prepared options. It is painted inside the canvas: its code does not say so, because
+// in an app it covers the page.
 import { Button, DataList, Input, Slideout, type SlideoutProps } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";
 

@@ -133,7 +133,7 @@ function ActiveFilters({
 		<div className="flex flex-wrap items-center gap-2">
 			{list.map((f, i) => (
 				<Tag
-					// biome-ignore lint/suspicious/noArrayIndexKey: el índice es lo que recibe onRemoveFilter
+					// biome-ignore lint/suspicious/noArrayIndexKey: the index is what onRemoveFilter gets
 					key={i}
 					size="md"
 					onRemove={onRemove ? () => onRemove(i) : undefined}
@@ -153,7 +153,7 @@ function ActiveFilters({
 const NATIVE_INPUT =
 	"h-9 w-full rounded-lg border-0 bg-primary px-3 font-body text-sm pointer-coarse:text-md/5 text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] placeholder:text-placeholder focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none";
 
-/** Barra encima de una tabla o lista: vista rápida, búsqueda, botón de filtros y filtros activos. */
+/** Bar above a table or list: quick view, search, filters button and active filters. */
 export function FilterBar({
 	variant = "tabs-search",
 	segments,
@@ -329,7 +329,7 @@ export function FilterBar({
 			</>
 		);
 	} else {
-		// advanced: una fila por condición; sin condiciones, solo el botón de añadir
+		// advanced: one row per condition; without conditions, only the button to add
 		const add = () =>
 			onConditionsChange?.([
 				...conditions,
@@ -344,7 +344,7 @@ export function FilterBar({
 				<div className={cx("flex flex-col gap-3 @max-xl:gap-5", onOpenFilters && "@max-md:hidden")}>
 					{(conditions.length ? conditions : [null]).map((c, i) => (
 						<div
-							// biome-ignore lint/suspicious/noArrayIndexKey: las condiciones se editan por posición
+							// biome-ignore lint/suspicious/noArrayIndexKey: conditions are edited by position
 							key={i}
 							className="flex flex-wrap items-center gap-2"
 						>

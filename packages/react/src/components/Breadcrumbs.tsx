@@ -67,7 +67,7 @@ const BUTTON_CRUMB = "inline-flex items-center rounded-md px-2 py-1";
 const LINK =
 	"text-inherit no-underline transition-colors duration-100 hover:bg-primary_hover hover:text-tertiary_hover focus-visible:shadow-focus-ring focus-visible:outline-none";
 
-/** Ruta de navegación encima del título de página. */
+/** Navigation path above the page title. */
 export function Breadcrumbs({
 	items,
 	divider = "chevron",
@@ -130,7 +130,7 @@ export function Breadcrumbs({
 						);
 					}
 					return (
-						// biome-ignore lint/suspicious/noArrayIndexKey: la ruta es una lista fija; las etiquetas pueden repetirse
+						// biome-ignore lint/suspicious/noArrayIndexKey: the path is a fixed list; the labels can repeat
 						<Fragment key={i}>
 							{i > 0 ? (
 								<li aria-hidden="true" className="flex">

@@ -75,7 +75,7 @@ interface MultipleChoice extends ButtonGroupBase {
 
 export type ButtonGroupProps = SingleChoice | MultipleChoice;
 
-/** Botones secundarios unidos para elegir una opción entre pocas, o varias. Lo elegido lleva `aria-pressed`. */
+/** Secondary buttons joined together to choose one option among a few, or several. The chosen has `aria-pressed`. */
 export function ButtonGroup({
 	items,
 	selection,
@@ -133,7 +133,8 @@ export function ButtonGroup({
 								"shrink-0 cursor-pointer items-center whitespace-nowrap",
 								// Wider than its options, as in the menu of a phone, they share the width
 								"grow justify-center",
-								// En `md` con `icon` se queda el hueco de siempre; `sm` y los elementos nuevos siguen las medidas del Figma.
+								// In `md` with `icon` the usual gap stays; `sm` and the new items follow the measures
+								// of the Figma.
 								size === "sm" && withIcon ? "gap-1.5" : "gap-2",
 								"relative border-l border-primary",
 								pad,

@@ -50,8 +50,8 @@ const SEAL: Record<AvatarProfilePhotoSize, string> = {
 };
 
 /**
- * Foto de perfil grande, con el filo blanco y la sombra del Figma (`Avatar profile photo`, `1217:108477`), para
- * cabeceras de perfil y de cuenta. Con foto, iniciales o el icono de usuario, y el sello de verificado.
+ * Large profile photo, with the white edge and the shadow of the Figma (`Avatar profile photo`, `1217:108477`), for
+ * profile and account headers. With a photo, initials or the user icon, and the verified seal.
  */
 export function AvatarProfilePhoto({
 	src,
@@ -63,7 +63,7 @@ export function AvatarProfilePhoto({
 	className,
 }: AvatarProfilePhotoProps) {
 	const verifiedLabel = labels?.verified ?? es.verified;
-	// Con iniciales y nombre, el conjunto es una imagen con nombre (y el sello entra en él)
+	// With initials and a name, the whole is an image with a name (and the seal goes into it)
 	const named = Boolean(alt && !src);
 	const a11y = named
 		? {

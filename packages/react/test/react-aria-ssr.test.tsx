@@ -13,8 +13,8 @@ import {
 } from "../src/index.js";
 import { danglingAriaRefs } from "./helpers.js";
 
-// Dialog en línea (sin Modal) y un campo con etiqueta y descripción: las dos cosas que más dependen
-// de ids estables entre servidor y cliente (aria-labelledby, aria-describedby).
+// Inline Dialog (without Modal) and a field with a label and a description: the two things that depend the most
+// on stable ids between server and client (aria-labelledby, aria-describedby).
 function Demo() {
 	return (
 		<>
@@ -31,7 +31,7 @@ function Demo() {
 	);
 }
 
-/** Los campos de formulario de la fase 1, en sus variantes con más piezas de React Aria. */
+/** The form fields of phase 1, in their variants with the most React Aria pieces. */
 const Fields = () => (
 	<form>
 		<JInput label="Web" prefix="https://" hint="Sin barra final." />
@@ -84,7 +84,7 @@ describe("react-aria-components en SSR", () => {
 		expect(document.getElementById(input.getAttribute("aria-describedby") ?? "")?.textContent).toBe(
 			"Solo lo usamos para avisos.",
 		);
-		// Se desmonta: Dialog deja un temporizador de 500 ms que, si sobrevive al fichero, salta ya sin `document`
+		// It is unmounted: Dialog leaves a 500 ms timer that, if it outlives the file, fires when there is no `document`
 		await act(async () => root.unmount());
 		container.remove();
 	});
@@ -107,7 +107,7 @@ describe("react-aria-components en SSR", () => {
 		expect(warns).not.toHaveBeenCalled();
 		expect([...container.querySelectorAll("[id]")].map((e) => e.id)).toEqual(serverIds);
 		expect(danglingAriaRefs(container)).toEqual([]);
-		// Se desmonta, como arriba
+		// It is unmounted, as above
 		await act(async () => root.unmount());
 		container.remove();
 	});

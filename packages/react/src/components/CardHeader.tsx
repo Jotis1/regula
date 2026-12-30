@@ -45,8 +45,9 @@ export interface CardHeaderProps {
 }
 
 /**
- * Cabecera de una tarjeta: título con insignia opcional, descripción, acciones y menú, con línea inferior. No pinta fondo:
- * el fondo es el de la tarjeta, y así no tapa su borde (a menudo una sombra interior, que va debajo de los hijos) ni su radio.
+ * Header of a card: title with an optional badge, description, actions and menu, with a bottom line. It paints no
+ * background: the background is the card's, and so it does not cover its border (often an inner shadow, which goes
+ * under the children) or its radius.
  */
 export function CardHeader({
 	title,

@@ -31,9 +31,9 @@ export interface ChartMarkerProps {
 }
 
 /**
- * Marcador de gráfica (Figma `Chart marker`, `8100:193259`): una línea vertical con su punto y la burbuja con el valor.
- * Suelto, para gráficas propias; en `LineChart` y `BarChart`, con su prop `marker`. Es decorativo: el valor también va
- * en la burbuja, que se lee como texto.
+ * Chart marker (Figma `Chart marker`, `8100:193259`): a vertical line with its dot and the bubble with the value. On
+ * its own, for custom charts; in `LineChart` and `BarChart`, with their `marker` prop. It is decorative: the value also
+ * goes in the bubble, which is read as text.
  */
 export function ChartMarker({
 	value,

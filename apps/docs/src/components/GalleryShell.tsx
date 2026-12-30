@@ -1,6 +1,6 @@
-// Lo que comparten las galerías de `/icons/` (`AssetGallery` y `LogoGallery`): la fila de filtros, la rejilla junto al
-// panel del elegido y el estado sin resultados. En escritorio el panel va fijo a la derecha, de 320 px; por debajo de
-// `lg` es un `Slideout` `bottom` (hoja inferior: foco atrapado, Escape y foco de vuelta a la baldosa pulsada).
+// What the galleries of `/icons/` share (`AssetGallery` and `LogoGallery`): the row of filters, the grid next to the
+// panel of the chosen one and the state with no results. On desktop the panel is fixed at the right, 320 px wide; below
+// `lg` it is a `Slideout` `bottom` (bottom sheet: trapped focus, Escape, and focus back to the pressed tile).
 import {
 	Badge,
 	Button,
@@ -13,29 +13,29 @@ import {
 import { Copy01, SearchLg } from "@untitledui/icons";
 import { type ReactNode, useEffect, useState } from "react";
 
-/** La rejilla de baldosas: 76 px de mínimo en móvil y 96 px desde `sm`. */
+/** The grid of tiles: a minimum of 76 px on mobile and 96 px from `sm`. */
 export const TILE_GRID =
 	"m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(76px,1fr))] gap-2 p-0 sm:grid-cols-[repeat(auto-fill,minmax(96px,1fr))]";
 
 /**
- * `IconTile` reserva para el dibujo un alto de 24 px como mucho. Las vistas previas más altas (banderas no, pero sí
- * archivos, cursores, pagos `md` y logos) sobresalen por igual arriba y abajo: estas clases le devuelven ese espacio al
- * hueco con el nombre y al relleno de la baldosa.
+ * `IconTile` reserves a height of 24 px at most for the drawing. The taller previews (not flags, but files, cursors,
+ * `md` payments and logos) stick out equally at the top and at the bottom: these classes give that space back to the
+ * gap with the name and to the padding of the tile.
  */
 export function tileFit(height: number): string | undefined {
 	if (height <= 24) return undefined;
 	return height <= 32 ? "gap-3 py-4" : "gap-4 py-5";
 }
 
-/** Por debajo de `lg` el panel no está a la vista: se abre como hoja inferior. */
+/** Below `lg` the panel is not in view: it opens as a bottom sheet. */
 export const isCompact = () => matchMedia("(max-width: 1023px)").matches;
 
-/** Lleva el foco a la baldosa de un elemento de la rejilla, para que la hoja lo devuelva ahí al cerrarse. */
+/** Moves the focus to the tile of an item of the grid, so that the sheet returns it there on closing. */
 export function focusTile(attribute: string, value: string) {
 	document.querySelector<HTMLElement>(`[${attribute}="${CSS.escape(value)}"] button`)?.focus();
 }
 
-/** El texto de un SVG servido por URL, para la pestaña «SVG» del panel. Mientras llega, `null`. */
+/** The text of an SVG served by URL, for the «SVG» tab of the panel. While it arrives, `null`. */
 export function useSvg(url: string | undefined): string | null {
 	const [svg, setSvg] = useState<string | null>(null);
 	useEffect(() => {
@@ -47,7 +47,7 @@ export function useSvg(url: string | undefined): string | null {
 			.then((t) => {
 				if (!alive) return;
 				const text = t.trim();
-				// Las carpetas con textura llevan un PNG de decenas de kB en base64: no cabe en un fragmento
+				// The folders with texture carry a PNG of tens of kB in base64: it does not fit in a snippet
 				setSvg(
 					text.length > 4000
 						? `${text.slice(0, 3000)}\n<!-- … el resto del SVG está en el fichero -->`
@@ -62,20 +62,20 @@ export function useSvg(url: string | undefined): string | null {
 	return svg;
 }
 
-/** El elegido, tal como lo enseña el panel. */
+/** The chosen one, as the panel shows it. */
 export interface Chosen {
-	/** El nombre que se copia. */
+	/** The name that is copied. */
 	name: string;
-	/** Nombre legible junto al nombre (el país de una bandera). */
+	/** Readable name next to the name (the country of a flag). */
 	subtitle?: string;
-	/** Categoría o set, en una etiqueta. */
+	/** Category or set, in a tag. */
 	badge?: string;
-	/** El dibujo grande, sobre el damero. */
+	/** The large drawing, over the checkerboard. */
 	big: ReactNode;
-	/** Cómo se llama la lista de muestras: «Tamaños» o «Variantes». */
+	/** What the list of samples is called: «Tamaños» or «Variantes». */
 	samplesLabel: string;
 	samples: { label: string; node: ReactNode }[];
-	/** El código: la primera pestaña es la de React, la que copia «Copiar el código». */
+	/** The code: the first tab is the React one, the one that «Copiar el código» copies. */
 	tabs: CodeSnippetTab[];
 	note?: ReactNode;
 }
@@ -96,7 +96,7 @@ function PanelBody({ chosen, nameId }: { chosen: Chosen; nameId?: string }) {
 				<div className="flex h-36 items-center justify-center text-fg-primary">{chosen.big}</div>
 			</TransparencyGrid>
 			<div className="flex items-center gap-2">
-				{/* En la hoja el título ya es el nombre: aquí no se repite como encabezado */}
+				{/* In the sheet the title is already the name: here it is not repeated as a heading */}
 				{nameId ? (
 					<h2 id={nameId} className={nameClass}>
 						{name}
@@ -142,19 +142,19 @@ function PanelBody({ chosen, nameId }: { chosen: Chosen; nameId?: string }) {
 }
 
 export interface GalleryShellProps {
-	/** Prefijo de los id de la galería (`icon`, `flag`, `logo`…). */
+	/** Prefix of the ids of the gallery (`icon`, `flag`, `logo`…). */
 	idPrefix: string;
-	/** La fila de filtros: buscador, categoría y tamaño o variante. */
+	/** The row of filters: search, category and size or variant. */
 	filters: ReactNode;
-	/** El recuento, que se anuncia al cambiar. Vacío sin filtros: el total ya lo dice la pestaña. */
+	/** The count, which is announced when it changes. Empty without filters: the tab already says the total. */
 	count: string;
-	/** Nombre del panel del elegido: «Icono elegido». */
+	/** Name of the panel of the chosen one: «Icono elegido». */
 	asideLabel: string;
 	chosen: Chosen | undefined;
-	/** La hoja inferior (móvil) está abierta. */
+	/** The bottom sheet (mobile) is open. */
 	sheetOpen: boolean;
 	onSheetClose: () => void;
-	/** La rejilla y lo que va bajo ella. */
+	/** The grid and what goes under it. */
 	children: ReactNode;
 }
 
@@ -219,7 +219,7 @@ export function GalleryShell({
 	);
 }
 
-/** Sin resultados: dice qué se buscó y ofrece la salida. */
+/** No results: says what was searched for and offers the way out. */
 export function GalleryEmpty({
 	query,
 	description,

@@ -1,9 +1,9 @@
-// Mide una página de la web construida y servida con `astro preview` (puerto 4321 por defecto), con el Chromium de
-// Playwright por CDP. Sirve donde Lighthouse no se puede ejecutar. Emula un móvil (412×823, CPU a 4× y red 4G lenta)
-// y da la mediana de varias pasadas: peso del HTML y de todo lo que se pide al cargar, nodos del DOM y tiempos de
-// maquetación, de estilos, de scripts y de tareas.
-// Uso: bun run scripts/measure-page.ts <ruta> [--runs=5] [--port=4321] [--scroll]
-//   --scroll recorre la página entera antes de medir el peso, para contar también lo que carga en perezoso.
+// Measures a page of the site built and served with `astro preview` (port 4321 by default), with the Chromium of
+// Playwright over CDP. It is for where Lighthouse cannot run. It emulates a phone (412×823, CPU at 4× and slow 4G) and
+// gives the median of several runs: weight of the HTML and of everything requested on load, DOM nodes, and layout,
+// style, script and task times.
+// Usage: bun run scripts/measure-page.ts <path> [--runs=5] [--port=4321] [--scroll]
+//   --scroll goes through the whole page before measuring the weight, to count what loads lazily too.
 import { chromium } from "@playwright/test";
 
 const args = process.argv.slice(2);

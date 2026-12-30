@@ -90,7 +90,7 @@ export interface TextEditorLabels {
 	fontSize: string;
 }
 
-/** Barra de herramientas: `simple` y `advanced` van sobre el área; `floating` sale sobre el texto seleccionado. */
+/** Toolbar: `simple` and `advanced` go above the area; `floating` comes out over the selected text. */
 export type TextEditorToolbar = "simple" | "advanced" | "floating";
 
 export interface TextEditorProps {
@@ -141,7 +141,7 @@ export interface TextEditorProps {
 	className?: string;
 }
 
-// Los colores del selector del Figma, a elegir con un clic
+// The colors of the Figma picker, to choose with one click
 const TEXT_COLORS = [
 	"#18181b",
 	"#27272a",
@@ -162,7 +162,7 @@ const TEXT_COLORS = [
 ];
 const HEX = /^#?([0-9a-f]{6})$/i;
 
-// execCommand("fontSize") solo admite del 1 al 7
+// execCommand("fontSize") only accepts 1 to 7
 const FONTS: SelectOption[] = [
 	{ value: "Inter, sans-serif", label: "Inter" },
 	{ value: "Georgia, serif", label: "Georgia" },
@@ -205,7 +205,7 @@ const BUTTON =
 const SEPARATOR = "mx-1.5 h-5 w-px bg-[var(--border-secondary)]";
 const HAIRLINE = "shadow-[inset_0_0_0_1px_var(--border-secondary_alt)]";
 
-/** Editor de texto enriquecido sencillo sobre el modo de edición nativo del navegador. */
+/** Simple rich text editor on top of the browser's native editing mode. */
 export function TextEditor({
 	label,
 	defaultValue,
@@ -257,20 +257,20 @@ export function TextEditor({
 	const root = useRef<HTMLDivElement>(null);
 	const floatBar = useRef<HTMLDivElement>(null);
 	const area = useRef<HTMLDivElement>(null);
-	// El HTML inicial se pinta una vez (también en servidor); después lo gestiona el navegador
+	// The initial HTML is rendered once (on the server too); after that the browser manages it
 	const [initial] = useState(() => ({ __html: defaultValue ?? "" }));
 	const [active, setActive] = useState<Partial<Record<Command, boolean>>>({});
 	const [count, setCount] = useState(() => textLength(defaultValue ?? ""));
 	const [empty, setEmpty] = useState(() => count === 0 && !HAS_CONTENT.test(defaultValue ?? ""));
-	// Sin elegir, la muestra es el color de texto del tema (en oscuro, claro)
+	// With none chosen, the swatch is the text color of the theme (in dark, light)
 	const [textColor, setTextColor] = useState<string | null>(null);
-	// Barra flotante: dónde está (relativo al editor) o null si no se ve
+	// Floating bar: where it is (relative to the editor) or null if it is not visible
 	const [float, setFloat] = useState<{ x: number; y: number } | null>(null);
 	const dismissed = useRef(false);
 	const holding = useRef(false);
 	// A drag that starts in the text moves it: the browser takes care of it
 	const ownDrag = useRef(false);
-	// La selección del área, guardada al salir el foco a un menú o a un selector
+	// The selection of the area, saved when the focus leaves to a menu or a picker
 	const saved = useRef<Range | null>(null);
 	const floating = toolbar === "floating";
 	const full = toolbar === "advanced" || (floating && size === "md");
@@ -408,7 +408,7 @@ export function TextEditor({
 		try {
 			document.execCommand?.(command, false, value);
 		} catch {
-			// Sin modo de edición (entornos sin DOM completo): no hace nada
+			// Without editing mode (environments without a full DOM): it does nothing
 		}
 	};
 	const run = (command: string, value?: string, fromMenu?: boolean) => {
@@ -417,8 +417,8 @@ export function TextEditor({
 		exec(command, value);
 		changed();
 	};
-	// Con un menú abierto, React Aria deja el resto de la página inerte y la selección no puede estar en el área: se
-	// recupera cuando el menú se ha cerrado y ha devuelto el foco, y entonces se aplica el formato.
+	// With a menu open, React Aria leaves the rest of the page inert and the selection cannot be in the area: it is
+	// recovered when the menu has closed and given the focus back, and then the format is applied.
 	const afterMenu = (apply?: () => void, changes = !!apply) => {
 		requestAnimationFrame(() =>
 			requestAnimationFrame(() => {
@@ -433,7 +433,7 @@ export function TextEditor({
 	const colorText = (color: string) => {
 		setTextColor(color);
 		afterMenu(() => {
-			// Con estilos en línea (un span con color) y no con <font color>
+			// With inline styles (a span with color) and not with <font color>
 			exec("styleWithCSS", "true");
 			exec("foreColor", color);
 		});
@@ -443,11 +443,11 @@ export function TextEditor({
 		measure();
 	}, []);
 
-	// Guarda la selección del área y, con la barra flotante, la sigue
-	// biome-ignore lint/correctness/useExhaustiveDependencies: refresh y save solo leen el DOM y fijan estado o refs; no hay que reenganchar el oyente en cada render
+	// Saves the selection of the area and, with the floating bar, follows it
+	// biome-ignore lint/correctness/useExhaustiveDependencies: refresh and save only read the DOM and set state or refs; there is no need to reattach the listener on every render
 	useEffect(() => {
 		const onSelect = () => {
-			// Siempre la última selección del área: los selectores de letra y de color la recuperan al cerrarse
+			// Always the last selection of the area: the font and color pickers recover it when they close
 			save();
 			if (!floating) return;
 			const sel = document.getSelection();
@@ -479,7 +479,7 @@ export function TextEditor({
 		return () => document.removeEventListener("selectionchange", onSelect);
 	}, [floating]);
 
-	// La barra flotante, centrada en la selección pero sin salirse del editor por los lados
+	// The floating bar, centered on the selection but without going past the sides of the editor
 	useLayoutEffect(() => {
 		const el = floatBar.current;
 		const host = root.current;
@@ -495,9 +495,9 @@ export function TextEditor({
 		name: string,
 	) => {
 		const toggles = command !== "createLink" && command !== "insertImage" && command !== "generate";
-		// Con toolbar, el tooltip de React Aria; sin ella, el título nativo de siempre
+		// With toolbar, the tooltip of React Aria; without it, the usual native title
 		const title = tooltips ? undefined : name;
-		// Sin perder la selección del área al pulsar
+		// Without losing the selection of the area on press
 		const keepSelection = (e: MouseEvent) => e.preventDefault();
 		const control = toggles ? (
 			<ToggleButton
@@ -635,7 +635,7 @@ export function TextEditor({
 	};
 	const groups = (kind: "simple" | "advanced") =>
 		(kind === "simple" ? SIMPLE : ADVANCED)
-			// Generar solo sale con onGenerate: un botón sin acción no sirve
+			// Generate only appears with onGenerate: a button without an action is no use
 			.map((g) => g.filter((n) => n !== "generate" || onGenerate))
 			.filter((g) => g.length > 0)
 			.flatMap((g, i) => [
@@ -725,7 +725,7 @@ export function TextEditor({
 				ref={floatBar}
 				aria-label={t.toolbar}
 				onMouseDown={(e) => {
-					// Entre los botones, sin perder la selección
+					// Between the buttons, without losing the selection
 					if (!(e.target instanceof HTMLInputElement)) e.preventDefault();
 				}}
 				style={{ left: float.x, top: float.y - 8 }}
@@ -741,7 +741,7 @@ export function TextEditor({
 	}
 
 	return (
-		// biome-ignore lint/a11y/noStaticElementInteractions: solo recoge Escape de la barra flotante y del área, que ya son interactivos
+		// biome-ignore lint/a11y/noStaticElementInteractions: it only catches Escape from the floating bar and the area, which are already interactive
 		<div
 			ref={root}
 			onKeyDown={(e) => {
@@ -759,7 +759,7 @@ export function TextEditor({
 			)}
 		>
 			{label ? (
-				// El área editable no admite <label for>: la etiqueta la nombra con aria-labelledby
+				// The editable area does not accept <label for>: the label names it with aria-labelledby
 				// biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: a click takes the focus to the text, as a <label> does; with the keyboard, Tab does it
 				<span
 					id={`${id}-label`}
@@ -770,7 +770,7 @@ export function TextEditor({
 				</span>
 			) : null}
 			{bar}
-			{/* biome-ignore lint/a11y/useSemanticElements: texto enriquecido con contentEditable; un <textarea> solo admite texto plano */}
+			{/* biome-ignore lint/a11y/useSemanticElements: rich text with contentEditable; a <textarea> only accepts plain text */}
 			<div
 				id={id}
 				ref={area}
@@ -786,7 +786,7 @@ export function TextEditor({
 				suppressContentEditableWarning
 				data-placeholder={placeholder}
 				data-empty={empty || undefined}
-				// biome-ignore lint/security/noDangerouslySetInnerHtml: el HTML inicial lo da quien usa el componente (la ficha pide limpiarlo antes de guardar)
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: the initial HTML is given by whoever uses the component (the card asks to clean it before saving)
 				dangerouslySetInnerHTML={initial}
 				onInput={changed}
 				onPaste={(e) => {
@@ -879,14 +879,14 @@ export function TextEditor({
 /** What counts as something with no letters in it. */
 const HAS_CONTENT = /<(?:img|li)\b/i;
 
-/** Caracteres del área como los ve el usuario: innerText separa bloques con saltos de línea. */
+/** Characters of the area as the user sees them: innerText separates blocks with line breaks. */
 function visibleLength(el: HTMLElement | null): number {
 	if (!el) return 0;
-	// biome-ignore lint/performance/useDomNodeTextContent: textContent no cuenta los saltos entre bloques, como hace la guía
+	// biome-ignore lint/performance/useDomNodeTextContent: textContent does not count the breaks between blocks, as the guide does
 	return (el.innerText ?? el.textContent ?? "").trim().length;
 }
 
-/** Longitud del texto visible de un HTML, sin etiquetas ni espacios a los lados. */
+/** Length of the visible text of an HTML, without tags or spaces at the sides. */
 function textLength(html: string): number {
 	return html
 		.replace(/(?:<[^>]*>\s*)+/g, (tags) => {

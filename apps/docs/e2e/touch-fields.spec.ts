@@ -1,5 +1,6 @@
-// ACC-009 y spec component-library, «Texto de los campos en pantallas táctiles»: con puntero táctil, todo campo en el
-// que se escribe mide al menos 16 px, o iOS hace zoom al enfocarlo. La altura es la misma que con ratón.
+// ACC-009 and the component-library spec, «Texto de los campos en pantallas táctiles»: with a touch pointer, every
+// field that is typed in measures at least 16 px, or iOS zooms in when it gets the focus. The height is the same as
+// with a mouse.
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Browser, Page } from "@playwright/test";
@@ -12,7 +13,7 @@ const names = (dir: string) =>
 	readdirSync(join(import.meta.dirname, dir)).map((f) => f.replace(/\.(mdx?|astro)$/, ""));
 const components = names("../src/content/components");
 
-/** Lo que se ve y se puede enfocar: el `<select>` oculto de `Select` no hace zoom. */
+/** What is seen and can get the focus: the hidden `<select>` of `Select` does not zoom. */
 const measure = (page: Page) =>
 	page.locator(FIELDS).evaluateAll((els) =>
 		els
@@ -34,7 +35,7 @@ const open = async (browser: Browser, touch: boolean) =>
 		await browser.newContext({ hasTouch: touch, isMobile: touch, viewport: { width: 360, height: 740 } })
 	).newPage();
 
-/** La altura de cada campo sin la clase táctil: la que tendría con ratón en esa misma pantalla. */
+/** The height of each field without the touch class: the one it would have with a mouse on that same screen. */
 const withoutTouchClass = (page: Page) =>
 	page.evaluate(() => {
 		for (const el of document.querySelectorAll('[class*="pointer-coarse:text-md"]'))

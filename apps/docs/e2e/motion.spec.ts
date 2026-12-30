@@ -1,10 +1,10 @@
-// `prefers-reduced-motion` con CSS real: jsdom no evalúa media queries.
+// `prefers-reduced-motion` with real CSS: jsdom does not evaluate media queries.
 import type { Page } from "@playwright/test";
 import { streamMotion } from "../../../packages/react/src/internal/stream";
 import { expect, test } from "./fixtures";
 
-// Entrada y salida de Stream (design §12). La web escanea packages/react/dist, así que su CSS ya trae estas
-// clases. Se monta un elemento con la entrada y luego se pasa a la salida, mirando qué transiciones arranca.
+// Entrance and exit of Stream (design §12). The site scans packages/react/dist, so its CSS already has these classes.
+// An element is mounted with the entrance and then switched to the exit, to see which transitions it starts.
 async function streamTransitions(page: Page) {
 	return page.evaluate(
 		([enter, exit]) => {
@@ -18,7 +18,7 @@ async function streamTransitions(page: Page) {
 					.map((a) => (a as CSSTransition).transitionProperty)
 					.sort();
 			const s = getComputedStyle(el);
-			void s.opacity; // fuerza el cálculo de estilos: aquí arranca la transición desde @starting-style
+			void s.opacity; // forces the style calculation: the transition from @starting-style starts here
 			const entering = {
 				props: props(),
 				duration: s.transitionDuration,

@@ -194,7 +194,7 @@ describe("Modal", () => {
 			?.parentElement as HTMLElement;
 		expect(header.className).toContain("text-center");
 		expect(header.className).toContain("inset_0_-1px_0");
-		// La imagen va antes que la cabecera
+		// The image goes before the header
 		const img = screen.getByRole("img", { name: "Portada" });
 		expect(img.compareDocumentPosition(header) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		const foot = screen.getByRole("button", { name: "Eliminar" }).parentElement
@@ -203,12 +203,12 @@ describe("Modal", () => {
 		expect(foot.firstElementChild?.className).toContain("mr-auto");
 		expect(foot.firstElementChild?.textContent).toBe("Ayuda");
 		expect(dialog).toBeTruthy();
-		// Sin contenido, una sola raya: la de la cabecera
+		// Without content, a single line: the one of the header
 		rerender(<Modal contained divider title="Hecho" actions={actions} />);
 		const foot2 = screen.getByRole("button", { name: "Eliminar" }).parentElement
 			?.parentElement as HTMLElement;
 		expect(foot2.className).not.toContain("inset_0_1px_0");
-		// En horizontal align no centra
+		// In horizontal, align does not centre
 		rerender(<Modal contained layout="horizontal" align="center" title="Hecho" actions={actions} />);
 		expect(
 			screen.getByRole("heading", { name: "Hecho" }).closest("div")?.parentElement?.className,

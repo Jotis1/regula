@@ -83,7 +83,7 @@ export type SliderProps = SingleSliderProps | RangeSliderProps;
 const THUMB =
 	"top-1/2 size-6 rounded-full border-2 border-slider-handle-border bg-slider-handle-bg shadow-md outline-none data-focus-visible:shadow-focus-ring";
 
-/** Control deslizante para un valor, o para un rango con dos mandos; flechas, Inicio y Fin con teclado en cada mando. */
+/** Slider for one value, or for a range with two handles; arrows, Home and End with the keyboard on each handle. */
 export function Slider(props: SliderProps) {
 	const m = useMessages();
 	const { min = 0, max = 100, step, valuePosition, valueText, disabled, name } = props;
@@ -136,8 +136,8 @@ export function Slider(props: SliderProps) {
 			}}
 			isDisabled={disabled}
 			aria-label={ariaLabel}
-			// inline-block como el range nativo: el borde inferior se apoya en la línea base.
-			// La burbuja de encima y el texto de debajo sobresalen de la pista: su hueco se reserva con relleno.
+			// inline-block like the native range: the bottom edge sits on the baseline.
+			// The bubble above and the text below stick out of the track: their gap is reserved with padding.
 			className={cx(
 				"inline-block w-full",
 				valuePosition === "top-floating" && "pt-[46px]",
@@ -179,7 +179,7 @@ export function Slider(props: SliderProps) {
 							/>
 							{percents.map((_, i) => (
 								<SliderThumb
-									// biome-ignore lint/suspicious/noArrayIndexKey: los mandos son dos, fijos
+									// biome-ignore lint/suspicious/noArrayIndexKey: there are two handles, fixed
 									key={i}
 									index={i}
 									name={name}
@@ -187,7 +187,7 @@ export function Slider(props: SliderProps) {
 									className={cx(THUMB, slide)}
 								>
 									{valuePosition ? (
-										// Decorativo: el valor ya lo anuncia el mando
+										// Decorative: the handle already announces the value
 										<span
 											aria-hidden="true"
 											className={cx(

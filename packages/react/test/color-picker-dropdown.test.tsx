@@ -12,7 +12,7 @@ describe("ColorPickerDropdown", () => {
 		await waitFor(() => expect(document.activeElement).toBe(trigger));
 		await userEvent.keyboard("{Enter}");
 		const dialog = await screen.findByRole("dialog", { name: "Color" });
-		// El panel es el ColorPicker con sus pestañas
+		// The panel is the ColorPicker with its tabs
 		expect(dialog.querySelector("[role=tablist]")).toBeTruthy();
 		await userEvent.keyboard("{Escape}");
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

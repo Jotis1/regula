@@ -1,6 +1,6 @@
-// La estructura de la web se monta con componentes del paquete (docs-site, «Estructura con componentes del paquete»; design D5
-// de docs-site-with-own-components): cada pieza importa el componente que le toca y no pinta a mano su etiqueta de
-// página (`<header>`, `<footer>`). La navegación lateral es la excepción decidida en 3.2 (NOTAS).
+// The structure of the site is built with components of the package (docs-site, «Estructura con componentes del
+// paquete»; design D5 of docs-site-with-own-components): each piece imports its component and does not paint its page
+// tag by hand (`<header>`, `<footer>`).
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -21,15 +21,15 @@ const PIECES: { file: string; uses: string }[] = [
 ];
 
 /**
- * Sin excepciones desde `redesign-docs-site-v2`: la navegación lateral es `SidebarNav` con `disclosure="native"`, HTML
- * del servidor que funciona sin JavaScript.
+ * No exceptions since `redesign-docs-site-v2`: the side navigation is `SidebarNav` with `disclosure="native"`, HTML
+ * from the server that works without JavaScript.
  */
 const EXEMPT: string[] = [];
 
 /**
- * Piezas interactivas pintadas a mano (etiquetas en minúscula: `<a>`, `<button>`, `<nav>`, `<header>`, `<footer>`)
- * que se aceptan, con su motivo. Cualquier otra hace fallar el test: se usa el componente del paquete o se amplía.
- * Si una desaparece, se quita de aquí para que la lista siga siendo la real.
+ * Interactive pieces painted by hand (lowercase tags: `<a>`, `<button>`, `<nav>`, `<header>`, `<footer>`) that are
+ * accepted, with their reason. Any other makes the test fail: use the component of the package or extend it.
+ * If one disappears, remove it from here so that the list stays true.
  */
 const HAND_MADE: Record<string, { tag: string; why: string }[]> = {
 	"components/SiteHeader.astro": [{ tag: "a", why: "la marca, que entra en el slot `brand` de HeaderNav" }],
@@ -39,19 +39,19 @@ const HAND_MADE: Record<string, { tag: string; why: string }[]> = {
 	"features/search/SiteSearch.tsx": [
 		{ tag: "button", why: "disparador de la búsqueda con aspecto de campo (NOTAS 3.4)" },
 	],
-	// Desde `redesign-docs-site-v2` la búsqueda de la portada es un `Input` de solo lectura y el mapa, `LinkCard`
+	// Since `redesign-docs-site-v2` the search of the home page is a read-only `Input` and the map, `LinkCard`
 	"pages/index.astro": [],
 };
 
 /**
- * Lo mismo para las piezas del contenido, en todo `src`: tablas (`Table`), código (`CodeSnippet`), botones, campos y
- * diálogos. Una página nueva entra sola en la comprobación.
+ * The same for the pieces of the content, in all of `src`: tables (`Table`), code (`CodeSnippet`), buttons, fields and
+ * dialogs. A new page enters the check by itself.
  */
 const CONTENT_TAGS = /<(table|pre|button|input|select|textarea|dialog)(?=[\s>/])/g;
 const files = readdirSync(join(import.meta.dirname, "../src"), { recursive: true, encoding: "utf8" })
 	.map((file) => file.replaceAll("\\", "/"))
 	.filter((file) => /\.(astro|tsx|mdx|md)$/.test(file));
-// Fuera los bloques y trozos de código y los comentarios: ahí una etiqueta es texto
+// Code blocks, inline code and comments are left out: a tag there is text
 const painted = (code: string) =>
 	code.replace(/```[\s\S]*?```|\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|^\s*\/\/.*$|`[^`\n]*`/gm, "");
 

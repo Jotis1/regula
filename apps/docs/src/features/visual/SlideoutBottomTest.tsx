@@ -1,5 +1,5 @@
-// Botón y hoja inferior para la página de prueba `visual/slideout-bottom` (e2e a 390 px). Abrir necesita estado, así que
-// es una isla cliente.
+// Button and bottom sheet for the test page `visual/slideout-bottom` (e2e at 390 px). Opening needs state, so it is a
+// client island.
 import { Button, Slideout } from "@jotis-me/react";
 import { useState } from "react";
 

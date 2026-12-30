@@ -1,4 +1,4 @@
-// Lo que comparten ScreenMockup, LaptopMockup y PhoneMockup: el contenido de la pantalla.
+// What ScreenMockup, LaptopMockup and PhoneMockup share: the content of the screen.
 import type { ReactNode } from "react";
 import { cx } from "./cx.js";
 
@@ -21,7 +21,7 @@ export interface ScreenContent {
 	className?: string;
 }
 
-/** La pantalla: la imagen a sangre o el contenido, recortados a su caja. */
+/** The screen: the full-bleed image or the content, clipped to its box. */
 export function Screen({ src, srcDark, loading, alt = "", children }: Omit<ScreenContent, "className">) {
 	if (!src) return children;
 	const image = "absolute inset-0 size-full object-cover object-top";

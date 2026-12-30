@@ -82,7 +82,7 @@ test("vuelve a la instalación y no se mete en el recorrido de lectura", async (
 		"href",
 		"/start/install/",
 	);
-	// El siguiente de la instalación son las normas
+	// What follows the installation is the standards
 	await page.goto("/start/install/");
 	await expect(page.locator("article").getByRole("link", { name: /Siguiente\s*Normas/ })).toBeVisible();
 });

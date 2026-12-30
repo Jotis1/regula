@@ -1,4 +1,4 @@
-// Los SVG de logos de terceros que guarda scripts/import-logos.ts en assets/logos/ (design D7 de add-minor-variants).
+// The SVGs of third-party logos that scripts/import-logos.ts saves in assets/logos/ (design D7 of add-minor-variants).
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -36,7 +36,7 @@ describe("logos de terceros (assets/logos)", () => {
 				figma[set]?.items.map(([name, category]) => `${slugOf(set, name, category)}.svg`) ?? [];
 			expect([...files[set]].sort(), set).toEqual([...expected].sort());
 		}
-		// Los dos «swift» del Figma: el lenguaje y la red de pagos
+		// The two «swift» of the Figma: the language and the payment network
 		expect(files.app).toContain("swift.svg");
 		expect(files.app).toContain("swift-payments.svg");
 	});
@@ -71,7 +71,7 @@ describe("logos de terceros (assets/logos)", () => {
 		for (const set of ["integration", "social"] as const) {
 			const grays = files[set].filter((f) => f.endsWith("-gray.svg"));
 			const mono = grays.filter((f) => read(set, f).includes("currentColor"));
-			// Todos los sociales; en integraciones, todos menos alguno con dos tonos de gris
+			// All the social ones; in integrations, all but the odd one with two shades of grey
 			if (set === "social") expect(mono).toHaveLength(grays.length);
 			else expect(mono.length).toBeGreaterThanOrEqual(grays.length - 2);
 		}

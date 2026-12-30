@@ -1,5 +1,5 @@
-// VerificationCodeInput fluido: un código de 6 dígitos cabe en 280 px sin desbordar, con casillas cuadradas y la cifra
-// entera dentro; con sitio de sobra, y también centrado en una columna, cada casilla mide lo de su tamaño.
+// Fluid VerificationCodeInput: a 6-digit code fits in 280 px without overflowing, with square boxes and the whole digit
+// inside; with room to spare, and also centered in a column, each box measures what its size says.
 import { expect, test } from "./fixtures";
 
 test.use({ viewport: { width: 1000, height: 900 } });

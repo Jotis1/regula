@@ -40,8 +40,8 @@ const LINK =
 const DIRECTION = "flex items-center gap-1.5 text-xs text-tertiary";
 
 /**
- * Anterior y siguiente al final de una página: una tarjeta por dirección, con la flecha hacia donde lleva y el nombre de
- * la página. Sin ninguna de las dos no pinta nada. Pásale `className` para separarlo del contenido.
+ * Previous and next at the end of a page: one card per direction, with the arrow towards where it leads and the name of
+ * the page. Without either of the two it paints nothing. Pass it a `className` to separate it from the content.
  */
 export function Pager({ previous, next, labels, className, ...rest }: PagerProps) {
 	if (!previous && !next) return null;

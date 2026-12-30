@@ -89,7 +89,7 @@ export interface StreamAlertProps {
 	className?: string;
 }
 
-/** Alerta de un evento del directo, más grande cuanto más pasa, siempre en oscuro. */
+/** Alert for an event of the stream, bigger the more that happens, always in dark. */
 export function StreamAlert({
 	type: given = "follow",
 	size,

@@ -8,7 +8,7 @@ const manifest = (route: string) =>
 		"utf8",
 	);
 
-/** Recoge errores y avisos de la consola (hidratación incluida) mientras dura la prueba. */
+/** Collects console errors and warnings (hydration included) while the test lasts. */
 function watchConsole(page: Page): string[] {
 	const problems: string[] = [];
 	page.on("console", (m) => {
@@ -30,7 +30,7 @@ test("página de servidor con componentes estáticos, sin JavaScript de ellos", 
 	);
 	await expect(page.getByRole("button", { name: "Cerrar" })).toBeVisible();
 	await expect(page.getByRole("img", { name: "Correcto" })).toBeVisible();
-	// Ningún componente del paquete entra como componente de cliente en esta página
+	// No component of the package enters this page as a client component
 	expect(manifest("")).not.toMatch(/packages\/react\/dist\/components\//);
 	expect(problems).toEqual([]);
 });
@@ -60,7 +60,7 @@ test("Modal en una página de servidor: foco atrapado, Escape, foco de vuelta y 
 	await opener.click();
 	const dialog = page.getByRole("dialog", { name: "¿Eliminar este gasto?" });
 	await expect(dialog).toBeVisible();
-	// Fondo bg-overlay al 70 % con desenfoque de 16px
+	// bg-overlay background at 70 % with a 16px blur
 	const backdrop = await dialog.evaluate((d) => {
 		let el: Element | null = d;
 		while (el && !getComputedStyle(el).backdropFilter.includes("blur")) el = el.parentElement;
@@ -78,7 +78,7 @@ test("Modal en una página de servidor: foco atrapado, Escape, foco de vuelta y 
 	await page.keyboard.press("Escape");
 	await expect(dialog).toHaveCount(0);
 	await expect(opener).toBeFocused();
-	// La X y "Cancelar" también cierran
+	// The X and "Cancelar" also close it
 	await opener.click();
 	await page.getByRole("button", { name: "Cerrar" }).click();
 	await expect(dialog).toHaveCount(0);
@@ -112,7 +112,7 @@ test("una cifra que cambia pasa por los intermedios y acaba en su formato", asyn
 	const problems = watchConsole(page);
 	await page.goto("/interactive");
 	await expect(page.getByText("184,60 €")).toBeVisible();
-	// Pintada por la página de servidor
+	// Painted by the server page
 	await expect(page.getByText("1.284,50 €")).toBeVisible();
 	const group = page.getByRole("group", { name: "Gasto de" });
 	await group.getByRole("button", { name: "Año" }).click();

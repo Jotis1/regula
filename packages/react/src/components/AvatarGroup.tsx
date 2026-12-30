@@ -22,7 +22,7 @@ export interface AvatarGroupProps {
 	className?: string;
 }
 
-// El Figma (Avatar add button, 1102:4864) tiene xs, sm y md; de lg en adelante el icono sigue creciendo
+// The Figma (Avatar add button, 1102:4864) has xs, sm and md; from lg on the icon keeps growing
 const ADD_SIZE: Record<AvatarSize, string> = {
 	xs: "size-6",
 	sm: "size-8",
@@ -44,8 +44,8 @@ const OVERLAP: Record<AvatarSize, string> = {
 };
 
 /**
- * Avatares solapados, cada uno con su anillo, para mostrar quién participa. El solape depende del tamaño, para no tapar
- * las iniciales; si todos llevan foto, es de 8px.
+ * Overlapping avatars, each with its ring, to show who takes part. The overlap depends on the size, so as not to cover
+ * the initials; if they all have a photo, it is 8px.
  */
 export function AvatarGroup({ items, max, size = "sm", onAdd, labels, className }: AvatarGroupProps) {
 	const rest = max === undefined ? 0 : Math.max(0, items.length - Math.max(0, max));
@@ -66,7 +66,7 @@ export function AvatarGroup({ items, max, size = "sm", onAdd, labels, className 
 			)}
 		>
 			{seen.map((item, i) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: la lista no tiene ids y no se reordena
+				// biome-ignore lint/suspicious/noArrayIndexKey: the list has no ids and is not reordered
 				<Avatar key={i} size={size} ring {...item} />
 			))}
 		</span>

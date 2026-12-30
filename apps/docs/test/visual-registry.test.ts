@@ -5,11 +5,11 @@ import { EXAMPLE_FILES } from "../src/features/visual/example-files";
 import { CARD_HEIGHTS, DARK_PREVIEWS, visualExamples } from "../src/features/visual/registry";
 import { catalogComponents } from "../src/lib/catalog";
 
-// El registro de ejemplos es la fuente de la tarjeta de cada componente (alto y tema): de él salen las capturas
-// aprobadas y las vistas previas del artefacto generado, sin leer la guía.
+// The examples registry is the source of the tile of each component (height and theme): the approved screenshots
+// and the previews of the generated artifact come from it, without reading the guide.
 describe("registro de ejemplos", () => {
 	const catalog = [...catalogComponents()].sort();
-	// Las composiciones (design D7) también son entradas del registro, sin ser componentes del catálogo
+	// The compositions (design D7) are also entries of the registry, without being components of the catalogue
 	const entries = [...catalog, ...COMPOSITIONS.map((c) => c.name)].sort();
 
 	it("tiene un ejemplo por componente del catálogo y por composición, ni más ni menos", () => {

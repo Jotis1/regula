@@ -4,7 +4,7 @@ import { apps } from "@jotis-me/react/app-icon";
 import { describe, expect, it } from "vitest";
 
 const dir = join(import.meta.dirname, "../dist/app-icons");
-/** Ancho y alto de un PNG, leídos de su cabecera IHDR. */
+/** Width and height of a PNG, read from its IHDR header. */
 const size = (file: string) => {
 	const b = readFileSync(join(dir, file));
 	expect(b.subarray(1, 4).toString()).toBe("PNG");

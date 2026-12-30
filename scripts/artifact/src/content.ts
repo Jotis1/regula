@@ -1,4 +1,4 @@
-// Fichas, vistas previas, tokens, fuentes y assets del artefacto (design D6), todo desde el repo.
+// Cards, previews, tokens, fonts and assets of the artifact (design D6), all from the repo.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { apps } from "@jotis-me/react/app-icon";
@@ -8,7 +8,7 @@ import { ASSETS, DOCS, REACT, REPO, TOKENS } from "./paths";
 
 export const catalog = (): string[] => catalogComponents();
 
-/** Ficha del artefacto: la descripción de la página como primera frase y su cuerpo tal cual. */
+/** Card of the artifact: the description of the page as the first sentence and its body as it is. */
 export function componentReadme(name: string): string {
 	const source = readFileSync(join(DOCS, "src/content/components", `${slugOf(name)}.md`), "utf8").replace(
 		/\r\n/g,
@@ -22,7 +22,7 @@ export function componentReadme(name: string): string {
 	return `${description}\n\n${source.slice(front[0].length).trim()}\n`;
 }
 
-/** Grupo de la tarjeta: el de la navegación de la web. */
+/** Group of the card: the one in the navigation of the site. */
 export function groupLabel(name: string): string {
 	const group = COMPONENT_GROUPS.find((g) => g.components.includes(name));
 	if (!group) throw new Error(`${name} no está en ningún grupo del catálogo`);
@@ -30,8 +30,8 @@ export function groupLabel(name: string): string {
 }
 
 /**
- * Vista previa: monta `Jotis.previews.<Nombre>`, el mismo ejemplo que la web compara con su captura aprobada, con el
- * mismo marco que la página /visual/ (16px de margen sobre bg-primary). Las de Stream van siempre en oscuro.
+ * Preview: mounts `Jotis.previews.<Nombre>`, the same example that the site compares with its approved screenshot, with
+ * the same frame as the /visual/ page (16px of margin over bg-primary). The Stream ones are always dark.
  */
 export function componentPreview(name: string): string {
 	const height = CARD_HEIGHTS[name];
@@ -58,7 +58,7 @@ ${dark ? 'document.documentElement.setAttribute("data-theme", "dark");\n' : ""}R
 `;
 }
 
-/** Fichero fuente de cada componente, para la procedencia de `tokens.json`. */
+/** Source file of each component, for the provenance of `tokens.json`. */
 function componentSources(): Record<string, string> {
 	const dir = join(REACT, "src/components");
 	const out: Record<string, string> = {};
@@ -72,15 +72,15 @@ function componentSources(): Record<string, string> {
 }
 
 export interface FontFile {
-	/** Ruta en el artefacto (`fonts/…`). */
+	/** Path in the artifact (`fonts/…`). */
 	path: string;
 	source: string;
 }
 
 /**
- * `tokens.json` del paquete con la procedencia del repo. De las fuentes que el paquete parte por alfabeto
- * (Bricolage: `-latin` y `-latin-ext`), tokens.json nombra el fichero `-latin`: `type.fonts` no admite
- * `unicode-range` y el latín básico y Latin-1 cubren el castellano.
+ * `tokens.json` of the package with the provenance of the repo. For the fonts that the package splits by alphabet
+ * (Bricolage: `-latin` and `-latin-ext`), tokens.json names the `-latin` file: `type.fonts` does not accept
+ * `unicode-range`, and basic Latin and Latin-1 cover Spanish.
  */
 export function tokensJson(ref: string, date: string): { json: string; fonts: FontFile[] } {
 	const tokens = JSON.parse(readFileSync(join(TOKENS, "src/tokens.json"), "utf8"));
@@ -124,9 +124,10 @@ const svg = (group: string, name: string, data: Buffer | string): Asset => ({
 });
 
 /**
- * Grupos de assets que salen del repo. En el artefacto los SVG se ven con <img>, que no hereda color: los trazos y
- * patrones llevan su tinta de la guía (#18181b) y los logos, pagos y cursores la de `fg-tertiary` (#52525c). Los iconos de línea, los de archivo y las banderas no van como assets: son de Untitled UI. Logos no sale del repo:
- * se conserva el publicado.
+ * Asset groups that come from the repo. In the artifact the SVGs are shown with <img>, which does not inherit colour:
+ * the strokes and patterns carry their ink from the guide (#18181b) and the logos, payments and cursors the one of
+ * `fg-tertiary` (#52525c). The line icons, the file ones and the flags do not go as assets: they are Untitled UI's.
+ * Logos does not come from the repo: the published one is kept.
  */
 export function assets(): Asset[] {
 	const out: Asset[] = [];
@@ -140,7 +141,7 @@ export function assets(): Asset[] {
 					readFileSync(join(appIcons, `${app}-${variant}.svg`)),
 				),
 			);
-	// Logos de terceros de @jotis-me/assets/logos, en un grupo aparte del «Logos» publicado (que no sale del repo)
+	// Third-party logos of @jotis-me/assets/logos, in a group apart from the published «Logos» (not from the repo)
 	for (const set of ["app", "integration", "social"]) {
 		const dir = join(ASSETS, "dist/logos", set);
 		for (const f of readdirSync(dir)
@@ -154,7 +155,7 @@ export function assets(): Asset[] {
 				),
 			);
 	}
-	// Iconos de pago y cursores, con la tinta de los iconos (los que llevan currentColor)
+	// Payment icons and cursors, with the ink of the icons (the ones that have currentColor)
 	for (const [group, folder] of [
 		["Pagos", "payments"],
 		["Cursores", "cursors"],
@@ -178,7 +179,7 @@ export function assets(): Asset[] {
 	return out;
 }
 
-/** Grupos de assets en el orden de la guía, y el tamaño de sus tarjetas. */
+/** Asset groups in the order of the guide, and the size of their cards. */
 export const ASSET_GROUPS = [
 	["Logos", "l"],
 	["App icons", "m"],

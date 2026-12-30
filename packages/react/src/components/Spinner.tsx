@@ -25,13 +25,13 @@ export interface SpinnerProps {
 }
 
 const PX: Record<SpinnerSize, number> = { sm: 32, md: 48, lg: 56, xl: 64 };
-/** Puntos del `dot-circle` y la opacidad del último: se desvanecen como el degradado cónico del Figma. */
+/** Dots of `dot-circle` and the opacity of the last one: they fade like the conic gradient of the Figma. */
 const DOTS = 16;
 const LAST_DOT_OPACITY = 0.08;
-/** Arco del `line-spinner`: del Figma (nodo 1196:283), unos 216° de la circunferencia. */
+/** Arc of `line-spinner`: from the Figma (node 1196:283), about 216° of the circumference. */
 const LONG_ARC = 0.6;
 
-/** Indicador de carga circular para esperas de más de un segundo sin forma conocida. */
+/** Circular loading indicator for waits of more than one second with no known shape. */
 export function Spinner({ size = "md", variant = "line-simple", label, labels, className }: SpinnerProps) {
 	const px = PX[size];
 	const stroke = px <= 32 ? 4 : 6;
@@ -44,7 +44,7 @@ export function Spinner({ size = "md", variant = "line-simple", label, labels, c
 			aria-live="polite"
 			className={cx("inline-flex flex-col items-center gap-4 font-body", className)}
 		>
-			{/* Con menos movimiento sigue girando, pero tres veces más despacio: indica que algo pasa */}
+			{/* With reduced motion it keeps spinning, but three times slower: it shows that something is happening */}
 			<svg
 				width={px}
 				height={px}
@@ -54,11 +54,11 @@ export function Spinner({ size = "md", variant = "line-simple", label, labels, c
 			>
 				{variant === "dot-circle" ? (
 					Array.from({ length: DOTS }, (_, i) => {
-						// Empieza arriba a la izquierda, como el Figma, y sigue en el sentido del reloj
+						// It starts at the top left, like the Figma, and goes on clockwise
 						const angle = ((225 + (i * 360) / DOTS) * Math.PI) / 180;
 						return (
 							<circle
-								// biome-ignore lint/suspicious/noArrayIndexKey: posiciones fijas
+								// biome-ignore lint/suspicious/noArrayIndexKey: fixed positions
 								key={i}
 								cx={c + r * Math.cos(angle)}
 								cy={c + r * Math.sin(angle)}

@@ -8,7 +8,7 @@ import { Link } from "../internal/link.js";
 import { OptionSelect } from "../internal/option-select.js";
 import { useControllable } from "../internal/use-controllable.js";
 
-// El paquete no depende de los tipos de Node: el empaquetador de la app sustituye `process.env.NODE_ENV`
+// The package does not depend on the Node types: the app's bundler replaces `process.env.NODE_ENV`
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 
 export type TabsVariant =
@@ -100,8 +100,8 @@ const TAB: Record<TabsVariant, string> = {
 	line: "h-auto rounded-none py-2 data-selected:text-brand-secondary",
 };
 
-// El mismo aspecto para los enlaces: `aria-current` hace de «seleccionada», y `hover:` y `focus-visible:`, de los estados de
-// React Aria. Van escritos enteros para que Tailwind los encuentre.
+// The same look for links: `aria-current` acts as "selected", and `hover:` and `focus-visible:` as the states of React
+// Aria. They are written whole so that Tailwind finds them.
 const LINK_TAB: Record<TabsVariant, string> = {
 	underline: "h-auto rounded-none px-1 pt-0 pb-3 aria-[current]:text-brand-secondary",
 	"button-brand":
@@ -112,8 +112,8 @@ const LINK_TAB: Record<TabsVariant, string> = {
 	line: "h-auto rounded-none py-2 aria-[current]:text-brand-secondary",
 };
 
-// Lo que marca la elegida. Va por debajo del texto de todas (`-z-10` en la lista, que lleva `isolate`), porque al deslizarse
-// pasa por encima de las vecinas.
+// What marks the chosen one. It goes under the text of all of them (`-z-10` in the list, which has `isolate`), because
+// as it slides it passes over its neighbors.
 const INDICATOR: Record<TabsVariant, string> = {
 	underline: "inset-x-0 bottom-0 h-0.5 bg-fg-brand-primary_alt",
 	"button-brand": "inset-0 rounded-md bg-brand-primary_alt",
@@ -126,7 +126,7 @@ const INDICATOR: Record<TabsVariant, string> = {
 /** The tabs that do not fit scroll in here. The margin leaves room for the focus ring. */
 const SCROLLER = "-m-1 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
-/** Pestañas para cambiar entre vistas hermanas dentro de una página. Flechas, Inicio y Fin mueven la selección. */
+/** Tabs to switch between sibling views inside a page. Arrows, Home and End move the selection. */
 export function Tabs({
 	items,
 	value,
@@ -143,7 +143,7 @@ export function Tabs({
 	const [current, setCurrent] = useControllable<string | undefined>(value, defaultValue ?? items[0]?.id);
 	const vertical = orientation === "vertical";
 	const stretch = fullWidth && !vertical;
-	// La raya lateral solo tiene sentido en vertical, y la raya inferior solo en horizontal
+	// The side line only makes sense in vertical, and the bottom line only in horizontal
 	const type: TabsVariant =
 		givenType === "line" && !vertical
 			? "underline"
@@ -203,7 +203,7 @@ export function Tabs({
 								LINK_TAB[type],
 							)}
 						>
-							{/* En todos: un índice estático mueve `aria-current` con un script, y la marca lo sigue */}
+							{/* On all of them: a static index moves `aria-current` with a script, and the mark follows it */}
 							<Indicator
 								last={last}
 								on={item.id === current}
@@ -245,9 +245,9 @@ export function Tabs({
 			aria-label={rest["aria-label"]}
 			className={cx(
 				"isolate flex gap-1 font-body",
-				// Vertical: columna en escritorio y, por debajo de `lg`, el desplegable ocupa su lugar
+				// Vertical: a column on desktop and, below `lg`, the dropdown takes its place
 				vertical ? "max-lg:hidden flex-col items-stretch lg:flex-none" : "min-w-max",
-				// Los segmentados son `inline-flex w-fit`: a todo el ancho pasan a `flex w-full`
+				// The segmented ones are `inline-flex w-fit`: at full width they become `flex w-full`
 				stretch ? LIST[type].replace("inline-flex w-fit", "flex w-full") : LIST[type],
 			)}
 		>
@@ -255,7 +255,7 @@ export function Tabs({
 				<Tab
 					key={item.id}
 					id={item.id}
-					// Sin paneles, React Aria apuntaría aria-controls a un id que no existe
+					// Without panels, React Aria would point aria-controls to an id that does not exist
 					render={
 						children
 							? undefined
@@ -297,10 +297,10 @@ export function Tabs({
 				</div>
 			)}
 			{vertical ? (
-				// El desplegable de por debajo de `lg`: las mismas opciones, enlazado al mismo estado. Con `display: none` en
-				// escritorio, no cuenta para los lectores.
-				// La misma caja que el campo de `Select` sin etiqueta ni pista. Se usa `OptionSelect` y no `Select` para no traer el
-				// buscador y las etiquetas de `Select` a quien solo pinta pestañas.
+				// The dropdown for below `lg`: the same options, linked to the same state. With `display: none` on desktop, it
+				// does not count for screen readers.
+				// The same box as the `Select` field without label or hint. `OptionSelect` is used, and not `Select`, so as not
+				// to bring the search box and the tags of `Select` to those who only render tabs.
 				<div className="lg:hidden">
 					<div className="flex min-w-0 flex-col gap-1.5 font-body">
 						<OptionSelect

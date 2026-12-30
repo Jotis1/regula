@@ -101,7 +101,7 @@ function accepts(file: File, accept?: string): boolean {
 	);
 }
 
-/** Zona para subir archivos con clic o arrastrando, y lista de archivos con su progreso. */
+/** Area to upload files with a click or by dragging, and a list of files with their progress. */
 export function FileUpload({
 	accept,
 	multiple,
@@ -213,7 +213,7 @@ export function FileUpload({
 						const percent = done ? 100 : Math.round(f.progress ?? 0);
 						return (
 							<li
-								// biome-ignore lint/suspicious/noArrayIndexKey: la lista la gestiona el padre por índice (onRemove(index))
+								// biome-ignore lint/suspicious/noArrayIndexKey: the parent manages the list by index (onRemove(index))
 								key={i}
 								className={cx(
 									"relative flex gap-3 rounded-xl bg-primary p-4",
@@ -231,7 +231,7 @@ export function FileUpload({
 										aria-valuemax={100}
 										aria-valuenow={percent}
 										className="absolute top-px bottom-px left-px rounded-l-[13px] bg-secondary transition-[width] duration-200"
-										// 1px de margen para no tapar el borde de la tarjeta, que es una sombra interior
+										// 1px of margin so as not to cover the border of the card, which is an inner shadow
 										style={{ width: `calc(${percent}% - 2px)` }}
 									/>
 								) : null}

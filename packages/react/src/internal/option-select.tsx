@@ -61,7 +61,7 @@ export const toOption = (o: SelectOption): Option => {
 	};
 };
 
-/** Lo que va en una opción y en el campo: lo de delante, la etiqueta y el apoyo. */
+/** What goes in an option and in the field: what is in front, the label and the supporting text. */
 export function OptionBody({ option }: { option: Option }) {
 	return (
 		<>
@@ -107,22 +107,24 @@ export interface OptionSelectProps {
 	"aria-label"?: string;
 	"aria-labelledby"?: string;
 	"aria-describedby"?: string;
-	/** Abierto de inicio: para vistas previas. */
+	/** Open from the start: for previews. */
 	defaultOpen?: boolean;
 	size: FieldSize;
-	/** `field`: el campo entero (marco, icono y chevron de 20px). `addon`: tramo dentro de otro campo, sin marco. */
+	/**
+	 * `field`: the whole field (frame, icon and 20px chevron). `addon`: a segment inside another field, without a frame.
+	 */
 	variant: "field" | "addon";
-	/** Con `addon`, a qué lado del valor va. */
+	/** With `addon`, which side of the value it goes on. */
 	position?: "leading" | "trailing";
-	/** Icono inicial del campo, 20px en `fg-quaternary`. */
+	/** Leading icon of the field, 20px in `fg-quaternary`. */
 	icon?: IconProp;
 	className?: string;
 }
 
 /**
- * La lista desplegable de `Select` y de los desplegables de `Input`: el `Select` de React Aria con el menú del Figma
- * (opciones con apoyo, icono, avatar o punto, y un check de marca en la elegida). Va en un `<select>` oculto con `name`,
- * así que el formulario envía el valor.
+ * The dropdown list of `Select` and of the dropdowns of `Input`: the `Select` of React Aria with the menu of the Figma
+ * (options with supporting text, icon, avatar or dot, and a brand check on the chosen one). It goes in a hidden
+ * `<select>` with `name`, so the form sends the value.
  */
 export function OptionSelect({
 	options,
@@ -154,7 +156,7 @@ export function OptionSelect({
 	const items = options.map(toOption);
 	const field = variant === "field";
 	const text = size === "sm" ? "text-sm" : "text-md";
-	// Sin marcador, un <select> nativo parte con la primera opción; aquí se conserva.
+	// Without a placeholder, a native <select> starts with the first option; here that is kept.
 	const initial = defaultValue ?? (value === undefined && !placeholder ? items[0]?.value : undefined);
 
 	// The native select inside: drawn by the browser it has no option marked as its first one, and emptying the form would
@@ -201,14 +203,14 @@ export function OptionSelect({
 						? cx(
 								controlClasses(size, invalid, disabled),
 								"w-full cursor-pointer text-left outline-none data-disabled:cursor-not-allowed",
-								// Con la lista abierta el foco está en ella: el campo conserva el borde de 2px.
+								// With the list open the focus is in it: the field keeps the 2px border.
 								invalid
 									? "group-data-open:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-error)]"
 									: "group-data-open:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)]",
 							)
 						: cx(
 								addonClasses(size),
-								// Sin hueco de 8px: el chevron va a 2px del texto, como en el Figma.
+								// Without the 8px gap: the chevron is 2px from the text, as in the Figma.
 								"min-w-0 flex-initial cursor-pointer gap-0.5 border-0 bg-transparent outline-none data-disabled:cursor-not-allowed",
 								position === "leading" ? "pr-0" : size === "lg" ? "pr-3.5" : "pr-3",
 								className,
@@ -267,9 +269,9 @@ export function OptionSelect({
 						>
 							{({ isSelected }) => (
 								<>
-									{/* Etiqueta y descripción en sus huecos de React Aria: así aria-labelledby y aria-describedby de la
-									    opción apuntan a algo también en el HTML de servidor. El apoyo va dentro de la etiqueta, para que
-									    el nombre accesible sea todo lo que se ve; la descripción queda vacía. */}
+									{/* Label and description in their React Aria slots: that way aria-labelledby and aria-describedby
+									   of the option point to something in the server HTML too. The supporting text goes inside the
+									   label, so that the accessible name is everything that is seen; the description stays empty. */}
 									<Text slot="label" className="flex min-w-0 flex-1 items-center gap-2">
 										<OptionBody option={o} />
 									</Text>
@@ -285,8 +287,8 @@ export function OptionSelect({
 					)}
 				</ListBox>
 			</Floating>
-			{/* Los huecos de descripción y de error de React Aria, vacíos: en el HTML de servidor el botón apuntaría con
-			    aria-describedby a ids que no existirían. La pista y el error los pinta el marco del campo. */}
+			{/* The description and error slots of React Aria, empty: in the server HTML the button would point with
+			   aria-describedby to ids that would not exist. The frame of the field renders the hint and the error. */}
 			<Text slot="description" className="hidden" />
 			<Text slot="errorMessage" className="hidden" />
 		</AriaSelect>

@@ -1,8 +1,8 @@
-// Galería de logos de terceros (`@jotis-me/assets/logos`): una fila de filtros (buscador por nombre, set y recuento), la
-// rejilla de `IconTile` y el panel del logo elegido con su versión en color y en gris y su código. Recibe solo nombres y
-// URL de los SVG, no los 332 componentes: la isla pesa lo mismo que la de iconos. Los grises de un color (currentColor)
-// se pintan con `mask-image`, porque un <img> no hereda el color del texto. El panel y la hoja inferior de móvil son de
-// `GalleryShell`.
+// Gallery of third-party logos (`@jotis-me/assets/logos`): a row of filters (search by name, set and count), the grid
+// of `IconTile` and the panel of the chosen logo with its color and gray versions and its code. It receives only names
+// and URLs of the SVGs, not the 332 components: the island weighs the same as the icons one. The grays of a single
+// color (currentColor) are painted with `mask-image`, because an <img> does not inherit the text color. The panel and
+// the mobile bottom sheet are from `GalleryShell`.
 import { ButtonGroup, IconTile, Input } from "@jotis-me/react";
 import { SearchMd } from "@untitledui/icons";
 import { useState } from "react";
@@ -20,7 +20,7 @@ import {
 export type LogoSetName = "app" | "integration" | "social";
 export interface LogoEntry {
 	set: LogoSetName;
-	/** Nombre del fichero sin `.svg` ni `-gray`. */
+	/** Name of the file without `.svg` or `-gray`. */
 	name: string;
 	url: string;
 	gray?: { url: string; mono: boolean };
@@ -39,11 +39,11 @@ const pascal = (s: string) =>
 		.split("-")
 		.map((p) => p.charAt(0).toUpperCase() + p.slice(1))
 		.join("");
-/** Igual que `logoComponentName` de packages/icons/scripts/generate.ts. */
+/** The same as `logoComponentName` of packages/icons/scripts/generate.ts. */
 export const logoComponent = (set: LogoSetName, name: string, gray = false) =>
 	`${pascal(set)}${pascal(name)}Logo${gray ? "Gray" : ""}`;
 
-/** Decorativo: el nombre del logo va en el texto de su baldosa o en el título del panel. */
+/** Decorative: the name of the logo is in the text of its tile or in the title of the panel. */
 function LogoImage({ url, mono, size }: { url: string; mono?: boolean; size: number }) {
 	if (mono)
 		return (
@@ -64,8 +64,8 @@ function LogoImage({ url, mono, size }: { url: string; mono?: boolean; size: num
 }
 
 /**
- * El logo en color sobre una pastilla clara en los dos temas: hay marcas negras (GitHub, X, Apple) que sobre el
- * fondo oscuro no se verían, y el Figma no trae versión oscura.
+ * The color logo on a light pill in both themes: there are black brands (GitHub, X, Apple) that could not be seen on
+ * the dark background, and the Figma brings no dark version.
  */
 function ColorChip({ url, size }: { url: string; size: number }) {
 	return (
@@ -75,12 +75,12 @@ function ColorChip({ url, size }: { url: string; size: number }) {
 	);
 }
 
-/** Alto de la vista previa de la rejilla: el logo de 28 px más el relleno de su pastilla. */
+/** Height of the preview of the grid: the 28 px logo plus the padding of its pill. */
 const TILE_HEIGHT = 40;
 
 /**
- * El código del logo: sus componentes de `@jotis-me/assets/logos` (el de color y, si lo hay, el gris), el SVG importado
- * (Astro sin React) y el SVG en bruto.
+ * The code of the logo: its components of `@jotis-me/assets/logos` (the color one and, if there is one, the gray one),
+ * the imported SVG (Astro without React) and the raw SVG.
  */
 export function logoCode(logo: LogoEntry, svg: string | null) {
 	const components = [logoComponent(logo.set, logo.name)];
@@ -99,7 +99,7 @@ export function logoCode(logo: LogoEntry, svg: string | null) {
 	];
 }
 
-/** Lo que enseña el panel del logo elegido. */
+/** What the panel of the chosen logo shows. */
 function chosenOf(logo: LogoEntry, svg: string | null): Chosen {
 	const samples = [{ label: "Color", node: <ColorChip url={logo.url} size={24} /> }];
 	if (logo.gray)
@@ -145,7 +145,7 @@ export function LogoGallery({ logos }: { logos: LogoEntry[] }) {
 
 	const pick = (logo: LogoEntry) => {
 		setSelected(logo);
-		// En móvil el panel no está a la vista: se abre como hoja inferior, y al cerrarse el foco vuelve a la baldosa
+		// On mobile the panel is not in view: it opens as a bottom sheet, and on closing the focus returns to the tile
 		if (isCompact()) {
 			focusTile("data-logo", key(logo));
 			setSheetOpen(true);

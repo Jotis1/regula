@@ -1,5 +1,5 @@
-// Puertos de las vistas previas de maquetación de la guía (reference/components/*/preview.html).
-// `jm-stack` = columna con gap 16 (aquí con el gap que fija cada vista previa).
+// Ports of the guide's layout previews (reference/components/*/preview.html).
+// `jm-stack` = column with gap 16 (here with the gap that each preview sets).
 
 import { PaymentVisaMd } from "@jotis-me/assets/payments";
 import {
@@ -176,7 +176,7 @@ export function CardExample() {
 	);
 }
 
-/** Dos filas de una página de ajustes: la etiqueta a la izquierda y los campos a la derecha, en `sm` y en `md`. */
+/** Two rows of a settings page: the label on the left and the fields on the right, in `sm` and in `md`. */
 export function SectionLabelExample() {
 	const field = (label: string, value: string) => <Input label={label} defaultValue={value} />;
 	return (

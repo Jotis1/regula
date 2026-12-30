@@ -20,7 +20,7 @@ describe("Tabs", () => {
 		const tabs = screen.getAllByRole("tab");
 		expect(screen.getByRole("tablist", { name: "Secciones" })).toBeTruthy();
 		expect(tabs.map((t) => t.getAttribute("aria-selected"))).toEqual(["true", "false", "false"]);
-		// Roving tabindex: solo la activa entra en el orden de Tab
+		// Roving tabindex: only the active one is in the Tab order
 		await userEvent.tab();
 		expect(document.activeElement).toBe(tabs[0]);
 		await userEvent.keyboard("{ArrowRight}");
@@ -141,7 +141,7 @@ describe("Breadcrumbs", () => {
 			["Inicio", "/"],
 			["Pecunia", "/pecunia/"],
 		]);
-		// El primero es solo icono, con el texto para lectores de pantalla
+		// The first one is icon only, with the text for screen readers
 		expect(links[0]?.querySelector("svg")).toBeTruthy();
 		expect(links[0]?.querySelector(".sr-only")?.textContent).toBe("Inicio");
 		const current = nav.querySelector('[aria-current="page"]') as HTMLElement;
@@ -188,7 +188,7 @@ describe("Pagination", () => {
 		await userEvent.click(screen.getByRole("button", { name: "Página 10" }));
 		expect(next.getAttribute("aria-disabled")).toBe("true");
 		expect(prev.getAttribute("aria-disabled")).toBeNull();
-		// Pulsar la actual no avisa
+		// Pressing the current one does not notify
 		await userEvent.click(screen.getByRole("button", { name: "Página 10" }));
 		expect(onChange.mock.calls.map((c) => c[0])).toEqual([2, 10]);
 	});
@@ -196,7 +196,7 @@ describe("Pagination", () => {
 	it("con teclado: Tab llega a los números y Enter o espacio cambian de página", async () => {
 		const onChange = vi.fn();
 		render(<Pagination total={5} defaultPage={3} onChange={onChange} />);
-		await userEvent.tab(); // Anterior
+		await userEvent.tab(); // Previous
 		await userEvent.tab(); // 1
 		expect(document.activeElement?.getAttribute("aria-label")).toBe("Página 1");
 		await userEvent.keyboard("{Enter}");

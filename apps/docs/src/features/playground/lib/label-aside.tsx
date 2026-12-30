@@ -1,4 +1,5 @@
-// Valor preparado de `labelAside` para el ejemplo interactivo de los campos y de Toggle: un nodo, que no cruza de Astro.
+// Prepared value of `labelAside` for the interactive example of the fields and of Toggle: a node, which does not cross
+// from Astro.
 import { Badge, Button } from "@jotis-me/react";
 import type { Tweak } from "../../../lib/playground";
 

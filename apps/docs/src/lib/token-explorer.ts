@@ -1,11 +1,11 @@
-// El script del explorador de tokens (design D6 de redesign-docs-site-v2). El servidor pinta todos los tokens, cada
-// familia en su `section` y cada token dos veces (fila de `Table` en escritorio, tarjeta por debajo de `lg`); esto solo
-// esconde lo que no toca: elige la familia, filtra por nombre, valor o uso, anuncia el recuento y hace que la utilidad
-// de `TokenSwatch` se copie con el `CopyTooltip` de la página. Sin islas: 241 tokens no se hidratan.
+// The script of the token explorer (design D6 of redesign-docs-site-v2). The server paints all the tokens, each family
+// in its `section` and each token twice (row of `Table` on desktop, card below `lg`); this only hides what is not
+// needed: it chooses the family, filters by name, value or usage, announces the count and makes the utility of
+// `TokenSwatch` copyable with the `CopyTooltip` of the page. No islands: 241 tokens are not hydrated.
 import { fold } from "./fold";
 import { slide } from "./toc";
 
-/** El recuento que se anuncia: «23 tokens de Texto», «1 de 23 tokens de Texto con «placeholder»». */
+/** The count that is announced: «23 tokens de Texto», «1 de 23 tokens de Texto con «placeholder»». */
 export function tokenStatus(shown: number, total: number, family: string, term: string): string {
 	const tokens = (n: number) => (n === 1 ? "1 token" : `${n} tokens`);
 	if (!term) return `${tokens(total)} de ${family}`;
@@ -13,7 +13,7 @@ export function tokenStatus(shown: number, total: number, family: string, term: 
 	return `${shown} de ${tokens(total)} de ${family} con «${term}»`;
 }
 
-/** Si un token (su texto de búsqueda, ya sin tildes) coincide con lo escrito. */
+/** Whether a token (its search text, already without accents) matches what was typed. */
 export function tokenMatches(search: string, term: string): boolean {
 	const q = fold(term.trim());
 	return !q || search.includes(q);
@@ -26,7 +26,7 @@ export function initTokenExplorer(): void {
 		const empty = root.querySelector<HTMLElement>("[data-tokens-empty]");
 		const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-tokens-families] a[href^="#"]')];
 		const families = [...root.querySelectorAll<HTMLElement>("[data-token-family]")].map((section) => {
-			// La fila y la tarjeta de un token van en el mismo orden: el texto de búsqueda lo lleva la tarjeta
+			// The row and the card of a token go in the same order: the card carries the search text
 			const cards = [...section.querySelectorAll<HTMLElement>("[data-token-search]")];
 			const rows = [...section.querySelectorAll<HTMLElement>("tbody tr")];
 			const tab = tabs.find((a) => a.hash === `#${section.id}`);
@@ -46,7 +46,7 @@ export function initTokenExplorer(): void {
 					if (row) row.hidden = !hit;
 					if (hit) shown++;
 				});
-				// La pestaña de cada familia dice cuántos coinciden, para saber dónde mirar
+				// The tab of each family says how many match, to know where to look
 				if (f.count) f.count.textContent = String(shown);
 				if (f.tab) {
 					if (f === current) f.tab.setAttribute("aria-current", "location");
@@ -69,7 +69,8 @@ export function initTokenExplorer(): void {
 
 		for (const f of families)
 			f.tab?.addEventListener("click", (event) => {
-				// Sin JavaScript el enlace lleva a su familia; con él, la cambia sin mover la página
+				// Without JavaScript the link goes to its family; with it, it switches the family without moving the
+				// page
 				event.preventDefault();
 				const before = current?.tab;
 				current = f;
@@ -84,20 +85,21 @@ export function initTokenExplorer(): void {
 			apply();
 			input.focus();
 		});
-		// `TokenSwatch` se pinta en el servidor, así que su botón no trae quien copie: al pulsarlo se le pone `data-copy`
-		// con su utilidad y el `CopyTooltip` de la página, que escucha en el documento, la copia y avisa
+		// `TokenSwatch` is painted on the server, so its button brings nothing that copies: when it is pressed, it gets
+		// `data-copy` with its utility, and the `CopyTooltip` of the page, which listens on the document, copies it and
+		// says so
 		root.addEventListener("click", (event) => {
 			const button = (event.target as Element | null)?.closest<HTMLElement>("[data-layout] button");
 			if (button && !button.dataset.copy) button.dataset.copy = button.textContent ?? "";
 		});
 
-		// Un enlace a una familia (`/standards/color/#tokens-bg`) la abre, con el filtro y las pestañas a la vista
+		// A link to a family (`/standards/color/#tokens-bg`) opens it, with the filter and the tabs in view
 		const open = () => {
 			const linked = families.find((f) => `#${f.section.id}` === location.hash);
 			if (!linked) return;
 			current = linked;
 			apply();
-			// Su `scroll-margin-top` deja sitio al filtro y a las pestañas
+			// Its `scroll-margin-top` leaves room for the filter and the tabs
 			linked.section.scrollIntoView();
 		};
 		addEventListener("hashchange", open);

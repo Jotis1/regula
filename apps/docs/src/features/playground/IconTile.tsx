@@ -1,2 +1,2 @@
-// IconTile en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// IconTile in the interactive example: one file per component, so that each page only loads its own (design D4).
 export { IconTile as Component } from "@jotis-me/react";

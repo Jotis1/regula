@@ -1,7 +1,7 @@
 ---
-// Galería de iconos de línea de Untitled UI. La isla (`AssetGallery`) recibe los nombres y las URL de los SVG que escribe el
-// endpoint `/icons/svg/`, no los dibujos: enseña los primeros y carga el resto al pedirlo. Sin JavaScript se ven los
-// primeros iconos y el panel del primero.
+// Gallery of line icons of Untitled UI. The island (`AssetGallery`) receives the names and the URLs of the SVGs that
+// the endpoint `/icons/svg/` writes, not the drawings: it shows the first ones and loads the rest on request. Without
+// JavaScript the first icons and the panel of the first one are visible.
 import { PageHeader } from "@jotis-me/react";
 import { AssetGallery } from "../../components/AssetGallery";
 import IconsNav from "../../components/IconsNav.astro";
@@ -11,7 +11,7 @@ import { galleryEntries, galleryUrls, iconCategories } from "../../lib/gallery-e
 import { ICON_NAMES } from "../../lib/untitled";
 
 const urls = galleryUrls("icons");
-// Las categorías del Figma van por nombre con guiones; los iconos de Untitled UI, por nombre de componente
+// The categories of the Figma go by hyphenated name; the Untitled UI icons, by component name
 const categories = iconCategories();
 const entries = galleryEntries("icons");
 const groups = groupOptions(entries, ICON_CATEGORIES);

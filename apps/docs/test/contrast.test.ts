@@ -11,8 +11,8 @@ describe("contraste WCAG", () => {
 	});
 
 	it("reproduce las excepciones que cita la guía", () => {
-		// GUIA.md, «Contraste»: warning 2,9:1 y success 3,2:1 sobre blanco; fg-quaternary 2,6:1 en los dos temas;
-		// border-primary 1,5:1
+		// GUIA.md, «Contraste»: warning 2.9:1 and success 3.2:1 on white; fg-quaternary 2.6:1 in both themes;
+		// border-primary 1.5:1
 		expect(contrast(colors["text-warning-primary"].light, bg.light)).toBe(2.9);
 		expect(contrast(colors["text-success-primary"].light, bg.light)).toBe(3.2);
 		expect(contrast(colors["fg-quaternary"].light, bg.light)).toBe(2.6);

@@ -32,21 +32,21 @@ export interface TokenSwatchProps {
 	className?: string;
 }
 
-// Filo de cada muestra: el `border-primary` de SU tema (packages/tokens/src/tokens.json), no el de la página, para que se
-// distinga de su propio color y de cualquier fondo. Un test los compara con los tokens.
+// Edge of each swatch: the `border-primary` of ITS theme (packages/tokens/src/tokens.json), not the one of the page, so
+// that it stands out from its own color and from any background. A test compares them with the tokens.
 const EDGE = {
-	// color-fijo: el filo es el border-primary claro, valor del token, sea cual sea el tema de la página
+	// color-fijo: the edge is the light border-primary, value of the token, whatever the theme of the page
 	light: "#d4d4d8",
-	// color-fijo: el filo es el border-primary oscuro, valor del token, sea cual sea el tema de la página
+	// color-fijo: the edge is the dark border-primary, value of the token, whatever the theme of the page
 	dark: "#3f3f46",
 } as const;
 
 const SIZE: Record<TokenSwatchVariant, string> = { row: "size-5", card: "size-6" };
 
 /**
- * Un token de color con sus dos valores a la vez, cada uno con su muestra y su hexadecimal, y su utilidad lista para
- * copiar. Las muestras llevan sus colores y su filo en línea: se ven igual en una página clara que en una oscura.
- * Monta un `CopyTooltip` en la página para que la copia avise.
+ * A color token with its two values at once, each with its swatch and its hexadecimal, and its utility ready to copy.
+ * The swatches have their colors and their edge inline: they look the same on a light page and on a dark one. Mount a
+ * `CopyTooltip` on the page so that the copy gives notice.
  */
 export function TokenSwatch({
 	name,

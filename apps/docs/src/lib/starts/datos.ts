@@ -1,4 +1,4 @@
-// Puntos de partida del ejemplo interactivo del grupo «datos» del catálogo (design D3).
+// Starts of the interactive example of the group «datos» of the catalog (design D3).
 import type { Start } from "../playground";
 
 const CAMPOS = [

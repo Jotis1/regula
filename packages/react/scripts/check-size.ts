@@ -1,13 +1,14 @@
-// Control de tamaño por componente (design, riesgos: React Aria añade peso). Mide lo que paga una app que importa
-// solo ese componente desde el paquete: `import { X } from "@jotis-me/react"` empaquetado con tree shaking,
-// minificado y en gzip, sin React (es peer). Compara con `size-budget.json` y falla si alguno lo supera o falta.
-// Uso: bun run check:size [--update]  (con --update reescribe los límites: tamaño actual + 10 %, redondeado).
+// Size control per component (design, risks: React Aria adds weight). It measures what an app pays if it imports
+// only that component from the package: `import { X } from "@jotis-me/react"` bundled with tree shaking,
+// minified and in gzip, without React (it is a peer). It compares with `size-budget.json` and fails if any goes over it
+// or is missing. Usage: bun run check:size [--update]  (with --update it rewrites the limits: current size + 10 %,
+// rounded).
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { gzipSync } from "node:zlib";
 
-// El paquete no carga los tipos de Bun (solo `node`): basta con la parte de `Bun.build` que se usa aquí.
+// The package does not load the Bun types (only `node`): the part of `Bun.build` used here is enough.
 declare const Bun: {
 	build(options: {
 		entrypoints: string[];

@@ -59,17 +59,17 @@ type AsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "classN
 export type BadgeGroupProps = Base & (AsStatic | AsButton | AsLink);
 
 interface Palette {
-	/** Contenedor del `pill`: fondo, texto, filo y el fondo al pasar por encima. */
+	/** Container of the `pill`: background, text, edge and the background while the pointer is over it. */
 	pill: string;
 	/** Background of the `pill` while the pointer is over it. */
 	hover: string;
-	/** Badge de dentro del `pill`. */
+	/** Badge inside the `pill`. */
 	badge: string;
-	/** Punto del `modern`. */
+	/** Dot of the `modern`. */
 	dot: string;
 }
 
-// Clases enteras, no compuestas: Tailwind solo genera las que encuentra escritas.
+// Whole classes, not composed ones: Tailwind only generates the ones it finds written.
 const COLOR: Record<BadgeGroupColor, Palette> = {
 	gray: {
 		pill: "bg-utility-neutral-50 text-utility-neutral-700 inset-ring-utility-neutral-200",
@@ -103,7 +103,7 @@ const COLOR: Record<BadgeGroupColor, Palette> = {
 	},
 };
 
-// Rellenos del Figma (nodo 1046:8088): el lado del badge va más ceñido que el del mensaje
+// Paddings of the Figma (node 1046:8088): the side of the badge is tighter than that of the message
 const PAD: Record<"leading" | "trailing", Record<BadgeGroupSize, string>> = {
 	leading: { md: "py-1 pl-1 pr-2", lg: "py-1 pl-1 pr-2.5" },
 	trailing: { md: "py-1 pl-2.5 pr-1", lg: "py-1 pl-3 pr-1" },
@@ -111,8 +111,8 @@ const PAD: Record<"leading" | "trailing", Record<BadgeGroupSize, string>> = {
 const BADGE_PAD: Record<BadgeGroupSize, string> = { md: "px-2 py-0.5", lg: "px-2.5 py-0.5" };
 
 /**
- * Un badge dentro de otro con un mensaje: avisa de una novedad o de un estado y, con `href` u `onClick`, lleva a
- * verla. Con acción termina en una flecha.
+ * A badge inside another with a message: it tells of something new or of a status and, with `href` or `onClick`, takes
+ * you to see it. With an action it ends in an arrow.
  */
 export function BadgeGroup({
 	badge,
@@ -169,7 +169,7 @@ export function BadgeGroup({
 		interactive && (modern ? "hover:bg-secondary" : palette.hover),
 		className,
 	);
-	// El espacio separa badge y mensaje al leerlos («Nuevo Hemos publicado…»); en flex no se ve
+	// The space separates badge and message when they are read («Nuevo Hemos publicado…»); in flex it is not seen
 	const content = leading ? (
 		<>
 			{inner} {message}

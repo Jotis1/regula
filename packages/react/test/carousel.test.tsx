@@ -31,7 +31,7 @@ describe("Carousel", () => {
 		const groups = Array.from(region().querySelectorAll("[aria-roledescription=diapositiva]"));
 		expect(groups.map((g) => g.hasAttribute("inert"))).toEqual([false, true, true]);
 		expect(groups.map((g) => g.getAttribute("aria-hidden"))).toEqual([null, "true", "true"]);
-		// El botón de la segunda no se ofrece mientras no se ve
+		// The button of the second one is not offered while it is not seen
 		expect(screen.queryByRole("button", { name: "Dos" })).toBeNull();
 	});
 
@@ -49,10 +49,10 @@ describe("Carousel", () => {
 		expect(off(prev)).toBe(false);
 		await userEvent.click(next);
 		expect(off(next)).toBe(true);
-		// Con el foco en la flecha, llegar al extremo no lo pierde
+		// With the focus on the arrow, reaching the end does not lose it
 		expect(document.activeElement).toBe(next);
 		expect(shift()).toBe("translateX(-200%)");
-		await userEvent.click(next); // en el extremo, no pasa nada
+		await userEvent.click(next); // at the end, nothing happens
 		expect(shift()).toBe("translateX(-200%)");
 		await userEvent.click(prev);
 		expect(onChange).toHaveBeenLastCalledWith(1);
@@ -84,13 +84,13 @@ describe("Carousel", () => {
 	it("deslizar con el puntero: a la izquierda, la siguiente; a la derecha, la anterior; umbral de 48px", () => {
 		render(<Carousel aria-label="Fotos" slides={slides} />);
 		const viewport = track().parentElement as HTMLElement;
-		swipe(viewport, 200, 160); // 40px: no llega
+		swipe(viewport, 200, 160); // 40px: not enough
 		expect(shift()).toBe("translateX(0%)");
-		swipe(viewport, 200, 140); // 60px a la izquierda
+		swipe(viewport, 200, 140); // 60px to the left
 		expect(shift()).toBe("translateX(-100%)");
-		swipe(viewport, 100, 200); // a la derecha
+		swipe(viewport, 100, 200); // to the right
 		expect(shift()).toBe("translateX(0%)");
-		swipe(viewport, 100, 200); // ya en la primera: no da la vuelta
+		swipe(viewport, 100, 200); // already on the first one: it does not wrap around
 		expect(shift()).toBe("translateX(0%)");
 	});
 

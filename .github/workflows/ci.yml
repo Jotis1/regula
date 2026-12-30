@@ -1,5 +1,5 @@
-# Integración continua: en cada PR y en cada push a main. La publicación (release.yml) solo corre si este flujo
-# termina bien en main, así que todo lo que bloquea una versión está aquí.
+# Continuous integration: on every PR and on every push to main. The release (release.yml) only runs if this workflow
+# ends well on main, so everything that blocks a version is here.
 name: CI
 
 on:
@@ -15,19 +15,19 @@ permissions:
     contents: read
 
 jobs:
-    # INT-002: ¿hay que comprobar código? `code=false` solo si todo lo cambiado está en las rutas que ninguna
-    # comprobación lee o si, en main, la PR ya probó en verde estos mismos archivos (scripts/ci-changes.ts). Los jobs de
-    # código se saltan entonces y el job «CI» lo da por bueno.
+    # INT-002: is there code to check? `code=false` only if everything that changed is in the paths that no check reads
+    # or if, on main, the PR already tested these same files in green (scripts/ci-changes.ts). The code jobs are then
+    # skipped and the «CI» job accepts it.
     changes:
         name: Cambios
         runs-on: ubuntu-latest
         permissions:
             contents: read
-            # Para leer si la PR que se acaba de fusionar tiene el check «CI» en verde
+            # To read whether the PR that has just been merged has the «CI» check in green
             checks: read
         outputs:
             code: ${{ steps.detect.outputs.code }}
-            # Qué pasan Firefox y WebKit: «all» o «site». Y si hay tests de navegador nuevos o cambiados que repetir
+            # What Firefox and WebKit run: «all» or «site». And whether there are new or changed browser tests to repeat
             browsers: ${{ steps.detect.outputs.browsers }}
             specs: ${{ steps.detect.outputs.specs }}
         steps:
@@ -41,27 +41,27 @@ jobs:
               id: detect
               run: bun run scripts/ci-changes.ts "$BASE" "$HEAD"
               env:
-                  # Vacía en un push a main: ahí se comprueba todo, salvo lo que la PR ya probó tal cual
+                  # Empty on a push to main: there everything is checked, except what the PR already tested as it is
                   BASE: ${{ github.event.pull_request.base.sha }}
                   HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
                   GH_TOKEN: ${{ github.token }}
-            # Aquí no se instala nada, así que ninguna dependencia puede cambiar el resultado de estos tres pasos. Los
-            # demás jobs dependen de este: si algo no cuadra, no llegan a instalar.
-            # SEC-013: de dónde sale cada paquete, en los package.json y en bun.lock
+            # Nothing is installed here, so no dependency can change the result of these three steps. The other jobs
+            # depend on this one: if something does not add up, they never get to install.
+            # SEC-013: where each package comes from, in the package.json files and in bun.lock
             - name: Procedencia de las dependencias
               run: bun run check:lockfile
-            # SEC-007: el SHA de cada acción es el de la versión de su comentario
+            # SEC-007: the SHA of each action is the one of the version in its comment
             - name: Acciones fijadas
               run: bun run check:actions
-            # SEC-001 y SEC-002: avisos altos o críticos en las dependencias, con sus excepciones (audit-exceptions.json).
-            # En una PR, solo si cambia las dependencias: un aviso nuevo no es culpa suya. En main siempre, y cada día en
-            # audit.yml.
+            # SEC-001 and SEC-002: high or critical advisories in the dependencies, with their exceptions
+            # (audit-exceptions.json). On a PR, only if it changes the dependencies: a new advisory is not its fault. On
+            # main always, and every day in audit.yml.
             - name: Auditoría
               if: steps.detect.outputs.audit == 'true'
               run: bun run check:audit
 
-    # Comprobaciones sin navegador: formato y lint, tipos, tests unitarios (con axe en jsdom), build, colores,
-    # exports y tipos publicados, tamaño por componente y paquetes sin `workspace:`.
+    # Checks without a browser: format and lint, types, unit tests (with axe in jsdom), build, colors, published exports
+    # and types, size per component and packages without `workspace:`.
     checks:
         name: Comprobaciones
         needs: changes
@@ -75,25 +75,27 @@ jobs:
             - run: bun install --frozen-lockfile
             - name: Biome
               run: bunx biome ci --error-on-warnings .
-            # NAM-001 y NAM-002: los paquetes privados en dominio inverso y los publicados bajo @jotis-me
+            # NAM-001 and NAM-002: the private packages in reverse domain and the published ones under @jotis-me
             - name: Nombres de paquete
               run: bun run check:names
-            # INT-001, INT-002, INT-003, INT-005, INT-006 e INT-008, sobre este mismo workflow y los vercel.json de las apps
+            # INT-001, INT-002, INT-003, INT-005, INT-006 and INT-008, on this same workflow and the vercel.json files
+            # of the apps
             - name: Normas de CI
               run: bun run check:ci
-            # STK, COD, DOC y VER: stack, tsconfig, supresiones, JSDoc, README y dependencias
+            # STK, COD, DOC and VER: stack, tsconfig, suppressions, JSDoc, README and dependencies
             - name: Normas de desarrollo
               run: bun run check:dev
             - name: Tipos, tests y build
-              # INT-006: caché remota de Turbo, solo en main y solo en este paso. En el `env` del job, el token lo leerían
-              # todas las dependencias que se ejecutan. Una PR ejecuta código sin revisar y construye en local.
+              # INT-006: Turbo remote cache, only on main and only in this step. In the `env` of the job, every
+              # dependency that runs would read the token. A PR runs unreviewed code and builds locally.
               run: bunx turbo run build typecheck test
               env:
                   TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
                   TURBO_TEAM: ${{ vars.TURBO_TEAM }}
                   TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY || '' }}
-            # El generador del artefacto (design D6) no necesita red: se ejecuta en un espacio de red vacío, como el
-            # usuario del runner (sus tests sin navegador ya corren en el paso anterior, con la red bloqueada).
+            # The artifact generator (design D6) does not need the network: it runs in an empty network namespace, as
+            # the user of the runner (its tests without a browser already ran in the previous step, with the network
+            # blocked).
             - name: Artefacto "Jotis.me" sin red
               run: sudo unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- env "PATH=$PATH" "HOME=$HOME" bun run artifact:build
             - name: Colores fuera de los tokens
@@ -107,15 +109,16 @@ jobs:
             - name: Tamaño por componente
               run: bun run check:size
               working-directory: packages/react
-            # Sobre la web que ya construyó `turbo run build`: HTML, CSS y JS de cada página frente a `weight-budget.json` (PRF-002).
+            # On the site that `turbo run build` already built: HTML, CSS and JS of each page against
+            # `weight-budget.json` (PRF-002).
             - name: Peso por página de la web
               run: bun run check:weight
               working-directory: apps/docs
             - name: "Paquetes sin workspace:"
               run: bun run scripts/pack.ts
 
-    # GIT-001: todos los commits de la PR siguen Conventional Commits. Los de fusión que genera GitHub los ignora
-    # commitlint; lo que ya está en main no se comprueba (solo el rango de la PR).
+    # GIT-001: all the commits of the PR follow Conventional Commits. commitlint ignores the merge commits that GitHub
+    # generates; what is already on main is not checked (only the range of the PR).
     commits:
         name: Commits
         needs: changes
@@ -129,20 +132,21 @@ jobs:
               with:
                   bun-version-file: package.json
             - run: bun install --frozen-lockfile
-            # SEC-008: los valores del evento llegan por `env:`, nunca dentro del `run:`
+            # SEC-008: the values of the event arrive through `env:`, never inside `run:`
             - name: Conventional Commits
               env:
                   BASE: ${{ github.event.pull_request.base.sha }}
                   HEAD: ${{ github.event.pull_request.head.sha }}
               run: bunx commitlint --from "$BASE" --to "$HEAD" --verbose
-            # LNG-005: ni punto medio ni rayas en los commits. Los de los bots quedan fuera: copian notas de versión.
+            # LNG-005: no middle dot and no dashes in the commits. Those of the bots are left out: they copy release
+            # notes.
             - name: Tipografía
               env:
                   BASE: ${{ github.event.pull_request.base.sha }}
                   HEAD: ${{ github.event.pull_request.head.sha }}
               run: bun run scripts/check-commit-typography.ts "$BASE" "$HEAD"
-            # VER-002: si la PR cambia lo que publica un paquete, trae un changeset que lo nombra (o uno vacío). El PR de
-            # versión de changesets queda fuera: borra los changesets a propósito.
+            # VER-002: if the PR changes what a package publishes, it brings a changeset that names it (or an empty
+            # one). The changesets version PR is left out: it deletes the changesets on purpose.
             - name: Changesets
               env:
                   BASE: ${{ github.event.pull_request.base.sha }}
@@ -150,17 +154,18 @@ jobs:
                   BRANCH: ${{ github.head_ref }}
               run: bun run scripts/check-changesets.ts "$BASE" "$HEAD" "$BRANCH"
 
-    # Pruebas con navegador. En Windows porque las capturas aprobadas de la paridad visual se capturaron en Windows: el
-    # suavizado del texto cambia entre sistemas y en Linux superaría el umbral del 2 %.
-    # INT-007: los e2e de la web van repartidos por navegador. En shards de todo junto, Firefox y WebKit caían casi enteros en
-    # el último: tardaba 14 min y otro, 4. El resto de pruebas con navegador, en un job aparte que corre a la vez.
+    # Browser tests. On Windows because the approved captures of the visual parity were taken on Windows: text smoothing
+    # changes between systems and on Linux it would go over the 2 % threshold.
+    # INT-007: the e2e tests of the site are split by browser. In shards of everything together, Firefox and WebKit fell
+    # almost whole into the last one: it took 14 min and another one, 4. The rest of the browser tests, in a separate
+    # job that runs at the same time.
     browser-e2e:
         name: Navegador (${{ matrix.name }})
         needs: changes
         if: needs.changes.outputs.code == 'true'
         runs-on: windows-latest
         strategy:
-            # Un shard que falla no cancela los demás: así se ven todos los fallos de una pasada
+            # A shard that fails does not cancel the others: that way one run shows all the failures
             fail-fast: false
             matrix:
                 include:
@@ -184,17 +189,18 @@ jobs:
                   TURBO_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_TOKEN || '' }}
                   TURBO_TEAM: ${{ vars.TURBO_TEAM }}
                   TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY || '' }}
-            # Firefox y WebKit solo corren los e2e de e2e/cross-browser/ (proyectos de playwright.config.ts)
+            # Firefox and WebKit only run the e2e tests of e2e/cross-browser/ (projects of playwright.config.ts)
             - name: Navegador de Playwright
               run: bunx playwright install ${{ matrix.browser }}
               working-directory: apps/docs
             - name: Web (funcional, axe y paridad visual)
-              # Por test y no por archivo: repartidos por archivo, uno de los shards tardaba 885 s y los otros 303 y 219.
-              # Ningún e2e comparte estado entre tests (sin describe.serial ni beforeAll), así que pueden ir por separado.
+              # By test and not by file: split by file, one of the shards took 885 s and the others 303 and 219. No e2e
+              # shares state between tests (no describe.serial and no beforeAll), so they can go separately.
               run: bunx playwright test --fully-parallel --project=${{ matrix.browser }} --shard=${{ matrix.shard }}
               working-directory: apps/docs
               env:
-                  # «site»: Firefox y WebKit pasan solo los tests de la propia web y la batería (playwright.config.ts)
+                  # «site»: Firefox and WebKit run only the tests of the site itself and the test battery
+                  # (playwright.config.ts)
                   E2E_BROWSERS: ${{ needs.changes.outputs.browsers }}
             - name: Cuánto tarda cada test
               if: always()
@@ -212,8 +218,8 @@ jobs:
                   path: apps/docs/test-results/
                   retention-days: 7
 
-    # TST-004: un test inestable casi siempre falla en sus primeros días. Los nuevos y los cambiados se repiten aquí, en la PR
-    # que los trae y sin reintentos, para que se vea entonces.
+    # TST-004: an unstable test almost always fails in its first days. The new and the changed ones are repeated here,
+    # in the PR that brings them and without retries, so that it shows then.
     repeat-specs:
         name: Tests nuevos, diez veces
         needs: changes
@@ -288,7 +294,7 @@ jobs:
             - name: Ejemplo Astro (sin JS en estáticos, isla con teclado)
               run: bunx playwright test
               working-directory: examples/astro
-            # Aquí y no en Comprobaciones: las vistas previas se comparan con las capturas aprobadas, hechas en Windows
+            # Here and not in Comprobaciones: the previews are compared with the approved captures, taken on Windows
             - name: Artefacto "Jotis.me" (React 18, hoja y vistas previas frente a las capturas)
               run: bun run test:e2e
               working-directory: scripts/artifact
@@ -300,7 +306,7 @@ jobs:
                   set -o pipefail
                   mkdir -p .lighthouseci
                   bun run test:lighthouse 2>&1 | tee .lighthouseci/run.log
-            # Puntuaciones (o el error) como anotaciones: visibles en la ejecución y por la API pública.
+            # Scores (or the error) as annotations: visible in the run and through the public API.
             - name: Resumen de Lighthouse
               if: always() && steps.lighthouse.outcome != 'skipped'
               working-directory: apps/docs
@@ -310,7 +316,7 @@ jobs:
               uses: actions/upload-artifact@v7
               with:
                   name: resultados-navegador
-                  # `.lighthouseci` es una carpeta oculta: sin esto, upload-artifact la deja fuera.
+                  # `.lighthouseci` is a hidden folder: without this, upload-artifact leaves it out.
                   include-hidden-files: true
                   path: |
                       apps/docs/.lighthouseci/
@@ -319,9 +325,9 @@ jobs:
                       scripts/artifact/test-results/
                   retention-days: 7
 
-    # INT-003: el único check obligatorio del ruleset. GitHub da por bueno un job saltado aunque se saltara porque falló
-    # otro del que depende, así que este lee el resultado de cada uno (scripts/ci-gate.ts). Los argumentos son los jobs
-    # que tienen que correr siempre que hay código.
+    # INT-003: the only required check of the ruleset. GitHub accepts a skipped job even if it was skipped because
+    # another one that it depends on failed, so this one reads the result of each (scripts/ci-gate.ts). The arguments
+    # are the jobs that have to run whenever there is code.
     gate:
         name: CI
         needs: [changes, checks, commits, browser-e2e, repeat-specs, browser-other]

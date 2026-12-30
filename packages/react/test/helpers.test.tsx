@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axeViolations, expectAccessibleInThemes, renderInThemes } from "./helpers.js";
 
-// Componentes de prueba: uno correcto y otro con dos fallos que axe tiene que encontrar
+// Test components: a correct one and another with two faults that axe has to find
 function Correcto() {
 	return (
 		<button type="button" className="bg-brand-solid text-white">
@@ -14,7 +14,7 @@ function Roto() {
 	return (
 		<div>
 			<button type="button" />
-			{/* biome-ignore lint/a11y/useAltText: fallo a propósito, es lo que axe tiene que encontrar */}
+			{/* biome-ignore lint/a11y/useAltText: a fault on purpose, it is what axe has to find */}
 			<img src="x.png" />
 		</div>
 	);

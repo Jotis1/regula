@@ -1,5 +1,5 @@
-// ContentDivider en el ejemplo interactivo (un fichero por componente: design D4): lo del centro es un nodo, que se elige entre
-// opciones preparadas.
+// ContentDivider in the interactive example (one file per component: design D4): what goes in the center is a node,
+// chosen from prepared options.
 import { Button, ButtonGroup } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";
 

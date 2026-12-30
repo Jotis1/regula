@@ -26,7 +26,7 @@ export interface BarChartProps extends XYChartBaseProps {
 
 const NONE: number[] = [];
 
-/** Gráfica de barras, apiladas por defecto, para comparar cantidades por periodo o categoría. Se recorre y se selecciona. */
+/** Bar chart, stacked by default, to compare amounts by period or category. It can be explored and selected. */
 export function BarChart({
 	stacked = true,
 	selected,

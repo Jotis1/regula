@@ -1,5 +1,5 @@
-// Geometría del icono de app de la suite: baldosa con esquina, dos letras en curvas y virgulilla.
-// Portado de la guía (AppIcon en bundle.js); las letras salen ya en coordenadas absolutas.
+// Geometry of the app icon of the suite: a tile with a corner, two letters as curves and a tilde.
+// Ported from the guide (AppIcon in bundle.js); the letters already come out in absolute coordinates.
 import { appicon as data } from "./data.js";
 
 export type AppIconHue =
@@ -30,7 +30,7 @@ export interface AppInfo {
 	hue: AppIconHue;
 }
 
-/** Apps de la suite. Para añadir una, pasa la validación de `validateApps`. */
+/** Apps of the suite. To add one, pass the validation of `validateApps`. */
 export const apps = data.apps as Record<
 	"ornatus" | "vinculum" | "pecunia" | "emptor" | "regula" | "scaena" | "iter",
 	AppInfo
@@ -43,7 +43,7 @@ export const hues = data.hues as Record<
 	Record<"50" | "200" | "300" | "500" | "600" | "800" | "950", string>
 >;
 
-/** Orden de la paleta de Tailwind (circular): define qué tonos son vecinos. */
+/** Order of the Tailwind palette (circular): it defines which hues are neighbours. */
 const WHEEL = [
 	"red",
 	"orange",
@@ -66,9 +66,9 @@ const WHEEL = [
 const GRAYS = ["slate", "gray", "zinc", "neutral", "stone"];
 
 /**
- * Comprueba un registro de apps con las reglas de la guía: dos letras, tono de la paleta,
- * nunca rojo (error), amarillo (el blanco no llega a 3:1) ni grises, y sin repetir ni ser vecino de otro.
- * Devuelve la lista de problemas; vacía si el registro es válido.
+ * Checks a registry of apps with the rules of the guide: two letters, a hue of the palette, never red (error), yellow
+ * (white does not reach 3:1) or greys, and neither repeated nor a neighbour of another.
+ * Returns the list of problems; empty if the registry is valid.
  */
 export function validateApps(
 	registry: Record<string, { name: string; letters: string; hue: string }>,
@@ -108,7 +108,7 @@ export interface AppIconOptions {
 	hue?: AppIconHue;
 	/** Which variant to draw. By default it depends on `size`. */
 	variant?: AppIconVariant;
-	/** Tamaño en px: decide la variante por defecto y si se dibuja la virgulilla. */
+	/** Size in px: it decides the default variant and whether the tilde is drawn. */
 	size?: number;
 	/** The silhouette of the icon. By default it depends on `size`. */
 	shape?: AppIconShape;
@@ -145,7 +145,7 @@ const geo = data.geo;
 const glyphs = data.glyphs as unknown as Record<string, [number, string]>;
 const kern = data.kern as Record<string, number>;
 
-/** Redondea como la guía: dos decimales, sin ceros a la derecha. */
+/** Rounds like the guide: two decimals, with no trailing zeros. */
 const n = (v: number) => String(Number(v.toFixed(2)));
 
 function colors(hue: AppIconHue, variant: AppIconVariant) {
@@ -157,9 +157,9 @@ function colors(hue: AppIconHue, variant: AppIconVariant) {
 	return { bg: c["950"], l1: c["300"], l2: c["500"], tilde: c["500"] };
 }
 
-/** Aplica `translate(tx ty) scale(k -k)` a un trazo con comandos absolutos M, L, Q, H, V, Z. */
+/** Applies `translate(tx ty) scale(k -k)` to a path with absolute commands M, L, Q, H, V, Z. */
 function place(d: string, tx: number, ty: number, k: number): string {
-	// Cada segmento es una letra de comando seguida de sus números; los grupos repetidos van implícitos
+	// Each segment is a command letter followed by its numbers; repeated groups are implicit
 	return [...d.matchAll(/([MLQHVZ])([^MLQHVZ]*)/g)]
 		.map(([, cmd, body]) => {
 			const nums = ((body as string).match(/-?\d*\.?\d+/g) ?? []).map(Number);
@@ -183,7 +183,7 @@ function tile(shape: AppIconShape, inset: number): string {
 	return `M${v(o + r)} ${v(o)}H${v(S - o - r)}A${v(r)} ${v(r)} 0 0 1 ${v(S - o)} ${v(o + r)}V${v(S - o - r)}A${v(r)} ${v(r)} 0 0 1 ${v(S - o - r)} ${v(S - o)}H${v(o + c)}A${v(c)} ${v(c)} 0 0 1 ${v(o)} ${v(S - o - c)}V${v(o + r)}A${v(r)} ${v(r)} 0 0 1 ${v(o + r)} ${v(o)}Z`;
 }
 
-/** Calcula las piezas del icono en un lienzo de 128×128. */
+/** Computes the pieces of the icon on a 128×128 canvas. */
 export function appIcon(options: AppIconOptions = {}): AppIconGeometry {
 	const app = options.app ? apps[options.app] : undefined;
 	const letters = String(options.letters ?? app?.letters ?? "Ap").slice(0, 2);
@@ -240,7 +240,7 @@ export function appIcon(options: AppIconOptions = {}): AppIconGeometry {
 
 const escapeXml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-/** El icono como SVG independiente, igual que los de la guía. */
+/** The icon as a standalone SVG, the same as those of the guide. */
 export function appIconSvg(options: AppIconOptions = {}, px = 128): string {
 	const { label, parts } = appIcon(options);
 	const attrs = (p: AppIconPart) =>

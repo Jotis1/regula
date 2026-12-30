@@ -19,9 +19,9 @@ export interface BackgroundOverlayProps {
 }
 
 /**
- * Capa sobre una imagen o una composición (Figma `Background overlay`, `4896:411056`): un velo oscuro, en degradado o
- * transparente, con desenfoque. Ocupa su contenedor (`absolute inset-0`), que tiene que ser `relative`; lo que va
- * encima se pone después. Es decorativa. `Modal` y `Slideout` llevan la suya.
+ * Layer over an image or a composition (Figma `Background overlay`, `4896:411056`): an overlay that is dark, a gradient
+ * or transparent, with blur. It fills its container (`absolute inset-0`), which has to be `relative`; what goes on top
+ * is placed after it. It is decorative. `Modal` and `Slideout` have their own.
  */
 export function BackgroundOverlay({ variant = "default", blur = true, className }: BackgroundOverlayProps) {
 	return (

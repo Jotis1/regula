@@ -19,7 +19,7 @@ export interface FieldProps {
 	labelAside?: ReactNode;
 }
 
-// Borde de 1px y shadow-xs; en foco, solo el borde de 2px en border-brand (sin anillo exterior, como el Figma).
+// 1px border and shadow-xs; on focus, only the 2px border in border-brand (no outer ring, like the Figma).
 const CONTROL =
 	"flex items-center rounded-lg bg-primary text-fg-quaternary transition-shadow duration-100 ease-linear shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-within:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)]";
 const CONTROL_ERROR =
@@ -34,14 +34,14 @@ const CONTROL_SIZE: Record<FieldSize, string> = {
 export const borderOnTop =
 	"relative isolate overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:[box-shadow:inherit] after:content-['']";
 
-/** Relleno del marco, o de cada tramo en los campos partidos (texto delante, desplegables, contador). */
+/** Padding of the frame, or of each segment in split fields (text in front, dropdowns, counter). */
 export const fieldPadding = (size: FieldSize = "md") =>
 	size === "lg" ? "gap-2 px-3.5 py-2.5" : "gap-2 px-3 py-2";
 
-/** Separa un tramo del anterior con el borde de los controles. */
+/** Separates a segment from the previous one with the border of the controls. */
 export const fieldSeparator = "border-l border-primary";
 
-/** Tramo de texto fijo o desplegable nativo dentro del marco: `text-tertiary`, sin fondo propio. */
+/** Segment of fixed text or native dropdown inside the frame: `text-tertiary`, without its own background. */
 export const addonClasses = (size: FieldSize = "md") =>
 	cx(
 		"flex flex-none items-center self-stretch font-body text-md font-normal text-tertiary",
@@ -49,7 +49,7 @@ export const addonClasses = (size: FieldSize = "md") =>
 		fieldPadding(size),
 	);
 
-/** Clases del elemento nativo: sin borde propio, el control pinta el marco. */
+/** Classes of the native element: without its own border, the control renders the frame. */
 export const nativeClasses = (size: FieldSize = "md") =>
 	cx(
 		"min-w-0 flex-1 border-0 bg-transparent p-0 font-body text-md font-normal text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
@@ -57,8 +57,8 @@ export const nativeClasses = (size: FieldSize = "md") =>
 	);
 
 /**
- * Clases del marco. Con `flush` no lleva relleno: cada tramo pone el suyo (`fieldPadding`) y el marco
- * recorta lo que sobresale para que los tramos respeten el radio.
+ * Classes of the frame. With `flush` it has no padding: each segment sets its own (`fieldPadding`) and the frame clips
+ * what sticks out so that the segments respect the radius.
  */
 export const controlClasses = (
 	size: FieldSize | undefined,
@@ -141,7 +141,7 @@ export function FieldMessage({
 	);
 }
 
-/** Etiqueta, control y pista o error, enlazados por `id`. Compartido por Input, Textarea y Select. */
+/** Label, control and hint or error, linked by `id`. Shared by Input, Textarea and Select. */
 export function FieldShell({
 	id,
 	label,
@@ -166,7 +166,7 @@ export function FieldShell({
 	);
 }
 
-/** Atributos ARIA que enlazan el control con su pista o error. */
+/** ARIA attributes that link the control with its hint or error. */
 export const describedBy = (id: string, { hint, error }: FieldProps) => ({
 	"aria-invalid": error ? true : undefined,
 	"aria-describedby": hint || (typeof error === "string" && error) ? `${id}-hint` : undefined,

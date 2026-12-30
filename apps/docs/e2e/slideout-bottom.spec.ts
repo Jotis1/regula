@@ -1,5 +1,5 @@
-// Slideout con `side="bottom"` a 390 px: la hoja ocupa el ancho de la pantalla pegada abajo con el foco dentro, Escape
-// la cierra y el foco vuelve al botón que la abrió.
+// Slideout with `side="bottom"` at 390 px: the sheet takes the width of the screen against the bottom with the focus
+// inside, Escape closes it and the focus goes back to the button that opened it.
 import { expect, test } from "./fixtures";
 
 test.use({ viewport: { width: 390, height: 780 } });
@@ -9,7 +9,7 @@ test("la hoja inferior ocupa el ancho, pegada abajo y con el foco dentro; Escape
 }) => {
 	await page.goto("/visual/slideout-bottom/");
 	const opener = page.getByRole("button", { name: "Ver detalle" });
-	// Hidratado de verdad: sin los props de React colgados del botón, pulsarlo no abre nada
+	// Really hydrated: without the React props attached to the button, pressing it opens nothing
 	await page.waitForFunction(() => {
 		const button = [...document.querySelectorAll("button")].find((b) => b.textContent === "Ver detalle");
 		return !!button && window.islandReady(button);
@@ -18,7 +18,7 @@ test("la hoja inferior ocupa el ancho, pegada abajo y con el foco dentro; Escape
 
 	const sheet = page.getByRole("dialog", { name: "Alquiler" });
 	await expect(sheet).toBeVisible();
-	// La entrada es una transición de 250 ms: se mide cuando ha terminado
+	// The entrance is a 250 ms transition: it is measured when it has finished
 	await expect
 		.poll(async () => {
 			const box = await sheet.boundingBox();

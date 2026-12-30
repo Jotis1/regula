@@ -13,7 +13,7 @@ export interface SectionFooterProps {
 	className?: string;
 }
 
-/** Pie de sección o de tarjeta con línea superior: un enlace o grupo a la izquierda y las acciones a la derecha. */
+/** Footer of a section or a card with a top line: a link or group on the left and the actions on the right. */
 export function SectionFooter({ start, actions, card, className }: SectionFooterProps) {
 	return (
 		<div className={cx("flex flex-col gap-4 font-body", className)}>

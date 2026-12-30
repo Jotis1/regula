@@ -1,5 +1,5 @@
-// Table en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4). Las
-// acciones, el pie y lo que se ve sin filas son nodos, que se eligen entre opciones preparadas.
+// Table in the interactive example: one file per component, so that each page only loads its own (design D4). The
+// actions, the footer and what is seen without rows are nodes, chosen from prepared options.
 import { Button, EmptyState, Input, Pagination } from "@jotis-me/react";
 import { DotsVertical, SearchLg } from "@untitledui/icons";
 import { prepared, type Tweak } from "../../lib/playground";

@@ -1,8 +1,9 @@
-// Pasa el código de `@jotis-me/icons` (iconos por nombre) a los componentes de `@untitledui/icons` (change
-// adopt-untitled-ui-icons). Sirve también a las apps de la suite:
-//   bun run scripts/migrate-icons.ts <ruta…> [--internal <ruta de internal/icon.js>]
-// Cambia `icon="search-lg"` por `icon={SearchLg}`, `<Icon name="plus" />` por `<Plus />` y `IconRocket02` por `Rocket02`,
-// y añade la importación. No toca lo que no reconoce: revisa el diff y deja que `tsc` marque lo que falte.
+// Moves code from `@jotis-me/icons` (icons by name) to the components of `@untitledui/icons` (change
+// adopt-untitled-ui-icons). It works for the apps of the suite too:
+//   bun run scripts/migrate-icons.ts <path…> [--internal <path of internal/icon.js>]
+// Changes `icon="search-lg"` to `icon={SearchLg}`, `<Icon name="plus" />` to `<Plus />` and `IconRocket02` to
+// `Rocket02`, and adds the import. It does not touch what it does not recognise: review the diff and let `tsc` flag
+// what is missing.
 import { readFileSync, writeFileSync } from "node:fs";
 
 export const pascal = (kebab: string) =>
@@ -13,10 +14,10 @@ export const pascal = (kebab: string) =>
 
 const PROPS = "icon|iconLeading|iconTrailing|iconOnly|trailing";
 
-/** Reescribe un fichero; devuelve el texto nuevo o `undefined` si no hay nada que cambiar. */
+/** Rewrites a file; returns the new text or `undefined` if there is nothing to change. */
 export function migrate(source: string, opts: { slotImport?: string } = {}): string | undefined {
 	let text = source;
-	const used = new Map<string, string>(); // kebab → identificador local
+	const used = new Map<string, string>(); // kebab → local identifier
 	const taken = new Set<string>();
 	for (const m of text.matchAll(/\b(?:function|const|let|class|interface|type|enum)\s+([A-Z]\w*)/g))
 		taken.add(m[1] as string);
@@ -38,10 +39,10 @@ export function migrate(source: string, opts: { slotImport?: string } = {}): str
 		}
 		return local;
 	};
-	const extra = new Set<string>(); // importaciones del módulo interno
+	const extra = new Set<string>(); // imports of the internal module
 	const aliases: [string, string][] = []; // IconXxx → Xxx
 
-	// 1. Los componentes sueltos de @jotis-me/icons: `import { IconRocket02 } from "@jotis-me/icons"`
+	// 1. The standalone components of @jotis-me/icons: `import { IconRocket02 } from "@jotis-me/icons"`
 	text = text.replace(/import\s*\{([^}]*)\}\s*from\s*"@jotis-me\/icons";?\n?/g, (_all, list: string) => {
 		for (const part of list
 			.split(",")
@@ -58,11 +59,11 @@ export function migrate(source: string, opts: { slotImport?: string } = {}): str
 		text = text.replace(new RegExp(String.raw`\b${from}\b`, "g"), local);
 	}
 
-	// 2. <Icon name="k" … /> y <Icon name={expr} … />
+	// 2. <Icon name="k" … /> and <Icon name={expr} … />
 	text = text.replace(/<Icon\s+name="([a-z0-9-]+)"/g, (_m, k: string) => `<${id(k)}`);
 	text = text.replace(/<Icon\s+name=\{((?:[^{}]|\{[^{}]*\})*)\}/g, (_m, expr: string) => {
 		extra.add("DynIcon");
-		// Solo los textos que son resultado de una rama (`? "a" : "b"`), no los de una comparación (`=== "up"`)
+		// Only the texts that are the result of a branch (`? "a" : "b"`), not the ones of a comparison (`=== "up"`)
 		const converted = expr.replace(
 			/([?:]\s*)"([a-z][a-z0-9-]*)"/g,
 			(_s, pre: string, k: string) => pre + id(k),
@@ -70,7 +71,7 @@ export function migrate(source: string, opts: { slotImport?: string } = {}): str
 		return `<DynIcon icon={${converted}}`;
 	});
 
-	// 3. Props y propiedades con un nombre: icon="k", icon={"k"}, icon: "k" (con `as const`)
+	// 3. Props and properties with a name: icon="k", icon={"k"}, icon: "k" (with `as const`)
 	text = text.replace(
 		new RegExp(String.raw`\b(${PROPS})="([a-z][a-z0-9-]*)"`, "g"),
 		(_m, p: string, k: string) => `${p}={${id(k)}}`,
@@ -80,7 +81,7 @@ export function migrate(source: string, opts: { slotImport?: string } = {}): str
 		(_m, p: string, k: string) => `${p}: ${id(k)}`,
 	);
 
-	// 4. Tipos
+	// 4. Types
 	text = text.replace(/IconName \| NonNullable<ReactNode>/g, () => {
 		extra.add("type IconProp");
 		return "NonNullable<IconProp>";
@@ -94,7 +95,7 @@ export function migrate(source: string, opts: { slotImport?: string } = {}): str
 		return "IconComponent";
 	});
 
-	// 5. La importación del módulo interno: fuera `Icon`, `IconName` e `IconProps` de "./Icon.js"
+	// 5. The import of the internal module: `Icon`, `IconName` and `IconProps` from "./Icon.js" go away
 	let hadSlot = false;
 	text = text.replace(
 		/import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*"\.\/Icon\.js";?\n?/g,
@@ -114,7 +115,7 @@ export function migrate(source: string, opts: { slotImport?: string } = {}): str
 	if (names.length) lines.push(`import { ${[...new Set(names)].join(", ")} } from "@untitledui/icons";`);
 	if (extra.size && opts.slotImport)
 		lines.push(`import { ${[...extra].sort().join(", ")} } from "${opts.slotImport}";`);
-	// Tras el último import de la cabecera (o al principio)
+	// After the last import of the header (or at the start)
 	const imports = [...text.matchAll(/^import[\s\S]*?;\n/gm)];
 	const last = imports.at(-1);
 	const at = last ? (last.index as number) + last[0].length : 0;

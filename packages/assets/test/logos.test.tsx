@@ -1,4 +1,4 @@
-// La entrada `@jotis-me/assets/logos` (icon-set, «Logos de terceros» y «Logos accesibles»).
+// The `@jotis-me/assets/logos` entry (icon-set, «Logos de terceros» and «Logos accesibles»).
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -85,7 +85,7 @@ describe("@jotis-me/assets/logos", () => {
 			);
 			expect(run.status, run.stderr).toBe(0);
 			const code = readFileSync(out, "utf8");
-			// El de GitHub sí (su ruta empieza en 428 104 dentro del marco del Figma); el de Zapier o los de apps no
+			// GitHub's does (its path starts at 428 104 inside the Figma frame); Zapier's or the app ones do not
 			expect(code).toContain("social-github");
 			expect(code).not.toContain("social-gitlab");
 			expect(code).not.toContain("app-");

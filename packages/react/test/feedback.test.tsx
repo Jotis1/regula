@@ -198,7 +198,7 @@ describe("ProgressBar", () => {
 });
 
 describe("Spinner con estilos", () => {
-	// HTML de `<Spinner />` antes de añadir `variant`: el estilo por defecto no cambia
+	// HTML of `<Spinner />` before adding `variant`: the default style does not change
 	const BEFORE =
 		'<div role="status" aria-live="polite" class="inline-flex flex-col items-center gap-4 font-body"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" class="animate-spin motion-reduce:animate-[spin_3s_linear_infinite]"><circle cx="24" cy="24" r="21" fill="none" stroke-width="6" class="stroke-(color:--bg-tertiary)"></circle><circle cx="24" cy="24" r="21" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="32.98672286269283 131.94689145077132" class="stroke-fg-brand-primary"></circle></svg><span class="text-sm font-medium text-secondary">Cargando…</span></div>';
 
@@ -224,7 +224,7 @@ describe("Spinner con estilos", () => {
 		expect(opacities[0]).toBe(1);
 		for (let i = 1; i < opacities.length; i++)
 			expect(opacities[i]).toBeLessThan(opacities[i - 1] as number);
-		// En sm el trazo es de 4: cada punto, de radio 2
+		// In sm the stroke is 4: each dot, with a radius of 2
 		expect(dots[0]?.getAttribute("r")).toBe("2");
 		expect(dots[0]?.getAttribute("class")).toContain("fill-fg-brand-primary");
 	});

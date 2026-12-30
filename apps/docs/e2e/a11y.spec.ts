@@ -4,7 +4,8 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
-// Todas las páginas construidas de la web (sin las de comparación visual ni las de captura de las cards, que no son navegables)
+// All the built pages of the site (without the ones for visual comparison or for the captures of the cards, which
+// cannot be navigated to)
 const dist = join(import.meta.dirname, "../dist");
 function pages(dir: string): string[] {
 	return readdirSync(dir).flatMap((f) => {
@@ -17,8 +18,8 @@ function pages(dir: string): string[] {
 	});
 }
 
-// Excepciones de contraste que documenta la guía (GUIA.md, «Contraste»): `text-success-primary` (3,2:1) y
-// `text-warning-primary` (2,9:1) sobre blanco valen junto a un icono. Solo se perdonan si el texto lleva su icono.
+// Contrast exceptions that the guide documents (GUIA.md, «Contraste»): `text-success-primary` (3.2:1) and
+// `text-warning-primary` (2.9:1) on white are valid next to an icon. They are only forgiven if the text has its icon.
 const ICON_EXCEPTIONS = [".text-success-primary", ".text-warning-primary"];
 // The home paints a button in the color that the visitor picks, to show when its text cannot be read and which color
 // Regula uses instead. Only that sample, hidden from screen readers, may fail.
@@ -35,8 +36,8 @@ async function documentedContrastException(page: Page, rule: string, target: str
 		);
 }
 
-// SEC-012: el navegador avisa con `securitypolicyviolation` de todo lo que la CSP bloquea. Se apunta desde antes de
-// cargar la página, para ver también lo que bloquea al pintarla.
+// SEC-012: the browser reports everything that the CSP blocks with `securitypolicyviolation`. It is recorded from
+// before the page loads, to also see what it blocks while painting it.
 type CspWindow = { __cspViolations?: string[] };
 test.beforeEach(async ({ page }) => {
 	await page.addInitScript(() => {
@@ -50,11 +51,11 @@ test.beforeEach(async ({ page }) => {
 const cspViolations = (page: Page) =>
 	page.evaluate(() => (window as unknown as CspWindow).__cspViolations ?? []);
 
-/** Las islas a la vista se hidratan nada más cargar: si axe pasa a la vez, ve el DOM a medio cambiar (ids de React
- * Aria y etiquetas que aún no están). Las de fuera de la vista siguen con su HTML de servidor. */
+/** The islands in view hydrate as soon as the page loads: if axe runs at the same time, it sees the DOM half changed
+ * (React Aria ids and labels that are not there yet). The ones out of view keep their server HTML. */
 const islandsReady = (page: Page) =>
 	page.waitForFunction(() =>
-		// `astro-island` es `display: contents` (su caja mide 0): se mira la de sus hijos
+		// `astro-island` is `display: contents` (its box measures 0): the box of its children is checked
 		[...document.querySelectorAll("astro-island[ssr]")].every((island) =>
 			[...island.children].every((child) => {
 				const r = child.getBoundingClientRect();
@@ -89,13 +90,13 @@ for (const path of pages(dist)) {
 							.join(", ")}`,
 				);
 			expect(serious).toEqual([]);
-			// SEC-012: la CSP de Astro va en una <meta> de cada página, y no bloquea nada de lo que la página usa
+			// SEC-012: the Astro CSP goes in a <meta> of each page, and it does not block anything that the page uses
 			await expect(page.locator('meta[http-equiv="content-security-policy" i]')).toHaveCount(1);
 			expect(await cspViolations(page)).toEqual([]);
 			if (dark) return;
-			// A 390px aparecen cajas que se desplazan en horizontal (tablas, ejemplos anchos) que en escritorio caben: cada
-			// una tiene que poder enfocarse para desplazarla con el teclado. Solo esta regla, que es la que depende del
-			// ancho, y sin volver a cargar la página.
+			// At 390px there are boxes that scroll horizontally (tables, wide examples) that fit on desktop: each one
+			// has to be focusable so that the keyboard can scroll it. Only this rule, which is the one that depends on
+			// the width, and without loading the page again.
 			await page.setViewportSize({ width: 390, height: 844 });
 			await islandsReady(page);
 			const narrow = await new AxeBuilder({ page })

@@ -52,9 +52,9 @@ const SIZE: Record<TagSize, string> = {
 	lg: "px-2.5 py-1 text-sm",
 };
 
-// Del Figma (Tag, 3307:417515): con algo delante del texto, el hueco izquierdo se estrecha (con la casilla, 5, 4 y
-// 5px; con bandera o avatar, 4, 5 y 7px) y lo de delante se separa 4, 5 y 6px del texto. La separación general del
-// tag es de 3px: el grupo añade lo que falta con su margen.
+// From the Figma (Tag, 3307:417515): with something before the text, the left gap gets narrower (with the checkbox, 5,
+// 4 and 5px; with a flag or avatar, 4, 5 and 7px) and what goes before is 4, 5 and 6px away from the text. The general
+// spacing of the tag is 3px: the group adds what is missing with its margin.
 const LEAD_PAD: Record<"check" | "media", Record<TagSize, string>> = {
 	check: { sm: "pl-[5px]", md: "pl-1", lg: "pl-[5px]" },
 	media: { sm: "pl-1", md: "pl-[5px]", lg: "pl-[7px]" },
@@ -64,15 +64,15 @@ const LEAD_GROUP: Record<TagSize, string> = {
 	md: "gap-[5px] mr-0.5",
 	lg: "gap-1.5 mr-[3px]",
 };
-// Casilla del Figma (Tag checkbox, 3308:406033)
+// Checkbox from the Figma (Tag checkbox, 3308:406033)
 const BOX: Record<TagSize, string> = { sm: "size-3.5", md: "size-4", lg: "size-4.5" };
 const CHECK: Record<TagSize, number> = { sm: 10, md: 12, lg: 14 };
 
-// color-fijo: borde interior de 0,33px al 16 % negro del avatar del Figma, por encima de la foto
+// color-fijo: 0.33px inner border at 16% black of the Figma avatar, on top of the photo
 const AVATAR_EDGE =
 	"after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_0_0_0.33px_#00000029]";
 
-/** Chip neutro que pone o quita el usuario: filtros aplicados, etiquetas, selecciones. */
+/** Neutral chip that the user adds or removes: applied filters, tags, selections. */
 export function Tag({
 	size = "sm",
 	count,

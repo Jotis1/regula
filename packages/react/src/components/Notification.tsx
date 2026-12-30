@@ -44,8 +44,8 @@ interface QueuedProps {
 }
 
 /**
- * Aviso flotante y temporal (toast) tras una acción del usuario, de 320px de ancho (560px con imagen o avatar).
- * La app lo coloca abajo a la derecha, apilado; se cierra solo a los 6 s salvo que tenga acciones.
+ * Floating, temporary notice (toast) after an action of the user, 320px wide (560px with an image or avatar). The app
+ * places it at the bottom right, stacked; it closes on its own after 6 s, or 10 s with actions.
  */
 export function Notification(props: NotificationProps) {
 	return <QueuedNotification {...props} />;
@@ -114,7 +114,7 @@ export function QueuedNotification({
 	});
 
 	return (
-		// biome-ignore lint/a11y/noStaticElementInteractions: ratón y foco solo paran el cierre automático; no es un control
+		// biome-ignore lint/a11y/noStaticElementInteractions: mouse and focus only stop the automatic closing; it is not a control
 		<div
 			role={color === "error" ? "alert" : "status"}
 			onMouseEnter={() => setHovered(true)}

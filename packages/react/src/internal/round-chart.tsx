@@ -1,6 +1,6 @@
 "use client";
 
-// Lo común de `PieChart` y `ActivityGauge`: el dibujo redondo, su centro y la lista de valores, que se resaltan a la vez.
+// What `PieChart` and `ActivityGauge` share: the round drawing, its centre and the list of values, lit together.
 import { ChevronLeft, ChevronRight } from "@untitledui/icons";
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useMessages } from "../components/RegulaMessages.js";
@@ -12,7 +12,7 @@ import { useIsoLayoutEffect, useWidth } from "./use-width.js";
 export interface RoundPart {
 	name: string;
 	color: string;
-	/** Valor ya formateado; sin él, la lista enseña solo el porcentaje. */
+	/** Value already formatted; without it, the list shows only the percentage. */
 	value?: string;
 	percent: string;
 	/** A group of parts: pressing it calls `onOpen` instead of selecting it. */
@@ -80,10 +80,10 @@ export function RoundChart({
 	className,
 }: {
 	name: string;
-	/** Lado del dibujo en px. */
+	/** Side of the drawing in px. */
 	size: number;
 	parts: RoundPart[];
-	/** Cabeceras y valores de la tabla para lectores. */
+	/** Headers and values of the table for screen readers. */
 	columns: string[];
 	rows: { label: string; value: string }[];
 	/** Rows to keep for the list, so that opening a group does not move the page. */
@@ -98,15 +98,15 @@ export function RoundChart({
 	onBack?: () => void;
 	/** What goes in the centre when there is no data. */
 	empty?: ReactNode;
-	/** La parte que hay en un punto, medido en px desde el centro; -1 si no hay ninguna. */
+	/** The part at a point, measured in px from the centre; -1 if there is none. */
 	partAt: (x: number, y: number) => number;
-	/** Si el centro no tiene sitio para el dato, dónde sale su burbuja. */
+	/** If the centre has no room for the figure, where its bubble comes out. */
 	tipAt?: (index: number) => { x: number; y: number };
-	/** Lo que hay en el centro cuando no se mira ninguna parte. */
+	/** What is in the centre when no part is being looked at. */
 	center?: ReactNode;
-	/** El dato de la parte que se mira, para el centro. */
+	/** The figure of the part being looked at, for the centre. */
 	detail: (part: RoundPart) => ReactNode;
-	/** El dibujo, según la parte que se mira. */
+	/** The drawing, depending on the part being looked at. */
 	children: (active: number | null) => ReactNode;
 	className?: string;
 }) {
@@ -241,12 +241,12 @@ export function RoundChart({
 			)}
 		>
 			{live && !legend ? (
-				// Sin lista no hay botones: el dibujo es el control
+				// Without a list there are no buttons: the drawing is the control
 				<div
 					ref={dial}
 					role="application"
 					aria-label={name}
-					// biome-ignore lint/a11y/noNoninteractiveTabindex: es un control: se recorre con las flechas
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: it is a control: the arrow keys go through it
 					tabIndex={0}
 					className={cx(
 						dialBox,
@@ -320,7 +320,7 @@ export function RoundChart({
 							</>
 						);
 						return (
-							// biome-ignore lint/suspicious/noArrayIndexKey: los nombres pueden repetirse; el orden es fijo
+							// biome-ignore lint/suspicious/noArrayIndexKey: names can repeat; the order is fixed
 							<li key={i}>
 								{live ? (
 									<button

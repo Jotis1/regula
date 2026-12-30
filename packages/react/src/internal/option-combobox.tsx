@@ -33,22 +33,22 @@ export interface OptionComboboxProps {
 	disabled?: boolean;
 	required?: boolean;
 	invalid?: boolean;
-	/** Lo que dice el campo mientras no hay nada escrito ni elegido. Por defecto, «Buscar». */
+	/** What the field says while there is nothing typed or chosen. By default, «Buscar». */
 	placeholder?: string;
-	/** Texto de la lista cuando la búsqueda no encuentra nada. Por defecto, «Sin resultados». */
+	/** Text of the list when the search finds nothing. By default, «Sin resultados». */
 	emptyLabel?: string;
 	id?: string;
 	"aria-label"?: string;
 	"aria-labelledby"?: string;
 	"aria-describedby"?: string;
 	size: FieldSize;
-	/** Icono inicial. Por defecto, la lupa; `null`, ninguno. */
+	/** Leading icon. By default, the magnifying glass; `null`, none. */
 	icon?: IconProp | null;
 }
 
 /**
- * El marco del campo. Con la lista abierta y algo escrito, Enter elige la primera opción que queda si ninguna está
- * marcada con las flechas: sin esto, React Aria lo trataría como texto libre y volvería al valor anterior.
+ * The frame of the field. With the list open and something typed, Enter chooses the first option left if none is marked
+ * with the arrows: without this, React Aria would treat it as free text and go back to the previous value.
  */
 function Frame({ className, children }: { className: string; children: ReactNode }) {
 	const state = useContext(ComboBoxStateContext);
@@ -74,9 +74,9 @@ function Frame({ className, children }: { className: string; children: ReactNode
 }
 
 /**
- * `Select` con búsqueda: el campo es el cuadro de texto de un combobox de React Aria. Al escribir, la lista solo
- * enseña las opciones cuyo texto contiene lo escrito, y la primera queda marcada: Enter la elige. Escape cierra la lista
- * y, al salir del campo, vuelve el texto de la opción elegida.
+ * `Select` with search: the field is the text box of a React Aria combobox. As you type, the list only shows the
+ * options whose text contains what is typed, and the first one is marked: Enter chooses it. Escape closes the list and,
+ * on leaving the field, the text of the chosen option comes back.
  */
 export function OptionCombobox({
 	options,
@@ -132,7 +132,7 @@ export function OptionCombobox({
 				className={cx(
 					controlClasses(size, invalid, disabled),
 					"w-full",
-					// Con la lista abierta el foco está en ella: el campo conserva el borde de 2px.
+					// With the list open the focus is in it: the field keeps the 2px border.
 					invalid
 						? "group-data-open:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-error)]"
 						: "group-data-open:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)]",
@@ -150,7 +150,7 @@ export function OptionCombobox({
 					className={nativeClasses(size)}
 				/>
 				<AriaButton
-					// El chevron abre y cierra la lista con el ratón; el teclado ya la maneja el campo
+					// The chevron opens and closes the list with the mouse; the field already handles it with the keyboard
 					excludeFromTabOrder
 					// React Aria would say it in the language of the browser
 					aria-label={m.showOptions}

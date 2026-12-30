@@ -1,8 +1,11 @@
-// Puntos de partida del ejemplo interactivo del grupo «formularios» del catálogo (design D3).
+// Starts of the interactive example of the group «formularios» of the catalog (design D3).
 import type { Start } from "../playground";
 import { SELECTORES, TIPOS_DEL_FIGMA } from "./tipos-del-figma";
 
-/** Los tipos del selector `type` de Input (los de `SELECTORES`, en ./tipos-del-figma): sus reglas dicen con cuáles no aplica cada prop. */
+/**
+ * The types of the `type` select of Input (the ones of `SELECTORES`, in ./tipos-del-figma): its rules say with which
+ * ones each prop does not apply.
+ */
 const TIPOS_DE_INPUT = SELECTORES.Input?.type?.values ?? [];
 
 const TIPOS_DE_COLOR = [
@@ -172,7 +175,7 @@ export const formularios: Record<string, Start> = {
 				reason: 'Solo con type="card", al escribir el número.',
 			},
 		],
-		// Los pies son frases de la ficha (content/components/input.md), letra a letra
+		// The captions are sentences of the card (content/components/input.md), letter by letter
 		examples: [
 			{
 				do: {

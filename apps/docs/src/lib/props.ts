@@ -1,4 +1,4 @@
-// Tabla de props de un componente, leída de sus tipos en el build (react-docgen-typescript).
+// Table of props of a component, read from its types in the build (react-docgen-typescript).
 import { join } from "node:path";
 import { type ComponentDoc, type PropItem, withCustomConfig } from "react-docgen-typescript";
 import ts from "typescript";
@@ -11,8 +11,8 @@ export interface PropRow {
 	description: string;
 }
 
-// Ruta desde la carpeta del build (apps/docs): import.meta.url apunta a dist/ una vez empaquetado.
-// Sin `propFilter`: `propsOf` se queda con las props propias y `nativeOf` con las heredadas de HTML/React.
+// Path from the folder of the build (apps/docs): import.meta.url points to dist/ once bundled. Without `propFilter`:
+// `propsOf` keeps the component's own props and `nativeOf` the ones inherited from HTML/React.
 const tsconfig = join(process.cwd(), "tsconfig.json");
 const parser = withCustomConfig(tsconfig, {
 	shouldExtractLiteralValuesFromEnum: true,
@@ -38,7 +38,7 @@ host.getSourceFile = (name, ...rest) => {
 /** A program with these files, on the parsed files that all of them share. */
 export const programOf = (files: string[]) => ts.createProgram(files, options, host);
 
-// La ficha y el JSON piden props y atributos del mismo componente
+// The card and the JSON ask for props and attributes of the same component
 const parsed = new Map<string, ComponentDoc[]>();
 function docsOf(file: string): ComponentDoc[] {
 	let docs = parsed.get(file);
@@ -52,13 +52,13 @@ function docsOf(file: string): ComponentDoc[] {
 const inheritedFrom = (p: PropItem) => !!p.parent && /node_modules/.test(p.parent.fileName);
 
 export interface NativeTarget {
-	/** Elemento HTML al que se reenvían los atributos; `null` si el tipo solo hereda los globales. */
+	/** HTML element that the attributes are forwarded to; `null` if the type only inherits the global ones. */
 	element: string | null;
-	/** Atributos propios de ese elemento que acepta el tipo, por orden alfabético. */
+	/** Attributes specific to that element that the type accepts, in alphabetical order. */
 	attributes: string[];
 }
 
-// Interfaces de React con los atributos propios de un elemento, en el orden en que se enseñan
+// React interfaces with the attributes specific to an element, in the order in which they are shown
 const ELEMENT_OF: Record<string, string> = {
 	ButtonHTMLAttributes: "button",
 	AnchorHTMLAttributes: "a",
@@ -69,11 +69,11 @@ const ELEMENT_OF: Record<string, string> = {
 	ImgHTMLAttributes: "img",
 };
 const ELEMENTS = Object.values(ELEMENT_OF);
-// Globales (se nombran en bloque) y ref/key (no son atributos)
+// Global ones (named as a block) and ref/key (they are not attributes)
 const GLOBAL = new Set(["HTMLAttributes", "AriaAttributes", "DOMAttributes"]);
 const IGNORED = new Set(["RefAttributes", "Attributes"]);
 
-/** Atributos nativos que el componente `name` de `file` reenvía, uno por elemento; `[]` si no hereda nada. */
+/** Native attributes that the component `name` of `file` forwards, one per element; `[]` if it inherits nothing. */
 export function nativeOf(file: string, name: string): NativeTarget[] {
 	const doc = docsOf(file).find((d) => d.displayName === name);
 	if (!doc) throw new Error(`No encuentro el componente ${name} en ${file}`);
@@ -101,11 +101,11 @@ export function nativeOf(file: string, name: string): NativeTarget[] {
 	}));
 }
 
-/** Props del componente exportado `name` en `file`, en el orden en que se declaran. */
+/** Props of the exported component `name` in `file`, in the order in which they are declared. */
 export function propsOf(file: string, name: string): PropRow[] {
 	const doc = docsOf(file).find((d) => d.displayName === name);
 	if (!doc) throw new Error(`No encuentro el componente ${name} en ${file}`);
-	// Solo las props propias: las heredadas de HTML/React las cuenta `nativeOf`
+	// Only the component's own props: the ones inherited from HTML/React are reported by `nativeOf`
 	return Object.values(doc.props)
 		.filter((p) => !inheritedFrom(p))
 		.map((p) => {

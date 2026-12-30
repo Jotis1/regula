@@ -28,7 +28,7 @@ const FILL = {
 	error: "bg-fg-error-primary",
 };
 
-/** Barra de progreso de 8px con el porcentaje a la derecha, debajo o en una burbuja flotante. */
+/** Progress bar of 8px with the percentage on the right, below or in a floating bubble. */
 export function ProgressBar({
 	value,
 	valuePosition = "right",
@@ -46,7 +46,8 @@ export function ProgressBar({
 	if (floating) {
 		const top = valuePosition === "top-floating";
 		return (
-			// La burbuja sobresale de la barra: el hueco que ocupa se reserva con relleno para no pisar lo de al lado
+			// The bubble sticks out of the bar: the space it takes is reserved with padding so as not to step on what is next to
+			// it
 			<div className={cx("w-full font-body", top ? "pt-[42px]" : "pb-[38px]", className)}>
 				<div
 					role="progressbar"
@@ -57,7 +58,7 @@ export function ProgressBar({
 					className="relative h-2 w-full rounded-full bg-quaternary"
 				>
 					<div className={cx("h-full rounded-full", FILL[color], ADVANCE)} style={{ width }} />
-					{/* Decorativa: el valor ya lo dice `aria-valuenow` */}
+					{/* Decorative: `aria-valuenow` already says the value */}
 					<span
 						aria-hidden="true"
 						className={cx(

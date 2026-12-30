@@ -38,7 +38,7 @@ const TEXT: Record<CheckItemSize, string> = {
 	lg: "text-lg @max-sm:text-md",
 };
 
-/** Una línea con su check: lo que incluye un plan, una ventaja, un paso hecho. Va en una lista. */
+/** A line with its check: what a plan includes, an advantage, a step done. It goes in a list. */
 export function CheckItem({
 	children,
 	variant = "default",

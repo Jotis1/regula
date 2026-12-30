@@ -12,7 +12,7 @@ const selectionChanged = () =>
 		document.dispatchEvent(new Event("selectionchange"));
 	});
 
-/** Selecciona todo el texto del área y avisa, como hace el navegador al arrastrar. */
+/** Selects all the text of the area and notifies, as the browser does when dragging. */
 function selectAll() {
 	const area = screen.getByRole("textbox");
 	const range = document.createRange();
@@ -96,7 +96,7 @@ describe("TextEditor: barras del Figma", () => {
 		await userEvent.click(within(dialog).getByRole("button", { name: "#2563eb" }));
 		await waitFor(() => expect(exec).toHaveBeenCalledWith("foreColor", false, "#2563eb"));
 		expect(onChange).toHaveBeenCalled();
-		// Elegir una muestra cierra el selector
+		// Choosing a swatch closes the picker
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 		await userEvent.click(screen.getByRole("button", { name: "Color del texto" }));
 		const field = (await screen.findByRole("textbox", { name: "Personalizado" })) as HTMLInputElement;
@@ -104,7 +104,7 @@ describe("TextEditor: barras del Figma", () => {
 		await userEvent.type(field, "7F56D9{Enter}");
 		await waitFor(() => expect(exec).toHaveBeenLastCalledWith("foreColor", false, "#7F56D9"));
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-		// Un hex a medias no cambia nada y deja abierto el selector
+		// A half-typed hex changes nothing and leaves the picker open
 		await userEvent.click(screen.getByRole("button", { name: "Color del texto" }));
 		const half = (await screen.findByRole("textbox", { name: "Personalizado" })) as HTMLInputElement;
 		const calls = exec.mock.calls.length;
@@ -131,13 +131,13 @@ describe("TextEditor: barras del Figma", () => {
 		expect(screen.queryByRole("toolbar")).toBeNull();
 		const area = selectAll();
 		const bar = await screen.findByRole("toolbar", { name: "Formato" });
-		// sm: los botones de la simple
+		// sm: the buttons of the simple one
 		expect(within(bar).getAllByRole("button")).toHaveLength(7);
 		await userEvent.click(within(bar).getByRole("button", { name: "Negrita" }));
 		expect(exec).toHaveBeenCalledWith("bold", false, undefined);
 		fireEvent.keyDown(area, { key: "Escape" });
 		await waitFor(() => expect(screen.queryByRole("toolbar")).toBeNull());
-		// Mientras siga seleccionado, no vuelve; sin selección y al volver a seleccionar, sí
+		// While it is still selected, it does not come back; without a selection and on selecting again, it does
 		selectionChanged();
 		expect(screen.queryByRole("toolbar")).toBeNull();
 		window.getSelection()?.removeAllRanges();
@@ -150,7 +150,7 @@ describe("TextEditor: barras del Figma", () => {
 		render(<TextEditor toolbar="floating" defaultValue={HTML} />);
 		const area = selectAll();
 		const bar = await screen.findByRole("toolbar", { name: "Formato" });
-		// md: los de la avanzada, sin los selectores
+		// md: the ones of the advanced one, without the selects
 		expect(within(bar).getByRole("button", { name: "Insertar imagen" })).toBeTruthy();
 		expect(bar.querySelector("[aria-label='Tipo de letra']")).toBeNull();
 		const italic = within(bar).getByRole("button", { name: "Cursiva" });
@@ -161,7 +161,7 @@ describe("TextEditor: barras del Figma", () => {
 	});
 
 	it("flotante: se centra en la selección sin salirse del editor por los lados", async () => {
-		// jsdom no calcula medidas: editor de 300 px, barra de 200 px y selección de 10 px de ancho
+		// jsdom does not work out sizes: a 300 px editor, a 200 px bar and a selection 10 px wide
 		const rect = (left: number) => ({ left, top: 100, width: 10, height: 20 }) as DOMRect;
 		const spies = [
 			vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(200),

@@ -1,12 +1,13 @@
 ---
-// Índice de componentes (design D5 y D8 de redesign-docs-site-v2): cabecera con el buscador,
-// el mapa de los grupos («Qué necesitas hacer») y, debajo, cada grupo con sus cards.
+// Component index (design D5 and D8 of redesign-docs-site-v2): header with the search field, the map of the groups
+// («Qué necesitas hacer») and, below, each group with its cards.
 //
-// La vista previa de cada card es una captura WebP de lo más característico del componente (ShowcaseImage.astro,
-// change adopt-untitled-ui-icons), en claro y en oscuro; la hace scripts/capture-showcases.ts.
+// The preview of each card is a WebP screenshot of what is most characteristic of the component (ShowcaseImage.astro,
+// change adopt-untitled-ui-icons), in light and in dark; scripts/capture-showcases.ts takes it.
 //
-// Todo es HTML del servidor: sin JavaScript se ve entero y el buscador, que no haría nada, no se pinta
-// (`noscript:hidden`). Con él, src/lib/component-index.ts filtra las cards y retira el `Skeleton` de cada captura al cargar.
+// Everything is HTML from the server: without JavaScript it is all visible and the search field, which would do
+// nothing, is not painted (`noscript:hidden`). With it, src/lib/component-index.ts filters the cards and removes the
+// `Skeleton` of each screenshot when it loads.
 import { getCollection } from "astro:content";
 import { Badge, Button, EmptyState, Input, LinkCard, PageHeader } from "@jotis-me/react";
 import { SearchLg } from "@untitledui/icons";
@@ -23,9 +24,9 @@ const groups = COMPONENT_GROUPS;
 const streamCount = groups.find((g) => g.stream)?.components.length ?? 0;
 // The four groups the stream pieces had: a link to any of them still gets to where they are
 const OLD_STREAM_IDS = ["stream-alertas", "stream-escenas", "stream-overlay", "stream-canal"];
-// Las tres primeras cards, las que antes se ven, no son perezosas: una de ellas suele ser el LCP
+// The first three cards, the ones seen first, are not lazy: one of them is usually the LCP
 const eagerSet = new Set((COMPONENT_GROUPS[0]?.components ?? []).slice(0, 3));
-// `<` fuera del JSON para que nada cierre la etiqueta <script>
+// `<` out of the JSON so that nothing closes the <script> tag
 const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
 ---
 
@@ -85,7 +86,7 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 					<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 max-sm:[&_a>span:nth-child(2)]:hidden xl:grid-cols-3 xl:gap-4" data-group={group.id}>
 						{group.components.map((name) => (
 							<LinkCard as="li" href={`/components/${slugOf(name)}/`} title={labelOf(name)}>
-								{/* La vista previa va fuera del enlace (HTML válido y sin nada interactivo dentro de él): LinkCard estira el enlace sobre toda la card */}
+								{/* The preview goes outside the link (valid HTML and nothing interactive inside it): LinkCard stretches the link over the whole card */}
 								<ShowcaseImage slot="preview" name={name} slug={slugOf(name)} eager={eagerSet.has(name)} />
 								<InlineCode slot="description" text={descriptions.get(name) ?? ""} />
 							</LinkCard>
@@ -96,7 +97,7 @@ const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c"
 		}
 
 		<div data-index-empty hidden>
-			{/* El título entra por su slot, con el hueco de lo buscado; `title=""` solo cumple el tipo, como en SectionTitle */}
+			{/* The title goes in through its slot, with the gap for what was searched; `title=""` only satisfies the type, as in SectionTitle */}
 			<EmptyState
 				title=""
 				description="Ningún componente coincide. Revisa la errata o prueba con lo que hace: «fecha», «tabla», «aviso»."

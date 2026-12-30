@@ -1,4 +1,4 @@
-// Construye dist/ a partir de src/tokens.json. Uso: bun run scripts/build.ts
+// Builds dist/ from src/tokens.json. Usage: bun run scripts/build.ts
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
@@ -18,7 +18,7 @@ const dist = join(root, "dist");
 const require = createRequire(import.meta.url);
 const tokens: TokensFile = JSON.parse(readFileSync(join(root, "src/tokens.json"), "utf8"));
 
-// Fuentes: mismas tipografías OFL que la guía, tomadas de npm (el artefacto no deja extraer binarios)
+// Fonts: the same OFL typefaces as the guide, taken from npm (the artifact does not let binaries be extracted)
 const geist = join(dirname(require.resolve("geist/package.json")), "dist/fonts");
 const bricolage = join(
 	dirname(require.resolve("@fontsource-variable/bricolage-grotesque/package.json")),

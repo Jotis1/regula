@@ -12,7 +12,7 @@ const TEAMS = [
 	{ value: "mkt", label: "Márketing", supporting: "8 usuarios" },
 ];
 
-// Con la lista abierta, React Aria oculta el resto de la página a la tecnología de apoyo: `hidden` lo sigue encontrando.
+// With the list open, React Aria hides the rest of the page from assistive technology: `hidden` still finds it.
 const field = () => screen.getByRole("button", { name: /^Equipos/, hidden: true });
 const option = (name: string) => screen.getByRole("option", { name: new RegExp(name) });
 

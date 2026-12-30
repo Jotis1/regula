@@ -1,4 +1,4 @@
-// Puertos de las vistas previas decorativas, maquetas y multimedia de la guía (reference/components/*/preview.html).
+// Ports of the guide's decorative, mockup and multimedia previews (reference/components/*/preview.html).
 
 import {
 	BackgroundPattern,
@@ -285,11 +285,11 @@ export function ExampleCardExample() {
 export function ScaledPreviewExample() {
 	return (
 		<div className="flex flex-wrap items-start gap-6">
-			{/* Una escena de 1920 de ancho en una caja de 360: la escala sale sola (0,1875) */}
+			{/* A scene 1920 wide in a box of 360: the scale works itself out (0.1875) */}
 			<ScaledPreview width={1920} box={[360, 203]} className="rounded-lg border border-secondary">
 				<StreamScene scale={1} type="starting" seconds={300} countdownLabel="Para empezar" />
 			</ScaledPreview>
-			{/* Una pieza de 560 de ancho con la escala dada, 0,6 */}
+			{/* A piece 560 wide with the scale given, 0.6 */}
 			<ScaledPreview
 				width={560}
 				scale={0.6}

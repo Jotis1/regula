@@ -33,8 +33,8 @@ const STORE_NAMES: Record<AppStore, string> = {
 };
 
 /**
- * Insignia de tienda de apps (Figma `Mobile app store badge`, `1303:2162`): Google Play, App Store, Mac App Store,
- * Galaxy Store y AppGallery, en `md` y `lg`, en relleno o en contorno. Es un enlace con el nombre de la tienda.
+ * App store badge (Figma `Mobile app store badge`, `1303:2162`): Google Play, App Store, Mac App Store, Galaxy Store
+ * and AppGallery, in `md` and `lg`, filled or outlined. It is a link with the name of the store.
  */
 export function AppStoreBadge({
 	store,

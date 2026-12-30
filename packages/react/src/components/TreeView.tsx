@@ -104,7 +104,7 @@ function find(items: TreeItem[], id: Key): TreeItem | undefined {
 	return undefined;
 }
 
-/** Hojas (elementos sin hijos) de un elemento, o él mismo si es hoja. */
+/** Leaves (items without children) of an item, or the item itself if it is a leaf. */
 function leaves(item: TreeItem): string[] {
 	return item.children?.length ? item.children.flatMap(leaves) : [item.id];
 }
@@ -197,14 +197,15 @@ const Toggle = ({ open }: { open: boolean }) => (
 const nameOf = (item: TreeItem) => item.textValue ?? (typeof item.label === "string" ? item.label : item.id);
 
 /**
- * Árbol de carpetas y archivos desplegable, con guías de nivel.
- * Clic, Enter o espacio eligen el elemento y abren o cierran la carpeta; las flechas mueven el foco sin elegir (→ ← abren y cierran).
+ * Expandable tree of folders and files, with level guides.
+ * Click, Enter or space choose the item and open or close the folder; the arrows move the focus without choosing (→ ←
+ * open and close).
  */
 export function TreeView(props: TreeViewProps) {
 	return props.variant === "advanced" ? <AdvancedTreeView {...props} /> : <ClassicTreeView {...props} />;
 }
 
-// La fila `sm` es la de siempre, letra a letra; `md` solo cambia el alto y la letra
+// The `sm` row is the usual one, letter by letter; `md` only changes the height and the font
 const ROW_SM =
 	"group relative flex cursor-pointer items-center gap-2 rounded-md py-1.5 pr-2 text-sm font-semibold text-tertiary outline-none data-focus-visible:shadow-focus-ring data-hovered:bg-primary_hover data-hovered:text-secondary data-selected:bg-secondary_hover data-selected:text-secondary [&_svg]:text-fg-quaternary data-selected:[&_svg]:text-fg-tertiary";
 const ROW_MD = ROW_SM.replace("py-1.5", "py-2").replace("text-sm", "text-md");
@@ -260,7 +261,7 @@ function ClassicTreeView({
 									<span aria-hidden="true">
 										{Array.from({ length: level - 1 }, (_, k) => (
 											<i
-												// biome-ignore lint/suspicious/noArrayIndexKey: una guía por nivel, fija
+												// biome-ignore lint/suspicious/noArrayIndexKey: one guide per level, fixed
 												key={k}
 												className="absolute -top-0.5 -bottom-0.5 w-px bg-[var(--border-secondary)]"
 												style={{ left: 19 + k * step }}
@@ -285,7 +286,7 @@ function ClassicTreeView({
 			);
 		});
 
-	// Un solo elemento raíz: React Aria deja junto al árbol una plantilla y marcadores ocultos
+	// A single root element: React Aria leaves a template and hidden markers next to the tree
 	return (
 		<div ref={box} className={cx("relative", className)}>
 			<Movable items={items} onMove={onMove}>
@@ -297,7 +298,8 @@ function ClassicTreeView({
 						selectionBehavior="toggle"
 						disallowEmptySelection
 						selectedKeys={current ? [current] : []}
-						// La selección la llevan los clics y Enter o espacio (onPress de cada fila); React Aria solo la pinta
+						// The selection is handled by the clicks and Enter or space (onPress of each row); React Aria only renders
+						// it
 						onSelectionChange={() => {}}
 						expandedKeys={expanded}
 						onExpandedChange={setExpanded}
@@ -335,7 +337,7 @@ function AdvancedTreeView({
 		const n = l.filter((id) => on.has(id)).length;
 		return n === 0 ? false : n === l.length ? true : "mixed";
 	};
-	// React Aria lleva como seleccionados los elementos marcados del todo (hojas y carpetas completas)
+	// React Aria keeps as selected the items that are fully checked (leaves and complete folders)
 	const selectedKeys = new Set<Key>();
 	const walk = (list: TreeItem[]) => {
 		for (const it of list) {
@@ -353,7 +355,7 @@ function AdvancedTreeView({
 		const item = toggledId !== undefined ? find(items, toggledId) : undefined;
 		if (!item) return;
 		const l = leaves(item);
-		// Una carpeta a medias se marca entera al pulsarla
+		// A half-checked folder is checked whole when pressed
 		const turnOn = added !== undefined;
 		setChecked(turnOn ? [...new Set([...checked, ...l])] : checked.filter((id) => !l.includes(id)));
 	};
@@ -383,7 +385,7 @@ function AdvancedTreeView({
 									<span aria-hidden="true">
 										{Array.from({ length: level - 1 }, (_, k) => (
 											<i
-												// biome-ignore lint/suspicious/noArrayIndexKey: un conector por nivel, fijo
+												// biome-ignore lint/suspicious/noArrayIndexKey: one connector per level, fixed
 												key={k}
 												className={cx(
 													"absolute w-px bg-[var(--border-primary)]",

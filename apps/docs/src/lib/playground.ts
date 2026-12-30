@@ -1,25 +1,25 @@
-// Motor del ejemplo interactivo de la página de componente (design D3 de docs-site-with-own-components). De la tabla de
-// props (`propsOf`) salen los controles: un selector por prop con valores cerrados, un interruptor por booleano, un
-// campo numérico por número y un selector de icono por prop de icono. Los ajustes de cada componente (rango de un
-// número, contenido preparado, props ocultas) y su punto de partida se escriben en su `Start`.
+// Engine of the interactive example of the component page (design D3 of docs-site-with-own-components). The controls
+// come from the table of props (`propsOf`): a select for each prop with a closed set of values, a toggle for each
+// boolean, a number field for each number and an icon picker for each icon prop. The tweaks of each component (range of
+// a number, prepared content, hidden props) and its start are written in its `Start`.
 import { astroPage, crossesAstro, isLive } from "./client-code";
 import { type Constant, constantOf } from "./constants";
 import type { PropRow } from "./props";
 
-/** Un valor de prop que cruza de Astro a la isla. */
+/** A prop value that crosses from Astro to the island. */
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
-/** Un valor preparado para una prop que recibe contenido (un nodo, una lista, un objeto) y el JSX que lo escribe. */
+/** A prepared value for a prop that receives content (a node, a list, an object) and the JSX that writes it. */
 export interface ContentOption {
 	label: string;
-	/** Lo que se le pasa al componente. */
+	/** What is passed to the component. */
 	value: unknown;
-	/** Cómo se escribe en el código copiable: `<Avatar initials="AD" />`, `[{ ... }]`. */
+	/** How it is written in the copyable code: `<Avatar initials="AD" />`, `[{ ... }]`. */
 	code: string;
 	/** What the code needs over the component: a component of its own, when it uses a hook. */
 	setup?: string;
 	/**
-	 * Lo que el código necesita importar además del componente: nombres de @jotis-me/react o, por módulo,
+	 * What the code needs to import besides the component: names of @jotis-me/react or, by module,
 	 * `{ "@jotis-me/assets/logos": ["SocialGoogleLogo"] }`.
 	 */
 	imports?: string[] | Record<string, string[]>;
@@ -33,61 +33,70 @@ export type Control =
 	/** `required`: the component needs the prop, so the panel does not offer to remove it. */
 	| { kind: "icon"; prop: string; required?: true }
 	| { kind: "content"; prop: string; options: ContentOption[]; required?: true }
-	/** Un campo de texto, para las props que son un texto libre (`label`, `hint`) y para el texto entre las etiquetas. */
+	/** A text field, for the props that are free text (`label`, `hint`) and for the text between the tags. */
 	| { kind: "text"; prop: string };
 
-/** Ajuste de una prop de un componente sobre el control que saldría de su tipo. */
+/** Tweak of a prop of a component over the control that would come from its type. */
 export type Tweak =
 	| { kind: "hidden" }
 	/** A native attribute that the table does not have (`disabled` in Button), or a prop that would not have this control. */
 	| { kind: "toggle" }
 	| { kind: "text" }
 	| { kind: "number"; min?: number; max?: number; step?: number }
-	/** Un selector con estos valores, para una prop cuyo tipo es un alias que la tabla no despliega (`ChartLegendPosition`). */
+	/**
+	 * A select with these values, for a prop whose type is an alias that the table does not expand
+	 * (`ChartLegendPosition`).
+	 */
 	| { kind: "choice"; values: string[]; coerce?: boolean }
 	| { kind: "icon" }
 	| { kind: "content"; options: ContentOption[] };
 
 /**
- * Lo que vale cada prop: texto (selectores, iconos y contenido por su etiqueta), booleano o número en los controles; lo
- * que ponga un atajo en las demás (un objeto, por ejemplo). `undefined`: sin valor.
+ * What each prop is worth: text (selects, icons, and content by its label), boolean or number in the controls; whatever
+ * a shortcut sets in the others (an object, for example). `undefined`: no value.
  */
 export type State = Record<string, unknown>;
 
 /**
- * Una regla de incompatibilidad: cuando las props actuales cumplen `when`, las de `disable` no aplican. En `when`,
- * `true` es «tiene algún valor», `null` «no tiene valor», una lista es «es uno de estos» y cualquier otro valor, «es igual a».
- * A value of a content control goes by the label of its option.
+ * An incompatibility rule: when the current props meet `when`, the ones in `disable` do not apply. In `when`, `true` is
+ * "has some value", `null` "has no value", a list is "is one of these" and any other value, "is equal to". A value of a
+ * content control goes by the label of its option.
  */
 export interface Rule {
 	when: Record<string, unknown>;
 	disable: string[];
-	/** Props que sí hacen falta cuando la regla aplica (el `label` de un botón de solo icono), salvo que ya valgan algo. */
+	/**
+	 * Props that are needed when the rule applies (the `label` of an icon-only button), unless they already have a
+	 * value.
+	 */
 	set?: Record<string, unknown>;
-	/** Por qué no aplican: se muestra bajo el control desactivado y se anuncia. */
+	/** Why they do not apply: it is shown below the control that is off, and announced. */
 	reason: string;
 }
 
-/** Un grupo plegable de controles del inspector: su nombre y las props que lleva, en orden. */
+/** A collapsible group of controls of the inspector: its name and the props that it has, in order. */
 export interface Group {
 	name: string;
 	props: string[];
 }
 
-/** Un atajo: un uso real del componente, con las props que lo definen. Se elige en el desplegable de atajos. */
+/**
+ * A shortcut: a real use of the component, with the props that define it. It is chosen in the dropdown of shortcuts.
+ */
 export interface Shortcut {
 	label: string;
 	props: Record<string, unknown>;
 }
 
 export interface Start {
-	/** Props mínimas para que el componente se pinte con sentido. */
+	/** Minimum props for the component to be painted in a way that makes sense. */
 	props?: Record<string, unknown>;
-	/** Texto entre las etiquetas. */
+	/** Text between the tags. */
 	children?: string;
 	/**
-	 * Alto del marco, en px, para los componentes que llenan a su padre (`absolute inset-0`, como BackgroundPattern):
-	 * sin él, su padre no mide nada y no se ven. Con marco, el playground no pone su rejilla de fondo.
+	 * Height of the frame, in px, for the components that fill their parent (`absolute inset-0`, like
+	 * BackgroundPattern): without it, their parent has no size and they are not seen. With a frame, the playground does
+	 * not add its background grid.
 	 */
 	fill?: number;
 	/**
@@ -99,28 +108,29 @@ export interface Start {
 	atTop?: true;
 	/** Taller than half of a phone: there, its canvas shows it whole and goes away with the scroll. */
 	tall?: true;
-	/** Ajustes por prop: rango de un número, contenido preparado, props que no se mueven. */
+	/** Tweaks by prop: range of a number, prepared content, props that do not move. */
 	tweaks?: Record<string, Tweak>;
-	/** Props incompatibles entre sí. */
+	/** Props that are incompatible with each other. */
 	rules?: Rule[];
 	/**
-	 * Los grupos plegables del inspector (design D3 de redesign-docs-site-v2), en orden: el primero va abierto. Sin
-	 * `groups`, un solo grupo «Propiedades» con todos los controles (`groupsOf`, en `./playground-inspector`).
+	 * The collapsible groups of the inspector (design D3 of redesign-docs-site-v2), in order: the first one starts
+	 * open. Without `groups`, a single group «Propiedades» with all the controls (`groupsOf`, in
+	 * `./playground-inspector`).
 	 */
 	groups?: Group[];
 	/** The shortcuts of the list: real uses that take two or more props. One prop is already a control. */
 	shortcuts?: Shortcut[];
 	/**
-	 * Pares «Esto sí, esto no» de «Cuándo usarlo» y «Evita» (design D3 de redesign-docs-site-v2): el arranque pone los
-	 * especímenes y la ficha del componente, el texto. No cruzan a la isla del ejemplo interactivo.
+	 * «Esto sí, esto no» pairs of «Cuándo usarlo» and «Evita» (design D3 of redesign-docs-site-v2): the start gives the
+	 * specimens and the card of the component, the text. They do not cross to the island of the interactive example.
 	 */
 	examples?: ExamplePair[];
 }
 
 /**
- * Un componente pintado en una tarjeta de ejemplo, como datos: su nombre (por defecto, el del arranque), sus props
- * (iconos por su nombre, como en `props`) y su texto. Una prop que recibe un nodo (`actions`) se escribe igual: un
- * espécimen o una lista de ellos.
+ * A component painted in an example card, as data: its name (by default, the one of the start), its props (icons by
+ * their name, as in `props`) and its text. A prop that receives a node (`actions`) is written the same way: a specimen
+ * or a list of them.
  */
 export interface Specimen {
 	component?: string;
@@ -128,20 +138,23 @@ export interface Specimen {
 	children?: string;
 }
 
-/** Un lado de un par: lo que se pinta y la frase de la ficha que lo explica. */
+/** One side of a pair: what is painted and the sentence of the card that explains it. */
 export interface ExampleSide {
-	/** Una frase de la ficha del componente, letra a letra (con sus marcas de Markdown): es el pie de la tarjeta. */
+	/**
+	 * A sentence of the component's guide card, letter by letter (with its Markdown marks): it is the caption of the
+	 * example card.
+	 */
 	caption: string;
 	specimens: Specimen[];
-	/** Ancho máximo de los especímenes, en px (campos, estados vacíos). */
+	/** Maximum width of the specimens, in px (fields, empty states). */
 	width?: number;
-	/** Alto del marco, en px, para lo que llena a su padre (un `Modal` con `contained`). */
+	/** Height of the frame, in px, for what fills its parent (a `Modal` with `contained`). */
 	frame?: number;
 }
 
 export interface ExamplePair {
 	/**
-	 * La sección de la página en la que va.
+	 * The section of the page where it goes.
 	 * @default "uso"
 	 */
 	section?: "uso" | "evita";
@@ -154,15 +167,15 @@ export interface Playground {
 	start: Start;
 	controls: Control[];
 	interactive: boolean;
-	/** Sobre fondo oscuro, como sus ejemplos (Stream). */
+	/** On a dark background, like its examples (Stream). */
 	dark: boolean;
 	/** How a constant with the value of each prop is typed (`constantTypes`): the long ones go out of the component. */
 	types?: Record<string, string> | undefined;
 }
 
 /**
- * Props que no se mueven desde el playground: las controladas y de estado (abrir, valor, foco, animaciones de
- * entrada y salida) y `contained`, que solo sirve para pintar una capa dentro de una caja.
+ * Props that are not moved from the playground: the controlled and state ones (open, value, focus, enter and exit
+ * animations) and `contained`, which only serves to paint a layer inside a box.
  */
 export const EXCLUDED = new Set([
 	"open",
@@ -183,8 +196,8 @@ export const EXCLUDED = new Set([
 const UNSEEN = /^(aria-.+|alt|imageAlt|headingLevel)$/;
 
 /**
- * Props de texto que no se escriben a mano en el ejemplo: clases, identificadores, nombres de formulario, direcciones y
- * valores. Ni ellas ni las que empiezan por `default` o `selected` tienen campo de texto.
+ * Text props that are not typed by hand in the example: classes, identifiers, form names, addresses and values. Neither
+ * they nor the ones that start with `default` or `selected` have a text field.
  */
 const NOT_TEXT = new Set([
 	"className",
@@ -207,11 +220,13 @@ const NOT_TEXT = new Set([
 	"segment",
 ]);
 
-/** Las props `ReactNode` que suelen ser un texto: tienen campo de texto. Las demás (`actions`, `media`) esperan nodos. */
+/**
+ * The `ReactNode` props that are usually a text: they have a text field. The others (`actions`, `media`) expect nodes.
+ */
 const TEXT_NODE =
 	/^(label|hint|title|subtitle|description|caption|prefix|note|text|quote|supporting|tagline|eyebrow)$/;
 
-/** Una prop de texto libre: `string` (salvo las técnicas) o un `ReactNode` que suele ser un texto. */
+/** A free text prop: `string` (except the technical ones) or a `ReactNode` that is usually a text. */
 function isText(row: PropRow, given: unknown): boolean {
 	if (given !== undefined && typeof given !== "string") return false;
 	if (row.type === "string")
@@ -220,21 +235,21 @@ function isText(row: PropRow, given: unknown): boolean {
 	return TEXT_NODE.test(row.name) || (typeof given === "string" && row.name !== "children");
 }
 
-/** Las props de icono. En el ejemplo se escriben con el nombre del componente (`"Plus"`), que cruza como texto. */
+/** The icon props. In the example they are written with the name of the component (`"Plus"`), which crosses as text. */
 const ICON_PROP = /^icon(Leading|Trailing|Only)?$/;
 
-/** Las claves que llevan un icono, también dentro de objetos y listas (`{ icon: "Plus" }`). */
+/** The keys that carry an icon, also inside objects and lists (`{ icon: "Plus" }`). */
 export const ICON_KEY = /^(icon|iconLeading|iconTrailing|iconOnly|trailing)$/;
 const ICON_IN_JSON = /"(icon|iconLeading|iconTrailing|iconOnly|trailing)":"([A-Z][A-Za-z0-9]*)"/g;
 
-/** Los componentes de icono que nombra un valor (en una prop de icono, o dentro de un objeto o lista). */
+/** The icon components that a value names (in an icon prop, or inside an object or list). */
 export function iconNamesIn(prop: string, value: unknown): string[] {
 	if (typeof value === "string") return ICON_KEY.test(prop) && /^[A-Z]/.test(value) ? [value] : [];
 	if (value === null || typeof value !== "object") return [];
 	return [...JSON.stringify(value).matchAll(ICON_IN_JSON)].map((m) => m[2] as string);
 }
 
-/** `error` (`string | boolean`) se maneja como contenido preparado: sin error o con un mensaje. */
+/** `error` (`string | boolean`) is handled as prepared content: without error or with a message. */
 const ERROR_OPTION: ContentOption = {
 	label: "Con error",
 	value: "Revisa este campo.",
@@ -243,13 +258,13 @@ const ERROR_OPTION: ContentOption = {
 
 const unquote = (v: string) => v.replace(/^"|"$/g, "");
 
-/** La opción que lleva el valor del punto de partida de una prop de contenido. */
+/** The option that has the start value of a content prop. */
 export const DEFAULT_OPTION = "Por defecto";
 // A function has no JSON: without the check, any of them would be the same as no value
 const same = (a: unknown, b: unknown) =>
 	a === b || (JSON.stringify(a) !== undefined && JSON.stringify(a) === JSON.stringify(b));
 
-/** Un valor como JS para el código copiable: claves sin comillas y los iconos como identificador. */
+/** A value as JS for the copyable code: keys without quotes and the icons as identifiers. */
 export function codeOfValue(value: unknown, key = "", indent = 0): string {
 	const pad = "\t".repeat(indent + 1);
 	const end = "\t".repeat(indent);
@@ -278,21 +293,22 @@ export const prepared = (label: string, value: unknown): ContentOption => ({
 });
 
 /**
- * Los controles de un componente desde su tabla de props y sus ajustes. Una unión solo da selector si todos sus
- * valores son cadenas; un `number`, un campo numérico; una prop de icono, un selector de icono; el resto de tipos
- * (funciones, nodos, listas) solo tiene control si el ajuste le da contenido preparado.
+ * The controls of a component from its table of props and its tweaks. A union only gives a select if all its values are
+ * strings; a `number`, a number field; an icon prop, an icon picker; the other types (functions, nodes, lists) only
+ * have a control if the tweak gives them prepared content.
  */
 export function controlsOf(
 	rows: PropRow[],
 	tweaks: Record<string, Tweak> = {},
 	startProps: Record<string, unknown> = {},
-	/** El texto entre las etiquetas del punto de partida: con él, hay un campo de texto `children`. */
+	/** The text between the tags of the start: with it, there is a `children` text field. */
 	children?: string,
 ): Control[] {
 	const controls: Control[] = [];
-	// El texto entre las etiquetas, salvo que un ajuste le dé contenido preparado o lo oculte
+	// The text between the tags, unless a tweak gives it prepared content or hides it
 	if (children !== undefined && !tweaks.children) controls.push({ kind: "text", prop: "children" });
-	// `value` es estado cuando el componente avisa de sus cambios; en uno que solo muestra (ProgressBar), es un dato
+	// `value` is state when the component reports its changes; in one that only displays (ProgressBar), it is a piece
+	// of data
 	const controlled = rows.some((r) => r.name === "onChange");
 	for (const row of rows) {
 		const tweak = tweaks[row.name];
@@ -305,8 +321,8 @@ export function controlsOf(
 			!row.required && row.defaultValue === undefined && startProps[row.name] === undefined
 				? { optional: true as const }
 				: {};
-		// Un ajuste de contenido o de selector gana a la exclusión: lo controlado de un componente puede ofrecer valores
-		// preparados, y una prop excluida por su nombre puede ser otra cosa (`state` en StreamPoll es el de la votación)
+		// A content or select tweak wins over the exclusion: a controlled prop of a component can offer prepared
+		// values, and a prop excluded by its name can be something else (`state` in StreamPoll is the one of the poll)
 		const declared = tweak?.kind === "content" || tweak?.kind === "choice";
 		if (
 			!declared &&
@@ -322,7 +338,8 @@ export function controlsOf(
 			continue;
 		}
 		if (tweak?.kind === "content") {
-			// El valor del punto de partida es la primera opción: sin ella, un control de contenido sin elegir quitaría la prop
+			// The start value is the first option: without it, a content control with nothing chosen would remove the
+			// prop
 			const given = startProps[row.name];
 			const options =
 				given === undefined || tweak.options.some((o) => same(o.value, given) || o.label === given)
@@ -372,7 +389,7 @@ export function controlsOf(
 			});
 			continue;
 		}
-		// Uniones de literales: textos, `false`, `true` o números (`false | "right" | "bottom"`, `4 - 6`)
+		// Unions of literals: texts, `false`, `true` or numbers (`false | "right" | "bottom"`, `4 - 6`)
 		const parts = row.type.split(/ [|-] /);
 		const literal = (p: string) => /^"[^"]*"$/.test(p) || /^(false|true|\d+(\.\d+)?)$/.test(p);
 		if (!tweak && isText(row, startProps[row.name])) {
@@ -402,7 +419,9 @@ export function controlsOf(
 	return controls;
 }
 
-/** El valor con el que empieza cada control: el del punto de partida, su valor por defecto, ninguno si puede, o el primero. */
+/**
+ * The value that each control starts with: the one of the start, its default value, none if it can, or the first one.
+ */
 export function initialState(pg: Pick<Playground, "start" | "controls">): State {
 	const state: State = {};
 	for (const c of pg.controls) {
@@ -422,7 +441,7 @@ export function initialState(pg: Pick<Playground, "start" | "controls">): State 
 				state[c.prop] = typeof given === "string" ? given : undefined;
 				break;
 			case "content":
-				// Empieza en la opción cuyo valor es el del punto de partida, si la hay
+				// Starts at the option whose value is the one of the start, if there is one
 				state[c.prop] =
 					given === undefined
 						? undefined
@@ -440,11 +459,14 @@ export function initialState(pg: Pick<Playground, "start" | "controls">): State 
 	return state;
 }
 
-/** El campo de texto del texto entre las etiquetas: no es una prop, lo da `childrenOf`. */
+/** The text field of the text between the tags: it is not a prop, `childrenOf` gives it. */
 const isChildrenText = (pg: Pick<Playground, "start">, c: Control | undefined) =>
 	c?.kind === "text" && c.prop === "children" && pg.start.children !== undefined;
 
-/** El valor de una prop según su control: el de la opción de contenido, el número o el texto; `undefined` si no tiene. */
+/**
+ * The value of a prop according to its control: the one of the content option, the number or the text; `undefined` if
+ * it has none.
+ */
 function resolveValue(c: Control | undefined, value: State[string]): unknown {
 	if (value === undefined || value === "") return undefined;
 	if (c?.kind === "content") return c.options.find((o) => o.label === value)?.value;
@@ -466,7 +488,7 @@ const matches = (when: unknown, value: unknown) =>
 				? when.includes(value)
 				: when === value;
 
-/** Las reglas que aplican con lo que valen las props ahora. */
+/** The rules that apply with what the props are worth now. */
 function activeRules(pg: Pick<Playground, "start" | "controls">, state: State): Rule[] {
 	const rules = pg.start.rules;
 	if (!rules?.length) return [];
@@ -480,7 +502,7 @@ function activeRules(pg: Pick<Playground, "start" | "controls">, state: State): 
 	);
 }
 
-/** Las props desactivadas por las reglas con lo que valen ahora, y el motivo de cada una. */
+/** The props turned off by the rules with what they are worth now, and the reason for each one. */
 export function disabledProps(
 	pg: Pick<Playground, "start" | "controls">,
 	state: State,
@@ -491,29 +513,29 @@ export function disabledProps(
 	return out;
 }
 
-/** El punto de partida con el estado encima, sin quitar nada: es lo que miran las reglas. */
+/** The start with the state on top, without removing anything: it is what the rules look at. */
 function rawProps(pg: Pick<Playground, "start" | "controls">, state: State): Record<string, unknown> {
 	const byProp = new Map(pg.controls.map((c) => [c.prop, c]));
 	const props: Record<string, unknown> = { ...pg.start.props };
 	for (const [prop, value] of Object.entries(state)) {
 		const control = byProp.get(prop);
 		if (isChildrenText(pg, control)) continue;
-		// Un atajo puede vaciar una prop sin control (el `placeholder` del punto de partida)
+		// A shortcut can empty a prop without a control (the `placeholder` of the start)
 		if (!control && value === "") {
 			delete props[prop];
 			continue;
 		}
 		const v = resolveValue(control, value);
 		if (v !== undefined) props[prop] = v;
-		// Un control de icono, número o contenido sin valor quita la prop del punto de partida
+		// An icon, number or content control without a value removes the prop of the start
 		else if (control && control.kind !== "toggle" && control.kind !== "choice") delete props[prop];
 	}
 	return props;
 }
 
 /**
- * Las props con las que se pinta: el punto de partida con los controles encima (los sin valor no se pasan), sin las
- * que desactiva alguna regla y con las que esas reglas piden.
+ * The props it is painted with: the start with the controls on top (the ones without a value are not passed), without
+ * the ones that some rule turns off and with the ones that those rules ask for.
  */
 export function propsFor(pg: Pick<Playground, "start" | "controls">, state: State): Record<string, unknown> {
 	const props = rawProps(pg, state);
@@ -538,15 +560,15 @@ export const withTweaks = (pg: Playground, rows: PropRow[], tweaks?: Record<stri
 			}
 		: pg;
 
-/** El texto entre las etiquetas, salvo que una regla lo desactive (`children` en su `disable`). */
+/** The text between the tags, unless a rule turns it off (`children` in its `disable`). */
 export function childrenOf(pg: Pick<Playground, "start" | "controls">, state: State): string | undefined {
 	if ("children" in disabledProps(pg, state) || pg.start.children === undefined) return undefined;
-	// Con campo de texto, lo que se haya escrito en él
+	// With a text field, whatever was typed in it
 	const typed = pg.controls.some((c) => isChildrenText(pg, c));
 	return typed ? (typeof state.children === "string" ? state.children : "") : pg.start.children;
 }
 
-/** Cómo se escribe una prop: `prop`, `prop="texto"` o `prop={expresión}`. Si hay código preparado, es el suyo. */
+/** How a prop is written: `prop`, `prop="text"` or `prop={expression}`. If there is prepared code, it is that one. */
 /** A text of several lines, as it is written in the code. */
 const template = (text: string) => `\`${text.replace(/[\\`]|\$\{/g, "\\$&")}\``;
 
@@ -564,13 +586,13 @@ const LOGOS = "@jotis-me/assets/logos";
 /** The component of a logo: `SocialYoutubeLogo`, `IntegrationFigmaLogoGray`. */
 export const LOGO_NAME = /^(App|Integration|Social|Store)[A-Z0-9]\w*Logo(Gray)?$/;
 
-/** Los imports del código: el componente, los iconos y lo que piden las opciones de contenido elegidas, por módulo. */
+/** The imports of the code: the component, the icons and what the chosen content options ask for, by module. */
 export function importsOf(
 	pg: Pick<Playground, "name" | "start" | "controls">,
 	state: State,
 ): Record<string, string[]> {
 	const out: Record<string, Set<string>> = { [REACT]: new Set([pg.name]) };
-	// Los iconos que se pintan, en una prop de icono o dentro de un objeto o una lista
+	// The icons that are painted, in an icon prop or inside an object or a list
 	for (const [prop, value] of Object.entries(propsFor(pg, state)))
 		for (const name of iconNamesIn(prop, value)) {
 			const module = LOGO_NAME.test(name) ? LOGOS : UNTITLED;
@@ -601,16 +623,16 @@ export function importsOf(
 }
 
 /**
- * El JSX de lo que se ve: las props del punto de partida y las de los controles que no están en su valor por
- * defecto. Un booleano en `false` sin valor por defecto `true` no se escribe.
+ * The JSX of what is seen: the props of the start and the ones of the controls that are not at their default value. A
+ * boolean at `false` without a default value of `true` is not written.
  */
 export function jsxOf(pg: Pick<Playground, "name" | "start" | "controls">, state: State, extra = ""): string {
 	return jsxLines(pg, state, extra).code;
 }
 
 /**
- * El JSX y en qué líneas suyas (desde 1) se escribe cada prop, para marcar las de las props cambiadas. El texto entre
- * las etiquetas va como `children`.
+ * The JSX and on which of its lines (from 1) each prop is written, to highlight the ones of the changed props. The text
+ * between the tags goes as `children`.
  */
 export function jsxLines(
 	pg: Pick<Playground, "name" | "start" | "controls" | "types">,
@@ -621,7 +643,7 @@ export function jsxLines(
 	const byProp = new Map(pg.controls.map((c) => [c.prop, c]));
 	const attrs: string[] = extra ? [extra] : [];
 	const owners: (string | undefined)[] = extra ? [undefined] : [];
-	// Un control de contenido sobre `children` escribe su código entre las etiquetas, no como atributo
+	// A content control over `children` writes its code between the tags, not as an attribute
 	const childrenControl = byProp.get("children");
 	const childCode =
 		childrenControl?.kind === "content"
@@ -641,7 +663,7 @@ export function jsxLines(
 		)
 			continue;
 		if (value === undefined) continue;
-		// Un `false` solo se escribe si quita un valor por defecto `true` o si se ha elegido en un selector
+		// A `false` is only written if it removes a default value of `true` or if it was chosen in a select
 		if (value === false && c?.kind !== "choice" && !(c?.kind === "toggle" && c.default)) continue;
 		const code = c?.kind === "content" ? c.options.find((o) => o.label === state[prop])?.code : undefined;
 		// A long list with a type of the package goes over the component, in a constant
@@ -659,7 +681,7 @@ export function jsxLines(
 	const oneLine = `<${[name, ...attrs].join(" ")}`;
 	const lines: Record<string, number[]> = {};
 	if (oneLine.length + (children?.length ?? 0) <= 72 && !oneLine.includes("\n")) {
-		// En una línea: todas las props van en la primera
+		// On one line: all the props go on the first one
 		for (const prop of owners) if (prop) lines[prop] = [1];
 		if (children !== undefined) lines.children = [1];
 		return {
@@ -668,7 +690,7 @@ export function jsxLines(
 			constants,
 		};
 	}
-	// Una prop por línea (o por varias, si su valor ocupa más de una)
+	// One prop per line (or on several, if its value takes more than one)
 	let at = 2;
 	attrs.forEach((a, i) => {
 		const count = a.split("\n").length;
@@ -676,7 +698,7 @@ export function jsxLines(
 		if (prop) lines[prop] = Array.from({ length: count }, (_, k) => at + k);
 		at += count;
 	});
-	// Sin props, la etiqueta se cierra en su línea: `<ToastProvider>` y no `<ToastProvider` con una línea vacía
+	// Without props, the tag closes on its line: `<ToastProvider>` and not `<ToastProvider` with an empty line
 	const open = attrs.length ? `<${name}\n${attrs.map((a) => `\t${a}`).join("\n")}\n` : `<${name}`;
 	if (children === undefined) return { code: `${open}/>`, lines, constants };
 	lines.children = Array.from({ length: children.split("\n").length }, (_, k) => at + 1 + k);
@@ -684,8 +706,8 @@ export function jsxLines(
 }
 
 /**
- * Código copiable para Next.js y Astro: la importación de @jotis-me/react y el JSX de lo que se ve. `lines` dice en qué
- * líneas de cada versión (desde 1) va cada prop.
+ * Copyable code for Next.js and Astro: the import of @jotis-me/react and the JSX of what is seen. `lines` says on which
+ * lines of each version (from 1) each prop goes.
  */
 export function codeOf(
 	pg: Playground,
@@ -735,7 +757,7 @@ export function codeOf(
 		astro: page
 			? astroPage(pg.interactive || live ? " client:load" : "")
 			: `---\n${top}\n---\n\n${astro.code}`,
-		// Antes del JSX van las importaciones y una línea en blanco; en Astro, además, las dos rayas del frontmatter
+		// Before the JSX go the imports and a blank line; in Astro, also the two fences of the frontmatter
 		lines: {
 			next: shift(next.lines, head + 1 + above + (page ? 2 : 0), above),
 			astro: page ? {} : shift(astro.lines, head + 3, 1),

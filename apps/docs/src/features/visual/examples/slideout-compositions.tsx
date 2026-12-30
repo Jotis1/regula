@@ -1,5 +1,5 @@
-// Composiciones de Slideout: los tipos del Figma (`Slide out menu`, `1240:137582`) hechos solo con componentes de
-// Regula. No se exportan del paquete: son ejemplos para copiar. Cada una pinta el panel abierto en su lienzo
+// Compositions of Slideout: the types of the Figma (`Slide out menu`, `1240:137582`) made only with Regula components.
+// They are not exported from the package: they are examples to copy. Each one paints the panel open on its canvas
 // (`contained`).
 
 import {
@@ -52,7 +52,7 @@ import {
 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 
-/** El lienzo de cada composición: el panel abierto con su velo, del alto que pide. */
+/** The canvas of each composition: the panel open with its overlay, as tall as it asks for. */
 function Lienzo({ alto, children }: { alto: number; children: ReactNode }) {
 	return (
 		<div className="relative overflow-hidden rounded-xl" style={{ height: alto }}>
@@ -62,7 +62,7 @@ function Lienzo({ alto, children }: { alto: number; children: ReactNode }) {
 }
 const cerrar = () => {};
 const cancelar = <Button hierarchy="secondary">Cancelar</Button>;
-/** Un bloque con el título de su sección y el texto de apoyo. */
+/** A block with the title of its section and the supporting text. */
 const Seccion = ({ titulo, texto, children }: { titulo: string; texto?: string; children?: ReactNode }) => (
 	<section className="flex flex-col gap-3">
 		<div>
@@ -85,7 +85,7 @@ const iniciales = (nombre: string) =>
 		.map((p) => p[0])
 		.join("");
 
-/* --- Básicos --- */
+/* --- Basics --- */
 
 export function SlideoutPlaceholderExample() {
 	return (
@@ -288,7 +288,7 @@ export function SlideoutMessageChatExample() {
 	);
 }
 
-/* --- Pagos y planes --- */
+/* --- Payments and plans --- */
 
 const contactoFacturas = (
 	<>
@@ -421,7 +421,7 @@ export function SlideoutPlanExample() {
 	);
 }
 
-/* --- Equipo y filtros --- */
+/* --- Team and filters --- */
 
 const guardarFiltro = <Button hierarchy="link-color">Guardar filtro</Button>;
 
@@ -634,7 +634,7 @@ export function SlideoutProjectDetailsExample() {
 	);
 }
 
-/* --- Archivos --- */
+/* --- Files --- */
 
 export function SlideoutFileUploadExample() {
 	return (
@@ -665,7 +665,7 @@ export function SlideoutFileUploadExample() {
 	);
 }
 
-/* --- Avisos --- */
+/* --- Notices --- */
 
 const guardar = (
 	<>
@@ -838,7 +838,7 @@ export function SlideoutNotificationsExample() {
 	);
 }
 
-/* --- Compras --- */
+/* --- Purchases --- */
 
 export function SlideoutOrderSummaryExample() {
 	return (
@@ -889,9 +889,9 @@ export function SlideoutOrderSummaryExample() {
 	);
 }
 
-/* --- Calendario y ajustes --- */
+/* --- Calendar and settings --- */
 
-/** El día del evento, en el sitio del icono. */
+/** The day of the event, in the place of the icon. */
 const eventDate = (
 	<span className="flex flex-col items-center rounded-lg bg-primary px-3 py-1 text-xs font-semibold text-tertiary shadow-[inset_0_0_0_1px_var(--border-secondary)]">
 		ENE<span className="text-lg text-brand-secondary">8</span>
@@ -1011,7 +1011,7 @@ export function SlideoutUserSettingsExample() {
 	);
 }
 
-/* --- Asistente --- */
+/* --- Wizard --- */
 
 const preguntar = (
 	<MessageInput
@@ -1084,7 +1084,7 @@ export function SlideoutAIAssistantMessageExample() {
 	);
 }
 
-/* --- Proyectos --- */
+/* --- Projects --- */
 
 export function SlideoutShareProjectExample() {
 	return (

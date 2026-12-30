@@ -1,4 +1,4 @@
-// Puertos de las vistas previas de navegación de la guía (reference/components/*/preview.html).
+// Ports of the guide's navigation previews (reference/components/*/preview.html).
 
 import {
 	IntegrationChatgptLogoGray,
@@ -217,7 +217,8 @@ const DD_ACCOUNTS = [
 ];
 
 export function DropdownExample() {
-	// El de elección única (ampliación sobre la guía, el de tema de la cabecera) es de lectura: el estado es de quien lo usa
+	// The single-choice one (an extension of the guide, the theme one in the header) is read-only: the state belongs to
+	// whoever uses it
 	const [theme, setTheme] = useState("claro");
 	return (
 		<div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 24 }}>
@@ -255,7 +256,7 @@ export function DropdownExample() {
 					]}
 				/>
 			</div>
-			{/* Búsqueda dentro del menú, con título de grupo y pie de texto */}
+			{/* Search inside the menu, with a group title and footer text */}
 			<div style={{ width: 280, height: 400 }}>
 				<Dropdown
 					label="Gestionar acceso"
@@ -277,7 +278,7 @@ export function DropdownExample() {
 					]}
 				/>
 			</div>
-			{/* Integraciones: logos de 20px, secciones separadas */}
+			{/* Integrations: 20px logos, separate sections */}
 			<div style={{ width: 280, height: 400 }}>
 				<Dropdown
 					label="Copiar"
@@ -297,7 +298,7 @@ export function DropdownExample() {
 					]}
 				/>
 			</div>
-			{/* Cuenta: tarjeta md con cabecera, la lista de cuentas y pie con botón */}
+			{/* Account: md card with a header, the list of accounts and a footer with a button */}
 			<div style={{ width: 280, height: 520 }}>
 				<Dropdown
 					variant="account-card-md"
@@ -321,7 +322,7 @@ export function DropdownExample() {
 					]}
 				/>
 			</div>
-			{/* Disparadores: avatar, migas y enlace, con el menú cerrado */}
+			{/* Triggers: avatar, breadcrumbs and link, with the menu closed */}
 			<div style={{ width: 280, height: 520 }} className="flex flex-col items-start gap-6">
 				<Dropdown
 					variant="account-avatar"

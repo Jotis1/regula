@@ -13,7 +13,7 @@ import { es } from "../src/messages/es.js";
 const NBSP = " ";
 
 describe("formatos es-ES", () => {
-	// Intl separa la unidad con un espacio de no separación (U+00A0): así € y % no quedan solos en otra línea
+	// Intl separates the unit with a non-breaking space (U+00A0): that way € and % are not left alone on another line
 	it("cifras como la guía", () => {
 		expect(formatCurrency(1284.5)).toBe(`1.284,50${NBSP}€`);
 		expect(formatCurrency(42.5)).toBe(`42,50${NBSP}€`);

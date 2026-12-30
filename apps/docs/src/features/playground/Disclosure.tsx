@@ -1,5 +1,5 @@
-// Disclosure en el ejemplo interactivo (un fichero por componente: design D4): lo de la derecha del título es un nodo, que se
-// elige entre opciones preparadas.
+// Disclosure in the interactive example (one file per component: design D4): what goes at the right of the title is a
+// node, chosen from prepared options.
 import { Badge } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";
 

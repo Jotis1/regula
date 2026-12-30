@@ -1,4 +1,4 @@
-// Accordion en el ejemplo interactivo (un fichero por componente: design D4).
+// Accordion in the interactive example (one file per component: design D4).
 import { prepared, type Tweak } from "../../lib/playground";
 
 export { Accordion as Component } from "@jotis-me/react";

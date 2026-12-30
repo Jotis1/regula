@@ -144,9 +144,9 @@ describe("Button", () => {
 	});
 
 	it("rechaza props inválidas en compilación", () => {
-		// @ts-expect-error: no existe la jerarquía "ghost"
+		// @ts-expect-error: the "ghost" hierarchy does not exist
 		const a = <Button hierarchy="ghost">x</Button>;
-		// @ts-expect-error: un botón solo con icono necesita label
+		// @ts-expect-error: an icon-only button needs label
 		const b = <Button iconOnly={Edit02} />;
 		expect([a, b]).toHaveLength(2);
 	});
@@ -314,9 +314,9 @@ describe("ButtonGroup", () => {
 	});
 
 	it("iconOnly exige label y no admite texto (tipos)", () => {
-		// @ts-expect-error sin label no hay nombre accesible
+		// @ts-expect-error without label there is no accessible name
 		const sinLabel: ButtonGroupItem = { value: "a", iconOnly: Grid01 };
-		// @ts-expect-error con iconOnly no se admite icon
+		// @ts-expect-error with iconOnly, icon is not allowed
 		const conIcon: ButtonGroupItem = { value: "a", iconOnly: Grid01, label: "A", icon: Clock };
 		expect([sinLabel, conIcon]).toHaveLength(2);
 	});

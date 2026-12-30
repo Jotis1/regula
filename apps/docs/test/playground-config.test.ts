@@ -1,5 +1,5 @@
-// Configuración del ejemplo interactivo de cada componente (design D3 de docs-site-with-own-components): todos los del
-// catálogo la tienen y lo que dice (punto de partida, atajos, reglas y ajustes) se corresponde con las props reales.
+// Configuration of the interactive example of each component (design D3 of docs-site-with-own-components): all the ones
+// in the catalogue have it, and what it says (starting point, shortcuts, rules and tweaks) matches the real props.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,18 +44,18 @@ const configured = catalog.filter((n) => n in STARTS);
 const iconSet = new Set<string>(PLAYGROUND_ICON_NAMES);
 
 /**
- * Los tipos del Figma de cada componente tal como los ofrecían los atajos que se quitaron del ejemplo (change
- * adopt-untitled-ui-icons): lo que ponían tiene que seguir alcanzándose con los controles de propiedades.
+ * The Figma types of each component as they were offered by the shortcuts removed from the example (change
+ * adopt-untitled-ui-icons): what they set must still be reachable with the property controls.
  */
 const FIGMA_TYPES: Record<string, { label: string; props: Record<string, unknown> }[]> = JSON.parse(
 	readFileSync(join(import.meta.dirname, "fixtures/figma-types.json"), "utf8"),
 );
-/** El estado de un tipo del Figma: sus props sobre el estado inicial, con los valores de contenido por la etiqueta de su opción. */
-// Es lo que hace el desplegable de atajos al elegir un tipo (`shortcutState`)
+/** The state of a Figma type: its props over the initial state, with the content values by their option's label. */
+// It is what the shortcuts dropdown does when a type is chosen (`shortcutState`)
 const withType = (pg: Playground, props: Record<string, unknown>): State =>
 	shortcutState(pg, { label: "", props });
 
-/** Atributos de HTML que un componente hereda del elemento que pinta y que no salen en su tabla de props. */
+/** HTML attributes that a component inherits from the element it paints and that are not in its props table. */
 const HTML_ATTRS = new Set([
 	"disabled",
 	"readOnly",
@@ -74,10 +74,10 @@ const HTML_ATTRS = new Set([
 	"className",
 ]);
 
-/** Las props que no salen en la tabla de un componente pero que acepta (atributos de HTML, `children`). */
+/** The props that are not in the table of a component but that it accepts (HTML attributes, `children`). */
 const inherited = (prop: string) => prop === "children" || HTML_ATTRS.has(prop) || /^(aria|data)-/.test(prop);
 
-/** Errores de sintaxis de un fragmento TSX. */
+/** Syntax errors of a TSX snippet. */
 function syntaxErrors(code: string): string[] {
 	const out = ts.transpileModule(code, {
 		fileName: "Ejemplo.tsx",
@@ -91,10 +91,10 @@ function syntaxErrors(code: string): string[] {
 	return (out.diagnostics ?? []).map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n"));
 }
 
-/** Por qué un valor no vale para el control de una prop, o `undefined` si vale. */
+/** Why a value is not valid for the control of a prop, or `undefined` if it is. */
 function invalidValue(c: Control | undefined, value: unknown): string | undefined {
 	if (!c) return undefined;
-	// «Sin valor» (undefined o null) quita un icono, un número o un contenido; un selector o un interruptor siempre valen algo
+	// «Sin valor» (undefined or null) removes an icon, a number or a content; a choice or a toggle always has a value
 	if ((value === undefined || value === null) && c.kind !== "toggle" && c.kind !== "choice")
 		return undefined;
 	if (c.kind === "choice")
@@ -110,7 +110,7 @@ function invalidValue(c: Control | undefined, value: unknown): string | undefine
 	if (c.kind === "icon")
 		return typeof value === "string" && iconSet.has(value) ? undefined : "no es un icono del selector";
 	if (c.kind === "text") return typeof value === "string" ? undefined : "no es un texto";
-	// Un valor de los tipos del Figma es un valor preparado; una cadena, la etiqueta de una opción
+	// A value of the Figma types is a preset value; a string, the label of an option
 	const json = JSON.stringify(value);
 	return c.options.some((o) => o.label === value || JSON.stringify(o.value) === json)
 		? undefined
@@ -119,7 +119,10 @@ function invalidValue(c: Control | undefined, value: unknown): string | undefine
 
 type PlaygroundModule = { Component: Parameters<typeof createElement>[0]; tweaks?: Record<string, Tweak> };
 const built = new Map<string, { pg: Playground; rows: PropRow[]; mod: PlaygroundModule }>();
-/** El ejemplo de un componente como lo arma la isla: los controles de su tabla con los ajustes del punto de partida y de su módulo. */
+/**
+ * The example of a component as the island builds it: the controls of its table with the tweaks of the starting point
+ * and of its module.
+ */
 async function playgroundFor(name: string) {
 	let b = built.get(name);
 	if (!b) {
@@ -211,7 +214,8 @@ describe("configuración del ejemplo interactivo", () => {
 							problems.push(`${name} «${type.label}»: ${prop}=${JSON.stringify(value)} ${bad}`);
 						continue;
 					}
-					// Sin control: solo vale si la prop es texto libre (un `label`, un `placeholder`, los `labels`), no una variante
+					// Without a control: only valid if the prop is free text (a `label`, a `placeholder`, the
+					// `labels`), not a variant
 					const row = rowOf.get(prop);
 					const free =
 						prop === "labels" ||

@@ -17,17 +17,17 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const { name, description, interactive, astroNote, source: own } = page.data;
-// La ficha de la guía, repartida por etiqueta sin cambiar su texto (design §3)
+// The card of the guide, split by label without changing its text (design §3)
 const card = splitCard(page.body ?? "");
-// El build corre en apps/docs: las props salen del fuente del componente
+// The build runs in apps/docs: the props come from the source of the component
 const source = join(process.cwd(), "../..", own ?? `packages/react/src/components/${name}.tsx`);
 const rows = propsOf(source, name);
 const { next, astro } = snippetsOf(name, interactive, rows);
 const native = nativeOf(source, name);
-// Sobre fondo oscuro, como sus vistas previas de la guía (los de Stream)
+// On a dark background, like its previews in the guide (the Stream ones)
 const dark = DARK_PREVIEWS.has(name);
 const playground = playgroundOf(name, rows, { interactive, dark, types: constantTypes(rows) });
-// La descripción de cada componente, para las tarjetas de relacionados
+// The description of each component, for the cards of related ones
 const descriptions = Object.fromEntries(
 	(await getCollection("components")).map((p) => [p.data.name, p.data.description]),
 );

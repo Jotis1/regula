@@ -1,8 +1,8 @@
-// Publicación (release.yml): publica con `npm publish --provenance` los .tgz que scripts/pack.ts dejó en `.pack/`.
-// Aquí no se instala ni se construye nada: este paso tiene permiso para publicar. Con trusted publishing no hay token:
-// npm usa el OIDC de GitHub Actions. Salta las versiones y las etiquetas que ya existen, así que se puede repetir.
-// Con Node y no con Bun, que en el CI sale de una caché que escriben otros jobs.
-// Uso: bun run scripts/pack.ts && node scripts/release.ts [--dry-run]
+// Release (release.yml): publishes with `npm publish --provenance` the .tgz that scripts/pack.ts left in `.pack/`.
+// Nothing is installed or built here: this step has permission to publish. With trusted publishing there is no token:
+// npm uses the OIDC of GitHub Actions. It skips the versions and tags that already exist, so it can be repeated.
+// With Node and not with Bun, which in CI comes from a cache that other jobs write.
+// Usage: bun run scripts/pack.ts && node scripts/release.ts [--dry-run]
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,10 +11,13 @@ import { PACKAGES, type Packed, readPacked } from "./pack.ts";
 /** npm is a .cmd on Windows and needs a shell; on the runner there is none, so a file name cannot run anything. */
 const shell = process.platform === "win32";
 
-/** Orden de dependencias: react depende de tokens, y assets (que la usa para generar los iconos de app) de react: los tres en este orden. */
+/**
+ * Dependency order: react depends on tokens, and assets (which uses it to generate the app icons) on react: the three
+ * in this order.
+ */
 export const ORDER = ["@jotis-me/tokens", "@jotis-me/react", "@jotis-me/assets"];
 
-/** Ordena para publicar y se niega a seguir si algún paquete está sin versión (0.0.0) o es desconocido. */
+/** Sorts for publishing and refuses to go on if a package has no version (0.0.0) or is unknown. */
 export function releasePlan(packed: Packed[]): Packed[] {
 	const unknown = packed.filter((p) => !ORDER.includes(p.name));
 	if (unknown.length) throw new Error(`Paquetes desconocidos: ${unknown.map((p) => p.name).join(", ")}`);
@@ -26,7 +29,7 @@ export function releasePlan(packed: Packed[]): Packed[] {
 	return [...packed].sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
 }
 
-/** Se niega a publicar algo que no sea lo que dice el commit: los .tgz llegan de un job que ejecuta dependencias. */
+/** Refuses to publish anything but what the commit says: the .tgz files come from a job that runs dependencies. */
 export function checkVersions(packed: Packed[], manifests: Pick<Packed, "name" | "version">[]): void {
 	const wrong = manifests.filter(
 		({ name, version }) => packed.filter((p) => p.name === name && p.version === version).length !== 1,
@@ -60,7 +63,7 @@ if (import.meta.main) {
 	try {
 		plan = releasePlan(packed);
 	} catch (e) {
-		// En el ensayo se avisa y se sigue, para poder probar el resto con las versiones de ahora.
+		// In the dry run it warns and goes on, to be able to test the rest with the current versions.
 		if (!dryRun) throw e;
 		console.warn(`Aviso (ensayo): ${(e as Error).message}`);
 		plan = [...packed].sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));

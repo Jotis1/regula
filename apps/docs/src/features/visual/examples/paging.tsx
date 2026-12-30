@@ -1,5 +1,5 @@
-// Vista previa de Breadcrumbs y Pagination: todos los tipos del Figma. Van en su propio fichero para que Tabs y FilterBar
-// (que comparten `navigation.tsx`) no carguen el desplegable de cuentas ni el Select de las filas por página.
+// Preview of Breadcrumbs and Pagination: all the types of the Figma. They go in their own file so that Tabs and
+// FilterBar (which share `navigation.tsx`) do not load the accounts dropdown or the Select of the rows per page.
 
 import { AppIcon, Breadcrumbs, Dropdown, Pagination } from "@jotis-me/react";
 import { HomeLine } from "@untitledui/icons";

@@ -1,5 +1,5 @@
-// Esqueleto común de las páginas (design D1 de redesign-docs-site-v2): un solo `h1` (el del `PageHeader`), las
-// secciones en `h2`, el índice «En esta página» como `Tabs` de enlaces de ancla y sin el desplegable de móvil.
+// Common skeleton of the pages (design D1 of redesign-docs-site-v2): a single `h1` (the one of `PageHeader`), the
+// sections in `h2`, the «En esta página» index as `Tabs` of anchor links and without the mobile dropdown.
 import { loadRenderers } from "astro:container";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -91,7 +91,7 @@ describe("esqueleto común de página", () => {
 		}
 		expect(component).toContain('href="#props"');
 		expect(standards).toContain('href="#lo-esencial"');
-		// Solo se pinta en escritorio
+		// It is only painted on desktop
 		expect(component).toMatch(/data-toc[^>]*class="[^"]*\bhidden\b[^"]*\bxl:flex\b/);
 	});
 });

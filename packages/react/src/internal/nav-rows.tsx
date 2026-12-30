@@ -51,7 +51,7 @@ export function useOpen(item: NavRow) {
 	return [open, setOpen] as const;
 }
 
-/** Lo que va dentro de una fila: icono, nombre y lo de la derecha. Con `slim`, el nombre solo para lectores. */
+/** What goes inside a row: icon, name and what is on the right. With `slim`, the name only for screen readers. */
 export function RowContent({
 	item,
 	slim,
@@ -59,7 +59,7 @@ export function RowContent({
 }: {
 	item: Leaf;
 	slim?: boolean;
-	/** `turning` es el del modo nativo: abajo, y gira con el `details[open]` que lo contiene. */
+	/** `turning` is the one of the native mode: at the bottom, and it turns with the `details[open]` that contains it. */
 	chevron?: "down" | "up" | "turning";
 }) {
 	if (slim) {
@@ -70,7 +70,7 @@ export function RowContent({
 			</>
 		);
 	}
-	// El primero de lo que va a la derecha empuja al resto con `ml-auto`
+	// The first of what goes on the right pushes the rest with `ml-auto`
 	let pushed = false;
 	const push = () => {
 		const c = pushed ? undefined : "ml-auto";
@@ -103,7 +103,7 @@ export function RowContent({
 	);
 }
 
-/** Un elemento sin submenú: enlace con `href`, texto sin él. En `slim` lleva tooltip con su nombre. */
+/** An item without a submenu: a link with `href`, text without it. In `slim` it has a tooltip with its name. */
 export function Row({ item, slim }: { item: Leaf; slim?: boolean }) {
 	const content = <RowContent item={item} slim={slim} />;
 	const row = item.href ? (
@@ -145,7 +145,7 @@ export function Rows({ items, className }: { items: NavRow[]; className?: string
 	);
 }
 
-/** Elemento con submenú desplegable bajo él (`simple`, los de secciones y el menú móvil). */
+/** Item with a submenu that unfolds under it (`simple`, the ones with sections and the mobile menu). */
 export function Disclosure({ item }: { item: NavRow }) {
 	const [open, setOpen] = useOpen(item);
 	const id = useId();

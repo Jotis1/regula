@@ -78,8 +78,8 @@ export default defineConfig({
 		...(onVercel ? [mcpRoute] : []),
 		...(process.env.VERCEL_ENV === "production" ? [withoutCanvases] : []),
 	],
-	// SEC-012: cada página lleva su CSP en una <meta>, con los hashes de sus scripts y estilos. frame-ancestors no
-	// cabe en una <meta>: va como cabecera en vercel.json, con las demás cabeceras de seguridad.
+	// SEC-012: each page carries its CSP in a <meta>, with the hashes of its scripts and styles. frame-ancestors does
+	// not fit in a <meta>: it goes as a header in vercel.json, with the other security headers.
 	security: {
 		csp: {
 			// No plugins, no other base for the links and no form to another site: nothing here uses them
@@ -93,11 +93,12 @@ export default defineConfig({
 				],
 			},
 			styleDirective: {
-				// Los atributos `style=` que React pinta en el servidor (ancho de una barra, color de una muestra). Solo
-				// en `style-src-attr`, que no ejecuta código: `script-src` no lleva nunca `unsafe-inline`.
+				// The `style=` attributes that React renders on the server (width of a bar, color of a swatch). Only in
+				// `style-src-attr`, which does not run code: `script-src` never carries `unsafe-inline`.
 				resources: [{ resource: "'unsafe-inline'", kind: "attribute" }],
-				// Los dos <style> que React Aria crea con un texto fijo: usePress (touch-action) y preventScroll del
-				// Dialog (overscroll-behavior). Si React Aria cambia ese texto, el e2e de a11y.spec.ts lo detecta.
+				// The two <style> elements that React Aria creates with a fixed text: usePress (touch-action) and
+				// preventScroll of the Dialog (overscroll-behavior). If React Aria changes that text, the e2e in
+				// a11y.spec.ts detects it.
 				hashes: [
 					"sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o=",
 					"sha256-gYiS/BvZvRcK27JIXTuwhZ3hs2+VJ1X+2gUlE+farlg=",
@@ -105,7 +106,7 @@ export default defineConfig({
 			},
 		},
 	},
-	// El texto de la guía sale tal cual: sin comillas tipográficas inglesas
+	// The text of the guide comes out as it is: without English typographic quotes
 	// Astro does not colour the code either: `CodeSnippet` does, and the sample of `prose` shows it plain
 	markdown: { smartypants: false, syntaxHighlight: false },
 	vite: { plugins: [tailwindcss()] },

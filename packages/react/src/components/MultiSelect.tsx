@@ -116,13 +116,13 @@ export interface MultiSelectProps extends FieldProps {
 
 const PANEL = `${RAISED} flex max-h-[408px] min-w-60 flex-col overflow-hidden rounded-xl font-body shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)] outline-none`;
 
-// El buscador no tiene descripción ni error. Sin un valor propio, en el HTML de servidor React Aria apuntaría
-// aria-describedby a los suyos, que no existen; vacío, no apunta a nada.
+// The search box has no description or error. Without a value of its own, in the server HTML React Aria would point
+// aria-describedby to its own ones, which do not exist; empty, it points to nothing.
 const NO_DESCRIPTION = "";
 
 const toOption = (o: MultiSelectOption): Option => (typeof o === "string" ? { value: o, label: o } : o);
 
-/** Selector de varias opciones con buscador y casillas; el campo resume lo elegido. */
+/** Picker of several options with a search box and checkboxes; the field sums up what is chosen. */
 export function MultiSelect({
 	label,
 	labelAside,
@@ -161,7 +161,7 @@ export function MultiSelect({
 	const [selected, setSelected] = useControllable(value, defaultValue, onChange);
 	const [search, setSearch] = useState("");
 	const [open, setOpen] = useState(defaultOpen);
-	// Abierto por el usuario: popover con el foco dentro. Abierto de inicio: en línea, sin tomar el foco.
+	// Opened by the user: popover with the focus inside. Open from the start: inline, without taking the focus.
 	const [byUser, setByUser] = useState(false);
 	const { contains } = useFilter({ sensitivity: "base" });
 	const all = options.map(toOption);
@@ -195,7 +195,8 @@ export function MultiSelect({
 				<SearchField
 					aria-label={searchLabel}
 					autoFocus={byUser}
-					// El buscador se quedaría Escape para vaciarse: aquí siempre cierra la lista, sin tocar la selección.
+					// The search box would keep Escape to clear itself: here it always closes the list, without touching the
+					// selection.
 					onKeyDown={(e) => {
 						if (e.key === "Escape") {
 							setOpen(false);
@@ -214,7 +215,7 @@ export function MultiSelect({
 				<ListBox
 					aria-label={listLabel}
 					selectionMode="multiple"
-					// Por defecto, Escape vaciaría la selección: aquí solo cierra la lista.
+					// By default, Escape would clear the selection: here it only closes the list.
 					escapeKeyBehavior="none"
 					selectedKeys={new Set(selected)}
 					onSelectionChange={(keys) =>
@@ -255,9 +256,9 @@ export function MultiSelect({
 							<span
 								className={cx("flex min-w-0 gap-1.5", size === "sm" ? "text-sm" : "text-md")}
 							>
-								{/* Etiqueta y descripción con sus huecos de React Aria: así aria-labelledby y aria-describedby de la
-								    opción apuntan a algo también en el HTML de servidor. El apoyo va dentro de la etiqueta para que el
-								    nombre accesible sea todo lo que se ve; la descripción queda vacía. */}
+								{/* Label and description with their React Aria slots: this way aria-labelledby and aria-describedby of the
+								    option point to something in the server HTML too. The supporting text goes inside the label so that the
+								    accessible name is everything that is seen; the description stays empty. */}
 								<Text slot="label" className="flex min-w-0 gap-1.5">
 									<span className="truncate font-medium text-primary">{o.label}</span>
 									{o.supporting != null ? (
@@ -317,8 +318,8 @@ export function MultiSelect({
 					/>
 				) : null}
 				<DialogTrigger
-					// Abierta de inicio, la lista va en línea: para React Aria está cerrada (si no, el campo apuntaría con
-					// aria-controls a un popover que no existe). Al pulsar el campo se abre el popover de verdad.
+					// Open from the start, the list goes inline: for React Aria it is closed (otherwise, the field would point with
+					// aria-controls to a popover that does not exist). Pressing the field opens the real popover.
 					isOpen={open && byUser}
 					onOpenChange={(next) => {
 						// Emptied on opening: on closing, the whole list would be seen while it leaves
@@ -401,7 +402,7 @@ export function MultiSelect({
 					)}
 				</DialogTrigger>
 				{open && !byUser ? (
-					// Vista previa abierta: el panel va en línea bajo el campo, sin capa modal ni foco.
+					// Open preview: the panel goes inline under the field, with no modal layer or focus.
 					<div className={cx("absolute top-[calc(100%+4px)] right-0 left-0 z-30", PANEL)}>
 						{panel}
 					</div>

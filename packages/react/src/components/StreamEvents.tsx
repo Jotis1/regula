@@ -99,7 +99,7 @@ function contentKey(it: StreamEventItem): string {
 	return `${it.type}|${keyText(it.user)}|${it.amount ?? ""}|${it.months ?? ""}|${it.reward ?? ""}`;
 }
 
-/** Lista de los últimos eventos del canal con icono, usuario, detalle y hora relativa, siempre en oscuro. */
+/** List of the latest events of the channel with icon, user, detail and relative time, always in dark. */
 export function StreamEvents({
 	items,
 	max = 5,
@@ -111,7 +111,7 @@ export function StreamEvents({
 }: StreamEventsProps) {
 	const titleId = useId();
 	const visible = items.slice(0, max);
-	// Clave por contenido (y no por posición): al entrar un evento arriba, las demás filas se conservan.
+	// Key by content (and not by position): when an event comes in at the top, the other rows are kept.
 	// Repeated ones are counted from the oldest, so the new one is the one with a new key
 	const keys = stableKeys([...items].reverse(), contentKey).reverse();
 	return (

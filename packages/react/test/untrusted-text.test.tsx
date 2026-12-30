@@ -1,4 +1,4 @@
-// Textos que puede haber escrito otra persona (change harden-components)
+// Texts that somebody else may have written (change harden-components)
 import { fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -20,7 +20,7 @@ import {
 import { seriesColor } from "../src/internal/chart.js";
 
 describe("CodeSnippet: resaltado que no bloquea", () => {
-	// El límite deja sitio a una máquina cargada: lo lineal tarda décimas, y releer el resto en cada apertura, más de 5 s
+	// The limit leaves room for a loaded machine: linear takes tenths, and rereading the rest at each opening, over 5 s
 	it.each([
 		["comentarios", "/* "],
 		["cadenas", "\\'"],

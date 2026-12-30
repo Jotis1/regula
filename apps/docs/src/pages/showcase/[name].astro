@@ -1,8 +1,9 @@
 ---
-// Página de captura de una card de /components/ (change adopt-untitled-ui-icons): la muestra del componente (visual/showcases.tsx),
-// centrada y ajustada a un marco de 640×400 sobre el damero de transparencia. Fuera de la navegación, del buscador y del
-// mapa del sitio. La fotografía scripts/capture-showcases.ts: tema oscuro con ?theme=dark (los de Stream, siempre oscuros).
-// Se pinta en el servidor, sin JavaScript de React; un script en línea mide la muestra y la ajusta cuando están las fuentes.
+// Screenshot page of a card of /components/ (change adopt-untitled-ui-icons): the showcase of the component
+// (visual/showcases.tsx), centered and fitted to a frame of 640×400 on the transparency checkerboard. Out of the
+// navigation, of the search and of the sitemap. scripts/capture-showcases.ts photographs it: dark theme with
+// ?theme=dark (the Stream ones, always dark). It is painted on the server, without React JavaScript; a script
+// measures the showcase and fits it when the fonts are ready.
 import "../../styles/global.css";
 import { TransparencyGrid } from "@jotis-me/react";
 import { DARK_PREVIEWS } from "../../features/visual/cards";
@@ -43,11 +44,11 @@ const fit = { box: SHOWCASE_BOX, fill: SHOWCASE_FILL, scale: SHOWCASE_SCALE };
 				<ShowcaseOf name={name} />
 			</div>
 		</TransparencyGrid>
-		<!-- Script de Astro (un fichero aparte que la CSP admite) y no is:inline, que aquí la CSP bloquea: recibe `fit` por data-fit -->
+		<!-- Astro script (a separate file that the CSP allows) and not is:inline, which the CSP blocks here: it receives `fit` through data-fit -->
 		<script>
 			if (new URLSearchParams(location.search).get("theme") === "dark") document.documentElement.classList.add("dark-mode");
-			// La muestra tiene el tamaño que quiso su autor, y a veces pinta fuera de su caja: se mide la unión de todo lo que
-			// pinta, se agranda o se encoge hasta ocupar una parte del marco y se centra. La misma cuenta que `fitScale`.
+			// The showcase has the size that its author wanted, and sometimes paints outside its box: the union of everything it
+			// paints is measured, enlarged or shrunk until it fills a part of the frame, and centered. Same math as `fitScale`.
 			const stage = document.getElementById("stage") as HTMLElement;
 			const fit = JSON.parse(stage.dataset.fit ?? "{}");
 			const holder = document.getElementById("holder") as HTMLElement;
@@ -64,7 +65,7 @@ const fit = { box: SHOWCASE_BOX, fill: SHOWCASE_FILL, scale: SHOWCASE_SCALE };
 					let top = rect.top;
 					let right = rect.right;
 					let bottom = rect.bottom;
-					// Lo que corta un ancestro (overflow hidden, auto o clip) no se ve: se mide solo lo que asoma
+					// What an ancestor clips (overflow hidden, auto or clip) is not seen: only what shows is measured
 					for (let up = el.parentElement; up && up !== holder; up = up.parentElement) {
 						const o = getComputedStyle(up);
 						if (o.overflowX === "visible" && o.overflowY === "visible") continue;

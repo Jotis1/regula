@@ -1,4 +1,4 @@
-/** Línea de 1px en `border-secondary` bajo cabeceras y sobre pies (`.jm-ph-line` del bundle). Decorativa. */
+/** 1px line in `border-secondary` under headers and above footers (`.jm-ph-line` of the bundle). Decorative. */
 export function Line() {
 	return <div aria-hidden="true" className="shrink-0 border-t border-secondary" />;
 }

@@ -1,5 +1,5 @@
-// Vista previa de SocialButton, SocialButtonGroup y AppStoreBadge. Va en su propio fichero: los logos
-// (`@jotis-me/assets/logos`) solo los cargan estas páginas.
+// Preview of SocialButton, SocialButtonGroup and AppStoreBadge. It goes in its own file: only these pages load the
+// logos (`@jotis-me/assets/logos`).
 
 import {
 	SocialAppleLogo,
@@ -36,8 +36,9 @@ import type { ReactNode } from "react";
 import { row, stack } from "./actions";
 
 /**
- * El logo de cada red según el tema: en `brand`, los grises (salen en blanco) salvo Google y Figma; en `color`, los de
- * color, salvo Apple y X, que toman el color del texto y así se ven en oscuro; en `gray`, los grises.
+ * The logo of each network by theme: in `brand`, the gray ones (they come out white) except Google and Figma; in
+ * `color`, the colour ones, except Apple and X, which take the colour of the text and so are seen in dark; in `gray`,
+ * the gray ones.
  */
 export const SOCIAL_LOGOS: Record<SocialProvider, Record<SocialButtonVariant, ReactNode>> = {
 	google: { brand: <SocialGoogleLogo />, color: <SocialGoogleLogo />, gray: <SocialGoogleLogoGray /> },
@@ -55,13 +56,13 @@ export const SOCIAL_LOGOS: Record<SocialProvider, Record<SocialButtonVariant, Re
 		gray: <SocialDribbbleLogoGray />,
 	},
 };
-// SocialAppleLogo (negro) existe, pero en oscuro no se vería: por eso Apple va siempre con el gris
+// SocialAppleLogo (black) exists, but in dark it would not be seen: that is why Apple always goes with the gray one
 void SocialAppleLogo;
 
 const providers: SocialProvider[] = ["google", "facebook", "apple", "x", "figma", "dribbble"];
 const themes: SocialButtonVariant[] = ["brand", "color", "gray"];
 
-/** Las seis redes en los tres temas, con texto y solo logo; abajo, `lg`. */
+/** The six networks in the three themes, with text and logo only; below, `lg`. */
 export function SocialButtonExample() {
 	return (
 		<div className={stack}>
@@ -97,7 +98,7 @@ export function SocialButtonExample() {
 	);
 }
 
-/** En columna y en fila, en los tres temas, como el Figma. */
+/** In a column and in a row, in the three themes, like the Figma. */
 export function SocialButtonGroupExample() {
 	const trio: SocialProvider[] = ["google", "facebook", "apple"];
 	return (
@@ -139,7 +140,7 @@ const STORE_BADGES: Record<AppStore, [ReactNode, ReactNode]> = {
 	"app-gallery": [<StoreAppGalleryLogo key="f" />, <StoreAppGalleryOutlineLogo key="o" />],
 };
 
-/** Las cinco tiendas, en relleno y en contorno; abajo, `lg`. */
+/** The five stores, filled and outlined; below, `lg`. */
 export function AppStoreBadgeExample() {
 	const stores = Object.keys(STORE_BADGES) as AppStore[];
 	return (

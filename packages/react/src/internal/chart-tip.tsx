@@ -1,6 +1,6 @@
 "use client";
 
-// La burbuja que sigue al puntero en las gráficas, con el valor de cada serie.
+// The bubble that follows the pointer in the charts, with the value of each series.
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import { BUBBLE } from "./bubble.js";
 import { cx } from "./cx.js";
@@ -28,7 +28,10 @@ export interface ChartTipRow {
 	name?: string;
 }
 
-/** Va dentro de una caja `relative` de `width` px: se pone al lado de `x`, o al otro si no cabe, sin salirse. */
+/**
+ * It goes inside a `relative` box of `width` px: it is placed next to `x`, or on the other side if it does not fit,
+ * without going outside.
+ */
 export function ChartTip({
 	title,
 	rows,
@@ -42,7 +45,7 @@ export function ChartTip({
 }: {
 	title: string;
 	rows: ChartTipRow[];
-	/** Última línea, separada: el nombre del total y su valor. */
+	/** Last line, set apart: the name of the total and its value. */
 	total?: { name: string; value: string };
 	x: number;
 	y?: number;
@@ -85,7 +88,7 @@ export function ChartTip({
 		>
 			<span className="block text-tooltip-supporting-text">{title}</span>
 			{rows.map((r, i) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: una fila por serie, en orden
+				// biome-ignore lint/suspicious/noArrayIndexKey: one row per series, in order
 				<span key={i} className="mt-0.5 flex items-center gap-2">
 					<span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: r.color }} />
 					<span className="tabular-nums">{r.value}</span>
@@ -113,7 +116,7 @@ export function NoData({ children }: { children: ReactNode }) {
 	);
 }
 
-/** Con el dedo no hay un «salir»: la burbuja se queda hasta que se toca fuera de la gráfica. */
+/** With a finger there is no "leaving": the bubble stays until there is a tap outside the chart. */
 export function useTapOutside(ref: RefObject<HTMLElement | null>, active: boolean, onOutside: () => void) {
 	const handler = useRef(onOutside);
 	useEffect(() => {

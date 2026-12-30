@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { repeat, specsByProject } from "./repeat-specs";
+import { repeat, sameCode, specsByProject } from "./repeat-specs";
 
 describe("repeat-specs", () => {
 	it("groups the specs by their Playwright project, without the deleted ones", () => {
@@ -15,6 +15,14 @@ describe("repeat-specs", () => {
 			["apps/docs", ["e2e/home.spec.ts", "e2e/cross-browser/data.spec.ts"]],
 			["packages/tokens", ["e2e/fonts.spec.ts"]],
 		]);
+	});
+
+	it("does not count a spec where only the comments or the format change", () => {
+		const spec = `// Antes\ntest("abre", async () => { await page.goto("/a//b"); });`;
+		expect(
+			sameCode(spec, `// Before\ntest("abre", async () => {\n\tawait page.goto("/a//b"); // go\n});`),
+		).toBe(true);
+		expect(sameCode(spec, spec.replace("/a//b", "/a//c"))).toBe(false);
 	});
 
 	it("does ten rounds, stops at the first failure and does not start one that does not fit", () => {

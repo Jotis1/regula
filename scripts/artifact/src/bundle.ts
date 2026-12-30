@@ -1,10 +1,10 @@
-// Bundle del artefacto (design D6): @jotis-me/react compilado como UN script clásico que lee React de
-// `window.React`/`window.ReactDOM` (el artefacto carga React 18) y asigna `window.Jotis`.
+// Bundle of the artifact (design D6): @jotis-me/react compiled as ONE classic script that reads React from
+// `window.React`/`window.ReactDOM` (the artifact loads React 18) and assigns `window.Jotis`.
 import { join } from "node:path";
 import type { BunPlugin } from "bun";
 import { NAMESPACE } from "./paths";
 
-/** `react`, `react-dom` y `react/jsx-runtime` resueltos contra los globales; el runtime de JSX, sobre createElement. */
+/** `react`, `react-dom` and `react/jsx-runtime` resolved against the globals; the JSX runtime, over createElement. */
 const reactGlobals: BunPlugin = {
 	name: "react-globals",
 	setup(build) {
@@ -40,7 +40,7 @@ module.exports = Object.assign({}, R, { createElement: createElement });`,
 	},
 };
 
-/** Primera línea que lee el tipo Design System: formato, namespace y la lista del catálogo. */
+/** First line that the Design System type reads: format, namespace and the list of the catalogue. */
 export function bundleHeader(components: readonly string[]): string {
 	const meta = { format: 4, namespace: NAMESPACE, components: components.map((name) => ({ name })) };
 	return `/* @ds-bundle: ${JSON.stringify(meta)} */`;
@@ -58,7 +58,7 @@ export async function buildBundle(components: readonly string[]): Promise<string
 	if (!result.success) throw new AggregateError(result.logs, "No compila el bundle del artefacto");
 	const [output] = result.outputs;
 	if (!output) throw new Error("El bundle no tiene salida");
-	// El tipo prohíbe `</script` y `<!--` literales en el bundle (se inyecta en un <script>)
+	// The type forbids literal `</script` and `<!--` in the bundle (it is injected in a <script>)
 	const code = (await output.text()).replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
 	return `${bundleHeader(components)}\n${code}`;
 }

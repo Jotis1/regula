@@ -1,4 +1,4 @@
-// Tabs verticales a 1440px (la lista) y a 390px (el desplegable): una sola versión a la vista en cada ancho.
+// Vertical tabs at 1440px (the list) and at 390px (the dropdown): only one version in view at each width.
 import { expect, test } from "./fixtures";
 
 const open = async (page: import("@playwright/test").Page, width: number) => {

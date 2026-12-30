@@ -84,7 +84,7 @@ describe("explorador de tokens de color", () => {
 
 		it("solo la primera familia va a la vista; las pestañas son enlaces a cada una", () => {
 			expect(count(/<section[^>]*data-token-family=/g)).toBe(families.length);
-			// El atributo, no la clase `data-collapsed:hidden` que llevan todas
+			// The attribute, not the class `data-collapsed:hidden` that all of them have
 			const sections = html.match(/<section[^>]*data-token-family=[^>]*>/g) ?? [];
 			const open = sections.filter((s) => !/\sdata-collapsed(=|\s|>)/.test(s));
 			expect(open).toHaveLength(1);
@@ -99,7 +99,8 @@ describe("explorador de tokens de color", () => {
 			expect(html).toMatch(/<button[^>]*data-tokens-clear[^>]*>[\s\S]*?Limpiar búsqueda/);
 		});
 
-		// Con `noscript:` (@media (scripting: none)) y no con un <style> en <noscript>, que la CSP bloquearía (SEC-012)
+		// With `noscript:` (@media (scripting: none)) and not with a <style> in <noscript>, which the CSP would block
+		// (SEC-012)
 		it("sin JavaScript se leen todas las familias y no aparece el filtro", () => {
 			const families = html.match(/<section[^>]*data-token-family=[^>]*>/g) ?? [];
 			expect(families.length).toBeGreaterThan(1);

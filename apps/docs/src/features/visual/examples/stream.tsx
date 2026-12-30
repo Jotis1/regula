@@ -1,5 +1,5 @@
-// Puertos de las vistas previas de Stream de la guía (reference/components/*/preview.html). Todas ponen la página
-// entera en oscuro (`data-theme="dark"` en <html>): la página de comparación hace lo mismo (`DARK_PREVIEWS`).
+// Ports of the guide's Stream previews (reference/components/*/preview.html). All of them put the whole page in dark
+// (`data-theme="dark"` on <html>): the comparison page does the same (`DARK_PREVIEWS`).
 
 import {
 	Button,
@@ -88,7 +88,7 @@ const EVENTS: StreamEventItem[] = [
 	{ type: "sub", user: "cafeconleche", time: "40 min" },
 ];
 
-// Estas tres vistas previas usan 24px de margen; la página de comparación pone 16.
+// These three previews use a 24px margin; the comparison page sets 16.
 export function StreamEventsExample() {
 	return (
 		<div className="flex items-start gap-6 p-2 max-sm:flex-wrap">
@@ -184,7 +184,7 @@ const CHAT: ChatMessage[] = [
 	},
 ];
 
-// Chat seleccionable, como en un panel de control (clarify-chat-selection): uno elegido y un bot que no se puede elegir.
+// Selectable chat, as in a control panel (clarify-chat-selection): one chosen and a bot that cannot be chosen.
 const SELECTABLE: ChatMessage[] = [
 	{
 		id: "s1",
@@ -209,7 +209,7 @@ export function ChatBoxExample() {
 		<div className="flex flex-col gap-6 p-2">
 			<div className="flex items-start gap-6 max-sm:flex-wrap">
 				<ChatBox messages={CHAT} height={440} animate />
-				{/* Fondo de juego de mentira, para ver la transparencia (como la vista previa) */}
+				{/* Fake game background, to see the transparency (like the preview) */}
 				<div
 					className="rounded-2xl bg-secondary p-5"
 					style={{
@@ -411,7 +411,7 @@ export function StreamCountdownExample() {
 	);
 }
 
-// Como la vista previa: sin `scale`, cada escena se ajusta a su columna (y la cuenta corre).
+// Like the preview: without `scale`, each scene fits its column (and the countdown runs).
 export function StreamSceneExample() {
 	return (
 		<div className="grid grid-cols-2 gap-4">

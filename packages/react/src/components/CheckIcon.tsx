@@ -32,7 +32,7 @@ export interface CheckIconProps {
 const BOX: Record<CheckIconSize, string> = { sm: "size-5", md: "size-6", lg: "size-7", xl: "size-8" };
 const CHECK: Record<CheckIconSize, number> = { sm: 12, md: 14, lg: 16, xl: 18 };
 const TINT: Record<CheckIconColor, string> = {
-	// La escala utility se invierte en oscuro: el tinte y el check mantienen el contraste en los dos temas
+	// The utility scale is inverted in dark: the tint and the check keep their contrast in both themes
 	brand: "bg-utility-brand-100 text-utility-brand-600",
 	gray: "bg-utility-neutral-100 text-utility-neutral-600",
 	success: "bg-utility-green-100 text-utility-green-600",
@@ -48,7 +48,7 @@ const SOLID: Record<CheckIconColor, string> = {
 	success: "bg-success-solid",
 };
 
-/** Check en círculo para listas de lo que incluye un plan o de pasos hechos. Es decorativo: el texto va al lado. */
+/** Check in a circle for lists of what a plan includes or of steps done. It is decorative: the text goes next to it. */
 export function CheckIcon({ variant = "default", color = "brand", size = "md", className }: CheckIconProps) {
 	if (variant === "line")
 		return (

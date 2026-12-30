@@ -1,4 +1,4 @@
-// Puntos de partida del ejemplo interactivo del grupo «acciones» del catálogo (design D3).
+// Starts of the interactive example of the group «acciones» of the catalog (design D3).
 import type { Start } from "../playground";
 import { TIPOS_DEL_FIGMA } from "./tipos-del-figma";
 
@@ -63,7 +63,7 @@ export const acciones: Record<string, Start> = {
 		],
 		children: "Nuevo gasto",
 		tweaks: { label: { kind: "hidden" }, disabled: { kind: "toggle" } },
-		// Los pies son frases de la ficha (content/components/button.md), letra a letra
+		// The captions are sentences of the card (content/components/button.md), letter by letter
 		examples: [
 			{
 				do: {
@@ -163,7 +163,8 @@ export const acciones: Record<string, Start> = {
 	},
 	CopyValue: {
 		props: { value: "ES91 2100 0418 4502 0005 1332" },
-		// `value` no sale como texto en los ejemplos (es la prop de los campos controlados): se elige entre valores típicos
+		// `value` does not appear as text in the examples (it is the prop of the controlled fields): it is chosen among
+		// typical values
 		tweaks: {
 			value: {
 				kind: "choice",

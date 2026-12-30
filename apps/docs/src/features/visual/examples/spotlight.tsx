@@ -1,4 +1,4 @@
-// Ejemplo de Spotlight: una zona señalada con su nota en los cuatro lados, y la misma zona sin señalar.
+// Example of Spotlight: a highlighted area with its note on the four sides, and the same area without highlighting.
 
 import { Badge, Button, Spotlight } from "@jotis-me/react";
 

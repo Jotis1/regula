@@ -1,4 +1,4 @@
-// ScreenMockup en el ejemplo interactivo: un fichero por componente para que cada pagina cargue solo el suyo (design D4).
+// ScreenMockup in the interactive example: one file per component, so that each page only loads its own (design D4).
 import { ScreenMockup, type ScreenMockupProps } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";
 import { DESKTOP_SCREEN, MOBILE_SCREEN } from "./lib/screens";

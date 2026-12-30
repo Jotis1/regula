@@ -1,6 +1,6 @@
 import { type ComponentType, isValidElement, type ReactElement, type ReactNode } from "react";
 
-/** Lo mínimo que se le pide a un icono: lado en px, clase y `aria-hidden`. Lo cumplen los de `@untitledui/icons`. */
+/** The least that is asked of an icon: side in px, class and `aria-hidden`. The ones of `@untitledui/icons` meet it. */
 export interface IconComponentProps {
 	size?: number;
 	className?: string;
@@ -8,7 +8,7 @@ export interface IconComponentProps {
 	"aria-hidden"?: boolean | "true" | "false";
 }
 
-/** Un icono como componente (`Plus` de `@untitledui/icons`, una bandera, uno propio). */
+/** An icon as a component (`Plus` from `@untitledui/icons`, a flag, one of your own). */
 export type IconComponent = ComponentType<IconComponentProps>;
 
 /**
@@ -17,13 +17,13 @@ export type IconComponent = ComponentType<IconComponentProps>;
  */
 export type IconProp = IconComponent | ReactElement | null | false;
 
-/** Un componente de React, función o con envoltorio (`forwardRef`, `memo`): lo que no es un elemento ni un texto. */
+/** A React component, a function or with a wrapper (`forwardRef`, `memo`): what is neither an element nor a text. */
 function isComponent(value: unknown): value is IconComponent {
 	if (typeof value === "function") return true;
 	return typeof value === "object" && value !== null && "$$typeof" in value && !isValidElement(value);
 }
 
-/** Pinta el icono que recibe una prop de icono: un componente con el tamaño del sitio, o un nodo tal cual. */
+/** Renders the icon that an icon prop gets: a component with the size of the place, or a node as it is. */
 export function iconSlot(icon: IconProp | undefined, size: number, className?: string): ReactNode {
 	if (isComponent(icon)) {
 		const Icon = icon;
@@ -32,7 +32,7 @@ export function iconSlot(icon: IconProp | undefined, size: number, className?: s
 	return (icon as ReactNode) ?? null;
 }
 
-/** Un icono que se elige al pintar (`abierto ? ChevronUp : ChevronDown`). */
+/** An icon that is chosen on render (`abierto ? ChevronUp : ChevronDown`). */
 export function DynIcon({ icon: Icon, ...props }: IconComponentProps & { icon: IconComponent }) {
 	return <Icon {...props} />;
 }

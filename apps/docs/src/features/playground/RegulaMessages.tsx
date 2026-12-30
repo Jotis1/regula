@@ -1,5 +1,5 @@
-// RegulaMessages en el ejemplo interactivo (un fichero por componente: design D4). No pinta nada por sí mismo: dentro va
-// una Pagination, que enseña el cambio en sus botones.
+// RegulaMessages in the interactive example (one file per component: design D4). It paints nothing by itself: inside
+// goes a Pagination, which shows the change in its buttons.
 import { Pagination, RegulaMessages } from "@jotis-me/react";
 import type { ComponentProps } from "react";
 
