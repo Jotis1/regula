@@ -24,7 +24,7 @@ export type MetricCardTrend = "up" | "down" | "flat";
 export interface MetricCardProps {
 	/** What the metric measures. */
 	label: ReactNode;
-	/** La cifra, en Bricolage Grotesque 36/44 semibold. */
+	/** La cifra, en Bricolage Grotesque 30/38 semibold. */
 	value: ReactNode;
 	/** Cambio frente al periodo anterior, como "12%". */
 	change?: ReactNode;
