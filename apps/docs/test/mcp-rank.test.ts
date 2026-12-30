@@ -111,6 +111,8 @@ it.each([
 
 it("an alias goes before a description, and after a name", () => {
 	expect(found("side panel")[0]).toBe("Slideout");
+	expect(found("calendario")[0]).toBe("CalendarView");
+	expect(found("fecha")[0]).toBe("DatePicker");
 	const pool = [
 		{ item: "description", names: ["a"], text: "opens a drawer" },
 		{ item: "alias", names: ["b"], keywords: "sheet drawer", text: "" },

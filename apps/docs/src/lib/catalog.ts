@@ -254,7 +254,7 @@ export const COMPONENT_KEYWORDS: Readonly<Record<string, string>> = {
 	"message-input": "prompt escribir mensaje chat caja",
 	"text-editor": "wysiwyg texto enriquecido rich text",
 	"color-picker": "selector de color paleta cuentagotas",
-	"calendar-view": "agenda horario semana mes",
+	"calendar-view": "calendario agenda horario semana mes",
 	rating: "estrellas puntuación valorar stars",
 	"rating-badge": "premio reseñas estrellas",
 	"line-chart": "líneas área evolución sparkline",
