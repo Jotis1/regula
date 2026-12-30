@@ -16,16 +16,70 @@ export const fingerprint = (text: string): string =>
 	createHash("sha256").update(text.replace(/\s+/g, " ").trim()).digest("hex").slice(0, 12);
 
 /** Made-up names inside the code of the texts, which are translated with them. */
-const WORDS: Readonly<Record<string, string>> = { guardando: "saving" };
+const WORDS: Readonly<Record<string, string>> = {
+	abierto: "open",
+	ajustes: "adjustments",
+	cabecera: "header",
+	cifra: "figure",
+	Claro: "Light",
+	claro: "light",
+	Completa: "Full",
+	correo: "email",
+	cuota: "fee",
+	descripción: "description",
+	elemento: "element",
+	Equipos: "Teams",
+	forma: "shape",
+	guardando: "saving",
+	Guardado: "Saved",
+	máximo: "maximum",
+	mínimo: "minimum",
+	nivel: "level",
+	nombre: "name",
+	paradas: "stops",
+	precios: "pricing",
+	relleno: "fill",
+	Resumen: "Summary",
+	si: "yes",
+	socio: "member",
+	Subido: "Uploaded",
+	Tema: "Theme",
+	tema: "theme",
+	setTema: "setTheme",
+	texto: "text",
+	tipo: "type",
+	tono: "hue",
+	valor: "value",
+	versión: "version",
+	ámbito: "scope",
+};
+/** The same, for what is not one word by itself. */
+const PHRASES: Readonly<Record<string, string>> = {
+	"descripcion-en-kebab-case": "description-in-kebab-case",
+	"Acciones de": "Actions for",
+	'"Acciones"': '"Actions"',
+	"Cerrar aviso": "Close notice",
+	"Suscriptor de 12 meses": "12-month subscriber",
+	"12-meses.png": "12-months.png",
+	"Buscar <Kbd>": "Search <Kbd>",
+	"/ayuda": "/help",
+	"#contraste": "#contrast",
+	"mi-app-theme": "my-app-theme",
+};
 
-const inEnglishCode = (code: string) => code.replace(/\p{L}+/gu, (word) => WORDS[word] ?? word);
+const inEnglishCode = (code: string) =>
+	Object.entries(PHRASES)
+		.reduce((text, [es, en]) => text.replaceAll(es, en), code)
+		.replace(/\p{L}+/gu, (word) => WORDS[word] ?? word);
 
 const FENCE = /^(`{3,})[\s\S]*?^\1$/gm;
 const CODE = /`[^`\n]+`/g;
 const prose = (text: string) => text.replace(FENCE, "").replace(CODE, "");
 
 const codes = (text: string) => (text.replace(FENCE, "").match(CODE) ?? []).map(inEnglishCode);
-const links = (text: string) => [...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1] ?? "");
+// The anchor of a heading comes from its text, so it changes with the language; the one of a rule is its ID
+const links = (text: string) =>
+	[...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => (m[1] ?? "").replace(/#(?![a-z]{3}-\d{3}$).*/, "#"));
 const figures = (text: string) => prose(text).match(/\d+/g) ?? [];
 
 /** What each block of a Markdown text is, in order: `##`, `list 3`, `table 4`, `code`, `text`. */
