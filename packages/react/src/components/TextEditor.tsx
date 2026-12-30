@@ -652,6 +652,7 @@ export function TextEditor({
 				<OptionSelect
 					options={FONTS}
 					disabled={disabled}
+					repeats
 					onChange={(v) =>
 						afterMenu(() => {
 							exec("styleWithCSS", "true");
@@ -669,6 +670,7 @@ export function TextEditor({
 					options={SIZES}
 					disabled={disabled}
 					defaultValue="3"
+					repeats
 					onChange={(v) =>
 						afterMenu(() => {
 							exec("styleWithCSS", "false");
