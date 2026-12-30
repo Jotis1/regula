@@ -430,7 +430,7 @@ export function FilterBar({
 	}
 
 	return (
-		<div className={cx("@container flex w-full flex-col gap-3 font-body", className)}>
+		<div className={cx("@container flex w-full min-w-64 flex-col gap-3 font-body", className)}>
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				{left ? (
 					<div

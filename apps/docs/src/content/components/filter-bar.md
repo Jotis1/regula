@@ -16,6 +16,8 @@ astroNote: "Sus avisos (`onSearch`, `onRemoveFilter`, `onClear`…) son funcione
 
 **En estrecho.** El buscador ocupa todo el ancho de su fila.
 
+**Ancho.** Ocupa el de su contenedor. Dentro de un `flex`, si lo envuelves en un `div`, dale ancho a ese `div` (`w-full` o `flex-1`): sin él se queda en 256 px.
+
 **Reglas.** Los filtros aplicados se ven siempre, como `Tag` con su X, y hay un "Limpiar todo". El botón Filtros muestra cuántos hay activos. Para filtrar, pasa un `FilterMenu` en `extra`: se abre junto a su botón y la lista sigue a la vista. `onOpenFilters` es para cuando no caben en un menú, con `FilterPanel` en un `Slideout`.
 
 **Accesibilidad.** Cada campo de `fields` es un grupo con su etiqueta, que se lee antes que el control. Con filtros activos el botón se anuncia como "Filtros 2". Cada X se llama "Quitar" seguido del filtro.
