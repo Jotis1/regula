@@ -42,7 +42,7 @@ test("la galería enseña los primeros iconos con el recuento total y pide «Mos
 	page,
 }) => {
 	await ready(page);
-	await expect(page.locator("#icon-count")).toHaveText(`${total} iconos`);
+	await expect(page.locator("#icon-count")).toBeEmpty();
 	await expect(page.locator("[data-item]")).toHaveCount(96);
 	await page.locator("#icon-more").click();
 	await expect(page.locator("[data-item]")).toHaveCount(96 + 240);
@@ -107,7 +107,7 @@ test("sin resultados lo dice", async ({ page }) => {
 	await page.getByRole("button", { name: "Limpiar búsqueda" }).click();
 	await expect(page.getByLabel("Buscar icono")).toHaveValue("");
 	await expect(page.getByLabel("Buscar icono")).toBeFocused();
-	await expect(page.locator("#icon-count")).toHaveText(`${total} iconos`);
+	await expect(page.locator("#icon-count")).toBeEmpty();
 	await expect(page.locator("[data-item]")).toHaveCount(96);
 });
 
@@ -135,11 +135,11 @@ test("cambiar de set: desde /icons/, «Banderas» abre /icons/flags/ y la navega
 	await expect(after.locator("[aria-current]")).toHaveCount(1);
 });
 
-test("los filtros van en una sola fila en escritorio y la rejilla es de baldosas con su nombre", async ({
-	page,
-}) => {
+test("los filtros van en una sola fila en escritorio y la rejilla es de baldosas", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await ready(page);
+	// The count only speaks while something filters
+	await page.getByLabel("Buscar icono").fill("activity");
 	const tops = await Promise.all(
 		[
 			page.getByLabel("Buscar icono"),
@@ -185,6 +185,14 @@ test("el tamaño de vista previa cambia los iconos de la rejilla", async ({ page
 		.getByRole("button", { name: "16" })
 		.click();
 	await expect(img).toHaveAttribute("height", "16");
+});
+
+test("a line icon shows no name under it, and says it on hover and to a screen reader", async ({ page }) => {
+	await ready(page);
+	const tile = page.getByRole("button", { name: "Activity", exact: true });
+	await expect(tile).toHaveAttribute("title", "Activity");
+	const text = await tile.getByText("Activity").boundingBox();
+	expect(text?.width ?? 0).toBeLessThanOrEqual(1);
 });
 
 test("elegir Calendar: el panel lo muestra y su código lo importa de @untitledui/icons; se copia el nombre", async ({

@@ -146,7 +146,7 @@ export interface GalleryShellProps {
 	idPrefix: string;
 	/** La fila de filtros: buscador, categoría y tamaño o variante. */
 	filters: ReactNode;
-	/** El recuento, que se anuncia al cambiar. */
+	/** El recuento, que se anuncia al cambiar. Vacío sin filtros: el total ya lo dice la pestaña. */
 	count: string;
 	/** Nombre del panel del elegido: «Icono elegido». */
 	asideLabel: string;

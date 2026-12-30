@@ -44,6 +44,14 @@ import {
 const FIRST = 96;
 const MORE = 240;
 
+/**
+ * A line icon is chosen by its drawing, so its name is not written under it: it is in the panel, on hover and in the
+ * accessible name of the tile, which is then a square.
+ */
+const DRAWINGS_GRID =
+	"m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-2 p-0 sm:grid-cols-[repeat(auto-fill,minmax(64px,1fr))]";
+const DRAWING_TILE = "aspect-square min-h-0 p-0 [&>span:last-child]:sr-only";
+
 const ICON_SIZES = [16, 20, 24] as const;
 type IconSize = (typeof ICON_SIZES)[number];
 
@@ -291,7 +299,6 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 	);
 	const shown = matches.slice(0, limit);
 	const total = entries.length;
-	const noun = c.noun;
 	const searchId = `${c.idPrefix}-search`;
 
 	// `/icons/?icon=calendar`: llega desde la búsqueda (Ctrl+K) con el icono ya filtrado y elegido
@@ -322,7 +329,7 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 	return (
 		<GalleryShell
 			idPrefix={c.idPrefix}
-			count={matches.length === total ? `${total} ${noun}` : `${matches.length} de ${total}`}
+			count={matches.length === total ? "" : `${matches.length} de ${total}`}
 			asideLabel={c.asideLabel}
 			chosen={chosenOf(kind, selected, preview, svg)}
 			sheetOpen={sheetOpen}
@@ -336,7 +343,7 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 							iconLeading={SearchMd}
 							type="search"
 							autoComplete="off"
-							placeholder={`Buscar entre ${total} ${noun}`}
+							placeholder={c.searchLabel}
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
 						/>
@@ -372,7 +379,10 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 				</>
 			}
 		>
-			<ul aria-label={c.noun.charAt(0).toUpperCase() + c.noun.slice(1)} className={TILE_GRID}>
+			<ul
+				aria-label={c.noun.charAt(0).toUpperCase() + c.noun.slice(1)}
+				className={kind === "icons" ? DRAWINGS_GRID : TILE_GRID}
+			>
 				{shown.map((e) => {
 					const v = variantOf(e, previewKey);
 					const height = c.tileHeight(v, size);
@@ -384,7 +394,7 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 								size={kind === "icons" ? size : 24}
 								selected={e.name === selected.name}
 								onSelect={() => pick(e)}
-								className={tileFit(height)}
+								className={kind === "icons" ? DRAWING_TILE : tileFit(height)}
 							/>
 						</li>
 					);
@@ -403,7 +413,9 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 			{hasMore && (
 				<div className="flex flex-col items-center gap-2 pt-8">
 					<p className="m-0 text-sm text-tertiary tabular-nums">
-						Mostrando {shown.length} de {matches.length} {noun}
+						{matches.length === total
+							? `Los primeros ${shown.length} por orden alfabético`
+							: `Mostrando ${shown.length} de ${matches.length}`}
 					</p>
 					<Button
 						hierarchy="secondary"
