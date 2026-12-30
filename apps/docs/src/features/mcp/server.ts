@@ -68,8 +68,8 @@ const notAllowed = () =>
 		{ status: 405, headers: { Allow: "POST", Link: `<${GUIDE}>; rel="help"` } },
 	);
 
-/** Each message can run a tool, so a few are enough. The SDK accepts 100. */
-export const MAX_MESSAGES = 10;
+/** Each message can run a tool and its answer adds up, so a few are enough. The SDK accepts 100. */
+export const MAX_MESSAGES = 3;
 
 /** Reads a copy: an unreadable body or one that is too big is answered by the transport. */
 async function tooManyMessages(request: Request): Promise<boolean> {
