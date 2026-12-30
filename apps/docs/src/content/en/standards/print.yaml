@@ -1,0 +1,108 @@
+title: Documents and PDF
+description: Receipts, reports and manuals that are printed or sent as a PDF.
+rules:
+    PRT-001:
+        title: A4 portrait, with 20mm margins
+        statement: >-
+            A document is an A4 in portrait, with a single column and 20mm margins. If it has more than one page, the number
+            ("Page 2 of 5") goes at the bottom right, 10mm from the edge.
+        rationale: >-
+            It is the paper in any printer in Spain. With a smaller margin, some of them cut the text off, and without a
+            number you cannot tell whether a sheet is missing.
+        good:
+            - The size and the margin, in the print style sheet
+        bad:
+            - With no size or margin, each browser uses its own
+        review: Open the PDF and check the size, the margins and the page number.
+
+    PRT-002:
+        title: Nothing below 9pt
+        statement: >-
+            The sizes are those of the type scale converted to points: 1px is 0.75pt. The smallest is `text-xs`, which is
+            9pt.
+        rationale: >-
+            You cannot zoom in on paper. Below 9pt, many people need a magnifying glass.
+        good:
+            - caption: The notes, at 9pt
+              code: |-
+                  <Text style={{ fontSize: 9 }}>VAT included.</Text>
+        bad:
+            - caption: The small print, too small
+              code: |-
+                  <Text style={{ fontSize: 6.5 }}>VAT included.</Text>
+        review: Print a page and read the smallest letters without moving closer.
+
+    PRT-003:
+        title: The colours are those of the light theme
+        statement: >-
+            A document always uses the values of the light theme, even if the app is in dark. Titles and figures in
+            `text-primary`, text in `text-secondary` and notes in `text-tertiary`. The brand colour, only in the logo.
+        rationale: >-
+            Paper is white. A PDF generated with the dark theme comes out with light grey text that cannot be read.
+        good:
+            - caption: The light value of the token, whatever the theme
+              code: |-
+                  <Text style={{ color: colors["text-secondary"].light }}>March fee</Text>
+        bad:
+            - caption: The colour depends on the theme of whoever downloads it
+              code: |-
+                  <Text style={{ color: colors["text-secondary"][theme] }}>March fee</Text>
+        review: Generate the document with the app in dark and check that it comes out the same.
+
+    PRT-004:
+        title: White background, with no shadows or cards
+        statement: >-
+            The background is white, with no shadows, cards or decorative backgrounds. To separate things, use space or a
+            0.75pt line in `border-secondary`.
+        rationale: >-
+            A document is often read in black and white. The colour and the boxes of the screen are not needed there: they
+            waste ink and turn into grey smudges.
+        good:
+            - Dark text on white and a thin line to separate.
+        bad:
+            - A coloured background wastes ink, and in black and white it turns into a grey smudge.
+        review: Print or preview in black and white and check that there are no smudges.
+
+    PRT-005:
+        title: The header of a table repeats and a row does not split
+        statement: >-
+            If a table takes up several pages, its header appears on all of them and no row is split between two. Figures are
+            aligned to the right.
+        rationale: >-
+            On the second page, a column of figures without a header does not say what it is. A split row is hard to read and
+            even harder to add up.
+        good:
+            - "`fixed` repeats the header and `wrap={false}` keeps the row whole"
+        bad:
+            - The header appears once and the rows are cut wherever the page ends
+        review: Generate the document with enough rows for three pages and look at the page breaks.
+
+    PRT-006:
+        title: A status is written with its word and a link shows its address
+        short: Statuses and links on paper
+        statement: >-
+            A status has its word, because the colour may not be printed. An important link has its address in plain sight.
+        rationale: >-
+            You cannot click on paper, and often there is no colour. A printed "Click here" leads nowhere.
+        good:
+            - '"Paid", with its word, and the address written out.'
+        bad:
+            - A coloured dot and a "Click here".
+        review: Read the document printed in black and white and check that nothing is missing.
+
+    PRT-007:
+        title: The PDF has a title and a language, and its text can be selected
+        short: Title, language and text of the PDF
+        statement: >-
+            The PDF has a title and a language in its properties, and its content is text, never a screenshot. The file name
+            says what it is: `recibo-2026-03.pdf` ("recibo" is a receipt).
+        rationale: >-
+            A screen reader needs the language and the text. So does everyone else: in an image you cannot search, or copy an
+            account number.
+        good:
+            - caption: Title, language and real text
+              code: |-
+                  <Document title="March receipts" language="en">{pages}</Document>
+        bad:
+            - A screenshot stuck inside a PDF
+        review: Search for a word inside the PDF and look at its title and its language in the properties.

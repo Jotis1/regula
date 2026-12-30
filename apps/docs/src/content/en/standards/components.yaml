@@ -1,0 +1,257 @@
+title: Components
+description: Rules that apply to several screens at once. What belongs to a single component is on its card.
+rules:
+    CMP-001:
+        title: One main action per view
+        statement: >-
+            Each view and each modal has at most one `Button` `primary`. The rest are `secondary` or `tertiary`.
+        rationale: >-
+            The primary button says "this is what you came to do". With two, you have to stop and work out which one.
+        good:
+            - One `primary`, and the rest `secondary`.
+        bad:
+            - With two primary buttons together, neither is the main action.
+        review: Count the `primary` buttons in each view and each modal.
+
+    CMP-002:
+        title: A table shows data and nothing else
+        statement: >-
+            Tables are plain: a single main column, the first one, and thin dividers in `border-secondary`. Figures go on
+            the right.
+        rationale: >-
+            People search and compare in a table. Borders and coloured backgrounds compete with the data, and when
+            everything is bold there is no telling where to start reading.
+        good:
+            - One main column and thin lines.
+        bad:
+            - Everything in bold, with brand borders and coloured rows.
+        review: That there is a single `primary` column, and no decoration that is not data.
+
+    CMP-003:
+        title: One banner at a time
+        statement: >-
+            A `Banner` is a notice for the whole app, floating or full width, in the neutral or the brand theme. Only one
+            is shown at a time: if there are two notices, the more important one goes up.
+        rationale: >-
+            Two banners push the content down and get closed without being read.
+        good:
+            - A single notice.
+        bad:
+            - With two banners at once, neither is the notice.
+        review: That the app cannot show two banners at once.
+
+    CMP-004:
+        title: Red only if deleting is the main action
+        statement: >-
+            The button that confirms a deletion has `destructive`. If deleting is just one more option in the view, it is
+            a plain `secondary`; in a menu, it goes last and with `danger`.
+        rationale: >-
+            Red asks for all the attention. On a secondary option it competes with the main action, and deleting looks
+            like the expected thing to do.
+        good:
+            - Saving is the main action, and deleting is one more option, without red.
+        bad:
+            - The red of "Delete" weighs more than "Save".
+        review: That the only red button is the one in a view or a modal whose main action is deleting.
+
+    CMP-005:
+        title: An empty state says why and what to do now
+        statement: >-
+            A search with no results repeats what was searched for and offers to clear it. A list nobody has used yet
+            explains what will be there and offers to create the first item. A loading failure is not shown as an empty
+            state: it says so and offers to try again.
+        rationale: >-
+            A blank screen does not say whether there is nothing, a filter is hiding it or something has failed. People
+            who think they have lost their data do not know what to do next.
+        good:
+            - It says what was searched for and lets you undo it.
+        bad:
+            - >-
+                "No data" does not say why, or what to do.
+        review: Look at each list with no data, with a search that finds nothing and with the request failing.
+
+    CMP-006:
+        title: "When loading, Skeleton if the shape is known, Spinner if it is short and ProgressBar if it can be measured"
+        short: Skeleton, Spinner or ProgressBar
+        statement: >-
+            If the shape of what is coming is known, `Skeleton`. If the wait is short and has no shape, `Spinner`. If it
+            is long and can be measured, `ProgressBar`.
+        rationale: >-
+            A skeleton in the shape of the content avoids jumps when it arrives. A bar says how much is left, and an
+            endless spinner in a long wait looks as if the app has frozen.
+        good:
+            - "The progress is known: a bar."
+        bad:
+            - An import that takes minutes, with a spinner that says nothing.
+        review: For each new wait, ask whether its shape is known and whether it can be measured.
+
+    CMP-007:
+        title: "The result of an action goes in Notification, what has to be read in Alert and what affects the whole app in Banner"
+        short: Notification, Alert or Banner
+        statement: >-
+            The result of an action goes in a `Notification`, at the bottom right. What has to be read before going on
+            goes in an `Alert` inside the page. What affects the whole app goes in a `Banner`. A `Notification` leaves on
+            its own, after 10 seconds if it has a button, so "Undo" cannot be the only way to get something important
+            back.
+        rationale: >-
+            If each app puts its notices in a different place, you have to look for them. And one that leaves on its own
+            is no use for something that stops you from going on.
+        good:
+            - caption: "It has been saved: a notification that does not interrupt."
+              code: |-
+                  toast.show({ color: "success", title: "Expense saved" })
+            - caption: "Something is missing before you can go on: a notice in the page, next to what has to be fixed."
+              code: |-
+                  <Alert color="warning" title="Your bank account is missing" description="Add it so that you can get paid." />
+        bad:
+            - caption: Something that stops you from going on, in a notice that disappears.
+              code: |-
+                  toast.show({ color: "error", title: "Your bank account is missing", autoClose: 3000 })
+        review: That results come up in `Notification` at the bottom right, and that nothing essential closes on its own.
+
+    CMP-008:
+        title: "One option is chosen with RadioGroup or Select, several with Checkbox and an instant setting with Toggle"
+        short: RadioGroup, Select, Checkbox or Toggle
+        statement: >-
+            One option out of several, `RadioGroup` or `Select`. Several, `Checkbox` or `MultiSelect`. Turning a setting
+            on or off with immediate effect, `Toggle`; if it has to be saved, `Checkbox`. A tool that is turned on where
+            it is used, such as bold, `ToggleButton`. Choosing between a few views, or marking several tools together,
+            `ButtonGroup`.
+        rationale: >-
+            The control says how many things can be marked and when it takes effect. A switch that waits for "Save" makes
+            people think the change is already done.
+        good:
+            - "It applies at once: a switch."
+        bad:
+            - Two radios for on and off take up more room and are harder to read.
+        review: That each new field for choosing uses the control for its case.
+
+    CMP-009:
+        title: "A modal, only if it is worth interrupting"
+        statement: >-
+            `Modal` for a decision or a short task, such as adding or editing something with few fields, with the width
+            and the backdrop it already comes with. Another width needs a reason, such as a table inside. For long content
+            without losing sight of the page, `Slideout`. For everything else, a page or the place itself.
+        rationale: >-
+            A modal covers what you were doing and makes you deal with it before you go on. With a long form inside, it
+            gets closed by accident and the work is lost. The backdrop says that the page is waiting: without it, you
+            cannot tell what can be pressed.
+        good:
+            - caption: A short question before deleting.
+              code: |-
+                  <Modal open destructive title="Delete the expense?" actions={actions} />
+            - The backdrop that comes with `Modal` separates it from the page.
+        bad:
+            - caption: A form with twenty fields inside a modal.
+              code: |-
+                  <Modal open title="Account settings">
+                    <LongSettingsForm />
+                  </Modal>
+            - Without a backdrop, the text of the page gets mixed up with the modal.
+        review: >-
+            Check that each new modal is a decision or a short task, that it uses `Modal` or `Slideout`, and that any
+            other width is explained in the PR.
+
+    CMP-010:
+        title: Everything on a live stream is always dark
+        statement: >-
+            The pieces of a live stream are dark on any page. Each root has the `dark-mode` class, which redefines the
+            tokens inside it. The components of the package already have it; a piece of your own adds it. The size of each
+            piece is in the reference of this area.
+        rationale: >-
+            They go on top of a game, which is almost always dark, and at night. A white box dazzles and covers what
+            people came to see.
+        good:
+            - A goal in dark, on a light page too.
+        bad:
+            - The same goal in light dazzles on top of the game.
+        review: Look at the piece inside a page in the light theme.
+
+    CMP-012:
+        title: On a live stream, only what arrives, leaves or changes moves
+        statement: >-
+            What appears (an alert, the latest message, the first row of events) comes in over 250 ms with a fade and a
+            rise of 8 px, and goes out in 200 ms. A figure or a bar moves to its new value in 300 ms at most when the data
+            changes, and the figure of an alert counts up from zero as it comes in. With `prefers-reduced-motion`, there
+            is only the fade, and the new value shows at once. There are no equalisers, loops or glows. The exception is
+            the animated emotes that the audience sends, with a still version for people who ask for less motion.
+        rationale: >-
+            It applies STA-003 to a live stream: people have to notice that something has arrived. A loop, on the other
+            hand, competes with the game for hours. An emote is part of what somebody has written, and leaves with their
+            message.
+        good:
+            - The alert comes in when it mounts and goes out with `motion`
+        bad:
+            - An alert that pulses while it is on screen
+        review: >-
+            Watch the scene for a minute while nothing happens. Nothing should move except the clock and the emotes in the
+            chat.
+
+    CMP-013:
+        title: A live stream has a single accent, and "Live" is not red
+        short: A single accent on a live stream
+        statement: >-
+            On a live stream the accent is indigo: `bg-brand-solid` in the alert icons and the fill of the bars, and
+            `fg-brand-primary` in the dots. The role of each user in the chat uses the `utility-*` scales. The platform
+            logos are white, not in their own colour. "Live" has the green dot of `StreamStatus`, never a red one.
+        rationale: >-
+            In the system, red means error. A red "Live" says that something is wrong just when everything is going well.
+            The red of YouTube and the purple of Twitch, repeated in every message, would be two more accents.
+        good:
+            - >-
+                "Live" with the green dot of `StreamStatus`.
+        bad:
+            - In red it looks like an error notice.
+        review: That the scene has no accent other than indigo, and no red that is not an error.
+
+    CMP-015:
+        title: The place sets the size of the control
+        statement: >-
+            Buttons, fields and lists are `md` by default. They are `sm` where there is little room or many controls:
+            filter bars, tables and side panels. They are `lg` when the screen asks for a single thing, such as a home
+            page or a sign-in, and in the main actions on a phone. `xs` and `xl` are only for buttons: `xs` inside another
+            component and `xl` on a home page. In the same row, all the controls are the same size.
+        rationale: >-
+            The size says how much a control weighs and how much room it has. Two heights in the same row look careless,
+            because nothing lines up.
+        good:
+            - "The field and the button, both in `sm`: a single line."
+        bad:
+            - A 36 px field next to a button of 44.
+        review: Look at each row with fields and buttons, and check that they are all the same height.
+
+    CMP-016:
+        title: A field helps before there is an error
+        statement: >-
+            In this order: if the answers are known, people choose them (`Select`, `DatePicker`). If not, they are
+            suggested while people type (`Autocomplete`). The value is accepted however it is typed: with spaces, with
+            hyphens or in lower case. And limits are stated beforehand, in `hint`. A suggestion never changes what was
+            typed without permission, is not red and does not block sending.
+        rationale: >-
+            An error that never happens does not have to be explained or corrected. But the app gets things wrong too:
+            "gmai.com" may really be somebody's domain, so it asks and the person decides.
+        good:
+            - "The domain looks misspelt: the field asks about it and offers the fix."
+        bad:
+            - The field waits for the mistake and reports it afterwards, without saying how to fix it.
+        review: >-
+            For each new field, think of the most likely error and check that the field prevents it, or asks about it before
+            sending.
+
+    CMP-017:
+        title: A secret goes in its own field, hidden
+        statement: >-
+            A password, a key or a token goes in an `Input` with `type="password"`: it draws the dots itself, spaced out
+            and in mono. If the secret already exists and is not being edited, the field has `readOnly` and a
+            `trailingButton` to copy it without showing it. If the screen may be seen on a live stream, it also has
+            `revealable={false}`. Dots and asterisks are not typed by hand, and the text is not blurred.
+        rationale: >-
+            Dots typed by hand look like the key, but copying them is no use. And each app draws them its own way. The
+            field already hides the secret, copies it properly and reads the same in every app.
+        good:
+            - The key is hidden, with the dots spaced out. It can be copied without showing it.
+        bad:
+            - "The dots are text: they are packed together, and copying them does not copy the key."
+        review: >-
+            That each secret is in an `Input` with `type="password"`. The check "Normas de desarrollo" finds dots or
+            asterisks typed by hand.

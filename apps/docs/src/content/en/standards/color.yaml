@@ -1,0 +1,143 @@
+title: Colour
+description: Which token goes where, in light and in dark. Almost everything is grey, and the brand is kept for what matters.
+rules:
+    COL-001:
+        title: Colour comes from the semantic tokens, chosen by their purpose
+        short: Colour comes from the tokens
+        statement: >-
+            Each colour comes from a semantic token of `@jotis-me/tokens` (`bg-primary`, `text-tertiary`), chosen by what
+            it does and not by its tone. Do not write values by hand or use the Tailwind palettes (`gray-200`). To show one
+            theme inside the other, put `dark-mode` or `light-mode` on the container, one level only: the reason is in the
+            reference of this area.
+        rationale: >-
+            Each token comes with its light value and its dark value. A colour written by hand does not change with the
+            theme, and if the grey of the borders changes tomorrow, you have to hunt for it all over the app.
+        good:
+            - Tokens by purpose, which change with the theme on their own
+        bad:
+            - Colours by tone, which are still light in dark
+        review: That each token is used for what it is. An automatic check, on the website and in the package, makes sure that no colours are written by hand.
+        exceptions:
+            - where: The colour of something that is not part of the system, such as the brand of a social network, a drawn bank card or the controls over a video
+              why: It belongs to somebody else, or has to look the same in both themes. The reason is written next to the code.
+
+    COL-002:
+        title: Neutral first, brand on purpose
+        statement: >-
+            Almost everything is grey: text, borders and backgrounds. The brand (`bg-brand-solid`, `fg-brand-primary`,
+            `text-brand-secondary`) marks what is interactive and what is current. If a screen has more than two or three
+            patches of brand, one of them is too many.
+        rationale: >-
+            The brand guides the eye as long as it is scarce. If everything is indigo, nothing says "this is what matters".
+        good:
+            - Almost everything is grey. Indigo marks the main action and what is current.
+        bad:
+            - With five patches of brand, none stands out.
+        review: Count the patches of brand on each screen. More than three need an explanation.
+
+    COL-003:
+        title: The background follows the level of the surface
+        statement: >-
+            The page and the cards are in `bg-primary`. Secondary areas, such as the header of a table or the frame of the
+            app, in `bg-secondary`. Raised surfaces (modals, menus and alerts), in `bg-primary_alt`. On hover over a row or
+            an item, `bg-primary_hover`; inside a raised surface, `bg-active`.
+        rationale: >-
+            The background says what is on top of what. In dark, shadows can hardly be seen, and `bg-primary_alt` is what
+            separates a menu from the page. There, `bg-primary_hover` is the very same grey and would not be seen.
+        good:
+            - Card in `bg-primary`, header in `bg-secondary` and menu in `bg-primary_alt`.
+        bad:
+            - The card and the menu in the same grey. You cannot see which is on top.
+        review: Check in dark that each raised surface stands apart from the background.
+
+    COL-004:
+        title: Text and icons follow their hierarchy
+        statement: >-
+            `text-primary` for titles and values; `text-secondary` for labels and button text; `text-tertiary` for
+            supporting text and hints; `text-quaternary` for metadata; `text-placeholder` only for placeholders. Links,
+            `text-brand-secondary`. Icons use the `fg-*` family: `fg-quaternary` inside a control, `fg-tertiary` in
+            navigation and `fg-brand-primary` on what is active. With several values in a block, `text-primary` is for the
+            one that leads and for the name: the others go down to the level of their role (CPS-003).
+        rationale: >-
+            The eye goes to the darkest thing first. If the figure is lighter than its label, the label is read first.
+        good:
+            - The figure in `text-primary`, its label in `text-secondary` and the supporting text in `text-tertiary`.
+        bad:
+            - The figure, which is what matters, is the hardest thing to see.
+        review: Half-close your eyes in front of the screen and check that the first thing you see is the most important.
+
+    COL-005:
+        title: Strong border on controls, soft on cards and brand on what is focused or chosen
+        short: The border of each piece
+        statement: >-
+            `border-primary` on controls (fields, checkboxes and secondary buttons), `border-secondary` on dividers and
+            cards, and `border-brand` on what has the focus, on what is chosen and where something is about to be dropped.
+            Never at rest.
+        rationale: >-
+            The strongest border says "you can touch this". A card with a brand border looks selected when it is not.
+        good:
+            - The field in `border-primary` and the card in `border-secondary`.
+        bad:
+            - A card at rest with `border-brand` looks selected.
+        review: That `border-brand` only appears on the focus, on what is chosen or where something is dropped, and that cards do not have the border of a control.
+
+    COL-006:
+        title: A status uses one tone for the background, another for the fill and another for the text
+        short: The three tones of a status
+        statement: >-
+            `error`, `warning` and `success` have three layers: `bg-*-primary` for the background tint, `bg-*-solid` for
+            the fill, and `text-*-primary` or `fg-*-primary` for the text and the icon. Each one goes in its place, and the
+            status always has a word or an icon (ACC-008).
+        rationale: >-
+            The layers are designed to go together: error text can be read on its tint, not on its fill.
+        good:
+            - Text in `text-error-primary` on the `bg-error-primary` tint, with the dot in `bg-error-solid`.
+        bad:
+            - Error text on the error fill. It cannot be read.
+        review: That each new status uses the right layer for the background, the fill and the text.
+
+    COL-007:
+        title: The series of a chart go in their order, with a legend from two up
+        short: The order of the series
+        statement: >-
+            The series use, in this order, `utility-brand-600`, `utility-pink-500`, `utility-sky-500`,
+            `utility-orange-500` and `utility-purple-400`. There are five at most: the rest are grouped under "Other". With
+            two or more, the chart has a legend.
+        rationale: >-
+            With the same order, two charts can be compared without reading them again. Neighbouring colours can be told
+            apart in light, in dark and with the most common forms of colour blindness. In light, sky, orange and purple do
+            not reach 3:1 against the background: the legend and the values say what the colour cannot. Their figures are
+            in the list in the Colour reference.
+        good:
+            - The first three series in their order, with their legend.
+        bad:
+            - Red, green and yellow, which are statuses, and no legend.
+        review: That the series follow the order, and that there is a legend from the second one on.
+
+    COL-009:
+        title: A client's colour is set with brandCss
+        statement: >-
+            An app made for a client changes the indigo with `brandCss`, from `@jotis-me/tokens/brand`. Do not redefine the
+            tokens by hand or change the classes of the components.
+        rationale: >-
+            From one colour, `brandCss` works out all the brand tokens, in light and in dark, with the contrast sorted out.
+            By hand, something is always missing: the focus, the hover or the dark theme.
+        good:
+            - One colour, and out come all the brand tokens
+        bad:
+            - A token changed by hand, with no hover, no focus and no dark theme
+        review: That the brand tokens of the app come from `brandCss` and are not written by hand.
+
+    COL-010:
+        title: A photo has a very thin border
+        statement: >-
+            A photo has an inner border of 1 px in `alpha-black-10`, which in dark is already white. Logos, icons, videos
+            and the screenshot in a mockup do not have it.
+        rationale: >-
+            A photo with light edges blends into the page and loses its shape. With a neutral, almost transparent border
+            you can see where it ends, without it looking framed.
+        good:
+            - You can see where the photo ends.
+        bad:
+            - The sky blends into the card.
+        review: That a photo with light edges keeps its shape in the light theme, and a dark one in the dark theme.

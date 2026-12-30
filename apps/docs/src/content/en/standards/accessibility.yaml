@@ -1,0 +1,191 @@
+title: Accessibility
+description: So that anyone can use what we make, with a keyboard, with a screen reader or with tired eyes.
+rules:
+    ACC-001:
+        title: The target is WCAG 2.2 AA
+        statement: >-
+            Every project with an interface meets the WCAG 2.2 criteria at level AA. Running axe on every page and every
+            component (`TST-005`) is the automatic part, and it covers only some of them: the rest is checked by hand,
+            with the keyboard and with a screen reader.
+        rationale: >-
+            AA is the level that European accessibility laws ask for, and the one that lets people use the interface if
+            they do not see well, do not use a mouse or browse with a screen reader. Naming the level saves arguing about
+            it in every PR. A tool finds low contrast, but it cannot tell whether an accessible name says anything
+            useful.
+        good:
+            - caption: An interface change, checked with the keyboard and with the screen reader
+              code: |-
+                  Tested with the keyboard: Tab reaches the button, Enter opens the menu, Escape closes it and returns the focus.
+                  Tested with NVDA: it announces "Options, button, collapsed" and, once open, "menu, 3 items".
+        bad:
+            - caption: Calling accessibility done because axe passes
+              code: |-
+                  axe: 0 violations. Not tested with the keyboard or with a screen reader.
+        review: That the PR of an interface change says how it was tested with the keyboard and with a screen reader.
+        exceptions:
+            - where: The contrast of the colours listed in `/standards/color/#contrast`
+              why: >-
+                  Regula does not fully meet AA: those colours fall short. Anyone who uses them cannot claim to meet all of
+                  AA. Everything else is met, and the list says how to use each one so that nothing depends on it.
+
+    ACC-002:
+        title: Everything works with the keyboard
+        statement: >-
+            Everything that can be done with the mouse can be done with the keyboard: in a logical order, with no focus
+            traps and with the focus always in sight. Interactive parts use the native element (`button`, `a`, `input`) or
+            a component from `@jotis-me/react`, which already handles the keyboard. Anything that can be dragged can also
+            be moved without dragging. If the thing that had the focus disappears, the focus goes to the next one or to
+            the title.
+        rationale: >-
+            A control that only responds to clicks shuts out people who cannot use a mouse, and those who are faster
+            without one. A `div` with `onClick` does not take the focus, does not respond to Enter and is not announced:
+            the native element gives you all of that for free. And if the focus is lost when something is deleted, you
+            have to go through the page again from the top.
+        good:
+            - caption: A real button
+              code: |-
+                  <Button iconLeading={Trash01} onClick={remove}>Delete</Button>
+            - caption: The card can be dragged, and its menu moves it too
+              code: |-
+                  <Dropdown
+                      label="Move"
+                      items={columns.map(({ id, name }) => ({ label: name, onSelect: () => move(card, id) }))}
+                  />
+        bad:
+            - caption: A div that looks like a button
+              code: |-
+                  <div className="button" onClick={remove}>Delete</div>
+        review: >-
+            Go through anything new or changed with Tab, and check that everything can be reached and activated and shows
+            the focus. Without a mouse, move what can be dragged, and delete something with the keyboard without losing
+            your place.
+
+    ACC-003:
+        title: Every page has a skip link and a main region
+        statement: >-
+            Every page of an app has a `main` region and, as the first element that takes the focus, a link that jumps to
+            it. The rest of the content goes in its own regions (`header`, `nav`, `footer`).
+        rationale: >-
+            Without a skip link, people who browse with the keyboard go through the whole header on every page before
+            they get to what they want. Regions let a screen reader jump from one part of the page to another.
+        good:
+            - caption: The skip link, first thing on the page
+              code: |-
+                  <body>
+                      <SkipLink />
+                      <header>…</header>
+                      <main id="contenido"><slot /></main>
+                  </body>
+        bad:
+            - caption: Everything in divs, with no main region and no skip link
+              code: |-
+                  <body>
+                      <div class="header">…</div>
+                      <div class="content"><slot /></div>
+                  </body>
+
+    ACC-004:
+        title: Every control has a name and every image has its text
+        statement: >-
+            Every control has an accessible name that says what it does, and every image with content has alternative text.
+            An icon-only button takes `label`, or `aria-label` if it stands on its own. A decorative image takes `alt=""`
+            or `aria-hidden`, so that it is not announced.
+        rationale: >-
+            A screen reader reads out the name of the control: without one it says "button" and nothing else. axe warns
+            you when the name is missing, but not when it is there and does not help ("icon", "image 3"): you check that
+            by reading.
+        good:
+            - caption: An icon-only button with its name
+              code: |-
+                  <ButtonUtility icon={X} label="Close" onClick={close} />
+        bad:
+            - A button that a screen reader announces as "button"
+        review: That every new control has a name that says what it does, and every image has its text or an empty `alt`.
+
+    ACC-005:
+        title: AA contrast in both themes
+        statement: >-
+            Text has a contrast of 4.5:1 (3:1 for large text and the borders of controls) in the light theme and in the
+            dark one. Colours come from the tokens in `@jotis-me/tokens`. Not all of them get there: those that fall short
+            are in the Colour reference (`/standards/color/#contrast`), each with its figure and how to use it. One of
+            those is never the only thing that says something.
+        rationale: >-
+            Light grey on white cannot be read in the sun or with tired eyes. The tokens are designed in pairs of
+            background and text: a colour written by hand falls outside those pairs, and almost always fails in one of the
+            two themes. With the list in front of you, you know where Regula does not meet AA without having to measure
+            it.
+        good:
+            - caption: Secondary text with its token
+              code: |-
+                  <p className="text-tertiary">Updated 5 minutes ago</p>
+            - "`text-tertiary` on `bg-primary` is easy to read."
+        bad:
+            - caption: A grey written by hand, which does not change with the theme
+              code: |-
+                  <p style={{ color: "#b3b3b3" }}>Updated 5 minutes ago</p>
+            - A grey that falls below 4.5:1.
+        review: That the colours of anything new are tokens, that those on the list are used as it says, and that it has been looked at in light and in dark.
+
+    ACC-006:
+        title: Reduced motion is respected
+        statement: >-
+            With `prefers-reduced-motion: reduce`, animations and transitions that move or scale something or make it
+            flash are removed, or become a short fade. Nothing moves on its own for more than five seconds without a
+            control to stop it.
+        rationale: >-
+            For someone with a vestibular disorder, an animated slide or zoom causes real dizziness. The system setting is
+            how they ask for less, and respecting it costs one Tailwind variant.
+        good:
+            - The animation runs only if nobody has asked for less motion
+        bad:
+            - An animation that cannot be avoided
+        review: Turn on reduced motion in the system and check that anything new does not move.
+
+    ACC-007:
+        title: Anything you press measures at least 24px
+        statement: >-
+            Every control measures at least 24 by 24px, or leaves that much free space around it so that you do not press
+            the one next to it. Links inside a text are left out.
+        rationale: >-
+            A small target is easy to miss with a finger, with a tremor or with an imprecise pointer. 24px is the minimum
+            in WCAG 2.2; the sizes of the components in `@jotis-me/react` already meet it.
+        good:
+            - caption: An icon button at its component size
+              code: |-
+                  <ButtonUtility icon={Edit01} label="Edit" size="sm" />
+        bad:
+            - caption: A 12px icon as the only target
+              code: |-
+                  <button className="size-3" aria-label="Edit"><Edit01 size={12} /></button>
+        review: That no new control measures less than 24px or sits right against another one.
+
+    ACC-008:
+        title: Information does not depend on colour alone
+        statement: >-
+            A status, an error or a category is also shown with text, an icon or a shape, not only with colour.
+        rationale: >-
+            One in twelve people has trouble telling red from green. A field with a red border and nothing else does not
+            tell them that there is an error, and it does not tell a screen reader either.
+        good:
+            - caption: The error, with its text
+              code: |-
+                  <Input label="Email" error="The @ is missing." />
+            - A status always has a word or an icon as well as the colour.
+        bad:
+            - Only the border changes colour
+            - Two coloured dots say nothing to someone who cannot tell green from red.
+        review: Look at anything new in greyscale and check that you can still tell the statuses apart.
+
+    ACC-009:
+        title: On touch screens, you type at 16px or more
+        statement: >-
+            Anything you type or choose in an `input`, a `textarea`, a `select` or editable text measures at least 16px on
+            touch screens.
+        rationale: >-
+            Any smaller, and iOS zooms the page in when the field takes the focus, and you have to zoom out again by hand.
+            The fields in `@jotis-me/react` already meet this.
+        good:
+            - A field of your own that goes up to 16px for touch.
+        bad:
+            - At 14px on the phone too.
+        review: Focus each field of your own on a phone and check that the page does not zoom in.

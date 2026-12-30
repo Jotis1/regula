@@ -1,0 +1,127 @@
+title: Shadows and states
+description: How high each piece sits, and how it changes on hover, when disabled and with the focus.
+rules:
+    STA-001:
+        title: The shadow says how high each thing is
+        statement: >-
+            `shadow-xs` on fields; `shadow-xs-skeuomorphic` on buttons and featured icons; `shadow-sm` on the thumb of the
+            toggle; `shadow-lg` on menus, tooltips and notifications; `shadow-xl` on modals. They are the same in light and
+            in dark.
+        rationale: >-
+            Depth is subtle and has a meaning. The slight shadow of a button, with its inner border, is enough to make it
+            look pressable. In dark, shadows can hardly be seen, and the background (COL-003) and the borders do the
+            separating.
+        good:
+            - "`shadow-xs-skeuomorphic` on the buttons: just enough to look pressable."
+        bad:
+            - "`shadow-xl` is for modals. A button does not float."
+        review: That each piece has the shadow of its height, and that nobody changes it with `className`.
+
+    STA-002:
+        title: Hover goes up one step and disabled goes down to 50%
+        short: Hover and disabled
+        statement: >-
+            On hover, the background changes by one step (from `bg-primary` to `bg-primary_hover`) or the text goes to its
+            `_hover`. A disabled control has 50% opacity as a whole, without changing colour. A submit button is not
+            disabled because something is missing: people press it and it says what is missing. If something has to be
+            disabled, the reason is written next to it.
+        rationale: >-
+            With the same signal on every control, people recognise it without thinking. A control that changes colour when
+            it is disabled looks like a different action. And one that is off for no stated reason leaves people not knowing
+            what to do.
+        good:
+            - The same button, active and disabled at 50% opacity.
+            - caption: The reason, next to what cannot be used
+              code: |-
+                  <Button disabled aria-describedby="why">Publish</Button>
+                  <p id="why" className="text-sm text-tertiary">Only the team's admin can publish.</p>
+        bad:
+            - The second one is disabled, but it looks like a secondary button.
+            - caption: The button stays off until everything is right, and nobody says what is missing
+              code: |-
+                  <Button type="submit" disabled={!valid}>Save</Button>
+        review: Hover over what is new and look at its disabled controls. Next to each one you can read why it is disabled.
+
+    STA-003:
+        title: A component moves when it is used or its data changes, and never gets in the way
+        short: When a component moves
+        statement: >-
+            A component is animated when it is used or when its data changes, never as decoration. The animation does not
+            delay the action or move what is about to be pressed, lasts 300 ms at most and can be interrupted. Only what
+            shows loading repeats. STA-006 says how to avoid jumps, and ACC-006 what happens with reduced motion. On a live
+            stream, CMP-012 applies.
+        rationale: >-
+            Motion that responds to what you do explains what has changed; motion that goes its own way distracts and makes
+            you wait.
+        good:
+            - A button that sinks a little when pressed, only if less motion has not been asked for
+        bad:
+            - An icon that never stops bouncing
+        review: That each new animation is in a component, responds to something, takes no more than 300 ms and does not get in the way of pressing.
+
+    STA-005:
+        title: The focus is always visible, with the ring of the system or the brand border on a field
+        short: The focus is always visible
+        statement: >-
+            The focus is shown with `focus-ring-shadow`: a gap of 2 px in `bg-primary` and a ring of 4 px in `focus-ring`.
+            On a control with an error, `focus-ring-error-shadow`. In Tailwind, `shadow-focus-ring` and
+            `shadow-focus-ring-error`. On a field, and also on the search box of a menu or the area where files are dropped,
+            the focus is a single inner border of 2 px in `border-brand`, or in `border-error` if there is an error, with no
+            ring. Never remove the outline without putting one of the two in its place.
+        rationale: >-
+            People who use the keyboard know where they are by the focus. The gap separates it from the control, so it can
+            be seen on a brand button too. A field is already a box with a border: it is enough for that border to change,
+            and two lines around what you are typing get in the way.
+        good:
+            - caption: The browser's outline is replaced by the ring
+              code: |-
+                  <a className="rounded-sm focus-visible:shadow-focus-ring focus-visible:outline-none" href="/">Home</a>
+        bad:
+            - caption: The outline is removed and nothing is left
+              code: |-
+                  <a className="outline-none" href="/">Home</a>
+        review: Go through what is new with the Tab key and check that the focus can be seen at every stop, and that a field does not have the border and the ring at once.
+
+    STA-006:
+        title: An animation gets to its place without jumps
+        statement: >-
+            What moves is what changes (a value, a size, a position), with 260 ms and slowing down at the end as a
+            reference; what is pressed or leaves is shorter. If another action comes halfway through, it carries on from
+            where it is. What leaves is removed when its transition ends, not with a timer. In what folds, the padding goes
+            inside the part that is clipped. What follows the free pointer, such as something being dragged, is not
+            animated. What jumps from one piece of data to another, such as the background and the tooltip of a chart, can
+            slide in 160 ms at most, as long as what is chosen and the value that is read change at once.
+        rationale: >-
+            A jump at the end is more noticeable than no animation at all. It almost always comes from the same thing: a
+            timer that does not match the transition, or padding that does not fold and suddenly disappears. And something
+            that chases the pointer always seems to be running late; between two fixed places, though, the movement says
+            where it comes from.
+        good:
+            - The padding goes inside the part that is clipped, and the panel closes completely
+            - It is removed when it has finished leaving; without animation, at once
+            - The background slides to the row you are looking at
+        bad:
+            - A timer that cuts the exit short or leaves a gap
+            - With the padding outside, a strip is left that suddenly disappears
+        review: Open and close what is new slowly, quickly and halfway, and check that it does not jump. TST-007 says how to measure it.
+
+    STA-007:
+        title: Where the product is presented, a component can run by itself, and it can be stopped
+        short: Components that run by themselves
+        statement: >-
+            Where the product is presented (a home page, a demo or an onboarding), a real component can run by itself. It does
+            not travel across the page, does not take the focus and is not announced, does not compete with the main action
+            and can be stopped. With reduced motion, nothing changes on its own. On a work screen this is not allowed.
+        rationale: >-
+            A component that runs by itself shows what it does before anybody touches it. But something moving next to a text
+            stops many people from reading it: that is why there is a button to stop it (ACC-006).
+        good:
+            - caption: A sample with its button to stop it, still with reduced motion and out of reach of the focus and the screen reader
+              code: |-
+                  <div aria-hidden="true" inert>
+                    <Toggle label="Email notifications" checked={playing ? demo.on : true} onChange={noop} />
+                  </div>
+                  <ButtonUtility icon={PauseCircle} label="Pause the sample" onClick={pause} />
+        bad:
+            - Cards that cross the home page from one side to the other
+        review: Stop the sample with its button and with the reduced motion of the system, and go through the page with the Tab key and with a screen reader without entering it.

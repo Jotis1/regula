@@ -1,0 +1,88 @@
+---
+---
+
+## Sizes in points
+
+| Use | Style | Size / line |
+| --- | --- | --- |
+| Document title | `display-sm` semibold | 22.5 / 28.5 pt |
+| Section title | `text-lg` semibold | 13.5 / 21 pt |
+| Text | `text-sm` regular | 10.5 / 15 pt |
+| Tables, notes and page number | `text-xs` regular | 9 / 13.5 pt |
+
+Spacing follows the same sum: `spacing-3xl` (24px) is 18 pt.
+
+## With @react-pdf/renderer
+
+For generating the PDF on the server. It cannot read the fonts of `@jotis-me/tokens`, which are variable WOFF2: you have to give it TTF or WOFF files, one per weight. They are in `geist` and in `@fontsource/bricolage-grotesque`.
+
+```tsx
+import { colors } from "@jotis-me/tokens";
+import { Document, Font, Page, Text, View } from "@react-pdf/renderer";
+
+const geist = "node_modules/geist/dist/fonts/geist-sans";
+const bricolage = "node_modules/@fontsource/bricolage-grotesque/files";
+
+Font.register({
+	family: "Geist",
+	fonts: [
+		{ src: `${geist}/Geist-Regular.ttf`, fontWeight: 400 },
+		{ src: `${geist}/Geist-SemiBold.ttf`, fontWeight: 600 },
+	],
+});
+Font.register({
+	family: "Bricolage Grotesque",
+	src: `${bricolage}/bricolage-grotesque-latin-600-normal.woff`,
+});
+Font.registerHyphenationCallback((word) => [word]);
+
+export const Receipts = () => (
+	<Document title="March receipts" language="en">
+		<Page
+			size="A4"
+			style={{ padding: "20mm", fontFamily: "Geist", fontSize: 10.5, color: colors["text-secondary"].light }}
+		>
+			<View style={{ lineHeight: 1.43 }}>
+				<Text
+					style={{
+						fontFamily: "Bricolage Grotesque",
+						fontSize: 22.5,
+						lineHeight: 1.27,
+						color: colors["text-primary"].light,
+					}}
+				>
+					March receipts
+				</Text>
+				<Text>Payments received between 1 and 31 March 2026.</Text>
+			</View>
+			<Text
+				fixed
+				style={{ position: "absolute", bottom: "10mm", right: "20mm", fontSize: 9 }}
+				render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
+			/>
+		</Page>
+	</Document>
+);
+```
+
+- `registerHyphenationCallback` stops it from splitting words with the rules of English.
+- `lineHeight` goes on the content and not on `Page`: there it makes the page number disappear (seen in version 4.9).
+- `fixed` on the header of a table repeats it on every page, and `wrap={false}` on a row stops it from being split.
+- In Next, a route that reads files from `node_modules` declares them in `outputFileTracingIncludes`. Otherwise, they are missing in production.
+
+## From the browser
+
+For a page that the user prints. Remove what is not content, such as the navigation and the buttons, with `print:hidden`, and mark the content with `light-mode`.
+
+```css
+@page {
+	size: A4;
+	margin: 20mm;
+}
+
+@media print {
+	tr {
+		break-inside: avoid;
+	}
+}
+```

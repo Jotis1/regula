@@ -1,0 +1,244 @@
+title: Versions and dependencies
+description: What a package promises to whoever installs it, how it is versioned and how its dependencies are declared.
+rules:
+    VER-001:
+        title: Packages follow SemVer
+        statement: >-
+            A published package follows SemVer. These are breaking changes, and so they bump the major version: removing or
+            renaming an export, a prop, a token or a CSS variable; changing a default value; narrowing a type that is
+            accepted; and bumping the major version of a `peerDependency`. Before 1.0, a breaking change bumps the minor
+            version.
+        rationale: >-
+            Anyone who installs `^1.2.0` expects a minor version or a patch not to break anything. In a component library,
+            more counts as API than it seems: the name of a prop or a token is already a contract.
+        good:
+            - caption: Renaming a prop is a breaking change
+              code: |-
+                  ---
+                  "@jotis-me/react": major
+                  ---
+
+                  `Button` renames `variant` to `hierarchy`. Replace `variant="primary"` with `hierarchy="primary"`.
+        bad:
+            - caption: The same change as a patch
+              code: |-
+                  ---
+                  "@jotis-me/react": patch
+                  ---
+
+                  `Button` renames `variant` to `hierarchy`.
+        review: That the changeset type (`major`, `minor`, `patch`) matches what the change does to whoever installs the package.
+
+    VER-002:
+        title: Every PR that changes what is published has a changeset
+        statement: >-
+            A PR that changes what a package publishes (its `src/`, what `files` lists except `dist`, or its `package.json`
+            without `devDependencies` or `scripts`) has a changeset that names the package, or an empty changeset if there
+            is nothing to publish. The version PR that changesets opens is exempt.
+        rationale: >-
+            The public changelog comes from the changesets. Without one, a change reaches whoever installs the package with
+            no explanation and no new version. The empty changeset records that someone decided it was not needed.
+        good:
+            - caption: A changeset that names the package
+              code: |-
+                  ---
+                  "@jotis-me/react": patch
+                  ---
+
+                  `Alert` no longer repeats the icon in screen readers.
+            - An empty changeset, when only tests or internal documentation change
+        bad:
+            - A PR that changes a component and has no file in .changeset
+
+    VER-003:
+        title: The changeset is written for whoever uses the package
+        statement: >-
+            A changeset says what changes for whoever uses the package, not how it was done. It always has the same form: a
+            sentence that sums up the change and, if it touches several things, a list with one item per component that
+            starts with its name. If it is a breaking change, it starts with "**Cambio que rompe:**" (breaking change) and
+            says what to change. It is in Spanish (LNG-002).
+        rationale: >-
+            The public changelog comes from here. "Refactor del cálculo de huecos" (a refactor of how gaps are calculated)
+            says nothing to whoever installs the package; "`CalendarView` ya no solapa eventos" (events no longer overlap)
+            does. With the same form in every entry, you can see at a glance whether something affects what you use.
+        good:
+            - What changes, for whoever uses it
+            - Several components, with their summary first
+            - A breaking change, with what to do about it
+        bad:
+            - What was done on the inside
+        review: >-
+            That the text says what changes for whoever uses the package and, if it is a breaking change, how to migrate.
+            `check:dev` checks that there is a sentence before the list.
+
+    VER-004:
+        title: Prereleases come out in pre mode and with their own tag
+        short: Prereleases
+        statement: >-
+            A prerelease (`1.0.0-beta.0`) is published with the pre mode of changesets (`changeset pre enter beta`) and with
+            an npm tag other than `latest` (`beta`).
+        rationale: >-
+            With the `latest` tag, anyone who runs `bun add @jotis-me/react` would get the beta. With its own tag, the beta
+            only reaches those who ask for it.
+        good:
+            - Entering pre mode and publishing with its tag
+        bad:
+            - caption: A beta published as the latest version
+              code: |-
+                  npm publish --tag latest   # of 1.0.0-beta.0
+        review: That a version with a suffix is published with a tag other than `latest`.
+
+    VER-005:
+        title: Deprecate in a minor version and remove in the next major
+        statement: >-
+            Before removing an export, a prop or a token, mark it with `@deprecated` in a minor version, and say what to use
+            instead. Remove it in the next major version. Before its first beta, a 0.x package can remove it without that
+            notice: the change bumps the minor version and the changelog says so.
+        rationale: >-
+            Removing something without notice breaks things for people who update, for no apparent reason. With a notice in
+            a minor version, whoever uses the package has time to migrate, and removing it in a major one is what SemVer
+            promises. A notice that offers no way out, on the other hand, leaves the reader no better off.
+        good:
+            - First the notice, in a minor version
+        bad:
+            - Removed without notice
+            - Deprecated, without saying what to use
+        review: That whatever is removed had `@deprecated` since an earlier minor version. The check "Normas de desarrollo" makes sure that every `@deprecated` says what to use instead.
+
+    VER-006:
+        title: The lockfile is in the repo and CI installs with --frozen-lockfile
+        short: The lockfile
+        statement: >-
+            The lockfile is in the repository and CI installs with `bun install --frozen-lockfile`, which fails if the
+            lockfile does not match the `package.json` files.
+        rationale: >-
+            If CI can resolve new versions, what it tests is not what gets deployed. With the lockfile frozen, the same files
+            give the same dependencies locally, in CI and in production. It is also the first defence of the supply chain
+            (SEC-013): a new, compromised version of a dependency does not get in by itself, only through a PR that changes
+            the lockfile and passes the audit (SEC-001).
+        good:
+            - Installing without touching the lockfile
+        bad:
+            - An install that can change the versions
+
+    VER-007:
+        title: Shared frameworks go in peerDependencies
+        statement: >-
+            The frameworks that the app shares with the package (`react`, `react-dom`, `next`, `astro` and `tailwindcss`) go
+            in `peerDependencies`, with the range of major versions the package supports, and never in `dependencies`.
+        rationale: >-
+            With `react` in `dependencies`, the app ends up with two copies of React: its own and the package's. Hooks fail
+            without a clear message. As a `peerDependency`, the package uses the one the app already has.
+        good:
+            - React as a peerDependency
+        bad:
+            - React as a dependency
+
+    VER-008:
+        title: The 0.x dependencies of a published package are pinned
+        statement: >-
+            A 0.x dependency in the `dependencies` or `peerDependencies` of a published package is pinned to an exact version.
+            This does not apply to `devDependencies`, which the lockfile already pins.
+        rationale: >-
+            In 0.x, a minor version can break things (`^0.2.0` allows `0.2.9` but not `0.3.0`, and a 0.0.x changes with every
+            patch). Pinning the version means that whoever installs the package does not get a change nobody tested.
+        good:
+            - The exact version
+        bad:
+            - A range on a 0.x
+
+    VER-009:
+        title: Internal dependencies use workspace:, and it does not reach npm
+        short: Internal dependencies
+        statement: >-
+            Dependencies between packages of the monorepo are declared with `workspace:`. The package that gets published has
+            no `workspace:` in it: it is replaced by the version when packing.
+        rationale: >-
+            Only the package manager of the monorepo understands `workspace:*`. If it reached npm, whoever installs the
+            package could not resolve it.
+        good:
+            - In the monorepo, the sibling package
+        bad:
+            - caption: A published package that still has the workspace
+              code: |-
+                  "dependencies": { "@jotis-me/tokens": "workspace:*" }   // inside the .tgz
+
+    VER-010:
+        title: A dependency has the same range across the whole monorepo
+        statement: >-
+            A dependency (in `dependencies` or `devDependencies`) has the same range in every workspace. Those that use
+            `workspace:` or an `npm:` alias are exempt.
+        rationale: >-
+            With different ranges, the lockfile keeps several versions of the same thing, the monorepo weighs more and an
+            error appears in one workspace and not in another. With a single range per dependency, updating it is a single
+            change.
+        good:
+            - The same range in the site and in the example
+        bad:
+            - Different ranges for the same thing
+        exceptions:
+            - where: "`typescript` in workspaces with `@astrojs/check`, `react-docgen-typescript` or `dts-bundle-generator`"
+              why: These tools read the JavaScript API of TypeScript 6, which TypeScript 7 does not have.
+
+    VER-011:
+        title: Published packages declare sideEffects
+        statement: >-
+            A published package declares `sideEffects` in its `package.json`: `false` if no module has effects when imported,
+            or the list of those that do (`["**/*.css"]`).
+        rationale: >-
+            Without it, the bundler does not know whether it can drop a module that nobody uses, and the package weighs more
+            in the app of whoever installs it.
+        good:
+            - Only the CSS has effects
+        bad:
+            - Not declared
+
+    VER-012:
+        title: A public API has its own version
+        statement: >-
+            An app's public API (an MCP server, public JSON files, an HTTP API) has its own SemVer version, separate from that
+            of the packages, and announces it in its responses. Adding a tool, an optional parameter or a field bumps the
+            minor version. Removing or renaming something, or changing what it means, bumps the major one. Whatever is going
+            to be removed is first marked in a minor version, with what replaces it, keeps working and is removed in the next
+            major. While the project is in 0.x, so is the API, and an incompatible change bumps the minor version: before the
+            first beta, saying so in the changelog is enough.
+        rationale: >-
+            Agents and programs that do not read the changelog of the packages depend on an API. The version of a package says
+            what is documented, not what contract is offered: with its own version, whoever consumes the API can tell whether a
+            change breaks things for them just by looking at it. And they do not deploy at the same time as the API: a field
+            that changes its name without notice breaks all its clients. It is what VER-001 and VER-005 ask of packages.
+        good:
+            - The MCP server announces the version of its contract, and every JSON file carries it
+            - A minor version marks the tool as deprecated, and it still answers
+        bad:
+            - The MCP announces the version of the component package
+            - A field renamed from one deployment to the next
+        review: >-
+            That the API announces a version of its own, and that a change to its tools, parameters or fields bumps it as SemVer
+            asks. That whatever is removed had `Deprecated` in its description since an earlier minor version.
+
+    VER-014:
+        title: Every dependency is on the latest version that works
+        statement: >-
+            Every dependency is on the latest stable version the project works with, major versions included. Staying on an
+            earlier one is an exception, with the reason and what has to happen to lift it written in a comment on the `ignore`
+            in `.github/dependabot.yml`. If it is an exception from the guide, like the one in VER-010, the guide is enough. If one
+            update in a grouped PR breaks something, leave out only that one and let the rest in. Serious security advisories
+            do not wait and do not allow this exception (SEC-021).
+        rationale: >-
+            The longer you wait, the bigger the jump and the harder it is to know what breaks. A weekly PR held up by a single
+            dependency leaves all the others behind. With the reason in writing, whoever comes later knows whether it can be
+            updated now, without investigating it again.
+        good:
+            - caption: A version held back, with the reason and when to lift it
+              code: |-
+                  ignore:
+                    # Vitest 5.1.2 cannot read the Blob of jsdom 31.3.
+                    # Remove this when a stable Vitest fixes it.
+                    - dependency-name: jsdom
+                      versions: ["31.3.x"]
+        bad:
+            - An old version with nothing to say why
+        review: >-
+            That the weekly Dependabot PR does not get stuck, and that every version held back has its reason and its condition
+            for lifting it.

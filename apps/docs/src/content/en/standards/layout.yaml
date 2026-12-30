@@ -1,0 +1,104 @@
+title: Spacing
+description: Spaces, radii and widths. They all come from their scale, and each piece has its own.
+rules:
+    LAY-001:
+        title: Spaces come from the scale
+        statement: >-
+            Margins, padding and gaps use the spacing scale, from `spacing-xxs` (2) to `spacing-11xl` (160), or its
+            Tailwind class (`gap-4`). Do not write pixels by hand.
+        rationale: >-
+            With few values, things that are the same distance apart look the same distance apart. A 13 next to a 16 does
+            not look like a decision: it looks like a mistake.
+        good:
+            - A gap from the scale, 16 px
+        bad:
+            - A made-up gap
+        review: That nothing new has spaces in pixels, in square brackets or in `style`.
+        exceptions:
+            - where: The optical adjustment inside a component
+              why: One or two pixels centre an icon or match a height to its text. They do not separate two things.
+
+    LAY-002:
+        title: The usual spaces are 8, 16, 24 and 32
+        statement: >-
+            Inside a control, `spacing-md` (8). Between fields, `spacing-xl` (16). As padding in cards and modals,
+            `spacing-3xl` (24). As the page margin on a desktop, `spacing-4xl` (32).
+        rationale: >-
+            Space says what goes with what: a label has to be closer to its field than to the field above.
+        good:
+            - "`spacing-xl` (16) between fields."
+        bad:
+            - With 4 px between fields, the label of one sticks to the field above.
+        review: That each label is closer to its field than to the previous one, and that the padding is the usual one.
+
+    LAY-003:
+        title: Container sets the width of the page
+        statement: >-
+            The content of a page goes inside `Container`, which applies the maximum width (1280) and the side margin: 16 on
+            a phone and 32 from `lg` up.
+        rationale: >-
+            With the same container, the header, the content and the footer line up on every page and in every app.
+        good:
+            - The container sets the width and the margins
+        bad:
+            - A width of its own, which does not match the header
+        review: That new pages use `Container` and not a width of their own.
+
+    LAY-004:
+        title: Each type of piece has its radius
+        statement: >-
+            `radius-md` (8) on badges, tags, tabs and menu items; `radius-lg` (10) on buttons, fields and tooltips;
+            `radius-xl` (14) on menus, alerts, tables and pieces that go in a row, such as a figure or an option;
+            `radius-2xl` (18) on content cards, such as an article or a price, and on modals and panels that open on top;
+            `radius-full` on pills, avatars and toggles. In Tailwind they have the same names: `rounded-lg`. Checkboxes have
+            4 or 6, depending on their size. If the box wraps another one with 8 px of padding or less, LAY-006 takes over.
+        rationale: >-
+            The radius grows with the size of the piece, so what is inside fits what is outside. A button in the shape of a
+            pill gets mistaken for a tag.
+        good:
+            - "`radius-lg` (10) on the buttons."
+        bad:
+            - "`radius-full` is for pills, avatars and toggles, not for buttons."
+        review: That no component changes its radius with `className`, and that anything new uses the one for its type.
+
+    LAY-006:
+        title: The outer radius is the inner one plus the padding
+        statement: >-
+            When a box wraps another piece with 8 px of padding or less, its radius is that of the piece plus the padding,
+            adjusted to the nearest one on the scale, and to the smaller one if there is a tie. With more padding, each one
+            has its own (LAY-004).
+        rationale: >-
+            With the same radius inside and outside, the gap widens at the corners and they do not seem to fit. With a lot
+            of padding the two corners are no longer read together, and the sum would give a huge radius.
+        good:
+            - "Buttons of 10 and 4 px of padding: the box has 14."
+        bad:
+            - The box has 10, like the buttons, and the corner gets thicker.
+        review: That the radius of each box with little padding comes from that sum.
+
+    LAY-007:
+        title: There is more space outside a group than inside
+        statement: >-
+            The space between two groups is larger than the space between the things inside each one. A title is closer to
+            its text than to what is above it.
+        rationale: >-
+            Things that are close are read together. With the same gap everywhere, you have to read it all to know what goes
+            with what.
+        good:
+            - 4 px inside each piece of data and 24 between one and the next.
+        bad:
+            - "12 px everywhere: you cannot see which figure belongs to each name."
+        review: That you can tell the groups apart with your eyes half-closed, without reading.
+
+    LAY-008:
+        title: Between two areas, a single divider
+        statement: >-
+            Two areas are separated by one thing only. Try space first, then a different background and, if that is not
+            enough, a border. Do not put a card inside another card.
+        rationale: >-
+            Each line and each box is one more thing to look at. Three dividers at once weigh more than what they separate.
+        good:
+            - One card, and inside it space does the separating.
+        bad:
+            - Boxes with a background and a border inside another box.
+        review: "That removing a border or a background does not leave the screen just as clear: if it does, it was not needed."

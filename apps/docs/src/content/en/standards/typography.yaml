@@ -1,0 +1,164 @@
+title: Typography
+description: Geist for reading, Bricolage Grotesque for headlines and Geist Mono for code, in the sizes of the scale.
+rules:
+    TYP-001:
+        title: Geist for the interface, Bricolage for headlines and Mono for code
+        short: Geist, Bricolage and Mono
+        statement: >-
+            Geist (`font-body`) for everything functional. Bricolage Grotesque (`font-display`) only for headlines and
+            featured figures, from `display-xs` up. Geist Mono (`font-mono`) only for code, keys, identifiers and secrets.
+        rationale: >-
+            Bricolage has character at a large size and is tiring in a paragraph. If each family always does the same job,
+            you can tell a headline, a text and a piece of code apart without reading them.
+        good:
+            - Headline in Bricolage Grotesque, text in Geist and code in Geist Mono.
+        bad:
+            - Headline in Geist Mono, paragraph in Bricolage and code in Geist.
+        review: That `font-display` only appears in headlines and figures, and `font-mono` only in code, keys, identifiers and secrets.
+        exceptions:
+            - where: An app made for a client (`COL-009`)
+              why: >-
+                  It can replace the three families with its own using `@theme inline`. How to do it is in
+                  `https://regula.jotis.me/start/typography/` and in `get_guide` with `typography`. Each one keeps its role,
+                  and where another standard says Geist or Bricolage, it means the family that takes its place.
+
+    TYP-002:
+        title: Headlines are not bold
+        statement: >-
+            The `display-*` styles are semibold or lighter, never bold. The only exception is the "jotis.me" wordmark
+            (BRA-001). Labels and buttons are medium or semibold, and paragraphs are regular.
+        rationale: >-
+            A headline already stands out through its size and its family. In bold, Bricolage clogs up and weighs more than
+            what it introduces.
+        good:
+            - "Page title in an app: `display-sm-semibold`."
+        bad:
+            - The same title in bold.
+        review: That no text with `font-display` has `font-bold`, except the wordmark.
+
+    TYP-003:
+        title: The size comes from the scale
+        statement: >-
+            The size of a text is a style of the scale, from `text-xs` to `display-2xl`, with its line height and its letter
+            spacing. The default in the interface is `text-sm`; for reading, `text-md`; for a page title in an app,
+            `display-sm-semibold`; for a featured figure, `display-md-semibold`. The level of a heading gives the order of
+            the page, not the size: the `h1` can be discreet if what leads is a piece of data.
+        rationale: >-
+            Each style comes with the line height it needs, and the large ones with letter spacing 2% tighter. A size set
+            by hand skips both, and leaves the screen with eleven similar sizes.
+        good:
+            - caption: A style of the scale
+              code: |-
+                  <p className="text-sm text-secondary">Saves on its own.</p>
+            - caption: The figure leads, and the title is still the h1
+              code: |-
+                  <h1 className="text-md font-semibold text-secondary">October expenses</h1>
+                  <p className="font-display text-display-md font-semibold">€1,284.50</p>
+        bad:
+            - caption: A made-up size, without its line height
+              code: |-
+                  <p className="text-[13px] text-secondary">Saves on its own.</p>
+            - caption: An h4 chosen for its size, on a page left without an h1
+              code: |-
+                  <h4 className="text-md font-semibold text-secondary">October expenses</h4>
+        review: That each text uses the style of its role. The check "Normas de desarrollo" makes sure that no sizes are written by hand, on the website and in the package.
+        exceptions:
+            - where: A drawing or a canvas of a fixed size, such as a live stream scene or the counter on an avatar
+              why: Its text is part of the drawing and is whatever size the drawing needs. The reason is written next to the code.
+
+    TYP-004:
+        title: A paragraph is 720 px wide at most
+        statement: >-
+            A paragraph never goes past `paragraph-max-width` (720 px), even if its container is wider. In Tailwind,
+            `max-w-paragraph`.
+        rationale: >-
+            In a very long line, it is hard to find the start of the next one.
+        good:
+            - The paragraph has its own maximum width
+        bad:
+            - On a wide screen, the line takes up the 1280 px of the container
+        review: Look at the long texts on a wide screen and check that they do not go past 720 px.
+
+    TYP-005:
+        title: All the digits in a figure take up the same width
+        statement: >-
+            A figure that changes on its own or goes in a column is in Geist with `tabular-nums`. A featured figure that
+            stays still can be in Bricolage, and the ones in a sentence need nothing. In a column they also have the same
+            number of decimals, and the header is aligned like its column: figures on the right and text on the left.
+        rationale: >-
+            When digits have different widths, the units do not fall one below another and you cannot see at a glance which
+            figure is larger. If they also change, as in a running clock, everything shakes: the digits of Bricolage are not
+            all the same width.
+        good:
+            - The units fall in line, and the header goes with them.
+            - In a clock, each digit takes up the same width and does not move.
+        bad:
+            - On the left and with different decimals, you have to read them one by one.
+            - In Bricolage, 11:11 is narrower than 20:08 and the clock dances.
+        review: "That each column of figures is on the right, with its header, and that the units are in line. Let a clock run for ten seconds: it does not shift."
+
+    TYP-006:
+        title: A headline does not leave a word on its own
+        statement: >-
+            A headline has `text-balance`, which evens out its lines, and the short text that goes with it has
+            `text-pretty`. They are not for long texts or code.
+        rationale: >-
+            A single word on the last line looks like a mistake and leaves a big gap beside it. A manual line break does not
+            fix it: at another width it falls somewhere else.
+        good:
+            - The two lines, evened out.
+        bad:
+            - The last word is left on its own.
+        review: Look at the headlines at 360 px and on a desktop.
+
+    TYP-007:
+        title: Long text goes in `prose`
+        statement: >-
+            Text that is not built with components, such as a Markdown file, a blog post or a lesson, goes inside an element
+            with the `prose` class of `@jotis-me/react`, with no styles of its own for its tags. A component in the middle of
+            the text goes inside `not-prose`.
+        rationale: >-
+            The HTML of a Markdown file has no classes, so each app ends up writing its own CSS for the headings, the lists
+            and the code. Those copies drift apart and fall behind when a token changes.
+        good:
+            - caption: The styles come from the package.
+              code: |-
+                  <article className="prose">
+                      <Markdown>{lesson.text}</Markdown>
+                  </article>
+        bad:
+            - caption: A copy of your own, which nobody updates.
+              code: |-
+                  .lesson h2 { margin-top: 48px; font-size: 24px; }
+                  .lesson ul { padding-left: 24px; list-style: disc; }
+        review: That no CSS in the app styles the tags of a long text.
+
+    TYP-008:
+        title: Text that does not fit is never cut off abruptly
+        statement: >-
+            Text that does not fit goes on to another line if the design allows it. If a single word does not fit, it is
+            split with a hyphen. Where there is only one line, it is cut with "…", never abruptly. If people need to read all of
+            it to decide something, such as the name of what is about to be deleted, it is not cut there. Figures, email
+            addresses, links and code do not get a hyphen.
+        rationale: >-
+            Text that is cut off abruptly looks like a mistake, and you cannot tell whether something is missing. The ellipsis
+            says so. Somebody who confirms a deletion with half a name may delete the wrong thing. In a figure or a link, a
+            hyphen looks like part of the data.
+        good:
+            - caption: There is room for two lines, with a hyphen if needed
+              code: |-
+                  <span className="line-clamp-2 wrap-break-word hyphens-auto">{category.name}</span>
+            - caption: There is only one line
+              code: |-
+                  <span className="truncate">{category.name}</span>
+            - caption: A long code is split without a hyphen
+              code: |-
+                  <code className="break-all">{booking.code}</code>
+        bad:
+            - caption: It is cut off abruptly
+              code: |-
+                  <span className="overflow-hidden whitespace-nowrap">{category.name}</span>
+            - caption: You cannot tell what is about to be deleted
+              code: |-
+                  <h2 className="truncate">Delete {category.name}?</h2>
+        review: "Try each text with the longest name that could arrive, at 320 px: it is not cut off abruptly, nor cut at all where people have to decide."

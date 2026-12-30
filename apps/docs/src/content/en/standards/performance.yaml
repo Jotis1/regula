@@ -1,0 +1,128 @@
+title: Performance
+description: Pages that load fast and do not jump, measured with figures that do not depend on the machine that measures.
+rules:
+    PRF-001:
+        title: Core Web Vitals within their limits
+        statement: >-
+            On mobile, every page of an app that gets deployed has an LCP of 2.5s or less, a CLS of 0.1 or less and an INP
+            of 200ms or less. It is measured on the published site, with Lighthouse on mobile or with real usage data when
+            there is any.
+        rationale: >-
+            They are the three measures of what people notice when they use the page: how long the main content takes to
+            show, whether the page jumps while it loads and how long it takes to respond to a tap. Their limits are the ones
+            search engines use to say that a page works well.
+        good:
+            - caption: A published page within the three limits
+              code: |-
+                  /components/button/ (mobile): LCP 1.0s - CLS 0.00 - INP 80ms
+        bad:
+            - caption: The main content takes four seconds to show
+              code: |-
+                  / (mobile): LCP 4.1s - CLS 0.00 - INP 90ms
+        review: Measure the published site with Lighthouse on mobile after a change that affects loading.
+
+    PRF-002:
+        title: Every page has its weight budget
+        statement: >-
+            On every PR, the CI checks the compressed weight of the HTML, the CSS and the JS of each page against a budget
+            that lives in the repo. There is a default limit and there are limits per page. Raising one is a change to that
+            file, in plain sight in the PR and with its reason.
+        rationale: >-
+            Weight is what affects loading the most, and it is an exact figure: it does not change with the machine that
+            measures it. A budget turns "the site keeps getting slower" into one specific PR that is 3kB over, while it is
+            still easy to see why.
+        good:
+            - caption: A limit that goes up with its reason
+              code: |-
+                  "html": {
+                      "$comment": "/standards/color/ renders one row per token and its standards (54.0kB): 60.",
+                      "default": 48,
+                      "pages": { "/standards/color/": 60 }
+                  }
+        bad:
+            - A budget that never fails
+
+    PRF-003:
+        title: The CI fails because of CLS, not because of the Lighthouse score
+        statement: >-
+            The CI measures the CLS of the main pages and fails if it goes over 0.1. The Lighthouse performance score is
+            calculated and shown as a warning, and does not make the CI fail. The score does count on the published site
+            (`PRF-001`).
+        rationale: >-
+            The Lighthouse score depends on the speed of the machine that measures: on a busy runner it drops below 90
+            without any change in the code, and a CI that fails for no reason teaches people to run it again without
+            looking. CLS does not depend on speed: either the page jumps or it does not.
+        good:
+            - CLS is an error and the score, a warning
+        bad:
+            - The score as a gate in the CI
+
+    PRF-004:
+        title: Images use a modern format and state their dimensions
+        statement: >-
+            Content images are in WebP, AVIF or SVG, with `width` and `height` set, and with `loading="lazy"` on those below
+            the fold. The main image of the page loads without delay. In Astro, `<Image>`; in Next, `next/image`.
+        rationale: >-
+            An image without dimensions pushes the content when it arrives, and that is CLS. A PNG weighs several times as
+            much as the same WebP. And loading images that nobody has seen yet takes the network away from what is on
+            screen.
+        good:
+            - caption: The framework's image, with format, size and lazy loading
+              code: |-
+                  <Image src={screenshot} alt="The expenses panel" width={1200} height={630} loading="lazy" />
+        bad:
+            - caption: A PNG without dimensions
+              code: |-
+                  <img src="/screenshot.png" alt="The expenses panel">
+        review: That every new image uses the framework's component, with a modern format and dimensions.
+
+    PRF-005:
+        title: Fonts are self-hosted, and only those in the first paint are preloaded
+        short: Fonts
+        statement: >-
+            Fonts are served from the site itself, in WOFF2, with `font-display: swap`. Preload only the ones used by what
+            you see on load. Those in `@jotis-me/tokens` already come this way.
+        rationale: >-
+            A font from another domain adds a connection and a third party to every visit. Without `swap`, the text does not
+            show until the font arrives. Preloading every font spends the network on files that the page may not use;
+            preloading none makes the text change size when they arrive.
+        good:
+            - The font of the main text is preloaded, from the site itself
+        bad:
+            - A font from another domain
+        review: That no font from another domain is added, and that any new preload is for something you see on load.
+
+    PRF-006:
+        title: A page renders on the server and only sends the browser what is interactive
+        short: Render on the server
+        statement: >-
+            A page renders on the server and only sends the browser what is interactive. In Astro, an island uses the least
+            urgent directive that works: `client:visible` below the fold, `client:idle` for secondary things and
+            `client:load` only for what is used as soon as the page loads. In Next, a component is a server one unless it
+            needs state or events.
+        rationale: >-
+            JavaScript that is not sent is not downloaded, is not parsed and does not block. Hydrating on load something
+            that is three screens further down delays what the user does have in front of them.
+        good:
+            - An island below the fold hydrates when it is seen
+        bad:
+            - Everything hydrates on load
+        review: That every new island or client component needs to be one, and has the least urgent directive.
+
+    PRF-007:
+        title: Assets have a hash and an immutable cache
+        statement: >-
+            JS, CSS, font and image files have a hash of their content in the name and are served with
+            `Cache-Control: public, max-age=31536000, immutable`. HTML is not cached without revalidating. Astro and Next
+            already add the hash; on Vercel, the cache for `/_astro/` and `/_next/static/` comes this way.
+        rationale: >-
+            With the hash in the name, a file that changes has another URL: the browser can keep the previous one for ever,
+            and the second visit downloads nothing. An asset without a hash makes you choose between a short cache and users
+            with an old version.
+        good:
+            - An asset with a hash, cached for a year
+        bad:
+            - caption: A file without a hash in the public folder
+              code: |-
+                  <link rel="stylesheet" href="/styles.css">
+        review: That no new asset is linked from the public folder without a hash if it can go through the bundler.

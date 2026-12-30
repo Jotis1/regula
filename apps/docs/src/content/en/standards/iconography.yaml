@@ -1,0 +1,85 @@
+title: Iconography
+description: Line icons from Untitled UI, at the size that each control sets. They are all in the icon gallery.
+rules:
+    ICN-001:
+        title: Icons are the Untitled UI ones, and a missing one is drawn to match
+        short: Icons are the Untitled UI ones
+        statement: >-
+            Line icons come from `@untitledui/icons` (24×24, 2px stroke, no fill) and are imported as components. File type
+            icons come from `@untitledui/file-icons`, and flags, from `@untitledui/country-flags`. Don't mix them with
+            another library or use emojis as icons. If one is missing, draw it to match: 24×24, 2px stroke, rounded ends and
+            no fill, and pass it as a node. An icon without text has its name (ACC-004).
+        rationale: >-
+            A set with the same stroke reads as a family. An emoji looks different on each system and does not change colour
+            with the theme. A filled one among line icons looks selected, or from another app.
+        good:
+            - "An icon from the set: `Plus`, from `@untitledui/icons`."
+            - A cup that is not in the set, with a 2px stroke and rounded ends.
+        bad:
+            - An emoji in place of the icon.
+            - The same cup, filled.
+        review: That an icon of your own does not stand out when you put it next to three from the set. The check "Normas de desarrollo" makes sure that there is no other icon library.
+
+    ICN-002:
+        title: The size of an icon comes from the text next to it, and never goes over 24px
+        short: The size of an icon
+        statement: >-
+            An icon measures 20px next to 14 or 16px text, and 16px next to 12px text, in `xs` buttons and in menus. It goes
+            up to 24px with text of 18px or more, or if it has no text next to it. It never goes beyond that: to give it more
+            presence, put it inside `FeaturedIcon`, without enlarging the stroke. The controls in `@jotis-me/react` already
+            set it: you pass them the icon component, without a size.
+        rationale: >-
+            The icon goes along with the text. If it is bigger, it weighs more than the words and throws off the height of the
+            row. Besides, when you enlarge a line icon, the stroke gets thicker or the drawing looks empty: the container adds
+            weight without distorting it.
+        good:
+            - "The `xs` button sets it to 16px and the `md` one, to 20px: you only pass `Plus`."
+            - In a navigation, 20px next to a 16px name.
+            - To make it stand out, the same icon inside `FeaturedIcon`.
+        bad:
+            - A 28px icon inside a button weighs more than its text.
+            - At 24px next to the same name, you see the drawing before the word.
+            - At 48px the stroke weighs more than the text it goes with.
+        review: That icon props get the component and not a node with its own `size`, and that an icon of your own follows the size of its text. The check "Normas de desarrollo" makes sure that it does not go over 24px when its `size` is a figure.
+
+    ICN-004:
+        title: An icon goes with text
+        statement: >-
+            An icon goes on its own only if people recognise it without thinking (search, delete, edit, close) or if there is
+            no room, and then it has its name in a tooltip. A navigation is not reduced to icons if there is room for the
+            text.
+        rationale: >-
+            Hardly any drawing means the same to everyone. The text saves guessing.
+        good:
+            - The icon helps you find it and the text says what it does.
+        bad:
+            - "Three drawings without a name: you have to try them."
+        review: For each icon on its own, check that people recognise it and that it has a tooltip.
+
+    ICN-005:
+        title: Each action, with its usual icon
+        statement: >-
+            Use the drawing that people already know (a bin to delete, a magnifying glass to search, a cog for the settings),
+            and the same one for the same action across the whole suite.
+        rationale: >-
+            A familiar icon is understood without reading. One that is made up, or different in each app, has to be learnt
+            every time.
+        good:
+            - Delete is a bin.
+        bad:
+            - With a pair of scissors, you cannot tell whether it deletes or cuts.
+        review: Look for the same action across the suite and check that it has the same icon.
+
+    ICN-007:
+        title: An icon is centred by eye
+        statement: >-
+            An icon with more weight on one side, such as the play one, is moved just enough to look centred, even if the
+            numbers say otherwise. The correction goes in the icon or in the component, not in a stray margin in the app.
+        rationale: >-
+            A triangle centred by its box seems to lean towards the heavier side. The eye looks for the centre of the drawing,
+            not of the rectangle.
+        good:
+            - The triangle, slightly to the right.
+        bad:
+            - "Centred by numbers: it seems to drift to the left."
+        review: Look at asymmetrical icons inside a circle or a button.

@@ -1,0 +1,162 @@
+title: Tests
+description: What is tested, with what and how, so that a passing test means that the code works.
+rules:
+    TST-001:
+        title: Every change in behaviour comes with a test that would fail without it
+        short: Every change has its test
+        statement: >-
+            Every change that shows from the outside (a new prop, a default value, a case that used to fail) comes with a
+            test that fails without the change and passes with it. A fix starts with the test that reproduces the bug. If
+            the bug can happen in another component, the test goes in the general suite, the one that runs through them
+            all, and what you add is the case that causes it. A test of its own is for behaviour that only that component
+            has. There is no coverage threshold.
+        rationale: >-
+            The test that would fail without the change proves that the change does what it says, and warns you if somebody
+            undoes it. A coverage percentage is no use for that: it rewards tests that run code without checking anything,
+            and punishes deleting a test that is not needed. A test that only looks at the component that failed does not
+            see the same bug in the others.
+        good:
+            - caption: The fix for a bug, with the test that reproduces it
+              code: |-
+                  it("Escape closes the menu even if the focus is in the search field", async () => {
+                      render(<Dropdown searchable items={items} />);
+                      await user.click(screen.getByRole("button", { name: "Options" }));
+                      await user.keyboard("{Escape}");
+                      expect(screen.queryByRole("menu")).toBeNull();
+                  });
+            - caption: A text overflowed its box, and the suite now checks it at every width
+              code: |-
+                  // In the test page that the suite runs through, not in a separate test
+                  "card-word": <CardHeader title="Oneverylongwordwithoutanyspaces" />,
+        bad:
+            - caption: A test that raises coverage and checks nothing
+              code: |-
+                  it("renders", () => {
+                      render(<Dropdown items={items} />);
+                  });
+        review: >-
+            That every change in behaviour comes with its test, and that the test fails when the change is undone. In a
+            fix, that the test reproduces the bug being fixed, and that it is in the general suite if the bug can happen in
+            another component.
+
+    TST-002:
+        title: Vitest, Playwright and bun test, each for its own job
+        statement: >-
+            Units and components are tested with Vitest and jsdom (`test`), behaviour in a real browser with Playwright
+            (`test:e2e`) and the scripts of the repo with `bun test`. No Jest, no Mocha, no Cypress.
+        rationale: >-
+            With a single tool for each type of test, every project of the suite is tested the same way, and a test can
+            move from one project to another without being rewritten. Vitest shares its Vite config with Astro and with the
+            libraries; Playwright tests Chromium, Firefox and WebKit with the same code.
+        good:
+            - The scripts of a package
+        bad:
+            - Another runner
+
+    TST-003:
+        title: Test what people see
+        statement: >-
+            A test finds elements the way the people who use the interface do: by their role and accessible name, by their
+            label or by their text. It checks what is seen or announced, not the internal state or the classes.
+        rationale: >-
+            A test that looks at the internals breaks with every refactor, even if nothing changes for whoever uses the
+            component, and still passes when something can no longer be seen. Finding elements by role also checks, along
+            the way, that they are accessible.
+        good:
+            - caption: By its role and its name
+              code: |-
+                  await user.click(screen.getByRole("button", { name: "Save" }));
+        bad:
+            - By its CSS class
+        review: >-
+            That the tests find elements by role, label or text, and that they check what is seen. A class or `data-testid`
+            selector needs a reason.
+
+    TST-004:
+        title: Deterministic tests
+        statement: >-
+            A test gives the same result every time it runs. It does not wait for a fixed time: it waits for a condition,
+            or moves the test clock forward (`page.clock`, `vi.useFakeTimers`). In the browser it does not press or type
+            until that part of the page responds, that is, until it has hydrated: being visible is not enough. It does not
+            use the external network. It controls the clock and randomness when the result depends on them. In the CI, a
+            test that only passes when retried does not block, but the run names it; a new or changed one is repeated ten
+            times without retries, and does not go in if any of them fails.
+        rationale: >-
+            A test that fails now and then teaches people to rerun the CI without looking, and then nobody looks when it
+            fails for real. A fixed wait is slow when it is too long, and fails when the runner is under load. A real
+            failure also fails on the retry. With thousands of tests, blocking because of one that fails once in ten
+            thousand leaves one run in seven red with nothing broken. Retrying silently, on the other hand, hides the
+            problem: that is why the run names it.
+        good:
+            - The clock is moved forward instead of waited for
+            - A flaky test is recorded in the run
+        bad:
+            - A fixed wait
+        exceptions:
+            - where: The navigation of an e2e test to the local test server, when the runner refuses the connection
+              why: >-
+                  A failure to open the connection (in Chromium, `net::ERR_CONNECTION_REFUSED` or
+                  `net::ERR_NO_BUFFER_SPACE`) comes from the CI machine and says nothing about the test. That navigation
+                  is retried only once within the same test, and is recorded in the report. Any other failure, and a
+                  second connection failure, count as usual.
+
+    TST-005:
+        title: axe passes on every component and every page
+        statement: >-
+            axe passes with no serious or critical errors on every public component and on every page of every app, in the
+            light and dark themes. Only the contrast exceptions documented in the guide are let through. The appearance of
+            the components SHOULD also be compared with approved screenshots.
+        rationale: >-
+            Accessibility that is not tested is lost with the next change of styles. In seconds, axe finds what breaks most
+            often (contrast, accessible names, roles), and the approved screenshots warn of a visual change that nobody
+            asked for.
+        good:
+            - caption: axe on every built page, in both themes
+              code: |-
+                  for (const path of pages(dist))
+                      for (const dark of [false, true])
+                          test(`${path} without serious errors`, async ({ page }) => {
+                              await page.emulateMedia({ colorScheme: dark ? "dark" : "light" });
+                              await page.goto(path);
+                              const { violations } = await new AxeBuilder({ page }).analyze();
+                              expect(violations.filter(serious)).toEqual([]);
+                          });
+        bad:
+            - A new page that nobody runs through axe
+
+    TST-006:
+        title: No .only, and no .skip without a reason
+        statement: >-
+            There are no tests with `.only` or `.skip` on the main branch. A skip that depends on a condition gives its
+            reason in the skip itself and in its suppression. Biome's `noFocusedTests` and `noSkippedTests` rules watch
+            for this.
+        rationale: >-
+            A forgotten `.only` stops all the other tests in the file from running, and the CI still passes. A `.skip`
+            without a reason is a test that nobody knows whether they can delete.
+        good:
+            - caption: A conditional skip, with its reason
+              code: |-
+                  // biome-ignore lint/suspicious/noSkippedTests: conditional skip, only without an approved screenshot in that theme
+                  test.skip(!hasApproved(name, theme), `${name} has no approved screenshot in ${theme}`);
+        bad:
+            - caption: A focused test that was left behind
+              code: |-
+                  it.only("opens the menu", async () => {
+
+    TST-007:
+        title: An animation is measured frame by frame
+        statement: >-
+            An animation of your own is checked by measuring where it is in every frame: with a mouse, with touch and
+            interrupted halfway. A screenshot of the end is not enough. The animations in Regula's components have
+            already been measured.
+        rationale: >-
+            A jump lasts one or two frames: the screenshot of the end looks fine, and whoever uses it notices. With a
+            finger, the pressed state also lasts a different time than with a mouse.
+        good:
+            - The height of every frame is stored, and the test checks that the last step is not a jump
+        bad:
+            - caption: Only the end result is checked
+              code: |-
+                  await page.getByRole("button", { name: "More options" }).click();
+                  await expect(page).toHaveScreenshot("open.png");
+        review: That every animation of your own comes with a test that measures the whole movement, not just the end.

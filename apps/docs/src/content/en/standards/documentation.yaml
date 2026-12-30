@@ -1,0 +1,75 @@
+title: Documentation
+description: What is documented in the code and in the READMEs, and where, so that nobody has to guess what a package offers.
+rules:
+    DOC-001:
+        title: Every public export has JSDoc
+        statement: >-
+            Every component, function, constant or class that a published package exports has a JSDoc comment that says
+            what it is for. Generated code is left out if its generator is documented. The comment follows the standard
+            for comments in the language area (LNG-003): it says why, and does not repeat the name.
+        rationale: >-
+            JSDoc is what the editor shows when you hover over the name, before you open the guide. An export without it
+            makes you read the code to find out what it does.
+        good:
+            - A component with its description
+        bad:
+            - The same export without a comment
+
+    DOC-002:
+        title: Every prop has JSDoc, with its default value
+        statement: >-
+            Every property of an interface or object type in a published package has JSDoc, and `@default` when it has a
+            default value. The component's card in the guide and the MCP tools read these descriptions.
+        rationale: >-
+            The props table on the site comes from here: a prop without a description is an empty row for whoever looks it
+            up, person or agent. The default value saves you from opening the code to see what happens if you leave the
+            prop out.
+        good:
+            - A prop with its description and its default value
+        bad:
+            - A prop without a comment
+
+    DOC-004:
+        title: Every published package has its README
+        statement: >-
+            The README of a published package says how to install it, shows a minimal use and links to the guide
+            (`https://regula.jotis.me`).
+        rationale: >-
+            It is the first page that people see when they arrive from npm. With the installation, an example and the link
+            to the guide, they do not have to look elsewhere for the rest.
+        good:
+            - caption: Installation, use and link
+              code: |-
+                  # @jotis-me/react
+
+                  The components of the jotis.me suite for Next.js and Astro.
+
+                  ```sh
+                  bun add @jotis-me/react
+                  ```
+
+                  ```tsx
+                  import { Button } from "@jotis-me/react";
+                  ```
+
+                  Guide: https://regula.jotis.me
+        bad:
+            - A README with nothing but the name
+
+    DOC-005:
+        title: The root README says how to start the project
+        statement: >-
+            The root README has, in its code blocks, the commands to install, start, build and test the project. The
+            commands work exactly as they are written.
+        rationale: >-
+            Anyone who comes to a repo, person or agent, starts here. A README without the commands leaves them guessing
+            from the `package.json` files, and one with commands that no longer work is worse than none.
+        good:
+            - caption: The four commands, each with its comment
+              code: |-
+                  bun install                  # installs the dependencies
+                  bun run build                # builds the packages and the site
+                  bun run --cwd apps/docs dev  # starts the site
+                  bun run test                 # runs the tests
+        bad:
+            - Only the installation
