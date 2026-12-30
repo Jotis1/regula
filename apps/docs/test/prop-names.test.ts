@@ -64,7 +64,7 @@ describe("names of the props", () => {
 	it("no value is a number of a catalogue", () => {
 		expect(
 			PROPS.flatMap((p) =>
-				[...p.type.matchAll(/"((?:[a-z][\w-]*-)?0\d)"/g)].map(
+				[...p.type.matchAll(/"((?:[a-z][\w-]*-)?[01]\d)"/g)].map(
 					(m) => `${p.component}.${p.name}: ${m[1]}`,
 				),
 			),
