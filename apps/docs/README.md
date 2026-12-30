@@ -14,18 +14,16 @@ En el PR que crea o cambia una captura el test pasa siempre, porque compara el e
 
 Siempre en Windows, como el job de navegador de CI: el suavizado del texto cambia entre sistemas.
 
-- **En local** (Windows), con la web construida:
+Con la web construida:
 
-  ```sh
-  bunx turbo run build
-  cd apps/docs
-  bun run scripts/capture-approved.ts Button Badge      # escribe en e2e/visual/approved/
-  bun run scripts/capture-approved.ts Button --out tmp  # escribe en otra carpeta, sin tocar las aprobadas
-  ```
+```sh
+bunx turbo run build
+cd apps/docs
+bun run scripts/capture-approved.ts Button Badge      # escribe en e2e/visual/approved/
+bun run scripts/capture-approved.ts Button --out tmp  # escribe en otra carpeta, sin tocar las aprobadas
+```
 
-  Si no hay una vista previa en marcha en el puerto 4321, el script la arranca y la para al terminar.
-
-- **En CI**: Actions → CI → «Run workflow» con los nombres separados por espacios. El job «Capturas aprobadas» corre en `windows-latest` y sube las PNG como artifact `capturas-aprobadas`.
+Si no hay una vista previa en marcha en el puerto 4321, el script la arranca y la para al terminar.
 
 ### Componente nuevo
 
