@@ -1,5 +1,13 @@
 # @jotis-me/assets
 
+## 0.29.0
+
+2026-12-30
+
+### Patch Changes
+
+- 28acca2: El README dice el gris nuevo de `text-primary` en claro, `#18181b`. Los archivos no cambian.
+
 ## 0.28.0
 
 2026-12-30
