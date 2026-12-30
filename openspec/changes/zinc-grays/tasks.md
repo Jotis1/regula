@@ -7,11 +7,11 @@
 
 ## 2. Verlo
 
-- [ ] 2.1 Enseñar a Jotis la portada, un formulario, una tabla y la tarjeta de crédito, en claro y oscuro, antes de rehacer capturas
-- [ ] 2.2 Rehacer las capturas aprobadas, las del índice, las del README y la del enlace
+- [x] 2.1 Enseñar a Jotis la portada, un formulario, una tabla y la tarjeta de crédito, en claro y oscuro, antes de rehacer capturas
+- [x] 2.2 Rehacer las capturas aprobadas, las del índice, las del README y la del enlace
 
 ## 3. Cierre
 
-- [ ] 3.1 Changeset que avisa del cambio de aspecto, tests, tipos, Biome, `check:dev`, `check:ci` y e2e
+- [x] 3.1 Changeset que avisa del cambio de aspecto, tests, tipos, Biome, `check:dev`, `check:ci` y e2e
 - [ ] 3.2 Publicar la 0.29.0
 - [ ] 3.3 Archivar
