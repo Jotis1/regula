@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Las capturas ven un cambio pequeño en un ejemplo grande
-La comparación con las capturas aprobadas SHALL fallar si pasa de un número fijo de píxeles distintos, además de por su proporción. Cada captura SHALL enseñar el ejemplo entero.
+La comparación con las capturas aprobadas SHALL fallar si pasa de un número fijo de píxeles distintos, sea cual sea el alto del ejemplo. Cada captura SHALL enseñar el ejemplo entero.
 
 #### Scenario: Cuadrado de más
 - **WHEN** en `CalendarView` aparece un cuadrado de 280 píxeles de lado que no estaba
