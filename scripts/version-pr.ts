@@ -5,7 +5,8 @@ import { execFileSync } from "node:child_process";
 
 const BRANCH = "changeset-release/main";
 const TITLE = "chore(release): versión de los paquetes";
-const ALLOWED = /^(\.changeset\/[\w.-]+\.md|bun\.lock|packages\/[\w-]+\/(package\.json|CHANGELOG\.md))$/;
+const ALLOWED =
+	/^(\.changeset\/(pre\/)?[\w.-]+\.md|bun\.lock|packages\/[\w-]+\/(package\.json|CHANGELOG\.md))$/;
 
 /** A changed file: its new mode (`000000` when it is deleted), its path, and its content before and after. */
 export interface Change {

@@ -1,13 +1,13 @@
 ## 1. Publicación y comprobaciones (PR 1)
 
-- [ ] 1.1 `version-pr.ts` acepta `.changeset/pre/*.md`, con su test
-- [ ] 1.2 `release.yml` no cuenta los changesets ya aplicados del modo pre, con su test
-- [ ] 1.3 `release.ts` publica una versión con sufijo con su etiqueta, con su test
-- [ ] 1.4 Límite de peso para `/changelog/<mayor>.x/`
-- [ ] 1.5 `standards.ts` acepta una norma retirada en una versión con sufijo
-- [ ] 1.6 Ensayo en una copia del repo en modo pre: PR de versión, empaquetado y `npm publish --dry-run`
-- [ ] 1.7 Capturas de la página entera y tope de píxeles, también en el artefacto; recapturar las cortadas y mirarlas
-- [ ] 1.8 `check-dev.ts` busca `--provenance` solo donde se publica, y `check-changesets.ts` ve un archivo que sale de un paquete
+- [x] 1.1 `version-pr.ts` acepta `.changeset/pre/*.md`, con su test
+- [x] 1.2 `release.yml` no cuenta los changesets ya aplicados del modo pre, con su test
+- [x] 1.3 `release.ts` publica una versión con sufijo con su etiqueta, con su test
+- [x] 1.4 Límite de peso para `/changelog/<mayor>.x/`
+- [x] 1.5 `standards.ts` acepta una norma retirada en una versión con sufijo
+- [x] 1.6 Ensayo en una copia del repo en modo pre: PR de versión, empaquetado y `npm publish --dry-run`
+- [x] 1.7 Capturas de la página entera y tope de píxeles, también en el artefacto; recapturar las cortadas y mirarlas
+- [x] 1.8 `check-dev.ts` busca `--provenance` solo donde se publica, y `check-changesets.ts` ve un archivo que sale de un paquete
 
 ## 2. Fallos (PR 2)
 
@@ -37,7 +37,7 @@
 
 ## 3. Recortes en los componentes (PR 3)
 
-- [ ] 3.0 Comparar con su lámina del Figma los siete componentes que faltan (D2)
+- [ ] 3.0 Comparar con su lámina del Figma los siete componentes que faltan, sin contar lo que ya se cambió a propósito (D2)
 - [ ] 3.1 Una versión de `Message`, `SectionHeader` y `PageHeader`, probadas dentro de una fila
 - [ ] 3.2 Una versión de `MetricCard` e `InlineCTA`
 - [ ] 3.3 Una versión de `Table`, con `wrap` en las tablas de texto de la web y los ejemplos

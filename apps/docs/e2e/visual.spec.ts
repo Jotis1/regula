@@ -5,9 +5,15 @@ import { COMPOSITIONS } from "../src/features/visual/compositions";
 import { CARD_HEIGHTS, slugOf } from "../src/features/visual/registry";
 import { catalogComponents } from "../src/lib/catalog";
 import { expect, test } from "./fixtures";
-import { compare, hasApproved, missingApproved, readApproved, VIEWPORT_WIDTH } from "./visual/compare";
+import {
+	compare,
+	hasApproved,
+	MAX_PIXELS,
+	missingApproved,
+	readApproved,
+	VIEWPORT_WIDTH,
+} from "./visual/compare";
 
-const MAX_RATIO = 0.02;
 // El catálogo y las composiciones (design D7)
 const entries = [...catalogComponents(), ...COMPOSITIONS.map((c) => c.name)];
 const results = join(import.meta.dirname, "../test-results/visual");
@@ -26,8 +32,8 @@ test.describe("comparador visual (controles)", () => {
 
 	test("detecta diferencias: claro frente a oscuro y tamaños distintos", () => {
 		expect(
-			compare(readApproved("Button", "light"), readApproved("Button", "dark")).ratio,
-		).toBeGreaterThan(MAX_RATIO);
+			compare(readApproved("Button", "light"), readApproved("Button", "dark")).pixels,
+		).toBeGreaterThan(MAX_PIXELS);
 		expect(compare(readApproved("Button", "light"), readApproved("Badge", "light")).sameSize).toBe(false);
 	});
 });
@@ -46,11 +52,11 @@ test.describe("paridad visual con las capturas aprobadas", () => {
 				await page.waitForFunction(() =>
 					window.islandReady(document.querySelector("astro-island > :not(template, script)")),
 				);
-				const shot = await page.screenshot({ animations: "disabled", caret: "hide" });
+				const shot = await page.screenshot({ animations: "disabled", caret: "hide", fullPage: true });
 				const result = compare(shot, readApproved(name, theme), results, `${name}-${theme}`);
 				expect(result.sameSize, "mismo tamaño que la captura aprobada").toBe(true);
-				expect(result.ratio, `píxeles distintos (diff en ${result.diffPath})`).toBeLessThan(
-					MAX_RATIO,
+				expect(result.pixels, `píxeles distintos (diff en ${result.diffPath})`).toBeLessThanOrEqual(
+					MAX_PIXELS,
 				);
 			});
 		}

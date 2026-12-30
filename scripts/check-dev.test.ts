@@ -871,6 +871,8 @@ describe("check-dev", () => {
 			const plain = good();
 			ci(plain).text = ci(plain).text.replace(" --provenance", "");
 			expect(rules(securityProblems(plain))).toEqual(["SEC-005"]);
+			ci(plain).text = `# npm publish --provenance\n${ci(plain).text}`;
+			expect(rules(securityProblems(plain))).toEqual(["SEC-005"]);
 			const config = withWorkspace(plain, "packages/lib", (w) => {
 				(w.pkg as { publishConfig?: unknown }).publishConfig = { provenance: true };
 			});

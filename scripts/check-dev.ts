@@ -663,14 +663,19 @@ export function securityProblems(repo: Repo): string[] {
 	const add = (file: string, rule: string, text: string) => out.push(`${file} (${rule}): ${text}`);
 
 	const published = repo.workspaces.filter((w) => w.published);
-	const texts = [...repo.workflows.map((w) => w.text), ...repo.sources.map((src) => src.text)];
+	const texts = [
+		...repo.workflows.map((w) => w.text),
+		...repo.sources.filter((src) => !src.path.includes(".test.")).map((src) => src.text),
+	];
 	for (const { path, text } of repo.workflows)
 		for (const token of ["NPM_TOKEN", "NODE_AUTH_TOKEN"])
 			if (text.includes(token))
 				add(path, "SEC-005", `names \`${token}\`: npm publishes with trusted publishing`);
 	const provenance =
-		texts.some((t) => t.includes("--provenance")) ||
-		published.every((w) => (w.pkg as { publishConfig?: Json }).publishConfig?.provenance === true);
+		// The command that publishes, not a comment that names it
+		texts.some((t) =>
+			/\bpublish\b[^;]{0,200}--provenance/.test(t.replace(/^\s*(?:\/\/|#|\*).*$/gm, "")),
+		) || published.every((w) => (w.pkg as { publishConfig?: Json }).publishConfig?.provenance === true);
 	if (published.length > 0 && !provenance)
 		add(
 			"package.json",

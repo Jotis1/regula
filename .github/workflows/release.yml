@@ -59,7 +59,8 @@ jobs:
             - name: Versiones y changelogs
               id: version
               run: |
-                  if [ -z "$(find .changeset -name '*.md' ! -name README.md)" ]; then
+                  # Sin las subcarpetas: en modo pre, `.changeset/pre/` guarda los que ya están en una versión
+                  if [ -z "$(find .changeset -maxdepth 1 -name '*.md' ! -name README.md)" ]; then
                       echo "hasChangesets=false" >> "$GITHUB_OUTPUT"
                       exit 0
                   fi

@@ -109,7 +109,7 @@ export function check(
 ): { ok: boolean; message: string } {
 	if (isVersionBranch(headRef))
 		return { ok: true, message: "The version PR removes the changesets on purpose: nothing to check." };
-	const changed = git(["diff", "--name-only", `${base}...${head}`], root);
+	const changed = git(["diff", "--name-only", "--no-renames", `${base}...${head}`], root);
 	if (changed === null) return { ok: false, message: `Could not compare ${base} with ${head}.` };
 	const added = lines(
 		git(["diff", "--name-only", "--diff-filter=ACMR", `${base}...${head}`, "--", ".changeset"], root),

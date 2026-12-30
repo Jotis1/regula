@@ -33,7 +33,7 @@ const retired = z.strictObject({
 	id: rule.shape.id,
 	replacedBy: rule.shape.id,
 	/** Version of Regula that retired it. */
-	version: z.string().regex(/^\d+\.\d+\.\d+$/),
+	version: z.string().regex(/^\d+\.\d+\.\d+(-[a-z]+\.\d+)?$/),
 });
 
 export const area = z.object({

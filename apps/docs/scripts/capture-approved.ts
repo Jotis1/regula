@@ -43,7 +43,7 @@ try {
 			await page.waitForTimeout(300);
 			writeFileSync(
 				approvedPath(name, theme, outDir),
-				await page.screenshot({ animations: "disabled", caret: "hide" }),
+				await page.screenshot({ animations: "disabled", caret: "hide", fullPage: true }),
 			);
 			await page.close();
 		}

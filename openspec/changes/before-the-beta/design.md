@@ -13,7 +13,7 @@ La 0.28.0 sale con las tres primeras fusionadas.
 
 ## D2. Qué versión se queda
 
-Manda el Figma, que es el diseño original (decidido por Jotis). `MetricCard` está comprobada con su lámina: la tarjeta simple lleva el título pequeño y gris y la cifra en `display-sm`. Las otras siete se comparan con la suya antes de tocarlas, y si el Figma dice otra cosa que esta tabla, gana el Figma. Separarse del original queda para la 1.x.
+Manda el Figma, que es el diseño original (decidido por Jotis). `MetricCard` está comprobada con su lámina: la tarjeta simple lleva el título pequeño y gris y la cifra en `display-sm`. Las otras siete se comparan con la suya antes de tocarlas, y si el Figma dice otra cosa que esta tabla, gana el Figma. **Lo que ya se cambió a propósito respecto al Figma se queda como está** (decidido por Jotis): antes de comparar se mira en `openspec/changes/archive/`, en los changesets y en el historial del archivo qué se cambió y por qué, y eso ni se rehace ni cuenta como diferencia. Separarse del original queda para la 1.x.
 
 | Componente | Qué cambia para quien usaba la antigua |
 | --- | --- |
@@ -84,7 +84,7 @@ Los tres generadores (ficha, ejemplo interactivo y composiciones) usan la misma 
 
 ## D9. Las capturas
 
-Además del 2 %, un tope de píxeles distintos. La cifra se fija midiendo cuánto varían en el CI dos ejecuciones iguales, y se empieza por 500. Las capturas pasan a coger la página entera, así que cambian las de unos 22 ejemplos que hoy salen cortados.
+En vez del 2 %, un tope de 100 píxeles distintos: en las 450 capturas dos ejecuciones iguales salen idénticas, y 100 es más estricto que el 2 % hasta en el ejemplo más pequeño. Si el CI, que es otra máquina, varía más, se sube a lo que mida. Las capturas pasan a coger la página entera, así que cambian las de unos 22 ejemplos que hoy salen cortados.
 
 ## D10. `reference/`
 
