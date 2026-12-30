@@ -7,9 +7,9 @@
 
 ## 2. Recetas
 
-- [ ] 2.1 Test que falla si una receta lleva «Un orden de partida»
-- [ ] 2.2 Las diez recetas según la tabla de D3
-- [ ] 2.3 Medir lo que devuelve `get_guide` con cada receta, antes y después: ninguna respuesta crece más de un 10 %
+- [x] 2.1 Test que falla si una receta lleva «Un orden de partida»
+- [x] 2.2 Las diez recetas según la tabla de D3
+- [x] 2.3 Medir lo que devuelve `get_guide` con cada receta, antes y después: ninguna respuesta crece más de un 10 %
 
 ## 3. Lo que cuenta las normas
 
