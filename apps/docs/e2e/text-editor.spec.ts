@@ -103,3 +103,30 @@ test("simple: el tooltip de un botón sale al pasar el ratón y con el teclado",
 	await button.focus();
 	await expect(tip).toBeVisible();
 });
+
+for (const how of ["click", "tap", "keyboard"] as const)
+	test.describe(`the same size on two words, with ${how}`, () => {
+		test.use({ hasTouch: how === "tap" });
+		test("the second word takes it too, once", async ({ page }) => {
+			await ready(page);
+			const area = page.getByRole("textbox", { name: "Avanzada" });
+			const words = ((await area.textContent()) ?? "").match(/[A-Za-z]{6,}/g) ?? [];
+			for (const word of [words[0], words.at(-1)] as string[]) {
+				await selectWord(area, word);
+				await page
+					.getByRole("button", { name: /Tamaño de letra/ })
+					.last()
+					.click();
+				const option = page.getByRole("option").last();
+				await expect(option).toBeVisible();
+				if (how === "keyboard") {
+					await page.keyboard.press("End");
+					await page.keyboard.press("Enter");
+				} else await option[how]();
+				await expect(page.getByRole("listbox")).toHaveCount(0);
+				await expect(
+					area.locator("font[size], [style*=font-size]").filter({ hasText: word }),
+				).toHaveCount(1);
+			}
+		});
+	});
