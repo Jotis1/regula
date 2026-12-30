@@ -45,6 +45,21 @@ it.each([
 	["buscador rapido teclado", "CommandMenu"],
 	["filtrar por fechas", "DatePicker"],
 	["comparar con el mes anterior", "MetricCard"],
+	// The names that other systems use
+	["switch", "Toggle"],
+	["drawer", "Slideout"],
+	["combobox", "Autocomplete"],
+	["stepper", "ProgressSteps"],
+	["snackbar", "ToastProvider"],
+	["loading", "Spinner"],
+	["navbar", "HeaderNav"],
+	["lightbox", "ImageViewer"],
+	["contraseña", "Input"],
+	["cargando", "Spinner"],
+	["estado vacío", "EmptyState"],
+	["acordeón", "Accordion"],
+	["carrusel", "Carousel"],
+	["iniciar sesión", "SocialButton"],
 ])("«%s», as an app looked for it, finds %s", (query, name) => {
 	expect(found(query)).toContain(name);
 });
