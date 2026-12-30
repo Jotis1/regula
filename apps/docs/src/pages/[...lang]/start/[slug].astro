@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from "astro:content";
+import { mdxIn } from "../../../components/mdx";
+import ProseMdx from "../../../layouts/ProseMdx.astro";
+import { inEveryLang, langOf } from "../../../lib/i18n";
+
+export async function getStaticPaths() {
+	const entries = await getCollection("start");
+	return inEveryLang(entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } })));
+}
+
+const lang = langOf(Astro.url.pathname);
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<ProseMdx
+	slug={entry.id}
+	title={entry.data.title}
+	description={entry.data.description}
+	headings={headings}
+	file={entry.filePath ?? ""}
+>
+	<Content components={mdxIn(lang)} />
+</ProseMdx>

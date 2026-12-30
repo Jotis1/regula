@@ -1,0 +1,27 @@
+---
+// Header of the pages of `/icons/`: the title and the lead of the set, what the page adds and the navigation between
+// the sets.
+import { PageHeader } from "@jotis-me/react";
+import type { IconSet } from "../lib/gallery";
+import { fill, langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
+import IconsNav from "./IconsNav.astro";
+
+interface Props {
+	set: IconSet;
+	/** What fills the gaps of the lead. */
+	counts?: Record<string, number>;
+}
+const { set, counts = {} } = Astro.props;
+const { title, lead } = textsOf(langOf(Astro.url.pathname)).icons.sets[set];
+// The lead that is not a single text comes in through its slot
+const parts = typeof lead === "string" ? fill(lead, counts).split("`") : [];
+---
+
+<PageHeader title={title} divider={false}>
+	<Fragment slot="description">
+		<slot name="lead">{parts.map((part, i) => (i % 2 ? <code class="font-mono text-md">{part}</code> : part))}</slot>
+	</Fragment>
+	<slot />
+	<IconsNav current={set} />
+</PageHeader>

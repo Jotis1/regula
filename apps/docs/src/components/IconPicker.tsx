@@ -3,8 +3,11 @@
 import { Button, Input, Popover, ToggleButton } from "@jotis-me/react";
 import { ChevronDown } from "@untitledui/icons";
 import { type ReactNode, useId, useState } from "react";
+import { fill, type Lang } from "../lib/i18n";
+import type { PlaygroundTexts } from "../lib/i18n/es/playground";
 import { searchIcons } from "../lib/icon-search";
 import { loadAllIcons, PLAYGROUND_ICON_NAMES, PLAYGROUND_ICONS } from "../lib/playground-icons";
+import { countText } from "../lib/playground-inspector";
 
 /** The look of a `Select`: it is one more field of the form, although what opens is a panel. */
 const FIELD =
@@ -22,6 +25,8 @@ interface IconPickerProps {
 	/** The component needs the icon: it cannot be left without one. */
 	required?: boolean;
 	onChange: (name: string | undefined) => void;
+	texts: PlaygroundTexts;
+	lang: Lang;
 }
 
 export function IconPicker({
@@ -32,7 +37,10 @@ export function IconPicker({
 	value,
 	required,
 	onChange,
+	texts,
+	lang,
 }: IconPickerProps) {
+	const t = texts.icons;
 	const id = useId();
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
@@ -58,7 +66,7 @@ export function IconPicker({
 				{labelAside}
 			</div>
 			<Popover
-				aria-label="Elegir un icono"
+				aria-label={t.label}
 				open={open}
 				onOpenChange={(next) => {
 					setOpen(next);
@@ -79,15 +87,15 @@ export function IconPicker({
 						iconTrailing={ChevronDown}
 						className={FIELD}
 					>
-						{value ?? "Ninguno"}
+						{value ?? texts.none}
 					</Button>
 				}
 			>
 				<div className="flex flex-col gap-3">
 					<Input
 						size="sm"
-						aria-label="Buscar un icono"
-						placeholder="Buscar en inglés: arrow, youtube"
+						aria-label={t.search}
+						placeholder={t.placeholder}
 						value={query}
 						onChange={(e) => setQuery(e.target.value)}
 						autoComplete="off"
@@ -111,18 +119,23 @@ export function IconPicker({
 					<div className="flex min-h-5 items-center justify-between gap-2 text-sm text-tertiary">
 						<span role="status">
 							{failed
-								? "No se han podido cargar los demás. Cierra y vuelve a abrir."
+								? t.failed
 								: !names
-									? "Cargando los demás…"
+									? t.loading
 									: total === 0
-										? "Ningún icono con ese nombre."
+										? t.nothing
 										: total > found.length
-											? `${found.length} de ${total.toLocaleString("es-ES")}. Escribe para ver más.`
-											: `${total} ${total === 1 ? "resultado" : "resultados"}`}
+											? fill(t.some, {
+													n: found.length,
+													total: total.toLocaleString(
+														lang === "es" ? "es-ES" : "en-GB",
+													),
+												})
+											: countText(total, t.results)}
 						</span>
 						{value && !required ? (
 							<Button hierarchy="link-gray" size="sm" onClick={() => choose(undefined)}>
-								Quitar
+								{t.remove}
 							</Button>
 						) : null}
 					</div>

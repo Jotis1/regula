@@ -1,0 +1,88 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import { type } from "@jotis-me/tokens";
+import { mdxIn } from "../../../components/mdx";
+import SectionTitle from "../../../components/SectionTitle.astro";
+import StandardRule from "../../../components/StandardRule.astro";
+import TokenTables from "../../../components/TokenTables.astro";
+import StandardsPage from "../../../layouts/StandardsPage.astro";
+import { contentOf } from "../../../lib/content";
+import { hrefIn, inEveryLang, langOf } from "../../../lib/i18n";
+import { textsOf } from "../../../lib/i18n/texts";
+import { anchorOf, hrefOf } from "../../../lib/standards";
+import { tokenSections } from "../../../lib/tokens";
+
+export async function getStaticPaths() {
+	const areas = await getCollection("standards");
+	return inEveryLang(areas.map((area) => ({ params: { area: area.id }, props: { area } })));
+}
+
+const lang = langOf(Astro.url.pathname);
+const t = textsOf(lang).standards;
+const everyArea = await contentOf("standards", lang);
+const area = everyArea.find((a) => a.id === Astro.props.area.id) ?? Astro.props.area;
+const { title, description, rules, retired = [] } = area.data;
+/** The page of a rule of any area. */
+function pageOf(id: string) {
+	const home = everyArea.find((a) => a.data.rules.some((r) => r.id === id));
+	if (!home) throw new Error(`No standard "${id}"`);
+	return hrefIn(lang, hrefOf(home.id, id));
+}
+const entry = await getEntry("standardsReference", area.id);
+const reference = entry && (await render(entry));
+const tokens = tokenSections(area.id, type.groups);
+---
+
+<StandardsPage
+	slug={area.id}
+	title={title}
+	description={description}
+	headings={[
+		...rules.map((r) => ({ slug: anchorOf(r.id), text: r.short ?? r.title })),
+		...(reference?.headings.filter((h) => h.depth === 2) ?? []),
+		...tokens,
+		...(retired.length ? [{ slug: "normas-retiradas", text: t.retired.title }] : []),
+	]}
+	source={`apps/docs/${area.filePath}`}
+>
+	{rules.map((rule) => <StandardRule rule={rule} />)}
+	{
+		(reference || tokens.length > 0) && (
+			<div data-reference>
+				{reference && <reference.Content components={mdxIn(lang)} />}
+				<TokenTables page={area.id} />
+			</div>
+		)
+	}
+	{
+		retired.length > 0 && (
+			<section id="normas-retiradas" class="not-prose flex flex-col gap-4">
+				<SectionTitle title={t.retired.title} description={t.retired.description} />
+				<ul class="m-0 flex list-none flex-col gap-2 p-0 text-md text-tertiary">
+					{retired.map((r) => (
+						<li id={anchorOf(r.id)} data-retired>
+							{t.retired.since(r.id, r.version)}{" "}
+							<a
+								href={pageOf(r.replacedBy)}
+								class="rounded-sm font-semibold text-brand-secondary hover:text-brand-secondary_hover focus-visible:shadow-focus-ring focus-visible:outline-none"
+							>
+								{t.retired.see(r.replacedBy)}
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+</StandardsPage>
+
+<script>
+	// A link to a retired rule, from another app or an old PR, goes on to the one that replaces it
+	function followRetired() {
+		const target = document.getElementById(location.hash.slice(1));
+		const link = target?.matches("[data-retired]") && target.querySelector("a");
+		if (link) location.replace(link.href);
+	}
+	followRetired();
+	addEventListener("hashchange", followRetired);
+</script>

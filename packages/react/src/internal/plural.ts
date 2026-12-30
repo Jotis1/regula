@@ -17,3 +17,6 @@ export function plural(locale: string, n: number, forms: PluralForms): string {
 	} as unknown as Intl.NumberFormatOptions).format(n);
 	return form.replace("#", number);
 }
+
+/** Counts that used to arrive already formatted as text ("1.284") still work: only the digits are read. */
+export const toCount = (n: number | string) => (typeof n === "number" ? n : Number(n.replace(/\D/g, "")));

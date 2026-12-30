@@ -29,7 +29,12 @@ const snippet = (name: string) => snippetsOf(name, cardOf(name).interactive, car
 
 describe("the snippets", () => {
 	it("all of them compile", () => {
-		const files = new Map(cards.map((c) => [fileAt(c.name), snippet(c.name).next]));
+		const files = new Map(
+			cards.flatMap((c) => [
+				[fileAt(c.name), snippet(c.name).next],
+				[fileAt(`${c.name}-en`), snippetsOf(c.name, c.interactive, c.rows, "en").next],
+			]),
+		);
 		expect(errorsOf(files)).toEqual([]);
 	}, 60_000);
 

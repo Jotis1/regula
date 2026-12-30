@@ -99,14 +99,9 @@ describe("esqueleto común de página", () => {
 describe("páginas con su propia cabecera", () => {
 	const page = (file: string) => readFileSync(join(import.meta.dirname, "../src", file), "utf8");
 	const WITH_HEADER = [
-		"pages/changelog/[...major].astro",
-		"pages/components/index.astro",
-		"pages/icons/index.astro",
-		"pages/icons/logos.astro",
-		"pages/icons/flags.astro",
-		"pages/icons/payments.astro",
-		"pages/icons/files.astro",
-		"pages/icons/cursors.astro",
+		"pages/[...lang]/changelog/[...major].astro",
+		"pages/[...lang]/components/index.astro",
+		"components/IconsHeader.astro",
 		"layouts/ComponentPage.astro",
 		"layouts/ProseMdx.astro",
 		"layouts/StandardsPage.astro",
@@ -117,7 +112,14 @@ describe("páginas con su propia cabecera", () => {
 			expect(page(file)).not.toMatch(/<h1[\s>]/);
 		});
 
-	for (const file of ["pages/index.astro", "pages/404.astro"])
+	for (const name of ["index", "logos", "flags", "payments", "files", "cursors"])
+		it(`/icons/ ${name} usa la cabecera de los iconos y no pinta su propio h1`, () => {
+			const file = page(`pages/[...lang]/icons/${name}.astro`);
+			expect(file).toContain("<IconsHeader");
+			expect(file).not.toMatch(/<h1[\s>]/);
+		});
+
+	for (const file of ["pages/[...lang]/index.astro", "pages/404.astro"])
 		it(`${file} lleva su propio titular, no un PageHeader`, () => {
 			expect(page(file)).not.toContain("PageHeader");
 			expect(page(file)).toMatch(/<h1[\s>]/);

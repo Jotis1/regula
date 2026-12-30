@@ -3,17 +3,23 @@ import { Badge, BarChart, Button, Popover, ProgressBar, Toggle, ToggleButton } f
 import { lazy, type ReactNode, Suspense, useState } from "react";
 import type { Brand, Mode } from "../../lib/brand-style";
 import { contrast, MIN, ratio } from "../../lib/contrast";
+import type { Lang } from "../../lib/i18n";
+import type { HomeTexts } from "../../lib/i18n/es/home";
+import { InLang } from "../InLang";
 
 const ColorPicker = lazy(() => import("./HeavyFields").then((m) => ({ default: m.ColorPicker })));
 
 const COLORS = [
-	{ hex: "#4e3bf0", name: "Índigo" },
-	{ hex: "#0057b8", name: "Azul" },
-	{ hex: "#d6336c", name: "Rosa" },
-	{ hex: "#ffd500", name: "Amarillo" },
-	{ hex: "#0f766e", name: "Verde" },
-];
-function Screen({ mode, brand }: { mode: Mode; brand: Brand }) {
+	{ hex: "#4e3bf0", id: "indigo" },
+	{ hex: "#0057b8", id: "blue" },
+	{ hex: "#d6336c", id: "pink" },
+	{ hex: "#ffd500", id: "yellow" },
+	{ hex: "#0f766e", id: "green" },
+] as const;
+
+type BrandTexts = HomeTexts["brand"];
+
+function Screen({ mode, brand, texts }: { mode: Mode; brand: Brand; texts: BrandTexts }) {
 	return (
 		<div
 			className={`${mode}-mode flex min-w-0 flex-1 flex-col gap-5 bg-primary p-5 text-primary sm:p-6`}
@@ -21,22 +27,22 @@ function Screen({ mode, brand }: { mode: Mode; brand: Brand }) {
 			data-sample={mode}
 		>
 			<div className="flex items-center justify-between gap-3">
-				<span className="text-sm font-medium text-tertiary">Gasto de octubre</span>
-				<Badge color="brand">En curso</Badge>
+				<span className="text-sm font-medium text-tertiary">{texts.month}</span>
+				<Badge color="brand">{texts.open}</Badge>
 			</div>
-			<p className="m-0 font-display text-display-sm font-semibold">1.284,50 €</p>
-			<ProgressBar value={62} aria-label="Presupuesto usado" />
+			<p className="m-0 font-display text-display-sm font-semibold">{texts.amount}</p>
+			<ProgressBar value={62} aria-label={texts.used} />
 			<BarChart
-				aria-label="Gasto por mes"
+				aria-label={texts.byMonth}
 				height={150}
-				categories={["Jun", "Jul", "Ago", "Sep", "Oct"]}
-				series={[{ name: "Gasto", data: [980, 1420, 1610, 1190, 1284] }]}
+				categories={texts.months}
+				series={[{ name: texts.spending, data: [980, 1420, 1610, 1190, 1284] }]}
 			/>
-			<Toggle label="Avisar al llegar al 80 %" defaultChecked />
+			<Toggle label={texts.warn} defaultChecked />
 			<div className="flex flex-wrap gap-3">
-				<Button size="sm">Añadir gasto</Button>
+				<Button size="sm">{texts.add}</Button>
 				<Button size="sm" hierarchy="secondary">
-					Exportar
+					{texts.export}
 				</Button>
 			</div>
 		</div>
@@ -44,13 +50,21 @@ function Screen({ mode, brand }: { mode: Mode; brand: Brand }) {
 }
 
 interface BrandDemoProps {
+	texts: BrandTexts;
+	lang: Lang;
 	/** The brand at the start, worked out by the page. */
 	start: Brand;
 	/** The title of the section, which the page writes. */
 	children?: ReactNode;
 }
 
-export function BrandDemo({ start, children }: BrandDemoProps) {
+export const BrandDemo = (props: BrandDemoProps) => (
+	<InLang lang={props.lang}>
+		<Demo {...props} />
+	</InLang>
+);
+
+function Demo({ texts, lang, start, children }: BrandDemoProps) {
 	const [brand, setBrand] = useState(start);
 	const { color, solid } = brand;
 	// Working out a scale needs every token of the package: it is downloaded with the first color that is picked
@@ -59,8 +73,8 @@ export function BrandDemo({ start, children }: BrandDemoProps) {
 		setBrand(brandOf(hex));
 	};
 	const pairs = [
-		{ name: "Tu color", hex: color },
-		{ name: "El de los botones", hex: solid },
+		{ name: texts.yours, hex: color },
+		{ name: texts.buttons, hex: solid },
 	];
 	return (
 		<div
@@ -70,23 +84,23 @@ export function BrandDemo({ start, children }: BrandDemoProps) {
 			<div className="flex flex-col gap-6">
 				{children}
 				<div className="flex flex-wrap items-center gap-3">
-					{COLORS.map(({ hex, name }) => (
+					{COLORS.map(({ hex, id }) => (
 						<ToggleButton
 							key={hex}
 							size="sm"
-							label={name}
-							title={name}
+							label={texts.colors[id]}
+							title={texts.colors[id]}
 							iconOnly={<span className="size-5 rounded-full" style={{ background: hex }} />}
 							selected={hex === color}
 							onChange={() => pick(hex)}
 						/>
 					))}
 					<Popover
-						aria-label="Otro color"
+						aria-label={texts.other}
 						width={320}
 						trigger={
 							<Button hierarchy="secondary" size="sm">
-								Otro color
+								{texts.other}
 							</Button>
 						}
 					>
@@ -115,12 +129,12 @@ export function BrandDemo({ start, children }: BrandDemoProps) {
 									// It may fail the contrast on purpose: that is what it shows, with its ratio written below
 									data-contrast-sample
 								>
-									Guardar
+									{texts.save}
 								</dd>
 								<dd className="m-0 flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
 									<code className="font-mono text-code-xs">{hex}</code>
 									<Badge color={value >= MIN.text ? "success" : "error"}>
-										{ratio(value)}
+										{lang === "en" ? `${value}:1` : ratio(value)}
 									</Badge>
 								</dd>
 							</div>
@@ -129,14 +143,12 @@ export function BrandDemo({ start, children }: BrandDemoProps) {
 				</dl>
 				{/* Room for the longest of the two texts, so nothing moves when the color changes */}
 				<p className="m-0 min-h-15 text-sm text-tertiary sm:min-h-10" aria-live="polite">
-					{solid === color
-						? "El texto blanco se lee sobre tu color: los botones lo usan tal cual."
-						: "El texto blanco no se lee sobre tu color: los botones usan uno más oscuro."}
+					{solid === color ? texts.readable : texts.darker}
 				</p>
 			</div>
 			<div className="flex flex-col overflow-hidden rounded-2xl border border-secondary sm:flex-row">
-				<Screen mode="light" brand={brand} />
-				<Screen mode="dark" brand={brand} />
+				<Screen mode="light" brand={brand} texts={texts} />
+				<Screen mode="dark" brand={brand} texts={texts} />
 			</div>
 		</div>
 	);

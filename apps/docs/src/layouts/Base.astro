@@ -18,6 +18,8 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import ThemeScript from "../components/ThemeScript.astro";
 import { sectionOf } from "../lib/catalog";
+import { langOf, pathOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 
 interface Props {
 	title: string;
@@ -31,9 +33,11 @@ interface Props {
 	/** Out of search engines and of the full text search (Pagefind): the 404. */
 	noindex?: boolean;
 }
+const lang = langOf(Astro.url.pathname);
+const { shell } = textsOf(lang);
 const {
 	title,
-	description = "Las reglas de diseño, los tokens y los componentes de la suite jotis.me.",
+	description = shell.description,
 	wide = false,
 	bare = false,
 	noindex = false,
@@ -42,8 +46,11 @@ const {
 // Vercel Web Analytics counts the visits, without cookies. Only in production: previews and tests are not visits
 const analytics = process.env.VERCEL_ENV === "production" && !bare;
 // Pagefind only indexes the pages with `data-pagefind-body`; without it, the page is left out
-const indexed = noindex ? {} : { "data-pagefind-body": true };
-const current = Astro.url.pathname;
+// The English pages stay out of both until every text of theirs is in English (design D9 of site-in-english)
+const listed = !noindex && lang === "es";
+const indexed = listed ? { "data-pagefind-body": true } : {};
+// The page without its language, as the navigation names it
+const current = pathOf(Astro.url.pathname);
 // Icons and the 404 (the only `noindex` page) go without the sidebar; on the 404 the route is the one that does not
 // exist, so it is of no use
 const hasSidebar = sidebar ?? !(noindex || sectionOf(current) === "icons");
@@ -51,13 +58,12 @@ const pageTitle = title === "Regula" ? "Regula - jotis.me" : `${title} - Regula`
 // SEO-002 and SEO-007: absolute URLs, from `site`. A `noindex` page carries neither the canonical nor the card.
 // Without `site` (the tests that render a layout on its own), the base is the URL of the request.
 const origin = Astro.site ?? Astro.url;
-const canonical = new URL(current, origin).href;
+const canonical = new URL(Astro.url.pathname, origin).href;
 const ogImageUrl = new URL(ogImage, origin).href;
-const OG_ALT = "Regula: «Busca antes de construir», junto a varios componentes.";
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<ThemeScript />
@@ -73,24 +79,24 @@ const OG_ALT = "Regula: «Busca antes de construir», junto a varios componentes
 		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
 		{
-			noindex ? (
+			!listed ? (
 				<meta name="robots" content="noindex" />
 			) : (
 				<>
 					<link rel="canonical" href={canonical} />
 					<meta property="og:type" content="website" />
 					<meta property="og:site_name" content="Regula" />
-					<meta property="og:locale" content="es_ES" />
+					<meta property="og:locale" content={lang === "es" ? "es_ES" : "en_GB"} />
 					<meta property="og:title" content={pageTitle} />
 					<meta property="og:description" content={description} />
 					<meta property="og:url" content={canonical} />
 					<meta property="og:image" content={ogImageUrl} />
 					<meta property="og:image:width" content="1200" />
 					<meta property="og:image:height" content="630" />
-					<meta property="og:image:alt" content={OG_ALT} />
+					<meta property="og:image:alt" content={shell.ogAlt} />
 					<meta name="twitter:card" content="summary_large_image" />
 					{/* X takes the title, the text and the picture from Open Graph, but not this one */}
-					<meta name="twitter:image:alt" content={OG_ALT} />
+					<meta name="twitter:image:alt" content={shell.ogAlt} />
 				</>
 			)
 		}
@@ -127,6 +133,6 @@ const OG_ALT = "Regula: «Busca antes de construir», junto a varios componentes
 			)
 		}
 		{!bare && <SiteFooter />}
-		{!bare && <CopyTooltip client:idle copyAttribute="data-copy" />}
+		{!bare && <CopyTooltip client:idle copyAttribute="data-copy" lang={lang} texts={textsOf(lang).copy} />}
 	</body>
 </html>

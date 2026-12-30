@@ -6,6 +6,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import ComponentPage from "../src/layouts/ComponentPage.astro";
 import { splitCard } from "../src/lib/card";
+import { playgroundOf } from "../src/lib/playground-of";
 import { propsOf } from "../src/lib/props";
 
 const fixture = fileURLToPath(new URL("./fixtures/Ejemplo.tsx", import.meta.url));
@@ -18,7 +19,7 @@ const card = splitCard(
 	].join("\n\n"),
 );
 
-async function render(name: string, extra: Record<string, unknown> = {}) {
+async function render(name: string, extra: Record<string, unknown> = {}, lang = "") {
 	// The layout has a React island (the search in the header)
 	const renderers = await loadRenderers([getContainerRenderer()]);
 	const container = await AstroContainer.create({ renderers });
@@ -32,7 +33,7 @@ async function render(name: string, extra: Record<string, unknown> = {}) {
 			astro: '<Ejemplo client:load label="Guardar" />',
 			...extra,
 		},
-		request: new Request(`https://regula.jotis.me/components/${name.toLowerCase()}/`),
+		request: new Request(`https://regula.jotis.me${lang}/components/${name.toLowerCase()}/`),
 	});
 }
 
@@ -62,6 +63,38 @@ beforeAll(async () => {
 });
 
 const order = (page: string, ...needles: string[]) => needles.map((n) => page.indexOf(n));
+
+describe("la página de un componente en inglés", () => {
+	it("lo que pone la web sale en inglés, los enlaces llevan a /en/ y las anclas no cambian", async () => {
+		const spanish = "**Cuándo.** Para probar.\n\n**No.** En producción.";
+		const rows = propsOf(fixture, "Ejemplo");
+		const page = await render(
+			"Button",
+			{
+				card: splitCard(
+					"**When.** See [CMP-001](/standards/components/#cmp-001).\n\n**Don't.** Live.",
+					spanish,
+				),
+				playground: playgroundOf("Button", rows, { interactive: false, dark: false, lang: "en" }),
+			},
+			"/en",
+		);
+		const main = page.slice(page.indexOf("<h1"), page.indexOf("<footer"));
+		const titles = [...main.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map((m) => m[1]);
+		expect(titles).toEqual(["Interactive example", "When to use it", "Props", "Code", "Related"]);
+		for (const id of ["ejemplo", "uso", "props", "codigo", "relacionados"])
+			expect(main).toContain(`id="${id}"`);
+		const links = [...main.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
+		expect(links).toContain("/en/standards/components/#cmp-001");
+		expect(links).toContain("/en/components/button-utility/");
+		for (const href of links) expect(href).toMatch(/^\/en\//);
+		// Neither the texts of the island nor its component stay in Spanish
+		expect(main).toContain("New expense");
+		expect(main).not.toMatch(
+			/Nuevo gasto|Restablecer|Sin cambios|Copiar|obligatori|Por defecto|Siguiente/,
+		);
+	});
+});
 
 describe("plantilla de página de componente", () => {
 	it("pinta las secciones en el orden del diseño, con la ficha partida en dos", () => {

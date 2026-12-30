@@ -1,0 +1,28 @@
+---
+// The stream of the home, large: on a phone the home shows it whole, and there its chat cannot be read.
+import { Button } from "@jotis-me/react";
+import { ArrowLeft } from "@untitledui/icons";
+import { LiveDemo } from "../../components/home/LiveDemo";
+import Base from "../../layouts/Base.astro";
+import { hrefIn, inEveryLang, langOf } from "../../lib/i18n";
+import { textsOf } from "../../lib/i18n/texts";
+
+export const getStaticPaths = () => inEveryLang();
+
+const lang = langOf(Astro.url.pathname);
+const { live, livePage: t } = textsOf(lang).home;
+---
+
+<Base title={t.title} bare noindex>
+	<div class="flex min-h-screen flex-col gap-4 bg-primary p-4 text-primary">
+		<Button hierarchy="secondary" size="sm" iconLeading={ArrowLeft} href={hrefIn(lang, "/#directo-t")} className="self-start">
+			{t.back}
+		</Button>
+		<h1 class="text-xl font-semibold">{t.heading}</h1>
+		<p class="text-sm text-tertiary landscape:hidden">{t.turn}</p>
+		{/* Turned, the height is what decides: the scene fits whole in the screen */}
+		<div class="w-full landscape:mx-auto landscape:max-w-[calc((100dvh-2rem)*16/9)]">
+			<LiveDemo client:load texts={live} large />
+		</div>
+	</div>
+</Base>

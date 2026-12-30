@@ -46,6 +46,11 @@ export interface PageHeaderProps {
 	centered?: boolean;
 	/** On narrow screens, a "Volver" link in place of the breadcrumbs. */
 	back?: { href: string; label?: string };
+	/** The texts that the component brings, to replace or translate them. */
+	labels?: {
+		/** Name of the path for screen readers. @default "Migas de pan" */
+		breadcrumbs?: string;
+	};
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -65,6 +70,7 @@ export function PageHeader({
 	banner,
 	centered,
 	back,
+	labels,
 	headingLevel = 1,
 	className,
 }: PageHeaderProps) {
@@ -72,7 +78,11 @@ export function PageHeader({
 	const hasBanner = !!banner;
 	const crumbs = breadcrumbs ? (
 		<div className={cx(back && "@max-md:hidden", centered && "flex justify-center")}>
-			<Breadcrumbs items={breadcrumbs} className={centered ? undefined : CRUMBS} />
+			<Breadcrumbs
+				items={breadcrumbs}
+				aria-label={labels?.breadcrumbs}
+				className={centered ? undefined : CRUMBS}
+			/>
 		</div>
 	) : null;
 	const backLink = back ? (

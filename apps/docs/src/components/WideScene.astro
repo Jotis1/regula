@@ -2,26 +2,28 @@
 // 21:9 example of StreamScene, under the interactive example: the scene with `width={2580}` (3440×1440 with
 // `scale={4/3}`), fitted to the width of the column, and its code. Island: without `scale`, the canvas measures its
 // container.
+import { langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 import { CodeSnippetIsland as CodeSnippet } from "./CodeSnippetIsland";
 import { WideSceneCanvas } from "./WideSceneCanvas";
 
-const code = `// 3440×1440: lienzo de 2580×1080 a 4/3
+const { snippet, wide: t } = textsOf(langOf(Astro.url.pathname)).component;
+const code = `// ${t.comment}
 <StreamScene
 	width={2580}
 	scale={4 / 3}
 	type="ending"
-	next="Próximo directo: jueves, 20:00"
+	next="${t.next}"
 />`;
 ---
 
 <div class="not-prose flex flex-col gap-4" data-wide-scene>
-	<h3 class="text-md font-semibold text-primary">En 21:9</h3>
+	<h3 class="text-md font-semibold text-primary">{t.title}</h3>
 	<p class="text-sm text-tertiary">
-		Para un monitor ultrapanorámico, <code class="font-mono text-secondary">width</code> ensancha el lienzo y el alto
-		sigue en 1080: la rejilla y el pie llegan a los bordes, y el bloque central queda centrado y al mismo tamaño.
+		{t.text[0]}<code class="font-mono text-secondary">width</code>{t.text[1]}
 	</p>
 	<div class="overflow-hidden rounded-xl">
-		<WideSceneCanvas client:visible />
+		<WideSceneCanvas client:visible next={t.next} />
 	</div>
-	<CodeSnippet client:visible language="tsx" code={code} />
+	<CodeSnippet client:visible language="tsx" code={code} labels={snippet} />
 </div>

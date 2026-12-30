@@ -2,6 +2,8 @@
 // Code block in MDX: the `CodeSnippet` of @jotis-me/react, with its highlighting (the colors of the card), and not the
 // one of Astro. With `tabs`, one tab per version; with `code`, a single block.
 import type { CodeSnippetTab } from "@jotis-me/react";
+import { langOf } from "../../lib/i18n";
+import { textsOf } from "../../lib/i18n/texts";
 import { CodeSnippetIsland as CodeSnippet } from "../CodeSnippetIsland";
 
 interface Props {
@@ -14,5 +16,5 @@ const { code, language, tabs } = Astro.props;
 ---
 
 <div class="not-prose my-4" data-code>
-	<CodeSnippet client:visible code={code} language={language} tabs={tabs} />
+	<CodeSnippet client:visible code={code} language={language} tabs={tabs} labels={textsOf(langOf(Astro.url.pathname)).component.snippet} />
 </div>

@@ -1,7 +1,7 @@
 // Runs the demo of the home hero: one step every two seconds, or a bit more if it leaves a result to look at. Nothing plays by itself with Reduce Motion, once
 // paused (STA-007), with the tab hidden or with the hero out of view.
 import { type RefObject, useEffect, useRef, useState } from "react";
-import { act, type DemoState, INITIAL, type StepId, saved, WORDS } from "./demo";
+import { act, type DemoState, INITIAL, type StepId, saved, wordOf } from "./demo";
 
 const STEP_MS = 2000;
 const RESULT_STEP_MS = 2800;
@@ -20,12 +20,14 @@ export interface Demo {
 
 /**
  * @param steps - The steps to loop over.
+ * @param words - What the search types, one word per loop. Always the same list.
  * @param root - The element that has to be in view for the loop to run.
  * @param paused - Whether the visitor has stopped it.
  * @param onStep - Called when a step starts, to place the pointer, and while it drags the slider, to keep up with it.
  */
 export function useDemo(
 	steps: readonly StepId[],
+	words: readonly string[],
 	root: RefObject<HTMLElement | null>,
 	paused: boolean,
 	onStep?: (step: StepId, state: DemoState, dragging: boolean) => void,
@@ -65,19 +67,18 @@ export function useDemo(
 		};
 		const play = () => {
 			const step = steps[index % steps.length] as StepId;
-			const round = Math.floor(index / steps.length);
+			const word = wordOf(words, Math.floor(index / steps.length));
 			setActive(step);
 			apply({ ...latest.current, result: null });
 			placed.current?.(step, latest.current, false);
 			later(ACT_MS, () => {
 				if (step === "input") {
-					const word = WORDS[round % WORDS.length] ?? "";
 					for (let n = 0; n <= word.length; n++)
 						later(n * KEY_MS, () => apply({ ...latest.current, typed: word.slice(0, n) }));
 					return;
 				}
 				if (step === "slider") return drag();
-				apply(act(latest.current, step, round));
+				apply(act(latest.current, step));
 				if (step === "button") later(SAVE_MS, () => apply(saved(latest.current)));
 			});
 			later(step === "toggle" || step === "button" ? RESULT_STEP_MS : STEP_MS, () => {
@@ -103,7 +104,7 @@ export function useDemo(
 			calm.removeEventListener("change", sync);
 			document.removeEventListener("visibilitychange", sync);
 		};
-	}, [steps, root, paused]);
+	}, [steps, words, root, paused]);
 
 	return { state, active };
 }

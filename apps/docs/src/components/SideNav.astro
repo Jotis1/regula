@@ -5,13 +5,17 @@
 // menu of the header (SiteHeaderMobile.tsx). The filter is the `search` of the component: src/lib/docnav.ts makes it
 // work, and without JavaScript it is not seen.
 import { Kbd, SidebarNav } from "@jotis-me/react";
+import { langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 import { sidebarTree } from "../side-nav";
 
 interface Props {
 	/** Path of the current page. */
 	current: string;
 }
-const { items, keywords } = sidebarTree(Astro.props.current);
+const lang = langOf(Astro.url.pathname);
+const t = textsOf(lang).shell.docnav;
+const { items, keywords } = sidebarTree(Astro.props.current, lang);
 // `<` out of the JSON so that nothing closes the <script> tag
 const keywordsJson = JSON.stringify(keywords).replaceAll("<", "\\u003c");
 ---
@@ -25,11 +29,11 @@ const keywordsJson = JSON.stringify(keywords).replaceAll("<", "\\u003c");
 		disclosure="native"
 		search
 		items={items}
-		labels={{ nav: "Documentación", search: "Filtrar navegación" }}
+		labels={{ nav: t.label, search: t.filter }}
 		className="h-auto! min-h-full w-full! shadow-none!"
 	/>
 	<p class="px-6 pb-6 text-sm text-tertiary" data-docnav-empty hidden>
-		Nada se llama así. Prueba la búsqueda global con <Kbd variant="field">Ctrl K</Kbd>, que también mira tokens e iconos.
+		{t.empty[0]}<Kbd variant="field">Ctrl K</Kbd>{t.empty[1]}
 	</p>
 	<script is:inline type="application/json" data-docnav-keywords set:html={keywordsJson} />
 </div>

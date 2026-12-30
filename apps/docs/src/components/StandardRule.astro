@@ -2,8 +2,10 @@
 // One standard on its area page: title with its ID as anchor, level and scope as text badges, statement and
 // rationale, its good and bad examples (code, or a specimen drawn with real components) and how it is verified.
 import { Badge, ExampleCard } from "@jotis-me/react";
-import { inline } from "../lib/inline";
-import { APPLIES_LABEL, anchorOf, LEVEL_LABEL, type StandardRule, VERIFY_LABEL } from "../lib/standards";
+import { langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
+import { inline as html } from "../lib/inline";
+import { anchorOf, type StandardRule } from "../lib/standards";
 import { CodeSnippetIsland as CodeSnippet } from "./CodeSnippetIsland";
 import SectionTitle from "./SectionTitle.astro";
 import { VISUALS } from "./standards/visuals";
@@ -12,6 +14,10 @@ interface Props {
 	rule: StandardRule;
 }
 const { rule } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = textsOf(lang).standards;
+const labels = { do: t.do, dont: t.dont };
+const inline = (text: string) => html(text, lang);
 const levelColor = { must: "brand", should: "warning", may: "gray" } as const;
 const sides = [
 	{ verdict: "do", examples: rule.examples.good },
@@ -27,16 +33,16 @@ const verification = rule.verification;
 		<SectionTitle title={`${rule.id} - ${rule.title}`} />
 	</div>
 	<div class="not-prose flex flex-wrap items-center gap-2" data-rule-meta>
-		<Badge color={levelColor[rule.level]} variant="badge">{LEVEL_LABEL[rule.level]}</Badge>
-		<Badge color="gray" variant="badge">{APPLIES_LABEL[rule.appliesTo]}</Badge>
+		<Badge color={levelColor[rule.level]} variant="badge">{t.level[rule.level]}</Badge>
+		<Badge color="gray" variant="badge">{t.appliesTo[rule.appliesTo]}</Badge>
 	</div>
 	<p set:html={inline(rule.statement)} />
-	<p><strong class="font-semibold text-primary">Por qué.</strong> <Fragment set:html={inline(rule.rationale)} /></p>
+	<p><strong class="font-semibold text-primary">{t.why}</strong> <Fragment set:html={inline(rule.rationale)} /></p>
 	{
 		rule.exceptions?.length ? (
 			<div data-exceptions>
 				<p>
-					<strong class="font-semibold text-primary">Excepciones.</strong>
+					<strong class="font-semibold text-primary">{t.exceptions}</strong>
 				</p>
 				<ul>
 					{rule.exceptions.map((e) => (
@@ -55,16 +61,16 @@ const verification = rule.verification;
 					{examples.map((example) => {
 						if (!("visual" in example))
 							return (
-								<ExampleCard verdict={verdict} caption={example.caption} grid={false} minHeight={0}>
+								<ExampleCard verdict={verdict} labels={labels} caption={example.caption} grid={false} minHeight={0}>
 									<div class="w-full min-w-0">
-										<CodeSnippet client:visible code={example.code} language={example.lang} lineNumbers={false} />
+										<CodeSnippet client:visible code={example.code} language={example.lang} lineNumbers={false} labels={textsOf(lang).component.snippet} />
 									</div>
 								</ExampleCard>
 							);
 						const Visual = VISUALS[example.visual];
 						if (!Visual) throw new Error(`${rule.id}: no drawing named "${example.visual}"`);
 						return (
-							<ExampleCard verdict={verdict} caption={example.caption}>
+							<ExampleCard verdict={verdict} labels={labels} caption={example.caption}>
 								<span slot="caption" set:html={inline(example.caption)} />
 								{/* Inert: it shows how it looks, so its buttons are not tab stops and its alerts are not announced */}
 								<div inert class="flex w-full flex-wrap items-center justify-center gap-3">
@@ -78,9 +84,9 @@ const verification = rule.verification;
 		}
 	</div>
 	<p data-verification>
-		<strong class="font-semibold text-primary">Cómo se verifica.</strong>
+		<strong class="font-semibold text-primary">{t.checked}</strong>
 		{" "}
-		{VERIFY_LABEL[verification.kind]}:
+		{t.verify[verification.kind]}:
 		{" "}
 		<Fragment set:html={inline(verification.kind === "review" ? verification.review : `\`${verification.check}\``)} />
 	</p>

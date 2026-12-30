@@ -1,0 +1,133 @@
+---
+// Component index (design D5 and D8 of redesign-docs-site-v2): header with the search field, the map of the groups
+// («Qué necesitas hacer») and, below, each group with its cards.
+//
+// The preview of each card is a WebP screenshot of what is most characteristic of the component (ShowcaseImage.astro,
+// change adopt-untitled-ui-icons), in light and in dark; scripts/capture-showcases.ts takes it.
+//
+// Everything is HTML from the server: without JavaScript it is all visible and the search field, which would do
+// nothing, is not painted (`noscript:hidden`). With it, src/lib/component-index.ts filters the cards and removes the
+// `Skeleton` of each screenshot when it loads.
+import { getCollection } from "astro:content";
+import { Badge, Button, EmptyState, Input, LinkCard, PageHeader } from "@jotis-me/react";
+import { SearchLg } from "@untitledui/icons";
+import InlineCode from "../../../components/InlineCode.astro";
+import SectionTitle from "../../../components/SectionTitle.astro";
+import ShowcaseImage from "../../../components/ShowcaseImage.astro";
+import Base from "../../../layouts/Base.astro";
+import { COMPONENT_GROUPS, COMPONENT_KEYWORDS, labelOf, slugOf } from "../../../lib/catalog";
+import { fill, hrefIn, inEveryLang, langOf } from "../../../lib/i18n";
+import { COMPONENT_KEYWORDS_EN } from "../../../lib/i18n/en/components";
+import { textsOf } from "../../../lib/i18n/texts";
+
+export const getStaticPaths = () => inEveryLang();
+
+const lang = langOf(Astro.url.pathname);
+const { components: t, nav, shell } = textsOf(lang);
+const pages = await getCollection("components");
+// A card without its English yet keeps the Spanish description
+const translated = lang === "en" ? await getCollection("componentsEn") : [];
+const descriptions = new Map([...pages, ...translated].map((p) => [p.id, p.data.description]));
+const keywords = lang === "en" ? COMPONENT_KEYWORDS_EN : COMPONENT_KEYWORDS;
+const total = pages.length;
+const groups = COMPONENT_GROUPS;
+const streamCount = groups.find((g) => g.stream)?.components.length ?? 0;
+// The four groups the stream pieces had: a link to any of them still gets to where they are
+const OLD_STREAM_IDS = ["stream-alertas", "stream-escenas", "stream-overlay", "stream-canal"];
+// The first three cards, the ones seen first, are not lazy: one of them is usually the LCP
+const eagerSet = new Set((COMPONENT_GROUPS[0]?.components ?? []).slice(0, 3));
+const lead = fill(t.lead, { total, app: total - streamCount, stream: streamCount }).split("`");
+// `<` out of the JSON so that nothing closes the <script> tag
+const json = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
+---
+
+<Base
+	title={t.title}
+	description={fill(t.description, { total })}
+>
+	<div class="flex flex-col gap-14" data-index>
+		<PageHeader
+			title={t.title}
+			breadcrumbs={[{ label: t.title }]}
+			labels={{ breadcrumbs: shell.breadcrumbs }}
+			divider={false}
+		>
+			<Fragment slot="description">
+				{lead.map((part, i) => (i % 2 ? <code class="font-mono">{part}</code> : part))}
+			</Fragment>
+			<div class="flex flex-wrap items-end gap-3 noscript:hidden">
+				<div class="w-full max-w-130 min-w-0 sm:w-auto sm:min-w-65 sm:flex-1" data-index-search>
+					<Input
+						id="buscar-componente"
+						label={t.search.label}
+						placeholder={t.search.placeholder}
+						iconLeading={SearchLg}
+						autoComplete="off"
+						enterKeyHint="search"
+					/>
+				</div>
+				<p class="m-0 basis-full text-sm text-tertiary empty:hidden" role="status" data-index-count data-some={t.count.some} data-none={t.count.none}></p>
+			</div>
+		</PageHeader>
+
+		<section aria-labelledby="grupos" class="flex flex-col gap-5" data-index-map>
+			<SectionTitle
+				id="grupos"
+				title={t.map.title}
+				description={fill(t.map.description, { n: groups.length })}
+			/>
+			<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 xl:grid-cols-4">
+				{groups.map((g) => (
+					<LinkCard as="li" href={`#${g.id}`} title="" description={nav.groups[g.id].description}>
+						<Fragment slot="title">
+							{/* No break: the badge never goes alone to another line */}
+							{nav.groups[g.id].label}&nbsp;<Badge size="sm" className="ml-1 align-middle">
+								{g.components.length}
+								<span class="sr-only"> {t.unit}</span>
+							</Badge>
+						</Fragment>
+					</LinkCard>
+				))}
+			</ul>
+		</section>
+
+		{
+			groups.map((group) => (
+				<section aria-labelledby={group.id} class="relative flex flex-col gap-5" data-index-group>
+					{group.stream && OLD_STREAM_IDS.map((id) => <span id={id} class="absolute top-0 scroll-mt-24" />)}
+					<SectionTitle id={group.id} title={nav.groups[group.id].label} description={nav.groups[group.id].description} />
+					{/* On a phone the picture and the name are enough, and the descriptions made the page half as long again */}
+					<ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 max-sm:[&_a>span:nth-child(2)]:hidden xl:grid-cols-3 xl:gap-4" data-group={group.id}>
+						{group.components.map((name) => (
+							<LinkCard as="li" href={hrefIn(lang, `/components/${slugOf(name)}/`)} title={labelOf(name)}>
+								{/* The preview goes outside the link (valid HTML and nothing interactive inside it): LinkCard stretches the link over the whole card */}
+								<ShowcaseImage slot="preview" name={name} slug={slugOf(name)} eager={eagerSet.has(name)} />
+								<InlineCode slot="description" text={descriptions.get(slugOf(name)) ?? ""} />
+							</LinkCard>
+						))}
+					</ul>
+				</section>
+			))
+		}
+
+		<div data-index-empty hidden>
+			{/* The title goes in through its slot, with the gap for what was searched; `title=""` only satisfies the type, as in SectionTitle */}
+			<EmptyState
+				title=""
+				description={t.empty.description}
+			>
+				<Fragment slot="title">{t.empty.title[0]}<span data-index-term></span>{t.empty.title[1]}</Fragment>
+				<Button slot="actions" hierarchy="secondary">{t.empty.clear}</Button>
+			</EmptyState>
+		</div>
+
+		<script is:inline type="application/json" data-index-keywords set:html={json(keywords)} />
+	</div>
+</Base>
+
+<script>
+	import { initComponentIndex } from "../../../lib/component-index";
+
+	const root = document.querySelector<HTMLElement>("[data-index]");
+	if (root) initComponentIndex(root);
+</script>

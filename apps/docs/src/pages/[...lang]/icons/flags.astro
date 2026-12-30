@@ -1,0 +1,33 @@
+---
+// Gallery of flags of `@untitledui/country-flags`. The island (`AssetGallery`) receives the codes, the name of each
+// country in the language of the page and the URLs of the SVGs that the endpoint `/icons/svg/` writes: they load as
+// lazy images, not as code.
+import { AssetGallery } from "../../../components/AssetGallery";
+import IconsHeader from "../../../components/IconsHeader.astro";
+import Base from "../../../layouts/Base.astro";
+import { encodeTitles, encodeUrls } from "../../../lib/gallery";
+import { flagTitles, galleryUrls } from "../../../lib/gallery-entries";
+import { fill, inEveryLang, langOf } from "../../../lib/i18n";
+import { textsOf } from "../../../lib/i18n/texts";
+import { FLAGS } from "../../../lib/untitled";
+
+export const getStaticPaths = () => inEveryLang();
+
+const lang = langOf(Astro.url.pathname);
+const { sets, panel, galleries } = textsOf(lang).icons;
+const urls = galleryUrls("flags");
+---
+
+<Base title={sets.flags.title} description={fill(sets.flags.description, { n: FLAGS.length })}>
+	<div class="flex flex-col gap-10">
+		<IconsHeader set="flags" />
+		<AssetGallery
+			client:load
+			kind="flags"
+			urls={encodeUrls(urls)}
+			titles={encodeTitles(flagTitles(lang))}
+			texts={{ ...panel, ...galleries.flags }}
+			lang={lang}
+		/>
+	</div>
+</Base>

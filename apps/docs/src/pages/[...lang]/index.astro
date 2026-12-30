@@ -1,0 +1,221 @@
+---
+// The home: the search as the main action with live components around it, how to install, three sections to try (change
+// redesign-home) and where to go next. The figures are counted at build time and the commands come from the README. No page header or side menu: it has its own title. The pieces with state are islands
+// of `components/home/`, and each one loads when it comes into view.
+import { getCollection } from "astro:content";
+import {
+	Badge,
+	Button,
+	Container,
+	Highlight,
+	type IconComponent,
+	Input,
+	Kbd,
+	LinkCard,
+	TransparencyGrid,
+} from "@jotis-me/react";
+import { ArrowRight, Bell01, Calendar, Lock01, Plus, SearchLg, Zap } from "@untitledui/icons";
+import readme from "../../../../../packages/react/README.md?raw";
+import { CodeSnippetIsland as CodeSnippet } from "../../components/CodeSnippetIsland";
+import { BrandDemo } from "../../components/home/BrandDemo";
+import HomeIntro from "../../components/home/HomeIntro.astro";
+import { HomeStage } from "../../components/home/HomeStage";
+import { LiveDemo } from "../../components/home/LiveDemo";
+import { McpDemo } from "../../components/home/McpDemo";
+import ReleaseNotice from "../../components/home/ReleaseNotice.astro";
+import SectionTitle from "../../components/SectionTitle.astro";
+import Base from "../../layouts/Base.astro";
+import { brandOf } from "../../lib/brand-style";
+import { lastWithNews, mergeChangelogs } from "../../lib/changelog";
+import { homeAnswers } from "../../lib/home-mcp";
+import { fill, hrefIn, inEveryLang, langOf } from "../../lib/i18n";
+import { textsOf } from "../../lib/i18n/texts";
+import { installTabs } from "../../lib/readme";
+import { ICON_NAMES } from "../../lib/untitled";
+
+export const getStaticPaths = () => inEveryLang();
+
+const lang = langOf(Astro.url.pathname);
+const t = textsOf(lang).home;
+const components = (await getCollection("components")).length;
+// Always with the separator of the thousands: «1.181»
+const icons = new Intl.NumberFormat(lang === "en" ? "en-GB" : "es-ES", { useGrouping: "always" }).format(
+	ICON_NAMES.length,
+);
+const rules = (await getCollection("standards")).reduce((n, area) => n + area.data.rules.length, 0);
+// The home shows only the command of each framework; the style sheet and the rest, in the guide
+const install = installTabs(readme).map((t) => ({ label: t.label, code: t.code.split("\n\n")[0] ?? t.code }));
+const codeLabels = textsOf(lang).component.snippet;
+const files = import.meta.glob<string>("../../../../../packages/*/CHANGELOG.md", {
+	query: "?raw",
+	import: "default",
+	eager: true,
+});
+const release = lastWithNews(mergeChangelogs(Object.values(files)));
+// A yellow, because it shows both things: the scale and the fix of the contrast
+const brand = brandOf("#ffd500");
+const answers = await homeAnswers(Astro.site as URL, t.mcp.query);
+
+const previewIcons: IconComponent[] = [SearchLg, Calendar, Bell01, Lock01, Zap];
+const swatches = ["bg-brand-solid", "bg-primary-solid", "bg-tertiary", "bg-success-solid", "bg-error-solid"];
+const map = [
+	{ id: "standards", n: rules },
+	{ id: "components", n: components },
+	{ id: "icons", n: icons },
+	{ id: "changelog", n: 0 },
+] as const;
+const sample =
+	"flex aspect-[16/10] items-center justify-center gap-2 shadow-[inset_0_-1px_0_var(--border-secondary)]";
+---
+
+<Base title="Regula" wide>
+	<section aria-labelledby="hero-t" class="relative overflow-hidden">
+		{/* Only where it fits: a narrower screen does not download it */}
+		<div class="hidden xl:block"><HomeStage texts={t.stage} lang={lang} client:media="(min-width: 80rem)" /></div>
+		<Container
+			className="pointer-events-none relative flex flex-col items-center gap-6 py-12 text-center xl:h-204 xl:justify-center xl:pt-32 xl:pb-60"
+		>
+			<div class="pointer-events-auto"><ReleaseNotice release={release} /></div>
+			<h1
+				id="hero-t"
+				class="m-0 font-display text-display-md font-semibold tracking-[-0.02em] text-balance text-primary lg:text-display-xl xl:text-display-2xl"
+			>
+				<Highlight>{t.title[0]}</Highlight>{t.title[1]}
+			</h1>
+			<p class="m-0 max-w-140 text-md text-balance text-tertiary lg:text-xl" data-counts>
+				{fill(t.lead, { components, icons, rules })}
+			</p>
+			<div class="pointer-events-auto w-full max-w-140">
+				<Input
+					size="lg"
+					aria-label={t.search.label}
+					aria-haspopup="dialog"
+					aria-keyshortcuts="Control+K Meta+K"
+					placeholder={t.search.placeholder}
+					readOnly
+					data-open-search
+					iconLeading={SearchLg}
+				>
+					<Kbd slot="trailing" variant="field" className="hidden lg:inline-flex">Ctrl K</Kbd>
+				</Input>
+			</div>
+			<div class="pointer-events-auto flex flex-wrap items-center justify-center gap-2" data-frequent>
+				<span class="text-sm text-tertiary">{t.frequentLabel}</span>
+				{
+					t.frequent.map((q) => (
+						<Button hierarchy="secondary" size="sm" data-open-search data-query={q.query}>
+							{q.label}
+						</Button>
+					))
+				}
+			</div>
+		</Container>
+	</section>
+
+	<Container className="flex flex-col gap-16 pt-10 pb-20 lg:gap-28 lg:pt-16">
+		<section id="instalar" aria-labelledby="instalar-t" class="flex flex-col gap-5">
+			<SectionTitle
+				id="instalar-t"
+				title={t.install.title}
+				description={t.install.description}
+			/>
+			<div class="min-w-0" data-install>
+				<CodeSnippet client:visible tabs={install} lineNumbers={false} labels={codeLabels} />
+			</div>
+			<Button hierarchy="link-color" size="lg" href={hrefIn(lang, "/start/install/")} iconTrailing={ArrowRight} className="self-start">
+				{t.install.more}
+			</Button>
+		</section>
+
+		<section aria-labelledby="directo-t" class="flex flex-col gap-6">
+			<HomeIntro id="directo-t" title={t.stream.title}>
+				{t.stream.text}
+			</HomeIntro>
+			<LiveDemo client:visible texts={t.live} />
+			<Button hierarchy="link-color" size="lg" href={hrefIn(lang, "/live/")} iconTrailing={ArrowRight} className="self-start sm:hidden">
+				{t.stream.large}
+			</Button>
+			<Button hierarchy="link-color" size="lg" href={hrefIn(lang, "/components/#stream")} iconTrailing={ArrowRight} className="self-start">
+				{t.stream.more}
+			</Button>
+		</section>
+
+		<section aria-labelledby="marca-t">
+			<BrandDemo client:visible texts={t.brand} lang={lang} start={brand}>
+				<HomeIntro id="marca-t" title={t.brandIntro.title}>
+					{t.brandIntro.text}
+				</HomeIntro>
+			</BrandDemo>
+		</section>
+
+		<section aria-labelledby="mcp-t" class="flex flex-col gap-6">
+			<HomeIntro id="mcp-t" title={t.mcpIntro.title}>
+				{t.mcpIntro.text}
+			</HomeIntro>
+			<McpDemo client:visible answers={answers} texts={t.mcp} lang={lang} />
+			{t.mcpIntro.note && <p class="m-0 text-sm text-tertiary">{t.mcpIntro.note}</p>}
+			<div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
+				<p class="m-0 shrink-0 text-sm text-tertiary">{t.mcpIntro.connect}</p>
+				<div class="min-w-0 flex-1" data-connect>
+					<CodeSnippet
+						client:visible
+						lineNumbers={false}
+						labels={codeLabels}
+						code="claude mcp add --transport http regula https://regula.jotis.me/mcp"
+					/>
+				</div>
+			</div>
+		</section>
+
+		<section aria-labelledby="mapa-t" class="flex flex-col gap-5">
+			<SectionTitle id="mapa-t" title={t.map.title} />
+			<ul class="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+				{
+					map.map(({ id, n }) => (
+						<LinkCard as="li" href={hrefIn(lang, `/${id}/`)} title={t.map[id].title} description={fill(t.map[id].text, { n })} className="bg-primary">
+							<TransparencyGrid slot="preview" className={`${sample} text-fg-secondary`}>
+								{id === "standards" &&
+									swatches.map((c) => (
+										<span class={`size-10 rounded-lg shadow-[inset_0_0_0_1px_var(--border-secondary)] ${c}`} />
+									))}
+								{id === "components" && (
+									<span inert>
+										<Button iconLeading={Plus}>{t.map.button}</Button>
+									</span>
+								)}
+								{id === "icons" && previewIcons.map((Icon) => <Icon size={24} className="mx-1" />)}
+								{id === "changelog" && (
+									<Fragment>
+										<Badge color="brand">{t.map.feature}</Badge>
+										<Badge color="gray">{t.map.fix}</Badge>
+										{release && <Badge color="success">{release.version}</Badge>}
+									</Fragment>
+								)}
+							</TransparencyGrid>
+						</LinkCard>
+					))
+				}
+			</ul>
+			<p class="m-0 text-sm text-tertiary">
+				{t.sample}
+			</p>
+		</section>
+	</Container>
+</Base>
+
+<script>
+	import { openSearch } from "../../lib/open-search";
+
+	// The search field of the home page opens the global search (SiteSearch listens to its event): it is read-only,
+	// so typing in it does nothing; it opens with the mouse, with Enter and with the space bar
+	for (const field of document.querySelectorAll<HTMLElement>("[data-open-search]")) {
+		// A frequent search opens it with its term already typed
+		const open = () => openSearch(field.dataset.query);
+		field.addEventListener("click", open);
+		field.addEventListener("keydown", (e) => {
+			if (e.key !== "Enter" && e.key !== " ") return;
+			e.preventDefault();
+			open();
+		});
+	}
+</script>

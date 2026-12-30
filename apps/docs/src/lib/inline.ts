@@ -2,6 +2,8 @@
 // between double asterisks becomes <strong> and the links become <a>, as in the Markdown of the guide. Nothing else, so
 // that the text is not rewritten when it is passed to a piece.
 
+import { hrefIn, type Lang } from "./i18n";
+
 const escapeHtml = (s: string) =>
 	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -17,15 +19,15 @@ const strong = (s: string) =>
 		.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-primary">$1</strong>')
 		.replace(/(^|[\s(])_([^_\s][^_]*?)_(?=[\s.,;:)]|$)/g, "$1<em>$2</em>");
 
-// [text](/page/): only to the site itself or to https, never `javascript:`
-const links = (s: string) =>
+// [text](/page/): only to the site itself, in the language of the page, or to https, never `javascript:`
+const links = (s: string, lang: Lang) =>
 	s.replace(
 		/\[([^\]]+)\]\((\/(?!\/)[^\s)]*|#[^\s)]*|https:\/\/[^\s)]+)\)/g,
-		`<a href="$2" class="${LINK}">$1</a>`,
+		(_, text: string, href: string) => `<a href="${hrefIn(lang, href)}" class="${LINK}">${text}</a>`,
 	);
 
 /** `text-primary` → <code>text-primary</code> and **this** → <strong>this</strong>, with the rest escaped. */
-export function inline(text: string): string {
+export function inline(text: string, lang: Lang = "es"): string {
 	// The code is set aside with a mark and put back at the end, so that a **bold with `code` inside** is painted too
 	// and the asterisks inside the code do not count.
 	const codes: string[] = [];
@@ -38,7 +40,7 @@ export function inline(text: string): string {
 			return `${codes.length - 1}`;
 		})
 		.join("");
-	return links(strong(marked)).replace(/(\d+)/g, (_, n: string) => codes[Number(n)] ?? "");
+	return links(strong(marked), lang).replace(/(\d+)/g, (_, n: string) => codes[Number(n)] ?? "");
 }
 
 /** A description of the JSDoc in parts: what it says first, and its list of values (lines that start with "- `"). */

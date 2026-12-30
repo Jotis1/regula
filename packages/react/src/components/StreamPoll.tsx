@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { formatNumber } from "../internal/format.js";
+import { formatNumber, percentSign } from "../internal/format.js";
 import { STREAM_BAR, STREAM_ROOT, type StreamMotion, streamMotion, TABULAR } from "../internal/stream.js";
 import { es } from "../messages/es.js";
 import { AnimatedNumber } from "./AnimatedNumber.js";
@@ -72,6 +72,11 @@ export interface StreamPollProps {
 	/** Texts of the poll, to translate. */
 	labels?: Partial<StreamPollLabels>;
 	/**
+	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
+	 * @default "es-ES"
+	 */
+	locale?: string;
+	/**
 	 * Width, in px or as in CSS.
 	 * @default 420
 	 */
@@ -102,6 +107,7 @@ export function StreamPoll({
 	state = "active",
 	winnerId,
 	labels,
+	locale,
 	width,
 	motion,
 	className,
@@ -153,7 +159,7 @@ export function StreamPoll({
 					const votes = count(o.votes);
 					const pct = total > 0 ? Math.round((votes / total) * 100) : 0;
 					const won = winner?.id === o.id;
-					const cifra = formatNumber(votes);
+					const cifra = formatNumber(votes, undefined, locale);
 					return (
 						<li
 							key={o.id}
@@ -180,14 +186,14 @@ export function StreamPoll({
 								</span>
 								{prediction ? (
 									<span className={cx(TABULAR, "block text-xs")}>
-										{t.people(formatNumber(count(o.users)))}
+										{t.people(formatNumber(count(o.users), undefined, locale))}
 									</span>
 								) : null}
 							</span>
 							<span className={cx(TABULAR, "flex-none text-sm")}>
 								<b className="font-semibold">
 									<AnimatedNumber value={pct} />
-									{"\u00a0%"}
+									{percentSign(locale)}
 								</b>
 								{` - ${prediction ? t.points(cifra) : t.votes(cifra)}`}
 							</span>

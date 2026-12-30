@@ -93,9 +93,9 @@ test("la tabla de migración de la 0.8.0 se pinta como tabla, sin barras sueltas
 
 test("only the last three versions start open, and a link to another one opens it", async ({ page }) => {
 	await page.goto("/changelog/");
-	const open = page.locator("details[data-version][open]");
+	const open = page.locator("[data-version] > details[open]");
 	await expect(open).toHaveCount(3);
-	const old = page.locator('[data-version="0.17.0"]');
+	const old = page.locator('[data-version="0.17.0"] > details');
 	await expect(old.locator("summary")).toContainText(/\d+ cambios?/);
 	await page.goto("/changelog/#v0.17.0");
 	await expect(old).toHaveAttribute("open", "");

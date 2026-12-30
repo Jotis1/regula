@@ -3,8 +3,13 @@
 	"ignoreCommand": "npx -y turbo@$(node -p \"require('../../package.json').devDependencies.turbo.replace('^','')\") query affected --packages me.jotis.regula.docs --base \"$VERCEL_GIT_PREVIOUS_SHA\" --exit-code || exit 1",
 	"redirects": [
 		{
-			"source": "/components/:slug/composiciones/",
-			"destination": "/components/:slug/compositions/",
+			"source": "/components/modal/composiciones/",
+			"destination": "/components/modal/compositions/",
+			"permanent": true
+		},
+		{
+			"source": "/components/slideout/composiciones/",
+			"destination": "/components/slideout/compositions/",
 			"permanent": true
 		},
 		{ "source": "/standards/stream/", "destination": "/standards/components/", "permanent": true },

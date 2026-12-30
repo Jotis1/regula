@@ -1,0 +1,155 @@
+---
+// Changelog (design §10), one page per major version: the latest at `/changelog/` and the others at `/changelog/0.x/`.
+// The versions come from the CHANGELOG.md files of the packages in the build. With the three packages in `fixed` they
+// share a version, so each one appears once. Without published versions, an empty state.
+import { Button, EmptyState, PageHeader } from "@jotis-me/react";
+import { Clock } from "@untitledui/icons";
+import ChangeList from "../../../components/ChangeList.astro";
+import ChangeTable from "../../../components/ChangeTable.astro";
+import { ChangeVersion } from "../../../components/ChangeVersion";
+import { MajorPicker } from "../../../components/MajorPicker";
+import PageToc from "../../../components/PageToc.astro";
+import Base from "../../../layouts/Base.astro";
+import {
+	byMajor,
+	type ChangeKind,
+	changeBlocks,
+	changeHtml,
+	type MajorChangelog,
+	mergeChangelogs,
+	npmName,
+	npmUrl,
+} from "../../../lib/changelog";
+import { fill, hrefIn, inEveryLang, langOf } from "../../../lib/i18n";
+import { textsOf } from "../../../lib/i18n/texts";
+
+export function getStaticPaths() {
+	// Out of the graph of the site if they do not exist: `glob` returns `{}` and the page shows the empty state
+	const files = import.meta.glob<string>("../../../../../../packages/*/CHANGELOG.md", {
+		query: "?raw",
+		import: "default",
+		eager: true,
+	});
+	const majors = byMajor(mergeChangelogs(Object.values(files)));
+	const pages: (MajorChangelog | undefined)[] = majors.length ? majors : [undefined];
+	return inEveryLang(
+		pages.map((page, i) => ({
+			params: { major: i === 0 ? undefined : page?.label },
+			props: { page, majors },
+		})),
+	);
+}
+
+interface Props {
+	page: MajorChangelog | undefined;
+	majors: MajorChangelog[];
+}
+const { page, majors } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const { changelog: t, nav, shell } = textsOf(lang);
+const name = nav.pages["/changelog/"];
+const versions = page?.versions ?? [];
+const older = page && page !== majors[0];
+const title = older ? `${name} ${page.label}` : name;
+const crumbs = [
+	{ label: nav.sections.start, href: hrefIn(lang, "/") },
+	older ? { label: name, href: hrefIn(lang, "/changelog/") } : { label: title },
+	...(older ? [{ label: page.label }] : []),
+];
+// Where an old link to a version goes when that version is no longer on this page
+const moved = Object.fromEntries(majors.map((m) => [m.label, hrefIn(lang, m.path)]));
+
+/** The changes are written in Spanish: in the English page, screen readers have to know. */
+const changeLang = lang === "es" ? undefined : "es";
+const lead = t.lead.split("`");
+/** The versions that start open. The rest are one line each, so that the page can be scanned on a phone. */
+const OPEN = 3;
+const ORDER: ChangeKind[] = ["major", "minor", "patch"];
+const nameOf = (pkg: string) => pkg.replace("@jotis-me/", "");
+const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join(", "));
+---
+
+<Base
+	title={title}
+	description={t.description}
+>
+	<div class="flex flex-col gap-10">
+		<PageHeader title={title} breadcrumbs={crumbs} labels={{ breadcrumbs: shell.breadcrumbs }} divider={false}>
+			<Fragment slot="description">
+				{lead.map((part, i) => (i % 2 ? <code class="font-mono">{part}</code> : part))}
+			</Fragment>
+		</PageHeader>
+	{majors.length > 1 && (
+		<MajorPicker client:load majors={majors.map(({ label, path }) => ({ label, path: hrefIn(lang, path) }))} current={page?.label ?? ""} text={t.version} />
+	)}
+	<div class="flex items-start gap-16" data-majors={JSON.stringify(moved)}>
+	<article class="flex min-w-0 max-w-paragraph flex-1 flex-col">
+		{
+			versions.length === 0 ? (
+				<EmptyState
+					icon={Clock}
+					title={t.empty.title}
+					description={t.empty.description}
+				/>
+			) : (
+				versions.map((v, i) => (
+					<ChangeVersion version={v.version} count={fill(v.entries.length === 1 ? t.one : t.other, { n: v.entries.length })} open={i < OPEN}>
+						<div class="flex flex-col gap-6 pt-2 pb-4">
+							<p class="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-tertiary" data-packages>
+								{t.npm}
+								{v.pkgs.map((pkg) => (
+									<Button hierarchy="link-gray" size="sm" href={npmUrl(pkg, v.version)}>
+										{nameOf(npmName(pkg, v.version))}
+									</Button>
+								))}
+							</p>
+						{ORDER.filter((kind) => v.entries.some((e) => e.kind === kind)).map((kind) => (
+							<section>
+								<h3 class="mb-3 text-md font-semibold text-primary">{t.kinds[kind]}</h3>
+								<ul class="flex flex-col gap-3">
+									{v.entries
+										.filter((e) => e.kind === kind)
+										.map((e) => (
+											<li lang={changeLang} class="flex flex-col gap-2 text-md text-secondary">
+												{changeBlocks(e.text).map((b) =>
+													b.type === "p" ? (
+														<p set:html={changeHtml(b.text, lang)} />
+													) : b.type === "ul" ? (
+														<ChangeList items={b.items} />
+													) : (
+														<ChangeTable head={b.head} rows={b.rows} />
+													),
+												)}
+												{short(e.pkgs) && <span class="font-mono text-xs text-quaternary">{short(e.pkgs)}</span>}
+											</li>
+										))}
+								</ul>
+							</section>
+						))}
+						</div>
+					</ChangeVersion>
+				))
+			)
+		}
+	</article>
+	<PageToc items={versions.map((v) => ({ slug: `v${v.version}`, text: v.version }))} />
+	</div>
+	</div>
+</Base>
+
+<script>
+	import { openTargets } from "../../../lib/open-target";
+	import { initToc } from "../../../lib/toc";
+
+	// Links written before the split point to `/changelog/#v0.21.0`, and what follows the `#` never reaches the server
+	const [, major] = location.hash.match(/^#v(\d+)\./) ?? [];
+	const majors = document.querySelector<HTMLElement>("[data-majors]")?.dataset.majors;
+	const path = major && majors && JSON.parse(majors)[`${major}.x`];
+	if (path && path !== location.pathname) location.replace(path + location.hash);
+
+	openTargets((target) => {
+		const version = target.closest("details");
+		if (version) version.open = true;
+	});
+	initToc();
+</script>

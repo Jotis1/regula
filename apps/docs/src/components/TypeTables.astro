@@ -1,5 +1,7 @@
 ---
 import { slugOf } from "../lib/catalog";
+import { hrefIn, langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 import { OBJECT, typeId } from "../lib/type-names";
 // The types of the package that the props use, under the props (`explain-prop-types`): each one with what it is, what it
 // can be and its fields, in the same table as the props. The name of a type in a table takes to its heading here.
@@ -12,6 +14,8 @@ interface Props {
 	types: TypeRow[];
 }
 const { types } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const texts = textsOf(lang).component.types;
 const names = types.map((t) => t.name);
 ---
 
@@ -31,22 +35,22 @@ const names = types.map((t) => t.name);
 				)}
 				{t.component && (
 					<p class="m-0 text-sm text-tertiary">
-						Las mismas props que <a href={`/components/${slugOf(t.component)}/#props`}>{t.component}</a>.
+						{texts.sameProps[0]}<a href={hrefIn(lang, `/components/${slugOf(t.component)}/#props`)}>{t.component}</a>{texts.sameProps[1]}
 					</p>
 				)}
 				{accepts.length > 0 && (
 					<p class="m-0 text-sm text-tertiary">
-						Admite{" "}
+						{texts.accepts}{" "}
 						{accepts.map((a, i) => (
 							<>
-								{i > 0 && (i === accepts.length - 1 ? " o " : ", ")}
-								{a === OBJECT ? "un objeto con estos campos" : <TypeText text={a} types={names} />}
+								{i > 0 && (i === accepts.length - 1 ? texts.or : ", ")}
+								{a === OBJECT ? texts.object : <TypeText text={a} types={names} />}
 							</>
 						))}
 						.
 					</p>
 				)}
-				{t.fields.length > 0 && <PropsTable rows={t.fields} label={t.name} types={names} kind="Campo" />}
+				{t.fields.length > 0 && <PropsTable rows={t.fields} label={t.name} types={names} kind="field" />}
 			</div>
 		);
 	})

@@ -44,7 +44,7 @@ const changelogs = ["react", "tokens", "assets"].map((name) =>
 	readFileSync(join(root, "packages", name, "CHANGELOG.md"), "utf8"),
 );
 
-const pages = join(import.meta.dirname, "../src/pages");
+const pages = join(import.meta.dirname, "../src/content");
 export const guideFiles = Object.fromEntries(
 	["recipes", "start"].flatMap((folder) =>
 		readdirSync(join(pages, folder)).map((f) => [

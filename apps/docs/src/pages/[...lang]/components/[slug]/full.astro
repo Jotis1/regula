@@ -1,0 +1,39 @@
+---
+// Full-size canvas (design §10): StreamScene and ChannelBanner with `scale={1}` on a dark background, without
+// navigation, out of the search and of the search engines, and with a link back to their page.
+import { Button } from "@jotis-me/react";
+import { ArrowLeft } from "@untitledui/icons";
+import { FullCanvas } from "../../../../components/FullCanvas";
+import Base from "../../../../layouts/Base.astro";
+import { FULL_SIZE, slugOf } from "../../../../lib/catalog";
+import { fill, hrefIn, inEveryLang, langOf } from "../../../../lib/i18n";
+import { textsOf } from "../../../../lib/i18n/texts";
+
+export function getStaticPaths() {
+	return inEveryLang(
+		Object.keys(FULL_SIZE).map((name) => ({ params: { slug: slugOf(name) }, props: { name } })),
+	);
+}
+
+const { name } = Astro.props;
+const canvas = FULL_SIZE[name] as (typeof FULL_SIZE)[string];
+const lang = langOf(Astro.url.pathname);
+const t = textsOf(lang).component.fullSize;
+const title = fill(t.title, { name });
+---
+
+<Base title={title} bare noindex>
+	<div class="dark-mode flex min-h-screen flex-col gap-6 bg-primary p-6 text-primary">
+		<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+			<Button hierarchy="secondary" size="sm" iconLeading={ArrowLeft} href={hrefIn(lang, `/components/${slugOf(name)}/`)}>
+				{fill(t.back, { name })}
+			</Button>
+			<p class="text-sm text-tertiary">
+				{fill(t.text, { name, width: canvas.width, height: canvas.height })}
+			</p>
+		</div>
+		<div class="overflow-auto rounded-sm focus-visible:shadow-focus-ring focus-visible:outline-none" role="region" aria-label={title} tabindex="0" data-full-canvas>
+			<FullCanvas client:load name={name} props={canvas.props} />
+		</div>
+	</div>
+</Base>

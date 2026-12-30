@@ -42,7 +42,7 @@ export const stream: Record<string, Start> = {
 		groups: [
 			{ name: "Lo esencial", props: ["type", "user", "message", "size", "platform"] },
 			{ name: "Datos del evento", props: ["amount", "currency", "months", "tier", "reward"] },
-			{ name: "Cambiar lo que dice", props: ["label", "icon"] },
+			{ name: "Cambiar lo que dice", props: ["label", "icon", "locale"] },
 		],
 		shortcuts: [
 			{ label: "Suscripción nueva", props: { type: "sub", user: "fordXL", tier: 1 } },
@@ -174,7 +174,7 @@ export const stream: Record<string, Start> = {
 		tweaks: { announce: { kind: "hidden" } },
 		groups: [
 			{ name: "Lo esencial", props: ["messages", "emotes", "size", "width", "height"] },
-			{ name: "Aspecto y uso", props: ["translucent", "fade", "animate", "onSelect"] },
+			{ name: "Aspecto y uso", props: ["translucent", "fade", "animate", "onSelect", "locale"] },
 		],
 		shortcuts: [
 			{

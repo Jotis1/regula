@@ -320,6 +320,13 @@ describe("tablas en una entrada", () => {
 			expect(changeHtml(`\`${code}\``), code).not.toContain("<a ");
 	});
 
+	it("in English, its links stay in English", () => {
+		const html = changeHtml("`Select`, [iconos](/icons/) y [npm](https://www.npmjs.com/)", "en");
+		expect(html).toContain('href="/en/components/select/"');
+		expect(html).toContain('href="/en/icons/"');
+		expect(html).toContain('href="https://www.npmjs.com/"');
+	});
+
 	it("each version says its packages, and `assets` was `icons` until 0.7.0", () => {
 		expect(mergeChangelogs([tokens, react])[0]?.pkgs).toEqual(["@jotis-me/tokens", "@jotis-me/react"]);
 		expect(npmUrl("@jotis-me/react", "0.19.0")).toBe(

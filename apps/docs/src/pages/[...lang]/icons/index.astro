@@ -1,0 +1,42 @@
+---
+// Gallery of line icons of Untitled UI. The island (`AssetGallery`) receives the names and the URLs of the SVGs that
+// the endpoint `/icons/svg/` writes, not the drawings: it shows the first ones and loads the rest on request. Without
+// JavaScript the first icons and the panel of the first one are visible.
+import { AssetGallery } from "../../../components/AssetGallery";
+import IconsHeader from "../../../components/IconsHeader.astro";
+import Base from "../../../layouts/Base.astro";
+import { encodeCategories, encodeUrls } from "../../../lib/gallery";
+import { galleryUrls, iconCategories } from "../../../lib/gallery-entries";
+import { fill, inEveryLang, langOf } from "../../../lib/i18n";
+import { textsOf } from "../../../lib/i18n/texts";
+import { ICON_NAMES } from "../../../lib/untitled";
+
+export const getStaticPaths = () => inEveryLang();
+
+const lang = langOf(Astro.url.pathname);
+const { sets, panel, galleries } = textsOf(lang).icons;
+const urls = galleryUrls("icons");
+const [before, after] = sets.icons.lead;
+const { note } = sets.icons;
+---
+
+<Base title={sets.icons.title} description={fill(sets.icons.description, { n: ICON_NAMES.length })}>
+	<div class="flex flex-col gap-10">
+		<IconsHeader set="icons">
+			<Fragment slot="lead">
+				{before}<a class="text-brand-secondary underline underline-offset-3" href="https://www.untitledui.com/icons">Untitled UI</a>{after}
+			</Fragment>
+			<p id="icon-core-note" class="m-0 max-w-paragraph text-md text-tertiary">
+				<strong class="font-semibold text-secondary">{note.strong}</strong>{note.text.split("`").map((part, i) => (i % 2 ? <code class="font-mono text-md">{part}</code> : part))}
+			</p>
+		</IconsHeader>
+		<AssetGallery
+			client:load
+			kind="icons"
+			urls={encodeUrls(urls)}
+			categories={encodeCategories(iconCategories())}
+			texts={{ ...panel, ...galleries.icons }}
+			lang={lang}
+		/>
+	</div>
+</Base>

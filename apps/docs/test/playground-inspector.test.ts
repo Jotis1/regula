@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { playground as texts } from "../src/lib/i18n/es/playground";
 import {
 	codeOf,
 	controlsOf,
@@ -17,12 +18,10 @@ import {
 import {
 	changedProps,
 	changeLabel,
-	DEFAULT_GROUP,
 	filterGroups,
 	groupsOf,
 	highlightOf,
 	MANY_CONTROLS,
-	REST_GROUP,
 	reasonText,
 	resetProp,
 	shortcutHolds,
@@ -61,7 +60,13 @@ async function playgroundFor(name: string): Promise<Playground> {
 		pg = {
 			name,
 			start,
-			controls: controlsOf(rows, { ...start.tweaks, ...mod.tweaks }, start.props, start.children),
+			controls: controlsOf(
+				rows,
+				texts,
+				{ ...start.tweaks, ...mod.tweaks },
+				start.props,
+				start.children,
+			),
 			interactive: pages.get(name)?.interactive ?? false,
 			dark: false,
 		};
@@ -74,16 +79,18 @@ describe("grupos del inspector", () => {
 	it("sin `groups`, un solo grupo «Propiedades» con todos los controles", async () => {
 		const pg = await playgroundFor("Kbd");
 		expect(pg.start.groups).toBeUndefined();
-		expect(groupsOf(pg)).toEqual([{ name: DEFAULT_GROUP, controls: pg.controls }]);
+		expect(groupsOf(pg, texts)).toEqual([{ name: texts.controls, controls: pg.controls }]);
 	});
 
 	it("Button, Input y Table traen sus grupos, con «Lo esencial» el primero", async () => {
 		for (const name of ["Button", "Input", "Table"]) {
-			const groups = groupsOf(await playgroundFor(name));
+			const groups = groupsOf(await playgroundFor(name), texts);
 			expect(groups.length, name).toBeGreaterThan(1);
 			expect(groups[0]?.name, name).toBe("Lo esencial");
 		}
-		expect(groupsOf(await playgroundFor("Button")).map((g) => g.controls.map((c) => c.prop))).toEqual([
+		expect(
+			groupsOf(await playgroundFor("Button"), texts).map((g) => g.controls.map((c) => c.prop)),
+		).toEqual([
 			["children", "hierarchy", "size"],
 			["iconLeading", "iconTrailing", "iconOnly"],
 			["destructive", "loading", "disabled"],
@@ -98,9 +105,9 @@ describe("grupos del inspector", () => {
 				{ kind: "choice" as const, prop: "size", values: ["sm", "md"] },
 			],
 		};
-		expect(groupsOf(pg).map((g) => [g.name, g.controls.map((c) => c.prop)])).toEqual([
+		expect(groupsOf(pg, texts).map((g) => [g.name, g.controls.map((c) => c.prop)])).toEqual([
 			["Lo esencial", ["size"]],
-			[REST_GROUP, ["loading"]],
+			[texts.moreProps, ["loading"]],
 		]);
 	});
 
@@ -140,7 +147,7 @@ describe("grupos del inspector", () => {
 	it("Input pasa de doce controles y el filtro «label» deja solo los que lo llevan en el nombre", async () => {
 		const pg = await playgroundFor("Input");
 		expect(pg.controls.length).toBeGreaterThan(MANY_CONTROLS);
-		const filtered = filterGroups(groupsOf(pg), " Label ");
+		const filtered = filterGroups(groupsOf(pg, texts), " Label ");
 		const props = filtered.flatMap((g) => g.controls.map((c) => c.prop));
 		expect(props.length).toBeGreaterThan(1);
 		expect(props).toContain("label");
@@ -148,8 +155,8 @@ describe("grupos del inspector", () => {
 		for (const prop of props) expect(prop.toLowerCase()).toContain("label");
 		// Groups with no matches do not show
 		for (const group of filtered) expect(group.controls.length).toBeGreaterThan(0);
-		expect(filterGroups(groupsOf(pg), "")).toEqual(groupsOf(pg));
-		expect(filterGroups(groupsOf(pg), "zzz")).toEqual([]);
+		expect(filterGroups(groupsOf(pg, texts), "")).toEqual(groupsOf(pg, texts));
+		expect(filterGroups(groupsOf(pg, texts), "zzz")).toEqual([]);
 	});
 });
 
@@ -165,8 +172,8 @@ describe("cambios a la vista", () => {
 		const pg = await playgroundFor("Input");
 		const state: State = { ...initialState(pg), size: "lg", icon: "Mail01" };
 		expect(changedProps(pg, state)).toEqual(["size", "icon"]);
-		expect(changeLabel(pg, state, "size")).toBe('size="lg"');
-		expect(changeLabel(pg, state, "icon")).toBe("icon={Mail01}");
+		expect(changeLabel(pg, state, "size", texts)).toBe('size="lg"');
+		expect(changeLabel(pg, state, "icon", texts)).toBe("icon={Mail01}");
 		const code = codeOf(pg, state);
 		const lines = code.next.split("\n");
 		const marked = highlightOf(code.lines.next, changedProps(pg, state));
@@ -210,14 +217,14 @@ describe("cambios a la vista", () => {
 		expect(items.length).toBe(5);
 		expect(lines[(items[0] as number) - 1]?.trim()).toBe("items={[");
 		expect(lines[(items[4] as number) - 1]?.trim()).toBe("]}");
-		expect(changeLabel(pg, state, "items")).toBe("items={[ 1, 2, 3, ]}");
+		expect(changeLabel(pg, state, "items", texts)).toBe("items={[ 1, 2, 3, ]}");
 	});
 
 	it("una prop desactivada por una regla no cuenta como cambiada", async () => {
 		const pg = await playgroundFor("Button");
 		const state: State = { ...initialState(pg), iconLeading: "Plus", iconOnly: "Plus" };
 		expect(changedProps(pg, state)).toEqual(["iconOnly"]);
-		expect(reasonText("Un botón de solo icono no lleva texto ni iconos a los lados.")).toBe(
+		expect(reasonText("Un botón de solo icono no lleva texto ni iconos a los lados.", texts)).toBe(
 			"No aplica: un botón de solo icono no lleva texto ni iconos a los lados.",
 		);
 	});
@@ -226,12 +233,12 @@ describe("cambios a la vista", () => {
 		const pg = await playgroundFor("Button");
 		const state: State = { ...initialState(pg), children: "Guardar", loading: true };
 		expect(changedProps(pg, state)).toEqual(["children", "loading"]);
-		expect(changeLabel(pg, state, "children")).toBe("children: Guardar");
-		expect(changeLabel(pg, state, "loading")).toBe("loading");
+		expect(changeLabel(pg, state, "children", texts)).toBe("children: Guardar");
+		expect(changeLabel(pg, state, "loading", texts)).toBe("loading");
 		expect(codeOf(pg, state).next).toContain("<Button loading>Guardar</Button>");
 		const input = await playgroundFor("Input");
 		const empty: State = { ...initialState(input), label: undefined };
-		expect(changeLabel(input, empty, "label")).toBe("sin label");
+		expect(changeLabel(input, empty, "label", texts)).toBe("sin label");
 		expect(propsFor(input, empty)).not.toHaveProperty("label");
 	});
 });

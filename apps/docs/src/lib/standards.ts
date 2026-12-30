@@ -1,6 +1,7 @@
 // Standards collection: schema, labels and helpers. Kept free of `astro:content` so Vitest can validate the YAML
 // files with the very same schema the build uses (design D1 of add-standards-foundation).
 import { z } from "astro/zod";
+import { standards as texts } from "./i18n/es/standards";
 import type { ReferenceSection } from "./standards-reference";
 
 /** Code, or a specimen drawn with real components: `visual` is its name in `components/standards/visuals`. */
@@ -52,24 +53,7 @@ export type StandardArea = z.infer<typeof area>;
 export type StandardExample = z.infer<typeof example>;
 
 /** RFC 2119 level, as the guide writes it. */
-export const LEVEL_LABEL: Record<StandardRule["level"], string> = {
-	must: "Debe",
-	should: "Debería",
-	may: "Puede",
-};
-
-export const APPLIES_LABEL: Record<StandardRule["appliesTo"], string> = {
-	all: "Todos los proyectos",
-	app: "Apps",
-	package: "Paquetes publicados",
-};
-
-export const VERIFY_LABEL: Record<StandardRule["verification"]["kind"], string> = {
-	biome: "Biome",
-	ci: "CI",
-	test: "Test",
-	review: "Revisión",
-};
+export const LEVEL_LABEL = texts.level;
 
 /** `NAM-001` → `nam-001`: the anchor of a rule inside its area page. */
 export const anchorOf = (id: string) => id.toLowerCase();

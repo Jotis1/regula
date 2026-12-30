@@ -7,33 +7,38 @@ import assets from "@jotis-me/assets/package.json";
 import { AppIcon, Footer } from "@jotis-me/react";
 import react from "@jotis-me/react/package.json";
 import tokens from "@jotis-me/tokens/package.json";
+import { hrefIn, langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 
+const lang = langOf(Astro.url.pathname);
+const { nav, shell } = textsOf(lang);
+const t = shell.footer;
 const docs = [
-	{ label: "Instalación", href: "/start/install/" },
-	{ label: "Normas", href: "/standards/" },
-	{ label: "Componentes", href: "/components/" },
-	{ label: "Iconos", href: "/icons/" },
-];
+	{ label: nav.pages["/start/install/"], href: "/start/install/" },
+	{ label: nav.sections.standards, href: "/standards/" },
+	{ label: nav.sections.components, href: "/components/" },
+	{ label: nav.sections.icons, href: "/icons/" },
+].map((link) => ({ ...link, href: hrefIn(lang, link.href) }));
 const suite = [
 	{ label: "Ornatus", href: "https://ornatus.jotis.me" },
 	{ label: "Scaena", href: "https://scaena.jotis.me" },
 	{ label: "Iter", href: "https://iter.jotis.me" },
 ];
 const versions = [
-	{ label: "Componentes", pkg: react },
+	{ label: nav.sections.components, pkg: react },
 	{ label: "Tokens", pkg: tokens },
 	{ label: "Assets", pkg: assets },
 ];
 const columns = [
-	{ title: "Documentación", links: docs },
-	{ title: "La suite", links: suite },
+	{ title: t.docs, links: docs },
+	{ title: t.suite, links: suite },
 ];
 ---
 
 <Footer
 	variant="columns-newsletter"
 	columns={columns}
-	legal={[{ label: "Qué ha cambiado", href: "/changelog/" }]}
+	legal={[{ label: t.changes, href: hrefIn(lang, "/changelog/") }]}
 	className="bg-secondary"
 >
 	<div slot="brand" class="flex items-center gap-2.5">
@@ -42,10 +47,7 @@ const columns = [
 		<span class="font-display text-lg font-bold tracking-[-0.02em] text-primary">jotis.me</span>
 		<span class="text-sm font-medium text-tertiary">Regula</span>
 	</div>
-	<Fragment slot="description">
-		Las reglas de la suite jotis.me, con su código al lado. Esta web está hecha con ellas, así que si algo chirría
-		aquí, chirría en todas partes. Contamos las visitas con Vercel, sin cookies y sin saber quién eres.
-	</Fragment>
+	<Fragment slot="description">{t.description}</Fragment>
 	<span slot="copyright" data-versions>
 		{
 			versions.map((v, i) => (

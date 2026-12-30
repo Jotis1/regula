@@ -12,11 +12,12 @@ import { Heart, MessageHeartCircle, PauseCircle, PlayCircle, UsersRight } from "
 import { useCallback, useEffect, useRef, useState } from "react";
 import camera from "../../assets/photos/camara.webp?url";
 import game from "../../assets/photos/juego.webp?url";
-import { EVENTS, type EventId, TALK } from "./live";
+import { fill } from "../../lib/i18n";
+import type { HomeTexts } from "../../lib/i18n/es/home";
+import type { EventId } from "./live";
 
 const ICONS = { follow: Heart, raid: UsersRight, superChat: MessageHeartCircle };
-const IDS = Object.keys(EVENTS) as EventId[];
-const GOAL = 1000;
+const IDS = Object.keys(ICONS) as EventId[];
 /** Lines kept in the chat: more than fit, so none is seen to go. */
 const KEPT = 24;
 const TALK_MS = 2200;
@@ -27,15 +28,21 @@ const LEAVE_MS = 220;
 /** The width at which the scene is drawn. It is only scaled, so it is the same picture at any width. */
 const BASE = 1280;
 
-/** `large`: the scene keeps a width at which the chat is read, and on a phone it scrolls sideways. */
-export function LiveDemo({ large = false }: { large?: boolean }) {
+interface LiveDemoProps {
+	texts: HomeTexts["live"];
+	/** The scene keeps a width at which the chat is read, and on a phone it scrolls sideways. */
+	large?: boolean;
+}
+
+export function LiveDemo({ texts, large = false }: LiveDemoProps) {
+	const { events, talk, goal } = texts;
 	const box = useRef<HTMLDivElement>(null);
-	const count = useRef(TALK.length);
+	const count = useRef(talk.length);
 	const [width, setWidth] = useState(0);
 	const [seen, setSeen] = useState(false);
 	const [playing, setPlaying] = useState(false);
 	const [alert, setAlert] = useState<{ key: number; id: EventId; leaving?: boolean }>();
-	const [chat, setChat] = useState<ChatMessage[]>(() => TALK.map((line, id) => ({ ...line, id })));
+	const [chat, setChat] = useState<ChatMessage[]>(() => talk.map((line, id) => ({ ...line, id })));
 	const [followers, setFollowers] = useState(842);
 
 	useEffect(() => {
@@ -61,11 +68,11 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 	useEffect(() => {
 		if (!playing || !seen) return;
 		const timer = setInterval(() => {
-			const line = TALK[count.current % TALK.length];
+			const line = talk[count.current % talk.length];
 			if (line) say(line);
 		}, TALK_MS);
 		return () => clearInterval(timer);
-	}, [playing, seen, say]);
+	}, [playing, seen, say, talk]);
 
 	useEffect(() => {
 		if (!alert) return;
@@ -77,8 +84,8 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 	}, [alert]);
 
 	const send = (id: EventId) => {
-		setAlert({ key: say(EVENTS[id].line), id });
-		if (id === "follow") setFollowers((n) => Math.min(n + 1, GOAL));
+		setAlert({ key: say(events[id].line), id });
+		if (id === "follow") setFollowers((n) => Math.min(n + 1, goal));
 	};
 
 	return (
@@ -89,7 +96,7 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 						? "overflow-x-auto focus-visible:shadow-focus-ring focus-visible:outline-none"
 						: undefined
 				}
-				{...(large && { role: "region", "aria-label": "Directo de muestra", tabIndex: 0 })}
+				{...(large && { role: "region", "aria-label": texts.region, tabIndex: 0 })}
 			>
 				<div
 					ref={box}
@@ -108,13 +115,33 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 							style={{ width: BASE, transform: `scale(${width / BASE})` }}
 						>
 							<div className="absolute top-6 left-6">
-								<StreamStatus status="live" viewers={1358} uptime="2:14:07" />
+								<StreamStatus
+									status="live"
+									viewers={texts.watching}
+									locale={texts.locale}
+									uptime="2:14:07"
+									labels={{
+										live: texts.status,
+										viewers: texts.viewers,
+										uptime: texts.onAir,
+									}}
+								/>
 							</div>
 							<div className="absolute bottom-6 left-6">
-								<StreamGoal label="Seguidores" current={followers} goal={GOAL} width={380} />
+								<StreamGoal
+									label={texts.followers}
+									current={followers}
+									goal={goal}
+									locale={texts.locale}
+									width={380}
+									labels={{
+										done: texts.done,
+										remaining: (n) => fill(texts.remaining, { n }),
+									}}
+								/>
 							</div>
 							<div className="absolute right-102 bottom-6">
-								<CamFrame width={320} name="Tu canal">
+								<CamFrame width={320} name={texts.channel}>
 									<img
 										src={camera}
 										alt=""
@@ -126,6 +153,8 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 							<div className="absolute top-6 right-6 bottom-6 w-90">
 								<ChatBox
 									messages={chat}
+									locale={texts.locale}
+									aria-label={texts.chat}
 									size="sm"
 									width="100%"
 									height="100%"
@@ -137,7 +166,12 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 								{alert && (
 									<StreamAlert
 										key={alert.key}
-										{...EVENTS[alert.id].alert}
+										{...events[alert.id].alert}
+										locale={texts.locale}
+										labels={{
+											follow: { name: texts.follower },
+											raid: { name: texts.raid, unit: () => texts.viewers },
+										}}
 										motion={alert.leaving ? "exit" : "enter"}
 									/>
 								)}
@@ -148,14 +182,14 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 			</div>
 			<div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
 				<div className="flex items-center justify-between gap-3">
-					<span className="text-sm font-semibold text-secondary">Lanza un evento</span>
+					<span className="text-sm font-semibold text-secondary">{texts.send}</span>
 					<Button
 						hierarchy="tertiary"
 						size="sm"
 						iconLeading={playing ? PauseCircle : PlayCircle}
 						onClick={() => setPlaying(!playing)}
 					>
-						{playing ? "Pausar el chat" : "Seguir el chat"}
+						{playing ? texts.pause : texts.resume}
 					</Button>
 				</div>
 				<div className="grid grid-cols-3 gap-2 sm:flex sm:gap-3">
@@ -168,7 +202,7 @@ export function LiveDemo({ large = false }: { large?: boolean }) {
 							onClick={() => send(id)}
 							className="max-sm:w-full max-sm:[&_svg]:hidden"
 						>
-							{EVENTS[id].name}
+							{events[id].name}
 						</Button>
 					))}
 				</div>

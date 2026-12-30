@@ -3,6 +3,9 @@
 import { CommandMenu, Kbd } from "@jotis-me/react";
 import { SearchLg, Star01 } from "@untitledui/icons";
 import { useEffect, useRef, useState } from "react";
+import { InLang } from "../../components/InLang";
+import type { Lang } from "../../lib/i18n";
+import type { ShellTexts } from "../../lib/i18n/es/shell";
 import { plain, type SearchEntry, searchGroups } from "./entries";
 
 interface PagefindResult {
@@ -17,7 +20,12 @@ interface Pagefind {
 // Outside Vite's graph: the Pagefind index is generated after `astro build` (in dev it does not exist)
 const PAGEFIND = "/pagefind/pagefind.js";
 
-export function SiteSearch() {
+interface SiteSearchProps {
+	texts: ShellTexts["search"];
+	lang: Lang;
+}
+
+export function SiteSearch({ texts, lang }: SiteSearchProps) {
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const [seed, setSeed] = useState<string>();
@@ -99,7 +107,7 @@ export function SiteSearch() {
 	};
 
 	const groups = searchGroups(entries, query, text).map((g) => ({
-		label: g.label,
+		label: texts.groups[g.group],
 		items: g.entries.map((e) => ({
 			label: e.label,
 			description: e.description,
@@ -109,7 +117,7 @@ export function SiteSearch() {
 	}));
 
 	return (
-		<>
+		<InLang lang={lang}>
 			{/* Trigger that looks like a field (rg-search in reference/docs-design/lib/regula.css). The design gives it
 			    text-placeholder, but it is the label of a button, not a placeholder: text-quaternary has the same
 			    values. */}
@@ -123,7 +131,7 @@ export function SiteSearch() {
 				className="flex size-11 items-center justify-center gap-2 rounded-lg text-left text-sm text-quaternary transition-colors duration-100 hover:bg-primary_hover focus-visible:shadow-focus-ring focus-visible:outline-none xl:h-10 xl:w-75 xl:justify-start xl:border xl:border-primary xl:bg-primary xl:pr-2 xl:pl-3 xl:shadow-xs"
 			>
 				<SearchLg size={20} className="shrink-0 text-fg-quaternary" />
-				<span className="sr-only min-w-0 grow truncate xl:not-sr-only">Buscar en Regula</span>
+				<span className="sr-only min-w-0 grow truncate xl:not-sr-only">{texts.title}</span>
 				<Kbd variant="field" className="hidden shrink-0 whitespace-nowrap xl:inline-flex">
 					{mac ? "⌘ K" : "Ctrl K"}
 				</Kbd>
@@ -136,16 +144,14 @@ export function SiteSearch() {
 					onQueryChange={onQueryChange}
 					groups={groups}
 					shortcut={mac ? "⌘K" : "Ctrl K"}
-					placeholder="Busca páginas, componentes, tokens o iconos"
+					placeholder={texts.placeholder}
 					labels={{
-						dialog: "Buscar en Regula",
-						search: "Buscar en Regula",
-						noResultsHint: entries.length
-							? "Nada por aquí. Prueba con lo que hace (borrar, fecha) en vez de cómo se llama."
-							: "Cargando el índice…",
+						dialog: texts.title,
+						search: texts.title,
+						noResultsHint: entries.length ? texts.nothing : texts.loading,
 					}}
 				/>
 			) : null}
-		</>
+		</InLang>
 	);
 }

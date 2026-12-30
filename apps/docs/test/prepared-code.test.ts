@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { COMPOSITION_FILES, COMPOSITIONS } from "../src/features/visual/compositions";
 import { compositionCode } from "../src/lib/composition-code";
+import { playground as texts } from "../src/lib/i18n/es/playground";
 import { codeOf, initialState, type Tweak, withTweaks } from "../src/lib/playground";
 import { playgroundOf, STARTS } from "../src/lib/playground-of";
 import { propsOf } from "../src/lib/props";
@@ -24,7 +25,9 @@ const examples = readdirSync(cards).flatMap((file) => {
 	);
 	const interactive = !!card.interactive;
 	const pg = playgroundOf(card.name, rows, { interactive, dark: false, types: constantTypes(rows) });
-	return pg ? [withTweaks(pg, rows, modules[`../src/features/playground/${card.name}.tsx`]?.tweaks)] : [];
+	return pg
+		? [withTweaks(pg, rows, texts, modules[`../src/features/playground/${card.name}.tsx`]?.tweaks)]
+		: [];
 });
 
 describe("the prepared code of the examples", () => {

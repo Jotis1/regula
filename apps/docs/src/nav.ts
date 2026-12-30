@@ -1,6 +1,6 @@
 // Navigation of the site, from the catalog (src/lib/catalog.ts): the pages that are not of a component, which the
 // search and the tests use too, and the complete side navigation of DocNav.dc.html, with the components by groups. The
-// texts are in Spanish; the URLs, in English.
+// names here are the Spanish ones; `named` puts those of another language.
 import type { HeaderNavItem, IconProp } from "@jotis-me/react";
 import { BookOpen01, Cube01, Flag01, Image01 } from "@untitledui/icons";
 import {
@@ -13,6 +13,8 @@ import {
 	sectionOf,
 	slugOf,
 } from "./lib/catalog";
+import { type NavHref, type NavTexts, nav as TEXTS } from "./lib/i18n/es/nav";
+import { hrefIn, type Lang } from "./lib/i18n/index";
 
 export interface NavItem {
 	label: string;
@@ -53,43 +55,55 @@ const components: NavGroup[] = COMPONENT_GROUPS.map((g) => ({
 /** The recipes, one for each type of page, in the order they are read. */
 export const recipes: NavGroup = {
 	id: "recetas",
-	label: "Recetas",
+	label: TEXTS.recipes,
 	items: [
 		{
-			label: "Portada de un producto",
+			label: TEXTS.pages["/recipes/product-home/"],
 			href: "/recipes/product-home/",
 			keywords: "landing inicio app servicio",
 		},
 		{
-			label: "Portada de un negocio local",
+			label: TEXTS.pages["/recipes/local-business/"],
 			href: "/recipes/local-business/",
 			keywords: "restaurante peluqueria taller tienda",
 		},
 		{
-			label: "Carta o catálogo",
+			label: TEXTS.pages["/recipes/catalogue/"],
 			href: "/recipes/catalogue/",
 			keywords: "menu platos productos lista",
 		},
-		{ label: "Precios", href: "/recipes/pricing/", keywords: "planes tarifas suscripcion" },
-		{ label: "Panel", href: "/recipes/dashboard/", keywords: "dashboard metricas resumen" },
 		{
-			label: "Lista de gestión",
+			label: TEXTS.pages["/recipes/pricing/"],
+			href: "/recipes/pricing/",
+			keywords: "planes tarifas suscripcion",
+		},
+		{
+			label: TEXTS.pages["/recipes/dashboard/"],
+			href: "/recipes/dashboard/",
+			keywords: "dashboard metricas resumen",
+		},
+		{
+			label: TEXTS.pages["/recipes/management-list/"],
 			href: "/recipes/management-list/",
 			keywords: "tabla crud filtros paginar ordenar",
 		},
 		{
-			label: "Formulario",
+			label: TEXTS.pages["/recipes/form/"],
 			href: "/recipes/form/",
 			keywords: "cambios sin guardar editar crear errores validar",
 		},
-		{ label: "Tablero", href: "/recipes/board/", keywords: "kanban columnas arrastrar tarjetas" },
 		{
-			label: "Calendario",
+			label: TEXTS.pages["/recipes/board/"],
+			href: "/recipes/board/",
+			keywords: "kanban columnas arrastrar tarjetas",
+		},
+		{
+			label: TEXTS.pages["/recipes/calendar/"],
 			href: "/recipes/calendar/",
 			keywords: "agenda eventos citas crear evento detalle dia",
 		},
 		{
-			label: "Panel del directo",
+			label: TEXTS.pages["/recipes/live-panel/"],
 			href: "/recipes/live-panel/",
 			keywords: "obs overlay streaming chat moderar",
 		},
@@ -101,26 +115,26 @@ const countOf = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.leng
 export const docNav: NavSection[] = [
 	{
 		id: "start",
-		title: "Empezar",
+		title: TEXTS.sections.start,
 		items: [
-			{ label: "Qué es Regula", href: "/" },
+			{ label: TEXTS.pages["/"], href: "/" },
 			{
-				label: "Instalación",
+				label: TEXTS.pages["/start/install/"],
 				href: "/start/install/",
 				keywords: "tailwind next astro",
 			},
 			{
-				label: "Tipografía y textos largos",
+				label: TEXTS.pages["/start/typography/"],
 				href: "/start/typography/",
 				keywords: "prose markdown mdx blog letra fuente escala",
 			},
 			{
-				label: "Servidor MCP",
+				label: TEXTS.pages["/start/mcp/"],
 				href: "/start/mcp/",
 				keywords: "mcp agente ia claude servidor",
 			},
 			{
-				label: "Historial de cambios",
+				label: TEXTS.pages["/changelog/"],
 				href: "/changelog/",
 				keywords: "changelog versiones novedades",
 			},
@@ -129,32 +143,38 @@ export const docNav: NavSection[] = [
 	},
 	{
 		id: "icons",
-		title: "Iconos",
+		title: TEXTS.sections.icons,
 		items: [
-			{ label: "Galería de iconos", href: "/icons/" },
-			{ label: "Logos de terceros", href: "/icons/logos/" },
-			{ label: "Banderas", href: "/icons/flags/", keywords: "paises countries" },
+			{ label: TEXTS.pages["/icons/"], href: "/icons/" },
+			{ label: TEXTS.pages["/icons/logos/"], href: "/icons/logos/" },
+			{ label: TEXTS.pages["/icons/flags/"], href: "/icons/flags/", keywords: "paises countries" },
 			{
-				label: "Métodos de pago",
+				label: TEXTS.pages["/icons/payments/"],
 				href: "/icons/payments/",
 				keywords: "pagos tarjetas visa mastercard",
 			},
 			{
-				label: "Iconos de archivo",
+				label: TEXTS.pages["/icons/files/"],
 				href: "/icons/files/",
 				keywords: "carpetas pdf extensiones",
 			},
-			{ label: "Cursores", href: "/icons/cursors/", keywords: "puntero mouse" },
+			{ label: TEXTS.pages["/icons/cursors/"], href: "/icons/cursors/", keywords: "puntero mouse" },
 		],
 		groups: [],
 	},
-	{ id: "components", title: "Componentes", items: [], groups: components, count: countOf(components) },
+	{
+		id: "components",
+		title: TEXTS.sections.components,
+		items: [],
+		groups: components,
+		count: countOf(components),
+	},
 	{
 		id: "standards",
-		title: "Normas",
+		title: TEXTS.sections.standards,
 		items: [
 			{
-				label: "Todas las normas",
+				label: TEXTS.pages["/standards/"],
 				href: "/standards/",
 				keywords: "reglas desarrollo diseño fundamentos convenciones",
 			},
@@ -172,37 +192,47 @@ export const nav = docNav
 	.filter((s) => s.items.length > 0)
 	.map((s) => ({ title: s.title, items: [...s.items, ...s.groups.flatMap((g) => g.items)] }));
 
+/** An entry with its name in another language. The components are named the same in every one. */
+export const named = <T extends { href: string; label: string }>(item: T, texts: NavTexts): T => ({
+	...item,
+	label: texts.pages[item.href as NavHref] ?? item.label,
+});
+
 /** The block of the navigation that contains the path; what belongs to none (home page, 404) counts as Empezar. */
 export const navSectionOf = (pathname: string): SectionId => sectionOf(pathname) ?? "start";
 
 export const byId = (id: SectionId) => docNav.find((s) => s.id === id) as NavSection;
-const ALL_COMPONENTS: NavItem = { label: "Todos los componentes", href: "/components/" };
+const ALL_COMPONENTS: NavItem = { label: TEXTS.pages["/components/"], href: "/components/" };
 /** The current page for the navigation: every version of the changelog is the changelog. */
 export const pageOf = (current: string) => (current.startsWith("/changelog/") ? "/changelog/" : current);
 export const pagesOf = (section: NavSection): NavItem[] =>
 	section.id === "components" ? [ALL_COMPONENTS, ...section.items] : section.items;
 
+/** The name of a group of the navigation: one of components, or the recipes. */
+export const groupLabel = (group: NavGroup, texts: NavTexts): string =>
+	group.id === recipes.id ? texts.recipes : texts.groups[group.id as keyof NavTexts["groups"]].label;
+
 /**
  * The menu of the header on a narrow screen: the four sections in the order of the header, each with what its side
  * navigation has. Only the sections have an icon.
  */
-export function menuItems(current: string): HeaderNavItem[] {
+export function menuItems(current: string, lang: Lang = "es", texts: NavTexts = TEXTS): HeaderNavItem[] {
 	const here = navSectionOf(current);
 	const leaf = (item: NavItem): HeaderNavItem => ({
-		label: item.label,
-		href: item.href,
+		label: named(item, texts).label,
+		href: hrefIn(lang, item.href),
 		current: item.href === pageOf(current),
 	});
 	return SECTIONS.map((s) => {
 		const section = byId(s.id);
 		return {
-			label: section.title,
+			label: texts.sections[s.id],
 			icon: SECTION_ICONS[s.id],
 			current: section.id === here,
 			children: [
 				...pagesOf(section).map(leaf),
 				...section.groups.map((group) => ({
-					label: group.label,
+					label: groupLabel(group, texts),
 					badge: String(group.items.length),
 					children: group.items.map(leaf),
 				})),

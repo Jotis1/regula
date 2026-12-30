@@ -9,7 +9,9 @@
 import { ExampleCard, type IconComponent } from "@jotis-me/react";
 import { CheckCircle, Stars02, XClose } from "@untitledui/icons";
 import type { CardSection, Usage } from "../lib/card";
-import { inline } from "../lib/inline";
+import { langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
+import { inline as html } from "../lib/inline";
 import SectionTitle from "./SectionTitle.astro";
 import { Specimens } from "./Specimens";
 
@@ -21,6 +23,9 @@ interface Props {
 	part: "uso" | "detalles";
 }
 const { name, usage, part } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = textsOf(lang).component;
+const inline = (text: string) => html(text, lang);
 const { sections } = usage.card;
 const find = (id: CardSection["id"]) => sections.find((s) => s.id === id);
 const cards = [
@@ -31,7 +36,7 @@ const cards = [
 const paired = (["uso", "evita"] as const)
 	.map((id) => ({
 		id,
-		title: id === "uso" ? "Cuándo usarlo" : "Evita",
+		title: id === "uso" ? t.sections.usage : t.sections.avoid,
 		pairs: usage.pairs[id],
 		rest: find(id)?.paragraphs ?? [],
 	}))
@@ -51,7 +56,7 @@ const box = "rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] md:
 				{s.pairs.map((pair) => (
 					<div class="not-prose grid grid-cols-1 gap-4 md:grid-cols-2" data-example-pair>
 						{(["do", "dont"] as const).map((verdict) => (
-							<ExampleCard verdict={verdict} caption={pair[verdict].caption}>
+							<ExampleCard verdict={verdict} labels={t.verdict} caption={pair[verdict].caption}>
 								{/* The caption with its markup (`código`): the slot wins over the prop, which only satisfies the type */}
 								<span slot="caption" set:html={inline(pair[verdict].caption)} />
 								<Specimens name={name} side={pair[verdict]} />
@@ -72,13 +77,13 @@ const box = "rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] md:
 {
 	part === "uso" && !usage.paired && cards.length > 0 && (
 		<section aria-labelledby="uso" class="flex flex-col gap-5">
-			<SectionTitle id="uso" title="Cuándo usarlo" />
+			<SectionTitle id="uso" title={t.sections.usage} />
 			<div class:list={["not-prose grid grid-cols-1 gap-3 md:gap-4", cards.length > 1 && "md:grid-cols-2"]}>
 				{cards.map(({ section, icon: Icon, color }) => (
 					<div class={`flex flex-col gap-3 ${box}`} data-card-section={section.id}>
 						<h3 class="flex items-center gap-2 text-sm font-semibold text-primary">
 							<Icon size={20} className={color} />
-							{section.title}
+							{t.card[section.id as "uso" | "evita"]}
 						</h3>
 						{section.paragraphs.map((p) => (
 							<p class="text-sm text-secondary" set:html={inline(p.raw)} />
@@ -92,7 +97,7 @@ const box = "rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] md:
 {
 	part === "detalles" && (details || accessibility || extends_) && (
 		<section aria-labelledby="detalles" class="flex flex-col gap-5">
-			<SectionTitle id="detalles" title="Detalles y accesibilidad" />
+			<SectionTitle id="detalles" title={t.sections.details} />
 			{details && (
 				<dl class="not-prose flex flex-col" data-card-section="detalles">
 					{details.paragraphs.map((p) => (
@@ -105,7 +110,7 @@ const box = "rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] md:
 			)}
 			{accessibility && (
 				<div class={`not-prose flex flex-col gap-3 ${box}`} data-card-section="accesibilidad">
-					<h3 class="text-sm font-semibold text-primary">{accessibility.title}</h3>
+					<h3 class="text-sm font-semibold text-primary">{t.card.accesibilidad}</h3>
 					{accessibility.paragraphs.map((p) => (
 						<p class="text-sm text-secondary" set:html={inline(p.raw)} />
 					))}
@@ -118,7 +123,7 @@ const box = "rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] md:
 				>
 					<h3 class="flex items-center gap-2 text-sm font-semibold text-primary">
 						<Stars02 size={20} className="text-fg-brand-primary" />
-						{extends_.title}
+						{t.card.amplia}
 					</h3>
 					{extends_.paragraphs.map((p) => (
 						<p class="text-sm text-secondary" set:html={inline(p.raw)} />

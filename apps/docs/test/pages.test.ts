@@ -83,7 +83,7 @@ describe("páginas construidas", () => {
 		const read = (file: string) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8");
 		const block = /redirects: \{([^}]*)\}/.exec(read("../astro.config.mjs"))?.[1] ?? "";
 		const declared = [...block.matchAll(/"([^"]+)": "([^"]+)"/g)].map(([, from, to]) =>
-			[from, to].map((p) => `${p?.replace("[slug]", ":slug")}/`),
+			[from, to].map((p) => `${p}/`),
 		);
 		const { redirects: inVercel } = JSON.parse(read("../vercel.json")) as {
 			redirects: { source: string; destination: string }[];

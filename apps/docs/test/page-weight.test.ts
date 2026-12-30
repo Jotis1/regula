@@ -112,6 +112,9 @@ describe("page-weight", () => {
 		// `*` is one segment: it does not match the index or deeper routes
 		expect(limitOf(budget, "/components/")).toBe(10 * 1024);
 		expect(limitOf(budget, "/components/button/full/")).toBe(10 * 1024);
+		// The English page, the same as the Spanish one
+		expect(limitOf(budget, "/en/")).toBe(30 * 1024);
+		expect(limitOf(budget, "/en/components/button/")).toBe(50 * 1024);
 	});
 
 	it("check:weight falla con la página, su peso y su límite cuando una se pasa de JS", () => {

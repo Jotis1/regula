@@ -4,6 +4,7 @@
 // state.
 
 import { catalogComponents, slugOf } from "./catalog";
+import { hrefIn, type Lang } from "./i18n";
 import { inline } from "./inline";
 
 export type ChangeKind = "major" | "minor" | "patch";
@@ -146,11 +147,14 @@ export const npmUrl = (pkg: string, version: string): string =>
 
 const COMPONENTS = new Set(catalogComponents());
 
-/** The text of an entry as HTML, with each component of the catalogue linked to its page (`Select`, `Select type="tags"`). */
-export const changeHtml = (text: string): string =>
-	inline(text).replace(/<code [^>]*>([A-Z]\w*)(?: [^<]*)?<\/code>/g, (code, name: string) =>
+/**
+ * The text of an entry as HTML, with each component of the catalogue linked to its page (`Select`, `Select type="tags"`)
+ * and its links in the language of the page.
+ */
+export const changeHtml = (text: string, lang: Lang = "es"): string =>
+	inline(text, lang).replace(/<code [^>]*>([A-Z]\w*)(?: [^<]*)?<\/code>/g, (code, name: string) =>
 		COMPONENTS.has(name)
-			? `<a href="/components/${slugOf(name)}/" class="rounded-sm underline decoration-fg-quaternary underline-offset-4 outline-none hover:decoration-fg-brand-primary focus-visible:shadow-focus-ring">${code}</a>`
+			? `<a href="${hrefIn(lang, `/components/${slugOf(name)}/`)}" class="rounded-sm underline decoration-fg-quaternary underline-offset-4 outline-none hover:decoration-fg-brand-primary focus-visible:shadow-focus-ring">${code}</a>`
 			: code,
 	);
 

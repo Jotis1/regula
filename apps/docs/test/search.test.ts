@@ -49,7 +49,7 @@ describe("búsqueda de la web", () => {
 
 	it('"modal": el componente Modal primero, luego coincidencias en la descripción y los tokens', () => {
 		const groups = searchGroups(entries, "modal");
-		expect(groups.map((g) => g.label)).toEqual(["Componentes", "Tokens"]);
+		expect(groups.map((g) => g.group)).toEqual(["components", "tokens"]);
 		expect(groups[0]?.entries.map((e) => e.label)).toEqual(["Modal", "Slideout"]);
 	});
 
@@ -111,7 +111,7 @@ describe("búsqueda de la web", () => {
 			},
 		];
 		const groups = searchGroups(entries, "modal", text);
-		expect(groups.at(-1)?.label).toBe("En el texto");
+		expect(groups.at(-1)?.group).toBe("text");
 		expect(groups.at(-1)?.entries.map((e) => e.href)).toEqual(["/standards/content/"]);
 	});
 
@@ -127,7 +127,6 @@ describe("búsqueda de la web", () => {
 		];
 		for (const q of ["NAM-001", "dominio inverso"]) {
 			const groups = searchGroups([...entries, ...standards], q);
-			expect(groups.find((g) => g.group === "standards")?.label, q).toBe("Normas");
 			expect(groups.find((g) => g.group === "standards")?.entries[0]?.href, q).toBe(
 				"/standards/naming/#nam-001",
 			);

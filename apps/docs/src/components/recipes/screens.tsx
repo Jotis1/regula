@@ -26,6 +26,14 @@ import {
 import { Droplets01, Key01, MarkerPin01, Phone, Plus, Shield01, Sun } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { HARBOUR } from "../../features/playground/lib/landscapes";
+import type { Lang } from "../../lib/i18n";
+import type { RecipesTexts } from "../../lib/i18n/es/recipes";
+import { textsOf } from "../../lib/i18n/texts";
+
+// shortcut: only the prices are in English, the sample of the first PR; the rest come with the examples (task 3.1)
+interface ScreenProps {
+	lang: Lang;
+}
 
 const Title = ({ children }: { children: ReactNode }) => (
 	<p className="font-display text-xl font-semibold text-primary">{children}</p>
@@ -141,45 +149,43 @@ const Catalogue = () => (
 	</div>
 );
 
-const Pricing = () => (
-	<div className="flex flex-col items-center gap-8 p-5 @2xl:p-10">
-		<ButtonGroup
-			aria-label="Periodo"
-			defaultValue="month"
-			items={[
-				{ value: "month", label: "Al mes" },
-				{ value: "year", label: "Al año, dos meses gratis" },
-			]}
-		/>
-		<div className="grid w-full max-w-190 gap-6 @2xl:grid-cols-2">
-			<PricingCard
-				name="Mesa libre"
-				icon={Sun}
-				price="90 €"
-				period="al mes"
-				description="Si vienes algunos días y te da igual dónde sentarte."
-				features={["De lunes a viernes, de 8 a 20 h", "Dos horas de sala al mes"]}
-				actions={<Button hierarchy="secondary">Elegir mesa libre</Button>}
-			/>
-			<PricingCard
-				name="Mesa fija"
-				icon={Key01}
-				price="180 €"
-				period="al mes"
-				description="Si vienes a diario y quieres dejar tus cosas de un día para otro."
-				features={[
-					"A cualquier hora, también en festivo",
-					"Diez horas de sala al mes",
-					"Taquilla y buzón",
+const Pricing = ({ lang }: ScreenProps) => {
+	const t = textsOf(lang).recipes.pricing;
+	const { flexible, fixed } = t.plans;
+	return (
+		<div className="flex flex-col items-center gap-8 p-5 @2xl:p-10">
+			<ButtonGroup
+				aria-label={t.period}
+				defaultValue="month"
+				items={[
+					{ value: "month", label: t.monthly },
+					{ value: "year", label: t.yearly },
 				]}
-				actions={<Button>Elegir mesa fija</Button>}
 			/>
+			<div className="grid w-full max-w-190 gap-6 @2xl:grid-cols-2">
+				<PricingCard
+					name={flexible.name}
+					icon={Sun}
+					price={flexible.price}
+					period={t.perMonth}
+					description={flexible.description}
+					features={flexible.features}
+					actions={<Button hierarchy="secondary">{flexible.choose}</Button>}
+				/>
+				<PricingCard
+					name={fixed.name}
+					icon={Key01}
+					price={fixed.price}
+					period={t.perMonth}
+					description={fixed.description}
+					features={fixed.features}
+					actions={<Button>{fixed.choose}</Button>}
+				/>
+			</div>
+			<p className="text-center text-sm text-tertiary">{t.note}</p>
 		</div>
-		<p className="text-center text-sm text-tertiary">
-			IVA incluido. Se cancela cuando quieras y pagas solo hasta fin de mes.
-		</p>
-	</div>
-);
+	);
+};
 
 const BUDGETS = [
 	["Ocio", "184 de 200 €", 92],
@@ -461,31 +467,16 @@ const LivePanel = () => (
 	</div>
 );
 
-/** By the slug of its recipe. `label` is what a screen reader hears instead of the drawing. */
-export const SCREENS: Record<string, { label: string; Screen: () => ReactNode }> = {
-	"product-home": {
-		label: "Portada de una app para regar plantas: dice cuáles tocan hoy y las enseña",
-		Screen: ProductHome,
-	},
-	"local-business": {
-		label: "Web de un restaurante: una foto del puerto y, al lado, si está abierto, dónde está y reservar",
-		Screen: LocalBusiness,
-	},
-	catalogue: { label: "Carta de una panadería: cada pan con su precio a la derecha", Screen: Catalogue },
-	pricing: { label: "Precios de un espacio de trabajo: dos planes, de 90 y 180 € al mes", Screen: Pricing },
-	dashboard: {
-		label: "Panel de gastos: lo que queda este mes, un aviso y los presupuestos",
-		Screen: Dashboard,
-	},
-	"management-list": {
-		label: "Pedidos de un taller de cerámica, en una tabla con buscador y filtros",
-		Screen: ManagementList,
-	},
-	form: { label: "Formulario de una cita en el veterinario, con un error junto a la hora", Screen: Form },
-	board: { label: "Tablero de un taller de bicis, con tres columnas de reparaciones", Screen: Board },
-	calendar: { label: "Mes de una profesora de música, con sus clases y hoy marcado", Screen: Calendar },
-	"live-panel": {
-		label: "Panel de quien dibuja en directo: su estado, el chat y lo último que ha pasado",
-		Screen: LivePanel,
-	},
+/** By the slug of its recipe. */
+export const SCREENS: Record<keyof RecipesTexts["labels"], (props: ScreenProps) => ReactNode> = {
+	"product-home": ProductHome,
+	"local-business": LocalBusiness,
+	catalogue: Catalogue,
+	pricing: Pricing,
+	dashboard: Dashboard,
+	"management-list": ManagementList,
+	form: Form,
+	board: Board,
+	calendar: Calendar,
+	"live-panel": LivePanel,
 };

@@ -17,7 +17,7 @@ const PIECES: { file: string; uses: string }[] = [
 	{ file: "components/SiteHeaderMobile.tsx", uses: "HeaderNav" },
 	{ file: "components/ThemeMenu.tsx", uses: "Dropdown" },
 	{ file: "features/search/SiteSearch.tsx", uses: "CommandMenu" },
-	{ file: "pages/index.astro", uses: "LinkCard" },
+	{ file: "pages/[...lang]/index.astro", uses: "LinkCard" },
 ];
 
 /**
@@ -40,7 +40,7 @@ const HAND_MADE: Record<string, { tag: string; why: string }[]> = {
 		{ tag: "button", why: "disparador de la búsqueda con aspecto de campo (NOTAS 3.4)" },
 	],
 	// Since `redesign-docs-site-v2` the search of the home page is a read-only `Input` and the map, `LinkCard`
-	"pages/index.astro": [],
+	"pages/[...lang]/index.astro": [],
 };
 
 /**
@@ -88,9 +88,9 @@ describe("estructura de la web con componentes del paquete", () => {
 		const map = src("components/mdx.ts");
 		expect(map).toMatch(/pre: MdxPre/);
 		expect(map).toMatch(/table: MdxTable/);
-		expect(src("pages/standards/[area].astro")).toContain("components={MDX}");
-		for (const file of files.filter((f) => /^pages\/.*\.mdx?$/.test(f)))
-			expect(src(file), file).toContain("export const components = MDX;");
+		expect(src("pages/[...lang]/standards/[area].astro")).toContain("components={mdxIn(lang)}");
+		for (const file of ["start", "recipes"])
+			expect(src(`pages/[...lang]/${file}/[slug].astro`)).toContain("components={mdxIn(lang)}");
 	});
 
 	it("la navegación lateral es SidebarNav con submenús nativos, sin isla", () => {

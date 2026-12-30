@@ -1,0 +1,74 @@
+---
+title: Lista de gestión
+description: "Una tabla de cosas propias en la que se busca, se filtra, se edita y se borra: gastos, clientes o pedidos."
+---
+
+Una receta es un punto de partida, no una norma. Lo que sí se cumple son las [normas de composición](/standards/composition/).
+
+## A qué viene quien entra
+
+A encontrar una cosa concreta y cambiarla, o a hacer lo mismo con varias a la vez.
+
+## Qué se ve primero
+
+La lista. El título, el buscador y los filtros caben encima sin empujarla fuera de la pantalla. En el ejemplo, el estado de cada pedido lleva color y lo demás no: es lo que se busca al repasar la lista.
+
+## Elegir y filtrar
+
+Al elegir varias filas, sus acciones salen encima de la tabla, con cuántas hay elegidas. Al cambiar de página o de filtro, lo elegido se vacía ([`CPS-013`](/standards/composition/#cps-013)).
+
+Para filtrar, pasa un `FilterMenu` en `extra` de `FilterBar`: se abre junto a su botón y la lista sigue a la vista. Para filtrar por fechas, añade ahí un `DatePicker` con `range`.
+
+## Ordenar y paginar
+
+[`Table`](/components/table/) ordena las filas que recibe, y con páginas solo recibe las de una. Guarda el orden, ordena todas y corta después:
+
+```tsx
+const [sort, setSort] = useState<TableSort>({ key: "date", direction: "descending" });
+
+const sorted = expenses
+	.filter(matches)
+	.toSorted((a, b) => compare(a, b, sort.key) * (sort.direction === "ascending" ? 1 : -1));
+const rows = sorted.slice((page - 1) * SIZE, page * SIZE);
+
+<Table columns={columns} rows={rows} sort={sort} onSortChange={setSort} />
+```
+
+`compare` es tuya: compara dos filas por esa columna, con números como números y textos con `localeCompare`. Al buscar, filtrar u ordenar, vuelve a la primera página.
+
+## En el móvil
+
+Quédate con lo que hace falta para reconocer la fila y con lo que más importa de ella. Lo demás baja bajo la primera columna o se esconde:
+
+```tsx
+const columns = [
+	{ key: "concept", label: "Concepto", primary: true, wrap: true },
+	{ key: "category", label: "Categoría", narrow: "hide" },
+	{ key: "date", label: "Fecha", narrow: "below" },
+	{ key: "amount", label: "Importe", align: "right" },
+	{ key: "actions", label: "Acciones", type: "action-icons", align: "right" },
+];
+```
+
+## Borrar
+
+Cuándo se deshace y cuándo se pregunta lo dice [`CPS-015`](/standards/composition/#cps-015), y a dónde va el foco, [`ACC-002`](/standards/accessibility/#acc-002). Con Regula:
+
+- **«Deshacer»** va en un aviso, que se va a los 10 segundos. Si se va a echar en falta más tarde, no basta: pregunta antes.
+- **La pregunta** es un [`Modal`](/components/modal/).
+
+## Qué suele sobrar
+
+- Una columna por cada dato que se guarda.
+- Una tarjeta con cifras encima de la lista que nadie ha pedido.
+- Los filtros abiertos cuando casi siempre se busca por el nombre.
+
+## Piensa también en
+
+- **Cuando no hay nada todavía.** Di qué va aquí y pon el botón de añadir.
+- **Cuando el filtro no encuentra nada.** Es otro mensaje, con un botón para quitar los filtros.
+- **Cuando falla al guardar o al borrar.** La fila vuelve a su sitio y se dice qué ha pasado.
+
+## Con qué se hace
+
+[`FilterBar`](/components/filter-bar/) encima de [`Table`](/components/table/) y [`Pagination`](/components/pagination/) debajo. [`FilterMenu`](/components/filter-menu/) para filtrar, [`Modal`](/components/modal/) para añadir y editar, [`ToastProvider`](/components/toast-provider/) para los avisos, [`Skeleton`](/components/skeleton/) mientras carga y [`EmptyState`](/components/empty-state/) cuando no hay nada.

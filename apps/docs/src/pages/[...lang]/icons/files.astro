@@ -1,0 +1,31 @@
+---
+// Gallery of file icons of `@untitledui/file-icons`. The island (`AssetGallery`) receives the types and the URLs of the
+// SVGs that the endpoint `/icons/svg/` writes: they load as lazy images, not as code of the island.
+import { AssetGallery } from "../../../components/AssetGallery";
+import IconsHeader from "../../../components/IconsHeader.astro";
+import Base from "../../../layouts/Base.astro";
+import { encodeUrls } from "../../../lib/gallery";
+import { galleryEntries, galleryUrls } from "../../../lib/gallery-entries";
+import { fill, inEveryLang, langOf } from "../../../lib/i18n";
+import { textsOf } from "../../../lib/i18n/texts";
+
+export const getStaticPaths = () => inEveryLang();
+
+const lang = langOf(Astro.url.pathname);
+const { sets, panel, galleries } = textsOf(lang).icons;
+const urls = galleryUrls("files");
+const total = galleryEntries("files").length;
+---
+
+<Base title={sets.files.title} description={fill(sets.files.description, { n: total })}>
+	<div class="flex flex-col gap-10">
+		<IconsHeader set="files" />
+		<AssetGallery
+			client:load
+			kind="files"
+			urls={encodeUrls(urls)}
+			texts={{ ...panel, ...galleries.files }}
+			lang={lang}
+		/>
+	</div>
+</Base>

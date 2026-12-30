@@ -12,6 +12,7 @@
 		"build": "astro build && bun run scripts/search-index.ts",
 		"preview": "astro preview --host 127.0.0.1",
 		"typecheck": "astro check",
+		"translated": "bun run scripts/translated.ts",
 		"test:e2e": "playwright test",
 		"test": "vitest run",
 		"test:lighthouse": "lhci autorun",

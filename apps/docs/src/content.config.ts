@@ -1,6 +1,7 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 import { area } from "./lib/standards";
+import { areaTexts } from "./lib/standards-en";
 
 // One page per component: the body is its card of the guide; the examples are the ones of the visual parity and the
 // code snippets come from src/lib/snippets.ts.
@@ -32,4 +33,36 @@ const standardsReference = defineCollection({
 	schema: z.object({}),
 });
 
-export const collections = { components, standards, standardsReference };
+// The same content in English (`src/content/en/`), with the same file names. What is not a text (the name of a component,
+// the level of a rule) is only in the Spanish file.
+const componentsEn = defineCollection({
+	loader: glob({ pattern: "*.md", base: "./src/content/en/components" }),
+	schema: z.strictObject({
+		description: z.string(),
+		astroNote: z.string().optional(),
+		/** The sentences of the card that are the caption of an example, by the Spanish one. */
+		captions: z.record(z.string(), z.string()).optional(),
+	}),
+});
+const standardsEn = defineCollection({
+	loader: glob({ pattern: "*.yaml", base: "./src/content/en/standards" }),
+	schema: areaTexts,
+});
+
+// The guides of `/start/` and the recipes of `/recipes/`, one MDX file per page
+const prose = (folder: string) =>
+	defineCollection({
+		loader: glob({ pattern: "*.mdx", base: `./src/content/${folder}` }),
+		schema: z.object({ title: z.string(), description: z.string() }),
+	});
+
+export const collections = {
+	components,
+	standards,
+	standardsReference,
+	start: prose("start"),
+	recipes: prose("recipes"),
+	componentsEn,
+	standardsEn,
+	recipesEn: prose("en/recipes"),
+};

@@ -37,6 +37,8 @@ import {
 	useState,
 	useSyncExternalStore,
 } from "react";
+import { fill, type Lang } from "../lib/i18n";
+import type { PlaygroundTexts } from "../lib/i18n/es/playground";
 import {
 	type Control,
 	childrenOf,
@@ -53,13 +55,11 @@ import { resolveIcons } from "../lib/playground-icons";
 import {
 	changedProps,
 	changeLabel,
-	changesText,
+	countText,
 	filterGroups,
-	groupChangesText,
 	groupsOf,
 	highlightOf,
 	MANY_CONTROLS,
-	propsText,
 	reasonText,
 	resetProp,
 	shortcutHolds,
@@ -67,6 +67,7 @@ import {
 } from "../lib/playground-inspector";
 import type { PropRow } from "../lib/props";
 import { IconPicker } from "./IconPicker";
+import { InLang } from "./InLang";
 import { useExpanded } from "./use-expanded";
 import { type View, WideStage } from "./WideStage";
 
@@ -107,24 +108,28 @@ const useDefaultView = (): View =>
 		() => "desktop",
 	);
 
-/** Removes an optional icon or content from the example. */
-const NONE = { value: "", label: "Ninguno" };
-/** Leaves out a choice that the component does not need. */
-const UNSET = { value: "", label: "Sin valor" };
+interface PlaygroundProps {
+	playground: Data;
+	rows: PropRow[];
+	texts: PlaygroundTexts;
+	lang: Lang;
+}
 
-export function Playground({ playground, rows }: { playground: Data; rows: PropRow[] }) {
+export function Playground(props: PlaygroundProps) {
 	return (
 		<Suspense
 			fallback={
 				// While the component downloads (design D8): the canvas, with its notice
 				<div className={FRAME}>
 					<TransparencyGrid className="flex min-h-44 items-center justify-center p-5 lg:min-h-84">
-						<Spinner size="sm" label="Montando el ejemplo" />
+						<Spinner size="sm" label={props.texts.loading} />
 					</TransparencyGrid>
 				</div>
 			}
 		>
-			<Loaded playground={playground} rows={rows} />
+			<InLang lang={props.lang}>
+				<Loaded {...props} />
+			</InLang>
 		</Suspense>
 	);
 }
@@ -132,9 +137,9 @@ export function Playground({ playground, rows }: { playground: Data; rows: PropR
 /** The name of the prop, in the code font, as the label of its control. */
 const propName = (prop: string) => <span className="font-mono text-sm text-primary">{prop}</span>;
 
-function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] }) {
+function Loaded({ playground: data, rows, texts: t, lang }: PlaygroundProps) {
 	const { Component, tweaks } = use(load(data.name));
-	const playground = withTweaks(data, rows, tweaks);
+	const playground = withTweaks(data, rows, t, tweaks);
 	const [state, setState] = useState(() => initialState(playground));
 	const [shortcut, setShortcut] = useState<string>();
 	const [query, setQuery] = useState("");
@@ -173,7 +178,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 	);
 	const mountKey = JSON.stringify(loose.map((p) => [p, state[p]]));
 
-	const groups = groupsOf(playground);
+	const groups = groupsOf(playground, t);
 	const filterable = playground.controls.length > MANY_CONTROLS;
 	const filtering = filterable && query.trim() !== "";
 	const visible = filtering ? filterGroups(groups, query) : groups;
@@ -222,15 +227,15 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 		isChanged.has(prop) ? (
 			<>
 				<Badge color="brand" size="sm" dot>
-					Cambiado
+					{t.changed}
 				</Badge>
 				<Button
 					hierarchy="link-gray"
 					size="xs"
-					aria-label={`Restablecer ${prop}`}
+					aria-label={fill(t.resetProp, { prop })}
 					onClick={() => reset(prop, "control")}
 				>
-					Restablecer
+					{t.reset}
 				</Button>
 			</>
 		) : undefined;
@@ -238,7 +243,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 	const control = (c: Control) => {
 		const disabled = c.prop in off;
 		// The reason goes in the `hint` of the field, which links it with `aria-describedby`
-		const hint = disabled ? reasonText(off[c.prop] as string) : undefined;
+		const hint = disabled ? reasonText(off[c.prop] as string, t) : undefined;
 		const shared = { label: propName(c.prop), labelAside: aside(c.prop), disabled, hint };
 		return (
 			<div key={c.prop} data-pg-control={c.kind} data-prop={c.prop}>
@@ -250,7 +255,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						size="sm"
 						value={String(state[c.prop] ?? "")}
 						onChange={(v) => set(c.prop)(v === "" ? undefined : v)}
-						options={[...(c.optional ? [UNSET] : []), ...c.values]}
+						options={[...(c.optional ? [{ value: "", label: t.unset }] : []), ...c.values]}
 					/>
 				) : c.kind === "number" ? (
 					<NumberInput
@@ -268,7 +273,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						size="sm"
 						value={typeof state[c.prop] === "string" ? (state[c.prop] as string) : ""}
 						onChange={(e) => set(c.prop)(e.target.value === "" ? undefined : e.target.value)}
-						placeholder="Sin texto"
+						placeholder={t.noText}
 						autoComplete="off"
 						spellCheck={false}
 					/>
@@ -278,6 +283,8 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						value={typeof state[c.prop] === "string" ? (state[c.prop] as string) : undefined}
 						required={c.required}
 						onChange={set(c.prop)}
+						texts={t}
+						lang={lang}
 					/>
 				) : (
 					<Select
@@ -286,7 +293,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						value={String(state[c.prop] ?? "")}
 						onChange={(v) => set(c.prop)(v === "" ? undefined : v)}
 						options={[
-							...(c.required ? [] : [NONE]),
+							...(c.required ? [] : [{ value: "", label: t.none }]),
 							...c.options.map((o) => ({ value: o.label, label: o.label })),
 						]}
 					/>
@@ -329,7 +336,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						iconLeading={panel ? EyeOff : Eye}
 						onClick={() => setPanel(!panel)}
 					>
-						{panel ? "Ocultar controles" : "Mostrar controles"}
+						{panel ? t.hideControls : t.showControls}
 					</Button>
 				</span>
 			)}
@@ -341,7 +348,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 				iconLeading={expanded ? Minimize01 : Maximize01}
 				onClick={() => setExpanded(!expanded)}
 			>
-				{expanded ? "Reducir" : "Ampliar"}
+				{expanded ? t.reduce : t.expand}
 			</Button>
 		</>
 	);
@@ -358,7 +365,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 			: "items-center-safe p-5 lg:p-12",
 	].join(" ");
 	// The canvas scrolls inside if the component does not fit: it has to be focusable to move it with the keyboard
-	const region = { role: "region", "aria-label": "Vista previa", tabIndex: 0 } as const;
+	const region = { role: "region", "aria-label": t.preview, tabIndex: 0 } as const;
 
 	return (
 		<div>
@@ -366,7 +373,11 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 				ref={root}
 				data-playground
 				{...(expanded
-					? { role: "dialog", "aria-modal": true, "aria-label": `Ejemplo de ${data.name} ampliado` }
+					? {
+							role: "dialog",
+							"aria-modal": true,
+							"aria-label": fill(t.expanded, { name: data.name }),
+						}
 					: {})}
 				className={`flex flex-col ${expanded ? "fixed inset-0 z-50 overflow-y-auto bg-primary" : FRAME} ${
 					expanded
@@ -381,8 +392,8 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						<div className="w-full lg:w-60" data-playground-shortcuts>
 							<Select
 								size="sm"
-								aria-label="Atajos"
-								placeholder="Empezar desde un atajo"
+								aria-label={t.shortcuts}
+								placeholder={t.shortcutsPlaceholder}
 								value={active?.label ?? ""}
 								onChange={(label) => {
 									const next = shortcuts.find((s) => s.label === label);
@@ -400,7 +411,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						className="hidden flex-none text-sm text-tertiary lg:@2xl:block"
 						data-playground-count
 					>
-						{changesText(changed.length)}
+						{countText(changed.length, t.changes)}
 					</span>
 					<span className="hidden flex-none lg:block">
 						<Button
@@ -410,7 +421,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 							disabled={changed.length === 0}
 							onClick={resetAll}
 						>
-							Restablecer todo
+							{t.resetAll}
 						</Button>
 					</span>
 					{!wide && expand}
@@ -423,10 +434,10 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 					>
 						<ButtonGroup
 							size="sm"
-							aria-label="Tamaño de la vista previa"
+							aria-label={t.view.label}
 							items={[
-								{ value: "desktop", label: "Escritorio" },
-								{ value: "mobile", label: "Móvil" },
+								{ value: "desktop", label: t.view.desktop },
+								{ value: "mobile", label: t.view.mobile },
 							]}
 							value={view ?? defaultView}
 							onChange={(v) => setView(v as View)}
@@ -436,11 +447,14 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 							data-playground-scale
 						>
 							{percent < 100 &&
-								(!expanded && defaultView === "desktop"
-									? `Lo ves al ${percent} %. Amplíalo para verlo a su tamaño.`
-									: expanded && panel && defaultView === "desktop"
-										? `Lo ves al ${percent} %. Oculta los controles para verlo más grande.`
-										: `Lo ves al ${percent} %: tu pantalla es más estrecha que el componente.`)}
+								fill(
+									defaultView === "desktop" && !expanded
+										? t.scale.expand
+										: defaultView === "desktop" && panel
+											? t.scale.hide
+											: t.scale.narrow,
+									{ percent },
+								)}
 						</p>
 						{expand}
 					</div>
@@ -474,24 +488,22 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 				>
 					{changed.length > 0 ? (
 						<>
-							<span className="text-sm font-medium text-secondary">Cambiado:</span>
+							<span className="text-sm font-medium text-secondary">{t.changedList}</span>
 							{changed.map((prop) => (
 								<Tag
 									key={prop}
 									size="md"
 									onRemove={() => reset(prop, "strip")}
-									labels={{ remove: `Quitar el cambio de ${prop}` }}
+									labels={{ remove: fill(t.removeChange, { prop }) }}
 								>
 									<span className="font-mono text-sm" data-change={prop}>
-										{changeLabel(playground, state, prop)}
+										{changeLabel(playground, state, prop, t)}
 									</span>
 								</Tag>
 							))}
 						</>
 					) : (
-						<span className="text-sm text-tertiary">
-							Todo como viene de fábrica. Toca algo, que para eso está.
-						</span>
+						<span className="text-sm text-tertiary">{t.unchanged}</span>
 					)}
 				</div>
 
@@ -505,7 +517,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 					}`}
 				>
 					<fieldset
-						aria-label="Propiedades"
+						aria-label={t.controls}
 						data-playground-controls
 						className={`m-0 flex min-w-0 flex-col border-0 p-0 ${expanded ? "lg:absolute lg:inset-y-0 lg:left-0 lg:w-80 lg:overflow-y-auto" : wide ? "" : "lg:absolute lg:inset-0 lg:overflow-y-auto"}`}
 					>
@@ -514,8 +526,8 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 								<Input
 									size="sm"
 									type="search"
-									aria-label="Filtrar propiedades"
-									placeholder={`Filtrar las ${playground.controls.length} props`}
+									aria-label={t.filter}
+									placeholder={fill(t.filterPlaceholder, { n: playground.controls.length })}
 									iconLeading={SearchLg}
 									value={query}
 									onChange={(e) => setQuery(e.target.value)}
@@ -540,14 +552,14 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 											{group.name}
 											{count > 0 && (
 												<Badge color="brand" size="sm">
-													{groupChangesText(count)}
+													{countText(count, t.groupChanges)}
 												</Badge>
 											)}
 										</span>
 									}
 									aside={
 										<span className="text-xs font-normal text-quaternary">
-											{propsText(group.controls.length)}
+											{countText(group.controls.length, t.props)}
 										</span>
 									}
 								>
@@ -562,10 +574,10 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						{filtering && visible.length === 0 && (
 							<div className="flex flex-col items-start gap-2 px-4 py-5" data-playground-empty>
 								<p className="m-0 text-sm text-tertiary">
-									Ninguna prop lleva «{query.trim()}» en el nombre.
+									{fill(t.nothing, { query: query.trim() })}
 								</p>
 								<Button hierarchy="link-color" size="sm" onClick={() => setQuery("")}>
-									Limpiar filtro
+									{t.clearFilter}
 								</Button>
 							</div>
 						)}
@@ -601,9 +613,7 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						className="min-w-0 basis-full text-sm font-medium text-secondary sm:grow sm:basis-0"
 						aria-live="polite"
 					>
-						{copied === "error"
-							? "No se ha podido copiar. Selecciona el código y cópialo a mano."
-							: changesText(changed.length)}
+						{copied === "error" ? t.copyFailed : countText(changed.length, t.changes)}
 					</span>
 					<Button
 						hierarchy="secondary"
@@ -612,10 +622,10 @@ function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] 
 						disabled={changed.length === 0}
 						onClick={resetAll}
 					>
-						Restablecer
+						{t.reset}
 					</Button>
 					<Button size="lg" className="grow sm:grow-0" iconLeading={Copy01} onClick={copy}>
-						{copied === "ok" ? "Copiado" : "Copiar código"}
+						{copied === "ok" ? t.copied : t.copy}
 					</Button>
 				</div>
 			</div>

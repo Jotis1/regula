@@ -4,10 +4,12 @@
 // `Disclosure`, one per prop: the type under the name and, inside, the description and the default value. No island:
 // `<details>` from the server.
 import { Disclosure } from "@jotis-me/react";
+import { fill, langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 import { descriptionParts } from "../lib/inline";
 import type { PropRow } from "../lib/props";
 import { namesIn } from "../lib/type-names";
-import { type PropKind, PropsDataTable, requiredIn } from "./DocTables";
+import { type PropKind, PropsDataTable } from "./DocTables";
 import InlineCode from "./InlineCode.astro";
 import { TypeText } from "./TypeText";
 
@@ -20,16 +22,17 @@ interface Props {
 	/** The types that the page explains: their names are links. */
 	types?: string[];
 }
-const { rows, label, kind = "Prop", types = [] } = Astro.props;
+const { rows, label, kind = "prop", types = [] } = Astro.props;
+const t = textsOf(langOf(Astro.url.pathname)).component.props;
 const explained = (type: string) => namesIn(type).some((name) => types.includes(name));
 ---
 
 <div data-props-table class="not-prose hidden lg:block">
-	<PropsDataTable rows={rows} label={label} kind={kind} types={types} />
+	<PropsDataTable rows={rows} label={label} kind={kind} types={types} texts={t} />
 </div>
 
 <ul
-	aria-label={`${kind}s de ${label}`}
+	aria-label={fill(t[kind].of, { label })}
 	data-props-list
 	class="not-prose m-0 flex list-none flex-col border-t border-secondary p-0 lg:hidden"
 >
@@ -41,7 +44,7 @@ const explained = (type: string) => namesIn(type).some((name) => types.includes(
 					<span slot="title" class="flex min-w-0 flex-col gap-0.5 py-2.5">
 						<span class="flex flex-wrap items-center gap-x-2">
 							<span class="font-mono text-sm font-medium text-primary">{p.name}</span>
-							{p.required && <span class="text-xs font-medium text-brand-tertiary">{requiredIn(kind)}</span>}
+							{p.required && <span class="text-xs font-medium text-brand-tertiary">{t[kind].required}</span>}
 						</span>
 						<span class="font-mono text-xs font-normal break-words text-tertiary">{p.type}</span>
 					</span>
@@ -63,12 +66,12 @@ const explained = (type: string) => namesIn(type).some((name) => types.includes(
 					{/* The type of the title cannot have links: pressing it opens the row */}
 						{explained(p.type) && (
 							<p class="m-0 text-sm text-tertiary">
-								<span class="font-medium text-secondary">Tipo:</span> <TypeText text={p.type} types={types} />
+								<span class="font-medium text-secondary">{t.type}:</span> <TypeText text={p.type} types={types} />
 							</p>
 						)}
 						<p class="m-0 text-sm text-tertiary">
-							<span class="font-medium text-secondary">Por defecto:</span>{" "}
-								{p.defaultValue === undefined ? "sin valor" : <code class="font-mono text-sm text-secondary">{p.defaultValue}</code>}
+							<span class="font-medium text-secondary">{t.default}:</span>{" "}
+								{p.defaultValue === undefined ? t.noDefault : <code class="font-mono text-sm text-secondary">{p.defaultValue}</code>}
 							</p>
 						</div>
 				</Disclosure>
