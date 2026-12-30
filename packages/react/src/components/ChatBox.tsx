@@ -110,6 +110,9 @@ const MARK = { sm: 18, md: 20, lg: 28 };
 const OPEN =
 	"grid grid-rows-[1fr] motion-safe:animate-[regula-open_250ms_cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-opacity motion-reduce:duration-250 motion-reduce:starting:opacity-0";
 
+/** Messages that are painted without `onSelect`: many more than fit. */
+const MOST = 100;
+
 const contentKey = (m: ChatMessage) => `${keyText(m.user)}|${m.text}`;
 
 /** Chat del directo para overlay: anclado abajo, desvanecido arriba y siempre en oscuro. */
@@ -141,8 +144,10 @@ export function ChatBox({
 	if (height != null) box.height = height;
 	const view = (shown: ChatMessage[], waiting = false, handlers?: HTMLAttributes<HTMLDivElement>) => {
 		const keys = stableKeys(shown, contentKey);
-		const rows = shown.map((m, i) => {
-			const key = keys[i] as string;
+		// Nobody can go back in the one that does not scroll, and in a long stream it would only slow it down
+		const from = onSelect ? 0 : Math.max(0, shown.length - MOST);
+		const rows = shown.slice(from).map((m, i) => {
+			const key = keys[from + i] as string;
 			const row = cx(TEXT[size], "min-w-0 wrap-anywhere text-primary");
 			const line = <ChatRow message={m} emotes={emotes} labels={labels} mark={MARK[size]} />;
 			// Half of the gap above and half below: a focus ring needs its room inside what is cut while it opens
