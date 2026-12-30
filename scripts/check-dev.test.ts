@@ -10,6 +10,7 @@ import {
 	docProblems,
 	exceptionProblems,
 	featureProblems,
+	handmadeProblems,
 	iconLibraryProblems,
 	inTypographyScope,
 	jsdocProblems,
@@ -337,6 +338,49 @@ describe("check-dev", () => {
 			expect(rulesOf(path, `${head}<File04 size={32} />`)).toEqual(["ICN-002"]);
 			expect(rulesOf(path, `${head}<Go className="x" size={28} />`)).toEqual(["ICN-002"]);
 			expect(rulesOf(path, `${head}<File04 size={24} /><AppIcon size={48} />`)).toEqual([]);
+		});
+	});
+
+	describe("pieces of Regula written by hand (AGT-013)", () => {
+		const rulesOf = (path: string, text: string) =>
+			handmadeProblems({ path, text }).map((p) => /\((\w+-\d+)\)/.exec(p)?.[1]);
+
+		it("a piece that Regula has fails if it is written by hand, and the message names the component", () => {
+			const page = "apps/docs/src/pages/changelog.astro";
+			const [problem] = handmadeProblems({ path: page, text: '<div>\n\t<details open class="group">' });
+			expect(problem).toContain(`${page}:2 (AGT-013)`);
+			expect(problem).toContain("Disclosure");
+			for (const tag of ["dialog", "table", "select", "textarea", "input", "progress", "meter"])
+				expect([tag, rulesOf("examples/next/src/app/page.tsx", `<${tag}\n\tid="a"`)]).toEqual([
+					tag,
+					["AGT-013"],
+				]);
+			// The package is the one that makes the pieces, and a test writes what it needs
+			expect(rulesOf("packages/react/src/components/Disclosure.tsx", "<details>")).toEqual([]);
+			expect(rulesOf("apps/docs/src/lib/a.test.tsx", "<details>")).toEqual([]);
+		});
+
+		it("a hidden input, a component, a type and a comment are not a piece by hand", () => {
+			const path = "apps/docs/src/components/A.astro";
+			for (const text of [
+				'<input type="hidden" name="id" />',
+				'<input\n\tname="id"\n\ttype="hidden"\n/>',
+				"<Table columns={columns} />",
+				"useRef<HTMLInputElement>(null)",
+				"// `<details>` from the server",
+				"{/* paints a <table> inside */}",
+				"/**\n * With the submenus as <details>\n */",
+				"<!-- a <dialog> -->",
+			])
+				expect([text, rulesOf(path, text)]).toEqual([text, []]);
+			// A URL is not a comment
+			expect(rulesOf(path, '<a href="https://a.es">a</a><details>')).toEqual(["AGT-013"]);
+		});
+
+		it("a piece by hand passes only with its reason next to it", () => {
+			const path = "apps/docs/src/components/A.tsx";
+			expect(rulesOf(path, "{/* regula-ignore AGT-013: a print page */}\n<table>")).toEqual([]);
+			expect(rulesOf(path, "{/* regula-ignore AGT-013 */}\n<table>")).toEqual(["AGT-013"]);
 		});
 	});
 
