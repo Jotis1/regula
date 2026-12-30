@@ -41,6 +41,8 @@ export type MultiSelectOption =
 			label: string;
 			/** A second text next to it, more discreet. */
 			supporting?: ReactNode;
+			/** It cannot be chosen. One that is already chosen stays. */
+			disabled?: boolean;
 	  };
 
 type Option = Exclude<MultiSelectOption, string>;
@@ -76,6 +78,10 @@ export interface MultiSelectProps extends FieldProps {
 	disabled?: boolean;
 	/** Nombre del campo al enviar el formulario: va un campo por valor, como en un `<select multiple>`. Se leen con `formData.getAll(name)`. */
 	name?: string;
+	/** Id of the `<form>` the control belongs to. */
+	form?: string;
+	/** Nombre accesible si no hay `label` visible. */
+	"aria-label"?: string;
 	/** Abierto de inicio, en línea y sin tomar el foco: para vistas previas. */
 	defaultOpen?: boolean;
 	/** Textos: buscador, sin resultados, borrar búsqueda y los dos botones del pie. */
@@ -124,6 +130,8 @@ export function MultiSelect({
 	size = "md",
 	disabled,
 	name,
+	form,
+	"aria-label": ariaLabel,
 	defaultOpen = false,
 	searchLabel: searchLabelProp,
 	emptyTitle: emptyTitleProp,
@@ -152,6 +160,14 @@ export function MultiSelect({
 	const [byUser, setByUser] = useState(false);
 	const { contains } = useFilter({ sensitivity: "base" });
 	const all = options.map(toOption);
+	/** What the list no longer has stays chosen, and the rest goes in the order of the list. */
+	const choose = (has: (o: Option) => boolean) =>
+		setSelected([
+			...selected.filter((v) => !all.some((o) => o.value === v)),
+			...all.filter(has).map((o) => o.value),
+		]);
+	const addShown = () =>
+		choose((o) => selected.includes(o.value) || (!o.disabled && contains(o.label, search)));
 	const chosen = all.filter((o) => selected.includes(o.value));
 	const field = useRef<HTMLButtonElement>(null);
 	useImperativeHandle(ref, () => field.current as HTMLButtonElement, []);
@@ -166,7 +182,7 @@ export function MultiSelect({
 	);
 	const error = givenError || (selected.length ? undefined : missing);
 	const message = typeof error === "string" && error ? error : hint;
-	const listLabel = typeof label === "string" ? label : searchLabel;
+	const listLabel = ariaLabel ?? (typeof label === "string" ? label : searchLabel);
 
 	const panel = (
 		<>
@@ -197,11 +213,7 @@ export function MultiSelect({
 					escapeKeyBehavior="none"
 					selectedKeys={new Set(selected)}
 					onSelectionChange={(keys) =>
-						setSelected(
-							keys === "all"
-								? all.map((o) => o.value)
-								: all.map((o) => o.value).filter((v) => keys.has(v)),
-						)
+						keys === "all" ? addShown() : choose((o) => keys.has(o.value))
 					}
 					renderEmptyState={() => (
 						<div className="flex flex-col items-center gap-1 px-4 py-6 text-center">
@@ -221,7 +233,8 @@ export function MultiSelect({
 							key={o.value}
 							id={o.value}
 							textValue={o.label}
-							className="group mx-1.5 my-px flex cursor-pointer items-center gap-2 rounded-md p-2 outline-none data-focused:bg-primary_hover data-hovered:bg-primary_hover"
+							isDisabled={o.disabled}
+							className="group mx-1.5 my-px flex cursor-pointer items-center gap-2 rounded-md p-2 outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-focused:bg-primary_hover data-hovered:bg-primary_hover"
 						>
 							<span
 								aria-hidden="true"
@@ -258,7 +271,7 @@ export function MultiSelect({
 				<Button hierarchy="secondary" size="sm" onClick={() => setSelected([])}>
 					{resetLabel}
 				</Button>
-				<Button hierarchy="secondary" size="sm" onClick={() => setSelected(all.map((o) => o.value))}>
+				<Button hierarchy="secondary" size="sm" onClick={addShown}>
 					{selectAllLabel}
 				</Button>
 			</div>
@@ -290,6 +303,7 @@ export function MultiSelect({
 						aria-hidden="true"
 						required
 						disabled={disabled}
+						form={form}
 						value={selected.length ? "1" : ""}
 						onChange={() => {}}
 						onInvalid={(e) => setMissing(e.currentTarget.validationMessage)}
@@ -312,7 +326,11 @@ export function MultiSelect({
 						ref={field}
 						id={id}
 						isDisabled={disabled}
-						aria-labelledby={label ? `${id}-label ${id}-value` : undefined}
+						form={form}
+						aria-label={ariaLabel}
+						aria-labelledby={
+							ariaLabel ? `${id} ${id}-value` : label ? `${id}-label ${id}-value` : undefined
+						}
 						aria-describedby={
 							[required && `${id}-required`, message && `${id}-hint`]
 								.filter(Boolean)
@@ -386,7 +404,7 @@ export function MultiSelect({
 			</div>
 			{name
 				? selected.map((v) => (
-						<input key={v} type="hidden" name={name} value={v} disabled={disabled} />
+						<input key={v} type="hidden" name={name} form={form} value={v} disabled={disabled} />
 					))
 				: null}
 		</FieldShell>

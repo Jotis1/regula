@@ -135,6 +135,7 @@ export function Select(props: SelectProps) {
 		onChange,
 		name,
 		form,
+		autoComplete,
 		defaultOpen,
 	} = props;
 	const message = typeof shown.error === "string" && shown.error ? shown.error : hint;
@@ -142,6 +143,7 @@ export function Select(props: SelectProps) {
 		id,
 		name,
 		form,
+		autoComplete,
 		defaultOpen,
 		value,
 		defaultValue,
