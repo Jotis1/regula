@@ -4,6 +4,7 @@ import { UploadCloud02 } from "@untitledui/icons";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.js";
 import { PHOTO_FILL } from "../internal/photo.js";
+import { useFocusGone } from "../internal/use-focus-gone.js";
 import { ALERT_BASE, type AlertProps, alertBody } from "./Alert.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
@@ -67,8 +68,9 @@ export function QueuedNotification({
 	const autoClose = givenAutoClose ?? (actions ? 10000 : 6000);
 	const enabled = autoClose !== false && !!onClose;
 	const [hovered, setHovered] = useState(false);
-	const [focused, setFocused] = useState(false);
-	const paused = hovered || focused;
+	const [focused, setFocused] = useState<Element>();
+	useFocusGone(focused, () => setFocused(undefined));
+	const paused = hovered || !!focused;
 	const remaining = useRef(autoClose || 0);
 	const close = useRef(onClose);
 	close.current = onClose;
@@ -111,9 +113,9 @@ export function QueuedNotification({
 			role={color === "error" ? "alert" : "status"}
 			onMouseEnter={() => setHovered(true)}
 			onMouseLeave={() => setHovered(false)}
-			onFocus={() => setFocused(true)}
+			onFocus={(e) => setFocused(e.target)}
 			onBlur={(e) => {
-				if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+				if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(undefined);
 			}}
 			className={cx(
 				ALERT_BASE,
