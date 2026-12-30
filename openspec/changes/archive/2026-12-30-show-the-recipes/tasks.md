@@ -10,10 +10,10 @@
 - [x] 2.1 Índice de las normas con sus títulos
 - [x] 2.2 Iconos de línea sin nombre debajo
 - [x] 2.3 Historial con las versiones viejas cerradas
-- [x] 2.4 Lista de componentes por grupos en el móvil
+- [x] 2.4 Lista de componentes sin descripciones en el móvil
 - [x] 2.5 Fuera la categoría y los totales repetidos
 
 ## 3. Cierre
 
 - [x] 3.1 Capturas, tests, accesibilidad y peso
-- [ ] 3.2 Archivar
+- [x] 3.2 Archivar

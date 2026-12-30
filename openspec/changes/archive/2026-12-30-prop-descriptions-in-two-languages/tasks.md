@@ -17,4 +17,4 @@
 ## 4. Cierre
 
 - [x] 4.1 Changeset, tests, tipos, normas, peso y pruebas de navegador
-- [ ] 4.2 Archivar
+- [x] 4.2 Archivar
