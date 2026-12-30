@@ -125,7 +125,7 @@ const svg = (group: string, name: string, data: Buffer | string): Asset => ({
 
 /**
  * Grupos de assets que salen del repo. En el artefacto los SVG se ven con <img>, que no hereda color: los trazos y
- * patrones llevan su tinta de la guía (#171717) y los logos, pagos y cursores la de `fg-tertiary` (#525252). Los iconos de línea, los de archivo y las banderas no van como assets: son de Untitled UI. Logos no sale del repo:
+ * patrones llevan su tinta de la guía (#18181b) y los logos, pagos y cursores la de `fg-tertiary` (#52525c). Los iconos de línea, los de archivo y las banderas no van como assets: son de Untitled UI. Logos no sale del repo:
  * se conserva el publicado.
  */
 export function assets(): Asset[] {
@@ -150,7 +150,7 @@ export function assets(): Asset[] {
 				svg(
 					"Marcas",
 					`${set}-${f}`,
-					readFileSync(join(dir, f), "utf8").replace(/currentColor/g, "#525252"),
+					readFileSync(join(dir, f), "utf8").replace(/currentColor/g, "#52525c"),
 				),
 			);
 	}
@@ -163,7 +163,7 @@ export function assets(): Asset[] {
 		for (const f of readdirSync(dir)
 			.filter((x) => x.endsWith(".svg"))
 			.sort())
-			out.push(svg(group, f, readFileSync(join(dir, f), "utf8").replace(/currentColor/g, "#525252")));
+			out.push(svg(group, f, readFileSync(join(dir, f), "utf8").replace(/currentColor/g, "#52525c")));
 	}
 	for (const [group, folder] of [
 		["Hand-drawn", "hand-drawn"],
@@ -173,7 +173,7 @@ export function assets(): Asset[] {
 		for (const f of readdirSync(dir)
 			.filter((x) => x.endsWith(".svg"))
 			.sort())
-			out.push(svg(group, f, readFileSync(join(dir, f), "utf8").replace(/currentColor/g, "#171717")));
+			out.push(svg(group, f, readFileSync(join(dir, f), "utf8").replace(/currentColor/g, "#18181b")));
 	}
 	return out;
 }

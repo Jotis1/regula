@@ -187,7 +187,7 @@ describe("CreditCard", () => {
 	it("cada acabado con sus colores fijos", () => {
 		const { container, rerender } = render(<CreditCard theme="gray-light" />);
 		const card = () => container.firstElementChild as HTMLElement;
-		expect(card().className).toContain("bg-[#f5f5f5]");
+		expect(card().className).toContain("bg-[#f4f4f5]");
 		expect(card().querySelector("span[aria-hidden]")).toBeNull();
 		rerender(<CreditCard theme="transparent" />);
 		expect(card().className).toContain("backdrop-blur-lg");

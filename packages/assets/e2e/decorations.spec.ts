@@ -28,7 +28,7 @@ const inkColor = () => {
 };
 
 for (const [theme, dark, rgb] of [
-	["claro", false, "rgb(23, 23, 23)"],
+	["claro", false, "rgb(24, 24, 27)"],
 	["oscuro", true, "rgb(250, 250, 250)"],
 ] as const) {
 	test(`trazos y patrones en tema ${theme}`, async ({ page: p }) => {

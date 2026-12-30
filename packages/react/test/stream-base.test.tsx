@@ -41,7 +41,7 @@ describe("raíz y cifras", () => {
 	it("la raíz lleva `dark-mode`, que redefine los tokens en oscuro dentro de una página clara", async () => {
 		expect(STREAM_ROOT.split(" ")).toContain("dark-mode");
 		const out = await css(STREAM_ROOT.split(" "));
-		expect(out).toMatch(/\.dark-mode\s*\{[^}]*--bg-primary:\s*#0a0a0a/i);
+		expect(out).toMatch(/\.dark-mode\s*\{[^}]*--bg-primary:\s*#09090b/i);
 	});
 
 	it("las cifras de reloj van en Geist con números tabulares", async () => {

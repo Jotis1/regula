@@ -691,8 +691,8 @@ export const appicon = {
 			"950": "#162456",
 		},
 	},
-	mono: "#0a0a0a",
-	neutral400: "#a1a1a1",
+	mono: "#09090b",
+	gray400: "#9f9fa9",
 	apps: {
 		ornatus: {
 			name: "Ornatus",

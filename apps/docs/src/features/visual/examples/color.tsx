@@ -4,7 +4,7 @@
 import { ColorPicker, ColorPickerDropdown } from "@jotis-me/react";
 
 // color-fijo: muestras guardadas de la vista previa, como en el Figma
-const GUARDADOS = ["#4f39f6", "#615fff", "#00a63e", "#d08700", "#e7000b", "#00a6f4", "#e12afb", "#171717"];
+const GUARDADOS = ["#4f39f6", "#615fff", "#00a63e", "#d08700", "#e7000b", "#00a6f4", "#e12afb", "#18181b"];
 // color-fijo: degradado de la vista previa, de violeta a violeta oscuro como el Figma
 const DEGRADADO = [
 	{ offset: 0, color: "#7f56d9" },
@@ -30,8 +30,8 @@ export function ColorPickerExample() {
 			</div>
 			<div className="flex flex-wrap items-start gap-6">
 				<ColorPicker type="swatch" defaultValue="#7f56d9" onAddSwatch={nada} />
-				<ColorPicker type="saved-sm" defaultValue="#171717" />
-				<ColorPicker type="saved-md" defaultValue="#171717" onAddSwatch={nada} />
+				<ColorPicker type="saved-sm" defaultValue="#18181b" />
+				<ColorPicker type="saved-md" defaultValue="#18181b" onAddSwatch={nada} />
 				<ColorPicker
 					type="brand"
 					defaultValue="#4f46e5"

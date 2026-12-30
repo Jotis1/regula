@@ -87,7 +87,7 @@ export function colorFamily(name: string): ColorFamily {
 	return (["text", "bg", "border", "fg", "utility", "alpha"] as const).find((f) => f === prefix) ?? "comp";
 }
 
-/** Contraste de un token en un tema: «17,9:1» y si queda por debajo del mínimo de WCAG AA. */
+/** Contraste de un token en un tema: «17,7:1» y si queda por debajo del mínimo de WCAG AA. */
 export interface TokenRatio {
 	label: string;
 	low: boolean;

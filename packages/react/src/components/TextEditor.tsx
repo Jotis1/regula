@@ -143,13 +143,13 @@ export interface TextEditorProps {
 
 // Los colores del selector del Figma, a elegir con un clic
 const TEXT_COLORS = [
-	"#171717",
-	"#262626",
-	"#404040",
-	"#525252",
-	"#737373",
-	"#a3a3a3",
-	"#d4d4d4",
+	"#18181b",
+	"#27272a",
+	"#3f3f46",
+	"#52525c",
+	"#71717b",
+	"#9f9fa9",
+	"#d4d4d8",
 	"#ffffff",
 	"#16a34a",
 	"#2563eb",

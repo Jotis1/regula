@@ -29,4 +29,4 @@ astroNote: "Sin directiva pinta el mes sin JavaScript. Cambiar de mes y `onSelec
 
 **Detalles.** El "hoy" sale de la prop `today` (por defecto, la fecha actual); fíjala si el servidor y el navegador pueden estar en días distintos.
 
-**Contraste de "N más…".** En la guía va en `utility-neutral-500`, que en oscuro no llega a 4,5:1 (3,8:1 sobre los días de otro mes). Aquí va en `text-quaternary`: el mismo gris en claro y más claro en oscuro (7,7:1).
+**Contraste de "N más…".** En la guía va en `utility-neutral-500`, que en oscuro no llega a 4,5:1 (3,7:1 sobre los días de otro mes). Aquí va en `text-quaternary`: el mismo gris en claro y más claro en oscuro (7,7:1).

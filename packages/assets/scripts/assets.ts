@@ -37,7 +37,7 @@ for (const app of Object.keys(apps) as AppName[]) {
 console.log(`${Object.keys(apps).length} apps → dist/`);
 
 // Trazos a mano y patrones (de la guía, grupos Hand-drawn y Patterns): la fuente vive en assets/ con la tinta ya en
-// currentColor para que sigan el tema (con `text-primary`: #171717 en claro, #FAFAFA en oscuro). Los rellenos
+// currentColor para que sigan el tema (con `text-primary`: #18181B en claro, #FAFAFA en oscuro). Los rellenos
 // blancos son de clipPath y se quedan. Se copian tal cual.
 const sources = join(import.meta.dirname, "../assets");
 for (const [group, folder] of [

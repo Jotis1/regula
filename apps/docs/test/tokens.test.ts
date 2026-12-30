@@ -52,9 +52,9 @@ describe("explorador de tokens de color", () => {
 
 	it("mide el contraste solo de texto e iconos, y marca el bajo", () => {
 		const token = (name: string) => families.flatMap((f) => f.tokens).find((t) => t.name === name);
-		expect(token("text-primary")?.ratios?.light).toEqual({ label: "17,9:1", low: false });
+		expect(token("text-primary")?.ratios?.light).toEqual({ label: "17,7:1", low: false });
 		expect(token("text-warning-primary")?.ratios?.light).toEqual({ label: "2,9:1", low: true });
-		expect(token("fg-quaternary")?.ratios?.dark).toEqual({ label: "2,5:1", low: true });
+		expect(token("fg-quaternary")?.ratios?.dark).toEqual({ label: "2,6:1", low: true });
 		expect(token("bg-primary")?.ratios).toBeUndefined();
 	});
 

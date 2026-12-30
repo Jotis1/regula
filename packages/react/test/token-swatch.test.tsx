@@ -15,10 +15,10 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-const props = { name: "text-primary", light: "#171717", dark: "#fafafa", utility: "text-primary" } as const;
+const props = { name: "text-primary", light: "#18181b", dark: "#fafafa", utility: "text-primary" } as const;
 const swatches = (root: ParentNode) => [...root.querySelectorAll<HTMLElement>("[data-theme-swatch]")];
 const chip = (el: HTMLElement) => el.querySelector<HTMLElement>('[aria-hidden="true"]') as HTMLElement;
-/** A hex color as the browser serializes it in a style (`#d4d4d4` is `rgb(212, 212, 212)`). */
+/** A hex color as the browser serializes it in a style (`#d4d4d8` is `rgb(212, 212, 216)`). */
 const rgb = (hex: string) =>
 	`rgb(${[1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;
 
@@ -27,10 +27,10 @@ describe("TokenSwatch", () => {
 		const { light, dark } = renderInThemes(<TokenSwatch {...props} />);
 		for (const root of [light, dark]) {
 			const [l, d] = swatches(root);
-			expect(l?.textContent).toContain("#171717");
+			expect(l?.textContent).toContain("#18181b");
 			expect(d?.textContent).toContain("#fafafa");
 			// El color va en línea: no depende del tema de la página
-			expect(chip(l as HTMLElement).style.backgroundColor).toBe("rgb(23, 23, 23)");
+			expect(chip(l as HTMLElement).style.backgroundColor).toBe("rgb(24, 24, 27)");
 			expect(chip(d as HTMLElement).style.backgroundColor).toBe("rgb(250, 250, 250)");
 		}
 	});
@@ -39,8 +39,8 @@ describe("TokenSwatch", () => {
 		render(<TokenSwatch {...props} />);
 		const [l, d] = swatches(document.body);
 		const edge = (el: HTMLElement) => chip(el).style.boxShadow;
-		expect(edge(l as HTMLElement)).toContain(rgb("#d4d4d4"));
-		expect(edge(d as HTMLElement)).toContain(rgb("#404040"));
+		expect(edge(l as HTMLElement)).toContain(rgb("#d4d4d8"));
+		expect(edge(d as HTMLElement)).toContain(rgb("#3f3f46"));
 		expect(edge(l as HTMLElement)).not.toBe(edge(d as HTMLElement));
 	});
 
@@ -53,7 +53,7 @@ describe("TokenSwatch", () => {
 	});
 
 	it("el valor del token de la spec (text-primary) coincide con los tokens", () => {
-		expect(colors["text-primary"].light).toBe("#171717");
+		expect(colors["text-primary"].light).toBe("#18181b");
 		expect(colors["text-primary"].dark).toBe("#fafafa");
 	});
 
@@ -75,14 +75,14 @@ describe("TokenSwatch", () => {
 
 	it("las muestras se anuncian como tema claro y tema oscuro, y se pueden cambiar", () => {
 		const { rerender } = render(<TokenSwatch {...props} />);
-		expect(swatches(document.body)[0]?.textContent).toBe("Tema claro: #171717");
+		expect(swatches(document.body)[0]?.textContent).toBe("Tema claro: #18181b");
 		expect(swatches(document.body)[1]?.textContent).toBe("Tema oscuro: #fafafa");
 		rerender(<TokenSwatch {...props} labels={{ light: "Light", dark: "Dark" }} />);
-		expect(swatches(document.body)[0]?.textContent).toBe("Light: #171717");
+		expect(swatches(document.body)[0]?.textContent).toBe("Light: #18181b");
 	});
 
 	it("sin utility no hay botón", () => {
-		render(<TokenSwatch name="x" light="#ffffff" dark="#0a0a0a" />);
+		render(<TokenSwatch name="x" light="#ffffff" dark="#09090b" />);
 		expect(screen.queryByRole("button")).toBeNull();
 	});
 
@@ -122,7 +122,7 @@ describe("TokenSwatch", () => {
 
 	it("se pinta en el servidor con los dos valores", () => {
 		const html = renderToString(<TokenSwatch {...props} layout="card" />);
-		expect(html).toContain("#171717");
+		expect(html).toContain("#18181b");
 		expect(html).toContain("#fafafa");
 	});
 

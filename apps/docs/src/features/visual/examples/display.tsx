@@ -407,14 +407,14 @@ export function IconTileExample() {
 export function TokenSwatchExample() {
 	return (
 		<div className={stack}>
-			<TokenSwatch name="text-primary" light="#171717" dark="#fafafa" utility="text-primary" />
+			<TokenSwatch name="text-primary" light="#18181b" dark="#fafafa" utility="text-primary" />
 			<TokenSwatch name="bg-brand-solid" light="#4f39f6" dark="#4f39f6" utility="bg-brand-solid" />
 			<div className="w-[280px] max-w-full">
 				<TokenSwatch
 					layout="card"
 					name="border-primary"
-					light="#d4d4d4"
-					dark="#404040"
+					light="#d4d4d8"
+					dark="#3f3f46"
 					utility="border-primary"
 					usage="Bordes de inputs, botones secundarios y checkboxes."
 				/>

@@ -14,7 +14,7 @@ Los grises de Regula son los `neutral` de Tailwind, grises puros. Junto al índi
 
 ### Modified Capabilities
 
-- `design-tokens`: los valores que nombran sus escenarios.
+- `design-tokens`, `brand-assets` y `component-library`: los valores que nombran.
 
 ## Impact
 

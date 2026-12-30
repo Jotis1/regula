@@ -5,7 +5,7 @@ description: "Icono de una app de la suite: baldosa con las dos primeras letras 
 interactive: false
 ---
 
-**Variantes.** `default`: fondo `{tono}-950`, mayúscula `{tono}-300`, minúscula y virgulilla `{tono}-500`. `solid`: fondo `{tono}-600`, letras blancas, sin virgulilla. `light`: fondo `{tono}-50`, borde de 1px `{tono}-200`, letras `{tono}-800` / `{tono}-600`. `mono`: fondo `neutral-950`, blanco y `neutral-400`. Por debajo de 20px, si no pasas `variant`, sale `solid`; la virgulilla solo se dibuja desde 32px.
+**Variantes.** `default`: fondo `{tono}-950`, mayúscula `{tono}-300`, minúscula y virgulilla `{tono}-500`. `solid`: fondo `{tono}-600`, letras blancas, sin virgulilla. `light`: fondo `{tono}-50`, borde de 1px `{tono}-200`, letras `{tono}-800` / `{tono}-600`. `mono`: fondo `zinc-950`, blanco y `zinc-400`. Por debajo de 20px, si no pasas `variant`, sale `solid`; la virgulilla solo se dibuja desde 32px.
 
 **Construcción.** Esquina inferior izquierda casi recta, las otras tres con radio del 22,5 % del lado. Bricolage Grotesque 600 (tamaño óptico 14) al 47 % del lado, tracking −3 %, centrada por su caja de avance. Virgulilla simétrica de tamaño fijo (40/128 de largo), igual en todas las apps. El componente dibuja las letras en curvas, así que no depende de que la fuente esté cargada.
 

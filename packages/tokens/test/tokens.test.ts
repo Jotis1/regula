@@ -49,7 +49,7 @@ describe("tokens.css", () => {
 	it("usa el valor claro por defecto y el oscuro dentro de .dark-mode", () => {
 		const light = block(":root");
 		const dark = block(".dark-mode");
-		expect(light.get("text-primary")).toBe("#171717");
+		expect(light.get("text-primary")).toBe("#18181b");
 		expect(dark.get("text-primary")).toBe("#fafafa");
 		expect(light.get("bg-primary")).toBe("#ffffff");
 		for (const t of tokens.color.tokens) {
@@ -66,11 +66,11 @@ describe("tokens.css", () => {
 		expect(css.indexOf(".light-mode {")).toBeGreaterThan(css.indexOf(".dark-mode {"));
 		expect([...back.keys()].sort()).toEqual([...dark.keys()].sort());
 		for (const [name, value] of back) expect(value).toBe(light.get(name));
-		expect(back.get("text-primary")).toBe("#171717");
+		expect(back.get("text-primary")).toBe("#18181b");
 		expect(back.get("bg-primary")).toBe("#ffffff");
 	});
 
-	it("deja el hueco del anillo de foco en #0A0A0A en oscuro", () => {
-		expect(block(".dark-mode").get("focus-ring-shadow")).toBe("0 0 0 2px #0a0a0a, 0 0 0 4px #615fff");
+	it("deja el hueco del anillo de foco en #09090B en oscuro", () => {
+		expect(block(".dark-mode").get("focus-ring-shadow")).toBe("0 0 0 2px #09090b, 0 0 0 4px #615fff");
 	});
 });

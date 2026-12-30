@@ -63,7 +63,7 @@ test("recuerda el tema elegido y carga directamente en él, sin parpadeo", async
 	// `data-theme-choice` también está antes de la primera pintura: el icono del botón es el bueno desde el principio
 	expect(await choiceAtBody(page)).toBe("dark");
 	const bg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-	expect(bg).toBe("rgb(10, 10, 10)");
+	expect(bg).toBe("rgb(9, 9, 11)");
 
 	await choose(page, "Oscuro", "Claro");
 	await page.reload();

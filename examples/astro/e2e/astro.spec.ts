@@ -32,7 +32,7 @@ test("icono SVG suelto sin React: toma el color del contenedor", async ({ page }
 	await page.goto("/");
 	const svg = page.locator("#svg-suelto svg");
 	await expect(svg).toHaveAttribute("stroke", "currentColor");
-	expect(await svg.evaluate((e) => getComputedStyle(e).stroke)).toBe("rgb(82, 82, 82)");
+	expect(await svg.evaluate((e) => getComputedStyle(e).stroke)).toBe("rgb(82, 82, 92)");
 });
 
 test("isla con client:load: responde a ratón y teclado", async ({ page }) => {

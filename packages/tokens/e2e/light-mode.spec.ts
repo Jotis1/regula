@@ -30,8 +30,8 @@ test("light-mode devuelve los tokens y apaga dark: dentro de un dark-mode", asyn
 	expect(dark.text).toBe("#fafafa");
 	expect(dark.underline).toBe("underline");
 	expect(dark.scheme).toBe("dark");
-	expect(light.text).toBe("#171717");
-	expect(light.color).toBe("rgb(23, 23, 23)");
+	expect(light.text).toBe("#18181b");
+	expect(light.color).toBe("rgb(24, 24, 27)");
 	expect(light.background).toBe("rgb(255, 255, 255)");
 	expect(light.underline).toBe("none");
 	expect(light.scheme).toBe("light");

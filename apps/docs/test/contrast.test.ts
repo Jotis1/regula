@@ -5,18 +5,18 @@ import { contrast, luminance, ratio } from "../src/lib/contrast";
 const bg = colors["bg-primary"];
 
 describe("contraste WCAG", () => {
-	it("text-primary da 17,9:1 sobre bg-primary en claro", () => {
-		expect(contrast(colors["text-primary"].light, bg.light)).toBe(17.9);
-		expect(ratio(contrast(colors["text-primary"].light, bg.light) as number)).toBe("17,9:1");
+	it("text-primary da 17,7:1 sobre bg-primary en claro", () => {
+		expect(contrast(colors["text-primary"].light, bg.light)).toBe(17.7);
+		expect(ratio(contrast(colors["text-primary"].light, bg.light) as number)).toBe("17,7:1");
 	});
 
 	it("reproduce las excepciones que cita la guía", () => {
-		// GUIA.md, «Contraste»: warning 2,9:1 y success 3,2:1 sobre blanco; fg-quaternary 2,6:1 y 2,5:1;
+		// GUIA.md, «Contraste»: warning 2,9:1 y success 3,2:1 sobre blanco; fg-quaternary 2,6:1 en los dos temas;
 		// border-primary 1,5:1
 		expect(contrast(colors["text-warning-primary"].light, bg.light)).toBe(2.9);
 		expect(contrast(colors["text-success-primary"].light, bg.light)).toBe(3.2);
 		expect(contrast(colors["fg-quaternary"].light, bg.light)).toBe(2.6);
-		expect(contrast(colors["fg-quaternary"].dark, bg.dark)).toBe(2.5);
+		expect(contrast(colors["fg-quaternary"].dark, bg.dark)).toBe(2.6);
 		expect(contrast(colors["border-primary"].light, bg.light)).toBe(1.5);
 	});
 
