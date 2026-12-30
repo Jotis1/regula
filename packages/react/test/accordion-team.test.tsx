@@ -12,7 +12,7 @@ const items = [
 
 describe("Accordion", () => {
 	it("cada pregunta es un botón con aria-expanded que abre su región con nombre", async () => {
-		render(<Accordion items={items} defaultExpanded={["prueba"]} />);
+		render(<Accordion items={items} defaultOpen={["prueba"]} />);
 		const first = screen.getByRole("button", { name: "¿Hay prueba gratis?" });
 		expect(first.getAttribute("aria-expanded")).toBe("true");
 		expect(screen.getByRole("region", { name: "¿Hay prueba gratis?" }).textContent).toBe("Sí, 30 días.");
@@ -45,7 +45,7 @@ describe("Accordion", () => {
 	});
 
 	it("icono a la izquierda y divisor; accesible en los dos temas", async () => {
-		const ui = <Accordion items={items} iconPosition="left" divider defaultExpanded={["cambiar"]} />;
+		const ui = <Accordion items={items} iconPosition="left" divider defaultOpen={["cambiar"]} />;
 		const { container } = render(ui);
 		const button = screen.getByRole("button", { name: "¿Hay prueba gratis?" });
 		expect(button.firstElementChild?.getAttribute("aria-hidden")).toBe("true");

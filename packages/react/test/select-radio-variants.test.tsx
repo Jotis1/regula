@@ -363,10 +363,14 @@ describe("Select type=tags", () => {
 	];
 
 	it("enseña cada elegida como etiqueta dentro del campo, y el placeholder si no hay ninguna", () => {
-		const { unmount } = render(<Select type="tags" label="Equipo" options={team} placeholder="Elige" />);
+		const { unmount } = render(
+			<MultiSelect display="tags" label="Equipo" options={team} placeholder="Elige" />,
+		);
 		expect(screen.getByText("Elige")).toBeTruthy();
 		unmount();
-		render(<Select type="tags" label="Equipo" options={team} defaultValue={["olivia", "phoenix"]} />);
+		render(
+			<MultiSelect display="tags" label="Equipo" options={team} defaultValue={["olivia", "phoenix"]} />,
+		);
 		const field = screen.getByRole("button", { name: /Equipo/ });
 		expect(within(field).getByText("Olivia Rhye")).toBeTruthy();
 		expect(within(field).getByText("Phoenix Baker")).toBeTruthy();
@@ -376,8 +380,8 @@ describe("Select type=tags", () => {
 	it("elegir en la lista añade la etiqueta y avisa con todos los valores", async () => {
 		const onChange = vi.fn();
 		render(
-			<Select
-				type="tags"
+			<MultiSelect
+				display="tags"
 				label="Equipo"
 				options={team}
 				defaultValue={["olivia"]}
@@ -395,8 +399,8 @@ describe("Select type=tags", () => {
 	it("desmarcar una opción quita su etiqueta", async () => {
 		const onChange = vi.fn();
 		render(
-			<Select
-				type="tags"
+			<MultiSelect
+				display="tags"
 				label="Equipo"
 				options={team}
 				defaultValue={["olivia", "lana"]}
@@ -409,35 +413,42 @@ describe("Select type=tags", () => {
 	});
 
 	it("la lista lleva buscador", async () => {
-		render(<Select type="tags" label="Equipo" options={team} />);
+		render(<MultiSelect display="tags" label="Equipo" options={team} />);
 		await userEvent.click(screen.getByRole("button", { name: /Equipo/ }));
 		await userEvent.keyboard("lan");
 		expect(screen.getAllByRole("option")).toHaveLength(1);
 	});
 
 	it("las etiquetas no llevan X: no hay botones dentro del campo", () => {
-		render(<Select type="tags" label="Equipo" options={team} defaultValue={["olivia", "phoenix"]} />);
+		render(
+			<MultiSelect display="tags" label="Equipo" options={team} defaultValue={["olivia", "phoenix"]} />,
+		);
 		const field = screen.getByRole("button", { name: /Equipo/ });
 		expect(within(field).queryAllByRole("button")).toHaveLength(0);
 	});
 
 	it("una etiqueta con muchas elegidas deja crecer el campo en alto", () => {
 		render(
-			<Select type="tags" label="Equipo" options={team} defaultValue={["olivia", "phoenix", "lana"]} />,
+			<MultiSelect
+				display="tags"
+				label="Equipo"
+				options={team}
+				defaultValue={["olivia", "phoenix", "lana"]}
+			/>,
 		);
 		const field = screen.getByRole("button", { name: /Equipo/ });
 		expect(field.querySelector(".flex-wrap")).toBeTruthy();
 	});
 
-	it("usa textValue si la etiqueta no es texto, y name manda un campo por valor", () => {
+	it("name manda un campo por valor", () => {
 		const { container } = render(
-			<Select
-				type="tags"
+			<MultiSelect
+				display="tags"
 				label="Equipo"
 				name="equipo"
 				defaultValue={["a", "b"]}
 				options={[
-					{ value: "a", label: <b>Ana</b>, textValue: "Ana" },
+					{ value: "a", label: "Ana" },
 					{ value: "b", label: "Beto" },
 				]}
 			/>,
@@ -457,8 +468,8 @@ describe("Select type=tags", () => {
 
 	it("es accesible, en claro y en oscuro", async () => {
 		await expectAccessibleInThemes(
-			<Select
-				type="tags"
+			<MultiSelect
+				display="tags"
 				label="Equipo"
 				hint="Pista"
 				options={team}

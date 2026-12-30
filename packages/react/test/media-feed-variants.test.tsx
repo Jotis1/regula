@@ -27,7 +27,7 @@ describe("VideoPlayer, ActivityFeed y Notification: sin las props nuevas", () =>
 	it("el HTML es el de antes", () => {
 		expect(renderToStaticMarkup(<ActivityFeed items={items} />)).toMatchBefore(BEFORE.feed);
 		expect(
-			renderToStaticMarkup(<ActivityFeed connector items={items} size="sm" className="x" />),
+			renderToStaticMarkup(<ActivityFeed divider="connector" items={items} size="sm" className="x" />),
 		).toMatchBefore(BEFORE.feedConn);
 		expect(
 			renderToStaticMarkup(
@@ -39,12 +39,6 @@ describe("VideoPlayer, ActivityFeed y Notification: sin las props nuevas", () =>
 		).toMatchBefore(BEFORE.noteClose);
 		expect(renderToStaticMarkup(<VideoPlayer duration={252} poster="/p.jpg" />)).toMatchBefore(
 			BEFORE.video,
-		);
-	});
-
-	it('divider="connector" pinta lo mismo que el alias connector', () => {
-		expect(renderToStaticMarkup(<ActivityFeed divider="connector" items={items} />)).toMatchBefore(
-			renderToStaticMarkup(<ActivityFeed connector items={items} />),
 		);
 	});
 });
@@ -98,7 +92,7 @@ describe("ActivityFeed: divisores, mensajes y elementos de apoyo", () => {
 		render(
 			<ActivityFeed
 				type="messages"
-				divider="divider"
+				divider="line"
 				items={[{ author: "Lana Steiner", handle: "@lana", time: "Hace 2 min", text: "¡Perfecto!" }]}
 			/>,
 		);

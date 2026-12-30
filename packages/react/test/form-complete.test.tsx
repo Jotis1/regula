@@ -149,16 +149,15 @@ describe("Slider in a form", () => {
 const FIELDS: Record<string, (ref: Ref<never>) => ReactNode> = {
 	Input: (ref) => <Input label="Campo" ref={ref} />,
 	Textarea: (ref) => <Textarea label="Campo" ref={ref} />,
-	"Textarea with tags": (ref) => <Textarea label="Campo" defaultTags={["uno"]} ref={ref} />,
 	Checkbox: (ref) => <Checkbox label="Campo" ref={ref} />,
 	Radio: (ref) => <Radio label="Campo" ref={ref} />,
 	Select: (ref) => <Select label="Campo" options={["Uno"]} ref={ref} />,
 	"Select searchable": (ref) => <Select label="Campo" searchable options={["Uno"]} ref={ref} />,
-	"Select with tags": (ref) => <Select label="Campo" type="tags" options={["Uno"]} ref={ref} />,
 	MultiSelect: (ref) => <MultiSelect label="Campo" options={["Uno"]} ref={ref} />,
 	Autocomplete: (ref) => <Autocomplete label="Campo" options={["Uno"]} ref={ref} />,
 	NumberInput: (ref) => <NumberInput label="Campo" ref={ref} />,
 	TagInput: (ref) => <TagInput label="Campo" ref={ref} />,
+	"TagInput multiline": (ref) => <TagInput multiline label="Campo" defaultValue={["uno"]} ref={ref} />,
 	VerificationCodeInput: (ref) => <VerificationCodeInput label="Campo" ref={ref} />,
 };
 

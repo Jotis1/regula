@@ -54,7 +54,7 @@ export interface ImageViewerProps {
 	 */
 	defaultIndex?: number;
 	/** Called with the index of the image that is now showing. */
-	onIndexChange?: (index: number) => void;
+	onChange?: (index: number) => void;
 	/** Paints it inside its container (with relative position) instead of over the window: for previews. */
 	contained?: boolean;
 	/** Texts the component brings, to replace them. */
@@ -113,16 +113,16 @@ function Viewer({
 	images,
 	index,
 	defaultIndex = 0,
-	onIndexChange,
+	onChange,
 	onClose,
 	takesFocus,
 	l,
-}: Pick<ImageViewerProps, "images" | "index" | "defaultIndex" | "onIndexChange" | "onClose"> & {
+}: Pick<ImageViewerProps, "images" | "index" | "defaultIndex" | "onChange" | "onClose"> & {
 	takesFocus: boolean;
 	l: ImageViewerLabels;
 }) {
 	const total = images.length;
-	const [raw, setIndex] = useControllable(index, defaultIndex, onIndexChange);
+	const [raw, setIndex] = useControllable(index, defaultIndex, onChange);
 	const at = Math.max(0, Math.min(total - 1, raw));
 	const image = images[at] as ImageViewerImage;
 	const [state, setState] = useState<{ src: string; is: "loading" | "ready" | "failed" } | null>(null);

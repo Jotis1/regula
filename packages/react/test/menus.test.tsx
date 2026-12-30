@@ -23,7 +23,7 @@ describe("SidebarNav", () => {
 		brand: "jotis.me",
 		search: true,
 		items: [
-			{ icon: HomeLine, label: "Inicio", href: "/", active: true },
+			{ icon: HomeLine, label: "Inicio", href: "/", current: true },
 			{ icon: BarChart01, label: "Panel", href: "/panel/", badge: 3 },
 			{ icon: CurrencyEuro, label: "Pecunia" },
 		],

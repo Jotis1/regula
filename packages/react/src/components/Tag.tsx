@@ -28,7 +28,7 @@ export interface TagProps {
 	/** Whether the tag starts checked (uncontrolled). */
 	defaultChecked?: boolean;
 	/** Avisa al marcar o desmarcar. */
-	onCheckedChange?: (checked: boolean) => void;
+	onChange?: (checked: boolean) => void;
 	/** `name` y `value` de la casilla, para enviarla en un formulario. */
 	name?: string;
 	/** Value of the checkbox when the form is sent. */
@@ -79,7 +79,7 @@ export function Tag({
 	checkable,
 	checked,
 	defaultChecked,
-	onCheckedChange,
+	onChange,
 	name,
 	value,
 	onRemove,
@@ -124,7 +124,7 @@ export function Tag({
 								className={hiddenInput}
 								checked={checked}
 								defaultChecked={checked === undefined ? defaultChecked : undefined}
-								onChange={(e) => onCheckedChange?.(e.target.checked)}
+								onChange={(e) => onChange?.(e.target.checked)}
 								name={name}
 								value={value}
 							/>

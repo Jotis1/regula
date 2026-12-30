@@ -56,7 +56,7 @@ export interface ModalProps {
 	/** A la izquierda del pie, frente a los botones: «No volver a mostrar», «¿Necesitas ayuda?», «Copiar enlace»… */
 	footerStart?: ReactNode;
 	/** Rayas bajo la cabecera y sobre el pie, para modales con mucho contenido. */
-	dividers?: boolean;
+	divider?: boolean;
 	/** Se pinta dentro de su contenedor (posición relativa) en vez de sobre toda la página, sin atrapar el foco. */
 	contained?: boolean;
 }
@@ -80,14 +80,13 @@ export function Modal({
 	align,
 	media,
 	footerStart,
-	dividers,
+	divider,
 }: ModalProps) {
 	const m = useMessages();
 	const id = useId();
 	const horizontal = layout === "horizontal";
 	const center = align === "center" && !horizontal;
-	// Sin las props nuevas, el HTML es el de siempre
-	const extended = Boolean(align || media || footerStart || dividers);
+	const extended = Boolean(align || media || footerStart || divider);
 	// The title starts next to the X, unless there is an icon or a photo over it
 	const besideClose = onClose && !media && (horizontal || !icon);
 	return (
@@ -115,7 +114,7 @@ export function Modal({
 					"flex shrink-0 gap-4 px-6 pt-6",
 					horizontal ? "flex-row" : "flex-col",
 					center && "items-center text-center",
-					dividers && "pb-5 shadow-[inset_0_-1px_0_var(--border-secondary)]",
+					divider && "pb-5 shadow-[inset_0_-1px_0_var(--border-secondary)]",
 				)}
 			>
 				{icon ? (
@@ -164,9 +163,9 @@ export function Modal({
 					className={cx(
 						"flex shrink-0 flex-wrap-reverse items-center gap-3 px-6 pb-6",
 						// Sin contenido entre medias basta la raya de la cabecera
-						dividers && children
+						divider && children
 							? "mt-6 pt-6 shadow-[inset_0_1px_0_var(--border-secondary)]"
-							: dividers
+							: divider
 								? "pt-6"
 								: "pt-8",
 					)}

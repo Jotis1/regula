@@ -59,7 +59,7 @@ export interface ColorPickerDropdownProps {
 	/** Disables the button. The form does not send it. */
 	disabled?: boolean;
 	/** Abierto (controlado). */
-	isOpen?: boolean;
+	open?: boolean;
 	/** Called with `true` or `false` when the panel opens or closes. */
 	onOpenChange?: (open: boolean) => void;
 	/** Extra classes, merged with the component's own. */
@@ -95,7 +95,7 @@ export function ColorPickerDropdown({
 	pickerProps,
 	name,
 	disabled,
-	isOpen,
+	open: openProp,
 	onOpenChange,
 	className,
 }: ColorPickerDropdownProps) {
@@ -106,7 +106,7 @@ export function ColorPickerDropdown({
 	const [innerOpen, setInnerOpen] = useState(false);
 	const hex = fullHex(value ?? innerHex) ?? FIGMA_VIOLET;
 	const a = alpha ?? innerAlpha;
-	const open = !disabled && (isOpen ?? innerOpen);
+	const open = !disabled && (openProp ?? innerOpen);
 	const setOpen = (o: boolean) => {
 		setInnerOpen(o);
 		onOpenChange?.(o);

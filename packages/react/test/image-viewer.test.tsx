@@ -30,8 +30,8 @@ const show = async (props: Partial<ImageViewerProps> = {}) => {
 
 describe("ImageViewer", () => {
 	it("goes from one to another with the arrows, says where it is and stops at the ends", async () => {
-		const onIndexChange = vi.fn();
-		const user = await show({ onIndexChange });
+		const onChange = vi.fn();
+		const user = await show({ onChange });
 		expect(screen.getByRole("dialog", { name: "Visor de imágenes" })).toBeTruthy();
 		expect(screen.getByText("Al amanecer")).toBeTruthy();
 		await user.keyboard("{ArrowLeft}{ArrowRight}");
@@ -40,7 +40,7 @@ describe("ImageViewer", () => {
 		await user.click(screen.getByRole("button", { name: "Imagen siguiente" }));
 		await user.click(screen.getByRole("button", { name: "Imagen siguiente" }));
 		expect(screen.getByText("3 de 3")).toBeTruthy();
-		expect(onIndexChange.mock.calls).toEqual([[1], [2]]);
+		expect(onChange.mock.calls).toEqual([[1], [2]]);
 	});
 
 	it("closes with Escape, gives the focus back and opens again on its first image", async () => {

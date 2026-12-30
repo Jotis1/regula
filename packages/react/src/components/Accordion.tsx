@@ -20,14 +20,14 @@ export interface AccordionProps {
 	/** The panels, in order. */
 	items: AccordionItem[];
 	/** Abiertos (controlado): los `id` (o posiciones como texto). */
-	expanded?: string[];
+	open?: string[];
 	/**
 	 * The ones open at the start (uncontrolled).
 	 * @default []
 	 */
-	defaultExpanded?: string[];
+	defaultOpen?: string[];
 	/** Called with the ids of the open panels whenever one opens or closes. */
-	onExpandedChange?: (expanded: string[]) => void;
+	onOpenChange?: (open: string[]) => void;
 	/** Solo uno abierto a la vez: abrir uno cierra el resto. */
 	single?: boolean;
 	/** El icono de abrir y cerrar a la izquierda o a la derecha. @default "right" */
@@ -48,9 +48,9 @@ export interface AccordionProps {
  */
 export function Accordion({
 	items,
-	expanded,
-	defaultExpanded = [],
-	onExpandedChange,
+	open: openProp,
+	defaultOpen = [],
+	onOpenChange,
 	single,
 	iconPosition = "right",
 	divider,
@@ -58,7 +58,7 @@ export function Accordion({
 	className,
 }: AccordionProps) {
 	const base = useId();
-	const [open, setOpen] = useControllable(expanded, defaultExpanded, onExpandedChange);
+	const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
 	const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 	const Heading = `h${headingLevel}` as "h3";
 	const keyOf = (item: AccordionItem, i: number) => item.id ?? String(i);

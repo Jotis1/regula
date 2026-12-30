@@ -409,20 +409,20 @@ function rowOf(item: HeaderNavItem, goTo: (name: string) => string, level = 1): 
 			defaultOpen: false,
 			content: <MobilePanel panel={item.panel} label={label} />,
 		};
-	if (!item.children?.length) return { label, icon, badge, href, target, active: current };
+	if (!item.children?.length) return { label, icon, badge, href, target, current };
 	if (level > 2 && typeof process !== "undefined" && process.env.NODE_ENV !== "production")
 		console.warn("[regula] HeaderNav: the mobile menu has three levels at most.");
 	const children = item.children.map((child) => rowOf(child, goTo, level + 1));
 	// The section is the current page only when nothing inside is
 	const here = current && children.every((child) => activeAt(child) === undefined);
 	const own = href ? children.find((child) => child.href === href) : undefined;
-	if (own) own.active ||= here;
+	if (own) own.current ||= here;
 	else if (href)
 		children.unshift({
 			label: typeof label === "string" ? goTo(label) : label,
 			href,
 			target,
-			active: here,
+			current: here,
 		});
 	return { label, icon, badge, children, defaultOpen: current || undefined };
 }

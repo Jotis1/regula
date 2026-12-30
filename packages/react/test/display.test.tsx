@@ -355,19 +355,19 @@ describe("Tag", () => {
 	);
 
 	it("la casilla se marca con un clic en el texto y con Espacio, y avisa", async () => {
-		const onCheckedChange = vi.fn();
+		const onChange = vi.fn();
 		render(
-			<Tag checkable onCheckedChange={onCheckedChange}>
+			<Tag checkable onChange={onChange}>
 				Diseño
 			</Tag>,
 		);
 		const checkbox = screen.getByRole("checkbox", { name: "Diseño" }) as HTMLInputElement;
 		await userEvent.click(screen.getByText("Diseño"));
 		expect(checkbox.checked).toBe(true);
-		expect(onCheckedChange).toHaveBeenLastCalledWith(true);
+		expect(onChange).toHaveBeenLastCalledWith(true);
 		await userEvent.keyboard(" ");
 		expect(checkbox.checked).toBe(false);
-		expect(onCheckedChange).toHaveBeenLastCalledWith(false);
+		expect(onChange).toHaveBeenLastCalledWith(false);
 		await userEvent.tab();
 		expect(document.activeElement).not.toBe(checkbox);
 		await userEvent.tab({ shift: true });
@@ -376,9 +376,9 @@ describe("Tag", () => {
 
 	it("checked controla la casilla; la X sigue siendo un botón aparte que no la marca", async () => {
 		const onRemove = vi.fn();
-		const onCheckedChange = vi.fn();
+		const onChange = vi.fn();
 		render(
-			<Tag checkable checked onCheckedChange={onCheckedChange} onRemove={onRemove}>
+			<Tag checkable checked onChange={onChange} onRemove={onRemove}>
 				León
 			</Tag>,
 		);
@@ -386,7 +386,7 @@ describe("Tag", () => {
 		expect(checkbox.checked).toBe(true);
 		await userEvent.click(screen.getByRole("button", { name: "Quitar León" }));
 		expect(onRemove).toHaveBeenCalledOnce();
-		expect(onCheckedChange).not.toHaveBeenCalled();
+		expect(onChange).not.toHaveBeenCalled();
 		expect(checkbox.checked).toBe(true);
 	});
 

@@ -6,11 +6,10 @@ import type { IconProp } from "../internal/icon.js";
 import { OptionCombobox } from "../internal/option-combobox.js";
 import { OptionSelect, type SelectOption } from "../internal/option-select.js";
 import { useFieldError } from "../internal/use-field-error.js";
-import { MultiSelect } from "./MultiSelect.js";
 
 export type { SelectOption };
 
-interface SelectBaseProps extends FieldProps {
+export interface SelectProps extends FieldProps {
 	/** Lista corta (hasta ~12). Con más, usa `searchable`. */
 	options: SelectOption[];
 	/** Lo que dice el campo sin nada elegido. Sin él, parte con la primera opción elegida. */
@@ -40,11 +39,6 @@ interface SelectBaseProps extends FieldProps {
 	ref?: Ref<HTMLElement>;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
-}
-
-export interface SingleSelectProps extends SelectBaseProps {
-	/** `default`: pick one option. */
-	type?: "default";
 	/** Selected option (controlled). */
 	value?: string;
 	/** Option selected at the start (uncontrolled). */
@@ -59,19 +53,6 @@ export interface SingleSelectProps extends SelectBaseProps {
 	/** Texto de la lista cuando la búsqueda no encuentra nada. Por defecto, «Sin resultados». */
 	emptyLabel?: string;
 }
-
-export interface TagsSelectProps extends SelectBaseProps {
-	/** Varias opciones elegidas, que el campo enseña como etiquetas. Con buscador dentro de la lista. */
-	type: "tags";
-	/** Selected options (controlled). */
-	value?: string[];
-	/** Options selected at the start (uncontrolled). */
-	defaultValue?: string[];
-	/** Recibe los valores elegidos. */
-	onChange?: (values: string[]) => void;
-}
-
-export type SelectProps = SingleSelectProps | TagsSelectProps;
 
 /** Desplegable de lista corta con el aspecto de `Input`: opciones con apoyo, icono, avatar o punto, y check en la elegida. */
 export function Select(props: SelectProps) {
@@ -93,51 +74,8 @@ export function Select(props: SelectProps) {
 	const id = givenId ?? autoId;
 	const shown = useFieldError(error, props.value);
 
-	if (props.type === "tags") {
-		return (
-			<MultiSelect
-				display="tags"
-				ref={props.ref as Ref<HTMLButtonElement>}
-				id={id}
-				label={label}
-				labelAside={labelAside}
-				required={required}
-				hint={hint}
-				error={error}
-				size={size}
-				disabled={disabled}
-				className={className}
-				placeholder={placeholder}
-				name={props.name}
-				defaultOpen={props.defaultOpen}
-				value={props.value}
-				defaultValue={props.defaultValue}
-				onChange={props.onChange}
-				options={options.map((o) =>
-					typeof o === "string"
-						? o
-						: {
-								value: o.value,
-								label: typeof o.label === "string" ? o.label : (o.textValue ?? o.value),
-								supporting: o.supporting,
-							},
-				)}
-			/>
-		);
-	}
-
-	const {
-		type: _type,
-		searchable,
-		emptyLabel,
-		value,
-		defaultValue,
-		onChange,
-		name,
-		form,
-		autoComplete,
-		defaultOpen,
-	} = props;
+	const { searchable, emptyLabel, value, defaultValue, onChange, name, form, autoComplete, defaultOpen } =
+		props;
 	const message = typeof shown.error === "string" && shown.error ? shown.error : hint;
 	const shared = {
 		id,

@@ -32,7 +32,7 @@ describe("Message", () => {
 	});
 
 	it("escribiendo: tres puntos animados (solo con movimiento) y texto para lectores de pantalla", () => {
-		const { container } = render(<Message author="Emptor" typing />);
+		const { container } = render(<Message author="Emptor" type="typing" />);
 		expect(screen.getByText("Escribiendo").className).toContain("sr-only");
 		const dots = container.querySelectorAll("i[aria-hidden]");
 		expect(dots).toHaveLength(3);
@@ -49,7 +49,7 @@ describe("Message", () => {
 				<Message sent time="18:03">
 					Adiós.
 				</Message>
-				<Message author="Emptor" typing />
+				<Message author="Emptor" type="typing" />
 			</div>
 		);
 		expect(renderToString(ui)).toContain("Escribiendo");

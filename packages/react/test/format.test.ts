@@ -8,7 +8,7 @@ import {
 	formatNumber,
 	formatPercent,
 } from "../src/internal/format.js";
-import { defaultStrings } from "../src/messages/es.js";
+import { es } from "../src/messages/es.js";
 
 const NBSP = " ";
 
@@ -37,10 +37,10 @@ describe("formatos es-ES", () => {
 
 describe("textos por defecto", () => {
 	it("en castellano y con plurales", () => {
-		expect(defaultStrings.close).toBe("Cerrar");
-		expect(defaultStrings.showMore(3)).toBe("3 más…");
-		expect(defaultStrings.charactersLeft(1)).toBe("1 carácter restante");
-		expect(defaultStrings.charactersLeft(20)).toBe("20 caracteres restantes");
+		expect(es.close).toBe("Cerrar");
+		expect(es.showMore(3)).toBe("3 más…");
+		expect(es.charactersLeft(1)).toBe("1 carácter restante");
+		expect(es.charactersLeft(20)).toBe("20 caracteres restantes");
 	});
 });
 

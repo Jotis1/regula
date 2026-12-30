@@ -11,14 +11,11 @@ export interface ContentDividerProps {
 	 * @default "single"
 	 */
 	variant?: "single" | "dual" | "fill";
-	/** Un `Button` en el centro, como "Cargar más". Sustituye a `label`. */
-	children?: ReactNode;
 	/**
-	 * Lo del centro como en el Figma: un `Button` («Añadir»), un `Button` solo icono o un `ButtonGroup` (anterior, añadir
-	 * y siguiente, o «Ver todo / Activos / Inactivos»). Es lo mismo que `children`, con nombre; si llegan los dos, gana
-	 * `actions`.
+	 * Lo del centro como en el Figma: un `Button` («Cargar más»), un `Button` solo icono o un `ButtonGroup` (anterior,
+	 * añadir y siguiente, o «Ver todo / Activos / Inactivos»). Sustituye a `label`.
 	 */
-	actions?: ReactNode;
+	children?: ReactNode;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
@@ -35,12 +32,10 @@ export function ContentDivider({
 	heading,
 	variant = "single",
 	children,
-	actions,
 	className,
 }: ContentDividerProps) {
-	const action = actions ?? children;
-	const mid = action ? (
-		action
+	const mid = children ? (
+		children
 	) : label ? (
 		<span
 			className={cx(
@@ -58,9 +53,9 @@ export function ContentDivider({
 			className={cx(
 				"flex-1",
 				LINE[variant],
-				!action && label && "min-w-6",
+				!children && label && "min-w-6",
 				// The band is as high as a text of several lines
-				!action && label && variant === "fill" && "h-auto min-h-8 self-stretch",
+				!children && label && variant === "fill" && "h-auto min-h-8 self-stretch",
 			)}
 		/>
 	);
