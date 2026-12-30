@@ -96,7 +96,10 @@ export function VerificationCodeInput({
 	const digitLabel = labels?.digit ?? m.digitOf;
 	const autoId = useId();
 	const id = givenId ?? autoId;
-	const [inner, setInner] = useState(() => cellsOf(value ?? defaultValue, digits));
+	const [stored, setInner] = useState(() => cellsOf(value ?? defaultValue, digits));
+	// `digits` can change after the first render: the boxes go with it, and the gaps stay
+	const inner =
+		stored.length === digits ? stored : Array.from({ length: digits }, (_, i) => stored[i] ?? "");
 	// The code of the parent has no gaps: while it says the same as the boxes, they keep theirs, so that erasing a digit
 	// does not move the others
 	const given = value === undefined ? inner : cellsOf(value, digits);
@@ -116,7 +119,7 @@ export function VerificationCodeInput({
 	const commit = (next: string[], from = 0, count = 0) => {
 		const wasComplete = cells.every(Boolean);
 		for (let i = from; i < from + count; i++) rewritten.current.add(i);
-		const whole = rewritten.current.size === digits;
+		const whole = next.every((_, i) => rewritten.current.has(i));
 		setInner(next);
 		const code = next.join("");
 		onChange?.(code);

@@ -259,6 +259,18 @@ describe("inline en el historial", () => {
 	});
 });
 
+describe("links in the cards", () => {
+	it("a link of the text is a link, and only to the site or to https", async () => {
+		const { inline } = await import("../src/lib/inline");
+		expect(inline("La norma es la [CMP-001](/standards/components/#cmp-001).")).toMatch(
+			/^La norma es la <a href="\/standards\/components\/#cmp-001" [^>]*>CMP-001<\/a>\.$/,
+		);
+		expect(inline("[`Card`](/components/card/)")).toMatch(/<a [^>]*><code[^>]*>Card<\/code><\/a>/);
+		for (const text of ["[x](javascript:alert(1))", "[x](//evil.test)", "`[x](/y/)`"])
+			expect(inline(text)).not.toContain("<a ");
+	});
+});
+
 describe("subidas de dependencias", () => {
 	it("una línea que solo nombra un paquete con su versión no es una entrada", () => {
 		const md = "# @jotis-me/react\n\n## 0.9.0\n\n### Patch Changes\n\n- @jotis-me/tokens@0.9.0\n";

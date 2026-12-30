@@ -12,7 +12,7 @@ import Base from "../layouts/Base.astro";
 			Volver a la portada
 		</Button>
 		<h1 class="text-xl font-semibold">Directo de muestra</h1>
-		<p class="text-sm text-tertiary">Desplázalo de lado, o gira el móvil para verlo entero.</p>
+		<p class="text-sm text-tertiary landscape:hidden">Desplázalo de lado, o gira el móvil para verlo entero.</p>
 		{/* Turned, the height is what decides: the scene fits whole in the screen */}
 		<div class="w-full landscape:mx-auto landscape:max-w-[calc((100dvh-2rem)*16/9)]">
 			<LiveDemo client:load large />

@@ -52,6 +52,23 @@ describe("VerificationCodeInput", () => {
 		expect(values()).toBe("1|2|3|4");
 	});
 
+	it("when `digits` changes, so do the boxes", async () => {
+		const onComplete = vi.fn();
+		const code = (digits: 4 | 6) => (
+			<VerificationCodeInput label="Código" digits={digits} onComplete={onComplete} />
+		);
+		const { rerender } = render(code(6));
+		await userEvent.click(screen.getAllByRole("textbox")[0] as HTMLElement);
+		await userEvent.keyboard("12");
+		rerender(code(4));
+		expect(values()).toBe("1|2||");
+		await userEvent.click(screen.getAllByRole("textbox")[2] as HTMLElement);
+		await userEvent.keyboard("34");
+		expect(onComplete).toHaveBeenCalledWith("1234");
+		rerender(code(6));
+		expect(values()).toBe("1|2|3|4||");
+	});
+
 	it("required, an incomplete code is not valid", () => {
 		render(
 			<form aria-label="Entrar">

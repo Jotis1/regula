@@ -387,6 +387,20 @@ export function CodeSnippet({
 							))}
 				</code>
 			</pre>
+			{/* The code fades out before the buttons instead of passing under them. It is as wide as the padding of the block,
+			    so at the end of the scroll it covers nothing. A marked first line keeps its background. */}
+			{(headerCopy && !onExpand) || marks[0] ? null : (
+				<span
+					aria-hidden="true"
+					className={cx(
+						"pointer-events-none absolute top-0.5 right-0.5 h-10",
+						onExpand ? "w-[78px]" : "w-[54px]",
+						vertical
+							? "[background:linear-gradient(to_left,var(--bg-primary_alt)_calc(100%-16px),transparent)]"
+							: "[background:linear-gradient(to_left,var(--bg-primary)_calc(100%-16px),transparent)]",
+					)}
+				/>
+			)}
 			{headerCopy ? null : copyButton(vertical ? "absolute top-2 right-2" : "absolute top-3 right-3")}
 			{onExpand ? (
 				<button
