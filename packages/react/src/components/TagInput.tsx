@@ -1,6 +1,7 @@
 "use client";
 
 import { type KeyboardEvent, type Ref, useId, useImperativeHandle, useRef, useState } from "react";
+import { isComposing } from "../internal/composing.js";
 import { cx } from "../internal/cx.js";
 import {
 	controlClasses,
@@ -108,6 +109,7 @@ export function TagInput({
 		},
 	);
 	const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+		if (isComposing(e)) return;
 		if (e.key === "Enter" || e.key === ",") {
 			e.preventDefault();
 			add(text);
