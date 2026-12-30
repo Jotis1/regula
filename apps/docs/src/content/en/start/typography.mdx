@@ -1,0 +1,186 @@
+---
+title: Typography and long texts
+description: The three families, the sizes of the scale and the class that styles a whole Markdown text.
+---
+
+import Code from "../../../components/compose/Code.astro";
+import Terms from "../../../components/compose/Terms.astro";
+import TypeScale from "../../../components/compose/TypeScale.astro";
+import * as sample from "../../../features/prose/sample.md";
+import { ALERTS } from "../../../features/prose/alerts";
+
+{/* The code with tabs goes here: inside a prop, MDX takes the first one of each line away */}
+
+export const REACT_PROSE = `<article className="prose">
+	<Markdown>{lesson.text}</Markdown>
+</article>`;
+
+export const ASTRO_PROSE = `<article class="prose">
+	<Content />
+</article>`;
+
+export const NOT_PROSE = `<article className="prose">
+	<p>This is how the month is going:</p>
+	<div className="not-prose">
+		<MetricCard label="Spent" value="€1,284.50" />
+	</div>
+</article>`;
+
+export const CLIENT_NEXT = `import { Fraunces, JetBrains_Mono, Nunito_Sans } from "next/font/google";
+
+const display = Fraunces({ subsets: ["latin"], variable: "--font-cliente-display" });
+const body = Nunito_Sans({ subsets: ["latin"], variable: "--font-cliente-body" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-cliente-mono", preload: false });
+
+<html
+	lang="en"
+	className={[display.variable, body.variable, mono.variable].join(" ")}
+	suppressHydrationWarning
+>`;
+
+export const CLIENT_ASTRO = `import { defineConfig, fontProviders } from "astro/config";
+
+const provider = fontProviders.google();
+const weights = ["400 700"];
+
+export default defineConfig({
+	fonts: [
+		{ provider, weights, name: "Fraunces", cssVariable: "--font-cliente-display" },
+		{ provider, weights, name: "Nunito Sans", cssVariable: "--font-cliente-body" },
+		{
+			provider,
+			weights,
+			name: "JetBrains Mono",
+			cssVariable: "--font-cliente-mono",
+			fallbacks: ["monospace"],
+		},
+	],
+});`;
+
+export const CLIENT_ASTRO_HEAD = `---
+import { Font } from "astro:assets";
+---
+<head>
+	<Font cssVariable="--font-cliente-display" preload={[{ style: "normal" }]} />
+	<Font cssVariable="--font-cliente-body" preload={[{ style: "normal" }]} />
+	<Font cssVariable="--font-cliente-mono" />
+</head>`;
+
+export const CLIENT_THEME = `@import "tailwindcss";
+@import "@jotis-me/react/styles.css";
+
+@theme inline {
+	--font-display: var(--font-cliente-display), sans-serif;
+	--font-body: var(--font-cliente-body), sans-serif;
+	--font-mono: var(--font-cliente-mono), monospace;
+}`;
+
+On a screen, the components set the type. This page is for everything else: a headline on its own and, above all, texts that arrive already written, such as a Markdown file, a blog post or a lesson. What you have to follow is in the [typography standards](/standards/typography/).
+
+## Families
+
+<Terms
+	items={[
+		{ term: "Geist", text: "`font-body`. Everything that is read and used. It is already set." },
+		{ term: "Bricolage Grotesque", text: "`font-display`. Headlines and key figures, at large sizes." },
+		{ term: "Geist Mono", text: "`font-mono`. Code." },
+	]}
+/>
+
+All three come with `@jotis-me/react/styles.css`, without asking another server for anything.
+
+## A client's typeface
+
+An app made for a client can change all three families, or just one. Regula's are the default ones. Each family keeps its role, and how well the new ones read is up to whoever changes them. Choose some with weights from 400 to 700.
+
+In Next.js, in `app/layout.tsx`, `next/font` gives one CSS variable per typeface. They go on `<html>`:
+
+<Code code={CLIENT_NEXT} language="tsx" />
+
+In Astro, typefaces are declared in `astro.config.mjs`:
+
+<Code code={CLIENT_ASTRO} language="js" />
+
+And they are loaded in the `<head>` of the layout:
+
+<Code code={CLIENT_ASTRO_HEAD} language="astro" />
+
+In both, the style sheet says which family is which, after the `@import` lines:
+
+<Code code={CLIENT_THEME} language="css" />
+
+It has to be `@theme inline`: changing them in `:root` does nothing to `font-body`, `font-display` or `font-mono`. The typefaces are downloaded when the app is built and served from your own site, as [`PRF-005`](/standards/performance/#prf-005) asks. If the client gives you the files, use `next/font/local` or `fontProviders.local()`.
+
+The styles still declare Regula's typefaces, but the browser only downloads the ones the page uses.
+
+## Scale
+
+Each size comes with its line height. The numbers are the size of the type and of the line.
+
+<TypeScale />
+
+## A long text
+
+The HTML that comes out of Markdown has no classes. Put `prose` on what wraps it and each tag gets its style, in light and dark: headings, lists, tasks, quotes, code, keys, tables and images with a caption.
+
+This Markdown:
+
+<Code code={sample.rawContent().trim()} language="md" />
+
+Looks like this:
+
+<div class="prose my-6 rounded-2xl border border-secondary p-5 sm:p-8" data-prose-sample data-demo>
+	<sample.Content />
+</div>
+
+## In your app
+
+In Next, with the Markdown package you use:
+
+<Code code={REACT_PROSE} language="tsx" />
+
+In Astro, with a collection or a `.md`:
+
+<Code code={ASTRO_PROSE} language="astro" />
+
+If somebody else writes the text, sanitise it before you render it, as [`SEC-015`](/standards/security/#sec-015) asks.
+
+## Alerts like GitHub's
+
+`prose` also styles GitHub's alerts, the ones that start with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`:
+
+<Code
+	code={`> [!TIP]
+> Write the expense down the same day and don't go looking for it in March.`}
+	language="md"
+/>
+
+Markdown does not have them built in: a plugin converts them, such as `rehype-github-alerts` or `remark-github-blockquote-alert`. It does so when the HTML is generated, so the page needs no JavaScript for them. The titles come out in English; in `rehype-github-alerts` you change them with its `alerts` option.
+
+<div class="prose my-6" data-prose-alerts data-demo>
+	{ALERTS.map((a) => (
+		<div class={`markdown-alert markdown-alert-${a.kind}`}>
+			<p class="markdown-alert-title">
+				<a.icon />
+				{a.title}
+			</p>
+			<p>{a.text}</p>
+		</div>
+	))}
+</div>
+
+They are for texts. On a screen, the notice is [`Alert`](/components/alert/).
+
+## A component in the middle
+
+`prose` would also style what is inside a component. Wrap it in `not-prose` and it stays as it is:
+
+<Code code={NOT_PROSE} language="tsx" />
+
+To copy the code, sort a table or select rows, use [`CodeSnippet`](/components/code-snippet/) and [`Table`](/components/table/). The `prose` ones are only for reading.
+
+## Changing something
+
+A class on a tag always wins over `prose`, without `!important`:
+
+<Code code={`<h2 className="mt-0">Summary</h2>`} language="tsx" />

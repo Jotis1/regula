@@ -1,0 +1,93 @@
+---
+title: Calendar
+description: "A diary with its appointments: see what is on each day, open an event without losing the month, and create, edit or delete one."
+---
+
+A recipe is a starting point, not a standard. What you do have to follow are the [composition standards](/standards/composition/).
+
+## What people come for
+
+To find out what they have on and when. After that, to look at an event or add another.
+
+## What they see first
+
+The month, with today marked. When an event is opened, its time and its day. In the example, each type of lesson has its colour. On a phone each day keeps just a dot, and the chosen day can be read below.
+
+## Opening an event
+
+[`CalendarView`](/components/calendar-view/) makes room for it and [`EventDetail`](/components/event-detail/) renders the event. The app only has to store which one is open:
+
+```tsx
+const [openId, setOpenId] = useState<string>();
+const [draft, setDraft] = useState<Draft>();
+const open = events.find((event) => event.id === openId);
+const close = () => setOpenId(undefined);
+
+<CalendarView
+	events={events}
+	actions={<Button onClick={() => setDraft({ date: new Date() })}>New event</Button>}
+	onSelectEvent={(event) => setOpenId(String(event.id))}
+	selectedEvent={openId}
+	onCloseDetail={close}
+	onAddEvent={(date) => setDraft({ date })}
+	detail={
+		open && (
+			<EventDetail
+				title={open.title}
+				time={open.start}
+				endTime={open.end}
+				date={open.day}
+				onEdit={() => setDraft(open)}
+				onDelete={() => remove(open)}
+				onClose={close}
+			/>
+		)
+	}
+/>
+```
+
+Store the `id` and not the whole event: that way, after an edit, the detail shows the new version.
+
+## Pressing a day
+
+It brings up the list of what is on that day, with "Add". With `onAddEvent`, the calendar already does this.
+
+## What an event shows
+
+When it is, always at the top. The rest, only if it has it: where, who with, what to bring, the link to the call. Each type of event needs its own things, and [`EventDetail`](/components/event-detail/) comes with four examples and their code.
+
+## Creating and editing
+
+A short form in a [`Modal`](/components/modal/), with the day already filled in if they come from one.
+
+1. **What and when:** the title in an [`Input`](/components/input/), and the day and time in a [`DatePicker`](/components/date-picker/).
+2. **The rest, optional:** place, link, people and a note.
+3. On saving, the calendar shows the event on its day. If it is in another month, say so in a notice.
+
+For errors and for leaving without saving, use the [form recipe](/recipes/form/).
+
+## Deleting
+
+Delete straight away and show a notice with "Undo" ([`CPS-015`](/standards/composition/#cps-015)). If the event notifies other people, ask first in a [`Modal`](/components/modal/): what reaches them can no longer be undone.
+
+Close the detail at the same time as you delete. The event is no longer in the month, so move the focus to something that is still there, such as "New event".
+
+## On a phone
+
+The calendar takes care of it: the month shows dots, the list for the day goes below and the event opens in a window. Pass `onClose` to `EventDetail` so that this window has its X.
+
+## What is usually too much
+
+- "Time:", "Place:" and "Attendees:". They explain themselves.
+- A line between each group of the detail. Space is enough.
+- One colour per event that means nothing. Use one per type or per calendar, and only a few.
+
+## Think about this too
+
+- **An empty month.** The month looks the same, and "New event" is still at the top.
+- **A day with many events.** The month shows three and says how many are left.
+- **Another time zone.** A flight has two: write each time with its city.
+
+## What to build it with
+
+[`CalendarView`](/components/calendar-view/), [`EventDetail`](/components/event-detail/), [`Modal`](/components/modal/), [`DatePicker`](/components/date-picker/) and [`ToastProvider`](/components/toast-provider/) for "Undo".
