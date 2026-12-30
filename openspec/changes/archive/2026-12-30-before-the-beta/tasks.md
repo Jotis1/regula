@@ -60,5 +60,5 @@
 
 ## 5. Cierre
 
-- [ ] 5.1 Los arreglos del 2 llevan un test que falla sin ellos
-- [ ] 5.2 CI en verde en cada PR y 0.28.0 publicada
+- [x] 5.1 Los arreglos del 2 llevan un test que falla sin ellos
+- [x] 5.2 CI en verde en cada PR y 0.28.0 publicada

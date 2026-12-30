@@ -244,7 +244,7 @@ El área de idioma SHALL fijar, con nivel DEBE y para todos los proyectos, una n
 - **THEN** enseña un texto de evento con «·» como separador y un comentario con «—», y el que la cumple, los mismos textos con «-»
 
 ### Requirement: Excepciones de la tipografía
-`LNG-005` SHALL permitir citar el carácter suelto entre comillas latinas o en código (`«·»`), para poder nombrarlo. Quedan fuera los commits de los bots, el historial (`CHANGELOG.md`, los cambios archivados de OpenSpec), lo congelado (`reference/`) y lo que genera una herramienta de fuera (`.claude/`).
+`LNG-005` SHALL permitir citar el carácter suelto entre comillas latinas o en código (`«·»`), para poder nombrarlo. Quedan fuera los commits de los bots, el historial (`CHANGELOG.md`, los cambios archivados de OpenSpec) y lo que genera una herramienta de fuera (`.claude/`).
 
 #### Scenario: Nombrar el carácter
 - **WHEN** el enunciado de la norma escribe «·» para decir qué carácter no se usa
