@@ -75,3 +75,19 @@ rules:
 
 - **Que todo acabe en tarjetas.** La ficha lo frena, pero no lo impide. Se mira en las próximas apps de prueba.
 - **Que el hook moleste.** Solo salta una vez por sesión y al crear. Si aun así estorba, se quita de `settings.json` sin tocar nada más.
+
+## Medido el 2026-12-30
+
+Con Claude Code 2.1.358 en Windows, en modo no interactivo (`claude -p`) y con Haiku. Una medida por caso.
+
+| Qué | Resultado |
+| --- | --- |
+| Contexto que ocupa `alwaysLoad` | 2.465 tokens más por sesión (de 42.689 a 45.154) |
+| Arranque con el servidor accesible | Igual con y sin `alwaysLoad`: 4,7 s |
+| Servidor que rechaza la conexión | Arranca y responde sin esperar: 2,5 s |
+| Servidor que no contesta | 19 s, con y sin `alwaysLoad`: la espera no la pone la opción |
+| Subagente | Mismo `session_id` que la sesión principal, con su `agent_id` aparte: la marca vale para los dos |
+| Tras `/compact` y al retomar la sesión | Mismo `session_id` |
+
+- **El hook se aplica también a los subagentes.** Si la sesión principal ya ha consultado Regula, un subagente pasa sin consultar.
+- **Falta por comprobar:** el arranque de una sesión interactiva con el servidor sin contestar, y que otro cliente ignore `alwaysLoad`. Lo segundo se mira antes de ponerlo en `AGT-003` (D3).
