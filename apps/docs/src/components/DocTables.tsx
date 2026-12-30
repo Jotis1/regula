@@ -43,6 +43,7 @@ const EXCEPTION_COLUMNS: TableColumn<ContrastException>[] = [
 		key: "name",
 		label: "Token",
 		primary: true,
+		wrap: true,
 		render: (e) => (
 			<>
 				<span className="font-mono text-code-xs whitespace-nowrap">{e.name}</span>
@@ -173,6 +174,7 @@ export function TokenTable({
 					key: "name",
 					label: head[0],
 					primary: true,
+					wrap: true,
 					render: (row) => (
 						<>
 							<TokenCopy row={row} />

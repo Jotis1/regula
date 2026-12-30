@@ -688,6 +688,8 @@ export function Table<R = Record<string, unknown>>({
 		return typeof text === "string" && text ? text : undefined;
 	};
 
+	// Only one can take all the width that is left; several share it by what they hold
+	const wrapped = columns.filter((c) => c.wrap).length;
 	return (
 		<Card
 			title={title}
@@ -855,7 +857,10 @@ export function Table<R = Record<string, unknown>>({
 											className={cx(
 												"border-b border-secondary text-sm",
 												c.wrap
-													? "w-full min-w-24 wrap-break-word @xl:min-w-48"
+													? cx(
+															"min-w-24 wrap-break-word @xl:min-w-48",
+															wrapped === 1 && "w-full",
+														)
 													: "whitespace-nowrap",
 												side,
 												c.narrow && "@max-xl:hidden",
