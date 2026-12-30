@@ -10,7 +10,7 @@ El paquete de tokens SHALL exponer cada token de color de la guía (fondos, text
 
 #### Scenario: Valor claro por defecto
 - **WHEN** una página carga el CSS de tokens sin activar el tema oscuro
-- **THEN** `--text-primary` vale `#171717` y `--bg-primary` vale el blanco de la guía
+- **THEN** `--text-primary` vale `#18181b` y `--bg-primary` vale el blanco de la guía
 
 #### Scenario: Valor oscuro con la clase de tema
 - **WHEN** un ancestro del elemento tiene la clase `dark-mode`
@@ -51,11 +51,11 @@ El tema SHALL exponer `text-xs`…`text-xl` y `text-display-xs`…`text-display-
 - **THEN** el padding es 24px, el valor de `spacing-3xl`
 
 ### Requirement: Anillo de foco
-El tema SHALL ofrecer las sombras `focus-ring-shadow` (hueco de 2px en `bg-primary` y anillo de 4px en `focus-ring`) y `focus-ring-error-shadow`, con el hueco en `#0A0A0A` en oscuro.
+El tema SHALL ofrecer las sombras `focus-ring-shadow` (hueco de 2px en `bg-primary` y anillo de 4px en `focus-ring`) y `focus-ring-error-shadow`, con el hueco en `#09090B` en oscuro.
 
 #### Scenario: Foco en oscuro
 - **WHEN** un control enfocado usa `focus-ring-shadow` dentro de `.dark-mode`
-- **THEN** el hueco interior es `#0A0A0A` y el anillo es `#615FFF`
+- **THEN** el hueco interior es `#09090B` y el anillo es `#615FFF`
 
 ### Requirement: Fuentes de la suite incluidas
 El paquete SHALL incluir Geist, Geist Mono y Bricolage Grotesque en woff2 variable con sus `@font-face`, cargables sin depender de servicios de terceros.
@@ -69,14 +69,14 @@ El paquete SHALL exportar los tokens como JSON y como módulo JS/TS tipado, con 
 
 #### Scenario: Leer un token en TypeScript
 - **WHEN** un módulo importa los tokens y lee `text-primary`
-- **THEN** obtiene `{ light: "#171717", dark: "#fafafa" }` con tipos que rechazan nombres inexistentes en compilación
+- **THEN** obtiene `{ light: "#18181b", dark: "#fafafa" }` con tipos que rechazan nombres inexistentes en compilación
 
 ### Requirement: Tema claro forzado
 El CSS de tokens SHALL publicar la clase `light-mode`, que dentro de su contenedor SHALL devolver cada token de color y de sombra a su valor claro, con los valores de la misma fuente de tokens que `:root`. Anidar un `dark-mode` dentro de un `light-mode` no está soportado.
 
 #### Scenario: Claro dentro de oscuro
 - **WHEN** un elemento está dentro de un `light-mode` que a su vez está dentro de un `dark-mode`
-- **THEN** `--text-primary` vale `#171717` y `--bg-primary` vale el blanco de la guía en ese elemento, y fuera del `light-mode` siguen con su valor oscuro
+- **THEN** `--text-primary` vale `#18181b` y `--bg-primary` vale el blanco de la guía en ese elemento, y fuera del `light-mode` siguen con su valor oscuro
 
 #### Scenario: Mismos valores que el tema claro
 - **WHEN** se compara el bloque `light-mode` con los valores de `:root`
@@ -132,3 +132,10 @@ Las familias del tema SHALL ser un valor por defecto: una app SHALL poder cambia
 #### Scenario: La letra de un cliente
 - **WHEN** una app declara las tres familias en un `@theme inline` después de importar los estilos de Regula
 - **THEN** `font-body`, `font-display`, `font-mono` y el texto sin clase usan las de la app
+
+### Requirement: Una sola familia de grises
+Los grises de los tokens y de los componentes SHALL salir de la escala `zinc` de Tailwind. Las marcas de terceros y las paletas que enseñan otros grises a propósito SHALL quedar fuera, escritas en una lista.
+
+#### Scenario: Un gris de otra familia
+- **WHEN** alguien escribe `#737373` en un componente que no está en la lista
+- **THEN** los tests fallan y dicen dónde está

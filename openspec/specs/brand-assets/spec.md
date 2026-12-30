@@ -48,7 +48,7 @@ El sistema SHALL mantener un registro de apps con nombre, letras y tono: Ornatus
 - **THEN** la virgulilla tiene la misma longitud y posición en ambos
 
 ### Requirement: Variantes del icono de app
-`AppIcon` SHALL ofrecer las variantes `primary` (fondo `T-950`, letras `T-300`/`T-500`), `solid` (fondo `T-600`, letras blancas, sin virgulilla), `light` (fondo `T-50` con borde `T-200`, letras `T-800`/`T-600`) y `mono` (fondo `neutral-950`, blanco/`neutral-400`).
+`AppIcon` SHALL ofrecer las variantes `primary` (fondo `T-950`, letras `T-300`/`T-500`), `solid` (fondo `T-600`, letras blancas, sin virgulilla), `light` (fondo `T-50` con borde `T-200`, letras `T-800`/`T-600`) y `mono` (fondo `zinc-950`, blanco/`zinc-400`).
 
 #### Scenario: Variante clara
 - **WHEN** se pinta `AppIcon` de Vinculum con `variant="light"`
