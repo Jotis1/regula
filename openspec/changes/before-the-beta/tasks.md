@@ -46,7 +46,7 @@
 - [x] 3.6 Salen las props de D4, con sus fichas, ejemplos y tests
 - [x] 3.7 Nombres de D3, con sus fichas, ejemplos y tests
 - [x] 3.8 Borrar las muestras `*-before.json` de estos ocho, si su aspecto por defecto tiene captura
-- [ ] 3.9 Hoja de antes y después, en claro y oscuro, aprobada por Jotis
+- [x] 3.9 Hoja de antes y después, en claro y oscuro, aprobada por Jotis
 - [x] 3.10 Changeset con cada cambio y qué poner en su lugar
 
 ## 4. Lo que sobra (PR 4)
