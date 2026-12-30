@@ -35,7 +35,7 @@ export const tweaks: Record<string, Tweak> = {
 			{
 				label: "Mover con el asa",
 				value: () => {},
-				code: "({ item, target, position }) => mover(item.id, target.id, position)",
+				code: "({ item, target, position }) => console.log(item.id, target.id, position)",
 			},
 		],
 	},

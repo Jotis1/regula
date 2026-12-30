@@ -59,15 +59,16 @@ export function useTyping({
 	const line = at ? all[at.line] : undefined;
 	const writing = at !== null && at.line < end;
 	const folded = at !== null && skip(at.line);
+	// Not the line itself, which is another object in every render: the wait would start again and never end
+	const more = at !== null && isTyped(line) && at.letter < (line?.text.length ?? 0);
 	useEffect(() => {
 		if (!at || !writing || !seen || paused) return;
-		const more = isTyped(line) && at.letter < (line?.text.length ?? 0);
 		const timer = setTimeout(
 			() => setAt(more ? { ...at, letter: at.letter + 1 } : { line: at.line + 1, letter: 0 }),
 			folded ? 0 : more ? LETTER : LINE,
 		);
 		return () => clearTimeout(timer);
-	}, [at, writing, seen, paused, line, folded]);
+	}, [at, writing, seen, paused, more, folded]);
 
 	return {
 		/** The letter being written in this line; `undefined`, it is whole. */

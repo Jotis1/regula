@@ -1,5 +1,6 @@
 import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
+import { es } from "../messages/es.js";
 
 export interface FieldGroupProps {
 	/** Title of the group: what its fields have in common. */
@@ -10,8 +11,10 @@ export interface FieldGroupProps {
 	hint?: ReactNode;
 	/** Error of the group as a whole, under its fields, or `true` to mark it without a text. */
 	error?: string | boolean;
-	/** Adds the asterisk after the title. */
+	/** Adds the asterisk after the title, and says it to a screen reader. */
 	required?: boolean;
+	/** What a screen reader says of a required group. @default "obligatorio" */
+	requiredLabel?: string;
 	/** Turns off every field of the group: none can be used or is sent. */
 	disabled?: boolean;
 	/**
@@ -30,6 +33,7 @@ export function FieldGroup({
 	hint,
 	error,
 	required,
+	requiredLabel = es.required,
 	disabled,
 	appearance = "plain",
 	className,
@@ -58,12 +62,16 @@ export function FieldGroup({
 			>
 				{label}
 				{required ? (
-					<span
-						aria-hidden="true"
-						className={cx("ml-0.5", error ? "text-error-primary" : "text-brand-tertiary")}
-					>
-						*
-					</span>
+					<>
+						<span
+							aria-hidden="true"
+							className={cx("ml-0.5", error ? "text-error-primary" : "text-brand-tertiary")}
+						>
+							*
+						</span>
+						{/* A `fieldset` cannot be aria-required */}
+						<span className="sr-only"> ({requiredLabel})</span>
+					</>
 				) : null}
 			</legend>
 			{hint ? (

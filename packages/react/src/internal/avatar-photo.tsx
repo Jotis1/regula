@@ -10,6 +10,8 @@ export function useImageFailed(src: string) {
 		// `decode` and not `naturalWidth`: an SVG without a size has none
 		const el = ref.current;
 		if (el?.complete && !el.naturalWidth) el.decode?.().catch(() => setFailed(src));
+		// With another image it is forgotten: the network may be back when this one returns
+		return () => setFailed(undefined);
 	}, [src]);
 	return { ref, failed: failed === src, onError: () => setFailed(src) };
 }

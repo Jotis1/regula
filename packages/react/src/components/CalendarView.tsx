@@ -187,9 +187,9 @@ interface Placed {
 
 /**
  * Eventos de un día con su hueco: los que se pisan se reparten el ancho de la columna. El que pasa de medianoche sigue al
- * día siguiente.
+ * día siguiente. The ones that are whole out of `first` and `last` do not count: a button there would take the focus.
  */
-function layoutDay(events: CalendarEvent[], day: Date): Placed[] {
+function layoutDay(events: CalendarEvent[], day: Date, first: number, last: number): Placed[] {
 	const items = events
 		.map((event) => {
 			const time = minutesOf(event.date);
@@ -203,7 +203,7 @@ function layoutDay(events: CalendarEvent[], day: Date): Placed[] {
 				end: Math.min(DAY, from + length),
 			};
 		})
-		.filter(({ start, end }) => start < DAY && end > 0)
+		.filter(({ start, end }) => start < Math.min(DAY, last) && end > Math.max(0, first))
 		// So that what is left of it after midnight can be seen
 		.map((it) => ({ ...it, end: Math.min(DAY, Math.max(it.end, it.start + 15)) }))
 		.sort((a, b) => a.start - b.start || b.end - a.end);
@@ -549,7 +549,8 @@ function TimeGrid({
 }: {
 	days: Date[];
 	events: CalendarEvent[];
-	now: Date;
+	/** Without it, the hour is not known yet. */
+	now?: Date;
 	today: Date;
 	startHour: number;
 	hours: [number, number];
@@ -566,7 +567,7 @@ function TimeGrid({
 		if (scroller.current) scroller.current.scrollTop = Math.max(0, (startHour - from - 0.5) * HOUR);
 	}, [startHour, from]);
 	const origin = from * 60;
-	const nowMin = minutesOf(now);
+	const nowMin = now ? minutesOf(now) : -1;
 	const nowShown = days.some((d) => same(d, today)) && nowMin >= origin && nowMin <= to * 60;
 	return (
 		<section
@@ -576,7 +577,8 @@ function TimeGrid({
 			aria-label={t.schedule}
 			className="max-h-[640px] overflow-y-auto focus-visible:shadow-focus-ring focus-visible:outline-none"
 		>
-			<div className="relative flex overflow-hidden" style={{ height: (to - from) * HOUR }}>
+			{/* `clip`: a hidden box still scrolls to show what has the focus, and the hours would move */}
+			<div className="relative flex overflow-clip" style={{ height: (to - from) * HOUR }}>
 				<div className="relative w-12 flex-none bg-secondary @xl:w-16" aria-hidden="true">
 					{Array.from({ length: Math.max(0, to - from - 1) }, (_, i) => (
 						<span
@@ -595,7 +597,7 @@ function TimeGrid({
 				</div>
 				<div className="flex min-w-0 flex-1">
 					{days.map((d) => {
-						const placed = layoutDay(events, d);
+						const placed = layoutDay(events, d, origin, to * 60);
 						return (
 							<ul
 								key={d.getTime()}
@@ -642,6 +644,23 @@ function TimeGrid({
 	);
 }
 
+/** `given`, or the clock, minute by minute. The server does not know what time it is for whoever looks: it starts empty. */
+function useNow(given?: Date): Date | undefined {
+	const [now, setNow] = useState<Date>();
+	const own = !given;
+	useIsoLayoutEffect(() => {
+		if (!own) return;
+		let timer: ReturnType<typeof setTimeout>;
+		const tick = () => {
+			setNow(new Date());
+			timer = setTimeout(tick, 60000 - (Date.now() % 60000));
+		};
+		tick();
+		return () => clearTimeout(timer);
+	}, [own]);
+	return given ?? now;
+}
+
 /** Calendario con vistas de mes, semana y día, cabecera con la fecha de hoy y navegación. */
 export function CalendarView({
 	events = [],
@@ -670,8 +689,8 @@ export function CalendarView({
 	const Heading = `h${headingLevel}` as "h3";
 	const DayHeading = `h${Math.min(headingLevel + 1, 6)}` as "h4";
 	const t = { ...m, ...labels };
-	const now = todayProp ?? new Date();
-	const today = day0(now);
+	const now = useNow(todayProp);
+	const today = day0(now ?? new Date());
 	const startMonth = month ?? today;
 	const [view, setView] = useControllable(viewProp, defaultView, onViewChange);
 	const hasSelector = viewProp !== undefined || onViewChange !== undefined || defaultView !== "month";
@@ -715,8 +734,14 @@ export function CalendarView({
 	// The day whose card is open, with `onAddEvent`
 	const [card, setCard] = useState<Date>();
 	const pressable = onSelectDate || onAddEvent;
-	const eventsOf = (d: Date) =>
-		events.filter((e) => same(day0(e.date), d)).sort((a, b) => a.date.getTime() - b.date.getTime());
+	const byDay = new Map<number, CalendarEvent[]>();
+	for (const e of [...events].sort((a, b) => a.date.getTime() - b.date.getTime())) {
+		const key = day0(e.date).getTime();
+		const list = byDay.get(key);
+		if (list) list.push(e);
+		else byDay.set(key, [e]);
+	}
+	const eventsOf = (d: Date) => byDay.get(d.getTime()) ?? [];
 	// La semana empieza en lunes
 	const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
 	const weeks = Math.ceil((lead + new Date(y, mo + 1, 0).getDate()) / 7);

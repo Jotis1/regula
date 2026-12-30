@@ -116,11 +116,10 @@ function sparkPath(data: number[], w: number, h: number) {
 	const max = Math.max(...numbers);
 	const span = max - min || 1;
 	const pts = data
-		.map((v, i) => [
-			data.length === 1 ? w / 2 : (i / (data.length - 1)) * w,
-			2 + (1 - (v - min) / span) * (h - 4),
-		])
-		.filter(([, y]) => Number.isFinite(y));
+		.map((v, i) => [(i / (data.length - 1)) * w, 2 + (1 - (v - min) / span) * (h - 4)])
+		.filter((_, i) => Number.isFinite(data[i]));
+	// A single point has no line: it goes from side to side
+	if (pts.length === 1) pts.splice(0, 1, [0, h / 2], [w, h / 2]);
 	const from = pts[0]?.[0] ?? 0;
 	const to = pts.at(-1)?.[0] ?? w;
 	const line = pts

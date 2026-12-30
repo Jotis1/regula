@@ -93,6 +93,8 @@ export interface OptionSelectProps {
 	value?: string;
 	defaultValue?: string;
 	onChange?: (value: string) => void;
+	/** `onChange` also when the option that was already chosen is pressed: for a list that does something to what is selected. */
+	repeats?: boolean;
 	name?: string;
 	form?: string;
 	autoComplete?: string;
@@ -127,6 +129,7 @@ export function OptionSelect({
 	value,
 	defaultValue,
 	onChange,
+	repeats,
 	name,
 	form,
 	autoComplete,
@@ -157,6 +160,9 @@ export function OptionSelect({
 	// The native select inside: drawn by the browser it has no option marked as its first one, and emptying the form would
 	// send nothing while the field still shows a value
 	const root = useRef<HTMLDivElement>(null);
+	const again = (option: Element, key: string) => {
+		if (repeats && option.getAttribute("aria-selected") === "true") onChange?.(key);
+	};
 	const native = () => root.current?.querySelector("select");
 	const first = useRef(value ?? initial);
 	useFormReset(native, () => {
@@ -250,6 +256,10 @@ export function OptionSelect({
 							value={o}
 							textValue={o.textValue}
 							isDisabled={o.disabled}
+							// React Aria says nothing when the one that is chosen is pressed. The key acts when it goes down, and
+							// the mouse, when it goes up
+							onPressStart={(e) => e.pointerType === "keyboard" && again(e.target, o.value)}
+							onPressUp={(e) => e.pointerType !== "keyboard" && again(e.target, o.value)}
 							className={cx(
 								"group mx-1.5 my-px flex cursor-pointer items-center gap-2 rounded-md px-2 py-2.5 outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-focused:bg-primary_hover data-hovered:bg-primary_hover",
 								text,

@@ -10,6 +10,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { isComposing } from "../internal/composing.js";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { Layer } from "../internal/layer.js";
@@ -227,6 +228,7 @@ function CommandSearch({
 		onClose?.();
 	};
 	const onKeyDown = (e: KeyboardEvent) => {
+		if (isComposing(e)) return;
 		const n = Math.max(flat.length, 1);
 		if (e.key === "ArrowDown") {
 			e.preventDefault();

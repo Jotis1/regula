@@ -41,13 +41,13 @@ import {
 	type Control,
 	childrenOf,
 	codeOf,
-	controlsOf,
 	type Playground as Data,
 	disabledProps,
 	initialState,
 	propsFor,
 	type State,
 	type Tweak,
+	withTweaks,
 } from "../lib/playground";
 import { resolveIcons } from "../lib/playground-icons";
 import {
@@ -131,18 +131,7 @@ const propName = (prop: string) => <span className="font-mono text-sm text-prima
 
 function Loaded({ playground: data, rows }: { playground: Data; rows: PropRow[] }) {
 	const { Component, tweaks } = use(load(data.name));
-	// Los ajustes de cliente (contenido preparado, con nodos) no cruzan de Astro: los controles se rehacen con ellos
-	const playground = tweaks
-		? {
-				...data,
-				controls: controlsOf(
-					rows,
-					{ ...data.start.tweaks, ...tweaks },
-					data.start.props,
-					data.start.children,
-				),
-			}
-		: data;
+	const playground = withTweaks(data, rows, tweaks);
 	const [state, setState] = useState(() => initialState(playground));
 	const [shortcut, setShortcut] = useState<string>();
 	const [query, setQuery] = useState("");

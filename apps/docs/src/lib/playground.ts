@@ -2,6 +2,7 @@
 // props (`propsOf`) salen los controles: un selector por prop con valores cerrados, un interruptor por booleano, un
 // campo numérico por número y un selector de icono por prop de icono. Los ajustes de cada componente (rango de un
 // número, contenido preparado, props ocultas) y su punto de partida se escriben en su `Start`.
+import { astroPage, crossesAstro, isLive } from "./client-code";
 import { type Constant, constantOf } from "./constants";
 import type { PropRow } from "./props";
 
@@ -523,6 +524,20 @@ export function propsFor(pg: Pick<Playground, "start" | "controls">, state: Stat
 	return props;
 }
 
+/** The example with what its module of the client prepares (nodes, dates), which does not cross from Astro. */
+export const withTweaks = (pg: Playground, rows: PropRow[], tweaks?: Record<string, Tweak>): Playground =>
+	tweaks
+		? {
+				...pg,
+				controls: controlsOf(
+					rows,
+					{ ...pg.start.tweaks, ...tweaks },
+					pg.start.props,
+					pg.start.children,
+				),
+			}
+		: pg;
+
 /** El texto entre las etiquetas, salvo que una regla lo desactive (`children` en su `disable`). */
 export function childrenOf(pg: Pick<Playground, "start" | "controls">, state: State): string | undefined {
 	if ("children" in disabledProps(pg, state) || pg.start.children === undefined) return undefined;
@@ -688,13 +703,12 @@ export function codeOf(
 				`import { ${[...names, ...(module === REACT ? types : [])].join(", ")} } from "${module}";`,
 		)
 		.join("\n");
-	const astro = jsxLines(pg, state, pg.interactive ? "client:load" : "");
-	// A component with a hook needs it in Next.js
-	const client = pg.controls.some(
-		(c) => c.kind === "content" && c.options.find((o) => o.label === state[c.prop])?.setup,
-	)
-		? '"use client";\n\n'
-		: "";
+	const code = [...next.constants.map((c) => c.code), next.code].join("\n");
+	const live = isLive(code, pg.interactive && UNTITLED in importsOf(pg, state));
+	// What does not go from an .astro file to React is a component of its own, in both
+	const page = !crossesAstro(code, live);
+	const astro = jsxLines(pg, state, pg.interactive || live ? "client:load" : "");
+	const client = live ? '"use client";\n\n' : "";
 	const top = [imp, ...next.constants.map((c) => c.code)].join("\n\n");
 	// The lines of each constant, which are of its prop too, from the first of the imports
 	const own: Record<string, number[]> = {};
@@ -712,13 +726,19 @@ export function codeOf(
 				[...(own[prop] ?? []).map((n) => n + above), ...ns.map((n) => n + by)],
 			]),
 		);
+	const jsx = page
+		? `export default function Page() {\n\treturn (\n\t\t${next.code.replaceAll("\n", "\n\t\t")}\n\t);\n}`
+		: next.code;
+	const above = client ? 2 : 0;
 	return {
-		next: `${client}${top}\n\n${next.code}`,
-		astro: `---\n${top}\n---\n\n${astro.code}`,
+		next: `${client}${top}\n\n${jsx}`,
+		astro: page
+			? astroPage(pg.interactive || live ? " client:load" : "")
+			: `---\n${top}\n---\n\n${astro.code}`,
 		// Antes del JSX van las importaciones y una línea en blanco; en Astro, además, las dos rayas del frontmatter
 		lines: {
-			next: shift(next.lines, head + 1 + (client ? 2 : 0), client ? 2 : 0),
-			astro: shift(astro.lines, head + 3, 1),
+			next: shift(next.lines, head + 1 + above + (page ? 2 : 0), above),
+			astro: page ? {} : shift(astro.lines, head + 3, 1),
 		},
 	};
 }

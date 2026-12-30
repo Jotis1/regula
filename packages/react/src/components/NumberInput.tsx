@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, ChevronUp, Minus, Plus } from "@untitledui/icons";
-import { type Ref, type RefObject, useContext, useEffect, useId, useRef } from "react";
+import { type Ref, type RefObject, useContext, useEffect, useId, useRef, useState } from "react";
 import {
 	Input as AriaInput,
 	Button,
@@ -121,7 +121,8 @@ function DecimalDot({ field, locale }: { field: RefObject<HTMLElement | null>; l
 /** Whether a value falls on a step that starts at `from`. */
 const onStep = (value: number, from: number, step: number) => {
 	const steps = (value - from) / step;
-	return Math.abs(steps - Math.round(steps)) < 1e-9;
+	// The error of a division grows with its result: 113791.93 is on a step of 0.01
+	return Math.abs(steps - Math.round(steps)) < 1e-9 + Math.abs(steps) * 1e-12;
 };
 
 /** Campo numérico con botones para restar y sumar, mínimo, máximo y paso, en formato `es-ES`. */
@@ -158,6 +159,7 @@ export function NumberInput({
 	const message = typeof error === "string" && error ? error : hint;
 	const field = useRef<HTMLDivElement>(null);
 	const given = value ?? defaultValue;
+	const [inner, setInner] = useState(defaultValue ?? Number.NaN);
 	const off = step && min != null && given != null && !onStep(given, min, step);
 	// React Aria counts the steps from `min` and would show another number. If it falls on a step from 0, they start there
 	const fromZero = off && onStep(given, 0, step);
@@ -176,10 +178,13 @@ export function NumberInput({
 		>
 			<I18nProvider locale={m.locale}>
 				<NumberField
-					value={value}
+					// Always controlled: with `validate`, React Aria would keep a number out of the limits
+					value={value ?? inner}
 					defaultValue={defaultValue}
-					onChange={(next) => {
+					onChange={(typed) => {
+						const next = Math.min(Math.max(typed, min ?? -Infinity), max ?? Infinity);
 						clearError();
+						if (value === undefined) setInner(next);
 						onChange?.(next);
 					}}
 					minValue={fromZero ? Math.ceil(min / step) * step : min}

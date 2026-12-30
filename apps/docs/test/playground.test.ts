@@ -190,7 +190,7 @@ describe("playground", () => {
 							label: "Avisar",
 							value: {},
 							code: "<Avisar />",
-							setup: "function Avisar() {\n\treturn null;\n}",
+							setup: "function Avisar() {\n\tuseToast();\n\treturn null;\n}",
 							imports: ["useToast"],
 						},
 					],
@@ -260,7 +260,7 @@ describe("playground", () => {
 		expect(propsFor(pg, state)).toEqual({ count: 75, icon: "Plus", avatar: "AVATAR" });
 		const { next } = codeOf(pg, state);
 		expect(next).toBe(
-			'import { Badge, Avatar } from "@jotis-me/react";\nimport { Plus } from "@untitledui/icons";\n\n<Badge count={75} icon={Plus} avatar={<Avatar initials="AD" />}>Pagado</Badge>',
+			'import { Badge, Avatar } from "@jotis-me/react";\nimport { Plus } from "@untitledui/icons";\n\nexport default function Page() {\n\treturn (\n\t\t<Badge count={75} icon={Plus} avatar={<Avatar initials="AD" />}>Pagado</Badge>\n\t);\n}',
 		);
 		expect(syntaxErrors(next)).toEqual([]);
 		// Sin icono ni avatar, no se pasan ni se escriben

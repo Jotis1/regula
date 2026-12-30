@@ -11,29 +11,29 @@
 
 ## 2. Fallos (PR 2)
 
-- [ ] 2.1 `NumberInput`: la app recibe el mismo número que se ve, siempre dentro de `min` y `max`
-- [ ] 2.2 `TreeView` con casillas: Escape no desmarca
-- [ ] 2.3 `Select` con búsqueda: Enter salta las opciones desactivadas; `autoComplete` llega al campo
-- [ ] 2.4 `MultiSelect`: conserva lo elegido que no está en la lista, «Elegir todo» solo con lo que se ve, `form`, `aria-label` y opciones desactivadas
-- [ ] 2.5 `ColorPicker`: un campo sin cifras no cambia el color, «Añadir» sale con la lista vacía
-- [ ] 2.6 `Notification` y chat seleccionable: la pausa se quita si desaparece lo que tenía el foco (D5)
-- [ ] 2.7 `CalendarView`: la hora avanza sin error de hidratación (D6), los eventos fuera de `hours` no se pintan y los eventos se agrupan una vez por día
-- [ ] 2.8 `StreamGoal`: el tanto por ciento exacto
-- [ ] 2.9 `ChatBox` de solo lectura: pinta como mucho los 100 últimos
-- [ ] 2.10 `Terminal typing`: avanza aunque la página se repinte
-- [ ] 2.11 Fotos y carátulas: una que falló se vuelve a intentar al volver a ella
-- [ ] 2.12 `TextEditor`: aplicar dos veces la misma letra o tamaño
-- [ ] 2.13 `VideoPlayer`: estado limpio al cambiar de vídeo, y activar el sonido desde volumen cero
-- [ ] 2.14 `Carousel`: soltar fuera corta el arrastre
-- [ ] 2.15 `CodeSnippet`: siempre hay una pestaña elegida; Inicio y Fin
-- [ ] 2.16 `Table`: ordenar y elegir sin repetir trabajo
-- [ ] 2.17 `CommandMenu` y `TagInput`: el Enter de una composición de teclado no ejecuta ni añade
-- [ ] 2.18 `FieldGroup required`: se anuncia
-- [ ] 2.19 `FilterBar`: todos sus textos en `labels`, y una sola lista de filtros activos
-- [ ] 2.20 Menores: `Pagination` con un `pageSize` fuera de la lista, `FileUpload` sin tamaño, `MetricCard` con un solo dato en `chart`
-- [ ] 2.21 Código que se copia: iconos en Astro y Next, tipos en las composiciones, nombres que existen y un test que lo compila todo (D7)
-- [ ] 2.22 Buscador: más palabras por componente, con las búsquedas que hoy fallan en un test
-- [ ] 2.23 Changeset
+- [x] 2.1 `NumberInput`: la app recibe el mismo número que se ve, siempre dentro de `min` y `max`
+- [x] 2.2 `TreeView` con casillas: Escape no desmarca
+- [x] 2.3 `Select` con búsqueda: Enter salta las opciones desactivadas; `autoComplete` llega al campo
+- [x] 2.4 `MultiSelect`: conserva lo elegido que no está en la lista, «Elegir todo» solo con lo que se ve, `form`, `aria-label` y opciones desactivadas
+- [x] 2.5 `ColorPicker`: un campo sin cifras no cambia el color, «Añadir» sale con la lista vacía
+- [x] 2.6 `Notification` y chat seleccionable: la pausa se quita si desaparece lo que tenía el foco (D5)
+- [x] 2.7 `CalendarView`: la hora avanza sin error de hidratación (D6), los eventos fuera de `hours` no se pintan y los eventos se agrupan una vez por día
+- [x] 2.8 `StreamGoal`: el tanto por ciento exacto
+- [x] 2.9 `ChatBox` de solo lectura: pinta como mucho los 100 últimos
+- [x] 2.10 `Terminal typing`: avanza aunque la página se repinte
+- [x] 2.11 Fotos y carátulas: una que falló se vuelve a intentar al volver a ella
+- [x] 2.12 `TextEditor`: aplicar dos veces la misma letra o tamaño
+- [x] 2.13 `VideoPlayer`: estado limpio al cambiar de vídeo, y activar el sonido desde volumen cero
+- [x] 2.14 `Carousel`: soltar fuera corta el arrastre
+- [x] 2.15 `CodeSnippet`: siempre hay una pestaña elegida; Inicio y Fin
+- [x] 2.16 `Table`: ordenar y elegir sin repetir trabajo
+- [x] 2.17 `CommandMenu` y `TagInput`: el Enter de una composición de teclado no ejecuta ni añade
+- [x] 2.18 `FieldGroup required`: se anuncia
+- [x] 2.19 `FilterBar`: todos sus textos en `labels`, y una sola lista de filtros activos
+- [x] 2.20 Menores: `Pagination` con un `pageSize` fuera de la lista, `FileUpload` sin tamaño, `MetricCard` con un solo dato en `chart`
+- [x] 2.21 Código que se copia: iconos en Astro y Next, tipos en las composiciones, nombres que existen y un test que lo compila todo (D7)
+- [x] 2.22 Buscador: más palabras por componente, con las búsquedas que hoy fallan en un test
+- [x] 2.23 Changeset
 
 ## 3. Recortes en los componentes (PR 3)
 

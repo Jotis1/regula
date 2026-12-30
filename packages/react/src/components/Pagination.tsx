@@ -245,7 +245,8 @@ function PageSizeSelect({
 				onChange={(e) => onChange(Number(e.target.value))}
 				className="h-9 min-w-24 cursor-pointer appearance-none rounded-lg border-0 bg-primary py-0 pr-8 pl-3 font-body text-sm pointer-coarse:text-md/5 font-medium text-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-primary)] focus-visible:shadow-[var(--shadow-xs),inset_0_0_0_2px_var(--border-brand)] focus-visible:outline-none"
 			>
-				{sizes.map((n) => (
+				{/* The size of the app may not be one of the list, and the first one would show */}
+				{(sizes.includes(value) ? sizes : [...sizes, value].sort((a, b) => a - b)).map((n) => (
 					<option key={n} value={n}>
 						{plain ? n : text.perPage(n)}
 					</option>

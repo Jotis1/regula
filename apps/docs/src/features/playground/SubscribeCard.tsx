@@ -35,8 +35,12 @@ export const tweaks: Record<string, Tweak> = {
 	onSubscribe: {
 		kind: "content",
 		options: [
-			{ label: "Se envía bien", value: SENT, code: "(email) => subscribe(email)" },
-			{ label: "Falla el envío", value: FAILED, code: "(email) => subscribe(email)" },
+			{ label: "Se envía bien", value: SENT, code: "async (email) => console.log(email)" },
+			{
+				label: "Falla el envío",
+				value: FAILED,
+				code: 'async () => Promise.reject(new Error("Sin red"))',
+			},
 		],
 	},
 	children: {

@@ -42,10 +42,10 @@ export function ColorPickerModalExample() {
 	);
 }
 
+// El ancho de un móvil (375 px), centrado en el lienzo
 export function ColorPickerModalMobileExample() {
 	return (
 		<Lienzo alto={640}>
-			{/* El ancho de un móvil (375 px), centrado en el lienzo */}
 			<div className="relative mx-auto h-full w-[375px] overflow-hidden">
 				<SelectorDeColor onClose={() => {}} />
 			</div>

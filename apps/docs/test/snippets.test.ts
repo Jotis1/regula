@@ -1,7 +1,6 @@
 // The snippets of the component pages (`explain-prop-types`): they work as they are pasted.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { takeOut } from "../src/lib/constants";
@@ -10,6 +9,7 @@ import { playgroundOf } from "../src/lib/playground-of";
 import { propsOf } from "../src/lib/props";
 import { snippetsOf } from "../src/lib/snippets";
 import { constantTypes } from "../src/lib/types";
+import { errorsOf, fileAt } from "./compile";
 
 const root = join(import.meta.dirname, "../../..");
 const docs = join(import.meta.dirname, "..");
@@ -27,37 +27,9 @@ const cards = readdirSync(dir)
 const cardOf = (name: string) => cards.find((c) => c.name === name) as (typeof cards)[number];
 const snippet = (name: string) => snippetsOf(name, cardOf(name).interactive, cardOf(name).rows);
 
-/** What TypeScript says of some files that are not on disk. */
-function errorsOf(files: Map<string, string>) {
-	const config = join(docs, "tsconfig.json");
-	const { options } = ts.parseJsonConfigFileContent(
-		ts.readConfigFile(config, ts.sys.readFile).config,
-		ts.sys,
-		docs,
-	);
-	const host = ts.createCompilerHost(options);
-	const { getSourceFile, fileExists } = host;
-	host.fileExists = (name) => files.has(name) || fileExists(name);
-	host.getSourceFile = (name, target, ...rest) => {
-		const code = files.get(name);
-		return code === undefined
-			? getSourceFile(name, target, ...rest)
-			: ts.createSourceFile(name, code, target, true);
-	};
-	const program = ts.createProgram([...files.keys()], { ...options, noEmit: true }, host);
-	return [...files.keys()].flatMap((name) => {
-		const source = program.getSourceFile(name);
-		return [...program.getSyntacticDiagnostics(source), ...program.getSemanticDiagnostics(source)].map(
-			(d) => `${name.split("/").at(-1)}: ${ts.flattenDiagnosticMessageText(d.messageText, " ")}`,
-		);
-	});
-}
-
 describe("the snippets", () => {
 	it("all of them compile", () => {
-		const files = new Map(
-			cards.map((c) => [join(docs, `src/${c.name}.tsx`).replaceAll("\\", "/"), snippet(c.name).next]),
-		);
+		const files = new Map(cards.map((c) => [fileAt(c.name), snippet(c.name).next]));
 		expect(errorsOf(files)).toEqual([]);
 	}, 60_000);
 

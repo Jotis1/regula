@@ -222,7 +222,13 @@ export function VideoPlayer({
 		if (video.current) video.current.currentTime = n;
 	};
 	const toggleMute = () => {
-		if (video.current) video.current.muted = !muted;
+		// With the volume at 0 it would go on without a sound
+		const loud = muted && volume === 0 ? 0.5 : volume;
+		if (video.current) {
+			video.current.volume = loud;
+			video.current.muted = !muted;
+		}
+		setVolume(loud);
 		setMuted(!muted);
 	};
 	const nextSpeed = () => {
@@ -295,6 +301,14 @@ export function VideoPlayer({
 					onPlay={() => setPlaying(true)}
 					onPause={() => setPlaying(false)}
 					onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+					// Another `src`: the browser stops and starts from zero at normal speed, without a `pause`
+					onEmptied={() => {
+						setPlaying(false);
+						setTime(0);
+						setTotal(duration);
+						setSpeedIndex(0);
+						setTrack(-1);
+					}}
 					onLoadStart={() => setFailed(false)}
 					onDurationChange={(e) => readDuration(e.currentTarget)}
 					onError={() => setFailed(true)}

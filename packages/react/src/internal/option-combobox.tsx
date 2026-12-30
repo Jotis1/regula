@@ -29,6 +29,7 @@ export interface OptionComboboxProps {
 	onChange?: (value: string) => void;
 	name?: string;
 	form?: string;
+	autoComplete?: string;
 	disabled?: boolean;
 	required?: boolean;
 	invalid?: boolean;
@@ -57,7 +58,9 @@ function Frame({ className, children }: { className: string; children: ReactNode
 			onKeyDownCapture={(e) => {
 				if (e.key !== "Enter" || !state?.isOpen || !state.inputValue) return;
 				if (state.selectionManager.focusedKey != null) return;
-				const first = state.collection.getFirstKey();
+				const first = [...state.collection.getKeys()].find(
+					(k) => !state.selectionManager.isDisabled(k),
+				);
 				if (first == null) return;
 				e.preventDefault();
 				e.stopPropagation();
@@ -82,6 +85,7 @@ export function OptionCombobox({
 	onChange,
 	name,
 	form,
+	autoComplete,
 	disabled,
 	required,
 	invalid,
@@ -140,6 +144,7 @@ export function OptionCombobox({
 				<Input
 					ref={ref}
 					id={id}
+					autoComplete={autoComplete}
 					aria-invalid={invalid || undefined}
 					placeholder={placeholder}
 					className={nativeClasses(size)}

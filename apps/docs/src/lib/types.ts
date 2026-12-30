@@ -206,9 +206,7 @@ export function constantTypes(rows: readonly PropRow[]): Record<string, string> 
 		const type = row.type
 			.replace(/^(string|boolean|ReactNode) \| /, "")
 			.replace(/<(R|T|Record<string, unknown>)>/g, "");
-		out[row.name] = CONSTANTS[type] ?? type;
+		out[row.name] = type;
 	}
 	return out;
 }
-/** A shorter type for the examples, when they only have one of the things that a list admits. */
-const CONSTANTS: Record<string, string> = { "(TerminalItem | TerminalPart)[]": "TerminalItem[]" };

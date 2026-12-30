@@ -84,7 +84,7 @@ export const tweaks: Record<string, Tweak> = {
 	emotes: { kind: "content", options: [EMOTES] },
 	onSelect: {
 		kind: "content",
-		options: [{ label: "Seleccionable", value: true, code: "(message) => setSelected(message.id)" }],
+		options: [{ label: "Seleccionable", value: true, code: "(message) => console.log(message.id)" }],
 	},
 	selectedId: { kind: "hidden" },
 };

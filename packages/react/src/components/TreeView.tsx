@@ -446,6 +446,8 @@ function AdvancedTreeView({
 						aria-label={rest["aria-label"]}
 						selectionMode="multiple"
 						selectionBehavior="toggle"
+						// By default, Escape would uncheck everything
+						escapeKeyBehavior="none"
 						selectedKeys={selectedKeys}
 						onSelectionChange={onSelectionChange}
 						expandedKeys={expanded}

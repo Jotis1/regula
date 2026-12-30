@@ -253,9 +253,33 @@ export const estructuraDePagina: Record<string, Start> = {
 	RegulaLinks: {
 		props: {
 			link: "MiEnlace",
+			children: "Un Pager",
 		},
-		children:
-			'<Pager prev={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />',
+		tweaks: {
+			link: {
+				kind: "content",
+				options: [
+					{
+						label: "MiEnlace",
+						value: true,
+						code: "MiEnlace",
+						setup: "// El del router de la app: aquí, un <a> que además pide su página por adelantado\nconst MiEnlace: LinkComponent = ({ href, ...rest }) => <a href={href} data-prefetch {...rest} />;",
+						imports: ["type LinkComponent"],
+					},
+				],
+			},
+			children: {
+				kind: "content",
+				options: [
+					{
+						label: "Un Pager",
+						value: true,
+						code: '<Pager prev={{ href: "/gastos", label: "Gastos" }} next={{ href: "/recibos", label: "Recibos" }} />',
+						imports: ["Pager"],
+					},
+				],
+			},
+		},
 	},
 	RegulaMessages: {
 		// The texts of the buttons of a Pagination are only seen from 576 px

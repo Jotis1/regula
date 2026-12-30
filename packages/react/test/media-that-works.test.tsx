@@ -175,12 +175,12 @@ describe("Carousel", () => {
 		render(<Carousel aria-label="Fotos" slides={slides} />);
 		const link = screen.getByRole("link");
 		fireEvent.pointerDown(link, at(200));
-		fireEvent.pointerMove(link, at(197));
+		fireEvent.pointerMove(link, { ...at(197), buttons: 1 });
 		expect(track().style.transform).not.toContain("px");
-		fireEvent.pointerMove(link, at(180));
+		fireEvent.pointerMove(link, { ...at(180), buttons: 1 });
 		expect(track().style.transform).toContain("- 20px");
 		expect(track().className).toContain("transition-none");
-		fireEvent.pointerMove(link, at(240));
+		fireEvent.pointerMove(link, { ...at(240), buttons: 1 });
 		expect(track().style.transform).toContain("+ 10px");
 		fireEvent.pointerUp(link, at(220));
 		expect(track().style.transform).not.toContain("px");
@@ -198,7 +198,7 @@ describe("Carousel", () => {
 		const native = createEvent.dragStart(link);
 		fireEvent(link, native);
 		expect(native.defaultPrevented).toBe(true);
-		fireEvent.pointerMove(link, at(180));
+		fireEvent.pointerMove(link, { ...at(180), buttons: 1 });
 		fireEvent.pointerUp(link, at(180));
 		expect(press()).toBe(true);
 		fireEvent.pointerDown(link, at(200));

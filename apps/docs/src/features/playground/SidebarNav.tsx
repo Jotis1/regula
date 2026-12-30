@@ -60,7 +60,7 @@ export const tweaks: Record<string, Tweak> = {
 	},
 	onOpenSearch: {
 		kind: "content",
-		options: [{ label: "Abre el de la app", value: () => {}, code: "() => abrirBuscador()" }],
+		options: [{ label: "Abre el de la app", value: () => {}, code: "() => {}" }],
 	},
 	searchShortcut: { kind: "text" },
 	items: {

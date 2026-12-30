@@ -558,7 +558,8 @@ function NumberCell({
 				const raw = e.target.value;
 				setDraft(raw);
 				const n = Number(raw.replace(/[^\d.-]/g, ""));
-				if (raw.trim() !== "" && Number.isFinite(n) && n >= min && n <= max) onCommit(n);
+				// Without a figure it is being erased, and it would read as a 0
+				if (/\d/.test(raw) && Number.isFinite(n) && n >= min && n <= max) onCommit(n);
 			}}
 			onBlur={() => setDraft(null)}
 			onKeyDown={onEnter(() => setDraft(null))}
@@ -1342,12 +1343,15 @@ function FullColorPicker({
 			{t.add}
 		</button>
 	) : null;
-	const saved = swatches?.length ? (
-		<div className="flex flex-col gap-2">
-			<Header title={savedLabel} aside={addButton} />
-			<Swatches list={swatches} current={hex} onPick={pick} label={savedLabel} />
-		</div>
-	) : null;
+	const saved =
+		swatches?.length || addButton ? (
+			<div className="flex flex-col gap-2">
+				<Header title={savedLabel} aside={addButton} />
+				{swatches?.length ? (
+					<Swatches list={swatches} current={hex} onPick={pick} label={savedLabel} />
+				) : null}
+			</div>
+		) : null;
 	const modelRow = (
 		<ModelRow model={model} setModel={setModel} color={color} onChange={set} t={t} hexLabel={hexLabel} />
 	);

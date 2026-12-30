@@ -115,7 +115,8 @@ export function StreamGoal({
 				<span>{!max ? null : cur >= max ? t.done : t.remaining(write(max - cur))}</span>
 				{max ? (
 					<span>
-						<AnimatedNumber value={Math.floor(pct)} />
+						{/* 0.29 * 100 is 28.999999999999996 */}
+						<AnimatedNumber value={Math.floor(pct + 1e-9)} />
 						{"\u00a0%"}
 					</span>
 				) : null}

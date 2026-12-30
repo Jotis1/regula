@@ -2,6 +2,8 @@
 // los ayudantes del fichero que usa y solo los imports que necesita. Fuera queda lo que es de la web: el lienzo
 // (`Lienzo`) y `contained`, que pinta el modal dentro de su caja; en una app el modal se abre sobre la página.
 
+import { isLive } from "./client-code";
+
 interface Decl {
 	name: string;
 	text: string;
@@ -9,14 +11,13 @@ interface Decl {
 
 const DECL = /^(?:export )?(?:function|const) (\w+)/;
 
-/** Imports con nombre del fichero: identificador → módulo, en el orden en que aparecen. */
+/** Imports con nombre del fichero, los de tipos con su `type`, en el orden en que aparecen. */
 function importsOf(source: string) {
 	const out: { name: string; from: string }[] = [];
 	for (const m of source.matchAll(/^import (type )?\{([^}]*)\} from "([^"]+)";/gm)) {
-		if (m[1]) continue;
 		for (const raw of (m[2] as string).split(",")) {
 			const name = raw.trim();
-			if (name) out.push({ name, from: m[3] as string });
+			if (name) out.push({ name: m[1] ? `type ${name}` : name, from: m[3] as string });
 		}
 	}
 	return out;
@@ -89,7 +90,8 @@ export function compositionCode(source: string, name: string): string {
 
 	const byModule = new Map<string, string[]>();
 	for (const { name: id, from } of importsOf(source))
-		if (uses(body, id)) byModule.set(from, [...(byModule.get(from) ?? []), id]);
+		if (uses(body, id.replace("type ", ""))) byModule.set(from, [...(byModule.get(from) ?? []), id]);
 	const imports = [...byModule].map(([from, ids]) => `import { ${ids.join(", ")} } from "${from}";`);
-	return `${imports.join("\n")}\n\n${body}\n`;
+	const client = isLive(body, byModule.has("@untitledui/icons")) ? '"use client";\n\n' : "";
+	return `${client}${imports.join("\n")}\n\n${body}\n`;
 }
