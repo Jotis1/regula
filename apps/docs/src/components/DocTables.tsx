@@ -9,7 +9,7 @@ import {
 	exceptionOver,
 	exceptionRatio,
 } from "../lib/contrast-exceptions";
-import { CODE, inline } from "../lib/inline";
+import { CODE, descriptionParts, inline } from "../lib/inline";
 import type { PropRow } from "../lib/props";
 import { TypeText } from "./TypeText";
 
@@ -18,6 +18,25 @@ const Rich = ({ html }: { html: string }) => (
 	// biome-ignore lint/security/noDangerouslySetInnerHtml: text of this repo, escaped by `inline` or by the Markdown build
 	<span dangerouslySetInnerHTML={{ __html: html }} />
 );
+
+/** A description of the JSDoc, with its list of values as a list. */
+function Description({ text }: { text: string }) {
+	const { lead, items } = descriptionParts(text);
+	return (
+		<>
+			{lead ? <Rich html={inline(lead)} /> : null}
+			{items.length ? (
+				<ul className="m-0 mt-1 flex list-disc flex-col gap-1 pl-4">
+					{items.map((item) => (
+						<li key={item}>
+							<Rich html={inline(item)} />
+						</li>
+					))}
+				</ul>
+			) : null}
+		</>
+	);
+}
 
 /** A table of text: the head and the cells are HTML of the repo. */
 export function HtmlTable({ head, rows }: { head: string[]; rows: string[][] }) {
@@ -104,7 +123,7 @@ const propColumns = (kind: PropKind, types: string[]): TableColumn<PropRow>[] =>
 		key: "description",
 		label: "Descripción",
 		wrap: true,
-		render: (p) => <Rich html={inline(p.description)} />,
+		render: (p) => <Description text={p.description} />,
 	},
 ];
 

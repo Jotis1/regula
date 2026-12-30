@@ -4,6 +4,7 @@
 // `Disclosure`, uno por prop: el tipo bajo el nombre y, dentro, la descripción y el valor por defecto. Sin isla:
 // `<details>` del servidor.
 import { Disclosure } from "@jotis-me/react";
+import { descriptionParts } from "../lib/inline";
 import type { PropRow } from "../lib/props";
 import { namesIn } from "../lib/type-names";
 import { type PropKind, PropsDataTable, requiredIn } from "./DocTables";
@@ -33,7 +34,7 @@ const explained = (type: string) => namesIn(type).some((name) => types.includes(
 	class="not-prose m-0 flex list-none flex-col border-t border-secondary p-0 lg:hidden"
 >
 	{
-		rows.map((p) => (
+		rows.map((p) => ({ p, ...descriptionParts(p.description) })).map(({ p, lead, items }) => (
 			<li data-prop={p.name}>
 				{/* `title` es obligatoria en el tipo; lo que se pinta es el slot, con el tipo bajo el nombre */}
 				<Disclosure title={p.name}>
@@ -45,10 +46,19 @@ const explained = (type: string) => namesIn(type).some((name) => types.includes(
 						<span class="font-mono text-xs font-normal break-words text-tertiary">{p.type}</span>
 					</span>
 					<div class="flex flex-col gap-2">
-						{p.description && (
+						{lead && (
 							<p class="m-0 text-sm text-tertiary [&_code]:font-mono [&_code]:text-sm [&_code]:text-secondary">
-								<InlineCode text={p.description} />
+								<InlineCode text={lead} />
 							</p>
+						)}
+						{items.length > 0 && (
+							<ul class="m-0 flex list-disc flex-col gap-1 pl-4 text-sm text-tertiary [&_code]:font-mono [&_code]:text-sm [&_code]:text-secondary">
+								{items.map((item) => (
+									<li>
+										<InlineCode text={item} />
+									</li>
+								))}
+							</ul>
 						)}
 					{/* The type of the title cannot have links: pressing it opens the row */}
 						{explained(p.type) && (
