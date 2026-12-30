@@ -35,7 +35,7 @@ Dos auditorías de calidad encontraron fallos que ve quien usa los componentes, 
 
 ### Modified Capabilities
 
-- `component-library`, `docs-site`, `mcp-server`, `package-distribution`, `standards-compliance` y `design-system-artifact`.
+- `component-library`, `docs-site`, `mcp-server`, `package-distribution`, `standards-compliance`, `engineering-standards` y `design-system-artifact`.
 
 ## Impact
 
