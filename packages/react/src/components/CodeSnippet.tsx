@@ -345,7 +345,7 @@ export function CodeSnippet({
 				id={collapsible ? `${id}-code` : undefined}
 				// biome-ignore lint/a11y/noNoninteractiveTabindex: if a line does not fit, the block scrolls and that must be possible with the keyboard
 				tabIndex={0}
-				className={`m-0 flex-1 overflow-auto p-5 ${onExpand ? "pr-20" : "pr-14"} font-mono text-code-sm text-primary [tab-size:2] focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none`}
+				className={`peer m-0 flex-1 overflow-auto p-5 ${onExpand ? "pr-20" : "pr-14"} font-mono text-code-sm text-primary [tab-size:2] focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none`}
 			>
 				{/* With highlighted lines, the code is as wide as its longest line (and at least as the block), so that the
 				    highlight reaches the end even if the block scrolls horizontally. */}
@@ -389,13 +389,13 @@ export function CodeSnippet({
 				</code>
 			</pre>
 			{/* The code fades out before the buttons instead of passing under them. It is as wide as the padding of the block,
-			    so at the end of the scroll it covers nothing. A marked first line keeps its background. */}
+			    so at the end of the scroll it covers nothing. It reaches the edge, and lets the focus ring of the block be seen. A marked first line keeps its background. */}
 			{(headerCopy && !onExpand) || marks[0] ? null : (
 				<span
 					aria-hidden="true"
 					className={cx(
-						"pointer-events-none absolute top-0.5 right-0.5 h-10",
-						onExpand ? "w-[78px]" : "w-[54px]",
+						"pointer-events-none absolute top-0.5 right-0 h-10 peer-focus-visible:right-0.5",
+						onExpand ? "w-20" : "w-14",
 						vertical
 							? "[background:linear-gradient(to_left,var(--bg-primary_alt)_calc(100%-16px),transparent)]"
 							: "[background:linear-gradient(to_left,var(--bg-primary)_calc(100%-16px),transparent)]",
