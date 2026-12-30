@@ -19,7 +19,7 @@ const card = splitCard(
 );
 
 async function render(name: string, extra: Record<string, unknown> = {}) {
-	// El layout lleva una isla React (la búsqueda de la cabecera)
+	// The layout has a React island (the search in the header)
 	const renderers = await loadRenderers([getContainerRenderer()]);
 	const container = await AstroContainer.create({ renderers });
 	return container.renderToString(ComponentPage, {
@@ -41,7 +41,7 @@ let button = "";
 let real = "";
 let badge = "";
 
-/** La ficha de verdad de un componente: lo que va tras el frontmatter. */
+/** The real card of a component: what comes after the frontmatter. */
 function ficha(slug: string) {
 	const text = readFileSync(
 		fileURLToPath(new URL(`../src/content/components/${slug}.md`, import.meta.url)),
@@ -52,11 +52,11 @@ function ficha(slug: string) {
 
 beforeAll(async () => {
 	html = await render("Ejemplo", { interactive: true, astroNote: "Ponlo en una isla `client:load`." });
-	// Un componente del catálogo: migas, grupo, anterior/siguiente y relacionados
+	// A component of the catalogue: breadcrumbs, group, previous/next and related
 	button = await render("Button", {
 		descriptions: { ButtonGroup: "Varias opciones pegadas, con `items`." },
 	});
-	// Con su ficha de verdad: los pies de las tarjetas de ejemplo salen de ella
+	// With its real card: the captions of the example cards come from it
 	real = await render("Button", { card: ficha("button") });
 	badge = await render("Badge", { card: ficha("badge") });
 });
@@ -78,7 +78,8 @@ describe("plantilla de página de componente", () => {
 		expect([...at].sort((a, b) => a - b)).toEqual(at);
 		expect(html).toContain("Úsalo para probar la plantilla.");
 		expect(html).toContain("Anillo de 4 px.");
-		// Sin galería de variantes: el ejemplo interactivo es la primera sección y no hay «Variantes y estados»
+		// Without a gallery of variants: the interactive example is the first section and there is no
+		// «Variantes y estados»
 		expect(html).not.toContain("Variantes y estados");
 		expect(html).not.toContain('id="variantes"');
 	});
@@ -132,11 +133,11 @@ describe("plantilla de página de componente", () => {
 		expect(code.match(/role="tab"/g)).toHaveLength(2);
 		expect(code).toContain(">Next.js</button>");
 		expect(code).toContain(">Astro</button>");
-		// CodeSnippet pinta solo la pestaña activa, con los colores de su ficha: nombres en utility-blue-600 y
-		// palabras clave en utility-pink-600 (aquí, solo el nombre)
+		// CodeSnippet paints only the active tab, with the colours of its card: names in utility-blue-600 and
+		// keywords in utility-pink-600 (here, only the name)
 		expect(code.match(/role="tabpanel"/g)).toHaveLength(1);
 		expect(code).toContain('<span class="text-utility-blue-600">Ejemplo</span>');
-		// La pestaña de Astro va en las props de la isla
+		// The Astro tab goes in the props of the island
 		expect(code).toContain("Ejemplo client:load");
 	});
 
@@ -160,7 +161,7 @@ describe("plantilla de página de componente", () => {
 			"/components/button-group/",
 		]);
 		expect(related).toMatch(/Varias opciones pegadas, con <code>items<\/code>\./);
-		// Tras «Detalles y accesibilidad» y antes de anterior/siguiente; ya no en la columna derecha
+		// After «Detalles y accesibilidad» and before previous/next; no longer in the right column
 		const at = order(button, ">Props</h2>", ">Relacionados</h2>", 'rel="next"');
 		expect([...at].sort((a, b) => a - b)).toEqual(at);
 		expect(button.slice(button.indexOf("data-toc"))).not.toContain("/components/button-utility/");
@@ -189,11 +190,11 @@ describe("plantilla de página de componente", () => {
 			{ primary: true, text: "Guardar" },
 			{ primary: true, text: "Exportar" },
 		]);
-		// El pie es la frase de la ficha y el espécimen no se puede pulsar ni enfocar
+		// The caption is the sentence of the card, and the specimen cannot be pressed or focused
 		expect(yes).toMatch(/Una sola <code[^>]*>primary<\/code> por vista o por modal/);
 		expect(no).toContain("No apiles dos primarios.");
 		for (const f of figures) expect(f).toMatch(/<div inert=""/);
-		// Sin isla: ningún espécimen se hidrata
+		// Without an island: no specimen is hydrated
 		expect(uso).not.toContain("astro-island");
 	});
 
@@ -207,7 +208,7 @@ describe("plantilla de página de componente", () => {
 		expect(real.match(/No apiles dos primarios\./g)).toHaveLength(1);
 		const toc = real.slice(real.indexOf('aria-label="En esta página"'));
 		for (const s of ["uso", "evita", "detalles", "relacionados"]) expect(toc).toContain(`href="#${s}"`);
-		// Badge solo tiene «Evita»
+		// Badge only has «Evita»
 		expect(badge).toContain('<section aria-labelledby="evita"');
 		expect(badge).not.toContain('<section aria-labelledby="uso"');
 		expect(badge).toContain("El pago se ha completado correctamente");
@@ -217,14 +218,14 @@ describe("plantilla de página de componente", () => {
 		expect(html).not.toContain("<figure");
 		expect(html).toContain('data-card-section="evita"');
 		expect(html).toContain("Usarlo en producción.");
-		// Los pares de Button no encajan con una ficha que no es la suya: tampoco hay tarjetas
+		// The pairs of Button do not fit a card that is not its own: there are no example cards either
 		expect(button).not.toContain("Esto sí");
 	});
 
 	it("el índice «En esta página» lista las secciones que hay", () => {
 		const toc = html.slice(html.indexOf('aria-label="En esta página"'));
 		for (const s of ["uso", "props", "codigo", "detalles"]) expect(toc).toContain(`href="#${s}"`);
-		// Fuera del catálogo no hay relacionados
+		// Outside the catalogue there are no related ones
 		expect(html).not.toContain("Relacionados");
 	});
 });

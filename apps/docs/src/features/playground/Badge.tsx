@@ -1,5 +1,5 @@
-// Badge en el ejemplo interactivo (un fichero por componente: design D4): la bandera y el avatar son nodos, que se
-// eligen entre opciones preparadas.
+// Badge in the interactive example (one file per component: design D4): the flag and the avatar are nodes, chosen from
+// prepared options.
 import { Avatar } from "@jotis-me/react";
 import { FlagEs } from "@untitledui/country-flags";
 import type { Tweak } from "../../lib/playground";

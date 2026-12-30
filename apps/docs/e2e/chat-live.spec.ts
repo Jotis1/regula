@@ -1,24 +1,24 @@
-// ChatBox y StreamPinnedMessage en el navegador (add-live-interaction-pieces, D3 y D7-D9): insignias junto al nombre,
-// enlaces marcados, el ejemplo animado que recibe mensajes, el chat seleccionable y el corte a cuatro líneas.
+// ChatBox and StreamPinnedMessage in the browser (add-live-interaction-pieces, D3 and D7-D9): badges next to the name,
+// marked links, the animated example that receives messages, the selectable chat and the cut at four lines.
 import type { Locator, Page } from "@playwright/test";
 import { expect, hydrated, test } from "./fixtures";
 
-/** La sección del ejemplo interactivo, con su isla ya hidratada. */
+/** The section of the interactive example, with its island already hydrated. */
 async function example(page: Page, path: string): Promise<Locator> {
 	await page.goto(path);
 	const pg = page.locator("section[aria-labelledby=ejemplo]");
 	await pg.scrollIntoViewIfNeeded();
 	await hydrated(pg.locator("astro-island").first());
 	await expect(pg.locator("[data-playground]")).toBeVisible();
-	// El ejemplo va dentro de un Suspense (un módulo por componente): la isla se hidrata antes de que React lo confirme,
-	// y un clic en ese hueco se pierde
+	// The example goes inside a Suspense (one module per component): the island hydrates before React commits it, and a
+	// click in that gap is lost
 	await expect
 		.poll(() => pg.locator("[data-playground]").evaluate((el) => window.islandReady(el)))
 		.toBe(true);
 	return pg;
 }
 
-/** El control de una prop, con su grupo abierto y a la vista. */
+/** The control of a prop, with its group open and in view. */
 async function control(pg: Locator, prop: string): Promise<Locator> {
 	const el = pg.locator(`[data-playground-controls] [data-prop="${prop}"]`);
 	const group = el.locator("xpath=ancestor::details[1]");
@@ -37,7 +37,7 @@ test.describe("Insignias junto al nombre", () => {
 		await page.setViewportSize({ width: 800, height: 600 });
 		await page.goto("/visual/chat-box/?theme=dark");
 		await page.evaluate(() => document.fonts.ready);
-		// Los dos chats del ejemplo: 420 px y 400 px de ancho
+		// The two chats of the example: 420 px and 400 px wide
 		const long = page.locator("[role=log] > div > div").filter({ hasText: "nada de gritar" });
 		await expect(long).toHaveCount(2);
 		for (const row of await long.all()) {
@@ -59,7 +59,7 @@ test.describe("Insignias junto al nombre", () => {
 				};
 			});
 			expect(m.count).toBe(3);
-			// Todo en la primera línea de la fila
+			// Everything on the first line of the row
 			for (const top of [...m.tops, m.nameTop]) expect(top - m.rowTop).toBeLessThan(m.line);
 			for (const c of m.centers) expect(Math.abs(c - m.nameCenter)).toBeLessThanOrEqual(1);
 		}
@@ -78,7 +78,7 @@ test.describe("Enlaces en el chat", () => {
 
 test.describe("Chat animado en el ejemplo", () => {
 	test("Animación apagada: el chat del ejemplo no cambia", async ({ page }) => {
-		// El reloj es el de la prueba: pasa más de un intervalo del chat animado sin esperarlo
+		// The clock is the one of the test: more than one interval of the animated chat passes without waiting for it
 		await page.clock.install();
 		const pg = await example(page, "/components/chat-box/");
 		const before = await rows(pg).allTextContents();
@@ -96,7 +96,7 @@ test.describe("Chat animado en el ejemplo", () => {
 		await toggle.locator("xpath=ancestor::label[1]").click();
 		await expect(rows(pg)).toHaveCount(n + 1, { timeout: 5000 });
 		await expect(rows(pg).last()).toHaveClass(/starting:opacity-0/);
-		// El código sigue siendo el del componente, sin el temporizador
+		// The code is still the one of the component, without the timer
 		await expect(pg.locator("[data-playground-code]")).toContainText("animate");
 		await expect(pg.locator("[data-playground-code]")).not.toContainText("setInterval");
 		await expect.poll(() => rows(pg).count(), { timeout: 25_000, intervals: [2500] }).toBe(8);
@@ -198,7 +198,8 @@ test.describe("Chat seleccionable en la ficha", () => {
 	});
 });
 
-// Qué hace el clic en el chat seleccionable (clarify-chat-selection, D1): el ejemplo visual lleva uno con «lucia_88» elegido.
+// What the click does in the selectable chat (clarify-chat-selection, D1): the visual example has one with «lucia_88»
+// chosen.
 const selectable = (page: Page) => page.getByRole("log", { name: "Chat del panel de control" });
 
 test.describe("Qué hace el clic", () => {
@@ -218,7 +219,7 @@ test.describe("Qué hace el clic", () => {
 		await row.hover();
 		await expect(mark).toHaveCSS("opacity", "1");
 		expect(await text.boundingBox()).toEqual(before);
-		// El elegido lleva «Destacado» siempre
+		// The chosen one always has «Destacado»
 		const chosen = selectable(page).getByRole("button", { name: /^Destacar el mensaje de lucia_88/ });
 		await expect(chosen).toHaveAttribute("aria-pressed", "true");
 		await expect(chosen.locator("[data-chat-action]")).toHaveText("Destacado");

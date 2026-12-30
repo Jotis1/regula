@@ -1,5 +1,6 @@
-// Isla de la página de prueba de ProgressSteps navegable (`/visual/progress-steps-nav/`): los cinco tipos en las dos
-// orientaciones con `onChange` y pasos con descripción, para pasar axe con `label-content-name-mismatch` (WCAG 2.5.3).
+// Island of the test page of the navigable ProgressSteps (`/visual/progress-steps-nav/`): the five types in both
+// orientations with `onChange` and steps with a description, to pass axe with `label-content-name-mismatch` (WCAG
+// 2.5.3).
 import { ProgressSteps, type ProgressStepsOrientation, type ProgressStepsVariant } from "@jotis-me/react";
 import { useState } from "react";
 

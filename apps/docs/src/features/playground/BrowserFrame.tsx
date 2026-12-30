@@ -1,4 +1,4 @@
-// BrowserFrame en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// BrowserFrame in the interactive example: one file per component so that each page loads only its own (design D4).
 // Inside go real components (BKG-003).
 import { Button, EmptyState, MetricCard } from "@jotis-me/react";
 import { Plus } from "@untitledui/icons";

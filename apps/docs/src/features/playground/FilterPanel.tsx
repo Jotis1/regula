@@ -1,4 +1,4 @@
-// FilterPanel en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// FilterPanel in the interactive example: one file per component, so that each page only loads its own (design D4).
 import { FilterPanel, type FilterPanelProps } from "@jotis-me/react";
 
 /** Its bottom bar goes over the 24 px margin of the panel where it lives. */

@@ -1,5 +1,5 @@
-// CompareSlider en el ejemplo interactivo (un fichero por componente: design D4): las dos capas son nodos, que se eligen
-// entre pantallas preparadas.
+// CompareSlider in the interactive example (one file per component: design D4): the two layers are nodes, chosen from
+// prepared screens.
 
 import { ExpensesScreen } from "../../components/ExpensesScreen";
 import type { Tweak } from "../../lib/playground";

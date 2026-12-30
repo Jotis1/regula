@@ -1,6 +1,6 @@
-// ToastProvider en el ejemplo interactivo (un fichero por componente: design D4). Su punto de partida da en `children`
-// el aviso elegido ({ button, notice }); aquí se convierte en el botón que lo lanza, porque el proveedor solo pinta la
-// región. La región se pinta en su sitio en lugar de fija a la ventana.
+// ToastProvider in the interactive example (one file per component: design D4). Its starting point gives the chosen
+// notice in `children` ({ button, notice }); here it becomes the button that launches it, because the provider only
+// paints the region. The region is painted in its place instead of fixed to the window.
 import { Button, type NotificationProps, ToastProvider, useToast } from "@jotis-me/react";
 import { type ComponentProps, useEffect, useRef } from "react";
 

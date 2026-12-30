@@ -1,5 +1,5 @@
-// Popover en el ejemplo interactivo (un fichero por componente: design D4): el contenido es un nodo, que se elige entre
-// opciones preparadas. It is painted open: closed, nothing of its panel is seen.
+// Popover in the interactive example (one file per component: design D4): the content is a node, chosen from prepared
+// options. It is painted open: closed, nothing of its panel is seen.
 import { Button, Input, Popover, type PopoverProps } from "@jotis-me/react";
 import { Settings01 } from "@untitledui/icons";
 import type { Tweak } from "../../lib/playground";

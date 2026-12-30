@@ -5,10 +5,10 @@ import type { Page } from "@playwright/test";
 import * as flags from "@untitledui/country-flags";
 import { clipboard, expect, hydrated, test } from "./fixtures";
 
-// Las galerías de banderas, pagos, archivos y cursores son la misma isla (`AssetGallery`) que la de iconos.
+// The galleries of flags, payments, files and cursors are the same island (`AssetGallery`) as the icon one.
 const dist = (dir: string) => join(import.meta.dirname, "../../../packages/assets/dist", dir);
 const count = (dir: string) => readdirSync(dist(dir)).filter((f) => f.endsWith(".svg")).length;
-// Banderas y tipos de archivo son los de Untitled UI: su recuento sale de los propios paquetes
+// Flags and file types are the ones from Untitled UI: their count comes from the packages themselves
 const flagCount = Object.keys(flags).filter((k) => /^Flag[A-Z]/.test(k)).length;
 const fileTypes = 52;
 
@@ -105,7 +105,7 @@ test("banderas: buscar «españa», elegirla y ver su código; se copia el nombr
 	await expect(code).toContainText('import { FlagEs } from "@untitledui/country-flags";');
 	await expect(code).toContainText("<FlagEs size={24} />");
 	await expect(panel.getByRole("tab", { name: "Astro" })).toHaveCount(0);
-	// La bandera en círculo, en varios tamaños
+	// The flag in a circle, in several sizes
 	await expect(panel.getByRole("list", { name: "Tamaños" }).locator("img")).toHaveCount(4);
 	await panel.getByRole("button", { name: "Copiar nombre" }).click();
 	await expect.poll(() => clipboard(page)).toBe("es");
@@ -124,7 +124,7 @@ test("banderas: la misma bandera dos veces en una página se ve entera (los id d
 	page,
 	request,
 }) => {
-	// El SVG de la bandera lleva un `clipPath` con id fijo (`ES_svg__a`): dos copias en línea comparten id
+	// The SVG of the flag has a `clipPath` with a fixed id (`ES_svg__a`): two inline copies share the id
 	const svg = await (await request.get("/icons/svg/flags/es.svg")).text();
 	expect((svg.match(/id="ES_svg__a"/g) ?? []).length).toBe(1);
 	const big = svg.replace('width="24" height="24"', 'width="48" height="48"');
@@ -134,7 +134,7 @@ test("banderas: la misma bandera dos veces en una página se ve entera (los id d
 	const first = await page.locator("#a").screenshot();
 	const second = await page.locator("#b").screenshot();
 	expect(second.equals(first)).toBe(true);
-	// Y no es un cuadro vacío: tiene los colores de la bandera, no solo transparencia
+	// And it is not an empty square: it has the colors of the flag, not only transparency
 	expect(first.length).toBeGreaterThan(300);
 });
 

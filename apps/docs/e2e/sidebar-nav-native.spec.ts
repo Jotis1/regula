@@ -1,5 +1,5 @@
-// SidebarNav con `disclosure="native"` con el JavaScript desactivado: la página se pinta solo en el servidor, el grupo
-// con el elemento activo sale abierto y otro grupo se abre y se cierra al pulsar su título.
+// SidebarNav with `disclosure="native"` with JavaScript disabled: the page is rendered only on the server, the group
+// with the active item comes out open and another group opens and closes when its title is pressed.
 import { expect, test } from "./fixtures";
 
 test.use({ javaScriptEnabled: false, viewport: { width: 800, height: 900 } });
@@ -25,6 +25,6 @@ test("sin JavaScript, el grupo del activo está abierto y otro se abre y se cier
 	await expect(panel).not.toHaveAttribute("open", "");
 	await expect(panel.getByRole("link", { name: "Resumen" })).toBeHidden();
 
-	// Abrir y cerrar uno no toca el otro: son independientes
+	// Opening and closing one does not touch the other: they are independent
 	await expect(equipo).toHaveAttribute("open", "");
 });

@@ -1,11 +1,11 @@
-// Mide lo que descarga cada página de `dist` (PRF-002), en gzip:
-// - el JavaScript: los `<script src>`, las islas de Astro (`component-url`, `renderer-url`) y los scripts en línea con
-//   `import`, más todo lo que importan de forma estática. Los imports dinámicos se cuentan aparte: no se descargan al
-//   cargar la página;
-// - el HTML de la propia página;
-// - el CSS de las hojas que enlaza.
-// Falla si una página pasa de su límite de `weight-budget.json`.
-// Uso: bun run scripts/page-weight.ts [dist] [weight-budget.json]
+// Measures what each page of `dist` downloads (PRF-002), in gzip:
+// - the JavaScript: the `<script src>`, the Astro islands (`component-url`, `renderer-url`) and the inline scripts with
+//   `import`, plus everything they import statically. Dynamic imports are counted apart: they are not downloaded when
+//   the page loads;
+// - the HTML of the page itself;
+// - the CSS of the style sheets it links.
+// It fails if a page goes over its limit in `weight-budget.json`.
+// Usage: bun run scripts/page-weight.ts [dist] [weight-budget.json]
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -17,14 +17,14 @@ export interface Size {
 }
 
 export interface PageWeight {
-	/** Ruta de la página, `/` o `/components/button/`. */
+	/** Path of the page, `/` or `/components/button/`. */
 	page: string;
 	islands: string[];
-	/** Lo que se descarga al cargar. */
+	/** What is downloaded on load. */
 	static: Size & { files: number };
-	/** Lo que solo se descarga si algo lo pide. */
+	/** What is only downloaded if something asks for it. */
 	dynamic: Size;
-	/** Cada archivo con su peso y si es estático o dinámico, el mayor primero. */
+	/** Each file with its weight and whether it is static or dynamic, the largest first. */
 	files: { url: string; kind: "static" | "dynamic"; raw: number; gz: number }[];
 	/** The HTML of the page itself. */
 	html: Size;
@@ -37,7 +37,7 @@ const sizeOf = (file: string): Size => {
 	return { raw: buf.length, gz: gzipSync(buf).length };
 };
 
-/** Archivos que carga una página, siguiendo sus imports. */
+/** Files that a page loads, following their imports. */
 function follow(dist: string, entries: Iterable<string>) {
 	const seen = new Map<string, "static" | "dynamic">();
 	const visit = (url: string, kind: "static" | "dynamic") => {
@@ -59,7 +59,10 @@ function follow(dist: string, entries: Iterable<string>) {
 	return seen;
 }
 
-/** Trozos de `src/features/visual/examples/` que pedirán las islas VisualExample de la página, según el `name` de cada una. */
+/**
+ * Chunks of `src/features/visual/examples/` that the VisualExample islands of the page will ask for, by the `name` of
+ * each one.
+ */
 export function exampleChunks(dist: string, html: string): string[] {
 	const out: string[] = [];
 	for (const m of html.matchAll(
@@ -85,8 +88,8 @@ export function weighPage(dist: string, htmlFile: string): PageWeight {
 	for (const m of html.matchAll(/<script[^>]*\bsrc="([^"]+\.js)"/g)) entries.add(m[1] as string);
 	for (const m of html.matchAll(/(?:component|renderer)-url="([^"]+\.js)"/g)) entries.add(m[1] as string);
 	for (const m of html.matchAll(/import\s*["'](\/[^"']+\.js)["']/g)) entries.add(m[1] as string);
-	// La isla VisualExample carga después el fichero de ejemplos de su componente (design D11): ese trozo también lo
-	// descarga la página, así que cuenta como suyo
+	// The VisualExample island then loads the examples file of its component (design D11): the page downloads that
+	// chunk too, so it counts as its own
 	for (const url of exampleChunks(dist, html)) entries.add(url);
 	const islands = [...html.matchAll(/<astro-island[^>]*\bopts="([^"]+)"/g)].map(
 		(m) => (JSON.parse((m[1] as string).replaceAll("&quot;", '"')) as { name: string }).name,
@@ -125,7 +128,7 @@ export function weighPage(dist: string, htmlFile: string): PageWeight {
 	};
 }
 
-/** Todas las páginas HTML de `dist` (sin `/visual/`, que es la comparación con la guía, ni el 404). */
+/** All the HTML pages of `dist` (without `/visual/`, which is the comparison with the guide, or the 404). */
 export function weighSite(dist: string): PageWeight[] {
 	const pages: string[] = [];
 	const walk = (dir: string) => {
@@ -140,13 +143,13 @@ export function weighSite(dist: string): PageWeight[] {
 }
 
 export interface Budget {
-	/** kB gzip de cualquier página sin entrada propia. */
+	/** kB gzip of any page without an entry of its own. */
 	default: number;
-	/** Ruta exacta o con `*` por segmento → kB gzip. */
+	/** Exact path or with `*` per segment → kB gzip. */
 	pages: Record<string, number>;
 }
 
-/** Límite de una página en bytes: la ruta exacta, si no el primer patrón que encaje, si no el de por defecto. */
+/** Limit of a page in bytes: the exact path, if not the first pattern that matches, if not the default one. */
 export function limitOf(budget: Budget, page: string): number {
 	const exact = budget.pages[page];
 	if (exact !== undefined) return exact * 1024;
@@ -172,7 +175,7 @@ const LABEL: Record<Kind, string> = { js: "JS", css: "CSS", html: "HTML" };
 const weightOf = (page: PageWeight, kind: Kind): number =>
 	kind === "js" ? page.static.gz : kind === "css" ? page.css.gz : page.html.gz;
 
-/** Lo que se pasa de su límite: la página, de qué (JS, CSS o HTML), lo medido y el límite. */
+/** What goes over its limit: the page, of what (JS, CSS or HTML), what was measured and the limit. */
 export function overBudget(pages: PageWeight[], budgets: Budgets) {
 	return pages.flatMap((p) =>
 		KINDS.map((kind) => ({

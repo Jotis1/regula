@@ -1,5 +1,5 @@
-// SectionFooter en el ejemplo interactivo (un fichero por componente: design D4): las acciones y lo de la izquierda
-// son nodos, que se eligen entre opciones preparadas.
+// SectionFooter in the interactive example (one file per component: design D4): the actions and what goes on the left
+// are nodes, chosen from prepared options.
 import { Button } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";
 

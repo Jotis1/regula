@@ -1,7 +1,7 @@
-// Los especímenes de una tarjeta de ejemplo de la página de componente, pintados desde los datos del arranque
-// (`examples` en src/lib/starts/). Se pinta siempre en el servidor, sin `client:*`: por eso puede importar el paquete
-// entero sin que pese en la página. Va `inert`: enseña cómo queda, no hace nada, y así sus botones no suman paradas de
-// tabulador ni sus avisos se anuncian.
+// The specimens of an example card of the component page, painted from the data of the start (`examples` in
+// src/lib/starts/). It is always painted on the server, without `client:*`: that is why it can import the whole package
+// without adding weight to the page. It is `inert`: it shows how it looks, it does nothing, and so its buttons add no
+// tab stops and its notices are not announced.
 // biome-ignore lint/performance/noNamespaceImport: looks exports up by name, so it needs the whole module
 import * as Regula from "@jotis-me/react";
 import { type ComponentType, createElement, type ReactNode } from "react";
@@ -13,7 +13,7 @@ const COMPONENTS = Regula as unknown as Record<string, ComponentType<Record<stri
 const isSpecimen = (v: unknown): v is Specimen =>
 	typeof v === "object" && v !== null && typeof (v as Specimen).component === "string";
 
-/** Una prop tal cual, o el nodo que describe si es un espécimen o una lista de ellos (`actions`). */
+/** A prop as it is, or the node it describes if it is a specimen or a list of them (`actions`). */
 function propOf(value: unknown, fallback: string): unknown {
 	if (isSpecimen(value)) return nodeOf(value, fallback);
 	if (Array.isArray(value) && value.length > 0 && value.every(isSpecimen))
@@ -31,7 +31,7 @@ function nodeOf(specimen: Specimen, fallback: string, key?: number): ReactNode {
 }
 
 interface Props {
-	/** El componente de la página: el de los especímenes que no dicen otro. */
+	/** The component of the page: the one of the specimens that do not name another. */
 	name: string;
 	side: ExampleSide;
 }
@@ -50,7 +50,7 @@ export function Specimens({ name, side }: Props) {
 		>
 			{specimens.map((s, i) =>
 				width ? (
-					// biome-ignore lint/suspicious/noArrayIndexKey: lista fija, sin reordenar
+					// biome-ignore lint/suspicious/noArrayIndexKey: fixed list, never reordered
 					<div key={i} className="w-full" style={{ maxWidth: width }}>
 						{nodeOf(s, name)}
 					</div>

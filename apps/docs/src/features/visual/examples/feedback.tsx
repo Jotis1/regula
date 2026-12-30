@@ -1,4 +1,4 @@
-// Puertos de las vistas previas de FeaturedIcon, Spinner, Skeleton, ProgressBar y ProgressCircle.
+// Ports of the previews of FeaturedIcon, Spinner, Skeleton, ProgressBar and ProgressCircle.
 
 import { FeaturedIcon, ProgressBar, ProgressCircle, ProgressSteps, Skeleton, Spinner } from "@jotis-me/react";
 import {

@@ -1,4 +1,4 @@
-// RadioGroup en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// RadioGroup in the interactive example: one file per component, so that each page only loads its own (design D4).
 import { PaymentApplePayMd, PaymentVisaMd } from "@jotis-me/assets/payments";
 import type { Tweak } from "../../lib/playground";
 import { TIPOS_DEL_FIGMA } from "../../lib/starts/tipos-del-figma";

@@ -1,4 +1,5 @@
-// /start/install/: el texto del README, su índice, su sitio en el recorrido y el CodeSnippet del paquete.
+// /start/install/: the text of the README, its table of contents, its place in the path and the CodeSnippet of the
+// package.
 import { expect, test } from "./fixtures";
 
 test.use({ viewport: { width: 1440, height: 900 } });
@@ -43,6 +44,6 @@ test("la instalación usa el CodeSnippet de @jotis-me/react, con su resaltado, y
 	await expect(blocks).toHaveCount(12);
 	await expect(blocks.first().getByRole("button", { name: "Copiar código" })).toBeVisible();
 	await expect(blocks.first()).toContainText("bun add @jotis-me/react tailwindcss @tailwindcss/postcss");
-	// La regla `@import` de la hoja va en el color de la ficha (utility-pink-600)
+	// The `@import` rule of the style sheet has the color of the card (utility-pink-600)
 	await expect(blocks.nth(2).locator("span.text-utility-pink-600").first()).toHaveText("@import");
 });

@@ -1,5 +1,5 @@
-// Carousel con `variant="strip"` a 390 px y con el JavaScript desactivado: la página se pinta solo en el servidor, se ve la
-// primera diapositiva entera y parte de la segunda, la fila se desplaza y no hay flechas.
+// Carousel with `variant="strip"` at 390 px and with JavaScript disabled: the page is rendered only on the server, the
+// first slide shows whole and the second one in part, the row scrolls and there are no arrows.
 import { expect, test } from "./fixtures";
 
 test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
@@ -16,18 +16,18 @@ test("sin JavaScript, la tira enseña la primera entera y asoma la segunda, se d
 	const second = await list.getByRole("listitem").nth(1).boundingBox();
 	const box = await list.boundingBox();
 	if (!first || !second || !box) throw new Error("sin caja");
-	// La primera cabe entera; la segunda empieza dentro de la lista pero no cabe: asoma
+	// The first one fits whole; the second one starts inside the list but does not fit: it peeks out
 	expect(first.x).toBeGreaterThanOrEqual(box.x);
 	expect(first.x + first.width).toBeLessThanOrEqual(box.x + box.width);
 	expect(second.x).toBeLessThan(box.x + box.width - 8);
 	expect(second.x + second.width).toBeGreaterThan(box.x + box.width);
 
-	// Se desplaza y se detiene en una diapositiva
+	// It scrolls and stops at a slide
 	const before = await list.evaluate((el) => el.scrollLeft);
 	expect(before).toBe(0);
 	await list.evaluate((el) => el.scrollBy({ left: 200, behavior: "instant" }));
 	await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-	// Snap: 200 px pasa de la mitad de la diapositiva (156), así que se queda en la segunda, alineada con el borde
+	// Snap: 200 px is past half of the slide (156), so it stays on the second one, aligned with the edge
 	await expect
 		.poll(async () => {
 			const x = await list

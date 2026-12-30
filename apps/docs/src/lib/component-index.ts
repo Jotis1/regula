@@ -1,23 +1,27 @@
-// El índice de componentes (`/components/`) en el navegador (design D5 y D8 de redesign-docs-site-v2): el buscador
-// filtra las cards que ya pintó el servidor y cada captura quita su `Skeleton` al cargar. Sin isla.
+// The component index (`/components/`) in the browser (design D5 and D8 of redesign-docs-site-v2): the search field
+// filters the cards that the server already painted, and each screenshot removes its `Skeleton` when it loads. No
+// island.
 import { fold } from "./fold";
 
-/** Lo que se busca en una card: su nombre como se lee y como se escribe en el código, su descripción y sus palabras clave. */
+/**
+ * What is searched in a card: its name as it is read and as it is written in the code, its description and its
+ * keywords.
+ */
 export function searchText(label: string, slug: string, description: string, keywords = ""): string {
 	return fold(`${label} ${slug.replaceAll("-", "")} ${description} ${keywords}`);
 }
 
-/** Las palabras de lo escrito, sin tildes ni mayúsculas. */
+/** The words of what was typed, without accents or capitals. */
 export function queryWords(query: string): string[] {
 	return fold(query).split(/\s+/).filter(Boolean);
 }
 
-/** Una card coincide si contiene todas las palabras escritas, en cualquier orden. */
+/** A card matches if it contains all the words typed, in any order. */
 export function matches(text: string, words: readonly string[]): boolean {
 	return words.every((w) => text.includes(w));
 }
 
-/** El recuento que se anuncia mientras se busca. */
+/** The count that is announced while searching. */
 export function countText(shown: number, total: number): string {
 	if (shown === 0) return "Sin resultados";
 	return `${shown} de ${total} componentes`;
@@ -64,7 +68,7 @@ export function initComponentIndex(root: HTMLElement) {
 			g.section.hidden = hits === 0;
 			shown += hits;
 		}
-		// Mientras se busca, el mapa de grupos se aparta: los resultados quedan bajo el buscador
+		// During a search, the map of groups steps aside: the results sit right below the search field
 		if (map) map.hidden = words.length > 0;
 		empty.hidden = shown > 0;
 		if (term) term.textContent = input.value.trim();
@@ -84,16 +88,16 @@ export function initComponentIndex(root: HTMLElement) {
 		clear();
 		input.focus();
 	});
-	// El navegador puede devolver lo escrito al volver atrás
+	// The browser can bring back what was typed when going back
 	if (input.value) apply();
 
 	initSkeletons(root);
 }
 
 /**
- * Cada captura lleva un `Skeleton` debajo (ShowcaseImage.astro) que la imagen tapa al pintarse; aquí se retira del
- * todo al cargar (o al fallar), para que no siga latiendo sin verse. Un solo oyente para todas: `load` no burbujea,
- * pero se captura.
+ * Each screenshot has a `Skeleton` below it (ShowcaseImage.astro) that the image covers when it is painted. Here it is
+ * removed completely on load (or on error), so that it does not keep pulsing unseen. One listener for all: `load` does
+ * not bubble, but it can be captured.
  */
 function initSkeletons(root: HTMLElement) {
 	const done = (img: HTMLImageElement) =>

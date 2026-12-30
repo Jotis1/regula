@@ -1,5 +1,6 @@
-// Datos de las galerías de /icons/ (change adopt-untitled-ui-icons): iconos de línea, banderas y tipos de archivo de Untitled UI,
-// y pagos y cursores de @jotis-me/assets. Las entradas salen de los paquetes: un recurso que el paquete quite, rompe aquí.
+// Data of the galleries of /icons/ (change adopt-untitled-ui-icons): line icons, flags and file types from Untitled UI,
+// and payments and cursors from @jotis-me/assets. The entries come from the packages: an asset that a package removes
+// breaks here.
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 // biome-ignore lint/performance/noNamespaceImport: looks exports up by name, so it needs the whole module
@@ -56,7 +57,7 @@ const assetUrls = (dir: string) =>
 			.map((f) => [`/dist/${dir}/${f}`, `/_astro/${f}`]),
 	);
 
-// Las categorías del Figma van por nombre con guiones; los iconos de Untitled UI, por nombre de componente
+// The categories of the Figma go by hyphenated name; the Untitled UI icons, by component name
 const categories: Record<string, string[]> = Object.fromEntries(
 	Object.entries(categoriesByName as Record<string, string[]>).map(([k, names]) => [k, names.map(pascal)]),
 );
@@ -87,7 +88,7 @@ describe("entradas de las galerías", () => {
 		expect(entries.length).toBeGreaterThan(1100);
 		expect(entries.every((e) => e.variants.length === 1)).toBe(true);
 		expect(entries.find((e) => e.name === "Calendar")?.groups).toEqual(["time"]);
-		// Los iconos que Untitled UI añadió después del Figma no tienen categoría, pero se ven y se buscan
+		// The icons that Untitled UI added after the Figma have no category, but they are seen and can be searched
 		expect(entries.filter((e) => e.groups.length === 0).length).toBeLessThan(40);
 	});
 

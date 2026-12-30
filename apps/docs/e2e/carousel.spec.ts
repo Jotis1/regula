@@ -1,5 +1,5 @@
-// Carousel con deslizar real: la emulación táctil de Chromium manda eventos de toque (que el navegador convierte en
-// eventos de puntero), y el carrusel pasa de diapositiva con un arrastre de 48px o más.
+// Carousel with real swiping: the touch emulation of Chromium sends touch events (which the browser turns into pointer
+// events), and the carousel changes slide with a drag of 48px or more.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -7,7 +7,7 @@ test.use({ hasTouch: true, viewport: { width: 800, height: 700 } });
 
 const open = async (page: Page) => {
 	await page.goto("/visual/carousel/");
-	// Hidratado de verdad: sin los props de React colgados de la flecha, deslizar no hace nada
+	// Really hydrated: without the React props attached to the arrow, swiping does nothing
 	await page.waitForFunction(() => {
 		const button = document.querySelector(
 			"[aria-roledescription=carrusel] button[aria-label^=Diapositiva]",
@@ -38,7 +38,7 @@ test("deslizar el dedo a la izquierda pasa a la siguiente y a la derecha vuelve;
 	const middle = { x: box.x + box.width / 2, y: box.y + 60 };
 	await expect(dots.nth(0)).toHaveAttribute("aria-current", "true");
 
-	await swipe(page, middle, -30); // 30px: no llega al umbral
+	await swipe(page, middle, -30); // 30px: it does not reach the threshold
 	await expect(dots.nth(0)).toHaveAttribute("aria-current", "true");
 
 	await swipe(page, middle, -120);
@@ -56,7 +56,7 @@ test("las flechas y los puntos funcionan también con toques; la que no se ve no
 	const carousel = await open(page);
 	await carousel.getByRole("button", { name: "Diapositiva siguiente" }).tap();
 	await expect(carousel.getByText("Categoriza solo")).toBeVisible();
-	// El contenido de las diapositivas ocultas está inerte: no se encuentra por rol
+	// The content of the hidden slides is inert: it is not found by role
 	await expect(carousel.getByRole("group", { name: "1 de 3" })).toHaveCount(0);
 	await carousel.getByRole("button", { name: "Ir a la página 3 de 3" }).tap();
 	await expect(carousel.getByText("Comparte informes")).toBeVisible();

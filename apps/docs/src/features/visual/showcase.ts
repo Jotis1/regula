@@ -1,35 +1,38 @@
-// Marco de la captura de cada card de /components/ (change adopt-untitled-ui-icons). Módulo sin React ni Astro: lo leen la
-// página de captura, el script que la fotografía, la card y los tests.
+// Frame of the screenshot of each card in /components/ (change adopt-untitled-ui-icons). A module without React or
+// Astro: the capture page, the script that photographs it, the card and the tests read it.
 
-/** El marco de la captura, en px de CSS: 16/10, con el que se ve la card más ancha y la más estrecha. */
+/** The frame of the screenshot, in CSS px: 16/10, which both the widest and the narrowest card are seen with. */
 export const SHOWCASE_BOX = { width: 640, height: 400 } as const;
 
-/** Parte del marco que ocupa la muestra al ajustarse: el resto es aire alrededor. */
+/** Part of the frame that the sample takes up when it is fitted: the rest is air around it. */
 export const SHOWCASE_FILL = 0.74;
 
-/** Lo más que se agranda una muestra pequeña (un botón) y lo menos que se encoge una grande (una tabla). */
+/** The most a small sample is enlarged (a button) and the least a large one is shrunk (a table). */
 export const SHOWCASE_SCALE = { min: 0.3, max: 2.4 } as const;
 
-/** Densidad de la captura: 2× para que el texto se lea nítido en pantallas densas. */
+/** Density of the screenshot: 2× so that the text reads sharp on dense screens. */
 export const SHOWCASE_DENSITY = 2;
 
-/** Lado de la imagen que se guarda, en px: la captura reducida; con la card más ancha (unos 380px de CSS) a 2× sobra. */
+/**
+ * Side of the image that is saved, in px: the reduced screenshot; with the widest card (about 380px of CSS) at 2× it is
+ * more than enough.
+ */
 export const SHOWCASE_IMAGE = { width: 800, height: 500 } as const;
 
-/** Calidad y esfuerzo de la compresión WebP. */
+/** Quality and effort of the WebP compression. */
 export const SHOWCASE_WEBP = { quality: 80, effort: 6 } as const;
 
-/** Pesos máximos, en bytes: por imagen y de todas juntas (un test los vigila). */
+/** Maximum weights, in bytes: per image and of all of them together (a test watches them). */
 export const SHOWCASE_MAX_BYTES = { each: 45 * 1024, total: 7 * 1024 * 1024 } as const;
 
 export type ShowcaseTheme = "light" | "dark";
 
-/** Nombre del fichero de la captura de un componente en un tema (`button-light.webp`). */
+/** File name of a component's screenshot in a theme (`button-light.webp`). */
 export const showcaseFile = (slug: string, theme: ShowcaseTheme) => `${slug}-${theme}.webp`;
 
 /**
- * La escala con la que una muestra de `width`×`height` px ocupa `SHOWCASE_FILL` del marco, entre la mínima y la máxima.
- * La misma cuenta que hace la página de captura en el navegador.
+ * The scale with which a sample of `width`×`height` px takes up `SHOWCASE_FILL` of the frame, between the minimum and
+ * the maximum. The same sum that the capture page does in the browser.
  */
 export function fitScale(width: number, height: number): number {
 	const s = Math.min(

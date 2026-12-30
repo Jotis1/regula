@@ -1,5 +1,5 @@
-// Ejemplos para la paridad visual: cada uno reproduce la vista previa de la guía de su componente
-// (reference/components/<Nombre>/preview.html) con los componentes de @jotis-me/react.
+// Examples for visual parity: each one reproduces the guide's preview of its component
+// (reference/components/<Name>/preview.html) with the components of @jotis-me/react.
 
 import type { ComponentType } from "react";
 import { COMPOSITION_FILES, COMPOSITIONS } from "./compositions";
@@ -179,7 +179,7 @@ import {
 import { TableExample } from "./examples/table";
 import { TerminalExample } from "./examples/terminal";
 
-// Las composiciones (design D7): un módulo por componente, en el registro con su nombre
+// The compositions (design D7): one module per component, in the registry under their name
 const compositionModules: Record<string, Record<string, unknown>> = {
 	"modal-compositions": modalCompositions,
 	"slideout-compositions": slideoutCompositions,

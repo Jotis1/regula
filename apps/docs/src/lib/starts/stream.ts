@@ -1,4 +1,4 @@
-// Puntos de partida del ejemplo interactivo de los grupos de Stream del catálogo (design D3).
+// Starts of the interactive example of the Stream groups of the catalog (design D3).
 import type { Start } from "../playground";
 
 const MONEY = ["donation", "charity", "superChat", "superSticker"];
@@ -130,9 +130,9 @@ export const stream: Record<string, Start> = {
 		},
 		tweaks: {
 			seconds: { kind: "number", min: 0, max: 600, step: 1 },
-			// `string | number` saldría como número: aquí son los ids de las opciones del ejemplo
+			// `string | number` would come out as a number: here they are the ids of the options of the example
 			winnerId: { kind: "choice", values: ["si", "no"] },
-			// `state` es el de la votación (no la entrada y la salida, que aquí van en `motion` y no se mueven)
+			// `state` is the one of the poll (not the enter and exit, which here go in `motion` and are not moved)
 			state: { kind: "choice", values: ["active", "locked", "ended"] },
 			motion: { kind: "hidden" },
 			labels: { kind: "hidden" },

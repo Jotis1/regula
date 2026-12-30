@@ -1,4 +1,4 @@
-// Los puntos de partida de todos los grupos, juntos. Cada grupo vive en su fichero (design D3).
+// The starts of all the groups, together. Each group lives in its file (design D3).
 import type { Start, Tweak } from "../playground";
 import { acciones } from "./acciones";
 import { avisosYCarga } from "./avisos-y-carga";
@@ -33,8 +33,8 @@ const BASE: Record<string, Start> = {
 };
 
 /**
- * Los puntos de partida con lo que el Figma pedía y antes solo alcanzaban los atajos: valores preparados y selectores para
- * las props de contenido y de tipo alias. Lo que ya ajusta el propio punto de partida manda.
+ * The starts with what the Figma asked for and only the shortcuts reached before: prepared values and selects for the
+ * content props and the ones with an alias type. What the start itself already tweaks wins.
  */
 function withFigma(base: Record<string, Start>): Record<string, Start> {
 	const out: Record<string, Start> = {};
@@ -54,5 +54,6 @@ function withFigma(base: Record<string, Start>): Record<string, Start> {
 	return out;
 }
 
-// La marca deja fuera del JavaScript del cliente todos los arranques cuando nadie usa `STARTS` (la isla recibe el suyo por props)
+// The mark keeps all the starts out of the client JavaScript when nobody uses `STARTS` (the island receives its own
+// through props)
 export const STARTS: Record<string, Start> = /* @__PURE__ */ withFigma(BASE);

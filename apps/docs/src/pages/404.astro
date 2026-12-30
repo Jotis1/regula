@@ -1,7 +1,7 @@
 ---
-// Página 404: la que sirve Vercel (y `astro preview`) para cualquier dirección que no existe. Composición de estado
-// vacío (FeaturedIcon, título, qué ha pasado y qué hacer), con BackgroundPattern detrás, como permite la guía en los
-// estados vacíos. Una acción principal, volver a la portada; la búsqueda, como secundaria.
+// 404 page: the one that Vercel (and `astro preview`) serves for any address that does not exist. Empty state
+// composition (FeaturedIcon, title, what happened and what to do), with BackgroundPattern behind it, as the guide
+// allows in empty states. One main action, going back to the home page; the search, as the secondary one.
 import { BackgroundPattern, Button, FeaturedIcon } from "@jotis-me/react";
 import { SearchLg } from "@untitledui/icons";
 import Base from "../layouts/Base.astro";
@@ -34,7 +34,7 @@ import Base from "../layouts/Base.astro";
 <script>
 	import { openSearch } from "../lib/open-search";
 
-	// El botón abre la búsqueda global (SiteSearch escucha este evento)
+	// The button opens the global search (SiteSearch listens to its event)
 	for (const b of document.querySelectorAll("[data-open-search]"))
 		b.addEventListener("click", () => openSearch());
 </script>

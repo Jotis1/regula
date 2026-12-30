@@ -1,4 +1,4 @@
-// DatePicker en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// DatePicker in the interactive example: one file per component so that each page loads only its own (design D4).
 import { prepared, type Tweak } from "../../lib/playground";
 import { TIPOS_DEL_FIGMA } from "../../lib/starts/tipos-del-figma";
 

@@ -1,11 +1,13 @@
-// «En esta página» (design D1 de redesign-docs-site-v2): Tabs vertical `line` con `href` de ancla, a la derecha y
-// pegada arriba al desplazarse, que marca con `aria-current="location"` la sección que se lee. En móvil no se pinta.
+// «En esta página» (design D1 of redesign-docs-site-v2): vertical `line` Tabs with an anchor `href`, on the right and
+// sticky at the top when scrolling, which mark the section being read with `aria-current="location"`. On mobile it is
+// not rendered.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
 const toc = (page: Page) => page.getByRole("navigation", { name: "En esta página" });
 
-// Un solo h1 (el del PageHeader) y las secciones en h2 (el SectionHeader del paquete), en las páginas con el esqueleto
+// A single h1 (the one of PageHeader) and the sections in h2 (the SectionHeader of the package), on the pages with the
+// skeleton
 for (const path of [
 	"/components/button/",
 	"/standards/color/",
@@ -17,9 +19,9 @@ for (const path of [
 	test(`${path} tiene un solo h1 y sus secciones en h2`, async ({ page }) => {
 		await page.goto(path);
 		await expect(page.locator("main h1")).toHaveCount(1);
-		// Las galerías de iconos no llevan secciones propias: solo cabecera
+		// The icon galleries have no sections of their own: only a header
 		if (path !== "/icons/") expect(await page.locator("main h2").count()).toBeGreaterThan(0);
-		// Ningún h3 antes del primer h2
+		// No h3 before the first h2
 		const levels = await page.locator("main h2, main h3").evaluateAll((hs) => hs.map((h) => h.tagName));
 		expect(levels[0] === "H3").toBe(false);
 	});
@@ -39,7 +41,7 @@ test.describe("escritorio", () => {
 		const article = await page.locator("article").boundingBox();
 		const box = await toc(page).boundingBox();
 		expect(box?.x).toBeGreaterThan((article?.x ?? 0) + (article?.width ?? 0));
-		// Arriba del todo, marcada la primera sección
+		// At the very top, the first section is marked
 		await expect(toc(page).locator("[aria-current]")).toHaveCount(1);
 		await expect(links.first()).toHaveAttribute("aria-current", "location");
 	});
@@ -50,7 +52,7 @@ test.describe("escritorio", () => {
 		const props = toc(page).getByRole("link", { name: "Props", exact: true });
 		await expect(props).toHaveAttribute("aria-current", "location");
 		await expect(toc(page).locator("[aria-current]")).toHaveCount(1);
-		// Más abajo cambia la marca, sin dejar la anterior
+		// Further down the mark changes, without leaving the previous one
 		await page.evaluate(() => document.getElementById("codigo")?.scrollIntoView({ block: "start" }));
 		await expect(toc(page).getByRole("link", { name: "Código", exact: true })).toHaveAttribute(
 			"aria-current",

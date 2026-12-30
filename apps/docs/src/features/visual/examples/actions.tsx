@@ -1,5 +1,5 @@
-// Puertos de las vistas previas de la guía (reference/components/*/preview.html) para la paridad visual.
-// `jm-stack` = columna con gap 16; `jm-row` = fila que envuelve con gap 12.
+// Ports of the guide's previews (reference/components/*/preview.html) for visual parity.
+// `jm-stack` = column with gap 16; `jm-row` = row that wraps with gap 12.
 
 import { Button, ButtonGroup, ButtonUtility, CloseButton, CopyValue, ToggleButton } from "@jotis-me/react";
 import {
@@ -59,7 +59,7 @@ export function ButtonExample() {
 	);
 }
 
-/** Los tres tamaños sobre fondo claro y la versión para fondo oscuro. */
+/** The three sizes on a light background and the version for a dark background. */
 export function CloseButtonExample() {
 	return (
 		<div className={stack}>
@@ -78,7 +78,7 @@ export function CloseButtonExample() {
 	);
 }
 
-/** Barra de herramientas de una fila: las dos jerarquías en sus dos tamaños, una con el tooltip abierto y una deshabilitada. */
+/** One-row toolbar: the two hierarchies in their two sizes, one with the tooltip open and one disabled. */
 export function ButtonUtilityExample() {
 	const tools = (hierarchy: "secondary" | "tertiary", size: "xs" | "sm", first?: boolean) => (
 		<div className="flex items-center gap-1">
@@ -108,7 +108,7 @@ export function ButtonUtilityExample() {
 	);
 }
 
-/** Texto, con icono y con punto en `md`; los mismos en `sm`, y los de solo icono. */
+/** Text, with icon and with dot in `md`; the same in `sm`, and the icon-only ones. */
 export function ButtonGroupExample() {
 	const periods = [
 		{ value: "a", label: "12 meses" },

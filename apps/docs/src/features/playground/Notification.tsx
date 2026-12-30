@@ -1,5 +1,5 @@
-// Notification en el ejemplo interactivo (un fichero por componente: design D4): la imagen y las acciones se eligen entre
-// opciones preparadas.
+// Notification in the interactive example (one file per component: design D4): the image and the actions are chosen
+// from prepared options.
 import { Button } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";
 import { PHOTOS } from "./lib/landscapes";

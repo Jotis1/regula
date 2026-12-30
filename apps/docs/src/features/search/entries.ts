@@ -1,4 +1,4 @@
-// Entradas de la búsqueda de la web y cómo se ordenan. Sin dependencias del navegador: se prueba con Vitest.
+// Entries of the site search and how they are sorted. Without browser dependencies: it is tested with Vitest.
 import { fold } from "../../lib/fold";
 import { type GalleryKind, kebab } from "../../lib/gallery";
 import type { FlatToken, TokenCategory } from "../../lib/tokens-json";
@@ -10,11 +10,11 @@ export interface SearchEntry {
 	label: string;
 	description?: string;
 	href: string;
-	/** Más texto por el que encontrarla (no se muestra). */
+	/** More text to find it by (it is not shown). */
 	keywords?: string;
 }
 
-/** Orden y nombre de los grupos en el menú. */
+/** Order and name of the groups in the menu. */
 export const GROUPS: [SearchGroup, string][] = [
 	["pages", "Páginas"],
 	["components", "Componentes"],
@@ -96,8 +96,8 @@ export function iconEntries(
 }
 
 /**
- * 0 igual - 1 empieza por - 2 contiene (en la etiqueta) - 3 todas las palabras, en cualquier orden, entre la etiqueta,
- * la descripción y las palabras clave - -1 nada.
+ * 0 equal - 1 starts with - 2 contains (in the label) - 3 all the words, in any order, among the label, the description
+ * and the keywords - -1 nothing.
  */
 function score(entry: SearchEntry, needle: string, words: readonly string[]): number {
 	const label = fold(entry.label);
@@ -110,8 +110,8 @@ function score(entry: SearchEntry, needle: string, words: readonly string[]): nu
 }
 
 /**
- * Los grupos que se ven para lo escrito: sin texto, solo las páginas; con texto, las entradas que coinciden,
- * de la mejor a la peor, y los resultados de texto completo (`text`) que no repiten una entrada ya visible.
+ * The groups that are seen for what is typed: without text, only the pages; with text, the entries that match, from
+ * best to worst, and the full text results (`text`) that do not repeat an entry already visible.
  */
 export function searchGroups(
 	entries: SearchEntry[],
@@ -149,7 +149,7 @@ export function searchGroups(
 	})).filter((g) => g.entries.length > 0);
 }
 
-/** Quita las etiquetas HTML del extracto de Pagefind (`<mark>`) y deja el texto. */
+/** Removes the HTML tags from the Pagefind excerpt (`<mark>`) and leaves the text. */
 export const plain = (html: string) =>
 	html
 		.replace(/<[^>]*>/g, "")

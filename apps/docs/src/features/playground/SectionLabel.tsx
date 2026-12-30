@@ -1,5 +1,5 @@
-// SectionLabel en el ejemplo interactivo (un fichero por componente: design D4): las acciones se eligen entre opciones
-// preparadas.
+// SectionLabel in the interactive example (one file per component: design D4): the actions are chosen from prepared
+// options.
 import { Button } from "@jotis-me/react";
 import { UserPlus01 } from "@untitledui/icons";
 import type { Tweak } from "../../lib/playground";

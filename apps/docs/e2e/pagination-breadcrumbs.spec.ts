@@ -1,5 +1,5 @@
-// Pagination y Breadcrumbs en Chromium real: en móvil los botones quedan solo con el icono y los números pasan a
-// «Página N de T»; el desplegable de cuenta de las migas cambia de cuenta con el teclado.
+// Pagination and Breadcrumbs in real Chromium: on mobile the buttons keep only the icon and the numbers become «Página
+// N de T»; the account dropdown of the breadcrumbs switches account with the keyboard.
 import { expect, test } from "./fixtures";
 
 const hydrated = async (page: import("@playwright/test").Page, nav: string) => {

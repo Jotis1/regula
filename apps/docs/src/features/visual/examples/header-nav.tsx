@@ -55,7 +55,7 @@ const enlacesMovil = [
 	{ label: "Contacto", href: "#" },
 ];
 
-/** Un dibujo de color en lugar de una foto. */
+/** A colour drawing instead of a photo. */
 const Media = ({ tone }: { tone: string }) => <div className={`size-full ${tone}`} />;
 
 const recursos = (
@@ -318,7 +318,7 @@ const headerActions = (
 const headerAccount = <Dropdown label="Cuenta" items={[{ label: "Perfil" }, { label: "Salir" }]} />;
 const headerSearch = <Input aria-label="Buscar" placeholder="Buscar" iconLeading={SearchLg} size="sm" />;
 
-/** Una cabecera a 1280px de ancho (la CSS elige escritorio por el ancho de la propia cabecera), encogida a la caja. */
+/** A header 1280px wide (the CSS chooses desktop by the width of the header itself), shrunk to the box. */
 function HeaderPreview({ height, children }: { height: number; children: React.ReactNode }) {
 	return (
 		<ScaledPreview width={1280} scale={0.6} box={[768, Math.round(height * 0.6)]}>

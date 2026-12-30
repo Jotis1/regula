@@ -1,6 +1,6 @@
-// Texto de la guía dentro de las piezas de composición: se escapa, lo que va entre comillas invertidas pasa a
-// <code>, lo que va entre dobles asteriscos a <strong> y los enlaces a <a>, como en el Markdown de la guía. Sin más, para que
-// el texto no se reescriba al pasarlo a una pieza.
+// Text of the guide inside the composition pieces: it is escaped, what goes between backticks becomes <code>, what goes
+// between double asterisks becomes <strong> and the links become <a>, as in the Markdown of the guide. Nothing else, so
+// that the text is not rewritten when it is passed to a piece.
 
 const escapeHtml = (s: string) =>
 	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -11,7 +11,7 @@ export const CODE =
 const LINK =
 	"font-semibold text-brand-secondary hover:underline focus-visible:rounded-xs focus-visible:shadow-focus-ring focus-visible:outline-none";
 
-// **negrita** y _cursiva_ (esta, solo entre espacios o signos, para no tocar nombres_con_guion_bajo)
+// **bold** and _italic_ (this one, only between spaces or punctuation, so that names_with_underscores are not touched)
 const strong = (s: string) =>
 	s
 		.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-primary">$1</strong>')
@@ -24,17 +24,17 @@ const links = (s: string) =>
 		`<a href="$2" class="${LINK}">$1</a>`,
 	);
 
-/** `text-primary` → <code>text-primary</code> y **así** → <strong>así</strong>, con el resto escapado. */
+/** `text-primary` → <code>text-primary</code> and **this** → <strong>this</strong>, with the rest escaped. */
 export function inline(text: string): string {
-	// El código se aparta con una marca y se devuelve al final, para que una **negrita con `código` dentro** también
-	// se pinte y los asteriscos de dentro del código no cuenten.
+	// The code is set aside with a mark and put back at the end, so that a **bold with `code` inside** is painted too
+	// and the asterisks inside the code do not count.
 	const codes: string[] = [];
 	const marked = text
 		.split("`")
 		.map((part, i) => {
 			if (!(i % 2)) return escapeHtml(part);
 			codes.push(`<code class="${CODE}">${escapeHtml(part)}</code>`);
-			// Una marca de uso privado de Unicode, que no sale en ningún texto de la guía
+			// A mark from the private use area of Unicode, which does not appear in any text of the guide
 			return `${codes.length - 1}`;
 		})
 		.join("");

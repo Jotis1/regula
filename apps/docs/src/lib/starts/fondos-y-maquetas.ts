@@ -1,4 +1,4 @@
-// Puntos de partida del ejemplo interactivo del grupo «fondos-y-maquetas» del catálogo (design D3).
+// Starts of the interactive example of the group «fondos-y-maquetas» of the catalog (design D3).
 import type { Start } from "../playground";
 
 export const fondosYMaquetas: Record<string, Start> = {

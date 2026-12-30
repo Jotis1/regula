@@ -5,7 +5,7 @@ import type { Page } from "@playwright/test";
 import * as lineIcons from "@untitledui/icons";
 import { clipboard, expect, hydrated, test } from "./fixtures";
 
-// Los iconos de línea son los de @untitledui/icons: el recuento sale del propio paquete
+// The line icons are the ones from @untitledui/icons: the count comes from the package itself
 const names = Object.keys(lineIcons)
 	.filter((k) => /^[A-Z]/.test(k))
 	.sort((a, b) => a.localeCompare(b));
@@ -23,16 +23,16 @@ const kebab = (s: string) =>
 		.replace(/([a-z])([A-Z])/g, "$1-$2")
 		.replace(/([a-zA-Z])(\d)/g, "$1-$2")
 		.toLowerCase();
-// La galería ordena los iconos por nombre, como `localeCompare`
+// The gallery sorts the icons by name, like `localeCompare`
 const sorted = (list: readonly string[]) => [...list].sort((a, b) => a.localeCompare(b));
 
-/** La galería es una isla: espera a que se hidrate antes de usarla. */
+/** The gallery is an island: waits for it to hydrate before using it. */
 async function ready(page: Page) {
 	await page.goto("/icons/");
 	await hydrated(page.locator("astro-island").filter({ has: page.locator("#icon-search") }));
 }
 
-/** Pulsa «Mostrar más» hasta que no quede nada por mostrar. */
+/** Presses «Mostrar más» until there is nothing left to show. */
 async function showAll(page: Page) {
 	const more = page.locator("#icon-more");
 	while (await more.isVisible()) await more.click();
@@ -73,7 +73,7 @@ test("el HTML de /icons/ y los SVG que se piden no crecen con los iconos del set
 	});
 	await ready(page);
 	await page.waitForLoadState("networkidle");
-	// Las imágenes de la rejilla son perezosas: solo se piden las que están a la vista (más el panel)
+	// The images of the grid are lazy: only the ones in view are requested (plus the panel)
 	expect(svgs.size).toBeGreaterThan(5);
 	expect(svgs.size).toBeLessThan(160);
 });
@@ -100,7 +100,7 @@ test("el buscador acepta el nombre con guiones", async ({ page }) => {
 test("sin resultados lo dice", async ({ page }) => {
 	await ready(page);
 	await page.getByLabel("Buscar icono").fill("zzzz");
-	// Estado vacío que nombra lo buscado y ofrece la salida (docs-site, «Estados de la web»)
+	// Empty state that names what was searched for and offers the way out (docs-site, «Estados de la web»)
 	await expect(page.getByRole("heading", { name: "Nada con «zzzz»" })).toBeVisible();
 	await expect(page.locator("#icon-count")).toHaveText(`0 de ${total}`);
 	await expect(page.locator("#icon-count")).toHaveAttribute("aria-live", "polite");
@@ -123,7 +123,7 @@ test("cambiar de set: desde /icons/, «Banderas» abre /icons/flags/ y la navega
 }) => {
 	await page.goto("/icons/");
 	const nav = page.getByRole("navigation", { name: "Tipo de icono" });
-	// Enlaces pintados en el servidor, cada uno con su recuento: funcionan sin esperar a ninguna isla
+	// Links rendered on the server, each one with its count: they work without waiting for any island
 	await expect(nav.getByRole("link")).toHaveCount(6);
 	await expect(nav.getByRole("link", { name: /^De línea/ })).toHaveAttribute("aria-current", "page");
 	await expect(nav.getByRole("link", { name: /^De línea/ })).toContainText(String(total));
@@ -151,12 +151,12 @@ test("los filtros van en una sola fila en escritorio y la rejilla es de baldosas
 			return box ? box.y + box.height / 2 : -1;
 		}),
 	);
-	// Mismo eje vertical, con el margen de los distintos altos de cada control
+	// Same vertical axis, with room for the different heights of each control
 	expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(8);
 	const tile = page.locator('[data-item="Activity"] button');
 	await expect(tile).toHaveAttribute("title", "Activity");
 	await expect(tile).toHaveAttribute("aria-pressed", "true");
-	// El panel queda fijo a la derecha, de 320 px
+	// The panel stays fixed on the right, 320 px wide
 	const panel = await page.getByRole("complementary", { name: "Icono elegido" }).boundingBox();
 	expect(Math.round(panel?.width ?? 0)).toBe(320);
 });
@@ -165,7 +165,7 @@ test("filtrar por categoría deja solo los iconos de esa categoría", async ({ p
 	await ready(page);
 	await page.getByRole("button", { name: /Categoría/ }).click();
 	await page.getByRole("option", { name: /^Tiempo/ }).click();
-	// De la categoría del Figma, los que siguen existiendo en @untitledui/icons
+	// From the category in the Figma, the ones that still exist in @untitledui/icons
 	const expected = (categories.time as string[]).map(pascal).filter((n) => names.includes(n));
 	await expect(page.locator("#icon-count")).toHaveText(`${expected.length} de ${total}`);
 	const visible = await page
@@ -215,7 +215,7 @@ test("elegir Calendar: el panel lo muestra y su código lo importa de @untitledu
 	await expect(code).toContainText('stroke="currentColor"');
 	await panel.getByRole("button", { name: "Copiar nombre" }).click();
 	await expect.poll(() => clipboard(page)).toBe("Calendar");
-	// El icono en varios tamaños, y «Copiar el código» copia el uso en React con su importación
+	// The icon in several sizes, and «Copiar el código» copies the usage in React with its import
 	await expect(panel.getByRole("list", { name: "Tamaños" }).getByRole("listitem")).toHaveText([
 		"16 px",
 		"20 px",
@@ -257,7 +257,7 @@ test("en móvil, tocar un icono abre la hoja con su código y Escape la cierra d
 	await page.getByLabel("Buscar icono").fill("trash-01");
 	const tile = page.locator('[data-item="Trash01"] button');
 	await tile.click();
-	// «Panel en móvil»: hoja inferior (Slideout `bottom`) a todo el ancho, pegada abajo y con el foco dentro
+	// «Panel en móvil»: bottom sheet (Slideout `bottom`) at full width, against the bottom and with the focus inside
 	const sheet = page.getByRole("dialog", { name: "Trash01" });
 	await expect(sheet).toBeVisible();
 	await expect

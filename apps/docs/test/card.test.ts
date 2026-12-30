@@ -6,7 +6,7 @@ import { catalogComponents, slugOf } from "../src/lib/catalog";
 import { STARTS } from "../src/lib/playground-of";
 
 const dir = fileURLToPath(new URL("../src/content/components/", import.meta.url));
-/** Cuerpo de cada ficha: lo que va tras el frontmatter. */
+/** Body of each card: what comes after the frontmatter. */
 const cards = readdirSync(dir)
 	.filter((f) => f.endsWith(".md"))
 	.map((f) => {
@@ -28,7 +28,7 @@ describe("fichas repartidas por etiqueta", () => {
 		for (const { file, body } of cards) {
 			const placed = splitCard(body).sections.flatMap((s) => s.paragraphs);
 			expect(placed.map((p) => p.raw).sort(), file).toEqual(paragraphsOf(body).sort());
-			// Etiqueta y resto vuelven a dar el párrafo, letra a letra
+			// Label and rest give back the paragraph, letter by letter
 			for (const p of placed) expect(`**${p.label}.** ${p.text}`, file).toBe(p.raw);
 		}
 	});
@@ -91,7 +91,7 @@ describe("pares de ejemplo: la ficha da el texto y el arranque los especímenes"
 				for (const side of [pair.do, pair.dont]) {
 					const text = texts.find((t) => t.includes(side.caption));
 					expect(text, `${name}: «${side.caption}»`).toBeDefined();
-					// Empieza donde empieza una frase y acaba donde acaba
+					// It starts where a sentence starts and ends where one ends
 					const at = (text as string).indexOf(side.caption);
 					expect(
 						at === 0 || /[.)] $/.test((text as string).slice(0, at)),
@@ -124,7 +124,7 @@ describe("pares de ejemplo: la ficha da el texto y el arranque los especímenes"
 		expect(text("No")?.text).toBe("No cambies la forma: un botón tiene que parecer un botón.");
 		expect(text("No")?.trimmed).toBe(true);
 		expect(text("Cuándo")?.text).toMatch(/^El resto, `secondary`;/);
-		// Lo que no se cita no cambia
+		// What is not quoted does not change
 		const untouched = card.sections
 			.flatMap((s) => s.paragraphs)
 			.find((p) => p.label === "Detalles que ya hace");

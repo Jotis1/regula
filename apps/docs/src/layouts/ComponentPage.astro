@@ -1,11 +1,11 @@
 ---
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-// Página de un componente (design D1 de redesign-docs-site-v2): `PageHeader` con migas Componentes › grupo › nombre,
-// descripción, insignia del grupo, la importación en un `Input` de solo lectura con su botón de copiar y la nota de
-// Astro; después, cada sección con su `SectionHeader` (SectionTitle): el ejemplo interactivo, «Cuándo usarlo» (la
-// ficha, con sus pares de ejemplo), props, código, «Detalles y accesibilidad» (el resto de la ficha), los relacionados
-// del catálogo como `LinkCard` y anterior/siguiente. A la derecha, el índice «En esta página».
+// Page of a component (design D1 of redesign-docs-site-v2): `PageHeader` with breadcrumbs Componentes › group › name,
+// description, badge of the group, the import in a read-only `Input` with its copy button and the Astro note; then,
+// each section with its `SectionHeader` (SectionTitle): the interactive example, «Cuándo usarlo» (the card, with its
+// example pairs), props, code, «Detalles y accesibilidad» (the rest of the card), the related ones of the catalogue as
+// `LinkCard` and previous/next. On the right, the index «En esta página».
 import { Badge, Button, Input, LinkCard, PageHeader, Pager } from "@jotis-me/react";
 import { ArrowRight, Copy01, InfoCircle, Moon01, Play } from "@untitledui/icons";
 import CardSections from "../components/CardSections.astro";
@@ -34,24 +34,24 @@ import Base from "./Base.astro";
 interface Props {
 	name: string;
 	description: string;
-	/** La ficha de la guía repartida por etiqueta (`splitCard`). */
+	/** The guide card split by label (`splitCard`). */
 	card: SplitCard;
 	props: PropRow[];
-	/** Atributos nativos que reenvía, uno por elemento; sin ellos, la página no dice nada. */
+	/** Native attributes that it forwards, one per element; without them, the page says nothing. */
 	native?: NativeTarget[];
-	/** Los tipos del paquete que usan sus props; sin ellos, no hay apartado. */
+	/** The types of the package that its props use; without them, there is no section. */
 	types?: TypeRow[];
-	/** Uso en Next.js: el componente tal cual. */
+	/** Use in Next.js: the component as it is. */
 	next: string;
-	/** Uso en Astro: con la directiva `client:*` si es interactivo. */
+	/** Use in Astro: with the `client:*` directive if it is interactive. */
 	astro: string;
-	/** Necesita `client:*` en Astro para responder. */
+	/** It needs `client:*` in Astro to respond. */
 	interactive?: boolean;
-	/** Aviso bajo el fragmento de Astro (props función, islas). */
+	/** Notice under the Astro snippet (function props, islands). */
 	astroNote?: string;
-	/** Playground generado de sus props (src/lib/playground.ts); sin él, la página enseña solo sus ejemplos. */
+	/** Playground generated from its props (src/lib/playground.ts); without it, the page only shows its examples. */
 	playground?: PlaygroundData;
-	/** La descripción de cada componente por su nombre, para las tarjetas de relacionados. */
+	/** The description of each component by its name, for the related cards. */
 	descriptions?: Record<string, string>;
 }
 const {
@@ -79,13 +79,13 @@ const crumbs = [
 ];
 const { prev, next: following } = neighborsOf(name);
 const href = (c: string) => `/components/${slugOf(c)}/`;
-// Los de Stream (Scene.dc.html): insignia «Siempre en oscuro», nota del tema bajo el primer ejemplo, nota de OBS
-// bajo el código y las normas del directo entre los relacionados
+// The Stream ones (Scene.dc.html): badge «Siempre en oscuro», note about the theme under the first example, note about
+// OBS under the code and the live stream standards among the related ones
 const stream = group?.stream === true;
 
-// Los tipos del Figma montados como composiciones (design D7), en su propia página
+// The Figma types put together as compositions (design D7), on their own page
 const compositions = compositionsOf(name);
-// Pocas (el modal del selector de color): en esta página, con su código; muchas: en su propia página
+// A few (the modal of the colour picker): on this page, with their code; many: on their own page
 const inlineCompositions = compositions.length > 0 && compositions.length <= INLINE_COMPOSITIONS;
 const compositionSource = inlineCompositions
 	? readFileSync(
@@ -95,9 +95,9 @@ const compositionSource = inlineCompositions
 	: "";
 
 const importLine = `import { ${name} } from "@jotis-me/react"`;
-// «Cuándo usarlo» y «Evita»: el texto de la ficha con los pares de ejemplo del arranque del componente
+// «Cuándo usarlo» and «Evita»: the text of the card with the example pairs of the component's starting point
 const usage = usageOf(card, STARTS[name]?.examples);
-// Relacionados, al final de la página (Main.dc.html): los tres siguientes de su grupo, y sus normas en los de Stream
+// Related, at the end of the page (Main.dc.html): the next three of its group, and its standards in the Stream ones
 const siblings = group ? [...group.components] : [];
 const at = siblings.findIndex((c) => slugOf(c) === slugOf(name));
 const relatedCards = [
@@ -140,7 +140,7 @@ const toc = [
 					</div>
 				)
 			}
-			{/* La copia la hace `CopyTooltip` de Base: pulsar cualquier elemento con `data-copy` copia su valor */}
+			{/* `CopyTooltip` in Base does the copying: pressing any element with `data-copy` copies its value */}
 			<div class="max-w-130" data-copy={importLine} data-import>
 				<Input size="sm" label="Importación" readOnly value={importLine} trailingButton={{ label: "Copiar", icon: Copy01 }} />
 			</div>
@@ -183,7 +183,7 @@ const toc = [
 											tabindex="0"
 											class="not-prose my-4 overflow-x-auto rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] focus-visible:shadow-focus-ring focus-visible:outline-none"
 										>
-											<!-- Los lienzos de las capas tienen ancho fijo; lo demás se adapta -->
+											<!-- The canvases of the layers have a fixed width; the rest adapts -->
 											<div class:list={[compositionSource.includes("<Lienzo") && "min-w-160"]}>
 												<VisualExample client:visible name={c.name} />
 											</div>
@@ -212,7 +212,7 @@ const toc = [
 
 			<section aria-labelledby="props" class="flex flex-col gap-5">
 				<SectionTitle id="props" title="Props" />
-				<!-- Desde `lg`, la tabla en su caja; por debajo, una lista plegable, una prop por fila -->
+				<!-- From `lg`, the table in its box; below it, a collapsible list, one prop per row -->
 				<PropsTable rows={props} label={label} types={types.map((t) => t.name)} />
 				<NativeProps native={native} />
 			</section>

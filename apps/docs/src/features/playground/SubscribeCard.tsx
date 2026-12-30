@@ -1,4 +1,4 @@
-// SubscribeCard en el ejemplo interactivo: un fichero por componente para que cada pagina cargue solo el suyo (design D4).
+// SubscribeCard in the interactive example: one file per component, so that each page only loads its own (design D4).
 import { Checkbox, SubscribeCard, type SubscribeCardProps } from "@jotis-me/react";
 import { useEffect, useRef } from "react";
 import type { Tweak } from "../../lib/playground";

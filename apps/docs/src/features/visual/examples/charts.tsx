@@ -1,4 +1,4 @@
-// Puertos de las vistas previas de gráficas de la guía (reference/components/*/preview.html).
+// Ports of the guide's chart previews (reference/components/*/preview.html).
 
 import {
 	ActivityGauge,
@@ -158,7 +158,7 @@ const ANILLOS = [
 	{ name: "Tableta", value: 38 },
 ];
 
-/** Los cuatro tamaños sin leyenda, y `md` con la leyenda debajo y a la derecha. */
+/** The four sizes without a legend, and `md` with the legend below and on the right. */
 export function ActivityGaugeExample() {
 	return (
 		<div className="flex flex-col gap-10">
@@ -201,7 +201,7 @@ const RADAR = [
 	{ name: "Media", data: [420, 880, 340, 620, 260, 320, 860] },
 ];
 
-/** Sin leyenda, con la leyenda debajo y a la derecha, como el Figma. */
+/** Without a legend, with the legend below and on the right, like the Figma. */
 export function RadarChartExample() {
 	return (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-10">
@@ -217,7 +217,7 @@ export function RadarChartExample() {
 	);
 }
 
-/** Los tres tipos sueltos y, debajo, en una gráfica de barras. */
+/** The three types on their own and, below, in a bar chart. */
 export function ChartMarkerExample() {
 	return (
 		<div className="flex flex-col gap-10">

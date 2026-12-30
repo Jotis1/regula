@@ -1,7 +1,8 @@
-// Captura el ejemplo de la web de uno o varios componentes, en claro y en oscuro, como captura aprobada de la
-// paridad visual (design D4). Se ejecuta en Windows, como el job de navegador de CI, sobre la web ya construida.
-// Uso: bun run scripts/capture-approved.ts <Nombre…> [--out <carpeta>]   (o --all para todo el catálogo)
-// Sin --out escribe en e2e/visual/approved/: es lo que se aprueba en el PR revisando la PNG en el diff.
+// Captures the example on the site of one or more components, in light and in dark, as the approved screenshot of the
+// visual parity (design D4). It is run on Windows, like the browser job of the CI, over the site already built.
+// Usage: bun run scripts/capture-approved.ts <Name…> [--out <folder>]   (or --all for the whole catalog)
+// Without --out it writes to e2e/visual/approved/: that is what gets approved in the PR by reviewing the PNG in the
+// diff.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
@@ -16,7 +17,7 @@ const args = process.argv.slice(2);
 const outIndex = args.indexOf("--out");
 const outDir = outIndex >= 0 ? resolve(args[outIndex + 1] ?? "") : APPROVED_DIR;
 const rest = args.filter((a, i) => a !== "--all" && (outIndex < 0 || (i !== outIndex && i !== outIndex + 1)));
-// El catálogo y las composiciones (design D7): las dos tienen página /visual/ y captura aprobada
+// The catalog and the compositions (design D7): both have a /visual/ page and an approved screenshot
 const catalog = [...catalogComponents(), ...COMPOSITIONS.map((c) => c.name), ...RECIPES];
 const names = args.includes("--all") ? catalog : rest;
 
@@ -46,7 +47,7 @@ try {
 			});
 			await page.goto(`${BASE}/visual/${slugOf(name)}/${theme === "dark" ? "?theme=dark" : ""}`);
 			await page.evaluate(() => document.fonts.ready);
-			// Las gráficas miden su ancho y ponen sus controles al activarse
+			// The charts measure their width and set up their controls when they become active
 			await page.waitForFunction(() => !document.querySelector("astro-island[ssr]"));
 			await page.waitForTimeout(300);
 			writeFileSync(

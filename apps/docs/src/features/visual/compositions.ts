@@ -1,23 +1,23 @@
-// Composiciones de ejemplo (design D7): cada tipo del Figma de Modal (`4057:415205`) hecho solo con componentes de
-// Regula. Son entradas del registro visual (`composition: true`) con su página /visual/, su captura aprobada y su sitio
-// en /components/<componente>/compositions/, pero no son componentes del catálogo ni se exportan del paquete.
-// Módulo sin React: lo leen los scripts de captura y check:weight.
+// Example compositions (design D7): each type of the Figma Modal (`4057:415205`) made only with Regula components. They
+// are entries of the visual registry (`composition: true`) with their /visual/ page, their approved screenshot and
+// their place in /components/<component>/compositions/, but they are not components of the catalogue nor are they
+// exported from the package. A module without React: the capture scripts and check:weight read it.
 
 export interface Composition {
-	/** Nombre en el registro: `<Nombre>Example` en `examples/<file>.tsx`. */
+	/** Name in the registry: `<Name>Example` in `examples/<file>.tsx`. */
 	name: string;
-	/** Componente del catálogo al que pertenece: su página de composiciones. */
+	/** Component of the catalogue it belongs to: its compositions page. */
 	of: string;
-	/** El tipo del Figma, tal cual (propiedad `Type` del conjunto). */
+	/** The Figma type, as it is (the `Type` property of the set). */
 	figma: string;
-	/** Título en castellano en la página. */
+	/** Title in Spanish on the page. */
 	title: string;
-	/** Alto de la captura, como `CARD_HEIGHTS`. */
+	/** Height of the screenshot, like `CARD_HEIGHTS`. */
 	height: number;
 	composition: true;
 }
 
-/** Fichero de `src/features/visual/examples/` de las composiciones de cada componente. */
+/** File in `src/features/visual/examples/` with the compositions of each component. */
 export const COMPOSITION_FILES: Record<string, string> = {
 	Modal: "modal-compositions",
 	Slideout: "slideout-compositions",
@@ -609,7 +609,7 @@ export const COMPOSITIONS: Composition[] = [
 	},
 ];
 
-/** Hasta cuántas composiciones van en la página del componente; con más, tienen su propia página. */
+/** Up to how many compositions go on the component's page; with more, they have their own page. */
 export const INLINE_COMPOSITIONS = 2;
 
 export const compositionsOf = (component: string) => COMPOSITIONS.filter((c) => c.of === component);

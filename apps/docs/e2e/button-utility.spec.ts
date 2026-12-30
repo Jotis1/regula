@@ -1,16 +1,16 @@
-// ButtonUtility con el ratón y el teclado reales (el del playground de su página, sin tooltip forzado): el tooltip
-// dice qué hace el botón y se va al quitar el ratón o con Escape.
+// ButtonUtility with the real mouse and keyboard (the one in the playground of its page, without a forced tooltip): the
+// tooltip says what the button does and goes away when the mouse leaves or with Escape.
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
-// Hidratado de verdad: Astro quita `ssr` al llamar a hydrateRoot, pero React cuelga sus props después, en otra tarea.
+// Really hydrated: Astro removes `ssr` when it calls hydrateRoot, but React attaches its props later, in another task.
 const hydrated = (page: Page) =>
 	page.waitForFunction(() => {
 		const button = document.querySelector("section[aria-labelledby=ejemplo] button[aria-label=Copiar]");
 		return !!button && window.islandReady(button);
 	});
 
-// Un ratón de verdad: llega al botón desde fuera, en varios pasos (un salto suelto no siempre dispara el hover)
+// A real mouse: it reaches the button from outside, in several steps (a single jump does not always trigger the hover)
 const approach = async (page: Page, el: Locator) => {
 	await el.scrollIntoViewIfNeeded();
 	const b = (await el.boundingBox()) as { x: number; y: number; width: number; height: number };
@@ -26,7 +26,7 @@ test("al pasar el ratón o llegar con el teclado sale el tooltip con su nombre, 
 	await hydrated(page);
 	const button = pg.getByRole("button", { name: "Copiar", exact: true });
 	await approach(page, button);
-	// Sin los de las vistas previas forzadas, que ya están en la página
+	// Without the ones of the forced previews, which are already on the page
 	const tip = page.locator("[role=tooltip]:not(.pointer-events-none)");
 	await expect(tip).toHaveText("Copiar");
 	const [b, t] = await Promise.all([button.boundingBox(), tip.boundingBox()]);
@@ -40,9 +40,10 @@ test("al pasar el ratón o llegar con el teclado sale el tooltip con su nombre, 
 });
 
 test("deshabilitado no abre tooltip", async ({ page }) => {
-	// El reloj es el de la prueba: el tooltip tarda 300 ms en salir, y aquí ese tiempo pasa sin esperarlo
+	// The clock is the one of the test: the tooltip takes 300 ms to appear, and here that time passes without waiting
+	// for it
 	await page.clock.install();
-	// El botón deshabilitado está en el ejemplo del registro (su página de comparación): el playground no lo tiene
+	// The disabled button is in the registry example (its comparison page): the playground does not have it
 	await page.goto("/visual/button-utility/");
 	const disabled = page.locator("button[aria-label=Borrar][disabled]").first();
 	await expect(disabled).toBeVisible();

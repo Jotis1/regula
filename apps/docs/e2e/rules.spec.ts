@@ -1,14 +1,15 @@
-// Reglas con ejemplos (redesign-docs-site-v2, requisito «Reglas con ejemplos»): las páginas de componente enseñan sus
-// reglas con pares de `ExampleCard` hechos con componentes de verdad, cada uno con su veredicto en texto y una frase.
-// Los de las normas de diseño están en design-standards.spec.ts.
+// Rules with examples (redesign-docs-site-v2, requirement «Reglas con ejemplos»): the component pages show their rules
+// with pairs of `ExampleCard` made with real components, each one with its verdict in text and a sentence. The ones of
+// the design standards are in design-standards.spec.ts.
 import type { Locator } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
-/** El veredicto de una tarjeta: la palabra de su insignia. */
+/** The verdict of a card: the word on its badge. */
 const card = (scope: Locator, verdict: string) =>
 	scope.locator("figure").filter({ has: scope.page().locator("figcaption", { hasText: verdict }) });
 
-/** Los botones de un espécimen con su texto y si son primarios (por su clase, que no cambia con el tema). */
+/** The buttons of a specimen with their text and whether they are primary (by their class, which does not change with
+ * the theme). */
 const buttons = (figure: Locator) =>
 	figure.locator("button").evaluateAll((els) =>
 		els.map((b) => ({
@@ -41,9 +42,9 @@ test("Una acción principal: en Button, «Cuándo usarlo» enseña un primario y
 	]);
 	await expect(no.locator("figcaption")).toContainText("No apiles dos primarios.");
 
-	// Son `Button` de verdad: 40 px de alto
+	// They are real `Button`: 40 px high
 	await expect(no.locator("button").first()).toHaveCSS("height", "40px");
-	// Enseñan, no hacen: no entran en el orden de tabulación ni se pintan con una isla
+	// They show, they do not act: they are not in the tab order and are not rendered with an island
 	expect(
 		await uso.locator("figure button").evaluateAll((els) => els.every((b) => !!b.closest("[inert]"))),
 	).toBe(true);
@@ -64,7 +65,7 @@ test("Button: «Evita» es su propia sección, con su par y lo que queda de la f
 	await expect(evita.locator("li")).toHaveText([
 		"No cambies la forma: un botón tiene que parecer un botón.",
 	]);
-	// La frase que ya es pie de una tarjeta no se repite debajo
+	// The sentence that is already the caption of a card is not repeated below
 	await expect(page.getByText("No apiles dos primarios.")).toHaveCount(1);
 	const toc = page.getByRole("navigation", { name: "En esta página" });
 	await expect(toc.getByRole("link", { name: "Evita" })).toHaveAttribute("href", "#evita");

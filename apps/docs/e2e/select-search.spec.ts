@@ -1,5 +1,5 @@
-// Select con búsqueda y con etiquetas en Chromium real: escribir filtra la lista, la primera queda marcada y Enter la
-// elige, y el teclado elige otra con las flechas.
+// Select with search and with tags in real Chromium: typing filters the list, the first one is highlighted and Enter
+// chooses it, and the keyboard chooses another one with the arrows.
 import { expect, test } from "./fixtures";
 
 test.use({ viewport: { width: 1000, height: 1000 } });
@@ -10,7 +10,7 @@ const ready = async (page: import("@playwright/test").Page) => {
 		const input = document.querySelector("input[role=combobox]");
 		return !!input && window.islandReady(input);
 	});
-	// La vista previa trae una lista abierta (`defaultOpen`) con su capa modal: se cierra para llegar al resto
+	// The preview has an open list (`defaultOpen`) with its modal layer: it is closed to reach the rest
 	await page.keyboard.press("Escape");
 	await expect(page.getByRole("listbox", { name: "Responsable" })).toHaveCount(0);
 };

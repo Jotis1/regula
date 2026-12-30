@@ -1,4 +1,4 @@
-// Cabecera del rediseño (reference/docs-design/Header.dc.html): marca, secciones, búsqueda y tema.
+// Header of the redesign (reference/docs-design/Header.dc.html): brand, sections, search and theme.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -18,7 +18,7 @@ test("muestra el icono de Regula y «jotis.me», sin el nombre de la app, y llev
 	await expect(brand.locator("span.font-display")).toHaveCSS("font-family", /Bricolage Grotesque/);
 });
 
-// Fondo de la baldosa de Regula (fuchsia): variante Claro (50) en el tema claro, principal (950) en el oscuro
+// Background of the Regula tile (fuchsia): Claro variant (50) in the light theme, main one (950) in the dark one
 const tile = (page: Page) =>
 	header(page).getByRole("link", { name: "jotis.me", exact: true }).locator("svg:visible path").first();
 
@@ -84,9 +84,10 @@ test("la búsqueda tiene aspecto de campo y el selector de tema dice lo elegido"
 	await expect(header(page).getByRole("button", { name: "Tema: Sistema" })).toBeVisible();
 });
 
-// Medidas de Header.dc.html a 1440px: alto 64, padding lateral 32, icono 32 (BRA-005), huecos de 32 entre bloques y 24
-// entre secciones, y la sección actual subrayada 2px en fg-brand-primary_alt. La cabecera ocupa todo el ancho
-// (`fullWidth` de HeaderNav, design D1 de redesign-docs-site-v2): sin más margen que el padding de 32px.
+// Measurements of Header.dc.html at 1440px: height 64, side padding 32, icon 32 (BRA-005), gaps of 32 between blocks
+// and 24 between sections, and the current section underlined 2px in fg-brand-primary_alt.
+// The header takes the full width (`fullWidth` of HeaderNav, design D1 of redesign-docs-site-v2): with no more margin
+// than the 32px padding.
 const MARGIN = 0;
 test("a 1440px tiene las medidas del diseño", async ({ page }) => {
 	await page.goto("/components/button/");
@@ -107,7 +108,7 @@ test("a 1440px tiene las medidas del diseño", async ({ page }) => {
 		.getByRole("link")
 		.evaluateAll((as) => as.slice(0, 2).map((a) => a.getBoundingClientRect().toJSON()));
 	expect(second.x - (first.x + first.width)).toBe(24);
-	// La búsqueda va pegada al margen derecho y el tema a su izquierda, a 32px (su ancho cambia con lo elegido)
+	// The search sits against the right margin and the theme to its left, 32px away (its width changes with the choice)
 	const search = await header(page)
 		.getByRole("button", { name: /Buscar en Regula/ })
 		.boundingBox();
@@ -125,8 +126,8 @@ test("a 1440px tiene las medidas del diseño", async ({ page }) => {
 	expect(underline).toMatch(/-2px/);
 });
 
-// La marca va siempre al borde izquierdo de la ventana (con el padding de 32px), a la altura del lateral, a
-// cualquier ancho: con el contenedor de 1280 centrado, a 1920px quedaría a 352px del borde.
+// The brand is always at the left edge of the window (with the 32px padding), in line with the sidebar, at any width:
+// with the 1280 container centered, at 1920px it would be 352px from the edge.
 test("a 1920px la marca sigue alineada con el lateral, en el mismo borde izquierdo que a 1440px", async ({
 	page,
 }) => {
@@ -140,9 +141,9 @@ test("a 1920px la marca sigue alineada con el lateral, en el mismo borde izquier
 	const aside = await page.locator("aside").first().boundingBox();
 	expect(aside?.x).toBe(0);
 	expect(at1920?.x).toBe(at1440?.x);
-	// Entre el borde de la ventana y el contenido del lateral (288px de ancho), no en el centro de la ventana
+	// Between the edge of the window and the content of the sidebar (288px wide), not in the center of the window
 	expect(at1920?.x).toBeLessThan(aside?.width ?? 0);
-	// Y la búsqueda, pegada al borde derecho
+	// And the search, against the right edge
 	const search = await header(page)
 		.getByRole("button", { name: /Buscar en Regula/ })
 		.boundingBox();

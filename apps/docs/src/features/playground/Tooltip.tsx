@@ -1,5 +1,5 @@
-// Tooltip en el ejemplo interactivo (un fichero por componente: design D4): lo que envuelve es un nodo, que se elige
-// entre opciones preparadas. It is painted open: closed, nothing of its bubble is seen.
+// Tooltip in the interactive example (one file per component: design D4): what it wraps is a node, chosen from prepared
+// options. It is painted open: closed, nothing of its bubble is seen.
 import { Button, Tooltip, type TooltipProps } from "@jotis-me/react";
 import { InfoCircle } from "@untitledui/icons";
 import type { Tweak } from "../../lib/playground";

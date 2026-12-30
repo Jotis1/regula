@@ -1,5 +1,5 @@
-// Fragmentos de código de cada página de componente. Se escriben una vez (el JSX de uso) y se envuelven
-// para Next.js (página de servidor) y para Astro (con `client:load` si el componente es interactivo).
+// Code snippets of each component page. They are written once (the usage JSX) and wrapped for Next.js (server page) and
+// for Astro (with `client:load` if the component is interactive).
 import { catalogComponents } from "./catalog";
 import { astroPage, crossesAstro, isLive } from "./client-code";
 import { takeOut } from "./constants";
@@ -872,7 +872,7 @@ const PIECES: Record<string, string> = {
 }`,
 };
 
-/** Los iconos que usa un fragmento: `icon={Plus}`, `icon: Clock`… (nombres de `@untitledui/icons`). */
+/** The icons that a snippet uses: `icon={Plus}`, `icon: Clock`… (names of `@untitledui/icons`). */
 export function iconsOf(code: string): string[] {
 	const names = new Set<string>();
 	for (const m of code.matchAll(
@@ -882,7 +882,7 @@ export function iconsOf(code: string): string[] {
 	return [...names].sort();
 }
 
-/** Sangra con `tabs` tabuladores cada línea que no está vacía. */
+/** Indents each line that is not empty with `tabs` tabs. */
 const indent = (code: string, tabs: number) =>
 	code
 		.split("\n")
@@ -894,7 +894,7 @@ const REACT_EXPORTS = new Set([...catalogComponents(), "NavMenu", "SidebarCards"
 // Every logo component of `@jotis-me/assets/logos` ends like this (a test checks each one is a real export).
 const LOGO = /Logo(Gray)?$/;
 
-/** Fragmentos de Next.js y Astro del componente `name`. */
+/** Next.js and Astro snippets of the component `name`. */
 export function snippetsOf(
 	name: string,
 	interactive: boolean,

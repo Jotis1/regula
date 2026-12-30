@@ -1,12 +1,12 @@
-// VerificationCodeInput en Chromium, Firefox y WebKit: el paso entre casillas, el pegado y el autocompletado
-// dependen de cómo cada navegador entrega los eventos de teclado, `paste` e `input`.
+// VerificationCodeInput in Chromium, Firefox and WebKit: moving between cells, pasting and autofill depend on how each
+// browser delivers the keyboard, `paste` and `input` events.
 import type { Page } from "@playwright/test";
 import { expect, test } from "../fixtures";
 
 const open = async (page: Page) => {
 	await page.goto("/visual/verification-code-input/");
-	// Hidratado de verdad: Astro quita `ssr` de la isla al llamar a hydrateRoot, pero React hidrata después, en otra
-	// tarea. Hasta que React no cuelga sus props del <input>, escribir en él no pasa por onChange.
+	// Really hydrated: Astro removes `ssr` from the island when it calls hydrateRoot, but React hydrates later, in
+	// another task. Until React attaches its props to the <input>, typing in it does not go through onChange.
 	await page.waitForFunction(() => {
 		const cell = document.querySelector('fieldset input[autocomplete="one-time-code"]');
 		return !!cell && window.islandReady(cell);
@@ -27,7 +27,7 @@ test("escribir avanza, Retroceso borra y retrocede, las flechas se mueven", asyn
 	await expect.poll(code).toBe("48291");
 	await expect(cells.nth(5)).toBeFocused();
 
-	await page.keyboard.press("Backspace"); // casilla 6 vacía: borra la 5 y vuelve a ella
+	await page.keyboard.press("Backspace"); // cell 6 empty: it deletes 5 and goes back to it
 	await expect.poll(code).toBe("4829");
 	await expect(cells.nth(4)).toBeFocused();
 
@@ -39,16 +39,16 @@ test("escribir avanza, Retroceso borra y retrocede, las flechas se mueven", asyn
 
 test("pegar el código entero rellena todas las casillas y enfoca la última", async ({ page }) => {
 	const { cells, code } = await open(page);
-	// Pegado de verdad: se copia con el teclado desde un campo auxiliar y se pega con el teclado. Un evento `paste`
-	// creado por script no sirve en Firefox, que no deja leer su `clipboardData`.
+	// A real paste: it is copied with the keyboard from a helper field and pasted with the keyboard. A `paste` event
+	// created by a script does not work in Firefox, which does not let its `clipboardData` be read.
 	await page.evaluate(() => {
 		const source = document.createElement("input");
 		source.id = "fuente-portapapeles";
 		source.value = "135790";
 		document.body.append(source);
 	});
-	// Los tres navegadores corren a la vez y pueden compartir el portapapeles del sistema: si otro copia entre
-	// nuestro Ctrl+C y nuestro Ctrl+V, se repite el par. Pegar en la primera casilla sobrescribe las seis.
+	// The three browsers run at the same time and can share the clipboard of the system: if another one copies between
+	// our Ctrl+C and our Ctrl+V, the pair is repeated. Pasting in the first cell overwrites all six.
 	await expect(async () => {
 		await page.locator("#fuente-portapapeles").selectText();
 		await page.keyboard.press("ControlOrMeta+C");

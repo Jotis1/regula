@@ -1,5 +1,5 @@
-// TeamMemberCard en el ejemplo interactivo (un fichero por componente: design D4): la foto y las redes son nodos, que
-// se eligen entre opciones preparadas.
+// TeamMemberCard in the interactive example (one file per component: design D4): the photo and the social links are
+// nodes, chosen from prepared options.
 import { TeamMemberCard, type TeamMemberCardProps } from "@jotis-me/react";
 import arthur from "../../assets/photos/arthur.webp?url";
 import face from "../../assets/photos/arthur-avatar.webp?url";

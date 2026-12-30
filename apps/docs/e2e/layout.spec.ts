@@ -1,5 +1,5 @@
-// Ancho de la web: la navegación lateral queda fuera del contenedor de la guía (container-max-width-desktop, 1280) y
-// el contenido y el pie miden como mucho 1280, centrados; la cabecera ocupa toda la ventana.
+// Width of the site: the side navigation is outside the container of the guide (container-max-width-desktop, 1280) and
+// the content and the footer measure 1280 at most, centered; the header takes the whole window.
 import { expect, test } from "./fixtures";
 
 const CONTAINER = 1280;
@@ -14,18 +14,19 @@ test.describe("ancho del contenedor", () => {
 			const r = el.getBoundingClientRect();
 			return { width: r.width, left: r.left, right: r.right };
 		};
-		// La cabecera es el HeaderNav `fullWidth` del paquete: ocupa toda la ventana, con la marca alineada con el lateral
+		// The header is the `fullWidth` HeaderNav of the package: it takes the whole window, with the brand aligned
+		// with the sidebar
 		const header = await page.locator("body > header").evaluate(rect);
 		expect(header.width).toBe(1920);
-		// El pie es el Footer del paquete: su contenido va también en un contenedor de 1280
+		// The footer is the Footer of the package: its content also goes in a 1280 container
 		const footerBox = await page.locator("body > footer div.mx-auto").first().evaluate(rect);
 		const contentBox = await page.locator("[data-container]").first().evaluate(rect);
 		const boxes = [contentBox, footerBox];
 		for (const b of boxes) expect(b.width).toBeLessThanOrEqual(CONTAINER);
-		// El contenido, centrado en lo que deja la barra lateral; el pie, en la ventana
+		// The content, centered in what the sidebar leaves; the footer, in the window
 		const [content, footer] = boxes as [(typeof boxes)[0], (typeof boxes)[0]];
 		expect(footer.width).toBe(CONTAINER);
-		expect(content.left).toBeGreaterThanOrEqual(344); // a la derecha de la barra lateral (344 px)
+		expect(content.left).toBeGreaterThanOrEqual(344); // to the right of the sidebar (344 px)
 	});
 
 	test("a 1280 px no hay desplazamiento horizontal", async ({ page }) => {

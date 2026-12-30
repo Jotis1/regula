@@ -1,5 +1,5 @@
-// Los paneles de HeaderNav en Chromium: el menú se abre con el teclado, el foco entra y Escape lo devuelve, en escritorio (a todo
-// el ancho) y en móvil.
+// The panels of HeaderNav in Chromium: the menu opens with the keyboard, the focus goes in and Escape returns it, on
+// desktop (at full width) and on mobile.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -11,7 +11,7 @@ test.describe("escritorio", () => {
 	test("a todo el ancho: Enter abre, el foco entra y Escape lo devuelve", async ({ page }) => {
 		await page.goto("/visual/header-nav/");
 		await hydrated(page);
-		// La cabecera móvil de la última demo está oculta: el primer botón visible «Producto» es de escritorio
+		// The mobile header of the last demo is hidden: the first visible «Producto» button is a desktop one
 		const trigger = page.getByRole("button", { name: "Producto" }).filter({ visible: true }).nth(3);
 		await trigger.focus();
 		await page.keyboard.press("Enter");

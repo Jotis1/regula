@@ -4,10 +4,10 @@ import { COMPOSITION_FILES, COMPOSITIONS, compositionsOf } from "../src/features
 import { catalogComponents } from "../src/lib/catalog";
 import { compositionCode } from "../src/lib/composition-code";
 
-// Composiciones de ejemplo (design D7, requisito «Composiciones de ejemplo»): cada tipo del Figma tiene la suya.
-// La lista sale de la propiedad `Type` del conjunto `Modal` (`4057:415205`) del Figma «Yoruverse UI v8.0», en
-// escritorio: 51 tipos (la spec decía 49; vale el Figma). La de `Slideout` sale del conjunto `Slide out menu`
-// (`1240:137582`): 23 tipos. La de `ColorPicker` es el `Color picker modal` (`12427:142023`), con sus dos
+// Example compositions (design D7, requirement «Composiciones de ejemplo»): each type of the Figma has its own.
+// The list comes from the `Type` property of the `Modal` set (`4057:415205`) of the Figma «Yoruverse UI v8.0», on
+// desktop: 51 types (the spec said 49; the Figma is what counts). The one of `Slideout` comes from the `Slide out menu`
+// set (`1240:137582`): 23 types. The one of `ColorPicker` is the `Color picker modal` (`12427:142023`), with its two
 // `Breakpoint`.
 const FIGMA = {
 	Modal: [
@@ -126,7 +126,7 @@ describe("composiciones", () => {
 			expect(c.composition).toBe(true);
 		}
 		expect(new Set(COMPOSITIONS.map((c) => c.name)).size).toBe(COMPOSITIONS.length);
-		// El título es único en la página de su componente
+		// The title is unique on the page of its component
 		for (const of of new Set(COMPOSITIONS.map((c) => c.of))) {
 			const list = compositionsOf(of);
 			expect(new Set(list.map((c) => c.title)).size, of).toBe(list.length);
@@ -149,7 +149,7 @@ describe("composiciones", () => {
 	it("el alto de cada composición es el de su lienzo más el margen de /visual/ (32 px)", () => {
 		for (const c of COMPOSITIONS) {
 			const src = sourceOf(c.of);
-			// Las que no son una capa no necesitan lienzo: su alto es el de la captura aprobada
+			// The ones that are not a layer need no canvas: their height is the one of the approved screenshot
 			if (!src.includes("<Lienzo")) continue;
 			const body = src.slice(src.indexOf(`export function ${c.name}Example()`));
 			const own = body.match(/^[\s\S]*?(?:<Lienzo alto=\{(\d+)\}|<(\w+) )/)?.[1];

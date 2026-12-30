@@ -1,7 +1,7 @@
 /// <reference types="vitest/config" />
 import { getViteConfig } from "astro/config";
 
-// Config de Vite de Astro para poder renderizar componentes .astro en los tests (container API)
-// `testTimeout`: los tests que cargan módulos del ejemplo interactivo pasan de los 5 s por defecto en los runners de CI,
-// y en local cuando turbo corre a la vez el build y los tipos.
+// Astro's Vite config, to be able to render .astro components in the tests (container API)
+// `testTimeout`: the tests that load modules of the interactive example go over the default 5 s on the CI runners,
+// and locally when turbo runs the build and the types at the same time.
 export default getViteConfig({ test: { include: ["test/**/*.test.ts"], testTimeout: 30_000 } });

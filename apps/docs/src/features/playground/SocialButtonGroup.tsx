@@ -1,5 +1,5 @@
-// SocialButtonGroup en el ejemplo interactivo (un fichero por componente: design D4): sus hijos son botones, que se
-// eligen entre opciones preparadas.
+// SocialButtonGroup in the interactive example (one file per component: design D4): its children are buttons, chosen
+// from prepared options.
 import { SocialAppleLogoGray, SocialFacebookLogo, SocialGoogleLogo } from "@jotis-me/assets/logos";
 import { SocialButton } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";

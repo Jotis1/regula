@@ -1,4 +1,4 @@
-/** Minúsculas y sin tildes: "tipografia" encuentra "Tipografía". */
+/** Lowercase and without accents: "tipografia" finds "Tipografía". */
 export const fold = (s: string) =>
 	s
 		.normalize("NFD")

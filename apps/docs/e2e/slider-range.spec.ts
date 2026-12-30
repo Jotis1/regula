@@ -1,5 +1,5 @@
-// Slider con `range` en Chromium real: cada mando se maneja con el teclado por separado, el mínimo no pasa del máximo
-// y arrastrar con el ratón mueve el mando más cercano.
+// Slider with `range` in real Chromium: each handle is operated with the keyboard separately, the minimum does not go
+// past the maximum and dragging with the mouse moves the nearest handle.
 import { expect, hydrated, test } from "./fixtures";
 
 test.use({ viewport: { width: 900, height: 900 } });

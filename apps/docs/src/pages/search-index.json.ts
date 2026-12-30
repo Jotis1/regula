@@ -1,5 +1,5 @@
-// Índice de la búsqueda (Ctrl+K): páginas, componentes, tokens e iconos, generado en el build desde las
-// mismas fuentes que la web. La isla de búsqueda lo descarga al abrirse; el texto completo lo pone Pagefind.
+// Index of the search (Ctrl+K): pages, components, tokens and icons, generated in the build from the same sources as
+// the site. The search island downloads it when it opens; Pagefind provides the full text.
 
 import { getCollection } from "astro:content";
 import { radius, shadows, spacing } from "@jotis-me/tokens";
@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
 	);
 	const galleries = Object.fromEntries(GALLERIES.map((kind) => [kind, galleryEntries(kind)]));
 	const standards = await getCollection("standards");
-	// Como en el diseño (Search.dc.html), la descripción de un componente es su grupo del catálogo
+	// As in the design (Search.dc.html), the description of a component is its group in the catalog
 	const groupLabel = (name: string) => groupOf(name)?.label;
 	const description = (href: string) =>
 		standards.find((a) => `/standards/${a.id}/` === href)?.data.description;
@@ -46,7 +46,7 @@ export const GET: APIRoute = async ({ site }) => {
 				label: labelOf(c.data.name),
 				description: groupLabel(c.data.name) ?? c.data.description,
 				href: `/components/${c.id}/`,
-				// La descripción de la ficha sigue siendo buscable aunque ya no se muestre
+				// The description of the card can still be searched even though it is no longer shown
 				keywords: [c.data.name, COMPONENT_KEYWORDS[slugOf(c.data.name)], c.data.description]
 					.filter(Boolean)
 					.join(" "),

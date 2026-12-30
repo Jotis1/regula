@@ -1,6 +1,6 @@
-// Lo que el inspector del ejemplo interactivo saca del motor (design D3 de redesign-docs-site-v2): los grupos de
-// controles, qué props están cambiadas y cómo se escriben, los atajos y las líneas del código que hay que marcar.
-// Sin React ni componentes: lo usan la isla (`components/Playground.tsx`) y los tests.
+// What the inspector of the interactive example gets from the engine (design D3 of redesign-docs-site-v2): the groups
+// of controls, which props are changed and how they are written, the shortcuts and the lines of the code to highlight.
+// No React and no components: the island (`components/Playground.tsx`) and the tests use it.
 import {
 	type Control,
 	codeOfValue,
@@ -14,13 +14,13 @@ import {
 
 type Pg = Pick<Playground, "start" | "controls">;
 
-/** A partir de cuántos controles el inspector enseña el filtro y un arranque tiene que traer sus grupos. */
+/** From how many controls on the inspector shows the filter and a start has to bring its groups. */
 export const MANY_CONTROLS = 12;
 
-/** El grupo único de un componente sin `groups`. */
+/** The only group of a component without `groups`. */
 export const DEFAULT_GROUP = "Propiedades";
 
-/** El grupo de los controles que los `groups` del arranque no nombran: el último. */
+/** The group of the controls that the `groups` of the start do not name: the last one. */
 export const REST_GROUP = "Más props";
 
 export interface ControlGroup {
@@ -29,8 +29,8 @@ export interface ControlGroup {
 }
 
 /**
- * Los controles repartidos en los grupos del arranque, en su orden. Un grupo sin controles no sale; los controles que
- * ningún grupo nombra van a «Más props», al final. Sin `groups`, un solo grupo «Propiedades».
+ * The controls distributed into the groups of the start, in their order. A group without controls does not appear; the
+ * controls that no group names go to «Más props», at the end. Without `groups`, a single group «Propiedades».
  */
 export function groupsOf(pg: Pg): ControlGroup[] {
 	const groups = pg.start.groups;
@@ -53,7 +53,7 @@ export function groupsOf(pg: Pg): ControlGroup[] {
 	return out;
 }
 
-/** Los grupos con solo los controles cuyo nombre contiene lo escrito en el filtro, sin distinguir mayúsculas. */
+/** The groups with only the controls whose name contains what was typed in the filter, case-insensitive. */
 export function filterGroups(groups: ControlGroup[], query: string): ControlGroup[] {
 	const q = query.trim().toLowerCase();
 	if (!q) return groups;
@@ -66,14 +66,18 @@ const empty = (v: unknown) => v === undefined || v === null || v === "";
 const same = (a: unknown, b: unknown) =>
 	(empty(a) && empty(b)) || a === b || JSON.stringify(a) === JSON.stringify(b);
 
-/** El valor de partida de una prop: el de su control o, sin control (la pone un atajo), el del punto de partida. */
+/**
+ * The starting value of a prop: the one of its control or, without a control (a shortcut sets it), the one of the
+ * start.
+ */
 function initialOf(pg: Pg, initial: State, prop: string): unknown {
 	return prop in initial ? initial[prop] : pg.start.props?.[prop];
 }
 
 /**
- * Las props con un valor distinto del de partida, en el orden de los controles y, tras ellas, las que no tienen control.
- * Una prop desactivada por una regla no cuenta: no se pasa al componente ni sale en el código.
+ * The props with a value different from the starting one, in the order of the controls and, after them, the ones
+ * without a control. A prop turned off by a rule does not count: it is not passed to the component and does not appear
+ * in the code.
  */
 export function changedProps(pg: Pg, state: State): string[] {
 	const initial = initialState(pg);
@@ -85,7 +89,7 @@ export function changedProps(pg: Pg, state: State): string[] {
 	return props.filter((prop) => !(prop in off) && !same(state[prop], initialOf(pg, initial, prop)));
 }
 
-/** El estado con una prop de vuelta en su valor de partida. */
+/** The state with one prop back at its starting value. */
 export function resetProp(pg: Pg, state: State, prop: string): State {
 	const initial = initialState(pg);
 	const next = { ...state };
@@ -94,7 +98,7 @@ export function resetProp(pg: Pg, state: State, prop: string): State {
 	return next;
 }
 
-/** Lo más largo que se escribe una prop cambiada en su etiqueta; lo que pase se corta con puntos suspensivos. */
+/** The longest that a changed prop is written in its label; anything beyond is cut with an ellipsis. */
 const CHANGE_MAX = 34;
 const cut = (text: string) => {
 	const flat = text.replace(/\s+/g, " ");
@@ -102,8 +106,8 @@ const cut = (text: string) => {
 };
 
 /**
- * Cómo se escribe en el código una prop cambiada, en corto, para su etiqueta: `size="lg"`, `icon={Mail01}`, `loading`,
- * `striped={false}`. Una prop que se ha quedado sin valor, `sin label`.
+ * How a changed prop is written in the code, in short, for its label: `size="lg"`, `icon={Mail01}`, `loading`,
+ * `striped={false}`. A prop that was left without a value, `sin label`.
  */
 export function changeLabel(pg: Pg, state: State, prop: string): string {
 	const control = pg.controls.find((c) => c.prop === prop);
@@ -123,13 +127,13 @@ export function changeLabel(pg: Pg, state: State, prop: string): string {
 	return cut(`${prop}={${codeOfValue(value, prop)}}`);
 }
 
-/** El estado al elegir un atajo: sus props sobre los valores de partida, no sobre los actuales. */
+/** The state when a shortcut is chosen: its props over the starting values, not over the current ones. */
 export function shortcutState(pg: Pg, shortcut: Shortcut): State {
 	const state: State = { ...initialState(pg) };
 	for (const [prop, value] of Object.entries(shortcut.props)) {
 		const control = pg.controls.find((c) => c.prop === prop);
 		if (control?.kind === "content") {
-			// Un valor de contenido se guarda por la etiqueta de su opción
+			// A content value is stored by the label of its option
 			const json = JSON.stringify(value);
 			state[prop] = control.options.find(
 				(o) => o.label === value || JSON.stringify(o.value) === json,
@@ -140,13 +144,13 @@ export function shortcutState(pg: Pg, shortcut: Shortcut): State {
 	return state;
 }
 
-/** Un atajo sigue elegido mientras las props que puso no cambien. */
+/** A shortcut stays chosen while the props that it set do not change. */
 export function shortcutHolds(pg: Pg, state: State, shortcut: Shortcut): boolean {
 	const target = shortcutState(pg, shortcut);
 	return Object.keys(shortcut.props).every((prop) => same(state[prop], target[prop]));
 }
 
-/** Las líneas del código (desde 1) en las que se escriben las props cambiadas, sin repetir y en orden. */
+/** The lines of the code (from 1) where the changed props are written, without repeats and in order. */
 export function highlightOf(lines: Record<string, number[]>, changed: string[]): number[] {
 	return [...new Set(changed.flatMap((prop) => lines[prop] ?? []))].sort((a, b) => a - b);
 }
@@ -160,6 +164,6 @@ export const groupChangesText = (n: number) => (n === 1 ? "1 cambiada" : `${n} c
 /** «1 prop», «4 props». */
 export const propsText = (n: number) => (n === 1 ? "1 prop" : `${n} props`);
 
-/** El motivo de un control desactivado, como se enseña en su `hint`: «No aplica: » y el motivo de la regla. */
+/** The reason for a control that is off, as shown in its `hint`: «No aplica: » and the reason of the rule. */
 export const reasonText = (reason: string) =>
 	`No aplica: ${reason.charAt(0).toLowerCase()}${reason.slice(1)}`;

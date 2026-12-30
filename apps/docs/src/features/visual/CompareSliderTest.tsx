@@ -1,5 +1,5 @@
-// Comparador de dos cajas de colores para la página de prueba `visual/compare-slider-test` (e2e con ratón, teclado y sin
-// JavaScript). Las capas son nodos React, así que no se pueden armar en un `.astro`.
+// Comparison of two coloured boxes for the test page `visual/compare-slider-test` (e2e with mouse, keyboard and without
+// JavaScript). The layers are React nodes, so they cannot be put together in an `.astro`.
 import { CompareSlider } from "@jotis-me/react";
 import { useState } from "react";
 

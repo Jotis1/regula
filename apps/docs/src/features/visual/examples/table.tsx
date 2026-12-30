@@ -1,5 +1,5 @@
-// Vista previa de Table: la de siempre y las cuatro tablas del Figma (miembros del equipo, empresas, ventas y archivos),
-// con los tipos de celda, el orden, la ayuda, la selección y las filas alternas.
+// Preview of Table: the usual one and the four tables of the Figma (team members, companies, sales and files), with the
+// cell types, the sorting, the help, the selection and the alternate rows.
 
 import { Badge, Button, Pagination, Table } from "@jotis-me/react";
 import { FileIcon } from "@untitledui/file-icons";

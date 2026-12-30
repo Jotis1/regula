@@ -1,8 +1,8 @@
-// Filtro de la navegación lateral (SideNav.astro), en el navegador. El campo es el `search` del `SidebarNav`, a la vista
-// desde el primer pintado para que el menú no se mueva.
+// Filter of the side navigation (SideNav.astro), in the browser. The field is the `search` of `SidebarNav`, visible
+// from the first paint so that the menu does not move.
 import { fold } from "./fold";
 
-/** Texto extra por el que se encuentra cada enlace (`href` a texto sin tildes), de la etiqueta JSON de SideNav. */
+/** Extra text by which each link is found (`href` to text without accents), from the JSON tag of SideNav. */
 function readKeywords(root: HTMLElement): Record<string, string> {
 	try {
 		return JSON.parse(root.querySelector("[data-docnav-keywords]")?.textContent || "{}");
@@ -11,7 +11,7 @@ function readKeywords(root: HTMLElement): Record<string, string> {
 	}
 }
 
-/** Hace funcionar el filtro. Llamarla dos veces sobre la misma navegación no hace nada. */
+/** Makes the filter work. Calling it twice on the same navigation does nothing. */
 export function initDocNav(root: HTMLElement) {
 	if (root.dataset.docnavReady) return;
 	const input = root.querySelector<HTMLInputElement>("nav input");
@@ -21,7 +21,7 @@ export function initDocNav(root: HTMLElement) {
 	input.setAttribute("aria-keyshortcuts", "/");
 	input.autocomplete = "off";
 	const keywords = readKeywords(root);
-	// Cada enlace con su fila (`<li>`) y lo que se busca en él: su texto y las palabras extra
+	// Each link with its row (`<li>`) and what is searched in it: its text and the extra words
 	const links = [...root.querySelectorAll<HTMLAnchorElement>("nav a[href]")].map((a) => ({
 		a,
 		row: (a.closest("li") ?? a) as HTMLElement,
@@ -32,7 +32,7 @@ export function initDocNav(root: HTMLElement) {
 		row: (details.closest("li") ?? details) as HTMLElement,
 		links: links.filter((l) => details.contains(l.a)),
 	}));
-	// Lo que el usuario abrió o cerró sin filtrar se recupera al vaciar el filtro
+	// What the user opened or closed without filtering is restored when the filter is emptied
 	let opened = groups.map((g) => g.details.open);
 
 	input.addEventListener("focus", () => {
@@ -61,7 +61,7 @@ export function initDocNav(root: HTMLElement) {
 }
 
 let listening = false;
-/** "/" lleva al filtro de la navegación que se ve, salvo que se esté escribiendo en otro campo. */
+/** "/" goes to the filter of the navigation that is visible, unless the user is typing in another field. */
 function listenShortcut() {
 	if (listening) return;
 	listening = true;

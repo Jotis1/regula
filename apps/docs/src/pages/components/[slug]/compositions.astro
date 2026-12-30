@@ -1,6 +1,6 @@
 ---
-// Composiciones de un componente (design D7): cada tipo del Figma montado solo con componentes de Regula, con su
-// ejemplo en vivo y su código copiable. No son componentes del paquete: se copian y se adaptan.
+// Compositions of a component (design D7): each type of the Figma built only with Regula components, with its live
+// example and its copyable code. They are not components of the package: they are copied and adapted.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PageHeader } from "@jotis-me/react";
@@ -18,7 +18,7 @@ import { groupOf, labelOf, SECTIONS, slugOf } from "../../../lib/catalog";
 import { compositionCode } from "../../../lib/composition-code";
 
 export function getStaticPaths() {
-	// Las que tienen pocas van en la página del componente (ComponentPage)
+	// The ones that have few go on the component page (ComponentPage)
 	return [...new Set(COMPOSITIONS.map((c) => c.of))]
 		.filter((name) => compositionsOf(name).length > INLINE_COMPOSITIONS)
 		.map((name) => ({
@@ -30,7 +30,7 @@ export function getStaticPaths() {
 const { name } = Astro.props;
 const label = labelOf(name);
 const list = compositionsOf(name);
-// El build corre en apps/docs: el código sale del fichero de ejemplos
+// The build runs in apps/docs: the code comes from the examples file
 const source = readFileSync(
 	join(process.cwd(), "src/features/visual/examples", `${COMPOSITION_FILES[name]}.tsx`),
 	"utf8",

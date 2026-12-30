@@ -1,23 +1,23 @@
-// Copiar con aviso (component-library, «Copiar con aviso junto a lo pulsado»): la burbuja «Copiado» del paquete sale
-// sobre el botón pulsado, tanto en HTML estático (las tablas de tokens) como dentro de una isla (la galería de iconos).
+// Copy with a notice (component-library, «Copiar con aviso junto a lo pulsado»): the «Copiado» bubble of the package
+// appears over the pressed button, both in static HTML (the token tables) and inside an island (the icon gallery).
 import type { Locator, Page } from "@playwright/test";
 import { clipboard, expect, hydrated as islandReady, test } from "./fixtures";
 
-/** La burbuja es una isla `client:idle`: hasta que se hidrata, un clic en un `data-copy` no copia nada. */
+/** The bubble is a `client:idle` island: until it hydrates, a click on a `data-copy` copies nothing. */
 async function hydrated(page: Page) {
-	// La isla de la página (Base, `CopyTooltipIsland`): una página puede llevar más CopyTooltip dentro de otras islas
+	// The island of the page (Base, `CopyTooltipIsland`): a page can have more CopyTooltip inside other islands
 	await islandReady(page.locator("astro-island[component-url*=CopyTooltipIsland]"));
 }
 
 const tooltip = (page: Page) => page.locator("[data-copy-tooltip]");
 
-/** Pulsa el botón, ya en mitad de la ventana (desplazar antes: desplazar después quita la burbuja). */
+/** Presses the button, already in the middle of the window (scroll before: scrolling after removes the bubble). */
 async function copyFrom(button: Locator) {
 	await button.evaluate((el) => el.scrollIntoView({ block: "center" }));
 	await button.click();
 }
 
-/** La burbuja queda centrada sobre el botón, a 10px, y con su flecha apuntándole. */
+/** The bubble is centered over the button, 10px away, and with its arrow pointing at it. */
 async function expectAbove(page: Page, button: Locator) {
 	const bubble = await tooltip(page).locator("> span").boundingBox();
 	const target = await button.boundingBox();
@@ -37,13 +37,13 @@ for (const scheme of ["light", "dark"] as const) {
 		await page.emulateMedia({ colorScheme: scheme });
 		await page.goto("/standards/color/");
 		await hydrated(page);
-		// El explorador se abre por Texto; el botón de `TokenSwatch` se llama como su utilidad
+		// The explorer opens on Texto; the button of `TokenSwatch` is named after its utility
 		const button = page.getByRole("button", { name: "text-primary", exact: true });
 		await copyFrom(button);
 		await expect(tooltip(page)).toHaveText("Copiado");
 		await expectAbove(page, button);
 		await expect.poll(() => clipboard(page)).toBe("text-primary");
-		// Se va sola
+		// It goes away on its own
 		await expect(tooltip(page)).toHaveText("", { timeout: 4000 });
 	});
 
@@ -57,7 +57,7 @@ for (const scheme of ["light", "dark"] as const) {
 		await page.goto("/icons/");
 		await islandReady(page.locator("astro-island").filter({ has: page.locator("#icon-search") }));
 		await hydrated(page);
-		// La galería enseña los primeros iconos: «calendar» se busca
+		// The gallery shows the first icons: «calendar» is searched for
 		await page.getByLabel("Buscar icono").fill("calendar");
 		await page.locator('[data-item="Calendar"] button').click();
 		const button = page.getByRole("button", { name: "Copiar nombre" });
@@ -72,8 +72,8 @@ test("un valor largo no ensancha la burbuja: sigue diciendo solo «Copiado»", a
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await page.goto("/standards/color/");
 	await hydrated(page);
-	// Mide con un token corto y con el copiado más largo de la tabla: la burbuja mide lo mismo
-	// La utilidad de cada token es un botón de `TokenSwatch`, que copia su propio texto
+	// It measures with a short token and with the longest copied text of the table: the bubble measures the same
+	// The utility of each token is a button of `TokenSwatch`, which copies its own text
 	const buttons = page.locator("table:visible button");
 	const lengths = await buttons.evaluateAll((els) => els.map((e) => (e.textContent ?? "").length));
 	const shortest = lengths.indexOf(Math.min(...lengths));
@@ -96,12 +96,13 @@ test("la página de CopyTooltip: useCopy desde una isla y, con dos CopyTooltip m
 }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await page.goto("/components/copy-tooltip/");
-	// La isla del ejemplo interactivo (con su botón y su CopyTooltip) y la de la página tienen que estar hidratadas
+	// The island of the interactive example (with its button and its CopyTooltip) and the one of the page have to be
+	// hydrated
 	const example = page.locator("section[aria-labelledby=ejemplo]");
 	await example.scrollIntoViewIfNeeded();
 	await islandReady(example.locator("astro-island").first());
 	await hydrated(page);
-	// El de la página (Base) y el del ejemplo están montados a la vez
+	// The one of the page (Base) and the one of the example are mounted at the same time
 	await expect(page.locator("[data-copy-tooltip]")).toHaveCount(2);
 	const button = example.getByRole("button", { name: "Copiar instalación" });
 	await copyFrom(button);
@@ -113,9 +114,9 @@ test("la página de CopyTooltip: useCopy desde una isla y, con dos CopyTooltip m
 test("copiar falla: un aviso de error dice qué ha pasado y cómo seguir, y no se cierra solo", async ({
 	page,
 }) => {
-	// El reloj es el de la prueba: pasa el tiempo en que una burbuja se habría ido sin esperarlo
+	// The clock is the one of the test: the time in which a bubble would have gone away passes without waiting for it
 	await page.clock.install();
-	// El navegador no deja usar el portapapeles
+	// The browser does not allow the use of the clipboard
 	await page.addInitScript(() => {
 		Object.defineProperty(navigator, "clipboard", {
 			configurable: true,
@@ -124,18 +125,18 @@ test("copiar falla: un aviso de error dice qué ha pasado y cómo seguir, y no s
 	});
 	await page.goto("/start/install/");
 	await hydrated(page);
-	// El botón es de otra isla (el bloque de código, `client:visible`): sin hidratar, el clic se pierde
+	// The button belongs to another island (the code block, `client:visible`): if it is not hydrated, the click is lost
 	const button = page.getByRole("button", { name: "Copiar" }).first();
 	await expect.poll(() => button.evaluate((el) => window.islandReady(el))).toBe(true);
 	await button.click();
 	const alert = page.getByRole("alert");
 	await expect(alert).toContainText("No se ha podido copiar");
 	await expect(alert).toContainText("Selecciona el texto y cópialo a mano.");
-	// Sin la burbuja de siempre, y sigue ahí pasado el tiempo en que una burbuja se habría ido
+	// Without the usual bubble, and it is still there after the time in which a bubble would have gone away
 	await expect(tooltip(page)).toHaveText("");
 	await page.clock.runFor(7000);
 	await expect(alert).toBeVisible();
-	// Se va cuando se cierra
+	// It goes away when it is closed
 	await alert.getByRole("button").click();
 	await expect(alert).toHaveCount(0);
 });

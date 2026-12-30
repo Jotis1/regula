@@ -1,5 +1,5 @@
-// El aviso de «no se ha podido copiar»: una `Notification` de error, abajo a la derecha, que se queda hasta que se
-// cierra. Sin broma: algo ha ido mal.
+// The «no se ha podido copiar» notice: an error `Notification`, at the bottom right, that stays until it is closed. No
+// joke in it: something has gone wrong.
 import { Notification } from "@jotis-me/react";
 
 export function CopyError({ onClose }: { onClose: () => void }) {

@@ -1,24 +1,27 @@
-// Datos de las galerías de recursos: iconos de línea, banderas y tipos de archivo de Untitled UI, y pagos y cursores de
-// `@jotis-me/assets`. Es código puro, sin `fs`: la página de Astro le pasa las URL de los SVG (los de Untitled UI los
-// escribe el endpoint `/icons/svg/`; los de assets los copia Vite con `import.meta.glob`) y la isla `AssetGallery`
-// recibe las entradas ya agrupadas. Los logos tienen su propia galería (`LogoGallery`).
+// Data of the asset galleries: line icons, flags and file types of Untitled UI, and payments and cursors of
+// `@jotis-me/assets`. It is pure code, without `fs`: the Astro page passes it the URLs of the SVGs (the ones of
+// Untitled UI are written by the endpoint `/icons/svg/`; the ones of assets are copied by Vite with `import.meta.glob`)
+// and the `AssetGallery` island receives the entries already grouped. The logos have their own gallery (`LogoGallery`).
 
 export type GalleryKind = "icons" | "flags" | "payments" | "files" | "cursors";
 
 export interface GalleryVariant {
-	/** Clave de la variante: `circle`, `md`, `gray`, `open`… (`icon` si el recurso solo tiene una). */
+	/** Key of the variant: `circle`, `md`, `gray`, `open`… (`icon` if the asset has only one). */
 	key: string;
-	/** Nombre del fichero SVG sin extensión (`spain-circle`). */
+	/** Name of the SVG file without extension (`spain-circle`). */
 	slug: string;
 	url: string;
 }
 
 export interface GalleryEntry {
-	/** Nombre que se busca y se copia: el del icono (`SearchLg`), el código de la bandera (`es`), el método, el tipo de archivo… */
+	/**
+	 * Name that is searched and copied: the one of the icon (`SearchLg`), the code of the flag (`es`), the method, the
+	 * file type…
+	 */
 	name: string;
-	/** Nombre legible que también se busca (el país en castellano). */
+	/** Readable name that is searched too (the country in Spanish). */
 	title?: string;
-	/** Categorías a las que pertenece (casi siempre una). */
+	/** Categories it belongs to (almost always one). */
 	groups: string[];
 	variants: GalleryVariant[];
 }
@@ -29,14 +32,14 @@ export const pascal = (s: string) =>
 		.map((p) => p.charAt(0).toUpperCase() + p.slice(1))
 		.join("");
 
-/** `SearchLg` → `search-lg`: cómo se escribiría con guiones, para que el buscador acepte las dos formas. */
+/** `SearchLg` → `search-lg`: how it would be written with hyphens, so that the search field accepts both forms. */
 export const kebab = (s: string) =>
 	s
 		.replace(/([a-z])([A-Z])/g, "$1-$2")
 		.replace(/([a-zA-Z])(\d)/g, "$1-$2")
 		.toLowerCase();
 
-/** Lo que se busca en una entrada: su nombre en las dos formas y su título, sin tildes ni mayúsculas. */
+/** What is searched in an entry: its name in both forms and its title, without accents or capitals. */
 export function searchText(e: GalleryEntry): string {
 	return [e.name, kebab(e.name), e.title ?? ""]
 		.join(" ")
@@ -46,7 +49,7 @@ export function searchText(e: GalleryEntry): string {
 }
 export const searchQuery = (q: string) => q.trim().normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-/** El componente suelto de un recurso. En los iconos de línea el nombre del archivo ya es el del componente. */
+/** The single component of an asset. In the line icons the file name is already the one of the component. */
 export function componentName(kind: GalleryKind, slug: string): string {
 	switch (kind) {
 		case "icons":
@@ -62,12 +65,12 @@ export function componentName(kind: GalleryKind, slug: string): string {
 	}
 }
 
-/** Los iconos de archivo se pintan con un solo componente: `<FileIcon type="pdf" variant="gray" />`. */
+/** The file icons are painted with a single component: `<FileIcon type="pdf" variant="gray" />`. */
 export function fileIconTag(type: string, key: string, extra = ""): string {
 	return `<FileIcon type="${type}"${key === "default" ? "" : ` variant="${key}"`}${extra} />`;
 }
 
-/** De dónde se importan los componentes de cada set. */
+/** Where the components of each set are imported from. */
 export const importPath = (kind: GalleryKind) =>
 	kind === "icons"
 		? "@untitledui/icons"
@@ -77,10 +80,10 @@ export const importPath = (kind: GalleryKind) =>
 				? "@untitledui/file-icons"
 				: `@jotis-me/assets/${kind}`;
 
-/** Ruta del SVG dentro de `@jotis-me/assets`, para importarlo con `?raw` en Astro (solo pagos y cursores). */
+/** Path of the SVG inside `@jotis-me/assets`, to import it with `?raw` in Astro (only payments and cursors). */
 export const svgModule = (kind: GalleryKind, slug: string) => `@jotis-me/assets/${kind}/${slug}.svg`;
 
-/** Los recursos que son un fichero SVG del paquete `@jotis-me/assets` (los demás son componentes de Untitled UI). */
+/** The assets that are an SVG file of the package `@jotis-me/assets` (the others are components of Untitled UI). */
 export const hasSvgModule = (kind: GalleryKind) => kind === "payments" || kind === "cursors";
 
 const VARIANT_LABELS: Record<string, string> = {
@@ -98,7 +101,7 @@ const VARIANT_LABELS: Record<string, string> = {
 };
 export const variantLabel = (key: string) => VARIANT_LABELS[key] ?? key;
 
-/** Categorías de los iconos de línea: las del Figma, en castellano. */
+/** Categories of the line icons: the ones of the Figma, in Spanish. */
 export const ICON_CATEGORIES: Record<string, string> = {
 	layout: "Maquetación",
 	charts: "Gráficas",
@@ -121,7 +124,7 @@ export const ICON_CATEGORIES: Record<string, string> = {
 	weather: "Clima",
 };
 
-/** Categorías de los iconos de archivo y carpeta. */
+/** Categories of the file and folder icons. */
 export const FILE_CATEGORIES: Record<string, string> = {
 	generic: "Genéricos",
 	document: "Documentos",
@@ -132,7 +135,9 @@ export const FILE_CATEGORIES: Record<string, string> = {
 	archive: "Comprimidos",
 };
 
-/** Tipos que acepta `FileIcon` (la lista del paquete, que no la exporta en ejecución), con su categoría. */
+/**
+ * Types that `FileIcon` accepts (the list of the package, which does not export it at runtime), with their category.
+ */
 export const FILE_GROUP: Record<string, string> = {
 	audio: "media",
 	mp3: "media",
@@ -193,14 +198,17 @@ export const CURSOR_CATEGORIES: Record<string, string> = {
 	macos: "macOS 26",
 };
 
-/** El nombre del SVG sin ruta ni extensión, y sin el hash que Vite le añade al copiarlo (`spain-circle.D8x2k.svg`). */
+/**
+ * The name of the SVG without path or extension, and without the hash that Vite adds when it copies it
+ * (`spain-circle.D8x2k.svg`).
+ */
 const slugOf = (path: string) => path.replace(/^.*\//, "").split(".")[0] as string;
 
 /**
- * Los SVG como una sola cadena: es lo que viaja a la isla, mucho más corto que un objeto por entrada. La primera línea es
- * el prefijo que comparten todas las URL; cada una de las demás, `nombre<TAB>resto de la URL`. El nombre sale de la clave
- * (la ruta del fichero), no de la URL: Vite junta en un solo fichero los SVG idénticos (ocho iconos tienen el mismo dibujo
- * que otro) y esa URL lleva el nombre del primero.
+ * The SVGs as a single string: it is what travels to the island, much shorter than one object per entry. The first line
+ * is the prefix that all the URLs share; each of the others, `name<TAB>rest of the URL`. The name comes from the key
+ * (the path of the file), not from the URL: Vite joins identical SVGs into a single file (eight icons have the same
+ * drawing as another) and that URL has the name of the first one.
  */
 export function encodeUrls(urls: Record<string, string>): string {
 	const list = Object.values(urls);
@@ -222,7 +230,7 @@ export function decodeUrls(s: string): Record<string, string> {
 	);
 }
 
-/** Las categorías de los iconos de línea (categoría → nombres) como texto: `layout:a,b,c` por línea. */
+/** The categories of the line icons (category → names) as text: `layout:a,b,c` per line. */
 export const encodeCategories = (c: Record<string, string[]>) =>
 	Object.entries(c)
 		.map(([k, names]) => `${k}:${names.join(",")}`)
@@ -234,7 +242,7 @@ export const decodeCategories = (s: string): Record<string, string[]> =>
 			return [line.slice(0, i), line.slice(i + 1).split(",")];
 		}),
 	);
-/** Los nombres de las banderas (código → país) como texto: `es:España` por línea. */
+/** The names of the flags (code → country) as text: `es:España` per line. */
 export const encodeTitles = (t: Record<string, string>) =>
 	Object.entries(t)
 		.map(([k, v]) => `${k}:${v}`)
@@ -248,7 +256,7 @@ export const decodeTitles = (s: string): Record<string, string> =>
 	);
 const byName = (a: GalleryEntry, b: GalleryEntry) => a.name.localeCompare(b.name);
 
-/** Agrupa `[slug, url]` en entradas con `split(slug) → { name, key }`; las variantes siguen el orden de `order`. */
+/** Groups `[slug, url]` into entries with `split(slug) → { name, key }`; the variants follow the order of `order`. */
 function group(
 	files: [string, string][],
 	split: (slug: string) => { name: string; key: string; groups: string[]; title?: string },
@@ -266,8 +274,8 @@ function group(
 }
 
 /**
- * Las entradas de una galería a partir de las URL de sus SVG (`import.meta.glob` con `?no-inline`, o cualquier mapa de
- * ruta a URL). `categories` son las categorías de los iconos de línea: categoría → nombres.
+ * The entries of a gallery from the URLs of its SVGs (`import.meta.glob` with `?no-inline`, or any map of path to URL).
+ * `categories` are the categories of the line icons: category → names.
  */
 export function buildEntries(
 	kind: GalleryKind,
@@ -326,7 +334,7 @@ export function buildEntries(
 	}
 }
 
-/** Las categorías que ofrece el filtro de una galería, en su orden y con sus recuentos. */
+/** The categories that the filter of a gallery offers, in their order and with their counts. */
 export function groupOptions(
 	entries: GalleryEntry[],
 	labels: Record<string, string>,
@@ -341,10 +349,10 @@ export function groupOptions(
 		.map((g) => ({ value: g.value, label: `${g.label} (${g.n})` }));
 }
 
-/** Un set de `/icons/`: las cinco galerías de `AssetGallery` y la de logos. */
+/** A set of `/icons/`: the five galleries of `AssetGallery` and the one of logos. */
 export type IconSet = GalleryKind | "logos";
 
-/** Los seis sets, en el orden de su navegación, cada uno en su URL. */
+/** The six sets, in the order of their navigation, each at its URL. */
 export const ICON_SETS: { id: IconSet; label: string; href: string }[] = [
 	{ id: "icons", label: "De línea", href: "/icons/" },
 	{ id: "logos", label: "Logos", href: "/icons/logos/" },
@@ -354,13 +362,14 @@ export const ICON_SETS: { id: IconSet; label: string; href: string }[] = [
 	{ id: "cursors", label: "Cursores", href: "/icons/cursors/" },
 ];
 
-/** Los elementos de la navegación de sets (`Tabs` con `href`), cada uno con su recuento. */
+/** The items of the navigation of sets (`Tabs` with `href`), each with its count. */
 export const setTabs = (counts: Record<IconSet, number>) =>
 	ICON_SETS.map((s) => ({ ...s, count: counts[s.id] }));
 
 /**
- * Cuántos logos enseña la galería entre los SVG de `@jotis-me/assets/logos`: los de apps, integraciones y redes (las
- * insignias de tiendas, `store`, son de `AppStoreBadge`), y la versión gris de un logo no cuenta aparte.
+ * How many logos the gallery shows among the SVGs of `@jotis-me/assets/logos`: the ones of apps, integrations and
+ * social networks (the store badges, `store`, belong to `AppStoreBadge`), and the gray version of a logo does not count
+ * separately.
  */
 export const countLogos = (paths: string[]) =>
 	new Set(
@@ -370,7 +379,7 @@ export const countLogos = (paths: string[]) =>
 		}),
 	).size;
 
-/** El nombre legible de las categorías de cada galería (sin recuento), para la etiqueta del panel. */
+/** The readable name of the categories of each gallery (without count), for the label of the panel. */
 export const CATEGORY_LABELS: Partial<Record<GalleryKind, Record<string, string>>> = {
 	icons: ICON_CATEGORIES,
 	files: FILE_CATEGORIES,

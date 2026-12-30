@@ -1,5 +1,5 @@
-// CalendarView en Chromium real: el selector cambia de vista con el teclado y la semana en un calendario estrecho
-// enseña solo la columna del día elegido.
+// CalendarView in real Chromium: the selector changes the view with the keyboard, and the week in a narrow calendar
+// shows only the column of the chosen day.
 import { expect, test } from "./fixtures";
 
 test.use({ viewport: { width: 800, height: 900 } });

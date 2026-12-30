@@ -1,5 +1,5 @@
-// Vista previa de SidebarNav: los cinco tipos, el diseño adaptable y las trece tarjetas destacadas del Figma. Va en su
-// propio fichero para que Tabs y FilterBar (que comparten `navigation.tsx`) no carguen Dropdown ni las tarjetas.
+// Preview of SidebarNav: the five types, the responsive design and the thirteen featured cards of the Figma. It goes in
+// its own file so that Tabs and FilterBar (which share `navigation.tsx`) do not load Dropdown or the cards.
 
 import {
 	AppIcon,
@@ -124,7 +124,7 @@ const frame = (height: number, children: ReactNode) => (
 	<div style={{ height, display: "flex" }}>{children}</div>
 );
 
-/** Las trece tarjetas destacadas del Figma, hechas con `SidebarCards` y componentes de la librería. */
+/** The thirteen featured cards of the Figma, made with `SidebarCards` and components of the library. */
 function FeaturedCards() {
 	const checks = [
 		"Completa tu perfil",

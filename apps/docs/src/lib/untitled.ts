@@ -1,7 +1,7 @@
-// Lo que la web enseña de los paquetes de Untitled UI (change adopt-untitled-ui-icons): la lista de iconos de línea, de
-// banderas y de tipos de archivo, calculada de los propios paquetes en el build. Solo se importa desde páginas y
-// endpoints de Astro (el servidor): las islas reciben los nombres ya calculados, nunca estos módulos, que cargan los
-// 1.181 iconos.
+// What the site shows of the Untitled UI packages (change adopt-untitled-ui-icons): the list of line icons, of flags
+// and of file types, calculated from the packages themselves in the build. It is only imported from Astro pages and
+// endpoints (the server): the islands receive the names already calculated, never these modules, which load the
+// 1,181 icons.
 // biome-ignore lint/performance/noNamespaceImport: iterates over every export of the module
 import * as flags from "@untitledui/country-flags";
 // biome-ignore lint/performance/noNamespaceImport: iterates over every export of the module
@@ -11,12 +11,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 type Drawable = ComponentType<Record<string, unknown>>;
 
-/** Los nombres de los iconos de línea (`SearchLg`), en orden alfabético. */
+/** The names of the line icons (`SearchLg`), in alphabetical order. */
 export const ICON_NAMES: string[] = Object.keys(lineIcons)
 	.filter((k) => /^[A-Z]/.test(k))
 	.sort();
 
-/** Los códigos de las banderas (`es`) con el nombre del país en castellano. */
+/** The codes of the flags (`es`) with the name of the country in Spanish. */
 export const FLAGS: { code: string; title: string }[] = (() => {
 	const names = new Intl.DisplayNames(["es"], { type: "region" });
 	return Object.keys(flags)
@@ -27,7 +27,7 @@ export const FLAGS: { code: string; title: string }[] = (() => {
 			try {
 				title = names.of(code.toUpperCase()) ?? code;
 			} catch {
-				// `earth`, `bq1`, `gb2`…: sin nombre de región, se queda el código
+				// `earth`, `bq1`, `gb2`…: without a region name, the code stays
 			}
 			if (code === "earth") title = "Mundo";
 			return { code, title: title === code ? code : title };
@@ -37,7 +37,7 @@ export const FLAGS: { code: string; title: string }[] = (() => {
 
 export { FILE_GROUP as FILE_TYPES } from "./gallery";
 
-/** Un icono suelto como SVG de fichero (con `xmlns`: como `<img>` no vale sin él). */
+/** A single icon as a file SVG (with `xmlns`: as an `<img>` it does not work without it). */
 export function svgOf(component: unknown, props: Record<string, unknown> = {}): string {
 	return `${renderToStaticMarkup(createElement(component as Drawable, { xmlns: "http://www.w3.org/2000/svg", ...props }))}\n`;
 }

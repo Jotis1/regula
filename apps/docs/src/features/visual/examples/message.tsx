@@ -1,4 +1,4 @@
-// Vista previa de Message: el de siempre y los nueve tipos del Figma, con reacciones, estado y panel de acciones.
+// Preview of Message: the usual one and the nine types of the Figma, with reactions, status and actions panel.
 
 // regula-ignore-all CNT-007: the reactions are what people leave in a chat
 import { Message, type MessageReaction } from "@jotis-me/react";

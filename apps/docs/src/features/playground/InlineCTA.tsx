@@ -1,5 +1,5 @@
-// InlineCTA en el ejemplo interactivo (un fichero por componente: design D4): las acciones y la imagen son nodos, que
-// se eligen entre opciones preparadas.
+// InlineCTA in the interactive example (one file per component: design D4): the actions and the image are nodes, chosen
+// from prepared options.
 import { Button } from "@jotis-me/react";
 import { FileIcon } from "@untitledui/file-icons";
 import type { Tweak } from "../../lib/playground";

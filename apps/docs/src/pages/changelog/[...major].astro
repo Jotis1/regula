@@ -1,7 +1,7 @@
 ---
-// Historial de cambios (design §10), una página por versión mayor: la última en `/changelog/` y las demás en
-// `/changelog/0.x/`. Las versiones salen de los CHANGELOG.md de los paquetes en el build. Con los tres
-// paquetes en `fixed` comparten versión, así que cada una aparece una vez. Sin versiones publicadas, un estado vacío.
+// Changelog (design §10), one page per major version: the latest at `/changelog/` and the others at `/changelog/0.x/`.
+// The versions come from the CHANGELOG.md files of the packages in the build. With the three packages in `fixed` they
+// share a version, so each one appears once. Without published versions, an empty state.
 import { Button, EmptyState, PageHeader } from "@jotis-me/react";
 import { ChevronDown, Clock } from "@untitledui/icons";
 import ChangeList from "../../components/ChangeList.astro";
@@ -21,7 +21,7 @@ import {
 } from "../../lib/changelog";
 
 export function getStaticPaths() {
-	// Fuera del grafo de la web si no existen: `glob` devuelve `{}` y la página enseña el estado vacío
+	// Out of the graph of the site if they do not exist: `glob` returns `{}` and the page shows the empty state
 	const files = import.meta.glob<string>("../../../../../packages/*/CHANGELOG.md", {
 		query: "?raw",
 		import: "default",

@@ -1,4 +1,4 @@
-// Variante de Stream de la página de componente (Scene.dc.html) y lienzos a tamaño real (design §10).
+// Stream variant of the component page (Scene.dc.html) and full-size canvases (design §10).
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -19,7 +19,7 @@ for (const [slug, width, height] of [
 		});
 		expect(box).toEqual({ width, height });
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
-		// Sin la cabecera ni la navegación de la web, con un enlace de vuelta a su página
+		// Without the header or the navigation of the site, with a link back to its page
 		await expect(page.getByRole("banner")).toHaveCount(0);
 		await expect(page.getByRole("link", { name: /^Volver a / })).toHaveAttribute(
 			"href",
@@ -37,7 +37,7 @@ test("StreamScene: insignias, ejemplos en oscuro, nota del tema con enlace a tam
 	await expect(header.getByText("Siempre en oscuro")).toBeVisible();
 	const crumbs = page.getByRole("navigation", { name: /migas/i });
 	await expect(crumbs.getByRole("link", { name: "Componentes" })).toHaveAttribute("href", "/components/");
-	// El playground va en oscuro y debajo va la nota, con el enlace a tamaño real
+	// The playground is dark and the note goes below, with the link to the full size
 	await expect(page.locator("section[aria-labelledby=ejemplo] [data-playground-preview]")).toHaveClass(
 		/dark-mode/,
 	);

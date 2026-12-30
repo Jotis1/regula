@@ -1,4 +1,4 @@
-// Página 404: la que se sirve para cualquier dirección que no existe.
+// 404 page: the one served for any address that does not exist.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, searchReady, test } from "./fixtures";
 
@@ -8,7 +8,7 @@ test("una dirección que no existe da 404 con la página propia", async ({ page 
 	await expect(page).toHaveTitle(/Página no encontrada/);
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Esta página no existe");
 	await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
-	// Fuera de la búsqueda de texto completo
+	// Outside the full-text search
 	await expect(page.locator("[data-pagefind-body]")).toHaveCount(0);
 	await expect(
 		page.locator("[data-not-found]").getByRole("link", { name: "Ir a la portada" }),

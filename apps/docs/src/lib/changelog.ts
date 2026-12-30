@@ -1,6 +1,7 @@
-// Historial de cambios de /changelog/ (design §10): lee los CHANGELOG.md de los paquetes que genera Changesets y
-// junta las versiones. Los tres paquetes comparten versión (`fixed`), así que cada versión sale una vez, con las
-// entradas de todos. Sin CHANGELOG (aún no se ha publicado nada) no hay versiones y la página muestra un estado vacío.
+// Changelog of /changelog/ (design §10): it reads the CHANGELOG.md files of the packages that Changesets generates and
+// joins the versions. The three packages share a version (`fixed`), so each version comes out once, with the entries of
+// all of them. Without a CHANGELOG (nothing has been published yet) there are no versions and the page shows an empty
+// state.
 
 import { catalogComponents, slugOf } from "./catalog";
 import { inline } from "./inline";
@@ -8,10 +9,10 @@ import { inline } from "./inline";
 export type ChangeKind = "major" | "minor" | "patch";
 
 export interface ChangeEntry {
-	/** Los paquetes cuyo CHANGELOG la trae (`@jotis-me/react`); un changeset puede tocar varios. */
+	/** The packages whose CHANGELOG brings it (`@jotis-me/react`); a changeset can touch several. */
 	pkgs: string[];
 	kind: ChangeKind;
-	/** El texto del changeset, en Markdown, sin el hash del commit. */
+	/** The text of the changeset, in Markdown, without the commit hash. */
 	text: string;
 }
 
@@ -37,7 +38,7 @@ export const newestFirst = (a: string, b: string) => {
 		const d = (pb?.[i] ?? 0) - (pa?.[i] ?? 0);
 		if (d) return d;
 	}
-	// Con los mismos números, la versión final va antes que su prerrelease (1.0.0 antes que 1.0.0-beta.1)
+	// With the same numbers, the final version goes before its prerelease (1.0.0 before 1.0.0-beta.1)
 	const [, preA = ""] = a.split(/-(.*)/);
 	const [, preB = ""] = b.split(/-(.*)/);
 	if (!preA || !preB) return Number(Boolean(preA)) - Number(Boolean(preB));
@@ -49,9 +50,9 @@ export const isBreaking = (entry: ChangeEntry) =>
 	entry.kind === "major" || entry.text.includes("**Cambio que rompe");
 
 /**
- * Las versiones de un CHANGELOG de Changesets (`## 0.2.0`, `### Minor Changes`, `- abc1234: texto`). Se descartan las
- * líneas "Updated dependencies" y las que solo nombran un paquete con su versión (`- @jotis-me/tokens@0.9.0`): en un
- * grupo `fixed` solo repiten la versión.
+ * The versions of a Changesets CHANGELOG (`## 0.2.0`, `### Minor Changes`, `- abc1234: texto`). The "Updated
+ * dependencies" lines are dropped, and so are those that only name a package with its version
+ * (`- @jotis-me/tokens@0.9.0`): in a `fixed` group they only repeat the version.
  */
 const DEPENDENCY_BUMP = /^@[\w.-]+\/[\w.-]+@\d+\.\d+\.\d+(-[\w.]+)?$/;
 
@@ -69,7 +70,7 @@ export function parseChangelog(markdown: string): { pkg: string; versions: Chang
 				?.map((l) => l.replace(/^ {2}/, ""))
 				.join("\n")
 				.trim();
-			// Una subida de dependencias puede nombrar varios paquetes, uno por línea
+			// A dependency bump can name several packages, one per line
 			const bump = text?.split("\n").every((l) => DEPENDENCY_BUMP.test(l.trim().replace(/^- /, "")));
 			if (kind && text && !text.startsWith("Updated dependencies") && !bump)
 				entries.push({ pkgs: [pkg], kind, text });
@@ -91,12 +92,12 @@ export function parseChangelog(markdown: string): { pkg: string; versions: Chang
 	return { pkg, versions };
 }
 
-/** Une los CHANGELOG de varios paquetes: cada versión una vez, de la más nueva a la más antigua. */
+/** Joins the CHANGELOG of several packages: each version once, from the newest to the oldest. */
 export function mergeChangelogs(markdowns: string[]): ChangelogVersion[] {
 	const byVersion = new Map<string, Omit<ChangelogVersion, "version">>();
 	for (const md of markdowns)
 		for (const { version, date, pkgs, entries } of parseChangelog(md).versions) {
-			// La misma entrada en varios paquetes (un changeset que los toca a todos) se muestra una sola vez
+			// The same entry in several packages (a changeset that touches them all) is shown only once
 			const known = byVersion.get(version) ?? { ...(date && { date }), pkgs: [], entries: [] };
 			const list = known.entries;
 			known.pkgs.push(...pkgs);
@@ -153,7 +154,7 @@ export const changeHtml = (text: string): string =>
 			: code,
 	);
 
-/** Un elemento de lista, con sus sublistas si las lleva. */
+/** A list item, with its sublists if it has them. */
 export interface ChangeItem {
 	text: string;
 	items?: ChangeItem[];
@@ -164,7 +165,7 @@ export type ChangeBlock =
 	| { type: "ul"; items: ChangeItem[] }
 	| { type: "table"; head: string[]; rows: string[][] };
 
-// Una fila de tabla de Markdown: `| a | b |`. La de separación (`| --- | :-: |`) no lleva texto.
+// A Markdown table row: `| a | b |`. The separator one (`| --- | :-: |`) has no text.
 const cells = (line: string) =>
 	line
 		.trim()
@@ -174,14 +175,14 @@ const cells = (line: string) =>
 const isSeparator = (row: string[]) => row.every((c) => /^:?-+:?$/.test(c));
 
 /**
- * Parte el texto de una entrada en párrafos y listas. Una línea en blanco cierra el bloque; las líneas que empiezan por
- * `- ` son los elementos de una lista (aunque vayan pegadas al párrafo que las introduce), y con más sangría que el
- * elemento de encima van en su sublista, a cualquier profundidad. Una línea sin guion que sigue a un elemento continúa
- * ese elemento. El texto se queda en Markdown: lo de dentro (`código`, **negrita**) lo pinta `inline`.
+ * Splits the text of an entry into paragraphs and lists. A blank line closes the block; the lines that start with `- `
+ * are the items of a list (even if they are right after the paragraph that introduces them), and with more indentation
+ * than the item above they go in its sublist, at any depth. A line without a hyphen that follows an item continues that
+ * item. The text stays in Markdown: `inline` paints what is inside (`código`, **negrita**).
  */
 export function changeBlocks(text: string): ChangeBlock[] {
 	const blocks: ChangeBlock[] = [];
-	// La lista abierta, como pila de niveles: la sangría de sus elementos y la lista donde van
+	// The open list, as a stack of levels: the indentation of its items and the list where they go
 	let stack: { indent: number; items: ChangeItem[] }[] = [];
 	let para: { type: "p"; text: string } | undefined;
 	let table: { type: "table"; head: string[]; rows: string[][] } | undefined;
@@ -195,7 +196,7 @@ export function changeBlocks(text: string): ChangeBlock[] {
 			close();
 			continue;
 		}
-		// Tablas: la primera fila es la cabecera y la de guiones se salta
+		// Tables: the first row is the header and the one with hyphens is skipped
 		if (line.trim().startsWith("|")) {
 			const row = cells(line);
 			if (!table) {
@@ -218,7 +219,7 @@ export function changeBlocks(text: string): ChangeBlock[] {
 				blocks.push(ul);
 				stack = [{ indent, items: ul.items }];
 			} else if (indent > top.indent) {
-				// Sublista del último elemento del nivel de arriba
+				// Sublist of the last item of the level above
 				const parent = top.items.at(-1) as ChangeItem;
 				parent.items = [item];
 				stack.push({ indent, items: parent.items });
@@ -227,7 +228,7 @@ export function changeBlocks(text: string): ChangeBlock[] {
 		}
 		const last = stack.at(-1)?.items.at(-1);
 		if (last) {
-			// Continúa el elemento más profundo abierto; si ya tiene sublista, su último elemento
+			// It continues the deepest open item; if it already has a sublist, its last item
 			let deepest = last;
 			while (deepest.items?.length) deepest = deepest.items.at(-1) as ChangeItem;
 			deepest.text += ` ${line.trim()}`;

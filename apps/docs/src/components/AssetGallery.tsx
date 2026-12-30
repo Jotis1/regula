@@ -1,13 +1,13 @@
-// Galería de recursos: iconos de línea, banderas y tipos de archivo de Untitled UI, y métodos de pago y cursores de
-// `@jotis-me/assets`. Una sola isla para los cinco: una fila de filtros (buscador por nombre, categoría, tamaño o
-// variante de la vista previa y recuento), la rejilla de `IconTile` y el panel del elegido con sus tamaños o variantes y
-// su código (componente React, SVG importado cuando el recurso es de assets, y SVG en bruto). El panel y la hoja inferior
-// de móvil son de `GalleryShell`.
+// Resource gallery: line icons, flags and file types of Untitled UI, and payment methods and cursors of
+// `@jotis-me/assets`. A single island for the five: a row of filters (search by name, category, size or variant of the
+// preview, and count), the grid of `IconTile` and the panel of the chosen one with its sizes or variants and its code
+// (React component, imported SVG when the resource is from assets, and raw SVG). The panel and the mobile bottom sheet
+// are from `GalleryShell`.
 //
-// No lleva ningún dibujo dentro: recibe las URL de los SVG que el build copia como ficheros y los pinta como `<img>`
-// perezosas (el nodo que recibe `IconTile`), así que la isla pesa lo mismo con 50 recursos que con 1.181. La rejilla
-// enseña los primeros y «Mostrar más» añade más: ni el HTML ni las peticiones crecen con el set. Los iconos de línea son
-// negros (`currentColor` no llega a una `<img>`): en oscuro se invierten.
+// It carries no drawing inside: it receives the URLs of the SVGs that the build copies as files and paints them as lazy
+// `<img>` (the node that `IconTile` receives), so the island weighs the same with 50 resources as with 1,181. The grid
+// shows the first ones and «Mostrar más» adds more: neither the HTML nor the requests grow with the set. The line icons
+// are black (`currentColor` does not reach an `<img>`): in dark they are inverted.
 import { Button, ButtonGroup, IconTile, Input, Select } from "@jotis-me/react";
 import { SearchMd } from "@untitledui/icons";
 import { useEffect, useMemo, useState } from "react";
@@ -40,7 +40,7 @@ import {
 	useSvg,
 } from "./GalleryShell";
 
-/** Cuántos recursos enseña la rejilla de entrada y cuántos más añade «Mostrar más». */
+/** How many resources the grid shows at first and how many more «Mostrar más» adds. */
 const FIRST = 96;
 const MORE = 240;
 
@@ -61,14 +61,14 @@ interface Config {
 	searchLabel: string;
 	emptyText: string;
 	asideLabel: string;
-	/** Nombre del filtro por categoría y el texto de su opción «todas». */
+	/** Name of the filter by category and the text of its "all" option. */
 	filterLabel: string;
 	filterAll: string;
-	/** Variantes que se pueden elegir para la vista previa de la rejilla (la clave, el texto del botón). */
+	/** Variants that can be chosen for the preview of the grid (the key, the text of the button). */
 	previews?: { label: string; keys: string[] };
-	/** Alto de la imagen en la rejilla. */
+	/** Height of the image in the grid. */
 	tileHeight: (variant: GalleryVariant, size: number) => number;
-	/** Alto de cada variante en la lista del panel; con una sola variante, los tamaños en que se enseña. */
+	/** Height of each variant in the list of the panel; with a single variant, the sizes it is shown in. */
 	panelHeight: (variant: GalleryVariant) => number;
 	sizes: number[];
 	note: string;
@@ -149,7 +149,7 @@ const CONFIG: Record<GalleryKind, Config> = {
 	},
 };
 
-/** Una imagen decorativa: el nombre va en el texto de la baldosa o en el título del panel. */
+/** A decorative image: the name is in the text of the tile or in the title of the panel. */
 function Img({
 	url,
 	height,
@@ -157,7 +157,7 @@ function Img({
 }: {
 	url: string;
 	height: number;
-	/** Icono de línea: negro de origen, así que en oscuro se invierte. */
+	/** Line icon: black at the source, so in dark it is inverted. */
 	line?: boolean;
 }) {
 	return (
@@ -173,7 +173,10 @@ function Img({
 	);
 }
 
-/** El código del recurso: el componente (de Untitled UI o de assets), el SVG importado (solo assets) y el SVG en bruto. */
+/**
+ * The code of the resource: the component (of Untitled UI or of assets), the imported SVG (only assets) and the raw
+ * SVG.
+ */
 export function assetCode(
 	kind: GalleryKind,
 	entry: GalleryEntry,
@@ -210,7 +213,9 @@ export function assetCode(
 	return tabs;
 }
 
-/** Lo que enseña el panel del elegido: el dibujo grande, sus tamaños o variantes, el código y la nota del set. */
+/**
+ * What the panel of the chosen one shows: the large drawing, its sizes or variants, the code and the note of the set.
+ */
 function chosenOf(
 	kind: GalleryKind,
 	entry: GalleryEntry,
@@ -252,15 +257,15 @@ function chosenOf(
 
 export interface AssetGalleryProps {
 	kind: GalleryKind;
-	/** Las URL de los SVG, una por línea (`encodeUrls`): la isla no recibe un objeto por recurso. */
+	/** The URLs of the SVGs, one per line (`encodeUrls`): the island does not receive an object per resource. */
 	urls: string;
-	/** Solo para `icons`: categoría → nombres, codificado (`encodeCategories`). */
+	/** Only for `icons`: category → names, encoded (`encodeCategories`). */
 	categories?: string;
-	/** Opciones del filtro por categoría (sin «todas»); sin ellas no hay filtro. */
+	/** Options of the filter by category (without the "all" one); without them there is no filter. */
 	groups?: { value: string; label: string }[];
-	/** Solo para `flags`: el nombre de cada país en castellano, codificado (`encodeTitles`). */
+	/** Only for `flags`: the name of each country in Spanish, encoded (`encodeTitles`). */
 	titles?: string;
-	/** Nombre elegido de entrada. */
+	/** Name chosen at first. */
 	initial?: string;
 }
 
@@ -301,7 +306,7 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 	const total = entries.length;
 	const searchId = `${c.idPrefix}-search`;
 
-	// `/icons/?icon=calendar`: llega desde la búsqueda (Ctrl+K) con el icono ya filtrado y elegido
+	// `/icons/?icon=calendar`: it comes from the search (Ctrl+K) with the icon already filtered and chosen
 	useEffect(() => {
 		const wanted = new URLSearchParams(location.search).get("icon");
 		const hit = wanted ? entries.find((e) => e.name === wanted) : undefined;
@@ -316,7 +321,7 @@ export function AssetGallery({ kind, urls, categories, groups, titles, initial }
 		e.variants.find((v) => v.key === key) ?? (e.variants[0] as GalleryVariant);
 	const pick = (e: GalleryEntry) => {
 		setSelected(e);
-		// En móvil el panel no está a la vista: se abre como hoja inferior, y al cerrarse el foco vuelve a la baldosa
+		// On mobile the panel is not in view: it opens as a bottom sheet, and on closing the focus returns to the tile
 		if (isCompact()) {
 			focusTile("data-item", e.name);
 			setSheetOpen(true);

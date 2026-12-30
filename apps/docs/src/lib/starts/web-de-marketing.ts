@@ -1,4 +1,4 @@
-// Puntos de partida del ejemplo interactivo del grupo «web-de-marketing» del catálogo (design D3).
+// Starts of the interactive example of the group «web-de-marketing» of the catalog (design D3).
 import type { FooterVariant } from "@jotis-me/react";
 import type { Rule, Start } from "../playground";
 

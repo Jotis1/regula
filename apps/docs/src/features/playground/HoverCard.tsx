@@ -1,5 +1,5 @@
-// HoverCard en el ejemplo interactivo (un fichero por componente: design D4): el contenido es un nodo, que se elige entre
-// opciones preparadas. It is painted open: closed, nothing of its card is seen.
+// HoverCard in the interactive example (one file per component: design D4): the content is a node, chosen from prepared
+// options. It is painted open: closed, nothing of its card is seen.
 import { AvatarLabel, Button, HoverCard, type HoverCardProps } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";
 import { Anchored } from "./lib/anchored";

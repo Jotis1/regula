@@ -1,7 +1,7 @@
-// Índice «En esta página» (design D1 de redesign-docs-site-v2): `Tabs` vertical `line` con `href` de ancla, que el
-// servidor pinta como una `<nav>` de enlaces. Sin JavaScript queda como lista de enlaces con el primero marcado; con
-// él, `initToc` mueve `aria-current="location"` al de la sección que se lee. Lo usan las páginas de normas y de
-// componente.
+// Index «En esta página» (design D1 of redesign-docs-site-v2): vertical `line` `Tabs` with an anchor `href`, which the
+// server paints as a `<nav>` of links. Without JavaScript it stays as a list of links with the first one marked; with
+// it, `initToc` moves `aria-current="location"` to the one of the section being read. The standards pages and the
+// component pages use it.
 
 /** Slides the mark from one link to the other, as `Tabs` does when React moves it (here nothing hydrates). */
 export function slide(from: HTMLElement, to: HTMLElement): void {
@@ -19,9 +19,10 @@ export function slide(from: HTMLElement, to: HTMLElement): void {
 }
 
 /**
- * Marca en cada `[data-toc]` la sección que se lee con `aria-current="location"`: la última cuyo título ya ha pasado
- * del 30 % superior de la ventana, o la última de todas al llegar al final (si no, la última sección corta no se
- * marcaría nunca). Los enlaces son los de ancla (`href="#…"`) del índice; los demás (relacionados) no se tocan.
+ * Marks the section being read in each `[data-toc]` with `aria-current="location"`: the last one whose title has
+ * already passed the top 30% of the window, or the very last one on reaching the end (otherwise, a short last section
+ * would never be marked). The links are the anchor ones (`href="#…"`) of the index; the others (related) are not
+ * touched.
  */
 export function initToc(): void {
 	for (const toc of document.querySelectorAll<HTMLElement>("[data-toc]")) {

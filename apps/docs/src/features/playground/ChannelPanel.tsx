@@ -1,4 +1,4 @@
-// ChannelPanel en el ejemplo interactivo: un fichero por componente para que cada pagina cargue solo el suyo (design D4).
+// ChannelPanel in the interactive example: one file per component so that each page loads only its own (design D4).
 import type { Tweak } from "../../lib/playground";
 import { data } from "./lib/options";
 

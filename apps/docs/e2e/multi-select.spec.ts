@@ -1,15 +1,15 @@
-// MultiSelect en el navegador: abrir, buscar, elegir y cerrar con teclado, y la lista a 390px.
+// MultiSelect in the browser: open, search, choose and close with the keyboard, and the list at 390px.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
 async function open(page: Page) {
 	await page.goto("/visual/multi-select/");
-	// Hidratado de verdad: Astro quita `ssr` de la isla al llamar a hydrateRoot, pero React hidrata después.
+	// Really hydrated: Astro removes `ssr` from the island when it calls hydrateRoot, but React hydrates later.
 	await page.waitForFunction(() => {
 		const field = document.querySelector("button[aria-expanded]");
 		return !!field && window.islandReady(field);
 	});
-	// El primero del ejemplo: sin nada elegido.
+	// The first one of the example: with nothing chosen.
 	return page.getByRole("button", { name: "Equipos", exact: false }).first();
 }
 

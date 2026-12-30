@@ -144,7 +144,7 @@ for (const touch of [false, true])
 	test.describe(touch ? "touch" : "mouse", () => {
 		test.use({ hasTouch: touch });
 		test("toggle: the handle arrives with its size", async ({ page, browserName }) => {
-			// biome-ignore lint/suspicious/noSkippedTests: no hay forma de tocar en Firefox con Playwright
+			// biome-ignore lint/suspicious/noSkippedTests: there is no way to touch in Firefox with Playwright
 			test.skip(touch && browserName === "firefox", "Playwright has no touch in Firefox");
 			await open(page);
 			for (const name of ["Toggle sm", "Toggle md", "Slim sm", "Slim md"]) {

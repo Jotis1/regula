@@ -1,8 +1,8 @@
-// Lo que pinta el explorador de tokens (design D6 de redesign-docs-site-v2), con componentes del paquete: `Input` de
-// filtro, `Tabs` `button-border` de familia y, por familia, una `Table` con un `TokenSwatch` `row` por fila en
-// escritorio y una tarjeta `TokenSwatch` `card` por token por debajo de `lg`. Se pinta solo en el servidor (sin
-// `client:`): son 241 tokens y no se hidratan. El comportamiento lo pone `src/lib/token-explorer.ts`, que se guía por
-// los `data-` de aquí.
+// What the token explorer paints (design D6 of redesign-docs-site-v2), with components of the package: a filter
+// `Input`, family `button-border` `Tabs` and, per family, a `Table` with a `row` `TokenSwatch` per row on desktop and a
+// `card` `TokenSwatch` per token below `lg`. It is painted only on the server (without `client:`): there are 241 tokens
+// and they are not hydrated. The behavior comes from `src/lib/token-explorer.ts`, which goes by the `data-` attributes
+// here.
 import {
 	Badge,
 	Button,
@@ -29,7 +29,7 @@ const COLUMNS: TableColumn<Row>[] = [
 		label: "Token, valores y utilidad",
 		primary: true,
 		render: (t) => (
-			// El nombre en su línea y debajo las dos muestras y la utilidad, para que queden alineadas de fila en fila
+			// The name on its line and below it the two samples and the utility, so that they line up from row to row
 			<TokenSwatch
 				name={t.name}
 				light={t.light}
@@ -46,7 +46,7 @@ const COLUMNS: TableColumn<Row>[] = [
 		render: (t) => (
 			<>
 				{t.usage}
-				{/* Solo texto e iconos: de un relleno o un borde no se mide el contraste */}
+				{/* Only text and icons: the contrast of a fill or a border is not measured */}
 				{t.ratios ? (
 					<span className="mt-1 block text-xs text-quaternary tabular-nums">
 						Contraste:{" "}
@@ -99,7 +99,7 @@ export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) 
 							count: f.tokens.length,
 							href: `#tokens-${f.id}`,
 						}))}
-						// En móvil las siete familias no caben en una línea: se reparten en varias dentro de su caja
+						// On mobile the seven families do not fit on one line: they wrap inside their box
 						className="max-w-full [&>ul]:max-w-full [&>ul]:flex-wrap"
 					/>
 				</div>
@@ -122,8 +122,9 @@ export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) 
 						data-token-family={f.id}
 						data-label={f.label}
 						data-collapsed={f.id === first ? undefined : ""}
-						// Al llegar por su enlace, el filtro y las pestañas quedan a la vista por encima
-						// Sin JavaScript se leen todas seguidas (noscript: es @media (scripting: none), sin estilos en línea)
+						// On arriving through its link, the filter and the tabs stay in view above
+						// Without JavaScript they are all read one after another (noscript: it is @media (scripting:
+						// none), no inline styles)
 						className="scroll-mt-80 data-collapsed:hidden noscript:block!"
 					>
 						<div className="max-lg:hidden">

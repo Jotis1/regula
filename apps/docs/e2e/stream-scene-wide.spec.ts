@@ -1,13 +1,13 @@
-// StreamScene en 21:9 (cambio add-stream-scene-width): con `width={2580}` y `scale={4/3}` cada variante mide
-// 3440×1440, el pie queda a 80 px lógicos de cada borde y el bloque central, centrado. Las capturas aprobadas son de
-// tamaño real; para aprobar unas nuevas, `APPROVE_WIDE=1` las escribe en lugar de compararlas.
+// StreamScene in 21:9 (change add-stream-scene-width): with `width={2580}` and `scale={4/3}` each variant measures
+// 3440×1440, the footer is 80 logical px from each edge and the central block, centered. The approved captures are full
+// size; to approve new ones, `APPROVE_WIDE=1` writes them instead of comparing them.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "./fixtures";
 import { approvedPath, compare, MAX_PIXELS } from "./visual/compare";
 
 const SCALE = 4 / 3;
-// Aparte de las del catálogo (`approved/`), que solo admite una captura por componente y tema
+// Apart from the ones of the catalog (`approved/`), which only admits one capture per component and theme
 const WIDE_DIR = join(import.meta.dirname, "visual/approved-wide");
 const results = join(import.meta.dirname, "../test-results/visual");
 

@@ -1,5 +1,5 @@
-// JobPostCard en el ejemplo interactivo (un fichero por componente: design D4): la bandera es un nodo, que se elige
-// entre opciones preparadas.
+// JobPostCard in the interactive example (one file per component: design D4): the flag is a node, chosen from prepared
+// options.
 
 import { FlagEs } from "@untitledui/country-flags";
 import type { Tweak } from "../../lib/playground";

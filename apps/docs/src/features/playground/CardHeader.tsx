@@ -1,5 +1,5 @@
-// CardHeader en el ejemplo interactivo (un fichero por componente: design D4): las acciones y el menú se eligen entre
-// opciones preparadas.
+// CardHeader in the interactive example (one file per component: design D4): the actions and the menu are chosen from
+// prepared options.
 import { Button } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";
 

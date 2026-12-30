@@ -1,5 +1,5 @@
-// Composiciones de Modal: los tipos del Figma (`Modal`, `4057:415205`) hechos solo con componentes de Regula. No se
-// exportan del paquete: son ejemplos para copiar. Cada una pinta el modal abierto en su lienzo (`contained`).
+// Compositions of Modal: the types of the Figma (`Modal`, `4057:415205`) made only with Regula components. They are not
+// exported from the package: they are examples to copy. Each one paints the modal open on its canvas (`contained`).
 
 import { SocialAppleLogoGray, SocialFacebookLogoGray, SocialGoogleLogo } from "@jotis-me/assets/logos";
 import {
@@ -66,7 +66,7 @@ import {
 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 
-/** El lienzo de cada composición: el modal abierto con su velo, del alto que pide. */
+/** The canvas of each composition: the modal open with its overlay, as tall as it asks for. */
 function Lienzo({ alto, children }: { alto: number; children: ReactNode }) {
 	return (
 		<div className="relative overflow-hidden rounded-xl" style={{ height: alto }}>
@@ -77,7 +77,7 @@ function Lienzo({ alto, children }: { alto: number; children: ReactNode }) {
 const cerrar = () => {};
 const cancelar = <Button hierarchy="secondary">Cancelar</Button>;
 const noMostrar = <Checkbox label="No volver a mostrar" size="sm" />;
-/** Una foto sin foto: un degradado con formas. */
+/** A photo without a photo: a gradient with shapes. */
 const Dibujo = ({ tono, alto = 160 }: { tono: string; alto?: number }) => (
 	<div className={`relative w-full overflow-hidden rounded-xl ${tono}`} style={{ height: alto }}>
 		<div className="absolute top-1/4 left-1/3 size-1/2 rounded-full bg-primary/40" />
@@ -85,7 +85,7 @@ const Dibujo = ({ tono, alto = 160 }: { tono: string; alto?: number }) => (
 );
 const EQUIPO = [{ initials: "AD" }, { initials: "FP" }, { initials: "TR" }];
 
-/* --- Confirmaciones --- */
+/* --- Confirmations --- */
 
 export function ModalHorizontalExample() {
 	return (
@@ -228,7 +228,7 @@ export function ModalDestructiveStackedLeftAlignedExample() {
 	);
 }
 
-/* --- Equipo --- */
+/* --- Team --- */
 
 export function ModalStackedWithTeamExample() {
 	return (
@@ -326,7 +326,7 @@ export function ModalStackedWithTeamAndInvitesExample() {
 	);
 }
 
-/* --- Imagen y carrusel --- */
+/* --- Image and carousel --- */
 
 export function ModalCenteredPhotoExample() {
 	return (
@@ -405,7 +405,7 @@ export function ModalCenteredVideoCarouselExample() {
 	);
 }
 
-/* --- Campos --- */
+/* --- Fields --- */
 
 export function ModalCheckboxesExample() {
 	return (
@@ -688,7 +688,7 @@ export function ModalAccessRequestExample() {
 	);
 }
 
-/* --- Seguridad --- */
+/* --- Security --- */
 
 export function Modal2FaCodeExample() {
 	return (
@@ -790,7 +790,7 @@ export function ModalPasswordPromptExample() {
 	);
 }
 
-/* --- Entrar --- */
+/* --- Sign in --- */
 
 const marca = (
 	<span className="flex size-10 items-center justify-center rounded-lg bg-brand-solid font-display text-lg font-semibold text-primary_on-brand">
@@ -886,7 +886,7 @@ export function ModalSignUp02Example() {
 	);
 }
 
-/* --- Planes y pagos --- */
+/* --- Plans and payments --- */
 
 export function ModalPlan01Example() {
 	return (
@@ -1147,7 +1147,7 @@ export function ModalUserSelectionExample() {
 	);
 }
 
-/* --- Archivos e imagen --- */
+/* --- Files and image --- */
 
 export function ModalFileUploadExample() {
 	return (
@@ -1249,7 +1249,7 @@ export function ModalProfileSettingsExample() {
 	);
 }
 
-/* --- Formularios y ajustes --- */
+/* --- Forms and settings --- */
 
 export function ModalDatePickerExample() {
 	return (
@@ -1456,7 +1456,7 @@ export function ModalForm02Example() {
 	);
 }
 
-/** El día del evento, en el sitio del icono. */
+/** The day of the event, in the place of the icon. */
 const eventDate = (
 	<span className="flex flex-col items-center rounded-lg bg-primary px-3 py-1 text-xs font-semibold text-tertiary shadow-[inset_0_0_0_1px_var(--border-secondary)]">
 		ENE<span className="text-lg text-brand-secondary">8</span>
@@ -1544,7 +1544,7 @@ export function ModalCreateEventExample() {
 	);
 }
 
-/* --- Equipo y proyectos --- */
+/* --- Team and projects --- */
 
 export function ModalUserSettingsExample() {
 	return (
@@ -1731,7 +1731,7 @@ export function ModalIntegrationExample() {
 	);
 }
 
-/* --- Asistente, editor y mensajes --- */
+/* --- Wizard, editor and messages --- */
 
 export function ModalAIAssistantExample() {
 	return (

@@ -35,7 +35,7 @@ const pages = readdirSync(dir).map((f) => {
 const rowsOf = (name: string, source?: string) =>
 	propsOf(join(root, source ?? `packages/react/src/components/${name}.tsx`), name);
 
-/** Errores de sintaxis de un fragmento TSX (lo que vería quien lo pega en un .tsx). */
+/** Syntax errors of a TSX snippet (what someone who pastes it into a .tsx would see). */
 function syntaxErrors(code: string): string[] {
 	const out = ts.transpileModule(code, {
 		fileName: "Ejemplo.tsx",
@@ -54,7 +54,7 @@ const button = () => playgroundOf("Button", rowsOf("Button"), { interactive: fal
 describe("playground", () => {
 	it("Button: selectores de hierarchy y size, interruptores de destructive y loading, y selectores de icono", () => {
 		const pg = button();
-		// El texto entre las etiquetas es un campo de texto, y `disabled`, un atributo nativo con interruptor
+		// The text between the tags is a text field, and `disabled`, a native attribute with a toggle
 		expect(pg?.controls.map((c) => `${c.kind}:${c.prop}`)).toEqual([
 			"text:children",
 			"icon:iconLeading",
@@ -106,7 +106,8 @@ describe("playground", () => {
 		if (!pg) throw new Error("Tabs debería tener playground");
 		const { astro } = codeOf(pg, initialState(pg));
 		expect(astro).toMatch(/<Tabs\n\tclient:load\n/);
-		// Con o sin sangrado, según venga de un valor preparado o del arranque: lo que cuenta es que es una expresión
+		// With or without indentation, depending on whether it comes from a preset value or from the start: what
+		// counts is that it is an expression
 		expect(astro).toMatch(/items=\{\[\s*\{\s*"?id"?:\s*"resumen"/);
 	});
 
@@ -126,7 +127,7 @@ describe("playground", () => {
 				pg.controls.filter((c) => /^(is|default)?open$/i.test(c.prop)),
 				name,
 			).toEqual([]);
-			// Los estados extremos de los selectores e interruptores; el resto de controles, como empiezan
+			// The extreme states of the choices and toggles; the other controls, as they start
 			const extreme = (pick: "first" | "last"): State => {
 				const out: State = {};
 				for (const c of pg.controls) {
@@ -140,7 +141,7 @@ describe("playground", () => {
 			const last = { ...initialState(pg), ...extreme("last") };
 			for (const state of [initialState(pg), first, last]) {
 				const { next, astro } = codeOf(pg, state);
-				// El componente va primero; detrás, lo que use su contenido (un `Button` dentro de `ToastProvider`)
+				// The component goes first; after it, what its content uses (a `Button` inside `ToastProvider`)
 				const imports = next.replace(/^"use client";\n\n/, "");
 				expect(
 					imports.startsWith(`import { ${name}`) &&
@@ -152,7 +153,7 @@ describe("playground", () => {
 			}
 		}
 		expect(count).toBeGreaterThan(40);
-	}, 120_000); // lee los tipos de los 74 con react-docgen-typescript
+	}, 120_000); // reads the types of every component with react-docgen-typescript
 
 	it("un number da un campo numérico con su rango y su valor por defecto; la prop que no es de icono no da selector", () => {
 		const rows: PropRow[] = [
@@ -263,7 +264,7 @@ describe("playground", () => {
 			'import { Badge, Avatar } from "@jotis-me/react";\nimport { Plus } from "@untitledui/icons";\n\nexport default function Page() {\n\treturn (\n\t\t<Badge count={75} icon={Plus} avatar={<Avatar initials="AD" />}>Pagado</Badge>\n\t);\n}',
 		);
 		expect(syntaxErrors(next)).toEqual([]);
-		// Sin icono ni avatar, no se pasan ni se escriben
+		// Without an icon or an avatar, they are neither passed nor written
 		const cleared: State = { count: 1, icon: undefined, avatar: undefined };
 		expect(propsFor(pg, cleared)).toEqual({ count: 1 });
 		expect(codeOf(pg, cleared).next).not.toContain("Avatar");
@@ -299,7 +300,7 @@ describe("playground", () => {
 		expect(next).toContain('<Button iconOnly={Plus} label="Nuevo gasto" />');
 		expect(next).toContain('import { Plus } from "@untitledui/icons";');
 		expect(next).not.toContain("iconLeading");
-		// Sin iconOnly, el icono de la izquierda que había vuelve
+		// Without iconOnly, the left icon that was there comes back
 		const back: State = { ...state, iconOnly: undefined };
 		expect(disabledProps(pg, back)).toEqual({});
 		expect(propsFor(pg, back).iconLeading).toBe("Plus");

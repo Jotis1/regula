@@ -1,4 +1,4 @@
-// Puntos de partida del ejemplo interactivo del grupo «navegacion» del catálogo (design D3).
+// Starts of the interactive example of the group «navegacion» of the catalog (design D3).
 
 import type { Start } from "../playground";
 
@@ -348,7 +348,8 @@ export const navegacion: Record<string, Start> = {
 			],
 		},
 	},
-	// Con submenú, secciones, pie y cuenta, cada `variant` se ve distinto: `dual-tier` y `slim` abren el panel de Panel.
+	// With submenu, sections, footer and account, each `variant` looks different: `dual-tier` and `slim` open the panel
+	// of Panel.
 	SidebarNav: {
 		wide: 700,
 		tall: true,

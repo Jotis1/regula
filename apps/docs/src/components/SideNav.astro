@@ -1,17 +1,18 @@
 ---
-// Navegación lateral (reference/docs-design/Main.dc.html y Menu.dc.html) con el `SidebarNav` del paquete: `simple`,
-// con los submenús como <details> (`disclosure="native"`), que se pintan en el servidor y se abren y se cierran sin
-// JavaScript (design D2), y con el árbol de la sección actual. En pantallas estrechas no sale: está el menú de la cabecera
-// (SiteHeaderMobile.tsx). El filtro es el `search` del componente: lo hace funcionar src/lib/docnav.ts, y sin JavaScript no se ve.
+// Side navigation (reference/docs-design/Main.dc.html and Menu.dc.html) with the `SidebarNav` of the package: `simple`,
+// with the submenus as <details> (`disclosure="native"`), which are painted on the server and open and close without
+// JavaScript (design D2), and with the tree of the current section. On narrow screens it does not appear: there is the
+// menu of the header (SiteHeaderMobile.tsx). The filter is the `search` of the component: src/lib/docnav.ts makes it
+// work, and without JavaScript it is not seen.
 import { Kbd, SidebarNav } from "@jotis-me/react";
 import { sidebarTree } from "../side-nav";
 
 interface Props {
-	/** Ruta de la página actual. */
+	/** Path of the current page. */
 	current: string;
 }
 const { items, keywords } = sidebarTree(Astro.props.current);
-// `<` fuera del JSON para que nada cierre la etiqueta <script>
+// `<` out of the JSON so that nothing closes the <script> tag
 const keywordsJson = JSON.stringify(keywords).replaceAll("<", "\\u003c");
 ---
 

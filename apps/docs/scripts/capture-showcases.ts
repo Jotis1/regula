@@ -1,8 +1,8 @@
-// Fotografía la muestra de cada card de /components/ (change adopt-untitled-ui-icons): abre /showcase/<componente>/ en la web
-// ya construida, captura su marco de 640×400 a 2× y lo guarda como WebP optimizado con sharp, en claro y en oscuro (los de
-// Stream, solo en oscuro). Las imágenes van al repo: el build no necesita navegador.
-// Uso: bun run capture:showcases <Nombre…> [--out <carpeta>]   (o --all para todo el catálogo)
-//      `bun run build` antes; si no hay una vista previa en marcha, arranca `astro preview` en el 4321 y la para al final.
+// Photographs the sample of each card of /components/ (change adopt-untitled-ui-icons): it opens /showcase/<component>/
+// on the site already built, captures its 640×400 frame at 2× and saves it as WebP optimized with sharp, in light and
+// in dark (those of Stream, only in dark). The images go in the repo: the build needs no browser.
+// Usage: bun run capture:showcases <Name…> [--out <folder>]   (or --all for the whole catalog)
+//      `bun run build` first; if no preview is running, it starts `astro preview` on 4321 and stops it at the end.
 import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "@playwright/test";
@@ -39,13 +39,13 @@ const browser = await chromium.launch();
 let bytes = 0;
 try {
 	const context = await browser.newContext({
-		// Un escritorio, no el marco: las clases responsivas (`md:`, `lg:`) de los componentes se pintan como en la web
+		// A desktop, not the frame: the responsive classes (`md:`, `lg:`) of the components are painted as on the site
 		viewport: { width: 1280, height: 800 },
 		deviceScaleFactor: SHOWCASE_DENSITY,
 		reducedMotion: "reduce",
 	});
 	for (const name of names) {
-		// Los de Stream van siempre en oscuro: no tienen captura clara
+		// Those of Stream are always dark: they have no light screenshot
 		const themes = DARK_PREVIEWS.has(name) ? (["dark"] as const) : (["light", "dark"] as const);
 		for (const theme of themes) {
 			const page = await context.newPage();

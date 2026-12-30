@@ -1,6 +1,6 @@
-// Ejemplo de CompareSlider: una misma pantalla en oscuro (abajo) y en claro (arriba), hecha con `dark-mode` y
-// `light-mode` de @jotis-me/tokens. Los dos temas van en capas hermanas: un `dark-mode` dentro de un `light-mode` no está
-// soportado, así que nunca se anida el oscuro dentro del claro.
+// Example of CompareSlider: the same screen in dark (below) and in light (on top), made with `dark-mode` and
+// `light-mode` from @jotis-me/tokens. The two themes go in sibling layers: a `dark-mode` inside a `light-mode` is not
+// supported, so the dark one is never nested inside the light one.
 
 import { CompareSlider } from "@jotis-me/react";
 import { ExpensesScreen } from "../../../components/ExpensesScreen";

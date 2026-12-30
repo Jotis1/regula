@@ -1,8 +1,9 @@
-// Tema de la web (docs-site, «Tema claro y oscuro»): selector de tres estados en la cabecera, sin parpadeo al cargar.
+// Theme of the site (docs-site, «Tema claro y oscuro»): a selector of three states in the header, with no flash on
+// load.
 import type { Page } from "@playwright/test";
 import { expect, islandOf, settled, siteHeader, test, themeReady } from "./fixtures";
 
-// Apunta el tema que ya tenía <html> en el momento en que aparece <body>, antes de la primera pintura
+// Notes the theme that <html> already had at the moment <body> appears, before the first paint
 const recordThemeAtBody = () => {
 	new MutationObserver((_, obs) => {
 		if (document.body) {
@@ -18,14 +19,14 @@ const darkAtBody = (page: Page) =>
 const choiceAtBody = (page: Page) =>
 	page.evaluate(() => (window as unknown as { choiceAtBody: string | undefined }).choiceAtBody);
 
-/** El botón del selector: su nombre dice lo elegido («Tema: Claro») ya desde el HTML, antes de hidratar. */
+/** The button of the selector: its name says what is chosen («Tema: Claro») from the HTML on, before hydration. */
 const trigger = (page: Page, elegido: "Sistema" | "Claro" | "Oscuro") =>
 	page.getByRole("button", { name: `Tema: ${elegido}`, exact: true });
 
-/** Espera a que la isla del selector esté hidratada: antes, el botón no abre nada. */
+/** Waits until the island of the selector is hydrated: before that, the button opens nothing. */
 const hydrated = themeReady;
 
-/** Abre el selector de la cabecera y elige una opción. */
+/** Opens the selector of the header and chooses an option. */
 async function choose(
 	page: Page,
 	actual: "Sistema" | "Claro" | "Oscuro",
@@ -60,7 +61,7 @@ test("recuerda el tema elegido y carga directamente en él, sin parpadeo", async
 
 	await page.reload();
 	expect(await darkAtBody(page)).toBe(true);
-	// `data-theme-choice` también está antes de la primera pintura: el icono del botón es el bueno desde el principio
+	// `data-theme-choice` is also there before the first paint: the icon of the button is the right one from the start
 	expect(await choiceAtBody(page)).toBe("dark");
 	const bg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
 	expect(bg).toBe("rgb(9, 9, 11)");
@@ -80,12 +81,12 @@ test("en escritorio, «Sistema» deja de recordar la elección y sigue al sistem
 	await expect(page.locator("html")).toHaveClass(/dark-mode/);
 	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBe("dark");
 
-	// Con el sistema en claro, «Sistema» vuelve a claro y borra lo guardado
+	// With the system in light, «Sistema» goes back to light and deletes what was saved
 	await choose(page, "Oscuro", "Sistema");
 	await expect(page.locator("html")).not.toHaveClass(/dark-mode/);
 	expect(await page.evaluate(() => localStorage.getItem("regula-theme"))).toBeNull();
 
-	// Y sigue los cambios del sistema sin recargar
+	// And it follows the changes of the system without a reload
 	await page.emulateMedia({ colorScheme: "dark" });
 	await expect(page.locator("html")).toHaveClass(/dark-mode/);
 	await page.emulateMedia({ colorScheme: "light" });
@@ -93,8 +94,9 @@ test("en escritorio, «Sistema» deja de recordar la elección y sigue al sistem
 });
 
 /**
- * Lo que se ve en el botón: tiene los tres iconos (en el hueco de icono del Button) y los tres nombres, y solo deben
- * verse el icono y el nombre de lo elegido. Devuelve los nombres visibles y, de los tres iconos, cuáles se ven.
+ * What is seen in the button: it has the three icons (in the icon slot of the Button) and the three names, and only the
+ * icon and the name of what is chosen must be seen. Returns the visible names and, of the three icons, which ones are
+ * seen.
  */
 const shownLabels = (page: Page, elegido: "Sistema" | "Claro" | "Oscuro") =>
 	trigger(page, elegido).evaluate((b) => {
@@ -117,11 +119,12 @@ test("el selector dice lo elegido: opción marcada, icono y nombre en el botón 
 	await page.emulateMedia({ colorScheme: "light" });
 	await page.goto("/");
 	expect(await shownLabels(page, "Sistema")).toEqual({ text: ["Sistema"], icon: ["Sistema"] });
-	// Texto e icono centrados en vertical en el botón, como en cualquier Button (antes el texto iba descolocado)
+	// Text and icon centered vertically in the button, as in any Button (before, the text was out of place)
 	const offsets = await trigger(page, "Sistema").evaluate((b) => {
 		const mid = (r: DOMRect) => r.top + r.height / 2;
 		const box = b.getBoundingClientRect();
-		// Las letras del nombre que se ve (no la caja que las contiene, que podría cuadrar con el texto descolocado)
+		// The letters of the name that is seen (not the box that holds them, which could line up with the text out of
+		// place)
 		const shown = [...b.querySelectorAll("span > span:not(.sr-only)")].find(
 			(s) => getComputedStyle(s).display !== "none",
 		);
@@ -160,7 +163,7 @@ test("el botón dice lo elegido antes de hidratar: sin el JavaScript de las isla
 	await page.emulateMedia({ colorScheme: "light" });
 	await page.goto("/");
 	await choose(page, "Sistema", "Oscuro");
-	// Sin los módulos de las islas solo corre el script de <head>: el botón se queda como lo pintó el servidor
+	// Without the modules of the islands only the script in <head> runs: the button stays as the server painted it
 	await page.route("**/_astro/*.js", (route) => route.abort());
 	await page.reload();
 	await expect(islandOf(siteHeader(page).getByRole("button", { name: /^Tema/ }))).toHaveAttribute(

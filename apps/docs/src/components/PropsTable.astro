@@ -1,8 +1,8 @@
 ---
-// Las props de un componente (design D3 de redesign-docs-site-v2). Desde `lg`, la tabla, en una caja que se desplaza
-// en horizontal si no cabe y recibe el foco para desplazarla con el teclado (`Table`). Por debajo, una lista de
-// `Disclosure`, uno por prop: el tipo bajo el nombre y, dentro, la descripción y el valor por defecto. Sin isla:
-// `<details>` del servidor.
+// The props of a component (design D3 of redesign-docs-site-v2). From `lg`, the table, in a box that scrolls
+// horizontally if it does not fit and takes the focus to scroll it with the keyboard (`Table`). Below, a list of
+// `Disclosure`, one per prop: the type under the name and, inside, the description and the default value. No island:
+// `<details>` from the server.
 import { Disclosure } from "@jotis-me/react";
 import { descriptionParts } from "../lib/inline";
 import type { PropRow } from "../lib/props";
@@ -13,7 +13,7 @@ import { TypeText } from "./TypeText";
 
 interface Props {
 	rows: PropRow[];
-	/** Nombre del componente, para el nombre accesible de la tabla y de la lista. */
+	/** Name of the component, for the accessible name of the table and of the list. */
 	label: string;
 	/** What a row is: a prop, or a field of a type. */
 	kind?: PropKind;
@@ -36,7 +36,7 @@ const explained = (type: string) => namesIn(type).some((name) => types.includes(
 	{
 		rows.map((p) => ({ p, ...descriptionParts(p.description) })).map(({ p, lead, items }) => (
 			<li data-prop={p.name}>
-				{/* `title` es obligatoria en el tipo; lo que se pinta es el slot, con el tipo bajo el nombre */}
+				{/* `title` is required in the type; what is painted is the slot, with the type under the name */}
 				<Disclosure title={p.name}>
 					<span slot="title" class="flex min-w-0 flex-col gap-0.5 py-2.5">
 						<span class="flex flex-wrap items-center gap-x-2">

@@ -1,4 +1,4 @@
-// LaptopMockup en el ejemplo interactivo: un fichero por componente para que cada pagina cargue solo el suyo (design D4).
+// LaptopMockup in the interactive example: one file per component, so that each page only loads its own (design D4).
 import type { Tweak } from "../../lib/playground";
 import { DESKTOP_SCREEN } from "./lib/screens";
 

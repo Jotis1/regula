@@ -1,4 +1,4 @@
-// Terminal en el ejemplo interactivo: un fichero por componente para que cada página cargue solo el suyo (design D4).
+// Terminal in the interactive example: one file per component, so that each page only loads its own (design D4).
 import { IntegrationClaudeLogo } from "@jotis-me/assets/logos";
 import type { TerminalItem, TerminalPart } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";

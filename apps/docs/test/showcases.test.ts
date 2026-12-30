@@ -1,5 +1,6 @@
-// Capturas de las cards de /components/ (change adopt-untitled-ui-icons): cada componente del catálogo tiene las suyas, cada una
-// y todas juntas pesan poco, y la cuenta con la que la página las ajusta al marco es la de `fitScale`.
+// Screenshots of the cards of /components/ (change adopt-untitled-ui-icons): each component of the catalogue has its
+// own, each one and all of them together weigh little, and the sum the page uses to fit them to the frame is that of
+// `fitScale`.
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -67,9 +68,9 @@ describe("capturas guardadas", () => {
 
 describe("ajuste al marco", () => {
 	it("una muestra pequeña se agranda hasta ocupar su parte del marco, sin pasar del máximo", () => {
-		// una barra de 300×40 px: lo limita el ancho
+		// a bar of 300×40 px: the width limits it
 		expect(fitScale(300, 40)).toBeCloseTo((SHOWCASE_BOX.width * SHOWCASE_FILL) / 300, 6);
-		// un icono de 20×20 px: lo limita el máximo
+		// an icon of 20×20 px: the maximum limits it
 		expect(fitScale(20, 20)).toBe(SHOWCASE_SCALE.max);
 	});
 

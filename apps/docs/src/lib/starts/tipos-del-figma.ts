@@ -1,6 +1,6 @@
-// Valores preparados para las props de contenido que antes solo alcanzaban los atajos de tipos del Figma (change
-// adopt-untitled-ui-icons): cada uno es un valor del Figma, que se elige en el control de su prop. Los iconos van por el
-// nombre de su componente (`"Plus"`) y se resuelven en la isla. Generado desde test/fixtures/figma-types.json.
+// Prepared values for the content props that only the shortcuts of Figma types reached before (change
+// adopt-untitled-ui-icons): each one is a value of the Figma, chosen in the control of its prop. The icons go by the
+// name of their component (`"Plus"`) and are resolved in the island. Generated from test/fixtures/figma-types.json.
 import type { ContentOption } from "../playground";
 
 export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = {
@@ -200,7 +200,7 @@ export const TIPOS_DEL_FIGMA: Record<string, Record<string, ContentOption[]>> = 
 	},
 };
 
-/** Selectores para props cuyo tipo es un alias que la tabla de props no despliega (`ChartLegendPosition`…). */
+/** Selects for props whose type is an alias that the table of props does not expand (`ChartLegendPosition`…). */
 export const SELECTORES: Record<string, Record<string, { values: string[]; coerce?: boolean }>> = {
 	BarChart: { legend: { values: ["false", "top", "right"], coerce: true } },
 	LineChart: { legend: { values: ["false", "top", "right"], coerce: true } },

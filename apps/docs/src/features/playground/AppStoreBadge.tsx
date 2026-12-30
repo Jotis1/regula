@@ -1,5 +1,5 @@
-// AppStoreBadge en el ejemplo interactivo (un fichero por componente: design D4): el logo, que es un nodo de
-// @jotis-me/assets/logos, se elige entre opciones preparadas.
+// AppStoreBadge in the interactive example (one file per component: design D4): the logo, which is a node of
+// @jotis-me/assets/logos, is chosen from prepared options.
 import {
 	StoreAppGalleryLogo,
 	StoreAppStoreLogo,

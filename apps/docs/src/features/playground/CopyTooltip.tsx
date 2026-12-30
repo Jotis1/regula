@@ -1,5 +1,5 @@
-// CopyTooltip en el ejemplo interactivo (un fichero por componente: design D4): el botón que se copia va con él,
-// porque el componente solo pinta la burbuja «Copiado» junto al elemento pulsado.
+// CopyTooltip in the interactive example (one file per component: design D4): the button that is copied goes with it,
+// because the component only paints the «Copiado» bubble next to the pressed element.
 import { Button, CopyTooltip } from "@jotis-me/react";
 import { Copy01 } from "@untitledui/icons";
 import type { ComponentProps } from "react";

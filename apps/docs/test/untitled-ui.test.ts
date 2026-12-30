@@ -1,5 +1,5 @@
-// Comprueba que los paquetes oficiales de Untitled UI se pintan bien con React 19 (change adopt-untitled-ui-icons):
-// banderas, iconos de archivo en sus variantes y un icono de línea con nombre accesible.
+// Checks that the official Untitled UI packages paint well with React 19 (change adopt-untitled-ui-icons):
+// flags, file icons in their variants and a line icon with an accessible name.
 import { FlagEs } from "@untitledui/country-flags";
 import { FileIcon } from "@untitledui/file-icons";
 import { SearchLg } from "@untitledui/icons";

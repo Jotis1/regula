@@ -1,8 +1,9 @@
 ---
 import "../styles/global.css";
-// Fuentes de lo que se ve al cargar: precargarlas evita pintar con la de reserva y que el texto se recoloque al
-// llegar (CLS de 0,2 en Lighthouse móvil; Geist Mono es la de los `<code>` en línea, que crecían de 20 a 22px). Mismo fichero que usa fonts.css, así que no se descarga dos veces.
-// Favicon: el icono de app de Regula en su variante de favicon (sólido), con PNG de 32px y el de iOS de respaldo
+// Fonts of what is seen on load: preloading them avoids painting with the fallback one and the text moving when they
+// arrive (CLS of 0.2 in Lighthouse mobile; Geist Mono is that of the inline `<code>`, which grew from 20 to 22px). Same
+// file that fonts.css uses, so it is not downloaded twice.
+// Favicon: the Regula app icon in its favicon variant (solid), with a 32px PNG and the iOS one as fallback
 import appleTouchIcon from "@jotis-me/assets/app-icons/regula-apple-touch-icon.png?no-inline";
 import favicon from "@jotis-me/assets/app-icons/regula-favicon.svg?no-inline";
 import favicon32 from "@jotis-me/assets/app-icons/regula-favicon-32.png?no-inline";
@@ -21,13 +22,13 @@ import { sectionOf } from "../lib/catalog";
 interface Props {
 	title: string;
 	description?: string;
-	/** A todo el ancho, sin navegación lateral ni márgenes (la portada). */
+	/** Full width, without side navigation or margins (the home page). */
 	wide?: boolean;
-	/** Sin navegación lateral y con los márgenes de siempre. Por defecto la llevan todas las páginas salvo iconos y 404. */
+	/** Without side navigation and with the usual margins. By default all the pages have it except icons and 404. */
 	sidebar?: boolean;
-	/** Solo el contenido, sin cabecera, navegación ni pie (los lienzos a tamaño real). */
+	/** Only the content, without header, navigation or footer (the canvases at real size). */
 	bare?: boolean;
-	/** Fuera de buscadores y de la búsqueda de texto completo (Pagefind): la 404. */
+	/** Out of search engines and of the full text search (Pagefind): the 404. */
 	noindex?: boolean;
 }
 const {
@@ -40,10 +41,11 @@ const {
 } = Astro.props;
 // Vercel Web Analytics counts the visits, without cookies. Only in production: previews and tests are not visits
 const analytics = process.env.VERCEL_ENV === "production" && !bare;
-// Pagefind indexa solo las páginas con `data-pagefind-body`; sin él, la página queda fuera
+// Pagefind only indexes the pages with `data-pagefind-body`; without it, the page is left out
 const indexed = noindex ? {} : { "data-pagefind-body": true };
 const current = Astro.url.pathname;
-// Iconos y la 404 (la única página `noindex`) van sin lateral; en la 404 la ruta es la que no existe, así que no sirve
+// Icons and the 404 (the only `noindex` page) go without the sidebar; on the 404 the route is the one that does not
+// exist, so it is of no use
 const hasSidebar = sidebar ?? !(noindex || sectionOf(current) === "icons");
 const pageTitle = title === "Regula" ? "Regula - jotis.me" : `${title} - Regula`;
 // SEO-002 and SEO-007: absolute URLs, from `site`. A `noindex` page carries neither the canonical nor the card.
@@ -115,7 +117,7 @@ const OG_ALT = "Regula: «Busca antes de construir», junto a varios componentes
 					)}
 					<div class="flex min-w-0 flex-1 flex-col">
 						<main id="contenido" {...indexed} class="flex-1 px-4 py-8 lg:px-8 lg:pt-10 lg:pb-24">
-							{/* El contenedor de la guía (container-max-width-desktop, 1280): la barra lateral queda fuera */}
+							{/* The container of the guide (container-max-width-desktop, 1280): the sidebar is left outside */}
 							<div class="mx-auto w-full max-w-container" data-container>
 								<slot />
 							</div>

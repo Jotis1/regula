@@ -1,4 +1,4 @@
-// Las gráficas en Chromium, Firefox y WebKit: el puntero, el tacto y el foco dependen de cada navegador.
+// The charts in Chromium, Firefox and WebKit: the pointer, touch and the focus depend on each browser.
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "../fixtures";
 
@@ -21,7 +21,7 @@ test("barras: el ratón enseña la columna, y pulsar varias las suma", async ({ 
 	await page.mouse.move(x + width - 20, y + 20);
 	await expect(tip(plot)).toContainText("Oct");
 	await expect(tip(plot)).toContainText("1.005 €Total");
-	// La burbuja no se sale de la gráfica
+	// The bubble does not go outside the chart
 	const t = await box(tip(plot));
 	expect(t.x + t.width).toBeLessThanOrEqual(x + width + 1);
 	await page.mouse.click(x + width - 20, y + 20);
@@ -77,7 +77,7 @@ test("lo seleccionado en las barras cambia el reparto de la circular", async ({ 
 });
 
 test("ocultar una serie se anima; con movimiento reducido es inmediato", async ({ page }) => {
-	// Guarda lo que se dibuja en cada fotograma mientras cambia
+	// Saves what is drawn in each frame while it changes
 	const steps = async () => {
 		const plot = await chart(page, "line-chart", "Gastos y presupuesto, leyenda arriba");
 		const figure = page.locator("figure").filter({ has: plot });

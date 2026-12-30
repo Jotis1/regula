@@ -1,5 +1,5 @@
-// Carousel en el ejemplo interactivo (un fichero por componente: design D4): las diapositivas son nodos, que se eligen
-// entre opciones preparadas.
+// Carousel in the interactive example (one file per component: design D4): the slides are nodes, chosen from prepared
+// options.
 import type { Tweak } from "../../lib/playground";
 import { PHOTOS } from "./lib/landscapes";
 

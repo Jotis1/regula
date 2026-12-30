@@ -1,5 +1,6 @@
-// ProgressSteps con `onChange` (cambio add-stream-scene-width): el texto visible de cada botón es su nombre, así que
-// axe no marca `label-content-name-mismatch` (WCAG 2.5.3). Es una regla experimental de axe: hay que pedirla por nombre.
+// ProgressSteps with `onChange` (change add-stream-scene-width): the visible text of each button is its name, so axe
+// does not flag `label-content-name-mismatch` (WCAG 2.5.3). It is an experimental axe rule: it has to be requested by
+// name.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures";
 
@@ -44,9 +45,9 @@ test("ProgressSteps navegable: la descripción va fuera del botón y axe no marc
 		.withRules(["label-content-name-mismatch"])
 		.analyze();
 	expect(violations.flatMap((v) => v.nodes.map((n) => n.html))).toEqual([]);
-	// La regla se ha evaluado de verdad sobre los botones
+	// The rule has really been evaluated on the buttons
 	expect(passes.flatMap((p) => p.nodes).length).toBeGreaterThan(0);
-	// La descripción es la descripción accesible del botón, sin entrar en su nombre
+	// The description is the accessible description of the button, without becoming part of its name
 	await expect(
 		page.getByRole("button", { name: "Tus datos", exact: true }).first(),
 	).toHaveAccessibleDescription("Nombre y correo");

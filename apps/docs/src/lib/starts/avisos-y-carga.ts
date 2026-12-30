@@ -1,4 +1,4 @@
-// Puntos de partida del ejemplo interactivo del grupo «avisos-y-carga» del catálogo (design D3).
+// Starts of the interactive example of the group «avisos-y-carga» of the catalog (design D3).
 import type { Start } from "../playground";
 
 export const avisosYCarga: Record<string, Start> = {
@@ -111,7 +111,8 @@ export const avisosYCarga: Record<string, Start> = {
 		tweaks: {
 			// The region is fixed to the window: the example paints it in place
 			className: { kind: "hidden" },
-			// Dentro va el botón que lanza el aviso elegido (lo pinta el módulo del ejemplo, src/features/playground)
+			// Inside goes the button that launches the chosen notice (the module of the example paints it,
+			// src/features/playground)
 			children: {
 				kind: "content",
 				options: [
@@ -310,7 +311,7 @@ export const avisosYCarga: Record<string, Start> = {
 				props: ["title", "description", "actions", "media", "icon", "illustration", "items", "size"],
 			},
 		],
-		// Los pies son frases de la ficha (content/components/empty-state.md), letra a letra
+		// The captions are sentences of the card (content/components/empty-state.md), letter by letter
 		examples: [
 			{
 				do: {

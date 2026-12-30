@@ -1,5 +1,5 @@
-// CompareSlider en /visual/compare-slider-test/: con ratón y con teclado la línea se mueve y el recorte la sigue, y sin
-// JavaScript se ve en su valor inicial y el mando queda desactivado.
+// CompareSlider in /visual/compare-slider-test/: with the mouse and with the keyboard the line moves and the clipping
+// follows it, and without JavaScript it shows at its initial value and the handle is disabled.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -13,7 +13,7 @@ const at = (page: Page) =>
 test.describe("con JavaScript", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto("/visual/compare-slider-test/");
-		// Hidratado de verdad: el mando se activa cuando el cliente toma la página
+		// Really hydrated: the handle is enabled when the client takes over the page
 		await expect(slider(page)).toBeEnabled();
 	});
 
@@ -41,7 +41,7 @@ test.describe("con JavaScript", () => {
 		await expect.poll(async () => Number(await slider(page).inputValue())).toBeGreaterThanOrEqual(24);
 		await expect.poll(async () => Number(await slider(page).inputValue())).toBeLessThanOrEqual(26);
 
-		// El recorte sigue al valor: la línea y la capa de arriba parten del mismo punto
+		// The clipping follows the value: the line and the top layer start from the same point
 		const value = await slider(page).inputValue();
 		expect(await at(page)).toBe(`${value}%`);
 		await expect(page.getByTestId("valor")).toHaveText(value);

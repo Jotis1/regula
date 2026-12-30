@@ -1,5 +1,5 @@
-// Vista previa de las piezas de la web de marketing. Las cabeceras se pintan a 1280 de ancho (escritorio) y se encogen
-// con ScaledPreview; cada una con un menú abierto en línea (`previewItem`). Las imágenes son dibujos de color, sin fotos.
+// Preview of the pieces of the marketing site. The headers are painted 1280 wide (desktop) and shrunk with
+// ScaledPreview; each one with a menu open inline (`previewItem`). The images are colour drawings, without photos.
 
 import {
 	SocialFacebookLogoGray,
@@ -215,7 +215,7 @@ const TIPOS: FooterVariant[] = [
 	"compact-app",
 ];
 
-/** Los diecinueve tipos a 1280 de ancho, encogidos; el tema de marca; y la versión móvil, a 375. */
+/** The nineteen types 1280 wide, shrunk; the brand theme; and the mobile version, at 375. */
 export function FooterExample() {
 	return (
 		<div className="flex flex-col gap-8">
@@ -249,7 +249,7 @@ export function FooterExample() {
 	);
 }
 
-/** Una portada sin fotos: un degradado de la marca con un dibujo. */
+/** A cover without photos: a gradient of the brand with a drawing. */
 const Portada = ({ tono }: { tono: string }) => (
 	<div className={`flex size-full items-center justify-center ${tono}`}>
 		<div className="size-1/3 rounded-full bg-primary/40 shadow-[var(--shadow-xl)]" />
@@ -271,7 +271,7 @@ const ENTRADA = {
 };
 const TONOS = ["bg-utility-brand-200", "bg-utility-sky-200", "bg-utility-pink-200", "bg-utility-green-200"];
 
-/** Los ocho tipos en vertical y dos en horizontal. */
+/** The eight types in vertical and two in horizontal. */
 export function BlogPostCardExample() {
 	const tipos = (["simple", "card"] as const).flatMap((variant) =>
 		(["category", "read-time", "tags", "overlay"] as const).map((meta) => ({ variant, meta })),
@@ -305,7 +305,7 @@ export function BlogPostCardExample() {
 	);
 }
 
-/** Por defecto y con la raya de marca. */
+/** The default one and the one with the brand stripe. */
 export function SubscribeCardExample() {
 	const privacidad = (
 		<>
@@ -362,7 +362,7 @@ const TIPOS_PLAN: PricingCardVariant[] = [
 	"primary-icon",
 ];
 
-/** Los diez tipos; `dual-check-items` es el ancho, al final. */
+/** The ten types; `dual-check-items` is the wide one, at the end. */
 export function PricingCardExample() {
 	const botones = (dos: boolean) => (
 		<>
@@ -437,7 +437,7 @@ const OFERTA = {
 	salary: "40.000-50.000 €",
 };
 
-/** Los tres tipos y, debajo, en un contenedor de móvil. */
+/** The three types and, below, in a mobile container. */
 export function JobPostCardExample() {
 	return (
 		<div className="flex flex-col gap-8">
@@ -471,7 +471,7 @@ const PREGUNTAS = [
 	},
 ];
 
-/** Icono a la derecha y a la izquierda, con y sin divisor; el segundo con `single`. */
+/** Icon on the right and on the left, with and without divider; the second one with `single`. */
 export function AccordionExample() {
 	return (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-12">
@@ -481,7 +481,7 @@ export function AccordionExample() {
 	);
 }
 
-/** Una foto sin foto: un retrato dibujado con formas de color. */
+/** A photo without a photo: a portrait drawn with colour shapes. */
 const Retrato = ({ tono }: { tono: string }) => (
 	<div
 		role="img"
@@ -512,7 +512,7 @@ const redesEquipo = (
 	</>
 );
 
-/** Los siete tipos. */
+/** The seven types. */
 export function TeamMemberCardExample() {
 	const tipos: TeamMemberCardVariant[] = [
 		"simple-left",
@@ -558,7 +558,7 @@ export function TeamMemberCardExample() {
 	);
 }
 
-/** Un fondo sin foto: un degradado de la marca con formas. */
+/** A background without a photo: a gradient of the brand with shapes. */
 const Fondo = ({ tono }: { tono: string }) => (
 	<div className={`relative size-full ${tono}`}>
 		<div className="absolute top-[12%] left-[30%] size-[40%] rounded-full bg-primary/50" />
@@ -572,7 +572,10 @@ const CITA = {
 	rating: 5,
 };
 
-/** Flotante y a todo el ancho, en `md` y `sm`; abajo, en un carrusel: la foto es alta para que las flechas y los puntos no pisen el panel. */
+/**
+ * Floating and full width, in `md` and `sm`; below, in a carousel: the photo is tall so that the arrows and the dots do
+ * not step on the panel.
+ */
 export function TestimonialExample() {
 	return (
 		<div className="flex flex-col gap-8">

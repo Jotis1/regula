@@ -1,5 +1,5 @@
-// Isla de la página a tamaño real (design §10): pinta un lienzo de Stream con `scale={1}`, que mide lo mismo que
-// en OBS o en Twitch. Es isla porque la cuenta atrás de StreamScene corre en el cliente.
+// Island of the full-size page (design §10): it paints a Stream canvas with `scale={1}`, which measures the same as in
+// OBS or on Twitch. It is an island because the countdown of StreamScene runs on the client.
 import { ChannelBanner, StreamScene } from "@jotis-me/react";
 import type { ComponentType } from "react";
 

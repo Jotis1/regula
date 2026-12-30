@@ -1,5 +1,5 @@
-// FilterBar en el ejemplo interactivo (un fichero por componente: design D4). `FilterBar` solo avisa de lo que se pulsa:
-// aquí su botón abre un `FilterPanel` en un `Slideout`, y los filtros y las condiciones se quitan, como en una app.
+// FilterBar in the interactive example (one file per component: design D4). `FilterBar` only reports what is pressed:
+// here its button opens a `FilterPanel` in a `Slideout`, and the filters and the conditions are removed, as in an app.
 import { ButtonGroup, DatePicker, FilterBar, FilterPanel, Select, Slideout } from "@jotis-me/react";
 import { type ComponentProps, useState } from "react";
 import { prepared, type Tweak } from "../../lib/playground";

@@ -1,4 +1,4 @@
-// /changelog/ pinta las listas de una entrada como listas (design D11): la 0.4.0 trae dos, de cuatro y de tres elementos.
+// /changelog/ renders the lists of an entry as lists (design D11): 0.4.0 brings two, with four and three items.
 import { expect, test } from "./fixtures";
 
 test("la entrada de la 0.4.0 pinta sus dos listas como <ul>/<li> y no deja guiones sueltos", async ({
@@ -11,7 +11,7 @@ test("la entrada de la 0.4.0 pinta sus dos listas como <ul>/<li> y no deja guion
 	await expect(lists).toHaveCount(2);
 	await expect(lists.nth(0).locator("li")).toHaveCount(4);
 	await expect(lists.nth(1).locator("li")).toHaveCount(3);
-	// Ningún párrafo del historial empieza por un guion: las listas ya no salen como texto corrido
+	// No paragraph of the changelog starts with a hyphen: the lists no longer come out as running text
 	const loose = await version
 		.locator("p")
 		.evaluateAll((ps) => ps.filter((p) => /(^|\s)- /.test(p.textContent ?? "")).length);
@@ -21,7 +21,7 @@ test("la entrada de la 0.4.0 pinta sus dos listas como <ul>/<li> y no deja guion
 test("la 0.9.0 pinta su sublista, sin guiones ni asteriscos sueltos", async ({ page }) => {
 	await page.goto("/changelog/");
 	const version = page.locator('[data-version="0.9.0"]');
-	// La lista de `ChatBox` va dentro de su elemento
+	// The list of `ChatBox` goes inside its item
 	const chatbox = version.locator("li", { hasText: /^ChatBox:/ });
 	await expect(chatbox.locator(":scope > ul > li")).toHaveCount(3);
 	const text = (await version.textContent()) ?? "";
@@ -87,7 +87,7 @@ test("la tabla de migración de la 0.8.0 se pinta como tabla, sin barras sueltas
 	await expect(table.locator("th")).toHaveText(["Antes (0.7)", "Ahora"]);
 	expect(await table.locator("tbody tr").count()).toBeGreaterThan(5);
 	expect((await version.textContent()) ?? "").not.toContain("| ---");
-	// Si no cabe, se desplaza dentro de su caja y no la página
+	// If it does not fit, it scrolls inside its box and the page does not
 	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

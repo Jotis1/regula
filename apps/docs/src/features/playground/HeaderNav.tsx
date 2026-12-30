@@ -1,5 +1,6 @@
-// HeaderNav en el ejemplo interactivo (un fichero por componente: design D4). La marca, el buscador, las acciones, la cuenta
-// y los elementos con panel son nodos y el punto de partida solo lleva JSON: se eligen entre opciones preparadas.
+// HeaderNav in the interactive example (one file per component: design D4). The brand, the search box, the actions, the
+// account and the items with a panel are nodes, and the starting point only carries JSON: they are chosen from prepared
+// options.
 import {
 	AppIcon,
 	Button,

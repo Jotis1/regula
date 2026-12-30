@@ -1,6 +1,6 @@
-// Código copiable de una composición (design D7): la función de su ejemplo sacada del fichero de composiciones, con
-// los ayudantes del fichero que usa y solo los imports que necesita. Fuera queda lo que es de la web: el lienzo
-// (`Lienzo`) y `contained`, que pinta el modal dentro de su caja; en una app el modal se abre sobre la página.
+// Copyable code of a composition (design D7): the function of its example taken out of the compositions file, with the
+// helpers of the file that it uses and only the imports that it needs. What belongs to the site is left out: the canvas
+// (`Lienzo`) and `contained`, which paints the modal inside its box; in an app the modal opens over the page.
 
 import { isLive } from "./client-code";
 
@@ -11,7 +11,7 @@ interface Decl {
 
 const DECL = /^(?:export )?(?:function|const) (\w+)/;
 
-/** Imports con nombre del fichero, los de tipos con su `type`, en el orden en que aparecen. */
+/** Named imports of the file, the type ones with their `type`, in the order in which they appear. */
 function importsOf(source: string) {
 	const out: { name: string; from: string }[] = [];
 	for (const m of source.matchAll(/^import (type )?\{([^}]*)\} from "([^"]+)";/gm)) {
@@ -23,7 +23,7 @@ function importsOf(source: string) {
 	return out;
 }
 
-/** Declaraciones de primer nivel (funciones y constantes), cada una con su texto sin los comentarios de detrás. */
+/** Top-level declarations (functions and constants), each with its text without the comments that follow it. */
 function declsOf(source: string): Decl[] {
 	const lines = source.split("\n");
 	const starts: number[] = [];
@@ -32,7 +32,7 @@ function declsOf(source: string): Decl[] {
 	});
 	return starts.map((start, k) => {
 		let end = (starts[k + 1] ?? lines.length) - 1;
-		// Lo de detrás que no es código: líneas en blanco y comentarios del siguiente bloque
+		// What follows and is not code: blank lines and comments of the next block
 		while (end > start && /^(\s*$|\/\*|\/\/| \*)/.test(lines[end] as string)) end--;
 		return {
 			name: (lines[start] as string).match(DECL)?.[1] as string,
@@ -41,11 +41,11 @@ function declsOf(source: string): Decl[] {
 	});
 }
 
-// Uso como código (`{x}`, `<X`, `x(`, `...x`), no dentro de un texto («Color de la marca»)
+// Use as code (`{x}`, `<X`, `x(`, `...x`), not inside a text («Color de la marca»)
 const uses = (text: string, name: string) =>
 	new RegExp(`(?:(?<=[{(<=,:]\\s*)|(?<=\\.\\.\\.))${name}\\b`).test(text);
 
-/** Quita el lienzo de la web (y su sangría) y `contained`. */
+/** Removes the canvas of the site (and its indentation) and `contained`. */
 function unwrap(text: string) {
 	const out: string[] = [];
 	let inside = false;
@@ -59,7 +59,7 @@ function unwrap(text: string) {
 			continue;
 		}
 		if (/^\s*contained$/.test(line)) continue;
-		// En la misma línea que la etiqueta: `<Slideout contained title="…">`
+		// On the same line as the tag: `<Slideout contained title="…">`
 		const own = line.replace(/^(\s*<[A-Z]\w*\b.*?) contained\b/, "$1");
 		out.push(inside ? own.replace(/^\t/, "") : own);
 	}
@@ -72,7 +72,7 @@ export function compositionCode(source: string, name: string): string {
 	if (!main) throw new Error(`No hay ${name}Example en el fichero de composiciones`);
 	const helpers = decls.filter((d) => !d.name.endsWith("Example") && d.name !== "Lienzo");
 
-	// Los ayudantes que usa, y los que usan esos
+	// The helpers that it uses, and the ones that those use
 	const picked = new Set<string>();
 	const pending = [main.text];
 	while (pending.length) {

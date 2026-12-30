@@ -1,5 +1,5 @@
-// El buscador del índice de componentes (src/lib/component-index.ts): qué se busca en cada card y cuándo coincide.
-// Se prueba con las fichas y el catálogo reales, que es de donde la página saca el texto de cada card.
+// The search of the component index (src/lib/component-index.ts): what is searched in each card and when it matches.
+// It is tested with the real cards and catalogue, which is where the page takes the text of each card from.
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -16,7 +16,7 @@ const descriptions = new Map(
 		}),
 );
 
-/** Los componentes que deja el buscador con lo escrito, como en la página. */
+/** The components that the search leaves with what was typed, as on the page. */
 const search = (query: string) =>
 	catalogComponents().filter((name) => {
 		const slug = slugOf(name);

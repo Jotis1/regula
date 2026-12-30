@@ -1,5 +1,6 @@
-// SEC-012 (A02): las cabeceras de seguridad que Vercel envía en todas las rutas de la web. `astro preview` no lee
-// vercel.json, así que el e2e no las ve: este test lee el archivo, y tras el despliegue se mira la respuesta real.
+// SEC-012 (A02): the security headers that Vercel sends on every route of the site. `astro preview` does not read
+// vercel.json, so the e2e does not see them: this test reads the file, and after the deploy the real response is
+// checked.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,7 +15,7 @@ const config = JSON.parse(
 	readFileSync(fileURLToPath(new URL("../vercel.json", import.meta.url)), "utf8"),
 ) as VercelConfig;
 
-/** Las cabeceras de la regla que cubre todas las rutas, por nombre en minúsculas. */
+/** The headers of the rule that covers every route, by lowercase name. */
 function headersForAllRoutes(c: VercelConfig): Map<string, string> {
 	const rule = c.headers?.find((h) => h.source === "/(.*)");
 	return new Map((rule?.headers ?? []).map((h) => [h.key.toLowerCase(), h.value]));
@@ -67,7 +68,7 @@ describe("CSP de las páginas construidas (SEC-012)", () => {
 	it("cada página cierra los plugins, la dirección base y los formularios a otra web", () => {
 		const missing = pages.flatMap((page) => {
 			const html = readFileSync(join(dist, page), "utf8");
-			// Un aviso de redirección no lleva CSP ni contenido
+			// A redirect notice has neither CSP nor content
 			if (html.includes('http-equiv="refresh"')) return [];
 			const csp = /<meta http-equiv="content-security-policy" content="([^"]*)"/.exec(html)?.[1] ?? "";
 			return ["object-src 'none'", "base-uri 'none'", "form-action 'self'"]

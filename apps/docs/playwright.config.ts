@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-// Lo que depende del navegador en el teclado o el portapapeles (pegar, autocompletar) va en e2e/cross-browser/ y corre
-// también en Firefox y WebKit. Todo lo demás, solo en Chromium: las capturas aprobadas se hicieron con él.
+// What depends on the browser in the keyboard or the clipboard (paste, autocomplete) goes in e2e/cross-browser/ and
+// also runs in Firefox and WebKit. Everything else, only in Chromium: the approved screenshots were made with it.
 // The battery that goes through every component runs in the three too, except what is marked with `@chromium`.
 const CROSS_BROWSER = /(cross-browser[\\/].*|playground-canvas)\.spec\.ts$/;
 // In a PR that only changes the site (scripts/ci-changes.ts), Firefox and WebKit run its own tests and the battery.

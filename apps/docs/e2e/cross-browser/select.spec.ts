@@ -1,16 +1,17 @@
-// Select en Chromium, Firefox y WebKit: abrir la lista, elegir con el ratón y con el teclado, y que el valor llegue al
-// <select> oculto que React Aria pinta para los formularios (lo que se envía con `name`).
+// Select in Chromium, Firefox and WebKit: open the list, choose with the mouse and with the keyboard, and the value
+// reaching the hidden <select> that React Aria renders for forms (what is sent with `name`).
 import type { Page } from "@playwright/test";
 import { expect, test } from "../fixtures";
 
 const open = async (page: Page) => {
 	await page.goto("/visual/select/");
-	// Hidratado de verdad: sin los props de React colgados del botón, pulsar no abre nada.
+	// Really hydrated: without the React props attached to the button, pressing opens nothing.
 	await page.waitForFunction(() => {
 		const button = document.querySelector("button[aria-haspopup=listbox]");
 		return !!button && window.islandReady(button);
 	});
-	// El ejemplo trae una lista abierta de inicio: Escape, pulsado dentro de ella, la cierra (WebKit no lo recibe sin foco).
+	// The example has a list open from the start: Escape, pressed inside it, closes it (WebKit does not receive it
+	// without focus).
 	await page.getByRole("listbox").press("Escape");
 	await expect(page.getByRole("listbox")).toHaveCount(0);
 	const field = page.getByRole("button", { name: /Categoría/ }).first();

@@ -1,5 +1,5 @@
-// BlogPostCard en el ejemplo interactivo (un fichero por componente: design D4): la imagen es un nodo, que se elige
-// entre opciones preparadas.
+// BlogPostCard in the interactive example (one file per component: design D4): the image is a node, chosen from
+// prepared options.
 import { BlogPostCard, type BlogPostCardProps } from "@jotis-me/react";
 import arthur from "../../assets/photos/arthur-avatar.webp?url";
 import type { Tweak } from "../../lib/playground";

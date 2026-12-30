@@ -1,5 +1,6 @@
-// Vista previa de FilterBar (la de siempre y los ocho tipos del Figma), FilterMenu y FilterPanel. Va en su propio fichero: `FilterBar` lleva
-// `DatePicker`, y en `navigation.tsx` pesaba en las páginas de Tabs y del resto de navegación.
+// Preview of FilterBar (the usual one and the eight types of the Figma), FilterMenu and FilterPanel. It goes in its own
+// file: `FilterBar` brings `DatePicker`, and in `navigation.tsx` it weighed on the pages of Tabs and the rest of the
+// navigation.
 
 import {
 	Button,
@@ -251,7 +252,7 @@ const ACTIVOS: FilterRule[] = [
 	{ field: "equipo", operator: "no-contiene", value: ["diseno", "producto"] },
 ];
 
-/** Sin filtros, con tres activos (alineado a la derecha) y desactivado. Cada uno abre su menú. */
+/** Without filters, with three active (aligned to the right) and disabled. Each one opens its menu. */
 export function FilterMenuExample() {
 	return (
 		<div className="flex flex-wrap items-center gap-4">
@@ -270,7 +271,7 @@ const caja = {
 	background: "var(--bg-secondary)",
 } as const;
 
-/** Dentro de un Slideout, vacío y con los filtros activos. */
+/** Inside a Slideout, empty and with the filters active. */
 export function FilterPanelExample() {
 	return (
 		<div className="grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] gap-6">

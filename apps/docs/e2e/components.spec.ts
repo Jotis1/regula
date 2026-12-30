@@ -1,11 +1,11 @@
-// Páginas de componente: ficha, ejemplos vivos, props, fragmentos de código y navegación.
+// Component pages: card, live examples, props, code snippets and navigation.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Locator, Page } from "@playwright/test";
 import { COMPONENT_GROUPS, labelOf } from "../src/lib/catalog";
 import { expect, islandOf, hydrated as islandReady, test, themeReady } from "./fixtures";
 
-/** El bloque de código (CodeSnippet) es una isla `client:visible`: sus pestañas responden después de hidratarse. */
+/** The code block (CodeSnippet) is a `client:visible` island: its tabs respond after it hydrates. */
 async function hydrated(page: Page, selector: string) {
 	const island = page.locator(`${selector} astro-island`);
 	await island.scrollIntoViewIfNeeded();
@@ -34,13 +34,13 @@ for (const start of ["/components/button/", "/components/stream-scene/"])
 for (const { slug, name, label } of pages) {
 	test(`${name}: ficha, ejemplos vivos, props y código`, async ({ page }) => {
 		await page.goto(`/components/${slug}/`);
-		// La primera: el ejemplo de PageHeader pinta su propio <h1>. Se lee «Code snippet», no «CodeSnippet»
+		// The first one: the PageHeader example renders its own <h1>. It reads «Code snippet», not «CodeSnippet»
 		await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(label);
 		await expect(page.getByRole("link", { name: label, exact: true })).toHaveAttribute(
 			"aria-current",
 			"page",
 		);
-		// El ejemplo interactivo se hidrata al verse: después pinta el componente
+		// The interactive example hydrates when it comes into view: after that it renders the component
 		const example = page.locator("section[aria-labelledby=ejemplo]");
 		await example.scrollIntoViewIfNeeded();
 		await islandReady(example.locator("astro-island").first());
@@ -75,7 +75,7 @@ test("los ejemplos vivos no heredan los estilos del texto largo (tablas, listas,
 		};
 	});
 	expect(css).toEqual({ border: "0px", thPadding: "0px", thBg: "rgba(0, 0, 0, 0)" });
-	// El ejemplo interactivo va en una caja `not-prose`: ni listas ni párrafos del texto largo llegan a él
+	// The interactive example goes in a `not-prose` box: neither lists nor paragraphs of the long text reach it
 	await page.goto("/components/text-editor/");
 	await expect(page.locator("section[aria-labelledby=ejemplo] [data-playground-preview]")).toBeVisible();
 	expect(
@@ -99,7 +99,7 @@ test("Button: su ejemplo es un botón de 40px, la regla de una primaria y sus pr
 		expect(props).toContain(p);
 });
 
-// El texto de un párrafo de la ficha tal como se lee: sin las marcas de Markdown
+// The text of a paragraph of the card as it is read: without the Markdown marks
 const plain = (md: string) => md.replace(/\*\*|`/g, "").replace(/(^|\s)_([^_]+)_/g, "$1$2");
 
 test("la ficha se reparte por etiqueta sin cambiar su texto: «Evita» va en la sección Evita", async ({
@@ -117,11 +117,11 @@ test("TransparencyGrid: los cuadros usan los colores del tema, en claro y en osc
 	const read = async (scheme: "light" | "dark") => {
 		await page.emulateMedia({ colorScheme: scheme });
 		await page.goto("/components/transparency-grid/");
-		// El primer damero de la caja de ejemplos: el que lleva el texto «Cuadros de 8px»
+		// The first checkerboard of the examples box: the one with the text «Cuadros de 8px»
 		const grid = page.locator("[data-playground-preview] > div:last-child > *").first();
 		await expect(grid).toBeVisible();
 		return grid.evaluate((el) => {
-			// El color real de cada token en este tema, medido con un elemento de prueba dentro del propio damero
+			// The real color of each token in this theme, measured with a test element inside the checkerboard itself
 			const probe = (token: string) => {
 				const p = document.createElement("div");
 				p.style.background = `var(${token})`;
@@ -156,17 +156,17 @@ test("Dropdown: la tabla de props lleva la elección y el check de la elegida no
 	await page.goto("/components/dropdown/");
 	const props = page.getByRole("region", { name: "Props de Dropdown" });
 	await expect(props).toContainText("onChange");
-	// Los ejemplos del registro (el menú de tema, el de cuentas) están en su página de comparación
+	// The registry examples (the theme menu, the accounts one) are on their comparison page
 	await page.goto("/visual/dropdown/");
 	const examples = page.locator("body > astro-island");
 	await islandReady(examples);
-	// El menú de tema (el de elección única); el de cuentas también marca una con su radio
+	// The theme menu (the single-choice one); the accounts one also marks one with its radio
 	const checked = examples
 		.getByRole("menu", { name: "Tema" })
 		.locator('[role="menuitemradio"][aria-checked="true"]');
 	await expect(checked).toHaveCount(1);
 	const color = (svg: Locator) => svg.evaluate((el) => getComputedStyle(el).color);
-	// El primer icono es el de la opción (gris, fg-quaternary) y el último el check (de marca)
+	// The first icon is the one of the option (gray, fg-quaternary) and the last one the check (brand color)
 	expect(await color(checked.locator("svg").last())).not.toBe(await color(checked.locator("svg").first()));
 });
 
@@ -229,7 +229,7 @@ test("Button: migas con su grupo, importación, índice, relacionados y anterior
 		"href",
 		"/components/#acciones",
 	);
-	// La importación, en un campo de solo lectura con su botón de copiar (PageHeader, design D1)
+	// The import, in a read-only field with its copy button (PageHeader, design D1)
 	const importLine = page.locator("main header").first().getByRole("textbox", { name: "Importación" });
 	await expect(importLine).toHaveValue('import { Button } from "@jotis-me/react"');
 	await expect(importLine).toHaveAttribute("readonly", "");
@@ -247,7 +247,7 @@ test("Button: migas con su grupo, importación, índice, relacionados y anterior
 	]);
 	const toc = page.getByRole("navigation", { name: "En esta página" });
 	await expect(toc.getByRole("link", { name: "Props" })).toHaveAttribute("href", "#props");
-	// Relacionados, al final de la página: los tres siguientes de su grupo en `LinkCard`, con su descripción
+	// Related, at the end of the page: the next three of its group in `LinkCard`, with their description
 	const related = page.getByRole("navigation", { name: "Relacionados" });
 	await expect(related.getByRole("link")).toHaveCount(3);
 	for (const [name, slug] of [
@@ -288,7 +288,7 @@ test("a 390px ninguna página de componente se desplaza en horizontal: la tabla 
 		if ((await page.evaluate(() => document.documentElement.scrollWidth)) > 390) wide.push(slug);
 	}
 	expect(wide).toEqual([]);
-	// Por debajo de `lg` las props son una lista plegable; la tabla, con su caja que recibe el foco, es de escritorio
+	// Below `lg` the props are a collapsible list; the table, with its box that receives the focus, is for desktop
 	await expect(page.getByRole("list", { name: /^Props de / })).toBeVisible();
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await expect(page.getByRole("region", { name: /^Props de / })).toHaveAttribute("tabindex", "0");
@@ -300,7 +300,7 @@ test("/components/ lista todos los componentes del catálogo, cada uno enlazado 
 	await page.goto("/components/");
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Componentes");
 	const index = page.locator("[data-index]");
-	// El enlace de cada card (las vistas previas pueden llevar enlaces dibujados: Breadcrumbs, SidebarNav…)
+	// The link of each card (the previews can have drawn links: Breadcrumbs, SidebarNav…)
 	const links = index.locator("[data-group] > li > a");
 	await expect(links).toHaveCount(pages.length);
 	for (const { slug, label } of pages) {
@@ -308,7 +308,7 @@ test("/components/ lista todos los componentes del catálogo, cada uno enlazado 
 		await expect(link).toHaveCount(1);
 		await expect(link.locator("span").first()).toHaveText(label);
 	}
-	// Las migas de cada página apuntan a estas anclas (/components/#acciones)
+	// The breadcrumbs of each page point to these anchors (/components/#acciones)
 	for (const id of ["acciones", "formularios", "stream"])
 		await expect(page.locator(`#${id} h2`)).toHaveCount(1);
 	await expect(page.locator("#acciones")).toContainText("Lo que se pulsa para que pase algo.");
@@ -323,7 +323,7 @@ test("/components/: the links to the four groups the stream pieces had still get
 	}
 });
 
-// El índice (redesign-docs-site-v2, design D5 y D8): mapa de grupos, buscador y estados
+// The index (redesign-docs-site-v2, design D5 and D8): map of groups, search box and states
 const visibleCards = (page: Page) => page.locator("[data-group] > li:visible > a");
 
 test("/components/ - Mapa de grupos: antes de las cards hay un enlace por cada uno de los 13 grupos, con su frase y su recuento", async ({
@@ -341,14 +341,14 @@ test("/components/ - Mapa de grupos: antes de las cards hay un enlace por cada u
 		await expect(link).toContainText(`${g.components.length} componentes`);
 		await expect(link).toContainText(g.description);
 	}
-	// El mapa va antes de la primera card
+	// The map goes before the first card
 	const before = await page.evaluate(() => {
 		const map = document.querySelector("[data-index-map]") as Element;
 		const card = document.querySelector("[data-group] > li") as Element;
 		return !!(map.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING);
 	});
 	expect(before).toBe(true);
-	// Y cada enlace lleva a su grupo
+	// And each link leads to its group
 	await map.getByRole("link", { name: /^Gráficas/ }).click();
 	await expect(page).toHaveURL(/\/components\/#graficas$/);
 	await expect(page.locator("#graficas")).toBeInViewport();
@@ -369,18 +369,18 @@ test("/components/ - Buscar por lo que hace: «fecha» deja DatePicker y Calenda
 		"/components/calendar-view/",
 	]);
 	await expect(status).toHaveText(`2 de ${pages.length} componentes`);
-	// Solo quedan los grupos con resultados; el mapa se aparta mientras se busca
+	// Only the groups with results remain; the map steps aside while searching
 	await expect(page.locator("[data-index-group]:visible")).toHaveCount(2);
 	await expect(page.locator("[data-index-map]")).toBeHidden();
-	// Por nombre (como se lee y como se escribe en el código), sin tildes ni mayúsculas, y por palabra clave
+	// By name (as it is read and as it is written in the code), without accents or capitals, and by keyword
 	await search.fill("DATEPICKER");
 	await expect(visibleCards(page)).toHaveCount(1);
 	await search.fill("boton");
 	await expect(page.locator('[data-group] > li:visible > a[href="/components/button/"]')).toHaveCount(1);
-	// Varias palabras: tienen que estar todas
+	// Several words: all of them have to be there
 	await search.fill("fecha rango");
 	await expect(visibleCards(page)).toHaveCount(1);
-	// Escape lo vacía y vuelve todo
+	// Escape empties it and everything comes back
 	await search.press("Escape");
 	await expect(search).toHaveValue("");
 	await expect(visibleCards(page)).toHaveCount(pages.length);
@@ -426,7 +426,7 @@ test("/components/ - Sin resultados en el índice: «botonn» enseña un estado 
 test("/components/ - carga: cada captura lleva un Skeleton en su hueco hasta que carga su imagen", async ({
 	page,
 }) => {
-	// Las capturas no llegan hasta que se suelta la espera
+	// The captures do not arrive until the wait is released
 	let release: () => void = () => {};
 	const held = new Promise<void>((resolve) => {
 		release = resolve;
@@ -441,12 +441,12 @@ test("/components/ - carga: cada captura lleva un Skeleton en su hueco hasta que
 	const skeleton = first.locator("> span");
 	await expect(skeleton).toBeVisible();
 	await expect(skeleton).toHaveAttribute("aria-hidden", "true");
-	// El texto de la card ya está: solo espera la captura
+	// The text of the card is already there: only the capture is waiting
 	await expect(card(page, "button").locator("> a")).toContainText("Button");
 	release();
 	await expect(first).toHaveAttribute("data-loaded", "");
 	await expect(skeleton).toBeHidden();
-	// Las tres primeras siguen sin ser perezosas: el Skeleton no cambia cómo se cargan
+	// The first three are still not lazy: the Skeleton does not change how they load
 	await expect(first.locator("img").first()).toHaveAttribute("loading", "eager");
 });
 
@@ -462,12 +462,12 @@ test.describe("/components/ sin JavaScript", () => {
 	});
 });
 
-// Capturas de las cards (change adopt-untitled-ui-icons): una imagen WebP por tema de lo más característico de cada componente,
-// inerte y fuera del enlace, que cubre toda la card.
+// Captures of the cards (change adopt-untitled-ui-icons): one WebP image per theme of the most characteristic part of
+// each component, inert and outside the link, which covers the whole card.
 const card = (page: Page, slug: string) =>
 	page.locator(`[data-group] > li:has(> a[href="/components/${slug}/"])`);
 
-/** Las imágenes de una card que se ven con el tema actual (la del otro tema va con `display: none`). */
+/** The images of a card that show with the current theme (the one of the other theme has `display: none`). */
 const shown = (page: Page, name: string) =>
 	page
 		.locator(`[data-showcase-card="${name}"] img`)
@@ -488,7 +488,7 @@ test("/components/: la card de ButtonGroup es una captura WebP, decorativa, y su
 	await expect(preview).toHaveAttribute("aria-hidden", "true");
 	await expect(preview).toHaveAttribute("inert", "");
 	await expect(preview.locator("img").first()).toHaveAttribute("alt", "");
-	// La imagen ya no es el componente montado: no hay botones dentro de la card
+	// The image is no longer the mounted component: there are no buttons inside the card
 	await expect(preview.locator("button")).toHaveCount(0);
 	await expect(page.locator("[data-group] [data-live-preview]")).toHaveCount(0);
 	await expect(c.locator("> a")).toHaveAccessibleName(/^Button group Grupo segmentado/);
@@ -507,7 +507,7 @@ test("/components/: cada imagen reserva su hueco y casi todas son perezosas, par
 	);
 	expect(attrs.length).toBeGreaterThan(200);
 	for (const a of attrs) expect({ w: a.w, h: a.h }).toEqual({ w: "800", h: "500" });
-	// Todas perezosas salvo la captura clara de las tres primeras cards, que están a la vista al cargar (suele ser el LCP)
+	// All lazy except the light capture of the first three cards, which are in view on load (usually the LCP)
 	expect(attrs.filter((a) => a.lazy === "eager")).toHaveLength(3);
 	expect(attrs.filter((a) => a.lazy !== "eager" && a.lazy !== "lazy")).toEqual([]);
 });
@@ -522,9 +522,9 @@ test("/components/: solo se descarga la captura del tema activo y la de las card
 	await page.goto("/components/");
 	await page.waitForLoadState("networkidle");
 	expect(requested.length).toBeGreaterThan(0);
-	// Con el tema claro no se pide ninguna oscura de una card de aplicación…
+	// With the light theme no dark one of an application card is requested…
 	expect(requested.filter((u) => /button-dark/.test(u))).toEqual([]);
-	// …y no se piden las de las 120 cards a la vez: las de abajo esperan
+	// …and those of all the cards are not requested at once: the ones further down wait
 	expect(requested.length).toBeLessThan(60);
 });
 
@@ -534,12 +534,12 @@ test("/components/: el tema cambia las capturas sin recargar; las de Stream van 
 	await page.goto("/components/");
 	await expect.poll(() => shown(page, "Button")).toEqual(["light"]);
 	await expect.poll(() => shown(page, "StreamAlert")).toEqual(["dark"]);
-	// El selector de tema de la cabecera: se abre y se elige Oscuro
+	// The theme selector of the header: it opens and Oscuro is chosen
 	await themeReady(page);
 	await page.getByRole("button", { name: /^Tema: / }).click();
 	await page.getByRole("menuitemradio", { name: "Oscuro", exact: true }).click();
 	await expect.poll(() => shown(page, "Button")).toEqual(["dark"]);
-	// Stream no cambia: ya estaba en oscuro
+	// Stream does not change: it was already dark
 	expect(await shown(page, "StreamAlert")).toEqual(["dark"]);
 });
 
@@ -559,7 +559,8 @@ test("/components/: un clic sobre la captura abre la página del componente", as
 	await page.goto("/components/");
 	const image = card(page, "button").locator("[data-showcase-card]");
 	await image.scrollIntoViewIfNeeded();
-	// La imagen no recibe el ratón (pointer-events: none): el clic llega al enlace de la card que la cubre
+	// The image does not receive the mouse (pointer-events: none): the click reaches the link of the card that covers
+	// it
 	const box = await image.boundingBox();
 	if (!box) throw new Error("la captura no tiene caja");
 	await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
@@ -583,7 +584,7 @@ test("/components/: sin islas en las cards, sin la página de ejemplos y sin ids
 test("/components/: todas las cards tienen su imagen y se cargan sin error", async ({ page }) => {
 	test.setTimeout(120_000);
 	await page.goto("/components/");
-	// Se baja hasta el final para que se pidan todas las imágenes perezosas
+	// It scrolls to the end so that all the lazy images are requested
 	await page.evaluate(async () => {
 		for (let y = 0; y < document.body.scrollHeight; y += 700) {
 			window.scrollTo(0, y);

@@ -1,5 +1,5 @@
-// Tabs en el ejemplo interactivo (un fichero por componente: design D4). `children` es una función y no cruza de Astro: aquí
-// se elige como valor preparado.
+// Tabs in the interactive example (one file per component: design D4). `children` is a function and does not cross from
+// Astro: here it is chosen as a prepared value.
 import { Tabs, type TabsProps } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";
 
@@ -18,7 +18,7 @@ export const tweaks: Record<string, Tweak> = {
 				{ id: "mes", label: "Mes" },
 				{ id: "ano", label: "Año" },
 			]),
-			// Con `href` en todos, las pestañas pasan a ser una navegación de enlaces
+			// With `href` in all of them, the tabs become a navigation of links
 			prepared("Enlaces a anclas", [
 				{ id: "resumen", label: "Resumen", href: "#resumen" },
 				{ id: "movimientos", label: "Movimientos", count: 12, href: "#movimientos" },

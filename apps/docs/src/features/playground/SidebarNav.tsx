@@ -1,5 +1,6 @@
-// SidebarNav en el ejemplo interactivo (un fichero por componente: design D4). La marca y la tarjeta destacada son nodos y el
-// punto de partida solo lleva JSON: se eligen entre opciones preparadas. It is painted next to a page, as in an app.
+// SidebarNav in the interactive example (one file per component: design D4). The brand and the featured card are nodes
+// and the starting point only carries JSON: they are chosen from prepared options. It is painted next to a page, as in
+// an app.
 import { AppIcon, SidebarCards, SidebarNav, type SidebarNavProps } from "@jotis-me/react";
 import { prepared, type Tweak } from "../../lib/playground";
 

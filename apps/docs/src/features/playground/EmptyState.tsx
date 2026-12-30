@@ -1,5 +1,5 @@
-// EmptyState en el ejemplo interactivo (un fichero por componente: design D4): las acciones son nodos, que se eligen entre
-// opciones preparadas.
+// EmptyState in the interactive example (one file per component: design D4): the actions are nodes, chosen from
+// prepared options.
 import {
 	IntegrationClaudeLogo,
 	IntegrationFigmaLogo,

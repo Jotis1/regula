@@ -1,12 +1,12 @@
-// Isla del ejemplo de un componente (página del componente, /visual/ y vistas previas). Carga solo el fichero de
-// src/features/visual/examples/ que lo exporta, no el registro entero: cada fichero es su propio trozo de JS (design D11).
-// El servidor espera al `lazy` y pinta el mismo HTML que antes.
+// Island of a component's example (component page, /visual/ and previews). It only loads the file in
+// src/features/visual/examples/ that exports it, not the whole registry: each file is its own chunk of JS (design D11).
+// The server waits for the `lazy` and paints the same HTML as before.
 import { type ComponentType, type LazyExoticComponent, lazy, Suspense } from "react";
 import { EXAMPLE_FILES } from "./example-files";
 
 const files = import.meta.glob<Record<string, ComponentType>>("./examples/*.tsx");
 
-// Un `lazy` por nombre, creado una vez: si se crease en cada render, React volvería a suspender sin fin
+// One `lazy` per name, created once: if it were created in every render, React would suspend again without end
 const cache = new Map<string, LazyExoticComponent<ComponentType>>();
 
 function exampleOf(name: string) {

@@ -1,5 +1,5 @@
-// Agrupa los tokens de @jotis-me/tokens para las páginas de normas.
-// Todo sale del paquete: un token nuevo aparece en su grupo sin tocar la web.
+// Groups the tokens of @jotis-me/tokens for the standards pages. Everything comes from the package: a new token appears
+// in its group without touching the site.
 
 import { contrast, MIN, ratio } from "./contrast";
 import { fold } from "./fold";
@@ -21,7 +21,7 @@ export interface ColorRow {
 	dark: string;
 	usage: string;
 }
-/** Utilidad de Tailwind que expone un token de color. */
+/** Tailwind utility that a color token exposes. */
 export function utilityFor(name: string): string {
 	if (name.startsWith("bg-") || name.startsWith("text-") || name.startsWith("border-")) return name;
 	if (name.startsWith("fg-")) return `text-${name}`;
@@ -37,7 +37,7 @@ export interface PlainRow {
 	utility?: string;
 }
 
-/** Espaciado con su clase numérica de Tailwind (px ÷ 4). */
+/** Spacing with its numeric Tailwind class (px ÷ 4). */
 export function spacingRows(spacing: Record<string, PlainToken>): PlainRow[] {
 	return Object.entries(spacing).map(([name, t]) => {
 		const px = Number.parseFloat(t.value);
@@ -69,7 +69,7 @@ export function shadowRows(shadows: Record<string, ThemedToken>): ColorRow[] {
 	}));
 }
 
-/** Familias del explorador de Color (design D6 de redesign-docs-site-v2), en su orden. */
+/** Families of the Color explorer (design D6 of redesign-docs-site-v2), in their order. */
 export const COLOR_FAMILIES = [
 	["text", "Texto"],
 	["bg", "Fondos"],
@@ -81,21 +81,21 @@ export const COLOR_FAMILIES = [
 ] as const;
 export type ColorFamily = (typeof COLOR_FAMILIES)[number][0];
 
-/** La familia de un token: por su prefijo, y el resto (foco, avatares, controles…) en Componentes. */
+/** The family of a token: by its prefix, and the rest (focus, avatars, controls…) in Componentes. */
 export function colorFamily(name: string): ColorFamily {
 	const prefix = name.split("-")[0];
 	return (["text", "bg", "border", "fg", "utility", "alpha"] as const).find((f) => f === prefix) ?? "comp";
 }
 
-/** Contraste de un token en un tema: «17,7:1» y si queda por debajo del mínimo de WCAG AA. */
+/** Contrast of a token in a theme: «17,7:1» and whether it is below the WCAG AA minimum. */
 export interface TokenRatio {
 	label: string;
 	low: boolean;
 }
 export interface ExplorerToken extends ColorRow {
-	/** Por lo que se encuentra con el filtro: nombre, utilidad, los dos valores y el uso, sin tildes y en minúsculas. */
+	/** What the filter finds it by: name, utility, the two values and the usage, without accents and in lowercase. */
 	search: string;
-	/** Contraste contra el fondo de cada tema. Solo texto e iconos: de un relleno o un borde no se mide. */
+	/** Contrast against the background of each theme. Only text and icons: a fill or a border is not measured. */
 	ratios?: { light?: TokenRatio; dark?: TokenRatio };
 }
 export interface ExplorerFamily {
@@ -105,9 +105,9 @@ export interface ExplorerFamily {
 }
 
 /**
- * Los colores del explorador, por familia y en el orden del paquete. El contraste de texto e iconos se mide contra
- * bg-primary de cada tema, salvo los `_on-brand`, que van sobre las secciones de marca (su nota de uso lo dice:
- * «sobre bg-brand-section»): medirlos contra blanco daría un «1:1 - bajo» engañoso.
+ * The colors of the explorer, by family and in the order of the package. The contrast of text and icons is measured
+ * against bg-primary of each theme, except the `_on-brand` ones, which go on the brand sections (their usage note says
+ * so: «sobre bg-brand-section»): measuring them against white would give a misleading «1:1 - bajo».
  */
 export function explorerFamilies(colors: Record<string, ThemedToken>): ExplorerFamily[] {
 	const groundOf = (name: string) => colors[name.includes("_on-brand") ? "bg-brand-section" : "bg-primary"];
@@ -140,8 +140,9 @@ export function explorerFamilies(colors: Record<string, ThemedToken>): ExplorerF
 }
 
 /**
- * Las secciones que añaden las tablas de tokens al final de la página de un área de normas, con su ancla, para el índice
- * «En esta página»: sus `<h2>` no salen del Markdown y Astro no los cuenta entre los títulos de la página.
+ * The sections that the token tables add at the end of the page of a standards area, with their anchor, for the index
+ * «En esta página»: their `<h2>` do not come from the Markdown and Astro does not count them among the headings of the
+ * page.
  */
 export function tokenSections(
 	page: string,

@@ -5,22 +5,22 @@ import { clipboard, expect, hydrated, test } from "./fixtures";
 const total = Object.keys(colors).length;
 const inFamily = (prefix: string) => Object.keys(colors).filter((n) => n.startsWith(`${prefix}-`)).length;
 
-/** El explorador de tokens de la página de color. */
+/** The token explorer of the color page. */
 const explorer = (page: Page) => page.locator("[data-tokens]");
 const filter = (page: Page) => page.getByLabel("Filtrar tokens");
 const families = (page: Page) => page.getByRole("navigation", { name: "Familia" });
-/** La tabla de una familia (escritorio): lleva su nombre. */
+/** The table of a family (desktop): it carries its name. */
 const table = (page: Page, family: string) => explorer(page).getByRole("table", { name: family });
-/** La fila de un token, por su nombre exacto. */
+/** The row of a token, by its exact name. */
 const row = (page: Page, family: string, name: string) =>
 	table(page, family)
 		.getByRole("row")
 		.filter({
 			has: page.locator("[data-layout=row] > span:first-child").getByText(name, { exact: true }),
 		});
-/** Las tarjetas a la vista (móvil). */
+/** The cards in view (mobile). */
 const cards = (page: Page) => explorer(page).locator("[data-layout=card]:visible");
-/** La burbuja de copiar es una isla `client:idle`: hasta que se hidrata, un clic no copia. */
+/** The copy bubble is a `client:idle` island: until it hydrates, a click does not copy. */
 const copyReady = (page: Page) =>
 	hydrated(page.locator("astro-island").filter({ has: page.locator("[data-copy-tooltip]") }));
 
@@ -29,7 +29,7 @@ test("la página de color tiene una fila y una tarjeta por token del paquete, si
 	await expect(explorer(page).locator("[data-layout=row]")).toHaveCount(total);
 	await expect(explorer(page).locator("[data-layout=card]")).toHaveCount(total);
 	await expect(explorer(page).locator("astro-island")).toHaveCount(0);
-	// Se abre por Texto: solo su tabla está a la vista
+	// It opens on Texto: only its table is in view
 	await expect(explorer(page).locator("tbody tr:visible")).toHaveCount(inFamily("text"));
 	await expect(
 		table(page, "Texto").getByRole("button", { name: "text-primary", exact: true }),
@@ -44,10 +44,10 @@ test("pulsar la utilidad de un token la copia y lo confirma", async ({ page, con
 		.getByRole("link", { name: /^Fondos/ })
 		.click();
 	await table(page, "Fondos").getByRole("button", { name: "bg-brand-solid", exact: true }).click();
-	// Dice solo «Copiado», sin repetir el valor (uno largo desbordaría el aviso)
+	// It says only «Copiado», without repeating the value (a long one would overflow the notice)
 	await expect(page.locator("[data-copy-tooltip]")).toHaveText("Copiado");
 	await expect.poll(() => clipboard(page)).toBe("bg-brand-solid");
-	// Un icono copia su utilidad de Tailwind, no su nombre
+	// An icon copies its Tailwind utility, not its name
 	await families(page)
 		.getByRole("link", { name: /^Iconos/ })
 		.click();
@@ -120,7 +120,8 @@ test("las notas de uso salen en castellano", async ({ page }) => {
 });
 
 test("las URLs van en inglés", async ({ page }) => {
-	// La portada va sin navegación lateral y el lateral solo lleva su sección: se mira en la de Componentes
+	// The home page has no side navigation, and the sidebar only carries its own section: it is checked in the
+	// Componentes one
 	await page.goto("/components/button/");
 	const hrefs = await page
 		.locator("aside nav a")
@@ -144,7 +145,7 @@ test.describe("explorador de tokens de Color", () => {
 			colors["text-placeholder"].dark,
 		);
 		await expect(visible).toContainText(colors["text-placeholder"].usage);
-		// El recuento se anuncia, y cada familia dice cuántos tiene con eso
+		// The count is announced, and each family says how many it has with that
 		await expect(explorer(page).getByRole("status")).toHaveText(
 			`1 de ${inFamily("text")} tokens de Texto con «placeholder»`,
 		);
@@ -183,7 +184,7 @@ test.describe("explorador de tokens de Color", () => {
 		await expect(visible).toHaveCount(inFamily("fg"));
 		await expect(explorer(page).getByRole("status")).toHaveText(`${inFamily("fg")} tokens de Iconos`);
 		await expect(page).toHaveURL(/#tokens-fg$/);
-		// Con teclado: las pestañas son enlaces
+		// With the keyboard: the tabs are links
 		await families(page)
 			.getByRole("link", { name: /^Bordes/ })
 			.focus();
@@ -226,7 +227,7 @@ test.describe("explorador de tokens de Color", () => {
 		await expect(row(page, "Iconos", "fg-quaternary").locator("[data-ratio=dark]")).toHaveText(
 			"2,6:1 en oscuro (bajo)",
 		);
-		// Los rellenos no llevan contraste
+		// The fills carry no contrast
 		await families(page)
 			.getByRole("link", { name: /^Fondos/ })
 			.click();
@@ -272,7 +273,7 @@ test.describe("explorador de tokens de Color", () => {
 			await card.getByRole("button", { name: "text-placeholder", exact: true }).click();
 			await expect(page.locator("[data-copy-tooltip]")).toHaveText("Copiado");
 			await expect.poll(() => clipboard(page)).toBe("text-placeholder");
-			// La página no se desplaza en horizontal, tampoco con la familia de nombres más largos
+			// The page does not scroll horizontally, not even with the family that has the longest names
 			const overflow = () =>
 				page.evaluate(
 					() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -307,7 +308,7 @@ test.describe("explorador de tokens de Color", () => {
 			await expect(explorer(page).locator("tbody tr:visible")).toHaveCount(total);
 			await expect(filter(page)).toBeHidden();
 			await expect(explorer(page).getByRole("status")).toBeHidden();
-			// Las pestañas son enlaces a cada familia
+			// The tabs are links to each family
 			await families(page)
 				.getByRole("link", { name: /^Utility/ })
 				.click();

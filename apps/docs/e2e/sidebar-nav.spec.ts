@@ -1,11 +1,12 @@
-// SidebarNav en Chromium real: los submenús se abren con el teclado, el estrecho enseña el nombre en un tooltip y abre
-// su segundo panel, la tarjeta de cuenta cambia de cuenta y el menú de la barra adaptable abre la navegación.
+// SidebarNav in real Chromium: the submenus open with the keyboard, the narrow one shows the name in a tooltip and
+// opens its second panel, the account card switches account and the menu of the responsive bar opens the navigation.
 import type { Page } from "@playwright/test";
 import { expect, settled, test } from "./fixtures";
 
 test.use({ viewport: { width: 800, height: 900 } });
 
-// Orden de las navegaciones en el ejemplo: simple, estrecho, dos niveles, divisores, subtítulos, adaptable cerrada y abierta
+// Order of the navigations in the example: simple, narrow, two levels, dividers, subheadings, responsive closed and
+// open
 const navs = (page: Page) => page.getByRole("navigation", { name: "Principal" });
 
 const ready = async (page: Page) => {

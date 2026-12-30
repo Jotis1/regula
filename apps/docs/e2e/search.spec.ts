@@ -52,7 +52,7 @@ test("cada componente lleva su grupo del catálogo como descripción", async ({ 
 	await expect(
 		page.getByRole("group", { name: "Componentes" }).getByRole("option", { name: /^Modal/ }),
 	).toContainText("Capas");
-	// El nombre se lee separado («Stream alert»), pero el identificador sigue encontrándolo
+	// The name is read with spaces («Stream alert»), but the identifier still finds it
 	await search.fill("streamalert");
 	await expect(
 		page.getByRole("group", { name: "Componentes" }).getByRole("option", { name: /^Stream alert/ }),
@@ -88,7 +88,7 @@ test("el botón de la cabecera la abre; sin escribir se ven las páginas", async
 test("encuentra tokens e iconos; un icono abre la galería con él elegido", async ({ page }) => {
 	await ready(page);
 	await open(page);
-	// fill y no keyboard.type: con el equipo cargado, las primeras letras llegaban antes que el foco y se perdían
+	// fill and not keyboard.type: with the machine under load, the first letters arrived before the focus and were lost
 	await page.getByRole("combobox", { name: "Buscar en Regula" }).fill("bg-brand-solid");
 	await expect(
 		page.getByRole("group", { name: "Tokens" }).getByRole("option").first(),
@@ -109,7 +109,7 @@ test("busca también en el texto de las páginas (Pagefind)", async ({ page }) =
 	await open(page);
 	await page.getByRole("combobox", { name: "Buscar en Regula" }).fill("virgulilla");
 	const text = page.getByRole("group", { name: "En el texto" });
-	// Pagefind carga su WebAssembly y el índice al primer uso: con el equipo cargado tarda más de 5 s
+	// Pagefind loads its WebAssembly and the index on first use: with the machine under load it takes more than 5 s
 	await expect(text.getByRole("option").first()).toBeVisible({ timeout: 15_000 });
 });
 

@@ -2,18 +2,18 @@ import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 import { area } from "./lib/standards";
 
-// Una página por componente: el cuerpo es su ficha de la guía; los ejemplos son los de la paridad visual
-// y los fragmentos de código salen de src/lib/snippets.ts.
+// One page per component: the body is its card of the guide; the examples are the ones of the visual parity and the
+// code snippets come from src/lib/snippets.ts.
 const components = defineCollection({
 	loader: glob({ pattern: "*.md", base: "./src/content/components" }),
 	schema: z.object({
 		name: z.string(),
 		description: z.string(),
-		/** Necesita `client:*` en Astro para responder. */
+		/** It needs `client:*` in Astro to respond. */
 		interactive: z.boolean(),
-		/** Aviso bajo el fragmento de Astro (props función, islas). */
+		/** Notice under the Astro snippet (function props, islands). */
 		astroNote: z.string().optional(),
-		/** Fuente de sus tipos, si no es packages/react/src/components/<name>.tsx (relativa a la raíz). */
+		/** Source of its types, if it is not packages/react/src/components/<name>.tsx (relative to the root). */
 		source: z.string().optional(),
 	}),
 });

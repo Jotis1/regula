@@ -161,7 +161,7 @@ describe("una llamada con éxito y, si tiene parámetros, otra con error por her
 	});
 });
 
-// SEC-020 (A10): ante una entrada rota o un fallo, el servidor responde con un error genérico, sin trazas ni rutas
+// SEC-020 (A10): on a broken input or a failure, the server answers with a generic error, with no traces or paths
 describe("errores sin trazas (SEC-020)", () => {
 	const post = (body: string) =>
 		handle(
@@ -175,7 +175,7 @@ describe("errores sin trazas (SEC-020)", () => {
 			}),
 			options,
 		);
-	/** Una traza de pila o una ruta de archivo del servidor. */
+	/** A stack trace or a file path of the server. */
 	const LEAK = /\n\s+at |node_modules|[A-Za-z]:\\|\/src\/|\.ts:\d+/;
 
 	it("un cuerpo que no es JSON es un error JSON-RPC de parseo, sin traza", async () => {
