@@ -5,7 +5,7 @@ import { extname, join } from "node:path";
 import type { Page } from "@playwright/test";
 
 export const PROJECT = join(import.meta.dirname, "../../../dist-artifact/project");
-export const ORIGIN = "http://artefacto.test";
+export const ORIGIN = "https://artefacto.test";
 const types: Record<string, string> = {
 	".html": "text/html",
 	".css": "text/css",
