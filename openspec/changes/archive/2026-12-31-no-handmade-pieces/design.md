@@ -7,7 +7,7 @@
 
 ## D1. Dentro de `check:dev`, no un test aparte
 
-`scripts/check-dev.ts` ya lee el código archivo a archivo, corre en el CI y sabe leer las excepciones con motivo (`regula-ignore`). Es una regla más en `designProblems`, sin dependencias.
+`scripts/check-dev.ts` ya lee el código archivo a archivo, corre en el CI y sabe leer las excepciones con motivo (`regula-ignore`). Es una función más, `handmadeProblems`, al lado de `designProblems`, sin dependencias.
 
 ## D2. Qué etiquetas
 
