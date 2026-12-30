@@ -1,5 +1,11 @@
 # @jotis-me/tokens
 
+## 0.30.0
+
+2026-12-30
+
+No changes in this release.
+
 ## 0.29.0
 
 2026-12-30
