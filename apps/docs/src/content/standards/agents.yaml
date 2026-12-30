@@ -449,7 +449,8 @@ rules:
           kind: review
           review: >-
               Que la propuesta, o la PR si no la hay, diga qué se ha consultado en Regula y por qué no servía para cada
-              pieza propia, y que no traiga un componente que Regula ya ofrece.
+              pieza propia, y que no traiga un componente que Regula ya ofrece. En este repo, «Normas de desarrollo»
+              encuentra los plegables, los diálogos, las tablas, los campos y las barras de progreso hechos a mano.
 
     - id: AGT-014
       title: El agente no escribe código hasta que una persona aprueba la propuesta

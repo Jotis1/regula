@@ -298,7 +298,9 @@ rules:
             - A custom field for the same thing, without having searched
         review: >-
             That the proposal, or the PR if there is none, says what was looked up in Regula and why it did not fit for
-            each custom piece, and that it does not bring in a component that Regula already offers.
+            each custom piece, and that it does not bring in a component that Regula already offers. In
+            this repo, the check "Normas de desarrollo" finds collapsible sections, dialogs, tables, fields and progress
+            bars made by hand.
 
     AGT-014:
         title: The agent writes no code until a person approves the proposal
