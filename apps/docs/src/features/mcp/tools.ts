@@ -35,7 +35,8 @@ function defineTool<S extends z.ZodRawShape>(def: {
 	return def as unknown as Tool;
 }
 
-const ok = (value: unknown): ToolResult => ({ text: JSON.stringify(value, null, 2) });
+// Without indentation: an agent pays for each character
+const ok = (value: unknown): ToolResult => ({ text: JSON.stringify(value) });
 const fail = (message: string): ToolResult => ({ text: message, isError: true });
 
 const limitParam = z
@@ -80,22 +81,20 @@ const listStandards = defineTool({
 			return fail(
 				`\`detail\` needs an \`area\`. Areas: ${standards.areas.map((a) => a.id).join(", ")}.`,
 			);
-		// With every rule, only what is needed to choose one, and without indentation: an agent pays for each character
+		// With every rule, only what is needed to choose one
 		if (!area)
-			return {
-				text: JSON.stringify({
-					version: standards.version,
-					note: "Each rule is its ID and its title. It is a must unless (should) or (may) follows the ID. Its page is the url of its area plus # and the ID in lowercase.",
-					areas: standards.areas.map((a) => ({
-						id: a.id,
-						title: a.title,
-						url: a.url,
-						rules: a.rules.map(
-							(r) => `${r.id}${r.level === "must" ? "" : ` (${r.level})`} ${r.title}`,
-						),
-					})),
-				}),
-			};
+			return ok({
+				version: standards.version,
+				note: "Each rule is its ID and its title. It is a must unless (should) or (may) follows the ID. Its page is the url of its area plus # and the ID in lowercase.",
+				areas: standards.areas.map((a) => ({
+					id: a.id,
+					title: a.title,
+					url: a.url,
+					rules: a.rules.map(
+						(r) => `${r.id}${r.level === "must" ? "" : ` (${r.level})`} ${r.title}`,
+					),
+				})),
+			});
 		const wanted = fold(area);
 		const areas = standards.areas.filter((a) => a.id === wanted || fold(a.prefix) === wanted);
 		if (!areas.length)
