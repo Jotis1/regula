@@ -1,6 +1,6 @@
 prefix: CPS
 title: Composición
-description: Qué manda en una pantalla, en qué orden se lee y qué sobra. Son recetas para decidir y se comprueban mirando la pantalla.
+description: Qué manda en una pantalla, en qué orden se lee, qué sobra y qué no puede perder quien la usa. Son recetas para decidir y se comprueban mirando la pantalla.
 # Before the rest of the design areas: it says what to decide before choosing colors, sizes or pieces
 order: 9.5
 rules:
@@ -234,3 +234,84 @@ rules:
       verification:
           kind: review
           review: Tapar las etiquetas. Las que no se echan de menos sobran.
+
+    - id: CPS-012
+      title: Cuando una pantalla se use a diario, apriétala; cuando se visite una vez, dale aire
+      level: should
+      appliesTo: all
+      statement: >-
+          Se decide para la pantalla entera, no pieza a pieza, y los espacios salen de la escala (LAY-001).
+      rationale: >-
+          Quien vuelve cada día ya sabe dónde está todo y quiere ver más sin bajar. Quien llega por primera vez necesita
+          que se lo cuenten despacio. Con cada pieza a su aire, la pantalla no sirve a ninguno de los dos.
+      examples:
+          good:
+              - caption: Las llegadas de un hotel, que se miran cada mañana. Caben todas.
+                visual: tight-for-daily
+          bad:
+              - caption: Las mismas, con el aire de una portada. Hay que bajar para ver las demás.
+                visual: airy-for-daily
+      verification:
+          kind: review
+          review: Decir en voz alta cada cuánto se abre la pantalla. Si es a diario, lo de cada día se ve sin bajar; si no, se lee sin prisa.
+
+    - id: CPS-013
+      title: Cuando alguien entre en un detalle y vuelva, que lo encuentre como lo dejó
+      level: should
+      appliesTo: all
+      statement: >-
+          Se conservan los filtros, la página y la posición, y siempre se ve en qué parte de la app se está. Lo marcado no se
+          conserva: nadie debe actuar sobre algo que ya no ve.
+      rationale: >-
+          Quien compara abre uno, vuelve y abre el siguiente. Si cada vuelta empieza de cero, repite el trabajo tantas veces
+          como cosas mira.
+      examples:
+          good:
+              - caption: Al volver siguen el filtro y la página.
+                visual: back-as-it-was
+          bad:
+              - caption: Al volver no hay filtro y es la primera página. Toca buscar otra vez.
+                visual: back-to-the-start
+      verification:
+          kind: review
+          review: Filtrar, ir a la tercera página, abrir algo y volver con el botón del navegador. Está todo igual y sin nada marcado.
+
+    - id: CPS-014
+      title: Cuando alguien haya escrito algo, que no lo pierda sin decidirlo
+      level: must
+      appliesTo: all
+      statement: >-
+          Ni porque falle al guardar ni por cerrar sin querer. Si no hay cambios, no se pregunta.
+      rationale: >-
+          Escribirlo ha costado un rato y nadie lo repite igual. Preguntar cuando no hay nada que perder enseña a aceptar sin
+          leer.
+      examples:
+          good:
+              - caption: Ha fallado, pero lo escrito sigue ahí.
+                visual: kept-writing
+          bad:
+              - caption: Ha fallado y hay que empezar de nuevo.
+                visual: lost-writing
+      verification:
+          kind: review
+          review: "Escribir algo y provocar un fallo al guardar: sigue ahí. Cerrar con cambios: pregunta. Cerrar sin cambios: no pregunta."
+
+    - id: CPS-015
+      title: Cuando algo se borre, que se pueda deshacer; si no se puede, pregunta antes
+      level: must
+      appliesTo: all
+      statement: >-
+          La pregunta nombra lo que se borra.
+      rationale: >-
+          Todo el mundo borra algo sin querer. Deshacer lo arregla sin molestar a quien sí quería; preguntar siempre acaba en
+          un sí automático, y por eso queda para lo que no tiene vuelta atrás.
+      examples:
+          good:
+              - caption: Dice qué se ha borrado y deja volver atrás.
+                visual: undo-delete
+          bad:
+              - caption: No dice qué ha sido ni deja recuperarlo.
+                visual: gone-for-good
+      verification:
+          kind: review
+          review: Borrar algo de cada tipo. O se puede deshacer, o antes ha salido una pregunta con su nombre.

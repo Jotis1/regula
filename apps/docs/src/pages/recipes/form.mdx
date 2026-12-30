@@ -9,7 +9,7 @@ import { MDX } from "../../components/mdx";
 
 export const components = MDX;
 
-Una receta es un punto de partida, no una norma. Cambia el orden si tu caso lo pide. Lo que sí se cumple son las [normas de composición](/standards/composition/).
+Una receta es un punto de partida, no una norma. Lo que sí se cumple son las [normas de composición](/standards/composition/).
 
 ## A qué viene quien entra
 
@@ -19,20 +19,18 @@ A dejar algo escrito y seguir con lo suyo. Quien edita suele cambiar un solo cam
 
 El primer campo que hay que rellenar. Qué se está editando se lee en el título.
 
-## Un orden de partida
+## Los campos y los botones
 
-1. Lo imprescindible, en el orden en que la persona lo piensa.
-2. Lo opcional, después y dicho como opcional.
-3. Los botones: el principal dice lo que hace («Guardar gasto»), y «Cancelar» a su lado.
-
-Pocos campos caben en un [`Modal`](/components/modal/). Si hay que mirar la página mientras se rellena, un [`Slideout`](/components/slideout/). Si son muchos, o si alguien puede querer volver con un enlace, usa una página.
+- **Lo opcional** se dice en su etiqueta.
+- **El botón principal** dice lo que hace («Guardar gasto»), y «Cancelar» va a su lado. No se deshabilita porque falte algo ([`STA-002`](/standards/states/#sta-002)).
+- **Dónde va.** Pocos campos caben en un [`Modal`](/components/modal/). Si hay que mirar la página mientras se rellena, un [`Slideout`](/components/slideout/). Si son muchos, o si alguien puede querer volver con un enlace, usa una página.
 
 ## Errores
 
 - **Al enviar, no mientras se escribe.** Después, cada campo se corrige en cuanto deja de estar mal.
 - **Junto al campo, y diciendo cómo se arregla.** Pásalo en `error`.
 - **El foco va al primer campo con error.** Los campos en los que se escribe o se elige aceptan `ref`.
-- **Lo que falla al guardar** no borra lo escrito. Dilo en un [`Alert`](/components/alert/) al principio del formulario, y lleva la vista hasta él. Abajo lo taparían los avisos. El botón de guardar sirve para repetir.
+- **Lo que falla al guardar** no borra lo escrito ([`CPS-014`](/standards/composition/#cps-014)). Dilo en un [`Alert`](/components/alert/) al principio del formulario, y lleva la vista hasta él. Abajo lo taparían los avisos. El botón de guardar sirve para repetir.
 
 ## Salir sin guardar
 
@@ -97,7 +95,6 @@ const close = () => (dirty ? setAsking(true) : onClose());
 
 - Un campo que se puede calcular o recordar.
 - Una explicación debajo de cada campo.
-- El botón de guardar deshabilitado sin decir qué falta.
 
 ## Con qué se hace
 

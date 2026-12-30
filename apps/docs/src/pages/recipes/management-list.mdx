@@ -9,7 +9,7 @@ import { MDX } from "../../components/mdx";
 
 export const components = MDX;
 
-Una receta es un punto de partida, no una norma. Cambia el orden si tu caso lo pide. Lo que sí se cumple son las [normas de composición](/standards/composition/).
+Una receta es un punto de partida, no una norma. Lo que sí se cumple son las [normas de composición](/standards/composition/).
 
 ## A qué viene quien entra
 
@@ -19,14 +19,9 @@ A encontrar una cosa concreta y cambiarla, o a hacer lo mismo con varias a la ve
 
 La lista. El título, el buscador y los filtros caben encima sin empujarla fuera de la pantalla.
 
-## Un orden de partida
+## Elegir y filtrar
 
-1. El título, con el botón de añadir.
-2. La búsqueda y los filtros, con los que están puestos a la vista.
-3. La tabla, con lo que distingue cada fila en la primera columna.
-4. Las páginas.
-
-Al elegir varias filas, sus acciones salen encima de la tabla, con cuántas hay elegidas. Al cambiar de página o de filtro, lo elegido se vacía: nadie debe borrar filas que no ve.
+Al elegir varias filas, sus acciones salen encima de la tabla, con cuántas hay elegidas. Al cambiar de página o de filtro, lo elegido se vacía ([`CPS-013`](/standards/composition/#cps-013)).
 
 Para filtrar, pasa un `FilterMenu` en `extra` de `FilterBar`: se abre junto a su botón y la lista sigue a la vista. Para filtrar por fechas, añade ahí un `DatePicker` con `range`.
 
@@ -63,9 +58,10 @@ const columns = [
 
 ## Borrar
 
-- **Si se puede recuperar,** borra al momento y ofrece «Deshacer» en un aviso, que se va a los 10 segundos.
-- **Si no se puede,** o si se va a echar en falta más tarde, pregunta antes en un [`Modal`](/components/modal/), con el nombre de lo que se borra. «Deshacer» no puede ser la única forma de recuperar algo importante.
-- **El foco,** que estaba en la fila, pasa a la siguiente o al título de la lista.
+Cuándo se deshace y cuándo se pregunta lo dice [`CPS-015`](/standards/composition/#cps-015), y a dónde va el foco, [`ACC-002`](/standards/accessibility/#acc-002). Con Regula:
+
+- **«Deshacer»** va en un aviso, que se va a los 10 segundos. Si se va a echar en falta más tarde, no basta: pregunta antes.
+- **La pregunta** es un [`Modal`](/components/modal/).
 
 ## Qué suele sobrar
 

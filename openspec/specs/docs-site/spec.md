@@ -1150,11 +1150,15 @@ La guía de instalación SHALL nombrar todos los paquetes que hacen falta en una
 - **THEN** encuentra la orden que instala también `tailwindcss` y `@tailwindcss/postcss`
 
 ### Requirement: Recetas por tipo de página
-La web SHALL tener una receta para la portada de un producto, un negocio local, una carta o catálogo, los precios y un panel. Cada una SHALL decir a qué viene quien entra, qué se ve primero, un orden de partida, qué suele sobrar y con qué componentes se hace. SHALL presentarse como punto de partida y no como norma.
+La web SHALL tener una receta para la portada de un producto, un negocio local, una carta o catálogo, los precios y un panel. Cada una SHALL decir a qué viene quien entra, qué se ve primero, qué suele sobrar y con qué componentes se hace. SHALL presentarse como punto de partida y no como norma. Ninguna receta, de estas o de las de pantallas de trabajo, SHALL dictar en una lista el orden de la página ni repetir lo que ya dice una norma: la enlaza.
 
 #### Scenario: Preparar una portada
 - **WHEN** alguien abre la receta de portada de producto
 - **THEN** encuentra las preguntas que hay que contestar antes de dibujar y enlaces a los componentes
+
+#### Scenario: Borrar desde una lista
+- **WHEN** alguien lee la receta de la lista de gestión
+- **THEN** encuentra cómo se hace con Regula y un enlace a `CPS-015`, que dice cuándo se pregunta
 
 ### Requirement: Recetas de pantallas de trabajo
 La web y el MCP SHALL tener una receta para una lista de gestión, un formulario con cambios sin guardar, un tablero por columnas y el panel de quien emite en directo. La del directo SHALL explicar la página del overlay y qué enseñar cuando se corta la conexión.
@@ -1209,3 +1213,17 @@ El código que la web da para copiar, en la ficha, en el ejemplo interactivo y e
 #### Scenario: Ejemplo roto
 - **WHEN** una PR añade un ejemplo que usa una función sin declarar
 - **THEN** falla un test que nombra el componente
+
+### Requirement: La página del MCP enseña a que se use
+`/start/mcp/` SHALL dar para copiar el `.mcp.json` con `alwaysLoad`, el hook con su configuración y la regla de OpenSpec. SHALL decir qué cuesta `alwaysLoad` y qué no garantiza el hook. El hook de la página SHALL ser el mismo archivo que usa este repo.
+
+#### Scenario: Copiar el hook
+- **WHEN** cambia el hook del repo
+- **THEN** la página enseña el nuevo sin tocarla a mano
+
+### Requirement: La receta del tablero usa Card
+La receta del tablero SHALL hacer sus tarjetas con `Card`.
+
+#### Scenario: Código de la receta
+- **WHEN** se lee el código de una tarjeta del tablero
+- **THEN** usa `Card` y no escribe a mano el borde, el radio ni el fondo

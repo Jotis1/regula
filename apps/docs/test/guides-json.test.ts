@@ -63,6 +63,13 @@ describe("get_guide", () => {
 		}
 	});
 
+	it("no recipe gives the order of the page as a list: an agent copies it as it is", () => {
+		const recipes = data.guides.guides.filter((g) => g.kind === "recipe");
+		expect(
+			recipes.filter((g) => /orden de partida|Cambia el orden/i.test(g.text)).map((g) => g.name),
+		).toEqual([]);
+	});
+
 	it("a recipe brings the composition standards, from their data, and a guide does not", () => {
 		const area = data.standards.areas.find((a) => a.id === "composition");
 		expect(area?.rules.length).toBeGreaterThan(0);

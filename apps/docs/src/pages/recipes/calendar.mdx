@@ -9,7 +9,7 @@ import { MDX } from "../../components/mdx";
 
 export const components = MDX;
 
-Una receta es un punto de partida, no una norma. Cambia el orden si tu caso lo pide. Lo que sí se cumple son las [normas de composición](/standards/composition/).
+Una receta es un punto de partida, no una norma. Lo que sí se cumple son las [normas de composición](/standards/composition/).
 
 ## A qué viene quien entra
 
@@ -18,12 +18,6 @@ A saber qué tiene y cuándo. Después, a mirar un evento o a apuntar otro.
 ## Qué se ve primero
 
 El mes, con hoy marcado. Al abrir un evento, su hora y su día.
-
-## Un orden de partida
-
-1. El calendario, con «Nuevo evento» en su cabecera.
-2. Al pulsar un evento, su detalle dentro del calendario.
-3. Al pulsar un día, la lista de lo que hay y «Añadir».
 
 ## Abrir un evento
 
@@ -60,6 +54,10 @@ const close = () => setOpenId(undefined);
 
 Guarda el `id` y no el evento entero: así, al editarlo, el detalle enseña lo nuevo.
 
+## Pulsar un día
+
+Sale la lista de lo que hay ese día, con «Añadir». Con `onAddEvent`, el calendario ya lo trae.
+
 ## Qué enseña un evento
 
 Cuándo es, siempre arriba. Lo demás, solo si lo tiene: dónde, con quién, qué llevar, el enlace de la llamada. Cada tipo de evento pide lo suyo, y [`EventDetail`](/components/event-detail/) trae cuatro ejemplos con su código.
@@ -76,7 +74,7 @@ Para los errores y para salir sin guardar vale la [receta de formulario](/recipe
 
 ## Borrar
 
-Borra al momento y enseña un aviso con «Deshacer». Si el evento avisa a otras personas, pregunta antes en un [`Modal`](/components/modal/).
+Borra al momento y enseña un aviso con «Deshacer» ([`CPS-015`](/standards/composition/#cps-015)). Si el evento avisa a otras personas, pregunta antes en un [`Modal`](/components/modal/): lo que les llega ya no se deshace.
 
 Cierra el detalle a la vez que borras. El evento ya no está en el mes, así que lleva el foco a algo que siga ahí, como «Nuevo evento».
 

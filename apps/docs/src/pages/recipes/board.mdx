@@ -9,7 +9,7 @@ import { MDX } from "../../components/mdx";
 
 export const components = MDX;
 
-Una receta es un punto de partida, no una norma. Cambia el orden si tu caso lo pide. Lo que sí se cumple son las [normas de composición](/standards/composition/).
+Una receta es un punto de partida, no una norma. Lo que sí se cumple son las [normas de composición](/standards/composition/).
 
 ## A qué viene quien entra
 
@@ -19,15 +19,13 @@ A ver cómo va todo de un vistazo y a mover lo que ha cambiado.
 
 Las columnas con cuántas tarjetas tiene cada una. Dónde se acumula el trabajo se nota sin leer ninguna.
 
-## Un orden de partida
+## Qué lleva una tarjeta
 
-1. El título y los filtros, en una fila.
-2. Las columnas, en el orden en que avanza el trabajo.
-3. En cada tarjeta, el nombre primero. Después, solo lo que ayuda a decidir qué coger: de quién es y para cuándo.
+El nombre, primero. Después, solo lo que ayuda a decidir qué coger: de quién es y para cuándo.
 
 ## Mover una tarjeta
 
-Regula no trae un tablero: se hace con sus piezas. Hacen falta dos formas de mover, y la segunda no es opcional.
+Regula no trae un tablero: se hace con sus piezas. Hacen falta dos formas de mover ([`ACC-002`](/standards/accessibility/#acc-002)).
 
 - **Con ratón,** arrastrar. El arrastre del navegador basta: `draggable` en la tarjeta, y `onDragOver` y `onDrop` en la columna.
 - **Con el dedo y con teclado,** un [`Dropdown`](/components/dropdown/) «Mover» en cada tarjeta, con las columnas como opciones. El arrastre del navegador no funciona bien en táctil y no existe con teclado.
@@ -56,7 +54,7 @@ Regula no trae un tablero: se hace con sus piezas. Hacen falta dos formas de mov
 
 Después de mover:
 
-- **El foco vuelve a la tarjeta,** que ahora está en otra columna. Si no, quien usa el teclado empieza de nuevo. Para eso lleva `tabIndex={-1}`. Si la columna solo enseña las primeras, enseña también la que acaba de llegar.
+- **El foco vuelve a la tarjeta,** que ahora está en otra columna. Para eso lleva `tabIndex={-1}`. Si la columna solo enseña las primeras, enseña también la que acaba de llegar.
 - **Se dice en voz alta** dónde ha quedado, con un texto `sr-only` y `role="status"`: «Revisar la portada: ahora en Hecho».
 - **Si falla,** la tarjeta vuelve y un aviso lo cuenta.
 

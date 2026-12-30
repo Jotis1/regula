@@ -43,17 +43,25 @@ rules:
       statement: >-
           Todo lo que se hace con el ratón se hace con el teclado: en un orden lógico, sin trampas de foco y con el
           foco siempre a la vista. Lo interactivo usa el elemento nativo (`button`, `a`, `input`) o un componente de
-          `@jotis-me/react`, que ya lleva el teclado.
+          `@jotis-me/react`, que ya lleva el teclado. Lo que se arrastra se puede mover también sin arrastrar. Si desaparece
+          lo que tenía el foco, el foco pasa a lo siguiente o al título.
       rationale: >-
           Quien no puede usar un ratón, y quien va más rápido sin él, se queda fuera de un control que solo responde
           al clic. Un `div` con `onClick` no recibe el foco, no responde a Enter y no se anuncia: el elemento nativo
-          da todo eso gratis.
+          da todo eso gratis. Y si el foco se pierde al borrar algo, hay que volver a recorrer la página desde arriba.
       examples:
           good:
               - caption: Un botón de verdad
                 lang: tsx
                 code: |-
                     <Button iconLeading={Trash01} onClick={remove}>Eliminar</Button>
+              - caption: La tarjeta se arrastra, y su menú también la mueve
+                lang: tsx
+                code: |-
+                    <Dropdown
+                        label="Mover"
+                        items={columns.map(({ id, name }) => ({ label: name, onSelect: () => move(card, id) }))}
+                    />
           bad:
               - caption: Un div que parece un botón
                 lang: tsx
@@ -61,7 +69,9 @@ rules:
                     <div className="boton" onClick={remove}>Eliminar</div>
       verification:
           kind: review
-          review: Recorrer con Tab lo nuevo o cambiado y comprobar que todo se alcanza, se activa y enseña el foco.
+          review: >-
+              Recorrer con Tab lo nuevo o cambiado y comprobar que todo se alcanza, se activa y enseña el foco. Mover sin
+              ratón lo que se arrastra, y borrar algo con el teclado sin perder el sitio.
 
     - id: ACC-003
       title: Cada página tiene enlace de salto y región principal
