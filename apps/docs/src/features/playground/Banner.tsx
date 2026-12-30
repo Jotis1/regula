@@ -12,7 +12,6 @@ export const tweaks: Record<string, Tweak> = {
 		kind: "content",
 		options: [
 			prepared("Campo de correo", {
-				buttonLabel: "Apuntarme",
 				hint: "Te puedes dar de baja cuando quieras.",
 			}),
 		],

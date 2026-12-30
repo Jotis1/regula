@@ -31,13 +31,7 @@ describe("Testimonial", () => {
 		const { container, rerender } = render(<Testimonial name="Lucía Ramos" />);
 		expect(screen.queryByRole("button")).toBeNull();
 		rerender(
-			<Testimonial
-				name="Lucía Ramos"
-				variant="full"
-				size="sm"
-				onPrevious={() => {}}
-				onNext={onNext}
-			/>,
+			<Testimonial name="Lucía Ramos" variant="full" size="sm" onPrevious={() => {}} onNext={onNext} />,
 		);
 		await userEvent.click(screen.getByRole("button", { name: "Testimonio siguiente" }));
 		expect(onNext).toHaveBeenCalled();

@@ -300,7 +300,7 @@ describe("Banner", () => {
 		render(
 			<Banner
 				title="Resumen semanal por correo."
-				email={{ buttonLabel: "Suscribirme", hint: "Puedes darte de baja cuando quieras.", onSubmit }}
+				email={{ hint: "Puedes darte de baja cuando quieras.", onSubmit }}
 			/>,
 		);
 		const box = screen.getByRole("textbox", { name: "Tu correo" }) as HTMLInputElement;

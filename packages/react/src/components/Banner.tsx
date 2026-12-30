@@ -14,8 +14,6 @@ import { useMessages } from "./RegulaMessages.js";
 export interface BannerEmail {
 	/** What the empty field reads. @default "Tu correo" */
 	placeholder?: string;
-	/** The text of the button. @default "Suscribirme" */
-	buttonLabel?: string;
 	/** Texto bajo el campo, como "Puedes darte de baja cuando quieras." */
 	hint?: ReactNode;
 	/** Called with the address when the form is submitted. */
@@ -30,6 +28,8 @@ export interface BannerLabels {
 	countdown: (days: number, hours: number, minutes: number, seconds: number) => string;
 	/** Name of the X. @default "Cerrar aviso" */
 	close: string;
+	/** The button of the email field. @default "Suscribirme" */
+	submit: string;
 }
 
 export interface BannerProps {
@@ -167,7 +167,7 @@ export function Banner({
 	const m = useMessages();
 	const brand = theme === "brand";
 	const [value, setValue] = useState("");
-	const mail = email ? { placeholder: m.yourEmail, buttonLabel: m.subscribe, ...email } : null;
+	const mail = email ? { placeholder: m.yourEmail, ...email } : null;
 
 	return (
 		<section
@@ -247,7 +247,7 @@ export function Banner({
 							className="min-w-0 flex-1"
 						/>
 						<Button type="submit" size="sm" hierarchy={brand ? "secondary" : "primary"}>
-							{mail.buttonLabel}
+							{labels?.submit ?? m.subscribe}
 						</Button>
 						{mail.hint ? (
 							<p

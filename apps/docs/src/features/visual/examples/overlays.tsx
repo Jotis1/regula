@@ -293,7 +293,7 @@ export function BannerExample() {
 				icon={Mail01}
 				title="Resumen semanal por correo."
 				description="Un correo los lunes, nada más."
-				email={{ buttonLabel: "Suscribirme", hint: "Puedes darte de baja cuando quieras." }}
+				email={{ hint: "Puedes darte de baja cuando quieras." }}
 				onClose={() => {}}
 			/>
 			<Banner

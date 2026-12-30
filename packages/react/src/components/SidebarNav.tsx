@@ -590,15 +590,18 @@ export function SidebarNav({
 interface CardBase {
 	/** Con ella sale la X arriba a la derecha. */
 	onClose?: () => void;
-	/** Accessible name of the button that closes the card. */
-	closeLabel?: string;
+	/** The texts that the card brings. */
+	labels?: {
+		/** Accessible name of the button that closes the card. @default "Cerrar aviso" */
+		close?: string;
+	};
 	/** Tarjeta blanca con filo en lugar de la gris rellena. */
 	outline?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
-function Card({ onClose, closeLabel, outline, className, children }: CardBase & { children: ReactNode }) {
+function Card({ onClose, labels, outline, className, children }: CardBase & { children: ReactNode }) {
 	const m = useMessages();
 	return (
 		<div
@@ -611,7 +614,7 @@ function Card({ onClose, closeLabel, outline, className, children }: CardBase & 
 			{onClose ? (
 				<CloseButton
 					size="sm"
-					label={closeLabel ?? m.closeNotice}
+					label={labels?.close ?? m.closeNotice}
 					onClick={onClose}
 					className="absolute right-1 top-1"
 				/>

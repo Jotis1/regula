@@ -423,9 +423,7 @@ export function Input({
 					{endButton}
 				</div>
 			) : (
-				<div className={controlClasses(size, error, disabled)}>
-					{field}
-				</div>
+				<div className={controlClasses(size, error, disabled)}>{field}</div>
 			)}
 		</FieldShell>
 	);
