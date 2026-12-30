@@ -6,7 +6,7 @@
 ## 2. `Card`
 
 - [x] 2.1 Componente, exportación, ejemplos, ficha, controles y tests, también con texto largo y a 320 px
-- [ ] 2.2 Enseñar a Jotis la captura en claro y oscuro antes de aprobarla
+- [x] 2.2 Enseñar a Jotis la captura en claro y oscuro antes de aprobarla
 - [x] 2.3 La receta del tablero y la ficha de `CardHeader` la usan
 
 ## 3. Buscador
