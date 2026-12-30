@@ -55,7 +55,7 @@ describe("the prepared code of the examples", () => {
 							codeOf(pg, { ...start, [c.prop]: label }).next,
 						);
 		}
-		expect(files.size).toBeGreaterThan(500);
+		expect(examples.map((pg) => pg.name).sort()).toEqual(Object.keys(STARTS).sort());
 		expect(errorsOf(files)).toEqual([]);
 		for (const [file, code] of files)
 			if (/=\{(async )?\([^)]*\) =>/.test(code)) expect(code, file).toMatch(/^"use client";/);
