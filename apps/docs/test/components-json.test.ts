@@ -75,9 +75,9 @@ describe("componentsJson", () => {
 	it("defaultValue de TextEditor avisa de que es HTML de confianza", () => {
 		const editor = json.components.find((c) => c.name === "TextEditor");
 		const prop = editor?.props.find((p) => p.name === "defaultValue");
-		expect(prop?.description).toContain("se pinta tal cual");
-		expect(prop?.description).toContain("solo HTML de confianza");
-		expect(prop?.description).toContain("límpialo");
+		expect(prop?.description).toContain("painted as it comes");
+		expect(prop?.description).toContain("only trusted HTML");
+		expect(prop?.description).toContain("clean it");
 	});
 
 	it("Button trae hierarchy con sus cinco valores y los dos fragmentos", () => {
