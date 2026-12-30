@@ -1,7 +1,8 @@
 // Checks where the dependencies come from (SEC-013) before anything is installed: the CI runs it in a job that installs
 // nothing, so no package of the lockfile can change the result. It only imports Node and Bun modules.
 // Usage: bun run scripts/check-lockfile.ts   (exits 1 and names every problem)
-import { existsSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Glob } from "bun";
 
@@ -13,8 +14,8 @@ export interface Sources {
 	manifests: Record<string, Manifest>;
 	/** The text of `bun.lock`: the parsed object hides what is repeated. */
 	lock: string;
-	/** Files that can configure another registry (`.npmrc`, `bunfig.toml`), by path. */
-	configs: Record<string, string>;
+	/** Every file Git tracks, by path. */
+	files: string[];
 }
 
 const LISTS = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"] as const;
@@ -23,7 +24,8 @@ const OFF_REGISTRY =
 	/^(git\+|git:|ssh:|github:|gitlab:|bitbucket:|https?:|file:|link:|\.{0,2}\/)|^[\w.-]+@[\w.-]+:|^[\w.-]+\/[\w.-]+(#.*)?$|\.t(ar\.)?gz$/;
 /** What the lockfile can hold: an exact version, or a package of the monorepo. */
 const LOCKED = /^(\d+\.\d+\.\d+(-[\w.-]+)?(\+[\w.-]+)?$|workspace:)/;
-const REGISTRY = "https://registry.npmjs.org";
+/** Bun takes the registry from any of them. No reading them: an escape or a variable can hide the address. */
+const CONFIG = /(^|\/)(\.npmrc|bunfig\.toml|\.env(?!\.example$)(\..*)?)$/;
 
 const depsOf = (pkg: Lists): [string, string][] => LISTS.flatMap((list) => Object.entries(pkg[list] ?? {}));
 /** Every `[name, range]` of `overrides`, which can be nested by package. */
@@ -39,7 +41,7 @@ const targetOf = (name: string, range: string) =>
 /** Without spaces nor the last comma of each list, to compare what Bun wrote with what a parser read. */
 const compact = (text: string) => text.replace(/\s+/g, "").replace(/,(?=[\]}])/g, "");
 
-export function lockfileProblems({ manifests, lock, configs }: Sources): string[] {
+export function lockfileProblems({ manifests, lock, files }: Sources): string[] {
 	const out: string[] = [];
 	const add = (file: string, text: string) => out.push(`${file} (SEC-013): ${text}`);
 
@@ -52,10 +54,8 @@ export function lockfileProblems({ manifests, lock, configs }: Sources): string[
 			if (OFF_REGISTRY.test(range))
 				add(file, `\`${name}\` comes from \`${range}\`, not from the npm registry`);
 
-	for (const [file, text] of Object.entries(configs))
-		for (const line of text.split("\n"))
-			if (/:\/\/|registry|scopes/i.test(line) && !line.includes(REGISTRY))
-				add(file, `\`${line.trim()}\` configures another registry`);
+	for (const file of files.filter((f) => CONFIG.test(f)))
+		add(file, "can configure another registry, so it cannot be in the repo");
 
 	// With something repeated, Bun installs the first one and a parser reads the last one: the text has to say the same
 	const packages =
@@ -100,13 +100,10 @@ export function readSources(root: string): Sources {
 		...new Glob(`${pattern}/package.json`).scanSync({ cwd: root }),
 	]);
 	const paths = ["package.json", ...dirs.map((p) => p.replaceAll("\\", "/")).sort()];
-	const configs = paths
-		.flatMap((p) => [".npmrc", "bunfig.toml"].map((file) => p.replace("package.json", file)))
-		.filter((p) => existsSync(join(root, p)));
 	return {
 		manifests: Object.fromEntries(paths.map((p) => [p, JSON.parse(read(p)) as Manifest])),
 		lock: read("bun.lock"),
-		configs: Object.fromEntries(configs.map((p) => [p, read(p)])),
+		files: execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0"),
 	};
 }
 
