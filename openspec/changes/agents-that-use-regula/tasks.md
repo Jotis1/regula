@@ -1,13 +1,13 @@
 ## 1. Antes de programar
 
-- [ ] 1.1 Con la 0.28.0 publicada, poner la rama al día con `main`
-- [ ] 1.2 Probar en Claude Code lo que no está documentado: `alwaysLoad` con y sin red, cuánto contexto ocupa, y el identificador de sesión en un subagente y tras compactar. Apuntarlo en `design.md` y, si algo sale mal, decírselo a Jotis antes de seguir
+- [x] 1.1 Con la 0.28.0 publicada, poner la rama al día con `main`
+- [x] 1.2 Probar en Claude Code lo que no está documentado: `alwaysLoad` con y sin red, cuánto contexto ocupa, y el identificador de sesión en un subagente y tras compactar. Apuntarlo en `design.md` y, si algo sale mal, decírselo a Jotis antes de seguir
 
 ## 2. `Card`
 
-- [ ] 2.1 Componente, exportación, ejemplos, ficha, controles y tests, también con texto largo y a 320 px
+- [x] 2.1 Componente, exportación, ejemplos, ficha, controles y tests, también con texto largo y a 320 px
 - [ ] 2.2 Enseñar a Jotis la captura en claro y oscuro antes de aprobarla
-- [ ] 2.3 La receta del tablero y la ficha de `CardHeader` la usan
+- [x] 2.3 La receta del tablero y la ficha de `CardHeader` la usan
 
 ## 3. Buscador
 
