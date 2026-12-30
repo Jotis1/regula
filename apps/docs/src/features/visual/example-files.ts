@@ -102,6 +102,7 @@ export const EXAMPLE_FILES: Record<string, string> = {
 	Terminal: "terminal",
 	Container: "layout",
 	PageHeader: "layout",
+	Card: "layout",
 	CardHeader: "layout",
 	SectionHeader: "layout",
 	SectionLabel: "layout",

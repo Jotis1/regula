@@ -8,7 +8,7 @@ astroNote: "Con `onMenu` necesita una función: envuélvelo en un `.tsx` y úsal
 
 **Visual.** Título `text-lg-semibold`; padding 20/24; separador `border-secondary`.
 
-**Uso.** Encabeza tablas y paneles dentro de una tarjeta. No pinta fondo: lo pone la tarjeta (`bg-primary`), así que no tapa su borde ni su radio, y no hace falta `overflow-hidden`. Para el título de toda la página, `PageHeader`; para un bloque sin tarjeta, `SectionHeader`.
+**Uso.** Encabeza tablas y paneles dentro de una tarjeta: pásala en `header` de [`Card`](/components/card/). No pinta fondo: lo pone la tarjeta (`bg-primary`), así que no tapa su borde ni su radio, y no hace falta `overflow-hidden`. Para el título de toda la página, `PageHeader`; para un bloque sin tarjeta, `SectionHeader`.
 
 **Poco ancho.** Si el título y las acciones no caben en una fila, las acciones bajan a la suya y el menú se queda junto al título.
 

@@ -615,6 +615,9 @@ const usage: Record<string, string> = {
 	description="Controla lo que entra y lo que sale."
 	actions={<Button iconLeading={Plus}>Nuevo gasto</Button>}
 />`,
+	Card: `<Card header={<CardHeader title="Suscripciones" badge="12 activas" />}>
+	<p>Este mes se van 84,20 € en pagos recurrentes.</p>
+</Card>`,
 	CardHeader: `<CardHeader
 	title="Suscripciones"
 	badge="12 activas"

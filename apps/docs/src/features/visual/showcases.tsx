@@ -39,6 +39,7 @@ import {
 	ButtonUtility,
 	CalendarView,
 	CamFrame,
+	Card,
 	CardHeader,
 	Carousel,
 	ChannelBanner,
@@ -1517,25 +1518,31 @@ export const SHOWCASES: Record<string, Showcase> = {
 			</div>
 		),
 	},
+	Card: {
+		render: () => (
+			<div style={box(288)}>
+				<Card header={<CardHeader title="Suscripciones" badge="12 activas" />}>
+					<p className="m-0 text-sm text-tertiary">Este mes se van 84,20 € en pagos recurrentes.</p>
+				</Card>
+			</div>
+		),
+	},
 	CardHeader: {
 		render: () => (
-			<div
-				style={{
-					width: 440,
-					borderRadius: 12,
-					background: "var(--bg-primary)",
-					boxShadow: "inset 0 0 0 1px var(--border-secondary)",
-				}}
-			>
-				<CardHeader
-					title="Suscripciones"
-					badge="12 activas"
-					description="Pagos recurrentes de este mes."
-					menu
-					actions={
-						<Button size="sm" iconLeading={Plus}>
-							Añadir
-						</Button>
+			<div style={box(440)}>
+				<Card
+					header={
+						<CardHeader
+							title="Suscripciones"
+							badge="12 activas"
+							description="Pagos recurrentes de este mes."
+							menu
+							actions={
+								<Button size="sm" iconLeading={Plus}>
+									Añadir
+								</Button>
+							}
+						/>
 					}
 				/>
 			</div>

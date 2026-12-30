@@ -8,6 +8,7 @@ import {
 	Badge,
 	Button,
 	ButtonGroup,
+	Card,
 	CardHeader,
 	Container,
 	ContentDivider,
@@ -123,29 +124,54 @@ function PageHeaderClasica() {
 
 export function CardHeaderExample() {
 	return (
-		<div
-			style={{
-				borderRadius: 12,
-				background: "var(--bg-primary)",
-				boxShadow: "inset 0 0 0 1px var(--border-secondary)",
-			}}
+		<Card
+			header={
+				<CardHeader
+					title="Suscripciones"
+					badge="12 activas"
+					description="Pagos recurrentes de este mes."
+					menu
+					actions={
+						<>
+							<Button hierarchy="secondary" size="sm">
+								Exportar
+							</Button>
+							<Button size="sm" iconLeading={Plus}>
+								Añadir
+							</Button>
+						</>
+					}
+				/>
+			}
 		>
-			<CardHeader
-				title="Suscripciones"
-				badge="12 activas"
-				description="Pagos recurrentes de este mes."
-				menu
-				actions={
-					<>
-						<Button hierarchy="secondary" size="sm">
-							Exportar
-						</Button>
-						<Button size="sm" iconLeading={Plus}>
-							Añadir
-						</Button>
-					</>
-				}
-			/>
+			<p className="m-0 text-sm text-tertiary">Este mes se van 84,20 €.</p>
+		</Card>
+	);
+}
+
+/** With a header, on its own, and two small ones as in the column of a board. */
+export function CardExample() {
+	return (
+		<div className="grid grid-cols-2 items-start gap-4 max-sm:grid-cols-1">
+			<Card header={<CardHeader title="Suscripciones" badge="12 activas" />}>
+				<p className="m-0 text-sm text-tertiary">
+					Este mes se van 84,20 € en pagos recurrentes. El más caro es el gimnasio.
+				</p>
+			</Card>
+			<ul className="m-0 flex list-none flex-col gap-3 p-0">
+				<Card as="li" size="sm" className="flex flex-col gap-1">
+					<span className="text-sm font-semibold">Revisar la portada</span>
+					<span className="text-sm text-tertiary">Mañana</span>
+				</Card>
+				<Card as="li" size="sm" className="flex flex-col gap-1">
+					<span className="text-sm font-semibold">Enviar la factura de diciembre</span>
+					<span className="text-sm text-tertiary">Viernes</span>
+				</Card>
+			</ul>
+			<Card>
+				<p className="m-0 text-md font-semibold">Copia de seguridad</p>
+				<p className="m-0 mt-1 text-sm text-tertiary">La última, hoy a las 09:30.</p>
+			</Card>
 		</div>
 	);
 }

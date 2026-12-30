@@ -144,7 +144,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		label: "Estructura de página",
 		description: "Cabeceras, secciones y pies.",
 		components: names(
-			"Container PageHeader SectionHeader SectionLabel SectionFooter CardHeader ContentDivider Accordion Disclosure LinkCard InlineCTA RegulaMessages RegulaLinks",
+			"Container PageHeader SectionHeader SectionLabel SectionFooter Card CardHeader ContentDivider Accordion Disclosure LinkCard InlineCTA RegulaMessages RegulaLinks",
 		),
 	},
 	{
@@ -271,6 +271,7 @@ export const COMPONENT_KEYWORDS: Readonly<Record<string, string>> = {
 	"social-button": "login iniciar sesión entrar google apple facebook",
 	"social-button-group": "login iniciar sesión entrar",
 	footer: "pie de página",
+	card: "tarjeta caja panel surface box",
 	"page-header": "cabecera título de página",
 	"section-header": "cabecera título de sección encabezado",
 	"pricing-card": "precio plan tarifa suscripción",

@@ -45,7 +45,7 @@ describe("nativeOf", () => {
 		expect(native("Avatar")).toEqual([]);
 	});
 
-	it("los componentes que reenvían atributos son los trece conocidos", () => {
+	it("los componentes que reenvían atributos son los conocidos", () => {
 		const names = readdirSync(components)
 			.filter((f) => f.endsWith(".tsx"))
 			.map((f) => f.replace(".tsx", ""))
@@ -56,6 +56,7 @@ describe("nativeOf", () => {
 			"BadgeGroup",
 			"Button",
 			"ButtonUtility",
+			"Card",
 			"Checkbox",
 			"CloseButton",
 			"Container",
