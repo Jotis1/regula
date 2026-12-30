@@ -1,8 +1,8 @@
 ## 1. Normas
 
 - [ ] 1.1 Con `agents-that-use-regula` en `main`, poner la rama al día
-- [ ] 1.2 `CPS-012` a `CPS-015`, con su porqué, cómo se comprueban y sus dos dibujos
-- [ ] 1.3 Lo que se añade a `STA-002`, `TYP-003` y `ACC-002`, con un ejemplo de cada uno
+- [x] 1.2 `CPS-012` a `CPS-015`, con su porqué, cómo se comprueban y sus dos dibujos
+- [x] 1.3 Lo que se añade a `STA-002`, `TYP-003` y `ACC-002`, con un ejemplo de cada uno
 - [ ] 1.4 Enseñar a Jotis los ocho dibujos, en claro y oscuro, antes de seguir
 
 ## 2. Recetas
