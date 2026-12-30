@@ -3,8 +3,8 @@
 - [x] 1.1 Las rutas en los dos idiomas desde un solo archivo por página, sin cambiar ninguna dirección en español
 - [ ] 1.2 Catálogos de la interfaz en `src/i18n`: cabecera, navegación, pie, búsqueda, tablas, galerías y 404
 - [x] 1.3 Catálogo `en` en `@jotis-me/react`, con sus tests y su changeset
-- [ ] 1.4 Huella de cada texto traducido y el test que avisa cuando cambia
-- [ ] 1.5 Glosario y repaso automático de una traducción
+- [x] 1.4 Huella de cada texto traducido y el test que avisa cuando cambia
+- [x] 1.5 Glosario y repaso automático de una traducción
 - [ ] 1.6 La muestra en inglés: portada, `Button`, un área de normas y una receta, con `noindex` y sin enlazar
 - [ ] 1.7 Medir construcción, CI y peso, y comprobar el código de los ejemplos
 - [ ] 1.8 Jotis da por bueno el tono de la muestra

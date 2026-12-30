@@ -1,0 +1,95 @@
+title: Language
+description: What goes in Spanish and what goes in English, so that neither people nor agents have to guess.
+rules:
+    LNG-001:
+        title: Code is in English
+        statement: >-
+            Identifiers, file names, data keys, error messages in the code and comments are in English. This standard
+            applies to new code and to any code you touch from the day it is published; older code is adapted in a
+            separate change.
+        rationale: >-
+            Frameworks, libraries and conventions are in English. Mixing languages in the code makes you switch halfway
+            through a line (`obtenerUser`), and makes it harder to search and reuse.
+        good:
+            - A function name in English
+        bad:
+            - A function name in Spanish
+        review: That no new identifier, file or comment is in Spanish.
+
+    LNG-002:
+        title: The guide and the changelog are in Spanish
+        statement: >-
+            The guide, commit messages, PR titles and descriptions, and changesets are in Spanish. Identifiers inside
+            them (`ChatBox`, `onSelect`) are written as they are.
+        rationale: >-
+            They are what the people who use and maintain the suite read, and the public changelog comes from the
+            changesets.
+        good:
+            - A changeset in Spanish
+        bad:
+            - A changeset in English
+        review: That commits, PR titles and changesets are in Spanish.
+        exceptions:
+            - where: Commits, PR titles and branches created by a bot (Dependabot)
+              why: >-
+                  The bot does not let you choose the language. They still follow Conventional Commits
+                  (`build(deps): …`).
+
+    LNG-003:
+        title: Comments only explain why
+        statement: >-
+            Write a comment only when the code does not explain itself. It says why the code is done that way, not what
+            the line below does. If a better name makes the comment unnecessary, change the name. The JSDoc of public
+            code is another matter: it says what the thing is for (DOC-001).
+        rationale: >-
+            A comment that repeats the code goes stale as soon as the code changes, and hides the few that are really
+            needed.
+        good:
+            - A comment that explains a decision the code cannot show
+        bad:
+            - A comment that repeats the line
+        review: That every new comment says why, and does not repeat what the code does.
+
+    LNG-004:
+        title: URL paths and parameters are in English
+        statement: >-
+            The path segments of URLs, and the names and values of their parameters, are in English, even if the text of
+            the page is in Spanish. If the site is translated, each language has its prefix (`/en/pricing`) and the rest
+            of the path does not change (LOC-005). Anchors that come from the title of a section follow the text of the
+            title.
+        rationale: >-
+            A URL is part of the API of the site: programs, tests and external links write it, and frameworks do theirs in
+            English. Changing the language would break the links.
+        good:
+            - Path and parameter in English
+        bad:
+            - Parameter in Spanish
+        review: That no new parameter is in Spanish. The check "Normas de desarrollo" looks for the most common words in page names.
+        exceptions:
+            - where: Somebody else's app
+              why: Its addresses are read by its own audience. They choose the language, and it stays the same across the whole site.
+
+    LNG-005:
+        title: No middle dot or dashes, just the plain hyphen
+        statement: >-
+            No text in the repo (the guide, comments, JSDoc, interface texts, tests, changesets) and no commit message uses
+            the middle dot ("·") or dashes ("—" and "–"). The plain hyphen takes their place: with spaces when it separates
+            (`Donación - 5,00 €`) and without spaces in ranges (`0-100`, `10:00-11:30`).
+        rationale: >-
+            They are characters that are not on the keyboard: each person or agent types them their own way, or mixes them
+            with the hyphen, and the same separator comes out in three forms on the same page. With a single character,
+            texts are searched, compared in the tests and written the same way everywhere.
+        good:
+            - A separator in an interface text and a comment, with the plain hyphen
+        bad:
+            - The same text with a middle dot, and the comment with a dash
+        exceptions:
+            - where: Quoting the character on its own, between quotation marks or in code (`«·»`)
+              why: >-
+                  It is the only way to name it, as this standard does.
+            - where: Commits by a bot (Dependabot)
+              why: >-
+                  They copy the release notes of each dependency, which another project writes.
+            - where: "`CHANGELOG.md`, `openspec/changes/archive/` and `.claude/`"
+              why: >-
+                  They are history, or files that an external tool generates. They are not rewritten.
