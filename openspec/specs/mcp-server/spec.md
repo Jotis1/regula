@@ -350,3 +350,14 @@ La web SHALL publicar `/guides.json`, con el nombre, el título, la descripción
 #### Scenario: Una norma que se juntó con otra
 - **WHEN** se llama a `get_standard` con `ICN-006`
 - **THEN** devuelve `ICN-002` y avisa del cambio
+
+### Requirement: Los componentes se encuentran por sus otros nombres
+`search` SHALL encontrar un componente por los nombres con que se le conoce en otros sistemas, en inglés y en español.
+
+#### Scenario: Nombre de otro sistema
+- **WHEN** se busca `switch`, `drawer`, `combobox`, `stepper` o `snackbar`
+- **THEN** salen `Toggle`, `Slideout`, `Autocomplete`, `ProgressSteps` y `ToastProvider`
+
+#### Scenario: En español
+- **WHEN** se busca «contraseña», «cargando» o «estado vacío»
+- **THEN** salen `Input`, `Spinner` y `EmptyState`
