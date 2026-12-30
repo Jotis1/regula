@@ -12,7 +12,7 @@ astroNote: "Con `onMenu` necesita una función: envuélvelo en un `.tsx` y úsal
 
 **Detalles.** Funciona sin JavaScript. La tendencia lleva su flecha y, para lectores de pantalla, "Sube", "Baja" o "Sin cambios" delante de la cifra.
 
-**Sin cambios.** Con `trend="flat"`, el cambio va en gris y con una raya. Si no pasas `trend`, un cambio de cero (`0%`) ya sale así. En `chart`, un valor que no es un número se salta.
+**Sin `trend`.** Un cambio negativo (`-5%`) sale como bajada, uno de cero como «Sin cambios» y el resto como subida. Con `trend="flat"`, el cambio va en gris y con una raya. En `chart`, un valor que no es un número se salta.
 
 **Ampliaciones sobre la guía.** En la guía el botón de tres puntos no hacía nada: aquí `onMenu` recibe el clic y `labels.menu` cambia su nombre ("Más opciones"). `menu` también admite un nodo, como un `Dropdown` con su propio `trigger`.
 

@@ -31,7 +31,7 @@ export interface MetricCardProps {
 	/**
 	 * It goes up (arrow up, in green), goes down (arrow down, in red) or stays the same (grey, with a dash): always
 	 * with a drawing, never colour alone. `goodWhen` swaps the colours. Without `trend`, a change of zero (`0%`) is
-	 * `flat` and any other is `up`, even a negative one.
+	 * `flat`, a negative one (`-5%`) is `down` and any other is `up`.
 	 * @default "up"
 	 */
 	trend?: MetricCardTrend;
@@ -118,8 +118,11 @@ const TREND = {
 /** «0%» or «0,0 €»: it has figures and all of them are zero. */
 const isZero = (change: ReactNode) => typeof change === "string" && /0/.test(change) && !/[1-9]/.test(change);
 
+/** «-5%», «−5%», «-50 €» or «€-50»: the sign goes before the first figure, so «10-20%» is not one. */
+const isNegative = (change: ReactNode) => /^[\s(]*\p{Sc}?\s?[-\u2212]\s?\p{Sc}?\s?\d/u.test(String(change));
+
 const trendOf = ({ trend, change }: Pick<MetricCardProps, "trend" | "change">): MetricCardTrend =>
-	trend ?? (isZero(change) ? "flat" : "up");
+	trend ?? (isZero(change) ? "flat" : isNegative(change) ? "down" : "up");
 
 /** The trend whose colours it wears: when going down is good, they change sides. */
 const toneOf = (trend: MetricCardTrend, goodWhen: MetricCardProps["goodWhen"]): MetricCardTrend =>
