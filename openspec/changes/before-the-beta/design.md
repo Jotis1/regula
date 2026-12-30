@@ -13,7 +13,7 @@ La 0.28.0 sale con las tres primeras fusionadas.
 
 ## D2. Qué versión se queda
 
-Se queda la nueva, que es la del Figma y la que ya sale al añadir cualquier opción.
+Manda el Figma, que es el diseño original (decidido por Jotis). `MetricCard` está comprobada con su lámina: la tarjeta simple lleva el título pequeño y gris y la cifra en `display-sm`. Las otras siete se comparan con la suya antes de tocarlas, y si el Figma dice otra cosa que esta tabla, gana el Figma. Separarse del original queda para la 1.x.
 
 | Componente | Qué cambia para quien usaba la antigua |
 | --- | --- |

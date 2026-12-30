@@ -37,6 +37,7 @@
 
 ## 3. Recortes en los componentes (PR 3)
 
+- [ ] 3.0 Comparar con su lámina del Figma los siete componentes que faltan (D2)
 - [ ] 3.1 Una versión de `Message`, `SectionHeader` y `PageHeader`, probadas dentro de una fila
 - [ ] 3.2 Una versión de `MetricCard` e `InlineCTA`
 - [ ] 3.3 Una versión de `Table`, con `wrap` en las tablas de texto de la web y los ejemplos
