@@ -19,8 +19,8 @@
 
 ## 3. Lo demás y la salida (tercera PR)
 
-- [ ] 3.1 Textos de los ejemplos, de los ejemplos interactivos y sus grupos de props, de las composiciones y de los dibujos de las normas, que tienen que decir lo mismo que sus pies en inglés
-  - Hecho, salvo un hueco: unos 45 componentes de servidor (`Alert`, `SocialButton`, `StreamGoal`, `ExampleCard`...) llevan su texto por defecto en español y no leen `RegulaMessages`. En `/en/`, si el ejemplo no les pasa ese texto, sale en español. Va en el cambio `texts-follow-the-app`
+- [x] 3.1 Textos de los ejemplos, de los ejemplos interactivos y sus grupos de props, de las composiciones y de los dibujos de las normas, que tienen que decir lo mismo que sus pies en inglés
+  - Los textos por defecto de 42 componentes, que salían en español, los arregla `texts-follow-the-app`. Quedan los nombres de los eventos en las fichas de `StreamAlert` y `StreamEvents`: son lo que pinta el componente sin `labels`
 - [x] 3.2 Búsqueda, MCP con `lang`, JSON en `/en/` y contrato 0.15.0
 - [x] 3.8 Lo que pintan las páginas de tokens, de contraste y del MCP: tablas, títulos con sus anclas, avisos de muestra y las descripciones de los tokens, que vienen del paquete
 - [x] 3.3 Historial: changesets en los dos idiomas, su comprobación y el inglés de la 0.30.0
@@ -33,5 +33,5 @@
 ## 4. Cierre
 
 - [x] 4.1 Tests, tipos, normas, peso y accesibilidad. En navegador, un recorrido en inglés por cada tipo de página, no la batería entera
-- [ ] 4.2 Repasar la web en inglés en móvil y en ordenador, con los textos más largos
-- [ ] 4.3 Archivar
+- [x] 4.2 Repasar la web en inglés en móvil y en ordenador, con los textos más largos
+- [x] 4.3 Archivar

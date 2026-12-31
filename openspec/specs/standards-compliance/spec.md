@@ -506,13 +506,6 @@ Regula SHALL cumplir las normas de accesibilidad, rendimiento y SEO el día que 
 - **WHEN** corren el CI y los tests de la web en la rama principal
 - **THEN** pasan el test de las páginas construidas, el paso de peso por página y el de Lighthouse
 
-### Requirement: Regula declara lo que le falta de internacionalización
-Regula SHALL cumplir las normas de `lang` y de formatos con `Intl` el día que se publican, y SHALL declarar como excepciones con caducidad las normas de los catálogos de textos y de las frases sin concatenar, hasta que el cambio que mueve sus textos a catálogos las cierre.
-
-#### Scenario: Excepciones vigentes
-- **WHEN** alguien abre el fichero de excepciones el día que se publican las normas
-- **THEN** encuentra `LOC-003` y `LOC-004`, cada una con su motivo y su fecha
-
 ### Requirement: Instrucciones de agentes comprobadas
 La comprobación de las normas de desarrollo SHALL fallar, nombrando el fichero y la norma, si:
 - no hay `AGENTS.md` en la raíz, no enlaza a la guía o no enseña los comandos del repo;
