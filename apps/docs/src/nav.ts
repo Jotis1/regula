@@ -124,6 +124,16 @@ export const docNav: NavSection[] = [
 				keywords: "tailwind next astro",
 			},
 			{
+				label: TEXTS.pages["/start/update/"],
+				href: "/start/update/",
+				keywords: "update upgrade migrar beta npm bun",
+			},
+			{
+				label: TEXTS.pages["/start/brand/"],
+				href: "/start/brand/",
+				keywords: "brandCss color logo favicon cliente personalizar",
+			},
+			{
 				label: TEXTS.pages["/start/typography/"],
 				href: "/start/typography/",
 				keywords: "prose markdown mdx blog letra fuente escala",

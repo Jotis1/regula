@@ -30,6 +30,8 @@ export const nav: NavTexts = {
 	pages: {
 		"/": "What Regula is",
 		"/start/install/": "Installation",
+		"/start/update/": "Updating to a new version",
+		"/start/brand/": "Your brand",
 		"/start/typography/": "Typography and long texts",
 		"/start/mcp/": "MCP server",
 		"/changelog/": "Changelog",

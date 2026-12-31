@@ -26,7 +26,7 @@ const text = (result: Awaited<ReturnType<Client["callTool"]>>) =>
 describe("conexión", () => {
 	it("initialize devuelve el nombre, la versión del contrato y la capacidad de herramientas, sin credenciales", async () => {
 		const client = await connect();
-		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.15.0" });
+		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.16.0" });
 		expect(client.getServerCapabilities()).toHaveProperty("tools");
 		await client.close();
 	});
@@ -133,7 +133,7 @@ describe("una llamada con éxito y, si tiene parámetros, otra con error por her
 			ok: { name: "install" },
 			okText: "@tailwindcss/postcss",
 			bad: { name: "instalar" },
-			badText: "install, mcp, typography",
+			badText: "brand, install, mcp, typography, update",
 		},
 	];
 

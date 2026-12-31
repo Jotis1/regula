@@ -270,11 +270,11 @@ La web SHALL publicar `/changes.json` con todas las versiones, sus paquetes y su
 - **THEN** en el JSON lleva `breaking: true`
 
 ### Requirement: Instrucciones para actualizar
-Las instrucciones que el servidor manda al conectarse SHALL pedir al agente que, antes de actualizar Regula en una app, mire la versión instalada y llame a `list_changes` con ella.
+Las instrucciones que el servidor manda al conectarse SHALL pedir al agente que, antes de actualizar Regula en una app, mire la versión instalada, llame a `list_changes` con ella y lea la guía `update` con `get_guide`.
 
 #### Scenario: Instrucciones al conectar
 - **WHEN** un cliente MCP envía `initialize`
-- **THEN** las `instructions` nombran `list_changes` y dicen de dónde sacar la versión instalada
+- **THEN** las `instructions` nombran `list_changes` y la guía `update`, y dicen de dónde sacar la versión instalada
 
 ### Requirement: Búsqueda con frases
 Cuando ningún resultado contiene todas las palabras, las búsquedas del servidor SHALL devolver los que contienen más, sin contar las palabras de menos de cuatro letras. Entre los que coinciden por su texto, SHALL ir antes el que empieza por lo buscado.

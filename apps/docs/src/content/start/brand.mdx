@@ -1,0 +1,87 @@
+---
+title: Tu marca
+description: Cómo poner tu color, tu nombre, tu logo, tu favicon y tu letra en una app hecha con Regula.
+---
+
+import Code from "../../components/compose/Code.astro";
+
+export const HEADER = `import { HeaderNav } from "@jotis-me/react";
+
+<HeaderNav
+	brand={
+		<a href="/">
+			<img src="/logo.svg" alt="Casa Lola" width={120} height={32} />
+		</a>
+	}
+	items={[{ label: "Carta", href: "/carta" }]}
+/>`;
+
+Regula viene con su índigo y sus letras. Para poner los tuyos no hace falta tocar ningún componente.
+
+## El color
+
+`brandCss`, de `@jotis-me/tokens/brand`, recibe tu color y devuelve el CSS con todos los tokens de marca, en claro y en oscuro. Los componentes siguen usando `bg-brand-solid` y los demás. Puedes probar el tuyo en la [portada](/#marca-t).
+
+Añade el paquete a tu app, aunque ya llegue con `@jotis-me/react`: sin él en tu `package.json`, el `import` puede fallar.
+
+<Code code={"bun add @jotis-me/tokens"} language="sh" />
+
+Si el color es siempre el mismo, guarda el CSS en un fichero con un script:
+
+<Code
+	code={`import { writeFileSync } from "node:fs";
+import { brandCss } from "@jotis-me/tokens/brand";
+
+writeFileSync("src/styles/brand.css", brandCss("#0057b8"));`}
+	language="ts"
+/>
+
+Y léelo en tu hoja de estilos, junto a los de Regula:
+
+<Code
+	code={`@import "tailwindcss";
+@import "@jotis-me/react/styles.css";
+@import "./brand.css";`}
+	language="css"
+/>
+
+Si cada cliente tiene el suyo, ponlo en el layout, en el servidor:
+
+<Code code={`<style dangerouslySetInnerHTML={{ __html: brandCss(client.color) }} />`} language="tsx" />
+
+- Solo admite `#rgb` y `#rrggbb`. Con otra cosa lanza un error, así que un valor mal guardado no llega a la página.
+- Si la app tiene una política de seguridad de contenido estricta, el `<style>` necesita su `nonce`. El fichero CSS no.
+- Un rojo de marca se confunde con los errores. Los estados siguen llevando siempre palabra o icono.
+- No cambian `CreditCard`, los iconos de app ni los `utility-indigo-*`, que son un color y no la marca.
+
+## Hasta dónde llega el contraste
+
+- **Los botones, siempre.** Llevan tu color tal cual si el texto blanco se lee encima (4,5:1). Si es muy claro, como un amarillo, salen en un tono más oscuro. El color exacto queda para el logo.
+- **El texto de marca sobre el fondo de la página, también.** Medido con ocho colores, de un amarillo a un negro, en claro y en oscuro.
+- **Sobre el fondo suave de marca, no siempre.** En claro, `text-brand-tertiary` encima de `bg-brand-primary` se queda entre 4,1:1 y 4,4:1 con amarillos, naranjas, verdes y rojos. Ahí usa `text-brand-secondary`.
+
+Lo que tampoco llega con el índigo de Regula está en la [referencia de color](/standards/color/#contraste).
+
+## El nombre y el logo
+
+Van en `brand`, que tienen `HeaderNav`, `SidebarNav` y `Footer`. Admite un texto o lo que quieras pintar:
+
+<Code code={HEADER} language="tsx" />
+
+Pon el nombre en el `alt` si el logo va solo, y déjalo vacío si el nombre está escrito al lado. Mira el logo en los dos temas: uno negro desaparece en el oscuro. `AppIcon` es el icono de las apps de jotis.me, no lo uses para el tuyo.
+
+## El favicon
+
+En Next.js basta con dejar los ficheros en `app/`: `icon.svg` para la pestaña y `apple-icon.png`, de 180 px, para la pantalla de inicio del iPhone. Next escribe las etiquetas.
+
+En Astro, los ficheros van en `public/` y las etiquetas, en el `<head>` del layout:
+
+<Code
+	code={`<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+<link rel="apple-touch-icon" href="/apple-icon.png" />`}
+	language="html"
+/>
+
+## La letra
+
+Puedes cambiar las tres familias, o solo una. Está en [La letra de un cliente](/start/typography/#la-letra-de-un-cliente), con el código de Next.js y de Astro.

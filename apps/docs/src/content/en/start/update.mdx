@@ -1,0 +1,54 @@
+---
+title: Updating to a new version
+description: How to move an app to a new version of Regula, what to look at first and how to try the beta.
+---
+
+import Code from "../../../components/compose/Code.astro";
+
+There are four steps: see which version you have, read what has changed, update the packages and check the app. An agent with the [MCP server](/start/mcp/) follows the same ones.
+
+## Which version you have
+
+<Code code={"bun pm ls"} language="sh" />
+
+Find the `@jotis-me` lines. Look at the installed version, not the one in `package.json`: that is a range, such as `^0.30.0`, and does not say which one you have.
+
+## What has changed
+
+The [changelog](/changelog/) covers each version, from the newest to the oldest. Read from yours upwards, and start with the entries marked as a breaking change: they say what you have to change in your code.
+
+With an agent, `list_changes` gives only what there is since your version:
+
+<Code code={'list_changes({ from: "0.30.0" })'} language="js" />
+
+## Updating the packages
+
+<Code code={"bun add @jotis-me/react@latest"} language="sh" />
+
+The Regula packages always come out together and with the same number. If your `package.json` also has `@jotis-me/assets` or `@jotis-me/tokens`, update them in the same command:
+
+<Code code={"bun add @jotis-me/react@latest @jotis-me/assets@latest @jotis-me/tokens@latest"} language="sh" />
+
+**`bun update` is not enough before 1.0.** With `^0.30.0` it installs the fixes of 0.30, but it does not move to 0.31, and it does not tell you: in a 0.x version, each middle number can break something. `bun outdated` does show that there is a newer one.
+
+## Checking the app
+
+- **The types.** What has been removed or renamed comes up as a TypeScript error, with its file and its line.
+- **The build and the tests.** With them you see what the types do not look at, such as a colour class that no longer exists.
+- **Your eyes.** A change in how something looks gives no error. Open the screens that use the components named in the changelog, in light and in dark.
+
+## Trying the beta
+
+The first one will be the one for 1.0. The betas come out with the `beta` tag, so only those who ask for them get them:
+
+<Code code={"bun add --exact @jotis-me/react@beta"} language="sh" />
+
+`--exact` saves that version and not a range. Something can change from one beta to the next, and this way you only change when you want to. To go back to the stable one:
+
+<Code code={"bun add @jotis-me/react@latest"} language="sh" />
+
+## What can change at each stage
+
+- **Before the first beta**, a version can remove something without warning. The changelog says so.
+- **From the first beta**, what is going to be removed is marked first with `@deprecated` and with what replaces it. Your editor shows it crossed out.
+- **From 1.0**, only a change of the first number breaks anything. It is in the [versioning standards](/standards/versioning/#ver-001).

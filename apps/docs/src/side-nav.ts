@@ -38,6 +38,7 @@ import {
 	PlayCircle,
 	Printer,
 	RefreshCcw01,
+	RefreshCw01,
 	Route,
 	Ruler,
 	SearchMd,
@@ -111,6 +112,8 @@ const AREA_ICONS: Record<string, IconProp> = {
 const PAGE_ICONS: Record<string, IconProp | undefined> = {
 	"/": HomeLine,
 	"/start/install/": Download01,
+	"/start/update/": RefreshCw01,
+	"/start/brand/": Brush01,
 	"/start/typography/": Type01,
 	"/start/mcp/": Server01,
 	"/changelog/": ClockRewind,

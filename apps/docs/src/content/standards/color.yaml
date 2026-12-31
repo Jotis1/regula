@@ -176,7 +176,7 @@ rules:
           Una app hecha para un cliente cambia el índigo con `brandCss`, de `@jotis-me/tokens/brand`. No se redefinen los
           tokens a mano ni se cambian las clases de los componentes.
       rationale: >-
-          `brandCss` saca de un color todos los tokens de marca, en claro y en oscuro, con el contraste resuelto. A mano
+          `brandCss` saca de un color todos los tokens de marca, en claro y en oscuro, con los botones legibles. A mano
           siempre falta alguno: el foco, el hover o el tema oscuro.
       examples:
           good:
