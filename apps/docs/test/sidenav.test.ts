@@ -39,6 +39,8 @@ describe("sidebarTree, en el lateral", () => {
 		expect(start.map((i) => i.href)).toEqual([
 			"/",
 			"/start/install/",
+			"/start/update/",
+			"/start/brand/",
 			"/start/typography/",
 			"/start/mcp/",
 			"/changelog/",

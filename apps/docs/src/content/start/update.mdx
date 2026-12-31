@@ -1,0 +1,54 @@
+---
+title: Actualizar de versión
+description: Cómo pasar una app a una versión nueva de Regula, qué mirar antes y cómo probar la beta.
+---
+
+import Code from "../../components/compose/Code.astro";
+
+Son cuatro pasos: ver qué versión tienes, leer qué ha cambiado, subir los paquetes y comprobar la app. Si lo hace un agente con el [servidor MCP](/start/mcp/), sigue los mismos.
+
+## Qué versión tienes
+
+<Code code={"bun pm ls"} language="sh" />
+
+Busca las líneas de `@jotis-me`. Mira la versión instalada, no la de `package.json`: ahí hay un rango, como `^0.30.0`, y no dice cuál tienes.
+
+## Qué ha cambiado
+
+El [historial de cambios](/changelog/) cuenta cada versión, de la más nueva a la más antigua. Lee desde la tuya hacia arriba y empieza por las entradas de «Cambio que rompe»: dicen qué hay que cambiar en tu código.
+
+Con un agente, `list_changes` da solo lo que hay desde tu versión:
+
+<Code code={'list_changes({ from: "0.30.0" })'} language="js" />
+
+## Subir los paquetes
+
+<Code code={"bun add @jotis-me/react@latest"} language="sh" />
+
+Los paquetes de Regula salen siempre juntos y con el mismo número. Si en tu `package.json` tienes también `@jotis-me/assets` o `@jotis-me/tokens`, súbelos en el mismo comando:
+
+<Code code={"bun add @jotis-me/react@latest @jotis-me/assets@latest @jotis-me/tokens@latest"} language="sh" />
+
+**`bun update` no basta antes de la 1.0.** Con `^0.30.0` instala los arreglos de la 0.30, pero no pasa a la 0.31, y no avisa: en una versión 0.x, cada número del medio puede romper algo. `bun outdated` sí enseña que hay una más nueva.
+
+## Comprobar la app
+
+- **Los tipos.** Lo que se ha quitado o cambiado de nombre sale como un error de TypeScript, con su fichero y su línea.
+- **La construcción y los tests.** Con ellos ves lo que los tipos no miran, como una clase de color que ya no existe.
+- **Los ojos.** Un cambio de aspecto no da ningún error. Abre las pantallas que usan los componentes que nombra el historial, en claro y en oscuro.
+
+## Probar la beta
+
+La primera será la de la 1.0. Las betas salen con la etiqueta `beta`, así que solo las recibe quien las pide:
+
+<Code code={"bun add --exact @jotis-me/react@beta"} language="sh" />
+
+`--exact` guarda esa versión y no un rango. De una beta a la siguiente puede cambiar algo, y así solo cambias cuando tú quieres. Para volver a la estable:
+
+<Code code={"bun add @jotis-me/react@latest"} language="sh" />
+
+## Qué puede cambiar en cada etapa
+
+- **Antes de la primera beta**, una versión puede quitar algo sin aviso previo. El historial lo dice.
+- **Desde la primera beta**, lo que se vaya a quitar se marca antes con `@deprecated` y con lo que lo sustituye. Tu editor lo enseña tachado.
+- **Desde la 1.0**, solo rompe un cambio del primer número. Está en las [normas de versiones](/standards/versioning/#ver-001).

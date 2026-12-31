@@ -33,6 +33,8 @@ export const nav = {
 	pages: {
 		"/": "Qué es Regula",
 		"/start/install/": "Instalación",
+		"/start/update/": "Actualizar de versión",
+		"/start/brand/": "Tu marca",
 		"/start/typography/": "Tipografía y textos largos",
 		"/start/mcp/": "Servidor MCP",
 		"/changelog/": "Historial de cambios",

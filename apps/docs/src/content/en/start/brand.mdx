@@ -1,0 +1,87 @@
+---
+title: Your brand
+description: How to put your colour, your name, your logo, your favicon and your typeface in an app made with Regula.
+---
+
+import Code from "../../../components/compose/Code.astro";
+
+export const HEADER = `import { HeaderNav } from "@jotis-me/react";
+
+<HeaderNav
+	brand={
+		<a href="/">
+			<img src="/logo.svg" alt="Casa Lola" width={120} height={32} />
+		</a>
+	}
+	items={[{ label: "Menu", href: "/menu" }]}
+/>`;
+
+Regula comes with its own indigo and typefaces. You do not have to touch any component to put in yours.
+
+## The colour
+
+`brandCss`, from `@jotis-me/tokens/brand`, takes your colour and returns the CSS with all the brand tokens, in light and in dark. The components keep using `bg-brand-solid` and the rest. You can try yours on the [home page](/#marca-t).
+
+Add the package to your app, even though it already comes with `@jotis-me/react`: without it in your `package.json`, the `import` can fail.
+
+<Code code={"bun add @jotis-me/tokens"} language="sh" />
+
+If the colour is always the same, save the CSS in a file with a script:
+
+<Code
+	code={`import { writeFileSync } from "node:fs";
+import { brandCss } from "@jotis-me/tokens/brand";
+
+writeFileSync("src/styles/brand.css", brandCss("#0057b8"));`}
+	language="ts"
+/>
+
+And read it in your style sheet, next to the Regula ones:
+
+<Code
+	code={`@import "tailwindcss";
+@import "@jotis-me/react/styles.css";
+@import "./brand.css";`}
+	language="css"
+/>
+
+If each client has their own, put it in the layout, on the server:
+
+<Code code={`<style dangerouslySetInnerHTML={{ __html: brandCss(client.color) }} />`} language="tsx" />
+
+- It only accepts `#rgb` and `#rrggbb`. With anything else it throws an error, so a badly stored value does not reach the page.
+- If the app has a strict content security policy, the `<style>` needs its `nonce`. The CSS file does not.
+- A brand red gets mistaken for errors. States still always have a word or an icon.
+- `CreditCard`, the app icons and the `utility-indigo-*` do not change: they are a colour, not the brand.
+
+## How far the contrast goes
+
+- **The buttons, always.** They use your colour as it is if white text can be read on it (4.5:1). If it is very light, such as a yellow, they come out in a darker tone. The exact colour is left for the logo.
+- **The brand text on the background of the page, too.** Measured with eight colours, from a yellow to a black, in light and in dark.
+- **On the soft brand background, not always.** In light, `text-brand-tertiary` on `bg-brand-primary` stays between 4.1:1 and 4.4:1 with yellows, oranges, greens and reds. Use `text-brand-secondary` there.
+
+What does not reach it with Regula's own indigo either is in the [colour reference](/standards/color/#contrast).
+
+## The name and the logo
+
+They go in `brand`, which `HeaderNav`, `SidebarNav` and `Footer` have. It takes a text or whatever you want to show:
+
+<Code code={HEADER} language="tsx" />
+
+Put the name in the `alt` if the logo is on its own, and leave it empty if the name is written beside it. Look at the logo in both themes: a black one disappears in the dark one. `AppIcon` is the icon of the jotis.me apps, do not use it for yours.
+
+## The favicon
+
+In Next.js, just leave the files in `app/`: `icon.svg` for the tab and `apple-icon.png`, at 180 px, for the home screen of the iPhone. Next writes the tags.
+
+In Astro, the files go in `public/` and the tags, in the `<head>` of the layout:
+
+<Code
+	code={`<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+<link rel="apple-touch-icon" href="/apple-icon.png" />`}
+	language="html"
+/>
+
+## The typeface
+
+You can change the three families, or just one. It is in [A client's typeface](/start/typography/#a-clients-typeface), with the code for Next.js and for Astro.

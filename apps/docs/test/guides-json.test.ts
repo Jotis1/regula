@@ -23,7 +23,7 @@ describe("get_guide", () => {
 		const { guides } = JSON.parse(run("get_guide", {}).text);
 		const names = (kind: string) =>
 			guides.filter((g: { kind: string }) => g.kind === kind).map((g: { name: string }) => g.name);
-		expect(names("guide")).toEqual(["install", "mcp", "typography"]);
+		expect(names("guide")).toEqual(["brand", "install", "mcp", "typography", "update"]);
 		expect(
 			names("recipe")
 				.map((n: string) => `/recipes/${n}/`)
@@ -83,7 +83,9 @@ describe("get_guide", () => {
 	it("a name that does not exist is an error with the ones there are", () => {
 		const result = run("get_guide", { name: "nada" });
 		expect(result).toMatchObject({ isError: true });
-		expect(result.text).toMatch(/^No guide "nada"\. Guides: .*product-home.*install, mcp, typography\.$/);
+		expect(result.text).toMatch(
+			/^No guide "nada"\. Guides: .*product-home.*brand, install, mcp, typography, update\.$/,
+		);
 	});
 });
 

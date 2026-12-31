@@ -120,7 +120,7 @@ rules:
             An app made for a client changes the indigo with `brandCss`, from `@jotis-me/tokens/brand`. Do not redefine the
             tokens by hand or change the classes of the components.
         rationale: >-
-            From one colour, `brandCss` works out all the brand tokens, in light and in dark, with the contrast sorted out.
+            From one colour, `brandCss` works out all the brand tokens, in light and in dark, with buttons that can be read.
             By hand, something is always missing: the focus, the hover or the dark theme.
         good:
             - One colour, and out come all the brand tokens

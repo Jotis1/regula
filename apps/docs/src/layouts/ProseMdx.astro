@@ -27,7 +27,7 @@ const edit = `https://github.com/Jotis1/regula/edit/main/apps/docs/${file}`;
 const lang = langOf(Astro.url.pathname);
 const { nav, shell } = textsOf(lang);
 const toc = headings.filter((h) => h.depth === 2);
-// The guide of long texts and the MCP are parts of Empezar and not steps of the reading path: they go back to the
+// The other guides are parts of Empezar and not steps of the reading path: they go back to the
 // installation and have no next. The recipes follow each other
 const install = { label: nav.pages["/start/install/"], href: "/start/install/" };
 const steps = recipes.items.map((r) => named(r, nav));
@@ -37,6 +37,8 @@ const pages: Record<string, { prev: typeof install; next?: typeof install }> = {
 		prev: { label: nav.pages["/"], href: "/" },
 		next: { label: nav.sections.standards, href: "/standards/" },
 	},
+	update: { prev: install },
+	brand: { prev: install },
 	typography: { prev: install },
 	mcp: { prev: install },
 };
