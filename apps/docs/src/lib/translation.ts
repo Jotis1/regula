@@ -101,7 +101,7 @@ const shape = (text: string): string[] =>
 		});
 
 /** Words that are only Spanish and are in almost any sentence of it. */
-const SPANISH = /[«»¿¡ñ]|(?<![\p{L}"])(que|los|las|una|del|para|con|por|cuando|está|más)(?!\p{L})/iu;
+export const SPANISH = /[«»¿¡ñ]|(?<![\p{L}"])(que|los|las|una|del|para|con|por|cuando|está|más)(?!\p{L})/iu;
 
 const missing = (from: string[], to: string[]) => {
 	const left = [...to];

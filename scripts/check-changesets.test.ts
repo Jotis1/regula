@@ -6,6 +6,7 @@ import {
 	changesWhatShips,
 	check,
 	coveredBy,
+	inBothLanguages,
 	isVersionBranch,
 	type PublishedPackage,
 	uncovered,
@@ -30,7 +31,7 @@ const pkg = (over: Partial<PublishedPackage> = {}): PublishedPackage => ({
 	...over,
 });
 const changeset = (...names: string[]) =>
-	`---\n${names.map((n) => `"${n}": patch`).join("\n")}\n---\n\nUn cambio para quien usa el paquete.\n`;
+	`---\n${names.map((n) => `"${n}": patch`).join("\n")}\n---\n\nUn cambio para quien usa el paquete.\n\n**English**\n\nA change for whoever uses the package.\n`;
 
 describe("coveredBy", () => {
 	it("reads the packages named in the frontmatter", () => {
@@ -229,5 +230,18 @@ describe("check, on a Git repository", () => {
 
 	it("fails clearly when the commits cannot be compared", () => {
 		expect(check(dir, "0".repeat(40), "HEAD").ok).toBe(false);
+	});
+});
+
+describe("inBothLanguages", () => {
+	it("asks for the English under its own line", () => {
+		const [spanish] = changeset("@jotis-me/react").split("**English**") as [string];
+		expect(inBothLanguages(spanish)).toBe(false);
+		expect(inBothLanguages(`${spanish}\n**English**\n`)).toBe(false);
+		expect(inBothLanguages(changeset("@jotis-me/react"))).toBe(true);
+	});
+
+	it("asks nothing of an empty changeset", () => {
+		expect(inBothLanguages("---\n---\n\nSolo cambia un test.\n")).toBe(true);
 	});
 });

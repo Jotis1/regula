@@ -79,7 +79,8 @@ rules:
       statement: >-
           Un changeset cuenta qué cambia para quien usa el paquete, no cómo se ha hecho. Siempre con la misma forma: una
           frase que resume el cambio y, si toca varias cosas, una lista con un punto por componente que empieza por su
-          nombre. Si rompe, empieza por «**Cambio que rompe:**» y dice qué hay que cambiar. Va en español (LNG-002).
+          nombre. Si rompe, empieza por «**Cambio que rompe:**» y dice qué hay que cambiar. Va en español (LNG-002). Si el
+          historial se publica también en inglés, el inglés va debajo, tras una línea `**English**`.
       rationale: >-
           El changelog público sale de aquí. «Refactor del cálculo de huecos» no le dice nada a quien instala el paquete;
           «`CalendarView` ya no solapa eventos» sí. Con la misma forma en todas las entradas, se encuentra de un vistazo si algo

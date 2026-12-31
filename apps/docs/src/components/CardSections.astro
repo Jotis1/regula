@@ -59,7 +59,7 @@ const box = "rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] md:
 							<ExampleCard verdict={verdict} labels={t.verdict} caption={pair[verdict].caption}>
 								{/* The caption with its markup (`código`): the slot wins over the prop, which only satisfies the type */}
 								<span slot="caption" set:html={inline(pair[verdict].caption)} />
-								<Specimens name={name} side={pair[verdict]} />
+								<Specimens name={name} lang={lang} side={pair[verdict]} />
 							</ExampleCard>
 						))}
 					</div>

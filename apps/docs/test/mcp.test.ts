@@ -26,7 +26,7 @@ const text = (result: Awaited<ReturnType<Client["callTool"]>>) =>
 describe("conexión", () => {
 	it("initialize devuelve el nombre, la versión del contrato y la capacidad de herramientas, sin credenciales", async () => {
 		const client = await connect();
-		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.14.0" });
+		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.15.0" });
 		expect(client.getServerCapabilities()).toHaveProperty("tools");
 		await client.close();
 	});
@@ -54,6 +54,23 @@ describe("conexión", () => {
 			expect(t.annotations?.openWorldHint, t.name).toBe(false);
 		}
 		await client.close();
+	});
+
+	it("`lang` pide los datos en su idioma, y sin él van en español", async () => {
+		const asked: string[] = [];
+		const load = async (lang: string) => {
+			asked.push(lang);
+			return data;
+		};
+		const transport = new StreamableHTTPClientTransport(new URL(URL_MCP), {
+			fetch: (input, init) => handle(new Request(input, init), { load }),
+		});
+		const client = new Client({ name: "test", version: "0.0.0" });
+		await client.connect(transport);
+		await client.callTool({ name: "get_standard", arguments: { id: "CMP-001" } });
+		await client.callTool({ name: "get_standard", arguments: { id: "CMP-001", lang: "en" } });
+		await client.close();
+		expect(asked).toEqual(["es", "en"]);
 	});
 
 	it("un GET responde 405 con un enlace a la guía", async () => {
@@ -284,8 +301,8 @@ describe("loadData", () => {
 			asked.push(url);
 			return Response.json(files[new URL(url).pathname]);
 		};
-		const first = await loadData("https://a.example", get);
-		await loadData("https://a.example", get);
+		const first = await loadData("https://a.example", "es", get);
+		await loadData("https://a.example", "es", get);
 		expect(first.standards.version).toBe(VERSION);
 		expect(asked.sort()).toEqual(
 			Object.keys(files)
@@ -298,8 +315,8 @@ describe("loadData", () => {
 		let up = false;
 		const get = async (url: string) =>
 			up ? Response.json(files[new URL(url).pathname]) : new Response("no", { status: 503 });
-		await expect(loadData("https://b.example", get)).rejects.toThrow(/503/);
+		await expect(loadData("https://b.example", "es", get)).rejects.toThrow(/503/);
 		up = true;
-		await expect(loadData("https://b.example", get)).resolves.toHaveProperty("tokens");
+		await expect(loadData("https://b.example", "es", get)).resolves.toHaveProperty("tokens");
 	});
 });

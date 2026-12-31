@@ -4,6 +4,7 @@ import { colors, radius, shadows, spacing } from "@jotis-me/tokens";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import TokenExplorer from "../src/components/TokenExplorer.astro";
+import { tokens } from "../src/lib/i18n/es/tokens";
 import { tokenMatches, tokenStatus } from "../src/lib/token-explorer";
 import { explorerFamilies, radiusRows, shadowRows, spacingRows, utilityFor } from "../src/lib/tokens";
 
@@ -59,10 +60,13 @@ describe("explorador de tokens de color", () => {
 	});
 
 	it("anuncia el recuento de la familia y de lo filtrado", () => {
-		expect(tokenStatus(23, 23, "Texto", "")).toBe("23 tokens de Texto");
-		expect(tokenStatus(1, 1, "Texto", "")).toBe("1 token de Texto");
-		expect(tokenStatus(1, 23, "Texto", "placeholder")).toBe("1 de 23 tokens de Texto con «placeholder»");
-		expect(tokenStatus(0, 23, "Texto", "zzzz")).toBe("Ningún token de Texto con «zzzz»");
+		const { status } = tokens.explorer;
+		expect(tokenStatus(status, 23, 23, "Texto", "")).toBe("23 tokens de Texto");
+		expect(tokenStatus(status, 1, 1, "Texto", "")).toBe("1 token de Texto");
+		expect(tokenStatus(status, 1, 23, "Texto", "placeholder")).toBe(
+			"1 de 23 tokens de Texto con «placeholder»",
+		);
+		expect(tokenStatus(status, 0, 23, "Texto", "zzzz")).toBe("Ningún token de Texto con «zzzz»");
 	});
 
 	describe("lo que pinta el servidor", () => {

@@ -2,8 +2,9 @@
 // with what each one has in its side navigation. It hydrates only on narrow screens (`client:media` in SiteHeader.astro),
 // so on a wide one this code, with the whole navigation, does not load. The theme and the search stay in the bar.
 import { AppIcon, HeaderNav } from "@jotis-me/react";
+import { Globe01 } from "@untitledui/icons";
 import { SiteSearch } from "../features/search/SiteSearch";
-import { hrefIn, type Lang } from "../lib/i18n";
+import { hrefIn, type Lang, otherLang } from "../lib/i18n";
 import type { NavTexts } from "../lib/i18n/es/nav";
 import type { ShellTexts } from "../lib/i18n/es/shell";
 import { menuItems } from "../nav";
@@ -14,12 +15,15 @@ interface SiteHeaderMobileProps {
 	/** Path of the current page, without its language. */
 	current: string;
 	lang: Lang;
+	/** The name of the other language, for its link in the menu. */
+	otherName: string;
 	/** The names of the navigation, if they are not the Spanish ones, which come with it. */
 	nav?: NavTexts;
 	texts: Pick<ShellTexts, "sections" | "theme" | "search">;
 }
 
-export function SiteHeaderMobile({ current, lang, nav, texts }: SiteHeaderMobileProps) {
+export function SiteHeaderMobile({ current, lang, otherName, nav, texts }: SiteHeaderMobileProps) {
+	const other = otherLang(lang);
 	return (
 		<InLang lang={lang}>
 			<HeaderNav
@@ -40,7 +44,18 @@ export function SiteHeaderMobile({ current, lang, nav, texts }: SiteHeaderMobile
 						jotis.me
 					</a>
 				}
-				items={menuItems(current, lang, nav)}
+				items={[
+					...menuItems(current, lang, nav),
+					{
+						label: (
+							<span lang={other} data-lang={other}>
+								{otherName}
+							</span>
+						),
+						icon: Globe01,
+						href: hrefIn(other, current),
+					},
+				]}
 				mobileActions
 				actions={
 					<>

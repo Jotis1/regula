@@ -6,4 +6,4 @@ import { handle } from "./server";
 export const prerender = false;
 
 export const ALL: APIRoute = ({ request, url }) =>
-	handle(request, { load: () => loadData(dataOrigin(url, process.env)) });
+	handle(request, { load: (lang) => loadData(dataOrigin(url, process.env), lang) });

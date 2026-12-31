@@ -26,7 +26,8 @@ export default defineConfig({
 	// 127.0.0.1 and not localhost: on Windows localhost is ::1 and 127.0.0.1, `astro preview` listened only on ::1, and a
 	// failed attempt fell back to the address with nobody listening (ERR_CONNECTION_REFUSED). The `preview` script fixes
 	// the host.
-	use: { baseURL: BASE },
+	// Whoever reads Spanish: with a browser in English, each page also shows the notice of its other language
+	use: { baseURL: BASE, locale: "es-ES" },
 	projects: [
 		{ name: "chromium", use: { browserName: "chromium" } },
 		{ name: "firefox", use: { browserName: "firefox" }, ...OTHERS },

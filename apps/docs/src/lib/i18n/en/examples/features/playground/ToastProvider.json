@@ -1,0 +1,15 @@
+{
+	"Registrar pago": "Record payment",
+	"Éxito": "Success",
+	"Error": "Error",
+	"Enviar recibo": "Send receipt",
+	"Solo título": "Title only",
+	"Cambios guardados": "Changes saved",
+	"Con progreso": "With progress",
+	"Subir recibo": "Upload receipt",
+	"Recibo subido": "Receipt uploaded",
+	"RegistrarPago": "RecordPayment",
+	"EnviarRecibo": "SendReceipt",
+	"SubirRecibo": "UploadReceipt",
+	"function SubirRecibo() {\n\tconst { show, update } = useToast();\n\tconst subir = () => {\n\t\tconst id = show({ title: \"Subiendo recibo.pdf\", progress: 0 });\n\t\t// Aquí va tu subida, que avisa de cómo va\n\t\tsetTimeout(() => update(id, { progress: 60 }), 1000);\n\t\tsetTimeout(() => update(id, { title: \"Recibo subido\", progress: 100 }), 2000);\n\t};\n\treturn <Button onClick={subir}>Subir recibo</Button>;\n}": "function UploadReceipt() {\n\tconst { show, update } = useToast();\n\tconst upload = () => {\n\t\tconst id = show({ title: \"Uploading receipt.pdf\", progress: 0 });\n\t\t// Your upload goes here and reports its progress\n\t\tsetTimeout(() => update(id, { progress: 60 }), 1000);\n\t\tsetTimeout(() => update(id, { title: \"Receipt uploaded\", progress: 100 }), 2000);\n\t};\n\treturn <Button onClick={upload}>Upload receipt</Button>;\n}"
+}

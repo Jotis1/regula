@@ -190,7 +190,7 @@ export const docNav: NavSection[] = [
 /** The pages that are not of a component (home page, installation, recipes, icons and standards), by section. */
 export const nav = docNav
 	.filter((s) => s.items.length > 0)
-	.map((s) => ({ title: s.title, items: [...s.items, ...s.groups.flatMap((g) => g.items)] }));
+	.map((s) => ({ id: s.id, title: s.title, items: [...s.items, ...s.groups.flatMap((g) => g.items)] }));
 
 /** An entry with its name in another language. The components are named the same in every one. */
 export const named = <T extends { href: string; label: string }>(item: T, texts: NavTexts): T => ({

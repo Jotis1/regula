@@ -1,0 +1,9 @@
+{
+	".csv": ".csv",
+	"CSV (máx. 10 MB)": "CSV (max. 10 MB)",
+	"gastos-octubre.csv": "october-expenses.csv",
+	"gastos-2027.csv": "2027-expenses.csv",
+	"Uno listo y otro con error": "One done and one with an error",
+	"Pasa de 10 MB.": "It is over 10 MB.",
+	"Hace falta un archivo subiendo.": "It needs a file being uploaded."
+}

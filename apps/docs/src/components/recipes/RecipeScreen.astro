@@ -3,20 +3,23 @@
 // buttons out of the tab order, and the name of the drawing is on the outside, because what is inert is not read.
 import { langOf } from "../../lib/i18n";
 import { textsOf } from "../../lib/i18n/texts";
-import { SCREENS } from "./screens";
+import { Drawn } from "../InLang";
+import { SCREENS as SCREENS_ES } from "./screens";
+import { SCREENS as SCREENS_EN } from "./screens.tsx?en";
 
 interface Props {
 	slug: string;
 }
-const slug = Astro.props.slug as keyof typeof SCREENS;
+const lang = langOf(Astro.url.pathname);
+const SCREENS = lang === "en" ? SCREENS_EN : SCREENS_ES;
+const slug = Astro.props.slug as keyof typeof SCREENS_ES;
 const Screen = SCREENS[slug];
 if (!Screen) throw new Error(`/recipes/${slug}/ has no screen: add it to components/recipes/screens.tsx`);
-const lang = langOf(Astro.url.pathname);
 const label = textsOf(lang).recipes.labels[slug];
 ---
 
 <div role="img" aria-label={label} data-recipe-screen data-pagefind-ignore>
 	<div inert class="@container overflow-hidden rounded-2xl bg-primary font-body text-primary ring-1 ring-secondary">
-		<Screen lang={lang} />
+		<Drawn lang={lang} of={Screen} />
 	</div>
 </div>

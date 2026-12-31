@@ -30,6 +30,13 @@ export function coveredBy(changeset: string): string[] | "all" {
 	return names.length === 0 ? "all" : names;
 }
 
+/** Whether a changeset that releases something says it in both languages (LNG-002): the English goes under `**English**`. */
+export function inBothLanguages(changeset: string): boolean {
+	if (coveredBy(changeset) === "all") return true;
+	const [es, en] = changeset.replace(/^---[\s\S]*?\n---/, "").split(/^\*\*English\*\*\s*$/m);
+	return !!es?.trim() && !!en?.trim();
+}
+
 /** The package.json minus what is not shipped to the people who install the package. */
 const shipped = (pkg: Record<string, unknown> | null) => {
 	if (!pkg) return null;
@@ -115,7 +122,8 @@ export function check(
 		git(["diff", "--name-only", "--diff-filter=ACMR", `${base}...${head}`, "--", ".changeset"], root),
 	).filter((f) => f.endsWith(".md") && !f.endsWith("README.md"));
 	// The changesets as the PR brings them, not as they are in the working tree
-	const changesets = added.flatMap((f) => git(["show", `${head}:${f}`], root) ?? []);
+	const texts = added.map((f) => [f, git(["show", `${head}:${f}`], root) ?? ""] as const);
+	const changesets = texts.map(([, text]) => text);
 	const missing = uncovered(readPackages(root, base), lines(changed), changesets);
 	if (missing.length > 0)
 		return {
@@ -123,6 +131,14 @@ export function check(
 			message:
 				`This PR changes what these packages publish, and no changeset names them: ${missing.join(", ")}.\n` +
 				"Run `bun run changeset`, or add an empty changeset if there is nothing to release (VER-002).",
+		};
+	const single = texts.filter(([, text]) => !inBothLanguages(text)).map(([f]) => f);
+	if (single.length > 0)
+		return {
+			ok: false,
+			message:
+				`These changesets are only in one language: ${single.join(", ")}.\n` +
+				"Write the Spanish text, then a line with **English** and the same in English (VER-003).",
 		};
 	return { ok: true, message: `${changesets.length} changeset(s); every package that changed is covered.` };
 }

@@ -1,0 +1,11 @@
+{
+	"Una web": "A website",
+	"Una red wifi": "A Wi-Fi network",
+	"WIFI:T:WPA;S:Casa de Arthur;P:toalla42;;": "WIFI:T:WPA;S:Arthur's house;P:towel42;;",
+	"Un correo": "An email",
+	"mailto:hola@jotis.me?subject=Hola": "mailto:hello@jotis.me?subject=Hello",
+	"Un texto que no cabe": "A text that does not fit",
+	"Regula ": "Regula ",
+	"\"Regula \".repeat(500)": "\"Regula \".repeat(500)",
+	"QR para abrir Regula": "QR code to open Regula"
+}

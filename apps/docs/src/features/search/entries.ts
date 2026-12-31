@@ -27,23 +27,24 @@ const LIMIT: Record<SearchGroup, number> = {
 };
 
 // Typed by category: a category added to `/tokens.json` does not compile until it has its page here.
-const TOKEN_PAGE: Record<TokenCategory, [title: string, href: string]> = {
-	color: ["Color", "/standards/color/"],
-	type: ["Tipografía", "/standards/typography/"],
-	spacing: ["Espaciado y radios", "/standards/layout/"],
-	radius: ["Espaciado y radios", "/standards/layout/"],
-	width: ["Anchos", "/standards/layout/"],
-	shadow: ["Sombras", "/standards/states/"],
-	blur: ["Desenfoques", "/standards/states/"],
+const TOKEN_PAGE: Record<TokenCategory, string> = {
+	color: "/standards/color/",
+	type: "/standards/typography/",
+	spacing: "/standards/layout/",
+	radius: "/standards/layout/",
+	width: "/standards/layout/",
+	shadow: "/standards/states/",
+	blur: "/standards/states/",
 };
 
 /** The tokens of `/tokens.json` as search entries. `utility` gives the Tailwind class a token is used with, if it has one. */
 export function tokenEntries(
 	tokens: readonly FlatToken[],
+	pages: Record<TokenCategory, string>,
 	utility: (token: FlatToken) => string | undefined = () => undefined,
 ): SearchEntry[] {
 	return tokens.map((t) => {
-		const [title, href] = TOKEN_PAGE[t.category as TokenCategory];
+		const category = t.category as TokenCategory;
 		const size =
 			typeof t.value === "object" && "fontSize" in t.value
 				? `${t.value.fontSize}/${t.value.lineHeight}`
@@ -52,25 +53,18 @@ export function tokenEntries(
 		return {
 			group: "tokens",
 			label,
-			description: [title, size, t.usage].filter(Boolean).join(" - "),
-			href,
+			description: [pages[category], size, t.usage].filter(Boolean).join(" - "),
+			href: TOKEN_PAGE[category],
 			// Only what the label does not already say: the index is downloaded whole
 			keywords: label === t.name ? undefined : t.name,
 		};
 	});
 }
 
-const GALLERY_NOUN: Record<GalleryKind, string> = {
-	icons: "Icono de Untitled UI",
-	flags: "Bandera",
-	files: "Icono de tipo de archivo",
-	payments: "Método de pago",
-	cursors: "Cursor",
-};
-
 /** The entries of `/icons.json` as search entries: each opens its gallery with the icon chosen, on this same origin. */
 export function iconEntries(
 	icons: readonly { gallery: GalleryKind; name: string; title: string | null; url: string }[],
+	nouns: Record<GalleryKind, string>,
 ): SearchEntry[] {
 	return icons.map((e) => {
 		const { pathname, search } = new URL(e.url);
@@ -81,7 +75,7 @@ export function iconEntries(
 		return {
 			group: "icons",
 			label,
-			description: GALLERY_NOUN[e.gallery],
+			description: nouns[e.gallery],
 			href: pathname + search,
 			keywords: keywords || undefined,
 		};

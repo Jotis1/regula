@@ -5,8 +5,10 @@
 // biome-ignore lint/performance/noNamespaceImport: looks exports up by name, so it needs the whole module
 import * as Regula from "@jotis-me/react";
 import { type ComponentType, createElement, type ReactNode } from "react";
+import type { Lang } from "../lib/i18n";
 import type { ExampleSide, Specimen } from "../lib/playground";
 import { resolveIcons } from "../lib/playground-icons";
+import { InLang } from "./InLang";
 
 const COMPONENTS = Regula as unknown as Record<string, ComponentType<Record<string, unknown>>>;
 
@@ -34,30 +36,33 @@ interface Props {
 	/** The component of the page: the one of the specimens that do not name another. */
 	name: string;
 	side: ExampleSide;
+	lang: Lang;
 }
 
-export function Specimens({ name, side }: Props) {
+export function Specimens({ name, side, lang }: Props) {
 	const { specimens, width, frame } = side;
 	return (
-		<div
-			inert
-			className={
-				frame
-					? "relative w-full overflow-hidden rounded-lg"
-					: "flex w-full flex-wrap items-center justify-center gap-3"
-			}
-			style={frame ? { height: frame } : undefined}
-		>
-			{specimens.map((s, i) =>
-				width ? (
-					// biome-ignore lint/suspicious/noArrayIndexKey: fixed list, never reordered
-					<div key={i} className="w-full" style={{ maxWidth: width }}>
-						{nodeOf(s, name)}
-					</div>
-				) : (
-					nodeOf(s, name, i)
-				),
-			)}
-		</div>
+		<InLang lang={lang}>
+			<div
+				inert
+				className={
+					frame
+						? "relative w-full overflow-hidden rounded-lg"
+						: "flex w-full flex-wrap items-center justify-center gap-3"
+				}
+				style={frame ? { height: frame } : undefined}
+			>
+				{specimens.map((s, i) =>
+					width ? (
+						// biome-ignore lint/suspicious/noArrayIndexKey: fixed list, never reordered
+						<div key={i} className="w-full" style={{ maxWidth: width }}>
+							{nodeOf(s, name)}
+						</div>
+					) : (
+						nodeOf(s, name, i)
+					),
+				)}
+			</div>
+		</InLang>
 	);
 }

@@ -19,8 +19,8 @@ rules:
     LNG-002:
         title: The guide and the changelog are in Spanish
         statement: >-
-            The guide, commit messages, PR titles and descriptions, and changesets are in Spanish. Identifiers inside
-            them (`ChatBox`, `onSelect`) are written as they are.
+            The guide, commit messages, PR titles and descriptions, and changesets are in Spanish. It is the
+            original: what is published (the guide and the changelog) can also be in English. Identifiers inside them (`ChatBox`, `onSelect`) are written as they are.
         rationale: >-
             They are what the people who use and maintain the suite read, and the public changelog comes from the
             changesets.
@@ -28,7 +28,7 @@ rules:
             - A changeset in Spanish
         bad:
             - A changeset in English
-        review: That commits, PR titles and changesets are in Spanish.
+        review: That commits, PR titles and changesets are in Spanish, even if they also have the English.
         exceptions:
             - where: Commits, PR titles and branches created by a bot (Dependabot)
               why: >-

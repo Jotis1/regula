@@ -7,6 +7,13 @@ export const shell: ShellTexts = {
 	sections: "Sections",
 	breadcrumbs: "Breadcrumbs",
 	theme: { label: "Theme", system: "System", light: "Light", dark: "Dark" },
+	otherLang: {
+		name: "English",
+		title: "This page is also in English",
+		description: "We will remember your choice.",
+		go: "Read it in English",
+		close: "Stay in Spanish",
+	},
 	search: {
 		title: "Search Regula",
 		placeholder: "Search pages, components, tokens or icons",
@@ -19,6 +26,24 @@ export const shell: ShellTexts = {
 			icons: "Icons",
 			standards: "Standards",
 			text: "In the text",
+		},
+	},
+	index: {
+		tokens: {
+			color: "Colour",
+			type: "Typography",
+			spacing: "Spacing and radii",
+			radius: "Spacing and radii",
+			width: "Widths",
+			shadow: "Shadows",
+			blur: "Blurs",
+		},
+		icons: {
+			icons: "Untitled UI icon",
+			flags: "Flag",
+			files: "File type icon",
+			payments: "Payment method",
+			cursors: "Cursor",
 		},
 	},
 	docnav: {

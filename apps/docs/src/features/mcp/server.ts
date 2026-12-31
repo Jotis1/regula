@@ -3,13 +3,14 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { readRequestBody } from "@modelcontextprotocol/sdk/server/requestBody.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import type { Lang } from "../../lib/i18n";
 import { API_VERSION } from "./contract";
 import type { RegulaData } from "./data";
-import { TOOLS } from "./tools";
+import { langParam, TOOLS } from "./tools";
 
 export interface McpOptions {
 	/** The data, loaded the first time a tool needs it: `initialize` and `tools/list` do not fetch anything. */
-	load: () => Promise<RegulaData>;
+	load: (lang: Lang) => Promise<RegulaData>;
 }
 
 export const SERVER_NAME = "regula";
@@ -28,7 +29,7 @@ export function createServer({ load }: McpOptions): McpServer {
 			{
 				title: tool.title,
 				description: tool.description,
-				inputSchema: tool.inputSchema,
+				inputSchema: { ...tool.inputSchema, lang: langParam },
 				// Nothing here writes, deletes or calls another service (spec mcp-server, «Servidor MCP remoto»)
 				annotations: {
 					readOnlyHint: true,
@@ -39,7 +40,7 @@ export function createServer({ load }: McpOptions): McpServer {
 			},
 			async (args: Record<string, unknown>) => {
 				try {
-					const { text, isError } = tool.run(await load(), args);
+					const { text, isError } = tool.run(await load(args.lang as Lang), args);
 					return { content: [{ type: "text" as const, text }], ...(isError ? { isError } : {}) };
 				} catch (error) {
 					const message = error instanceof Error ? error.message : String(error);

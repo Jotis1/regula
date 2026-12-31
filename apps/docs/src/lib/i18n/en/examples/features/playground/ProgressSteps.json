@@ -1,0 +1,17 @@
+{
+	"Contenido del paso": "Content of step",
+	"{(index) => <p>Contenido del paso {index + 1}</p>}": "{(index) => <p>Content of step {index + 1}</p>}",
+	"Alta de una empresa": "Company sign-up",
+	"Tus datos": "Your details",
+	"Dónde trabajas": "Where you work",
+	"A quién invitas": "Who you invite",
+	"Solo títulos": "Titles only",
+	"Carrito": "Basket",
+	"Pago": "Payment",
+	"Datos": "Details",
+	"Listo": "Done",
+	"Alta": "Sign-up",
+	"Los tipos mínimos van siempre en fila.": "The minimal types are always in a row.",
+	"Este tipo va siempre en columna.": "This type is always in a column.",
+	"Asistente que se recorre": "Wizard you can move through"
+}

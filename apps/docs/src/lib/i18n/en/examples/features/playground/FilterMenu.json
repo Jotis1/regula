@@ -1,0 +1,11 @@
+{
+	"estado": "status",
+	"concepto": "item",
+	"importe": "amount",
+	"pagado": "paid",
+	"pendiente": "pending",
+	"es": "is",
+	"no-es": "is-not",
+	"contiene": "contains",
+	"alq": "ren"
+}

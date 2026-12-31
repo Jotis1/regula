@@ -38,8 +38,8 @@ rules:
       level: must
       appliesTo: all
       statement: >-
-          La guía, los mensajes de commit, los títulos y descripciones de PR y los changesets van en español. Los
-          identificadores que aparezcan dentro (`ChatBox`, `onSelect`) se escriben tal cual.
+          La guía, los mensajes de commit, los títulos y descripciones de PR y los changesets van en español. Es el
+          original: lo que se publica (la guía y el historial) puede ir además en inglés. Los identificadores que aparezcan dentro (`ChatBox`, `onSelect`) se escriben tal cual.
       rationale: >-
           Son lo que lee la gente que usa y mantiene la suite, y el changelog público sale de los changesets.
       examples:
@@ -63,7 +63,7 @@ rules:
                     ChatBox shows what the click does.
       verification:
           kind: review
-          review: Que los commits, los títulos de PR y los changesets estén en español.
+          review: Que los commits, los títulos de PR y los changesets estén en español, aunque lleven también el inglés.
       exceptions:
           - where: Commits, títulos y ramas de PR que genera un bot (Dependabot)
             why: >-

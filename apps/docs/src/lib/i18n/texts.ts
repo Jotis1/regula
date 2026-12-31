@@ -12,6 +12,7 @@ import { playground as playgroundEn } from "./en/playground";
 import { recipes as recipesEn } from "./en/recipes";
 import { shell as shellEn } from "./en/shell";
 import { standards as standardsEn } from "./en/standards";
+import { tokens as tokensEn } from "./en/tokens";
 import { changelog as changelogEs } from "./es/changelog";
 import { component as componentEs } from "./es/component";
 import { components as componentsEs } from "./es/components";
@@ -23,6 +24,7 @@ import { playground as playgroundEs } from "./es/playground";
 import { recipes as recipesEs } from "./es/recipes";
 import { shell as shellEs } from "./es/shell";
 import { standards as standardsEs } from "./es/standards";
+import { tokens as tokensEs } from "./es/tokens";
 import type { Lang } from "./index";
 
 const TEXTS = {
@@ -38,6 +40,7 @@ const TEXTS = {
 		copy: copyEs,
 		icons: iconsEs,
 		shell: shellEs,
+		tokens: tokensEs,
 	},
 	en: {
 		standards: standardsEn,
@@ -51,6 +54,7 @@ const TEXTS = {
 		copy: copyEn,
 		icons: iconsEn,
 		shell: shellEn,
+		tokens: tokensEn,
 	},
 };
 

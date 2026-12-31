@@ -7,8 +7,10 @@ import { textsOf } from "../lib/i18n/texts";
 import { inline as html } from "../lib/inline";
 import { anchorOf, type StandardRule } from "../lib/standards";
 import { CodeSnippetIsland as CodeSnippet } from "./CodeSnippetIsland";
+import { Drawn } from "./InLang";
 import SectionTitle from "./SectionTitle.astro";
-import { VISUALS } from "./standards/visuals";
+import { VISUALS as VISUALS_ES } from "./standards/visuals";
+import { VISUALS as VISUALS_EN } from "./standards/visuals/index.ts?en";
 
 interface Props {
 	rule: StandardRule;
@@ -67,14 +69,14 @@ const verification = rule.verification;
 									</div>
 								</ExampleCard>
 							);
-						const Visual = VISUALS[example.visual];
+						const Visual = (lang === "en" ? VISUALS_EN : VISUALS_ES)[example.visual];
 						if (!Visual) throw new Error(`${rule.id}: no drawing named "${example.visual}"`);
 						return (
 							<ExampleCard verdict={verdict} labels={labels} caption={example.caption}>
 								<span slot="caption" set:html={inline(example.caption)} />
 								{/* Inert: it shows how it looks, so its buttons are not tab stops and its alerts are not announced */}
 								<div inert class="flex w-full flex-wrap items-center justify-center gap-3">
-									<Visual />
+									<Drawn lang={lang} of={Visual} />
 								</div>
 							</ExampleCard>
 						);

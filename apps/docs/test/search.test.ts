@@ -9,6 +9,7 @@ import {
 } from "../src/features/search/entries";
 import { fold } from "../src/lib/fold";
 import { galleryEntries } from "../src/lib/gallery-entries";
+import { shell } from "../src/lib/i18n/es/shell";
 import { GALLERIES, iconsJson } from "../src/lib/icons-json";
 import { type TokensSource, tokensJson } from "../src/lib/tokens-json";
 
@@ -73,7 +74,9 @@ describe("búsqueda de la web", () => {
 
 	it("el índice trae los tokens de /tokens.json y los iconos de /icons.json, todas las galerías", () => {
 		const { tokens } = tokensJson(source as unknown as TokensSource, "");
-		const tokenIndex = tokenEntries(tokens, (t) => (t.name === "bg-overlay" ? "bg-overlay" : undefined));
+		const tokenIndex = tokenEntries(tokens, shell.index.tokens, (t) =>
+			t.name === "bg-overlay" ? "bg-overlay" : undefined,
+		);
 		expect(tokenIndex).toHaveLength(tokens.length);
 		expect(tokenIndex.find((e) => e.label === "width-xl")).toMatchObject({
 			group: "tokens",
@@ -86,7 +89,7 @@ describe("búsqueda de la web", () => {
 
 		const galleries = Object.fromEntries(GALLERIES.map((kind) => [kind, galleryEntries(kind)]));
 		const icons = iconsJson(galleries as Parameters<typeof iconsJson>[0], "", "https://regula.jotis.me/");
-		const iconIndex = iconEntries(icons.entries);
+		const iconIndex = iconEntries(icons.entries, shell.index.icons);
 		expect(iconIndex).toHaveLength(icons.entries.length);
 		expect(iconIndex.find((e) => e.label === "España")).toMatchObject({
 			description: "Bandera",

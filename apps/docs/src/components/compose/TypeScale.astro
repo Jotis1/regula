@@ -1,13 +1,20 @@
 ---
 // The scale of letter sizes, each one in its own size.
+import { langOf } from "../../lib/i18n";
+import { textsOf } from "../../lib/i18n/texts";
 import { typeScale } from "../../lib/type-scale";
+
+const lang = langOf(Astro.url.pathname);
+const word = textsOf(lang)
+	.tokens.sample.split(" ")
+	.at(lang === "es" ? 0 : -1);
 ---
 
 <ul class="not-prose my-6 flex flex-col" data-type-scale>
 	{
-		typeScale().map((s) => (
+		typeScale(lang).map((s) => (
 			<li class="flex min-w-0 flex-col gap-1 border-b border-secondary py-4">
-				<span class={`${s.font} ${s.className} truncate font-semibold text-primary`}>Gastos</span>
+				<span class={`${s.font} ${s.className} truncate font-semibold text-primary`}>{word}</span>
 				<span class="text-sm text-tertiary">
 					<code class="font-mono text-code-sm text-secondary">{s.className}</code> {s.size}. {s.usage}
 				</span>

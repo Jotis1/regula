@@ -5,10 +5,10 @@
 // are its two islands. Below lg goes SiteHeaderMobile, an island that only hydrates there. The icon goes in the Claro
 // variant in the light theme, as the guide asks inside a light interface, and in the main one in the dark theme (design
 // §9).
-import { AppIcon, en, es, HeaderNav, SkipLink } from "@jotis-me/react";
+import { AppIcon, Button, en, es, HeaderNav, SkipLink } from "@jotis-me/react";
 import { SiteSearch } from "../features/search/SiteSearch";
 import { SECTIONS, sectionOf } from "../lib/catalog";
-import { hrefIn, langOf, pathOf } from "../lib/i18n";
+import { hrefIn, langOf, otherLang, pathOf } from "../lib/i18n";
 import { textsOf } from "../lib/i18n/texts";
 import { SiteHeaderMobile } from "./SiteHeaderMobile";
 import { ThemeMenu } from "./ThemeMenu";
@@ -16,6 +16,8 @@ import { ThemeMenu } from "./ThemeMenu";
 const lang = langOf(Astro.url.pathname);
 const { nav, shell } = textsOf(lang);
 const { openMenu } = lang === "en" ? en : es;
+const other = otherLang(lang);
+const otherName = textsOf(other).shell.otherLang.name;
 const current = sectionOf(pathOf(Astro.url.pathname));
 const items = SECTIONS.map((s) => ({
 	label: nav.sections[s.id],
@@ -36,6 +38,7 @@ const items = SECTIONS.map((s) => ({
 		<span class="font-display text-xl font-bold tracking-[-0.02em]">jotis.me</span>
 	</a>
 	<div slot="actions" class="flex items-center gap-8">
+		<Button hierarchy="link-gray" size="sm" href={hrefIn(other, pathOf(Astro.url.pathname))} hrefLang={other} lang={other} data-lang={other}>{otherName}</Button>
 		{/* The theme goes before the search: its width changes with the choice, and so the search does not move */}
 		<ThemeMenu client:idle texts={shell.theme} lang={lang} />
 		<SiteSearch client:idle texts={shell.search} lang={lang} />
@@ -44,6 +47,7 @@ const items = SECTIONS.map((s) => ({
 <SiteHeaderMobile
 	client:media="(max-width: 1023.98px)" current={pathOf(Astro.url.pathname)}
 	lang={lang}
+	otherName={otherName}
 	nav={lang === "es" ? undefined : nav}
 	texts={{ sections: shell.sections, theme: shell.theme, search: shell.search }}
 />

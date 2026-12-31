@@ -9,10 +9,13 @@ import {
 	exceptionOver,
 	exceptionRatio,
 } from "../lib/contrast-exceptions";
-import { fill } from "../lib/i18n";
+import { fill, type Lang } from "../lib/i18n";
 import type { ComponentTexts } from "../lib/i18n/es/component";
+import type { TokensTexts } from "../lib/i18n/es/tokens";
+import { textsOf } from "../lib/i18n/texts";
 import { CODE, descriptionParts, inline } from "../lib/inline";
 import type { PropRow } from "../lib/props";
+import { usageIn } from "../lib/token-usage";
 import { TypeText } from "./TypeText";
 
 /** Text of the repo with its `code` and **bold**. */
@@ -60,7 +63,7 @@ export function HtmlTable({ name, head, rows }: { name: string; head: string[]; 
 	);
 }
 
-const EXCEPTION_COLUMNS: TableColumn<ContrastException>[] = [
+const exceptionColumns = (t: TokensTexts["exceptions"], lang: Lang): TableColumn<ContrastException>[] => [
 	{
 		key: "name",
 		label: "Token",
@@ -69,28 +72,29 @@ const EXCEPTION_COLUMNS: TableColumn<ContrastException>[] = [
 		render: (e) => (
 			<>
 				<span className="font-mono text-code-xs whitespace-nowrap">{e.name}</span>
-				{exceptionOver(e) ? (
-					<span className="block text-xs font-normal text-quaternary">{exceptionOver(e)}</span>
+				{exceptionOver(e, t) ? (
+					<span className="block text-xs font-normal text-quaternary">{exceptionOver(e, t)}</span>
 				) : null}
 			</>
 		),
 	},
-	{ key: "light", label: "Claro", align: "right", render: (e) => exceptionRatio(e, "light") },
-	{ key: "dark", label: "Oscuro", align: "right", render: (e) => exceptionRatio(e, "dark") },
-	{ key: "how", label: "Cómo se usa", wrap: true, render: (e) => <Rich html={inline(e.how)} /> },
+	{ key: "light", label: t.light, align: "right", render: (e) => exceptionRatio(e, "light", lang) },
+	{ key: "dark", label: t.dark, align: "right", render: (e) => exceptionRatio(e, "dark", lang) },
+	{ key: "how", label: t.how, wrap: true, render: (e) => <Rich html={inline(usageIn(lang, e.how))} /> },
 ];
 
 /**
  * Contrast exceptions of the guide: the data and the calculation, in lib/contrast-exceptions.ts (the artifact uses them
  * too).
  */
-export function ContrastExceptions() {
+export function ContrastExceptions({ lang = "es" }: { lang?: Lang }) {
+	const t = textsOf(lang).tokens.exceptions;
 	return (
 		<div className="not-prose my-4">
 			<Table<ContrastException>
 				size="sm"
-				aria-label="Tokens por debajo del contraste recomendado y cómo usarlos"
-				columns={EXCEPTION_COLUMNS}
+				aria-label={t.label}
+				columns={exceptionColumns(t, lang)}
 				rows={[...CONTRAST_EXCEPTIONS]}
 			/>
 		</div>
@@ -167,13 +171,13 @@ export interface TokenRow {
 }
 
 /** The name of a token, that copies on click through the `CopyTooltip` of the page (`data-copy`). */
-export const TokenCopy = ({ row }: { row: TokenRow }) => (
+export const TokenCopy = ({ row, label }: { row: TokenRow; label: string }) => (
 	<Button
 		hierarchy="link-gray"
 		size="sm"
 		iconTrailing={Copy01}
 		data-copy={row.copy}
-		aria-label={`Copiar ${row.name}`}
+		aria-label={label}
 		title={row.copy === row.name ? undefined : row.copy}
 		className="font-mono [&_svg]:size-4"
 	>
@@ -185,10 +189,12 @@ export function TokenTable({
 	title,
 	head,
 	rows,
+	texts,
 }: {
 	title: string;
 	head: [string, string, string];
 	rows: TokenRow[];
+	texts: TokensTexts;
 }) {
 	return (
 		<Table<TokenRow>
@@ -202,10 +208,10 @@ export function TokenTable({
 					wrap: true,
 					render: (row) => (
 						<>
-							<TokenCopy row={row} />
+							<TokenCopy row={row} label={fill(texts.copy, { name: row.name })} />
 							{row.text ? (
 								<p className="mt-2 text-primary" style={row.text}>
-									Gasto de octubre
+									{texts.sample}
 								</p>
 							) : null}
 							{row.hint ? (

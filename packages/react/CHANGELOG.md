@@ -29,7 +29,37 @@
   - **`ProgressBar` y `Slider`:** `label` es `valuePosition`. `formatValue` de `Slider` y `formatOptions` de `NumberInput` son `format`.
   - **`Pager`:** `prev` es `previous`. **`RatingBadge`:** `supportingText` es `supporting`.
   - **`StreamAlert`, `StreamCounter`, `StreamMeter` y `StreamPinnedMessage`:** `state` es `motion`.
+  
+  **English**
+  
+  **Breaking change:** the props and their values say what they are, and the same thing has the same name in every component. If TypeScript warns you, look for the new name here.
+  
+  - **From `type` to `variant`**, because it is the look: `BackgroundOverlay`, `Badge`, `BadgeGroup`, `BlogPostCard`, `Breadcrumbs`, `Carousel`, `ChartMarker` (and `marker` in the charts), `CheckIcon`, `CheckItem`, `FilterBar`, `Footer`, `HeaderNav`, `JobPostCard`, `Pagination`, `PricingCard`, `ProgressSteps`, `SidebarNav`, `SubscribeCard`, `Tabs`, `TeamMemberCard`, `Testimonial` and `TreeView`.
+  - **From `variant` to `type`**, because it is what kind of thing it is: `StreamPoll` and `StreamScene`.
+  - **Also to `variant`:** `layout` in `Banner` and `TokenSwatch`, `theme` in `CreditCard` and `SocialButton`, `appearance` in `FieldGroup` and `RadioGroup`, and `display` in `MultiSelect`.
+  - **They end in `Variant`:** `arrowStyle` in `Carousel`, `iconStyle` and `chartStyle` in `MetricCard`, `iconStyle` in `NavMenu.Item` and `progressStyle` in `FileUpload`.
+  - **The exported types follow their prop:** `BadgeType` is `BadgeVariant`, `CreditCardTheme` is `CreditCardVariant`, `StreamSceneVariant` is `StreamSceneType`, and so on.
+  - **`Footer`:** `large-01` is `columns`; `02`, `columns-social`; `03`, `columns-app`; `04`, `columns-newsletter`; `05`, `newsletter-top`; `06` and `12`, `cta-band`; `07`, `links-app`; `08`, `links-newsletter`; `09`, `cta-centered-columns`; `10`, `cta-split`; `11`, `cta-centered-links`; `13`, `cta-centered`; `14`, `columns-tagline`; `15`, `centered`; `16`, `centered-newsletter`. `small-01` is `compact-links`; `02`, `compact`; `03`, `compact-social`; `04`, `compact-app`. The title of the call to action in `06` is now large, as in `12`.
+  - **`BlogPostCard`:** `simple-01` is `variant="simple"` with `meta="category"`, the default. `02` is `meta="read-time"`; `03`, `meta="tags"`; `04`, `meta="overlay"`. The same goes for `card`. `BlogPostCardType` is split into `BlogPostCardVariant` and `BlogPostCardMeta`.
+  - **Other values:** in `JobPostCard`, `card-01` is `card-link` and `card-02`, `card-details`; in `ScreenMockup`, `3-2` is `thin-frame`; in `Testimonial`, `full-width` is `full`.
+  - **The texts that each component brings, in `labels`:** `closeLabel="Close"` is `labels={{ close: "Close" }}`.
+    - `close` in `Alert`, `Banner`, `Modal`, `Notification`, `Slideout` and the cards of `SidebarNav`; `remove` in `Badge`, `Tag` and `TagInput`; `menu` in `CardHeader` and `MetricCard`.
+    - `status` and `badge` in `Avatar` and `AvatarLabel`; `add` in `AvatarGroup`; `verified` in `AvatarProfilePhoto`; `required` in `FieldGroup`; `rating` in `RatingBadge`; `digit` in `VerificationCodeInput`; `live` in `CamFrame`; `schedule` in `ChannelBanner`.
+    - `Input`: `chooseFile`, `noFile`, `picker`, `showPassword` and `hidePassword`. `NumberInput`: `decrement` and `increment`. `Slider`: `min` and `max`, instead of `thumbLabels`. `ColorPicker`: `saved`, `hex` and `hue`. `CompareSlider`: `before` and `after`.
+    - `Dropdown`: `searchPlaceholder`, `noResults`, `accounts` and `addAccount`. `Select`: `noResults`. `CommandMenu`: `noResultsHint`, instead of `emptyText`. `FilterBar`: `searchPlaceholder`. `MultiSelect`: `search`, `noResults`, `noResultsHint`, `clearSearch`, `reset` and `selectAll`.
+    - `BlogPostCard`: `read`. `JobPostCard`: `view`. `MessageInput`: `send` and `attach`. `InlineCTA`: `email`, `emailPlaceholder` and `submit`. `SubscribeCard`: `submit`, `success` and `error`. `Banner`: `submit`, instead of `email.buttonLabel`.
+  - **`Dropdown` and the sections of `ContextMenu`:** `selectedValue` and `selected` are `value`, and `onSelectionChange` is `onChange`.
+  - **`FilterBar`:** `segmentValue` is `segment`, `onSegment` is `onSegmentChange` and `onSearch` is `onSearchChange`, also in `SidebarNav`.
+  - **`Input`:** `icon` is `iconLeading` and `trailing` is `iconTrailing`.
+  - **`BarChart` and `LineChart`:** `labels` is `categories`.
+  - **`ProgressBar` and `Slider`:** `label` is `valuePosition`. `formatValue` in `Slider` and `formatOptions` in `NumberInput` are `format`.
+  - **`Pager`:** `prev` is `previous`. **`RatingBadge`:** `supportingText` is `supporting`.
+  - **`StreamAlert`, `StreamCounter`, `StreamMeter` and `StreamPinnedMessage`:** `state` is `motion`.
 - 7f4a4d0: **Cambio que rompe:** `RadioGroup` ya no tiene `icon-simple`. Se veía igual que `card`: usa `variant="card"`, que admite los mismos iconos, avatares y logos de pago.
+  
+  **English**
+  
+  **Breaking change:** `RadioGroup` no longer has `icon-simple`. It looked the same as `card`: use `variant="card"`, which takes the same icons, avatars and payment logos.
 
 ### Patch Changes
 
@@ -37,10 +67,33 @@
   
   - `VerificationCodeInput`: si `digits` cambia, cambian las casillas. Antes se quedaban las del principio.
   - `CodeSnippet`: el código se difumina antes del botón de copiar en vez de pasar por debajo.
+  
+  **English**
+  
+  Two fixes in the code fields and in the code blocks.
+  
+  - `VerificationCodeInput`: if `digits` changes, so do the boxes. Before, the first ones stayed.
+  - `CodeSnippet`: the code fades out before the copy button instead of passing underneath.
 - 25e63cc: `CopyTooltip`: al copiar desde un `Input` con etiqueta y botón, el aviso sale encima del campo y no de la etiqueta.
+  
+  **English**
+  
+  `CopyTooltip`: when you copy from an `Input` with a label and a button, the notice appears above the field and not above the label.
 - 7c30d63: `MetricCard`: sin `trend`, un cambio negativo (`-5%`) sale como bajada. Antes salía en verde y con la flecha hacia arriba.
+  
+  **English**
+  
+  `MetricCard`: without `trend`, a negative change (`-5%`) comes out as a fall. Before, it was green with the arrow pointing up.
 - 47eeb6c: Las descripciones de las props, todas en inglés, que es lo que enseñan el editor y el MCP. La web las da en español. De paso se corrigen unas treinta que no decían lo que hace el componente.
+  
+  **English**
+  
+  The descriptions of the props, all in English, which is what the editor and the MCP show. The site gives them in Spanish. Along the way, about thirty that did not say what the component does are corrected.
 - 89b647f: `SidebarNav`: en `slim`, un lector de pantalla dice «Desconectado» si el usuario tiene `status="offline"`. Antes decía siempre «En línea».
+  
+  **English**
+  
+  `SidebarNav`: in `slim`, a screen reader says "Desconectado" (offline) if the user has `status="offline"`. Before, it always said "En línea" (online).
 - @jotis-me/tokens@0.30.0
 
 ## 0.29.0

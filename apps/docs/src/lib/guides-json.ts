@@ -9,7 +9,9 @@ import claudeSettings from "../../../../.claude/settings.json?raw";
 import mcpConfig from "../../../../.mcp.json?raw";
 import { API_VERSION, historyTerms } from "../features/mcp/contract";
 import { toolTerms } from "../features/mcp/guide";
+import sampleEn from "../features/prose/sample.en.md?raw";
 import sample from "../features/prose/sample.md?raw";
+import { hrefIn, type Lang } from "./i18n";
 import { typeScale } from "./type-scale";
 
 /** The part of an mdast node this reads. */
@@ -23,14 +25,16 @@ interface Node {
 }
 
 /** What the guides take from the code of the site, by how they write it. Everything else they show is a literal. */
-const VALUES: Record<string, () => unknown> = {
+const VALUES: Record<string, (lang: Lang) => unknown> = {
 	API_VERSION: () => API_VERSION,
-	"historyTerms()": historyTerms,
-	"toolTerms()": toolTerms,
+	"historyTerms()": () => historyTerms(),
+	'historyTerms("en")': () => historyTerms("en"),
+	"toolTerms()": () => toolTerms(),
+	'toolTerms("en")': () => toolTerms("en"),
 	"mcpConfig.trim()": () => mcpConfig.trim(),
 	"regulaFirst.trim()": () => regulaFirst.trim(),
 	"claudeSettings.trim()": () => claudeSettings.trim(),
-	"sample.rawContent().trim()": () => sample.trim(),
+	"sample.rawContent().trim()": (lang) => (lang === "en" ? sampleEn : sample).trim(),
 };
 
 /** A block of code, with a fence longer than any inside it. */
@@ -41,15 +45,15 @@ function fenced(code: string, language: string): string {
 }
 
 /** What each component of a guide says, as Markdown. */
-const TEXT: Record<string, (props: Record<string, unknown>) => string> = {
+const TEXT: Record<string, (props: Record<string, unknown>, lang: Lang) => string> = {
 	Code: ({ code, language }) => {
 		if (!language) throw new Error("<Code> needs its `language`");
 		return fenced(String(code), String(language));
 	},
 	Terms: ({ items }) =>
 		(items as { term: string; text: string }[]).map((i) => `- **${i.term}**: ${i.text}`).join("\n"),
-	TypeScale: () =>
-		typeScale()
+	TypeScale: (_, lang) =>
+		typeScale(lang)
 			.map((s) => `- \`${s.className}\` (${s.size}): ${s.usage}`)
 			.join("\n"),
 };
@@ -58,7 +62,7 @@ const isComment = (source: string) => /^\s*\/\*[\s\S]*\*\/\s*$/.test(source);
 const parsed = (code: string) =>
 	ts.createSourceFile("guide.ts", code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 
-function markdown(source: string, url: string): string {
+function markdown(source: string, url: string, lang: Lang): string {
 	const blocks = (mdxToMdast(source) as unknown as Node).children ?? [];
 	const constants = new Map<string, ts.Expression>();
 	for (const block of blocks)
@@ -71,7 +75,7 @@ function markdown(source: string, url: string): string {
 	/** The value of an expression, read from its syntax tree: nothing is run (SEC-015). */
 	function evaluate(node: ts.Expression): unknown {
 		const known = VALUES[node.getText()];
-		if (known) return known();
+		if (known) return known(lang);
 		if (ts.isStringLiteralLike(node)) return node.text;
 		if (ts.isArrayLiteralExpression(node)) return node.elements.map(evaluate);
 		if (ts.isObjectLiteralExpression(node))
@@ -97,7 +101,8 @@ function markdown(source: string, url: string): string {
 			return isComment(node.value ?? "") ? "" : String(read(node.value ?? ""));
 		if (/^mdxJsx(Flow|Text)Element$/.test(node.type)) {
 			const attributes = node.attributes ?? [];
-			if (attributes.some((a) => a.name === "data-demo")) return `Se ve en ${url}`;
+			if (attributes.some((a) => a.name === "data-demo"))
+				return `${lang === "en" ? "You can see it at" : "Se ve en"} ${url}`;
 			const component = TEXT[node.name ?? ""];
 			if (!component)
 				throw new Error(
@@ -110,6 +115,7 @@ function markdown(source: string, url: string): string {
 						value && typeof value === "object" ? read(value.value) : value,
 					]),
 				),
+				lang,
 			);
 		}
 		// The Markdown as it is written, with what is not Markdown inside it already as text
@@ -129,15 +135,15 @@ function markdown(source: string, url: string): string {
 }
 
 /** `files`: the source of each guide by its path. A new `.mdx` in its folder is a new guide, with nothing to add here. */
-export function guidesJson(files: Record<string, string>, version: string, site: string) {
+export function guidesJson(files: Record<string, string>, version: string, site: string, lang: Lang = "es") {
 	const guides = Object.entries(files).map(([path, file]) => {
 		const [, folder = "", name = ""] = /([^/]+)\/([^/]+)\.mdx$/.exec(path) ?? [];
 		const kind: "recipe" | "guide" = folder === "recipes" ? "recipe" : "guide";
 		const [, front = "", body = ""] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(file) ?? [];
 		const { title, description } = parse(front) as { title: string; description: string };
-		const url = new URL(`/${folder}/${name}/`, site).href;
+		const url = new URL(hrefIn(lang, `/${folder}/${name}/`), site).href;
 		try {
-			return { name, kind, title, description, url, text: markdown(body, url) };
+			return { name, kind, title, description, url, text: markdown(body, url, lang) };
 		} catch (error) {
 			throw new Error(`${path}: ${(error as Error).message} (src/lib/guides-json.ts)`);
 		}

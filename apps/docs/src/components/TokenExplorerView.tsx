@@ -14,19 +14,21 @@ import {
 	TokenSwatch,
 } from "@jotis-me/react";
 import { SearchMd } from "@untitledui/icons";
+import { fill } from "../lib/i18n";
+import type { TokensTexts } from "../lib/i18n/es/tokens";
+import { tokenStatus } from "../lib/token-explorer";
 import type { ExplorerFamily, ExplorerToken } from "../lib/tokens";
 
 type Row = ExplorerToken & { id: string };
 
-const THEMES = [
-	["light", "claro"],
-	["dark", "oscuro"],
-] as const;
+type Texts = TokensTexts["explorer"];
 
-const COLUMNS: TableColumn<Row>[] = [
+const THEMES = ["light", "dark"] as const;
+
+const columns = (texts: Texts): TableColumn<Row>[] => [
 	{
 		key: "name",
-		label: "Token, valores y utilidad",
+		label: texts.name,
 		primary: true,
 		render: (t) => (
 			// The name on its line and below it the two samples and the utility, so that they line up from row to row
@@ -41,7 +43,7 @@ const COLUMNS: TableColumn<Row>[] = [
 	},
 	{
 		key: "usage",
-		label: "Cuándo se usa",
+		label: texts.usage,
 		wrap: true,
 		render: (t) => (
 			<>
@@ -49,8 +51,8 @@ const COLUMNS: TableColumn<Row>[] = [
 				{/* Only text and icons: the contrast of a fill or a border is not measured */}
 				{t.ratios ? (
 					<span className="mt-1 block text-xs text-quaternary tabular-nums">
-						Contraste:{" "}
-						{THEMES.map(([theme, label]) => {
+						{texts.contrast}{" "}
+						{THEMES.map((theme) => {
 							const rate = t.ratios?.[theme];
 							return rate ? (
 								<span
@@ -58,8 +60,8 @@ const COLUMNS: TableColumn<Row>[] = [
 									data-ratio={theme}
 									className="not-last:after:content-['_-_']"
 								>
-									{rate.label} en {label}
-									{rate.low ? " (bajo)" : ""}
+									{fill(texts[theme], { ratio: rate.label })}
+									{rate.low ? ` ${texts.low}` : ""}
 								</span>
 							) : null;
 						})}
@@ -70,10 +72,14 @@ const COLUMNS: TableColumn<Row>[] = [
 	},
 ];
 
-export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) {
+export function TokenExplorerView({ families, texts }: { families: ExplorerFamily[]; texts: Texts }) {
 	const first = families[0]?.id;
 	return (
-		<div className="not-prose my-4 flex flex-col gap-5" data-tokens="">
+		<div
+			className="not-prose my-4 flex flex-col gap-5"
+			data-tokens=""
+			data-status={JSON.stringify(texts.status)}
+		>
 			<div className="flex flex-wrap items-end gap-3">
 				<div
 					className="min-w-56 flex-1 noscript:hidden md:max-w-90"
@@ -82,8 +88,8 @@ export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) 
 				>
 					<Input
 						type="search"
-						label="Filtrar tokens"
-						placeholder="Nombre, valor o uso"
+						label={texts.filter}
+						placeholder={texts.placeholder}
 						iconLeading={SearchMd}
 						autoComplete="off"
 					/>
@@ -91,7 +97,7 @@ export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) 
 				<div className="max-w-full" data-tokens-families="">
 					<Tabs
 						variant="button-border"
-						aria-label="Familia"
+						aria-label={texts.family}
 						defaultValue={first}
 						items={families.map((f) => ({
 							id: f.id,
@@ -111,7 +117,15 @@ export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) 
 				data-tokens-status=""
 				data-tokens-js=""
 			>
-				{families[0] ? `${families[0].tokens.length} tokens de ${families[0].label}` : ""}
+				{families[0]
+					? tokenStatus(
+							texts.status,
+							families[0].tokens.length,
+							families[0].tokens.length,
+							families[0].label,
+							"",
+						)
+					: ""}
 			</p>
 			{families.map((f) => {
 				const rows = f.tokens.map((t) => ({ ...t, id: t.name }));
@@ -132,8 +146,8 @@ export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) 
 								size="sm"
 								title={f.label}
 								count={f.tokens.length}
-								description="Pulsa la utilidad para copiarla."
-								columns={COLUMNS}
+								description={texts.copy}
+								columns={columns(texts)}
 								rows={rows}
 							/>
 						</div>
@@ -167,26 +181,29 @@ export function TokenExplorerView({ families }: { families: ExplorerFamily[] }) 
 				<EmptyState
 					title={
 						<>
-							Nada con «<span data-tokens-term="" />»
+							{texts.empty.title[0]}
+							<span data-tokens-term="" />
+							{texts.empty.title[1]}
 						</>
 					}
 					description={
 						<>
-							Ningún token de <span data-tokens-family-name="" /> coincide. Prueba con otro
-							nombre, valor o uso, o mira en otra familia.
+							{texts.empty.text[0]}
+							<span data-tokens-family-name="" />
+							{texts.empty.text[1]}
 						</>
 					}
 					actions={
 						<Button hierarchy="secondary" size="sm" data-tokens-clear="">
-							Limpiar búsqueda
+							{texts.empty.clear}
 						</Button>
 					}
 				/>
 			</div>
 			<p className="text-xs text-quaternary max-lg:hidden">
-				Contraste calculado sobre bg-primary de cada tema (los{" "}
-				<code className="font-mono">_on-brand</code>, sobre bg-brand-section), con los valores de
-				@jotis-me/tokens.
+				{texts.measured[0]}
+				<code className="font-mono">_on-brand</code>
+				{texts.measured[1]}
 			</p>
 		</div>
 	);

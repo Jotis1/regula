@@ -81,14 +81,18 @@ interface PlaygroundModule {
 }
 
 // One file per component: each page loads only its own (design D4). The server waits for the load and paints the same.
-const modules = import.meta.glob<PlaygroundModule>("../features/playground/*.tsx");
+const modules = {
+	es: import.meta.glob<PlaygroundModule>("../features/playground/*.tsx"),
+	en: import.meta.glob<PlaygroundModule>("../features/playground/*.tsx", { query: "?en" }),
+};
 const cache = new Map<string, Promise<PlaygroundModule>>();
-function load(name: string): Promise<PlaygroundModule> {
-	let promise = cache.get(name);
+function load(name: string, lang: Lang): Promise<PlaygroundModule> {
+	const key = `${lang}/${name}`;
+	let promise = cache.get(key);
 	if (!promise) {
-		const loader = modules[`../features/playground/${name}.tsx`];
+		const loader = modules[lang][`../features/playground/${name}.tsx`];
 		promise = loader ? loader() : Promise.reject(new Error(`Falta src/features/playground/${name}.tsx`));
-		cache.set(name, promise);
+		cache.set(key, promise);
 	}
 	return promise;
 }
@@ -138,7 +142,7 @@ export function Playground(props: PlaygroundProps) {
 const propName = (prop: string) => <span className="font-mono text-sm text-primary">{prop}</span>;
 
 function Loaded({ playground: data, rows, texts: t, lang }: PlaygroundProps) {
-	const { Component, tweaks } = use(load(data.name));
+	const { Component, tweaks } = use(load(data.name, lang));
 	const playground = withTweaks(data, rows, t, tweaks);
 	const [state, setState] = useState(() => initialState(playground));
 	const [shortcut, setShortcut] = useState<string>();
@@ -159,7 +163,7 @@ function Loaded({ playground: data, rows, texts: t, lang }: PlaygroundProps) {
 	useEffect(() => () => clearTimeout(copyTimer.current), []);
 
 	const set = (prop: string) => (value: State[string]) => setState((s) => ({ ...s, [prop]: value }));
-	const code = codeOf(playground, state);
+	const code = codeOf(playground, state, lang);
 	const off = disabledProps(playground, state);
 	const changed = changedProps(playground, state);
 	const isChanged = new Set(changed);

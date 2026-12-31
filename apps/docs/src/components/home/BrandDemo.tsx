@@ -134,7 +134,7 @@ function Demo({ texts, lang, start, children }: BrandDemoProps) {
 								<dd className="m-0 flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
 									<code className="font-mono text-code-xs">{hex}</code>
 									<Badge color={value >= MIN.text ? "success" : "error"}>
-										{lang === "en" ? `${value}:1` : ratio(value)}
+										{ratio(value, lang)}
 									</Badge>
 								</dd>
 							</div>

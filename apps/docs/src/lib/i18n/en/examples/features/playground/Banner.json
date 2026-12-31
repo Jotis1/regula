@@ -1,0 +1,17 @@
+{
+	"Campo de correo": "Email field",
+	"Te puedes dar de baja cuando quieras.": "You can unsubscribe at any time.",
+	"Quedan tres días": "Three days left",
+	"new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)": "new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)",
+	"Ver novedades": "See what's new",
+	"Nueva versión de Regula.": "New version of Regula.",
+	"Ahora con presupuestos compartidos.": "Now with shared budgets.",
+	"Una línea sobre la página": "One line above the page",
+	"Apuntarse a un boletín": "Sign up to a newsletter",
+	"Las novedades, en tu correo.": "What's new, in your inbox.",
+	"Un mensaje al mes.": "One message a month.",
+	"Una oferta que se acaba": "An offer that is ending",
+	"Un año al precio de diez meses.": "A year for the price of ten months.",
+	"Solo unos días más.": "Only a few days left.",
+	"En una línea no hay sitio.": "There is no room on one line."
+}

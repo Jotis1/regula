@@ -1,7 +1,6 @@
 ---
 // Compositions of a component (design D7): each type of the Figma built only with Regula components, with its live
 // example and its copyable code. They are not components of the package: they are copied and adapted.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PageHeader } from "@jotis-me/react";
 import { CodeSnippetIsland as CodeSnippet } from "../../../../components/CodeSnippetIsland";
@@ -15,7 +14,8 @@ import {
 import { VisualExample } from "../../../../features/visual/VisualExample";
 import Base from "../../../../layouts/Base.astro";
 import { labelOf, SECTIONS, slugOf } from "../../../../lib/catalog";
-import { compositionCode } from "../../../../lib/composition-code";
+import { compositionCode, compositionsIn } from "../../../../lib/composition-code";
+import { exampleSource } from "../../../../lib/example-texts";
 import { fill, hrefIn, inEveryLang, langOf } from "../../../../lib/i18n";
 import { textsOf } from "../../../../lib/i18n/texts";
 
@@ -29,13 +29,9 @@ export function getStaticPaths() {
 
 const { name } = Astro.props;
 const label = labelOf(name);
-const list = compositionsOf(name);
-// The build runs in apps/docs: the code comes from the examples file
-const source = readFileSync(
-	join(process.cwd(), "src/features/visual/examples", `${COMPOSITION_FILES[name]}.tsx`),
-	"utf8",
-);
 const lang = langOf(Astro.url.pathname);
+const list = compositionsIn(name, lang);
+const source = exampleSource(`features/visual/examples/${COMPOSITION_FILES[name]}.tsx`, lang);
 const { nav, shell, component } = textsOf(lang);
 const t = component.compositions;
 const section = SECTIONS.find((s) => s.id === "components");
@@ -72,7 +68,7 @@ const intro = fill(t.intro, { n: list.length, label });
 						class="not-prose my-4 overflow-x-auto rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] focus-visible:shadow-focus-ring focus-visible:outline-none"
 					>
 						<div class="min-w-160">
-							<VisualExample client:visible name={c.name} />
+							<VisualExample client:visible name={c.name} lang={lang} />
 						</div>
 					</div>
 					<div class="not-prose my-4" data-code-tabs>

@@ -7,6 +7,14 @@ export const shell = {
 	sections: "Secciones",
 	breadcrumbs: "Migas de pan",
 	theme: { label: "Tema", system: "Sistema", light: "Claro", dark: "Oscuro" },
+	/** What the page in the other language shows to come to this one: the link of its header and its notice. */
+	otherLang: {
+		name: "Español",
+		title: "Esta página también está en español",
+		description: "Recordaremos lo que elijas.",
+		go: "Leerla en español",
+		close: "Seguir en inglés",
+	},
 	search: {
 		title: "Buscar en Regula",
 		placeholder: "Busca páginas, componentes, tokens o iconos",
@@ -19,6 +27,25 @@ export const shell = {
 			icons: "Iconos",
 			standards: "Normas",
 			text: "En el texto",
+		},
+	},
+	/** What the entries of the search say under their name. */
+	index: {
+		tokens: {
+			color: "Color",
+			type: "Tipografía",
+			spacing: "Espaciado y radios",
+			radius: "Espaciado y radios",
+			width: "Anchos",
+			shadow: "Sombras",
+			blur: "Desenfoques",
+		},
+		icons: {
+			icons: "Icono de Untitled UI",
+			flags: "Bandera",
+			files: "Icono de tipo de archivo",
+			payments: "Método de pago",
+			cursors: "Cursor",
 		},
 	},
 	docnav: {

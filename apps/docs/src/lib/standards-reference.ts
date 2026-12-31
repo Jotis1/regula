@@ -2,6 +2,9 @@
 // ones the token tables add, for `/standards.json`, the MCP and the README of the artifact.
 import { mdxToMdast } from "satteri";
 import { CONTRAST_EXCEPTIONS, exceptionOver, exceptionRatio } from "./contrast-exceptions";
+import { fill, hrefIn, type Lang } from "./i18n";
+import { textsOf } from "./i18n/texts";
+import { usageIn } from "./token-usage";
 
 export interface ReferenceEntry {
 	/** The area it belongs to. */
@@ -40,13 +43,19 @@ interface Node {
 }
 
 /** What the components of a reference say, as Markdown. One that is not here stops the build. */
-const TEXT: Record<string, () => string> = {
-	ContrastExceptions: () =>
-		CONTRAST_EXCEPTIONS.map((e) => {
-			const over = exceptionOver(e);
-			return `- \`${e.name}\`${over ? ` ${over}` : ""} (${exceptionRatio(e, "light")} en claro, ${exceptionRatio(e, "dark")} en oscuro): ${e.how}`;
-		}).join("\n"),
-	TokenExplorer: () => "Los tokens de color están en `search_tokens`, categoría `color`.",
+const TEXT: Record<string, (lang: Lang) => string> = {
+	ContrastExceptions: (lang) => {
+		const t = textsOf(lang).tokens.exceptions;
+		return CONTRAST_EXCEPTIONS.map((e) => {
+			const over = exceptionOver(e, t);
+			const ratios = fill(t.line, {
+				light: exceptionRatio(e, "light", lang),
+				dark: exceptionRatio(e, "dark", lang),
+			});
+			return `- \`${e.name}\`${over ? ` ${over}` : ""} (${ratios}): ${usageIn(lang, e.how)}`;
+		}).join("\n");
+	},
+	TokenExplorer: (lang) => textsOf(lang).tokens.reference.colors,
 };
 
 /** The nodes that are part of a line of text. */
@@ -63,7 +72,7 @@ const isComment = (source: string) => /^\s*\/\*[\s\S]*\*\/\s*$/.test(source);
 const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 
 /** Reads one page: the text before the first `##` and one block of Markdown per `##`. */
-function read(tree: Node, where: string) {
+function read(tree: Node, where: string, lang: Lang) {
 	const unknown = (what: string) =>
 		new Error(
 			`${where}: ${what}. Say in src/lib/standards-reference.ts what text it adds, so /standards.json does not lose it`,
@@ -80,7 +89,7 @@ function read(tree: Node, where: string) {
 			return text ? [text] : [];
 		}
 		const text = TEXT[name];
-		if (text) return [text()];
+		if (text) return [text(lang)];
 		throw unknown(`<${name}> is not classified`);
 	}
 
@@ -171,16 +180,17 @@ export function referencesOf(
 	entries: readonly ReferenceEntry[],
 	deps: ReferenceDeps,
 	site: string,
+	lang: Lang = "es",
 ): Map<string, ReferenceSection[]> {
 	const references = new Map<string, ReferenceSection[]>();
 	for (const entry of entries)
 		if (!areas.includes(entry.id))
 			throw new Error(`${entry.filePath ?? entry.id}: no area has this name`);
 	for (const id of areas) {
-		const url = new URL(`/standards/${id}/`, site).href;
+		const url = new URL(hrefIn(lang, `/standards/${id}/`), site).href;
 		const entry = entries.find((e) => e.id === id);
 		const where = entry?.filePath ?? id;
-		const { intro, sections } = read(mdxToMdast(entry?.body ?? "") as unknown as Node, where);
+		const { intro, sections } = read(mdxToMdast(entry?.body ?? "") as unknown as Node, where, lang);
 		if (intro) throw new Error(`${where}: the text before the first \`##\` has no section to go in`);
 		const anchors = deps.anchorsOf(id);
 		if (anchors.length !== sections.length)
@@ -196,7 +206,7 @@ export function referencesOf(
 			...deps.tokenSectionsOf(id).map((section) => ({
 				title: section.text,
 				url: `${url}#${section.slug}`,
-				text: `Los tokens de esta sección están en \`search_tokens\`, categoría \`${section.category}\`.`,
+				text: fill(textsOf(lang).tokens.reference.section, { category: section.category }),
 			})),
 		];
 		if (reference.length) references.set(id, reference);

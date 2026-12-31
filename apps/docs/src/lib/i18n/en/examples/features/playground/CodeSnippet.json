@@ -1,0 +1,20 @@
+{
+	"fn main() {\n    // El sentido de la vida\n    let respuesta: u8 = 42;\n    println!(\"Es {respuesta}\");\n}": "fn main() {\n    // The meaning of life\n    let answer: u8 = 42;\n    println!(\"It is {answer}\");\n}",
+	"Es {respuesta}": "It is {answer}",
+	"guardando": "saving",
+	"Un componente": "A component",
+	"Una orden": "A command",
+	"Un programa en Rust": "A Rust program",
+	"Un cambio": "A change",
+	"Con pestañas": "With tabs",
+	"Primera línea": "First line",
+	"De la 5 a la 7": "From 5 to 7",
+	"Guardar.tsx": "Save.tsx",
+	"En Rust": "In Rust",
+	"Una orden de instalación": "An install command",
+	"Líneas": "Lines",
+	"Cada pestaña lleva los suyos.": "Each tab has its own.",
+	"Este código no lleva + ni - delante.": "This code has no + or - in front.",
+	"Un cambio ya marca sus líneas.": "A change already marks its lines.",
+	"En vertical no hay números si no los pides.": "The vertical one has no numbers unless you ask for them."
+}

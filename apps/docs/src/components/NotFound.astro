@@ -1,0 +1,46 @@
+---
+// The page for an address that does not exist. Empty state composition (FeaturedIcon, title, what happened and what to
+// do), with BackgroundPattern behind it, as the guide allows in empty states. One main action, going back to the home
+// page; the search, as the secondary one.
+import { BackgroundPattern, Button, FeaturedIcon } from "@jotis-me/react";
+import { SearchLg } from "@untitledui/icons";
+import Base from "../layouts/Base.astro";
+import { hrefIn, langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
+
+const lang = langOf(Astro.url.pathname);
+const { shell } = textsOf(lang);
+const t = shell.notFound;
+---
+
+<Base title={t.title} description={t.description} noindex>
+	<section class="relative flex flex-col items-center px-4 py-16 text-center lg:py-24" data-not-found>
+		<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 flex h-90 justify-center">
+			<BackgroundPattern pattern="grid-dot" size="md" mask="radial" width={640} height={360} />
+		</div>
+		<div class="relative flex flex-col items-center gap-6">
+			<FeaturedIcon icon={SearchLg} color="gray" size="xl" variant="modern" />
+			<div class="flex flex-col gap-3">
+				<p class="text-sm font-semibold text-brand-secondary">{t.error}</p>
+				<h1 class="font-display text-display-sm font-semibold tracking-[-0.02em] text-primary lg:text-display-md">
+					{t.heading}
+				</h1>
+				<p class="mx-auto max-w-120 text-md text-tertiary lg:text-lg">
+					{t.text}
+				</p>
+			</div>
+			<div class="mt-2 flex flex-col-reverse gap-3 sm:flex-row">
+				<Button hierarchy="secondary" size="lg" iconLeading={SearchLg} data-open-search>{shell.search.title}</Button>
+				<Button size="lg" href={hrefIn(lang, "/")}>{t.home}</Button>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<script>
+	import { openSearch } from "../lib/open-search";
+
+	// The button opens the global search (SiteSearch listens to its event)
+	for (const b of document.querySelectorAll("[data-open-search]"))
+		b.addEventListener("click", () => openSearch());
+</script>

@@ -5,7 +5,14 @@
 // (VER-012). The server announces the version, every JSON carries it in
 // `apiVersion`, and `/start/mcp/` shows its history.
 
-export const API_VERSION = "0.14.0";
+import type { Lang } from "../../lib/i18n";
+import english from "../../lib/i18n/en/mcp.json" with { type: "json" };
+import { said } from "../../lib/i18n/said";
+
+/** The texts of the MCP page in a language. */
+export const guideIn = said(english, "src/lib/i18n/en/mcp.json");
+
+export const API_VERSION = "0.15.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -35,6 +42,14 @@ export const CONTRACT_FILES = [
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.15.0",
+		date: "2026-12-31",
+		changes: [
+			"Todas las herramientas admiten `lang`: con `en`, los textos y las direcciones salen en inglés, y las búsquedas miran en inglés. Sin él siguen en español.",
+			"Los seis JSON están también en inglés, en `/en/standards.json` y compañía.",
+		],
+	},
 	{
 		version: "0.14.0",
 		date: "2026-12-30",
@@ -159,17 +174,18 @@ export function published<T extends { version: string }>({ version, ...rest }: T
 	return { version, apiVersion: API_VERSION, ...rest };
 }
 
-const DATE = new Intl.DateTimeFormat("es-ES", {
+const DATE: Intl.DateTimeFormatOptions = {
 	day: "numeric",
 	month: "short",
 	year: "numeric",
 	timeZone: "UTC",
-});
+};
 
 /** The history as the page lists it: one entry per version, with its date and its changes in one text. */
-export function historyTerms(): { term: string; text: string }[] {
+export function historyTerms(lang: Lang = "es"): { term: string; text: string }[] {
+	const date = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "es-ES", DATE);
 	return API_HISTORY.map((entry) => ({
 		term: entry.version,
-		text: `${DATE.format(new Date(entry.date))}. ${entry.changes.join(" ")}`,
+		text: `${date.format(new Date(entry.date))}. ${entry.changes.map((c) => guideIn(lang, c)).join(" ")}`,
 	}));
 }

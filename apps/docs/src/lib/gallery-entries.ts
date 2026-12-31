@@ -51,11 +51,11 @@ export const iconCategories = (): Record<string, string[]> =>
 export const flagTitles = (lang: Lang = "es"): Record<string, string> =>
 	Object.fromEntries(flagsIn(lang).map(({ code, title }) => [code, title]));
 
-export function galleryEntries(kind: GalleryKind): GalleryEntry[] {
+export function galleryEntries(kind: GalleryKind, lang: Lang = "es"): GalleryEntry[] {
 	return buildEntries(
 		kind,
 		galleryUrls(kind),
 		kind === "icons" ? iconCategories() : undefined,
-		kind === "flags" ? flagTitles() : undefined,
+		kind === "flags" ? flagTitles(lang) : undefined,
 	);
 }

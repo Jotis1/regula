@@ -1,11 +1,13 @@
 ---
 // Full-size canvas (design §10): StreamScene and ChannelBanner with `scale={1}` on a dark background, without
 // navigation, out of the search and of the search engines, and with a link back to their page.
+import { join } from "node:path";
 import { Button } from "@jotis-me/react";
 import { ArrowLeft } from "@untitledui/icons";
 import { FullCanvas } from "../../../../components/FullCanvas";
 import Base from "../../../../layouts/Base.astro";
 import { FULL_SIZE, slugOf } from "../../../../lib/catalog";
+import { dictionaryOf, inEnglish } from "../../../../lib/example-texts";
 import { fill, hrefIn, inEveryLang, langOf } from "../../../../lib/i18n";
 import { textsOf } from "../../../../lib/i18n/texts";
 
@@ -18,6 +20,10 @@ export function getStaticPaths() {
 const { name } = Astro.props;
 const canvas = FULL_SIZE[name] as (typeof FULL_SIZE)[string];
 const lang = langOf(Astro.url.pathname);
+const props =
+	lang === "en"
+		? inEnglish(canvas.props, dictionaryOf(join(process.cwd(), "src/lib/snippet-usage.ts")) ?? {})
+		: canvas.props;
 const t = textsOf(lang).component.fullSize;
 const title = fill(t.title, { name });
 ---
@@ -33,7 +39,7 @@ const title = fill(t.title, { name });
 			</p>
 		</div>
 		<div class="overflow-auto rounded-sm focus-visible:shadow-focus-ring focus-visible:outline-none" role="region" aria-label={title} tabindex="0" data-full-canvas>
-			<FullCanvas client:load name={name} props={canvas.props} />
+			<FullCanvas client:load name={name} props={props} lang={lang} />
 		</div>
 	</div>
 </Base>

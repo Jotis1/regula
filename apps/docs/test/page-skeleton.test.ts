@@ -119,7 +119,7 @@ describe("páginas con su propia cabecera", () => {
 			expect(file).not.toMatch(/<h1[\s>]/);
 		});
 
-	for (const file of ["pages/[...lang]/index.astro", "pages/404.astro"])
+	for (const file of ["pages/[...lang]/index.astro", "components/NotFound.astro"])
 		it(`${file} lleva su propio titular, no un PageHeader`, () => {
 			expect(page(file)).not.toContain("PageHeader");
 			expect(page(file)).toMatch(/<h1[\s>]/);

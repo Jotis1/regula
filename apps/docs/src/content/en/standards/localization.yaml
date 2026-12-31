@@ -73,16 +73,20 @@ rules:
         statement: >-
             An app with more than one language gives each language its own path (`/en/…`), with Spanish at the root, and
             links the versions of each page with `<link rel="alternate" hreflang>`, including `x-default`. The language is
-            not chosen only by a cookie or by the browser's header. In Astro, `i18n` in the configuration; in Next, a
+            not chosen by a cookie or by the browser's header, except on the way in through the home page: there the app can
+            lead to the one in another language with a temporary redirect, if it respects the language the person chose and
+            does not redirect anyone who does not state theirs. In Astro, `i18n` in the configuration; in Next, a
             `[lang]` segment. An app in a single language already complies.
         rationale: >-
             One URL per language can be linked, shared and indexed; a page that changes language depending on who asks for it
-            cannot. `hreflang` tells the search engine which version to show each person.
+            cannot. The home page is the exception because hardly anyone shares it for what it says. `hreflang` tells the search engine which version to show each person.
         good:
             - The versions of a page, linked to each other
         bad:
             - The same URL, in whatever language a cookie says
-        review: In an app with several languages, that every new page has its path per language and its `hreflang`.
+        review: >-
+            In an app with several languages, that every new page has its path per language and its `hreflang`, and that only
+            the home page looks at the browser's language.
 
     LOC-006:
         title: The interface copes with longer texts

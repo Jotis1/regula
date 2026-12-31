@@ -3,6 +3,9 @@
 // section is a table; below, a card per token (name that is copied, sample, value and use), without a table that
 // scrolls sideways, like the Color explorer. The `CopyTooltip` of the page does the copying (`data-copy`).
 import { blur, radius, shadows, spacing, type, width } from "@jotis-me/tokens";
+import { fill, langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
+import { usageIn } from "../lib/token-usage";
 import { radiusRows, shadowRows, spacingRows, tokenSections } from "../lib/tokens";
 import { TokenCopy, type TokenRow, TokenTable } from "./DocTables";
 import MdxH2 from "./MdxH2.astro";
@@ -11,8 +14,12 @@ interface Props {
 	page: string;
 }
 const { page } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = textsOf(lang).tokens;
+const { heads } = t;
+const usage = (text: string) => usageIn(lang, text);
 // The anchors of its titles, the same ones that the page puts in its index
-const ids = new Map(tokenSections(page, type.groups).map((s) => [s.text, s.slug]));
+const ids = new Map(tokenSections(page, type.groups, lang).map((s) => [s.text, s.slug]));
 
 const typeUtility = (family: string, style: string) => {
 	const size = style.replace(/-(regular|medium|semibold|bold)$/, "").replace(/^text-/, "");
@@ -42,56 +49,56 @@ const sections: Section[] =
 	page === "typography"
 		? type.groups.map((group) => ({
 				title: group.name,
-				head: ["Estilo", "Tamaño", "Uso"],
+				head: [heads.style, heads.size, heads.use],
 				rows: group.styles.map((s) => ({
 					name: s.name,
 					copy: typeUtility(group.family, s.name),
 					text: typeStyle(group.family, s),
 					value: `${s.fontSize}/${s.lineHeight}`,
-					usage: s.usage ?? "",
+					usage: usage(s.usage ?? ""),
 				})),
 			}))
 		: page === "layout"
 			? [
 					{
-						title: "Escala de espaciado",
-						head: ["Token", "Valor", "Uso"],
+						title: t.sections.spacing,
+						head: [heads.token, heads.value, heads.use],
 						rows: spacingRows(spacing).map((row) => ({
 							name: row.name,
 							copy: row.utility ?? `var(--${row.name})`,
 							hint: row.utility,
 							sample: { class: "spacer", style: { width: row.value } },
 							value: row.value,
-							usage: row.usage,
+							usage: usage(row.usage),
 						})),
 					},
 					{
-						title: "Radios",
-						head: ["Utilidad", "Valor", "Uso"],
+						title: t.sections.radius,
+						head: [heads.utility, heads.value, heads.use],
 						rows: radiusRows(radius).map((row) => ({
 							name: row.utility ?? row.name,
 							copy: row.utility ?? row.name,
 							sample: { class: "radius-sample", style: { borderRadius: row.value } },
 							value: row.value,
-							usage: row.usage,
+							usage: usage(row.usage),
 						})),
 					},
 					{
-						title: "Anchos",
-						head: ["Token", "Valor", "Uso"],
-						rows: Object.entries(width).map(([name, t]) => ({
+						title: t.sections.width,
+						head: [heads.token, heads.value, heads.use],
+						rows: Object.entries(width).map(([name, token]) => ({
 							name,
 							copy: `var(--${name})`,
-							value: t.value,
-							usage: t.usage,
+							value: token.value,
+							usage: usage(token.usage),
 						})),
 					},
 				]
 			: page === "states"
 				? [
 						{
-							title: "Sombras",
-							head: ["Utilidad", "Muestra", "Uso"],
+							title: t.sections.shadow,
+							head: [heads.utility, heads.sample, heads.use],
 							rows: shadowRows(shadows).map((row) => ({
 								name: row.utility,
 								copy: row.utility,
@@ -99,17 +106,17 @@ const sections: Section[] =
 									class: "shadow-sample",
 									style: { boxShadow: `var(--${row.name})` },
 								},
-								usage: row.usage,
+								usage: usage(row.usage),
 							})),
 						},
 						{
-							title: "Desenfoques",
-							head: ["Utilidad", "Valor", "Uso"],
-							rows: Object.entries(blur).map(([name, t]) => ({
+							title: t.sections.blur,
+							head: [heads.utility, heads.value, heads.use],
+							rows: Object.entries(blur).map(([name, token]) => ({
 								name,
 								copy: name,
-								value: t.value,
-								usage: t.usage,
+								value: token.value,
+								usage: usage(token.usage),
 							})),
 						},
 					]
@@ -121,19 +128,19 @@ const sections: Section[] =
 		<section class="mt-12 first:mt-0">
 			<MdxH2 id={ids.get(section.title)}>{section.title}</MdxH2>
 			<div class="not-prose my-4 max-md:hidden">
-				<TokenTable title={section.title} head={section.head} rows={section.rows} />
+				<TokenTable title={section.title} head={section.head} rows={section.rows} texts={t} />
 			</div>
 			<ul class="not-prose m-0 flex list-none flex-col gap-3 p-0 md:hidden" data-token-cards>
 				{section.rows.map((row) => (
 					<li class="flex min-w-0 flex-col items-start gap-3 rounded-xl border border-secondary bg-primary p-4">
 						<div class="flex max-w-full flex-wrap items-center gap-x-3 gap-y-1">
-							<TokenCopy row={row} />
+							<TokenCopy row={row} label={fill(t.copy, { name: row.name })} />
 							{row.value && <code class="font-mono text-xs text-tertiary">{row.value}</code>}
 							{row.hint && <span class="text-xs text-quaternary">{row.hint}</span>}
 						</div>
 						{row.text && (
 							<p class="max-w-full break-words text-primary" style={row.text}>
-								Gasto de octubre
+								{t.sample}
 							</p>
 						)}
 						{row.sample && (

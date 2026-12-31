@@ -1,12 +1,20 @@
 // What `/start/mcp/` says about each tool, in Spanish (the tool descriptions the server sends are in English, for the
 // agent). The page builds its list from `TOOLS`, so a tool without text here stops the build instead of going missing
 // from the guide.
+import type { Lang } from "../../lib/i18n";
+import { guideIn } from "./contract";
 import { areaIds, TOOLS } from "./tools";
 
-const OR = new Intl.ListFormat("es", { type: "disjunction" });
+const list = (lang: Lang, ids: string[]) =>
+	new Intl.ListFormat(lang === "en" ? "en-GB" : "es", { type: "disjunction" }).format(
+		ids.map((id) => `\`${id}\``),
+	);
 
 export const listStandardsGuide = (ids = areaIds()) =>
-	`Las áreas de normas con el ID, el título y el nivel de cada una. Sin área es un índice corto. Se puede filtrar por área (${OR.format(ids.map((id) => `\`${id}\``))}). Con un área, \`detail: true\` añade el enunciado y las excepciones de cada norma, y la referencia: tablas, tokens y código.`;
+	`Las áreas de normas con el ID, el título y el nivel de cada una. Sin área es un índice corto. Se puede filtrar por área (${list("es", ids)}). Con un área, \`detail: true\` añade el enunciado y las excepciones de cada norma, y la referencia: tablas, tokens y código.`;
+
+const listStandardsEnglish = () =>
+	`The areas of standards with the ID, the title and the level of each one. Without an area it is a short index. You can filter by area (${list("en", areaIds())}). With an area, \`detail: true\` adds the statement and the exceptions of each standard, and the reference: tables, tokens and code.`;
 
 export const TOOL_GUIDE: Record<string, string> = {
 	list_standards: listStandardsGuide(),
@@ -28,10 +36,13 @@ export const TOOL_GUIDE: Record<string, string> = {
 };
 
 /** The list the page shows: one entry per tool, in the order of `tools/list`. */
-export function toolTerms(): { term: string; text: string }[] {
+export function toolTerms(lang: Lang = "es"): { term: string; text: string }[] {
 	return TOOLS.map((tool) => {
 		const text = TOOL_GUIDE[tool.name];
 		if (!text) throw new Error(`Falta el texto de ${tool.name} en src/features/mcp/guide.ts`);
-		return { term: tool.name, text };
+		// The list of areas is written from its data, so it is not in the dictionary
+		if (lang === "en" && tool.name === "list_standards")
+			return { term: tool.name, text: listStandardsEnglish() };
+		return { term: tool.name, text: guideIn(lang, text) };
 	});
 }
