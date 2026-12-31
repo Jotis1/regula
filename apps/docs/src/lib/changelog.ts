@@ -15,6 +15,8 @@ export interface ChangeEntry {
 	kind: ChangeKind;
 	/** The text of the changeset, in Markdown, without the commit hash. */
 	text: string;
+	/** The same in English; the entries before 0.30.0 have none. */
+	en?: string;
 }
 
 export interface ChangelogVersion {
@@ -50,6 +52,13 @@ export const newestFirst = (a: string, b: string) => {
 export const isBreaking = (entry: ChangeEntry) =>
 	entry.kind === "major" || entry.text.includes("**Cambio que rompe");
 
+/** The line of a changeset after which the same text goes in English. */
+const ENGLISH = /\n\s*\*\*English\*\*\s*\n/;
+
+/** The text of an entry in a language; an old one is only in Spanish. */
+export const textIn = (entry: ChangeEntry, lang: Lang): string =>
+	lang === "en" ? (entry.en ?? entry.text) : entry.text;
+
 /**
  * The versions of a Changesets CHANGELOG (`## 0.2.0`, `### Minor Changes`, `- abc1234: texto`). The "Updated
  * dependencies" lines are dropped, and so are those that only name a package with its version
@@ -67,14 +76,16 @@ export function parseChangelog(markdown: string): { pkg: string; versions: Chang
 		let kind: ChangeKind | undefined;
 		let current: string[] | undefined;
 		const flush = () => {
-			const text = current
-				?.map((l) => l.replace(/^ {2}/, ""))
-				.join("\n")
-				.trim();
+			const [text, en] = (
+				current
+					?.map((l) => l.replace(/^ {2}/, ""))
+					.join("\n")
+					.trim() ?? ""
+			).split(ENGLISH);
 			// A dependency bump can name several packages, one per line
 			const bump = text?.split("\n").every((l) => DEPENDENCY_BUMP.test(l.trim().replace(/^- /, "")));
 			if (kind && text && !text.startsWith("Updated dependencies") && !bump)
-				entries.push({ pkgs: [pkg], kind, text });
+				entries.push({ pkgs: [pkg], kind, text: text.trim(), ...(en && { en: en.trim() }) });
 			current = undefined;
 		};
 		for (const line of lines) {

@@ -12,6 +12,7 @@ import PageToc from "../../../components/PageToc.astro";
 import Base from "../../../layouts/Base.astro";
 import {
 	byMajor,
+	type ChangeEntry,
 	type ChangeKind,
 	changeBlocks,
 	changeHtml,
@@ -19,6 +20,7 @@ import {
 	mergeChangelogs,
 	npmName,
 	npmUrl,
+	textIn,
 } from "../../../lib/changelog";
 import { fill, hrefIn, inEveryLang, langOf } from "../../../lib/i18n";
 import { textsOf } from "../../../lib/i18n/texts";
@@ -59,8 +61,8 @@ const crumbs = [
 // Where an old link to a version goes when that version is no longer on this page
 const moved = Object.fromEntries(majors.map((m) => [m.label, hrefIn(lang, m.path)]));
 
-/** The changes are written in Spanish: in the English page, screen readers have to know. */
-const changeLang = lang === "es" ? undefined : "es";
+/** The old changes are only in Spanish: in the English page, screen readers have to know. */
+const langOfEntry = (e: ChangeEntry) => (lang === "en" && !e.en ? "es" : undefined);
 const lead = t.lead.split("`");
 /** The versions that start open. The rest are one line each, so that the page can be scanned on a phone. */
 const OPEN = 3;
@@ -103,6 +105,8 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 									</Button>
 								))}
 							</p>
+						{v.entries.some(langOfEntry) && <p class="m-0 text-sm text-tertiary">{t.spanish[0]}{" "}
+									<a class="font-medium underline" hreflang="es" data-lang="es" href={`${page?.path}#v${v.version}`}>{t.spanish[1]}</a></p>}
 						{ORDER.filter((kind) => v.entries.some((e) => e.kind === kind)).map((kind) => (
 							<section>
 								<h3 class="mb-3 text-md font-semibold text-primary">{t.kinds[kind]}</h3>
@@ -110,8 +114,8 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 									{v.entries
 										.filter((e) => e.kind === kind)
 										.map((e) => (
-											<li lang={changeLang} class="flex flex-col gap-2 text-md text-secondary">
-												{changeBlocks(e.text).map((b) =>
+											<li lang={langOfEntry(e)} class="flex flex-col gap-2 text-md text-secondary">
+												{changeBlocks(textIn(e, lang)).map((b) =>
 													b.type === "p" ? (
 														<p set:html={changeHtml(b.text, lang)} />
 													) : b.type === "ul" ? (
