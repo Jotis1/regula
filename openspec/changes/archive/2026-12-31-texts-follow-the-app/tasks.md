@@ -22,5 +22,5 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 Tests, tipos, normas, peso antes y después, y accesibilidad
-- [ ] 4.2 Archivar, después de `site-in-english`
+- [x] 4.1 Tests, tipos, normas, peso antes y después, y accesibilidad
+- [x] 4.2 Archivar, después de `site-in-english`
