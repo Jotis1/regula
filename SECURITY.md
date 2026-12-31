@@ -2,7 +2,7 @@
 
 ## Versiones con arreglos
 
-Regula publica tres paquetes con el mismo número de versión: `@jotis-me/tokens`, `@jotis-me/assets` y `@jotis-me/react`. Mientras la versión sea 0.x, solo recibe arreglos de seguridad la última publicada en npm.
+Regula publica tres paquetes con el mismo número de versión: `@jotis-me/tokens`, `@jotis-me/assets` y `@jotis-me/react`. Hasta la 1.0.0, solo recibe arreglos de seguridad la última versión publicada en npm, que ahora puede ser una beta.
 
 ## Cómo avisar de una vulnerabilidad
 

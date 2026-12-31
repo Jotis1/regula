@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import {
@@ -243,5 +243,17 @@ describe("inBothLanguages", () => {
 
 	it("asks nothing of an empty changeset", () => {
 		expect(inBothLanguages("---\n---\n\nSolo cambia un test.\n")).toBe(true);
+	});
+});
+
+describe("the note about the beta", () => {
+	const root = join(import.meta.dirname, "..");
+	const pre = join(root, ".changeset/pre.json");
+	const inBeta = existsSync(pre) && JSON.parse(readFileSync(pre, "utf8")).mode === "pre";
+
+	// On leaving the pre mode, the installation pages would keep sending people to an old beta
+	it.each(["", "en/"])("is in the %sinstallation page only while there is a beta", (lang) => {
+		const page = readFileSync(join(root, `apps/docs/src/content/${lang}start/install.mdx`), "utf8");
+		expect(page.includes("@jotis-me/react@beta")).toBe(inBeta);
 	});
 });
