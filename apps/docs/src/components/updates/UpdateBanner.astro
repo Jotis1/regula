@@ -1,0 +1,36 @@
+---
+// The picture of a version with a name (src/lib/named-updates.ts), under its number in the changelog. The name and the
+// line are text; the drawing is only for the eye, so neither a screen reader nor the keyboard goes into it.
+import { BackgroundPattern } from "@jotis-me/react";
+import { langOf } from "../../lib/i18n";
+import { textsOf } from "../../lib/i18n/texts";
+import { NAMED_UPDATES } from "../../lib/named-updates";
+import BetaDrawing from "./BetaDrawing.astro";
+
+interface Props {
+	version: string;
+}
+const { version } = Astro.props;
+const DRAWINGS: Record<string, typeof BetaDrawing> = { "1.0.0-beta.0": BetaDrawing };
+const name = NAMED_UPDATES[version];
+const Drawing = DRAWINGS[version];
+const line = textsOf(langOf(Astro.url.pathname)).changelog.updates[version];
+---
+
+{
+	name && Drawing && (
+		<div data-update={version} class="relative flex items-center justify-between gap-6 overflow-hidden rounded-2xl bg-brand-solid px-6 py-5 max-sm:flex-col max-sm:items-start max-sm:gap-5 max-sm:px-5">
+			<div aria-hidden="true" class="absolute inset-y-0 right-0 w-110 max-sm:top-24 max-sm:w-full [--utility-neutral-300:rgb(255_255_255/.45)]">
+				<BackgroundPattern pattern="grid-dot" size="sm" mask="radial" />
+			</div>
+			<div class="relative flex flex-col gap-3 text-white">
+				<p lang="en" class="m-0 max-w-54 font-display text-display-lg font-semibold tracking-[-0.02em] max-sm:max-w-none max-sm:text-display-sm">{name}</p>
+				<p class="m-0 text-md">{line}</p>
+			</div>
+			{/* It shrinks whole on a phone: its pieces only make sense together */}
+			<div aria-hidden="true" inert class="relative shrink-0 max-sm:[zoom:.8] max-[23rem]:[zoom:.6]">
+				<Drawing />
+			</div>
+		</div>
+	)
+}

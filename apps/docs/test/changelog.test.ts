@@ -8,6 +8,7 @@ import {
 	mergeChangelogs,
 	npmUrl,
 	parseChangelog,
+	withoutMark,
 } from "../src/lib/changelog";
 import { changesJson } from "../src/lib/changes-json";
 
@@ -335,4 +336,14 @@ describe("tablas en una entrada", () => {
 		expect(npmUrl("@jotis-me/assets", "0.8.0")).toContain("/@jotis-me/assets/v/0.8.0");
 		expect(npmUrl("@jotis-me/assets", "0.7.0")).toContain("/@jotis-me/icons/v/0.7.0");
 	});
+});
+
+it("under «Cambios que rompen», an entry does not start by saying it again", () => {
+	expect(withoutMark("**Cambio que rompe:** ninguno respecto a la 0.31.0.")).toBe(
+		"Ninguno respecto a la 0.31.0.",
+	);
+	expect(withoutMark("**Breaking change:** none.\n\nMore.")).toBe("None.\n\nMore.");
+	expect(withoutMark("**Cambio que rompe:** `Select` cambia.")).toBe("`Select` cambia.");
+	// Further on, the mark tells one paragraph from the others
+	expect(withoutMark("Resumen.\n\n**Cambio que rompe:** algo.")).toContain("**Cambio que rompe:**");
 });

@@ -60,6 +60,15 @@ export const textIn = (entry: ChangeEntry, lang: Lang): string =>
 	lang === "en" ? (entry.en ?? entry.text) : entry.text;
 
 /**
+ * The text of an entry under a title that already says it breaks: without the mark of `VER-003` at its start, which the
+ * CHANGELOG on npm and `/changes.json` do need.
+ */
+export const withoutMark = (text: string): string =>
+	text.replace(/^\*\*(?:Cambio que rompe|Breaking change):\*\*\s*(\S)/, (_, first: string) =>
+		first.toUpperCase(),
+	);
+
+/**
  * The versions of a Changesets CHANGELOG (`## 0.2.0`, `### Minor Changes`, `- abc1234: texto`). The "Updated
  * dependencies" lines are dropped, and so are those that only name a package with its version
  * (`- @jotis-me/tokens@0.9.0`): in a `fixed` group they only repeat the version.

@@ -9,6 +9,7 @@ import ChangeTable from "../../../components/ChangeTable.astro";
 import { ChangeVersion } from "../../../components/ChangeVersion";
 import { MajorPicker } from "../../../components/MajorPicker";
 import PageToc from "../../../components/PageToc.astro";
+import UpdateBanner from "../../../components/updates/UpdateBanner.astro";
 import Base from "../../../layouts/Base.astro";
 import {
 	byMajor,
@@ -21,9 +22,11 @@ import {
 	npmName,
 	npmUrl,
 	textIn,
+	withoutMark,
 } from "../../../lib/changelog";
 import { fill, hrefIn, inEveryLang, langOf } from "../../../lib/i18n";
 import { textsOf } from "../../../lib/i18n/texts";
+import { NAMED_UPDATES } from "../../../lib/named-updates";
 
 export function getStaticPaths() {
 	// Out of the graph of the site if they do not exist: `glob` returns `{}` and the page shows the empty state
@@ -53,6 +56,15 @@ const name = nav.pages["/changelog/"];
 const versions = page?.versions ?? [];
 const older = page && page !== majors[0];
 const title = older ? `${name} ${page.label}` : name;
+// The page is shared with the picture of its latest version with a name
+const images = import.meta.glob<string>("../../../assets/og-*.png", {
+	query: "?url",
+	import: "default",
+	eager: true,
+});
+const named = versions.find((v) => NAMED_UPDATES[v.version])?.version;
+const src = named && images[`../../../assets/og-${named}.png`];
+const image = src ? { src, alt: `Regula ${named}: ${NAMED_UPDATES[named]}` } : undefined;
 const crumbs = [
 	{ label: nav.sections.start, href: hrefIn(lang, "/") },
 	older ? { label: name, href: hrefIn(lang, "/changelog/") } : { label: title },
@@ -74,6 +86,7 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 <Base
 	title={title}
 	description={t.description}
+	image={image}
 >
 	<div class="flex flex-col gap-10">
 		<PageHeader title={title} breadcrumbs={crumbs} labels={{ breadcrumbs: shell.breadcrumbs }} divider={false}>
@@ -95,8 +108,9 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 				/>
 			) : (
 				versions.map((v, i) => (
-					<ChangeVersion version={v.version} count={fill(v.entries.length === 1 ? t.one : t.other, { n: v.entries.length })} open={i < OPEN}>
+					<ChangeVersion version={v.version} name={NAMED_UPDATES[v.version]} count={fill(v.entries.length === 1 ? t.one : t.other, { n: v.entries.length })} open={i < OPEN}>
 						<div class="flex flex-col gap-6 pt-2 pb-4">
+							<UpdateBanner version={v.version} />
 							<p class="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-tertiary" data-packages>
 								{t.npm}
 								{v.pkgs.map((pkg) => (
@@ -115,7 +129,7 @@ const short = (pkgs: string[]) => (pkgs.length >= 3 ? "" : pkgs.map(nameOf).join
 										.filter((e) => e.kind === kind)
 										.map((e) => (
 											<li lang={langOfEntry(e)} class="flex flex-col gap-2 text-md text-secondary">
-												{changeBlocks(textIn(e, lang)).map((b) =>
+												{changeBlocks(kind === "major" ? withoutMark(textIn(e, lang)) : textIn(e, lang)).map((b) =>
 													b.type === "p" ? (
 														<p set:html={changeHtml(b.text, lang)} />
 													) : b.type === "ul" ? (

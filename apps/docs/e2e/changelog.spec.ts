@@ -37,9 +37,11 @@ test("la 0.9.0 pinta su sublista, sin guiones ni asteriscos sueltos", async ({ p
 });
 
 test("la negrita del historial se pinta como negrita", async ({ page }) => {
-	for (const path of Object.values(await majorPages(page))) {
+	const pages = await majorPages(page);
+	for (const path of Object.values(pages)) {
 		await page.goto(path);
-		await expect(page.locator("main strong").first()).toBeVisible();
+		// Not every version has something in bold: the ones of the 0.x do
+		if (path === pages["0.x"]) await expect(page.locator("main strong").first()).toBeVisible();
 		expect((await page.locator("main").textContent()) ?? "", path).not.toContain("**");
 	}
 });
@@ -125,4 +127,45 @@ test("only the last three versions start open, and a link to another one opens i
 		.getByRole("link", { name: "0.17.0" })
 		.click();
 	await expect(old).toHaveAttribute("open", "");
+});
+
+test("a version with a name shows its picture open, and only its name folded", async ({ page }) => {
+	await page.goto("/changelog/#v1.0.0-beta.0");
+	const version = page.locator('[data-version="1.0.0-beta.0"]');
+	const summary = version.locator("summary");
+	const picture = version.locator("[data-update]");
+	await expect(summary).toBeInViewport({ ratio: 1 });
+	await expect(picture).toBeInViewport({ ratio: 0.5 });
+	await expect(summary.getByText("The Beta Update")).toBeHidden();
+	// The keyboard goes from the version to its packages: the pieces of the drawing are not controls
+	await summary.focus();
+	await page.keyboard.press("Tab");
+	await expect(version.locator("[data-packages] a").first()).toBeFocused();
+	await summary.click();
+	await expect(picture).toBeHidden();
+	await expect(summary.getByText("The Beta Update")).toBeVisible();
+});
+
+for (const width of [320, 390])
+	test(`the picture of a version fits at ${width} px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 844 });
+		await page.goto("/changelog/#v1.0.0-beta.0");
+		const picture = page.locator('[data-update="1.0.0-beta.0"]');
+		await expect(picture).toBeVisible();
+		expect(await picture.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+	});
+
+test.describe("the index of the page", () => {
+	test.use({ viewport: { width: 1440, height: 700 } });
+
+	test("scrolls and follows the reading without a bar of its own", async ({ page }) => {
+		await page.goto((await majorPages(page))["0.x"] ?? "");
+		const toc = page.locator("[data-toc]");
+		expect(await toc.evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
+		// The tests hide the bars, so what is checked is that this one asks for none
+		await expect(toc).toHaveCSS("scrollbar-width", "none");
+		await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+		await expect(toc.getByRole("link").last()).toBeInViewport();
+	});
 });

@@ -4,19 +4,21 @@ import { BadgeGroup } from "@jotis-me/react";
 import type { ChangelogVersion } from "../../lib/changelog";
 import { hrefIn, langOf } from "../../lib/i18n";
 import { textsOf } from "../../lib/i18n/texts";
+import { NAMED_UPDATES } from "../../lib/named-updates";
 
 interface Props {
 	release?: ChangelogVersion;
 }
 const { release } = Astro.props;
 const lang = langOf(Astro.url.pathname);
+const name = release && NAMED_UPDATES[release.version];
 ---
 
 {
 	release?.date && (
 		<div data-release>
 			<BadgeGroup badge={release.version} size="lg" href={`${hrefIn(lang, "/changelog/")}#v${release.version}`}>
-				{textsOf(lang).home.release}
+				{name ? <span lang="en">{name}</span> : textsOf(lang).home.release}
 			</BadgeGroup>
 		</div>
 	)
