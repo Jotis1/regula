@@ -210,7 +210,7 @@ describe("ProgressSteps", () => {
 		const html = renderToString(<ProgressSteps steps={STEPS} current={1} aria-label="Alta" />);
 		expect(html).toContain("<ol");
 		expect(html).toContain('aria-current="step"');
-		expect(html).toContain("completo: ");
+		expect(html.replaceAll("<!-- -->", "")).toContain("completo: ");
 	});
 
 	it("axe en claro y oscuro", async () => {

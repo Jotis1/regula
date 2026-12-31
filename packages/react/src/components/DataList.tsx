@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 
 /** A name and its value. */
 export interface DataListItem {
@@ -61,7 +61,7 @@ export function DataList({ items, layout = "row", align = "start", labels, class
 						>
 							{value === null || value === undefined || value === "" ? (
 								<span className="font-normal text-tertiary">
-									{labels?.empty ?? es.noData}
+									{said(labels?.empty ?? say("noData"))}
 								</span>
 							) : (
 								value

@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { isText, removeAndFocus, TOUCH } from "../internal/removable.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { say } from "../internal/say.js";
 
 /** The colours that mean something. */
 export type StatusColor = "gray" | "brand" | "error" | "warning" | "success";
@@ -247,11 +248,12 @@ export function Badge({
 			)}
 			{iconTrailing ? iconSlot(iconTrailing, 12) : null}
 			{onRemove ? (
-				<button
+				<Named
+					as="button"
 					type="button"
 					data-remove=""
 					onClick={(e) => removeAndFocus(e.currentTarget, onRemove)}
-					aria-label={labels?.remove ?? es.remove}
+					aria-label={labels?.remove ?? say("remove")}
 					className={cx(
 						"-my-0.5 -mr-1 -ml-0.5 inline-flex shrink-0 cursor-pointer rounded-sm bg-transparent p-0.5 transition-colors duration-100 focus-visible:shadow-focus-ring focus-visible:outline-none",
 						TOUCH,
@@ -260,7 +262,7 @@ export function Badge({
 					)}
 				>
 					<XClose size={12} />
-				</button>
+				</Named>
 			) : null}
 		</span>
 	);

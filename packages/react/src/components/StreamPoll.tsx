@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { formatNumber, percentSign } from "../internal/format.js";
+import { PercentSign } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
 import { STREAM_BAR, STREAM_ROOT, type StreamMotion, streamMotion, TABULAR } from "../internal/stream.js";
-import { es } from "../messages/es.js";
+import { tell } from "../internal/tell.js";
 import { AnimatedNumber } from "./AnimatedNumber.js";
 import { CheckIcon } from "./CheckIcon.js";
 
@@ -72,8 +73,8 @@ export interface StreamPollProps {
 	/** Texts of the poll, to translate. */
 	labels?: Partial<StreamPollLabels>;
 	/**
-	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
-	 * @default "es-ES"
+	 * Language of the figures, such as `en-GB`. By default, the one of the nearest
+	 * `RegulaMessages` and, without it, `es-ES`.
 	 */
 	locale?: string;
 	/**
@@ -112,24 +113,12 @@ export function StreamPoll({
 	motion,
 	className,
 }: StreamPollProps) {
-	const t: StreamPollLabels = {
-		poll: es.poll,
-		prediction: es.prediction,
-		remaining: es.pollRemaining,
-		locked: es.pollLocked,
-		winner: es.pollWinner,
-		ended: es.pollEnded,
-		winnerMark: es.pollWinnerMark,
-		votes: es.pollVotes,
-		points: es.pollPoints,
-		people: es.pollPeople,
-		...labels,
-	};
 	const shown = options.slice(0, MAX_OPTIONS);
 	const total = shown.reduce((sum, o) => sum + count(o.votes), 0);
 	const most = Math.max(...shown.map((o) => count(o.votes)));
 	const ended = state === "ended";
 	const winner = ended ? shown.find((o) => o.id === winnerId) : undefined;
+	const left = clock(seconds as number);
 	const prediction = type === "prediction";
 	return (
 		<div
@@ -143,13 +132,21 @@ export function StreamPoll({
 			style={width == null ? undefined : { width }}
 		>
 			<div className="flex items-baseline justify-between gap-4 text-sm">
-				<span className="font-medium text-tertiary">{prediction ? t.prediction : t.poll}</span>
+				<span className="font-medium text-tertiary">
+					{said(
+						prediction
+							? (labels?.prediction ?? say("prediction"))
+							: (labels?.poll ?? say("poll")),
+					)}
+				</span>
 				{state === "locked" ? (
-					<span className="font-medium text-secondary">{t.locked}</span>
+					<span className="font-medium text-secondary">
+						{said(labels?.locked ?? say("pollLocked"))}
+					</span>
 				) : state === "active" && Number.isFinite(seconds) ? (
 					// `aria-live="off"`, like StreamCountdown: it is not read every second.
 					<span role="timer" aria-live="off" className={cx(TABULAR, "text-tertiary")}>
-						{t.remaining(clock(seconds as number))}
+						{said(labels?.remaining?.(left) ?? say("pollRemaining", left))}
 					</span>
 				) : null}
 			</div>
@@ -159,7 +156,8 @@ export function StreamPoll({
 					const votes = count(o.votes);
 					const pct = total > 0 ? Math.round((votes / total) * 100) : 0;
 					const won = winner?.id === o.id;
-					const cifra = formatNumber(votes, undefined, locale);
+					const figure = { figure: votes, locale };
+					const users = { figure: count(o.users), locale };
 					return (
 						<li
 							key={o.id}
@@ -182,20 +180,30 @@ export function StreamPoll({
 										<CheckIcon variant="line" size="sm" className="text-fg-white" />
 									) : null}
 									<span className="truncate">{o.label}</span>
-									{won ? <span className="sr-only">{` (${t.winnerMark})`}</span> : null}
+									{won ? (
+										<span className="sr-only">
+											{" ("}
+											{said(labels?.winnerMark ?? say("pollWinnerMark"))})
+										</span>
+									) : null}
 								</span>
 								{prediction ? (
 									<span className={cx(TABULAR, "block text-xs")}>
-										{t.people(formatNumber(count(o.users), undefined, locale))}
+										{said(labels?.people?.(tell(users)) ?? say("pollPeople", users))}
 									</span>
 								) : null}
 							</span>
 							<span className={cx(TABULAR, "flex-none text-sm")}>
 								<b className="font-semibold">
 									<AnimatedNumber value={pct} />
-									{percentSign(locale)}
+									<PercentSign locale={locale} />
 								</b>
-								{` - ${prediction ? t.points(cifra) : t.votes(cifra)}`}
+								{" - "}
+								{said(
+									prediction
+										? (labels?.points?.(tell(figure)) ?? say("pollPoints", figure))
+										: (labels?.votes?.(tell(figure)) ?? say("pollVotes", figure)),
+								)}
 							</span>
 						</li>
 					);
@@ -203,7 +211,11 @@ export function StreamPoll({
 			</ul>
 			{ended ? (
 				<p className="mt-4 text-sm font-medium wrap-anywhere text-secondary">
-					{winner ? t.winner(winner.label) : t.ended}
+					{said(
+						winner
+							? (labels?.winner?.(winner.label) ?? say("pollWinner", winner.label))
+							: (labels?.ended ?? say("pollEnded")),
+					)}
 				</p>
 			) : null}
 		</div>

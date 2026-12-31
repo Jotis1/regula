@@ -2,8 +2,9 @@ import { Check } from "@untitledui/icons";
 import { type CSSProperties, type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
+import { said, say } from "../internal/say.js";
 import { SweepList } from "../internal/sweep-list.js";
-import { es } from "../messages/es.js";
+import type { Words } from "../internal/tell.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
 export type ProgressStepsVariant =
@@ -236,11 +237,10 @@ export function ProgressSteps({
 	className,
 }: ProgressStepsProps) {
 	const uid = useId();
-	const l: ProgressStepsLabels = {
-		complete: labels?.complete ?? es.stepComplete,
-		current: labels?.current ?? es.stepCurrent,
-		pending: labels?.pending ?? es.stepPending,
-		stepOf: labels?.stepOf ?? es.stepOf,
+	const l: Record<State, Words> = {
+		complete: labels?.complete ?? say("stepComplete"),
+		current: labels?.current ?? say("stepCurrent"),
+		pending: labels?.pending ?? say("stepPending"),
 	};
 	const total = steps.length;
 	const at = Math.max(0, Math.min(total, current));
@@ -251,14 +251,20 @@ export function ProgressSteps({
 	const kind = minimal && marker === "featured" ? "check" : marker;
 	const sm = size === "sm";
 	const markPx = sm ? 24 : 32;
-	const stepOf = l.stepOf(Math.min(at + 1, total), total);
+	const now = Math.min(at + 1, total);
+	const stepOf = said(labels?.stepOf?.(now, total) ?? say("stepOf", now, total));
 	const interactive = onChange != null;
 	// With `children` in horizontal, the content goes in a block under the list and `className` goes on to wrap both
 	const below = children != null && !vertical;
 	const listClass = below ? undefined : className;
 
 	// The state of each step, in text only for screen readers, before the title
-	const state = (s: State) => <span className="sr-only">{`${l[s]}: `}</span>;
+	const state = (s: State) => (
+		<span className="sr-only">
+			{said(l[s])}
+			{": "}
+		</span>
+	);
 	const narrow = (s: State) =>
 		vertical || minimal
 			? undefined

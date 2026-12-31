@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
 import { HelpIcon } from "./HelpIcon.js";
 
 export type SectionLabelSize = "sm" | "md";
@@ -63,14 +64,22 @@ export function SectionLabel({
 								>
 									*
 								</span>
-								<span className="sr-only"> ({labels?.required ?? es.required})</span>
+								<span className="sr-only">
+									{" "}
+									({said(labels?.required ?? say("required"))})
+								</span>
 							</>
 						) : null}
 					</Heading>
 					{help ? (
-						<HelpIcon
+						<Named
+							as={HelpIcon}
 							title={help}
-							label={typeof title === "string" ? (labels?.help ?? es.help)(title) : undefined}
+							label={
+								typeof title === "string"
+									? (labels?.help?.(title) ?? say("help", title))
+									: undefined
+							}
 							className="ml-0.5"
 						/>
 					) : null}

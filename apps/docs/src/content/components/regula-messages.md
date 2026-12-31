@@ -9,10 +9,10 @@ astroNote: "El contexto no pasa de una isla a otra: envuelve con él lo que hay 
 
 **Cómo se usa.** Una vez, en la raíz de la app: `<RegulaMessages messages={{ close: "Close", next: "Next" }}>`. Las claves son las del catálogo `es`, que exporta el paquete con su tipo `Messages`: TypeScript avisa si una no existe. Algunas van en grupos, como `colorPicker` o `table`, y ahí también basta con las que cambian. Los textos con datos son funciones que devuelven la frase entera, con su plural.
 
-**En Next.** Un catálogo con funciones no puede pasar de un Server Component a uno de cliente: pon `RegulaMessages` y su catálogo en un componente propio con `"use client"`, y úsalo en el layout.
+**En Next.** Un catálogo con funciones no puede pasar de un Server Component a uno de cliente: pon `RegulaMessages` y su catálogo en un componente propio con `"use client"`, y úsalo en el layout. Lo que hay debajo sigue su idioma aunque lo pinte un Server Component.
 
 **Quién manda.** Primero `labels`, luego el `RegulaMessages` más cercano y, al final, el español.
 
-**Fechas y números.** Con `locale` («en-GB»), los calendarios, `DatePicker`, `NumberInput` y `ColorPicker` escriben en ese idioma los meses, los días y los decimales.
+**Fechas y números.** Con `locale` («en-GB»), los calendarios, `DatePicker`, `NumberInput` y `ColorPicker` escriben en ese idioma los meses, los días y los decimales, y los componentes del directo, sus cifras.
 
-**Los que no lo ven.** Estos componentes también se pintan en el servidor, donde no hay contexto de React, así que siguen en español aunque estén dentro. Sus textos se cambian en cada uno, con `labels` o con su prop, y las cifras de los del directo, con `locale`: `ActivityFeed`, `Alert`, `Avatar`, `AvatarGroup`, `AvatarProfilePhoto`, `Badge`, `BlogPostCard`, `Breadcrumbs`, `CamFrame`, `CardHeader`, `ChannelBanner`, `ChatBadge`, `ChatBox`, `CloseButton`, `CreditCard`, `DataList`, `ExampleCard`, `FieldGroup`, `FilterBar`, `InlineCTA`, `JobPostCard`, `Message`, `MetricCard`, `NowPlaying`, `PageHeader`, `Pager`, `PaginationDots`, `ProgressSteps`, `QRCode`, `Rating`, `SectionLabel`, `SkipLink`, `SocialButton`, `Spinner`, `StreamEvents`, `StreamGoal`, `StreamPinnedMessage`, `StreamPoll`, `StreamScene`, `StreamStatus`, `Tag` y `Testimonial`.
+**Los eventos del directo, aparte.** Las frases de `StreamAlert` y `StreamEvents` («Raid entrante») están en otro catálogo, para que no pesen en quien no las usa. Se pasan en cada uno: `labels={streamEventsEn}`.

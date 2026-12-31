@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { initialsOf } from "../internal/initials.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { FileAttachment } from "./FileAttachment.js";
 import { Tag } from "./Tag.js";
@@ -208,7 +208,7 @@ export function ActivityFeed({
 						{it.content ? <div className="mt-2">{it.content}</div> : null}
 						{it.unread ? (
 							<span className="absolute top-1.5 right-0 size-2 rounded-full bg-fg-success-secondary">
-								<span className="sr-only">{labels?.unread ?? es.unread}</span>
+								<span className="sr-only">{said(labels?.unread ?? say("unread"))}</span>
 							</span>
 						) : null}
 					</div>

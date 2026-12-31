@@ -1,8 +1,8 @@
 "use client";
 
 import { cx } from "./cx.js";
-import { formatNumber } from "./format.js";
-import { streamMoney } from "./stream.js";
+import { formatNumber, streamMoney } from "./format.js";
+import { useLocale } from "./said.js";
 import { TweenText } from "./tween-text.js";
 import { useTween } from "./use-tween.js";
 
@@ -22,7 +22,8 @@ export interface StreamFigureProps {
  * from the start, so nothing around it moves. A screen reader finds the final value only, always in the same node: if it
  * changed at the end, a live region would read it twice.
  */
-export function StreamFigure({ value, money, currency, locale, enter, className }: StreamFigureProps) {
+export function StreamFigure({ value, money, currency, locale: own, enter, className }: StreamFigureProps) {
+	const locale = useLocale(own);
 	const tween = useTween({ value: [value] }, enter ? { value: [0] } : undefined);
 	const shown = tween.value[0] ?? value;
 	const write = (v: number) =>
@@ -48,12 +49,13 @@ export function StreamFigure({ value, money, currency, locale, enter, className 
 export function StreamNumber({
 	value,
 	currency,
-	locale,
+	locale: own,
 }: {
 	value: number;
 	currency?: string;
 	locale?: string;
 }) {
+	const locale = useLocale(own);
 	const write = (v: number) =>
 		currency ? streamMoney(v, currency, locale) : formatNumber(v, undefined, locale);
 	return <TweenText value={value} text={(v, moving) => write(moving ? Math.round(v) : v)} />;

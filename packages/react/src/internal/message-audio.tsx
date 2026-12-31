@@ -15,11 +15,15 @@ const WAVE = [
 export function MessageAudioPlayer({
 	src,
 	duration,
-	labels,
+	play,
+	pause,
+	name,
 }: {
 	src?: string;
 	duration: string;
-	labels: { play: string; pause: string; audio: string };
+	play: string;
+	pause: string;
+	name: string;
 }) {
 	const audio = useRef<HTMLAudioElement>(null);
 	const [playing, setPlaying] = useState(false);
@@ -47,7 +51,7 @@ export function MessageAudioPlayer({
 			) : null}
 			<button
 				type="button"
-				aria-label={playing ? labels.pause : labels.play}
+				aria-label={playing ? pause : play}
 				disabled={!src}
 				onClick={() => {
 					const a = audio.current;
@@ -80,7 +84,7 @@ export function MessageAudioPlayer({
 				))}
 			</span>
 			<span className="flex-none text-sm text-tertiary">
-				<span className="sr-only">{labels.audio}, </span>
+				<span className="sr-only">{name}, </span>
 				{duration}
 			</span>
 		</div>

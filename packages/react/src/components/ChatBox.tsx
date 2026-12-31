@@ -5,8 +5,10 @@ import { type ChatMessage, ChatRow, type ChatRowLabels, hasNote, isBoxed } from 
 import { cx } from "../internal/cx.js";
 import type { ChatEmotes } from "../internal/emotes.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
+import { Named, Telling } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
 import { keyText, STREAM_ROOT, stableKeys } from "../internal/stream.js";
-import { es } from "../messages/es.js";
+import type { Words } from "../internal/tell.js";
 
 export type { ChatMessage, ChatMessageType, ChatTone } from "../internal/chat-line.js";
 export type { ChatEmote, ChatEmotes } from "../internal/emotes.js";
@@ -86,8 +88,8 @@ export interface ChatBoxProps {
 	/** Texts of each type of message and, with `onSelect`, of the mark and the accessible name. */
 	labels?: Partial<ChatBoxLabels>;
 	/**
-	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
-	 * @default "es-ES"
+	 * Language of the figures, such as `en-GB`. By default, the one of the nearest
+	 * `RegulaMessages` and, without it, `es-ES`.
 	 */
 	locale?: string;
 	/**
@@ -146,16 +148,20 @@ export function ChatBox({
 	"aria-label": ariaLabel,
 	className,
 }: ChatBoxProps) {
-	const selectLabel = labels?.select ?? es.chatSelect;
-	const selectedLabel = labels?.selected ?? es.chatSelected;
-	const selectName = labels?.selectName ?? es.chatSelectName;
-	// shortcut: the mark is not measured, its room is 0.6em per letter; measure it if a very long name is cut too soon
-	const letters = Math.max(selectLabel.length, selectedLabel.length);
 	const gap = animate ? "py-2.5" : "gap-3 py-4";
 	const box: CSSProperties = {};
 	if (width != null) box.width = width;
 	if (height != null) box.height = height;
-	const view = (shown: ChatMessage[], waiting = false, handlers?: HTMLAttributes<HTMLDivElement>) => {
+	const view = (
+		shown: ChatMessage[],
+		tell = (words: Words) => (typeof words === "string" ? words : words.es),
+		waiting = false,
+		handlers?: HTMLAttributes<HTMLDivElement>,
+	) => {
+		const selectLabel = tell(labels?.select ?? say("chatSelect"));
+		const selectedLabel = tell(labels?.selected ?? say("chatSelected"));
+		// shortcut: the mark is not measured, its room is 0.6em per letter; measure it if a very long name is cut too soon
+		const letters = Math.max(selectLabel.length, selectedLabel.length);
 		const keys = stableKeys(shown, contentKey);
 		// Nobody can go back in the one that does not scroll, and in a long stream it would only slow it down
 		const from = onSelect ? 0 : Math.max(0, shown.length - MOST);
@@ -197,7 +203,10 @@ export function ChatBox({
 					type="button"
 					aria-pressed={selected}
 					// The name starts with the action (design D3 of clarify-chat-selection); the state goes in aria-pressed.
-					aria-label={selectName(selectLabel, keyText(m.user), m.text)}
+					aria-label={
+						labels?.selectName?.(selectLabel, keyText(m.user), m.text) ??
+						tell(say("chatSelectName", selectLabel, keyText(m.user), m.text))
+					}
 					onClick={() => onSelect(m)}
 					style={{ "--chat-label": `${letters * 0.6 * 0.875 + 2.25}rem` } as CSSProperties}
 					className={cx(
@@ -261,10 +270,11 @@ export function ChatBox({
 			);
 		});
 		return (
-			<div
+			<Named
+				as="div"
 				role="log"
 				aria-live={announce ? "polite" : "off"}
-				aria-label={ariaLabel ?? es.streamChat}
+				aria-label={ariaLabel ?? say("streamChat")}
 				className={cx(
 					STREAM_ROOT,
 					"relative max-w-full overflow-hidden rounded-2xl border border-secondary",
@@ -299,11 +309,21 @@ export function ChatBox({
 						aria-hidden="true"
 						className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-secondary bg-primary px-3 py-1 text-sm font-medium text-secondary shadow-lg"
 					>
-						{labels?.paused ?? es.chatPaused}
+						{said(labels?.paused ?? say("chatPaused"))}
 					</span>
 				) : null}
-			</div>
+			</Named>
 		);
 	};
-	return onSelect ? <ChatHold messages={messages}>{view}</ChatHold> : view(messages);
+	return onSelect ? (
+		<Telling>
+			{(tell) => (
+				<ChatHold messages={messages}>
+					{(shown, waiting, handlers) => view(shown, tell, waiting, handlers)}
+				</ChatHold>
+			)}
+		</Telling>
+	) : (
+		view(messages)
+	);
 }

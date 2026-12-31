@@ -1,8 +1,11 @@
 import { User01 } from "@untitledui/icons";
+import type { ElementType } from "react";
 import { AvatarPhoto } from "../internal/avatar-photo.js";
 import { cx } from "../internal/cx.js";
+import { Named } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
+import { inARow } from "../internal/tell.js";
 import { VerifiedSeal } from "../internal/verified-seal.js";
-import { es } from "../messages/es.js";
 
 export type AvatarProfilePhotoSize = "sm" | "md" | "lg";
 
@@ -62,13 +65,13 @@ export function AvatarProfilePhoto({
 	labels,
 	className,
 }: AvatarProfilePhotoProps) {
-	const verifiedLabel = labels?.verified ?? es.verified;
+	const verifiedLabel = labels?.verified ?? say("verified");
 	// With initials and a name, the whole is an image with a name (and the seal goes into it)
 	const named = Boolean(alt && !src);
 	const a11y = named
 		? {
 				role: "img",
-				"aria-label": [alt, verified ? verifiedLabel : undefined].filter(Boolean).join(", "),
+				"aria-label": alt && verified ? inARow(", ", alt, verifiedLabel) : alt,
 			}
 		: {};
 	const drawn = initials ? (
@@ -78,9 +81,10 @@ export function AvatarProfilePhoto({
 	) : (
 		<User01 size={ICON[size]} />
 	);
+	const Root = (named ? Named : "span") as ElementType;
 	return (
-		<span
-			{...a11y}
+		<Root
+			{...(named ? { as: "span", ...a11y } : undefined)}
 			className={cx(
 				"relative inline-flex shrink-0 rounded-full bg-primary shadow-[inset_0_0_0_1px_var(--border-secondary_alt)]",
 				BOX[size],
@@ -97,9 +101,9 @@ export function AvatarProfilePhoto({
 			{verified ? (
 				<span className={cx("absolute flex", SEAL[size])}>
 					<VerifiedSeal />
-					{named ? null : <span className="sr-only">{verifiedLabel}</span>}
+					{named ? null : <span className="sr-only">{said(verifiedLabel)}</span>}
 				</span>
 			) : null}
-		</span>
+		</Root>
 	);
 }

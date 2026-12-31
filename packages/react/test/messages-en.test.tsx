@@ -7,6 +7,7 @@ import { StreamAlert } from "../src/components/StreamAlert.js";
 import { en, es, type Messages, streamEventsEn } from "../src/index.js";
 import { formatNumber } from "../src/internal/format.js";
 import { streamDetail, streamShort } from "../src/internal/stream.js";
+import { tell } from "../src/internal/tell.js";
 import { streamEvents } from "../src/messages/stream-events.js";
 
 type Fn = (...args: unknown[]) => string;
@@ -133,13 +134,13 @@ it.each([
 	["raid", { amount: 1 }, "1 viewer just landed."],
 	["streak", {}, "Never misses one."],
 ] as const)("streamEventsEn: la frase de %s con %o", (type, event, sentence) => {
-	expect(streamDetail(type, event, streamEventsEn)).toBe(sentence);
+	expect(tell(streamDetail(type, event, streamEventsEn))).toBe(sentence);
 });
 
 it("un StreamAlert con streamEventsEn habla en inglés", () => {
 	render(<StreamAlert type="raid" user="lucia_88" amount={1} labels={streamEventsEn} />);
 	expect(screen.getByRole("status").textContent).toContain("Incoming raid");
-	expect(streamShort("follow", {}, streamEventsEn)).toBe("New follower");
+	expect(tell(streamShort("follow", {}, streamEventsEn))).toBe("New follower");
 });
 
 it("the path of a PageHeader takes its name from `labels`", () => {

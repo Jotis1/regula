@@ -4,7 +4,8 @@ import { cx } from "../internal/cx.js";
 import type { IconProp } from "../internal/icon.js";
 import { InlineCTAEmail } from "../internal/inline-cta-email.js";
 import { PHOTO_FILL } from "../internal/photo.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { say } from "../internal/say.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 import { FileAttachment } from "./FileAttachment.js";
 
@@ -174,10 +175,11 @@ export function InlineCTA({
 		body = (
 			<>
 				{heading}
-				<InlineCTAEmail
-					label={labels?.email ?? es.newsletterSignUp}
-					placeholder={labels?.emailPlaceholder ?? es.emailExample}
-					submitLabel={labels?.submit ?? es.newsletterSubmit}
+				<Named
+					as={InlineCTAEmail}
+					label={labels?.email ?? say("newsletterSignUp")}
+					placeholder={labels?.emailPlaceholder ?? say("emailExample")}
+					submitLabel={labels?.submit ?? say("newsletterSubmit")}
 					onSubmit={onSubmit}
 				/>
 			</>

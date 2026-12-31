@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 
 export interface FieldGroupProps {
 	/** Title of the group: what its fields have in common. */
@@ -75,7 +75,7 @@ export function FieldGroup({
 							*
 						</span>
 						{/* A `fieldset` cannot be aria-required */}
-						<span className="sr-only"> ({labels?.required ?? es.required})</span>
+						<span className="sr-only"> ({said(labels?.required ?? say("required"))})</span>
 					</>
 				) : null}
 			</legend>

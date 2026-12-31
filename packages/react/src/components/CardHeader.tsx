@@ -2,7 +2,7 @@ import { DotsVertical } from "@untitledui/icons";
 import { isValidElement, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { Line } from "../internal/line.js";
-import { es } from "../messages/es.js";
+import { saidLabel, say } from "../internal/say.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { Badge, type BadgeColor } from "./Badge.js";
 import { Button } from "./Button.js";
@@ -89,7 +89,7 @@ export function CardHeader({
 						hierarchy="tertiary"
 						size="sm"
 						iconOnly={DotsVertical}
-						label={labels?.menu ?? es.moreOptions}
+						label={saidLabel(labels?.menu ?? say("moreOptions"))}
 						onClick={onMenu}
 					/>
 				) : isValidElement(menu) ? (

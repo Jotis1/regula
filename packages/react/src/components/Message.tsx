@@ -5,7 +5,9 @@ import { type IconProp, iconSlot } from "../internal/icon.js";
 import { initialsOf } from "../internal/initials.js";
 import { MessageAudioPlayer } from "../internal/message-audio.js";
 import { PHOTO, PHOTO_FILL } from "../internal/photo.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
+import { inARow } from "../internal/tell.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { FileAttachment } from "./FileAttachment.js";
 
@@ -170,10 +172,10 @@ export interface MessageProps {
 	className?: string;
 }
 
-function TypingDots({ text }: { text: string }) {
+function TypingDots({ text }: { text?: string }) {
 	return (
 		<span className="inline-flex gap-1 py-2">
-			<span className="sr-only">{text}</span>
+			<span className="sr-only">{said(text ?? say("chatMessage.typing"))}</span>
 			{[0, 1, 2].map((i) => (
 				<i
 					key={i}
@@ -196,27 +198,30 @@ const bubble = (sent?: boolean) =>
 function StatusMark({
 	status,
 	onRetry,
-	t,
+	labels,
 }: {
 	status: MessageStatus;
 	onRetry?: () => void;
-	t: MessageLabels;
+	labels: MessageProps["labels"];
 }) {
+	const failed = labels?.failed ?? say("chatMessage.failed");
+	const retry = labels?.retry ?? say("chatMessage.retry");
 	if (status === "failed")
 		return onRetry ? (
-			<button
+			<Named
+				as="button"
 				type="button"
 				onClick={onRetry}
-				aria-label={`${t.failed}. ${t.retry}`}
-				title={t.retry}
+				aria-label={inARow(". ", failed, retry)}
+				title={retry}
 				className="inline-flex cursor-pointer rounded-full border-0 bg-transparent p-0 text-fg-error-primary focus-visible:shadow-focus-ring focus-visible:outline-none"
 			>
 				<AlertCircle size={16} />
-			</button>
+			</Named>
 		) : (
 			<span className="inline-flex text-fg-error-primary">
 				<AlertCircle size={16} />
-				<span className="sr-only">{t.failed}</span>
+				<span className="sr-only">{said(failed)}</span>
 			</span>
 		);
 	const read = status === "read";
@@ -233,7 +238,13 @@ function StatusMark({
 					<Check size={16} />
 				</span>
 			) : null}
-			<span className="sr-only">{read ? t.read : t.unread}</span>
+			<span className="sr-only">
+				{said(
+					read
+						? (labels?.read ?? say("chatMessage.read"))
+						: (labels?.unread ?? say("chatMessage.unread")),
+				)}
+			</span>
 		</span>
 	);
 }
@@ -241,22 +252,24 @@ function StatusMark({
 function Reactions({
 	reactions,
 	onReact,
-	t,
+	labels,
 	sent,
 }: {
 	reactions: MessageReaction[];
 	onReact?: (emoji: string) => void;
-	t: MessageLabels;
+	labels: MessageProps["labels"];
 	sent?: boolean;
 }) {
 	return (
-		<ul
-			aria-label={t.reactions}
+		<Named
+			as="ul"
+			aria-label={labels?.reactions ?? say("chatMessage.reactions")}
 			className={cx("m-0 flex list-none flex-wrap gap-1 p-0", sent ? "justify-end" : "justify-end")}
 		>
 			{reactions.map((r) => {
 				const count = r.count ?? 1;
-				const name = t.reaction(r.label ?? r.emoji, count);
+				const of = r.label ?? r.emoji;
+				const name = labels?.reaction?.(of, count) ?? say("chatMessage.reaction", of, count);
 				const pill = cx(
 					"inline-flex h-6 items-center gap-1 rounded-full px-2 text-sm font-medium text-secondary shadow-[inset_0_0_0_1px_var(--border-secondary)]",
 					r.reacted
@@ -276,7 +289,8 @@ function Reactions({
 				return (
 					<li key={r.emoji} className="flex">
 						{onReact ? (
-							<button
+							<Named
+								as="button"
 								type="button"
 								aria-label={name}
 								aria-pressed={!!r.reacted}
@@ -287,25 +301,26 @@ function Reactions({
 								)}
 							>
 								{content}
-							</button>
+							</Named>
 						) : (
 							<span className={pill}>
 								{content}
-								<span className="sr-only">{name}</span>
+								<span className="sr-only">{said(name)}</span>
 							</span>
 						)}
 					</li>
 				);
 			})}
-		</ul>
+		</Named>
 	);
 }
 
-function ActionsPanel({ actions, t }: { actions: MessageAction[]; t: MessageLabels }) {
+function ActionsPanel({ actions, name }: { actions: MessageAction[]; name?: string }) {
 	return (
-		<div
+		<Named
+			as="div"
 			role="toolbar"
-			aria-label={t.actions}
+			aria-label={name ?? say("chatMessage.actions")}
 			className="inline-flex gap-0.5 self-end rounded-lg bg-primary-solid p-1 shadow-lg"
 		>
 			{actions.map((a) => (
@@ -320,7 +335,7 @@ function ActionsPanel({ actions, t }: { actions: MessageAction[]; t: MessageLabe
 					{iconSlot(a.icon, 16)}
 				</button>
 			))}
-		</div>
+		</Named>
 	);
 }
 
@@ -385,12 +400,11 @@ export function Message({
 	labels,
 	className,
 }: MessageProps) {
-	const t = { ...es.chatMessage, ...labels };
 	let body: ReactNode;
 	if (type === "typing") {
 		body = (
 			<div className={cx(bubble(sent), "px-3 py-2")}>
-				<TypingDots text={labels?.typing ?? es.chatMessage.typing} />
+				<TypingDots text={labels?.typing} />
 			</div>
 		);
 	} else if (type === "reply") {
@@ -417,7 +431,14 @@ export function Message({
 	} else if (type === "audio" && audio) {
 		body = (
 			<div className={cx(bubble(sent), "px-3 py-2")}>
-				<MessageAudioPlayer src={audio.src} duration={audio.duration} labels={t} />
+				<Named
+					as={MessageAudioPlayer}
+					src={audio.src}
+					duration={audio.duration}
+					play={labels?.play ?? say("chatMessage.play")}
+					pause={labels?.pause ?? say("chatMessage.pause")}
+					name={labels?.audio ?? say("chatMessage.audio")}
+				/>
 			</div>
 		);
 	} else if (type === "image" && media) {
@@ -483,17 +504,19 @@ export function Message({
 			>
 				<div className="flex items-baseline justify-between gap-2">
 					<span className="text-sm font-medium text-secondary">
-						{sent ? (author ?? labels?.you ?? es.chatMessage.you) : author}
+						{sent ? said(author ?? labels?.you ?? say("chatMessage.you")) : author}
 					</span>
 					<span className="inline-flex items-center gap-1.5 self-center text-xs text-tertiary">
 						{time}
-						{sent && status ? <StatusMark status={status} onRetry={onRetry} t={t} /> : null}
+						{sent && status ? (
+							<StatusMark status={status} onRetry={onRetry} labels={labels} />
+						) : null}
 					</span>
 				</div>
 				{body}
-				{actions?.length ? <ActionsPanel actions={actions} t={t} /> : null}
+				{actions?.length ? <ActionsPanel actions={actions} name={labels?.actions} /> : null}
 				{reactions?.length ? (
-					<Reactions reactions={reactions} onReact={onReact} t={t} sent={sent} />
+					<Reactions reactions={reactions} onReact={onReact} labels={labels} sent={sent} />
 				) : null}
 				{footer ?? null}
 			</div>

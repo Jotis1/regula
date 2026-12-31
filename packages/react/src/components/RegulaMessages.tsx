@@ -27,8 +27,8 @@ export interface RegulaMessagesProps {
 }
 
 /**
- * Changes the texts that the client components under it bring: to put an app in another language or change a text in
- * all of it. Server Components do not see it: those get `labels` or their prop.
+ * Changes the texts that the components under it bring, also the ones that a Server Component paints: to put an app in
+ * another language or change a text in all of it.
  */
 export function RegulaMessages({ messages, children }: RegulaMessagesProps) {
 	const parent = useMessages();

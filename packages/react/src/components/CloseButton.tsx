@@ -2,7 +2,8 @@ import { XClose } from "@untitledui/icons";
 import type { ButtonHTMLAttributes } from "react";
 import { cx } from "../internal/cx.js";
 import { PRESS } from "../internal/motion.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { say } from "../internal/say.js";
 
 export interface CloseButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
 	/** Accessible name. By default, "Cerrar". */
@@ -20,17 +21,12 @@ const sizes = {
 } as const;
 
 /** Square button with the X, to close modals, alerts and notifications. */
-export function CloseButton({
-	label = es.close,
-	size = "sm",
-	onDark = false,
-	className,
-	...rest
-}: CloseButtonProps) {
+export function CloseButton({ label, size = "sm", onDark = false, className, ...rest }: CloseButtonProps) {
 	return (
-		<button
+		<Named
+			as="button"
 			type="button"
-			aria-label={label}
+			aria-label={label ?? say("close")}
 			{...rest}
 			className={cx(
 				"relative inline-flex",
@@ -46,6 +42,6 @@ export function CloseButton({
 			)}
 		>
 			<XClose size={sizes[size].icon} />
-		</button>
+		</Named>
 	);
 }

@@ -20,8 +20,8 @@ import {
 } from "@untitledui/icons";
 import type { CSSProperties } from "react";
 import { streamEvents } from "../messages/stream-events.js";
-import { formatCurrency, formatNumber } from "./format.js";
 import type { IconComponent } from "./icon.js";
+import { type Figure, inARow, type Words } from "./tell.js";
 
 /**
  * Root of every Stream component: always dark. `dark-mode` redefines the tokens in its subtree (the
@@ -138,15 +138,6 @@ export const streamText = (type: StreamEventType, labels?: StreamEventLabels): S
 /** A figure that is one. The data may not be there yet: `0 / 0` is not a number. */
 export const finite = (n: number | undefined) => (Number.isFinite(n) ? n : undefined);
 
-/** Money in its currency. The code comes from the platform: one that does not exist leaves the bare figure. */
-export function streamMoney(amount: number, currency = "EUR", locale?: string): string {
-	try {
-		return formatCurrency(amount, currency, locale);
-	} catch {
-		return formatNumber(amount, undefined, locale);
-	}
-}
-
 const MONEY = new Set<StreamEventType>(["donation", "charity", "superChat", "superSticker"]);
 const COUNTED = new Set<StreamEventType>(["bits", "raid", "gift", "memberGift", "streak", "jewels"]);
 
@@ -179,14 +170,20 @@ export function streamSize(
 	return QUIET.has(type) && !message ? "sm" : "md";
 }
 
+const money = (e: StreamEventData, locale?: string): Figure => ({
+	figure: e.amount as number,
+	currency: e.currency ?? "EUR",
+	locale,
+});
+
 /** Default text of an alert, with the voice of the suite (`stDetail` of the bundle). */
 export function streamDetail(
 	type: StreamEventType,
 	e: StreamEventData,
 	labels?: StreamEventLabels,
 	locale?: string,
-): string {
-	if (MONEY.has(type)) return e.amount == null ? "" : streamMoney(e.amount, e.currency, locale);
+): Words {
+	if (MONEY.has(type)) return e.amount == null ? "" : inARow("", money(e, locale));
 	return streamText(type, labels).detail?.(e) ?? "";
 }
 
@@ -196,15 +193,15 @@ export function streamShort(
 	e: StreamEventData,
 	labels?: StreamEventLabels,
 	locale?: string,
-): string {
+): Words {
 	const { name, unit } = streamText(type, labels);
-	let extra = "";
-	if (MONEY.has(type) && e.amount != null) extra = streamMoney(e.amount, e.currency, locale);
+	let extra: Figure | string | undefined;
+	if (MONEY.has(type) && e.amount != null) extra = money(e, locale);
 	else if ((type === "resub" || type === "milestone") && e.months)
-		extra = `${formatNumber(e.months, undefined, locale)} ${unit?.(e.months) ?? ""}`;
-	else if (COUNTED.has(type) && e.amount != null) extra = formatNumber(e.amount, undefined, locale);
+		extra = { figure: e.months, unit: unit?.(e.months), locale };
+	else if (COUNTED.has(type) && e.amount != null) extra = { figure: e.amount, locale };
 	else if (type === "redemption" && e.reward) extra = e.reward;
-	return name + (extra ? ` - ${extra}` : "");
+	return extra ? inARow(" - ", name, extra) : name;
 }
 
 /**

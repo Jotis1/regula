@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { said, saidLabel, say } from "../internal/say.js";
 import { Button } from "./Button.js";
 
 export type SocialProvider = "google" | "facebook" | "apple" | "x" | "figma" | "dribbble";
@@ -81,7 +81,7 @@ export function SocialButton({
 	className,
 	...rest
 }: SocialButtonProps) {
-	const text = children ?? es.signInWith[provider];
+	const text = children ?? say(`signInWith.${provider}`);
 	const brand = variant === "brand" ? BRAND[provider] : undefined;
 	const mark = (
 		<span
@@ -106,10 +106,10 @@ export function SocialButton({
 	);
 	const common = { hierarchy: brand ? "primary" : "secondary", size, className: classes } as const;
 	return iconOnly ? (
-		<Button {...rest} {...common} iconOnly={mark} label={text} />
+		<Button {...rest} {...common} iconOnly={mark} label={saidLabel(text)} />
 	) : (
 		<Button {...rest} {...common} iconLeading={mark}>
-			{text}
+			{said(text)}
 		</Button>
 	);
 }

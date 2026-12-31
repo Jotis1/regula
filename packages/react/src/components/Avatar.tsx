@@ -1,9 +1,11 @@
 import { User01 } from "@untitledui/icons";
-import type { ReactNode } from "react";
+import type { ElementType, ReactNode } from "react";
 import { AvatarPhoto } from "../internal/avatar-photo.js";
 import { cx } from "../internal/cx.js";
+import { Named } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
+import { inARow } from "../internal/tell.js";
 import { VerifiedSeal } from "../internal/verified-seal.js";
-import { es } from "../messages/es.js";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 export type AvatarStatus = "online" | "offline";
@@ -99,17 +101,19 @@ export function Avatar({
 	const badge = asked === "count" && count <= 0 ? undefined : asked;
 	// The badge takes the place of the status dot
 	const dot = badge ? undefined : status;
-	const statusText = dot ? (labels?.status ?? es[dot]) : undefined;
+	const statusText = dot ? (labels?.status ?? say(dot)) : undefined;
 	const badgeText =
 		badge === "verified"
-			? (labels?.badge ?? es.verified)
+			? (labels?.badge ?? say("verified"))
 			: badge === "count"
-				? (labels?.badge ?? es.notifications(count))
+				? (labels?.badge ?? say("notifications", count))
 				: labels?.badge;
 	const announced = statusText ?? badgeText;
 	// With initials and `alt`, the avatar is an image with a name: the status goes into the name
 	const named = Boolean(alt && !src);
-	const a11y = named ? { role: "img", "aria-label": [alt, announced].filter(Boolean).join(", ") } : {};
+	const a11y = named
+		? { role: "img", "aria-label": alt && announced ? inARow(", ", alt, announced) : alt }
+		: {};
 	// By letters, so that an emoji is not cut in half
 	const letters = initials?.startsWith("+")
 		? initials
@@ -121,9 +125,10 @@ export function Avatar({
 	) : (
 		<User01 size={ICON_SIZE[size]} />
 	);
+	const Root = (named ? Named : "span") as ElementType;
 	return (
-		<span
-			{...a11y}
+		<Root
+			{...(named ? { as: "span", ...a11y } : undefined)}
 			className={cx(
 				"relative inline-flex shrink-0 items-center justify-center rounded-full bg-avatar-styles-bg-neutral font-semibold text-(color:--bg-secondary-solid)",
 				SIZE[size],
@@ -189,7 +194,7 @@ export function Avatar({
 					) : null}
 				</span>
 			) : null}
-			{announced && !named ? <span className="sr-only">{announced}</span> : null}
-		</span>
+			{announced && !named ? <span className="sr-only">{said(announced)}</span> : null}
+		</Root>
 	);
 }

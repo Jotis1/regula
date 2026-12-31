@@ -1,9 +1,10 @@
 // regula-ignore-all TYP-003: a canvas of 1920x1080 that is scaled whole
+
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { said, say } from "../internal/say.js";
 import { type StreamTime, streamGrid } from "../internal/stream.js";
 import { StreamStage } from "../internal/stream-stage.js";
-import { es } from "../messages/es.js";
 import { CountdownView } from "./StreamCountdown.js";
 
 export type StreamSceneType = "starting" | "brb" | "ending" | "offline";
@@ -85,6 +86,7 @@ export interface StreamSceneProps {
 
 const GRID = streamGrid(96, "70% 65%");
 const BASE_WIDTH = 1920;
+const SCENES = ["starting", "brb", "ending", "offline"];
 
 /** The requested width if it is an integer of at least 1920; if not, 1920. */
 function canvasWidth(width: number | undefined): number {
@@ -118,7 +120,7 @@ export function StreamScene({
 	className,
 }: StreamSceneProps) {
 	const Heading = `h${headingLevel}` as "h1";
-	const d = es.streamScene[type] ?? es.streamScene.starting;
+	const scene = SCENES.includes(type) ? type : "starting";
 	const countdown = (type === "starting" || type === "brb") && (seconds != null || target != null);
 	const shownFacts = facts?.slice(0, 3) ?? [];
 	const beside = aside != null && aside !== false;
@@ -149,7 +151,7 @@ export function StreamScene({
 						aria-hidden="true"
 						className="inline-block size-3.5 flex-none rounded-full bg-fg-brand-primary"
 					/>
-					{badge ?? d.badge}
+					{said(badge ?? say(`streamScene.${scene}.badge`))}
 				</span>
 				<Heading
 					className={cx(
@@ -158,11 +160,11 @@ export function StreamScene({
 						beside ? "text-[104px]/[1.04]" : "text-[152px]/[1.04]",
 					)}
 				>
-					{title ?? d.title}
+					{said(title ?? say(`streamScene.${scene}.title`))}
 				</Heading>
 				{subtitle !== false ? (
 					<p className="m-0 max-w-[1040px] text-[40px] leading-14 wrap-anywhere text-tertiary">
-						{subtitle ?? d.sub}
+						{said(subtitle ?? say(`streamScene.${scene}.sub`))}
 					</p>
 				) : null}
 				{countdown ? (
@@ -192,10 +194,10 @@ export function StreamScene({
 			) : (
 				<div className="absolute right-20 bottom-14 left-20 flex items-center justify-between gap-10 text-[28px] leading-9 font-medium text-tertiary">
 					<span className="font-display font-semibold text-primary">
-						{channel ?? es.yourChannel}
+						{said(channel ?? say("yourChannel"))}
 					</span>
 					{next ? <span>{next}</span> : null}
-					<span>{handle ?? es.channelHandle}</span>
+					<span>{said(handle ?? say("channelHandle"))}</span>
 				</div>
 			)}
 		</StreamStage>

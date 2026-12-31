@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import { AvatarPhoto } from "../internal/avatar-photo.js";
 import { cx } from "../internal/cx.js";
 import { PHOTO } from "../internal/photo.js";
+import { Named } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
 import { STREAM_ROOT } from "../internal/stream.js";
-import { es } from "../messages/es.js";
 
 /** The texts that the component brings, to replace or translate them. */
 export interface NowPlayingLabels {
@@ -49,12 +50,6 @@ export function NowPlaying({
 	labels,
 	className,
 }: NowPlayingProps) {
-	const t: NowPlayingLabels = {
-		playing: es.nowPlaying,
-		paused: es.paused,
-		progress: es.songProgress,
-		...labels,
-	};
 	// `0 / 0`, before the length of the song is known, is not a number
 	const pct = Number.isFinite(progress) ? Math.min(100, Math.max(0, (progress as number) * 100)) : null;
 	return (
@@ -85,22 +80,25 @@ export function NowPlaying({
 			</div>
 			<div className="flex min-w-0 flex-col">
 				<span className="block text-sm font-medium text-tertiary">
-					{paused ? t.paused : t.playing}
+					{said(
+						paused ? (labels?.paused ?? say("paused")) : (labels?.playing ?? say("nowPlaying")),
+					)}
 				</span>
 				<span className="truncate text-md font-semibold text-primary">{title}</span>
 				{artist ? <span className="truncate text-sm text-tertiary">{artist}</span> : null}
 			</div>
 			{pct != null ? (
-				<div
+				<Named
+					as="div"
 					role="progressbar"
-					aria-label={t.progress}
+					aria-label={labels?.progress ?? say("songProgress")}
 					aria-valuemin={0}
 					aria-valuemax={100}
 					aria-valuenow={Math.round(pct)}
 					className="absolute inset-x-0 bottom-0 h-[3px] bg-quaternary"
 				>
 					<div className="h-full bg-brand-solid" style={{ width: `${pct}%` }} />
-				</div>
+				</Named>
 			) : null}
 		</div>
 	);

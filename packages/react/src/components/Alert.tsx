@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ACTIONS_WRAP } from "../internal/actions.js";
 import { cx } from "../internal/cx.js";
 import type { IconComponent, IconProp } from "../internal/icon.js";
-import { es } from "../messages/es.js";
+import { asText, say } from "../internal/say.js";
 import type { StatusColor } from "./Badge.js";
 import { CloseButton } from "./CloseButton.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
@@ -106,7 +106,7 @@ export function alertBody({
 			</div>
 			{onClose ? (
 				<CloseButton
-					label={labels?.close ?? es.dismiss}
+					label={labels?.close ?? asText(say("dismiss"))}
 					onClick={onClose}
 					className="absolute top-2 right-2"
 				/>

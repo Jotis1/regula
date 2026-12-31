@@ -31,4 +31,5 @@
 
 - **Un catálogo en un tercer idioma.** Siguen siendo español e inglés.
 - **Pasar un catálogo con funciones desde un Server Component.** React no lo permite. Se sigue poniendo en un componente propio con `"use client"`, como ya dice la ficha.
+- **Las frases de los eventos** de `StreamAlert` y `StreamEvents` («Raid entrante»). Están en otro catálogo, `streamEventsEn`, para que no pesen en quien no las usa, y se pasan con `labels`. Sus cifras sí siguen el idioma.
 - **Compartir el idioma entre islas de Astro.** Cada isla es una app de React aparte: se envuelve lo de dentro de cada una, como ahora.

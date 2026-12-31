@@ -2,9 +2,9 @@ import { Clock, Eye } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { PlatformMark, type StreamPlatform } from "../internal/platform.js";
+import { said, say } from "../internal/say.js";
 import { finite, STREAM_ROOT, TABULAR } from "../internal/stream.js";
 import { StreamFigure } from "../internal/stream-figure.js";
-import { es } from "../messages/es.js";
 
 export type StreamStatusValue = "live" | "offline" | "rerun";
 
@@ -40,8 +40,8 @@ export interface StreamStatusProps {
 	/** Replaces the texts (an extension of the guide). */
 	labels?: Partial<StreamStatusLabels>;
 	/**
-	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
-	 * @default "es-ES"
+	 * Language of the figures, such as `en-GB`. By default, the one of the nearest
+	 * `RegulaMessages` and, without it, `es-ES`.
 	 */
 	locale?: string;
 	/** Extra classes, merged with the component's own. */
@@ -49,6 +49,8 @@ export interface StreamStatusProps {
 }
 
 // Never red for "live": in the system red means error. The dot always goes next to the word.
+const WORDS = { live: "streamLive", rerun: "streamRerun", offline: "streamOffline" } as const;
+
 const DOT: Record<StreamStatusValue, string> = {
 	live: "bg-fg-success-secondary",
 	rerun: "bg-fg-warning-secondary",
@@ -65,14 +67,6 @@ export function StreamStatus({
 	locale,
 	className,
 }: StreamStatusProps) {
-	const t: StreamStatusLabels = {
-		live: es.streamLive,
-		rerun: es.streamRerun,
-		offline: es.streamOffline,
-		viewers: es.viewers,
-		uptime: es.onAir,
-		...labels,
-	};
 	const live = status === "live";
 	const each = typeof viewers === "object" && viewers !== null ? Object.entries(viewers) : [];
 	const total =
@@ -96,13 +90,13 @@ export function StreamStatus({
 					aria-hidden="true"
 					className={cx("inline-block size-2 flex-none rounded-full", DOT[status])}
 				/>
-				{t[status]}
+				{said(labels?.[status] ?? say(WORDS[status]))}
 			</span>
 			{live && total != null ? (
 				<span className={meta}>
 					<Eye size={16} className="text-fg-tertiary" />
 					<StreamFigure value={total} locale={locale} />
-					<span className="sr-only"> {t.viewers}</span>
+					<span className="sr-only"> {said(labels?.viewers ?? say("viewers"))}</span>
 				</span>
 			) : null}
 			{split
@@ -117,7 +111,7 @@ export function StreamStatus({
 				<span className={meta}>
 					<Clock size={16} className="text-fg-tertiary" />
 					{uptime}
-					<span className="sr-only"> {t.uptime}</span>
+					<span className="sr-only"> {said(labels?.uptime ?? say("onAir"))}</span>
 				</span>
 			) : null}
 			{category ? <span className={cx(meta, "wrap-anywhere")}>{category}</span> : null}

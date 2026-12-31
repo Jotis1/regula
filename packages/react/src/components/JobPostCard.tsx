@@ -2,7 +2,7 @@ import { ArrowUpRight, Clock, CurrencyDollarCircle, MarkerPin01 } from "@untitle
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { Link } from "../internal/link.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 import { Badge, type BadgeColor } from "./Badge.js";
 
 export interface JobPostCardProps {
@@ -136,7 +136,7 @@ export function JobPostCard({
 						aria-hidden="true"
 						className="flex flex-none items-center gap-1.5 text-sm font-semibold text-brand-secondary @max-md:hidden"
 					>
-						{labels?.view ?? es.viewJob}
+						{said(labels?.view ?? say("viewJob"))}
 						<ArrowUpRight size={20} />
 					</span>
 				) : null}

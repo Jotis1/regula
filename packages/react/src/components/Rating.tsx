@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { say } from "../internal/say.js";
 
 export type RatingColor = "yellow" | "gray" | "white";
 export type RatingSize = "sm" | "md" | "lg";
@@ -46,9 +47,11 @@ const EMPTY: Record<RatingColor, string> = {
 	white: "color-mix(in srgb, var(--fg-white) 30%, transparent)",
 };
 
+const inWords = (value: number, max: number) => say("rating", Math.round(value * 10) / 10, max);
+
 /** «4,5 de 5»: the number with a decimal comma, as it is read in Spanish. */
 export function ratingLabel(value: number, max = 5): string {
-	return es.rating(Math.round(value * 10) / 10, max);
+	return inWords(value, max).es;
 }
 
 /**
@@ -61,9 +64,10 @@ export function Rating({ value, max = 5, color = "yellow", size = "md", label, c
 	const v = Math.max(0, Math.min(count, value || 0));
 	const side = SIDE[size];
 	return (
-		<span
+		<Named
+			as="span"
 			role="img"
-			aria-label={label ?? ratingLabel(v, count)}
+			aria-label={label ?? inWords(v, count)}
 			className={cx("inline-flex shrink-0", size === "sm" ? "gap-0.5" : "gap-1", className)}
 		>
 			{Array.from({ length: count }, (_, i) => {
@@ -87,6 +91,6 @@ export function Rating({ value, max = 5, color = "yellow", size = "md", label, c
 					</svg>
 				);
 			})}
-		</span>
+		</Named>
 	);
 }

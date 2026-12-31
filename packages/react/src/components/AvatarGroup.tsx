@@ -1,6 +1,7 @@
 import { Plus } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { asText, said, say } from "../internal/say.js";
 import { Avatar, type AvatarProps, type AvatarSize } from "./Avatar.js";
 import { Tooltip } from "./Tooltip.js";
 
@@ -52,7 +53,7 @@ export function AvatarGroup({ items, max, size = "sm", onAdd, labels, className 
 	const seen = rest
 		? [
 				...items.slice(0, items.length - rest),
-				{ initials: `+${Math.min(rest, 99)}`, alt: es.morePeople(rest) },
+				{ initials: `+${Math.min(rest, 99)}`, alt: asText(say("morePeople", rest)) },
 			]
 		: items;
 	// The last one has nobody over it
@@ -72,12 +73,13 @@ export function AvatarGroup({ items, max, size = "sm", onAdd, labels, className 
 		</span>
 	);
 	if (!onAdd) return avatars;
-	const label = labels?.add ?? es.addPerson;
+	const label = labels?.add ?? say("addPerson");
 	return (
 		<span className={cx("inline-flex items-start gap-2", className)}>
 			{avatars}
-			<Tooltip title={label}>
-				<button
+			<Tooltip title={said(label)}>
+				<Named
+					as="button"
 					type="button"
 					aria-label={label}
 					onClick={onAdd}
@@ -87,7 +89,7 @@ export function AvatarGroup({ items, max, size = "sm", onAdd, labels, className 
 					)}
 				>
 					<Plus size={ADD_ICON[size]} />
-				</button>
+				</Named>
 			</Tooltip>
 		</span>
 	);

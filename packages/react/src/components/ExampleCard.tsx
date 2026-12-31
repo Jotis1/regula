@@ -1,9 +1,16 @@
 import { Check, XClose } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 import { Badge } from "./Badge.js";
 import { TransparencyGrid, type TransparencyGridSize } from "./TransparencyGrid.js";
+
+const WORDS = {
+	do: "exampleDo",
+	dont: "exampleDont",
+	instead: "exampleInstead",
+	better: "exampleBetter",
+} as const;
 
 /** What the example says: do it, avoid it, or one of the pair "instead of" and "better". */
 export type ExampleCardVerdict = "do" | "dont" | "instead" | "better";
@@ -50,13 +57,6 @@ export function ExampleCard({
 	className,
 }: ExampleCardProps) {
 	const good = GOOD.has(verdict);
-	const words: Record<ExampleCardVerdict, string> = {
-		do: es.exampleDo,
-		dont: es.exampleDont,
-		instead: es.exampleInstead,
-		better: es.exampleBetter,
-		...labels,
-	};
 	return (
 		<figure
 			className={cx(
@@ -75,7 +75,7 @@ export function ExampleCard({
 			)}
 			<figcaption className="flex items-start gap-3 border-t border-secondary px-4 py-3 text-sm text-tertiary">
 				<Badge color={good ? "success" : "error"} icon={good ? Check : XClose} className="shrink-0">
-					{words[verdict]}
+					{said(labels?.[verdict] ?? say(WORDS[verdict]))}
 				</Badge>
 				<span className="min-w-0 wrap-anywhere">{caption}</span>
 			</figcaption>

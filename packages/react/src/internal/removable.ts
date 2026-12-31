@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
+import { Said } from "./said.js";
 
 /** The X of a label is 16px: this is what a finger can press, 24px or more. */
 export const TOUCH = "relative after:absolute after:-inset-1 after:content-['']";
@@ -7,6 +8,7 @@ export const TOUCH = "relative after:absolute after:-inset-1 after:content-['']"
 export const isText = (node: ReactNode): boolean =>
 	typeof node === "string" ||
 	typeof node === "number" ||
+	(isValidElement(node) && node.type === Said) ||
 	(Array.isArray(node) && node.length > 0 && node.every(isText));
 
 /** The X of the next label, or of the one before: among its siblings or, in a list, one or two levels up. */
