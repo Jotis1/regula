@@ -16,6 +16,7 @@
 - [ ] 3.2 Página `/visual/update/`, su captura y la imagen propia en `Base`; test de las etiquetas en `/changelog/` y en `/changelog/0.x/`
 
 - [ ] 3.3 El índice de la página sin barra; prueba de navegador con las barras visibles: mismo ancho de los enlaces en la 1.x y en la 0.x, y el índice sigue la lectura y el tabulador
+- [ ] 3.4 Quitar la marca repetida en las entradas mayores, en los dos idiomas; tests de la beta, de una menor marcada y de que el JSON no cambia
 
 ## 4. Cierre
 

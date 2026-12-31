@@ -11,6 +11,7 @@ El historial es solo texto, y una versión importante se ve igual que una de arr
 - **La portada** dice el nombre en su aviso de la última versión.
 - **La imagen al compartir** `/changelog/` es la de la última versión con nombre de esa página.
 - **El índice «En esta página»** deja de enseñar su propia barra de desplazamiento. En `/changelog/0.x/` no cabe, y al cambiar de versión la barra aparecía de golpe.
+- **«Cambio que rompe» se dice una vez.** En una versión mayor, el apartado ya se llama «Cambios que rompen» y la entrada empezaba igual.
 - **Cuándo**: solo si se puede decir de qué va la versión en una o dos palabras. El resto sigue como ahora. Las versiones 0.x no llevan.
 
 ## Capabilities

@@ -24,6 +24,8 @@ Las versiones salen de los CHANGELOG de los paquetes (`lib/changelog.ts`) y se p
 
 **D6. La imagen al compartir se captura.** Una página `/visual/update/` pinta la franja a 1200 por 630, y `capture-og.ts` la guarda junto a `og.png`. `Base` admite una imagen y su texto alternativo.
 
+**D7. La marca se quita al pintar, no en el changeset.** `VER-003` la pide porque `isBreaking` y quien lee el CHANGELOG en npm la necesitan, y lo ya publicado no se puede corregir. Solo se quita al principio de una entrada mayor.
+
 **Lo consultado en Regula.** Normas: CPS-003 (manda el texto y el dibujo lo apoya), CPS-004 (fondo vivo: un mensaje), CPS-007 y CPS-009, COL-002, SEO-007. Componentes que se usan: `Disclosure`, `BarChart`, `Button`, `Toggle`, `BadgeGroup`. Descartados: `Banner` es un aviso con acción y botón de cerrar, y `ChannelBanner` es la cabecera de un canal, con su horario. Pieza propia: la franja y el hueco con borde discontinuo, porque ningún componente es una portada de versión. Vive en la web y no en el paquete.
 
 ## Risks / Trade-offs

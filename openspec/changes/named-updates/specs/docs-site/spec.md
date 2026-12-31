@@ -70,3 +70,14 @@ Si «En esta página» no cabe en la ventana, SHALL poder desplazarse y SHALL se
 #### Scenario: Índice largo
 - **WHEN** se baja hasta la última versión de `/changelog/0.x/`, o se recorre el índice con el tabulador
 - **THEN** el índice se desplaza y se ve el enlace que toca
+
+### Requirement: La marca de lo que rompe no se repite
+En el apartado «Cambios que rompen», una entrada SHALL NOT empezar por la marca «Cambio que rompe:», y su texto SHALL empezar en mayúscula. En los demás apartados la marca SHALL seguir, y `/changes.json` y `list_changes` SHALL conservar el texto entero.
+
+#### Scenario: La beta
+- **WHEN** se mira la 1.0.0-beta.0 en `/changelog/` y en `/en/changelog/`
+- **THEN** bajo «Cambios que rompen» pone «Ninguno respecto a la 0.31.0.», y bajo «Breaking changes», «None compared with 0.31.0.»
+
+#### Scenario: Una menor de la 0.x
+- **WHEN** una entrada de «Novedades» lleva la marca
+- **THEN** la marca se sigue leyendo, porque el apartado no lo dice
