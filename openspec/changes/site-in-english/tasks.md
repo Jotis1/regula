@@ -20,13 +20,15 @@
 ## 3. Lo demás y la salida (tercera PR)
 
 - [ ] 3.1 Textos de los ejemplos, de los ejemplos interactivos y sus grupos de props, de las composiciones y de los dibujos de las normas, que tienen que decir lo mismo que sus pies en inglés
-- [ ] 3.2 Búsqueda, MCP con `lang`, JSON en `/en/` y contrato 0.15.0
-- [ ] 3.8 Lo que pintan las páginas de tokens, de contraste y del MCP: tablas, títulos con sus anclas, avisos de muestra y las descripciones de los tokens, que vienen del paquete
-- [ ] 3.3 Historial: changesets en los dos idiomas, su comprobación y el inglés de la 0.30.0
-- [ ] 3.4 `LNG-002` y quitar las excepciones de `LOC-003` y `LOC-004`
-- [ ] 3.5 Enlace de idioma en la cabecera y en el menú, `hreflang`, sitemap y fin del `noindex`
+  - Hecho, salvo un hueco: unos 45 componentes de servidor (`Alert`, `SocialButton`, `StreamGoal`, `ExampleCard`...) llevan su texto por defecto en español y no leen `RegulaMessages`. En `/en/`, si el ejemplo no les pasa ese texto, sale en español. Es un cambio del paquete: lo decide Jotis
+- [x] 3.2 Búsqueda, MCP con `lang`, JSON en `/en/` y contrato 0.15.0
+- [x] 3.8 Lo que pintan las páginas de tokens, de contraste y del MCP: tablas, títulos con sus anclas, avisos de muestra y las descripciones de los tokens, que vienen del paquete
+- [x] 3.3 Historial: changesets en los dos idiomas, su comprobación y el inglés de la 0.30.0
+- [x] 3.4 `LNG-002` y quitar las excepciones de `LOC-003` y `LOC-004`
+- [x] 3.5 Enlace de idioma en la cabecera y en el menú, `hreflang`, sitemap y fin del `noindex`
 - [ ] 3.6 Idioma al entrar por la portada, elección recordada y aviso en las demás páginas; probarlo en la vista previa de Vercel
-- [ ] 3.7 `LOC-005`: la excepción de la portada, en los dos idiomas
+  - Programado y con tests; falta probar la redirección en la vista previa de Vercel
+- [x] 3.7 `LOC-005`: la excepción de la portada, en los dos idiomas
 
 ## 4. Cierre
 
