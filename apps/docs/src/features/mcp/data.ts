@@ -23,6 +23,8 @@ export interface RegulaData {
 	guides: GuidesData;
 }
 
+import type { Lang } from "../../lib/i18n";
+
 const SITE = "https://regula.jotis.me";
 
 /**
@@ -46,19 +48,25 @@ async function json<T>(origin: string, path: string, get: Fetcher): Promise<T> {
 }
 
 /**
- * Downloads the six JSON files from the origin that serves `/mcp`. They are kept in memory while the instance lives;
+ * Downloads the six JSON files of a language from the origin that serves `/mcp`. They are kept in memory while the instance lives;
  * a failure is not kept, so the next request tries again.
  */
-export function loadData(origin: string, get: Fetcher = (url) => fetch(url)): Promise<RegulaData> {
-	const cached = cache.get(origin);
+export function loadData(
+	origin: string,
+	lang: Lang = "es",
+	get: Fetcher = (url) => fetch(url),
+): Promise<RegulaData> {
+	const key = `${lang} ${origin}`;
+	const root = lang === "en" ? "/en" : "";
+	const cached = cache.get(key);
 	if (cached) return cached;
 	const loading = Promise.all([
-		json<StandardsData>(origin, "/standards.json", get),
-		json<ComponentsData>(origin, "/components.json", get),
-		json<TokensData>(origin, "/tokens.json", get),
-		json<IconsData>(origin, "/icons.json", get),
-		json<ChangesData>(origin, "/changes.json", get),
-		json<GuidesData>(origin, "/guides.json", get),
+		json<StandardsData>(origin, `${root}/standards.json`, get),
+		json<ComponentsData>(origin, `${root}/components.json`, get),
+		json<TokensData>(origin, `${root}/tokens.json`, get),
+		json<IconsData>(origin, `${root}/icons.json`, get),
+		json<ChangesData>(origin, `${root}/changes.json`, get),
+		json<GuidesData>(origin, `${root}/guides.json`, get),
 	]).then(([standards, components, tokens, icons, changes, guides]) => ({
 		standards,
 		components,
@@ -67,7 +75,7 @@ export function loadData(origin: string, get: Fetcher = (url) => fetch(url)): Pr
 		changes,
 		guides,
 	}));
-	cache.set(origin, loading);
-	loading.catch(() => cache.delete(origin));
+	cache.set(key, loading);
+	loading.catch(() => cache.delete(key));
 	return loading;
 }

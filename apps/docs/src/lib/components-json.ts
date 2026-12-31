@@ -3,6 +3,8 @@
 // receives `propsOf`, `typesOf`, `nativeOf` and `snippetsOf` so a test can run it
 // without reading the source files; the endpoint passes the real ones.
 import { COMPONENT_GROUPS } from "./catalog";
+import { hrefIn, type Lang } from "./i18n";
+import { textsOf } from "./i18n/texts";
 import type { NativeTarget, PropRow } from "./props";
 import type { TypeRow } from "./types";
 
@@ -24,7 +26,12 @@ export interface ComponentDeps {
 	propsOf: (entry: ComponentEntry) => PropRow[];
 	typesOf: (props: PropRow[]) => TypeRow[];
 	nativeOf: (entry: ComponentEntry) => NativeTarget[];
-	snippetsOf: (name: string, interactive: boolean, props: PropRow[]) => { next: string; astro: string };
+	snippetsOf: (
+		name: string,
+		interactive: boolean,
+		props: PropRow[],
+		lang: Lang,
+	) => { next: string; astro: string };
 }
 
 /** Group of each component name; a test checks every component is in exactly one group. */
@@ -37,18 +44,24 @@ export function componentsJson(
 	deps: ComponentDeps,
 	version: string,
 	site: string,
+	lang: Lang = "es",
 ) {
+	const names = textsOf(lang).nav.groups;
 	const components = entries
 		.map((entry) => {
 			const { name, description, interactive, astroNote } = entry.data;
 			const group = groupOfName(name);
 			const props = deps.propsOf(entry);
-			const { next, astro } = deps.snippetsOf(name, interactive, props);
+			const { next, astro } = deps.snippetsOf(name, interactive, props, lang);
 			return {
 				name,
 				slug: entry.id,
 				group: group
-					? { id: group.id, label: group.label, section: group.stream ? "stream" : "components" }
+					? {
+							id: group.id,
+							label: names[group.id].label,
+							section: group.stream ? "stream" : "components",
+						}
 					: null,
 				description,
 				guide: (entry.body ?? "").trim(),
@@ -58,15 +71,14 @@ export function componentsJson(
 				types: deps.typesOf(props),
 				native: deps.nativeOf(entry),
 				snippets: { next, astro },
-				url: new URL(`/components/${entry.id}/`, site).href,
+				url: new URL(hrefIn(lang, `/components/${entry.id}/`), site).href,
 			};
 		})
 		.sort((a, b) => a.name.localeCompare(b.name, "en"));
 	// Groups in the order of the site, so a client can list them as the guide does
-	const groups = COMPONENT_GROUPS.map(({ id, label, description, stream, components }) => ({
+	const groups = COMPONENT_GROUPS.map(({ id, stream, components }) => ({
 		id,
-		label,
-		description,
+		...names[id],
 		// Kept in the contract: the site has no Stream section any more, but clients read this field
 		section: stream ? "stream" : "components",
 		components: [...components],

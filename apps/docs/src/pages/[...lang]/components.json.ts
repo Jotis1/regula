@@ -1,16 +1,20 @@
 // Every component as JSON, from the same collection as the pages (spec mcp-server, «Datos públicos en JSON»).
-import { getCollection } from "astro:content";
 import { join } from "node:path";
 import react from "@jotis-me/react/package.json";
 import type { APIRoute } from "astro";
-import { published } from "../features/mcp/contract";
-import { type ComponentEntry, componentsJson } from "../lib/components-json";
-import { nativeOf, propsOf } from "../lib/props";
-import { snippetsOf } from "../lib/snippets";
-import { typesOf } from "../lib/types";
+import { published } from "../../features/mcp/contract";
+import { type ComponentEntry, componentsJson } from "../../lib/components-json";
+import { contentOf } from "../../lib/content";
+import { inEveryLang, langIn } from "../../lib/i18n";
+import { nativeOf, propsOf } from "../../lib/props";
+import { snippetsOf } from "../../lib/snippets";
+import { typesOf } from "../../lib/types";
 
-export const GET: APIRoute = async ({ site }) => {
-	const pages = await getCollection("components");
+export const getStaticPaths = () => inEveryLang();
+
+export const GET: APIRoute = async ({ site, params }) => {
+	const lang = langIn(params);
+	const pages = await contentOf("components", lang);
 	const entries = pages.map((p) => ({ id: p.id, data: p.data, body: p.body }));
 	// The build runs in apps/docs: the props come from the component's source, as in its page
 	const sourceOf = (e: ComponentEntry) =>
@@ -27,6 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
 				},
 				react.version,
 				(site as URL).href,
+				lang,
 			),
 		),
 	);

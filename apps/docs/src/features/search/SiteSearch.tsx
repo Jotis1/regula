@@ -70,14 +70,14 @@ export function SiteSearch({ texts, lang }: SiteSearchProps) {
 	useEffect(() => {
 		if (!open || loaded.current) return;
 		loaded.current = true;
-		fetch("/search-index.json")
+		fetch(lang === "en" ? "/en/search-index.json" : "/search-index.json")
 			.then((r) => r.json())
 			.then(setEntries)
 			.catch(() => {
 				loaded.current = false;
 			});
 		pagefind.current ??= import(/* @vite-ignore */ PAGEFIND).catch(() => null);
-	}, [open]);
+	}, [open, lang]);
 
 	const onQueryChange = async (q: string) => {
 		setQuery(q);

@@ -3,12 +3,13 @@
 import type { APIContext, APIRoute } from "astro";
 import { loadData, type RegulaData } from "../features/mcp/data";
 import { TOOLS } from "../features/mcp/tools";
-import { GET as changes } from "../pages/changes.json";
-import { GET as components } from "../pages/components.json";
-import { GET as guides } from "../pages/guides.json";
-import { GET as icons } from "../pages/icons.json";
-import { GET as standards } from "../pages/standards.json";
-import { GET as tokens } from "../pages/tokens.json";
+import { GET as changes } from "../pages/[...lang]/changes.json";
+import { GET as components } from "../pages/[...lang]/components.json";
+import { GET as guides } from "../pages/[...lang]/guides.json";
+import { GET as icons } from "../pages/[...lang]/icons.json";
+import { GET as standards } from "../pages/[...lang]/standards.json";
+import { GET as tokens } from "../pages/[...lang]/tokens.json";
+import { type Lang, pathOf } from "./i18n";
 
 const FILES: Record<string, APIRoute> = {
 	"/changes.json": changes,
@@ -47,13 +48,13 @@ export function previousWithNews(versions: RegulaData["changes"]["versions"]): s
 }
 
 /** `query` is what the agent searches for, in the language of the page. */
-export async function homeAnswers(site: URL, query: string): Promise<HomeAnswers> {
+export async function homeAnswers(site: URL, query: string, lang: Lang): Promise<HomeAnswers> {
 	// shortcut: `loadData` keeps what it read, so in development a change shows after a restart
-	const data = await loadData(site.href, async (url) => {
-		const file = FILES[new URL(url).pathname];
+	const data = await loadData(site.href, lang, async (url) => {
+		const file = FILES[pathOf(new URL(url).pathname)];
 		if (!file) throw new Error(`home: ${url} is not a public file`);
 		// The files only look at the address of the site
-		return file({ site } as APIContext);
+		return file({ site, params: { lang } } as unknown as APIContext);
 	});
 	return {
 		component: ask(data, "search", "query", query),

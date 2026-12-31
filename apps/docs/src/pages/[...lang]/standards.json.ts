@@ -3,14 +3,19 @@ import { getCollection, render } from "astro:content";
 import react from "@jotis-me/react/package.json";
 import { type } from "@jotis-me/tokens";
 import type { APIRoute } from "astro";
-import { published } from "../features/mcp/contract";
-import { standardsJson } from "../lib/standards";
-import { referencesOf } from "../lib/standards-reference";
-import { tokenSections } from "../lib/tokens";
+import { published } from "../../features/mcp/contract";
+import { contentOf } from "../../lib/content";
+import { inEveryLang, langIn } from "../../lib/i18n";
+import { standardsJson } from "../../lib/standards";
+import { referencesOf } from "../../lib/standards-reference";
+import { tokenSections } from "../../lib/tokens";
 
-export const GET: APIRoute = async ({ site }) => {
-	const areas = await getCollection("standards");
-	const entries = await getCollection("standardsReference");
+export const getStaticPaths = () => inEveryLang();
+
+export const GET: APIRoute = async ({ site, params }) => {
+	const lang = langIn(params);
+	const areas = await contentOf("standards", lang);
+	const entries = await getCollection(lang === "en" ? "standardsReferenceEn" : "standardsReference");
 	// The anchors come from the same `render()` the page uses, so they are not worked out twice
 	const anchors = new Map(
 		await Promise.all(
@@ -26,9 +31,10 @@ export const GET: APIRoute = async ({ site }) => {
 		entries,
 		{
 			anchorsOf: (id) => anchors.get(id) ?? [],
-			tokenSectionsOf: (id) => tokenSections(id, type.groups),
+			tokenSectionsOf: (id) => tokenSections(id, type.groups, lang),
 		},
 		href,
+		lang,
 	);
-	return Response.json(published(standardsJson(areas, react.version, href, references)));
+	return Response.json(published(standardsJson(areas, react.version, href, references, lang)));
 };

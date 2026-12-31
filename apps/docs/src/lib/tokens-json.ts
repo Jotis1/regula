@@ -2,6 +2,9 @@
 // flattened to `{ name, category, value, usage }`. `value` is a string, or `{ light, dark }` when the token changes
 // between themes. Type styles have no single value: their parts go in `value` as an object and the family in `font`.
 
+import type { Lang } from "./i18n";
+import { usageIn } from "./token-usage";
+
 export type TokenValue = string | { light: string; dark: string };
 
 export interface FlatToken {
@@ -45,7 +48,7 @@ export interface TokensSource {
 export const TOKEN_CATEGORIES = ["color", "type", "spacing", "radius", "width", "shadow", "blur"] as const;
 export type TokenCategory = (typeof TOKEN_CATEGORIES)[number];
 
-export function tokensJson(source: TokensSource, version: string) {
+export function tokensJson(source: TokensSource, version: string, lang: Lang = "es") {
 	const tokens: FlatToken[] = [];
 	for (const category of TOKEN_CATEGORIES) {
 		if (category === "type") {
@@ -56,12 +59,12 @@ export function tokensJson(source: TokensSource, version: string) {
 						category,
 						value,
 						font: source.type.families[group.family],
-						usage: usage ?? null,
+						usage: usage ? usageIn(lang, usage) : null,
 					});
 			continue;
 		}
 		for (const t of source[category].tokens)
-			tokens.push({ name: t.name, category, value: t.value, usage: t.usage });
+			tokens.push({ name: t.name, category, value: t.value, usage: usageIn(lang, t.usage) });
 	}
 	return { version, categories: TOKEN_CATEGORIES, tokens };
 }

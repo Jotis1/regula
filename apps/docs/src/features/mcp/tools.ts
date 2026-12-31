@@ -1,10 +1,11 @@
 // The tools of the MCP server (spec mcp-server). Each one is a pure function of the loaded data and its arguments, so
 // the tests run them without a server. Names, parameters and descriptions are in English; the texts they return are
-// the guide's, in Spanish, and every result carries the URL of its page.
+// the guide's, in Spanish or in the language of `lang`, and every result carries the URL of its page.
 import { z } from "zod";
 import { COMPONENT_KEYWORDS, STANDARD_AREAS } from "../../lib/catalog";
 import { newestFirst } from "../../lib/changelog";
 import { kebab } from "../../lib/gallery";
+import { LANGS } from "../../lib/i18n";
 import { GALLERIES } from "../../lib/icons-json";
 import { TOKEN_CATEGORIES } from "../../lib/tokens-json";
 import type { RegulaData } from "./data";
@@ -46,6 +47,12 @@ const limitParam = z
 	.max(MAX_LIMIT)
 	.default(DEFAULT_LIMIT)
 	.describe(`Maximum number of results (default ${DEFAULT_LIMIT}, at most ${MAX_LIMIT}).`);
+
+/** Every tool takes it: the server adds it and loads the data of that language. */
+export const langParam = z
+	.enum(LANGS)
+	.default("es")
+	.describe("Language of the texts and of the URLs: `es` (Spanish, the original) or `en` (English).");
 
 // Bounded: `closest` runs Levenshtein over the input, quadratic in its length
 const MAX_TEXT = 200;
@@ -222,7 +229,7 @@ const searchIcons = defineTool({
 	name: "search_icons",
 	title: "Search icons",
 	description:
-		"Search the icon galleries (line icons, flags, file types, payment methods, cursors) by name, in PascalCase or kebab-case (`SearchLg`, `search-lg`), or by title (a country in Spanish). Each result says how to import it.",
+		"Search the icon galleries (line icons, flags, file types, payment methods, cursors) by name, in PascalCase or kebab-case (`SearchLg`, `search-lg`), or by title (a country, in the language of `lang`). Each result says how to import it.",
 	inputSchema: {
 		query: queryParam("Icon name or title."),
 		gallery: z
@@ -250,7 +257,7 @@ const listChanges = defineTool({
 	name: "list_changes",
 	title: "List what changed since a version",
 	description:
-		"List what changed in Regula after the version an app uses, newest first. Call it before updating `@jotis-me/react`, `@jotis-me/tokens` or `@jotis-me/assets` in an app, with the installed version (from `node_modules` or the lockfile). `breaking` names every later version that may need changes in the app's code, whatever the filter. With `component`, only the entries that name it are listed and `skipped` says how many were left out: read them all, without the filter, before you update.",
+		"List what changed in Regula after the version an app uses, newest first. Call it before updating `@jotis-me/react`, `@jotis-me/tokens` or `@jotis-me/assets` in an app, with the installed version (from `node_modules` or the lockfile). `breaking` names every later version that may need changes in the app's code, whatever the filter. With `component`, only the entries that name it are listed and `skipped` says how many were left out: read them all, without the filter, before you update. The entries before 0.30.0 are only in Spanish, whatever `lang` says.",
 	inputSchema: {
 		from: queryParam("The version the app uses, such as `0.16.2` or `^0.16.2`."),
 		component: z
@@ -309,7 +316,8 @@ const getGuide = defineTool({
 			.optional()
 			.describe("Guide or recipe name such as `install` or `product-home`."),
 	},
-	run: ({ guides, standards }, { name }) => {
+	run: ({ guides, standards }, args) => {
+		const { name } = args;
 		if (!name)
 			return ok({ version: guides.version, guides: guides.guides.map(({ text, ...guide }) => guide) });
 		const guide = guides.guides.find((g) => g.name === fold(name));
@@ -321,7 +329,7 @@ const getGuide = defineTool({
 		if (guide.kind !== "recipe" || !composition) return { text };
 		// With the recipe go the standards it has to follow, so one call is enough
 		const rules = composition.rules.map((r) => `- **${r.id}. ${r.title}.** ${r.statement}`).join("\n");
-		return { text: `${text}\n\n## Normas de ${composition.title}\n\n${composition.url}\n\n${rules}` };
+		return { text: `${text}\n\n## ${composition.title}\n\n${composition.url}\n\n${rules}` };
 	},
 });
 

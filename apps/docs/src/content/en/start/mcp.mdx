@@ -62,13 +62,13 @@ If the project uses OpenSpec, this rule in `openspec/config.yaml` makes every in
 
 ## Tools
 
-The names of the tools and of their parameters are in English. What they return are the texts of the guide, in Spanish, and each result comes with the URL of its page.
+The names of the tools and of their parameters are in English. What they return are the texts of the guide: in Spanish, or in English with `lang: "en"`. Each result comes with the URL of its page.
 
-<Terms items={toolTerms()} />
+<Terms items={toolTerms("en")} />
 
 ## Data in JSON
 
-The same data that the server uses is published as files, in case you prefer to read it without MCP. They all have the version of Regula that they document (`version`) and the version of the contract (`apiVersion`).
+The same data that the server uses is published as files, in case you prefer to read it without MCP. They are in English under `/en/`, such as `/en/standards.json`. They all have the version of Regula that they document (`version`) and the version of the contract (`apiVersion`).
 
 <Terms
 	items={[
@@ -87,4 +87,4 @@ The tools, their parameters and the shape of these JSON files are a contract wit
 
 While Regula is in 0.x, so is the contract: every change raises the minor, even if it removes something, and the history says so. From `1.0.0`, adding raises the minor, and removing, renaming or changing what something means raises the major. From the first beta, whatever is going to be removed first spends at least one minor marked as deprecated, with `Deprecated: use …` in its description, and keeps working.
 
-<Terms items={historyTerms()} />
+<Terms items={historyTerms("en")} />

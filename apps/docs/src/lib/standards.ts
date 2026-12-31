@@ -1,6 +1,7 @@
 // Standards collection: schema, labels and helpers. Kept free of `astro:content` so Vitest can validate the YAML
 // files with the very same schema the build uses (design D1 of add-standards-foundation).
 import { z } from "astro/zod";
+import { hrefIn, type Lang } from "./i18n";
 import { standards as texts } from "./i18n/es/standards";
 import type { ReferenceSection } from "./standards-reference";
 
@@ -147,6 +148,7 @@ export function standardsJson(
 	version: string,
 	site: string,
 	references: ReadonlyMap<string, ReferenceSection[]> = new Map(),
+	lang: Lang = "es",
 ) {
 	return {
 		version,
@@ -157,7 +159,7 @@ export function standardsJson(
 				prefix: data.prefix,
 				title: data.title,
 				description: data.description,
-				url: new URL(`/standards/${id}/`, site).href,
+				url: new URL(hrefIn(lang, `/standards/${id}/`), site).href,
 				rules: data.rules.map((r) => ({
 					...r,
 					// Only for the index of the page
@@ -166,7 +168,7 @@ export function standardsJson(
 						good: r.examples.good.map(exampleJson),
 						bad: r.examples.bad.map(exampleJson),
 					},
-					url: new URL(hrefOf(id, r.id), site).href,
+					url: new URL(hrefIn(lang, hrefOf(id, r.id)), site).href,
 				})),
 				retired: data.retired,
 				reference: references.get(id),

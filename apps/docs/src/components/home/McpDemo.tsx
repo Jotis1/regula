@@ -32,7 +32,7 @@ const plain = (text: string) => (text.split("\n")[0] ?? "").replace(/`|\*\*/g, "
 /** The first sentence of a change, short enough for the console to be as tall with any version. */
 export function brief(text: string): string {
 	const sentence = plain(text)
-		.replace(/^Cambio que rompe: /, "")
+		.replace(/^(Cambio que rompe|Breaking change): /, "")
 		.replace(/([.:])\s.*$/, "$1");
 	return sentence.length > 60 ? `${sentence.slice(0, 60).replace(/[\s,;:]+\S*$/, "")}…` : sentence;
 }
