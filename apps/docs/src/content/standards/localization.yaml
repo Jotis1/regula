@@ -124,11 +124,13 @@ rules:
       statement: >-
           Una app con más de un idioma da a cada idioma su ruta (`/en/…`), con el español en la raíz, y enlaza las
           versiones de cada página con `<link rel="alternate" hreflang>`, incluida `x-default`. El idioma no se
-          elige solo con una cookie ni con la cabecera del navegador. En Astro, `i18n` en la configuración; en Next,
+          elige con una cookie ni con la cabecera del navegador, salvo al entrar por la portada: ahí la app puede llevar
+          a la de otro idioma con una redirección temporal, si respeta el que la persona haya elegido y no redirige a
+          quien no dice su idioma. En Astro, `i18n` en la configuración; en Next,
           un segmento `[lang]`. Una app en un solo idioma ya cumple.
       rationale: >-
           Una URL por idioma se puede enlazar, compartir e indexar; una página que cambia de idioma según quién la
-          pide, no. `hreflang` le dice al buscador qué versión enseñar a cada persona.
+          pide, no. La portada es la excepción porque casi nadie la comparte por lo que dice. `hreflang` le dice al buscador qué versión enseñar a cada persona.
       examples:
           good:
               - caption: Las versiones de una página, enlazadas entre sí
@@ -144,7 +146,9 @@ rules:
                     const lang = cookies.get("lang") ?? "es";
       verification:
           kind: review
-          review: En una app con varios idiomas, que cada página nueva tenga su ruta por idioma y sus `hreflang`.
+          review: >-
+              En una app con varios idiomas, que cada página nueva tenga su ruta por idioma y sus `hreflang`, y que solo la
+              portada mire el idioma del navegador.
 
     - id: LOC-006
       title: La interfaz aguanta textos más largos

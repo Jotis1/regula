@@ -56,7 +56,8 @@ rules:
             A changeset says what changes for whoever uses the package, not how it was done. It always has the same form: a
             sentence that sums up the change and, if it touches several things, a list with one item per component that
             starts with its name. If it is a breaking change, it starts with "**Cambio que rompe:**" (breaking change) and
-            says what to change. It is in Spanish (LNG-002).
+            says what to change. It is in Spanish (LNG-002). If the changelog is also published in English, the English goes below,
+            after a line with `**English**`.
         rationale: >-
             The public changelog comes from here. "Refactor del cálculo de huecos" (a refactor of how gaps are calculated)
             says nothing to whoever installs the package; "`CalendarView` ya no solapa eventos" (events no longer overlap)
