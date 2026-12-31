@@ -128,6 +128,16 @@ describe("páginas construidas", () => {
 		).toEqual([]);
 	});
 
+	it("the changelog is shared with the picture of its latest version with a name, and the older one with that of the site", () => {
+		const imageOf = (path: string) =>
+			metaOf(built.find(([p]) => p === path)?.[1] ?? "", "og:image")
+				?.split("/")
+				.at(-1);
+		expect(imageOf("/changelog/")).toMatch(/^og-1\.0\.0-beta\.0\./);
+		expect(imageOf("/en/changelog/")).toMatch(/^og-1\.0\.0-beta\.0\./);
+		expect(imageOf("/changelog/0.x/")).toBe(imageOf("/"));
+	});
+
 	it("every link of the site leads to a page that is built", () => {
 		const paths = new Set(built.map(([path]) => path));
 		const broken = indexable.flatMap(([path, html]) =>

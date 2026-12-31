@@ -1,0 +1,31 @@
+---
+// The image for sharing the changelog (SEO-007), as a page: `scripts/capture-og.ts` screenshots it at 1200x630 into
+// `src/assets/og-<version>.png`. It is the one of the latest version with a name. Out of the navigation, the search and
+// the sitemap.
+import { AppIcon } from "@jotis-me/react";
+import UpdateBanner from "../../components/updates/UpdateBanner.astro";
+import { newestFirst } from "../../lib/changelog";
+import { NAMED_UPDATES } from "../../lib/named-updates";
+import "../../styles/global.css";
+
+const version = Object.keys(NAMED_UPDATES).sort(newestFirst)[0] ?? "";
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=1200" />
+		<meta name="robots" content="noindex" />
+		<title>Imagen de Open Graph del historial - Regula</title>
+	</head>
+	<body class="m-0 bg-primary font-body text-primary antialiased">
+		<main data-version={version} class="relative flex h-[630px] w-300 flex-col justify-center gap-10 overflow-hidden px-15">
+			<div class="flex items-center gap-4">
+				<span aria-hidden="true" class="flex"><AppIcon app="regula" size={64} /></span>
+				<p class="m-0 font-display text-display-md font-semibold">Regula <span class="text-tertiary">{version}</span></p>
+			</div>
+			<div class="w-180 [zoom:1.5]"><UpdateBanner version={version} /></div>
+		</main>
+	</body>
+</html>

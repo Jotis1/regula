@@ -317,7 +317,9 @@ test.describe("notice of the last version", () => {
 		});
 		await page.goto("/");
 		const link = notice(page).getByRole("link");
-		await expect(link).toHaveText(/^\s*\d+\.\d+\.\d+(-beta\.\d+)?\s*Qué trae esta versión\s*$/);
+		await expect(link).toHaveText(
+			/^\s*\d+\.\d+\.\d+(-beta\.\d+)?\s*(Qué trae esta versión|The .+ Update)\s*$/,
+		);
 		await expect(link).toHaveAttribute("href", /^\/changelog\/#v\d+\.\d+\.\d+/);
 		await page.waitForLoadState("networkidle");
 		expect(Number(await page.locator("html").getAttribute("data-shift"))).toBeLessThan(0.02);

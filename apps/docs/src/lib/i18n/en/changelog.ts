@@ -10,6 +10,13 @@ export const changelog: ChangelogTexts = {
 	other: "{n} changes",
 	npm: "On npm:",
 	spanish: ["These changes are written in Spanish.", "See them in the Spanish changelog"],
+	updates: { "1.0.0-beta.0": "1.0, almost built." },
+	drawing: {
+		chart: "Spending this week",
+		days: ["M", "T", "W", "T", "F"],
+		button: "Publish",
+		toggle: "Alerts",
+	},
 	empty: {
 		title: "No versions published yet",
 		description: "When the first one is published, its changes will appear here.",

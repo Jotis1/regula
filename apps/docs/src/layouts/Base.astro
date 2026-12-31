@@ -31,6 +31,8 @@ interface Props {
 	sidebar?: boolean;
 	/** Only the content, without header, navigation or footer (the canvases at real size). */
 	bare?: boolean;
+	/** The image of the page when its link is shared (SEO-007), 1200x630; without it, the one of the site. */
+	image?: { src: string; alt: string };
 	/** Out of search engines and of the full text search (Pagefind): the 404. */
 	noindex?: boolean;
 }
@@ -43,6 +45,7 @@ const {
 	bare = false,
 	noindex = false,
 	sidebar,
+	image = { src: ogImage, alt: shell.ogAlt },
 } = Astro.props;
 // Vercel Web Analytics counts the visits, without cookies. Only in production: previews and tests are not visits
 const analytics = process.env.VERCEL_ENV === "production" && !bare;
@@ -62,7 +65,7 @@ const origin = Astro.site ?? Astro.url;
 const hrefOf = (l: Lang) => new URL(hrefIn(l, current), origin).href;
 const other = otherLang(lang);
 const canonical = new URL(Astro.url.pathname, origin).href;
-const ogImageUrl = new URL(ogImage, origin).href;
+const ogImageUrl = new URL(image.src, origin).href;
 ---
 
 <!doctype html>
@@ -99,10 +102,10 @@ const ogImageUrl = new URL(ogImage, origin).href;
 					<meta property="og:image" content={ogImageUrl} />
 					<meta property="og:image:width" content="1200" />
 					<meta property="og:image:height" content="630" />
-					<meta property="og:image:alt" content={shell.ogAlt} />
+					<meta property="og:image:alt" content={image.alt} />
 					<meta name="twitter:card" content="summary_large_image" />
 					{/* X takes the title, the text and the picture from Open Graph, but not this one */}
-					<meta name="twitter:image:alt" content={shell.ogAlt} />
+					<meta name="twitter:image:alt" content={image.alt} />
 				</>
 			)
 		}
