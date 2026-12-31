@@ -30,7 +30,6 @@ import type { Lang } from "../../lib/i18n";
 import type { RecipesTexts } from "../../lib/i18n/es/recipes";
 import { textsOf } from "../../lib/i18n/texts";
 
-// shortcut: only the prices are in English, the sample of the first PR; the rest come with the examples (task 3.1)
 interface ScreenProps {
 	lang: Lang;
 }

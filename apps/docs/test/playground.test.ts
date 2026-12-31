@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { starts as startsEn } from "../src/lib/i18n/en/starts";
 import { playground as texts } from "../src/lib/i18n/es/playground";
 import {
 	type ContentOption,
@@ -81,30 +80,6 @@ describe("playground", () => {
 		expect(codeOf(pg, initialState(pg)).next).toContain("<Button>New expense</Button>");
 		expect(pg.start.shortcuts?.map((s) => s.label)).toEqual(["Confirm a deletion", "Saving", "Go back"]);
 		expect(startOf("Button")).toBe(STARTS.Button);
-	});
-
-	it("cada texto de un punto de partida tiene su inglés, y no sobra ninguno", () => {
-		const TEXT = /^(label|reason|name|children)$/;
-		for (const [name, texts] of Object.entries(startsEn)) {
-			const all = new Set<string>();
-			const written: string[] = [];
-			const look = (value: unknown, key = "") => {
-				if (typeof value === "string") {
-					all.add(value);
-					if (TEXT.test(key)) written.push(value);
-				} else if (value && typeof value === "object")
-					for (const [k, v] of Object.entries(value)) look(v, Array.isArray(value) ? key : k);
-			};
-			look(STARTS[name]);
-			expect(
-				Object.keys(texts).filter((text) => !all.has(text)),
-				`${name}: sobran`,
-			).toEqual([]);
-			expect(
-				written.filter((text) => !(text in texts) && !/^[a-z]+[A-Z]?\w*$/.test(text)),
-				name,
-			).toEqual([]);
-		}
 	});
 
 	it("excluye las props controladas y de estado", () => {

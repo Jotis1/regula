@@ -5,6 +5,7 @@
 
 import { astroPage, crossesAstro, isLive } from "./client-code";
 import { type Constant, constantOf } from "./constants";
+import type { Lang } from "./i18n";
 import type { PlaygroundTexts } from "./i18n/es/playground";
 import type { PropRow } from "./props";
 
@@ -714,6 +715,7 @@ export function jsxLines(
 export function codeOf(
 	pg: Playground,
 	state: State,
+	lang: Lang = "es",
 ): {
 	next: string;
 	astro: string;
@@ -757,7 +759,7 @@ export function codeOf(
 	return {
 		next: `${client}${top}\n\n${jsx}`,
 		astro: page
-			? astroPage(pg.interactive || live ? " client:load" : "")
+			? astroPage(pg.interactive || live ? " client:load" : "", lang)
 			: `---\n${top}\n---\n\n${astro.code}`,
 		// Before the JSX go the imports and a blank line; in Astro, also the two fences of the frontmatter
 		lines: {

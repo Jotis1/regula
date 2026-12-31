@@ -7,7 +7,8 @@ import { textsOf } from "../lib/i18n/texts";
 import { CodeSnippetIsland as CodeSnippet } from "./CodeSnippetIsland";
 import { WideSceneCanvas } from "./WideSceneCanvas";
 
-const { snippet, wide: t } = textsOf(langOf(Astro.url.pathname)).component;
+const lang = langOf(Astro.url.pathname);
+const { snippet, wide: t } = textsOf(lang).component;
 const code = `// ${t.comment}
 <StreamScene
 	width={2580}
@@ -23,7 +24,7 @@ const code = `// ${t.comment}
 		{t.text[0]}<code class="font-mono text-secondary">width</code>{t.text[1]}
 	</p>
 	<div class="overflow-hidden rounded-xl">
-		<WideSceneCanvas client:visible next={t.next} />
+		<WideSceneCanvas client:visible next={t.next} lang={lang} />
 	</div>
 	<CodeSnippet client:visible language="tsx" code={code} labels={snippet} />
 </div>

@@ -1,0 +1,10 @@
+{
+	"Porcentaje": "Percentage",
+	"Volumen": "Volume",
+	"Rango de precios": "Price range",
+	"Hace falta valuePosition para ver el valor.": "You need valuePosition to see the value.",
+	"${v} €": "€${v}",
+	"(v) => `${v} €`": "(v) => `€${v}`",
+	"${v} %": "${v}%",
+	"(v) => `${v} %`": "(v) => `${v}%`"
+}

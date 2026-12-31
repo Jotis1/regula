@@ -1,0 +1,10 @@
+{
+	"Recibos": "Receipts",
+	"Un Pager": "A Pager",
+	"/gastos": "/expenses",
+	"/presupuestos": "/budgets",
+	"/recibos": "/receipts",
+	"MiEnlace": "MyLink",
+	"// El del router de la app: aquí, un <a> que además pide su página por adelantado\nconst MiEnlace: LinkComponent = ({ href, ...rest }) => <a href={href} data-prefetch {...rest} />;": "// The one from the app's router: here, an <a> that also fetches its page in advance\nconst MyLink: LinkComponent = ({ href, ...rest }) => <a href={href} data-prefetch {...rest} />;",
+	"El del router de la app: aquí, un <a> que además pide su página por adelantado": "The one from the app's router: here, an <a> that also fetches its page in advance"
+}

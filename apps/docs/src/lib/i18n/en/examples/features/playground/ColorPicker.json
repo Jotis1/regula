@@ -1,0 +1,15 @@
+{
+	"Solo degradado": "Gradient only",
+	"[\"gradient\"]": "[\"gradient\"]",
+	"Tonos suaves": "Soft tones",
+	"[\"#c7d2fe\", \"#bbf7d0\", \"#fecaca\", \"#fde68a\"]": "[\"#c7d2fe\", \"#bbf7d0\", \"#fecaca\", \"#fde68a\"]",
+	"Solo degradados": "Gradients only",
+	"Colores de Tailwind": "Tailwind colours",
+	"Tailwind CSS v4.2": "Tailwind CSS v4.2",
+	"Hace falta elegir un type.": "You need to choose a type.",
+	"Solo el panel lleva pestañas.": "Only the panel has tabs.",
+	"Solo con type=\"gradient\".": "Only with type=\"gradient\".",
+	"Solo con type=\"solid\" o \"palette\".": "Only with type=\"solid\" or \"palette\".",
+	"Este tipo no enseña la opacidad.": "This type does not show the opacity.",
+	"Según el tipo": "Depending on the type"
+}

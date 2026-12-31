@@ -1,6 +1,4 @@
 ---
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 // Page of a component (design D1 of redesign-docs-site-v2): `PageHeader` with breadcrumbs Componentes › group › name,
 // description, badge of the group, the import in a read-only `Input` with its copy button and the Astro note; then,
 // each section with its `SectionHeader` (SectionTitle): the interactive example, «Cuándo usarlo» (the card, with its
@@ -19,11 +17,12 @@ import SectionTitle from "../components/SectionTitle.astro";
 import StreamNote from "../components/StreamNote.astro";
 import TypeTables from "../components/TypeTables.astro";
 import WideScene from "../components/WideScene.astro";
-import { COMPOSITION_FILES, compositionsOf, INLINE_COMPOSITIONS } from "../features/visual/compositions";
+import { COMPOSITION_FILES, INLINE_COMPOSITIONS } from "../features/visual/compositions";
 import { VisualExample } from "../features/visual/VisualExample";
 import { type SplitCard, usageOf, usageToc } from "../lib/card";
 import { groupOf, labelOf, neighborsOf, SECTIONS, slugOf } from "../lib/catalog";
-import { compositionCode } from "../lib/composition-code";
+import { compositionCode, compositionsIn } from "../lib/composition-code";
+import { exampleSource } from "../lib/example-texts";
 import { fill, hrefIn, langOf } from "../lib/i18n";
 import { textsOf } from "../lib/i18n/texts";
 import { PAGE_SECTIONS } from "../lib/layout";
@@ -91,14 +90,11 @@ const href = (c: string) => hrefIn(lang, `/components/${slugOf(c)}/`);
 const stream = group?.stream === true;
 
 // The Figma types put together as compositions (design D7), on their own page
-const compositions = compositionsOf(name);
+const compositions = compositionsIn(name, lang);
 // A few (the modal of the colour picker): on this page, with their code; many: on their own page
 const inlineCompositions = compositions.length > 0 && compositions.length <= INLINE_COMPOSITIONS;
 const compositionSource = inlineCompositions
-	? readFileSync(
-			join(process.cwd(), "src/features/visual/examples", `${COMPOSITION_FILES[name]}.tsx`),
-			"utf8",
-		)
+	? exampleSource(`features/visual/examples/${COMPOSITION_FILES[name]}.tsx`, lang)
 	: "";
 
 const importLine = `import { ${name} } from "@jotis-me/react"`;
@@ -192,7 +188,7 @@ const toc = [
 										>
 											<!-- The canvases of the layers have a fixed width; the rest adapts -->
 											<div class:list={[compositionSource.includes("<Lienzo") && "min-w-160"]}>
-												<VisualExample client:visible name={c.name} />
+												<VisualExample client:visible name={c.name} lang={lang} />
 											</div>
 										</div>
 										<div class="not-prose my-4">

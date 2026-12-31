@@ -1,8 +1,18 @@
 // Copyable code of a composition (design D7): the function of its example taken out of the compositions file, with the
 // helpers of the file that it uses and only the imports that it needs. What belongs to the site is left out: the canvas
 // (`Lienzo`) and `contained`, which paints the modal inside its box; in an app the modal opens over the page.
-
+import { join } from "node:path";
+import { compositionsOf } from "../features/visual/compositions";
 import { isLive } from "./client-code";
+import { dictionaryOf, inEnglishText } from "./example-texts";
+import type { Lang } from "./i18n";
+
+/** The compositions of a component, with their titles in the language of the page. */
+export function compositionsIn(component: string, lang: Lang) {
+	const texts =
+		lang === "en" ? dictionaryOf(join(process.cwd(), "src/features/visual/compositions.ts")) : {};
+	return compositionsOf(component).map((c) => ({ ...c, title: inEnglishText(c.title, texts ?? {}) }));
+}
 
 interface Decl {
 	name: string;

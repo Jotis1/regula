@@ -1,0 +1,10 @@
+{
+	"Pantalla oscura": "Dark screen",
+	"/capturas/oscuro.png": "/screenshots/dark.png",
+	"Los gastos en oscuro": "The expenses in dark mode",
+	"Pantalla clara": "Light screen",
+	"/capturas/claro.png": "/screenshots/light.png",
+	"Los gastos en claro": "The expenses in light mode",
+	"Tema de la pantalla": "Screen theme",
+	"La proporción ya da el alto.": "The ratio already sets the height."
+}

@@ -5,6 +5,7 @@ import react from "@astrojs/react";
 import { themeScript } from "@jotis-me/react/theme";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import { examplesInEnglish } from "./src/lib/example-texts.ts";
 import { isNoindex, sitemapXml } from "./src/lib/sitemap.ts";
 import { THEME_KEY } from "./src/lib/theme-key.mjs";
 
@@ -113,5 +114,5 @@ export default defineConfig({
 	// The text of the guide comes out as it is: without English typographic quotes
 	// Astro does not colour the code either: `CodeSnippet` does, and the sample of `prose` shows it plain
 	markdown: { smartypants: false, syntaxHighlight: false },
-	vite: { plugins: [tailwindcss()] },
+	vite: { plugins: [examplesInEnglish(), tailwindcss()] },
 });

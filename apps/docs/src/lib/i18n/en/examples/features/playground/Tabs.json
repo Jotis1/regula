@@ -1,0 +1,18 @@
+{
+	"Enlaces a anclas": "Links to anchors",
+	"Contenido de cada pestaña": "Content of each tab",
+	"Contenido de «": "Content of “",
+	"»": "”",
+	"Secciones": "Sections",
+	"En vertical, la lista ya ocupa su columna.": "When vertical, the list already fills its column.",
+	"dia": "day",
+	"semana": "week",
+	"mes": "month",
+	"ano": "year",
+	"resumen": "overview",
+	"movimientos": "transactions",
+	"ajustes": "settings",
+	"#resumen": "#overview",
+	"#movimientos": "#transactions",
+	"{(id) => <p>Contenido de «{id}»</p>}": "{(id) => <p>Content of “{id}”</p>}"
+}

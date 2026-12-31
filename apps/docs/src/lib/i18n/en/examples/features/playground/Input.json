@@ -1,0 +1,21 @@
+{
+	"Visa, Mastercard y Amex": "Visa, Mastercard and Amex",
+	"Dirección web": "Web address",
+	"Teléfono con prefijo": "Phone number with a country code",
+	"Teléfono": "Phone number",
+	"Prefijo telefónico": "Phone country code",
+	"Importe con divisa": "Amount with a currency",
+	"Divisa": "Currency",
+	"Clave para copiar": "Key to copy",
+	"Clave de API": "API key",
+	"Tarjeta de pago": "Payment card",
+	"Tarjeta": "Card",
+	"Adjunto": "Attachment",
+	"Prefijo": "Country code",
+	"Solo con type=\"password\".": "Only with type=\"password\".",
+	"Solo con type=\"card\", al escribir el número.": "Only with type=\"card\", as you type the number.",
+	"Iconos y añadidos": "Icons and extras",
+	"Solo con algunos tipos": "Only with some types",
+	"1.000,00": "1,000.00",
+	"clave-de-ejemplo": "example-key"
+}

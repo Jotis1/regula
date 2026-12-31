@@ -1,0 +1,17 @@
+{
+	"Oporto": "Porto",
+	"Bilbao": "Bilbao",
+	"Tres fotos": "Three photos",
+	"puerto": "harbour",
+	"sierra": "mountains",
+	"cuaderno": "notebook",
+	"/fotos/puerto.jpg": "/photos/harbour.jpg",
+	"/fotos/sierra.jpg": "/photos/mountains.jpg",
+	"/fotos/cuaderno.jpg": "/photos/notebook.jpg",
+	"ciudad": "city",
+	"Seis tarjetas": "Six cards",
+	"Fotos del viaje": "Trip photos",
+	"Tira de tarjetas": "Strip of cards",
+	"La tira se desliza y no lleva flechas.": "The strip scrolls and has no arrows.",
+	"Solo con variant=\"strip\".": "Only with variant=\"strip\"."
+}
