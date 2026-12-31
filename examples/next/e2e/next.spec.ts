@@ -187,3 +187,26 @@ test("the image of the framework fills its place in each component, and it is th
 	// The original is 1600 px wide
 	expect(await images.first().evaluate((e: HTMLImageElement) => e.currentSrc)).toMatch(/_next\/image/);
 });
+
+test("página de servidor en inglés: los textos y las cifras siguen al proveedor", async ({
+	page,
+	request,
+}) => {
+	// Already in the HTML of the server, without waiting for React
+	const html = (await (await request.get("/english")).text()).replaceAll("<!-- -->", "");
+	for (const text of [
+		'aria-label="Breadcrumbs"',
+		"Sign in with Google",
+		"4.5 out of 5",
+		"Loading…",
+		"1,000",
+		"1,284 votes",
+	])
+		expect(html).toContain(text);
+	const problems = watchConsole(page);
+	await page.goto("/english");
+	await expect(page.getByRole("navigation", { name: "Breadcrumbs" })).toBeVisible();
+	await expect(page.getByRole("link", { name: "Sign in with Google" })).toBeVisible();
+	await expect(page.getByText("One moment…")).toBeAttached();
+	expect(problems).toEqual([]);
+});
