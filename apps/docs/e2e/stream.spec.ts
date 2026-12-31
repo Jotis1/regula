@@ -261,3 +261,29 @@ test("StreamScene con el chat al lado: nada se pisa, a 1920 ni a 2580 de ancho",
 	expect(wide.title.right).toBeLessThan(wide.chat.left);
 	expect(wide.chat.bottom).toBeLessThan(wide.facts.top);
 });
+
+test("una meta en poco ancho: la cifra baja y el título no se parte letra a letra", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 900 });
+	await page.goto("/components/stream-goal/");
+	const label = page.locator("[data-playground]").getByText("Meta de seguidores", { exact: true }).first();
+	await expect(label).toBeVisible();
+	const { width, card } = await label.evaluate((el) => {
+		const box = el.closest(".dark-mode.rounded-xl") as HTMLElement;
+		return { width: el.getBoundingClientRect().width, card: box.scrollWidth - box.clientWidth };
+	});
+	expect(width).toBeGreaterThan(80);
+	expect(card).toBeLessThanOrEqual(0);
+});
+
+for (const [slug, text] of [
+	["stream-alert", "Incoming raid"],
+	["stream-events", "New follower"],
+] as const)
+	test(`/en/components/${slug}/ enseña los eventos en inglés, y su código también los pide`, async ({
+		page,
+	}) => {
+		await page.goto(`/en/components/${slug}/`);
+		const example = page.locator("[data-playground]");
+		await expect(example.getByText(text).first()).toBeVisible();
+		await expect(example.getByText("labels={streamEventsEn}").first()).toBeAttached();
+	});
