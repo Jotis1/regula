@@ -12,7 +12,7 @@ import { said } from "../../lib/i18n/said";
 /** The texts of the MCP page in a language. */
 export const guideIn = said(english, "src/lib/i18n/en/mcp.json");
 
-export const API_VERSION = "0.15.0";
+export const API_VERSION = "0.16.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -42,6 +42,13 @@ export const CONTRACT_FILES = [
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.16.0",
+		date: "2026-12-31",
+		changes: [
+			"Las instrucciones del servidor piden leer la guía `update`, con `get_guide`, antes de actualizar Regula en una app. Hay otra guía nueva, `brand`, para poner la marca.",
+		],
+	},
 	{
 		version: "0.15.0",
 		date: "2026-12-31",
