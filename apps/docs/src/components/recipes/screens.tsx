@@ -19,6 +19,7 @@ import {
 	Select,
 	StreamEvents,
 	StreamStatus,
+	streamEventsEn,
 	Table,
 	Tabs,
 	Textarea,
@@ -405,7 +406,7 @@ const Calendar = () => (
 	/>
 );
 
-const LivePanel = () => (
+const LivePanel = ({ lang }: ScreenProps) => (
 	<div className="flex flex-col gap-5 p-5 @2xl:p-8">
 		<div className="flex flex-wrap items-center justify-between gap-4">
 			<StreamStatus status="live" viewers={184} uptime="1:42:08" />
@@ -456,6 +457,7 @@ const LivePanel = () => (
 				title="Lo último"
 				width="100%"
 				animate={false}
+				labels={lang === "en" ? streamEventsEn : undefined}
 				items={[
 					{ id: 1, type: "follow", user: "lauri", time: "1 min" },
 					{ id: 2, type: "sub", user: "tomaspixel", time: "8 min" },
