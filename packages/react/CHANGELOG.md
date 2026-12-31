@@ -1,5 +1,60 @@
 # @jotis-me/react
 
+## 0.31.0
+
+2026-12-31
+
+### Minor Changes
+
+- 390f602: Los textos de los componentes, también en inglés: `<RegulaMessages messages={en}>`. Los de los eventos de un directo van aparte, en `streamEventsEn`: `<StreamAlert labels={streamEventsEn} />`.
+  
+  **English**
+  
+  The texts of the components, in English too: `<RegulaMessages messages={en}>`. Those of the events of a live stream are separate, in `streamEventsEn`: `<StreamAlert labels={streamEventsEn} />`.
+- 6a99348: `PageHeader` acepta `labels={{ breadcrumbs }}` para traducir el nombre de sus migas de pan, que solo se oye con un lector de pantalla.
+  
+  **English**
+  
+  `PageHeader` takes `labels={{ breadcrumbs }}` to translate the name of its breadcrumbs, which is only heard with a screen reader.
+- 7c527f3: `StreamAlert`, `StreamEvents`, `StreamGoal`, `StreamPoll`, `StreamStatus` y `ChatBox` aceptan `locale`: con `locale="en-GB"`, sus cifras salen como «1,284» y «€20.00». Sin `locale` siguen en español.
+  
+  **English**
+  
+  `StreamAlert`, `StreamEvents`, `StreamGoal`, `StreamPoll`, `StreamStatus` and `ChatBox` take `locale`: with `locale="en-GB"`, their figures come out as "1,284" and "€20.00". Without `locale` they stay in Spanish.
+- a66f78c: **Todos los componentes siguen el idioma de `RegulaMessages`**, también los que pinta un Server Component de Next. Antes, 42 se quedaban en español: `Alert`, `Spinner`, `SocialButton`, `Breadcrumbs`, `Message`, los del directo... Si tu app ya usa `RegulaMessages`, sus textos pasan ahora a ese idioma, y puedes quitar los `labels` que solo los traducían.
+  
+  Las cifras de los componentes del directo toman el `locale` del catálogo si no les pasas otro.
+  
+  Una app en español no cambia, y `labels` sigue mandando sobre el proveedor. Las frases de los eventos de `StreamAlert` y `StreamEvents` se siguen pasando con `labels={streamEventsEn}`.
+  
+  **English**
+  
+  **All the components follow the language of `RegulaMessages`**, also the ones that a Next Server Component renders. Until now, 42 stayed in Spanish: `Alert`, `Spinner`, `SocialButton`, `Breadcrumbs`, `Message`, the live stream ones... If your app already uses `RegulaMessages`, their texts now change to that language, and you can remove the `labels` that only translated them.
+  
+  The figures of the live stream components take the `locale` of the catalogue if you do not pass another one.
+  
+  An app in Spanish does not change, and `labels` still wins over the provider. The sentences of the events of `StreamAlert` and `StreamEvents` are still passed with `labels={streamEventsEn}`.
+
+### Patch Changes
+
+- 173732e: `CodeSnippet`: una línea larga ya no asoma a la derecha del botón de copiar. El difuminado llega hasta el borde.
+  
+  **English**
+  
+  `CodeSnippet`: a long line no longer shows to the right of the copy button. The fade reaches the edge.
+- 8e4b762: La descripción de cada componente que enseña el editor está en inglés, como ya lo estaban las de sus props.
+  
+  **English**
+  
+  The description of each component that the editor shows is in English, as those of its props already were.
+- f4cc266: `StreamGoal`: con poco ancho, la cifra baja debajo del título. Antes le quitaba el sitio y el título se partía letra a letra.
+  
+  **English**
+  
+  `StreamGoal`: with little width, the figure goes below the title. Until now it took its room, and the title broke letter by letter.
+- Updated dependencies [8e4b762]
+  - @jotis-me/tokens@0.31.0
+
 ## 0.30.0
 
 2026-12-30
