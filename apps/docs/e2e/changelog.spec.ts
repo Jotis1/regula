@@ -1,5 +1,12 @@
 // /changelog/ renders the lists of an entry as lists (design D11): 0.4.0 brings two, with four and three items.
+import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+
+/** The page of each major version (`{ "0.x": "/changelog/" }`), the newest first: they change when a major comes out. */
+async function majorPages(page: Page): Promise<Record<string, string>> {
+	await page.goto("/changelog/");
+	return JSON.parse((await page.locator("[data-majors]").getAttribute("data-majors")) ?? "{}");
+}
 
 test("la entrada de la 0.4.0 pinta sus dos listas como <ul>/<li> y no deja guiones sueltos", async ({
 	page,
@@ -19,7 +26,7 @@ test("la entrada de la 0.4.0 pinta sus dos listas como <ul>/<li> y no deja guion
 });
 
 test("la 0.9.0 pinta su sublista, sin guiones ni asteriscos sueltos", async ({ page }) => {
-	await page.goto("/changelog/");
+	await page.goto("/changelog/#v0.9.0");
 	const version = page.locator('[data-version="0.9.0"]');
 	// The list of `ChatBox` goes inside its item
 	const chatbox = version.locator("li", { hasText: /^ChatBox:/ });
@@ -30,14 +37,18 @@ test("la 0.9.0 pinta su sublista, sin guiones ni asteriscos sueltos", async ({ p
 });
 
 test("la negrita del historial se pinta como negrita", async ({ page }) => {
-	await page.goto("/changelog/");
-	await expect(page.locator("main strong").first()).toBeVisible();
-	expect((await page.locator("main").textContent()) ?? "").not.toContain("**");
+	for (const path of Object.values(await majorPages(page))) {
+		await page.goto(path);
+		await expect(page.locator("main strong").first()).toBeVisible();
+		expect((await page.locator("main").textContent()) ?? "", path).not.toContain("**");
+	}
 });
 
 test("las subidas de dependencias no salen como arreglos", async ({ page }) => {
-	await page.goto("/changelog/");
-	await expect(page.locator("main")).not.toContainText(/@jotis-me\/\w+@\d+\.\d+\.\d+/);
+	for (const path of Object.values(await majorPages(page))) {
+		await page.goto(path);
+		await expect(page.locator("main")).not.toContainText(/@jotis-me\/\w+@\d+\.\d+\.\d+/);
+	}
 });
 
 test("links each component to its page and each package to its version on npm", async ({ page }) => {
@@ -71,17 +82,22 @@ test("a version number is larger than the titles of its sections", async ({ page
 	expect(await size(2)).toBeGreaterThan((await size(3)) * 1.4);
 });
 
-test("/changes.json trae las mismas versiones que la página", async ({ page, request }) => {
+test("/changes.json trae las mismas versiones que las páginas del historial", async ({ page, request }) => {
 	const json = (await (await request.get("/changes.json")).json()) as { versions: { version: string }[] };
-	await page.goto("/changelog/");
-	const shown = await page
-		.locator("[data-version]")
-		.evaluateAll((all) => all.map((e) => e.getAttribute("data-version")));
+	const shown: (string | null)[] = [];
+	for (const path of Object.values(await majorPages(page))) {
+		await page.goto(path);
+		shown.push(
+			...(await page
+				.locator("[data-version]")
+				.evaluateAll((all) => all.map((e) => e.getAttribute("data-version")))),
+		);
+	}
 	expect(json.versions.map((v) => v.version)).toEqual(shown);
 });
 
 test("la tabla de migración de la 0.8.0 se pinta como tabla, sin barras sueltas", async ({ page }) => {
-	await page.goto("/changelog/");
+	await page.goto("/changelog/#v0.8.0");
 	const version = page.locator('[data-version="0.8.0"]');
 	const table = version.locator("table").first();
 	await expect(table.locator("th")).toHaveText(["Antes (0.7)", "Ahora"]);
@@ -92,7 +108,7 @@ test("la tabla de migración de la 0.8.0 se pinta como tabla, sin barras sueltas
 });
 
 test("only the last three versions start open, and a link to another one opens it", async ({ page }) => {
-	await page.goto("/changelog/");
+	await page.goto((await majorPages(page))["0.x"] ?? "");
 	const open = page.locator("[data-version] > details[open]");
 	await expect(open).toHaveCount(3);
 	const old = page.locator('[data-version="0.17.0"] > details');
