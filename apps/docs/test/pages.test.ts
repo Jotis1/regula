@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { hrefIn, langOf, pathOf } from "../src/lib/i18n";
 import { isNoindex } from "../src/lib/sitemap";
 
 const SITE = "https://regula.jotis.me";
@@ -44,9 +45,9 @@ describe("páginas construidas", () => {
 		expect(pages.length).toBeGreaterThan(indexable.length);
 	});
 
-	it("SEO-001: cada página indexable tiene su título, distinto del de las demás, y su descripción", () => {
+	it("SEO-001: cada página indexable tiene su título, distinto del de las demás de su idioma, y su descripción", () => {
 		expect(failing(indexable, (html) => !!titleOf(html)?.trim())).toEqual([]);
-		const byTitle = Map.groupBy(indexable, ([, html]) => titleOf(html));
+		const byTitle = Map.groupBy(indexable, ([path, html]) => `${langOf(path)} ${titleOf(html)}`);
 		const repeated = [...byTitle.values()]
 			.filter((group) => group.length > 1)
 			.map((group) => group.map(([p]) => p));
@@ -56,6 +57,23 @@ describe("páginas construidas", () => {
 
 	it("SEO-002: cada página indexable lleva su canonical, con su URL absoluta", () => {
 		expect(failing(indexable, (html, path) => canonicalOf(html) === `${SITE}${path}`)).toEqual([]);
+	});
+
+	it("LOC-005: cada página indexable está en los dos idiomas y enlaza sus versiones", () => {
+		const paths = new Set(indexable.map(([path]) => path));
+		const link = (lang: string, href: string) =>
+			`<link rel="alternate" hreflang="${lang}" href="${SITE}${href}"`;
+		expect(
+			failing(indexable, (html, path) => {
+				const es = pathOf(path);
+				const en = hrefIn("en", es);
+				return (
+					paths.has(es) &&
+					paths.has(en) &&
+					[link("es", es), link("en", en), link("x-default", es)].every((l) => html.includes(l))
+				);
+			}),
+		).toEqual([]);
 	});
 
 	it("SEO-004: cada página indexable tiene un solo h1", () => {
@@ -89,7 +107,10 @@ describe("páginas construidas", () => {
 			redirects: { source: string; destination: string }[];
 		};
 		expect(declared.length).toBeGreaterThan(0);
-		expect(inVercel.map((r) => [r.source, r.destination])).toEqual(declared);
+		// The ones of the home depend on who asks (test/chosen-lang.test.ts)
+		expect(inVercel.filter((r) => r.source !== "/").map((r) => [r.source, r.destination])).toEqual(
+			declared,
+		);
 	});
 
 	it("SEO-007: cada página indexable lleva su tarjeta de Open Graph", () => {

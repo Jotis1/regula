@@ -3,6 +3,51 @@
 	"ignoreCommand": "npx -y turbo@$(node -p \"require('../../package.json').devDependencies.turbo.replace('^','')\") query affected --packages me.jotis.regula.docs --base \"$VERCEL_GIT_PREVIOUS_SHA\" --exit-code || exit 1",
 	"redirects": [
 		{
+			"source": "/",
+			"has": [
+				{
+					"type": "header",
+					"key": "sec-fetch-site",
+					"value": "(none|cross-site|same-site)"
+				},
+				{
+					"type": "cookie",
+					"key": "regula-lang",
+					"value": "en"
+				}
+			],
+			"destination": "/en/",
+			"permanent": false
+		},
+		{
+			"source": "/",
+			"has": [
+				{
+					"type": "header",
+					"key": "sec-fetch-site",
+					"value": "(none|cross-site|same-site)"
+				},
+				{
+					"type": "header",
+					"key": "accept-language",
+					"value": "[a-zA-Z].*"
+				}
+			],
+			"missing": [
+				{
+					"type": "cookie",
+					"key": "regula-lang"
+				},
+				{
+					"type": "header",
+					"key": "accept-language",
+					"value": "(es|ca|gl|eu|ES|CA|GL|EU)([-,;].*)?"
+				}
+			],
+			"destination": "/en/",
+			"permanent": false
+		},
+		{
 			"source": "/components/modal/composiciones/",
 			"destination": "/components/modal/compositions/",
 			"permanent": true
@@ -12,23 +57,46 @@
 			"destination": "/components/slideout/compositions/",
 			"permanent": true
 		},
-		{ "source": "/standards/stream/", "destination": "/standards/components/", "permanent": true },
+		{
+			"source": "/standards/stream/",
+			"destination": "/standards/components/",
+			"permanent": true
+		},
 		{
 			"source": "/components/marketing-nav/",
 			"destination": "/components/header-nav/",
 			"permanent": true
 		},
-		{ "source": "/directo/", "destination": "/live/", "permanent": true }
+		{
+			"source": "/directo/",
+			"destination": "/live/",
+			"permanent": true
+		}
 	],
 	"headers": [
 		{
 			"source": "/(.*)",
 			"headers": [
-				{ "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
-				{ "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
-				{ "key": "X-Content-Type-Options", "value": "nosniff" },
-				{ "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-				{ "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+				{
+					"key": "Content-Security-Policy",
+					"value": "frame-ancestors 'none'"
+				},
+				{
+					"key": "Strict-Transport-Security",
+					"value": "max-age=63072000; includeSubDomains"
+				},
+				{
+					"key": "X-Content-Type-Options",
+					"value": "nosniff"
+				},
+				{
+					"key": "Referrer-Policy",
+					"value": "strict-origin-when-cross-origin"
+				},
+				{
+					"key": "Permissions-Policy",
+					"value": "camera=(), microphone=(), geolocation=()"
+				}
 			]
 		}
 	]
