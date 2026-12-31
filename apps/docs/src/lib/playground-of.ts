@@ -10,7 +10,9 @@ import { STARTS } from "./starts/index";
 export function startOf(name: string, lang: Lang = "es"): Start | undefined {
 	const start = STARTS[name];
 	const texts = lang === "en" ? textsOfComponent(name) : undefined;
-	return start && texts ? inEnglish(start, texts) : start;
+	if (!start || !texts) return start;
+	const { english, ...own } = start;
+	return inEnglish(english ? { ...own, props: { ...own.props, ...english } } : own, texts);
 }
 
 /** The playground of a component, or `undefined` if it has no start or there is nothing to move. */
