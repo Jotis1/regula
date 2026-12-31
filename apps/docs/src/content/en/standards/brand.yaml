@@ -45,7 +45,7 @@ rules:
         good:
             - The Regula icon in its hue and the button in indigo.
         bad:
-            - The green of the icon on the button and in the name, where it looks like a status.
+            - The fuchsia of the icon on the button and in the name, which stop looking like those of the other apps.
         review: That the hue of the app does not appear anywhere outside its icon.
 
     BRA-004:

@@ -63,7 +63,7 @@ rules:
               - caption: El icono de Regula en su tono y el botón en índigo.
                 visual: hue-in-icon
           bad:
-              - caption: El verde del icono en el botón y en el nombre, que parecen un estado.
+              - caption: El fucsia del icono en el botón y en el nombre, que dejan de ser como los de las demás apps.
                 visual: hue-in-interface
       verification:
           kind: review
