@@ -7,16 +7,17 @@ El historial es solo texto, y una versión importante se ve igual que una de arr
 ## What Changes
 
 - **Nombre**: una versión importante se llama «The ... Update». La primera es la 1.0.0-beta.0, «The Beta Update». La 1.0.0 será «The Launch Update».
-- **Imagen**: en el historial, encima de su versión, una franja a todo el ancho y poco alta con el nombre, una frase y un dibujo hecho con componentes de Regula.
+- **Imagen**: en el historial, debajo del número de su versión, una franja a todo el ancho y poco alta con el nombre, una frase y un dibujo hecho con componentes de Regula. Se pliega con la versión, y entonces el nombre queda junto al número.
 - **La portada** dice el nombre en su aviso de la última versión.
 - **La imagen al compartir** `/changelog/` es la de la última versión con nombre de esa página.
+- **El índice «En esta página»** deja de enseñar su propia barra de desplazamiento. En `/changelog/0.x/` no cabe, y al cambiar de versión la barra aparecía de golpe.
 - **Cuándo**: solo si se puede decir de qué va la versión en una o dos palabras. El resto sigue como ahora. Las versiones 0.x no llevan.
 
 ## Capabilities
 
 ### Modified Capabilities
 
-- `docs-site`: nombre e imagen de las versiones importantes en el historial, en la portada y al compartir.
+- `docs-site`: nombre e imagen de las versiones importantes en el historial, en la portada y al compartir, y el índice de la página sin barra.
 
 ## Impact
 

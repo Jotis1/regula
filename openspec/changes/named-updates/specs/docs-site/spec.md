@@ -1,11 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Versiones con nombre
-Una versión importante SHALL poder tener un nombre, y el historial SHALL enseñarlo encima de ella en una franja a todo el ancho, con una frase y un dibujo. El nombre SHALL ser el mismo en los dos idiomas, y la frase SHALL ir en el de la página. Una versión sin nombre SHALL verse como hasta ahora.
+Una versión importante SHALL poder tener un nombre. Abierta, el historial SHALL enseñarlo debajo de su número, en una franja a todo el ancho con una frase y un dibujo. Plegada, SHALL enseñar el nombre junto al número, sin la franja. El nombre SHALL ser el mismo en los dos idiomas, y la frase SHALL ir en el de la página. Una versión sin nombre SHALL verse como hasta ahora.
 
-#### Scenario: La beta
+#### Scenario: La beta, abierta
 - **WHEN** se abre `/changelog/`
-- **THEN** encima de la 1.0.0-beta.0 está la franja de «The Beta Update», también con esa versión plegada
+- **THEN** debajo del número 1.0.0-beta.0 está la franja de «The Beta Update», y después sus cambios
+
+#### Scenario: La beta, plegada
+- **WHEN** se pliega esa versión
+- **THEN** la franja se pliega con ella y el nombre se lee junto al número
 
 #### Scenario: En inglés
 - **WHEN** se abre `/en/changelog/`
@@ -17,7 +21,7 @@ Una versión importante SHALL poder tener un nombre, y el historial SHALL enseñ
 
 #### Scenario: Enlace a una versión con nombre
 - **WHEN** se abre `/changelog/#v1.0.0-beta.0`
-- **THEN** se ven la franja y el número de la versión, sin que la cabecera los tape
+- **THEN** se ven el número de la versión y su franja, sin que la cabecera los tape
 
 ### Requirement: La franja se lee en cualquier sitio
 El nombre y la frase de la franja SHALL ser texto, no parte de una imagen. El dibujo SHALL quedar fuera del lector de pantalla y del teclado. La franja SHALL verse entera en el móvil y en los dos temas, sin desbordar la página.
@@ -55,3 +59,14 @@ Una página del historial con alguna versión con nombre SHALL compartirse con l
 #### Scenario: Historial de la 0.x
 - **WHEN** alguien pega el enlace de `/changelog/0.x/`
 - **THEN** la tarjeta lleva la imagen de la web
+
+### Requirement: El índice de la página no enseña su barra
+Si «En esta página» no cabe en la ventana, SHALL poder desplazarse y SHALL seguir la lectura, sin enseñar una barra de desplazamiento propia. Sus enlaces SHALL medir lo mismo quepa o no.
+
+#### Scenario: Cambiar de versión mayor
+- **WHEN** en un ordenador se pasa de la 1.x a la 0.x con el desplegable
+- **THEN** no aparece una barra junto al índice
+
+#### Scenario: Índice largo
+- **WHEN** se baja hasta la última versión de `/changelog/0.x/`, o se recorre el índice con el tabulador
+- **THEN** el índice se desplaza y se ve el enlace que toca
