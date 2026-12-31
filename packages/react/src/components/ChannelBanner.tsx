@@ -1,9 +1,11 @@
 // regula-ignore-all TYP-003: a canvas of 1200x480 that is scaled whole
+
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
+import { Named } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
 import { keyText, stableKeys, streamGrid, TABULAR } from "../internal/stream.js";
 import { StreamStage } from "../internal/stream-stage.js";
-import { es } from "../messages/es.js";
 
 /** A day of the schedule. */
 export interface ChannelBannerSlot {
@@ -63,16 +65,17 @@ export function ChannelBanner({
 			<div aria-hidden="true" className="pointer-events-none absolute inset-0" style={GRID} />
 			<div className="absolute top-0 bottom-0 left-[120px] flex w-[560px] flex-col justify-center gap-3">
 				<span className="text-xl leading-7 font-medium text-tertiary">
-					{eyebrow ?? es.channelEyebrow}
+					{said(eyebrow ?? say("channelEyebrow"))}
 				</span>
 				<h2 className="m-0 font-display text-[96px] leading-[1.04] font-semibold tracking-[-0.02em] wrap-anywhere text-primary text-balance">
-					{name ?? es.yourChannel}
+					{said(name ?? say("yourChannel"))}
 				</h2>
 				{tagline ? <p className="m-0 text-[28px] leading-10 text-tertiary">{tagline}</p> : null}
 			</div>
 			{schedule?.length ? (
-				<ul
-					aria-label={labels?.schedule ?? es.streamSchedule}
+				<Named
+					as="ul"
+					aria-label={labels?.schedule ?? say("streamSchedule")}
 					className="absolute top-1/2 right-[120px] m-0 w-[300px] -translate-y-1/2 list-none overflow-hidden rounded-xl border-2 border-secondary bg-primary_alt p-0"
 				>
 					{schedule.map((r, i) => (
@@ -84,7 +87,7 @@ export function ChannelBanner({
 							<b className={cx(TABULAR, "font-semibold text-primary")}>{r.time}</b>
 						</li>
 					))}
-				</ul>
+				</Named>
 			) : null}
 		</StreamStage>
 	);

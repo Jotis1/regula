@@ -1,7 +1,8 @@
 import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
 import { Link } from "../internal/link.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
 
 /** The page on one side. */
 export interface PagerLink {
@@ -45,17 +46,17 @@ const DIRECTION = "flex items-center gap-1.5 text-xs text-tertiary";
  */
 export function Pager({ previous, next, labels, className, ...rest }: PagerProps) {
 	if (!previous && !next) return null;
-	const t = { previous: es.previous, next: es.next, ...labels };
 	return (
-		<nav
-			aria-label={rest["aria-label"] ?? es.prevNext}
+		<Named
+			as="nav"
+			aria-label={rest["aria-label"] ?? say("prevNext")}
 			className={cx("flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-4", className)}
 		>
 			{previous ? (
 				<Link href={previous.href} rel="prev" className={LINK}>
 					<span className={DIRECTION}>
 						<ArrowLeft size={16} className="text-fg-quaternary" />
-						{t.previous}
+						{said(labels?.previous ?? say("previous"))}
 					</span>
 					<span className="text-md font-semibold wrap-anywhere">{previous.label}</span>
 				</Link>
@@ -63,12 +64,12 @@ export function Pager({ previous, next, labels, className, ...rest }: PagerProps
 			{next ? (
 				<Link href={next.href} rel="next" className={cx(LINK, "items-end text-right")}>
 					<span className={DIRECTION}>
-						{t.next}
+						{said(labels?.next ?? say("next"))}
 						<ArrowRight size={16} className="text-fg-quaternary" />
 					</span>
 					<span className="text-md font-semibold wrap-anywhere">{next.label}</span>
 				</Link>
 			) : null}
-		</nav>
+		</Named>
 	);
 }

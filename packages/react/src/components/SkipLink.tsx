@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 
 export interface SkipLinkProps {
 	/**
@@ -18,7 +18,11 @@ export interface SkipLinkProps {
 }
 
 /** Link that jumps over the header to the content. It shows only when it takes the focus, and needs no JavaScript. */
-export function SkipLink({ href = "#contenido", children = es.skipToContent, className }: SkipLinkProps) {
+export function SkipLink({
+	href = "#contenido",
+	children = said(say("skipToContent")),
+	className,
+}: SkipLinkProps) {
 	return (
 		<a
 			href={href}

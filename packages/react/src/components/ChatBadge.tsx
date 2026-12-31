@@ -31,9 +31,11 @@ import {
 } from "@untitledui/icons";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconComponent } from "../internal/icon.js";
+import { Named } from "../internal/said.js";
+import { say } from "../internal/say.js";
 import { STREAM_ROOT } from "../internal/stream.js";
 import { StreamImage } from "../internal/stream-image.js";
-import { es } from "../messages/es.js";
+import type { Words } from "../internal/tell.js";
 
 /** The badges that a person can wear in the chat. */
 export type ChatBadgeType =
@@ -144,8 +146,9 @@ const BADGES: Record<ChatBadgeType, { icon: IconComponent; tone: keyof typeof TO
 
 /** Square chat badge, always dark: one of the 29 in the list or the channel's image. */
 export function ChatBadge({ type = "sub", src, size = 20, title, className }: ChatBadgeProps) {
-	const drawn = (icon: IconComponent, tone: keyof typeof TONES, name: string) => (
-		<span
+	const drawn = (icon: IconComponent, tone: keyof typeof TONES, name: Words) => (
+		<Named
+			as="span"
 			role="img"
 			aria-label={name}
 			title={name}
@@ -158,7 +161,7 @@ export function ChatBadge({ type = "sub", src, size = 20, title, className }: Ch
 			style={{ width: size, height: size }}
 		>
 			<DynIcon icon={icon} size={Math.round(size * 0.65)} strokeWidth={2.25} />
-		</span>
+		</Named>
 	);
 	if (src)
 		return (
@@ -175,5 +178,5 @@ export function ChatBadge({ type = "sub", src, size = 20, title, className }: Ch
 	// Own keys only: the type can come from a chat API, and "constructor" is not a badge
 	if (!Object.hasOwn(BADGES, type)) return null;
 	const b = BADGES[type];
-	return drawn(b.icon, b.tone, title ?? es.chatBadge[type]);
+	return drawn(b.icon, b.tone, title ?? say(`chatBadge.${type}`));
 }

@@ -1,7 +1,7 @@
 import { encode } from "uqr";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 
 export interface QRCodeProps {
 	/** The text or the link the code holds. */
@@ -43,7 +43,7 @@ export function QRCode({ value, label, size = 160, icon, labels, className }: QR
 				)}
 				style={box}
 			>
-				{labels?.tooLong ?? es.qrTooLong}
+				{said(labels?.tooLong ?? say("qrTooLong"))}
 			</div>
 		);
 	}

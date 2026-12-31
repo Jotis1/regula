@@ -19,6 +19,15 @@ export function formatNumber(value: number, decimals?: number, locale = LOCALE):
 	).format(value);
 }
 
+/** Money in its currency. The code comes from the platform: one that does not exist leaves the bare figure. */
+export function streamMoney(amount: number, currency = "EUR", locale?: string): string {
+	try {
+		return formatCurrency(amount, currency, locale);
+	} catch {
+		return formatNumber(amount, undefined, locale);
+	}
+}
+
 /** `0.08` → `8 %`. */
 export function formatPercent(value: number, decimals = 0): string {
 	return number({ style: "percent", maximumFractionDigits: decimals }).format(value);

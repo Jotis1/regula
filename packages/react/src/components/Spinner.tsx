@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 
 export type SpinnerSize = "sm" | "md" | "lg" | "xl";
 export type SpinnerVariant = "line-simple" | "line-spinner" | "dot-circle";
@@ -94,10 +94,10 @@ export function Spinner({ size = "md", variant = "line-simple", label, labels, c
 				)}
 			</svg>
 			{label === false ? (
-				<span className="sr-only">{labels?.loading ?? es.loading}</span>
+				<span className="sr-only">{said(labels?.loading ?? say("loading"))}</span>
 			) : (
 				<span className="text-sm font-medium text-secondary">
-					{label ?? labels?.loading ?? es.loading}
+					{said(label ?? labels?.loading ?? say("loading"))}
 				</span>
 			)}
 		</div>

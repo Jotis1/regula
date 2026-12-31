@@ -106,12 +106,12 @@ it("locale cambia también las fechas del calendario", () => {
 	expect(screen.getByRole("button", { name: "Today" })).toBeTruthy();
 });
 
-it("un Server Component no ve el proveedor: sus textos cambian con labels", () => {
+it("un componente que también se pinta en el servidor sigue al proveedor, y labels manda", () => {
 	render(
 		<RegulaMessages messages={{ loading: "Loading…" }}>
 			<Spinner label={false} />
-			<Spinner label={false} labels={{ loading: "Loading…" }} />
+			<Spinner label={false} labels={{ loading: "One moment…" }} />
 		</RegulaMessages>,
 	);
-	expect(screen.getAllByRole("status").map((s) => s.textContent)).toEqual(["Cargando…", "Loading…"]);
+	expect(screen.getAllByRole("status").map((s) => s.textContent)).toEqual(["Loading…", "One moment…"]);
 });

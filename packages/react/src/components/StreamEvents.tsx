@@ -2,6 +2,7 @@ import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon } from "../internal/icon.js";
 import { PlatformMark, type StreamPlatform } from "../internal/platform.js";
+import { said, say } from "../internal/say.js";
 import {
 	finite,
 	keyText,
@@ -14,7 +15,6 @@ import {
 	streamShort,
 	streamSize,
 } from "../internal/stream.js";
-import { es } from "../messages/es.js";
 
 /** Something that happened in the channel. */
 export interface StreamEventItem {
@@ -92,8 +92,8 @@ export interface StreamEventsProps {
 	/** Texts of each type of event, for a stream in another language. `detail` of an item wins over them. */
 	labels?: StreamEventLabels;
 	/**
-	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
-	 * @default "es-ES"
+	 * Language of the figures, such as `en-GB`. By default, the one of the nearest
+	 * `RegulaMessages` and, without it, `es-ES`. Its texts go in `labels`.
 	 */
 	locale?: string;
 	/** Extra classes, merged with the component's own. */
@@ -134,7 +134,7 @@ export function StreamEvents({
 				id={titleId}
 				className="border-b border-secondary px-4 py-3 text-sm font-semibold text-tertiary"
 			>
-				{title ?? es.latestEvents}
+				{said(title ?? say("latestEvents"))}
 			</div>
 			<ul aria-labelledby={titleId} className="m-0 flex list-none flex-col gap-1 p-2">
 				{visible.map((it, i) => {
@@ -161,7 +161,7 @@ export function StreamEvents({
 							<span className="flex min-w-0 flex-1 flex-col">
 								<span className="truncate text-md font-semibold text-primary">{it.user}</span>
 								<span className="truncate text-sm text-tertiary">
-									{it.detail ?? streamShort(it.type, data, labels, locale)}
+									{said(it.detail ?? streamShort(it.type, data, labels, locale))}
 								</span>
 							</span>
 							<PlatformMark platform={it.platform} />

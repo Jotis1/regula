@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../internal/cx.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { say } from "../internal/say.js";
 
 /** The thirteen variants of the Figma (`Credit card mockup`, `1291:157837`). */
 export type CreditCardVariant =
@@ -222,14 +223,15 @@ export function CreditCard({
 	const last = String(last4).slice(-4);
 	const label =
 		rest["aria-label"] ??
-		es.creditCard({
+		say("creditCard", {
 			company: typeof company === "string" ? company : undefined,
 			last4: last,
 			holder,
 			expiry,
 		});
 	return (
-		<div
+		<Named
+			as="div"
 			role="img"
 			aria-label={label}
 			className={cx(
@@ -307,6 +309,6 @@ export function CreditCard({
 					</span>
 				) : null}
 			</div>
-		</div>
+		</Named>
 	);
 }

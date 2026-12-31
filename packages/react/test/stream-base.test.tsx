@@ -1,4 +1,5 @@
 // Common base of Stream (design §12): dark root, motion, tabular figures, event types and canvas.
+
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { compile } from "@tailwindcss/node";
@@ -16,6 +17,7 @@ import {
 	TABULAR,
 } from "../src/internal/stream.js";
 import { StreamStage } from "../src/internal/stream-stage.js";
+import { tell } from "../src/internal/tell.js";
 import { streamEvents } from "../src/messages/stream-events.js";
 
 const root = join(import.meta.dirname, "..");
@@ -107,24 +109,24 @@ describe("tipos de evento", () => {
 	});
 
 	it("textos por defecto de las alertas, con cifras en es-ES", () => {
-		expect(streamDetail("follow", {})).toBe("Ya no hay vuelta atrás.");
-		expect(streamDetail("sub", { tier: 1 })).toBe("Suscripción de nivel 1.");
-		expect(streamDetail("resub", { months: 14 })).toBe("Lleva 14 meses por aquí.");
-		expect(streamDetail("gift", { amount: 1 })).toBe("1 suscripción regalada al chat.");
-		expect(streamDetail("gift", { amount: 5 })).toBe("5 suscripciones regaladas al chat.");
-		expect(streamDetail("raid", { amount: 1284 })).toBe("1.284 espectadores acaban de aterrizar.");
-		expect(streamDetail("raid", { amount: 1 })).toBe("1 espectador acaba de aterrizar.");
-		expect(streamDetail("bits", { amount: 500 })).toBe("500 bits.");
-		expect(streamDetail("bits", { amount: 1 })).toBe("1 bit.");
+		expect(tell(streamDetail("follow", {}))).toBe("Ya no hay vuelta atrás.");
+		expect(tell(streamDetail("sub", { tier: 1 }))).toBe("Suscripción de nivel 1.");
+		expect(tell(streamDetail("resub", { months: 14 }))).toBe("Lleva 14 meses por aquí.");
+		expect(tell(streamDetail("gift", { amount: 1 }))).toBe("1 suscripción regalada al chat.");
+		expect(tell(streamDetail("gift", { amount: 5 }))).toBe("5 suscripciones regaladas al chat.");
+		expect(tell(streamDetail("raid", { amount: 1284 }))).toBe("1.284 espectadores acaban de aterrizar.");
+		expect(tell(streamDetail("raid", { amount: 1 }))).toBe("1 espectador acaba de aterrizar.");
+		expect(tell(streamDetail("bits", { amount: 500 }))).toBe("500 bits.");
+		expect(tell(streamDetail("bits", { amount: 1 }))).toBe("1 bit.");
 		// Non-breaking space before €, like the rest of the package (formatCurrency); the bundle uses a normal one.
-		expect(streamDetail("donation", { amount: 5 })).toBe("5,00 €");
+		expect(tell(streamDetail("donation", { amount: 5 }))).toBe("5,00 €");
 	});
 
 	it("línea corta de la lista de eventos", () => {
-		expect(streamShort("donation", { amount: 5 })).toBe("Donación - 5,00 €");
-		expect(streamShort("raid", { amount: 1284 })).toBe("Raid entrante - 1.284");
-		expect(streamShort("resub", { months: 14 })).toBe("Suscripción renovada - 14 meses");
-		expect(streamShort("follow", {})).toBe("Nuevo seguidor");
+		expect(tell(streamShort("donation", { amount: 5 }))).toBe("Donación - 5,00 €");
+		expect(tell(streamShort("raid", { amount: 1284 }))).toBe("Raid entrante - 1.284");
+		expect(tell(streamShort("resub", { months: 14 }))).toBe("Suscripción renovada - 14 meses");
+		expect(tell(streamShort("follow", {}))).toBe("Nuevo seguidor");
 	});
 });
 
@@ -142,14 +144,14 @@ describe("YouTube and the rest of Twitch", () => {
 		["superSticker", { amount: 5 }, "5,00 €", "Super Sticker - 5,00 €"],
 		["jewels", { amount: 1300 }, "1.300 joyas.", "Regalo con joyas - 1.300"],
 	] as const)("%s says what happened", (type, event, detail, short) => {
-		expect(text(streamDetail(type, event))).toBe(detail);
-		expect(text(streamShort(type, event))).toBe(short);
+		expect(text(tell(streamDetail(type, event)))).toBe(detail);
+		expect(text(tell(streamShort(type, event)))).toBe(short);
 	});
 
 	it("writes money in its currency, and the bare figure when the code does not exist", () => {
-		expect(streamDetail("superChat", { amount: 20, currency: "USD" })).toMatch(/^20,00\s(US)?\$$/);
-		expect(streamDetail("superChat", { amount: 20, currency: "nope" })).toBe("20");
-		expect(streamShort("superChat", { amount: 20, currency: "" })).toBe("Super Chat - 20");
+		expect(tell(streamDetail("superChat", { amount: 20, currency: "USD" }))).toMatch(/^20,00\s(US)?\$$/);
+		expect(tell(streamDetail("superChat", { amount: 20, currency: "nope" }))).toBe("20");
+		expect(tell(streamShort("superChat", { amount: 20, currency: "" }))).toBe("Super Chat - 20");
 	});
 });
 
@@ -235,7 +237,7 @@ describe("lienzo de tamaño fijo", () => {
 
 describe("meses en singular", () => {
 	it("un mes no es «1 meses»", () => {
-		expect(streamDetail("resub", { months: 1 })).toBe("Lleva 1 mes por aquí.");
-		expect(streamShort("resub", { months: 1 })).toBe("Suscripción renovada - 1 mes");
+		expect(tell(streamDetail("resub", { months: 1 }))).toBe("Lleva 1 mes por aquí.");
+		expect(tell(streamShort("resub", { months: 1 }))).toBe("Suscripción renovada - 1 mes");
 	});
 });

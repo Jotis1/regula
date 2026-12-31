@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { OptionSelect } from "../internal/option-select.js";
 import { removeAndFocus } from "../internal/removable.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { said, saidLabel, say } from "../internal/say.js";
+import type { Words } from "../internal/tell.js";
 import { Button } from "./Button.js";
 import { ButtonGroup, type ButtonGroupItem } from "./ButtonGroup.js";
 import { Input } from "./Input.js";
@@ -127,7 +129,7 @@ function ActiveFilters({
 	list: NonNullable<FilterBarProps["activeFilters"]>;
 	onRemove: FilterBarProps["onRemoveFilter"];
 	onClear?: () => void;
-	clear: string;
+	clear: Words;
 }) {
 	return (
 		<div className="flex flex-wrap items-center gap-2">
@@ -143,7 +145,7 @@ function ActiveFilters({
 			))}
 			{onClear ? (
 				<Button hierarchy="link-gray" size="sm" onClick={onClear}>
-					{clear}
+					{said(clear)}
 				</Button>
 			) : null}
 		</div>
@@ -178,45 +180,36 @@ export function FilterBar({
 	onOpenSearch,
 	className,
 }: FilterBarProps) {
-	const t = {
-		segments: es.view,
-		search: es.search,
-		filters: es.filters,
-		clear: es.clearAll,
-		moreFilters: es.filterRules.moreFilters,
-		addFilter: es.filterRules.addAFilter,
-		enterValue: es.filterRules.enterValue,
-		field: es.filterRules.field,
-		operator: es.filterRules.operator,
-		value: es.filterRules.value,
-		remove: es.filterRules.remove,
-		...labels,
-	};
+	const filters = labels?.filters ?? say("filters");
+	const searchName = labels?.search ?? say("search");
+	const clear = labels?.clear ?? say("clearAll");
 	const count = activeFilters.length;
 	const segmentsNode = segments ? (
-		<ButtonGroup
+		<Named
+			as={ButtonGroup}
 			items={segments}
 			size="sm"
 			value={segment}
 			defaultValue={defaultSegment}
 			onChange={onSegmentChange}
-			aria-label={t.segments}
+			aria-label={labels?.segments ?? say("view")}
 		/>
 	) : null;
 	const search =
 		withSearch || searchValue !== undefined || onSearchChange ? (
 			<div className="w-[296px] max-w-full @max-md:w-auto @max-md:flex-1">
-				<Input
+				<Named
+					as={Input}
 					size="sm"
 					iconLeading={SearchLg}
-					placeholder={labels?.searchPlaceholder ?? t.search}
-					aria-label={t.search}
+					placeholder={labels?.searchPlaceholder ?? searchName}
+					aria-label={searchName}
 					value={searchValue}
 					onChange={onSearchChange ? (e) => onSearchChange(e.target.value) : undefined}
 				/>
 			</div>
 		) : null;
-	const filtersButton = (label: string) =>
+	const filtersButton = (label: Words) =>
 		onOpenFilters ? (
 			<Button
 				hierarchy="secondary"
@@ -226,7 +219,7 @@ export function FilterBar({
 				// Narrow and without a count, only the icon is left: no gap or padding for the hidden text
 				className={cx("@max-md:px-2!", !count && "@max-md:gap-0! @max-md:[&>span]:p-0!")}
 			>
-				<span className="@max-md:sr-only">{label}</span>
+				<span className="@max-md:sr-only">{said(label)}</span>
 				{count ? " " : null}
 				{count ? (
 					<span className="inline-flex min-w-5 justify-center rounded-full bg-utility-brand-50 px-1.5 text-xs font-medium text-utility-brand-700 tabular-nums inset-ring inset-ring-utility-brand-200">
@@ -237,7 +230,7 @@ export function FilterBar({
 		) : null;
 	const clearButton = onClear ? (
 		<Button hierarchy="secondary" size="sm" onClick={onClear}>
-			{t.clear}
+			{said(clear)}
 		</Button>
 	) : null;
 	const clearAbove = variant === "dropdowns" || variant === "dropdowns-date";
@@ -270,7 +263,7 @@ export function FilterBar({
 		right = (
 			<>
 				{dates}
-				{filtersButton(t.filters)}
+				{filtersButton(filters)}
 			</>
 		);
 	} else if (variant === "tabs-search") {
@@ -279,7 +272,7 @@ export function FilterBar({
 			<>
 				{search}
 				{extra}
-				{filtersButton(t.filters)}
+				{filtersButton(filters)}
 			</>
 		);
 	} else if (variant === "tabs-date") {
@@ -287,7 +280,7 @@ export function FilterBar({
 		right = (
 			<>
 				{dates}
-				{filtersButton(t.filters)}
+				{filtersButton(filters)}
 			</>
 		);
 	} else if (variant === "date") {
@@ -300,7 +293,7 @@ export function FilterBar({
 		right = (
 			<>
 				{search}
-				{filtersButton(t.filters)}
+				{filtersButton(filters)}
 			</>
 		);
 	} else if (variant === "dropdowns") {
@@ -316,13 +309,13 @@ export function FilterBar({
 		right = (
 			<>
 				{dates}
-				{filtersButton(t.moreFilters)}
+				{filtersButton(labels?.moreFilters ?? say("filterRules.moreFilters"))}
 				{onOpenSearch ? (
 					<Button
 						hierarchy="secondary"
 						size="sm"
 						iconOnly={<SearchLg size={20} />}
-						label={t.search}
+						label={saidLabel(searchName)}
 						onClick={onOpenSearch}
 					/>
 				) : null}
@@ -353,7 +346,7 @@ export function FilterBar({
 									hierarchy="secondary"
 									size="sm"
 									iconOnly={FilterLines}
-									label={t.addFilter}
+									label={saidLabel(labels?.addFilter ?? say("filterRules.addAFilter"))}
 									data-add-filter=""
 									onClick={add}
 								/>
@@ -363,20 +356,27 @@ export function FilterBar({
 							{c ? (
 								<>
 									<div className="w-40 @max-xl:w-28 @max-xl:flex-1">
-										<OptionSelect
+										<Named
+											as={OptionSelect}
 											variant="field"
 											size="sm"
-											aria-label={t.field(i + 1)}
+											aria-label={
+												labels?.field?.(i + 1) ?? say("filterRules.field", i + 1)
+											}
 											value={c.field}
 											options={conditionFields}
 											onChange={(v) => set(i, { field: v })}
 										/>
 									</div>
 									<div className="w-40 @max-xl:w-28 @max-xl:flex-1">
-										<OptionSelect
+										<Named
+											as={OptionSelect}
 											variant="field"
 											size="sm"
-											aria-label={t.operator(i + 1)}
+											aria-label={
+												labels?.operator?.(i + 1) ??
+												say("filterRules.operator", i + 1)
+											}
 											value={c.operator}
 											options={conditionOperators}
 											onChange={(v) => set(i, { operator: v })}
@@ -384,10 +384,13 @@ export function FilterBar({
 									</div>
 									{/* The X never goes down alone: when they do not fit, the value and its X go under the field */}
 									<div className="flex items-center gap-2 @max-xl:basis-full @max-xl:pl-11">
-										<input
-											aria-label={t.value(i + 1)}
+										<Named
+											as="input"
+											aria-label={
+												labels?.value?.(i + 1) ?? say("filterRules.value", i + 1)
+											}
 											value={c.value}
-											placeholder={t.enterValue}
+											placeholder={labels?.enterValue ?? say("filterRules.enterValue")}
 											onChange={(e) => set(i, { value: e.target.value })}
 											className={cx(
 												NATIVE_INPUT,
@@ -398,7 +401,9 @@ export function FilterBar({
 											hierarchy="tertiary"
 											size="sm"
 											iconOnly={<XClose size={20} />}
-											label={t.remove(i + 1)}
+											label={saidLabel(
+												labels?.remove?.(i + 1) ?? say("filterRules.remove", i + 1),
+											)}
 											data-remove=""
 											onClick={(e) => {
 												const all = e.currentTarget.closest("[data-filters]");
@@ -427,7 +432,8 @@ export function FilterBar({
 							onClick={onOpenFilters}
 							className="w-full"
 						>
-							{conditions.length ? `${t.filters} (${conditions.length})` : t.filters}
+							{said(filters)}
+							{conditions.length ? ` (${conditions.length})` : null}
 						</Button>
 					</div>
 				) : null}
@@ -468,7 +474,7 @@ export function FilterBar({
 					list={activeFilters}
 					onRemove={onRemoveFilter}
 					onClear={clearAbove ? undefined : onClear}
-					clear={t.clear}
+					clear={clear}
 				/>
 			) : null}
 		</div>

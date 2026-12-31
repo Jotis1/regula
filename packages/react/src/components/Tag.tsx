@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { hiddenInput } from "../internal/choice.js";
 import { cx } from "../internal/cx.js";
 import { isText, removeAndFocus, TOUCH } from "../internal/removable.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { say } from "../internal/say.js";
 
 export type TagSize = "sm" | "md" | "lg";
 
@@ -90,7 +91,8 @@ export function Tag({
 	children,
 	className,
 }: TagProps) {
-	const label = labels?.remove ?? (typeof children === "string" ? es.removeNamed(children) : es.remove);
+	const label =
+		labels?.remove ?? (typeof children === "string" ? say("removeNamed", children) : say("remove"));
 	const media = flag ? (
 		<span aria-hidden="true" className="flex size-[13.33px] shrink-0 [&>*]:size-full">
 			{flag}
@@ -161,7 +163,8 @@ export function Tag({
 				</span>
 			) : null}
 			{onRemove ? (
-				<button
+				<Named
+					as="button"
 					type="button"
 					data-remove=""
 					onClick={(e) => removeAndFocus(e.currentTarget, onRemove)}
@@ -172,7 +175,7 @@ export function Tag({
 					)}
 				>
 					<XClose size={size === "sm" ? 12 : 14} />
-				</button>
+				</Named>
 			) : null}
 		</Root>
 	);

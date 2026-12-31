@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { Line } from "../internal/line.js";
 import { Link } from "../internal/link.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 import { type BreadcrumbItem, Breadcrumbs } from "./Breadcrumbs.js";
 
 /** The line below. Some `underline` tabs inside already draw one from side to side. */
@@ -94,7 +94,7 @@ export function PageHeader({
 			)}
 		>
 			<ArrowLeft size={16} />
-			{back.label ?? es.back}
+			{said(back.label ?? say("back"))}
 		</Link>
 	) : null;
 	const avatarNode = avatar ? (

@@ -3,7 +3,8 @@ import { Fragment, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp, iconSlot } from "../internal/icon.js";
 import { Link } from "../internal/link.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { say } from "../internal/say.js";
 
 /** A step of the path, from the first to the page you are on. */
 export interface BreadcrumbItem {
@@ -79,8 +80,9 @@ export function Breadcrumbs({
 	const button = variant === "button";
 	const crumb = button ? BUTTON_CRUMB : CRUMB;
 	return (
-		<nav
-			aria-label={rest["aria-label"] ?? es.breadcrumbs}
+		<Named
+			as="nav"
+			aria-label={rest["aria-label"] ?? say("breadcrumbs")}
 			className={
 				cx(variant === "text-line" && "border-y border-secondary py-2", className) || undefined
 			}
@@ -145,6 +147,6 @@ export function Breadcrumbs({
 					);
 				})}
 			</ol>
-		</nav>
+		</Named>
 	);
 }

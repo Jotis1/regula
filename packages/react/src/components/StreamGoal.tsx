@@ -1,10 +1,11 @@
 import { type ReactNode, useId } from "react";
 import { cx } from "../internal/cx.js";
-import { formatNumber, percentSign } from "../internal/format.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
-import { finite, STREAM_BAR, STREAM_ROOT, streamMoney, TABULAR } from "../internal/stream.js";
+import { PercentSign, Said } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
+import { finite, STREAM_BAR, STREAM_ROOT, TABULAR } from "../internal/stream.js";
 import { StreamNumber } from "../internal/stream-figure.js";
-import { es } from "../messages/es.js";
+import { type Figure, tell } from "../internal/tell.js";
 import { AnimatedNumber } from "./AnimatedNumber.js";
 
 /** The texts that the component brings, to replace or translate them. */
@@ -40,8 +41,8 @@ export interface StreamGoalProps {
 	/** Replaces the texts of the footer (an addition to the guide). */
 	labels?: Partial<StreamGoalLabels>;
 	/**
-	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
-	 * @default "es-ES"
+	 * Language of the figures, such as `en-GB`. By default, the one of the nearest
+	 * `RegulaMessages` and, without it, `es-ES`.
 	 */
 	locale?: string;
 	/** Extra classes, merged with the component's own. */
@@ -66,16 +67,9 @@ export function StreamGoal({
 	const cur = finite(current) ?? 0;
 	const max = Math.max(0, finite(goal) ?? 0);
 	const pct = max ? Math.min(100, Math.max(0, (cur / max) * 100)) : 0;
-	const write = (n: number) =>
-		currency
-			? streamMoney(n, currency, locale)
-			: `${formatNumber(n, undefined, locale)}${unit ? ` ${unit}` : ""}`;
-	const t: StreamGoalLabels = {
-		done: es.goalDone,
-		remaining: es.goalRemaining,
-		level: es.goalLevel,
-		...labels,
-	};
+	const figure = (n: number): Figure =>
+		currency ? { figure: n, currency, locale } : { figure: n, unit, locale };
+	const rank = { figure: finite(level) ?? 0, locale };
 	return (
 		<div
 			className={cx(
@@ -94,7 +88,7 @@ export function StreamGoal({
 					</span>
 					{finite(level) != null ? (
 						<span className="rounded-md bg-brand-solid px-1.5 text-sm text-white">
-							{t.level(formatNumber(level as number, undefined, locale))}
+							{said(labels?.level?.(tell(rank)) ?? say("goalLevel", rank))}
 						</span>
 					) : null}
 				</span>
@@ -102,7 +96,12 @@ export function StreamGoal({
 					<b className="font-semibold text-primary">
 						<StreamNumber value={cur} currency={currency} locale={locale} />
 					</b>
-					{max ? ` / ${write(max)}` : null}
+					{max ? (
+						<>
+							{" / "}
+							<Said text={figure(max)} />
+						</>
+					) : null}
 				</span>
 			</div>
 			<div
@@ -120,12 +119,21 @@ export function StreamGoal({
 				/>
 			</div>
 			<div className={cx(TABULAR, "flex justify-between gap-4 text-sm text-tertiary")}>
-				<span>{!max ? null : cur >= max ? t.done : t.remaining(write(max - cur))}</span>
+				<span>
+					{!max
+						? null
+						: said(
+								cur >= max
+									? (labels?.done ?? say("goalDone"))
+									: (labels?.remaining?.(tell(figure(max - cur))) ??
+											say("goalRemaining", figure(max - cur))),
+							)}
+				</span>
 				{max ? (
 					<span>
 						{/* 0.29 * 100 is 28.999999999999996 */}
 						<AnimatedNumber value={Math.floor(pct + 1e-9)} />
-						{percentSign(locale)}
+						<PercentSign locale={locale} />
 					</span>
 				) : null}
 			</div>

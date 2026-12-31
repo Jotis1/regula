@@ -2,7 +2,7 @@ import { DotsVertical, Minus, TrendDown01, TrendUp01 } from "@untitledui/icons";
 import { isValidElement, type ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { DynIcon, type IconProp } from "../internal/icon.js";
-import { es } from "../messages/es.js";
+import { said, saidLabel, say } from "../internal/say.js";
 import { Button } from "./Button.js";
 import { FeaturedIcon } from "./FeaturedIcon.js";
 
@@ -178,7 +178,7 @@ function MenuButton({ menu, onMenu, labels }: Pick<MetricCardProps, "menu" | "on
 			hierarchy="tertiary"
 			size="sm"
 			iconOnly={DotsVertical}
-			label={labels?.menu ?? es.moreOptions}
+			label={saidLabel(labels?.menu ?? say("moreOptions"))}
 			onClick={onMenu}
 			// The dots, level with the title and with the edge of the text: the button is bigger than what is seen
 			className="-my-2 -mr-4"
@@ -190,9 +190,9 @@ function MenuButton({ menu, onMenu, labels }: Pick<MetricCardProps, "menu" | "on
 
 const trendText = (trend: MetricCardTrend, labels: MetricCardProps["labels"]) =>
 	({
-		up: labels?.rising ?? es.rising,
-		down: labels?.falling ?? es.falling,
-		flat: labels?.unchanged ?? es.unchanged,
+		up: labels?.rising ?? say("rising"),
+		down: labels?.falling ?? say("falling"),
+		flat: labels?.unchanged ?? say("unchanged"),
 	})[trend];
 
 function Change({
@@ -223,7 +223,7 @@ function Change({
 				<span className={cx("inline-flex", badge && TREND[tone].mark)}>
 					<DynIcon icon={TREND[trend].icon} size={badge ? 12 : 16} />
 				</span>
-				<span className="sr-only">{trendText(trend, labels)} </span>
+				<span className="sr-only">{said(trendText(trend, labels))} </span>
 				{change}
 			</span>
 			{period ?? null}

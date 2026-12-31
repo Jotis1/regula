@@ -2,7 +2,8 @@ import { ArrowLeft, ArrowRight } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { PHOTO_FILL } from "../internal/photo.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { say } from "../internal/say.js";
 import { Rating } from "./Rating.js";
 
 export interface TestimonialProps {
@@ -79,24 +80,26 @@ export function Testimonial({
 		onPrevious || onNext ? (
 			<div className="flex gap-4">
 				{onPrevious ? (
-					<button
+					<Named
+						as="button"
 						type="button"
-						aria-label={labels?.previous ?? es.previousTestimonial}
+						aria-label={labels?.previous ?? say("previousTestimonial")}
 						onClick={onPrevious}
 						className={cx(ARROW, md ? "size-12" : "size-10")}
 					>
 						<ArrowLeft size={md ? 24 : 20} />
-					</button>
+					</Named>
 				) : null}
 				{onNext ? (
-					<button
+					<Named
+						as="button"
 						type="button"
-						aria-label={labels?.next ?? es.nextTestimonial}
+						aria-label={labels?.next ?? say("nextTestimonial")}
 						onClick={onNext}
 						className={cx(ARROW, md ? "size-12" : "size-10")}
 					>
 						<ArrowRight size={md ? 24 : 20} />
-					</button>
+					</Named>
 				) : null}
 			</div>
 		) : null;

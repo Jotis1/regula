@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { FillingLines } from "../internal/filling-lines.js";
-import { es } from "../messages/es.js";
+import { Named } from "../internal/said.js";
+import { said, say } from "../internal/say.js";
 
 export type PaginationDotsVariant = "dot" | "line";
 export type PaginationDotsSize = "md" | "lg";
@@ -89,8 +90,6 @@ export function PaginationDots({
 	"aria-label": ariaLabel,
 	className,
 }: PaginationDotsProps) {
-	const pageOf = labels?.pageOf ?? es.pageOf;
-	const goTo = labels?.goTo ?? es.goToPage;
 	const n = Math.max(0, Math.floor(total));
 	const at = Math.max(1, Math.min(n, Math.floor(current)));
 	// Dots to press need an area of 24 px each, and the smallest ones are too close
@@ -123,7 +122,7 @@ export function PaginationDots({
 	if (!onChange)
 		return (
 			<div className={frame}>
-				<span className="sr-only">{pageOf(at, n)}</span>
+				<span className="sr-only">{said(labels?.pageOf?.(at, n) ?? say("pageOf", at, n))}</span>
 				{pages.map((p) => (
 					<span key={p} aria-hidden="true" className={cx(shape, "bg-quaternary")} />
 				))}
@@ -132,10 +131,11 @@ export function PaginationDots({
 		);
 
 	const button = (p: number, fill?: ReactNode) => (
-		<button
+		<Named
+			as="button"
 			key={p}
 			type="button"
-			aria-label={goTo(p, n)}
+			aria-label={labels?.goTo?.(p, n) ?? say("goToPage", p, n)}
 			aria-current={p === at ? "true" : undefined}
 			onClick={() => onChange(p)}
 			// The button is the size of the dot; the press area is larger (`before`)
@@ -147,7 +147,7 @@ export function PaginationDots({
 			)}
 		>
 			{fill}
-		</button>
+		</Named>
 	);
 
 	return (

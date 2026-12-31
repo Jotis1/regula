@@ -4,7 +4,7 @@ import { cx } from "../internal/cx.js";
 import { initialsOf } from "../internal/initials.js";
 import { Link } from "../internal/link.js";
 import { PHOTO_FILL } from "../internal/photo.js";
-import { es } from "../messages/es.js";
+import { said, say } from "../internal/say.js";
 import { Avatar } from "./Avatar.js";
 import { Badge, type BadgeColor } from "./Badge.js";
 import { BadgeGroup } from "./BadgeGroup.js";
@@ -219,7 +219,7 @@ export function BlogPostCard({
 							aria-hidden="true"
 							className="flex items-center gap-2 text-md font-semibold text-brand-secondary"
 						>
-							{labels?.read ?? es.readPost}
+							{said(labels?.read ?? say("readPost"))}
 							<ArrowUpRight size={20} />
 						</span>
 					) : null}

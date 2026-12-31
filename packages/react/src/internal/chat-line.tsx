@@ -1,13 +1,15 @@
 // Row of a chat message: ChatBox and StreamPinnedMessage share it so that they look the same.
+
 import { Announcement01, CornerUpLeft, SlashCircle01 } from "@untitledui/icons";
 import type { ReactNode } from "react";
 import { ChatBadge, type ChatBadgeImage, type ChatBadgeType } from "../components/ChatBadge.js";
-import { es } from "../messages/es.js";
 import { cx } from "./cx.js";
 import { type ChatEmotes, ChatText, onlyEmotes } from "./emotes.js";
 import { DynIcon } from "./icon.js";
 import { PlatformMark, type StreamPlatform } from "./platform.js";
-import { finite, type StreamEventType, streamIcon, streamMoney } from "./stream.js";
+import { Said } from "./said.js";
+import { said, say } from "./say.js";
+import { finite, type StreamEventType, streamIcon } from "./stream.js";
 
 export type ChatTone = "brand" | "sky" | "emerald" | "pink" | "purple" | "orange" | "indigo" | "neutral";
 
@@ -131,7 +133,7 @@ function Marks({ message: m, mark }: { message: ChatMessage; mark: number }) {
  * Badges, name with a colon and text of a message, inline (design D7 and D8 of add-live-interaction-pieces). The badges
  * and the name go in a group that does not break; the text follows and breaks wherever it needs to.
  */
-export function ChatLine({ message: m, emotes, mark = 20, deleted = es.chatDeleted }: ChatLineProps) {
+export function ChatLine({ message: m, emotes, mark = 20, deleted }: ChatLineProps) {
 	// Its text must not be in the page at all
 	if (m.type === "deleted")
 		return (
@@ -141,7 +143,7 @@ export function ChatLine({ message: m, emotes, mark = 20, deleted = es.chatDelet
 					aria-hidden="true"
 					className="mr-2 inline-block h-[1lh] align-top"
 				/>
-				{deleted}
+				{said(deleted ?? say("chatDeleted"))}
 			</span>
 		);
 	return (
@@ -218,7 +220,13 @@ export function ChatRow({
 						<span className="min-w-0 flex-[1_1_8ch] truncate font-semibold">{m.user}</span>
 						{finite(m.amount) != null ? (
 							<span className="flex-none font-semibold tabular-nums">
-								{streamMoney(m.amount as number, m.currency, locale)}
+								<Said
+									text={{
+										figure: m.amount as number,
+										currency: m.currency ?? "EUR",
+										locale,
+									}}
+								/>
 							</span>
 						) : null}
 					</span>
@@ -234,22 +242,24 @@ export function ChatRow({
 		<>
 			{m.type === "highlight" ? (
 				<span className={cx(note, "text-brand-secondary")}>
-					{labels?.highlight ?? es.chatHighlight}
+					{said(labels?.highlight ?? say("chatHighlight"))}
 				</span>
 			) : null}
 			{m.type === "announcement" ? (
 				<span className={cx(note, "text-tertiary")}>
 					<Announcement01 aria-hidden="true" className="size-[1.15em] flex-none" />
-					{labels?.announcement ?? es.chatAnnouncement}
+					{said(labels?.announcement ?? say("chatAnnouncement"))}
 				</span>
 			) : null}
 			{m.first ? (
-				<span className={cx(note, "text-brand-secondary")}>{labels?.first ?? es.chatFirst}</span>
+				<span className={cx(note, "text-brand-secondary")}>
+					{said(labels?.first ?? say("chatFirst"))}
+				</span>
 			) : null}
 			{m.replyTo ? (
 				<span className={cx(note, "text-tertiary")}>
 					<CornerUpLeft aria-hidden="true" className="size-[1.15em] flex-none" />
-					<span className="sr-only">{labels?.replyTo ?? es.chatReplyTo}</span>
+					<span className="sr-only">{said(labels?.replyTo ?? say("chatReplyTo"))}</span>
 					<span className="min-w-0 truncate">
 						<bdi>{m.replyTo.user}</bdi>: <bdi>{m.replyTo.text}</bdi>
 					</span>

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "../internal/cx.js";
 import { type IconProp, iconSlot } from "../internal/icon.js";
 import { PlatformMark, type StreamPlatform } from "../internal/platform.js";
+import { said } from "../internal/say.js";
 import {
 	finite,
 	STREAM_ROOT,
@@ -79,8 +80,8 @@ export interface StreamAlertProps {
 	/** Texts of each type of event, for a stream in another language. `label` and `detail` win over them. */
 	labels?: StreamEventLabels;
 	/**
-	 * Language of the figures, such as `en-GB`. Its texts go in `labels`.
-	 * @default "es-ES"
+	 * Language of the figures, such as `en-GB`. By default, the one of the nearest
+	 * `RegulaMessages` and, without it, `es-ES`. Its texts go in `labels`.
 	 */
 	locale?: string;
 	/** Replaces the icon of the type. */
@@ -133,7 +134,8 @@ export function StreamAlert({
 				? streamDetail(type, data, labels, locale)
 				: name;
 		// It goes on after the name: no capital and no full stop
-		const says = what.charAt(0).toLowerCase() + what.slice(1).replace(/\.$/, "");
+		const says =
+			typeof what === "string" ? what.charAt(0).toLowerCase() + what.slice(1).replace(/\.$/, "") : what;
 		return (
 			<div
 				{...live}
@@ -149,7 +151,7 @@ export function StreamAlert({
 				<span className="min-w-0 truncate text-md">
 					{/* A name can turn around what goes after it */}
 					<bdi className="font-semibold text-primary">{user}</bdi>{" "}
-					<span className="text-tertiary">{detail ?? label ?? says}</span>
+					<span className="text-tertiary">{said(detail ?? label ?? says)}</span>
 				</span>
 				<PlatformMark platform={platform} />
 			</div>
@@ -201,7 +203,7 @@ export function StreamAlert({
 							{figure.unit ? <span className="text-xl">{figure.unit}</span> : null}
 						</span>
 					) : null}
-					{text ? <span className="mt-3 text-lg wrap-anywhere">{text}</span> : null}
+					{text ? <span className="mt-3 text-lg wrap-anywhere">{said(text)}</span> : null}
 					{message ? <span className="mt-3 text-lg wrap-anywhere">{message}</span> : null}
 				</div>
 			</div>
@@ -230,7 +232,9 @@ export function StreamAlert({
 						<span className="font-display text-display-xs font-semibold wrap-anywhere text-primary">
 							{user}
 						</span>
-						{text ? <span className="text-md wrap-anywhere text-secondary">{text}</span> : null}
+						{text ? (
+							<span className="text-md wrap-anywhere text-secondary">{said(text)}</span>
+						) : null}
 					</div>
 					{figure ? (
 						<span className="flex w-full flex-wrap items-baseline gap-x-2 @sm:w-auto @sm:flex-col @sm:items-end">
