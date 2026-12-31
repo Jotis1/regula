@@ -6,7 +6,7 @@
 // `apiVersion`, and `/start/mcp/` shows its history.
 
 import type { Lang } from "../../lib/i18n";
-import english from "../../lib/i18n/en/mcp.json";
+import english from "../../lib/i18n/en/mcp.json" with { type: "json" };
 import { said } from "../../lib/i18n/said";
 
 /** The texts of the MCP page in a language. */
