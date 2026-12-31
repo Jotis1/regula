@@ -1,6 +1,7 @@
 // StreamEvents in the interactive example: one file per component, so that each page only loads its own (design D4).
 import type { StreamEventItem } from "@jotis-me/react";
 import type { Tweak } from "../../lib/playground";
+import { eventLabels } from "./lib/event-labels";
 import { data } from "./lib/options";
 
 export { StreamEvents as Component } from "@jotis-me/react";
@@ -20,6 +21,7 @@ const BOTH: StreamEventItem[] = [
 ];
 
 export const tweaks: Record<string, Tweak> = {
+	labels: eventLabels,
 	items: {
 		kind: "content",
 		options: [data("Una noche movida", MIXED), data("Twitch y YouTube", BOTH)],

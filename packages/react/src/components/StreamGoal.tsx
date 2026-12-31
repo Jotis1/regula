@@ -80,8 +80,9 @@ export function StreamGoal({
 			)}
 			style={width == null ? undefined : { width }}
 		>
-			<div className="flex items-baseline justify-between gap-4">
-				<span className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-md font-semibold text-primary">
+			{/* With no room for a readable label beside it, the figure goes below */}
+			<div className="flex flex-wrap items-baseline justify-between gap-x-4">
+				<span className="flex min-w-0 grow basis-32 flex-wrap items-baseline gap-x-2 text-md font-semibold text-primary">
 					{iconSlot(icon, 20, "flex-none self-center text-fg-brand-primary")}
 					<span id={labelId} className="min-w-0 wrap-anywhere">
 						{label}
@@ -92,7 +93,7 @@ export function StreamGoal({
 						</span>
 					) : null}
 				</span>
-				<span className={cx(TABULAR, "flex-none text-sm text-tertiary")}>
+				<span className={cx(TABULAR, "max-w-full flex-none text-sm text-tertiary")}>
 					<b className="font-semibold text-primary">
 						<StreamNumber value={cur} currency={currency} locale={locale} />
 					</b>
