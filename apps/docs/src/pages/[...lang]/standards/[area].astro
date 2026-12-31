@@ -31,7 +31,7 @@ function pageOf(id: string) {
 const own = lang === "en" ? await getEntry("standardsReferenceEn", area.id) : undefined;
 const entry = own ?? (await getEntry("standardsReference", area.id));
 const reference = entry && (await render(entry));
-const tokens = tokenSections(area.id, type.groups);
+const tokens = tokenSections(area.id, type.groups, lang);
 ---
 
 <StandardsPage

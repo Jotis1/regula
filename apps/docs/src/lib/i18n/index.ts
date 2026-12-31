@@ -4,6 +4,8 @@
 export const LANGS = ["es", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 
+export const otherLang = (lang: Lang): Lang => (lang === "es" ? "en" : "es");
+
 /** The language of a page by its path: `/en/components/` is in English. */
 export const langOf = (pathname: string): Lang => (/^\/en(\/|$)/.test(pathname) ? "en" : "es");
 
@@ -24,6 +26,10 @@ export const inEveryLang = <P extends Record<string, unknown>, D = undefined>(
 			props: props as D,
 		})),
 	);
+
+/** The language of a file of `[...lang]`, which is painted without an address to look at. */
+export const langIn = (params: Record<string, string | undefined>): Lang =>
+	params.lang === "en" ? "en" : "es";
 
 /** Puts the values in the `{gaps}` of a text: `fill("{n} props", { n: 3 })`. */
 export const fill = (text: string, values: Record<string, string | number>): string =>

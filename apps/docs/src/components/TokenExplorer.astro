@@ -6,13 +6,16 @@
 // Without JavaScript all the families are read one after another and the tabs are links to each one; the filter does
 // not appear.
 import { colors } from "@jotis-me/tokens";
+import { langOf } from "../lib/i18n";
+import { textsOf } from "../lib/i18n/texts";
 import { explorerFamilies } from "../lib/tokens";
 import { TokenExplorerView } from "./TokenExplorerView";
 
-const families = explorerFamilies(colors);
+const lang = langOf(Astro.url.pathname);
+const families = explorerFamilies(colors, lang);
 ---
 
-<TokenExplorerView families={families} />
+<TokenExplorerView families={families} texts={textsOf(lang).tokens.explorer} />
 
 <script>
 	import { initTokenExplorer } from "../lib/token-explorer";

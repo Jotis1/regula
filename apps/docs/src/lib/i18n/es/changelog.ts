@@ -8,6 +8,8 @@ export const changelog = {
 	one: "{n} cambio",
 	other: "{n} cambios",
 	npm: "En npm:",
+	/** In a version whose changes have no English. */
+	spanish: ["", ""],
 	empty: {
 		title: "Aún no hay versiones publicadas",
 		description: "Cuando se publique la primera, sus cambios aparecerán aquí.",

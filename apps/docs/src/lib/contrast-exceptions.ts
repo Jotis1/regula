@@ -3,6 +3,8 @@
 // here. The web paints them with `ContrastExceptions` (DocTables); the MCP and the artifact write them as Markdown.
 import { colors } from "@jotis-me/tokens";
 import { contrast, ratio } from "./contrast";
+import { fill, type Lang } from "./i18n";
+import type { TokensTexts } from "./i18n/es/tokens";
 
 type Name = keyof typeof colors;
 
@@ -108,13 +110,13 @@ export const CONTRAST_EXCEPTIONS: readonly ContrastException[] = [
 ];
 
 /** What an exception is measured against, in words, or `undefined` over the usual `bg-primary`. */
-export function exceptionOver({ on }: ContrastException): string | undefined {
-	if (on === "white") return "con texto blanco";
-	return on === "bg-primary" ? undefined : `sobre ${on}`;
+export function exceptionOver({ on }: ContrastException, t: TokensTexts["exceptions"]): string | undefined {
+	if (on === "white") return t.white;
+	return on === "bg-primary" ? undefined : fill(t.over, { on });
 }
 
 /** The ratio of an exception in one theme, like `2,9:1` (or `-` if a value is not a colour that can be measured). */
-export function exceptionRatio(e: ContrastException, theme: "light" | "dark"): string {
+export function exceptionRatio(e: ContrastException, theme: "light" | "dark", lang: Lang): string {
 	const r = contrast(colors[e.name][theme], e.on === "white" ? "#ffffff" : colors[e.on][theme]);
-	return r === undefined ? "-" : ratio(r);
+	return r === undefined ? "-" : ratio(r, lang);
 }

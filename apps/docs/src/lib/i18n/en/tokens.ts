@@ -1,0 +1,72 @@
+import type { TokensTexts } from "../es/tokens";
+
+export const tokens: TokensTexts = {
+	sample: "October spending",
+	copy: "Copy {name}",
+	heads: {
+		token: "Token",
+		style: "Style",
+		size: "Size",
+		use: "Use",
+		value: "Value",
+		utility: "Utility",
+		sample: "Sample",
+	},
+	sections: {
+		spacing: "Spacing scale",
+		radius: "Radii",
+		width: "Widths",
+		shadow: "Shadows",
+		blur: "Blurs",
+	},
+	families: {
+		text: "Text",
+		bg: "Backgrounds",
+		border: "Borders",
+		fg: "Icons",
+		utility: "Utility",
+		alpha: "Alpha",
+		comp: "Components",
+	},
+	explorer: {
+		name: "Token, values and utility",
+		usage: "When to use it",
+		contrast: "Contrast:",
+		light: "{ratio} in light",
+		dark: "{ratio} in dark",
+		low: "(low)",
+		filter: "Filter tokens",
+		placeholder: "Name, value or use",
+		family: "Family",
+		copy: "Press the utility to copy it.",
+		status: {
+			one: "1 token in {family}",
+			all: "{total} tokens in {family}",
+			none: 'No token in {family} with "{term}"',
+			some: '{shown} of {total} tokens in {family} with "{term}"',
+			someOfOne: '{shown} of 1 token in {family} with "{term}"',
+		},
+		empty: {
+			title: ['Nothing with "', '"'],
+			text: ["No token in ", " matches. Try another name, value or use, or look in another family."],
+			clear: "Clear search",
+		},
+		measured: [
+			"Contrast measured against bg-primary in each theme (the ",
+			" ones, against bg-brand-section), with the values of @jotis-me/tokens.",
+		],
+	},
+	exceptions: {
+		label: "Tokens below the recommended contrast and how to use them",
+		light: "Light",
+		dark: "Dark",
+		how: "How to use it",
+		white: "with white text",
+		over: "on {on}",
+		line: "{light} in light, {dark} in dark",
+	},
+	reference: {
+		colors: "The colour tokens are in `search_tokens`, category `color`.",
+		section: "The tokens of this section are in `search_tokens`, category `{category}`.",
+	},
+};

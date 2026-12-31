@@ -3,6 +3,9 @@
 
 import { contrast, MIN, ratio } from "./contrast";
 import { fold } from "./fold";
+import type { Lang } from "./i18n";
+import { textsOf } from "./i18n/texts";
+import { usageIn } from "./token-usage";
 
 export interface ThemedToken {
 	light: string;
@@ -70,16 +73,8 @@ export function shadowRows(shadows: Record<string, ThemedToken>): ColorRow[] {
 }
 
 /** Families of the Color explorer (design D6 of redesign-docs-site-v2), in their order. */
-export const COLOR_FAMILIES = [
-	["text", "Texto"],
-	["bg", "Fondos"],
-	["border", "Bordes"],
-	["fg", "Iconos"],
-	["utility", "Utility"],
-	["alpha", "Alfa"],
-	["comp", "Componentes"],
-] as const;
-export type ColorFamily = (typeof COLOR_FAMILIES)[number][0];
+export const COLOR_FAMILIES = ["text", "bg", "border", "fg", "utility", "alpha", "comp"] as const;
+export type ColorFamily = (typeof COLOR_FAMILIES)[number];
 
 /** The family of a token: by its prefix, and the rest (focus, avatars, controls…) in Componentes. */
 export function colorFamily(name: string): ColorFamily {
@@ -109,7 +104,7 @@ export interface ExplorerFamily {
  * against bg-primary of each theme, except the `_on-brand` ones, which go on the brand sections (their usage note says
  * so: «sobre bg-brand-section»): measuring them against white would give a misleading «1:1 - bajo».
  */
-export function explorerFamilies(colors: Record<string, ThemedToken>): ExplorerFamily[] {
+export function explorerFamilies(colors: Record<string, ThemedToken>, lang: Lang = "es"): ExplorerFamily[] {
 	const groundOf = (name: string) => colors[name.includes("_on-brand") ? "bg-brand-section" : "bg-primary"];
 	const tokens = Object.entries(colors).map(([name, t]) => {
 		const family = colorFamily(name);
@@ -118,23 +113,24 @@ export function explorerFamilies(colors: Record<string, ThemedToken>): ExplorerF
 			const ground = groundOf(name);
 			if (!kind || !ground) return undefined;
 			const r = contrast(t[theme], ground[theme]);
-			return r === undefined ? undefined : { label: ratio(r), low: r < MIN[kind] };
+			return r === undefined ? undefined : { label: ratio(r, lang), low: r < MIN[kind] };
 		};
 		const utility = utilityFor(name);
+		const usage = usageIn(lang, t.usage);
 		const token: ExplorerToken = {
 			name,
 			utility,
 			light: t.light,
 			dark: t.dark,
-			usage: t.usage,
-			search: fold(`${name} ${utility} ${t.light} ${t.dark} ${t.usage}`),
+			usage,
+			search: fold(`${name} ${utility} ${t.light} ${t.dark} ${usage}`),
 			ratios: kind ? { light: rate("light"), dark: rate("dark") } : undefined,
 		};
 		return { family, token };
 	});
-	return COLOR_FAMILIES.map(([id, label]) => ({
+	return COLOR_FAMILIES.map((id) => ({
 		id,
-		label,
+		label: textsOf(lang).tokens.families[id],
 		tokens: tokens.filter((t) => t.family === id).map((t) => t.token),
 	}));
 }
@@ -147,18 +143,20 @@ export function explorerFamilies(colors: Record<string, ThemedToken>): ExplorerF
 export function tokenSections(
 	page: string,
 	typeGroups: readonly { name: string }[],
+	lang: Lang = "es",
 ): { slug: string; text: string; category: string }[] {
+	const t = textsOf(lang).tokens.sections;
 	// Each title with the category of `/tokens.json` its table shows
 	const sections: Record<string, [text: string, category: string][]> = {
 		typography: typeGroups.map((g) => [g.name, "type"]),
 		layout: [
-			["Escala de espaciado", "spacing"],
-			["Radios", "radius"],
-			["Anchos", "width"],
+			[t.spacing, "spacing"],
+			[t.radius, "radius"],
+			[t.width, "width"],
 		],
 		states: [
-			["Sombras", "shadow"],
-			["Desenfoques", "blur"],
+			[t.shadow, "shadow"],
+			[t.blur, "blur"],
 		],
 	};
 	return (sections[page] ?? []).map(([text, category]) => ({

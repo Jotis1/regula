@@ -23,3 +23,15 @@ export const ALERTS = [
 	},
 	{ kind: "caution", icon: AlertCircle, title: "Cuidado", text: "Borrar un año no se puede deshacer." },
 ];
+
+const ENGLISH: Record<string, [title: string, text: string]> = {
+	note: ["Note", "The accounts are updated every night."],
+	tip: ["Tip", "Write the expense down the same day and don't go looking for it in March."],
+	important: ["Important", "Close the month before you run the report."],
+	warning: ["Warning", "If you remove an account, its expenses stop counting."],
+	caution: ["Caution", "Deleting a year cannot be undone."],
+};
+export const ALERTS_EN = ALERTS.map((alert) => {
+	const [title, text] = ENGLISH[alert.kind] ?? [alert.title, alert.text];
+	return { ...alert, title, text };
+});
