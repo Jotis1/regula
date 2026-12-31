@@ -848,6 +848,38 @@ export function designProblems(file: SourceFile): string[] {
 	return out;
 }
 
+/** The HTML elements that Regula already makes into a component, and which one. */
+const PIECES: Readonly<Record<string, string>> = {
+	details: "`Disclosure` or `Accordion`",
+	dialog: "`Modal` or `Slideout`",
+	input: "`Input`, `Checkbox`, `RadioGroup` or the field that fits",
+	meter: "`ProgressBar`",
+	progress: "`ProgressBar`",
+	select: "`Select`",
+	table: "`Table`",
+	textarea: "`Textarea`",
+};
+const PIECE = new RegExp(`<(${Object.keys(PIECES).join("|")})(?![\\w-])([^>]*)`, "g");
+const COMMENT = /(?<![^\s{(,;])\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<![:"'`\w])\/\/.*/g;
+
+/**
+ * In the web and in the examples, a piece written by hand that Regula already has (AGT-013).
+ * shortcut: a tag inside a string of sample code also fails, write its exception until there are enough to parse the file
+ */
+export function handmadeProblems(file: SourceFile): string[] {
+	if (!/^(?:apps\/docs\/src|examples)\/.*\.(?:tsx|astro)$/.test(file.path)) return [];
+	if (TESTS.test(file.path) || WRONG_ON_PURPOSE.test(file.path)) return [];
+	const { covers } = ignoredLines(file);
+	// The comments go blank, with their line breaks, so that the lines still match
+	const code = file.text.replace(COMMENT, (c) => c.replace(/[^\n]/g, " "));
+	return [...code.matchAll(PIECE)].flatMap((m) => {
+		const tag = m[1] as string;
+		const line = code.slice(0, m.index).split("\n").length;
+		if ((tag === "input" && /\btype="hidden"/.test(m[2] as string)) || covers("AGT-013", line)) return [];
+		return [`${file.path}:${line} (AGT-013): a \`<${tag}>\` by hand; use ${PIECES[tag]} from Regula`];
+	});
+}
+
 /** `Math.random` turned into text, or in the line of an id, a key or a secret. */
 const RANDOM_ID =
 	/Math\.random\(\)\s*\.toString\(|\b(?:\w+(?:Id|Key|Token|Secret|Password|Uuid|Nonce)|id|key|token|secret|password|uuid|nonce)\b\s*[:=][^=].*Math\.random/;
@@ -972,6 +1004,7 @@ export function devProblems(repo: Repo, today = new Date().toISOString().slice(0
 		...typographyProblems(repo),
 		...changesetProblems(repo),
 		...repo.sources.flatMap(designProblems),
+		...repo.sources.flatMap(handmadeProblems),
 		...repo.sources.flatMap(sourceProblems),
 		...repo.sources.flatMap(featureProblems),
 		...routeProblems(repo.files),
