@@ -1,5 +1,17 @@
 # @jotis-me/tokens
 
+## 0.31.0
+
+2026-12-31
+
+### Patch Changes
+
+- 8e4b762: La descripción de cada componente que enseña el editor está en inglés, como ya lo estaban las de sus props.
+  
+  **English**
+  
+  The description of each component that the editor shows is in English, as those of its props already were.
+
 ## 0.30.0
 
 2026-12-30
