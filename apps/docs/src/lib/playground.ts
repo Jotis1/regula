@@ -94,6 +94,8 @@ export interface Shortcut {
 export interface Start {
 	/** Minimum props for the component to be painted in a way that makes sense. */
 	props?: Record<string, unknown>;
+	/** Props that only the page in English gives: a catalogue that does not come with `RegulaMessages`. */
+	english?: Record<string, unknown>;
 	/** Text between the tags. */
 	children?: string;
 	/**

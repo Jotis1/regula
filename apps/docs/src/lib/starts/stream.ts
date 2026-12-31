@@ -6,11 +6,14 @@ const COUNTED = ["bits", "raid", "gift", "memberGift", "streak", "jewels"];
 const PLAIN = ["follow", "sub", "resub", "redemption", "hype", "subscriber", "member", "milestone"];
 /** Every event but these: where a piece of data of theirs is off. */
 const except = (...types: string[]) => [...MONEY, ...COUNTED, ...PLAIN].filter((t) => !types.includes(t));
+/** The sentences of the events are not in `RegulaMessages`: the example in English passes them, as an app would. */
+const ENGLISH = { labels: "En inglés", locale: "en-GB" };
 const CURRENCIES = ["EUR", "USD", "GBP"];
 
 export const stream: Record<string, Start> = {
 	StreamAlert: {
 		props: { type: "raid", user: "TioBigotes", amount: 1284 },
+		english: ENGLISH,
 		tweaks: {
 			size: { kind: "choice", values: ["sm", "md", "lg"] },
 			currency: { kind: "choice", values: CURRENCIES },
@@ -42,7 +45,7 @@ export const stream: Record<string, Start> = {
 		groups: [
 			{ name: "Lo esencial", props: ["type", "user", "message", "size", "platform"] },
 			{ name: "Datos del evento", props: ["amount", "currency", "months", "tier", "reward"] },
-			{ name: "Cambiar lo que dice", props: ["label", "icon", "locale"] },
+			{ name: "Cambiar lo que dice", props: ["label", "icon", "labels", "locale"] },
 		],
 		shortcuts: [
 			{ label: "Suscripción nueva", props: { type: "sub", user: "fordXL", tier: 1 } },
@@ -73,6 +76,7 @@ export const stream: Record<string, Start> = {
 	},
 	StreamEvents: {
 		props: { items: "Una noche movida" },
+		english: ENGLISH,
 		tweaks: { max: { kind: "number", min: 1, max: 7 } },
 	},
 	StreamStatus: {
