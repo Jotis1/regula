@@ -1,9 +1,22 @@
 # Spec Delta
 
+## ADDED Requirements
+
+### Requirement: Ningún texto fuera del proveedor
+Un test SHALL fallar si un componente escribe un texto propio que no sale del proveedor. Las frases de los eventos de `StreamAlert` y `StreamEvents` SHALL seguir en su propio catálogo, que se pasa con `labels`.
+
+#### Scenario: Componente nuevo con un texto fijo
+- **WHEN** alguien añade un componente que toma un texto del catálogo `es` sin pasar por el proveedor
+- **THEN** los tests fallan y nombran el componente
+
+#### Scenario: Eventos en inglés
+- **WHEN** se pinta `StreamEvents` con `labels={streamEventsEn}` dentro de un `RegulaMessages` con el catálogo `en`
+- **THEN** su título, sus frases y sus cifras salen en inglés
+
 ## MODIFIED Requirements
 
 ### Requirement: Proveedor de textos
-La librería SHALL exportar `RegulaMessages`, que recibe un catálogo entero o una parte (`MessagesOverride`) y lo aplica a todos los componentes que tiene debajo, sobre el catálogo `es`, también a los que pinta un Server Component. Sin proveedor, los componentes SHALL hablar en español. Las fechas y los números que escriben los componentes SHALL seguir el `locale` del catálogo. Un test SHALL fallar si un componente escribe un texto propio que no sale del proveedor.
+La librería SHALL exportar `RegulaMessages`, que recibe un catálogo entero o una parte (`MessagesOverride`) y lo aplica a todos los componentes que tiene debajo, sobre el catálogo `es`, también a los que pinta un Server Component. Sin proveedor, los componentes SHALL hablar en español. Las fechas y los números que escriben los componentes SHALL seguir el `locale` del catálogo.
 
 #### Scenario: Otro idioma para toda la app
 - **WHEN** una app envuelve su raíz en `<RegulaMessages messages={{ close: "Close" }}>` y pinta un `Modal`
@@ -20,10 +33,6 @@ La librería SHALL exportar `RegulaMessages`, que recibe un catálogo entero o u
 #### Scenario: Tamaño de archivo en el idioma del catálogo
 - **WHEN** se pinta un `FileUpload` con un archivo de 1.536 bytes dentro de `<RegulaMessages messages={{ locale: "en-GB" }}>`
 - **THEN** el tamaño se escribe `1.5 KB` y no `1,5 KB`
-
-#### Scenario: Componente nuevo con un texto fijo
-- **WHEN** alguien añade un componente que toma un texto del catálogo `es` sin pasar por el proveedor
-- **THEN** los tests fallan y nombran el componente
 
 ### Requirement: Textos de cada componente sustituibles
 Todo texto propio de un componente SHALL poder cambiarse en él, con `labels` o con su prop, y lo que llegue por ahí SHALL mandar sobre el proveedor y sobre el catálogo `es`, también en un Server Component.
