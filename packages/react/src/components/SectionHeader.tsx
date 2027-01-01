@@ -3,7 +3,7 @@ import { cx } from "../internal/cx.js";
 import { Line } from "../internal/line.js";
 
 export interface SectionHeaderProps {
-	/** Title of the section: semibold `text-lg`, `text-md` in `sm`. */
+	/** Title of the section: semibold `text-lg`, `text-md` in `sm` and a `display-sm` headline in `lg`. */
 	title: ReactNode;
 	/**
 	 * Heading level of the title. It only changes the tag, not the look.
@@ -18,10 +18,11 @@ export interface SectionHeaderProps {
 	 */
 	actions?: ReactNode;
 	/**
-	 * Size of the title.
+	 * Size of the title and the description. `lg` is for the sections of a page that presents something, such as a home
+	 * page.
 	 * @default "md"
 	 */
-	size?: "sm" | "md";
+	size?: "sm" | "md" | "lg";
 	/**
 	 * Bottom line in `border-secondary`.
 	 * @default true
@@ -44,6 +45,12 @@ export interface SectionHeaderProps {
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
+
+const TITLE = {
+	sm: "text-md",
+	md: "text-lg",
+	lg: "font-display text-display-sm @max-md:text-display-xs",
+};
 
 /** Header of a section inside a page: title, description, actions and line. */
 export function SectionHeader({
@@ -74,16 +81,18 @@ export function SectionHeader({
 				)}
 			>
 				<div className="col-start-1 row-start-1 min-w-0 wrap-anywhere">
-					<Heading
-						className={cx(
-							"m-0 font-semibold text-primary text-balance",
-							size === "sm" ? "text-md" : "text-lg",
-						)}
-					>
+					<Heading className={cx("m-0 font-semibold text-primary text-balance", TITLE[size])}>
 						{title}
 					</Heading>
 					{description ? (
-						<p className="mt-0.5 mb-0 text-sm text-tertiary text-pretty">{description}</p>
+						<p
+							className={cx(
+								"mb-0 text-tertiary text-pretty",
+								size === "lg" ? "mt-2 max-w-paragraph text-lg" : "mt-0.5 text-sm",
+							)}
+						>
+							{description}
+						</p>
 					) : null}
 				</div>
 				{search || actions ? (

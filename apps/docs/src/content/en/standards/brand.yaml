@@ -35,18 +35,20 @@ rules:
         review: That the icon comes from `AppIcon` or from the SVGs of the package, with no retouching.
 
     BRA-003:
-        title: The hue of the app only lives in its icon
+        title: In an app of the suite, the hue lives in its icon
         statement: >-
-            The hue of an app is used in its icon and its favicon. The interface of every app stays in `brand` indigo: the
-            icon identifies the app, it does not tint it.
+            We recommend that the hue of an app of the suite stays in its icon and its favicon, and that its interface
+            stays in `brand` indigo. If a page needs a colour of its own, change all of it with `brandCss` (COL-009),
+            not on a single button, and check that it is not mistaken for a status. A website with its own brand, such
+            as a personal one or a client's, chooses its colour.
         rationale: >-
-            With the same brand colour, people who know how to use one app know how to use the others. And the greens and
-            oranges of some icons would be mistaken for statuses.
+            With the same brand colour, people who know how to use one app of the suite know how to use the others. And
+            the greens and oranges of some icons would be mistaken for statuses.
         good:
             - The Regula icon in its hue and the button in indigo.
         bad:
             - The fuchsia of the icon on the button and in the name, which stop looking like those of the other apps.
-        review: That the hue of the app does not appear anywhere outside its icon.
+        review: That there is a single brand colour in the whole app, and that no button looks like a warning.
 
     BRA-004:
         title: A new app chooses its letters and its hue by the same rules

@@ -1,6 +1,7 @@
 ---
 // Index of every standard, grouped by area: ID, title and level, each linking to its anchor in the area page.
 import { Badge, PageHeader } from "@jotis-me/react";
+import Terms from "../../../components/compose/Terms.astro";
 import SectionTitle from "../../../components/SectionTitle.astro";
 import Base from "../../../layouts/Base.astro";
 import { STANDARD_AREAS } from "../../../lib/catalog";
@@ -19,6 +20,10 @@ const areas = STANDARD_AREAS.flatMap((a) => {
 	return entry ? [{ slug: a.slug, ...entry.data }] : [];
 });
 const total = areas.reduce((n, a) => n + a.rules.length, 0);
+const levels = (["must", "should", "may"] as const).map((level) => ({
+	term: t.level[level],
+	text: t.levels[level],
+}));
 const levelColor = { must: "brand", should: "warning", may: "gray" } as const;
 ---
 
@@ -34,6 +39,10 @@ const levelColor = { must: "brand", should: "warning", may: "gray" } as const;
 			labels={{ breadcrumbs: shell.breadcrumbs }}
 			divider={false}
 		/>
+		<section aria-labelledby="levels" class="max-w-paragraph">
+			<SectionTitle id="levels" title={t.levels.title} />
+			<Terms items={levels} />
+		</section>
 		<div class="flex flex-col gap-12">
 			{
 				areas.map((area) => (
@@ -58,5 +67,9 @@ const levelColor = { must: "brand", should: "warning", may: "gray" } as const;
 				))
 			}
 		</div>
+		<section aria-labelledby="writing" class="max-w-paragraph">
+			<SectionTitle id="writing" title={t.writing.title} />
+			<Terms items={t.writing.items} />
+		</section>
 	</div>
 </Base>

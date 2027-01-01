@@ -50,7 +50,7 @@ const standardsEn = defineCollection({
 	schema: areaTexts,
 });
 
-// The guides of `/start/` and the recipes of `/recipes/`, one MDX file per page
+// The guides of `/start/`, one MDX file per page
 const prose = (folder: string) =>
 	defineCollection({
 		loader: glob({ pattern: "*.mdx", base: `./src/content/${folder}` }),
@@ -62,10 +62,8 @@ export const collections = {
 	standards,
 	standardsReference: reference("standards-reference"),
 	start: prose("start"),
-	recipes: prose("recipes"),
 	componentsEn,
 	standardsEn,
 	standardsReferenceEn: reference("en/standards-reference"),
 	startEn: prose("en/start"),
-	recipesEn: prose("en/recipes"),
 };

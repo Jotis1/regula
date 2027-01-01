@@ -33,19 +33,19 @@ rules:
           review: Que un icono propio no se distinga al ponerlo junto a tres del set. Que no haya otra librería de iconos lo comprueba «Normas de desarrollo».
 
     - id: ICN-002
-      title: El tamaño del icono sale del texto que acompaña, y no pasa de 24 px
+      title: El tamaño del icono sale del texto que acompaña
       short: El tamaño de un icono
-      level: must
+      level: should
       appliesTo: all
       statement: >-
-          Un icono mide 20 px junto a texto de 14 o 16 px, y 16 px junto a texto de 12 px, en botones `xs` y en menús.
-          Llega a 24 px con texto de 18 px o más, o si va sin texto al lado. Nunca pasa de ahí: para darle más presencia
-          va dentro de `FeaturedIcon`, sin agrandar el trazo. Los controles de `@jotis-me/react` ya lo
-          ponen: se les pasa el componente del icono, sin tamaño.
+          Recomendamos 20 px junto a texto de 14 o 16 px, 16 px junto a texto de 12 px, en botones `xs` y en menús, y 24
+          px con texto de 18 px o más, o si va sin texto al lado. Para darle más presencia, `FeaturedIcon`. Si lo
+          quieres más grande, como dibujo de una portada o de un vacío, pásale un `strokeWidth` menor, para que el trazo
+          se vea igual de fino que en los demás. Los controles de `@jotis-me/react` ya ponen el tamaño: se les pasa el
+          componente del icono, sin tamaño.
       rationale: >-
-          El icono acompaña al texto. Si es más grande, pesa más que las palabras y descuadra la altura de la fila.
-          Al ampliar un icono de línea, además, el trazo engorda o el dibujo queda vacío: el contenedor da peso sin
-          deformarlo.
+          El icono acompaña al texto. Si es más grande, pesa más que las palabras y descuadra la altura de la fila. Al
+          ampliar un icono de línea, además, el trazo engorda y parece de otro juego.
       examples:
           good:
               - caption: "El botón `xs` lo pone a 16 px y el `md`, a 20 px: solo se pasa `Plus`."
@@ -63,7 +63,7 @@ rules:
                 visual: giant-icon
       verification:
           kind: review
-          review: Que las props de icono reciban el componente y no un nodo con su propio `size`, y que un icono propio siga el tamaño de su texto. Que no pase de 24 px lo comprueba «Normas de desarrollo» cuando su `size` es una cifra.
+          review: Que las props de icono reciban el componente y no un nodo con su propio `size`, y que un icono propio siga el tamaño de su texto. Si uno pasa de 24 px, que su trazo no se vea más grueso que el de los demás.
 
     - id: ICN-004
       title: "Un icono acompaña al texto"

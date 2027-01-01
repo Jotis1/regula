@@ -61,20 +61,28 @@ rules:
     - id: STA-003
       title: Un componente se anima al usarlo o al cambiar sus datos, y nunca estorba
       short: Cuándo se anima un componente
-      level: must
+      level: should
       appliesTo: all
       statement: >-
-          Un componente se anima al usarlo o al cambiar sus datos, nunca por adorno. No retrasa la acción ni mueve lo que se va
-          a pulsar, dura 300 ms como mucho y se puede interrumpir. Solo se repite lo que indica una carga. Cómo se hace para que
-          no salte lo dice STA-006, y qué pasa con movimiento reducido, ACC-006. En un directo vale lo que dice CMP-012.
+          Recomendamos animar un componente al usarlo o al cambiar sus datos, en 300 ms como mucho, y que solo se repita
+          lo que indica una carga. Si quieres movimiento por gusto, que sea en una página que se visita una vez: una
+          sola entrada al cargar, de 500 ms como mucho, con el titular y la acción principal a la vista desde el
+          principio. Siempre: no retrasa la acción, no mueve lo que se va a pulsar, se puede interrumpir y respeta a
+          quien pide menos movimiento (ACC-006). Cómo se hace para que no salte lo dice STA-006. En un directo vale lo
+          que dice CMP-012.
       rationale: >-
-          Un movimiento que responde a lo que haces explica qué ha cambiado; uno que va por su cuenta distrae y hace esperar.
+          Un movimiento que responde a lo que haces explica qué ha cambiado. Uno que va por su cuenta puede dar carácter
+          la primera vez; si se repite en cada sección o en cada visita, distrae y hace esperar.
       examples:
           good:
               - caption: Un botón que se hunde un poco al pulsarlo, solo si no se ha pedido menos movimiento
                 lang: tsx
                 code: |-
                     <button className="motion-safe:transition-transform motion-safe:duration-100 motion-safe:active:scale-98">
+              - caption: La muestra de una portada entra una vez al cargar, con el titular ya a la vista
+                lang: tsx
+                code: |-
+                    <div className="motion-safe:transition-[opacity,translate] motion-safe:duration-400 motion-safe:starting:translate-y-4 motion-safe:starting:opacity-0">
           bad:
               - caption: Un icono que rebota sin parar
                 lang: tsx
@@ -82,7 +90,7 @@ rules:
                     <Bell01 className="animate-bounce" />
       verification:
           kind: review
-          review: Que cada animación nueva esté en un componente, responda a algo, no pase de 300 ms y no estorbe al pulsar.
+          review: Usar la página deprisa. Ninguna animación tiene que hacer esperar ni mover lo que se iba a pulsar. Repetirlo con movimiento reducido.
 
     - id: STA-005
       title: El foco se ve siempre, con el anillo del sistema o con el borde de marca en un campo

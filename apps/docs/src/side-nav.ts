@@ -4,7 +4,6 @@ import {
 	Announcement01,
 	BarChart01,
 	Bell01,
-	BookClosed,
 	Brush01,
 	CheckDone01,
 	ClockRewind,
@@ -62,7 +61,6 @@ import { byId, groupLabel, type NavGroup, type NavItem, named, navSectionOf, pag
 
 /** The icon of each group of pages or components and each standards area, by its id. A test checks none is missing or repeated. */
 const GROUP_ICONS: Record<string, IconProp> = {
-	recetas: BookClosed,
 	acciones: CursorClick01,
 	formularios: TextInput,
 	navegacion: Compass03,

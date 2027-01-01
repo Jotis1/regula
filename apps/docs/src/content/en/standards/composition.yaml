@@ -1,5 +1,5 @@
 title: Composition
-description: What leads on a screen, in what order it is read, what is too much and what its users must never lose. They are recipes for deciding, and you check them by looking at the screen.
+description: What leads on a screen, in what order it is read, what is too much, what is missing and what its users must never lose. They help you decide, and you check them by looking at the screen.
 rules:
     CPS-001:
         title: When you start a screen, decide what people come for and what they have to see first
@@ -96,19 +96,21 @@ rules:
         review: Where people compare, the same data falls in a straight line. Where they choose, the difference is seen without reading what the options have in common.
 
     CPS-007:
-        title: When something is repeated, or does not help people understand, decide or act, remove it
+        title: When something is repeated or adds nothing, remove it
         short: Remove what is too much
         statement: >-
-            Each element has to earn its place. A piece of data is said once. A title that names what is already in view, a
-            decoration that says nothing and an option that cannot be used there are all too much.
+            Each element has to earn its place. A piece of data is said once, and a title that names what is already in
+            view and an option that cannot be used there are too much. Helping people understand, decide or act is a
+            reason to stay. So is giving character, if it does not compete with what leads (CPS-001). Removing is not
+            the goal: if the page is left with nothing to remember, too much has been removed.
         rationale: >-
-            What is not needed competes with what matters. Adding is easy and nobody asks for the reason;
-            that is why what stays has to give one.
+            What is not needed competes with what matters. But if, when in doubt, things are always removed, all pages
+            end up the same.
         good:
             - Where from, where to and at what time, said once.
         bad:
             - The same trip in the title, in the label and in the sentence.
-        review: Cover each element. If nothing is lost, it is not needed.
+        review: Cover each element. If neither information nor character is lost, it is not needed.
 
     CPS-008:
         title: When the content does not fill its place, change the place; when it does not fit, choose what stays
@@ -130,9 +132,9 @@ rules:
         title: When a page would suit somebody else just by changing the name, show something that can only be theirs
         short: Something that is only theirs
         statement: >-
-            What sets a page apart is what it shows: its product, its place, its way of solving the problem. That goes on
-            the first screen. It stands out through its content, not by changing the brand (BRA-003). If you do not know
-            what is unique about it, ask before drawing.
+            What sets a page apart is what it shows: its product, its place, its way of solving the problem. That goes
+            on the first screen. Its colour and its typeface help if it has its own brand (COL-009), but they do not
+            replace it. If you do not know what is unique about it, ask before drawing.
         rationale: >-
             With nothing of their own, all pages end up as the same skeleton: a headline, two buttons and three cards. A
             different decoration does not fix that.
@@ -229,3 +231,20 @@ rules:
         bad:
             - It does not say what it was, or let you get it back.
         review: Delete one thing of each type. Either it can be undone, or a question with its name came up first.
+
+    CPS-016:
+        title: When a page presents something, let each part show it and not only tell it
+        short: Show, do not only tell
+        statement: >-
+            On a page that presents something, each part has something that is understood at a glance: a figure, a sample, a
+            photo, an icon that helps find things or a box that separates. This does not ask for decoration: a drawing that
+            says nothing and gives no character is still too much (CPS-007). If one part is only text, do not follow it with
+            another one like it. On a work screen or in a long text it is not needed.
+        rationale: >-
+            People who arrive at a new page go through it before reading it. If they only find titles with their paragraph,
+            all the parts look the same to them, and they leave without knowing what was there.
+        good:
+            - Without reading, you can see how long it rests, which days it opens and what it costs.
+        bad:
+            - The same, told. The three parts look alike.
+        review: Look at the whole page, small and without reading. If three parts in a row are only text or look the same, something to show is missing.

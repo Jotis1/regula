@@ -8,10 +8,11 @@
 // in a brand card.
 import { ExampleCard, type IconComponent } from "@jotis-me/react";
 import { CheckCircle, Stars02, XClose } from "@untitledui/icons";
-import type { CardSection, Usage } from "../lib/card";
+import { type CardSection, partsOf, type Usage } from "../lib/card";
 import { langOf } from "../lib/i18n";
 import { textsOf } from "../lib/i18n/texts";
 import { inline as html } from "../lib/inline";
+import Code from "./compose/Code.astro";
 import SectionTitle from "./SectionTitle.astro";
 import { Specimens } from "./Specimens";
 
@@ -100,12 +101,34 @@ const box = "rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border-secondary)] md:
 			<SectionTitle id="detalles" title={t.sections.details} />
 			{details && (
 				<dl class="not-prose flex flex-col" data-card-section="detalles">
-					{details.paragraphs.map((p) => (
-						<div class="flex flex-col gap-0.5 py-3 shadow-[inset_0_-1px_0_var(--border-secondary)] md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-6 md:py-3.5">
-							<dt class="text-sm font-semibold text-primary" set:html={inline(p.label)} />
-							<dd class="text-sm text-secondary" set:html={inline(p.text)} />
-						</div>
-					))}
+					{details.paragraphs.map((p) => {
+						const parts = partsOf(p.text);
+						const coded = parts.some((part) => part.code);
+						return (
+							<div
+								class:list={[
+									"flex flex-col gap-0.5 py-3 shadow-[inset_0_-1px_0_var(--border-secondary)] md:py-3.5",
+									// The code needs the whole width
+									!coded && "md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-6",
+								]}
+							>
+								<dt class="text-sm font-semibold text-primary" set:html={inline(p.label)} />
+								{coded ? (
+									<dd class="text-sm text-secondary">
+										{parts.map(({ text, code, language }) =>
+											text ? (
+												<p class="max-w-paragraph" set:html={inline(text)} />
+											) : (
+												<Code code={code} language={language} />
+											),
+										)}
+									</dd>
+								) : (
+									<dd class="text-sm text-secondary" set:html={inline(p.text)} />
+								)}
+							</div>
+						);
+					})}
 				</dl>
 			)}
 			{accessibility && (

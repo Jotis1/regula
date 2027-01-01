@@ -28,6 +28,31 @@ description: "Live stream chat for an overlay, from Twitch and YouTube at once: 
 
 **What the click does.** In a control panel, a message that can be pressed may make people think that it will be deleted or that its author will be banned. That is why each selectable message has on its right the pin from `StreamPinnedMessage` with "Highlight". With a mouse it appears on hover or on focus, and it always takes up its space, so the text does not move. On touch screens, which have no hover, the pin is always shown on its own, and in a chat narrower than 384 px it has no text either, to leave room for the name. The one in `selectedId` has `aria-pressed`, the 2px line in `fg-brand-primary` from the highlighted lines of `CodeSnippet` over a brand background, and the mark "Highlighted". The background is `bg-brand-primary` at 15% and not `bg-brand-primary_alt`, because the chat is always dark and there that token is the same grey as the chat. The accessible name starts with the action: "Highlight the message from lucia_88: Have you looked behind the painting?". If people choose for another reason, change the texts with `labels` and the pin with `selectIcon`.
 
+**Moderating.** Each message is a button, and a button cannot have others inside. Choose the message, and put the actions in a bar below the chat, with its place always reserved so that the chat does not change height. In a fast chat, keep the last 200 messages and set `announce={false}`: a screen reader cannot read them all.
+
+```tsx
+<ChatBox
+	size="sm"
+	messages={messages}
+	onSelect={setPicked}
+	selectedId={picked?.id}
+	selectIcon={Shield01}
+	labels={{ select: "Moderate", selected: "Chosen", selectName: (_, user) => `Moderate the message from ${user}` }}
+/>
+<div className="flex min-h-9 flex-wrap items-center gap-2">
+	{picked ? (
+		<>
+			<p className="text-sm text-secondary">Message from {picked.user}</p>
+			<Button size="sm" onClick={pin}>Pin</Button>
+			<Button size="sm" hierarchy="secondary" onClick={remove}>Delete</Button>
+			<Button size="sm" hierarchy="secondary" onClick={silence}>Mute</Button>
+		</>
+	) : (
+		<p className="text-sm text-tertiary">Choose a message to moderate it.</p>
+	)}
+</div>
+```
+
 **Avoid.** Going over 12 visible messages. Names in any colour you like: use the hues of the system, or the chat will look like a box of felt-tips. Rendering `text` as HTML: it is plain text.
 
 **Messages that are kept.** Each message is recognised by its `id` or, if it has none, by user and text. In a sliding window (one comes in and the oldest goes out) only the new one is mounted and animated. Two equal messages from the same person cannot be told apart without an `id`: use the one the platform gives.

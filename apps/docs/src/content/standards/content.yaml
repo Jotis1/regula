@@ -30,7 +30,9 @@ rules:
       appliesTo: all
       statement: >-
           La voz es cercana, desenfadada y con humor seco. Quien usa la app no siente que habla con una empresa sin
-          sentimientos, ni con alguien que vive en una terminal. Sin jerga técnica ni referencias de nicho.
+          sentimientos, ni con alguien que vive en una terminal. En vez de jerga
+          técnica o de referencias de nicho, la palabra que usaría cualquiera. Si un término técnico hace falta, se
+          explica en la misma frase.
       rationale: >-
           La voz es parte del producto: con la misma en todas las apps, la suite se reconoce. La jerga deja fuera a
           quien no la conoce.
@@ -46,16 +48,15 @@ rules:
           review: Que el texto nuevo suene a una persona y no lleve términos técnicos que el usuario no necesita.
 
     - id: CNT-003
-      title: Una broma por pantalla como mucho, y ninguna donde duele
-      level: must
+      title: Una broma por pantalla, y ninguna donde duele
+      level: should
       appliesTo: all
       statement: >-
-          Una broma por pantalla como mucho, y si no mejora el texto, se quita. El humor cabe en estados vacíos,
-          confirmaciones, cargas y errores sin consecuencias. En pagos, borrados y fallos graves el texto es claro y
-          serio.
+          Recomendamos una broma por pantalla, en estados vacíos, confirmaciones, cargas y errores sin consecuencias. Si
+          hay más, que sean parte del tono de toda la página y que ninguna tape lo que hay que saber. Siempre: en pagos,
+          borrados y fallos graves el texto es claro y serio.
       rationale: >-
-          Una broma se agradece cuando no estorba. Quien acaba de perder dinero o datos la lee como una burla, y dos en
-          la misma pantalla cansan.
+          Una broma se agradece cuando no estorba. Quien acaba de perder dinero o datos la lee como una burla.
       examples:
           good:
               - caption: "Humor al guardar: «Guardado. Ya no se te va a olvidar.»"
@@ -67,7 +68,7 @@ rules:
                 visual: joke-in-payment-error
       verification:
           kind: review
-          review: Contar las bromas de cada pantalla y que no haya ninguna en pagos, borrados ni fallos graves.
+          review: Quitar cada broma y ver si el texto se entiende igual o mejor. Y que no haya ninguna en pagos, borrados ni fallos graves.
 
     - id: CNT-004
       title: Un botón dice lo que hace, con un verbo
@@ -131,13 +132,14 @@ rules:
           review: Provocar cada error nuevo y comprobar que el mensaje dice qué pasa y cómo seguir.
 
     - id: CNT-007
-      title: Sin emojis, y con exclamaciones solo si algo es realmente bueno
+      title: Mejor un icono que un emoji, y las exclamaciones para lo que lo merece
       short: Emojis y exclamaciones
-      level: must
+      level: should
       appliesTo: all
       statement: >-
-          La interfaz no lleva emojis, ni en los textos ni en lugar de un icono (ICN-001). Los signos de exclamación se
-          guardan para cuando algo es realmente bueno.
+          Recomendamos iconos de la librería (ICN-001) en vez de emojis, y guardar las exclamaciones para cuando algo es
+          realmente bueno. Si pones un emoji, que acompañe a un texto que se entiende sin él, que vaya con `aria-hidden`
+          y que no haga de icono de un botón. Los que escribe la gente, como en un chat, se respetan.
       rationale: >-
           Cada sistema dibuja los emojis a su manera, y un lector de pantalla los lee en voz alta por su nombre. Si todo
           va con exclamación, nada destaca.
@@ -150,4 +152,4 @@ rules:
                 visual: shouting-notice
       verification:
           kind: review
-          review: Que cada exclamación esté justificada. Que el código no lleve emojis lo comprueba «Normas de desarrollo».
+          review: Leer el texto sin los emojis y sin las exclamaciones. Si dice lo mismo, decidir si aportan tono o sobran.

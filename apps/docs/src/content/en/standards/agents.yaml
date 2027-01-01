@@ -280,7 +280,7 @@ rules:
             Before creating a component of its own, the agent searches Regula, with its MCP (`search`, `list_components`,
             `get_component`) or in the guide. If there is one that fits, it uses it, even if it has to be composed with
             others, and with its standard look: it does not give it a custom button or trigger if the built-in one works.
-            The proposal for an interface change says which Regula recipes, standards and components were looked up, which
+            The proposal for an interface change says which Regula standards and components were looked up, which
             ones it uses and, for each custom piece, why none of them fitted. The PR only repeats it if it changed during
             the coding. If there is no proposal, the PR says it all.
         rationale: >-

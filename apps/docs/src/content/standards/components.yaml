@@ -23,15 +23,16 @@ rules:
           review: Contar los botones `primary` de cada vista y de cada modal.
 
     - id: CMP-002
-      title: Una tabla enseña datos y nada más
-      level: must
+      title: En una tabla, los datos van primero
+      level: should
       appliesTo: all
       statement: >-
-          Las tablas van sin adornos: una sola columna principal, la primera, y separadores finos en `border-secondary`. Las
-          cifras, a la derecha.
+          Recomendamos tablas sin adornos: una sola columna principal, la primera, separadores finos en
+          `border-secondary` y las cifras a la derecha. Si añades color, iconos o barras, ponlos en una sola columna, la
+          que se busca al repasar la tabla, y que las cifras sigan alineadas.
       rationale: >-
-          En una tabla se busca y se compara. Los bordes y los fondos de color compiten con los datos, y con todo en negrita
-          no se sabe por dónde empezar a leer.
+          En una tabla se busca y se compara. Los bordes y los fondos de color compiten con los datos, y con todo en
+          negrita no se sabe por dónde empezar a leer.
       examples:
           good:
               - caption: Una columna principal y líneas finas.
@@ -41,7 +42,7 @@ rules:
                 visual: decorated-table
       verification:
           kind: review
-          review: Que haya una sola columna `primary` y ningún adorno que no sea un dato.
+          review: Buscar un dato concreto. Si la vista se va antes a un adorno, sobra.
 
     - id: CMP-003
       title: Un banner a la vez
@@ -224,18 +225,19 @@ rules:
           review: Mirar la pieza dentro de una página en tema claro.
 
     - id: CMP-012
-      title: En un directo solo se mueve lo que llega, se va o cambia
-      level: must
+      title: En un directo se mueve lo que llega, se va o cambia
+      level: should
       appliesTo: all
       statement: >-
-          Lo que aparece (una alerta, el último mensaje, la primera fila de eventos) entra en 250 ms con un fundido y 8 px de
-          subida, y sale en 200 ms. Una cifra o una barra va hasta su valor nuevo en 300 ms como mucho cuando cambia el dato, y
-          la cifra de una alerta cuenta desde cero al entrar. Con `prefers-reduced-motion`, solo el fundido, y el valor
-          nuevo sale al momento. No hay ecualizadores, bucles ni brillos. La excepción son los emotes animados que manda el
-          público, con su versión quieta para quien pide menos movimiento.
+          Recomendamos que lo que aparece (una alerta, el último mensaje, la primera fila de eventos) entre en 250 ms
+          con un fundido y 8 px de subida, y salga en 200 ms. Una cifra o una barra va hasta su valor nuevo en 300 ms
+          como mucho, y la cifra de una alerta cuenta desde cero al entrar. Los emotes animados del público se mueven.
+          Si añades un bucle, que sea lento, lejos de lo que se lee y que quien emite lo pueda quitar. Siempre: nada
+          destella, y con `prefers-reduced-motion` solo queda el fundido, el valor nuevo sale al momento y los emotes y
+          los bucles se quedan quietos.
       rationale: >-
-          Concreta STA-003 para un directo: hay que notar que ha llegado algo. Un bucle, en cambio, compite con el
-          juego durante horas. Un emote es parte de lo que alguien ha escrito y se va con su mensaje.
+          Concreta STA-003 para un directo: hay que notar que ha llegado algo. Un bucle compite con el juego durante
+          horas. Un emote es parte de lo que alguien ha escrito y se va con su mensaje.
       examples:
           good:
               - caption: La alerta entra al montarse y sale con `motion`
@@ -249,20 +251,23 @@ rules:
                     <StreamAlert type="follow" user="Ada" className="animate-pulse" />
       verification:
           kind: review
-          review: Mirar la escena un minuto sin que pase nada. No se tiene que mover nada más que el reloj y los emotes del chat.
+          review: Mirar la escena un minuto sin que pase nada. Lo que se mueva no tiene que quitar la vista del juego.
 
     - id: CMP-013
-      title: Un directo lleva un solo acento, y «En directo» no va en rojo
-      short: Un solo acento en un directo
-      level: must
+      title: Un directo lleva un acento, y «En directo» no va en rojo
+      short: El color de un directo
+      level: should
       appliesTo: all
       statement: >-
-          En un directo el acento es el índigo: `bg-brand-solid` en los iconos de alerta y el relleno de las barras, y `fg-brand-primary` en
-          los puntos. El rol de cada usuario en el chat usa las escalas `utility-*`. Los logos de las plataformas van en blanco,
-          no en su color. «En directo» lleva el punto verde de `StreamStatus`, nunca rojo.
+          Recomendamos un solo acento en un directo: `bg-brand-solid` en los iconos de alerta y el relleno de las
+          barras, y `fg-brand-primary` en los puntos, con los logos de las plataformas en blanco. El acento es el índigo
+          o el color del canal, puesto con `brandCss` para que cambien todas las piezas a la vez. Si usas más colores,
+          que cada uno signifique algo y que todos se lean sobre el vídeo. El rol de cada usuario en el chat usa las
+          escalas `utility-*`. Siempre: «En directo» lleva el punto verde de `StreamStatus`, no rojo.
       rationale: >-
-          En el sistema el rojo es error. Un «En directo» rojo dice que algo va mal justo cuando todo va bien. El rojo de
-          YouTube y el morado de Twitch, repetidos en cada mensaje, serían dos acentos más.
+          En el sistema el rojo es error. Un «En directo» rojo dice que algo va mal justo cuando todo va bien. El color
+          de un canal es parte de cómo se le reconoce; el rojo de YouTube y el morado de Twitch, repetidos en cada
+          mensaje, son de otros.
       examples:
           good:
               - caption: «En directo» con el punto verde de `StreamStatus`.
@@ -272,7 +277,7 @@ rules:
                 visual: live-in-red
       verification:
           kind: review
-          review: Que en la escena no haya más acento que el índigo, ni rojo que no sea un error.
+          review: Decir qué significa cada color de la escena, y que el rojo solo sea un error.
 
     - id: CMP-015
       title: El tamaño del control lo pone el sitio

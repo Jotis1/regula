@@ -52,63 +52,6 @@ const components: NavGroup[] = COMPONENT_GROUPS.map((g) => ({
 		keywords: [name, COMPONENT_KEYWORDS[slugOf(name)]].filter(Boolean).join(" "),
 	})),
 }));
-/** The recipes, one for each type of page, in the order they are read. */
-export const recipes: NavGroup = {
-	id: "recetas",
-	label: TEXTS.recipes,
-	items: [
-		{
-			label: TEXTS.pages["/recipes/product-home/"],
-			href: "/recipes/product-home/",
-			keywords: "landing inicio app servicio",
-		},
-		{
-			label: TEXTS.pages["/recipes/local-business/"],
-			href: "/recipes/local-business/",
-			keywords: "restaurante peluqueria taller tienda",
-		},
-		{
-			label: TEXTS.pages["/recipes/catalogue/"],
-			href: "/recipes/catalogue/",
-			keywords: "menu platos productos lista",
-		},
-		{
-			label: TEXTS.pages["/recipes/pricing/"],
-			href: "/recipes/pricing/",
-			keywords: "planes tarifas suscripcion",
-		},
-		{
-			label: TEXTS.pages["/recipes/dashboard/"],
-			href: "/recipes/dashboard/",
-			keywords: "dashboard metricas resumen",
-		},
-		{
-			label: TEXTS.pages["/recipes/management-list/"],
-			href: "/recipes/management-list/",
-			keywords: "tabla crud filtros paginar ordenar",
-		},
-		{
-			label: TEXTS.pages["/recipes/form/"],
-			href: "/recipes/form/",
-			keywords: "cambios sin guardar editar crear errores validar",
-		},
-		{
-			label: TEXTS.pages["/recipes/board/"],
-			href: "/recipes/board/",
-			keywords: "kanban columnas arrastrar tarjetas",
-		},
-		{
-			label: TEXTS.pages["/recipes/calendar/"],
-			href: "/recipes/calendar/",
-			keywords: "agenda eventos citas crear evento detalle dia",
-		},
-		{
-			label: TEXTS.pages["/recipes/live-panel/"],
-			href: "/recipes/live-panel/",
-			keywords: "obs overlay streaming chat moderar",
-		},
-	],
-};
 const countOf = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
 
 /** The side navigation, with the sections of the header: Empezar, Iconos, Componentes and Normas. */
@@ -149,7 +92,7 @@ export const docNav: NavSection[] = [
 				keywords: "changelog versiones novedades",
 			},
 		],
-		groups: [recipes],
+		groups: [],
 	},
 	{
 		id: "icons",
@@ -197,7 +140,7 @@ export const docNav: NavSection[] = [
 	},
 ];
 
-/** The pages that are not of a component (home page, installation, recipes, icons and standards), by section. */
+/** The pages that are not of a component (home page, installation, icons and standards), by section. */
 export const nav = docNav
 	.filter((s) => s.items.length > 0)
 	.map((s) => ({ id: s.id, title: s.title, items: [...s.items, ...s.groups.flatMap((g) => g.items)] }));
@@ -218,9 +161,9 @@ export const pageOf = (current: string) => (current.startsWith("/changelog/") ? 
 export const pagesOf = (section: NavSection): NavItem[] =>
 	section.id === "components" ? [ALL_COMPONENTS, ...section.items] : section.items;
 
-/** The name of a group of the navigation: one of components, or the recipes. */
+/** The name of a group of components. */
 export const groupLabel = (group: NavGroup, texts: NavTexts): string =>
-	group.id === recipes.id ? texts.recipes : texts.groups[group.id as keyof NavTexts["groups"]].label;
+	texts.groups[group.id as keyof NavTexts["groups"]].label;
 
 /**
  * The menu of the header on a narrow screen: the four sections in the order of the header, each with what its side

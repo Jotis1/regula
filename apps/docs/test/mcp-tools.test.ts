@@ -78,11 +78,25 @@ describe("normas", () => {
 				title: a.title,
 				url: a.url,
 				rules: a.rules.map(
-					(r) => `${r.id}${{ must: "", should: " (should)", may: " (may)" }[r.level]} ${r.title}`,
+					(r) =>
+						`${r.id}${{ must: "", should: " (recommendation)", may: " (optional)" }[r.level]} ${r.title}`,
 				),
 			})),
 		);
-		expect(json.note).toContain("must unless (should) or (may)");
+		expect(json.note).toContain("mandatory unless (recommendation) or (optional)");
+	});
+
+	it("cada respuesta con normas dice qué es obligatorio y que de una recomendación uno se puede apartar", () => {
+		for (const { json } of [
+			call("list_standards"),
+			call("list_standards", { area: "backgrounds", detail: true }),
+			call("get_standard", { id: "BKG-001" }),
+		])
+			expect(json.levels).toContain(
+				"`should` is a recommendation: you can depart from it if you have a reason",
+			);
+		// The values of the contract do not change
+		expect(call("get_standard", { id: "BKG-001" }).json.level).toBe("should");
 	});
 
 	it("la descripción de list_standards nombra todas las áreas de la guía, en orden", () => {
@@ -155,12 +169,12 @@ describe("normas", () => {
 		expect(json.verification.kind).toBe("review");
 	});
 
-	it("el área de agentes trae quince normas, y la guía 233", () => {
+	it("el área de agentes trae quince normas, y la guía 234", () => {
 		const { json } = call("list_standards");
 		const agents = json.areas.find((a: { id: string }) => a.id === "agents");
 		expect(agents.rules.at(-1)).toMatch(/^AGT-015 /);
 		expect(agents.rules).toHaveLength(15);
-		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(233);
+		expect(json.areas.flatMap((a: { rules: unknown[] }) => a.rules)).toHaveLength(234);
 	});
 
 	it("get_standard lee VER-002: el changeset de toda PR que cambia lo publicado", () => {
@@ -224,7 +238,7 @@ describe("normas", () => {
 
 	it("get_standard con una norma retirada da la que la sustituye y lo avisa", () => {
 		const { json } = call("get_standard", { id: "icn-006" });
-		expect(json).toMatchObject({ id: "ICN-002", area: "iconography", level: "must" });
+		expect(json).toMatchObject({ id: "ICN-002", area: "iconography", level: "should" });
 		expect(json.retired).toMatchObject({ id: "ICN-006", replacedBy: "ICN-002" });
 		expect(json.retired.note).toContain("ICN-006 was retired");
 		expect(call("get_standard", { id: "ICN-002" }).json).not.toHaveProperty("retired");

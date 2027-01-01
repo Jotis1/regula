@@ -3,7 +3,6 @@ import { fileURLToPath } from "node:url";
 // biome-ignore lint/performance/noNamespaceImport: looks exports up by name, so it needs the whole module
 import * as react from "@jotis-me/react";
 import { describe, expect, it } from "vitest";
-import { RECIPES } from "../e2e/visual/recipes";
 import { COMPOSITIONS } from "../src/features/visual/compositions";
 import { catalogComponents } from "../src/lib/catalog";
 
@@ -49,7 +48,7 @@ describe("catálogo único", () => {
 
 	it("cada componente exportado y cada composición tienen captura aprobada en claro y en oscuro, y no sobra ninguna", () => {
 		// The compositions (design D7) have a screenshot without being components of the package
-		const expected = [...exported, ...COMPOSITIONS.map((c) => c.name), ...RECIPES].sort();
+		const expected = [...exported, ...COMPOSITIONS.map((c) => c.name)].sort();
 		expect(approved("light")).toEqual(expected);
 		expect(approved("dark")).toEqual(expected);
 	});

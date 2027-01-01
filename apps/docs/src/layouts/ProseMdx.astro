@@ -1,16 +1,14 @@
 ---
-// Layout of the .mdx pages of src/content (the guides of `/start/` and the recipes of `/recipes/`): PageHeader with breadcrumbs, the content in
-// the reading column, the "En esta página" index on the right (desktop only) and previous/next.
+// Layout of the guides of `/start/` (the .mdx of src/content/start): PageHeader with breadcrumbs, the content in the
+// reading column, the "En esta página" index on the right (desktop only) and previous/next.
 // Without JavaScript the index is a list of links; with it, the
 // section being read carries `aria-current="location"`.
 import { Button, PageHeader, Pager } from "@jotis-me/react";
 import { Edit02 } from "@untitledui/icons";
 import PageToc from "../components/PageToc.astro";
-import RecipeScreen from "../components/recipes/RecipeScreen.astro";
 import { hrefIn, langOf } from "../lib/i18n";
 import { textsOf } from "../lib/i18n/texts";
 import { PAGE_BODY } from "../lib/layout";
-import { named, recipes } from "../nav";
 import Base from "./Base.astro";
 
 interface Props {
@@ -28,10 +26,8 @@ const lang = langOf(Astro.url.pathname);
 const { nav, shell } = textsOf(lang);
 const toc = headings.filter((h) => h.depth === 2);
 // The other guides are parts of Empezar and not steps of the reading path: they go back to the
-// installation and have no next. The recipes follow each other
+// installation and have no next
 const install = { label: nav.pages["/start/install/"], href: "/start/install/" };
-const steps = recipes.items.map((r) => named(r, nav));
-const recipe = steps.findIndex((r) => r.href === `/recipes/${slug}/`);
 const pages: Record<string, { prev: typeof install; next?: typeof install }> = {
 	install: {
 		prev: { label: nav.pages["/"], href: "/" },
@@ -42,7 +38,7 @@ const pages: Record<string, { prev: typeof install; next?: typeof install }> = {
 	typography: { prev: install },
 	mcp: { prev: install },
 };
-const links = recipe < 0 ? pages[slug] : { prev: steps[recipe - 1] ?? install, next: steps[recipe + 1] };
+const links = pages[slug];
 if (!links) throw new Error(`${file}: add it to its place in the navigation (src/nav.ts)`);
 const link = (page?: typeof install) => page && { ...page, href: hrefIn(lang, page.href) };
 const crumbs = [{ label: nav.sections.start, href: hrefIn(lang, "/") }, { label: title }];
@@ -51,7 +47,6 @@ const crumbs = [{ label: nav.sections.start, href: hrefIn(lang, "/") }, { label:
 <Base title={title} description={description}>
 	<div class="flex flex-col gap-10">
 		<PageHeader title={title} description={description} breadcrumbs={crumbs} labels={{ breadcrumbs: shell.breadcrumbs }} divider={false} />
-		{recipe >= 0 && <RecipeScreen slug={slug} />}
 		<div class="flex items-start gap-16">
 			<article class={PAGE_BODY}>
 				<slot />

@@ -2,35 +2,37 @@ title: Backgrounds
 description: Patterns, hand-drawn strokes and mockups. They work as long as they are few and do not get in the way of the work.
 rules:
     BKG-001:
-        title: A background pattern goes behind a header, an empty state or a welcome
+        title: A background pattern shines behind a header, an empty state or a welcome
         short: Where a background pattern goes
         statement: >-
-            `BackgroundPattern` (grid, dots, filled squares, concentric circles or squares) is used only behind headers, empty
-            states and welcomes, and always with its fade mask. The same goes for the textures in
-            `@jotis-me/assets/patterns`.
+            We recommend `BackgroundPattern` (grid, dots, filled squares, circles or squares) and the textures in
+            `@jotis-me/assets/patterns` behind headers, empty states and welcomes, with their fade mask. If you put one
+            somewhere else, keep it very soft, let it fade out before it reaches the data, and make sure what is on top
+            reads just as well.
         rationale: >-
-            Behind a title, the pattern sets the mood. Behind data it is noise. Without a mask it stops dead and looks like a
-            bug.
+            Behind a title, the pattern sets the mood. Behind data, it competes with it. Without a mask it stops dead
+            and looks like a bug.
         good:
             - A grid of dots behind a welcome, faded towards the edges.
         bad:
             - The same grid, without a mask and behind a list of expenses.
-        review: That there is no pattern behind data or forms, and that the rest have a mask.
+        review: Take the pattern away and put it back. If what is on top is harder to read with it, it is too strong or not needed.
 
     BKG-002:
-        title: Hand-drawn strokes, one or two, never on work screens
+        title: One or two hand-drawn strokes give character; many are tiring
         statement: >-
-            Use one or two of the strokes in `@jotis-me/assets/hand-drawn` (underlines, circles, arrows and accents) per view,
-            and never on a work screen. They go inline inside a text in `text-primary`, so that their ink changes with the
-            theme.
+            We recommend one or two strokes from `@jotis-me/assets/hand-drawn` (underlines, circles, arrows and accents)
+            per view, on pages people visit now and then. If you use more, or take them to a work screen, keep them away
+            from the data and from what is pressed, and let each one point at something. They go inline inside a text in
+            `text-primary`, so that their ink changes with the theme.
         rationale: >-
-            A hand-drawn stroke draws a lot of attention. In a welcome it is a nice touch; in a table that you look at every
-            day, it is tiring.
+            A hand-drawn stroke draws a lot of attention. In a welcome it is a nice touch; in a table that you look at
+            every day, it is tiring.
         good:
             - An underline in a welcome.
         bad:
             - An underline in every row of a work list.
-        review: Count the strokes in each view, and check that there are none on work screens.
+        review: Say what each stroke points at. If two point at different things at once, choose one.
 
     BKG-003:
         title: In a frame, real components rather than a screenshot

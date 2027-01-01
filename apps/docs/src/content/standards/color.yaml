@@ -35,15 +35,19 @@ rules:
           review: Que cada token se use para lo que es. Que no haya colores escritos a mano se comprueba solo, en la web y en el paquete.
 
     - id: COL-002
-      title: Neutro primero, marca con intención
+      title: La marca señala lo que importa
+      short: Cuánta marca lleva una pantalla
       level: should
       appliesTo: all
       statement: >-
-          Casi todo es gris: texto, bordes y fondos. La marca (`bg-brand-solid`, `fg-brand-primary`,
-          `text-brand-secondary`) marca lo interactivo y lo actual. Si una pantalla tiene más de dos o tres manchas de
-          marca, sobra alguna.
+          Recomendamos que el texto, los bordes y los fondos sean neutros, y que la marca (`bg-brand-solid`,
+          `fg-brand-primary`, `text-brand-secondary`) señale lo interactivo y lo actual, con dos o tres manchas por
+          pantalla. Una mancha es cada trozo que se ve aparte: seis iconos de marca son seis, y repetidos quedan mejor
+          en gris. Si quieres más color, júntalo en una pieza grande, como una banda o una foto, y que la acción
+          principal siga siendo lo primero que se ve.
       rationale: >-
-          La marca dirige la mirada mientras es escasa. Si todo es índigo, nada dice «esto es lo que importa».
+          La marca dirige la mirada mientras es escasa. Si todo es del mismo color, nada dice «esto es lo que importa».
+          El color junto da carácter; repartido, ruido.
       examples:
           good:
               - caption: Casi todo es gris. El índigo marca la acción principal y lo actual.
@@ -53,7 +57,7 @@ rules:
                 visual: brand-everywhere
       verification:
           kind: review
-          review: Contar las manchas de marca de cada pantalla. Más de tres piden una explicación.
+          review: Entornar los ojos. Lo primero que se ve tiene que ser lo que manda en la pantalla.
 
     - id: COL-003
       title: El fondo sigue el nivel de la superficie
@@ -169,12 +173,13 @@ rules:
           review: Que las series sigan el orden y que haya leyenda desde la segunda.
 
     - id: COL-009
-      title: El color de un cliente se pone con brandCss
+      title: El color de una marca propia se pone con brandCss
       level: must
       appliesTo: app
       statement: >-
-          Una app hecha para un cliente cambia el índigo con `brandCss`, de `@jotis-me/tokens/brand`. No se redefinen los
-          tokens a mano ni se cambian las clases de los componentes.
+          Una app o una web con marca propia, sea la de un cliente o una que no es una app de la suite, puede elegir su
+          color. Lo cambia con `brandCss`, de `@jotis-me/tokens/brand`. No se redefinen los tokens a mano ni se cambian
+          las clases de los componentes.
       rationale: >-
           `brandCss` saca de un color todos los tokens de marca, en claro y en oscuro, con los botones legibles. A mano
           siempre falta alguno: el foco, el hover o el tema oscuro.

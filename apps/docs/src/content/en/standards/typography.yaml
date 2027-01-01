@@ -5,47 +5,57 @@ rules:
         title: Geist for the interface, Bricolage for headlines and Mono for code
         short: Geist, Bricolage and Mono
         statement: >-
-            Geist (`font-body`) for everything functional. Bricolage Grotesque (`font-display`) only for headlines and
-            featured figures, from `display-xs` up. Geist Mono (`font-mono`) only for code, keys, identifiers and secrets.
+            We recommend Geist (`font-body`) for everything functional, Bricolage Grotesque (`font-display`) for
+            headlines and featured figures, from `display-xs` up, and Geist Mono (`font-mono`) for code, keys,
+            identifiers and secrets. A website with its own brand can use its own typefaces. If you change any, let each
+            family have a single role and keep it, make sure the body one reads well at 14 px, and that it has the
+            accents and the signs of its languages.
         rationale: >-
-            Bricolage has character at a large size and is tiring in a paragraph. If each family always does the same job,
-            you can tell a headline, a text and a piece of code apart without reading them.
+            Bricolage has character at a large size and is tiring in a paragraph. If each family always does the same
+            job, you can tell a headline, a text and a piece of code apart without reading them.
         good:
             - Headline in Bricolage Grotesque, text in Geist and code in Geist Mono.
         bad:
             - Headline in Geist Mono, paragraph in Bricolage and code in Geist.
-        review: That `font-display` only appears in headlines and figures, and `font-mono` only in code, keys, identifiers and secrets.
+        review: Say the role of each family in one sentence. If two do the same, one is not needed.
         exceptions:
-            - where: An app made for a client (`COL-009`)
+            - where: An app or a website with its own brand (`COL-009`)
               why: >-
                   It can replace the three families with its own using `@theme inline`. How to do it is in
                   `https://regula.jotis.me/start/typography/` and in `get_guide` with `typography`. Each one keeps its role,
                   and where another standard says Geist or Bricolage, it means the family that takes its place.
 
     TYP-002:
-        title: Headlines are not bold
+        title: A headline stands out in semibold
         statement: >-
-            The `display-*` styles are semibold or lighter, never bold. The only exception is the "jotis.me" wordmark
-            (BRA-001). Labels and buttons are medium or semibold, and paragraphs are regular.
+            We recommend the `display-*` styles in semibold or lighter. Labels and buttons, in medium or semibold, and
+            paragraphs, in regular. If you want a headline in bold, let it be one per page, at a large size, with the
+            lines around it in a lighter weight, and check that the letters do not clog up. The "jotis.me" wordmark is
+            always bold (BRA-001).
         rationale: >-
-            A headline already stands out through its size and its family. In bold, Bricolage clogs up and weighs more than
-            what it introduces.
+            A headline already stands out through its size and its family. In bold, Bricolage clogs up at small sizes
+            and weighs more than what it introduces.
         good:
             - "Page title in an app: `display-sm-semibold`."
         bad:
             - The same title in bold.
-        review: That no text with `font-display` has `font-bold`, except the wordmark.
+        review: Look at the page from a distance. There has to be a single text that weighs more than the others.
 
     TYP-003:
-        title: The size comes from the scale
+        title: The size comes from the scale, and the headline of a home page can leave it
+        short: The size of a text
         statement: >-
-            The size of a text is a style of the scale, from `text-xs` to `display-2xl`, with its line height and its letter
-            spacing. The default in the interface is `text-sm`; for reading, `text-md`; for a page title in an app,
-            `display-sm-semibold`; for a featured figure, `display-md-semibold`. The level of a heading gives the order of
-            the page, not the size: the `h1` can be discreet if what leads is a piece of data.
+            We recommend that the size of a text is a style of the scale, from `text-xs` to `display-2xl`, with its line
+            height and its letter spacing. The default in the interface, `text-sm`; for reading, `text-md`; for a page
+            title in an app, `display-sm-semibold`; for a featured figure, `display-md-semibold`; for the headline of a
+            home page, from `display-lg` to `display-xl`, one step less on a phone. That headline can be larger and have
+            its lines closer together, if the letters do not touch, it fits whole at 320 px and it grows with the zoom.
+            The level of a heading gives the order of the page, not the size: the `h1` can be discreet if what leads is
+            a piece of data.
         rationale: >-
-            Each style comes with the line height it needs, and the large ones with letter spacing 2% tighter. A size set
-            by hand skips both, and leaves the screen with eleven similar sizes.
+            Each style comes with the line height it needs, and the large ones with letter spacing 2% tighter. A size
+            set by hand skips both, and leaves the screen with eleven similar sizes. A home page has a single headline,
+            and it is drawn with care.
         good:
             - caption: A style of the scale
               code: |-
@@ -61,23 +71,25 @@ rules:
             - caption: An h4 chosen for its size, on a page left without an h1
               code: |-
                   <h4 className="text-md font-semibold text-secondary">October expenses</h4>
-        review: That each text uses the style of its role. The check "Normas de desarrollo" makes sure that no sizes are written by hand, on the website and in the package.
+        review: That each text uses the style of its role. Look at a headline outside the scale at 320 px and with the zoom at 200%. The check "Normas de desarrollo" makes sure that no other sizes are written by hand, on the website and in the package.
         exceptions:
             - where: A drawing or a canvas of a fixed size, such as a live stream scene or the counter on an avatar
               why: Its text is part of the drawing and is whatever size the drawing needs. The reason is written next to the code.
 
     TYP-004:
-        title: A paragraph is 720 px wide at most
+        title: A line of text reads better if it is not very long
+        short: The width of a paragraph
         statement: >-
-            A paragraph never goes past `paragraph-max-width` (720 px), even if its container is wider. In Tailwind,
-            `max-w-paragraph`.
+            We recommend that a paragraph does not go past `paragraph-max-width` (720 px), even if its container is
+            wider. In Tailwind, `max-w-paragraph`. If you want it wider, make the text larger too, so that each line
+            stays at about 75 characters.
         rationale: >-
             In a very long line, it is hard to find the start of the next one.
         good:
             - The paragraph has its own maximum width
         bad:
             - On a wide screen, the line takes up the 1280 px of the container
-        review: Look at the long texts on a wide screen and check that they do not go past 720 px.
+        review: Look at the long texts on a wide screen and count the characters in a line. More than 90 are tiring.
 
     TYP-005:
         title: All the digits in a figure take up the same width

@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { API_VERSION } from "../src/features/mcp/contract";
 import { TOOLS } from "../src/features/mcp/tools";
 import { guidesJson } from "../src/lib/guides-json";
-import { recipes } from "../src/nav";
 import { data, VERSION } from "./mcp-fixture";
 
 const SITE = "https://regula.jotis.me/";
@@ -21,14 +20,13 @@ const only = (body: string) =>
 describe("get_guide", () => {
 	it("without a name, lists the guides with their title, description and URL, and not their text", () => {
 		const { guides } = JSON.parse(run("get_guide", {}).text);
-		const names = (kind: string) =>
-			guides.filter((g: { kind: string }) => g.kind === kind).map((g: { name: string }) => g.name);
-		expect(names("guide")).toEqual(["brand", "install", "mcp", "typography", "update"]);
-		expect(
-			names("recipe")
-				.map((n: string) => `/recipes/${n}/`)
-				.sort(),
-		).toEqual(recipes.items.map((r) => r.href).sort());
+		expect(guides.map((g: { name: string }) => g.name)).toEqual([
+			"brand",
+			"install",
+			"mcp",
+			"typography",
+			"update",
+		]);
 		expect(guides.find((g: { name: string }) => g.name === "install")).toEqual({
 			name: "install",
 			kind: "guide",
@@ -63,29 +61,33 @@ describe("get_guide", () => {
 		}
 	});
 
-	it("no recipe gives the order of the page as a list: an agent copies it as it is", () => {
-		const recipes = data.guides.guides.filter((g) => g.kind === "recipe");
-		expect(
-			recipes.filter((g) => /orden de partida|Cambia el orden/i.test(g.text)).map((g) => g.name),
-		).toEqual([]);
-	});
+	it.each([
+		["management-list", "Table"],
+		["form", "Modal"],
+		["board", "Card"],
+		["calendar", "CalendarView"],
+		["live-panel", "ChatBox"],
+	])(
+		"the retired recipe «%s» says that its code is in %s, and to read the composition standards",
+		(name, card) => {
+			const result = run("get_guide", { name });
+			expect(result).not.toHaveProperty("isError");
+			expect(result.text).toContain(`is in the card of \`${card}\``);
+			expect(result.text).toContain("`area: composition`");
+		},
+	);
 
-	it("a recipe brings the composition standards, from their data, and a guide does not", () => {
-		const area = data.standards.areas.find((a) => a.id === "composition");
-		expect(area?.rules.length).toBeGreaterThan(0);
-		for (const { name, kind } of data.guides.guides)
-			for (const rule of area?.rules ?? [])
-				expect(guide(name).includes(`**${rule.id}. ${rule.title}.** ${rule.statement}`), name).toBe(
-					kind === "recipe",
-				);
+	it("a retired recipe without code only points to the composition standards", () => {
+		for (const name of ["product-home", "local-business", "catalogue", "pricing", "dashboard"]) {
+			expect(guide(name)).toContain("`area: composition`");
+			expect(guide(name)).not.toContain("get_component");
+		}
 	});
 
 	it("a name that does not exist is an error with the ones there are", () => {
 		const result = run("get_guide", { name: "nada" });
 		expect(result).toMatchObject({ isError: true });
-		expect(result.text).toMatch(
-			/^No guide "nada"\. Guides: .*product-home.*brand, install, mcp, typography, update\.$/,
-		);
+		expect(result.text).toMatch(/^No guide "nada"\. Guides: brand, install, mcp, typography, update\.$/);
 	});
 });
 
@@ -93,14 +95,6 @@ it("search finds the guides and says where their detail is", () => {
 	const { guides } = JSON.parse(run("search", { query: "instalar Next.js" }).text);
 	expect(guides[0]).toMatchObject({ name: "install", detail: "get_guide", url: `${SITE}start/install/` });
 	expect(guides[0]).not.toHaveProperty("text");
-});
-
-it.each([
-	["portada", "product-home"],
-	["restaurante", "local-business"],
-])("search finds the recipe for «%s»", (query, name) => {
-	const { guides } = JSON.parse(run("search", { query }).text);
-	expect(guides).toContainEqual(expect.objectContaining({ name, kind: "recipe", detail: "get_guide" }));
 });
 
 describe("a new guide", () => {

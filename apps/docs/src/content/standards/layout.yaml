@@ -52,15 +52,18 @@ rules:
           review: Que cada etiqueta quede más cerca de su campo que del anterior y que los rellenos sean los habituales.
 
     - id: LAY-003
-      title: El ancho de la página lo pone Container
-      level: must
+      title: Lo que se lee o se usa va dentro de Container
+      short: El ancho de la página
+      level: should
       appliesTo: app
       statement: >-
-          El contenido de una página va dentro de `Container`, que aplica el ancho máximo (1280) y el margen lateral: 16
-          en móvil y 32 desde `lg`.
+          Recomendamos `Container` para el contenido de una página: pone el ancho máximo (1280) y el margen lateral, 16
+          en móvil y 32 desde `lg`. Una foto, un fondo o una escena pueden llegar al borde de la pantalla. Si lo hacen,
+          que su texto siga alineado con el resto, que se vean bien en una pantalla muy ancha y que la página no se
+          mueva de lado.
       rationale: >-
-          Con el mismo contenedor, la cabecera, el contenido y el pie quedan alineados en todas las páginas y en todas las
-          apps.
+          Con el mismo contenedor, la cabecera, el contenido y el pie quedan alineados en todas las páginas. Lo que
+          llega al borde da aire y presencia, mientras el texto no pierda su sitio.
       examples:
           good:
               - caption: El contenedor pone el ancho y los márgenes
@@ -74,7 +77,7 @@ rules:
                     <main className="mx-auto max-w-[1200px] px-5">{children}</main>
       verification:
           kind: review
-          review: Que las páginas nuevas usen `Container` y no un ancho propio.
+          review: Mirar la página a 390, 1440 y 1920. El borde izquierdo de los textos tiene que coincidir, y nada se desplaza de lado.
 
     - id: LAY-004
       title: Cada tipo de pieza tiene su radio
@@ -148,7 +151,8 @@ rules:
       appliesTo: all
       statement: >-
           Dos zonas se separan con una sola cosa. Primero se prueba con espacio, después con un fondo distinto y, si no
-          basta, con un borde. No se mete una tarjeta dentro de otra.
+          basta, con un borde. Dentro de una tarjeta, mejor espacio o una línea que otra tarjeta. Si anidas dos, que la de
+          dentro lleve solo el fondo, sin borde ni sombra.
       rationale: >-
           Cada línea y cada caja es algo más que mirar. Tres separadores a la vez pesan más que lo que separan.
       examples:

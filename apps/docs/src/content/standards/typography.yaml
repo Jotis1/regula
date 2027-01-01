@@ -6,17 +6,18 @@ rules:
     - id: TYP-001
       title: Geist para la interfaz, Bricolage para titulares y Mono para código
       short: Geist, Bricolage y Mono
-      level: must
+      level: should
       appliesTo: all
       statement: >-
-          Geist (`font-body`) en todo lo funcional. Bricolage Grotesque (`font-display`) solo en titulares y cifras
-          destacadas, desde `display-xs`. Geist Mono (`font-mono`) solo en código, teclas,
-          identificadores y secretos.
+          Recomendamos Geist (`font-body`) en todo lo funcional, Bricolage Grotesque (`font-display`) en titulares y
+          cifras destacadas, desde `display-xs`, y Geist Mono (`font-mono`) en código, teclas, identificadores y
+          secretos. Una web con marca propia puede usar sus letras. Si cambias alguna, que cada familia tenga un solo
+          papel y lo mantenga, que la de cuerpo se lea bien a 14 px y que tenga los acentos y los signos de sus idiomas.
       rationale: >-
-          Bricolage tiene carácter en grande y cansa en un párrafo. Si cada familia hace siempre lo mismo, se distingue un
-          titular, un texto y un código sin leerlos.
+          Bricolage tiene carácter en grande y cansa en un párrafo. Si cada familia hace siempre lo mismo, se distingue
+          un titular, un texto y un código sin leerlos.
       exceptions:
-          - where: Una app hecha para un cliente (`COL-009`)
+          - where: Una app o una web con marca propia (`COL-009`)
             why: >-
                 Puede cambiar las tres familias por las suyas con `@theme inline`. Cómo se hace está en
                 `https://regula.jotis.me/start/typography/` y en `get_guide` con `typography`. Cada una sigue con su papel,
@@ -30,17 +31,20 @@ rules:
                 visual: families-swapped
       verification:
           kind: review
-          review: Que `font-display` solo salga en titulares y cifras, y `font-mono` solo en código, teclas, identificadores y secretos.
+          review: Decir el papel de cada familia en una frase. Si dos hacen lo mismo, sobra una.
 
     - id: TYP-002
-      title: Los titulares no van en bold
-      level: must
+      title: Un titular destaca en semibold
+      level: should
       appliesTo: all
       statement: >-
-          Los estilos `display-*` van en semibold o en un peso menor, nunca en bold. La única excepción es la marca
-          «jotis.me» (BRA-001). Etiquetas y botones van en medium o semibold, y los párrafos, en regular.
+          Recomendamos los estilos `display-*` en semibold o en un peso menor. Etiquetas y botones, en medium o
+          semibold, y los párrafos, en regular. Si quieres un titular en bold, que sea uno por página, en grande, con
+          las líneas a su alrededor en un peso menor, y mira que las letras no se empasten. La marca «jotis.me» va
+          siempre en bold (BRA-001).
       rationale: >-
-          Un titular ya destaca por su tamaño y su familia. En bold, Bricolage se empasta y pesa más que lo que presenta.
+          Un titular ya destaca por su tamaño y su familia. En bold, Bricolage se empasta en los tamaños pequeños y pesa
+          más que lo que presenta.
       examples:
           good:
               - caption: "Título de página en una app: `display-sm-semibold`."
@@ -50,20 +54,24 @@ rules:
                 visual: display-bold
       verification:
           kind: review
-          review: Que ningún texto con `font-display` lleve `font-bold`, salvo la marca.
+          review: Mirar la página de lejos. Tiene que haber un solo texto que pese más que los demás.
 
     - id: TYP-003
-      title: El tamaño sale de la escala
-      level: must
+      title: El tamaño sale de la escala, y el titular de una portada se puede salir
+      short: El tamaño de un texto
+      level: should
       appliesTo: all
       statement: >-
-          El tamaño de un texto es un estilo de la escala, de `text-xs` a `display-2xl`, con su interlineado y su
-          interletrado. Por defecto en la interfaz, `text-sm`; para leer, `text-md`; título de página en una app,
-          `display-sm-semibold`; cifra destacada, `display-md-semibold`. El nivel de un encabezado dice el orden de la página,
-          no el tamaño: el `h1` puede ser discreto si lo que manda es un dato.
+          Recomendamos que el tamaño de un texto sea un estilo de la escala, de `text-xs` a `display-2xl`, con su
+          interlineado y su interletrado. Por defecto en la interfaz, `text-sm`; para leer, `text-md`; título de página
+          en una app, `display-sm-semibold`; cifra destacada, `display-md-semibold`; titular de una portada, de
+          `display-lg` a `display-xl`, un paso menos en el móvil. Ese titular puede ser más grande y llevar las líneas
+          más juntas, si las letras no se pisan, cabe entero a 320 px y crece con el zoom. El nivel de un encabezado
+          dice el orden de la página, no el tamaño: el `h1` puede ser discreto si lo que manda es un dato.
       rationale: >-
           Cada estilo trae el interlineado que le toca, y los grandes, el interletrado un 2 % más cerrado. Un tamaño a
-          mano se salta los dos y deja la pantalla con once tamaños parecidos.
+          mano se salta los dos y deja la pantalla con once tamaños parecidos. Un titular de portada es uno solo y se
+          dibuja con calma.
       exceptions:
           - where: Un dibujo o un lienzo de tamaño fijo, como una escena de un directo o el contador de un avatar
             why: Su texto es parte del dibujo y mide lo que mida él. El motivo se escribe junto al código.
@@ -89,15 +97,17 @@ rules:
                     <h4 className="text-md font-semibold text-secondary">Gastos de octubre</h4>
       verification:
           kind: review
-          review: Que cada texto use el estilo de su papel. Que no haya tamaños escritos a mano lo comprueba «Normas de desarrollo», en la web y en el paquete.
+          review: Que cada texto use el estilo de su papel. Un titular fuera de la escala se mira a 320 px y con el zoom al 200 %. Que no haya otros tamaños escritos a mano lo comprueba «Normas de desarrollo», en la web y en el paquete.
 
     - id: TYP-004
-      title: Un párrafo mide 720 px como mucho
-      level: must
+      title: Una línea de texto se lee mejor si no es muy larga
+      short: El ancho de un párrafo
+      level: should
       appliesTo: all
       statement: >-
-          Un párrafo no pasa de `paragraph-max-width` (720 px), aunque su contenedor sea más ancho. En Tailwind,
-          `max-w-paragraph`.
+          Recomendamos que un párrafo no pase de `paragraph-max-width` (720 px), aunque su contenedor sea más ancho. En
+          Tailwind, `max-w-paragraph`. Si lo quieres más ancho, sube también el tamaño de la letra, para que cada línea
+          se quede en unos 75 caracteres.
       rationale: >-
           En una línea muy larga cuesta encontrar el principio de la siguiente.
       examples:
@@ -113,7 +123,7 @@ rules:
                     <p className="w-full text-md text-tertiary">{description}</p>
       verification:
           kind: review
-          review: Mirar los textos largos en una pantalla ancha y comprobar que no pasan de 720 px.
+          review: Mirar los textos largos en una pantalla ancha y contar los caracteres de una línea. Más de 90 cansan.
 
     - id: TYP-005
       title: Las cifras de un dato ocupan todas lo mismo

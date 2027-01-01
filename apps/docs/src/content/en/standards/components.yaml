@@ -14,10 +14,11 @@ rules:
         review: Count the `primary` buttons in each view and each modal.
 
     CMP-002:
-        title: A table shows data and nothing else
+        title: In a table, the data comes first
         statement: >-
-            Tables are plain: a single main column, the first one, and thin dividers in `border-secondary`. Figures go on
-            the right.
+            We recommend tables with no decoration: a single main column, the first one, thin dividers in
+            `border-secondary` and figures on the right. If you add colour, icons or bars, put them in one column only,
+            the one people look for as they go down the table, and keep the figures aligned.
         rationale: >-
             People search and compare in a table. Borders and coloured backgrounds compete with the data, and when
             everything is bold there is no telling where to start reading.
@@ -25,7 +26,7 @@ rules:
             - One main column and thin lines.
         bad:
             - Everything in bold, with brand borders and coloured rows.
-        review: That there is a single `primary` column, and no decoration that is not data.
+        review: Look for one specific piece of data. If your eye goes to a decoration first, it is not needed.
 
     CMP-003:
         title: One banner at a time
@@ -168,41 +169,42 @@ rules:
         review: Look at the piece inside a page in the light theme.
 
     CMP-012:
-        title: On a live stream, only what arrives, leaves or changes moves
+        title: On a live stream, what arrives, leaves or changes moves
         statement: >-
-            What appears (an alert, the latest message, the first row of events) comes in over 250 ms with a fade and a
-            rise of 8 px, and goes out in 200 ms. A figure or a bar moves to its new value in 300 ms at most when the data
-            changes, and the figure of an alert counts up from zero as it comes in. With `prefers-reduced-motion`, there
-            is only the fade, and the new value shows at once. There are no equalisers, loops or glows. The exception is
-            the animated emotes that the audience sends, with a still version for people who ask for less motion.
+            We recommend that what appears (an alert, the latest message, the first row of events) comes in over 250 ms
+            with a fade and a rise of 8 px, and goes out in 200 ms. A figure or a bar moves to its new value in 300 ms
+            at most, and the figure of an alert counts up from zero as it comes in. The animated emotes of the audience
+            move. If you add a loop, make it slow, keep it away from what is read and let the streamer turn it off.
+            Always: nothing flashes, and with `prefers-reduced-motion` only the fade is left, the new value shows at
+            once, and the emotes and the loops stay still.
         rationale: >-
-            It applies STA-003 to a live stream: people have to notice that something has arrived. A loop, on the other
-            hand, competes with the game for hours. An emote is part of what somebody has written, and leaves with their
-            message.
+            It applies STA-003 to a live stream: people have to notice that something has arrived. A loop competes with
+            the game for hours. An emote is part of what somebody has written, and leaves with their message.
         good:
             - The alert comes in when it mounts and goes out with `motion`
         bad:
             - An alert that pulses while it is on screen
-        review: >-
-            Watch the scene for a minute while nothing happens. Nothing should move except the clock and the emotes in the
-            chat.
+        review: Watch the scene for a minute while nothing happens. Whatever moves must not take your eyes off the game.
 
     CMP-013:
-        title: A live stream has a single accent, and "Live" is not red
-        short: A single accent on a live stream
+        title: A live stream has one accent, and "Live" is not red
+        short: The colour of a live stream
         statement: >-
-            On a live stream the accent is indigo: `bg-brand-solid` in the alert icons and the fill of the bars, and
-            `fg-brand-primary` in the dots. The role of each user in the chat uses the `utility-*` scales. The platform
-            logos are white, not in their own colour. "Live" has the green dot of `StreamStatus`, never a red one.
+            We recommend a single accent on a live stream: `bg-brand-solid` in the alert icons and the fill of the bars,
+            and `fg-brand-primary` in the dots, with the platform logos in white. The accent is the indigo or the colour
+            of the channel, set with `brandCss` so that all the pieces change at once. If you use more colours, let each
+            one mean something and make sure they can all be read over the video. The role of each user in the chat uses
+            the `utility-*` scales. Always: "Live" has the green dot of `StreamStatus`, not a red one.
         rationale: >-
-            In the system, red means error. A red "Live" says that something is wrong just when everything is going well.
-            The red of YouTube and the purple of Twitch, repeated in every message, would be two more accents.
+            In the system, red means error. A red "Live" says that something is wrong just when everything is going
+            well. The colour of a channel is part of how people recognise it; the red of YouTube and the purple of
+            Twitch, repeated in every message, belong to others.
         good:
             - >-
                 "Live" with the green dot of `StreamStatus`.
         bad:
             - In red it looks like an error notice.
-        review: That the scene has no accent other than indigo, and no red that is not an error.
+        review: Say what each colour of the scene means, and check that red is only used for an error.
 
     CMP-015:
         title: The place sets the size of the control

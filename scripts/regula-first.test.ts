@@ -22,7 +22,7 @@ test("a new screen without asking Regula is stopped, and the message says how to
 	const { exitCode, message } = write("new", "Screen.tsx");
 	expect(exitCode).toBe(2);
 	expect(message).toContain("`search`");
-	expect(message).toContain("`get_guide`");
+	expect(message).toContain("`list_standards`");
 });
 
 test.each(["PostToolUse", "PostToolUseFailure"])(

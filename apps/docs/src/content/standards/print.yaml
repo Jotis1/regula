@@ -82,15 +82,16 @@ rules:
           review: Generar el documento con la app en oscuro y comprobar que sale igual.
 
     - id: PRT-004
-      title: Fondo blanco, sin sombras ni tarjetas
-      level: must
+      title: El papel, en blanco
+      level: should
       appliesTo: app
       statement: >-
-          El fondo es blanco, sin sombras, tarjetas ni fondos de adorno. Para separar, espacio o una línea de 0,75 pt en
-          `border-secondary`.
+          Recomendamos fondo blanco, sin sombras ni tarjetas. Para separar, espacio o una línea de 0,75 pt en
+          `border-secondary`. Si pones un fondo de color, que sea muy claro, en una zona pequeña, y que el texto se lea
+          también impreso en blanco y negro.
       rationale: >-
-          Un documento se lee muchas veces en blanco y negro. El color y las cajas de la pantalla ahí sobran: gastan tinta y
-          se quedan en manchas grises.
+          Un documento se lee muchas veces en blanco y negro. El color y las cajas de la pantalla ahí gastan tinta y se
+          quedan en manchas grises.
       examples:
           good:
               - caption: Texto oscuro sobre blanco y una línea fina para separar.
@@ -100,7 +101,7 @@ rules:
                 visual: color-card
       verification:
           kind: review
-          review: Imprimir o previsualizar en blanco y negro y comprobar que no hay manchas.
+          review: Imprimir o previsualizar en blanco y negro, y comprobar que todo se lee.
 
     - id: PRT-005
       title: La cabecera de una tabla se repite y una fila no se parte

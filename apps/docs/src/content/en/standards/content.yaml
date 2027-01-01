@@ -19,7 +19,9 @@ rules:
         title: A friendly voice, without jargon
         statement: >-
             The voice is friendly and relaxed, with dry humour. People who use the app do not feel that they are talking to a
-            company without feelings, or to someone who lives in a terminal. No technical jargon and no niche references.
+            company without feelings, or to someone who lives in a terminal. Instead of technical
+            jargon or niche references, the word that anybody would use. If a technical term is needed, it is explained
+            in the same sentence.
         rationale: >-
             The voice is part of the product: with the same one in every app, people recognise the suite. Jargon leaves out
             anyone who does not know it.
@@ -30,20 +32,19 @@ rules:
         review: That the new text sounds like a person and has no technical terms that the user does not need.
 
     CNT-003:
-        title: One joke per screen at most, and none where it hurts
+        title: One joke per screen, and none where it hurts
         statement: >-
-            One joke per screen at most, and if it does not make the text better, take it out. There is room for humour in
-            empty states, confirmations, loading and errors without consequences. In payments, deletions and serious
-            failures, the text is clear and serious.
+            We recommend one joke per screen, in empty states, confirmations, loading and errors without consequences.
+            If there are more, let them be part of the tone of the whole page, and let none of them hide what people
+            need to know. Always: in payments, deletions and serious failures, the text is clear and serious.
         rationale: >-
-            A joke is welcome when it is not in the way. Someone who has just lost money or data reads it as mockery, and two
-            on the same screen are tiring.
+            A joke is welcome when it is not in the way. Someone who has just lost money or data reads it as mockery.
         good:
             - 'Humour on saving: "Saved. You won''t forget it now."'
             - 'In the failed payment, not a single joke: "The payment didn''t go through. The card has expired."'
         bad:
             - 'A joke in a failed payment: "Your card has gone on holiday."'
-        review: Count the jokes on each screen, and check that there are none in payments, deletions or serious failures.
+        review: Take each joke out and see if the text reads just as well or better. And that there are none in payments, deletions or serious failures.
 
     CNT-004:
         title: A button says what it does, with a verb
@@ -87,11 +88,13 @@ rules:
         review: Trigger each new error and check that the message says what is wrong and how to carry on.
 
     CNT-007:
-        title: No emojis, and exclamation marks only if something is really good
+        title: An icon rather than an emoji, and exclamation marks for what deserves them
         short: Emojis and exclamation marks
         statement: >-
-            The interface has no emojis, either in the texts or in place of an icon (ICN-001). Exclamation marks are saved
-            for when something is really good.
+            We recommend icons from the library (ICN-001) instead of emojis, and saving exclamation marks for when
+            something is really good. If you use an emoji, let it go with a text that is clear without it, give it
+            `aria-hidden` and do not use it as the icon of a button. The ones that people write, as in a chat, are
+            respected.
         rationale: >-
             Each system draws emojis in its own way, and a screen reader reads them out by name. If everything has an
             exclamation mark, nothing stands out.
@@ -99,4 +102,4 @@ rules:
             - 'The same thing, said calmly: "Expense saved."'
         bad:
             - Emojis and exclamation marks for something that happens ten times a day.
-        review: That every exclamation mark is justified. The check "Normas de desarrollo" makes sure that the code has no emojis.
+        review: Read the text without the emojis and without the exclamation marks. If it says the same, decide whether they add tone or are not needed.

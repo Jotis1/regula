@@ -365,9 +365,9 @@ describe("guía", () => {
 			"## Color",
 			"## Marca",
 			"## Documentos y PDF",
-			"- **CMP-012. En un directo solo se mueve lo que llega, se va o cambia.** Debe.",
+			"- **CMP-012. En un directo se mueve lo que llega, se va o cambia.** Recomendación.",
 			"Jotis.icons.SearchLg",
-			"- **CMP-001. Una acción principal por vista.** Debe.",
+			"- **CMP-001. Una acción principal por vista.** Obligatoria.",
 			"  - Esto no: Con dos primarios juntos, ninguno es la acción principal.",
 			"- **ACC-008. ",
 			...[

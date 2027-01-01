@@ -183,11 +183,11 @@ export const COMPONENT_KEYWORDS: Readonly<Record<string, string>> = {
 	select: "desplegable opciones combobox listbox picker selector lista de",
 	checkbox: "casilla marcar check",
 	toggle: "interruptor switch encender apagar",
-	table: "tabla datos data grid ordenable",
+	table: "tabla datos data grid ordenable ordenar paginar",
 	alert: "aviso error callout mensaje",
 	"toast-provider": "aviso notificación deshacer borrar snackbar toaster flotante",
 	"tree-view": "árbol carpetas arrastrar mover ordenar soltar",
-	modal: "diálogo ventana dialog popup emergente confirmar confirmación lightbox delete confirmation confirm dialog",
+	modal: "diálogo ventana dialog popup emergente confirmar confirmación lightbox delete confirmation confirm dialog cambios sin guardar",
 	tooltip: "ayuda globo hint",
 	tabs: "pestañas",
 	badge: "etiqueta insignia chip píldora pill estado",
@@ -202,7 +202,7 @@ export const COMPONENT_KEYWORDS: Readonly<Record<string, string>> = {
 	"activity-feed": "actividad comentarios historial timeline línea de tiempo cronología",
 	"stream-scene": "escena empezando pausa offline",
 	"stream-alert": "alerta follow sub raid",
-	"chat-box": "chat mensajes",
+	"chat-box": "chat mensajes moderar",
 	slideout: "drawer sheet cajón panel lateral bandeja side panel",
 	autocomplete: "combobox typeahead autocompletar sugerencias",
 	"progress-steps": "stepper wizard asistente pasos",
@@ -243,7 +243,7 @@ export const COMPONENT_KEYWORDS: Readonly<Record<string, string>> = {
 	"message-input": "prompt escribir mensaje chat caja",
 	"text-editor": "wysiwyg texto enriquecido rich text",
 	"color-picker": "selector de color paleta cuentagotas",
-	"calendar-view": "calendario agenda horario semana mes",
+	"calendar-view": "calendario agenda horario semana mes citas crear evento",
 	rating: "estrellas puntuación valorar stars",
 	"rating-badge": "premio reseñas estrellas",
 	"line-chart": "líneas área evolución sparkline",
@@ -262,7 +262,7 @@ export const COMPONENT_KEYWORDS: Readonly<Record<string, string>> = {
 	"social-button-group": "login iniciar sesión entrar",
 	footer: "pie de página",
 	container: "layout",
-	card: "tarjeta tarjetas caja panel surface box",
+	card: "tarjeta tarjetas caja panel surface box tablero kanban board arrastrar",
 	"page-header": "cabecera título de página",
 	"section-header": "cabecera título de sección encabezado",
 	"pricing-card": "precio plan tarifa suscripción",
@@ -309,7 +309,7 @@ export function catalogComponents(): string[] {
 /** The section of the header that a route belongs to, or `undefined` on the home page. */
 export function sectionOf(pathname: string): SectionId | undefined {
 	const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
-	if (["/start/", "/recipes/", "/changelog/"].some((p) => path.startsWith(p))) return "start";
+	if (["/start/", "/changelog/"].some((p) => path.startsWith(p))) return "start";
 	if (path.startsWith("/icons/")) return "icons";
 	if (path.startsWith("/standards/")) return "standards";
 	if (path.startsWith("/components/")) return "components";

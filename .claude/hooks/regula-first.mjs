@@ -17,7 +17,7 @@ try {
 		writeFileSync(mark, "");
 		console.error(
 			"This creates an interface file and nothing has been asked to Regula in this session. " +
-				"Look for what already exists with `search`, or read the recipe of the page with `get_guide` " +
+				"Look for what already exists with `search`, or read the composition standards with `list_standards` " +
 				"(MCP server `regula`), and create the file again. If the server is down, say so and create it anyway.",
 		);
 		process.exitCode = 2;

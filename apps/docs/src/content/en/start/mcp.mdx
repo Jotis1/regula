@@ -16,7 +16,7 @@ import mcpConfig from "../../../../../../.mcp.json?raw";
 
 export const OPENSPEC_RULE = `rules:
     design:
-        - If the change touches the UI, say which Regula recipe, standards and components you looked up, which ones you use, and why nothing fits for each piece you build yourself`;
+        - If the change touches the UI, say which Regula standards and components you looked up, which ones you use, and why nothing fits for each piece you build yourself`;
 
 Regula has a remote MCP server at `https://regula.jotis.me/mcp`. It is read-only: it writes nothing, asks for no account or key and does not call other services. It answers with what this site publishes, so a standard, a prop or a token is the one in the guide and not a copy.
 
@@ -77,7 +77,7 @@ The same data that the server uses is published as files, in case you prefer to 
 		{ term: "/tokens.json", text: "The tokens with their category, their use and their value in each theme." },
 		{ term: "/icons.json", text: "The icon galleries with the `import` of each one." },
 		{ term: "/changes.json", text: "What has changed in each version of the packages and whether it breaks anything." },
-		{ term: "/guides.json", text: "The Get started guides, such as the installation one, and the recipes, in Markdown and with their code." },
+		{ term: "/guides.json", text: "The Get started guides, such as the installation one, in Markdown and with their code." },
 	]}
 />
 

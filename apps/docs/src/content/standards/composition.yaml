@@ -1,6 +1,6 @@
 prefix: CPS
 title: Composición
-description: Qué manda en una pantalla, en qué orden se lee, qué sobra y qué no puede perder quien la usa. Son recetas para decidir y se comprueban mirando la pantalla.
+description: Qué manda en una pantalla, en qué orden se lee, qué sobra, qué falta y qué no puede perder quien la usa. Ayudan a decidir y se comprueban mirando la pantalla.
 # Before the rest of the design areas: it says what to decide before choosing colors, sizes or pieces
 order: 9.5
 rules:
@@ -137,16 +137,18 @@ rules:
           review: En lo que se compara, el mismo dato cae en línea recta. En lo que se elige, la diferencia se ve sin leer lo que las opciones tienen en común.
 
     - id: CPS-007
-      title: Cuando algo se repita o no ayude a entender, decidir o actuar, quítalo
+      title: Cuando algo se repita o no aporte, quítalo
       short: Quitar lo que sobra
       level: should
       appliesTo: all
       statement: >-
-          Cada elemento tiene que ganarse el sitio. Un dato se dice una vez. Un título que nombra lo que ya se ve, un
-          adorno que no informa y una opción que ahí no se puede usar sobran.
+          Cada elemento tiene que ganarse el sitio. Un dato se dice una vez, y sobran un título que nombra lo que ya se
+          ve y una opción que ahí no se puede usar. Ayudar a entender, a decidir o a actuar es un motivo para quedarse.
+          Dar carácter también lo es, si no compite con lo que manda (CPS-001). Quitar no es la meta: si la página se
+          queda sin nada que recordar, se ha quitado de más.
       rationale: >-
-          Lo que sobra compite con lo que importa. Añadir es fácil y nadie pide el motivo; por eso hay que
-          pedírselo a lo que se queda.
+          Lo que sobra compite con lo que importa. Pero si ante la duda siempre se quita, todas las páginas acaban
+          iguales.
       examples:
           good:
               - caption: De dónde, a dónde y a qué hora, dicho una vez.
@@ -156,7 +158,7 @@ rules:
                 visual: said-thrice
       verification:
           kind: review
-          review: Tapar cada elemento. Si no se pierde nada, sobra.
+          review: Tapar cada elemento. Si no se pierde información ni carácter, sobra.
 
     - id: CPS-008
       title: Cuando el contenido no llene su sitio, cambia el sitio; cuando no quepa, elige qué se queda
@@ -186,9 +188,9 @@ rules:
       level: should
       appliesTo: all
       statement: >-
-          Lo que distingue una página es lo que enseña: su producto, su sitio, su manera de resolver el problema. Eso va en
-          la primera pantalla. Se distingue por el contenido, no por cambiar la marca (BRA-003). Si no se sabe qué tiene de
-          propio, se pregunta antes de dibujar.
+          Lo que distingue una página es lo que enseña: su producto, su sitio, su manera de resolver el problema. Eso va
+          en la primera pantalla. Su color y su letra ayudan si tiene marca propia (COL-009), pero no lo sustituyen. Si
+          no se sabe qué tiene de propio, se pregunta antes de dibujar.
       rationale: >-
           Sin nada propio, todas las páginas acaban en el mismo esqueleto: titular, dos botones y tres tarjetas. Un adorno
           distinto no lo arregla.
@@ -331,3 +333,27 @@ rules:
       verification:
           kind: review
           review: Borrar algo de cada tipo. O se puede deshacer, o antes ha salido una pregunta con su nombre.
+
+    - id: CPS-016
+      title: Cuando una página presente algo, que cada parte lo enseñe y no solo lo cuente
+      short: Enseñar, no solo contar
+      level: should
+      appliesTo: all
+      statement: >-
+          En una página que presenta algo, cada parte lleva algo que se entiende de un vistazo: una cifra, una muestra, una
+          foto, un icono que ayuda a encontrar o una caja que separa. No se pide adorno: un dibujo que no dice nada ni da
+          carácter sigue sobrando (CPS-007). Si una parte se queda solo en texto, que no la siga otra igual. En una pantalla
+          de trabajo o en un texto largo no hace falta.
+      rationale: >-
+          Quien llega a una página nueva la recorre antes de leerla. Si solo encuentra títulos con su párrafo, todas las
+          partes le parecen la misma, y se va sin saber qué había.
+      examples:
+          good:
+              - caption: Sin leer ya se ve cuánto reposa, qué días abre y qué cuesta.
+                visual: each-part-shows
+          bad:
+              - caption: Lo mismo, contado. Las tres partes se ven iguales.
+                visual: each-part-tells
+      verification:
+          kind: review
+          review: Mirar la página entera, en pequeño y sin leer. Si tres partes seguidas son solo texto o se ven iguales, falta algo que enseñar.

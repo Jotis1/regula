@@ -6,6 +6,8 @@ description: "Header of a section inside a page: title, description, actions and
 
 **Use.** Settings pages and long forms: one header per group of fields.
 
+**On a home page.** With `size="lg"`, the title is in Bricolage, in `display-sm` (`display-xs` in a narrow place), and the description in `text-lg`. Set `divider={false}`: between the sections of a home page, space already separates.
+
 **Narrow spaces.** If the title and the actions do not fit in one row, the actions move down to their own.
 
 **Details.** It works without JavaScript. The title is an `<h2>`, below the `<h1>` of `PageHeader`. In a section inside another one, `headingLevel={3}` changes the tag without changing the look.

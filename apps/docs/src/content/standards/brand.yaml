@@ -49,15 +49,17 @@ rules:
           review: Que el icono salga de `AppIcon` o de los SVG del paquete, sin retoques.
 
     - id: BRA-003
-      title: El tono de la app solo vive en su icono
-      level: must
+      title: En una app de la suite, el tono vive en su icono
+      level: should
       appliesTo: app
       statement: >-
-          El tono de una app se usa en su icono y en su favicon. La interfaz de todas las apps sigue en `brand` índigo: el
-          icono identifica la app, no la tiñe.
+          Recomendamos que el tono de una app de la suite se quede en su icono y en su favicon, y que su interfaz siga
+          en `brand` índigo. Si una página necesita su propio color, cámbialo entero con `brandCss` (COL-009), no en un
+          botón suelto, y comprueba que no se confunde con un estado. Una web con marca propia, como una personal o la
+          de un cliente, elige su color.
       rationale: >-
-          Con el mismo color de marca, quien sabe usar una app sabe usar las demás. Y los verdes y naranjas de algunos iconos
-          se confundirían con los estados.
+          Con el mismo color de marca, quien sabe usar una app de la suite sabe usar las demás. Y los verdes y naranjas
+          de algunos iconos se confundirían con los estados.
       examples:
           good:
               - caption: El icono de Regula en su tono y el botón en índigo.
@@ -67,7 +69,7 @@ rules:
                 visual: hue-in-interface
       verification:
           kind: review
-          review: Que el tono de la app no salga en ningún sitio fuera de su icono.
+          review: Que el color de marca sea uno solo en toda la app, y que ningún botón parezca un aviso.
 
     - id: BRA-004
       title: Una app nueva elige sus letras y su tono con las mismas reglas

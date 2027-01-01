@@ -338,6 +338,15 @@ const Albums = ({ children }: { children: ReactNode }) => (
 	</Screen>
 );
 
+// ── A bakery ───────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const WEEK = ["L", "M", "X", "J", "V", "S", "D"];
+const bakery = [
+	["Reposo de un día", "La masa descansa veinte horas antes de ir al horno."],
+	["Cuándo abrimos", "De martes a sábado. Lunes y domingo, cerrado."],
+	["Pan de centeno", "Una hogaza de un kilo cuesta 4,20 €."],
+];
+
 export const composition = {
 	"one-lead": () => (
 		<Screen className="h-72 justify-between">
@@ -687,5 +696,52 @@ export const composition = {
 		<Albums>
 			<span className="text-secondary">Elemento borrado</span>
 		</Albums>
+	),
+	"each-part-shows": () => (
+		<Screen className="h-80 justify-between">
+			<div className="flex flex-col gap-3">
+				<div className="flex items-baseline gap-2">
+					<span className="font-display text-display-xs font-semibold text-primary">20 h</span>
+					<span className="text-sm text-tertiary">de reposo</span>
+				</div>
+				<div className="flex h-2 gap-1">
+					<span className="w-2/24 rounded-full bg-quaternary" />
+					<span className="flex-1 rounded-full bg-brand-solid" />
+					<span className="w-2/24 rounded-full bg-quaternary" />
+				</div>
+			</div>
+			<div className="flex justify-between">
+				{WEEK.map((day, i) => (
+					<span
+						// biome-ignore lint/suspicious/noArrayIndexKey: two days share a letter, and the week never changes
+						key={i}
+						className={`flex size-7 items-center justify-center rounded-full text-sm font-semibold ${
+							i === 0 || i === 6
+								? "text-quaternary"
+								: "bg-primary text-primary ring-1 ring-primary ring-inset"
+						}`}
+					>
+						{day}
+					</span>
+				))}
+			</div>
+			<div className="flex items-center justify-between rounded-lg bg-secondary p-4">
+				<span className="flex flex-col text-sm">
+					<span className="font-semibold text-primary">Pan de centeno</span>
+					<span className="text-tertiary">1 kg</span>
+				</span>
+				<span className="text-lg font-semibold text-primary">4,20 €</span>
+			</div>
+		</Screen>
+	),
+	"each-part-tells": () => (
+		<Screen className="h-80 justify-between">
+			{bakery.map(([title, text]) => (
+				<div key={title} className="flex flex-col gap-1">
+					<span className="text-md font-semibold text-primary">{title}</span>
+					<span className="text-sm text-tertiary">{text}</span>
+				</div>
+			))}
+		</Screen>
 	),
 };

@@ -88,6 +88,16 @@ export const estructuraDePagina: Record<string, Start> = {
 		shortcuts: [
 			{ label: "Lista con buscador", props: { search: "Buscador", tabs: "Pestañas" } },
 			{
+				label: "Sección de una portada",
+				props: {
+					size: "lg",
+					title: "Así queda tu mes",
+					description: "Lo que has gastado, lo que falta por pagar y lo que te queda.",
+					actions: null,
+					divider: false,
+				},
+			},
+			{
 				label: "Gráfica con periodos",
 				props: {
 					title: "Gasto por mes",

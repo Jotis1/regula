@@ -111,7 +111,6 @@ describe("catálogo de secciones", () => {
 	it("sectionOf marca la sección de cada ruta", () => {
 		expect(sectionOf("/")).toBeUndefined();
 		expect(sectionOf("/start/install/")).toBe("start");
-		expect(sectionOf("/recipes/pricing/")).toBe("start");
 		expect(sectionOf("/standards/color/")).toBe("standards");
 		expect(sectionOf("/components/")).toBe("components");
 		expect(sectionOf("/components/button/")).toBe("components");

@@ -1,6 +1,6 @@
-// The public JSON `/guides.json` (spec mcp-server, «Herramienta de guías» and «Recetas en el MCP»): the guides of
-// `src/content/start/` and the recipes of `src/content/recipes/`, each one as Markdown. The text comes from the same `.mdx` that the site paints. Its Markdown stays as written; what is not Markdown
-// becomes text here, and what nobody has classified stops the build instead of getting lost.
+// The public JSON `/guides.json` (spec mcp-server, «Herramienta de guías»): the guides of `src/content/start/`, each
+// one as Markdown. The text comes from the same `.mdx` that the site paints. Its Markdown stays as written; what is not
+// Markdown becomes text here, and what nobody has classified stops the build instead of getting lost.
 import { mdxToMdast } from "satteri";
 import ts from "typescript";
 import { parse } from "yaml";
@@ -138,7 +138,8 @@ function markdown(source: string, url: string, lang: Lang): string {
 export function guidesJson(files: Record<string, string>, version: string, site: string, lang: Lang = "es") {
 	const guides = Object.entries(files).map(([path, file]) => {
 		const [, folder = "", name = ""] = /([^/]+)\/([^/]+)\.mdx$/.exec(path) ?? [];
-		const kind: "recipe" | "guide" = folder === "recipes" ? "recipe" : "guide";
+		// The recipes that used to be here had another kind: whoever reads the file still finds the field
+		const kind = "guide" as const;
 		const [, front = "", body = ""] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(file) ?? [];
 		const { title, description } = parse(front) as { title: string; description: string };
 		const url = new URL(hrefIn(lang, `/${folder}/${name}/`), site).href;

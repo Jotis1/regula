@@ -4,17 +4,18 @@ description: Patrones, trazos a mano y maquetas. Funcionan mientras son pocos y 
 order: 16
 rules:
     - id: BKG-001
-      title: Un patrón de fondo va detrás de una cabecera, un estado vacío o una bienvenida
+      title: Un patrón de fondo luce detrás de una cabecera, un vacío o una bienvenida
       short: Dónde va un patrón de fondo
-      level: must
+      level: should
       appliesTo: all
       statement: >-
-          `BackgroundPattern` (rejilla, puntos, casillas, círculos o cuadrados) se usa solo detrás de cabeceras, estados
-          vacíos y bienvenidas, y siempre con su máscara de desvanecido. Lo mismo vale para las texturas de
-          `@jotis-me/assets/patterns`.
+          Recomendamos `BackgroundPattern` (rejilla, puntos, casillas, círculos o cuadrados) y las texturas de
+          `@jotis-me/assets/patterns` detrás de cabeceras, estados vacíos y bienvenidas, con su máscara de desvanecido.
+          Si lo pones en otro sitio, que sea muy suave, que se desvanezca antes de llegar a los datos y que lo de encima
+          se lea igual de bien.
       rationale: >-
-          Detrás de un título, el patrón da ambiente. Detrás de datos es ruido. Sin máscara se corta en seco y parece un
-          fallo.
+          Detrás de un título, el patrón da ambiente. Detrás de datos compite con ellos. Sin máscara se corta en seco y
+          parece un fallo.
       examples:
           good:
               - caption: Rejilla de puntos detrás de una bienvenida, desvanecida hacia los bordes.
@@ -24,18 +25,20 @@ rules:
                 visual: pattern-behind-data
       verification:
           kind: review
-          review: Que detrás de datos o formularios no haya patrón y que los demás lleven máscara.
+          review: Quitar el patrón y volver a ponerlo. Si con él cuesta más leer lo de encima, sobra o va demasiado fuerte.
 
     - id: BKG-002
-      title: Trazos a mano, uno o dos, nunca en pantallas de trabajo
-      level: must
+      title: Uno o dos trazos a mano dan carácter; muchos cansan
+      level: should
       appliesTo: all
       statement: >-
-          Los trazos de `@jotis-me/assets/hand-drawn` (subrayados, círculos, flechas y acentos) van uno o dos por vista, y
-          nunca en una pantalla de trabajo. Se ponen en línea dentro de un texto en `text-primary`, para que su tinta
-          cambie con el tema.
+          Recomendamos uno o dos trazos de `@jotis-me/assets/hand-drawn` (subrayados, círculos, flechas y acentos) por
+          vista, en páginas que se visitan de vez en cuando. Si pones más, o los llevas a una pantalla de trabajo, que
+          queden lejos de los datos y de lo que se pulsa, y que señalen algo. Van en línea dentro de un texto en
+          `text-primary`, para que su tinta cambie con el tema.
       rationale: >-
-          Un trazo a mano llama mucho la atención. En una bienvenida se agradece; en una tabla que se mira cada día, cansa.
+          Un trazo a mano llama mucho la atención. En una bienvenida se agradece; en una tabla que se mira cada día,
+          cansa.
       examples:
           good:
               - caption: Un subrayado en una bienvenida.
@@ -45,7 +48,7 @@ rules:
                 visual: strokes-at-work
       verification:
           kind: review
-          review: Contar los trazos de cada vista y que no haya ninguno en las pantallas de trabajo.
+          review: Decir qué señala cada trazo. Si dos señalan cosas distintas a la vez, elegir una.
 
     - id: BKG-003
       title: En un marco, mejor componentes reales que una captura

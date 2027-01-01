@@ -32,17 +32,21 @@ rules:
         review: That each label is closer to its field than to the previous one, and that the padding is the usual one.
 
     LAY-003:
-        title: Container sets the width of the page
+        title: What is read or used goes inside Container
+        short: The width of the page
         statement: >-
-            The content of a page goes inside `Container`, which applies the maximum width (1280) and the side margin: 16 on
-            a phone and 32 from `lg` up.
+            We recommend `Container` for the content of a page: it sets the maximum width (1280) and the side margin, 16
+            on a phone and 32 from `lg` up. A photo, a background or a scene can reach the edge of the screen. If they
+            do, keep their text aligned with the rest, make sure they look good on a very wide screen, and do not let
+            the page move sideways.
         rationale: >-
-            With the same container, the header, the content and the footer line up on every page and in every app.
+            With the same container, the header, the content and the footer line up on every page. What reaches the edge
+            gives air and presence, as long as the text keeps its place.
         good:
             - The container sets the width and the margins
         bad:
             - A width of its own, which does not match the header
-        review: That new pages use `Container` and not a width of their own.
+        review: Look at the page at 390, 1440 and 1920. The left edge of the texts has to match, and nothing scrolls sideways.
 
     LAY-004:
         title: Each type of piece has its radius
@@ -94,7 +98,8 @@ rules:
         title: Between two areas, a single divider
         statement: >-
             Two areas are separated by one thing only. Try space first, then a different background and, if that is not
-            enough, a border. Do not put a card inside another card.
+            enough, a border. Inside a card, space or a line is better than another card. If you nest two, let the inner
+            one have only the background, with no border or shadow.
         rationale: >-
             Each line and each box is one more thing to look at. Three dividers at once weigh more than what they separate.
         good:

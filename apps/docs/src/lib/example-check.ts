@@ -24,7 +24,6 @@ const PUBLIC = [
 	"features/visual/compositions.ts",
 	"features/visual/examples/*-compositions.tsx",
 	"components/standards/visuals/*.{ts,tsx}",
-	"components/recipes/screens.tsx",
 	"lib/snippet-usage.ts",
 ];
 

@@ -26,7 +26,7 @@ const text = (result: Awaited<ReturnType<Client["callTool"]>>) =>
 describe("conexión", () => {
 	it("initialize devuelve el nombre, la versión del contrato y la capacidad de herramientas, sin credenciales", async () => {
 		const client = await connect();
-		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.16.0" });
+		expect(client.getServerVersion()).toMatchObject({ name: SERVER_NAME, version: "0.17.0" });
 		expect(client.getServerCapabilities()).toHaveProperty("tools");
 		await client.close();
 	});
@@ -39,7 +39,10 @@ describe("conexión", () => {
 		expect(instructions).toMatch(/Before you create a component/);
 		expect(instructions).toContain("`list_changes`");
 		expect(instructions).toContain("A new app starts with `get_guide` and the name `install`");
-		expect(instructions).toContain("Before you compose a page, read its recipe with `get_guide`");
+		expect(instructions).toContain(
+			"Before you compose a page, call `list_standards` with `area: composition` and `detail`",
+		);
+		expect(instructions).not.toMatch(/recipe/);
 		expect(instructions).toContain("`node_modules` or the lockfile");
 		await client.close();
 	});

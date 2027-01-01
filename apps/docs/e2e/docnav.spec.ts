@@ -147,16 +147,6 @@ test("Normas: sus áreas y nada de componentes; Empezar: instalación", async ({
 		"Tipografía y textos largos",
 		"Servidor MCP",
 		"Historial de cambios",
-		"Portada de un producto",
-		"Portada de un negocio local",
-		"Carta o catálogo",
-		"Precios",
-		"Panel",
-		"Lista de gestión",
-		"Formulario",
-		"Tablero",
-		"Calendario",
-		"Panel del directo",
 	]);
 	await page.goto("/changelog/");
 	await expect(link(page, "Historial de cambios")).toHaveAttribute("aria-current", "page");

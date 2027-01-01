@@ -12,9 +12,40 @@ astroNote: "Without a directive it renders the month without JavaScript. Changin
 
 **Timed events.** The start time comes from `date` and the height from `duration` (60 min by default; the Figma draws from 30 to 120). Each event takes one of the colours of `Badge`. Events that overlap share the width of the column. One that goes past midnight continues on the next day, with its full times. With `onSelectEvent`, each event is a button, in the month too. Give your events an `id` to know which one it is.
 
-**Opening an event.** Put in `detail` what opens when it is pressed, usually an `EventDetail`, and take it away in `onCloseDetail`. The calendar shrinks and makes room for it on its right, so no day is covered. Escape closes it and the focus goes back to the event. With `selectedEvent` it stays marked. In the day view it takes the place of `aside`.
+**Opening an event.** Put in `detail` what opens when it is pressed, usually an `EventDetail`, and take it away in `onCloseDetail`. The calendar shrinks and makes room for it on its right, so no day is covered. Escape closes it and the focus goes back to the event. With `selectedEvent` it stays marked. In the day view it takes the place of `aside`. Store the `id` and not the whole event: that way, after an edit, the detail shows the new version.
 
-**Adding from a day.** With `onAddEvent`, pressing a day of the month opens a small card with its events and an "Add" button, which gives you the date. The form is up to you: the [calendar recipe](/recipes/calendar/) explains it in full.
+```tsx
+const [openId, setOpenId] = useState<string>();
+const [draft, setDraft] = useState<Draft>();
+const open = events.find((event) => event.id === openId);
+const close = () => setOpenId(undefined);
+
+<CalendarView
+	events={events}
+	actions={<Button onClick={() => setDraft({ date: new Date() })}>New event</Button>}
+	onSelectEvent={(event) => setOpenId(String(event.id))}
+	selectedEvent={openId}
+	onCloseDetail={close}
+	onAddEvent={(date) => setDraft({ date })}
+	detail={
+		open && (
+			<EventDetail
+				title={open.title}
+				time={open.start}
+				endTime={open.end}
+				date={open.day}
+				onEdit={() => setDraft(open)}
+				onDelete={() => remove(open)}
+				onClose={close}
+			/>
+		)
+	}
+/>
+```
+
+**Adding from a day.** With `onAddEvent`, pressing a day of the month opens a small card with its events and an "Add" button, which gives you the date. The form is up to you: a short one in a [`Modal`](/components/modal/), with the day already filled in. On saving, if the event is in another month, say so in a notice.
+
+**Deleting an event.** Delete straight away and show a notice with "Undo" ([CPS-015](/standards/composition/#cps-015)). If the event notifies other people, ask first: what reaches them can no longer be undone. Close the detail at the same time as you delete, and move the focus to something that is still there, such as "New event", because the event is no longer in the month.
 
 **Current time.** A `brand` line crosses the current week or day at the time of `today` (the system time if you do not pass it), with the time in the column of hours. It does not appear in a week or a day that does not contain today.
 
