@@ -4,6 +4,7 @@ description: Cómo usar los paquetes en una app de Next.js o de Astro.
 ---
 
 import Code from "../../components/compose/Code.astro";
+import { themeBlock } from "../../lib/theme-block";
 
 {/* The code with tabs goes here: inside a prop, MDX takes the first one of each line away */}
 
@@ -176,7 +177,17 @@ En Astro, `src/layouts/Layout.astro`:
 
 **En otro idioma.** Los componentes traen sus textos en español. El paquete trae también el catálogo en inglés, `en`, y se pone una vez para toda la app con [`RegulaMessages`](/components/regula-messages/).
 
-**Con tu marca.** El color, el logo, el favicon y la letra están en [Tu marca](/start/brand/). Cuando salga otra versión de Regula, mira [Actualizar de versión](/start/update/).
+**Con tu marca.** El logo, el favicon y los colores que se leen bien están en [Tu marca](/start/brand/). Cuando salga otra versión de Regula, mira [Actualizar de versión](/start/update/).
+
+## Cambiar los valores
+
+Colores, letras, tamaños, esquinas, sombras y espacios se cambian en tu hoja de estilos, y cambian en todos los componentes a la vez. Pega este bloque después de los `@import`. Trae los valores de Regula, así que recién pegado no cambia nada:
+
+<Code code={themeBlock()} language="css" />
+
+- **Otro color.** Los nombres son los de Tailwind: cambia `indigo` por `blue`, o `zinc` por `slate`. Con algunos hay que subir un escalón para que el botón se lea: está en [Tu marca](/start/brand/#el-color).
+- **Deja solo lo que cambies.** Sin el bloque todo se ve igual. Lo que dejes escrito se queda con ese valor, aunque Regula lo mejore en otra versión.
+- **Un solo token.** `--bg-primary`, `--text-secondary` y los demás salen de esos valores. Si quieres cambiar uno suelto, ponlo en `:root` y también en `.dark-mode`, que tiene el suyo. Están en [Tokens](/tokens/).
 
 ## Modo oscuro
 
@@ -194,7 +205,7 @@ Con una política de seguridad de contenido, pasa su `nonce` a `ThemeScript`. Si
 
 ## Nombres de las utilidades
 
-- **Colores.** Cada token es la utilidad del mismo nombre: `bg-primary`, `bg-brand-solid`, `text-secondary`, `text-brand-secondary`, `border-secondary`, `text-fg-quaternary`, `ring-focus-ring`, `bg-utility-brand-50`. Nada de hex ni de paleta cruda (`bg-indigo-600`): en el tema no existe.
+- **Colores.** Cada token es la utilidad del mismo nombre: `bg-primary`, `bg-brand-solid`, `text-secondary`, `text-brand-secondary`, `border-secondary`, `text-fg-quaternary`, `ring-focus-ring`, `bg-utility-brand-50`. No uses hex ni la paleta de Tailwind (`bg-indigo-600`): esas clases no cambian en oscuro ni siguen a tu marca.
 - **Oscuro.** Clase `dark-mode` en `<html>` o en cualquier ancestro. La variante `dark:` responde a esa clase, no a la preferencia del sistema.
 - **Transparencias.** `alpha-white` y `alpha-black` admiten el modificador de opacidad: `bg-alpha-white/10`, `border-alpha-black/20`.
 - **Radios y desenfoque.** Mismos nombres que Tailwind: `rounded-lg` = 10px, `backdrop-blur-lg` = 16px.
@@ -204,4 +215,4 @@ Con una política de seguridad de contenido, pasa su `nonce` a `ThemeScript`. Si
 
 ## Sin Tailwind
 
-Todos los tokens están también como variables CSS con el nombre de la guía: `var(--bg-primary)`, `var(--text-tertiary)`, `var(--spacing-xl)`, `var(--radius-lg)`. Importa `@jotis-me/tokens/tokens.css` y `@jotis-me/tokens/fonts.css`.
+Todos los tokens están también como variables CSS con el nombre de la guía: `var(--bg-primary)`, `var(--text-tertiary)`, `var(--spacing-xl)`, `var(--radius-lg)`. Importa `@jotis-me/tokens/tokens.css` y `@jotis-me/tokens/fonts.css`. Para cambiar `--brand-*` y `--gray-*`, escribe los tonos en hexadecimal: los nombres `--color-blue-600` los pone Tailwind.

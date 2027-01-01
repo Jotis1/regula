@@ -388,7 +388,7 @@
 	"standards/testing#TST-006": "b93133a47b1f",
 	"standards/testing#TST-007": "cb0423eab60d",
 	"standards/typography": "ebf0517f6d9c",
-	"standards/typography#TYP-001": "ea8f16d8737b",
+	"standards/typography#TYP-001": "537e6808e4f6",
 	"standards/typography#TYP-002": "66c24586b0e4",
 	"standards/typography#TYP-003": "ecf413552e9d",
 	"standards/typography#TYP-004": "6cadf124eb64",
@@ -415,9 +415,9 @@
 	"standards-reference/components": "cc3c3cb47477",
 	"standards-reference/print": "1169b56fcfed",
 	"standards-reference/states": "430476af54b4",
-	"start/brand": "2dfdb60cae42",
-	"start/install": "55252b360ade",
+	"start/brand": "858af5fec061",
+	"start/install": "4f46d0f31c01",
 	"start/mcp": "9c049c4aad48",
-	"start/typography": "ba5e45cf4890",
+	"start/typography": "6e0cf8d9ac4a",
 	"start/update": "c3dc8bc140a6"
 }

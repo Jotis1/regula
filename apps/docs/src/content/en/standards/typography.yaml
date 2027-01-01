@@ -21,7 +21,7 @@ rules:
         exceptions:
             - where: An app or a website with its own brand (`COL-009`)
               why: >-
-                  It can replace the three families with its own using `@theme inline`. How to do it is in
+                  It can replace the three families with its own in its style sheet. How to do it is in
                   `https://regula.jotis.me/start/typography/` and in `get_guide` with `typography`. Each one keeps its role,
                   and where another standard says Geist or Bricolage, it means the family that takes its place.
 

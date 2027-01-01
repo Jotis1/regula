@@ -69,7 +69,7 @@ import { Font } from "astro:assets";
 export const CLIENT_THEME = `@import "tailwindcss";
 @import "@jotis-me/react/styles.css";
 
-@theme inline {
+:root {
 	--font-display: var(--font-cliente-display), sans-serif;
 	--font-body: var(--font-cliente-body), sans-serif;
 	--font-mono: var(--font-cliente-mono), monospace;
@@ -109,7 +109,7 @@ En los dos, la hoja de estilos dice qué familia es cada una, después de los `@
 
 <Code code={CLIENT_THEME} language="css" />
 
-Tiene que ser `@theme inline`: cambiarlas en `:root` no hace nada en `font-body`, `font-display` ni `font-mono`. Las letras se descargan al construir la app y se sirven desde tu sitio, como pide [`PRF-005`](/standards/performance/#prf-005). Si el cliente te da los archivos, usa `next/font/local` o `fontProviders.local()`.
+Las letras se descargan al construir la app y se sirven desde tu sitio, como pide [`PRF-005`](/standards/performance/#prf-005). Si el cliente te da los archivos, usa `next/font/local` o `fontProviders.local()`.
 
 Los estilos siguen declarando las letras de Regula, pero el navegador solo descarga las que usa la página.
 
@@ -184,3 +184,30 @@ Para copiar el código, ordenar una tabla o elegir filas, usa [`CodeSnippet`](/c
 Una clase puesta en una etiqueta gana siempre a `prose`, sin `!important`:
 
 <Code code={`<h2 className="mt-0">Resumen</h2>`} language="tsx" />
+
+Los colores de cada pieza son variables. Por ejemplo, los puntos y los números de las listas en el color de tu marca:
+
+<Code
+	code={`:root {
+	--prose-bullets: var(--text-brand-tertiary);
+	--prose-counters: var(--text-brand-tertiary);
+}`}
+	language="css"
+/>
+
+<Terms
+	items={[
+		{ term: "--prose-body", text: "El texto." },
+		{ term: "--prose-headings", text: "Los títulos." },
+		{ term: "--prose-bold", text: "La negrita." },
+		{ term: "--prose-links", text: "Los enlaces." },
+		{ term: "--prose-bullets", text: "Los puntos de una lista. Si no la pones, son del color del texto." },
+		{ term: "--prose-counters", text: "Los números de una lista. Si no la pones, son del color del texto." },
+		{ term: "--prose-quotes", text: "El texto de una cita." },
+		{ term: "--prose-quote-borders", text: "La raya de una cita." },
+		{ term: "--prose-code", text: "El código." },
+		{ term: "--prose-borders", text: "Los separadores y las líneas de una tabla." },
+	]}
+/>
+
+En `:root` valen para toda la app. En el `style` o en una clase de un solo texto, solo para ese. Usa un token, como en el ejemplo, para que cambien también en oscuro.
