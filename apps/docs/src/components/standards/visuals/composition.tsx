@@ -711,11 +711,12 @@ export const composition = {
 				</div>
 			</div>
 			<div className="flex justify-between">
-				{WEEK.map((day) => (
+				{WEEK.map((day, i) => (
 					<span
-						key={day}
-						className={`flex size-8 items-center justify-center rounded-full text-sm font-semibold ${
-							day === "L" || day === "D"
+						// biome-ignore lint/suspicious/noArrayIndexKey: two days share a letter, and the week never changes
+						key={i}
+						className={`flex size-7 items-center justify-center rounded-full text-sm font-semibold ${
+							i === 0 || i === 6
 								? "text-quaternary"
 								: "bg-primary text-primary ring-1 ring-primary ring-inset"
 						}`}
