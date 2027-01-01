@@ -2,6 +2,8 @@
 "@jotis-me/react": minor
 ---
 
+Las tarjetas se montan por piezas: imagen, cabecera, contenido y pie.
+
 - `Card`: se compone con piezas: `CardImage`, `CardHeader`, `CardBody` y `CardFooter`. Cada una toma el relleno de la tarjeta, en los dos tamaños. Una tarjeta sin piezas se ve igual.
 - `CardImage`: una imagen de borde a borde, con las esquinas de la tarjeta.
 - `CardBody`: el contenido, cuando hay otras piezas.
@@ -10,6 +12,8 @@
 - **Obsoletas hasta la 2.0:** la prop `header` de `Card` (pon `CardHeader` dentro) y la prop `card` de `SectionFooter` (usa `CardFooter`). Siguen funcionando.
 
 **English**
+
+Cards are built from parts: image, header, content and footer.
 
 - `Card`: it is made of parts: `CardImage`, `CardHeader`, `CardBody` and `CardFooter`. Each one takes the padding of the card, in both sizes. A card without parts looks the same.
 - `CardImage`: an image from side to side, with the corners of the card.
