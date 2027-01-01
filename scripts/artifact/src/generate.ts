@@ -39,7 +39,7 @@ export interface Options {
 	date: string;
 	/** Published index (`project/design-system.json` read just before): its keys and records are kept. */
 	published?: Record<string, unknown>;
-	/** sha256 of each published asset, by blob id (from `list_assets`). */
+	/** sha256 of each published asset, by blob id: the published `project/asset-shas.json`. */
 	assetShas?: Record<string, string>;
 	/** Blobs of the assets just uploaded, by `<Grupo>/<nombre>`. */
 	blobs?: Record<string, string>;
@@ -116,6 +116,18 @@ export async function generate(opts: Options): Promise<Manifest> {
 	const generated = assets();
 	const { index, records, uploads } = buildIndex(opts, generated, short);
 	put("design-system.json", `${JSON.stringify(index, null, 2)}\n`);
+	// For the next sync (`--asset-shas`): by blob, so an index published without this file never reuses a wrong asset
+	if (opts.published)
+		put(
+			"asset-shas.json",
+			`${JSON.stringify(
+				Object.fromEntries(
+					generated.map((a) => [records.get(`${a.group}/${a.name}`)?.blob, sha256(a.data)]),
+				),
+				null,
+				1,
+			)}\n`,
+		);
 
 	for (const [path, data] of files) {
 		if (data.length > LIMITS.fileBytes) throw new Error(`${path} pasa de 15 MiB`);

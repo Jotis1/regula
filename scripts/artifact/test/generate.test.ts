@@ -309,18 +309,17 @@ describe("índice", () => {
 			expect(i.assetGroups.Icons).toBeUndefined();
 			expect(i.groups).not.toContain("Icons");
 			expect(m.uploads).toEqual([]);
-			// The same name with other content: the published blob is no good and it has to be uploaded
-			await expect(
-				generate({
-					out: again,
-					commit: COMMIT,
-					branch: "main",
-					date: DATE,
-					published,
-					blobs,
-					assetShas: { B1: "otro" },
-				}),
-			).rejects.toThrow("Pagos/visa-md.svg");
+			// The sha256 of each asset goes with the artifact. With that file the next sync uploads nothing
+			const shas = JSON.parse(readFileSync(join(again, "project/asset-shas.json"), "utf8"));
+			expect(shas.B1).toBe(plus.sha256);
+			expect(Object.keys(shas)).toHaveLength(manifest.assets.length);
+			expect(existsSync(join(out, "project/asset-shas.json"))).toBe(false);
+			const next = { out: again, commit: COMMIT, branch: "main", date: DATE, published: i };
+			expect((await generate({ ...next, assetShas: shas })).uploads).toEqual([]);
+			// And if only one asset is different, it asks for that one and no other
+			await expect(generate({ ...next, assetShas: { ...shas, B1: "otro" } })).rejects.toThrow(
+				/sube antes:\nPagos\/visa-md\.svg$/,
+			);
 		} finally {
 			rmSync(again, { recursive: true, force: true });
 		}
