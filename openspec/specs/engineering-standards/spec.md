@@ -1471,15 +1471,15 @@ Cifras, correos, enlaces y código SHALL NOT llevar guion.
 - **THEN** incumple `TYP-008`
 
 ### Requirement: Norma de capturas en las maquetas
-La norma `BKG-003` SHALL pedir componentes reales dentro de `BrowserFrame`. SHALL admitir una captura en `ScreenMockup`, `LaptopMockup` y `PhoneMockup` si sigue el tema de la página y tiene al menos el doble de píxeles que su hueco. Las fichas de las cuatro MUST NOT contradecirla.
+La norma `BKG-003` SHALL recomendar componentes reales dentro de un marco, con su motivo, y SHALL ser un consejo (`should`). Para una captura en `BrowserFrame`, `ScreenMockup`, `LaptopMockup` o `PhoneMockup` SHALL decir qué cuidar: que siga el tema de la página, si lo que enseña tiene los dos, que tenga al menos el doble de píxeles que su hueco y que se renueve cuando cambie la pantalla. Las fichas de las cuatro MUST NOT contradecirla.
 
 #### Scenario: Portada de una app
 - **WHEN** una portada enseña la app en un `PhoneMockup` con una captura para cada tema
 - **THEN** cumple la norma
 
 #### Scenario: Captura en el navegador
-- **WHEN** un `BrowserFrame` lleva dentro una captura de la interfaz
-- **THEN** incumple la norma
+- **WHEN** un `BrowserFrame` lleva una captura para cada tema, con el doble de píxeles que su hueco
+- **THEN** cumple la norma
 
 ### Requirement: La cabecera de la web de un cliente
 `BRA-001` SHALL llevar una excepción para las apps hechas para un cliente: su cabecera lleva el nombre o el logotipo del cliente, y no «jotis.me».
@@ -1709,3 +1709,10 @@ El área de internacionalización SHALL fijar, con nivel DEBE, que el idioma no 
 #### Scenario: Página interior que cambia de idioma
 - **WHEN** una app redirige `/pricing/` a `/en/pricing/` por el idioma del navegador
 - **THEN** incumple la norma
+
+### Requirement: Turbo solo donde hay workspaces
+`STK-005` SHALL decir que un repo sin workspaces llama a sus herramientas directamente, sin Turbo.
+
+#### Scenario: Una sola app
+- **WHEN** un agente consulta `STK-005` para un repo de una sola app
+- **THEN** la norma le dice que no necesita Turbo
