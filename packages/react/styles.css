@@ -11,6 +11,12 @@
 	svg[viewBox="0 0 24 24"] {
 		flex-shrink: 0;
 	}
+	/* The hand on everything that is pressed, which Tailwind 4 took away. Any `cursor-*` class wins. */
+	button:not(:disabled, [aria-disabled="true"]),
+	summary,
+	[role="button"]:not([aria-disabled="true"]) {
+		cursor: pointer;
+	}
 }
 
 /* The current line of `PaginationDots` with `fillMs` */
