@@ -11,7 +11,7 @@
 ## 2. Web y cierre
 
 - [x] 2.1 Fichas en los dos idiomas, ejemplos, playground y banco de pruebas
-- [ ] 2.2 Changeset, tests, tipos, normas y capturas en claro y en oscuro; las ve Jotis
+- [x] 2.2 Changeset, tests, tipos, normas y capturas en claro y en oscuro; las ve Jotis
 
 ## Workflow follow-up
 
