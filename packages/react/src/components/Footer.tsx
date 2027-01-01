@@ -297,7 +297,7 @@ export function Footer({
 	className,
 }: FooterProps) {
 	const tone = TONE[theme];
-	const root = cx("@container font-body wrap-break-word", tone.root, className);
+	const root = cx("@container w-full font-body wrap-break-word", tone.root, className);
 	const copy = copyright ? <p className={cx("m-0 text-md", tone.soft)}>{copyright}</p> : null;
 	const legalLinks = legal.length ? (
 		<ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">

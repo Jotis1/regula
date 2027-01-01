@@ -61,7 +61,7 @@ export function BrowserFrame({
 	return (
 		<div
 			className={cx(
-				"overflow-hidden rounded-xl border border-secondary bg-primary font-body shadow-xl",
+				"w-full overflow-hidden rounded-xl border border-secondary bg-primary font-body shadow-xl",
 				theme === "dark" && "dark-mode text-primary",
 				className,
 			)}

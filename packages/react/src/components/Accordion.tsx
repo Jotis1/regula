@@ -88,7 +88,7 @@ export function Accordion({
 	};
 	const Plus = iconPosition === "left" ? "mt-0.5" : "";
 	return (
-		<div className={cx("flex flex-col font-body", divider ? "" : "gap-8", className)}>
+		<div className={cx("flex w-full flex-col font-body", divider ? "" : "gap-8", className)}>
 			{items.map((item, i) => {
 				const key = keyOf(item, i);
 				const isOpen = open.includes(key);

@@ -31,6 +31,25 @@ for (const start of ["/components/button/", "/components/stream-scene/"])
 			).toHaveAttribute("href", `/components/${slug}/`);
 	});
 
+/**
+ * The component in a parent that does not stretch it. A `@container` box does not count the width of its content, so without
+ * a width of its own it is left with none (design D1 of first-real-site-fixes). `content`: what it takes without that rule.
+ */
+const inCenteredColumn = (example: Locator) =>
+	example.evaluate((preview) => {
+		const stage = preview.querySelector("[data-playground-stage]") ?? preview.firstElementChild;
+		// Some examples limit their component with a box of their own, which would hide it
+		const wrapped = stage?.querySelector(":scope > div[class^='mx-auto'] > :only-child");
+		const column = document.createElement("div");
+		column.style.cssText = "display:flex;flex-direction:column;align-items:center;width:800px";
+		column.append(...(wrapped ? [wrapped] : (stage?.children ?? [])));
+		document.body.append(column);
+		const widths = () => [...column.children].map((e) => Math.round(e.getBoundingClientRect().width));
+		const own = widths();
+		for (const box of column.querySelectorAll<HTMLElement>("*")) box.style.containerType = "normal";
+		return { own, content: widths() };
+	});
+
 for (const { slug, name, label } of pages) {
 	test(`${name}: ficha, ejemplos vivos, props y código`, async ({ page }) => {
 		await page.goto(`/components/${slug}/`);
@@ -51,8 +70,32 @@ for (const { slug, name, label } of pages) {
 			// The snippet also imports the other components it uses, and the types of its lists
 			new RegExp(`import \\{ ${name}(, (type )?\\w+)* \\} from "@jotis-me/react";`),
 		);
+		const { own, content } = await inCenteredColumn(example.locator("[data-playground-preview]"));
+		expect(own.length, "the component is in the column").toBeGreaterThan(0);
+		for (const [i, width] of own.entries())
+			expect(width, `${name}: its width in a centered column`).toBeGreaterThanOrEqual(content[i] ?? 0);
 	});
 }
+
+test("TeamMemberCard with a photo is not left with no width either, and two cards share a row", async ({
+	page,
+}) => {
+	await page.goto("/components/team-member-card/");
+	const preview = page.locator("[data-playground-preview]");
+	await islandReady(islandOf(preview));
+	await page.locator('[data-prop="variant"] button').first().click();
+	await page.getByRole("option", { name: "image-top", exact: true }).click();
+	await expect(preview.locator("article")).toHaveClass(/@container/);
+	const { own } = await inCenteredColumn(preview);
+	expect(own).toEqual([800]);
+	const row = await page.locator("body > div:last-of-type > article").evaluate((card) => {
+		const parent = card.parentElement as HTMLElement;
+		parent.style.cssText = "display:flex;gap:24px;width:800px";
+		parent.append(card.cloneNode(true));
+		return [...parent.children].map((e) => e.getBoundingClientRect().width);
+	});
+	expect(row).toEqual([388, 388]);
+});
 
 test("los ejemplos vivos no heredan los estilos del texto largo (tablas, listas, párrafos)", async ({
 	page,

@@ -161,7 +161,7 @@ export function TeamMemberCard({
 		);
 
 	return (
-		<article className={cx("@container font-body wrap-break-word", className)}>
+		<article className={cx("@container w-full font-body wrap-break-word", className)}>
 			{/* Inside the container: an element cannot ask for its own width */}
 			<div className={cx("flex flex-col gap-5", variant === "image-left" && "@lg:flex-row @lg:gap-6")}>
 				<div
