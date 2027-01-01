@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { nameProblems, readWorkspace, suggestedName, type WorkspacePackage } from "./check-package-names";
 
@@ -50,6 +52,13 @@ describe("check-package-names", () => {
 	it("suggests names from the directory", () => {
 		expect(suggestedName("me.jotis.regula", "apps/docs")).toBe("me.jotis.regula.docs");
 		expect(suggestedName("me.jotis.regula", "scripts/artifact")).toBe("me.jotis.regula.artifact");
+	});
+
+	it("reads a repo of one app, without workspaces", () => {
+		const root = mkdtempSync(join(tmpdir(), "one-app-"));
+		writeFileSync(join(root, "package.json"), JSON.stringify({ name: "me.jotis.portfolio" }));
+		expect(readWorkspace(root)).toEqual({ rootName: "me.jotis.portfolio", packages: [] });
+		rmSync(root, { recursive: true });
 	});
 
 	it("the real workspace follows the standards", () => {

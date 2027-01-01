@@ -46,6 +46,33 @@ test("each theme shows its picture, and only one is read", async ({ page }) => {
 	await expect(picture).toHaveClass(/dark:block/);
 });
 
+test("a screenshot in a browser takes the whole width with its proportions, and follows the theme", async ({
+	page,
+}) => {
+	await page.goto("/visual/mockups-test/");
+	const shown = (which: string) =>
+		page.locator(`[data-screenshot="${which}"]`).evaluate((el) => {
+			const image = [...el.querySelectorAll("img")].filter((i) => i.checkVisibility());
+			const area = el.querySelector("section")?.getBoundingClientRect();
+			const box = image[0]?.getBoundingClientRect();
+			return {
+				images: image.length,
+				dark: image[0]?.src.includes("black"),
+				fills: box?.width === area?.width,
+				top: box?.top === area?.top,
+				ratio: Math.round(((box?.width ?? 0) / (box?.height ?? 1)) * 100) / 100,
+				height: Math.round(area?.height ?? 0),
+				whole: Math.abs((area?.height ?? 0) - (box?.height ?? 0)) < 1,
+			};
+		});
+	const same = { images: 1, fills: true, top: true, ratio: 1.6 };
+	await expect.poll(() => shown("")).toMatchObject({ ...same, dark: false, whole: true });
+	expect(await shown("120")).toMatchObject({ ...same, dark: false, height: 120, whole: false });
+	expect(await shown("dark")).toMatchObject({ ...same, dark: true });
+	await page.evaluate(() => document.documentElement.classList.add("dark-mode"));
+	expect(await shown("")).toMatchObject({ ...same, dark: true });
+});
+
 test("in a narrow gap: the card in one line, the whole address and a caption that wraps", async ({
 	page,
 }) => {

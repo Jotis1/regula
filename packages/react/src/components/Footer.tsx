@@ -297,7 +297,7 @@ export function Footer({
 	className,
 }: FooterProps) {
 	const tone = TONE[theme];
-	const root = cx("@container font-body wrap-break-word", tone.root, className);
+	const root = cx("@container w-full font-body wrap-break-word", tone.root, className);
 	const copy = copyright ? <p className={cx("m-0 text-md", tone.soft)}>{copyright}</p> : null;
 	const legalLinks = legal.length ? (
 		<ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">
@@ -331,7 +331,7 @@ export function Footer({
 						<div className={cx(row, "@3xl:grid @3xl:grid-cols-3")}>
 							<div className="flex items-center gap-4">{social}</div>
 							<div className="@3xl:justify-self-center">{brand}</div>
-							<div className="@3xl:justify-self-end">{copy}</div>
+							{copy ? <div className="@3xl:justify-self-end">{copy}</div> : null}
 						</div>
 					) : (
 						<div className="flex flex-col gap-8">
@@ -339,7 +339,9 @@ export function Footer({
 								{brand}
 								{aside}
 							</div>
-							<div className="flex justify-end @max-3xl:justify-start">{copy}</div>
+							{copy ? (
+								<div className="flex justify-end @max-3xl:justify-start">{copy}</div>
+							) : null}
 						</div>
 					)}
 				</div>
@@ -447,45 +449,47 @@ export function Footer({
 			</div>
 		) : null;
 
-	const bottomBar = (
-		<div className="flex flex-wrap items-center justify-between gap-6 @max-3xl:flex-col @max-3xl:items-start">
-			{L.bottom === "brand" ? (
-				<>
-					{brand}
-					{copy}
-				</>
-			) : L.bottom === "social" ? (
-				<>
-					{copy}
-					<div className="flex items-center gap-6">{social}</div>
-				</>
-			) : L.bottom === "legal" ? (
-				<>
-					{copy}
-					{legalLinks}
-				</>
-			) : L.bottom === "form" ? (
-				<>
-					{aside}
-					{copy}
-				</>
-			) : (
-				<>
-					<div className="flex flex-col gap-1">
-						{cta ? (
-							<p className={cx("m-0 text-lg font-semibold text-balance", tone.heading)}>
-								{cta.title}
-							</p>
-						) : null}
-						{cta?.description ? (
-							<p className={cx("m-0 text-md text-pretty", tone.text)}>{cta.description}</p>
-						) : null}
-					</div>
-					{copy}
-				</>
-			)}
-		</div>
-	);
+	const beside = { brand, social, legal: legal.length > 0, form: aside, tagline: cta }[L.bottom];
+	const bottomBar =
+		copyright || beside ? (
+			<div className="flex flex-wrap items-center justify-between gap-6 @max-3xl:flex-col @max-3xl:items-start">
+				{L.bottom === "brand" ? (
+					<>
+						{brand}
+						{copy}
+					</>
+				) : L.bottom === "social" ? (
+					<>
+						{copy}
+						<div className="flex items-center gap-6">{social}</div>
+					</>
+				) : L.bottom === "legal" ? (
+					<>
+						{copy}
+						{legalLinks}
+					</>
+				) : L.bottom === "form" ? (
+					<>
+						{aside}
+						{copy}
+					</>
+				) : (
+					<>
+						<div className="flex flex-col gap-1">
+							{cta ? (
+								<p className={cx("m-0 text-lg font-semibold text-balance", tone.heading)}>
+									{cta.title}
+								</p>
+							) : null}
+							{cta?.description ? (
+								<p className={cx("m-0 text-md text-pretty", tone.text)}>{cta.description}</p>
+							) : null}
+						</div>
+						{copy}
+					</>
+				)}
+			</div>
+		) : null;
 
 	const divider = cx("border-t", tone.divider);
 	return (
@@ -502,9 +506,9 @@ export function Footer({
 					<div className={divider} />
 				) : null}
 				{middle}
-				{L.bottomBand ? null : <div className={cx(divider, "pt-8")}>{bottomBar}</div>}
+				{bottomBar && !L.bottomBand ? <div className={cx(divider, "pt-8")}>{bottomBar}</div> : null}
 			</div>
-			{L.bottomBand ? (
+			{bottomBar && L.bottomBand ? (
 				<div className={tone.band}>
 					<div className={cx(WRAP, "py-12")}>{bottomBar}</div>
 				</div>

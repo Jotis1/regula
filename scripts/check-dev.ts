@@ -197,7 +197,8 @@ export function stackProblems(repo: Repo): string[] {
 
 	for (const script of ["build", "typecheck", "test"]) {
 		const command = repo.rootPkg.scripts?.[script];
-		if (command !== undefined && !/\bturbo run\b/.test(command))
+		// Turbo goes through the workspaces: a repo without them calls its tools directly
+		if (repo.rootPkg.workspaces?.length && command !== undefined && !/\bturbo run\b/.test(command))
 			add("package.json", "STK-005", `the \`${script}\` script must call \`turbo run ${script}\``);
 	}
 
@@ -352,7 +353,7 @@ export function docProblems(repo: Repo): string[] {
 /** The code blocks of a root document show how to install, start, build and test (DOC-005, AGT-001). */
 function commandProblems(file: string, rule: string, text: string): string[] {
 	// Every block, whatever its language: skipping one would take its end as the start of the next
-	const blocks = [...text.matchAll(/```(\w*)\n([\s\S]*?)```/g)]
+	const blocks = [...text.matchAll(/```(\w*)\r?\n([\s\S]*?)```/g)]
 		.filter((m) => /^(?:sh|bash)?$/.test(m[1] as string))
 		.map((m) => m[2] as string)
 		.join("\n");
@@ -792,7 +793,7 @@ export function ignoredLines(file: SourceFile): {
 } {
 	const problems: string[] = [];
 	const covered = new Set<string>();
-	file.text.split("\n").forEach((line, i) => {
+	file.text.split(/\r?\n/).forEach((line, i) => {
 		const m = /\bregula-ignore(-all)?\s+([A-Z]{3}-\d{3})(.*)$/.exec(line);
 		if (!m) return;
 		const why = /^:\s*(.*)$/.exec((m[3] as string).replace(/\*\/\}?\s*$|-->\s*$/, ""))?.[1]?.trim();
@@ -833,7 +834,7 @@ export function designProblems(file: SourceFile): string[] {
 	const big = icons.length
 		? new RegExp(`<(${icons.filter(Boolean).join("|")})\\b[^>]*\\bsize=\\{(\\d+)\\}`, "g")
 		: null;
-	file.text.split("\n").forEach((line, i) => {
+	file.text.split(/\r?\n/).forEach((line, i) => {
 		const where = `${file.path}:${i + 1}`;
 		if (HAND_SIZE.test(line) && !covers("TYP-003", i + 1))
 			out.push(`${where} (TYP-003): a text size written by hand; use a step of the scale`);

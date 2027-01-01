@@ -277,7 +277,7 @@ test.describe("first screen", () => {
 	test("la instalación sale del README, con los comandos de Next.js y de Astro", async ({ page }) => {
 		await page.goto("/");
 		const install = page.locator("[data-install]");
-		await expect(install).toContainText("bun add @jotis-me/react tailwindcss @tailwindcss/postcss");
+		await expect(install).toContainText("bun add @jotis-me/react");
 		await expect(install).not.toContainText("@jotis/regula");
 		await install.scrollIntoViewIfNeeded();
 		await hydrated(islandOf(install.getByRole("tab", { name: "Astro" })));

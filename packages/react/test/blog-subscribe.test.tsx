@@ -16,6 +16,14 @@ const post = {
 };
 
 describe("BlogPostCard", () => {
+	it("takes the width it is given, and the one of its `className` if it has one", () => {
+		const { container, rerender } = render(<BlogPostCard title="Hola" href="/" />);
+		expect(container.firstElementChild?.classList.contains("w-full")).toBe(true);
+		rerender(<BlogPostCard title="Hola" href="/" className="w-80" />);
+		expect(container.firstElementChild?.classList.contains("w-full")).toBe(false);
+		expect(container.firstElementChild?.classList.contains("w-80")).toBe(true);
+	});
+
 	it("el título es el enlace y cada tipo pone su cabecera", () => {
 		const metas = {
 			category: "Ahorro",

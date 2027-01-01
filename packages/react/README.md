@@ -6,10 +6,13 @@ Los componentes de la suite jotis.me para Next.js y Astro, con Tailwind CSS v4. 
 
 Documentación con ejemplos de cada componente: [regula.jotis.me](https://regula.jotis.me).
 
+Esta es la beta de la 1.0. `--exact` guarda esa versión y no un rango. Sin `@beta`, `bun add` instala la última estable, que puede no tener algo de lo que leas aquí. Cómo subir de versión, en [Actualizar](https://regula.jotis.me/start/update/#probar-la-beta).
+
 ## Next.js (App Router)
 
 ```sh
-bun add @jotis-me/react tailwindcss @tailwindcss/postcss
+bun add --exact @jotis-me/react@beta
+bun add tailwindcss @tailwindcss/postcss
 ```
 
 `postcss.config.mjs`:
@@ -65,7 +68,7 @@ import mesa from "./mesa.webp";
 
 ```sh
 bunx astro add react tailwind
-bun add @jotis-me/react
+bun add --exact @jotis-me/react@beta
 ```
 
 Con Astro 5.2 o posterior, el primer comando instala React y Tailwind, los añade a `astro.config` y crea la hoja.

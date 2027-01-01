@@ -71,6 +71,10 @@ rules:
         rationale: >-
             Turbo knows what depends on what, runs tasks in parallel and caches what has not changed, in the CI too. A
             script that goes through the workspaces by hand loses all that and skips the order of the dependencies.
+        exceptions:
+            - where: A repo without workspaces, with a single app
+              why: >-
+                  There is nothing to order or to share out. Its scripts call each tool directly, without Turbo.
         good:
             - The root scripts
         bad:

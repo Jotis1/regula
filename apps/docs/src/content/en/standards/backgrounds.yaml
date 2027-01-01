@@ -33,25 +33,28 @@ rules:
         review: Count the strokes in each view, and check that there are none on work screens.
 
     BKG-003:
-        title: In a browser frame, real components; in a device, a screenshot works too
+        title: In a frame, real components rather than a screenshot
         short: What goes in a frame or a device
         statement: >-
-            Mockups are for welcomes, documentation and presentations. Inside `BrowserFrame` go real components, not a
-            screenshot. `ScreenMockup`, `LaptopMockup` and `PhoneMockup` accept a screenshot if it follows the theme of the
-            page (`src` and `srcDark`) and has at least twice as many pixels as the space it fills.
+            Mockups are for welcomes, documentation and presentations. Inside, real components are the best choice. If you use
+            a screenshot, in `BrowserFrame`, `ScreenMockup`, `LaptopMockup` or `PhoneMockup`, take care of three things: that
+            it follows the theme of the page (`src` and `srcDark`, if what it shows has both), that it has at least twice as
+            many pixels as the space it fills, and that it is renewed when the screen changes, with a script better than by
+            hand.
         rationale: >-
-            A screenshot goes stale with the next change, does not follow the theme and looks blurred on dense screens. The
-            real interface fits in a browser. A laptop or a phone presents the app, sometimes one that is not on the web, and
-            there a screenshot is normal: it only has to follow the theme and not look blurred.
+            Real components are always up to date, follow the theme and look sharp with no extra work. A screenshot helps when
+            you cannot render them, as in an app that is not on the web, but it goes stale with the next change. With only
+            one, half of the people see it in the wrong theme, and with few pixels it looks blurred on dense screens.
         good:
             - The screen inside the frame is the real one
+            - caption: A browser with a screenshot for each theme
+              code: |-
+                  <BrowserFrame src="/expenses.png" srcDark="/expenses-dark.png" alt="Expenses screen" />
             - caption: A phone with a screenshot for each theme
               code: |-
                   <PhoneMockup src="/phone.png" srcDark="/phone-dark.png" alt="Expenses screen" />
         bad:
-            - caption: A screenshot, which goes stale and does not follow the theme
+            - caption: A single screenshot of an app with both themes, which stays light in the dark one
               code: |-
-                  <BrowserFrame url="regula.jotis.me">
-                    <img src="/screenshot.png" alt="Expenses screen" />
-                  </BrowserFrame>
-        review: That no `BrowserFrame` has an image of the interface inside, and that the screenshot in a device follows the theme and does not look blurred.
+                  <BrowserFrame src="/expenses.png" alt="Expenses screen" />
+        review: That each screenshot follows the theme, does not look blurred and shows the screen as it is today.

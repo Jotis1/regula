@@ -590,7 +590,7 @@ export function HeaderNav({
 		<header
 			ref={headerRef}
 			className={cx(
-				"@container relative font-body",
+				"@container relative w-full font-body",
 				floating ? "px-4 pt-3" : cx("bg-primary", BORDER),
 				className,
 			)}

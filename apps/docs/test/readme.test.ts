@@ -12,11 +12,11 @@ describe("instalación de la portada desde el README de @jotis-me/react", () => 
 	it("saca Next.js y Astro con su comando y su hoja", () => {
 		const [next, astro] = installTabs(readme);
 		expect(next?.label).toBe("Next.js");
-		expect(next?.code).toContain("bun add @jotis-me/react");
+		expect(next?.code).toMatch(/^bun add .*@jotis-me\/react/);
 		expect(next?.code).toContain("/* app/globals.css */");
 		expect(next?.code).toContain('@import "@jotis-me/react/styles.css";');
 		expect(astro?.label).toBe("Astro");
-		expect(astro?.code).toContain("bunx astro add react tailwind\nbun add @jotis-me/react\n");
+		expect(astro?.code).toMatch(/^bunx astro add react tailwind\nbun add .*@jotis-me\/react/);
 		expect(astro?.code).toContain("/* src/styles/global.css */");
 	});
 
@@ -26,6 +26,14 @@ describe("instalación de la portada desde el README de @jotis-me/react", () => 
 			.join("\n");
 		expect(code).not.toContain("@jotis/regula");
 		expect(code).not.toContain("untitledui");
+	});
+
+	it("instala la última estable, aunque el README sea el de una beta", () => {
+		const beta =
+			"```sh\nbun add --exact @jotis-me/react@beta tailwindcss\n```\n`a.css`:\n```css\nb\n```\n";
+		for (const { code } of installTabs(`## Next.js\n${beta}## Astro\n${beta}`))
+			expect(code).toMatch(/^bun add @jotis-me\/react tailwindcss\n/);
+		for (const { code } of installTabs(readme)) expect(code).not.toMatch(/--exact|@beta/);
 	});
 
 	it("avisa si el README deja de traer la instalación", () => {

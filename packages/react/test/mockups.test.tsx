@@ -121,6 +121,37 @@ describe("BackgroundPattern", () => {
 });
 
 describe("BrowserFrame", () => {
+	it("a screenshot for each theme, at full width, cut and out of the tab order", async () => {
+		const ui = (
+			<BrowserFrame src="/claro.png" srcDark="/oscuro.png" alt="Panel" loading="lazy" height={200} />
+		);
+		const { container } = render(ui);
+		const [light, dark] = [...container.querySelectorAll("img")];
+		expect(light?.className).toBe("block h-auto w-full dark:hidden");
+		expect(dark?.className).toBe("h-auto w-full hidden dark:block");
+		expect([light, dark].map((i) => i?.getAttribute("loading"))).toEqual(["lazy", "lazy"]);
+		const area = screen.getByRole("region", { name: "Panel" });
+		expect(area.style.height).toBe("200px");
+		expect(area.className).toContain("overflow-hidden");
+		expect(area.hasAttribute("tabindex")).toBe(false);
+		await expectAccessibleInThemes(ui);
+	});
+
+	it("without an address, the bar keeps its shape with no text and no padlock", async () => {
+		const ui = <BrowserFrame>Hola</BrowserFrame>;
+		const { container, rerender } = render(ui);
+		const address = container.querySelector(".mx-auto");
+		expect(address).toBeTruthy();
+		expect(address?.childElementCount).toBe(0);
+		expect(container.textContent).toBe("Hola");
+		// With no address and no `alt` it has no name, and nothing is made up
+		expect(container.querySelector("section")?.hasAttribute("aria-label")).toBe(false);
+		rerender(<BrowserFrame url="regula.jotis.me" src="/panel.png" alt="Panel" />);
+		expect(screen.getByRole("region", { name: "regula.jotis.me" })).toBeTruthy();
+		expect(container.querySelector(".mx-auto svg")).toBeTruthy();
+		await expectAccessibleInThemes(ui);
+	});
+
 	it("el contenido es una región con foco, con la dirección como nombre, para desplazarlo con el teclado", async () => {
 		render(
 			<BrowserFrame url="pecunia.jotis.me/resumen" height={120}>
@@ -145,8 +176,8 @@ describe("BrowserFrame", () => {
 		expect(container.innerHTML).toContain("bg-[#ee6a5f]");
 	});
 
-	it("minimal: semáforo gris y solo la dirección; dirección por defecto jotis.me", () => {
-		const { container } = render(<BrowserFrame variant="minimal" />);
+	it("minimal: semáforo gris y solo la dirección", () => {
+		const { container } = render(<BrowserFrame variant="minimal" url="jotis.me" />);
 		expect(screen.getByText("jotis.me")).toBeTruthy();
 		expect(container.querySelectorAll("svg")).toHaveLength(1);
 		expect(container.innerHTML).not.toContain("#ee6a5f");

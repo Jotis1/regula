@@ -863,7 +863,7 @@ export function XYChart({
 	return (
 		<figure
 			className={cx(
-				"m-0 flex font-body",
+				"m-0 flex w-full font-body",
 				// On the right, the legend goes below by itself when there are no 320 px left for the drawing
 				side === "right" ? "flex-row flex-wrap items-start gap-x-6 gap-y-3" : "flex-col gap-3",
 				className,

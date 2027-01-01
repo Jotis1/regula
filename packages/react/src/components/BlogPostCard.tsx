@@ -154,7 +154,7 @@ export function BlogPostCard({
 	return (
 		<article
 			className={cx(
-				"@container relative flex font-body wrap-break-word",
+				"@container relative flex w-full font-body wrap-break-word",
 				card && "rounded-2xl bg-primary shadow-[inset_0_0_0_1px_var(--border-secondary)]",
 				className,
 			)}

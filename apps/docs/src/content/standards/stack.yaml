@@ -196,6 +196,10 @@ rules:
       rationale: >-
           Turbo sabe qué depende de qué, ejecuta en paralelo y guarda en caché lo que no ha cambiado, también en el CI.
           Un script que recorre los workspaces a mano pierde todo eso y se salta el orden de dependencias.
+      exceptions:
+          - where: Un repo sin workspaces, de una sola app
+            why: >-
+                No hay nada que ordenar ni que repartir. Sus scripts llaman a cada herramienta directamente, sin Turbo.
       examples:
           good:
               - caption: Los scripts de la raíz

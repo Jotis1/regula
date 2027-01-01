@@ -106,7 +106,7 @@ export function Testimonial({
 	return (
 		<figure
 			className={cx(
-				"@container relative m-0 flex min-h-[420px] flex-col justify-end overflow-hidden font-body wrap-break-word",
+				"@container relative m-0 flex min-h-[420px] w-full flex-col justify-end overflow-hidden font-body wrap-break-word",
 				variant === "floating" ? "p-4 @md:p-6" : "",
 				className,
 			)}

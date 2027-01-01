@@ -103,7 +103,7 @@ export function JobPostCard({
 	return (
 		<article
 			className={cx(
-				"@container relative flex flex-col gap-2 font-body wrap-break-word",
+				"@container relative flex w-full flex-col gap-2 font-body wrap-break-word",
 				card
 					? "rounded-2xl bg-primary p-6 shadow-[inset_0_0_0_1px_var(--border-secondary)] hover:shadow-[var(--shadow-md),inset_0_0_0_1px_var(--border-secondary)]"
 					: "border-t border-secondary pt-6",

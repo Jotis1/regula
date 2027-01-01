@@ -1,4 +1,4 @@
-// What ScreenMockup, LaptopMockup and PhoneMockup share: the content of the screen.
+// What ScreenMockup, LaptopMockup, PhoneMockup and BrowserFrame share: the content of the screen.
 import type { ReactNode } from "react";
 import { cx } from "./cx.js";
 
@@ -22,9 +22,16 @@ export interface ScreenContent {
 }
 
 /** The screen: the full-bleed image or the content, clipped to its box. */
-export function Screen({ src, srcDark, loading, alt = "", children }: Omit<ScreenContent, "className">) {
+export function Screen({
+	src,
+	srcDark,
+	loading,
+	alt = "",
+	children,
+	// A device has a screen of fixed proportions: the image fills it
+	className: image = "absolute inset-0 size-full object-cover object-top",
+}: ScreenContent) {
 	if (!src) return children;
-	const image = "absolute inset-0 size-full object-cover object-top";
 	// `loading` goes before `src`: React sets them in order, and the other way Safari and Firefox download it at once
 	return (
 		<>

@@ -1,9 +1,10 @@
 import { ChevronLeft, ChevronRight, Copy01, Lock01, Plus, RefreshCw01 } from "@untitledui/icons";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { cx } from "../internal/cx.js";
+import { Screen, type ScreenContent } from "../internal/mockup-screen.js";
 import { TrafficLights } from "../internal/traffic-lights.js";
 
-export interface BrowserFrameProps {
+export interface BrowserFrameProps extends ScreenContent {
 	// Figma `Browser toolbar`, `7333:23578`
 	/**
 	 * Which bar the browser has.
@@ -19,14 +20,18 @@ export interface BrowserFrameProps {
 	 * have no class that forces light inside a dark page.
 	 */
 	theme?: "light" | "dark";
-	/** Address shown in the bar. @default "jotis.me" */
+	/**
+	 * Address shown in the bar; without it, the bar is empty. It is also the name of the content area for screen readers,
+	 * which without an address is `alt`.
+	 */
 	url?: string;
 	/** Height of the content area. */
 	height?: number | string;
-	/** The screen: real components, not screenshots, so that they change with the theme. */
-	children?: ReactNode;
-	/** Extra classes, merged with the component's own. */
-	className?: string;
+	/**
+	 * Screenshot, in place of `children`: it takes the whole width and keeps its proportions. With `height`, it is seen
+	 * from the top and cut at the bottom.
+	 */
+	src?: string;
 	/** Inline styles, merged with the component's own. */
 	style?: CSSProperties;
 }
@@ -35,8 +40,12 @@ export interface BrowserFrameProps {
 export function BrowserFrame({
 	variant = "safari",
 	theme,
-	url = "jotis.me",
+	url,
 	height,
+	src,
+	srcDark,
+	loading,
+	alt,
 	children,
 	className,
 	style,
@@ -53,15 +62,19 @@ export function BrowserFrame({
 						"h-7 bg-secondary text-[13px] leading-[18px]",
 			)}
 		>
-			<Lock01 size={12} />
-			<span className="truncate">{url}</span>
+			{url ? (
+				<>
+					<Lock01 size={12} />
+					<span className="truncate">{url}</span>
+				</>
+			) : null}
 		</div>
 	);
 	const nav = "flex shrink-0 items-center gap-3 @max-[560px]:hidden";
 	return (
 		<div
 			className={cx(
-				"overflow-hidden rounded-xl border border-secondary bg-primary font-body shadow-xl",
+				"w-full overflow-hidden rounded-xl border border-secondary bg-primary font-body shadow-xl",
 				theme === "dark" && "dark-mode text-primary",
 				className,
 			)}
@@ -95,15 +108,25 @@ export function BrowserFrame({
 				)}
 			</div>
 			{/* Region with focus: if the screen does not fit (fixed height or a narrow width), it scrolls and it must be
-			    possible to do so with the keyboard. Its name is the address in the bar */}
+			    possible to do so with the keyboard. A screenshot is cut, and there is nothing to scroll */}
 			<section
-				aria-label={url}
-				// biome-ignore lint/a11y/noNoninteractiveTabindex: the content can scroll and needs keyboard focus
-				tabIndex={0}
-				className="relative overflow-auto focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none"
+				aria-label={url || alt || undefined}
+				tabIndex={src ? undefined : 0}
+				className={cx(
+					"relative overflow-auto focus-visible:shadow-[inset_0_0_0_2px_var(--focus-ring)] focus-visible:outline-none",
+					src && "overflow-hidden",
+				)}
 				style={height !== undefined ? { height } : undefined}
 			>
-				{children}
+				<Screen
+					src={src}
+					srcDark={srcDark}
+					loading={loading}
+					alt={alt}
+					className="block h-auto w-full"
+				>
+					{children}
+				</Screen>
 			</section>
 		</div>
 	);

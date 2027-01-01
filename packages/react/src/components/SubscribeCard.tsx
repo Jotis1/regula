@@ -104,7 +104,7 @@ export function SubscribeCard({
 		<section
 			aria-labelledby={`${id}-title`}
 			className={cx(
-				"flex flex-col gap-8 rounded-2xl bg-secondary p-8 font-body wrap-break-word @container",
+				"@container flex w-full flex-col gap-8 rounded-2xl bg-secondary p-8 font-body wrap-break-word",
 				variant === "line"
 					? "rounded-t-none shadow-[inset_0_4px_0_var(--fg-brand-primary_alt)]"
 					: "shadow-[inset_0_0_0_1px_var(--border-secondary)]",
