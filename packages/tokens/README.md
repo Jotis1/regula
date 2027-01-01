@@ -37,13 +37,17 @@ Sin Tailwind, usa las variables directamente: `var(--bg-primary)`, `var(--text-t
 
 ## Con otro color de marca
 
+Cambia `--brand-50` a `--brand-950` en tu hoja de estilos, después de importar los tokens. Con Tailwind, valen sus colores: `--brand-600: var(--color-blue-600)`. El gris, igual, en `--gray-*`.
+
+Si solo tienes un color, `brandCss` calcula los once:
+
 ```ts
 import { brandCss } from "@jotis-me/tokens/brand";
 
-brandCss("#0057b8"); // CSS con los tokens de marca, en claro y en oscuro
+brandCss("#0057b8"); // CSS con las once variables
 ```
 
-Ponlo junto a `tokens.css`, en cualquier orden. Más en [Tu marca](https://regula.jotis.me/start/brand/).
+Más en [Tu marca](https://regula.jotis.me/start/brand/).
 
 ## Desde código
 

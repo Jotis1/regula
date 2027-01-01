@@ -1,15 +1,22 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { type TokensFile, tokensCss, unshippedFonts } from "../scripts/generate.ts";
+import { baseColors, type TokensFile, tokensCss, unshippedFonts } from "../scripts/generate.ts";
 
 const tokens: TokensFile = JSON.parse(readFileSync(join(import.meta.dirname, "../src/tokens.json"), "utf8"));
 const css = tokensCss(tokens);
+const base = new Map(baseColors(tokens).map((t) => [t.name, t.value]));
 
 function block(selector: string): Map<string, string> {
 	const start = css.indexOf(`${selector} {`);
 	const body = css.slice(start, css.indexOf("\n}", start));
-	return new Map([...body.matchAll(/--([\w-]+): ([^;]+);/g)].map((m) => [m[1] as string, m[2] as string]));
+	return new Map(
+		[...body.matchAll(/--([\w-]+): ([^;]+);/g)].map((m) => [
+			m[1] as string,
+			// As the browser works it out
+			(m[2] as string).replace(/var\(--([\w-]+)\)/g, (_, name: string) => base.get(name) ?? "missing"),
+		]),
+	);
 }
 
 describe("type.fonts", () => {
@@ -34,8 +41,9 @@ describe("tokens.css", () => {
 		expect(css).toMatchSnapshot();
 	});
 
-	it("tiene un token por cada token de tokens.json, ni más ni menos", () => {
+	it("tiene las dos escalas de base y un token por cada token de tokens.json, ni más ni menos", () => {
 		const expected = [
+			...baseColors(tokens),
 			...tokens.color.tokens,
 			...tokens.shadow.tokens,
 			...tokens.spacing.tokens,
@@ -44,6 +52,19 @@ describe("tokens.css", () => {
 			...tokens.blur.tokens,
 		].map((t) => t.name);
 		expect([...block(":root").keys()].sort()).toEqual([...expected].sort());
+	});
+
+	it("takes every tone of the brand and of the gray from its variable, except the indigo of a label", () => {
+		for (const [name, value] of base) {
+			const written = [...css.matchAll(/--([\w-]+): ([^;]+);/g)].filter(
+				(m) => m[2]?.includes(value) && !/[\da-f]/.test(m[2].split(value)[1]?.[0] ?? ""),
+			);
+			expect(
+				written.map((m) => m[1]).filter((n) => n !== name && !n?.startsWith("utility-indigo-")),
+			).toEqual([]);
+		}
+		expect(css).toContain("--bg-brand-solid: var(--brand-600);");
+		expect(css).toContain("--utility-indigo-600: #4f39f6;");
 	});
 
 	it("usa el valor claro por defecto y el oscuro dentro de .dark-mode", () => {

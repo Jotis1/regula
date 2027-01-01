@@ -4,6 +4,7 @@ description: How to put your colour, your name, your logo, your favicon and your
 ---
 
 import Code from "../../../components/compose/Code.astro";
+import { colorBlock } from "../../../lib/theme-block";
 
 export const HEADER = `import { HeaderNav } from "@jotis-me/react";
 
@@ -20,41 +21,46 @@ Regula comes with its own indigo and typefaces. You do not have to touch any com
 
 ## The colour
 
-`brandCss`, from `@jotis-me/tokens/brand`, takes your colour and returns the CSS with all the brand tokens, in light and in dark. The components keep using `bg-brand-solid` and the rest. You can try yours on the [home page](/#marca-t).
+Paste this block in your style sheet, after the `@import` lines, and change `indigo` to the Tailwind colour you want. The same with the gray: `zinc` to `slate`, `stone` or any other. Every component follows it, in light and in dark:
+
+<Code code={colorBlock("en")} language="css" />
+
+**With a light colour, go one step up.** The white text of the buttons can be read on `red`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink` and `rose`. On `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan` and `sky` it cannot. There, from 600 on, use the next tone:
+
+<Code
+	code={`--brand-600: var(--color-orange-700);
+--brand-700: var(--color-orange-800);
+--brand-800: var(--color-orange-900);
+--brand-900: var(--color-orange-950);
+--brand-950: var(--color-orange-950);`}
+	language="css"
+/>
+
+**With your own tones.** If your brand already has its scale, write the eleven instead of Tailwind's. From 50 to 200 they are soft backgrounds; 300 and 400, texts and borders in dark; 500, the focus ring; 600, the buttons; from 700 to 950, texts in light and backgrounds in dark. Check three things: white on 600, 700 on white and 300 on the dark background. All three need 4.5:1.
+
+**Only one part of the page.** Put the variables on an element that also has the `light-mode` or `dark-mode` class: what is inside changes and nothing else does.
+
+- A brand red gets mistaken for errors. States still always have a word or an icon.
+- `CreditCard`, the app icons and the `utility-indigo-*` do not change: they are a colour, not the brand.
+
+## If you only have one colour
+
+`brandCss`, from `@jotis-me/tokens/brand`, works out the eleven tones from one and returns the CSS. It is for when there is no scale, or when each client has their own colour and it comes from a database. You can try yours on the [home page](/#marca-t).
 
 Add the package to your app, even though it already comes with `@jotis-me/react`: without it in your `package.json`, the `import` can fail.
 
 <Code code={"bun add @jotis-me/tokens"} language="sh" />
 
-If the colour is always the same, save the CSS in a file with a script:
-
-<Code
-	code={`import { writeFileSync } from "node:fs";
-import { brandCss } from "@jotis-me/tokens/brand";
-
-writeFileSync("src/styles/brand.css", brandCss("#0057b8"));`}
-	language="ts"
-/>
-
-And read it in your style sheet, next to the Regula ones:
-
-<Code
-	code={`@import "tailwindcss";
-@import "@jotis-me/react/styles.css";
-@import "./brand.css";`}
-	language="css"
-/>
-
-If each client has their own, put it in the layout, on the server:
+If the colour is always the same, run `brandCss("#0057b8")` once and paste what it returns in your style sheet. If each client has their own, put it in the layout, on the server:
 
 <Code code={`<style dangerouslySetInnerHTML={{ __html: brandCss(client.color) }} />`} language="tsx" />
 
 - It only accepts `#rgb` and `#rrggbb`. With anything else it throws an error, so a badly stored value does not reach the page.
-- If the app has a strict content security policy, the `<style>` needs its `nonce`. The CSS file does not.
-- A brand red gets mistaken for errors. States still always have a word or an icon.
-- `CreditCard`, the app icons and the `utility-indigo-*` do not change: they are a colour, not the brand.
+- If the app has a strict content security policy, the `<style>` needs its `nonce`. Your style sheet does not.
 
 ## How far the contrast goes
+
+Measured with `brandCss`:
 
 - **The buttons, always.** They use your colour as it is if white text can be read on it (4.5:1). If it is very light, such as a yellow, they come out in a darker tone. The exact colour is left for the logo.
 - **The brand text on the background of the page, too.** Measured with eight colours, from a yellow to a black, in light and in dark.

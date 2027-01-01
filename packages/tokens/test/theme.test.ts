@@ -44,11 +44,22 @@ describe("theme.css con Tailwind v4", () => {
 		expect(rule(css, "ring-focus-ring")).toContain("var(--focus-ring)");
 	});
 
-	it("no genera la paleta cruda", () => {
-		const css = build(["bg-indigo-600", "text-gray-500", "bg-white"]);
-		expect(rule(css, "bg-indigo-600")).toBe("");
-		expect(rule(css, "text-gray-500")).toBe("");
-		expect(rule(css, "bg-white")).toBe("");
+	it("keeps Tailwind's palette within reach, and writes only the tones the app names", async () => {
+		const sheet = async (own: string) => {
+			const input = `@import "tailwindcss";\n${tokensCss(tokens)}\n${themeCss(tokens)}\n${own}`;
+			const compiler = await compile(input, { base: import.meta.dirname, onDependency: () => {} });
+			return compiler.build(["bg-brand-solid", "text-white"]);
+		};
+		expect(await sheet("")).not.toMatch(/--color-[a-z]+-\d+:/);
+		const css = await sheet(
+			":root { --brand-600: var(--color-blue-600); --gray-900: var(--color-slate-900); }",
+		);
+		expect([...css.matchAll(/--(color-[a-z]+-\d+):/g)].map((m) => m[1]).sort()).toEqual([
+			"color-blue-600",
+			"color-slate-900",
+		]);
+		expect(rule(css, "bg-brand-solid")).toContain("background-color: var(--bg-brand-solid)");
+		expect(rule(css, "text-white")).toContain("color: var(--text-white)");
 	});
 
 	it("an app can change the three families with its own `@theme inline`", async () => {
@@ -68,11 +79,20 @@ describe("theme.css con Tailwind v4", () => {
 
 	it("tiene la escala tipográfica de la guía", () => {
 		const css = build(["text-display-sm", "text-display-md", "text-sm", "font-display"]);
-		expect(rule(css, "text-display-sm")).toContain("font-size: 1.875rem");
-		expect(rule(css, "text-display-sm")).toContain("line-height: var(--tw-leading, 2.375rem)");
-		expect(rule(css, "text-display-md")).toContain("letter-spacing: var(--tw-tracking, -0.02em)");
-		expect(rule(css, "text-sm")).toContain("font-size: 0.875rem");
-		expect(rule(css, "font-display")).toContain("Bricolage Grotesque");
+		expect(rule(css, "text-display-sm")).toContain("font-size: var(--text-display-sm)");
+		expect(rule(css, "text-display-sm")).toContain(
+			"line-height: var(--tw-leading, var(--text-display-sm--line-height))",
+		);
+		expect(rule(css, "text-display-md")).toContain(
+			"letter-spacing: var(--tw-tracking, var(--text-display-md--letter-spacing))",
+		);
+		expect(rule(css, "text-sm")).toContain("font-size: var(--text-sm)");
+		expect(rule(css, "font-display")).toContain("var(--font-display)");
+		expect(css).toContain("--text-display-sm: 1.875rem");
+		expect(css).toContain("--text-display-sm--line-height: 2.375rem");
+		expect(css).toContain("--text-display-md--letter-spacing: -0.02em");
+		expect(css).toContain("--text-sm: 0.875rem");
+		expect(css).toContain('--font-display: "Bricolage Grotesque"');
 	});
 
 	it("keeps the corners of nested pieces parallel: the outer radius is the inner one plus the padding", () => {
@@ -85,19 +105,19 @@ describe("theme.css con Tailwind v4", () => {
 
 	it("tiene radios, espaciado, anchos y desenfoques de la guía", () => {
 		const css = build(["rounded-lg", "p-6", "max-w-container", "max-w-paragraph", "backdrop-blur-lg"]);
-		expect(rule(css, "rounded-lg")).toContain("border-radius: 10px");
+		expect(rule(css, "rounded-lg")).toContain("border-radius: var(--radius-lg)");
 		expect(rule(css, "p-6")).toContain("calc(var(--spacing) * 6)");
 		expect(css).toContain("--spacing: 0.25rem");
-		expect(rule(css, "max-w-container")).toContain("1280px");
-		expect(rule(css, "max-w-paragraph")).toContain("720px");
-		expect(rule(css, "backdrop-blur-lg")).toContain("blur(16px)");
+		expect(rule(css, "max-w-container")).toContain("var(--container-max-width-desktop)");
+		expect(rule(css, "max-w-paragraph")).toContain("var(--paragraph-max-width)");
+		expect(rule(css, "backdrop-blur-lg")).toContain("blur(var(--blur-lg))");
+		expect(css).toContain("--radius-lg: 10px");
+		expect(css).toContain("--blur-lg: 16px");
 	});
 
 	it("tiene las sombras, incluida la esqueumórfica y la de foco", () => {
 		const css = build(["shadow-xs-skeuomorphic", "shadow-focus-ring", "shadow-focus-ring-error"]);
-		expect(rule(css, "shadow-xs-skeuomorphic")).toContain(
-			"inset 0 0 0 1px var(--tw-shadow-color, #0000002e)",
-		);
+		expect(rule(css, "shadow-xs-skeuomorphic")).toContain("var(--shadow-xs-skeuomorphic)");
 		expect(rule(css, "shadow-focus-ring")).toContain("var(--focus-ring-shadow)");
 		expect(rule(css, "shadow-focus-ring-error")).toContain("var(--focus-ring-error-shadow)");
 	});

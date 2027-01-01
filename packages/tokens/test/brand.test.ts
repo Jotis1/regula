@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { brandCss } from "../dist/brand.js";
 import { type ColorName, colors } from "../dist/index.js";
@@ -9,10 +10,21 @@ function block(css: string, selector: string): Map<string, string> {
 	const body = css.slice(css.indexOf(`${selector} {`)).split("\n}")[0] ?? "";
 	return new Map([...body.matchAll(/--([\w-]+): ([^;]+);/g)].map((m) => [m[1] as string, m[2] as string]));
 }
-const themes = (css: string) => ({
-	light: block(css, ":root:root"),
-	dark: block(css, ".dark-mode.dark-mode"),
-});
+const sheet = readFileSync(new URL("../dist/tokens.css", import.meta.url), "utf8");
+/** The tokens of each theme that come from the brand, worked out with the variables `brandCss` gives. */
+const themes = (css: string) => {
+	const scale = block(css, ":root:root");
+	const worked = (selector: string) =>
+		new Map(
+			[...block(sheet, selector)]
+				.filter(([, value]) => value.includes("var(--brand-"))
+				.map(([name, value]) => [
+					name,
+					value.replace(/var\(--(brand-\d+)\)/g, (_, step: string) => scale.get(step) ?? "missing"),
+				]),
+		);
+	return { light: worked("\n:root"), dark: worked("\n.dark-mode") };
+};
 
 function luminance(hex: string): number {
 	const [r, g, b] = [1, 3, 5]
@@ -75,6 +87,14 @@ describe("brandCss", () => {
 			if (name.endsWith("-shadow")) continue;
 			expect(contrast(value, colors[name as ColorName].light), name).toBeLessThan(1.03);
 		}
+	});
+
+	it("gives the eleven variables and nothing else", () => {
+		const css = brandCss("#0057b8");
+		expect([...block(css, ":root:root").keys()]).toEqual(
+			[50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => `brand-${step}`),
+		);
+		expect(css.match(/\{/g)).toHaveLength(1);
 	});
 
 	it("no admite nada que no sea un color hexadecimal", () => {

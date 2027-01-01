@@ -139,8 +139,8 @@ describe("HeaderNav (fullWidth)", () => {
 
 	it("sin la prop el HTML es el de siempre: contenido a 1280px", () => {
 		const html = renderToString(wide);
-		expect(html.match(/max-w-\[1280px\]/g)).toHaveLength(2);
-		expect(html).toContain("mx-auto w-full max-w-[1280px] px-8");
+		expect(html.match(/max-w-\[var\(--container-max-width-desktop\)\]/g)).toHaveLength(2);
+		expect(html).toContain("mx-auto w-full max-w-[var(--container-max-width-desktop)] px-8");
 		expect(
 			renderToString(
 				<HeaderNav
@@ -165,7 +165,7 @@ describe("HeaderNav (fullWidth)", () => {
 			/>,
 		);
 		const html = container.innerHTML;
-		expect(html).not.toContain("max-w-[1280px]");
+		expect(html).not.toContain("max-w-[var(--container-max-width-desktop)]");
 		expect(html).not.toContain("mx-auto");
 		const [desktop, mobileRow] = [
 			container.querySelector(".\\@max-5xl\\:hidden"),

@@ -69,7 +69,7 @@ import { Font } from "astro:assets";
 export const CLIENT_THEME = `@import "tailwindcss";
 @import "@jotis-me/react/styles.css";
 
-@theme inline {
+:root {
 	--font-display: var(--font-cliente-display), sans-serif;
 	--font-body: var(--font-cliente-body), sans-serif;
 	--font-mono: var(--font-cliente-mono), monospace;
@@ -109,7 +109,7 @@ In both, the style sheet says which family is which, after the `@import` lines:
 
 <Code code={CLIENT_THEME} language="css" />
 
-It has to be `@theme inline`: changing them in `:root` does nothing to `font-body`, `font-display` or `font-mono`. The typefaces are downloaded when the app is built and served from your own site, as [`PRF-005`](/standards/performance/#prf-005) asks. If the client gives you the files, use `next/font/local` or `fontProviders.local()`.
+The typefaces are downloaded when the app is built and served from your own site, as [`PRF-005`](/standards/performance/#prf-005) asks. If the client gives you the files, use `next/font/local` or `fontProviders.local()`.
 
 The styles still declare Regula's typefaces, but the browser only downloads the ones the page uses.
 
@@ -184,3 +184,30 @@ To copy the code, sort a table or select rows, use [`CodeSnippet`](/components/c
 A class on a tag always wins over `prose`, without `!important`:
 
 <Code code={`<h2 className="mt-0">Summary</h2>`} language="tsx" />
+
+The colours of each piece are variables. For example, the bullets and the numbers of the lists in your brand colour:
+
+<Code
+	code={`:root {
+	--prose-bullets: var(--text-brand-tertiary);
+	--prose-counters: var(--text-brand-tertiary);
+}`}
+	language="css"
+/>
+
+<Terms
+	items={[
+		{ term: "--prose-body", text: "The text." },
+		{ term: "--prose-headings", text: "The headings." },
+		{ term: "--prose-bold", text: "The bold text." },
+		{ term: "--prose-links", text: "The links." },
+		{ term: "--prose-bullets", text: "The bullets of a list. Unless you set it, they have the colour of the text." },
+		{ term: "--prose-counters", text: "The numbers of a list. Unless you set it, they have the colour of the text." },
+		{ term: "--prose-quotes", text: "The text of a quote." },
+		{ term: "--prose-quote-borders", text: "The line of a quote." },
+		{ term: "--prose-code", text: "The code." },
+		{ term: "--prose-borders", text: "The separators and the lines of a table." },
+	]}
+/>
+
+In `:root` they apply to the whole app. In the `style` or in a class of a single text, only to that one. Use a token, as in the example, so that they also change in dark.

@@ -163,7 +163,7 @@ export interface HeaderNavProps {
 	className?: string;
 }
 
-const WRAP = "mx-auto w-full max-w-[1280px] px-8";
+const WRAP = "mx-auto w-full max-w-[var(--container-max-width-desktop)] px-8";
 const WRAP_FULL = "w-full px-8";
 const BORDER = "shadow-[inset_0_-1px_0_var(--border-secondary)]";
 
@@ -596,7 +596,7 @@ export function HeaderNav({
 			)}
 		>
 			{floating ? (
-				<div className="mx-auto max-w-[1280px] rounded-2xl bg-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]">
+				<div className="mx-auto max-w-[var(--container-max-width-desktop)] rounded-2xl bg-primary shadow-[var(--shadow-xs),inset_0_0_0_1px_var(--border-secondary)]">
 					{bar}
 				</div>
 			) : (

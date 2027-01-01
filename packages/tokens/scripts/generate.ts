@@ -48,22 +48,61 @@ function plain(t: TokensFile): Token[] {
 	return [...t.spacing.tokens, ...t.radius.tokens, ...t.width.tokens, ...t.blur.tokens];
 }
 
+const STEPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"];
+
+/** The two scales the color tokens come from, `--brand-*` and `--gray-*`, from the lightest to the darkest. */
+export function baseColors(t: TokensFile): Token[] {
+	const value = (name: string): ThemedValue => {
+		const token = t.color.tokens.find((x) => x.name === name);
+		if (!token) throw new Error(`tokens.json has no ${name}, which a base color comes from`);
+		return token.value;
+	};
+	const scale = (name: string, utility: string, darkest: string): Token[] => [
+		...STEPS.map((step) => ({
+			name: `${name}-${step}`,
+			value: value(`${utility}-${step}`).light,
+			usage: "",
+		})),
+		{ name: `${name}-950`, value: darkest, usage: "" },
+	];
+	return [
+		...scale("brand", "utility-brand", value("utility-brand-50").dark),
+		...scale("gray", "utility-neutral", value("bg-primary").dark),
+	];
+}
+
+/** The value of a token with each tone of the two scales as its variable. `utility-indigo-*` is a color, not the brand. */
+function linked(t: TokensFile): (name: string, value: string) => string {
+	const names = new Map(baseColors(t).map((x) => [x.value, x.name]));
+	return (name, value) =>
+		name.startsWith("utility-indigo-")
+			? value
+			: value.replace(/#[\da-f]{6}(?![\da-f])/g, (tone) =>
+					names.has(tone) ? `var(--${names.get(tone)})` : tone,
+				);
+}
+
 /**
- * tokens.css: each token as a variable with its name in the guide (`--bg-primary`, `--spacing-md`).
- * Light in `:root`, dark in `.dark-mode`, which can go on `<html>` or on any ancestor, and light again in
+ * tokens.css: the two base scales, and each token as a variable with its name in the guide (`--bg-primary`,
+ * `--spacing-md`). Light in `:root`, dark in `.dark-mode`, which can go on `<html>` or on any ancestor, and light again in
  * `.light-mode`, for a light piece inside a dark page (no `.dark-mode` is nested inside it).
  */
 export function tokensCss(t: TokensFile): string {
-	const light = themed(t).map((x) => `\t--${x.name}: ${x.value.light};`);
-	const dark = themed(t)
-		.filter((x) => x.value.dark !== x.value.light)
-		.map((x) => `\t--${x.name}: ${x.value.dark};`);
+	const link = linked(t);
+	const line = (theme: "light" | "dark") => (x: Token<ThemedValue>) =>
+		`\t--${x.name}: ${link(x.name, x.value[theme])};`;
+	// Also the ones that are equal in both themes but come from a base color: an element with a theme class and its own
+	// `--brand-*` has to work them out again
+	const changing = themed(t).filter(
+		(x) => x.value.dark !== x.value.light || link(x.name, x.value.light) !== x.value.light,
+	);
+	const base = baseColors(t).map((x) => `\t--${x.name}: ${x.value};`);
+	const light = themed(t).map(line("light"));
+	const dark = changing.map(line("dark"));
 	const rest = plain(t).map((x) => `\t--${x.name}: ${x.value};`);
 	// The same tokens that change in dark, back to their light value: a light piece inside a dark page
-	const back = themed(t)
-		.filter((x) => x.value.dark !== x.value.light)
-		.map((x) => `\t--${x.name}: ${x.value.light};`);
-	return `${HEADER}\n:root {\n${[...light, ...rest].join("\n")}\n}\n\n.dark-mode {\n\tcolor-scheme: dark;\n${dark.join("\n")}\n}\n\n.light-mode {\n\tcolor-scheme: light;\n${back.join("\n")}\n}\n`;
+	const back = changing.map(line("light"));
+	return `${HEADER}\n:root {\n${[...base, ...light, ...rest].join("\n")}\n}\n\n.dark-mode {\n\tcolor-scheme: dark;\n${dark.join("\n")}\n}\n\n.light-mode {\n\tcolor-scheme: light;\n${back.join("\n")}\n}\n`;
 }
 
 /**
@@ -102,8 +141,10 @@ function typeScale(t: TokensFile): string[] {
 }
 
 /**
- * theme.css: Tailwind v4 theme. `@theme inline` makes each utility read the variable of the token
- * directly, so `.dark-mode` changes a subtree too. The raw palette does not exist.
+ * theme.css: Tailwind v4 theme. Every utility reads a variable, so an app changes any value in its own `:root`.
+ * `@theme inline` points at the variables of tokens.css, which `.dark-mode` changes in a subtree too; `reference` keeps
+ * the ones with the same name on both sides from being written again, pointing at themselves. What tokens.css does not
+ * have goes in a plain `@theme`. Tailwind's palette stays on, to give `--brand-*` and `--gray-*` its colors by name.
  */
 export function themeCss(t: TokensFile): string {
 	const colors = t.color.tokens.flatMap((x) =>
@@ -112,24 +153,20 @@ export function themeCss(t: TokensFile): string {
 	// alpha-white-10…100 also as a base colour for the opacity modifier: bg-alpha-white/10
 	const alphaBase = ["white", "black"].map((c) => `\t--color-alpha-${c}: var(--alpha-${c}-100);`);
 	const families = Object.entries(t.type.families).map(([k, v]) => `\t--font-${k}: ${v};`);
-	// Radii and shadows have the same name as their variable in tokens.css: they go with a literal value
-	// so as not to create a circular reference. Only the focus ring changes with the theme.
-	const radius = t.radius.tokens.map((x) => `\t--${x.name}: ${x.value};`);
+	const radius = t.radius.tokens.map((x) => `\t--${x.name}: var(--${x.name});`);
 	const shadows = t.shadow.tokens.map((x) =>
 		x.name.endsWith("-shadow")
 			? `\t--shadow-${x.name.replace(/-shadow$/, "")}: var(--${x.name});`
-			: `\t--${x.name}: ${x.value.light};`,
+			: `\t--${x.name}: var(--${x.name});`,
 	);
 	const blur = t.blur.tokens.map(
 		(x) => `\t--${x.name.replace(/^backdrop-/, "")}: ${x.value.replace(/^blur\((.*)\)$/, "$1")};`,
 	);
-	const width = (n: string) => t.width.tokens.find((x) => x.name === n)?.value ?? "";
 
 	return `${HEADER}
 @custom-variant dark (&:where(.dark-mode, .dark-mode *):not(:where(.light-mode, .light-mode *)));
 
 @theme inline {
-\t--color-*: initial;
 \t--text-*: initial;
 \t--font-*: initial;
 \t--radius-*: initial;
@@ -139,19 +176,23 @@ export function themeCss(t: TokensFile): string {
 ${colors.join("\n")}
 ${alphaBase.join("\n")}
 
+\t--container-container: var(--container-max-width-desktop);
+\t--container-paragraph: var(--paragraph-max-width);
+}
+
+@theme inline reference {
+${radius.join("\n")}
+
+${shadows.join("\n")}
+}
+
+@theme {
 ${families.join("\n")}
 \t--font-sans: var(--font-body);
 
 ${typeScale(t).join("\n")}
 
-${radius.join("\n")}
-
-${shadows.join("\n")}
-
 ${blur.join("\n")}
-
-\t--container-container: ${width("container-max-width-desktop")};
-\t--container-paragraph: ${width("paragraph-max-width")};
 }
 
 @layer base {

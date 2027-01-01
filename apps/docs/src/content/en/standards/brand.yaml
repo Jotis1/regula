@@ -38,7 +38,7 @@ rules:
         title: In an app of the suite, the hue lives in its icon
         statement: >-
             We recommend that the hue of an app of the suite stays in its icon and its favicon, and that its interface
-            stays in `brand` indigo. If a page needs a colour of its own, change all of it with `brandCss` (COL-009),
+            stays in `brand` indigo. If a page needs a colour of its own, change all of it in the brand variables (COL-009),
             not on a single button, and check that it is not mistaken for a status. A website with its own brand, such
             as a personal one or a client's, chooses its colour.
         rationale: >-

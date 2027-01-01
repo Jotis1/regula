@@ -19,7 +19,7 @@ rules:
       exceptions:
           - where: Una app o una web con marca propia (`COL-009`)
             why: >-
-                Puede cambiar las tres familias por las suyas con `@theme inline`. Cómo se hace está en
+                Puede cambiar las tres familias por las suyas en su hoja de estilos. Cómo se hace está en
                 `https://regula.jotis.me/start/typography/` y en `get_guide` con `typography`. Cada una sigue con su papel,
                 y donde otra norma dice Geist o Bricolage vale la que ocupa su sitio.
       examples:

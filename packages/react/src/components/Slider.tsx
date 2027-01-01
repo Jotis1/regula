@@ -194,7 +194,7 @@ export function Slider(props: SliderProps) {
 												"pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-body",
 												valuePosition === "bottom"
 													? "top-8 -translate-y-1/2 text-md font-medium text-primary"
-													: "-top-[38px] rounded-md bg-primary_alt px-2 py-1.5 text-xs font-semibold leading-[18px] text-secondary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
+													: "-top-[38px] rounded-md bg-primary_alt px-2 py-1.5 text-xs font-semibold text-secondary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
 											)}
 										>
 											{format(state.values[i] as number)}

@@ -4,12 +4,10 @@ import { brandOf } from "../src/lib/brand-style";
 import { contrast } from "../src/lib/contrast";
 
 describe("the brand of the home's sample", () => {
-	it("each theme takes its own tokens", () => {
-		const { light, dark } = brandOf("#0057b8");
-		expect(Object.keys(light)).toEqual(Object.keys(dark));
-		expect(light["--bg-brand-solid"]).toBe("#0057b8");
-		expect(light["--focus-ring-shadow"]).toMatch(/^0 0 0 2px #/);
-		expect(light["--bg-brand-primary"]).not.toBe(dark["--bg-brand-primary"]);
+	it("gives the eleven variables of the scale, with the color on the buttons", () => {
+		const { style } = brandOf("#0057b8");
+		expect(Object.keys(style)).toHaveLength(11);
+		expect(style["--brand-600"]).toBe("#0057b8");
 	});
 
 	it("a color with no readable white text gets a darker one", () => {

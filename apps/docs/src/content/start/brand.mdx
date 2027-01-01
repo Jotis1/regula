@@ -4,6 +4,7 @@ description: Cómo poner tu color, tu nombre, tu logo, tu favicon y tu letra en 
 ---
 
 import Code from "../../components/compose/Code.astro";
+import { colorBlock } from "../../lib/theme-block";
 
 export const HEADER = `import { HeaderNav } from "@jotis-me/react";
 
@@ -20,41 +21,46 @@ Regula viene con su índigo y sus letras. Para poner los tuyos no hace falta toc
 
 ## El color
 
-`brandCss`, de `@jotis-me/tokens/brand`, recibe tu color y devuelve el CSS con todos los tokens de marca, en claro y en oscuro. Los componentes siguen usando `bg-brand-solid` y los demás. Puedes probar el tuyo en la [portada](/#marca-t).
+Pega este bloque en tu hoja de estilos, después de los `@import`, y cambia `indigo` por el color de Tailwind que quieras. Con el gris, igual: `zinc` por `slate`, `stone` o el que sea. Todos los componentes lo siguen, en claro y en oscuro:
+
+<Code code={colorBlock()} language="css" />
+
+**Con un color claro, sube un escalón.** El texto blanco de los botones se lee sobre `red`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink` y `rose`. Con `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan` y `sky` no llega. Ahí, desde el 600, pon el tono siguiente:
+
+<Code
+	code={`--brand-600: var(--color-orange-700);
+--brand-700: var(--color-orange-800);
+--brand-800: var(--color-orange-900);
+--brand-900: var(--color-orange-950);
+--brand-950: var(--color-orange-950);`}
+	language="css"
+/>
+
+**Con tus propios tonos.** Si tu marca ya tiene su escala, escribe los once en vez de los de Tailwind. Del 50 al 200 son fondos suaves; el 300 y el 400, textos y bordes en oscuro; el 500, el anillo del foco; el 600, los botones; del 700 al 950, textos en claro y fondos en oscuro. Mira tres cosas: el blanco sobre el 600, el 700 sobre blanco y el 300 sobre el fondo oscuro. Las tres piden 4,5:1.
+
+**Solo una parte de la página.** Pon las variables en un elemento que lleve también la clase `light-mode` o `dark-mode`: cambia lo que hay dentro y nada más.
+
+- Un rojo de marca se confunde con los errores. Los estados siguen llevando siempre palabra o icono.
+- No cambian `CreditCard`, los iconos de app ni los `utility-indigo-*`, que son un color y no la marca.
+
+## Si solo tienes un color
+
+`brandCss`, de `@jotis-me/tokens/brand`, calcula los once tonos a partir de uno y devuelve el CSS. Sirve cuando no hay escala, o cuando cada cliente tiene su color y llega de una base de datos. Puedes probar el tuyo en la [portada](/#marca-t).
 
 Añade el paquete a tu app, aunque ya llegue con `@jotis-me/react`: sin él en tu `package.json`, el `import` puede fallar.
 
 <Code code={"bun add @jotis-me/tokens"} language="sh" />
 
-Si el color es siempre el mismo, guarda el CSS en un fichero con un script:
-
-<Code
-	code={`import { writeFileSync } from "node:fs";
-import { brandCss } from "@jotis-me/tokens/brand";
-
-writeFileSync("src/styles/brand.css", brandCss("#0057b8"));`}
-	language="ts"
-/>
-
-Y léelo en tu hoja de estilos, junto a los de Regula:
-
-<Code
-	code={`@import "tailwindcss";
-@import "@jotis-me/react/styles.css";
-@import "./brand.css";`}
-	language="css"
-/>
-
-Si cada cliente tiene el suyo, ponlo en el layout, en el servidor:
+Si el color es siempre el mismo, pasa `brandCss("#0057b8")` una vez y pega lo que devuelve en tu hoja de estilos. Si cada cliente tiene el suyo, ponlo en el layout, en el servidor:
 
 <Code code={`<style dangerouslySetInnerHTML={{ __html: brandCss(client.color) }} />`} language="tsx" />
 
 - Solo admite `#rgb` y `#rrggbb`. Con otra cosa lanza un error, así que un valor mal guardado no llega a la página.
-- Si la app tiene una política de seguridad de contenido estricta, el `<style>` necesita su `nonce`. El fichero CSS no.
-- Un rojo de marca se confunde con los errores. Los estados siguen llevando siempre palabra o icono.
-- No cambian `CreditCard`, los iconos de app ni los `utility-indigo-*`, que son un color y no la marca.
+- Si la app tiene una política de seguridad de contenido estricta, el `<style>` necesita su `nonce`. Tu hoja de estilos no.
 
 ## Hasta dónde llega el contraste
+
+Medido con `brandCss`:
 
 - **Los botones, siempre.** Llevan tu color tal cual si el texto blanco se lee encima (4,5:1). Si es muy claro, como un amarillo, salen en un tono más oscuro. El color exacto queda para el logo.
 - **El texto de marca sobre el fondo de la página, también.** Medido con ocho colores, de un amarillo a un negro, en claro y en oscuro.

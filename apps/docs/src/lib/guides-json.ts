@@ -12,6 +12,7 @@ import { toolTerms } from "../features/mcp/guide";
 import sampleEn from "../features/prose/sample.en.md?raw";
 import sample from "../features/prose/sample.md?raw";
 import { hrefIn, type Lang } from "./i18n";
+import { colorBlock, themeBlock } from "./theme-block";
 import { typeScale } from "./type-scale";
 
 /** The part of an mdast node this reads. */
@@ -29,6 +30,10 @@ const VALUES: Record<string, (lang: Lang) => unknown> = {
 	API_VERSION: () => API_VERSION,
 	"historyTerms()": () => historyTerms(),
 	'historyTerms("en")': () => historyTerms("en"),
+	"colorBlock()": () => colorBlock(),
+	'colorBlock("en")': () => colorBlock("en"),
+	"themeBlock()": () => themeBlock(),
+	'themeBlock("en")': () => themeBlock("en"),
 	"toolTerms()": () => toolTerms(),
 	'toolTerms("en")': () => toolTerms("en"),
 	"mcpConfig.trim()": () => mcpConfig.trim(),

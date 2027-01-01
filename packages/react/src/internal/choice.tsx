@@ -16,9 +16,9 @@ export const hiddenInput = "peer absolute size-px opacity-0";
 /** Box of 16 or 20px that goes down 2px to line up with the first line. */
 export const choiceBox = (size: ChoiceSize, radio: boolean) =>
 	cx(
-		// The box stays square: it does not follow the scale, where 6px does not exist
+		// The box follows a smaller radius of the app, but never a rounder one: it would look like a radio
 		"mt-0.5 inline-flex flex-none items-center justify-center bg-primary text-fg-white transition-[background-color] duration-150 shadow-[inset_0_0_0_1px_var(--border-primary)]",
-		size === "md" ? "size-5 rounded-[6px]" : "size-4 rounded-sm",
+		size === "md" ? "size-5 rounded-[min(6px,calc(var(--radius-lg)*0.6))]" : "size-4 rounded-sm",
 		radio && "rounded-full",
 	);
 
