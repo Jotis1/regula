@@ -5,7 +5,7 @@ La guía SHALL tener el área «Composición», con el prefijo `CPS` y dieciséi
 
 #### Scenario: Leer una norma
 - **WHEN** alguien abre una norma de «Composición»
-- **THEN** ve la receta, su porqué y dos dibujos, uno de sí y otro de no
+- **THEN** ve qué se pide o se recomienda, su porqué y dos dibujos, uno de sí y otro de no
 
 #### Scenario: Aplicarla a un caso nuevo
 - **WHEN** un agente compone una pantalla que no sale en ningún ejemplo
@@ -36,6 +36,13 @@ La guía SHALL tener el área «Composición», con el prefijo `CPS` y dieciséi
 #### Scenario: Adorno que se desplaza
 - **WHEN** una portada lleva componentes que cruzan la pantalla de un lado a otro
 - **THEN** incumple `STA-007`
+
+### Requirement: Lo consultado se dice en la propuesta
+`AGT-013` SHALL pedir que la propuesta de un cambio de interfaz diga qué normas y componentes de Regula se han consultado, cuáles se usan y, por cada pieza propia, por qué no servía ninguno. Sin propuesta, se dice en la PR.
+
+#### Scenario: Cambio con propuesta
+- **WHEN** un cambio de OpenSpec añade una pantalla y su diseño no nombra nada de Regula
+- **THEN** la propuesta incumple `AGT-013` y se corrige antes de programar
 
 ## ADDED Requirements
 

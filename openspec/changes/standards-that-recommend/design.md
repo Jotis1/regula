@@ -1,6 +1,6 @@
 # Design
 
-Se han mirado las recetas `product-home` y `local-business`, las quince normas de composición, y las fichas de `Card`, `SectionHeader`, `ProgressSteps`, `Container`, `FeaturedIcon` y `LinkCard`. Todo se hace con ellos. Lo único que no encaja es `SectionHeader`, cuyo título llega a `text-lg`.
+Se han mirado las diez recetas, las quince normas de composición y las fichas de `SectionHeader`, `Table`, `CalendarView`, `ChatBox`, `Modal`, `Card` y `StreamScene`. No hay pantallas nuevas.
 
 ## D1. `CPS-016` pregunta lo contrario que `CPS-007`
 
@@ -14,7 +14,7 @@ Se han mirado las recetas `product-home` y `local-business`, las quince normas d
 
 ## D2. Consejo no es prohibición
 
-`get_guide` ya da con cada receta el enunciado de las normas de composición, y marca las que son `should`. Falta decir qué significa. Se añade una frase delante: las que no llevan marca se cumplen siempre; las `should` son el punto de partida, y apartarse de una con un motivo es correcto. La misma frase va en la página de normas.
+La web y el MCP enseñan «Obligatoria» o «Recomendación» con cada norma. `list_standards` empieza diciendo qué significa: de una recomendación uno se puede apartar con un motivo, y su texto dice qué cuidar. `must` y `should` siguen igual por dentro, para no romper a quien lee `/standards.json`.
 
 ### Qué se cumple siempre
 
@@ -37,15 +37,25 @@ Una norma es `must` solo si saltársela deja a alguien fuera (accesibilidad), ab
 | `TYP-002` | Titulares en semibold | En bold, solo el titular, y el resto de pesos baja |
 | `TYP-004` | Párrafos de 720 px | Más ancho, con la letra más grande: unos 75 caracteres por línea |
 
-## D3. La receta de web personal
+## D3. Fuera las recetas
 
-Mismos apartados que las demás y una pantalla de ejemplo hecha con componentes. El caso es inventado y de otro oficio, no jotis.me. Dice cómo se presenta una experiencia o una formación, y nombra `ProgressSteps` en vertical para contar algo por fechas.
+Una receta mezcla dos cosas, y cada una va a un sitio:
 
-«Con qué darle cuerpo» da tres formas, en las dos recetas:
+| Qué trae | A dónde va |
+| --- | --- |
+| A qué viene quien entra, qué se ve primero, qué sobra, con qué se hace | Se quita. Lo general ya está en `CPS-001` a `CPS-015` |
+| Salir de un formulario sin guardar | Ficha de `Modal` |
+| Ordenar y paginar, elegir filas, qué queda en el móvil | Ficha de `Table` |
+| Abrir, crear y borrar un evento | Ficha de `CalendarView` |
+| Mover una tarjeta con ratón, dedo y teclado | Ficha de `Card` |
+| Moderar un chat rápido | Ficha de `ChatBox` |
+| Overlay de OBS, su layout y qué hacer si se corta la conexión | Ficha de `StreamScene` |
 
-- **Una lista de ideas**: cada una con su muestra. Sin muestra, una lista con un icono por idea, que ayuda a encontrar.
-- **Una experiencia**: una tarjeta por sitio, con fechas y lo que se hizo.
-- **Una cifra**: con lo que la explica al lado.
+- Antes de borrar cada receta se compara con las normas y las fichas: lo que sea general y no esté en ninguna se enseña a Jotis, no se pierde en silencio.
+- `/recipes/...` redirige a las normas de composición, y cada una de las seis con código, a su ficha.
+- Las instrucciones del MCP mandan leer las normas de composición antes de componer. El aviso de `.claude/hooks`, `AGT-013` y la regla de OpenSpec dejan de nombrar las recetas.
+
+Descartado: dejarlas como ejemplos. Un agente copia lo que tiene delante, diga lo que diga el aviso de arriba.
 
 ## D4. Marca propia
 
@@ -58,7 +68,7 @@ Mismos apartados que las demás y una pantalla de ejemplo hecha con componentes.
 ## D6. Los tamaños
 
 - **`TYP-003`**: titular de una portada, entre `display-lg` y `display-xl`, un paso menos en el móvil. Es lo que pide el hueco que encontró el agente, y se comprueba con las portadas que ya existen.
-- **`SectionHeader` `lg`**: título en Bricolage, `display-sm`, y descripción en `text-lg`. Sin raya por defecto sería otra excepción, así que `divider` no cambia: la receta lo apaga.
+- **`SectionHeader` `lg`**: título en Bricolage, `display-sm`, y descripción en `text-lg`. `divider` no cambia: su ficha enseña a apagarlo.
 
 ## D7. Manchas de marca
 
