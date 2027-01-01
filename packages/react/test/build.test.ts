@@ -45,8 +45,9 @@ describe("build de @jotis-me/react", () => {
 		});
 		const css = compiler.build(["bg-brand-solid", "font-display"]);
 		expect(css).toContain("var(--bg-brand-solid)");
-		expect(css).toContain("--bg-brand-solid: #4f39f6");
+		expect(css).toContain("--bg-brand-solid: var(--brand-600)");
 		expect(css).toContain('font-family: "Bricolage Grotesque"');
+		expect(css).toContain("--brand-600: #4f39f6");
 		expect(compiler.sources.map((s) => join(s.base, s.pattern))).toContain(join(root, "dist"));
 	});
 

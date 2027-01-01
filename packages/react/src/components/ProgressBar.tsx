@@ -62,7 +62,7 @@ export function ProgressBar({
 					<span
 						aria-hidden="true"
 						className={cx(
-							"absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-primary_alt px-3 py-2 text-xs font-semibold leading-[18px] text-secondary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
+							"absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-primary_alt px-3 py-2 text-xs font-semibold text-secondary shadow-[var(--shadow-lg),inset_0_0_0_1px_var(--border-secondary_alt)]",
 							top ? "bottom-[calc(100%+12px)]" : "top-4",
 							ADVANCE,
 						)}

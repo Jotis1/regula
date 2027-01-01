@@ -412,7 +412,7 @@ function AdvancedTreeView({
 									{({ isSelected, isIndeterminate, isFocusVisible }) => (
 										<span
 											className={cx(
-												"flex size-4 items-center justify-center rounded-[4px] text-fg-white [&_svg]:text-fg-white",
+												"flex size-4 items-center justify-center rounded-sm text-fg-white [&_svg]:text-fg-white",
 												isSelected || isIndeterminate
 													? "bg-brand-solid"
 													: "bg-primary shadow-[inset_0_0_0_1px_var(--border-primary)]",

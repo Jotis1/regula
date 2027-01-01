@@ -195,7 +195,8 @@ describe("ChatBox", () => {
 		const css = readFileSync(join(import.meta.dirname, "../../tokens/dist/tokens.css"), "utf8");
 		const dark = css.slice(css.indexOf("\n.dark-mode {"));
 		const rgb = (name: string) => {
-			const hex = new RegExp(`--${name}: #(\\w{6})`).exec(dark)?.[1] as string;
+			const step = new RegExp(`--${name}: var\\(--([\\w-]+)\\)`).exec(dark)?.[1];
+			const hex = new RegExp(`--${step}: #(\\w{6})`).exec(css)?.[1] as string;
 			return [0, 2, 4].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
 		};
 		const light = (c: number[]) => {

@@ -95,7 +95,7 @@ describe("ChatBox", () => {
 		expect(rule).toMatch(
 			/@supports \(color: color-mix\(in lab, red, red\)\)\s*\{\s*background-color: color-mix\(in oklab, var\(--bg-primary_alt\) 90%, transparent\)/,
 		);
-		expect(out).toContain("--tw-backdrop-blur: blur(16px)");
+		expect(out).toContain("--tw-backdrop-blur: blur(var(--blur-lg))");
 	});
 
 	it("with `animate`, a new message opens its place and the others are not mounted again", () => {

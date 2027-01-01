@@ -230,7 +230,7 @@ export function FileUpload({
 										aria-valuemin={0}
 										aria-valuemax={100}
 										aria-valuenow={percent}
-										className="absolute top-px bottom-px left-px rounded-l-[13px] bg-secondary transition-[width] duration-200"
+										className="absolute top-px bottom-px left-px rounded-l-[calc(var(--radius-xl)-1px)] bg-secondary transition-[width] duration-200"
 										// 1px of margin so as not to cover the border of the card, which is an inner shadow
 										style={{ width: `calc(${percent}% - 2px)` }}
 									/>

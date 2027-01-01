@@ -131,7 +131,7 @@ export interface FooterProps {
 }
 
 /** The margins of `Container`, which change at 1024px. */
-const WRAP = "mx-auto w-full max-w-[1280px] px-8 @max-5xl:px-4";
+const WRAP = "mx-auto w-full max-w-[var(--container-max-width-desktop)] px-8 @max-5xl:px-4";
 
 /** Colours by theme: column title, link, text, soft text, divider and the band. */
 const TONE = {

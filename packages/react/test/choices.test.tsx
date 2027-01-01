@@ -8,7 +8,7 @@ import { expectAccessibleInThemes } from "./helpers.js";
 const boxOf = (input: HTMLElement) => input.nextElementSibling as HTMLElement;
 
 describe("Checkbox", () => {
-	it("stays square: 4 and 6 px, whatever the scale of radii", () => {
+	it("stays square: 4 and 6 px, and no rounder with larger radii in the app", () => {
 		render(
 			<>
 				<Checkbox size="sm" label="Pequeña" />
@@ -16,7 +16,9 @@ describe("Checkbox", () => {
 			</>,
 		);
 		expect(boxOf(screen.getByRole("checkbox", { name: "Pequeña" })).className).toContain("rounded-sm");
-		expect(boxOf(screen.getByRole("checkbox", { name: "Mediana" })).className).toContain("rounded-[6px]");
+		expect(boxOf(screen.getByRole("checkbox", { name: "Mediana" })).className).toContain(
+			"rounded-[min(6px,calc(var(--radius-lg)*0.6))]",
+		);
 	});
 
 	it("se marca y desmarca con espacio y con clic en la etiqueta, y avisa con el evento", async () => {
