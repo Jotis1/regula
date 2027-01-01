@@ -113,6 +113,8 @@ export function parseChangelog(markdown: string): { pkg: string; versions: Chang
 	return { pkg, versions };
 }
 
+const RANK: Record<ChangeKind, number> = { patch: 0, minor: 1, major: 2 };
+
 /** Joins the CHANGELOG of several packages: each version once, from the newest to the oldest. */
 export function mergeChangelogs(markdowns: string[]): ChangelogVersion[] {
 	const byVersion = new Map<string, Omit<ChangelogVersion, "version">>();
@@ -123,9 +125,12 @@ export function mergeChangelogs(markdowns: string[]): ChangelogVersion[] {
 			const list = known.entries;
 			known.pkgs.push(...pkgs);
 			for (const e of entries) {
-				const same = list.find((o) => o.text === e.text && o.kind === e.kind);
-				if (same) same.pkgs.push(...e.pkgs.filter((p) => !same.pkgs.includes(p)));
-				else list.push(e);
+				const same = list.find((o) => o.text === e.text);
+				if (same) {
+					same.pkgs.push(...e.pkgs.filter((p) => !same.pkgs.includes(p)));
+					// A changeset can be `major` in one package and `minor` in another: the highest one counts
+					if (RANK[e.kind] > RANK[same.kind]) same.kind = e.kind;
+				} else list.push(e);
 			}
 			byVersion.set(version, known);
 		}

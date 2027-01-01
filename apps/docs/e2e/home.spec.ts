@@ -24,8 +24,8 @@ const brand = (page: Page) => page.locator("[data-brand]");
 const mcp = (page: Page) => page.locator("[data-mcp]");
 
 /** Opens the home and waits for one of its islands, which load when they come into view. */
-async function open(page: Page, island: (page: Page) => ReturnType<Page["locator"]>) {
-	await page.goto("/");
+async function open(page: Page, island: (page: Page) => ReturnType<Page["locator"]>, path = "/") {
+	await page.goto(path);
 	await island(page).scrollIntoViewIfNeeded();
 	await hydrated(islandOf(island(page)));
 }
@@ -493,18 +493,20 @@ test.describe("the MCP server", () => {
 		await expect(mcp(page).getByText("Una acción principal por vista")).toBeAttached();
 		expect((await mcp(page).boundingBox())?.height).toBe(height);
 		await mcp(page).getByRole("tab", { name: "Una versión" }).click();
-		await expect(mcp(page)).toContainText(/De la \d+\.\d+\.\d+ a la \d+\.\d+\.\d+/);
+		await expect(mcp(page)).toContainText(/De la \d+\.\d+\.\d+(-beta\.\d+)? a la \d+\.\d+\.\d+/);
 		expect((await mcp(page).boundingBox())?.height).toBe(height);
 		await expect(mcp(page).getByRole("tab", { name: "Una versión" })).toBeFocused();
 	});
 
-	for (const width of [320, 390, 640, 768])
-		test(`the cases are as tall as each other at ${width} px`, async ({ page }) => {
+	for (const [path, width] of ["/", "/en/"].flatMap((p) =>
+		[320, 390, 640, 768].map((w) => [p, w] as const),
+	))
+		test(`the cases are as tall as each other in ${path} at ${width} px`, async ({ page }) => {
 			await page.setViewportSize({ width, height: 900 });
-			await open(page, mcp);
+			await open(page, mcp, path);
 			const heights: (number | undefined)[] = [];
-			for (const name of ["Un componente", "Una norma", "Una versión"]) {
-				const tab = mcp(page).getByRole("tab", { name });
+			for (const i of [0, 1, 2]) {
+				const tab = mcp(page).getByRole("tab").nth(i);
 				await tab.click();
 				await expect(tab).toHaveAttribute("aria-selected", "true");
 				heights.push((await mcp(page).boundingBox())?.height);

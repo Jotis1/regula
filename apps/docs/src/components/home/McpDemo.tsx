@@ -172,7 +172,7 @@ function Session({ answers, texts }: Omit<McpDemoProps, "lang">) {
 				typing={typing}
 				paused={stopped}
 				lines={parts.map((lines, i) => ({ note: texts.steps[i], lines }))}
-				className="min-h-232 min-[360px]:min-h-212 sm:min-h-165 xl:min-h-153"
+				className="min-h-258 min-[360px]:min-h-228 sm:min-h-172 xl:min-h-153"
 				toolbar={
 					<div className="border-b border-secondary px-3 pt-3 sm:px-5">
 						<Tabs

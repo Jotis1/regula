@@ -62,6 +62,15 @@ ${dated ? "\n2027-01-05\n" : ""}
 		expect(dated?.map((v) => v.entries)).toEqual(plain?.map((v) => v.entries));
 	});
 
+	it("the same note in two packages is one, with its highest level", () => {
+		const of = (pkg: string, level: string) =>
+			`# ${pkg}\n\n## 1.0.0-beta.1\n\n### ${level} Changes\n\n- 1a2b3c4: **Cambio que rompe:** otro.\n`;
+		const [version] = mergeChangelogs([of("react", "Minor"), of("tokens", "Major")]);
+		expect(version?.entries).toEqual([
+			{ pkgs: ["react", "tokens"], kind: "major", text: "**Cambio que rompe:** otro." },
+		]);
+	});
+
 	it("a later version with only fixes does not take the place of the one with news", () => {
 		expect(lastWithNews(mergeChangelogs([changelog(true)]))?.version).toBe("0.22.0");
 	});
