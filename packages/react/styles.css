@@ -50,10 +50,11 @@
 /*
  * Long text: the HTML of a Markdown, a post or a lesson. `<article class="prose">` styles its tags without classes.
  * What goes inside `not-prose` is left alone, and any class put on a tag wins (`:where()` weighs nothing).
- * Tailwind only writes it if the app uses it.
+ * Tailwind only writes it if the app uses it. An app changes its colors with `--prose-*`, for the whole app or one text.
  */
 @utility prose {
-	@apply text-md text-tertiary;
+	@apply text-md;
+	color: var(--prose-body, var(--text-tertiary));
 	overflow-wrap: break-word;
 	:where(
 		& h1:not(.not-prose, .not-prose *),
@@ -61,13 +62,15 @@
 		& h3:not(.not-prose, .not-prose *),
 		& h4:not(.not-prose, .not-prose *)
 	) {
-		@apply max-w-paragraph font-semibold text-primary;
+		@apply max-w-paragraph font-semibold;
+		color: var(--prose-headings, var(--text-primary));
 	}
 	:where(& h1:not(.not-prose, .not-prose *)) {
 		@apply mb-4 font-display text-display-sm;
 	}
 	:where(& .lead:not(.not-prose, .not-prose *)) {
-		@apply mt-2 max-w-paragraph text-lg text-tertiary;
+		@apply mt-2 max-w-paragraph text-lg;
+		color: var(--prose-body, var(--text-tertiary));
 	}
 	:where(& h2:not(.not-prose, .not-prose *)) {
 		@apply mt-12 mb-4 font-display text-display-xs;
@@ -92,6 +95,12 @@
 	:where(& ol:not(.not-prose, .not-prose *)) {
 		@apply list-decimal pl-6;
 	}
+	:where(& ul:not(.not-prose, .not-prose *) > li)::marker {
+		color: var(--prose-bullets, inherit);
+	}
+	:where(& ol:not(.not-prose, .not-prose *) > li)::marker {
+		color: var(--prose-counters, inherit);
+	}
 	:where(& li:not(.not-prose, .not-prose *)) {
 		@apply my-2 pl-1;
 	}
@@ -114,34 +123,43 @@
 		accent-color: var(--bg-brand-solid);
 	}
 	:where(& strong:not(.not-prose, .not-prose *)) {
-		@apply font-semibold text-secondary;
+		@apply font-semibold;
+		color: var(--prose-bold, var(--text-secondary));
 	}
 	:where(& a:not(.not-prose, .not-prose *)) {
-		@apply font-semibold text-brand-secondary underline-offset-2 hover:text-brand-secondary_hover hover:underline;
+		@apply font-semibold underline-offset-2 hover:text-[color:var(--prose-links,var(--text-brand-secondary_hover))] hover:underline;
+		color: var(--prose-links, var(--text-brand-secondary));
 	}
 	:where(& blockquote:not(.not-prose, .not-prose *)) {
-		@apply border-l-2 border-primary pl-5 text-secondary;
+		@apply border-l-2 pl-5;
+		border-color: var(--prose-quote-borders, var(--border-primary));
+		color: var(--prose-quotes, var(--text-secondary));
 	}
 	:where(& code:not(.not-prose, .not-prose *)) {
-		@apply rounded-sm border border-secondary bg-secondary px-1 py-0.5 font-mono text-code-xs text-secondary;
+		@apply rounded-sm border border-secondary bg-secondary px-1 py-0.5 font-mono text-code-xs;
+		color: var(--prose-code, var(--text-secondary));
 	}
 	:where(& kbd:not(.not-prose, .not-prose *)) {
 		@apply rounded-sm bg-secondary px-1.5 py-0.5 font-mono text-xs font-medium text-quaternary shadow-[inset_0_0_0_1px_var(--border-secondary)];
 	}
 	:where(& pre:not(.not-prose, .not-prose *)) {
-		@apply my-6 overflow-x-auto rounded-xl border border-secondary bg-secondary p-4 font-mono text-code-sm text-secondary;
+		@apply my-6 overflow-x-auto rounded-xl border border-secondary bg-secondary p-4 font-mono text-code-sm;
+		color: var(--prose-code, var(--text-secondary));
 	}
 	:where(& pre code:not(.not-prose, .not-prose *)) {
 		@apply border-0 bg-transparent p-0 text-code-sm;
 	}
 	:where(& table:not(.not-prose, .not-prose *)) {
-		@apply my-6 block w-fit max-w-full border-separate border-spacing-0 overflow-x-auto rounded-xl border border-secondary text-left text-sm;
+		@apply my-6 block w-fit max-w-full border-separate border-spacing-0 overflow-x-auto rounded-xl border text-left text-sm;
+		border-color: var(--prose-borders, var(--border-secondary));
 	}
 	:where(& th:not(.not-prose, .not-prose *)) {
-		@apply border-b border-secondary bg-secondary px-4 py-3 font-semibold text-secondary;
+		@apply border-b bg-secondary px-4 py-3 font-semibold text-secondary;
+		border-color: var(--prose-borders, var(--border-secondary));
 	}
 	:where(& td:not(.not-prose, .not-prose *)) {
-		@apply border-b border-secondary px-4 py-3 align-top;
+		@apply border-b px-4 py-3 align-top;
+		border-color: var(--prose-borders, var(--border-secondary));
 	}
 	:where(& tbody tr:last-child td:not(.not-prose, .not-prose *)) {
 		@apply border-b-0;
@@ -198,7 +216,8 @@
 		@apply mt-3 text-sm text-tertiary;
 	}
 	:where(& hr:not(.not-prose, .not-prose *)) {
-		@apply my-10 border-0 border-t border-secondary;
+		@apply my-10 border-0 border-t;
+		border-color: var(--prose-borders, var(--border-secondary));
 	}
 	:where(& > :first-child) {
 		margin-top: 0;
