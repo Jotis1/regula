@@ -8,7 +8,7 @@ jotis.me es la primera web real hecha con la 1.0.0-beta.0 por un agente que no c
 
 - **Componentes que se encogen.** En una columna centrada, `Footer`, `HeaderNav`, `JobPostCard` y `BlogPostCard` miden 0 px de ancho, y `Testimonial` y `SubscribeCard`, solo su relleno. Pasan a ocupar todo el ancho.
 - **La raya del `Footer`** no sale si no hay nada debajo.
-- **`BrowserFrame` admite capturas**, con `src`, `srcDark`, `alt` y `loading`, como los otros marcos. `BKG-003` pasa a pedir lo mismo a los cuatro.
+- **`BrowserFrame` admite capturas**, con `src`, `srcDark`, `alt` y `loading`, como los otros marcos. `BKG-003` deja de prohibirlas: recomienda componentes reales y dice qué cuidar si va una captura.
 - **`BrowserFrame` sin `url` deja la barra vacía**, en vez de poner «jotis.me». Es un cambio visible para quien no pase `url`.
 - **El README de la beta** instala la beta. Hoy trae la 0.31.0.
 - **Las comprobaciones de las normas** leen los ficheros con finales de línea de Windows, y funcionan en un repo de una sola app.

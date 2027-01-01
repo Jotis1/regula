@@ -14,8 +14,8 @@ Una caja con `@container` no cuenta el ancho de su contenido. Si su padre no la 
 
 `BKG-003` las prohibía por tres motivos: se quedan viejas, no siguen el tema y se ven borrosas. Los dos últimos los resuelven `srcDark` y el doble de píxeles, que es lo que ya se pide en un portátil. El primero vale igual para los dos marcos, así que no justifica tratarlos distinto. Lo decidió Jotis el 2027-01-01.
 
-- **La norma queda igual para los cuatro**: una captura sigue el tema de la página, si lo que enseña tiene los dos, y tiene al menos el doble de píxeles que su hueco.
-- **Componentes de verdad, si se puede, es un consejo**: van en el porqué, no en lo que se exige.
+- **La norma recomienda y no prohíbe**, y vale igual para los cuatro marcos. Pasa de `must` a `should`. Recomienda componentes reales, porque siempre están al día.
+- **Si va una captura, dice qué cuidar**: una para cada tema, si lo que enseña tiene los dos; el doble de píxeles que su hueco, para que no se vea borrosa; y renovarla cuando cambie la pantalla, mejor con un script que a mano.
 - **La imagen se adapta al ancho y conserva su proporción.** En los otros marcos el hueco tiene proporción fija y la imagen lo llena; el navegador no tiene, y sin `height` mediría 0. Con `height`, se recorta por abajo.
 - Con `theme="dark"` se ve `srcDark`.
 

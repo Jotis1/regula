@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Norma de capturas en las maquetas
-La norma `BKG-003` SHALL pedir lo mismo a una captura en `BrowserFrame`, `ScreenMockup`, `LaptopMockup` y `PhoneMockup`: que siga el tema de la página, si lo que enseña tiene los dos, y que tenga al menos el doble de píxeles que su hueco. SHALL aconsejar componentes reales donde se pueda, sin exigirlos. Las fichas de las cuatro MUST NOT contradecirla.
+La norma `BKG-003` SHALL recomendar componentes reales dentro de un marco, con su motivo, y SHALL ser un consejo (`should`). Para una captura en `BrowserFrame`, `ScreenMockup`, `LaptopMockup` o `PhoneMockup` SHALL decir qué cuidar: que siga el tema de la página, si lo que enseña tiene los dos, que tenga al menos el doble de píxeles que su hueco y que se renueve cuando cambie la pantalla. Las fichas de las cuatro MUST NOT contradecirla.
 
 #### Scenario: Portada de una app
 - **WHEN** una portada enseña la app en un `PhoneMockup` con una captura para cada tema
