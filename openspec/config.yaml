@@ -21,7 +21,7 @@ skillsScope: project
 #       - Break tasks into chunks of max 2 hours
 rules:
     design:
-        - If the change touches the UI, say which Regula recipe, standards and components you looked up, which ones you use, and why nothing fits for each piece you build yourself
+        - If the change touches the UI, say which Regula standards and components you looked up, which ones you use, and why nothing fits for each piece you build yourself
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.

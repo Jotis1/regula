@@ -424,7 +424,7 @@ rules:
           Antes de crear un componente propio, el agente busca en Regula, con su MCP (`search`, `list_components`,
           `get_component`) o en la guía. Si hay uno que sirve, lo usa, aunque tenga que componerlo con otros, y con su
           aspecto de serie: no le pone un botón o un disparador propio si el suyo sirve. La propuesta de un cambio de
-          interfaz dice qué recetas, normas y componentes de Regula ha consultado, cuáles usa y, por cada pieza propia, por
+          interfaz dice qué normas y componentes de Regula ha consultado, cuáles usa y, por cada pieza propia, por
           qué no servía ninguno. La PR solo lo repite si cambió al programar. Sin propuesta, se dice en la PR.
       rationale: >-
           Un agente que no busca escribe de nuevo lo que ya existe: un campo de código o un modal propios, con menos

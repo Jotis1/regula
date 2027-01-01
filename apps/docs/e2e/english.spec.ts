@@ -86,7 +86,6 @@ for (const path of [
 	"/en/components/button/",
 	"/en/components/modal/compositions/",
 	"/en/standards/color/",
-	"/en/recipes/dashboard/",
 	"/en/start/mcp/",
 	"/en/icons/flags/",
 	"/en/changelog/",

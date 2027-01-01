@@ -2,7 +2,6 @@
 // The order and what each group has are in `lib/catalog.ts` and `nav.ts`.
 export const nav = {
 	sections: { start: "Empezar", components: "Componentes", icons: "Iconos", standards: "Normas" },
-	recipes: "Recetas",
 	groups: {
 		acciones: { label: "Acciones", description: "Lo que se pulsa para que pase algo." },
 		formularios: { label: "Formularios", description: "Para pedir datos sin que duela." },
@@ -38,16 +37,6 @@ export const nav = {
 		"/start/typography/": "Tipografía y textos largos",
 		"/start/mcp/": "Servidor MCP",
 		"/changelog/": "Historial de cambios",
-		"/recipes/product-home/": "Portada de un producto",
-		"/recipes/local-business/": "Portada de un negocio local",
-		"/recipes/catalogue/": "Carta o catálogo",
-		"/recipes/pricing/": "Precios",
-		"/recipes/dashboard/": "Panel",
-		"/recipes/management-list/": "Lista de gestión",
-		"/recipes/form/": "Formulario",
-		"/recipes/board/": "Tablero",
-		"/recipes/calendar/": "Calendario",
-		"/recipes/live-panel/": "Panel del directo",
 		"/icons/": "Galería de iconos",
 		"/icons/logos/": "Logos de terceros",
 		"/icons/flags/": "Banderas",

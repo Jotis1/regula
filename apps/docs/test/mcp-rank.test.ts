@@ -5,7 +5,6 @@ import { expect, it } from "vitest";
 import { parse } from "yaml";
 import { rank } from "../src/features/mcp/rank";
 import { COMPONENT_KEYWORDS } from "../src/lib/catalog";
-import { guidesJson } from "../src/lib/guides-json";
 
 const dir = join(import.meta.dirname, "../src/content/components");
 const entries = readdirSync(dir)
@@ -135,25 +134,13 @@ it("what Regula does not have finds nothing: something alike would mislead", () 
 });
 
 it.each([
-	["cambios sin guardar", "form"],
-	["OBS", "live-panel"],
-	["tablero kanban", "board"],
-	["arrastrar", "board"],
-	["agenda con citas", "calendar"],
-	["crear un evento", "calendar"],
-	["conexión perdida reconectar", "live-panel"],
-])("«%s» finds the recipe %s", (query, name) => {
-	const files: Record<string, string> = {};
-	for (const folder of ["start", "recipes"]) {
-		const pages = join(import.meta.dirname, "../src/content", folder);
-		for (const file of readdirSync(pages).filter((f) => f.endsWith(".mdx")))
-			files[`./${folder}/${file}`] = readFileSync(join(pages, file), "utf8");
-	}
-	const { guides } = guidesJson(files, "0.0.0", "https://regula.jotis.me/");
-	const pool = guides.map((g) => ({
-		item: g.name,
-		names: [g.name],
-		text: `${g.title} ${g.description} ${g.text}`,
-	}));
-	expect(rank(pool, query).slice(0, 5)).toContain(name);
+	["cambios sin guardar", "Modal"],
+	["tablero kanban", "Card"],
+	["arrastrar", "Card"],
+	["agenda con citas", "CalendarView"],
+	["crear un evento", "CalendarView"],
+	["ordenar y paginar", "Table"],
+	["moderar el chat", "ChatBox"],
+])("«%s» finds %s, whose card has the code", (query, name) => {
+	expect(found(query)).toContain(name);
 });

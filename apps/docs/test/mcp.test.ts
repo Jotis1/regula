@@ -39,7 +39,10 @@ describe("conexión", () => {
 		expect(instructions).toMatch(/Before you create a component/);
 		expect(instructions).toContain("`list_changes`");
 		expect(instructions).toContain("A new app starts with `get_guide` and the name `install`");
-		expect(instructions).toContain("Before you compose a page, read its recipe with `get_guide`");
+		expect(instructions).toContain(
+			"Before you compose a page, call `list_standards` with `area: composition` and `detail`",
+		);
+		expect(instructions).not.toMatch(/recipe/);
 		expect(instructions).toContain("`node_modules` or the lockfile");
 		await client.close();
 	});

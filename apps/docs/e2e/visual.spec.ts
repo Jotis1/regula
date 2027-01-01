@@ -14,7 +14,6 @@ import {
 	readApproved,
 	VIEWPORT_WIDTH,
 } from "./visual/compare";
-import { captureRecipe, RECIPES } from "./visual/recipes";
 
 // The catalog and the compositions (design D7)
 const entries = [...catalogComponents(), ...COMPOSITIONS.map((c) => c.name)];
@@ -24,7 +23,7 @@ const label = { light: "claro", dark: "oscuro" } as const;
 
 test.describe("comparador visual (controles)", () => {
 	test("hay captura aprobada en claro y en oscuro de cada componente del catálogo y cada composición", () => {
-		expect(missingApproved([...entries, ...RECIPES])).toEqual([]);
+		expect(missingApproved(entries)).toEqual([]);
 	});
 
 	test("si falta una captura, dice qué componente y qué tema", () => {
@@ -63,15 +62,4 @@ test.describe("paridad visual con las capturas aprobadas", () => {
 			});
 		}
 	}
-
-	for (const name of RECIPES)
-		for (const theme of themes)
-			test(`${name} (${label[theme]})`, async ({ browser, baseURL }) => {
-				const shot = await captureRecipe(browser, baseURL ?? "", name, theme);
-				const result = compare(shot, readApproved(name, theme), results, `${name}-${theme}`);
-				expect(result.sameSize, "same size as the approved capture").toBe(true);
-				expect(result.pixels, `different pixels (diff in ${result.diffPath})`).toBeLessThanOrEqual(
-					MAX_PIXELS,
-				);
-			});
 });

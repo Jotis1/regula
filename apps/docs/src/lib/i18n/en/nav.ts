@@ -2,7 +2,6 @@ import type { NavTexts } from "../es/nav";
 
 export const nav: NavTexts = {
 	sections: { start: "Get started", components: "Components", icons: "Icons", standards: "Standards" },
-	recipes: "Recipes",
 	groups: {
 		acciones: { label: "Actions", description: "What you press to make something happen." },
 		formularios: { label: "Forms", description: "For asking for data without the pain." },
@@ -35,16 +34,6 @@ export const nav: NavTexts = {
 		"/start/typography/": "Typography and long texts",
 		"/start/mcp/": "MCP server",
 		"/changelog/": "Changelog",
-		"/recipes/product-home/": "Product home page",
-		"/recipes/local-business/": "Local business home page",
-		"/recipes/catalogue/": "Menu or catalogue",
-		"/recipes/pricing/": "Pricing",
-		"/recipes/dashboard/": "Dashboard",
-		"/recipes/management-list/": "Management list",
-		"/recipes/form/": "Form",
-		"/recipes/board/": "Board",
-		"/recipes/calendar/": "Calendar",
-		"/recipes/live-panel/": "Live stream panel",
 		"/icons/": "Icon gallery",
 		"/icons/logos/": "Third-party logos",
 		"/icons/flags/": "Flags",

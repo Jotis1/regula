@@ -96,6 +96,12 @@ describe("páginas construidas", () => {
 		).toEqual([]);
 	});
 
+	it("ninguna página enlaza a una dirección que redirige, como las de las recetas", () => {
+		const gone = redirects.map(([path]) => path);
+		expect(gone).toEqual(expect.arrayContaining(["/recipes/form/", "/en/recipes/form/"]));
+		expect(failing(pages, (html) => !gone.some((path) => html.includes(`href="${path}`)))).toEqual([]);
+	});
+
 	// The adapter only redirects the path without the final slash, and the links of the site carry it
 	it("cada redirección vale también con la barra final (vercel.json)", () => {
 		const read = (file: string) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8");

@@ -1,5 +1,4 @@
-// The guides of `/start/` and the recipes of `/recipes/` as JSON, from the same files as their pages (spec mcp-server,
-// «Herramienta de guías» and «Recetas en el MCP»).
+// The guides of `/start/` as JSON, from the same files as their pages (spec mcp-server, «Herramienta de guías»).
 import react from "@jotis-me/react/package.json";
 import type { APIRoute } from "astro";
 import { published } from "../../features/mcp/contract";
@@ -7,12 +6,12 @@ import { guidesJson } from "../../lib/guides-json";
 import { inEveryLang, langIn } from "../../lib/i18n";
 
 const files = {
-	es: import.meta.glob<string>("../../content/{start,recipes}/*.mdx", {
+	es: import.meta.glob<string>("../../content/start/*.mdx", {
 		query: "?raw",
 		import: "default",
 		eager: true,
 	}),
-	en: import.meta.glob<string>("../../content/en/{start,recipes}/*.mdx", {
+	en: import.meta.glob<string>("../../content/en/start/*.mdx", {
 		query: "?raw",
 		import: "default",
 		eager: true,

@@ -71,6 +71,106 @@
 			"source": "/directo/",
 			"destination": "/live/",
 			"permanent": true
+		},
+		{
+			"source": "/recipes/product-home/",
+			"destination": "/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/recipes/local-business/",
+			"destination": "/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/recipes/catalogue/",
+			"destination": "/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/recipes/pricing/",
+			"destination": "/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/recipes/dashboard/",
+			"destination": "/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/recipes/management-list/",
+			"destination": "/components/table/",
+			"permanent": true
+		},
+		{
+			"source": "/recipes/form/",
+			"destination": "/components/modal/",
+			"permanent": true
+		},
+		{
+			"source": "/recipes/board/",
+			"destination": "/components/card/",
+			"permanent": true
+		},
+		{
+			"source": "/recipes/calendar/",
+			"destination": "/components/calendar-view/",
+			"permanent": true
+		},
+		{
+			"source": "/recipes/live-panel/",
+			"destination": "/components/chat-box/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/product-home/",
+			"destination": "/en/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/local-business/",
+			"destination": "/en/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/catalogue/",
+			"destination": "/en/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/pricing/",
+			"destination": "/en/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/dashboard/",
+			"destination": "/en/standards/composition/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/management-list/",
+			"destination": "/en/components/table/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/form/",
+			"destination": "/en/components/modal/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/board/",
+			"destination": "/en/components/card/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/calendar/",
+			"destination": "/en/components/calendar-view/",
+			"permanent": true
+		},
+		{
+			"source": "/en/recipes/live-panel/",
+			"destination": "/en/components/chat-box/",
+			"permanent": true
 		}
 	],
 	"headers": [

@@ -47,6 +47,8 @@ export const API_HISTORY: readonly { version: string; date: string; changes: str
 		date: "2027-01-01",
 		changes: [
 			"`list_standards` y `get_standard` dicen en `levels` qué es obligatorio y que de una recomendación uno se puede apartar con un motivo. En el índice sin `area`, el nivel sale como `(recommendation)` u `(optional)`. Los valores de `level` no cambian.",
+			"Dejan de estar las recetas por tipo de página, porque todas las páginas salían iguales. `get_guide` con el nombre de una dice dónde está ahora su código. En `/guides.json`, `kind` es siempre `guide`.",
+			"Las instrucciones del servidor piden leer las normas de composición antes de componer una página.",
 		],
 	},
 	{

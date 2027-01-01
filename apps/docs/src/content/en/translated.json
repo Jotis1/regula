@@ -171,7 +171,7 @@
 	"standards/agents#AGT-010": "64c7237ab51d",
 	"standards/agents#AGT-011": "769e6a1fba07",
 	"standards/agents#AGT-012": "8c80125b64ba",
-	"standards/agents#AGT-013": "f400767e0316",
+	"standards/agents#AGT-013": "d97a49e8bd4e",
 	"standards/agents#AGT-014": "e43a91760cae",
 	"standards/agents#AGT-015": "94400317fc90",
 	"standards/backgrounds": "d41bba391a1d",
@@ -417,17 +417,7 @@
 	"standards-reference/states": "430476af54b4",
 	"start/brand": "2dfdb60cae42",
 	"start/install": "55252b360ade",
-	"start/mcp": "77f7534bd78d",
+	"start/mcp": "9c049c4aad48",
 	"start/typography": "ba5e45cf4890",
-	"start/update": "c3dc8bc140a6",
-	"recipes/board": "432652cdd5a6",
-	"recipes/calendar": "d8c5f0c43ea0",
-	"recipes/catalogue": "48dd67af0710",
-	"recipes/dashboard": "4074c9277258",
-	"recipes/form": "7fe25b5b056c",
-	"recipes/live-panel": "ac85fc8fb91e",
-	"recipes/local-business": "ed24365dd9be",
-	"recipes/management-list": "5009d0ea1abe",
-	"recipes/pricing": "48b1151b16cd",
-	"recipes/product-home": "3fd9da68f330"
+	"start/update": "c3dc8bc140a6"
 }

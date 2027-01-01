@@ -89,6 +89,30 @@ test("la ruta antigua de composiciones redirige a /compositions/", async ({ page
 	await expect(page.getByRole("heading", { level: 1 })).toContainText("Modal");
 });
 
+for (const [from, to] of [
+	["/recipes/form/", "/components/modal/"],
+	["/recipes/board/", "/components/card/"],
+	["/recipes/product-home/", "/standards/composition/"],
+	["/en/recipes/management-list/", "/en/components/table/"],
+] as const)
+	test(`la receta ${from} lleva a ${to}`, async ({ page }) => {
+		await page.goto(from);
+		await expect(page).toHaveURL(new RegExp(`${to.slice(0, -1)}/?$`));
+		await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+	});
+
+test("la ficha de Modal enseña cómo salir sin perder lo escrito, con su código", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/components/modal/");
+	const details = page.locator('[data-card-section="detalles"]');
+	await expect(details).toContainText("Cambios sin guardar");
+	await expect(details.locator("[data-code]")).toHaveCount(2);
+	await expect(details.locator("[data-code]").last()).toContainText("beforeunload");
+	expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
+		0,
+	);
+});
+
 test("/visual/…/?theme=dark pinta el ejemplo en oscuro", async ({ page }) => {
 	await page.goto("/visual/button/?theme=dark");
 	await expect(page.locator("html")).toHaveClass(/dark-mode/);

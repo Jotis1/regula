@@ -27,7 +27,7 @@ function readable(source: string): string {
 	return [title, description, astroNote, body.trim()].filter(Boolean).join("\n\n");
 }
 
-const FOLDERS = ["components", "standards", "standards-reference", "start", "recipes"];
+const FOLDERS = ["components", "standards", "standards-reference", "start"];
 
 /** `only`: how the ones to read start (`standards/language`, `components/`); without it, all. */
 export function translatedPieces(only = ""): Piece[] {
