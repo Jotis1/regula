@@ -3,7 +3,7 @@
 ## 1. Las huellas
 
 - [x] 1.1 El generador escribe `project/asset-shas.json` si no es un borrador; tests de que trae cada imagen del repo con su huella, de que generar otra vez con él no pide subir nada, y de que al cambiar una imagen pide solo esa (D2)
-- [ ] 1.2 Crear el primer fichero con `asset-shas.mjs`, añadirlo al artefacto con el permiso de Jotis, y comprobar que la página abre igual y que generar con él no pide subir nada (D3)
+- [x] 1.2 Crear el primer fichero con `asset-shas.mjs`, añadirlo al artefacto con el permiso de Jotis, y comprobar que la página abre igual y que generar con él no pide subir nada (D3)
 - [x] 1.3 Borrar `tools/asset-shas.mjs`
 
 ## 2. El aviso
