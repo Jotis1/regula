@@ -27,6 +27,7 @@ test("tiene su índice «En esta página» y cada enlace lleva a su sección", a
 		"Next.js (App Router)",
 		"Astro",
 		"Lo que pone tu app",
+		"Cambiar los valores",
 		"Modo oscuro",
 		"Nombres de las utilidades",
 		"Sin Tailwind",
@@ -41,7 +42,7 @@ test("la instalación usa el CodeSnippet de @jotis-me/react, con su resaltado, y
 	await page.goto("/start/install/");
 	await expect(page.locator(".astro-code")).toHaveCount(0);
 	const blocks = page.locator("[data-code]");
-	await expect(blocks).toHaveCount(12);
+	await expect(blocks).toHaveCount(13);
 	await expect(blocks.first().getByRole("button", { name: "Copiar código" })).toBeVisible();
 	await expect(blocks.first()).toContainText("bun add @jotis-me/react tailwindcss @tailwindcss/postcss");
 	// The `@import` rule of the style sheet has the color of the card (utility-pink-600)
