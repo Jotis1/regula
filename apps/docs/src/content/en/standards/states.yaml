@@ -46,18 +46,21 @@ rules:
         title: A component moves when it is used or its data changes, and never gets in the way
         short: When a component moves
         statement: >-
-            A component is animated when it is used or when its data changes, never as decoration. The animation does not
-            delay the action or move what is about to be pressed, lasts 300 ms at most and can be interrupted. Only what
-            shows loading repeats. STA-006 says how to avoid jumps, and ACC-006 what happens with reduced motion. On a live
-            stream, CMP-012 applies.
+            We recommend animating a component when it is used or when its data changes, in 300 ms at most, and
+            repeating only what shows loading. If you want motion for its own sake, put it on a page that is visited
+            once: a single entrance on load, of 500 ms at most, with the headline and the main action in view from the
+            start. Always: it does not delay the action, does not move what is about to be pressed, can be interrupted
+            and respects people who ask for less motion (ACC-006). STA-006 says how to avoid jumps. On a live stream,
+            what CMP-012 says applies.
         rationale: >-
-            Motion that responds to what you do explains what has changed; motion that goes its own way distracts and makes
-            you wait.
+            Motion that responds to what you do explains what has changed. Motion that goes its own way can give
+            character the first time; if it is repeated in every section or on every visit, it distracts and makes
+            people wait.
         good:
             - A button that sinks a little when pressed, only if less motion has not been asked for
         bad:
             - An icon that never stops bouncing
-        review: That each new animation is in a component, responds to something, takes no more than 300 ms and does not get in the way of pressing.
+        review: Use the page quickly. No animation should make you wait or move what you were about to press. Do it again with reduced motion.
 
     STA-005:
         title: The focus is always visible, with the ring of the system or the brand border on a field

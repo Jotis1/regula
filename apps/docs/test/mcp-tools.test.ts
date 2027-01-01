@@ -224,7 +224,7 @@ describe("normas", () => {
 
 	it("get_standard con una norma retirada da la que la sustituye y lo avisa", () => {
 		const { json } = call("get_standard", { id: "icn-006" });
-		expect(json).toMatchObject({ id: "ICN-002", area: "iconography", level: "must" });
+		expect(json).toMatchObject({ id: "ICN-002", area: "iconography", level: "should" });
 		expect(json.retired).toMatchObject({ id: "ICN-006", replacedBy: "ICN-002" });
 		expect(json.retired.note).toContain("ICN-006 was retired");
 		expect(call("get_standard", { id: "ICN-002" }).json).not.toHaveProperty("retired");

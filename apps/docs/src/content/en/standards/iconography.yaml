@@ -21,17 +21,18 @@ rules:
         review: That an icon of your own does not stand out when you put it next to three from the set. The check "Normas de desarrollo" makes sure that there is no other icon library.
 
     ICN-002:
-        title: The size of an icon comes from the text next to it, and never goes over 24px
+        title: The size of an icon comes from the text next to it
         short: The size of an icon
         statement: >-
-            An icon measures 20px next to 14 or 16px text, and 16px next to 12px text, in `xs` buttons and in menus. It goes
-            up to 24px with text of 18px or more, or if it has no text next to it. It never goes beyond that: to give it more
-            presence, put it inside `FeaturedIcon`, without enlarging the stroke. The controls in `@jotis-me/react` already
-            set it: you pass them the icon component, without a size.
+            We recommend 20 px next to 14 or 16 px text, 16 px next to 12 px text, in `xs` buttons and in menus, and 24
+            px with text of 18 px or more, or with no text next to it. To give it more presence, `FeaturedIcon`. If you
+            want it larger, as the drawing of a home page or of an empty state, pass it a smaller `strokeWidth`, so that
+            the stroke looks as thin as in the others. The controls in `@jotis-me/react` already set the size: you pass
+            them the icon component, without a size.
         rationale: >-
-            The icon goes along with the text. If it is bigger, it weighs more than the words and throws off the height of the
-            row. Besides, when you enlarge a line icon, the stroke gets thicker or the drawing looks empty: the container adds
-            weight without distorting it.
+            The icon goes along with the text. If it is bigger, it weighs more than the words and throws off the height
+            of the row. Besides, when you enlarge a line icon, the stroke gets thicker and it looks like it is from
+            another set.
         good:
             - "The `xs` button sets it to 16px and the `md` one, to 20px: you only pass `Plus`."
             - In a navigation, 20px next to a 16px name.
@@ -40,7 +41,7 @@ rules:
             - A 28px icon inside a button weighs more than its text.
             - At 24px next to the same name, you see the drawing before the word.
             - At 48px the stroke weighs more than the text it goes with.
-        review: That icon props get the component and not a node with its own `size`, and that an icon of your own follows the size of its text. The check "Normas de desarrollo" makes sure that it does not go over 24px when its `size` is a figure.
+        review: That icon props get the component and not a node with its own `size`, and that an icon of your own follows the size of its text. If one goes over 24 px, that its stroke does not look thicker than the others.
 
     ICN-004:
         title: An icon goes with text

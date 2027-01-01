@@ -22,18 +22,22 @@ rules:
               why: It belongs to somebody else, or has to look the same in both themes. The reason is written next to the code.
 
     COL-002:
-        title: Neutral first, brand on purpose
+        title: The brand points at what matters
+        short: How much brand a screen has
         statement: >-
-            Almost everything is grey: text, borders and backgrounds. The brand (`bg-brand-solid`, `fg-brand-primary`,
-            `text-brand-secondary`) marks what is interactive and what is current. If a screen has more than two or three
-            patches of brand, one of them is too many.
+            We recommend neutral text, borders and backgrounds, and the brand (`bg-brand-solid`, `fg-brand-primary`,
+            `text-brand-secondary`) to point at what is interactive and what is current, with two or three patches per
+            screen. A patch is each piece that is seen on its own: six brand icons are six, and when they repeat they
+            look better in grey. If you want more colour, gather it in one large piece, such as a band or a photo, and
+            keep the main action as the first thing people see.
         rationale: >-
-            The brand guides the eye as long as it is scarce. If everything is indigo, nothing says "this is what matters".
+            The brand guides the eye as long as it is scarce. If everything is the same colour, nothing says "this is
+            what matters". Colour gathered together gives character; spread around, noise.
         good:
             - Almost everything is grey. Indigo marks the main action and what is current.
         bad:
             - With five patches of brand, none stands out.
-        review: Count the patches of brand on each screen. More than three need an explanation.
+        review: Half close your eyes. The first thing you see has to be what leads on the screen.
 
     COL-003:
         title: The background follows the level of the surface
@@ -115,10 +119,11 @@ rules:
         review: That the series follow the order, and that there is a legend from the second one on.
 
     COL-009:
-        title: A client's colour is set with brandCss
+        title: The colour of a brand of its own is set with brandCss
         statement: >-
-            An app made for a client changes the indigo with `brandCss`, from `@jotis-me/tokens/brand`. Do not redefine the
-            tokens by hand or change the classes of the components.
+            An app or a website with its own brand, whether a client's or one that is not an app of the suite, can
+            choose its colour. It changes it with `brandCss`, from `@jotis-me/tokens/brand`. Do not redefine the tokens
+            by hand or change the classes of the components.
         rationale: >-
             From one colour, `brandCss` works out all the brand tokens, in light and in dark, with buttons that can be read.
             By hand, something is always missing: the focus, the hover or the dark theme.

@@ -50,18 +50,19 @@ rules:
         review: Generate the document with the app in dark and check that it comes out the same.
 
     PRT-004:
-        title: White background, with no shadows or cards
+        title: Paper stays white
         statement: >-
-            The background is white, with no shadows, cards or decorative backgrounds. To separate things, use space or a
-            0.75pt line in `border-secondary`.
+            We recommend a white background, with no shadows or cards. To separate things, space or a 0.75 pt line in
+            `border-secondary`. If you use a coloured background, make it very light, in a small area, and check that
+            the text can also be read when printed in black and white.
         rationale: >-
-            A document is often read in black and white. The colour and the boxes of the screen are not needed there: they
-            waste ink and turn into grey smudges.
+            A document is often read in black and white. There, the colour and the boxes of the screen waste ink and
+            turn into grey smudges.
         good:
             - Dark text on white and a thin line to separate.
         bad:
             - A coloured background wastes ink, and in black and white it turns into a grey smudge.
-        review: Print or preview in black and white and check that there are no smudges.
+        review: Print or preview in black and white, and check that everything can be read.
 
     PRT-005:
         title: The header of a table repeats and a row does not split
