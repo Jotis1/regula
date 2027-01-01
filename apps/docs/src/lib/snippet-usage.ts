@@ -610,9 +610,24 @@ export const USAGE: Record<string, string> = {
 	description="Controla lo que entra y lo que sale."
 	actions={<Button iconLeading={Plus}>Nuevo gasto</Button>}
 />`,
-	Card: `<Card header={<CardHeader title="Suscripciones" badge="12 activas" />}>
-	<p>Este mes se van 84,20 € en pagos recurrentes.</p>
+	Card: `<Card>
+	<CardImage>
+		<img src="/refugio.webp" alt="El refugio, entre pinos" />
+	</CardImage>
+	<CardHeader title="Refugio de la sierra" description="Hasta 12 personas" divider={false} />
+	<CardBody>Libre del viernes al domingo.</CardBody>
+	<CardFooter actions={<Button size="sm">Reservar</Button>} />
 </Card>`,
+	CardImage: `<CardImage>
+	<img src="/refugio.webp" alt="El refugio, entre pinos" />
+</CardImage>`,
+	CardBody: `<CardBody>
+	<p>La última copia, hoy a las 09:30.</p>
+</CardBody>`,
+	CardFooter: `<CardFooter
+	start={<Button hierarchy="link-gray" href="/facturas/12">Ver la factura</Button>}
+	actions={<Button size="sm">Pagar</Button>}
+/>`,
 	CardHeader: `<CardHeader
 	title="Suscripciones"
 	badge="12 activas"

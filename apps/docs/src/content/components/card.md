@@ -1,6 +1,6 @@
 ---
 name: Card
-description: "La tarjeta genérica: una caja con fondo, borde, radio y relleno, con cabecera opcional."
+description: "La tarjeta genérica: una caja con fondo, borde, radio y relleno, con imagen, cabecera, contenido y pie opcionales."
 interactive: false
 ---
 
@@ -10,7 +10,9 @@ interactive: false
 
 **Visual.** Fondo `bg-primary` y borde `border-secondary`, sin sombra: está en la página, no encima. En `md`, 24px de relleno y `radius-2xl`. En `sm`, 16px y `radius-xl`, para las que van en fila o en una columna.
 
-**Con cabecera.** Pasa un [`CardHeader`](/components/card-header/) en `header`: va sin relleno, así que su línea llega de lado a lado. El contenido conserva el suyo.
+**Sus partes.** [`CardImage`](/components/card-image/), [`CardHeader`](/components/card-header/), [`CardBody`](/components/card-body/) y [`CardFooter`](/components/card-footer/) van dentro, en el orden que quieras y solo las que necesites. Cada una toma el relleno de la tarjeta, así que quedan alineadas en los dos tamaños. Con una parte, el texto suelto se queda sin relleno: ponlo en `CardBody`. Sin ninguna, la tarjeta pone el suyo a lo que lleve dentro.
+
+**Menú de tres puntos.** Va en `CardHeader`, en `menu`.
 
 **Mover de una columna a otra.** Regula no trae un tablero: se hace con tarjetas y listas. Hacen falta dos formas de mover ([ACC-002](/standards/accessibility/#acc-002)). Con ratón, el arrastre del navegador: `draggable` en la tarjeta, y `onDragOver` y `onDrop` en la columna. Con el dedo y con teclado ese arrastre no sirve: pon un [`Dropdown`](/components/dropdown/) «Mover» en cada tarjeta, con las columnas como opciones.
 
@@ -40,4 +42,4 @@ Después de mover, lleva el foco a la tarjeta, que ahora está en otra columna: 
 
 **Accesibilidad.** Es solo una caja: no se pulsa ni recibe el foco. Lo que se pulsa va dentro, con su propio botón o enlace. Con `as="li"` es un elemento de lista, y con `as="article"` o `as="section"`, una parte de la página, que necesita un título.
 
-**Detalles.** Funciona sin JavaScript. Los atributos nativos, como `id`, `draggable` o `tabIndex`, pasan a la raíz, y `className` también: sin cabecera, sirve para colocar el contenido (`flex flex-col gap-3`). Una palabra más ancha que la tarjeta se parte.
+**Detalles.** Funciona sin JavaScript. Los atributos nativos, como `id`, `draggable` o `tabIndex`, pasan a la raíz, y `className` también: sin partes, sirve para colocar el contenido (`flex flex-col gap-3`). Una palabra más ancha que la tarjeta se parte. La prop `header` está obsoleta: pon `CardHeader` dentro, con el resto en `CardBody`. Se quita en la 2.0.

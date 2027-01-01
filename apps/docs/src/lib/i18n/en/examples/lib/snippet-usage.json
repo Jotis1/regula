@@ -149,7 +149,6 @@
 	"Pedido.tsx": "Order.tsx",
 	"Fecha de entrega": "Delivery date",
 	"Controla lo que entra y lo que sale.": "Keep track of what comes in and what goes out.",
-	"Este mes se van 84,20 € en pagos recurrentes.": "€84.20 goes on recurring payments this month.",
 	"Pagos recurrentes de este mes.": "This month's recurring payments.",
 	"Añadir": "Add",
 	"Contactos": "Contacts",
@@ -333,5 +332,12 @@
 	"Líneas destacadas: números desde 1": "Highlighted lines: numbers from 1",
 	"Un cambio: cada línea con su signo, como en git": "A change: each line with its sign, as in git",
 	"Una instalación": "An installation",
-	"Una sesión con un agente": "A session with an agent"
+	"Una sesión con un agente": "A session with an agent",
+	"Refugio de la sierra": "Mountain hut",
+	"Hasta 12 personas": "Up to 12 people",
+	"Libre del viernes al domingo.": "Free from Friday to Sunday.",
+	"Reservar": "Book",
+	"El refugio, entre pinos": "The hut, among pines",
+	"La última copia, hoy a las 09:30.": "The last backup, today at 09:30.",
+	"Ver la factura": "See the invoice"
 }

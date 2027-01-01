@@ -1,5 +1,5 @@
 ---
-description: "Footer of a section or a card with a line above: a link or group on the left and the actions on the right."
+description: "Footer of a section with a line above: a link or group on the left and the actions on the right."
 ---
 
-**Details.** It works without JavaScript. With `card`, 24px at the sides and 16px at the bottom, to close a card that starts with `CardHeader`.
+**Details.** It works without JavaScript. The footer of a card is [`CardFooter`](/components/card-footer/): the `card` prop is deprecated and goes away in 2.0.

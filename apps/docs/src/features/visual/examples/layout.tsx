@@ -9,10 +9,14 @@ import {
 	Button,
 	ButtonGroup,
 	Card,
+	CardBody,
+	CardFooter,
 	CardHeader,
+	CardImage,
 	Container,
 	ContentDivider,
 	Disclosure,
+	Dropdown,
 	InlineCTA,
 	Input,
 	LinkCard,
@@ -38,6 +42,7 @@ import {
 	UploadCloud02,
 	Zap,
 } from "@untitledui/icons";
+import { PHOTOS } from "../photos";
 
 const migas = [
 	{ label: "Inicio", icon: HomeLine, href: "/" },
@@ -124,39 +129,112 @@ function PageHeaderClasica() {
 
 export function CardHeaderExample() {
 	return (
-		<Card
-			header={
-				<CardHeader
-					title="Suscripciones"
-					badge="12 activas"
-					description="Pagos recurrentes de este mes."
-					menu
-					actions={
-						<>
-							<Button hierarchy="secondary" size="sm">
-								Exportar
-							</Button>
-							<Button size="sm" iconLeading={Plus}>
-								Añadir
-							</Button>
-						</>
-					}
-				/>
-			}
-		>
-			<p className="m-0 text-sm text-tertiary">Este mes se van 84,20 €.</p>
+		<Card>
+			<CardHeader
+				title="Suscripciones"
+				badge="12 activas"
+				description="Pagos recurrentes de este mes."
+				menu
+				actions={
+					<>
+						<Button hierarchy="secondary" size="sm">
+							Exportar
+						</Button>
+						<Button size="sm" iconLeading={Plus}>
+							Añadir
+						</Button>
+					</>
+				}
+			/>
+			<CardBody>
+				<p className="m-0 text-sm text-tertiary">Este mes se van 84,20 €.</p>
+			</CardBody>
 		</Card>
 	);
 }
 
-/** With a header, on its own, and two small ones as in the column of a board. */
+/** The image follows the corners of the card, and is cropped to fill its place. */
+export function CardImageExample() {
+	return (
+		<Card className="max-w-80">
+			<CardImage>
+				<img src={PHOTOS[0]?.src} alt={PHOTOS[0]?.alt} />
+			</CardImage>
+			<CardHeader title="Paseo al amanecer" description="Lunes, a las 7:40." divider={false} />
+		</Card>
+	);
+}
+
+export function CardBodyExample() {
+	return (
+		<Card className="max-w-80">
+			<CardHeader title="Copia de seguridad" />
+			<CardBody>
+				<p className="m-0 text-sm text-tertiary">La última, hoy a las 09:30.</p>
+			</CardBody>
+		</Card>
+	);
+}
+
+/** With texts of different length, both footers stay at the same height. */
+export function CardFooterExample() {
+	return (
+		<div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+			<Card>
+				<CardBody>
+					<p className="m-0 text-sm text-tertiary">Hay una factura sin pagar desde el lunes.</p>
+				</CardBody>
+				<CardFooter
+					start={<Button hierarchy="link-gray">Ver la factura</Button>}
+					actions={<Button size="sm">Pagar</Button>}
+				/>
+			</Card>
+			<Card>
+				<CardBody>
+					<p className="m-0 text-sm text-tertiary">
+						Tu plan se renueva el viernes. Si cambias ahora, este mes pagas solo la diferencia y
+						el siguiente ya entero.
+					</p>
+				</CardBody>
+				<CardFooter actions={<Button size="sm">Cambiar de plan</Button>} />
+			</Card>
+		</div>
+	);
+}
+
+/** With all its parts, on its own, and two small ones as in the column of a board. */
 export function CardExample() {
 	return (
 		<div className="grid grid-cols-2 items-start gap-4 max-sm:grid-cols-1">
-			<Card header={<CardHeader title="Suscripciones" badge="12 activas" />}>
-				<p className="m-0 text-sm text-tertiary">
-					Este mes se van 84,20 € en pagos recurrentes. El más caro es el gimnasio.
-				</p>
+			<Card>
+				<CardImage>
+					<img src={PHOTOS[1]?.src} alt={PHOTOS[1]?.alt} />
+				</CardImage>
+				<CardHeader
+					title="Refugio de la sierra"
+					description="Hasta 12 personas"
+					menu={
+						<Dropdown
+							trigger={
+								<Button
+									hierarchy="tertiary"
+									size="sm"
+									iconOnly={DotsVertical}
+									label="Opciones del refugio"
+								/>
+							}
+							items={[
+								{ value: "compartir", label: "Compartir" },
+								{ value: "ocultar", label: "Ocultar" },
+							]}
+						/>
+					}
+					divider={false}
+				/>
+				<CardBody>
+					<p className="m-0 text-sm text-tertiary">Libre del viernes al domingo.</p>
+				</CardBody>
+				<CardFooter actions={<Button size="sm">Reservar</Button>} />
 			</Card>
 			<ul className="m-0 flex list-none flex-col gap-3 p-0">
 				<Card as="li" size="sm" className="flex flex-col gap-1">

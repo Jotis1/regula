@@ -40,7 +40,10 @@ import {
 	CalendarView,
 	CamFrame,
 	Card,
+	CardBody,
+	CardFooter,
 	CardHeader,
+	CardImage,
 	Carousel,
 	ChannelBanner,
 	ChannelPanel,
@@ -1529,8 +1532,24 @@ export const SHOWCASES: Record<string, Showcase> = {
 	Card: {
 		render: () => (
 			<div style={box(288)}>
-				<Card header={<CardHeader title="Suscripciones" badge="12 activas" />}>
-					<p className="m-0 text-sm text-tertiary">Este mes se van 84,20 € en pagos recurrentes.</p>
+				<Card>
+					<CardHeader title="Suscripciones" badge="12 activas" />
+					<CardBody>
+						<p className="m-0 text-sm text-tertiary">
+							Este mes se van 84,20 € en pagos recurrentes.
+						</p>
+					</CardBody>
+				</Card>
+			</div>
+		),
+	},
+	CardImage: {
+		render: () => (
+			<div style={box(288)}>
+				<Card>
+					<CardImage>
+						<img src={PHOTOS[0]?.src} alt={PHOTOS[0]?.alt} />
+					</CardImage>
 				</Card>
 			</div>
 		),
@@ -1538,21 +1557,43 @@ export const SHOWCASES: Record<string, Showcase> = {
 	CardHeader: {
 		render: () => (
 			<div style={box(440)}>
-				<Card
-					header={
-						<CardHeader
-							title="Suscripciones"
-							badge="12 activas"
-							description="Pagos recurrentes de este mes."
-							menu
-							actions={
-								<Button size="sm" iconLeading={Plus}>
-									Añadir
-								</Button>
-							}
-						/>
-					}
-				/>
+				<Card>
+					<CardHeader
+						title="Suscripciones"
+						badge="12 activas"
+						description="Pagos recurrentes de este mes."
+						menu
+						actions={
+							<Button size="sm" iconLeading={Plus}>
+								Añadir
+							</Button>
+						}
+					/>
+				</Card>
+			</div>
+		),
+	},
+	CardBody: {
+		render: () => (
+			<div style={box(288)}>
+				<Card>
+					<CardHeader title="Copia de seguridad" />
+					<CardBody>
+						<p className="m-0 text-sm text-tertiary">La última, hoy a las 09:30.</p>
+					</CardBody>
+				</Card>
+			</div>
+		),
+	},
+	CardFooter: {
+		render: () => (
+			<div style={box(288)}>
+				<Card>
+					<CardBody>
+						<p className="m-0 text-sm text-tertiary">Hay una factura sin pagar.</p>
+					</CardBody>
+					<CardFooter actions={<Button size="sm">Pagar</Button>} />
+				</Card>
 			</div>
 		),
 	},
