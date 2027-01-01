@@ -20,8 +20,8 @@
 ### Requirement: Variables de marca y de gris
 `tokens.css` SHALL declarar `--brand-50` a `--brand-950` y `--gray-50` a `--gray-950`, y todo token de marca o de gris SHALL tomar su valor de ellas, en claro y en oscuro. Sin cambiarlas, cada token SHALL valer lo mismo que antes. Los `utility-indigo-*` y los colores de estado SHALL NOT depender de ellas.
 
-#### Scenario: Azul en la hoja de estilos
-- **WHEN** una app pone sus once tonos de azul en `:root`, después de importar Regula
+#### Scenario: Azul de Tailwind en la hoja de estilos
+- **WHEN** una app pone `--brand-50: var(--color-blue-50)` y los otros diez en `:root`, después de importar Regula
 - **THEN** los botones, los enlaces, el foco y los fondos de marca salen en azul, en claro y en oscuro
 
 #### Scenario: Otro gris
@@ -31,3 +31,14 @@
 #### Scenario: Una parte de la página
 - **WHEN** un elemento con `light-mode` cambia las variables de marca
 - **THEN** solo cambia de color lo que hay dentro
+
+### Requirement: La paleta de Tailwind disponible
+`theme.css` SHALL dejar las variables de la paleta de Tailwind, para usarlas en las de marca y de gris. En el CSS de una app SHALL salir solo las que usa. Los componentes de Regula SHALL NOT usar sus clases.
+
+#### Scenario: App que no cambia los colores
+- **WHEN** una app no nombra ningún color de Tailwind
+- **THEN** su CSS no lleva ninguna variable de la paleta
+
+#### Scenario: Clase de la paleta en Regula
+- **WHEN** alguien escribe `bg-blue-600` en un componente de este repo
+- **THEN** `check:dev` falla y nombra `COL-001`

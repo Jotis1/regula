@@ -14,27 +14,31 @@ Se han mirado `packages/tokens` (`generate.ts`, `brand.ts` y sus tests), la guí
 
 ## D2. El bloque es de la app
 
-El paquete trae los valores por defecto y la guía da el mismo bloque para pegarlo después de los `@import`:
+El paquete trae los valores por defecto y la guía da un bloque para pegarlo después de los `@import`, con los colores de Tailwind por su nombre:
 
 ```css
 :root {
-  --brand-50: #eef2ff;
+  --brand-50: var(--color-indigo-50);
   /* ... */
-  --brand-600: #4f39f6; /* botones */
+  --brand-600: var(--color-indigo-600); /* botones */
   /* ... */
-  --gray-950: #09090b;
+  --gray-950: var(--color-zinc-950);
 }
 ```
 
-- **Por qué no es obligatorio**: sin él, una app quedaría sin colores si alguien se lo salta. Con los valores en los dos sitios no se rompe nada, y manda el de la app porque va después.
+- **Por qué no es obligatorio**: sin él, una app quedaría sin colores si alguien se lo salta, y `tokens.css` tiene que servir también sin Tailwind. Por eso el paquete guarda sus valores en hexadecimal.
 - **Lo que cuesta**: quien lo pega deja de recibir los cambios que haga Regula en esos tonos. La guía lo dice.
 - **Otro token** se cambia en el mismo fichero, en `:root` y en `.dark-mode`. Ya funciona hoy, pero no está escrito.
 
-Descartado: `var(--color-blue-600)`. Regula apaga la paleta de Tailwind para que nadie escriba `bg-blue-600` en un componente (`COL-001`), así que esa variable no existe. Se pegan los valores. Descartado también un fichero por color para importar: son 22 ficheros que mantener, y el color no queda a la vista en la app.
+## D3. La paleta de Tailwind, encendida
 
-## D3. Los colores de Tailwind
+Hoy `theme.css` lleva `--color-*: initial`, que borra la paleta: `var(--color-blue-600)` no existe en una app con Regula. Se quita esa línea (idea de Jotis, 2027-01-01). Probado con Tailwind 4.3.5:
 
-La guía «Tu marca» tiene dos `Select`, marca y gris, y un `CodeSnippet` con el bloque para copiar. Los valores salen de la hoja de Tailwind ya instalada. En el MCP, la guía trae el bloque de blue como ejemplo y dice de dónde salen los demás.
+- Las variables del bloque salen en el CSS, y solo las que se usan: 14 tonos suman unos 700 bytes. Sin el bloque, el CSS mide lo mismo que hoy.
+- `bg-brand-solid` y las demás clases de Regula no cambian.
+- `bg-blue-600` pasa a existir. Antes, un agente que la escribía no veía nada y se daba cuenta; ahora ve un azul que no cambia en oscuro. Lo dicen `COL-001` y la guía, y en este repo `check:dev` falla si la web o el paquete usan una clase de la paleta.
+
+Descartado: dejar la paleta apagada y pegar los valores a mano. Protege más, pero obliga a copiar 22 códigos para algo que Tailwind ya tiene con nombre.
 
 Medido, el texto blanco sobre el tono 600:
 
@@ -42,7 +46,7 @@ Medido, el texto blanco sobre el tono 600:
 | --- | --- |
 | red 4,8, blue 5,3, indigo 6,4, violet 5,9, purple 5,5, fuchsia 4,7, pink 4,5, rose 4,5 | orange 3,6, amber 3,2, yellow 2,9, lime 3,1, green 3,2, emerald 3,7, teal 3,7, cyan 3,6, sky 4,0 |
 
-En los nueve que no llegan, el bloque sube un escalón desde el 600: `--brand-600` lleva el 700 de Tailwind, que llega en todos (4,9:1 el que menos). Así quien copia el bloque no acaba con botones que no se leen. Un test mide los pares de `brandCss` en todos los bloques.
+Con los nueve que no llegan, la guía dice que se suba un escalón desde el 600: `--brand-600: var(--color-orange-700)`, y así los siguientes. El 700 llega en todos, con 4,9:1 el que menos.
 
 ## D4. Tonos propios
 
