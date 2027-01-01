@@ -22,8 +22,8 @@
 El buscador del MCP SHALL devolver el componente útil entre los cinco primeros para lo que las apps de prueba buscaron sin encontrarlo.
 
 #### Scenario: Palabras de una app
-- **WHEN** se busca «importe dinero euros», «deshacer borrar», «arrastrar», «cambios sin guardar» u «OBS»
-- **THEN** salen `NumberInput`, `ToastProvider`, `TreeView`, `Modal` y `StreamScene`
+- **WHEN** se busca «importe dinero euros», «deshacer borrar», «arrastrar» o «cambios sin guardar»
+- **THEN** salen `NumberInput`, `ToastProvider`, `TreeView` y `Modal`
 
 ### Requirement: Ejemplos y receta del detalle de un evento
 La ficha de `EventDetail` SHALL enseñar una reunión, un vuelo, un plan con foto y una entrega con tareas, con su código copiable. La ficha de `CalendarView` SHALL explicar cómo abrir, crear y borrar un evento, también en un móvil.
@@ -35,15 +35,15 @@ La ficha de `EventDetail` SHALL enseñar una reunión, un vuelo, un plan con fot
 ## ADDED Requirements
 
 ### Requirement: El código difícil está en la ficha de su componente
-Las fichas SHALL traer el código que cuesta acertar: salir de un formulario sin guardar, en `Modal`; mover una tarjeta con ratón, dedo y teclado, en `Card`; moderar un chat rápido, en `ChatBox`; y la página del overlay y el corte de conexión, en `StreamScene`. No SHALL decir cómo componer la página entera.
+Las fichas SHALL traer el código que cuesta acertar: salir de un formulario sin guardar, en `Modal`; mover una tarjeta con ratón, dedo y teclado, en `Card`; y moderar un chat rápido, en `ChatBox`. No SHALL decir cómo componer la página entera.
 
 #### Scenario: Cambios sin guardar
 - **WHEN** alguien abre la ficha de `Modal`
 - **THEN** encuentra cómo preguntar antes de perder lo escrito, también al cerrar la pestaña y al pulsar un enlace
 
-#### Scenario: Página del overlay
-- **WHEN** alguien abre la ficha de `StreamScene`
-- **THEN** encuentra cómo dejar el fondo transparente y quitar la cabecera de la app solo en esa página
+#### Scenario: Mover una tarjeta
+- **WHEN** alguien abre la ficha de `Card`
+- **THEN** encuentra cómo moverla con ratón, con el dedo y con teclado
 
 ### Requirement: Las direcciones de las recetas siguen llevando a algo
 La dirección de cada receta retirada SHALL redirigir, en los dos idiomas, a la ficha que tiene su código o a las normas de composición.

@@ -10,7 +10,7 @@
 ## 2. Las recetas
 
 - [ ] 2.1 Lista de lo que traen y no está en otro sitio, para Jotis (D3)
-- [ ] 2.2 El código, en las seis fichas, en los dos idiomas
+- [ ] 2.2 El código, en las cinco fichas, en los dos idiomas
 - [ ] 2.3 Quitar la sección, sus pantallas y sus capturas; tests de las redirecciones y de que no queda ningún enlace
 - [ ] 2.4 MCP: instrucciones, `get_guide`, `search` y contrato; `AGT-013`, el aviso de `.claude/hooks` y la regla de OpenSpec
 

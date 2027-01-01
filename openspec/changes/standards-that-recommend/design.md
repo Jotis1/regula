@@ -1,6 +1,6 @@
 # Design
 
-Se han mirado las diez recetas, las quince normas de composición y las fichas de `SectionHeader`, `Table`, `CalendarView`, `ChatBox`, `Modal`, `Card` y `StreamScene`. No hay pantallas nuevas.
+Se han mirado las diez recetas, las quince normas de composición y las fichas de `SectionHeader`, `Table`, `CalendarView`, `ChatBox`, `Modal` y `Card`. No hay pantallas nuevas.
 
 ## D1. `CPS-016` pregunta lo contrario que `CPS-007`
 
@@ -49,10 +49,10 @@ Una receta mezcla dos cosas, y cada una va a un sitio:
 | Abrir, crear y borrar un evento | Ficha de `CalendarView` |
 | Mover una tarjeta con ratón, dedo y teclado | Ficha de `Card` |
 | Moderar un chat rápido | Ficha de `ChatBox` |
-| Overlay de OBS, su layout y qué hacer si se corta la conexión | Ficha de `StreamScene` |
+| Overlay de OBS, su layout y qué hacer si se corta la conexión | Se quita: vendrá con Scaena (Jotis, 2027-01-01) |
 
 - Antes de borrar cada receta se compara con las normas y las fichas: lo que sea general y no esté en ninguna se enseña a Jotis, no se pierde en silencio.
-- `/recipes/...` redirige a las normas de composición, y cada una de las seis con código, a su ficha.
+- `/recipes/...` redirige a las normas de composición, y las que tienen código, a su ficha.
 - Las instrucciones del MCP mandan leer las normas de composición antes de componer. El aviso de `.claude/hooks`, `AGT-013` y la regla de OpenSpec dejan de nombrar las recetas.
 
 Descartado: dejarlas como ejemplos. Un agente copia lo que tiene delante, diga lo que diga el aviso de arriba.

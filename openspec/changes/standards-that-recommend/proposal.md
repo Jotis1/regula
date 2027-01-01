@@ -12,7 +12,7 @@ Un agente hizo jotis.me siguiendo las normas al pie de la letra y le salió una 
 - **Una norma recomienda antes que prohibir.** Solo es obligatorio lo que deja a alguien fuera, abre un agujero, pierde datos o confunde la marca de la suite. Lo demás dice qué recomendamos, por qué, y qué cuidar si se hace otra cosa. Cambian catorce normas de diseño.
 - **La web y el MCP las distinguen**: «Obligatoria» y «Recomendación», en vez de «Debe» y «Debería».
 - **Se quita la sección de recetas**, de la web y del MCP. Sus direcciones llevan a las normas de composición.
-- **El código que traían pasa a la ficha de su componente**: salir de un formulario sin perder lo escrito, ordenar una tabla con páginas, abrir un evento del calendario, mover una tarjeta, moderar un chat y montar el overlay de OBS.
+- **El código que traían pasa a la ficha de su componente**: salir de un formulario sin perder lo escrito, ordenar una tabla con páginas, abrir un evento del calendario, mover una tarjeta y moderar un chat.
 - **Recomendación nueva, `CPS-016`**: cuando una página presente algo, que cada parte lo enseñe y no solo lo cuente.
 - **Color y letra propios** en una web con marca propia, aunque no sea de un cliente (`COL-009` y `TYP-001`).
 - **`TYP-003`** dice el tamaño del titular de una portada, y `SectionHeader` gana el tamaño `lg`.
@@ -36,4 +36,5 @@ Un agente hizo jotis.me siguiendo las normas al pie de la letra y le salió una 
 
 - **Las normas de código, seguridad y proceso.** Casi todas las comprueba el CI.
 - **Plantillas o páginas de ejemplo** en lugar de las recetas: volverían a marcar el camino.
+- **Cómo montar el overlay de OBS.** Vendrá con Scaena.
 - **Cambiar jotis.me.**
