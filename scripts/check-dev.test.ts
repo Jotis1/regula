@@ -323,6 +323,14 @@ describe("check-dev", () => {
 			expect(rulesOf("apps/docs/src/components/standards/visuals/typography.tsx", text)).toEqual([]);
 		});
 
+		it("a class of Tailwind's palette fails in the web; a token with a color in its name does not", () => {
+			const web = (c: string) => rulesOf("apps/docs/src/components/A.tsx", `<p className="${c}">x</p>`);
+			for (const c of ["bg-blue-600", "hover:text-gray-500/50", "bg-white", "border-black"])
+				expect(web(c), c).toEqual(["COL-001"]);
+			for (const c of ["bg-utility-blue-600", "text-white", "text-fg-white", "bg-alpha-white/10"])
+				expect(web(c), c).toEqual([]);
+		});
+
 		it("a size by hand passes only with its reason next to it", () => {
 			const path = "packages/react/src/components/StreamScene.tsx";
 			const size = 'const A = "text-[13px]";';

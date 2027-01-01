@@ -809,6 +809,9 @@ export function ignoredLines(file: SourceFile): {
 const HAND_SIZE = /\btext-\[\d[\d.]*(?:px|rem)\]/;
 const HAND_COLOR =
 	/\b(?:bg|text|border|ring|fill|stroke|from|via|to|outline|decoration)-\[#[0-9a-fA-F]{3,8}\]/;
+/** A class of Tailwind's palette. `text-white` is a token of the guide. */
+const PALETTE_CLASS =
+	/(?<![\w-])(?:bg|text|border|ring|inset-ring|outline|fill|stroke|from|via|to|divide|decoration|accent|caret|shadow)-(?:(?:slate|gray|zinc|neutral|stone|mauve|olive|mist|taupe|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}|(?<!text-)(?:white|black))(?![\w-])/;
 const LINE_ICONS = /import\s*\{([^}]*)\}\s*from\s*"@untitledui\/icons"/g;
 
 /**
@@ -840,6 +843,10 @@ export function designProblems(file: SourceFile): string[] {
 			out.push(`${where} (TYP-003): a text size written by hand; use a step of the scale`);
 		if (web && HAND_COLOR.test(line))
 			out.push(`${where} (COL-001): a colour written by hand; use a semantic token`);
+		if (web && PALETTE_CLASS.test(line))
+			out.push(
+				`${where} (COL-001): a class of Tailwind's palette, which does not change in dark; use a token`,
+			);
 		for (const m of big ? line.matchAll(big) : [])
 			if (Number(m[2]) > 24)
 				out.push(
