@@ -10,8 +10,8 @@ rules:
       appliesTo: all
       statement: >-
           Cada color sale de un token semántico de `@jotis-me/tokens` (`bg-primary`, `text-tertiary`), elegido por lo
-          que hace y no por su tono. No se escriben valores a mano ni se usan las paletas de Tailwind (`gray-200`). Para
-          enseñar un tema dentro del otro se pone `dark-mode` o `light-mode` en el contenedor, un solo nivel: por qué, en la
+          que hace y no por su tono. No se escriben valores a mano ni se usan las clases de la paleta de Tailwind
+          (`bg-gray-200`): existen, pero son para dar valor a las variables de marca y de gris (COL-009). Para enseñar un tema dentro del otro se pone `dark-mode` o `light-mode` en el contenedor, un solo nivel: por qué, en la
           referencia de esta área.
       rationale: >-
           Cada token trae su valor claro y su valor oscuro. Un color escrito a mano no cambia con el tema, y si mañana
@@ -173,22 +173,31 @@ rules:
           review: Que las series sigan el orden y que haya leyenda desde la segunda.
 
     - id: COL-009
-      title: El color de una marca propia se pone con brandCss
+      title: El color de una marca propia se pone en las variables de marca
+      short: Una marca propia, en sus variables
       level: must
       appliesTo: app
       statement: >-
           Una app o una web con marca propia, sea la de un cliente o una que no es una app de la suite, puede elegir su
-          color. Lo cambia con `brandCss`, de `@jotis-me/tokens/brand`. No se redefinen los tokens a mano ni se cambian
-          las clases de los componentes.
+          color. Lo pone en las once variables `--brand-50` a `--brand-950` de su hoja de estilos: con los colores de
+          Tailwind, con sus propios tonos o con los que calcula `brandCss` a partir de uno. El texto blanco tiene que
+          leerse sobre el 600, que es el de los botones. No se cambia un token de marca suelto ni las clases de los
+          componentes.
       rationale: >-
-          `brandCss` saca de un color todos los tokens de marca, en claro y en oscuro, con los botones legibles. A mano
+          Todos los tokens de marca salen de esas variables, en claro y en oscuro. Si se cambia solo el token del botón,
           siempre falta alguno: el foco, el hover o el tema oscuro.
       examples:
           good:
-              - caption: Un color, y salen todos los tokens de marca
-                lang: ts
+              - caption: Las once variables, y salen todos los tokens de marca
+                lang: css
                 code: |-
-                    writeFileSync("src/styles/brand.css", brandCss("#0057b8"));
+                    :root {
+                      --brand-50: var(--color-blue-50);
+                      /* … */
+                      --brand-600: var(--color-blue-600);
+                      /* … */
+                      --brand-950: var(--color-blue-950);
+                    }
           bad:
               - caption: Un token cambiado a mano, sin hover, sin foco y sin tema oscuro
                 lang: css
@@ -198,7 +207,7 @@ rules:
                     }
       verification:
           kind: review
-          review: Que los tokens de marca de la app salgan de `brandCss` y no estén escritos a mano.
+          review: Que la app cambie las once variables y ningún token de marca suelto, y que el texto blanco llegue a 4,5:1 sobre `--brand-600`.
 
     - id: COL-010
       title: Una foto lleva un borde muy fino

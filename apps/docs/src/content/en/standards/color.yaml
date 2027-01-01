@@ -6,8 +6,8 @@ rules:
         short: Colour comes from the tokens
         statement: >-
             Each colour comes from a semantic token of `@jotis-me/tokens` (`bg-primary`, `text-tertiary`), chosen by what
-            it does and not by its tone. Do not write values by hand or use the Tailwind palettes (`gray-200`). To show one
-            theme inside the other, put `dark-mode` or `light-mode` on the container, one level only: the reason is in the
+            it does and not by its tone. Do not write values by hand or use the classes of Tailwind's palette
+            (`bg-gray-200`): they exist, but to give a value to the brand and gray variables (COL-009). To show one theme inside the other, put `dark-mode` or `light-mode` on the container, one level only: the reason is in the
             reference of this area.
         rationale: >-
             Each token comes with its light value and its dark value. A colour written by hand does not change with the
@@ -119,19 +119,21 @@ rules:
         review: That the series follow the order, and that there is a legend from the second one on.
 
     COL-009:
-        title: The colour of a brand of its own is set with brandCss
+        title: The colour of a brand of its own is set in the brand variables
+        short: Its own brand, in its variables
         statement: >-
             An app or a website with its own brand, whether a client's or one that is not an app of the suite, can
-            choose its colour. It changes it with `brandCss`, from `@jotis-me/tokens/brand`. Do not redefine the tokens
-            by hand or change the classes of the components.
+            choose its colour. It sets it in the eleven variables `--brand-50` to `--brand-950` of its style sheet: with
+            Tailwind's colours, with its own tones or with the ones `brandCss` works out from one. White text has to be
+            readable on 600, the one of the buttons. Do not change a single brand token or the classes of the components.
         rationale: >-
-            From one colour, `brandCss` works out all the brand tokens, in light and in dark, with buttons that can be read.
-            By hand, something is always missing: the focus, the hover or the dark theme.
+            All the brand tokens come from those variables, in light and in dark. If only the token of the button changes,
+            something is always missing: the focus, the hover or the dark theme.
         good:
-            - One colour, and out come all the brand tokens
+            - The eleven variables, and out come all the brand tokens
         bad:
             - A token changed by hand, with no hover, no focus and no dark theme
-        review: That the brand tokens of the app come from `brandCss` and are not written by hand.
+        review: That the app changes the eleven variables and no single brand token, and that white text reaches 4.5:1 on `--brand-600`.
 
     COL-010:
         title: A photo has a very thin border

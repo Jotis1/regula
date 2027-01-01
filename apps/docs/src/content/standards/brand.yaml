@@ -54,7 +54,7 @@ rules:
       appliesTo: app
       statement: >-
           Recomendamos que el tono de una app de la suite se quede en su icono y en su favicon, y que su interfaz siga
-          en `brand` índigo. Si una página necesita su propio color, cámbialo entero con `brandCss` (COL-009), no en un
+          en `brand` índigo. Si una página necesita su propio color, cámbialo entero en las variables de marca (COL-009), no en un
           botón suelto, y comprueba que no se confunde con un estado. Una web con marca propia, como una personal o la
           de un cliente, elige su color.
       rationale: >-
