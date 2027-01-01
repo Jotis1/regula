@@ -1,6 +1,6 @@
 ---
 "@jotis-me/tokens": major
-"@jotis-me/react": minor
+"@jotis-me/react": major
 ---
 
 **Cambio que rompe:** todos los valores de Regula se cambian desde la hoja de estilos de tu app. Una variable como `--radius-lg` o `--text-sm` en tu `:root`, que antes no hacía nada, ahora se aplica: quítala si no la quieres. Y si lees por tu cuenta el texto que devuelve `brandCss`, ahora trae las once variables `--brand-*` y no los tokens.
