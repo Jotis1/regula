@@ -49,7 +49,7 @@ export function StreamTest({ soon }: { soon: number }) {
 			<div data-case="chat-many" className="max-w-full">
 				<ChatBox messages={MANY} height={200} onSelect={() => {}} />
 			</div>
-			<div data-case="chat-odd" className="max-w-full bg-white">
+			<div data-case="chat-odd" className="max-w-full">
 				<ChatBox
 					height={420}
 					translucent
