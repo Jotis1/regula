@@ -2,7 +2,7 @@
 # commit that CI tested. If there are pending changesets it opens or updates the version PR; when that PR is merged, one
 # job packs with `bun pm pack` and another one publishes each .tgz with provenance.
 #
-# Four jobs to split the permissions: the ones that install and run dependencies (Versión and Paquetes) can only read,
+# Five jobs to split the permissions: the ones that install and run dependencies (Versión and Paquetes) can only read,
 # and the ones that can write to the repo or publish to npm do not install or build, they only receive a diff or the
 # .tgz files. That way a compromised dependency has no credential within reach. scripts/release.test.ts watches over it.
 #
@@ -173,3 +173,31 @@ jobs:
               env:
                   NPM_CONFIG_LOGLEVEL: verbose
               run: node scripts/release.ts
+
+    # The "Jotis.me" artifact is only written with Claude's tools, so a person has to ask for the sync. One open issue at
+    # most: the next version updates it, and the comment is what sends the notice.
+    artifact-reminder:
+        name: Aviso del artefacto
+        needs: publish
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            issues: write
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: ${{ github.event.workflow_run.head_sha }}
+            - name: Issue para sincronizar el artefacto
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  version=$(jq -r .version packages/react/package.json)
+                  title="Sincronizar el artefacto con la $version"
+                  open=$(gh issue list --state open --app github-actions --limit 100 --json number,title \
+                      --jq 'map(select(.title | startswith("Sincronizar el artefacto"))) | .[0].number // empty')
+                  if [ -n "$open" ]; then
+                      gh issue edit "$open" --title "$title"
+                      gh issue comment "$open" --body "Ya está en npm la $version."
+                  else
+                      gh issue create --title "$title" --body "La $version está en npm y el artefacto «Jotis.me» sigue con la anterior. Se pide a Claude que lo sincronice con los pasos de [scripts/artifact/README.md]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/main/scripts/artifact/README.md#publicar), y al acabar se cierra esta issue."
+                  fi

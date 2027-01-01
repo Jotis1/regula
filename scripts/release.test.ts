@@ -117,6 +117,16 @@ describe("release.yml", () => {
 		expect(jobs.version?.permissions).toEqual({ contents: "read" });
 	});
 
+	it("asks for the artifact sync after publishing, with an issue and nothing else", () => {
+		const jobs = releaseJobs();
+		expect(jobs["artifact-reminder"]).toMatchObject({
+			needs: "publish",
+			permissions: { contents: "read", issues: "write" },
+		});
+		const writers = Object.keys(jobs).filter((id) => jobs[id]?.permissions?.issues === "write");
+		expect(writers).toEqual(["artifact-reminder"]);
+	});
+
 	it("names the job if someone adds an install, a build or an action of somebody else to it", () => {
 		for (const run of [
 			"bun install --frozen-lockfile",
