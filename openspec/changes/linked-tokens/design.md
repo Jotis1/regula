@@ -65,11 +65,31 @@ Medido, el texto blanco sobre el tono 600:
 
 Con los nueve que no llegan, la guía dice que se suba un escalón desde el 600: `--brand-600: var(--color-orange-700)`, y así los siguientes. El 700 llega en todos, con 4,9:1 el que menos.
 
-## D4. Tonos propios
+## D4. Los textos largos
+
+El `typography.css` de Untitled UI pone el color de cada pieza de un texto en una variable, y Jotis cambió ahí el de los puntos y los números. `prose` gana las suyas, con el color de hoy por defecto:
+
+| Variable | Qué pinta | Por defecto |
+| --- | --- | --- |
+| `--prose-body` | El texto | `--text-tertiary` |
+| `--prose-headings` | Los títulos | `--text-primary` |
+| `--prose-bold` | La negrita | `--text-secondary` |
+| `--prose-links` | Los enlaces | `--text-brand-secondary` |
+| `--prose-bullets` | Los puntos de una lista | El del texto |
+| `--prose-counters` | Los números de una lista | El del texto |
+| `--prose-quotes` y `--prose-quote-borders` | Una cita y su raya | `--text-secondary` y `--border-primary` |
+| `--prose-code` | El código | `--text-secondary` |
+| `--prose-borders` | Separadores y tablas | `--border-secondary` |
+
+- Se leen como `var(--prose-bullets, ...)`, sin declararlas: así el valor por defecto sigue cambiando con el tema, y se pueden poner en `:root` o solo en un artículo.
+- No llevan el nombre `--tw-prose-*` del plugin de Tailwind, porque `prose` no es ese plugin y no tiene todas sus variables.
+- Van en la guía de tipografía, no en el bloque de instalación, que solo lleva los valores de base.
+
+## D5. Tonos propios
 
 Quien escribe sus once tonos decide. La guía dice para qué sirve cada zona de la escala (fondos, bordes, botón, texto) y pide mirar tres cosas: blanco sobre `600`, `700` sobre blanco y `300` sobre el fondo oscuro. No se avisa con código: una hoja de estilos no puede.
 
-## D5. `brandCss`
+## D6. `brandCss`
 
 Devuelve un bloque `:root:root` con las once variables. Los pares de contraste que ya comprueban sus tests no cambian.
 

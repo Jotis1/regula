@@ -18,6 +18,7 @@ Jotis pidió el 2027-01-01 que todo se pueda cambiar en un sitio.
 - **Variables de marca y de gris**: `--brand-50` a `--brand-950` y `--gray-50` a `--gray-950`. Los tokens de color salen de ellas, en claro y en oscuro.
 - **Con los colores de Tailwind**: `--brand-600: var(--color-blue-600)`. Regula deja de apagar la paleta de Tailwind, que es de donde salen sus tonos.
 - **Un bloque para tu hoja de estilos**: la guía de instalación da todos los valores de base (marca, gris, letras, tamaños, radios, sombras, espaciado y anchos). Quien no lo pega tiene los mismos.
+- **Los textos largos también**: `prose` tiene sus variables, como `--prose-bullets` para los puntos de una lista y `--prose-counters` para sus números. Hoy ese color solo cambia escribiendo CSS contra las etiquetas.
 - **Los componentes dejan de llevar medidas escritas a mano** donde existe un token.
 - **`brandCss` se queda** para quien solo tiene un color, o uno por cliente. Devuelve once variables.
 - **Nada cambia para quien no toca nada.**
@@ -27,7 +28,8 @@ Jotis pidió el 2027-01-01 que todo se pueda cambiar en un sitio.
 ### Modified Capabilities
 
 - `design-tokens`: todo enlazado, variables de marca y de gris, paleta de Tailwind y `brandCss`.
-- `docs-site`: las guías de instalación y de marca.
+- `component-library`: variables de `prose`.
+- `docs-site`: las guías de instalación, de marca y de tipografía.
 
 ## Impact
 

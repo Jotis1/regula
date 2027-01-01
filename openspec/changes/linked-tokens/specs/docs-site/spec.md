@@ -27,3 +27,10 @@ La guía de instalación SHALL dar un bloque con los valores de base (marca, gri
 #### Scenario: Cambiar un tono
 - **WHEN** alguien cambia `--brand-600` en el bloque que pegó
 - **THEN** cambian todos los componentes que usan ese tono
+
+### Requirement: Cambiar los colores de un texto largo
+La guía de tipografía SHALL decir qué variables tiene `prose`, qué pinta cada una y cómo se cambian, con un ejemplo.
+
+#### Scenario: Color de los puntos
+- **WHEN** alguien busca en la guía cómo cambiar el color de los puntos de una lista
+- **THEN** encuentra `--prose-bullets` y el código para ponerlo
