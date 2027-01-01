@@ -239,6 +239,13 @@ describe("check-dev", () => {
 			expect(rules(stackProblems(repo))).toEqual(["STK-005"]);
 		});
 
+		it("does not ask a repo of one app, without workspaces, for Turbo (STK-005)", () => {
+			const repo = good();
+			repo.rootPkg.workspaces = undefined;
+			(repo.rootPkg.scripts as Record<string, string>).test = "bun test";
+			expect(stackProblems(repo)).toEqual([]);
+		});
+
 		it("rejects a deployed app without engines.node (STK-006)", () => {
 			const repo = withWorkspace(good(), "apps/site", (w) => {
 				w.pkg.engines = undefined;
@@ -320,6 +327,7 @@ describe("check-dev", () => {
 			const path = "packages/react/src/components/StreamScene.tsx";
 			const size = 'const A = "text-[13px]";';
 			expect(rulesOf(path, `// regula-ignore TYP-003: a drawing\n${size}`)).toEqual([]);
+			expect(rulesOf(path, `// regula-ignore TYP-003: a drawing\r\n${size}`)).toEqual([]);
 			expect(rulesOf(path, `// regula-ignore TYP-003: a drawing\n${size}\n${size}`)).toEqual([
 				"TYP-003",
 			]);
@@ -627,6 +635,12 @@ describe("check-dev", () => {
 		it("finds the commands of a root README after a block of another language (DOC-005)", () => {
 			const repo = good();
 			repo.rootReadme = `\`\`\`css\n@import "a";\n\`\`\`\n\n${repo.rootReadme}`;
+			expect(docProblems(repo)).toEqual([]);
+		});
+
+		it("finds the commands with the line endings of Windows too (DOC-005, AGT-001)", () => {
+			const repo = good();
+			repo.rootReadme = repo.rootReadme.replaceAll("\n", "\r\n");
 			expect(docProblems(repo)).toEqual([]);
 		});
 

@@ -51,7 +51,7 @@ export function nameProblems(rootName: string, packages: WorkspacePackage[]): st
 export function readWorkspace(root: string): { rootName: string; packages: WorkspacePackage[] } {
 	const read = (dir: string) => JSON.parse(readFileSync(join(root, dir, "package.json"), "utf8"));
 	const rootPkg = read(".");
-	const packages = workspaceDirs(root, rootPkg.workspaces as string[]).map((dir) => {
+	const packages = workspaceDirs(root, rootPkg.workspaces ?? []).map((dir) => {
 		const pkg = read(dir);
 		return { dir, name: pkg.name as string, private: pkg.private === true };
 	});
