@@ -15,9 +15,40 @@ astroNote: "Sin directiva pinta el mes sin JavaScript. Cambiar de mes y `onSelec
 
 **Eventos de hora.** La hora de inicio sale de `date` y el alto de `duration` (60 min por defecto; el Figma pinta de 30 a 120). Cada evento toma uno de los colores de `Badge`. Los que se pisan se reparten el ancho de la columna. Uno que pasa de medianoche sigue al día siguiente, con sus horas enteras. Con `onSelectEvent`, cada evento es un botón, también en el mes. Pon `id` en tus eventos para saber cuál es.
 
-**Abrir un evento.** Pon en `detail` lo que se abre al pulsarlo, normalmente un `EventDetail`, y quítalo en `onCloseDetail`. El calendario se encoge y le hace sitio a su derecha, así que no se tapa ningún día. Escape lo cierra y el foco vuelve al evento. Con `selectedEvent` se queda marcado. En la vista de día ocupa el sitio de `aside`.
+**Abrir un evento.** Pon en `detail` lo que se abre al pulsarlo, normalmente un `EventDetail`, y quítalo en `onCloseDetail`. El calendario se encoge y le hace sitio a su derecha, así que no se tapa ningún día. Escape lo cierra y el foco vuelve al evento. Con `selectedEvent` se queda marcado. En la vista de día ocupa el sitio de `aside`. Guarda el `id` y no el evento entero: así, al editarlo, el detalle enseña lo nuevo.
 
-**Añadir desde un día.** Con `onAddEvent`, pulsar un día del mes abre una tarjeta pequeña con sus eventos y un botón «Añadir», que te da la fecha. El formulario es cosa tuya: la [receta de calendario](/recipes/calendar/) lo explica entero.
+```tsx
+const [openId, setOpenId] = useState<string>();
+const [draft, setDraft] = useState<Draft>();
+const open = events.find((event) => event.id === openId);
+const close = () => setOpenId(undefined);
+
+<CalendarView
+	events={events}
+	actions={<Button onClick={() => setDraft({ date: new Date() })}>Nuevo evento</Button>}
+	onSelectEvent={(event) => setOpenId(String(event.id))}
+	selectedEvent={openId}
+	onCloseDetail={close}
+	onAddEvent={(date) => setDraft({ date })}
+	detail={
+		open && (
+			<EventDetail
+				title={open.title}
+				time={open.start}
+				endTime={open.end}
+				date={open.day}
+				onEdit={() => setDraft(open)}
+				onDelete={() => remove(open)}
+				onClose={close}
+			/>
+		)
+	}
+/>
+```
+
+**Añadir desde un día.** Con `onAddEvent`, pulsar un día del mes abre una tarjeta pequeña con sus eventos y un botón «Añadir», que te da la fecha. El formulario es cosa tuya: uno corto en un [`Modal`](/components/modal/), con el día ya puesto. Al guardar, si el evento está en otro mes, dilo en un aviso.
+
+**Borrar un evento.** Borra al momento y enseña un aviso con «Deshacer» ([CPS-015](/standards/composition/#cps-015)). Si el evento avisa a otras personas, pregunta antes: lo que les llega ya no se deshace. Cierra el detalle a la vez que borras, y lleva el foco a algo que siga ahí, como «Nuevo evento», porque el evento ya no está en el mes.
 
 **Hora actual.** Una línea de `brand` cruza la semana o el día de hoy a la hora de `today` (la hora del sistema si no se pasa), con la hora en la columna de horas. No sale en una semana o un día que no contienen hoy.
 

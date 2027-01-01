@@ -9,7 +9,18 @@ interactive: true
 
 **Orden, ayuda y selección.** Una columna `sortable` tiene un botón en la cabecera y `aria-sort` (`none`, `ascending`, `descending`); la tabla ordena las filas y avisa con `onSortChange`. La flecha apunta hacia arriba de menor a mayor. `help` pone un `HelpIcon` junto al título. `selection` añade una primera columna: casilla con la de cabecera (marca todas las visibles y se queda a medias si solo hay algunas), radio (una sola fila) o interruptor. `striped` pinta las filas alternas.
 
-**Orden y páginas.** La tabla ordena solo las filas que recibe. Con `Pagination`, guarda el orden con `sort` y `onSortChange`, ordena todas las filas y corta la página después. El código está en la receta de [lista de gestión](/recipes/management-list/#ordenar-y-paginar).
+**Orden y páginas.** La tabla ordena solo las filas que recibe. Con `Pagination`, guarda el orden con `sort` y `onSortChange`, ordena todas las filas y corta la página después. `compare` es tuya: compara dos filas por esa columna, con números como números y textos con `localeCompare`. Al buscar, filtrar u ordenar, vuelve a la primera página.
+
+```tsx
+const [sort, setSort] = useState<TableSort>({ key: "date", direction: "descending" });
+
+const sorted = expenses
+	.filter(matches)
+	.toSorted((a, b) => compare(a, b, sort.key) * (sort.direction === "ascending" ? 1 : -1));
+const rows = sorted.slice((page - 1) * SIZE, page * SIZE);
+
+<Table columns={columns} rows={rows} sort={sort} onSortChange={setSort} />
+```
 
 **Qué ordena.** Lo que se lee en cada celda: el texto en castellano, los números como números y las fechas por fecha. En las celdas con `type`, el nombre en `avatar`, la etiqueta en `badge`, la cifra en `trend` y así con cada una. Las filas sin dato van siempre al final. Pasa `sortValue(row)` si el valor ya viene escrito («1.234 €», «28 dic») o es un elemento de React: devuelve el número, la fecha (`Date`) o el texto por el que se ordena.
 
@@ -18,6 +29,18 @@ interactive: true
 **Reglas del archivo.** Mínima: nada que no sea dato ([CMP-002](/standards/components/#cmp-002)). Una columna principal, la primera, en `text-primary` medium; el resto en `text-tertiary`. Las filas se separan con una línea `border-secondary`. La cabecera de columnas va en `bg-secondary`, `text-xs-semibold`, `text-quaternary`. Las acciones (buscar, exportar, seleccionar) deben verse sin buscarlas. Números a la derecha.
 
 **En un móvil.** Di en cada columna qué pasa cuando la tabla mide menos de 576 px: `narrow="hide"` la quita y `narrow="below"` pone su valor bajo el de la primera. Deja a la vista la primera, la que más importa y las acciones. Una columna que se esconde o baja pierde ahí su botón de ordenar. Sin `narrow`, la tabla se desplaza. `wrap` deja partir en líneas un texto largo.
+
+```tsx
+const columns = [
+	{ key: "concept", label: "Concepto", primary: true, wrap: true },
+	{ key: "category", label: "Categoría", narrow: "hide" },
+	{ key: "date", label: "Fecha", narrow: "below" },
+	{ key: "amount", label: "Importe", align: "right" },
+	{ key: "actions", label: "Acciones", type: "action-icons", align: "right" },
+];
+```
+
+**Elegir filas.** Sus acciones salen encima de la tabla, con cuántas hay elegidas. Al cambiar de página o de filtro, lo elegido se vacía: nadie debe actuar sobre algo que ya no ve ([CPS-013](/standards/composition/#cps-013)).
 
 **Muchas columnas.** Si no caben (ocho columnas en 1280px con barra lateral), junta dos datos en una celda `text` con título y subtítulo en lugar de darles columna propia: el nombre con el correo, el importe con la fecha, el concepto con la referencia. La tabla pierde anchura y no se pierde nada. La columna que más importa, como el estado, va antes de las que se pueden juntar. Por ejemplo, la columna `socio` con `type: "text"` y, en cada fila, `socio: { title: "Arthur Dent", subtitle: "ana@club.es" }`; la de `cuota`, `{ title: "45,00 €", subtitle: "1 oct. 2026" }`.
 

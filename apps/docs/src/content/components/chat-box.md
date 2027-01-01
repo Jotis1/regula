@@ -31,6 +31,31 @@ interactive: false
 
 **Qué hace el clic.** En un panel de control, un mensaje que se puede pulsar puede hacer pensar que se borra o que se banea a su autor. Por eso cada mensaje seleccionable lleva a la derecha la chincheta de `StreamPinnedMessage` con «Destacar». Con ratón sale al pasar por encima o con el foco, y siempre ocupa su sitio, así que el texto no se mueve. En táctil, sin hover, se ve siempre la chincheta sola, y en un chat de menos de 384 px tampoco lleva texto, para dejarle sitio al nombre. El de `selectedId` lleva `aria-pressed`, la raya de 2px en `fg-brand-primary` de las líneas destacadas de `CodeSnippet` sobre un fondo de marca, y la marca «Destacado». El fondo es `bg-brand-primary` al 15 % y no `bg-brand-primary_alt`, porque el chat siempre va en oscuro y ahí ese token es el mismo gris que el chat. El nombre accesible empieza por la acción: «Destacar el mensaje de lucia_88: ¿Has mirado detrás del cuadro?». Si eliges para otra cosa, cambia los textos con `labels` y la chincheta con `selectIcon`.
 
+**Moderar.** Cada mensaje es un botón, y un botón no puede llevar otros dentro. Elige el mensaje, y pon las acciones en una barra debajo del chat, con su sitio siempre reservado para que el chat no cambie de alto. En un chat rápido, guarda los últimos 200 mensajes y pon `announce={false}`: un lector de pantalla no puede leerlos todos.
+
+```tsx
+<ChatBox
+	size="sm"
+	messages={messages}
+	onSelect={setPicked}
+	selectedId={picked?.id}
+	selectIcon={Shield01}
+	labels={{ select: "Moderar", selected: "Elegido", selectName: (_, user) => `Moderar el mensaje de ${user}` }}
+/>
+<div className="flex min-h-9 flex-wrap items-center gap-2">
+	{picked ? (
+		<>
+			<p className="text-sm text-secondary">Mensaje de {picked.user}</p>
+			<Button size="sm" onClick={pin}>Fijar</Button>
+			<Button size="sm" hierarchy="secondary" onClick={remove}>Borrar</Button>
+			<Button size="sm" hierarchy="secondary" onClick={silence}>Silenciar</Button>
+		</>
+	) : (
+		<p className="text-sm text-tertiary">Elige un mensaje para moderarlo.</p>
+	)}
+</div>
+```
+
 **Evita.** Pasar de 12 mensajes visibles. Nombres con colores libres: usa los tonos del sistema, o el chat parecerá una caja de rotuladores. Pintar `text` como HTML: es texto plano.
 
 **Mensajes que se conservan.** Cada mensaje se reconoce por su `id` o, si no lo tiene, por usuario y texto. En una ventana deslizante (entra uno y sale el más antiguo) solo se monta y se anima el nuevo. Dos mensajes iguales de la misma persona no se distinguen sin `id`: pon el que da la plataforma.

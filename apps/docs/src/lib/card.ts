@@ -1,5 +1,5 @@
 // The guide card of each component, split by label without touching its text (design §3). Each paragraph of the card
-// starts with **Etiqueta.**: a dictionary decides its section, and what does not fit goes to «Detalles», with the label
+// starts with **Etiqueta.** and can bring blocks of code: a dictionary decides its section, and what does not fit goes to «Detalles», with the label
 // as its title. The props are explained by their table: no paragraph repeats them. A test checks that, in all the
 // cards, each paragraph ends in a single section and unchanged.
 
@@ -45,7 +45,8 @@ const LABEL = /^\*\*(.+?)\.\*\*\s+([\s\S]*)$/;
 
 const paragraphsOf = (body: string): CardParagraph[] =>
 	body
-		.split(/\n\s*\n/)
+		// What has no label, such as a block of code with its blank lines, goes with the paragraph above it
+		.split(/\n\s*\n(?=\*\*)/)
 		.map((p) => p.trim())
 		.filter(Boolean)
 		.map((raw) => {
@@ -76,6 +77,18 @@ export function splitCard(body: string, spanishBody = body): SplitCard {
 			.filter((id) => groups.has(id))
 			.map((id) => ({ id, paragraphs: groups.get(id) as CardParagraph[] })),
 	};
+}
+
+/** A paragraph in parts, in order: its texts, and its blocks of code without the fence. */
+export function partsOf(text: string): { text?: string; code?: string; language?: string }[] {
+	return text
+		.split(/^(```\w*\n[\s\S]*?\n```)$/m)
+		.map((part) => part.trim())
+		.filter(Boolean)
+		.map((part) => {
+			const [, language, code] = /^```(\w*)\n([\s\S]*)\n```$/.exec(part) ?? [];
+			return code === undefined ? { text: part } : { code, language };
+		});
 }
 
 /**
@@ -127,8 +140,9 @@ export function usageOf(
 
 	const written = valid.flatMap((e) => [e.do.caption, e.dont.caption]);
 	const trim = (p: CardParagraph): CardParagraph | undefined => {
-		const text = squash(written.reduce((t, c) => t.replace(c, ""), p.text));
-		if (text === p.text) return p;
+		const cut = written.reduce((t, c) => t.replace(c, ""), p.text);
+		if (cut === p.text) return p;
+		const text = squash(cut);
 		if (!text) return undefined;
 		return { label: p.label, text, raw: p.label ? `**${p.label}.** ${text}` : text, trimmed: true };
 	};

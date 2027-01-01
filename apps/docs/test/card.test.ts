@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { sectionOf, splitCard, usageOf, usageToc } from "../src/lib/card";
+import { partsOf, sectionOf, splitCard, usageOf, usageToc } from "../src/lib/card";
 import { catalogComponents, slugOf } from "../src/lib/catalog";
 import { textsOf } from "../src/lib/i18n/texts";
 import { STARTS } from "../src/lib/playground-of";
@@ -17,7 +17,7 @@ const cards = readdirSync(dir)
 	});
 const paragraphsOf = (body: string) =>
 	body
-		.split(/\n\s*\n/)
+		.split(/\n\s*\n(?=\*\*)/)
 		.map((p) => p.trim())
 		.filter(Boolean);
 
@@ -37,6 +37,36 @@ describe("fichas repartidas por etiqueta", () => {
 
 	it("no card lists its props again: the table does it", () => {
 		for (const { file, body } of cards) expect(body, file).not.toMatch(/^\*\*Props\.\*\*/m);
+	});
+
+	it("el código de una ficha va entero con su párrafo, y solo en «Detalles», que es donde se pinta", () => {
+		const [section] = splitCard("**Visual.** a\n\n```tsx\nb;\n\nc;\n```\n\nd\n\n**Otro.** e").sections;
+		expect(section?.paragraphs.map((p) => p.label)).toEqual(["Visual", "Otro"]);
+		expect(partsOf(section?.paragraphs[0]?.text ?? "")).toEqual([
+			{ text: "a" },
+			{ code: "b;\n\nc;", language: "tsx" },
+			{ text: "d" },
+		]);
+		for (const { file, body } of cards)
+			for (const { id, paragraphs } of splitCard(body).sections)
+				if (id !== "detalles")
+					expect(
+						paragraphs.filter((p) => p.raw.includes("```")),
+						file,
+					).toEqual([]);
+	});
+
+	it("las cinco fichas que lo necesitan traen el código que cuesta acertar", () => {
+		const codeOf = (file: string) =>
+			cards
+				.find((c) => c.file === file)
+				?.body.match(/^```tsx[\s\S]*?^```$/gm)
+				?.join("\n") ?? "";
+		expect(codeOf("modal.md")).toMatch(/closest\("a\[href\]"\)[\s\S]*beforeunload/);
+		expect(codeOf("table.md")).toContain("onSortChange={setSort}");
+		expect(codeOf("calendar-view.md")).toContain("onCloseDetail={close}");
+		expect(codeOf("card.md")).toMatch(/draggable[\s\S]*<Dropdown/);
+		expect(codeOf("chat-box.md")).toContain("selectedId={picked?.id}");
 	});
 
 	it("usa el diccionario del diseño (design §3)", () => {

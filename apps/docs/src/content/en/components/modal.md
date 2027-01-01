@@ -24,4 +24,49 @@ captions:
 
 **When.** Only for a decision or a short task ([CMP-009](/standards/components/#cmp-009)).
 
+**Unsaved changes.** Ask before what was written is lost, and only if there are changes. Keep the initial values and compare them: that is `dirty`. The X, Escape and "Cancel" go through `onClose`, so the question goes there, in another `Modal` with two clear ways out. On saving, the new values become the initial ones. For a single value, such as a number, there is no need to ask.
+
+```tsx
+const close = () => (dirty ? setAsking(true) : onClose());
+
+<Modal title="Edit expense" onClose={close} actions={actions}>
+	{fields}
+</Modal>
+<Modal
+	open={asking}
+	title="Discard the changes?"
+	description="What you have written has not been saved."
+	onClose={() => setAsking(false)}
+	actions={
+		<>
+			<Button hierarchy="secondary" onClick={() => setAsking(false)}>Keep editing</Button>
+			<Button destructive onClick={onClose}>Discard changes</Button>
+		</>
+	}
+/>
+```
+
+Closing the tab and pressing a link do not go through `onClose`. With this, the browser asks in the first case, and your `Modal` in the second. If they discard the changes, take them where the link was going. The Back button depends on the router of your app. It works the same for a form on a page or in a `Slideout`.
+
+```tsx
+useEffect(() => {
+	if (!dirty) return;
+	const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+	const ask = (event: MouseEvent) => {
+		const link = (event.target as Element).closest("a[href]");
+		const newTab = event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0;
+		if (!link || newTab || link.getAttribute("href")?.startsWith("#")) return;
+		event.preventDefault();
+		event.stopPropagation();
+		setAsking(true);
+	};
+	window.addEventListener("beforeunload", warn);
+	document.addEventListener("click", ask, true);
+	return () => {
+		window.removeEventListener("beforeunload", warn);
+		document.removeEventListener("click", ask, true);
+	};
+}, [dirty]);
+```
+
 **Motion.** It enters in 260 ms and leaves in 160 ms. For the exit to be seen, keep it mounted and change `open`: with `{open && <Modal open />}` it vanishes at once. As soon as it starts to close, the page can be used, the focus goes back to whatever opened it and its last content stays visible. With `contained` it is not animated.
