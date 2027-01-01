@@ -23,7 +23,7 @@ function Screen({ mode, brand, texts }: { mode: Mode; brand: Brand; texts: Brand
 	return (
 		<div
 			className={`${mode}-mode flex min-w-0 flex-1 flex-col gap-5 bg-primary p-5 text-primary sm:p-6`}
-			style={brand[mode]}
+			style={brand.style}
 			data-sample={mode}
 		>
 			<div className="flex items-center justify-between gap-3">

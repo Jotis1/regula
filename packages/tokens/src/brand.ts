@@ -1,5 +1,5 @@
-// The brand tokens recalculated from another color: for an app made with Regula in a client's color.
-import { colors, shadows, type ThemedToken } from "@jotis-me/tokens";
+// The scale of the brand made from another color: for an app made with Regula in a client's color.
+import { colors } from "@jotis-me/tokens";
 
 /** Lightness, chroma and hue (radians) in OKLCH, where equal lightness looks equally light. */
 type Lch = [l: number, c: number, h: number];
@@ -65,8 +65,8 @@ const SCALE = [
 	colors["utility-brand-50"].dark,
 ];
 
-/** Each step of Regula's scale with the one that takes its place. */
-function scaleFrom(color: string): Map<string, string> {
+/** The eleven steps, from the lightest to the darkest, with the lightness Regula's have. */
+function scaleFrom(color: string): string[] {
 	const [l, chroma, hue] = lchOf(color);
 	let solid = color;
 	let lightness = l;
@@ -75,21 +75,20 @@ function scaleFrom(color: string): Map<string, string> {
 		solid = hexOf([lightness, chroma, hue]);
 	}
 	const [refL, refC] = lchOf(SCALE[SOLID] as string);
-	return new Map(
-		SCALE.map((hex, i) => {
-			if (i === SOLID) return [hex, solid];
-			const [L, C] = lchOf(hex);
-			const next =
-				i > SOLID
-					? (L * lightness) / refL
-					: 1 - ((1 - L) * (1 - Math.max(lightness, MIN_LIGHTNESS))) / (1 - refL);
-			return [hex, hexOf([next, (C * chroma) / refC, hue])];
-		}),
-	);
+	return SCALE.map((hex, i) => {
+		if (i === SOLID) return solid;
+		const [L, C] = lchOf(hex);
+		const next =
+			i > SOLID
+				? (L * lightness) / refL
+				: 1 - ((1 - L) * (1 - Math.max(lightness, MIN_LIGHTNESS))) / (1 - refL);
+		return hexOf([next, (C * chroma) / refC, hue]);
+	});
 }
 
 /**
- * CSS that swaps the brand tokens, in light and dark, for a scale made from another color: `brandCss("#0057b8")`.
+ * CSS that sets the eleven `--brand-*` variables to a scale made from another color: `brandCss("#0057b8")`. The brand
+ * tokens come from them, in light and dark.
  * Load it next to `tokens.css`, in any order. The buttons take the color as it is, or a darker one if white text cannot
  * be read on it. Throws if the color is not `#rgb` or `#rrggbb`, so it is safe with a color from a database.
  */
@@ -97,18 +96,7 @@ export function brandCss(color: string): string {
 	if (!/^#([\da-f]{3}|[\da-f]{6})$/i.test(color))
 		throw new Error(`brandCss: the color has to be #rgb or #rrggbb, not ${JSON.stringify(color)}`);
 	const hex = (color.length === 4 ? color.replace(/[^#]/g, "$&$&") : color).toLowerCase();
-	const scale = scaleFrom(hex);
-	const swap = (value: string) => value.replace(/#[\da-f]{6}/g, (tone) => scale.get(tone) ?? tone);
-	const changed = Object.entries<ThemedToken>({ ...colors, ...shadows }).filter(
-		([name, { light, dark }]) =>
-			!name.startsWith("utility-indigo") && (swap(light) !== light || swap(dark) !== dark),
-	);
-	const block = (selector: string, theme: "light" | "dark") =>
-		`${selector} {\n${changed.map(([name, value]) => `\t--${name}: ${swap(value[theme])};`).join("\n")}\n}\n`;
+	const lines = scaleFrom(hex).map((tone, i) => `\t--brand-${STEPS[i] ?? 950}: ${tone};`);
 	// The doubled selector wins over tokens.css whichever loads first
-	return [
-		block(":root:root", "light"),
-		block(".dark-mode.dark-mode", "dark"),
-		block(".light-mode.light-mode", "light"),
-	].join("\n");
+	return `:root:root {\n${lines.join("\n")}\n}\n`;
 }
