@@ -274,6 +274,12 @@ export function SectionHeaderExample() {
 					menu={menuSeccion}
 				/>
 			</div>
+			<SectionHeader
+				size="lg"
+				title="Así queda tu mes"
+				description="Lo que has gastado, lo que falta por pagar y lo que te queda."
+				divider={false}
+			/>
 		</div>
 	);
 }

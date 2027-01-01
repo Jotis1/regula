@@ -9,6 +9,8 @@ interactive: false
 
 **Uso.** Páginas de ajustes y formularios largos: una cabecera por grupo de campos.
 
+**En una portada.** Con `size="lg"`, el título va en Bricolage, en `display-sm` (`display-xs` si hay poco ancho), y la descripción en `text-lg`. Pon `divider={false}`: entre las secciones de una portada ya separa el espacio.
+
 **Poco ancho.** Si el título y las acciones no caben en una fila, las acciones bajan a la suya.
 
 **Detalles.** Funciona sin JavaScript. El título es un `<h2>`, por debajo del `<h1>` de `PageHeader`. En una sección dentro de otra, `headingLevel={3}` cambia la etiqueta sin cambiar el aspecto.

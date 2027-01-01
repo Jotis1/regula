@@ -150,6 +150,26 @@ describe("PageHeader: avatar, banda y centrado", () => {
 	});
 });
 
+describe("SectionHeader: tamaños", () => {
+	it.each([
+		[undefined, "text-lg", "text-sm"],
+		["md", "text-lg", "text-sm"],
+		["sm", "text-md", "text-sm"],
+		["lg", "text-display-sm", "text-lg"],
+	] as const)("%s: el título en %s y la descripción en %s", (size, title, description) => {
+		render(<SectionHeader title="Equipo" description="Gestiona tu equipo." size={size} />);
+		const heading = screen.getByRole("heading", { name: "Equipo" });
+		expect([...heading.classList]).toEqual(
+			expect.arrayContaining([title, "font-semibold", "text-primary"]),
+		);
+		expect([...screen.getByText("Gestiona tu equipo.").classList]).toEqual(
+			expect.arrayContaining([description, "text-tertiary"]),
+		);
+		// Only `lg` has the headline typeface
+		expect(heading.classList.contains("font-display")).toBe(size === "lg");
+	});
+});
+
 describe("SectionHeader: pestañas, búsqueda y grupo de botones", () => {
 	it("con tabs de tres pestañas, van bajo el título y se manejan con las flechas", async () => {
 		render(
