@@ -9,19 +9,20 @@ Un agente hizo jotis.me siguiendo las normas al pie de la letra y le salió una 
 
 ## What Changes
 
-- **Una norma recomienda antes que prohibir.** Solo es obligatorio lo que deja a alguien fuera, abre un agujero, pierde datos o confunde la marca de la suite. Lo demás dice qué recomendamos, por qué, y qué cuidar si se hace otra cosa. Cambian catorce normas de diseño.
+- **Una norma recomienda antes que prohibir.** Solo es obligatorio lo que deja a alguien fuera, abre un agujero, pierde datos o confunde la marca de la suite. Lo demás dice qué recomendamos, por qué, y qué cuidar si se hace otra cosa. Cambian dieciocho normas de diseño.
 - **La web y el MCP las distinguen**: «Obligatoria» y «Recomendación», en vez de «Debe» y «Debería».
 - **Se quita la sección de recetas**, de la web y del MCP. Sus direcciones llevan a las normas de composición.
 - **El código que traían pasa a la ficha de su componente**: salir de un formulario sin perder lo escrito, ordenar una tabla con páginas, abrir un evento del calendario, mover una tarjeta y moderar un chat.
 - **Recomendación nueva, `CPS-016`**: cuando una página presente algo, que cada parte lo enseñe y no solo lo cuente.
 - **Color y letra propios** en una web con marca propia, aunque no sea de un cliente (`COL-009` y `TYP-001`).
-- **`TYP-003`** dice el tamaño del titular de una portada, y `SectionHeader` gana el tamaño `lg`.
+- **Más sitio para el carácter**: el titular de una portada puede salirse de la escala (`TYP-003`), una foto o un fondo pueden llegar al borde (`LAY-003`), dar carácter es un motivo para quedarse (`CPS-007`) y un directo puede llevar los colores de su canal (`CMP-013`).
+- **`SectionHeader`** gana el tamaño `lg`.
 
 ## Capabilities
 
 ### Modified Capabilities
 
-- `engineering-standards`: cómo se escribe una norma, `CPS-016`, `COL-009`, `TYP-003`, `AGT-013` y las catorce de la tabla del diseño.
+- `engineering-standards`: cómo se escribe una norma, `CPS-016`, `COL-009`, `AGT-013` y las dieciocho de la tabla del diseño.
 - `docs-site`: sin recetas, y su código en las fichas.
 - `mcp-server`: lo que se lee antes de componer una pantalla son las normas de composición.
 - `component-library`: tamaño `lg` de `SectionHeader`.

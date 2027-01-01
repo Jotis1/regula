@@ -44,6 +44,41 @@ La guía SHALL tener el área «Composición», con el prefijo `CPS` y dieciséi
 - **WHEN** un cambio de OpenSpec añade una pantalla y su diseño no nombra nada de Regula
 - **THEN** la propuesta incumple `AGT-013` y se corrige antes de programar
 
+### Requirement: Área de iconografía: significado y tamaño máximo
+El área de iconografía SHALL fijar:
+- con nivel DEBERÍA, que un icono acompaña al texto y va solo si se reconoce sin pensar o si falta sitio, con su nombre en un tooltip (`ICN-004`);
+- con nivel DEBE, que cada acción lleva el icono que la gente ya conoce, y siempre el mismo (`ICN-005`);
+- con nivel DEBERÍA, que un icono de línea no pasa de 24 px, que para darle presencia va en `FeaturedIcon` y qué cuidar si es más grande (`ICN-002`).
+
+#### Scenario: Icono grande en una bienvenida
+- **WHEN** una pantalla pinta un icono de línea a 48 px
+- **THEN** `ICN-002` recomienda `FeaturedIcon` y, si se queda a 48 px, un trazo más fino
+
+
+### Requirement: Tamaño del icono según su texto
+El área de iconografía SHALL recomendar que el tamaño de un icono sale del texto que acompaña (`ICN-002`): 20 px con texto de 14 o 16 px; 16 px con texto de 12 px, en botones `xs` y en menús; y 24 px con texto de 18 px o más, o cuando va sin texto al lado. SHALL decir que los controles de `@jotis-me/react` ya lo ponen y que se les pasa el componente del icono, sin tamaño.
+
+#### Scenario: Fila propia de una app
+- **WHEN** alguien monta una fila con un icono junto a un nombre de 16 px y consulta `ICN-002`
+- **THEN** la norma le dice 20 px
+
+#### Scenario: Botón de solo icono en una cabecera
+- **WHEN** un icono va sin texto en la navegación estrecha
+- **THEN** la norma admite 24 px
+
+
+### Requirement: Movimiento y logos en un directo
+`CMP-012` SHALL recomendar que en un directo solo se mueva lo que aparece, lo que se va y lo que cambia de valor, y SHALL admitir los emotes animados del público, quietos con movimiento reducido. `CMP-013` SHALL recomendar un solo acento y los logos en blanco, SHALL admitir los colores del canal y SHALL pedir siempre que «En directo» no vaya en rojo.
+
+#### Scenario: Emote animado
+- **WHEN** un chat enseña un emote animado y, con movimiento reducido, su versión quieta
+- **THEN** cumple `CMP-012`
+
+#### Scenario: Logo de plataforma
+- **WHEN** una pieza del directo lleva el logo de YouTube en rojo
+- **THEN** `CMP-013` recomienda el blanco y dice qué cuidar si va en color
+
+
 ## ADDED Requirements
 
 ### Requirement: Una norma recomienda antes que prohibir
@@ -75,15 +110,26 @@ Una norma SHALL ser obligatoria (`must`) solo si saltársela deja fuera a alguie
 - **WHEN** un agente consulta `COL-009` para una web personal
 - **THEN** la norma le dice que puede elegir su color y que lo ponga con `brandCss`
 
+### Requirement: Sitio para el carácter
+`CPS-007` SHALL decir que dar carácter a una página también es un motivo para que algo se quede, si no compite con lo que manda. `LAY-003` SHALL recomendar `Container` para lo que se lee o se usa, y SHALL admitir que una foto, un fondo o una escena lleguen al borde.
+
+#### Scenario: Foto hasta el borde
+- **WHEN** una portada lleva una foto que llega al borde de la pantalla y su texto sigue alineado con el resto
+- **THEN** sigue `LAY-003`
+
+#### Scenario: Un adorno con motivo
+- **WHEN** un agente duda si quitar un dibujo que no informa, pero da carácter a una portada
+- **THEN** `CPS-007` le dice que puede quedarse si no compite con lo que manda
+
 ### Requirement: Qué cuenta como mancha de marca
 `COL-002` SHALL decir que cada elemento de marca que se ve aparte cuenta como una mancha, también si se repite.
 
 #### Scenario: Seis iconos iguales
 - **WHEN** una lista enseña seis iconos de marca a la vez
-- **THEN** son seis manchas, y la norma dice que vayan en gris
+- **THEN** son seis manchas, y la norma recomienda el gris
 
 ### Requirement: Tamaño del titular de una portada
-`TYP-003` SHALL decir qué estilos de la escala lleva el titular de una portada, en ordenador y en móvil.
+`TYP-003` SHALL decir qué estilos de la escala lleva el titular de una portada, en ordenador y en móvil, y SHALL admitir que se salga de ella, más grande y con las líneas más juntas, con lo que hay que cuidar. El resto de los textos SHALL seguir en la escala.
 
 #### Scenario: Hacer una portada
 - **WHEN** un agente elige el tamaño del titular de una portada
@@ -98,4 +144,4 @@ Como cuidados del movimiento de adorno, `STA-003` SHALL pedir, en una página qu
 
 #### Scenario: Cada sección entra al bajar
 - **WHEN** todas las secciones de una portada aparecen al llegar a ellas
-- **THEN** incumple `STA-003`
+- **THEN** `STA-003` recomienda dejar una sola entrada y dice por qué

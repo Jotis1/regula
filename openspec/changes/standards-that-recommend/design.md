@@ -24,18 +24,24 @@ Una norma es `must` solo si saltársela deja a alguien fuera (accesibilidad), ab
 | --- | --- | --- |
 | `BKG-001` | Patrones detrás de cabeceras, vacíos y bienvenidas | Con su desvanecido, y que lo de encima se siga leyendo |
 | `BKG-002` | Uno o dos trazos a mano, fuera de las pantallas de trabajo | Lejos de los datos y de lo que se pulsa |
+| `CMP-013` | Un solo acento en un directo, y los logos de las plataformas en blanco | Los colores del canal, en todas sus piezas y legibles sobre el vídeo. «En directo» no va en rojo: eso se cumple siempre |
 | `BRA-003` | El tono de la app, solo en su icono | En una web con marca propia, todo el color con `brandCss` |
 | `CMP-002` | Tablas sin adornos | Lo añadido va en una sola columna, y las cifras siguen alineadas |
 | `CMP-012` | En un directo, se mueve solo lo que cambia | Un bucle va lento, sin destellos, lejos de lo que se lee y se puede quitar |
 | `CNT-003` | Una broma por pantalla | Ninguna en pagos, borrados y fallos: eso se cumple siempre |
 | `CNT-007` | Iconos en vez de emojis | Que no sea lo único que dice algo, ni haga de icono de un botón |
 | `COL-002` | Dos o tres manchas de marca | Que la acción principal siga siendo lo primero que se ve |
+| `CPS-007` | Quitar lo repetido y lo que no aporta | Dar carácter también es aportar, si no compite con lo que manda |
+| `LAY-003` | Lo que se lee o se usa, dentro de `Container` | Una foto, un fondo o una escena llegan al borde, y su texto sigue alineado con el resto |
 | `ICN-002` | 24 px como mucho, y `FeaturedIcon` para más presencia | Más grande, con el trazo más fino, para que no parezca otro juego |
 | `PRT-004` | Papel blanco, sin tarjetas | Un fondo muy claro, que se lea también en blanco y negro |
 | `STA-003` | Animar al usar algo o al cambiar sus datos | Lo de D5 |
 | `TYP-001` | Geist, Bricolage y Mono, cada una en su papel | Lo de D4, y una familia por papel |
 | `TYP-002` | Titulares en semibold | En bold, solo el titular, y el resto de pesos baja |
+| `TYP-003` | La escala, siempre en la interfaz | Lo de D6, solo en el titular de una portada |
 | `TYP-004` | Párrafos de 720 px | Más ancho, con la letra más grande: unos 75 caracteres por línea |
+
+`check:dev` sigue comprobando en este repo lo que ya comprueba, como los iconos de más de 24 px o los emojis. La web de Regula sigue sus propias recomendaciones, y quien se aparte lo dice con `regula-ignore` y su motivo.
 
 ## D3. Fuera las recetas
 
@@ -67,9 +73,9 @@ Descartado: dejarlas como ejemplos. Un agente copia lo que tiene delante, diga l
 
 ## D6. Los tamaños
 
-- **`TYP-003`**: titular de una portada, entre `display-lg` y `display-xl`, un paso menos en el móvil. Es lo que pide el hueco que encontró el agente, y se comprueba con las portadas que ya existen.
+- **`TYP-003`**: titular de una portada, entre `display-lg` y `display-xl`, un paso menos en el móvil. Es lo que pide el hueco que encontró el agente, y se comprueba con las portadas que ya existen. Puede salirse de la escala, más grande y con las líneas más juntas, si no se pisan las letras, cabe a 320 px y crece con el zoom. El resto de la página sigue en la escala. Lo pidió también el agente de la prueba a ciegas: 90 px de línea para una letra de 72 queda suelto.
 - **`SectionHeader` `lg`**: título en Bricolage, `display-sm`, y descripción en `text-lg`. `divider` no cambia: su ficha enseña a apagarlo.
 
 ## D7. Manchas de marca
 
-Una mancha es cada trozo que se ve aparte. Seis `FeaturedIcon` en `brand` son seis. Cuando un icono se repite, va en `gray` o `modern`, y eso lo dicen la norma y su ficha.
+Una mancha es cada trozo que se ve aparte. Seis `FeaturedIcon` en `brand` son seis. Cuando un icono se repite, recomendamos `gray` o `modern`, y eso lo dicen la norma y su ficha.

@@ -2,7 +2,7 @@
 
 ## 1. Normas
 
-- [ ] 1.1 Textos de las catorce normas, `CPS-016`, `COL-009` y `TYP-003`; enseñárselos a Jotis antes de traducirlos (D1, D2, D4 a D7)
+- [ ] 1.1 Textos de las dieciocho normas, `CPS-016` y `COL-009`; enseñárselos a Jotis antes de traducirlos (D1, D2, D4 a D7)
 - [ ] 1.2 Cómo se escribe una norma, en la guía de normas, y repaso de las recomendaciones que solo digan que no
 - [ ] 1.3 «Obligatoria» y «Recomendación» en la web y en el MCP; tests, y que `/standards.json` no cambia (D2)
 - [ ] 1.4 La entrada de `STA-003`, con su ejemplo probado con movimiento reducido (D5)
