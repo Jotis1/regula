@@ -31,14 +31,3 @@
 #### Scenario: Una parte de la página
 - **WHEN** un elemento con `light-mode` cambia las variables de marca
 - **THEN** solo cambia de color lo que hay dentro
-
-### Requirement: Colores de Tailwind ya hechos
-`@jotis-me/tokens` y `@jotis-me/react` SHALL traer un fichero CSS por cada color de Tailwind para la marca y por cada uno de los grises slate, gray, zinc, neutral y stone. El texto blanco sobre el botón principal SHALL llegar a 4,5:1 en todos los de marca.
-
-#### Scenario: Una línea
-- **WHEN** una app importa `@jotis-me/react/brand/blue.css` después de los estilos de Regula
-- **THEN** la marca es el azul de Tailwind, sin instalar nada más
-
-#### Scenario: Un color claro
-- **WHEN** una app importa `brand/orange.css`
-- **THEN** el botón principal usa un tono en el que se lee el texto blanco
