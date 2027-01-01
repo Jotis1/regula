@@ -30,7 +30,7 @@ Descartado: una prop `type` que diga qué parte es. Cada valor admitiría props 
 - **`CardImage`**: recibe la imagen como hijo, también la de `next/image` o `astro:assets`, y la recorta para llenar su hueco, de 16:9 si no se dice otra cosa. Lleva arriba el radio interior de la tarjeta, así que no hace falta `overflow-hidden`, que cortaría el foco y los menús. También puede ir entre otras partes, sin esquinas.
 - **`CardBody`**: crece para llenar el alto, y eso lleva el pie abajo. Junto a una cabecera con línea conserva todo su relleno.
 - **`CardFooter`**: `start` y `actions`, como `SectionFooter`, o hijos. Los botones bajan a otra fila si no caben.
-- **Líneas**: las del Figma, debajo de la cabecera y encima del pie. `line={false}` las quita en cada pieza.
+- **Líneas**: las del Figma, debajo de la cabecera y encima del pie. `divider={false}` las quita en cada pieza.
 
 ## D4. Lo obsoleto
 

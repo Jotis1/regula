@@ -3,7 +3,7 @@
 ## 1. Piezas
 
 - [ ] 1.1 `Card` con el relleno en una variable y sin relleno cuando tiene partes; `header` obsoleta; test de que una `Card` sin partes y otra con `header` no cambian (D2, D4)
-- [ ] 1.2 `CardHeader` toma el relleno de la tarjeta y admite `line` (D2, D3)
+- [ ] 1.2 `CardHeader` toma el relleno de la tarjeta y admite `divider` (D2, D3)
 - [ ] 1.3 `CardImage`, `CardBody` y `CardFooter` (D3)
 - [ ] 1.4 `SectionFooter`: `card` obsoleta (D4)
 - [ ] 1.5 Tests en un navegador: partes alineadas en los dos tamaños, pies a la misma altura en una fila, esquinas de la imagen, 320px, y en una página de Astro sin JavaScript
