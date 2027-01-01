@@ -42,3 +42,18 @@
 #### Scenario: Clase de la paleta en Regula
 - **WHEN** alguien escribe `bg-blue-600` en un componente de este repo
 - **THEN** `check:dev` falla y nombra `COL-001`
+
+### Requirement: Todo se cambia en la hoja de estilos de la app
+Cada clase de Regula SHALL leer la variable de su token: familias, tamaños de letra con su interlineado, radios, sombras, desenfoques, anchos y colores. Cambiar una variable en `:root`, después de importar Regula, SHALL cambiar todos los componentes que la usan. Sin cambiar ninguna, todo SHALL verse como antes.
+
+#### Scenario: Otro radio
+- **WHEN** una app pone `--radius-lg: 3px` en `:root`
+- **THEN** los botones y los campos salen con ese radio
+
+#### Scenario: Otra letra
+- **WHEN** una app pone `--font-body` con su familia en `:root`
+- **THEN** la interfaz entera usa esa letra
+
+#### Scenario: Todo más apretado
+- **WHEN** una app pone `--spacing: 0.2rem`
+- **THEN** los rellenos y las separaciones de los componentes bajan en la misma proporción

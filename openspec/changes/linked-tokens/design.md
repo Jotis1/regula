@@ -2,7 +2,17 @@
 
 Se han mirado `packages/tokens` (`generate.ts`, `brand.ts` y sus tests), la guía «Tu marca», la demo de marca de la portada y `COL-001`, `COL-009` y `BRA-003`. No hay pantallas ni componentes nuevos.
 
-## D1. Dos capas
+## D0. Cada clase lee su variable
+
+`theme.css` usa `@theme inline`, que escribe el valor dentro de la clase: `rounded-lg` sale como `border-radius: 10px`. Las familias, los tamaños con su interlineado, los radios, los desenfoques y los anchos pasan a un `@theme` normal, y la clase sale como `var(--radius-lg)`. Probado en un navegador con Tailwind 4.3.5, con un radio, un tamaño, una familia y una sombra: cambian al ponerlos en `:root`, y sin tocar nada valen lo mismo que hoy.
+
+- **Las sombras van distinto**: en un `@theme` normal, Tailwind sigue escribiendo su valor dentro de la clase. Se quedan en `@theme inline` apuntando a su variable, `--shadow-lg: var(--shadow-lg)`, que vale lo que diga `tokens.css`. A cambio, no se tiñen con una clase como `shadow-red-500`; hay que mirar que nadie lo use.
+- Los colores siguen en `@theme inline`, porque ya apuntan a su variable y tienen que cambiar dentro de un `dark-mode`.
+- **El espaciado** se cambia con `--spacing`, de Tailwind: es la unidad de la que salen `p-4` o `gap-2`. Ya funciona.
+- **Tamaños del componente escritos a mano**, como `text-[28px]` o `rounded-[12px]`: pasan a su token si lo hay. Los de un dibujo, como una maqueta o un marcador de directo, se quedan y dicen por qué (`TYP-003`).
+- La receta de `@theme inline` para las letras, que ya está en la guía de tipografía, sigue valiendo.
+
+## D1. Dos capas de color
 
 `tokens.css` declara en `:root` las 22 variables con sus valores de hoy, y cada token que usa uno de esos tonos lo toma de ahí: `--bg-brand-solid: var(--brand-600)`. También dentro de las sombras, como el anillo de foco.
 
@@ -14,7 +24,7 @@ Se han mirado `packages/tokens` (`generate.ts`, `brand.ts` y sus tests), la guí
 
 ## D2. El bloque es de la app
 
-El paquete trae los valores por defecto y la guía da un bloque para pegarlo después de los `@import`, con los colores de Tailwind por su nombre:
+El paquete trae los valores por defecto y la guía da un bloque para pegarlo después de los `@import`. Lleva todos los valores de base, unas ochenta líneas agrupadas y con un comentario en cada grupo. Los colores van con su nombre de Tailwind:
 
 ```css
 :root {
@@ -23,11 +33,18 @@ El paquete trae los valores por defecto y la guía da un bloque para pegarlo des
   --brand-600: var(--color-indigo-600); /* botones */
   /* ... */
   --gray-950: var(--color-zinc-950);
+
+  --font-body: "Geist", sans-serif;
+  --text-sm: 0.875rem;
+  --radius-lg: 10px;
+  /* ... */
 }
 ```
 
 - **Por qué no es obligatorio**: sin él, una app quedaría sin colores si alguien se lo salta, y `tokens.css` tiene que servir también sin Tailwind. Por eso el paquete guarda sus valores en hexadecimal.
-- **Lo que cuesta**: quien lo pega deja de recibir los cambios que haga Regula en esos tonos. La guía lo dice.
+- **Lo que cuesta**: quien lo pega deja de recibir los cambios que haga Regula en esos valores. La guía lo dice, y recomienda dejar solo los que se vayan a cambiar.
+- **El bloque se genera de `tokens.json`**, para que la guía no se quede atrás.
+- **Los tokens por función** (`--bg-primary`, `--text-secondary`) no van en el bloque: salen de los de base.
 - **Otro token** se cambia en el mismo fichero, en `:root` y en `.dark-mode`. Ya funciona hoy, pero no está escrito.
 
 ## D3. La paleta de Tailwind, encendida

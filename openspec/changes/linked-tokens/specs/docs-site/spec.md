@@ -21,8 +21,8 @@ Empezar SHALL tener una guía que diga cómo poner el color, el gris, el nombre,
 
 ## ADDED Requirements
 
-### Requirement: Los colores, en la hoja de estilos de la app
-La guía de instalación SHALL dar un bloque con las variables de marca y de gris y sus colores de Tailwind, para pegarlo en la hoja de estilos de la app, y SHALL decir que ahí se cambian. SHALL decir que sin él los colores son los mismos y que, con él, la app deja de recibir los cambios de esos tonos.
+### Requirement: Los valores de base, en la hoja de estilos de la app
+La guía de instalación SHALL dar un bloque con los valores de base (marca, gris, letras, tamaños, radios, sombras, espaciado y anchos), los colores con su nombre de Tailwind, para pegarlo en la hoja de estilos de la app, y SHALL decir que ahí se cambian. SHALL decir que sin él todo se ve igual y que, con él, la app deja de recibir los cambios de esos valores.
 
 #### Scenario: Cambiar un tono
 - **WHEN** alguien cambia `--brand-600` en el bloque que pegó
