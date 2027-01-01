@@ -493,7 +493,7 @@ test.describe("the MCP server", () => {
 		await expect(mcp(page).getByText("Una acción principal por vista")).toBeAttached();
 		expect((await mcp(page).boundingBox())?.height).toBe(height);
 		await mcp(page).getByRole("tab", { name: "Una versión" }).click();
-		await expect(mcp(page)).toContainText(/De la \d+\.\d+\.\d+ a la \d+\.\d+\.\d+/);
+		await expect(mcp(page)).toContainText(/De la \d+\.\d+\.\d+(-beta\.\d+)? a la \d+\.\d+\.\d+/);
 		expect((await mcp(page).boundingBox())?.height).toBe(height);
 		await expect(mcp(page).getByRole("tab", { name: "Una versión" })).toBeFocused();
 	});
