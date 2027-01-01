@@ -28,6 +28,14 @@ describe("instalación de la portada desde el README de @jotis-me/react", () => 
 		expect(code).not.toContain("untitledui");
 	});
 
+	it("instala la última estable, aunque el README sea el de una beta", () => {
+		const beta =
+			"```sh\nbun add --exact @jotis-me/react@beta tailwindcss\n```\n`a.css`:\n```css\nb\n```\n";
+		for (const { code } of installTabs(`## Next.js\n${beta}## Astro\n${beta}`))
+			expect(code).toMatch(/^bun add @jotis-me\/react tailwindcss\n/);
+		for (const { code } of installTabs(readme)) expect(code).not.toMatch(/--exact|@beta/);
+	});
+
 	it("avisa si el README deja de traer la instalación", () => {
 		expect(() => installTabs("# Sin instalación\n")).toThrow(/no trae la instalación de Next\.js/);
 	});
