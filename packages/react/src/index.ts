@@ -109,7 +109,10 @@ export {
 } from "./components/CalendarView.js";
 export { CamFrame, type CamFrameProps, type CamFrameRatio } from "./components/CamFrame.js";
 export { Card, type CardProps } from "./components/Card.js";
+export { CardBody, type CardBodyProps } from "./components/CardBody.js";
+export { CardFooter, type CardFooterProps } from "./components/CardFooter.js";
 export { CardHeader, type CardHeaderProps } from "./components/CardHeader.js";
+export { CardImage, type CardImageProps } from "./components/CardImage.js";
 export {
 	Carousel,
 	type CarouselArrowVariant,

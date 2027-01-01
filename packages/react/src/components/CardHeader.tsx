@@ -40,14 +40,19 @@ export interface CardHeaderProps {
 	};
 	/** Avatar of 48px on the left, for the cards of people (props of `Avatar`). */
 	avatar?: AvatarProps;
+	/**
+	 * Bottom line in `border-secondary`.
+	 * @default true
+	 */
+	divider?: boolean;
 	/** Extra classes, merged with the component's own. */
 	className?: string;
 }
 
 /**
- * Header of a card: title with an optional badge, description, actions and menu, with a bottom line. It paints no
- * background: the background is the card's, and so it does not cover its border (often an inner shadow, which goes
- * under the children) or its radius.
+ * Header of a card, to put inside `Card`: title with an optional badge, description, actions and menu, with a bottom
+ * line. It paints no background: the background is the card's, and so it does not cover its border (often an inner
+ * shadow, which goes under the children) or its radius.
  */
 export function CardHeader({
 	title,
@@ -61,11 +66,20 @@ export function CardHeader({
 	avatar,
 	className,
 	headingLevel = 3,
+	divider = true,
 }: CardHeaderProps) {
 	const Heading = `h${headingLevel}` as "h1";
 	return (
-		<div className={cx("flex flex-col gap-5 font-body", className)}>
-			<div className="flex items-start gap-4 px-6 pt-5">
+		<div
+			data-card-part={divider ? "header" : "plain-header"}
+			className={cx("flex flex-col gap-[calc(var(--card-pad,1.5rem)-0.25rem)] font-body", className)}
+		>
+			<div
+				className={cx(
+					"flex items-start gap-4 px-(--card-pad,1.5rem) pt-[calc(var(--card-pad,1.5rem)-0.25rem)]",
+					!divider && "pb-[calc(var(--card-pad,1.5rem)-0.25rem)]",
+				)}
+			>
 				{avatar ? <Avatar size="lg" {...avatar} /> : null}
 				{/* The title asks for 192px: if the buttons leave it less, they go to their own row */}
 				<div className="flex min-w-0 flex-1 flex-wrap items-start gap-4">
@@ -96,7 +110,7 @@ export function CardHeader({
 					menu
 				) : null}
 			</div>
-			<Line />
+			{divider ? <Line /> : null}
 		</div>
 	);
 }
