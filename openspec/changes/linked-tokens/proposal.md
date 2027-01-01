@@ -19,6 +19,7 @@ Jotis pidió el 2027-01-01 que todo se pueda cambiar en un sitio.
 - **Con los colores de Tailwind**: `--brand-600: var(--color-blue-600)`. Regula deja de apagar la paleta de Tailwind, que es de donde salen sus tonos.
 - **Un bloque para tu hoja de estilos**: la guía de instalación da todos los valores de base (marca, gris, letras, tamaños, radios, sombras, espaciado y anchos). Quien no lo pega tiene los mismos.
 - **Los textos largos también**: `prose` tiene sus variables, como `--prose-bullets` para los puntos de una lista y `--prose-counters` para sus números. Hoy ese color solo cambia escribiendo CSS contra las etiquetas.
+- **La manita en todo lo que se pulsa**: una regla en la base de estilos, también para los botones propios de la app. Tailwind 4 la quitó, y hoy cada componente de Regula la pone a mano, o se la deja.
 - **Los componentes dejan de llevar medidas escritas a mano** donde existe un token.
 - **`brandCss` se queda** para quien solo tiene un color, o uno por cliente. Devuelve once variables.
 - **Nada cambia para quien no toca nada.**

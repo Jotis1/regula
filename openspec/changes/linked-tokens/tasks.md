@@ -9,7 +9,8 @@
 - [ ] 1.5 `brandCss` con las once variables y la demo de la portada (D1, D6)
 - [ ] 1.6 Medidas escritas a mano en `packages/react`: a su token, o con su motivo (D0)
 - [ ] 1.7 Variables de `prose`; test de que cambian y de que sin ellas se ve igual, en los dos temas (D4)
-- [ ] 1.8 Comprobar en los ejemplos de Next.js y Astro: blue, orange, tonos a mano y otro gris, en claro y en oscuro
+- [ ] 1.8 La manita en la base, y fuera las clases que sobran; test en un navegador con un botón suelto, uno desactivado y uno con otra clase (D7)
+- [ ] 1.9 Comprobar en los ejemplos de Next.js y Astro: blue, orange, tonos a mano y otro gris, en claro y en oscuro
 
 ## 2. Guía y cierre
 

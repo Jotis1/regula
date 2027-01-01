@@ -94,3 +94,12 @@ Quien escribe sus once tonos decide. La guía dice para qué sirve cada zona de 
 Devuelve un bloque `:root:root` con las once variables. Los pares de contraste que ya comprueban sus tests no cambian.
 
 Descartado: quitarla. Sigue siendo la forma de poner un color que llega de una base de datos.
+
+## D7. La manita, en la base
+
+El `globals.css` de Jotis ponía `cursor: pointer` en los botones. En Regula va clase a clase: `ContextMenu`, `HelpIcon`, `IconTile`, `TokenSwatch` y `loading-button` tienen un `<button>` y no la nombran.
+
+- Una regla en `@layer base` de `styles.css`, para `button`, `summary` y `[role="button"]` que no estén desactivados. Cualquier clase `cursor-*` gana.
+- Las clases `cursor-pointer` que la regla deja de sobra se quitan de los componentes.
+- Quien prefiera la flecha la cambia con una línea en su hoja.
+- **Lo demás de ese fichero no se copia**: ocultar barras, flechas de número o la cruz de búsqueda para toda la app tocaría también lo que la app pinta por su cuenta. En Regula lo resuelve cada componente que lo necesita.
