@@ -25,7 +25,7 @@ Sin `url`, la barra sale con su forma y sin texto ni candado. La zona de conteni
 
 ## D4. El README de npm
 
-`bun add --exact @jotis-me/react@beta`, con una frase sobre `bun update --latest`, que vuelve a la 0.31.0. El README solo cambia en npm al publicar. Un test falla si la versión es previa y el README instala sin su etiqueta, y también al revés: así la 1.0.0 no sale pidiendo la beta.
+`bun add --exact @jotis-me/react@beta`, con una frase sobre cómo se vuelve a la estable: `bun add` sin `@beta`. Al proponerlo se creía que `bun update --latest` también volvía; medido con Bun 1.5.0, no mueve la beta. El README solo cambia en npm al publicar. Un test falla si la versión es previa y el README instala sin su etiqueta, y también al revés: así la 1.0.0 no sale pidiendo la beta.
 
 ## D5. Las comprobaciones
 

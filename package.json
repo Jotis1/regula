@@ -16,7 +16,7 @@
 		"typecheck": "turbo run typecheck",
 		"lint": "biome check .",
 		"check:names": "bun test scripts/check-package-names.test.ts && bun run scripts/check-package-names.ts",
-		"check:dev": "bun test scripts/check-dev.test.ts scripts/check-changesets.test.ts scripts/check-commit-typography.test.ts scripts/regula-first.test.ts && bun run scripts/check-dev.ts",
+		"check:dev": "bun test scripts/check-dev.test.ts scripts/check-changesets.test.ts scripts/check-commit-typography.test.ts scripts/regula-first.test.ts scripts/readme-install.test.ts && bun run scripts/check-dev.ts",
 		"check:audit": "bun test scripts/check-audit.test.ts && bun run scripts/check-audit.ts",
 		"check:lockfile": "bun test scripts/check-lockfile.test.ts && bun run scripts/check-lockfile.ts",
 		"check:actions": "bun test scripts/check-action-shas.test.ts && bun run scripts/check-action-shas.ts",

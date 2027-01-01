@@ -7,8 +7,10 @@ Documentación: [regula.jotis.me](https://regula.jotis.me).
 ## Instalación
 
 ```sh
-bun add @jotis-me/tokens
+bun add --exact @jotis-me/tokens@beta
 ```
+
+Esta es la beta de la 1.0. `--exact` guarda esa versión y no un rango. Sin `@beta`, `bun add` instala la última estable, que puede no tener algo de lo que leas aquí. Cómo subir de versión, en [Actualizar](https://regula.jotis.me/start/update/#probar-la-beta).
 
 Si usas `@jotis-me/react` no hace falta: ya lo trae y su `styles.css` importa todo lo de aquí.
 

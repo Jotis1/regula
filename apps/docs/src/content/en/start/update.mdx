@@ -43,7 +43,7 @@ The betas come out with the `beta` tag, so only those who ask for them get them:
 
 <Code code={"bun add --exact @jotis-me/react@beta"} language="sh" />
 
-`--exact` saves that version and not a range. Something can change from one beta to the next, and this way you only change when you want to. To go back to the stable one:
+`--exact` saves that version and not a range. Something can change from one beta to the next, and this way you only change when you want to: `bun update` does not move you from it, and to get the next one you run the command again. To go back to the stable one, ask for it without `@beta`:
 
 <Code code={"bun add @jotis-me/react@latest"} language="sh" />
 

@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: El README instala lo que describe
-El README de cada paquete SHALL instalar la versión a la que acompaña. El de una versión previa SHALL usar la etiqueta de su sufijo y avisar de que `bun update --latest` vuelve a la última estable.
+El README de cada paquete SHALL instalar la versión a la que acompaña. El de una versión previa SHALL usar la etiqueta de su sufijo y avisar de que, sin la etiqueta, `bun add` instala la última estable.
 
 #### Scenario: README de una beta
 - **WHEN** alguien copia en un proyecto nuevo la orden de instalar del README de la 1.0.0-beta.1

@@ -12,11 +12,11 @@ describe("instalación de la portada desde el README de @jotis-me/react", () => 
 	it("saca Next.js y Astro con su comando y su hoja", () => {
 		const [next, astro] = installTabs(readme);
 		expect(next?.label).toBe("Next.js");
-		expect(next?.code).toContain("bun add @jotis-me/react");
+		expect(next?.code).toMatch(/^bun add .*@jotis-me\/react/);
 		expect(next?.code).toContain("/* app/globals.css */");
 		expect(next?.code).toContain('@import "@jotis-me/react/styles.css";');
 		expect(astro?.label).toBe("Astro");
-		expect(astro?.code).toContain("bunx astro add react tailwind\nbun add @jotis-me/react\n");
+		expect(astro?.code).toMatch(/^bunx astro add react tailwind\nbun add .*@jotis-me\/react/);
 		expect(astro?.code).toContain("/* src/styles/global.css */");
 	});
 
