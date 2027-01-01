@@ -76,3 +76,42 @@ test("ContentDivider: the line is seen at both sides, and the band is as high as
 	expect(text.height).toBeGreaterThan(40);
 	expect((await box(fill.locator("[aria-hidden=true]").first())).height).toBeCloseTo(text.height, 0);
 });
+
+test("Card: its parts line up in both sizes, and the image follows its corners", async ({ page }) => {
+	for (const width of [320, 1024]) {
+		await open(page, width);
+		for (const [name, pad] of [
+			["parts-sm", 16],
+			["parts-md", 24],
+			["parts-plain", 24],
+			["parts-word", 16],
+		] as const) {
+			const card = page.locator(`[data-case=${name}] > div`);
+			const outer = await box(card);
+			for (const part of [card.getByRole("heading"), card.locator("p"), card.getByText("Hoy")])
+				expect((await box(part)).x - outer.x, name).toBeCloseTo(pad + 1, 0);
+			const image = await box(card.getByRole("img"));
+			expect(image.width, name).toBeCloseTo(outer.width - 2, 0);
+			expect(image.width / image.height, name).toBeCloseTo(16 / 9, 1);
+			expect(await card.evaluate((e) => e.scrollWidth - e.clientWidth), name).toBe(0);
+			const [inner, corner] = await card.evaluate((e) => [
+				Number.parseFloat(getComputedStyle(e.querySelector("img") as Element).borderTopLeftRadius),
+				Number.parseFloat(getComputedStyle(e).borderTopLeftRadius),
+			]);
+			expect(inner, name).toBe((corner as number) - 1);
+		}
+	}
+});
+
+test("Card: in a row, the footers stay at the same height", async ({ page }) => {
+	await open(page, 1024);
+	const buttons = page.locator("[data-case=parts-row]").getByRole("button", { name: "Reservar" });
+	expect((await box(buttons.first())).y).toBeCloseTo((await box(buttons.last())).y, 0);
+});
+
+test("Card: the menu opens whole over the card", async ({ page }) => {
+	await open(page, 1024);
+	const card = page.locator("[data-case=parts-sm]");
+	await card.getByRole("button", { name: "Opciones" }).click();
+	await expect(page.getByRole("menuitem", { name: "Ocultar" })).toBeInViewport({ ratio: 1 });
+});

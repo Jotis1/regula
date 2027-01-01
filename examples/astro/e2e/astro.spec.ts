@@ -126,7 +126,7 @@ test("the image of the framework fills its place in each component, and it is th
 }) => {
 	await page.goto("/images/");
 	const images = page.getByRole("main").locator("img");
-	await expect(images).toHaveCount(6);
+	await expect(images).toHaveCount(7);
 	for (const image of await images.all()) {
 		await image.scrollIntoViewIfNeeded();
 		await expect.poll(() => image.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
@@ -148,4 +148,20 @@ test("the image of the framework fills its place in each component, and it is th
 	expect(await images.first().evaluate((e: HTMLImageElement) => e.currentSrc)).toMatch(
 		/_astro\/mesa.*webp/,
 	);
+});
+
+test("Card with its parts, written in an Astro page: they line up without JavaScript", async ({ page }) => {
+	const { scripts } = watch(page);
+	await page.goto("/images/");
+	const card = page.locator("#tarjeta");
+	const lefts = await card.evaluate((e) =>
+		[...e.querySelectorAll("img, h3, p, [data-card-part=footer] span")].map((x) =>
+			Math.round(x.getBoundingClientRect().left - e.getBoundingClientRect().left),
+		),
+	);
+	expect(lefts).toEqual([1, 17, 17, 17]);
+	expect(await card.locator("img").evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).not.toBe(
+		"0px",
+	);
+	expect(scripts).toEqual([]);
 });

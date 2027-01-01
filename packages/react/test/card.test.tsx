@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Card, CardHeader } from "../src/index.js";
+import { Card, CardBody, CardFooter, CardHeader, CardImage, SectionFooter } from "../src/index.js";
 import { expectAccessibleInThemes } from "./helpers.js";
 
 describe("Card", () => {
@@ -45,10 +45,47 @@ describe("Card", () => {
 		expect(item.className).toMatch(/\brounded-xl\b.*\bp-4\b/);
 	});
 
+	it("the parts go in order, and the lines can be removed", () => {
+		const lines = (line?: boolean) => {
+			const { container, unmount } = render(
+				<Card>
+					<CardImage>
+						<img src="/sala.webp" alt="Una sala" />
+					</CardImage>
+					<CardHeader title="Sala grande" divider={line} />
+					<CardBody>Libre</CardBody>
+					<CardFooter
+						start="Hoy"
+						actions={<button type="button">Reservar</button>}
+						divider={line}
+					/>
+				</Card>,
+			);
+			const count = container.querySelectorAll("[aria-hidden=true]").length;
+			expect(container.textContent).toBe("Sala grandeLibreHoyReservar");
+			unmount();
+			return count;
+		};
+		expect(lines()).toBe(2);
+		expect(lines(false)).toBe(0);
+	});
+
+	it("the footer takes any content instead of its two sides", () => {
+		render(<CardFooter start="Hoy">Solo esto</CardFooter>);
+		expect(screen.getByText("Solo esto")).toBeDefined();
+		expect(screen.queryByText("Hoy")).toBeNull();
+	});
+
+	it("`card` of SectionFooter still works until 2.0", () => {
+		const { container } = render(<SectionFooter card start="Ayuda" />);
+		expect(container.innerHTML).toContain("px-6");
+	});
+
 	it("axe in light and dark", async () => {
 		await expectAccessibleInThemes(
 			<Card as="section" aria-label="Suscripciones" header={<CardHeader title="Suscripciones" />}>
 				12 activas
+				<CardFooter start="Hoy" actions={<button type="button">Ver</button>} />
 			</Card>,
 		);
 	});

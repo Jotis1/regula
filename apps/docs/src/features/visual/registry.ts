@@ -90,8 +90,11 @@ import {
 import { HeaderNavExample } from "./examples/header-nav";
 import { HighlightExample } from "./examples/highlight";
 import {
+	CardBodyExample,
 	CardExample,
+	CardFooterExample,
 	CardHeaderExample,
+	CardImageExample,
 	ContainerExample,
 	ContentDividerExample,
 	DisclosureExample,
@@ -288,7 +291,10 @@ export const visualExamples: Record<string, ComponentType> = {
 	Container: ContainerExample,
 	PageHeader: PageHeaderExample,
 	Card: CardExample,
+	CardImage: CardImageExample,
 	CardHeader: CardHeaderExample,
+	CardBody: CardBodyExample,
+	CardFooter: CardFooterExample,
 	SectionHeader: SectionHeaderExample,
 	SectionLabel: SectionLabelExample,
 	SectionFooter: SectionFooterExample,

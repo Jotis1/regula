@@ -54,9 +54,20 @@ export const estructuraDePagina: Record<string, Start> = {
 		],
 	},
 	Card: {
-		props: { header: "Con título" },
+		props: { children: "Con todas sus partes" },
+		tweaks: { as: { kind: "hidden" }, header: { kind: "hidden" } },
+	},
+	CardImage: {
+		props: { children: "La sierra" },
+		// The photos come from its module
+		tweaks: { children: { kind: "content", options: [] } },
+	},
+	CardBody: {
+		props: {},
 		children: "Este mes se van 84,20 € en pagos recurrentes.",
-		tweaks: { as: { kind: "hidden" } },
+	},
+	CardFooter: {
+		props: { actions: "Un botón" },
 	},
 	CardHeader: {
 		props: { title: "Suscripciones", badge: "12 activas", description: "Pagos recurrentes de este mes." },

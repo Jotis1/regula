@@ -1,7 +1,18 @@
 ---
 import { Image, Picture } from "astro:assets";
 // The images of Astro in the components that take one, passed in their slot: they fill their place.
-import { BlogPostCard, InlineCTA, Notification, TeamMemberCard, Testimonial } from "@jotis-me/react";
+import {
+	BlogPostCard,
+	Card,
+	CardBody,
+	CardFooter,
+	CardHeader,
+	CardImage,
+	InlineCTA,
+	Notification,
+	TeamMemberCard,
+	Testimonial,
+} from "@jotis-me/react";
 import mesa from "../assets/mesa.webp";
 import Layout from "../layouts/Layout.astro";
 
@@ -17,5 +28,11 @@ const photo = { src: mesa, alt: "Una mesa junto a la ventana", width: 400 };
 		<Testimonial quote="La reserva tarda un minuto." name="Arthur Dent"><Picture slot="image" {...photo} formats={["avif", "webp"]} /></Testimonial>
 		<InlineCTA title="Reserva tu mesa" description="Abrimos de martes a domingo."><Image slot="image" {...photo} /></InlineCTA>
 		<Notification title="Mesa confirmada" description="Hoy a las nueve."><Image slot="image" {...photo} /></Notification>
+		<Card size="sm" id="tarjeta">
+			<CardImage><Image {...photo} /></CardImage>
+			<CardHeader title="Mesa junto a la ventana" />
+			<CardBody><p class="m-0">Para dos</p></CardBody>
+			<CardFooter><span>Libre hoy</span></CardFooter>
+		</Card>
 	</main>
 </Layout>

@@ -2,8 +2,13 @@
 import {
 	Button,
 	ButtonGroup,
+	Card,
+	CardBody,
+	CardFooter,
 	CardHeader,
+	CardImage,
 	ContentDivider,
+	Dropdown,
 	InlineCTA,
 	Input,
 	PageHeader,
@@ -11,6 +16,7 @@ import {
 } from "@jotis-me/react";
 import { DotsVertical } from "@untitledui/icons";
 import type { ReactNode } from "react";
+import { PHOTOS } from "./photos";
 
 const WORD = "Electroencefalografistasinternacionalmentees";
 const TEXT = "Miércoles, 30 de diciembre de 2026, a las diez de la noche en Barcelona";
@@ -25,6 +31,31 @@ const actions = (
 const menu = <Button hierarchy="tertiary" size="sm" iconOnly={DotsVertical} label="Menú" />;
 const image = <div className="size-full bg-brand-solid" />;
 
+/** A card with all its parts. */
+const parts = (size: "sm" | "md", text: string, line?: boolean) => (
+	<Card size={size}>
+		<CardImage>
+			<img src={PHOTOS[0]?.src} alt={PHOTOS[0]?.alt} />
+		</CardImage>
+		<CardHeader
+			title="Sala grande"
+			divider={line}
+			menu={
+				<Dropdown
+					trigger={
+						<Button hierarchy="tertiary" size="sm" iconOnly={DotsVertical} label="Opciones" />
+					}
+					items={[{ value: "ocultar", label: "Ocultar" }]}
+				/>
+			}
+		/>
+		<CardBody>
+			<p className="m-0">{text}</p>
+		</CardBody>
+		<CardFooter divider={line} start={<span>Hoy</span>} actions={<Button size="sm">Reservar</Button>} />
+	</Card>
+);
+
 /** Every one of them has to fit in its own box. */
 const CASES: Record<string, ReactNode> = {
 	card: <CardHeader title="Suscripciones" badge="12 activas" description={TEXT} actions={actions} menu />,
@@ -38,6 +69,16 @@ const CASES: Record<string, ReactNode> = {
 		/>
 	),
 	"card-word": <CardHeader title={WORD} badge="12 activas" menu />,
+	"parts-sm": parts("sm", TEXT),
+	"parts-md": parts("md", TEXT),
+	"parts-plain": parts("md", TEXT, false),
+	"parts-word": parts("sm", WORD),
+	"parts-row": (
+		<div className="grid grid-cols-2 gap-4">
+			{parts("md", "Libre")}
+			{parts("md", `${TEXT}. ${TEXT}. ${TEXT}`)}
+		</div>
+	),
 	section: <SectionHeader title="Miembros del equipo" description={TEXT} actions={actions} />,
 	"section-word": <SectionHeader title={WORD} actions={actions} />,
 	"section-full": (

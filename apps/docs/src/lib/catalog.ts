@@ -137,7 +137,7 @@ export const COMPONENT_GROUPS: readonly ComponentGroup[] = [
 		id: "estructura-de-pagina",
 		...TEXTS.groups["estructura-de-pagina"],
 		components: names(
-			"Container PageHeader SectionHeader SectionLabel SectionFooter Card CardHeader ContentDivider Accordion Disclosure LinkCard InlineCTA RegulaMessages RegulaLinks",
+			"Container PageHeader SectionHeader SectionLabel SectionFooter Card CardImage CardHeader CardBody CardFooter ContentDivider Accordion Disclosure LinkCard InlineCTA RegulaMessages RegulaLinks",
 		),
 	},
 	{
