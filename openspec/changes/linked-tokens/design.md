@@ -9,7 +9,7 @@ Se han mirado `packages/tokens` (`generate.ts`, `brand.ts` y sus tests), la guí
 - **Las sombras van distinto**: en un `@theme` normal, Tailwind sigue escribiendo su valor dentro de la clase. Se quedan en `@theme inline` apuntando a su variable, `--shadow-lg: var(--shadow-lg)`, que vale lo que diga `tokens.css`. A cambio, no se tiñen con una clase como `shadow-red-500`; hay que mirar que nadie lo use.
 - Los colores siguen en `@theme inline`, porque ya apuntan a su variable y tienen que cambiar dentro de un `dark-mode`.
 - **El espaciado** se cambia con `--spacing`, de Tailwind: es la unidad de la que salen `p-4` o `gap-2`. Ya funciona.
-- **Tamaños del componente escritos a mano**, como `text-[28px]` o `rounded-[12px]`: pasan a su token si lo hay. Los de un dibujo, como una maqueta o un marcador de directo, se quedan y dicen por qué (`TYP-003`).
+- **Tamaños del componente escritos a mano**, como `text-[28px]` o `rounded-[12px]`: pasan a su token si lo hay. Un radio que está entre dos escalones se calcula desde el más cercano, `calc(var(--radius-xl)-2px)`, y mide lo mismo que hoy. La casilla mediana nunca pasa de 6 px: más redonda parecería un botón de opción. Los de un dibujo, como una maqueta o un marcador de directo, se quedan y dicen por qué (`TYP-003`).
 - La receta de `@theme inline` para las letras, que ya está en la guía de tipografía, sigue valiendo.
 
 ## D1. Dos capas de color
@@ -100,6 +100,6 @@ Descartado: quitarla. Sigue siendo la forma de poner un color que llega de una b
 El `globals.css` de Jotis ponía `cursor: pointer` en los botones. En Regula va clase a clase: `ContextMenu`, `HelpIcon`, `IconTile`, `TokenSwatch` y `loading-button` tienen un `<button>` y no la nombran.
 
 - Una regla en `@layer base` de `styles.css`, para `button`, `summary` y `[role="button"]` que no estén desactivados. Cualquier clase `cursor-*` gana.
-- Las clases `cursor-pointer` que la regla deja de sobra se quitan de los componentes.
+- Las clases `cursor-pointer` que ya llevan los componentes se quedan: son unas cien, y quitarlas no cambia nada que se vea.
 - Quien prefiera la flecha la cambia con una línea en su hoja.
 - **Lo demás de ese fichero no se copia**: ocultar barras, flechas de número o la cruz de búsqueda para toda la app tocaría también lo que la app pinta por su cuenta. En Regula lo resuelve cada componente que lo necesita.
