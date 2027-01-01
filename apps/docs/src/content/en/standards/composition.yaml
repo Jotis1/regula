@@ -1,5 +1,5 @@
 title: Composition
-description: What leads on a screen, in what order it is read, what is too much and what its users must never lose. They are recipes for deciding, and you check them by looking at the screen.
+description: What leads on a screen, in what order it is read, what is too much, what is missing and what its users must never lose. They help you decide, and you check them by looking at the screen.
 rules:
     CPS-001:
         title: When you start a screen, decide what people come for and what they have to see first
@@ -231,3 +231,20 @@ rules:
         bad:
             - It does not say what it was, or let you get it back.
         review: Delete one thing of each type. Either it can be undone, or a question with its name came up first.
+
+    CPS-016:
+        title: When a page presents something, let each part show it and not only tell it
+        short: Show, do not only tell
+        statement: >-
+            On a page that presents something, each part has something that is understood at a glance: a figure, a sample, a
+            photo, an icon that helps find things or a box that separates. This does not ask for decoration: a drawing that
+            says nothing and gives no character is still too much (CPS-007). If one part is only text, do not follow it with
+            another one like it. On a work screen or in a long text it is not needed.
+        rationale: >-
+            People who arrive at a new page go through it before reading it. If they only find titles with their paragraph,
+            all the parts look the same to them, and they leave without knowing what was there.
+        good:
+            - Without reading, you can see how long it rests, which days it opens and what it costs.
+        bad:
+            - The same, told. The three parts look alike.
+        review: Look at the whole page, small and without reading. If three parts in a row are only text or look the same, something to show is missing.

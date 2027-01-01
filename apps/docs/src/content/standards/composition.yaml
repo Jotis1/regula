@@ -1,6 +1,6 @@
 prefix: CPS
 title: Composición
-description: Qué manda en una pantalla, en qué orden se lee, qué sobra y qué no puede perder quien la usa. Son recetas para decidir y se comprueban mirando la pantalla.
+description: Qué manda en una pantalla, en qué orden se lee, qué sobra, qué falta y qué no puede perder quien la usa. Ayudan a decidir y se comprueban mirando la pantalla.
 # Before the rest of the design areas: it says what to decide before choosing colors, sizes or pieces
 order: 9.5
 rules:
@@ -333,3 +333,27 @@ rules:
       verification:
           kind: review
           review: Borrar algo de cada tipo. O se puede deshacer, o antes ha salido una pregunta con su nombre.
+
+    - id: CPS-016
+      title: Cuando una página presente algo, que cada parte lo enseñe y no solo lo cuente
+      short: Enseñar, no solo contar
+      level: should
+      appliesTo: all
+      statement: >-
+          En una página que presenta algo, cada parte lleva algo que se entiende de un vistazo: una cifra, una muestra, una
+          foto, un icono que ayuda a encontrar o una caja que separa. No se pide adorno: un dibujo que no dice nada ni da
+          carácter sigue sobrando (CPS-007). Si una parte se queda solo en texto, que no la siga otra igual. En una pantalla
+          de trabajo o en un texto largo no hace falta.
+      rationale: >-
+          Quien llega a una página nueva la recorre antes de leerla. Si solo encuentra títulos con su párrafo, todas las
+          partes le parecen la misma, y se va sin saber qué había.
+      examples:
+          good:
+              - caption: Sin leer ya se ve cuánto reposa, qué días abre y qué cuesta.
+                visual: each-part-shows
+          bad:
+              - caption: Lo mismo, contado. Las tres partes se ven iguales.
+                visual: each-part-tells
+      verification:
+          kind: review
+          review: Mirar la página entera, en pequeño y sin leer. Si tres partes seguidas son solo texto o se ven iguales, falta algo que enseñar.

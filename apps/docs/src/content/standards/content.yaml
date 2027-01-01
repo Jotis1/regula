@@ -30,7 +30,9 @@ rules:
       appliesTo: all
       statement: >-
           La voz es cercana, desenfadada y con humor seco. Quien usa la app no siente que habla con una empresa sin
-          sentimientos, ni con alguien que vive en una terminal. Sin jerga técnica ni referencias de nicho.
+          sentimientos, ni con alguien que vive en una terminal. En vez de jerga
+          técnica o de referencias de nicho, la palabra que usaría cualquiera. Si un término técnico hace falta, se
+          explica en la misma frase.
       rationale: >-
           La voz es parte del producto: con la misma en todas las apps, la suite se reconoce. La jerga deja fuera a
           quien no la conoce.

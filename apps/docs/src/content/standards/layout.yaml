@@ -151,7 +151,8 @@ rules:
       appliesTo: all
       statement: >-
           Dos zonas se separan con una sola cosa. Primero se prueba con espacio, después con un fondo distinto y, si no
-          basta, con un borde. No se mete una tarjeta dentro de otra.
+          basta, con un borde. Dentro de una tarjeta, mejor espacio o una línea que otra tarjeta. Si anidas dos, que la de
+          dentro lleve solo el fondo, sin borde ni sombra.
       rationale: >-
           Cada línea y cada caja es algo más que mirar. Tres separadores a la vez pesan más que lo que separan.
       examples:

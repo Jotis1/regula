@@ -58,6 +58,7 @@ rules:
             people wait.
         good:
             - A button that sinks a little when pressed, only if less motion has not been asked for
+            - The sample of a home page comes in once on load, with the headline already in view
         bad:
             - An icon that never stops bouncing
         review: Use the page quickly. No animation should make you wait or move what you were about to press. Do it again with reduced motion.

@@ -1,4 +1,6 @@
 // `prefers-reduced-motion` with real CSS: jsdom does not evaluate media queries.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Page } from "@playwright/test";
 import { streamMotion } from "../../../packages/react/src/internal/stream";
 import { expect, test } from "./fixtures";
@@ -80,3 +82,34 @@ for (const reduce of [false, true]) {
 		});
 	});
 }
+
+// The example of STA-003, with the classes as the standard publishes them
+test("la entrada que recomienda STA-003 dura 400 ms, y con movimiento reducido no hay", async ({ page }) => {
+	const yaml = readFileSync(join(import.meta.dirname, "../src/content/standards/states.yaml"), "utf8");
+	const classes = /className="([^"]*starting:[^"]*)"/.exec(yaml)?.[1] ?? "";
+	const enter = () =>
+		page.evaluate((className) => {
+			const el = document.createElement("div");
+			el.className = className;
+			document.body.append(el);
+			const { opacity } = getComputedStyle(el);
+			const moves = el.getAnimations().map((a) => ({
+				property: (a as CSSTransition).transitionProperty,
+				duration: a.effect?.getTiming().duration,
+			}));
+			el.remove();
+			return { opacity, moves: moves.sort((a, b) => a.property.localeCompare(b.property)) };
+		}, classes);
+
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await page.goto("/standards/states/");
+	expect(await enter()).toEqual({
+		opacity: "0",
+		moves: [
+			{ property: "opacity", duration: 400 },
+			{ property: "translate", duration: 400 },
+		],
+	});
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	expect(await enter()).toEqual({ opacity: "1", moves: [] });
+});

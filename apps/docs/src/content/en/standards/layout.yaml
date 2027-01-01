@@ -98,7 +98,8 @@ rules:
         title: Between two areas, a single divider
         statement: >-
             Two areas are separated by one thing only. Try space first, then a different background and, if that is not
-            enough, a border. Do not put a card inside another card.
+            enough, a border. Inside a card, space or a line is better than another card. If you nest two, let the inner
+            one have only the background, with no border or shadow.
         rationale: >-
             Each line and each box is one more thing to look at. Three dividers at once weigh more than what they separate.
         good:

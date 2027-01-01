@@ -19,7 +19,9 @@ rules:
         title: A friendly voice, without jargon
         statement: >-
             The voice is friendly and relaxed, with dry humour. People who use the app do not feel that they are talking to a
-            company without feelings, or to someone who lives in a terminal. No technical jargon and no niche references.
+            company without feelings, or to someone who lives in a terminal. Instead of technical
+            jargon or niche references, the word that anybody would use. If a technical term is needed, it is explained
+            in the same sentence.
         rationale: >-
             The voice is part of the product: with the same one in every app, people recognise the suite. Jargon leaves out
             anyone who does not know it.

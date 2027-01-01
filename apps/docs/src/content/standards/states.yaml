@@ -79,6 +79,10 @@ rules:
                 lang: tsx
                 code: |-
                     <button className="motion-safe:transition-transform motion-safe:duration-100 motion-safe:active:scale-98">
+              - caption: La muestra de una portada entra una vez al cargar, con el titular ya a la vista
+                lang: tsx
+                code: |-
+                    <div className="motion-safe:transition-[opacity,translate] motion-safe:duration-400 motion-safe:starting:translate-y-4 motion-safe:starting:opacity-0">
           bad:
               - caption: Un icono que rebota sin parar
                 lang: tsx
