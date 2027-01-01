@@ -37,7 +37,7 @@ describe("los de siempre", () => {
 					<BrowserFrame url="pecunia.jotis.me" height={200}>
 						<p>a</p>
 					</BrowserFrame>
-					<BrowserFrame variant="minimal">
+					<BrowserFrame variant="minimal" url="jotis.me">
 						<p>b</p>
 					</BrowserFrame>
 				</>,
