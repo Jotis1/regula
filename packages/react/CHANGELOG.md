@@ -1,5 +1,68 @@
 # @jotis-me/react
 
+## 1.0.0-beta.1
+
+2027-01-01
+
+### Major Changes
+
+- 0cde9e8: **Cambio que rompe:** `BrowserFrame` sin `url` deja la barra vacía, en vez de poner «jotis.me». Si contabas con esa dirección, pásala: `url="jotis.me"`.
+  
+  **English**
+  
+  **Breaking change:** `BrowserFrame` without `url` leaves the bar empty, instead of showing "jotis.me". If you relied on that address, pass it: `url="jotis.me"`.
+- 7cf7a6c: **Cambio que rompe:** todos los valores de Regula se cambian desde la hoja de estilos de tu app. Una variable como `--radius-lg` o `--text-sm` en tu `:root`, que antes no hacía nada, ahora se aplica: quítala si no la quieres. Y si lees por tu cuenta el texto que devuelve `brandCss`, ahora trae las once variables `--brand-*` y no los tokens.
+  
+  - Letras, tamaños, radios, sombras, desenfoques y anchos: cada clase lee su variable. El bloque con todos los valores está en la [guía de instalación](https://regula.jotis.me/start/install/).
+  - `--brand-50` a `--brand-950` y `--gray-50` a `--gray-950`: los tokens de marca y de gris salen de ellas, en claro y en oscuro. Admiten los colores de Tailwind: `--brand-600: var(--color-blue-600)`.
+  - La paleta de Tailwind vuelve a existir. Una clase como `bg-blue-600` pinta, pero no cambia en oscuro: usa los tokens.
+  - `brandCss`: devuelve solo las once variables. Se usa igual.
+  - `prose`: los colores de un texto largo se cambian con `--prose-bullets`, `--prose-counters`, `--prose-links` y otras siete.
+  - Botones: todos llevan el cursor de la mano, también los que escribe la app, salvo los desactivados.
+  
+  **English**
+  
+  **Breaking change:** every value of Regula is changed from your app's style sheet. A variable such as `--radius-lg` or `--text-sm` in your `:root`, which did nothing before, now applies: remove it if you do not want it. And if you read the text `brandCss` returns on your own, it now has the eleven `--brand-*` variables and not the tokens.
+  
+  - Typefaces, sizes, radii, shadows, blurs and widths: each class reads its variable. The block with every value is in the [install guide](https://regula.jotis.me/start/install/).
+  - `--brand-50` to `--brand-950` and `--gray-50` to `--gray-950`: the brand and gray tokens come from them, in light and in dark. They take Tailwind's colors: `--brand-600: var(--color-blue-600)`.
+  - Tailwind's palette exists again. A class such as `bg-blue-600` paints, but does not change in dark: use the tokens.
+  - `brandCss`: returns only the eleven variables. It is used the same way.
+  - `prose`: the colors of a long text are changed with `--prose-bullets`, `--prose-counters`, `--prose-links` and seven more.
+  - Buttons: all of them have the hand cursor, also the ones the app writes, except the disabled ones.
+
+### Minor Changes
+
+- 0cde9e8: `BrowserFrame` admite capturas, y ningún componente se queda sin ancho en una columna centrada.
+  
+  - `BrowserFrame`: `src`, `srcDark`, `alt` y `loading`, como los demás marcos. La captura ocupa todo el ancho y conserva su proporción; con `height`, se ve desde arriba y se recorta por abajo.
+  - `Accordion`, `BarChart`, `BlogPostCard`, `BrowserFrame`, `Footer`, `HeaderNav`, `JobPostCard`, `LineChart`, `SubscribeCard`, `TeamMemberCard` y `Testimonial`: ocupan todo el ancho que tienen, también dentro de un padre con `items-center` o de una fila. Algunos se quedaban en 0 px. Con `className="w-80"` miden eso. Si les pones margen a los lados, añade `w-auto` o pásalo a su padre.
+  - `Footer`: sin nada que poner en la franja de abajo, ya no salen ni la franja ni su raya.
+  
+  **English**
+  
+  `BrowserFrame` accepts screenshots, and no component is left without a width in a centred column.
+  
+  - `BrowserFrame`: `src`, `srcDark`, `alt` and `loading`, like the other frames. The screenshot takes the whole width and keeps its proportions; with `height`, it is seen from the top and cut at the bottom.
+  - `Accordion`, `BarChart`, `BlogPostCard`, `BrowserFrame`, `Footer`, `HeaderNav`, `JobPostCard`, `LineChart`, `SubscribeCard`, `TeamMemberCard` and `Testimonial`: they take all the width they have, also inside a parent with `items-center` or in a row. Some were left at 0 px. With `className="w-80"` they measure that. If you give them side margins, add `w-auto` or move the margin to their parent.
+  - `Footer`: with nothing for the bottom, neither the bottom nor its line shows any more.
+- bdfba7e: `SectionHeader` tiene el tamaño `lg`, para las secciones de una portada.
+  
+  - Con `size="lg"`, el título va en Bricolage, en `display-sm` (`display-xs` si hay poco ancho), y la descripción en `text-lg`. Los tamaños `sm` y `md` no cambian.
+  - La línea de abajo sigue saliendo. En una portada suele sobrar: quítala con `divider={false}`.
+  
+  **English**
+  
+  `SectionHeader` has the `lg` size, for the sections of a home page.
+  
+  - With `size="lg"`, the title is in Bricolage, in `display-sm` (`display-xs` in a narrow place), and the description in `text-lg`. The `sm` and `md` sizes do not change.
+  - The line at the bottom is still there. On a home page it is usually not needed: remove it with `divider={false}`.
+
+### Patch Changes
+
+- Updated dependencies [7cf7a6c]
+  - @jotis-me/tokens@1.0.0-beta.1
+
 ## 1.0.0-beta.0
 
 2026-12-31

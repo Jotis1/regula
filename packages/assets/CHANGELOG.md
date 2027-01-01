@@ -1,5 +1,11 @@
 # @jotis-me/assets
 
+## 1.0.0-beta.1
+
+2027-01-01
+
+No changes in this release.
+
 ## 1.0.0-beta.0
 
 2026-12-31
