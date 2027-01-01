@@ -4,12 +4,15 @@
 
 - [ ] 1.1 `CPS-016` con sus dos dibujos, y las quince que pasan a dieciséis (D1)
 - [ ] 1.2 `COL-009` y `TYP-001` con marca propia, y la guía para poner tu marca (D4)
-- [ ] 1.3 La excepción de `STA-003`, con su ejemplo probado con movimiento reducido (D5)
+- [ ] 1.3 `STA-003`, con su ejemplo probado con movimiento reducido (D5)
 - [ ] 1.4 `COL-002`, `TYP-003` y la ficha de `FeaturedIcon` (D6, D7)
 
 ## 2. Consejo no es prohibición
 
-- [ ] 2.1 La frase en `get_guide` y en la página de normas; test de que sale con cada receta, en los dos idiomas (D2)
+- [ ] 2.1 Las catorce normas con su motivo y sus cuidados; enseñar los textos a Jotis antes de traducirlos (D2)
+- [ ] 2.2 Cómo se escribe una norma, en la guía de normas
+- [ ] 2.3 Repasar los consejos que ya lo eran y añadir la alternativa al que solo diga que no
+- [ ] 2.4 La frase en `get_guide` y en la página de normas; test de que sale con cada receta, en los dos idiomas (D2)
 
 ## 3. `SectionHeader`
 

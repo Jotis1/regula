@@ -19,7 +19,7 @@ La guía SHALL tener el área «Composición», con el prefijo `CPS` y dieciséi
 - **THEN** la norma le dice que puede cambiar las tres familias y dónde está la guía que lo explica
 
 ### Requirement: Movimiento al presentar el producto
-`STA-003` SHALL prohibir el movimiento de adorno, salvo la entrada de una página de presentación. `STA-007` SHALL permitir, donde se presenta el producto (una portada, una demo o un onboarding), componentes reales que se usan solos si no se desplazan, no reciben el foco ni se anuncian, no compiten con la acción principal, se pueden parar y, con movimiento reducido, no cambian solos. En una pantalla de trabajo SHALL NOT valer.
+`STA-003` SHALL recomendar que no haya movimiento de adorno y decir qué cuidar si lo hay. `STA-007` SHALL permitir, donde se presenta el producto (una portada, una demo o un onboarding), componentes reales que se usan solos si no se desplazan, no reciben el foco ni se anuncian, no compiten con la acción principal, se pueden parar y, con movimiento reducido, no cambian solos. En una pantalla de trabajo SHALL NOT valer.
 
 #### Scenario: Portada con componentes que se usan solos
 - **WHEN** una portada enseña un interruptor de muestra que un puntero enciende y apaga, lo deja quieto con movimiento reducido y tiene un botón para pararlo
@@ -38,6 +38,17 @@ La guía SHALL tener el área «Composición», con el prefijo `CPS` y dieciséi
 - **THEN** incumple `STA-007`
 
 ## ADDED Requirements
+
+### Requirement: Una norma recomienda antes que prohibir
+Una norma SHALL ser obligatoria (`must`) solo si saltársela deja fuera a alguien, abre un agujero de seguridad, pierde datos o confunde la marca de una app de la suite. Una norma de diseño que evita algo porque suele quedar mal SHALL ser un consejo (`should`) y decir qué se recomienda, por qué y qué cuidar si se hace otra cosa.
+
+#### Scenario: Un emoji en un texto
+- **WHEN** un agente consulta `CNT-007` porque le han pedido un emoji
+- **THEN** la norma le dice qué se recomienda, por qué, y cómo ponerlo sin que sea lo único que dice algo
+
+#### Scenario: Contraste
+- **WHEN** un agente consulta una norma de accesibilidad como `ACC-005`
+- **THEN** la norma se cumple siempre
 
 ### Requirement: Una página de presentación no se queda en texto
 `CPS-016` SHALL pedir que, en una página que presenta algo, cada parte enseñe lo que cuenta. SHALL ser un consejo (`should`), y SHALL decir cómo se ve que falta algo y que no pide adorno. SHALL dejar fuera las pantallas de trabajo y los textos largos.
@@ -72,7 +83,7 @@ La guía SHALL tener el área «Composición», con el prefijo `CPS` y dieciséi
 - **THEN** encuentra el estilo en la norma
 
 ### Requirement: Entrada de una página de presentación
-`STA-003` SHALL permitir, en una página que se visita una vez, una sola entrada al cargar, de 500 ms como mucho. El titular y la acción principal SHALL verse desde el principio. Con movimiento reducido no SHALL haber entrada.
+Como cuidados del movimiento de adorno, `STA-003` SHALL pedir, en una página que se visita una vez, una sola entrada al cargar, de 500 ms como mucho. El titular y la acción principal SHALL verse desde el principio. Con movimiento reducido no SHALL haber entrada.
 
 #### Scenario: Entrada de una portada
 - **WHEN** la muestra de una portada entra una vez al cargar, en 400 ms, con el titular ya a la vista
