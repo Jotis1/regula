@@ -31,34 +31,54 @@ const base = {
 	social: <a href="https://x.com/regula">X</a>,
 };
 
+const types: FooterVariant[] = [
+	"columns",
+	"columns-social",
+	"columns-app",
+	"columns-newsletter",
+	"newsletter-top",
+	"links-app",
+	"links-newsletter",
+	"cta-centered-columns",
+	"cta-split",
+	"cta-centered-links",
+	"cta-band",
+	"cta-centered",
+	"columns-tagline",
+	"centered",
+	"centered-newsletter",
+	"compact-links",
+	"compact",
+	"compact-social",
+	"compact-app",
+];
+
 describe("Footer", () => {
 	it("todos los tipos pintan un footer con su copyright", () => {
-		const types: FooterVariant[] = [
-			"columns",
-			"columns-social",
-			"columns-app",
-			"columns-newsletter",
-			"newsletter-top",
-			"links-app",
-			"links-newsletter",
-			"cta-centered-columns",
-			"cta-split",
-			"cta-centered-links",
-			"cta-band",
-			"cta-centered",
-			"columns-tagline",
-			"centered",
-			"centered-newsletter",
-			"compact-links",
-			"compact",
-			"compact-social",
-			"compact-app",
-		];
 		for (const type of types) {
 			const { container, unmount } = render(<Footer variant={type} {...base} />);
 			const footer = container.querySelector("footer") as HTMLElement;
 			expect(footer, type).toBeTruthy();
 			expect(within(footer).getByText("© 2027 Regula"), type).toBeTruthy();
+			unmount();
+		}
+	});
+
+	it("with nothing for the bottom, no type paints its line or its band; with a copyright, as always", () => {
+		for (const type of types) {
+			// `columns` and the others with the brand below have something while there is a brand
+			const { container, rerender, unmount } = render(
+				<Footer variant={type} columns={columns} links={base.links} />,
+			);
+			const bottom = () => container.querySelectorAll(".border-t, .bg-secondary").length;
+			const empty = () =>
+				[...container.querySelectorAll("footer div:not(.border-t)")].filter((e) => !e.textContent)
+					.length;
+			expect(bottom(), type).toBe(0);
+			rerender(<Footer variant={type} columns={columns} links={base.links} copyright="© 2027" />);
+			expect(bottom(), type).toBe(type.startsWith("compact") ? 0 : 1);
+			rerender(<Footer {...base} variant={type} copyright={undefined} />);
+			expect(empty(), type).toBe(0);
 			unmount();
 		}
 	});
