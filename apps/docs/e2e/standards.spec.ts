@@ -16,7 +16,11 @@ test("el índice lista las áreas con sus normas y cada una enlaza a su ancla", 
 	const first = page.getByRole("link", { name: /NAM-001/ });
 	await expect(first).toHaveAttribute("href", "/standards/naming/#nam-001");
 	// The level is text, not only colour
-	await expect(page.locator('[data-area="naming"] li').first()).toContainText("Debe");
+	await expect(page.locator('[data-area="naming"] li').first()).toContainText("Obligatoria");
+	await expect(page.locator('[data-area="backgrounds"] li').first()).toContainText("Recomendación");
+	const levels = page.getByRole("region", { name: "Obligatoria o recomendación" });
+	await expect(levels).toContainText("Puedes hacer otra cosa si tienes un motivo");
+	await expect(page.getByRole("region", { name: "Cómo se escribe una norma" })).toBeVisible();
 });
 
 test("la cabecera marca Normas como sección actual", async ({ page }) => {
@@ -30,7 +34,7 @@ test("/standards/git/#git-001 baja hasta la norma con todos sus datos", async ({
 	await page.goto("/standards/git/#git-001");
 	const rule = page.locator("#git-001");
 	await expect(rule.getByRole("heading", { level: 2 })).toContainText("GIT-001");
-	await expect(rule).toContainText("Debe");
+	await expect(rule).toContainText("Obligatoria");
 	await expect(rule).toContainText("Todos los proyectos");
 	await expect(rule).toContainText("Por qué.");
 	await expect(rule).toContainText("Esto sí");

@@ -69,8 +69,12 @@ function page<T>(all: T[], limit: number) {
 export const areaIds = (areas: readonly { slug: string }[] = STANDARD_AREAS): string[] =>
 	areas.map((a) => a.slug);
 
+/** What each level means, in every answer that carries one: a recommendation read as a ban leaves no room. */
+export const LEVELS =
+	"`must` is mandatory: it always applies. `should` is a recommendation: you can depart from it if you have a reason, and its text says what to take care of then. `may` is optional.";
+
 export const listStandardsDescription = (ids = areaIds()) =>
-	`List the standards of the jotis.me suite, for code and for design, grouped by area, with each rule's ID, title and level (must, should, may). Without \`area\`, a short index of all of them. Filter by area id (${ids.join(", ")}) for the URL of each rule. With an area, \`detail\` adds the statement and the exceptions of each rule, and the area's reference: read it before composing a screen (\`composition\`, \`color\`, \`layout\`, \`components\`…).`;
+	`List the standards of the jotis.me suite, for code and for design, grouped by area, with each rule's ID, title and level: \`must\` is mandatory, \`should\` is a recommendation that you can depart from with a reason, \`may\` is optional. Without \`area\`, a short index of all of them. Filter by area id (${ids.join(", ")}) for the URL of each rule. With an area, \`detail\` adds the statement and the exceptions of each rule, and the area's reference: read it before composing a screen (\`composition\`, \`color\`, \`layout\`, \`components\`…).`;
 
 const listStandards = defineTool({
 	name: "list_standards",
@@ -92,13 +96,15 @@ const listStandards = defineTool({
 		if (!area)
 			return ok({
 				version: standards.version,
-				note: "Each rule is its ID and its title. It is a must unless (should) or (may) follows the ID. Its page is the url of its area plus # and the ID in lowercase.",
+				levels: LEVELS,
+				note: "Each rule is its ID and its title. It is mandatory unless (recommendation) or (optional) follows the ID. Its page is the url of its area plus # and the ID in lowercase.",
 				areas: standards.areas.map((a) => ({
 					id: a.id,
 					title: a.title,
 					url: a.url,
 					rules: a.rules.map(
-						(r) => `${r.id}${r.level === "must" ? "" : ` (${r.level})`} ${r.title}`,
+						(r) =>
+							`${r.id}${{ must: "", should: " (recommendation)", may: " (optional)" }[r.level]} ${r.title}`,
 					),
 				})),
 			});
@@ -110,6 +116,7 @@ const listStandards = defineTool({
 			);
 		return ok({
 			version: standards.version,
+			levels: LEVELS,
 			areas: areas.map((a) => ({
 				id: a.id,
 				title: a.title,
@@ -144,7 +151,12 @@ const getStandard = defineTool({
 			const note =
 				retired &&
 				`${retired.id} was retired in Regula ${retired.version}. This is ${current}, which covers it now: cite ${current}.`;
-			return ok({ ...(retired && { retired: { ...retired, note } }), area: area.id, ...rule });
+			return ok({
+				...(retired && { retired: { ...retired, note } }),
+				levels: LEVELS,
+				area: area.id,
+				...rule,
+			});
 		}
 		return fail(`No standard "${id}". Use list_standards to see the IDs.`);
 	},

@@ -11,10 +11,10 @@ const list = (lang: Lang, ids: string[]) =>
 	);
 
 export const listStandardsGuide = (ids = areaIds()) =>
-	`Las áreas de normas con el ID, el título y el nivel de cada una. Sin área es un índice corto. Se puede filtrar por área (${list("es", ids)}). Con un área, \`detail: true\` añade el enunciado y las excepciones de cada norma, y la referencia: tablas, tokens y código.`;
+	`Las áreas de normas con el ID, el título y si es obligatoria o una recomendación. Sin área es un índice corto. Se puede filtrar por área (${list("es", ids)}). Con un área, \`detail: true\` añade el enunciado y las excepciones de cada norma, y la referencia: tablas, tokens y código.`;
 
 const listStandardsEnglish = () =>
-	`The areas of standards with the ID, the title and the level of each one. Without an area it is a short index. You can filter by area (${list("en", areaIds())}). With an area, \`detail: true\` adds the statement and the exceptions of each standard, and the reference: tables, tokens and code.`;
+	`The areas of standards with the ID, the title and whether each one is mandatory or a recommendation. Without an area it is a short index. You can filter by area (${list("en", areaIds())}). With an area, \`detail: true\` adds the statement and the exceptions of each standard, and the reference: tables, tokens and code.`;
 
 export const TOOL_GUIDE: Record<string, string> = {
 	list_standards: listStandardsGuide(),

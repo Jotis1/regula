@@ -78,11 +78,25 @@ describe("normas", () => {
 				title: a.title,
 				url: a.url,
 				rules: a.rules.map(
-					(r) => `${r.id}${{ must: "", should: " (should)", may: " (may)" }[r.level]} ${r.title}`,
+					(r) =>
+						`${r.id}${{ must: "", should: " (recommendation)", may: " (optional)" }[r.level]} ${r.title}`,
 				),
 			})),
 		);
-		expect(json.note).toContain("must unless (should) or (may)");
+		expect(json.note).toContain("mandatory unless (recommendation) or (optional)");
+	});
+
+	it("cada respuesta con normas dice qué es obligatorio y que de una recomendación uno se puede apartar", () => {
+		for (const { json } of [
+			call("list_standards"),
+			call("list_standards", { area: "backgrounds", detail: true }),
+			call("get_standard", { id: "BKG-001" }),
+		])
+			expect(json.levels).toContain(
+				"`should` is a recommendation: you can depart from it if you have a reason",
+			);
+		// The values of the contract do not change
+		expect(call("get_standard", { id: "BKG-001" }).json.level).toBe("should");
 	});
 
 	it("la descripción de list_standards nombra todas las áreas de la guía, en orden", () => {

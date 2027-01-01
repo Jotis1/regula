@@ -12,7 +12,7 @@ import { said } from "../../lib/i18n/said";
 /** The texts of the MCP page in a language. */
 export const guideIn = said(english, "src/lib/i18n/en/mcp.json");
 
-export const API_VERSION = "0.16.0";
+export const API_VERSION = "0.17.0";
 
 /**
  * The tools of this version, in the order of `tools/list`. A test compares them with `TOOLS`: a PR that adds or
@@ -42,6 +42,13 @@ export const CONTRACT_FILES = [
 
 /** Newest first: what each version added, deprecated or removed, in Spanish (`/start/mcp/` shows it). */
 export const API_HISTORY: readonly { version: string; date: string; changes: string[] }[] = [
+	{
+		version: "0.17.0",
+		date: "2027-01-01",
+		changes: [
+			"`list_standards` y `get_standard` dicen en `levels` qué es obligatorio y que de una recomendación uno se puede apartar con un motivo. En el índice sin `area`, el nivel sale como `(recommendation)` u `(optional)`. Los valores de `level` no cambian.",
+		],
+	},
 	{
 		version: "0.16.0",
 		date: "2026-12-31",
