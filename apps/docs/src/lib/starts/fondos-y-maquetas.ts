@@ -65,6 +65,7 @@ export const fondosYMaquetas: Record<string, Start> = {
 	BrowserFrame: {
 		wide: 960,
 		props: { url: "regula.jotis.me/resumen", height: 230, children: "Resumen del mes" },
+		tweaks: { srcDark: { kind: "hidden" } },
 	},
 	CreditCard: {
 		props: { company: "Regula", holder: "Arthur Dent", expiry: "06/29", last4: "4821", network: "VISA" },

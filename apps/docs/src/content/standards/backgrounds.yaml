@@ -48,18 +48,19 @@ rules:
           review: Contar los trazos de cada vista y que no haya ninguno en las pantallas de trabajo.
 
     - id: BKG-003
-      title: En un marco de navegador, componentes reales; en un dispositivo, también una captura
+      title: En un marco, mejor componentes reales que una captura
       short: Qué va en un marco o un dispositivo
-      level: must
+      level: should
       appliesTo: all
       statement: >-
-          Las maquetas son para bienvenidas, documentación y presentaciones. Dentro de `BrowserFrame` van componentes
-          reales, no una captura. `ScreenMockup`, `LaptopMockup` y `PhoneMockup` admiten una captura si sigue el tema de
-          la página (`src` y `srcDark`) y tiene al menos el doble de píxeles que su hueco.
+          Las maquetas son para bienvenidas, documentación y presentaciones. Dentro, lo mejor son componentes reales. Si va
+          una captura, en `BrowserFrame`, `ScreenMockup`, `LaptopMockup` o `PhoneMockup`, se cuidan tres cosas: que siga el
+          tema de la página (`src` y `srcDark`, si lo que enseña tiene los dos), que tenga al menos el doble de píxeles que
+          su hueco y que se renueve cuando cambie la pantalla, mejor con un script que a mano.
       rationale: >-
-          Una captura se queda vieja con el siguiente cambio, no sigue el tema y se ve borrosa en pantallas densas. En un
-          navegador cabe la interfaz de verdad. Un portátil o un teléfono presenta la app, a veces una que no es web, y ahí
-          la captura es lo normal: basta con que siga el tema y no se vea borrosa.
+          Los componentes reales siempre están al día, siguen el tema y se ven nítidos sin hacer nada. Una captura sirve
+          cuando no se pueden montar, como en una app que no es web, pero se queda vieja con el siguiente cambio. Con una
+          sola, la mitad de la gente la ve en el tema que no es, y con pocos píxeles sale borrosa en pantallas densas.
       examples:
           good:
               - caption: La pantalla dentro del marco es la de verdad
@@ -68,17 +69,19 @@ rules:
                     <BrowserFrame url="regula.jotis.me">
                       <ExpensesTable rows={sample} />
                     </BrowserFrame>
+              - caption: Un navegador con una captura para cada tema
+                lang: tsx
+                code: |-
+                    <BrowserFrame src="/gastos.png" srcDark="/gastos-oscuro.png" alt="Pantalla de gastos" />
               - caption: Un teléfono con una captura para cada tema
                 lang: tsx
                 code: |-
                     <PhoneMockup src="/movil.png" srcDark="/movil-oscuro.png" alt="Pantalla de gastos" />
           bad:
-              - caption: Una captura, que se queda vieja y no sigue el tema
+              - caption: Una sola captura de una app con los dos temas, que en oscuro sigue en claro
                 lang: tsx
                 code: |-
-                    <BrowserFrame url="regula.jotis.me">
-                      <img src="/captura.png" alt="Pantalla de gastos" />
-                    </BrowserFrame>
+                    <BrowserFrame src="/gastos.png" alt="Pantalla de gastos" />
       verification:
           kind: review
-          review: Que ningún `BrowserFrame` lleve dentro una imagen de la interfaz, y que la captura de un dispositivo siga el tema y no se vea borrosa.
+          review: Que cada captura siga el tema, no se vea borrosa y enseñe la pantalla como es hoy.

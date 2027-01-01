@@ -5,7 +5,7 @@ description: "Pie de una web de marketing: diecinueve tipos, en el tema por defe
 interactive: false
 ---
 
-**Tipos.** Los del Figma (`Footer`, `1517:334473`): columnas con la marca abajo (`columns`), con redes (`columns-social`), con la app (`columns-app`), con la suscripción (`columns-newsletter`) o con un lema en el pie (`columns-tagline`); boletín arriba (`newsletter-top`); fila de enlaces con la app (`links-app`) o la suscripción (`links-newsletter`); llamada en banda (`cta-band`), a los lados (`cta-split`) o centrada (`cta-centered`, `cta-centered-columns`, `cta-centered-links`); centrados (`centered`, `centered-newsletter`); y cuatro pequeños (`compact`, `compact-links`, `compact-social`, `compact-app`). Lo que un tipo no usa no se pinta.
+**Tipos.** Los del Figma (`Footer`, `1517:334473`): columnas con la marca abajo (`columns`), con redes (`columns-social`), con la app (`columns-app`), con la suscripción (`columns-newsletter`) o con un lema en el pie (`columns-tagline`); boletín arriba (`newsletter-top`); fila de enlaces con la app (`links-app`) o la suscripción (`links-newsletter`); llamada en banda (`cta-band`), a los lados (`cta-split`) o centrada (`cta-centered`, `cta-centered-columns`, `cta-centered-links`); centrados (`centered`, `centered-newsletter`); y cuatro pequeños (`compact`, `compact-links`, `compact-social`, `compact-app`). Lo que un tipo no usa no se pinta, y si no hay nada para la franja de abajo, tampoco sale su raya.
 
 **Enlaces.** Cada uno lleva `href`, o `onClick` si no lleva a otra página, como «Preferencias de cookies»: entonces es un botón con el mismo aspecto. En Astro, `onClick` no cruza a una isla: monta el pie en un `.tsx`.
 
