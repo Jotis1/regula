@@ -1130,34 +1130,12 @@ La guía de instalación SHALL nombrar todos los paquetes que hacen falta en una
 - **WHEN** alguien sigue la guía en un proyecto sin Tailwind
 - **THEN** encuentra la orden que instala también `tailwindcss` y `@tailwindcss/postcss`
 
-### Requirement: Recetas por tipo de página
-La web SHALL tener una receta para la portada de un producto, un negocio local, una carta o catálogo, los precios y un panel. Cada una SHALL decir a qué viene quien entra, qué se ve primero, qué suele sobrar y con qué componentes se hace. SHALL presentarse como punto de partida y no como norma. Ninguna receta, de estas o de las de pantallas de trabajo, SHALL dictar en una lista el orden de la página ni repetir lo que ya dice una norma: la enlaza.
-
-#### Scenario: Preparar una portada
-- **WHEN** alguien abre la receta de portada de producto
-- **THEN** encuentra las preguntas que hay que contestar antes de dibujar y enlaces a los componentes
-
-#### Scenario: Borrar desde una lista
-- **WHEN** alguien lee la receta de la lista de gestión
-- **THEN** encuentra cómo se hace con Regula y un enlace a `CPS-015`, que dice cuándo se pregunta
-
-### Requirement: Recetas de pantallas de trabajo
-La web y el MCP SHALL tener una receta para una lista de gestión, un formulario con cambios sin guardar, un tablero por columnas y el panel de quien emite en directo. La del directo SHALL explicar la página del overlay y qué enseñar cuando se corta la conexión.
-
-#### Scenario: Hacer un tablero
-- **WHEN** alguien abre la receta del tablero
-- **THEN** ve con qué componentes se hace y cómo mover una tarjeta con ratón, con el dedo y con teclado
-
-#### Scenario: Página del overlay
-- **WHEN** alguien lee la receta del directo
-- **THEN** encuentra cómo dejar el fondo transparente y quitar la cabecera de la app solo en esa página
-
 ### Requirement: Buscar con las palabras de quien hace la app
-El buscador del MCP SHALL devolver el componente o la receta útil entre los cinco primeros para lo que las apps de prueba buscaron sin encontrarlo.
+El buscador del MCP SHALL devolver el componente útil entre los cinco primeros para lo que las apps de prueba buscaron sin encontrarlo.
 
 #### Scenario: Palabras de una app
-- **WHEN** se busca «importe dinero euros», «deshacer borrar», «arrastrar», «cambios sin guardar» u «OBS»
-- **THEN** salen `NumberInput`, `ToastProvider`, `TreeView` y las recetas del formulario y del directo
+- **WHEN** se busca «importe dinero euros», «deshacer borrar», «arrastrar» o «cambios sin guardar»
+- **THEN** salen `NumberInput`, `ToastProvider`, `TreeView` y `Modal`
 
 ### Requirement: La ficha de Table dice qué ordena
 La ficha de `Table` SHALL decir que ordena solo las filas que recibe, y enseñar cómo ordenar antes de paginar y qué columnas esconder en un móvil.
@@ -1167,7 +1145,7 @@ La ficha de `Table` SHALL decir que ordena solo las filas que recibe, y enseñar
 - **THEN** encuentra un ejemplo que ordena todo y después corta la página
 
 ### Requirement: Ejemplos y receta del detalle de un evento
-La ficha de `EventDetail` SHALL enseñar una reunión, un vuelo, un plan con foto y una entrega con tareas, con su código copiable. La web y el MCP SHALL tener una receta de calendario que explique abrir, crear y borrar un evento, también en un móvil.
+La ficha de `EventDetail` SHALL enseñar una reunión, un vuelo, un plan con foto y una entrega con tareas, con su código copiable. La ficha de `CalendarView` SHALL explicar cómo abrir, crear y borrar un evento, también en un móvil.
 
 #### Scenario: Copiar el vuelo
 - **WHEN** alguien copia el ejemplo del vuelo en su app
@@ -1202,13 +1180,6 @@ El código que la web da para copiar, en la ficha, en el ejemplo interactivo y e
 - **WHEN** cambia el hook del repo
 - **THEN** la página enseña el nuevo sin tocarla a mano
 
-### Requirement: La receta del tablero usa Card
-La receta del tablero SHALL hacer sus tarjetas con `Card`.
-
-#### Scenario: Código de la receta
-- **WHEN** se lee el código de una tarjeta del tablero
-- **THEN** usa `Card` y no escribe a mano el borde, el radio ni el fondo
-
 ### Requirement: La portada anuncia siempre la última versión con novedades
 Encima del titular, la portada SHALL enseñar siempre un aviso con enlace a la última versión que trae novedades. El aviso SHALL decir el número de la versión y SHALL NOT llamarla nueva. Una versión solo con arreglos SHALL NOT tener aviso ni quitar el de la anterior. El aviso SHALL ir en el HTML, sin depender de JavaScript, y SHALL NOT mover lo que ya se ha pintado.
 
@@ -1242,13 +1213,6 @@ En las páginas en español, las tablas de props y de tipos de la web SHALL ense
 #### Scenario: Prop en la web en inglés
 - **WHEN** se abre `/en/components/button/`
 - **THEN** la descripción de cada prop es la del paquete, en inglés
-
-### Requirement: Cada receta enseña su pantalla
-Cada receta SHALL abrir con la pantalla de la que habla, hecha con componentes de Regula, que sigue el tema de la web y se adapta al ancho. SHALL tener un nombre accesible y SHALL NOT añadir paradas de tabulador.
-
-#### Scenario: Abrir la receta del panel
-- **WHEN** alguien abre la receta del panel en un móvil en oscuro
-- **THEN** ve antes del texto un panel en oscuro, con la forma que tendría en ese móvil
 
 ### Requirement: Índice de normas con sus títulos
 El índice de cada área de normas SHALL decir de qué va cada una, y no solo su código.
@@ -1491,3 +1455,28 @@ La guía de tipografía SHALL decir qué variables tiene `prose`, qué pinta cad
 #### Scenario: Color de los puntos
 - **WHEN** alguien busca en la guía cómo cambiar el color de los puntos de una lista
 - **THEN** encuentra `--prose-bullets` y el código para ponerlo
+
+### Requirement: El código difícil está en la ficha de su componente
+Las fichas SHALL traer el código que cuesta acertar: salir de un formulario sin guardar, en `Modal`; mover una tarjeta con ratón, dedo y teclado, en `Card`; y moderar un chat rápido, en `ChatBox`. No SHALL decir cómo componer la página entera.
+
+#### Scenario: Cambios sin guardar
+- **WHEN** alguien abre la ficha de `Modal`
+- **THEN** encuentra cómo preguntar antes de perder lo escrito, también al cerrar la pestaña y al pulsar un enlace
+
+#### Scenario: Mover una tarjeta
+- **WHEN** alguien abre la ficha de `Card`
+- **THEN** encuentra cómo moverla con ratón, con el dedo y con teclado
+
+### Requirement: Las direcciones de las recetas siguen llevando a algo
+La dirección de cada receta retirada SHALL redirigir, en los dos idiomas, a la ficha que tiene su código o a las normas de composición.
+
+#### Scenario: Enlace guardado
+- **WHEN** alguien abre `/recipes/form/`
+- **THEN** llega a la ficha de `Modal`
+
+### Requirement: Obligatoria o recomendación
+Cada norma SHALL decir si es obligatoria o una recomendación, y la web SHALL explicar que de una recomendación uno se puede apartar con un motivo. `/standards.json` SHALL conservar sus valores `must`, `should` y `may`.
+
+#### Scenario: Leer una recomendación
+- **WHEN** alguien abre `BKG-001`
+- **THEN** ve que es una recomendación, su motivo y qué cuidar si hace otra cosa

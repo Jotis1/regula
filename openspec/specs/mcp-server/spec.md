@@ -334,17 +334,6 @@ La web SHALL publicar `/guides.json`, con el nombre, el título, la descripción
 - **WHEN** se llama a `list_standards` con `area: "brand"` y `detail: true`
 - **THEN** `BRA-001` trae la excepción de la web de un cliente
 
-### Requirement: Recetas en el MCP
-`get_guide` SHALL dar también las recetas por tipo de página. Con cada receta SHALL ir el enunciado de las normas de «Composición». `search` SHALL encontrarlas, y las instrucciones del servidor SHALL decir que se lea la receta antes de componer una página.
-
-#### Scenario: Una portada de producto
-- **WHEN** se llama a `get_guide` con la receta de portada de producto
-- **THEN** devuelve la receta y las quince normas de composición
-
-#### Scenario: Buscar cómo hacer una portada
-- **WHEN** se llama a `search` con `portada`
-- **THEN** el grupo de guías trae la receta
-
 ### Requirement: Un índice de normas ligero
 `list_standards` sin `area` SHALL dar cada área con su identificador, su título y su dirección, y una línea por norma con su identificador y su título. SHALL ocupar menos de 25.000 caracteres con todas las normas.
 
@@ -405,3 +394,14 @@ La web SHALL publicar en `/en/` los JSON públicos que llevan textos de la guía
 #### Scenario: Mismas normas
 - **WHEN** se comparan `/standards.json` y `/en/standards.json`
 - **THEN** traen las mismas normas, con los mismos ID y niveles, y cambian solo los textos y las URL
+
+### Requirement: Normas de composición antes de una pantalla
+Las instrucciones del servidor SHALL decir que se lean las normas de composición antes de componer una pantalla. `list_standards` SHALL decir cuáles son obligatorias y cuáles recomendaciones, y que de estas uno se puede apartar con un motivo. `get_guide` con el nombre de una receta retirada SHALL decir dónde está lo que traía.
+
+#### Scenario: Una portada
+- **WHEN** un agente va a componer una portada y sigue las instrucciones
+- **THEN** lee las normas de composición y no recibe un orden ni una forma para la página
+
+#### Scenario: Una receta que ya no está
+- **WHEN** se llama a `get_guide` con `management-list`
+- **THEN** la respuesta nombra la ficha de `Table` y las normas de composición
