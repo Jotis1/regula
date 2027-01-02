@@ -20,7 +20,7 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 Dos agentes sin contexto hacen la misma portada: tienen que salir distintas, y ninguna sosa. Las ve Jotis
+- [x] 4.1 Dos agentes sin contexto hacen la misma portada: tienen que salir distintas, y ninguna sosa. Las ve Jotis
 - [x] 4.2 Changeset, tests, tipos, normas y comprobación de los dos idiomas
 
 ## Workflow follow-up
