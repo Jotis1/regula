@@ -1740,11 +1740,11 @@ Una norma SHALL ser obligatoria (`must`) solo si saltársela deja fuera a alguie
 - **THEN** la norma no se aplica
 
 ### Requirement: Color de una marca propia
-`COL-009` SHALL permitir cambiar el índigo con `brandCss` en una app o una web con marca propia, sea de un cliente o una que no es una app de la suite. Las apps de la suite SHALL seguir en índigo.
+`COL-009` SHALL permitir cambiar el índigo, en las variables de marca, en una app o una web con marca propia, sea de un cliente o una que no es una app de la suite. Las apps de la suite SHALL seguir en índigo.
 
 #### Scenario: Web personal
 - **WHEN** un agente consulta `COL-009` para una web personal
-- **THEN** la norma le dice que puede elegir su color y que lo ponga con `brandCss`
+- **THEN** la norma le dice que puede elegir su color y que lo ponga en las once variables de marca
 
 ### Requirement: Sitio para el carácter
 `CPS-007` SHALL decir que dar carácter a una página también es un motivo para que algo se quede, si no compite con lo que manda. `LAY-003` SHALL recomendar `Container` para lo que se lee o se usa, y SHALL admitir que una foto, un fondo o una escena lleguen al borde.
